@@ -7,7 +7,7 @@ on:
     inputs:
       url: { description: 'GitHub repo or release url, or itch.io game page', required: true }
       slug: { description: 'short name, becomes release tag pc-<slug>', required: true }
-  push: # TEST-ONLY trigger (dispatch needs the file on main): remove before real use
+  push: # TEST-ONLY (dispatch needs the file on main): remove before real use
     branches: [pc-store]
     paths: [ci/pc/job.txt]
 permissions:
@@ -20,32 +20,42 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       URL: ${{ inputs.url }}
       SLUG: ${{ inputs.slug }}
+      MODE: fetch
     steps:
       - uses: actions/checkout@v4
-      - name: Test job file
+      - name: TEST-ONLY read ci/pc/job.txt (line 1 url, line 2 slug, line 3 optional "delete")
         if: github.event_name == 'push'
         run: |
-          echo "URL=$(sed -n 1p ci/pc/job.txt)" >> "$GITHUB_ENV"; echo "SLUG=$(sed -n 2p ci/pc/job.txt)" >> "$GITHUB_ENV"
+          { echo "URL=$(sed -n 1p ci/pc/job.txt)"; echo "SLUG=$(sed -n 2p ci/pc/job.txt)"; echo "MODE=$(sed -n 3p ci/pc/job.txt | sed 's/^$/fetch/')"; } >> "$GITHUB_ENV"
+      - name: TEST-ONLY delete the test release
+        if: github.event_name == 'push' && hashFiles('ci/pc/job.txt') != '' && contains(github.event.head_commit.message, '[delete]')
+        run: |
+          gh release delete "pc-$SLUG" --cleanup-tag -y && echo "DELETED pc-$SLUG"; gh release list --limit 200 | cut -f3 | grep '^pc-' || echo "no pc-* releases left"
       - name: Check inputs
+        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
         run: |
           [[ "$SLUG" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "bad slug"; exit 1; }
           [[ "$URL" =~ ^https://([a-z0-9-]+\.)?(github\.com|itch\.io)/ ]] || { echo "url must be github.com or itch.io"; exit 1; }
       - name: Download newest PC build
         id: dl
+        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
         run: |
           set -o pipefail; mkdir -p ../work && python3 ci/pc/fetch.py "$URL" ../work | tee ../work/log.txt
           echo "file=$(tail -n1 ../work/log.txt)" >> "$GITHUB_OUTPUT"
       - name: Show what arrived
+        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
         run: |
           ls -l ../work/files; file ../work/files/*; sha256sum ../work/files/*
           jq 'del(.table)' ../work/pc-info.json
-      - name: Upload to release pc-slug
+      - name: Upload to release pc-<slug>
+        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
+        env:
+          FILE: ${{ steps.dl.outputs.file }}
         run: |
-          tag="pc-$SLUG"; f="${{ steps.dl.outputs.file }}"
-          cp ../work/pc-info.json ../work/pc-info-"$SLUG".json
+          tag="pc-$SLUG"; cp ../work/pc-info.json ../work/pc-info-"$SLUG".json
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "$f" ../work/pc-info-"$SLUG".json --clobber
+            gh release upload "$tag" "$FILE" ../work/pc-info-"$SLUG".json --clobber
           else
-            gh release create "$tag" "$f" ../work/pc-info-"$SLUG".json --title "PC build: $SLUG" --notes "Downloaded from $URL by pc-fetch (run ${{ github.run_id }}). Untrusted file; do not run it."
+            gh release create "$tag" "$FILE" ../work/pc-info-"$SLUG".json --title "PC build: $SLUG" --notes "Downloaded from $URL by pc-fetch (run ${{ github.run_id }}). Untrusted file; do not run it."
           fi
           gh release view "$tag" --json assets --jq '.assets[]|[.name,.size]|@tsv'
