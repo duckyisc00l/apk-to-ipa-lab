@@ -63,6 +63,7 @@
     if (_started) return;
     _started = YES;
     [self updateStorage];
+    [self becomeFirstResponder];   // so hardware key presses reach pressesBegan:
     NSString *dir = [NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"game"];
     NSString *game = [dir stringByAppendingPathComponent:@"game.droid"];
     if (![NSFileManager.defaultManager fileExistsAtPath:game]) game = [dir stringByAppendingPathComponent:@"data.win"];
@@ -123,6 +124,39 @@
     CGFloat s = self.contentScaleFactor;
     IOSRunner_touch(slot, down, p.x * s, p.y * s, _w, _h);
 }
+// Hardware keyboard (iPad, a paired keyboard, or AXe's `key` step in the Simulator): UIKit's HID key codes -> GameMaker vk_ codes.
+// PC games read the keyboard; this gives them the same keys. (Touch buttons that press these keys are a separate piece.)
+- (BOOL)canBecomeFirstResponder { return YES; }
+static int gmlKeyFromHID(UIKeyboardHIDUsage u) {
+    if (u >= UIKeyboardHIDUsageKeyboardA && u <= UIKeyboardHIDUsageKeyboardZ) return 'A' + (int)(u - UIKeyboardHIDUsageKeyboardA);
+    if (u >= UIKeyboardHIDUsageKeyboard1 && u <= UIKeyboardHIDUsageKeyboard9) return '1' + (int)(u - UIKeyboardHIDUsageKeyboard1);
+    switch (u) {
+        case UIKeyboardHIDUsageKeyboard0: return '0';
+        case UIKeyboardHIDUsageKeyboardReturnOrEnter: return 13;
+        case UIKeyboardHIDUsageKeyboardEscape: return 27;
+        case UIKeyboardHIDUsageKeyboardDeleteOrBackspace: return 8;
+        case UIKeyboardHIDUsageKeyboardTab: return 9;
+        case UIKeyboardHIDUsageKeyboardSpacebar: return 32;
+        case UIKeyboardHIDUsageKeyboardRightArrow: return 39;
+        case UIKeyboardHIDUsageKeyboardLeftArrow: return 37;
+        case UIKeyboardHIDUsageKeyboardDownArrow: return 40;
+        case UIKeyboardHIDUsageKeyboardUpArrow: return 38;
+        case UIKeyboardHIDUsageKeyboardLeftShift: case UIKeyboardHIDUsageKeyboardRightShift: return 16;
+        case UIKeyboardHIDUsageKeyboardLeftControl: case UIKeyboardHIDUsageKeyboardRightControl: return 17;
+        case UIKeyboardHIDUsageKeyboardLeftAlt: case UIKeyboardHIDUsageKeyboardRightAlt: return 18;
+        default: return -1;
+    }
+}
+- (void)pressesBegan:(NSSet<UIPress *> *)ps withEvent:(UIPressesEvent *)e {
+    BOOL handled = NO;
+    for (UIPress *p in ps) { int k = p.key ? gmlKeyFromHID(p.key.keyCode) : -1; if (k >= 0) { IOSRunner_key(k, true); handled = YES; } }
+    if (!handled) [super pressesBegan:ps withEvent:e];
+}
+- (void)pressesEnded:(NSSet<UIPress *> *)ps withEvent:(UIPressesEvent *)e {
+    for (UIPress *p in ps) { int k = p.key ? gmlKeyFromHID(p.key.keyCode) : -1; if (k >= 0) IOSRunner_key(k, false); }
+    [super pressesEnded:ps withEvent:e];
+}
+- (void)pressesCancelled:(NSSet<UIPress *> *)ps withEvent:(UIPressesEvent *)e { [self pressesEnded:ps withEvent:e]; }
 - (void)touchesBegan:(NSSet<UITouch *> *)ts withEvent:(UIEvent *)e {
     for (UITouch *t in ts) for (int i = 0; i < MAX_FINGERS; i++) if (!_fingers[i]) { _fingers[i] = t; [self sendTouch:t slot:i down:YES]; break; }
 }

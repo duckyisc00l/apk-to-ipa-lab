@@ -101,6 +101,25 @@ jobs:
           SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null timeout 120 xvfb-run -a -s "-screen 0 1280x960x24" gdb -q -batch -ex "break exit" -ex "break _exit" -ex "break abort" -ex run -ex bt -ex "info registers rip" \
             --args "$BIN" --screenshot out/gdb-frame.png --screenshot-at-frame 60 --exit-at-frame 61 "$DATA" > out/exit-gdb.log 2>&1
           echo "gdb run exit $?" | tee -a out/gamemaker.md; tail -25 out/exit-gdb.log | tee -a out/gamemaker.md
+      - name: PC keyboard test (xdotool keys into the runner window, screenshots after each)
+        if: env.PC != ''
+        timeout-minutes: 6
+        run: |
+          set +e
+          BIN=$(find engine/build -maxdepth 2 -type f -perm -u+x -name 'butterscotch*' | head -1)
+          Xvfb :9 -screen 0 1280x960x24 & sleep 2; export DISPLAY=:9 SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null
+          timeout 100 "$BIN" "$DATA" > out/keys-run.log 2>&1 &
+          sleep 8; W=$(xdotool search --name . | tail -1); xdotool windowfocus $W 2>/dev/null; echo "window $W $(xdotool getwindowgeometry $W | tr '\n' ' ')" | tee -a out/gamemaker.md
+          key() { xdotool keydown $1; sleep 0.25; xdotool keyup $1; sleep 1.2; }
+          import -window root out/keys-0.png
+          # Primary Incident's boot menu: [SPACE] continue without loading, then Z/Enter to confirm, arrows to move
+          key space; import -window root out/keys-1-space.png
+          key z; key z; import -window root out/keys-2-z.png
+          xdotool keydown Right; sleep 1.2; xdotool keyup Right; xdotool keydown Down; sleep 1.2; xdotool keyup Down; import -window root out/keys-3-walk.png
+          key z; key x; key c; import -window root out/keys-4-menu.png
+          pkill -9 butterscotch; pkill Xvfb; sleep 1
+          echo "key test log lines: $(wc -l < out/keys-run.log); errors: $(grep -ci 'error' out/keys-run.log)" | tee -a out/gamemaker.md
+          grep -i 'error' out/keys-run.log | head -5 | tee -a out/gamemaker.md
       - name: Tap test (mouse clicks through xdotool, under gdb so a crash prints a backtrace)
         if: env.PC == ''
         timeout-minutes: 6   # gdb ignores the stop signal while the game runs: kill it outright
