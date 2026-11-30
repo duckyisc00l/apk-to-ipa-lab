@@ -8,7 +8,7 @@ name: route-pc
 on:
   push:
     branches: [pc-test]
-    paths: ["ci/pc/games.txt", ".github/workflows/route-pc.yml"]
+    paths: ["ci/pc/**", ".github/workflows/route-pc.yml", ".github/workflows/route-gamemaker.yml", ".github/workflows/route-love.yml", "ci/gamemaker/**", "ci/love/**", "ci/sim/**"]
 permissions:
   contents: write
 concurrency: { group: route-pc, cancel-in-progress: false }
