@@ -54,7 +54,12 @@ static void sdlMove(void *ctx, float x, float y) {
 static void sdlMouse(void *ctx, int button, bool down, float x, float y) {
     TCSDLHolder *h = (__bridge TCSDLHolder *)ctx; SDL_Event e; SDL_zero(e);
     int sb = button == TC_MOUSE_RIGHT ? SDL_BUTTON_RIGHT : SDL_BUTTON_LEFT;
-    if (down) h->buttons |= SDL_BUTTON(sb); else h->buttons &= ~SDL_BUTTON(sb);
+#if TC_SDL == 3
+    unsigned mask = SDL_BUTTON_MASK(sb);
+#else
+    unsigned mask = SDL_BUTTON(sb);
+#endif
+    if (down) h->buttons |= mask; else h->buttons &= ~mask;
 #if TC_SDL == 3
     e.type = down ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP;
     e.button.windowID = SDL_GetWindowID(h->window); e.button.button = (Uint8)sb; e.button.down = down; e.button.clicks = 1; e.button.x = x; e.button.y = y;

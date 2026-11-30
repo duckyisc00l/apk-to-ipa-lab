@@ -2,14 +2,12 @@ name: pc-fetch
 # Download the newest free PC build of a game on the runner and keep it as an asset on a release tagged pc-<slug> in THIS repo.
 # Inputs: url = a GitHub repo / release page, or an itch.io game page; slug = short name (a-z, 0-9, dashes).
 # Only for games that are free to download (and, in a public repo, free to redistribute). Never run the file; it is untrusted.
+# Call: gh workflow run pc-fetch.yml -f url=<url> -f slug=<slug>   (needs this file on the default branch)
 on:
   workflow_dispatch:
     inputs:
       url: { description: 'GitHub repo or release url, or itch.io game page', required: true }
       slug: { description: 'short name, becomes release tag pc-<slug>', required: true }
-  push: # TEST-ONLY (dispatch needs the file on main): remove before real use
-    branches: [pc-store]
-    paths: [ci/pc/job.txt]
 permissions:
   contents: write
 jobs:
@@ -20,35 +18,22 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       URL: ${{ inputs.url }}
       SLUG: ${{ inputs.slug }}
-      MODE: fetch
     steps:
       - uses: actions/checkout@v4
-      - name: TEST-ONLY read ci/pc/job.txt (line 1 url, line 2 slug, line 3 optional "delete")
-        if: github.event_name == 'push'
-        run: |
-          { echo "URL=$(sed -n 1p ci/pc/job.txt)"; echo "SLUG=$(sed -n 2p ci/pc/job.txt)"; echo "MODE=$(sed -n 3p ci/pc/job.txt | sed 's/^$/fetch/')"; } >> "$GITHUB_ENV"
-      - name: TEST-ONLY delete the test release
-        if: github.event_name == 'push' && hashFiles('ci/pc/job.txt') != '' && contains(github.event.head_commit.message, '[delete]')
-        run: |
-          gh release delete "pc-$SLUG" --cleanup-tag -y && echo "DELETED pc-$SLUG"; gh release list --limit 200 | cut -f3 | grep '^pc-' || echo "no pc-* releases left"
       - name: Check inputs
-        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
         run: |
           [[ "$SLUG" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "bad slug"; exit 1; }
           [[ "$URL" =~ ^https://([a-z0-9-]+\.)?(github\.com|itch\.io)/ ]] || { echo "url must be github.com or itch.io"; exit 1; }
       - name: Download newest PC build
         id: dl
-        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
         run: |
           set -o pipefail; mkdir -p ../work && python3 ci/pc/fetch.py "$URL" ../work | tee ../work/log.txt
           echo "file=$(tail -n1 ../work/log.txt)" >> "$GITHUB_OUTPUT"
       - name: Show what arrived
-        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
         run: |
           ls -l ../work/files; file ../work/files/*; sha256sum ../work/files/*
           jq 'del(.table)' ../work/pc-info.json
       - name: Upload to release pc-<slug>
-        if: ${{ !contains(github.event.head_commit.message, '[delete]') }}
         env:
           FILE: ${{ steps.dl.outputs.file }}
         run: |
