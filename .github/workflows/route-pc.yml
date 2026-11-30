@@ -11,7 +11,7 @@ on:
     paths: ["ci/pc/**", ".github/workflows/route-pc.yml", ".github/workflows/route-gamemaker.yml", ".github/workflows/route-love.yml", "ci/gamemaker/**", "ci/love/**", "ci/sim/**"]
 permissions:
   contents: write
-concurrency: { group: route-pc, cancel-in-progress: false }
+concurrency: { group: "route-pc-${{ github.sha }}", cancel-in-progress: false }
 jobs:
   plan:
     runs-on: ubuntu-24.04
