@@ -29,6 +29,13 @@ ups = re.findall(r'data-upload_id="(\d+)"[^>]*class="button download_btn".*?<str
 info['uploads_on_page'] = [{'id': i, 'name': html.unescape(n)} for i, n in ups]
 sizes = re.findall(r'class="file_size"><span>([^<]*)<', page); info['sizes'] = sizes
 info['downloads'] = []
+PICK = os.environ.get('ITCH_PICK') == '1'  # pc-fetch: keep only the best PC build and skip the browser mirror
+if PICK:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pc'))
+    from pick import best as _best
+    def only_best(lst):
+        r = _best([u['name'] if isinstance(u, dict) else u[1] for u in lst])
+        return [u for u in lst if (u['name'] if isinstance(u, dict) else u[1]) == r[0][1]][:1] if r else lst[:1]
 
 def save(name, link):
     fn = out + '/files/' + re.sub(r'[^A-Za-z0-9._-]', '_', name)
@@ -41,7 +48,7 @@ def save(name, link):
 
 ok = False
 # 1) direct free download buttons
-for u in info['uploads_on_page']:
+for u in (only_best(info['uploads_on_page']) if PICK else info['uploads_on_page']):
     try:
         j = json.loads(get(f"{url}/file/{u['id']}?source=view_game&as_props=1&after_download_lightbox=true", {'csrf_token': csrf}, {'X-Requested-With': 'XMLHttpRequest'}))
         if j.get('url'): save(u['name'], j['url']); ok = True
@@ -58,6 +65,7 @@ if not ok:
             m2 = re.search(r'name="csrf_token" value="([^"]+)"', dp); c2 = (m2 and m2.group(1)) or csrf
             ups2 = re.findall(r'data-upload_id="(\d+)"[^>]*class="button download_btn".*?<strong[^>]*?title="([^"]*)"', dp, re.S)
             info['uploads_on_download_page'] = [{'id': i, 'name': html.unescape(n)} for i, n in ups2]
+            if PICK: keep = [x['name'] for x in only_best([{'name': html.unescape(n2)} for i2, n2 in ups2])]; ups2 = [(i, n) for i, n in ups2 if html.unescape(n) in keep]
             for i, n in ups2:
                 try:
                     j2 = json.loads(get(f"{url}/file/{i}?source=game_download&key={key}", {'csrf_token': c2}, {'X-Requested-With': 'XMLHttpRequest'}))
@@ -66,7 +74,7 @@ if not ok:
                 except Exception as e: info.setdefault('errors', []).append(['key', i, repr(e)])
     except Exception as e: info.setdefault('errors', []).append(['download_url', repr(e)])
 # 3) browser (HTML5) build: mirror index.html and every file it names
-for fr in info['iframe'][:1]:
+for fr in ([] if PICK else info['iframe'][:1]):
     base = fr.rsplit('/', 1)[0] + '/'; d = out + '/web'; os.makedirs(d, exist_ok=True)
     seen, todo, got = set(), ['index.html'], []
     while todo:

@@ -1,0 +1,44 @@
+name: pc-fetch
+# Download the newest free PC build of a game on the runner and keep it as an asset on a release tagged pc-<slug> in THIS repo.
+# Inputs: url = a GitHub repo / release page, or an itch.io game page; slug = short name (a-z, 0-9, dashes).
+# Only for games that are free to download (and, in a public repo, free to redistribute). Never run the file; it is untrusted.
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: 'GitHub repo or release url, or itch.io game page', required: true }
+      slug: { description: 'short name, becomes release tag pc-<slug>', required: true }
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      URL: ${{ inputs.url }}
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check inputs
+        run: |
+          [[ "$SLUG" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "bad slug"; exit 1; }
+          [[ "$URL" =~ ^https://([a-z0-9-]+\.)?(github\.com|itch\.io)/ ]] || { echo "url must be github.com or itch.io"; exit 1; }
+      - name: Download newest PC build
+        id: dl
+        run: |
+          mkdir -p ../work && python3 ci/pc/fetch.py "$URL" ../work | tee ../work/log.txt
+          echo "file=$(tail -n1 ../work/log.txt)" >> "$GITHUB_OUTPUT"
+      - name: Show what arrived
+        run: |
+          ls -l ../work/files; file ../work/files/*; sha256sum ../work/files/*
+          jq 'del(.table)' ../work/pc-info.json
+      - name: Upload to release pc-${{ inputs.slug }}
+        run: |
+          tag="pc-$SLUG"; f="${{ steps.dl.outputs.file }}"
+          cp ../work/pc-info.json ../work/pc-info-"$SLUG".json
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$f" ../work/pc-info-"$SLUG".json --clobber
+          else
+            gh release create "$tag" "$f" ../work/pc-info-"$SLUG".json --title "PC build: $SLUG" --notes "Downloaded from $URL by pc-fetch (run ${{ github.run_id }}). Untrusted file; do not run it."
+          fi
+          gh release view "$tag" --json assets --jq '.assets[]|[.name,.size]|@tsv'
