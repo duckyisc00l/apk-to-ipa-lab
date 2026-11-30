@@ -271,7 +271,7 @@ jobs:
         if: always()
         run: |
           B=r-gamemaker-ios; [ -n "$PC" ] && B=r-pc-$PC-ios
-          mkdir -p /tmp/r && cp -R out/. /tmp/r/; for f in out/*.log; do tail -120 "$f" > /tmp/r/$(basename "$f"); done
+          mkdir -p /tmp/r && cp -R out/. /tmp/r/; for f in out/*.log; do tail -120 "$f" > /tmp/r/$(basename "$f"); done; rm -f /tmp/r/*.ipa   # the IPA holds the game's data: never commit it
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout -q --orphan $B && git rm -rfq . && rm -rf ci dl work out engine build-* app-* pcgame
           cp -R /tmp/r/. . && git add -A && git commit -qm "gamemaker ios ${{ github.run_number }}" && git push -qf origin $B
