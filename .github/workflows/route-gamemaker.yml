@@ -80,6 +80,7 @@ jobs:
           find engine/build -maxdepth 2 -type f -perm -u+x -name 'butterscotch*' | tee -a out/gamemaker.md
       - name: Run the game and take screenshots
         run: |
+          set +e   # a game that exits non-zero must still get its logs published
           BIN=$(find engine/build -maxdepth 2 -type f -perm -u+x -name 'butterscotch*' | head -1)
           "$BIN" --help > out/help.txt 2>&1 || true
           "$BIN" --print-unknown-functions "$DATA" > out/unknown-functions.txt 2>&1 || true
@@ -110,7 +111,8 @@ jobs:
       - name: Publish to branch r-gamemaker (r-pc-NAME for a PC build)
         if: always()
         run: |
-          B=r-gamemaker; [ -n "$PC" ] && B=r-pc-$PC
+          set +e; B=r-gamemaker; [ -n "$PC" ] && B=r-pc-$PC
+          ls -la out | head -30
           mkdir -p /tmp/r && cp out/*.md out/*.txt out/*.png /tmp/r/ 2>/dev/null; for f in out/*.log; do tail -80 "$f" > /tmp/r/$(basename "$f"); done
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan $B && git rm -rfq . && rm -rf ci dl work out engine pcgame
