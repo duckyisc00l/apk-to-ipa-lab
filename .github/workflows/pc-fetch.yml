@@ -7,6 +7,9 @@ on:
     inputs:
       url: { description: 'GitHub repo or release url, or itch.io game page', required: true }
       slug: { description: 'short name, becomes release tag pc-<slug>', required: true }
+  push: # TEST-ONLY trigger (dispatch needs the file on main): remove before real use
+    branches: [pc-store]
+    paths: [ci/pc/job.txt]
 permissions:
   contents: write
 jobs:
@@ -19,6 +22,10 @@ jobs:
       SLUG: ${{ inputs.slug }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test job file
+        if: github.event_name == 'push'
+        run: |
+          echo "URL=$(sed -n 1p ci/pc/job.txt)" >> "$GITHUB_ENV"; echo "SLUG=$(sed -n 2p ci/pc/job.txt)" >> "$GITHUB_ENV"
       - name: Check inputs
         run: |
           [[ "$SLUG" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "bad slug"; exit 1; }
@@ -32,7 +39,7 @@ jobs:
         run: |
           ls -l ../work/files; file ../work/files/*; sha256sum ../work/files/*
           jq 'del(.table)' ../work/pc-info.json
-      - name: Upload to release pc-${{ inputs.slug }}
+      - name: Upload to release pc-slug
         run: |
           tag="pc-$SLUG"; f="${{ steps.dl.outputs.file }}"
           cp ../work/pc-info.json ../work/pc-info-"$SLUG".json
