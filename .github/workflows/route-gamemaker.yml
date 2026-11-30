@@ -262,6 +262,8 @@ jobs:
                   print(step.strip())
           print(f"# screen {W}x{H} px, scale {s:.3f}, offset {ox:.0f},{oy:.0f}", file=sys.stderr)
           E
+          # a PC game has its own steps file (ci/sim/steps/<name>.txt, % of the screen); a "# axe: vX" line pins AXe (landscape games, see ci/sim/run.sh)
+          if [ -n "$PC" ] && [ -f "ci/sim/steps/$PC.txt" ]; then cp "ci/sim/steps/$PC.txt" out/sim/steps.txt; export SIM_AXE_VERSION=$(grep -m1 -oE '^# axe: v[0-9.]+' out/sim/steps.txt | cut -d' ' -f3); fi
           cat out/sim/steps.txt | tee -a out/ios.md
           ci/sim/run.sh app-sim/Payload/App.app out/sim 20 out/sim/steps.txt; echo "sim exit $?" | tee -a out/ios.md
       - name: Publish to branch r-gamemaker-ios (r-pc-NAME-ios for a PC build)
