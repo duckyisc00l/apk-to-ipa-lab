@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p out
           clang -Wall -Wextra -o /tmp/keys_test ci/touch/test/keys_test.c ci/touch/src/TCKeys.c && /tmp/keys_test | tee out/keys-test.txt
+          (which node > /dev/null && node ci/touch/test/web_js_test.js | tee out/web-js-test.txt) || echo 'no node: skipped' | tee out/web-js-test.txt
           brew install xcodegen > /dev/null 2>&1
           (cd ci/touch/demo && xcodegen generate) 2>&1 | tee out/xcodegen.log
           xcodebuild -version | tee out/xcode-version.txt
