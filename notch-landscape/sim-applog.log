@@ -1,0 +1,476 @@
+2026-11-30 17:57:47.910 Df TouchDemo[44288:1e450] [com.apple.xpc:connection] [0x1027059a0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-11-30 17:57:47.913 Df TouchDemo[44288:1e451] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-11-30 17:57:47.913 A  TouchDemo[44288:1e450] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-11-30 17:57:47.914 Df TouchDemo[44288:1e451] [com.apple.xpc:connection] [0x102a05bc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-11-30 17:57:48.431 Df TouchDemo[44288:1e432] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-11-30 17:57:48.459 Df TouchDemo[44288:1e44f] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-11-30 17:57:48.460 Df TouchDemo[44288:1e44f] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-11-30 17:57:48.460 Df TouchDemo[44288:1e44f] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002101720>
+2026-11-30 17:57:48.460 Df TouchDemo[44288:1e44f] [com.apple.runningboard:connection] Initializing connection
+2026-11-30 17:57:48.460 Df TouchDemo[44288:1e44f] [com.apple.runningboard:process] Removing all cached process handles
+2026-11-30 17:57:48.460 Df TouchDemo[44288:1e453] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-11-30 17:57:48.460 Df TouchDemo[44288:1e44f] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-11-30 17:57:48.461 Df TouchDemo[44288:1e44f] [com.apple.xpc:connection] [0x102a060d0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-11-30 17:57:48.461 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-11-30 17:57:48.462 Df TouchDemo[44288:1e432] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-11-30 17:57:48.463 Df TouchDemo[44288:1e432] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-11-30 17:57:48.464 A  TouchDemo[44288:1e452] (RunningBoardServices) didChangeInheritances
+2026-11-30 17:57:48.464 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-11-30 17:57:48.465 Df TouchDemo[44288:1e453] [com.apple.runningboard:connection] Handshake succeeded
+2026-11-30 17:57:48.465 Df TouchDemo[44288:1e453] [com.apple.runningboard:connection] Identity resolved as app<com.example.touchdemo((null))>
+2026-11-30 17:57:48.466 Df TouchDemo[44288:1e44f] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002101720>
+2026-11-30 17:57:48.466 Df TouchDemo[44288:1e44f] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001709b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1824 (elapsed = 0).
+2026-11-30 17:57:48.466 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-11-30 17:57:48.482 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x60000020d080; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-11-30 17:57:48.483 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003004630 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-11-30 17:57:48.484 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003004630 com.apple.frontboard.systemappservices> sent handshake
+2026-11-30 17:57:48.486 Df TouchDemo[44288:1e432] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000210f20>
+2026-11-30 17:57:48.499 Df TouchDemo[44288:1e432] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x102a06de0> for initial
+2026-11-30 17:57:48.500 Df TouchDemo[44288:1e432] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x102a06de0> for CADisplay KVO
+2026-11-30 17:57:48.502 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-11-30 17:57:48.503 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-11-30 17:57:48.505 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-11-30 17:57:48.507 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-11-30 17:57:48.510 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-11-30 17:57:48.519 A  TouchDemo[44288:1e451] (RunningBoardServices) didChangeInheritances
+2026-11-30 17:57:48.520 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-11-30 17:57:48.533 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-11-30 17:57:48.533 Df TouchDemo[44288:1e432] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-11-30 17:57:48.534 Df TouchDemo[44288:1e432] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-11-30 17:57:48.542 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-11-30 17:57:48.554 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-11-30 17:57:48.554 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-11-30 17:57:48.557 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-11-30 17:57:48.561 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-11-30 17:57:48.562 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-11-30 17:57:48.562 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-11-30 17:57:48.570 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-11-30 17:57:48.577 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-11-30 17:57:48.581 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-11-30 17:57:48.583 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-11-30 17:57:48.584 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-11-30 17:57:48.587 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-11-30 17:57:48.588 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-11-30 17:57:48.588 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-11-30 17:57:48.589 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-11-30 17:57:49.506 Df TouchDemo[44288:1e452] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-11-30 17:57:49.941 A  TouchDemo[44288:1e453] (RunningBoardServices) didChangeInheritances
+2026-11-30 17:57:50.220 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-11-30 17:57:50.220 Df TouchDemo[44288:1e452] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001709b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1824 (elapsed = 2), _expireHandler: (null)
+2026-11-30 17:57:50.220 Df TouchDemo[44288:1e452] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002101720> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001709b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1824 (elapsed = 2))
+2026-11-30 17:57:50.220 Df TouchDemo[44288:1e452] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002101720> for task identifier: 1
+2026-11-30 17:57:50.230 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-11-30 17:57:50.247 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-11-30 17:57:50.247 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-11-30 17:57:50.248 Df TouchDemo[44288:1e44f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-11-30 17:57:50.367 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:50.383 Df TouchDemo[44288:1e432] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-11-30 17:57:50.383 Df TouchDemo[44288:1e432] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-11-30 17:57:50.383 Df TouchDemo[44288:1e432] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-11-30 17:57:50.384 Df TouchDemo[44288:1e432] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-11-30 17:57:50.385 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-11-30 17:57:50.388 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-11-30 17:57:50.395 Df TouchDemo[44288:1e432] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-11-30 17:57:50.472 Df TouchDemo[44288:1e432] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-11-30 17:57:50.472 Df TouchDemo[44288:1e432] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-11-30 17:57:50.495 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102906e50] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-11-30 17:57:50.608 Df TouchDemo[44288:1e432] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-11-30 17:57:50.608 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x10290cb00] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-11-30 17:57:50.612 Df TouchDemo[44288:1e44f] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-11-30 17:57:50.639 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-11-30 17:57:50.639 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:50.641 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:50.648 Df TouchDemo[44288:1e432] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x6000029316c0>; with scene: <UIWindowScene: 0x102916ef0>
+2026-11-30 17:57:50.650 Df TouchDemo[44288:1e432] [com.apple.BacklightServices:scenes] 0x600000c25a10 setDelegate:<0x600000c26be0 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.example.touchdemo-default
+2026-11-30 17:57:50.655 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:50.655 Df TouchDemo[44288:1e432] [com.apple.UIKit:EventDeferring] [0x600002923d40] Initialized with scene: <UIWindowScene: 0x102916ef0>; behavior: <_UIEventDeferringBehavior_iOS: 0x60000023c780>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-11-30 17:57:50.658 Df TouchDemo[44288:1e432] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x60000260e9a0; process scope; status: target> was:none
+2026-11-30 17:57:50.658 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-11-30 17:57:50.658 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x102916ef0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.example.touchdemo-default
+2026-11-30 17:57:50.658 Df TouchDemo[44288:1e432] [com.apple.UIKit:EventDeferring] [0x600002923d40] Scene target of event deferring environments did update: scene: 0x102916ef0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-11-30 17:57:50.659 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x102916ef0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.example.touchdemo-default
+2026-11-30 17:57:50.659 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c2ddd0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-11-30 17:57:50.659 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-11-30 17:57:50.661 Df TouchDemo[44288:1e44f] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-11-30 17:57:50.662 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x102916ef0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x102916ef0: Window scene became target of keyboard environment
+2026-11-30 17:57:50.663 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:50.665 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:50.715 Df TouchDemo[44288:1e453] [com.apple.xpc:connection] [0x102a1ad40] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-11-30 17:57:50.894 A  TouchDemo[44288:1e432] (TCC) TCCAccessRequest() IPC
+2026-11-30 17:57:50.894 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102a65350] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-11-30 17:57:50.980 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102a65350] invalidated after the last release of the connection object
+2026-11-30 17:57:50.983 A  TouchDemo[44288:1e432] (TCC) TCCAccessRequest() IPC
+2026-11-30 17:57:50.984 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102726e60] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-11-30 17:57:50.994 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102726e60] invalidated after the last release of the connection object
+2026-11-30 17:57:51.038 Df TouchDemo[44288:1e432] (WebKit) 0x1110640e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled because process swap on navigation is disabled
+2026-11-30 17:57:51.074 Df TouchDemo[44288:1e432] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-11-30 17:57:51.154 Df TouchDemo[44288:1e44f] [com.apple.xpc:connection] [0x1029109c0] activating connection: mach=true listener=false peer=false name=com.apple.webprivacyd
+2026-11-30 17:57:51.219 Df TouchDemo[44288:1e432] [com.apple.WebKit:Storage] 0x102a044b8 - WebsiteDataStore::WebsiteDataStore sessionID=1 identifier=null
+2026-11-30 17:57:51.253 A  TouchDemo[44288:1e44f] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-11-30 17:57:51.253 Df TouchDemo[44288:1e44f] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = (null), group_identifier = systemgroup.com.apple.configurationprofiles, create = 1, temp = 0, euid = 501, uid = 501
+2026-11-30 17:57:51.254 A  TouchDemo[44288:1e44f] (libsystem_containermanager.dylib) container_query_t
+2026-11-30 17:57:51.256 Df TouchDemo[44288:1e44f] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [(null)](0), flags = 900000003
+2026-11-30 17:57:51.258 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x102708868 - PageConfiguration::delaysWebProcessLaunchUntilFirstLoad() -> false because of associated processPool value
+2026-11-30 17:57:51.258 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x10400c608 - WebProcessPool::createWebPage: Not delaying WebProcess launch
+2026-11-30 17:57:51.276 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x1110bc0c0 - [PID=0] WebProcessProxy::constructor:
+2026-11-30 17:57:51.350 Df TouchDemo[44288:1e450] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: B468BCCC-D0D3-4A4A-B8A6-35174925B463])
+2026-11-30 17:57:51.352 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Bundle/Application/3BA28218-0FC8-4EAA-858A-8284DFF89DBE/TouchDemo.app'
+2026-11-30 17:57:51.474 Df TouchDemo[44288:1e432] [com.apple.avkit:AVKit] +[AVPictureInPicturePlatformAdapter isPictureInPictureSupported]_block_invoke isPictureInPictureSupported NO
+2026-11-30 17:57:51.507 Df TouchDemo[44288:1e432] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-11-30 17:57:51.508 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102708cd0] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-11-30 17:57:51.510 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/WebKit/com.example.touchdemo/WebsiteData/MediaKeys/v1'
+2026-11-30 17:57:51.512 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d00c0 - [PID=0, throttler=0x1110bc150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-11-30 17:57:51.520 Df TouchDemo[44288:1e453] [com.apple.xpc:connection] [0x102a28c40] activating connection: mach=true listener=false peer=false name=com.apple.accessibility.mediaaccessibilityd
+2026-11-30 17:57:51.551 Df TouchDemo[44288:1e44f] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-11-30 17:57:51.551 A  TouchDemo[44288:1e44f] (libsystem_containermanager.dylib) container_copy_object
+2026-11-30 17:57:51.551 Df TouchDemo[44288:1e44f] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-11-30 17:57:51.551 Df TouchDemo[44288:1e44f] [com.apple.ManagedConfiguration:MC] Got system group container path from MCM for systemgroup.com.apple.configurationprofiles: /Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-11-30 17:57:51.564 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::constructor, site isolation enabled 0
+2026-11-30 17:57:51.573 Df TouchDemo[44288:1e432] [com.apple.WebKit:Media] PlaybackSessionManagerProxy::PlaybackSessionManagerProxy(3112014096)
+2026-11-30 17:57:51.574 Df TouchDemo[44288:1e432] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::VideoPresentationManagerProxy(3112014096)
+2026-11-30 17:57:51.581 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x1110bc0c0 - [PID=0] WebProcessProxy::addExistingWebPage: webPage=0x104050418, pageProxyID=6, webPageID=7
+2026-11-30 17:57:51.584 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSwapping] 0x1110640e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled by client
+2026-11-30 17:57:51.587 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Caches/com.apple.WebKit.GPU'
+2026-11-30 17:57:51.588 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/tmp/com.apple.WebKit.GPU'
+2026-11-30 17:57:51.589 Df TouchDemo[44288:1e432] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-11-30 17:57:51.589 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0150 - [PID=0, throttler=0x111110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-11-30 17:57:51.589 Df TouchDemo[44288:1e4a9] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 2DDBE47C-79F3-4B46-A2E9-662EDDE6C1DB])
+2026-11-30 17:57:51.596 Df TouchDemo[44288:1e432] [com.apple.WebKit:TextInteraction] Conforming to BrowserEngineKit text input protocol
+2026-11-30 17:57:51.654 Df TouchDemo[44288:1e432] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-11-30 17:57:51.654 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102733740] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-11-30 17:57:51.655 Df TouchDemo[44288:1e432] [com.apple.runningboard:process] Hit the server for a process handle 14c64d120000ad00 that resolved to: [app<com.example.touchdemo((null))>:44288]
+2026-11-30 17:57:51.655 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d01e0 - [PID=0, throttler=0x1110bc150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-11-30 17:57:51.666 Df TouchDemo[44288:1e432] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-11-30 17:57:51.691 Df TouchDemo[44288:1e432] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002608120; process scope; status: target> was:none
+2026-11-30 17:57:51.691 A  TouchDemo[44288:1e432] (GameController) [GCDeviceSession] Activate
+2026-11-30 17:57:51.710 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::loadData:
+2026-11-30 17:57:51.714 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::WebPageProxy::shouldForceForegroundPriorityForClientNavigation() returns 1 based on PageClient::canTakeForegroundAssertions()
+2026-11-30 17:57:51.715 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0240 - [PID=0, throttler=0x1110bc150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Client navigation'
+2026-11-30 17:57:51.715 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::loadDataWithNavigation
+2026-11-30 17:57:51.727 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11112c100 - NavigationState is taking a process network assertion because a page load started
+2026-11-30 17:57:51.728 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0270 - [PID=0, throttler=0x1110bc150] ProcessThrottler::Activity::Activity: Starting background activity / 'Page Load'
+2026-11-30 17:57:51.732 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIApplicationSceneDisplaySettings> on FBSSceneSettings
+2026-11-30 17:57:51.769 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x1110a4100 - ApplicationStateTracker: add observers for scene
+2026-11-30 17:57:51.770 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11111c180 - ProcessStateMonitor::ProcessStateMonitor
+2026-11-30 17:57:51.770 Df TouchDemo[44288:1e432] [com.apple.runningboard:monitor] Updating configuration of monitor M44288-1
+2026-11-30 17:57:51.771 A  TouchDemo[44288:1e454] (RunningBoardServices) observedProcessStatesDidChange
+2026-11-30 17:57:51.771 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x10303e000 - WKApplicationStateTrackingView: View with page [0x104050418, pageProxyID=6] was added to a window, _lastObservedStateWasBackground=0, isNowBackground=1
+2026-11-30 17:57:51.771 Df TouchDemo[44288:1e454] [com.apple.runningboard:monitor] Received state update for 44288 (app<com.example.touchdemo((null))>, unknown-NotVisible
+2026-11-30 17:57:51.771 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::applicationDidEnterBackground: isSuspendedUnderLock? 0
+2026-11-30 17:57:51.808 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::viewIsBecomingInvisible:
+2026-11-30 17:57:51.821 Df TouchDemo[44288:1e432] [com.apple.WebKit:ScreenTime] Screen Time has updated to use the system shield for any blocked URL.
+2026-11-30 17:57:51.821 Df TouchDemo[44288:1e432] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(9)::hideContentUntilAnyUpdate
+2026-11-30 17:57:51.823 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x10404ea00 (pageProxyID=6) -[WKWebView _endLiveResize]
+2026-11-30 17:57:51.830 Df TouchDemo[44288:1e432] [com.apple.UIKit:Orientation] <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7) Scene updated orientation preferences: none -> ( Pu Ll Lr )
+2026-11-30 17:57:51.834 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-11-30 17:57:51.834 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x102916ef0: Window became key in scene: UIWindow: 0x102737bb0; contextId: 0xAC537B33: reason: UIWindowScene: 0x102916ef0: Window requested to become key in scene: 0x102737bb0
+2026-11-30 17:57:51.834 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x102916ef0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x102737bb0; reason: UIWindowScene: 0x102916ef0: Window requested to become key in scene: 0x102737bb0
+2026-11-30 17:57:51.834 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x102737bb0; contextId: 0xAC537B33; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.example.touchdemo-default
+2026-11-30 17:57:51.834 Df TouchDemo[44288:1e432] [com.apple.UIKit:EventDeferring] [0x600002923d40] Begin local event deferring requested for token: 0x600002603f00; environments: 1; reason: UIWindowScene: 0x102916ef0: Begin event deferring in keyboardFocus for window: 0x102737bb0
+2026-11-30 17:57:51.837 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:51.837 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x1110a4100 - ApplicationStateTracker: UISceneWillEnterForeground
+2026-11-30 17:57:51.837 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x1110a4100 - ApplicationStateTracker::setIsInBackground: 0
+2026-11-30 17:57:51.837 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11111c180 - ProcessStateMonitor::~ProcessStateMonitor
+2026-11-30 17:57:51.837 Df TouchDemo[44288:1e432] [com.apple.runningboard:monitor] unsubscribing configuration of monitor M44288-1
+2026-11-30 17:57:51.838 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::applicationWillEnterForeground: isSuspendedUnderLock? 0
+2026-11-30 17:57:51.839 Df TouchDemo[44288:1e453] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x60000260e9a0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.example.touchdemo-default; status: ancestor> was:target
+2026-11-30 17:57:51.848 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] Activating connection to server: (null)
+2026-11-30 17:57:51.848 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] server remote target <BSXPCServiceConnectionProxy<BKSKeyboardServiceClientToServerIPC>: 0x600002921490>
+2026-11-30 17:57:51.848 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-11-30 17:57:51.849 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x60000027da20> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-11-30 17:57:51.849 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-11-30 17:57:51.849 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x60000027da20> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-11-30 17:57:51.849 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-11-30 17:57:51.850 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x60000027d7c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-11-30 17:57:51.850 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-11-30 17:57:51.851 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x60000027d7c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-11-30 17:57:51.857 Df TouchDemo[44288:1e432] [com.apple.UIKit:HardwareKeyboard] -[UIApplication GSKeyboardForHWLayout:senderID:forceRebuild:createIfNeeded:], New hardware layout is created with US layout and 0 standardType.
+2026-11-30 17:57:51.858 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-11-30 17:57:51.859 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x60000027a480> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-11-30 17:57:51.859 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-11-30 17:57:51.860 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x60000027a480> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-11-30 17:57:51.861 Df TouchDemo[44288:1e4bf] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x600000276c60> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-11-30 17:57:51.861 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::updateActivityState: view visibility state changed 0 -> 1
+2026-11-30 17:57:51.862 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::viewIsBecomingVisible:
+2026-11-30 17:57:51.862 Df TouchDemo[44288:1e432] [com.apple.WebKit:ScreenTime] Screen Time has updated to use the system shield for any blocked URL.
+2026-11-30 17:57:51.863 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x104050418 - [pageProxyID=6, webPageID=7, PID=0] WebPageProxy::updateThrottleState: UIProcess is taking a foreground assertion because the view is visible
+2026-11-30 17:57:51.865 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0300 - [PID=0, throttler=0x1110bc150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'View is visible'
+2026-11-30 17:57:51.871 Df TouchDemo[44288:1e432] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.example.touchdemo-default  persistentID: EC55FA7C-4069-4FD0-8865-675B5739A9D7
+2026-11-30 17:57:51.871 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-11-30 17:57:51.872 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-11-30 17:57:51.873 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-11-30 17:57:51.873 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-11-30 17:57:51.877 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:51.878 Df TouchDemo[44288:1e453] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-11-30 17:57:51.910 Df TouchDemo[44288:1e432] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-11-30 17:57:51.969 Df TouchDemo[44288:1e432] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [C0AA929E-56A8-41F2-BFEE-0C543A2D58DC] (reporting strategy default)>
+2026-11-30 17:57:51.970 Df TouchDemo[44288:1e432] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [2B41B11F-604A-4925-AA22-923A7EBEB355] (reporting strategy default)>
+2026-11-30 17:57:51.970 Df TouchDemo[44288:1e432] [com.apple.network:activity] Set activity <nw_activity 50:1 [C0AA929E-56A8-41F2-BFEE-0C543A2D58DC] (reporting strategy default)> as the global parent
+2026-11-30 17:57:51.970 Df TouchDemo[44288:1e432] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-11-30 17:57:51.974 A  TouchDemo[44288:1e4bf] (RunningBoardServices) didChangeInheritances
+2026-11-30 17:57:51.975 Df TouchDemo[44288:1e432] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.example.touchdemo-default  persistentID: EC55FA7C-4069-4FD0-8865-675B5739A9D7
+2026-11-30 17:57:51.976 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:51.977 Df TouchDemo[44288:1e432] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-11-30 17:57:51.991 A  TouchDemo[44288:1e4c0] (RunningBoardServices) didChangeInheritances
+2026-11-30 17:57:52.089 A  TouchDemo[44288:1e44f] (RunningBoardServices) didChangeInheritances
+2026-11-30 17:57:52.181 Df TouchDemo[44288:1e432] [com.apple.WebKit:ResourceLoadStatistics] StorageAccessPromptQuirkController::didUpdateCachedListData: Loaded 1 storage access prompt(s) quirks from WebPrivacy.
+2026-11-30 17:57:52.212 Df TouchDemo[44288:1e432] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCController 0x600003d3a1c0 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000290380 'Generic Keyboard'>
+)}
+2026-11-30 17:57:52.215 Df TouchDemo[44288:1e432] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-11-30 17:57:52.219 Df TouchDemo[44288:1e432] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d3a1c0 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000290380 'Generic Keyboard'>
+)}
+2026-11-30 17:57:52.219 Df TouchDemo[44288:1e432] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d3a1c0 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000290380 'Generic Keyboard'>
+)}
+2026-11-30 17:57:52.219 A  TouchDemo[44288:1e432] (GameControllerFoundation) [HID Event System Client] Activate
+2026-11-30 17:57:52.220 Df TouchDemo[44288:1e432] [com.apple.UIKit:EventDeferring] [0x600002923d40] Scene target of event deferring environments did update: scene: 0x102916ef0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-11-30 17:57:52.220 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x102916ef0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.example.touchdemo-default
+2026-11-30 17:57:52.224 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-11-30 17:57:52.229 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:52.230 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:52.231 Df TouchDemo[44288:1e432] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.example.touchdemo-default  persistentID: EC55FA7C-4069-4FD0-8865-675B5739A9D7
+2026-11-30 17:57:52.232 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-11-30 17:57:52.233 Df TouchDemo[44288:1e432] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-11-30 17:57:52.235 Df TouchDemo[44288:1e432] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-11-30 17:57:52.235 Df TouchDemo[44288:1e432] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::applicationDidBecomeActive(3112014096)
+2026-11-30 17:57:52.235 A  TouchDemo[44288:1e432] (GameController) Notify ApplicationDidBecomeActive
+2026-11-30 17:57:52.237 Df TouchDemo[44288:1e432] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.example.touchdemo-default] Sending action(s) in update: <_UIOrientationRequestAction: 0xad000000>
+2026-11-30 17:57:52.238 Df TouchDemo[44288:1e432] [com.apple.KeyboardArbiter:Client] startConnection
+2026-11-30 17:57:52.243 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.245 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102759e50] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-11-30 17:57:52.253 Df TouchDemo[44288:1e432] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-11-30 17:57:52.257 Df TouchDemo[44288:1e432] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-11-30 17:57:52.259 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.267 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.271 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.272 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.278 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.284 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.291 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.301 Df TouchDemo[44288:1e432] [com.apple.network:activity] <nw_activity 50:1 [C0AA929E-56A8-41F2-BFEE-0C543A2D58DC] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 5697ms
+2026-11-30 17:57:52.302 Df TouchDemo[44288:1e432] [com.apple.network:activity] <nw_activity 50:2 [2B41B11F-604A-4925-AA22-923A7EBEB355] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 5697ms
+2026-11-30 17:57:52.303 Df TouchDemo[44288:1e432] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [C0AA929E-56A8-41F2-BFEE-0C543A2D58DC] (global parent) (reporting strategy default) complete (reason success)>
+2026-11-30 17:57:52.304 Df TouchDemo[44288:1e432] [com.apple.network:activity] Unset the global parent activity
+2026-11-30 17:57:52.310 Df TouchDemo[44288:1e432] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.example.touchdemo-default  persistentID: EC55FA7C-4069-4FD0-8865-675B5739A9D7
+2026-11-30 17:57:52.312 Df TouchDemo[44288:1e432] [com.apple.UIKit:Orientation] <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7) Scene will change interface orientation: landscapeRight (3)
+2026-11-30 17:57:52.313 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.315 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:52.318 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.339 A  TouchDemo[44288:1e44f] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-11-30 17:57:52.352 Df TouchDemo[44288:1e432] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x102916ef0> (EC55FA7C-4069-4FD0-8865-675B5739A9D7)
+2026-11-30 17:57:52.621 Df TouchDemo[44288:1e432] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.example.touchdemo-default  persistentID: EC55FA7C-4069-4FD0-8865-675B5739A9D7
+2026-11-30 17:57:55.603 Df TouchDemo[44288:1e432] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x600003d33840; Main; mode: "440x956@3x 60Hz p3 SDR">
+2026-11-30 17:58:03.843 Df TouchDemo[44288:1e453] [com.apple.xpc:session] [0x600002130000] Session created.
+2026-11-30 17:58:03.843 Df TouchDemo[44288:1e453] [com.apple.xpc:session] [0x600002130000] Session created from connection [0x102a2b850]
+2026-11-30 17:58:03.846 Df TouchDemo[44288:1e453] [com.apple.xpc:connection] [0x102a2b850] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-11-30 17:58:03.847 Df TouchDemo[44288:1e453] [com.apple.xpc:session] [0x600002130000] Session activated
+2026-11-30 17:58:04.980 Df TouchDemo[44288:1e450] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.WebContent([app<com.example.touchdemo((null))>:44288])>{vt hash: 71395982}[uuid:B468BCCC-D0D3-4A4A-B8A6-35174925B463]{definition:com.apple.WebKit.WebContent[extension][client]}:44313]
+2026-11-30 17:58:05.056 Df TouchDemo[44288:1e450] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: B468BCCC-D0D3-4A4A-B8A6-35174925B463]) pid: 44313.
+2026-11-30 17:58:05.059 Df TouchDemo[44288:1e453] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-11-30 17:58:05.065 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102913c00] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-11-30 17:58:05.229 Df TouchDemo[44288:1e4a9] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<com.example.touchdemo((null))>:44288])>{vt hash: 223737757}[uuid:2DDBE47C-79F3-4B46-A2E9-662EDDE6C1DB]{definition:com.apple.WebKit.GPU[extension][client]}:44870]
+2026-11-30 17:58:05.348 Df TouchDemo[44288:1e4a9] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 2DDBE47C-79F3-4B46-A2E9-662EDDE6C1DB]) pid: 44870.
+2026-11-30 17:58:05.348 Df TouchDemo[44288:1e453] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-11-30 17:58:05.349 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x10291a5b0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-11-30 17:58:05.557 Df TouchDemo[44288:1e432] (WebKit) WebContent[44313] Installed launch log hook
+2026-11-30 17:58:05.566 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x1110bc0c0 - [PID=44313] WebProcessProxy::didFinishLaunching:
+2026-11-30 17:58:05.567 F  TouchDemo[44288:1e432] [com.apple.WebKit:Process] WebContent process (0x1110bc0c0) took 14.258601 seconds to launch
+2026-11-30 17:58:05.567 A  TouchDemo[44288:1e432] (libsystem_trace.dylib) Activity for state dumps
+2026-11-30 17:58:05.570 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110bc150 - [PID=44313] ProcessThrottler::didConnectToProcess
+2026-11-30 17:58:05.571 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110bc150 - [PID=44313] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=4, backgroundActivities=7)
+2026-11-30 17:58:05.572 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-11-30 17:58:05.575 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x600001739040 - WKProcessAssertionBackgroundTaskManager: beginBackgroundTaskWithName
+2026-11-30 17:58:05.577 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] WKProcessAssertionBackgroundTaskManager: Took a FinishTaskInterruptable assertion for own process
+2026-11-30 17:58:05.577 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110bc0c0 - [PID=44313] WebProcessProxy::didChangeThrottleState: type=2
+2026-11-30 17:58:05.577 Df TouchDemo[44288:1e450] [com.apple.WebKit:ProcessSuspension] 0x1111440c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'WebProcess Foreground Assertion' for process with PID=44313
+2026-11-30 17:58:05.577 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110bc0c0 - [PID=44313] WebProcessProxy::didChangeThrottleState(Foreground) Taking foreground assertion for network process
+2026-11-30 17:58:05.577 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0360 - [PID=0, throttler=0x111110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-11-30 17:58:05.577 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x11113c340 - NetworkProcessProxy::NetworkProcessProxy
+2026-11-30 17:58:05.578 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/WebKit/com.example.touchdemo/WebsiteData/ResourceLoadStatistics'
+2026-11-30 17:58:05.579 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Caches/com.example.touchdemo/WebKit/NetworkCache'
+2026-11-30 17:58:05.579 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Caches/com.example.touchdemo/WebKit/HSTS'
+2026-11-30 17:58:05.579 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/WebKit/com.example.touchdemo/WebsiteData/ResourceMonitorThrottler'
+2026-11-30 17:58:05.580 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/WebKit/com.example.touchdemo/WebsiteData/LocalStorage'
+2026-11-30 17:58:05.580 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/WebKit/com.example.touchdemo/WebsiteData/IndexedDB'
+2026-11-30 17:58:05.580 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/WebKit/com.example.touchdemo/WebsiteData/Default'
+2026-11-30 17:58:05.580 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Caches/com.example.touchdemo/WebKit/CacheStorage'
+2026-11-30 17:58:05.580 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Caches/com.example.touchdemo/WebKit/ServiceWorkers'
+2026-11-30 17:58:05.581 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Caches/com.example.touchdemo/WebKit/AlternativeServices'
+2026-11-30 17:58:05.581 Df TouchDemo[44288:1e450] [com.apple.WebKit:ProcessSuspension] 0x1111440c0 - ProcessAssertion() Successfully granted capability
+2026-11-30 17:58:05.584 Df TouchDemo[44288:1e4bf] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 14BA81C1-FC79-48CA-BA8E-634203D9C86B])
+2026-11-30 17:58:05.587 Df TouchDemo[44288:1e432] [com.apple.CFNetwork:Default] Initializing CFHTTPCookieStorage singleton
+2026-11-30 17:58:05.589 Df TouchDemo[44288:1e432] [com.apple.CFNetwork:Default] Creating default cookie storage with process/bundle identifier
+2026-11-30 17:58:05.592 E  TouchDemo[44288:1e4bf] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 14BA81C1-FC79-48CA-BA8E-634203D9C86B])
+2026-11-30 17:58:05.602 Df TouchDemo[44288:1e432] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-11-30 17:58:05.604 Df TouchDemo[44288:1e432] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-11-30 17:58:05.607 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Cookies'
+2026-11-30 17:58:05.607 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/Caches/com.apple.WebKit.Networking'
+2026-11-30 17:58:05.608 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Bundle/Application/3BA28218-0FC8-4EAA-858A-8284DFF89DBE/TouchDemo.app'
+2026-11-30 17:58:05.612 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0390 - [PID=0, throttler=0x11113c3d0] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-11-30 17:58:05.614 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d03f0 - [PID=0, throttler=0x11113c3d0] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Networking for foreground view(s)'
+2026-11-30 17:58:05.615 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x11113c340 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1110bc0c0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-11-30 17:58:05.616 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x1111101e0 - GPUProcessProxy::didFinishLaunching:
+2026-11-30 17:58:05.616 F  TouchDemo[44288:1e432] [com.apple.WebKit:Process] GPU process (0x1111101e0) took 14.028801 seconds to launch
+2026-11-30 17:58:05.616 A  TouchDemo[44288:1e432] (libsystem_trace.dylib) Activity for state dumps
+2026-11-30 17:58:05.616 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x1111101e0 - GPUProcessProxy::connectionWillOpen:
+2026-11-30 17:58:05.617 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x111110270 - [PID=44870] ProcessThrottler::didConnectToProcess
+2026-11-30 17:58:05.617 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x111110270 - [PID=44870] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=1)
+2026-11-30 17:58:05.617 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-11-30 17:58:05.618 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x11113c340 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1111101e0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-11-30 17:58:05.623 Df TouchDemo[44288:1e4a9] [com.apple.WebKit:ProcessSuspension] 0x111144180 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=44870
+2026-11-30 17:58:05.623 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d00c0 - [PID=44313, throttler=0x1110bc150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-11-30 17:58:05.624 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11113c340 - NetworkProcessProxy::getNetworkProcessConnection: Taking a background assertion because web process pid 44313 (core identifier 2) is requesting a connection
+2026-11-30 17:58:05.625 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] WebContent[44313] getNetworkProcessConnection: Request connection for core identifier 2
+2026-11-30 17:58:05.628 A  TouchDemo[44288:1e453] (CoreServicesInternal) CFURLCreateBookmarkData
+2026-11-30 17:58:05.628 Df TouchDemo[44288:1e4a9] [com.apple.WebKit:ProcessSuspension] 0x111144180 - ProcessAssertion() Successfully granted capability
+2026-11-30 17:58:05.697 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0150 - [PID=44870, throttler=0x111110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-11-30 17:58:06.089 Df TouchDemo[44288:1e4bf] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.Networking([app<com.example.touchdemo((null))>:44288])>{vt hash: 114736818}[uuid:14BA81C1-FC79-48CA-BA8E-634203D9C86B]{definition:com.apple.WebKit.Networking[extension][client]}:44871]
+2026-11-30 17:58:06.104 Df TouchDemo[44288:1e4bf] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 14BA81C1-FC79-48CA-BA8E-634203D9C86B]) pid: 44871.
+2026-11-30 17:58:06.105 Df TouchDemo[44288:1e4bf] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-11-30 17:58:06.108 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102764260] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-11-30 17:58:06.386 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x11113c340 - NetworkProcessProxy::didFinishLaunching
+2026-11-30 17:58:06.386 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11113c3d0 - [PID=44871] ProcessThrottler::didConnectToProcess
+2026-11-30 17:58:06.386 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11113c3d0 - [PID=44871] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=2)
+2026-11-30 17:58:06.387 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-11-30 17:58:06.387 Df TouchDemo[44288:1e4bf] [com.apple.WebKit:ProcessSuspension] 0x111144240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'NetworkProcess Foreground Assertion' for process with PID=44871
+2026-11-30 17:58:06.388 Df TouchDemo[44288:1e4bf] [com.apple.WebKit:ProcessSuspension] 0x111144240 - ProcessAssertion() Successfully granted capability
+2026-11-30 17:58:06.399 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x11113c340 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1110bc0c0) state = 1 has connection = 1 XPC endpoint message = 0x600003e12700
+2026-11-30 17:58:06.399 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x11113c340 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1111101e0) state = 1 has connection = 1 XPC endpoint message = 0x600003e12700
+2026-11-30 17:58:06.400 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] WebContent[44313] [0x105306f60] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-11-30 17:58:06.466 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] WebContent[44313] Received Launch Services database
+2026-11-30 17:58:06.474 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0390 - [PID=44871, throttler=0x11113c3d0] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-11-30 17:58:06.493 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] WebContent[44313] 0x110060150 - [sessionID=1] WebProcess::initializeLogForwarding: Debug logging enabled: 0
+2026-11-30 17:58:06.494 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] WebContent[44313] WebProcess::platformInitializeWebProcess
+2026-11-30 17:58:06.501 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] WebContent[44313] [0x105106150] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-11-30 17:58:06.501 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] WebContent[44313] [0x105106150] Connection returned listener port: 0x3803
+2026-11-30 17:58:06.501 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] WebContent[44313] [0x105106290] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-11-30 17:58:06.502 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] WebContent[44313] [0x105106750] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x105106150.peer[44313].0x105106750
+2026-11-30 17:58:06.547 Df TouchDemo[44288:1e432] [com.apple.Accessibility:AXSupportCommon] WebContent[44313] Application accessibility enabled: 1, (
+	0   libAccessibility.dylib              0x000000019215585c _AXSApplicationAccessibilitySetEnabled + 76
+	1   WebKit                              0x000000018e01aa24 _ZN6WebKit10WebProcess28platformInitializeWebProcessERNS_28WebProcessCreationParametersE + 2096
+	2   WebKit                              0x000000018e1fcc94 _ZN6WebKit10WebProcess20initializeWebProcessEONS_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEE + 188
+	3   WebKit                              0x000000018db9b684 _ZN3IPC18handleMessageAsyncIN8Messages10WebProcess20InitializeWebProcessENS_10ConnectionEN6WebKit10WebProcessES6_FvONS5_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEEEEEvRT0_RNS_7DecoderEPT1_MT2_T3_ + 224
+	4   WebKit                              0x000000018e5c03cc _ZN3IPC10Connection15dispatchMessageEN3WTF9UniqueRefINS_7DecoderEEE + 556
+	5   WebKit                              0x000000018e5db49c _Z<…>
+2026-11-30 17:58:06.547 Df TouchDemo[44288:1e432] [com.apple.Accessibility:AXSupportCommon] WebContent[44313] Stored App AX setting: 1
+2026-11-30 17:58:06.551 Df TouchDemo[44288:1e432] [com.apple.Accessibility:AXSupportCommon] WebContent[44313] AXS AccessibilityEnabled: (app ax: 1), ax settings: 1, cached: 1
+2026-11-30 17:58:06.554 Df TouchDemo[44288:1e4bf] [com.apple.xpc:connection] [0x102913c00] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-11-30 17:58:06.978 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d01e0 - [PID=44313, throttler=0x1110bc150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-11-30 17:58:06.985 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::decidePolicyForNavigationAction: frameID=4294967297, isMainFrame=1, navigationID=13
+2026-11-30 17:58:06.990 A  TouchDemo[44288:1e4bf] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-11-30 17:58:06.994 Df TouchDemo[44288:1e432] [com.apple.WebKit:AppSSO] 0x11105c100 - SOAuthorizationCoordinator::tryAuthorize
+2026-11-30 17:58:07.008 A  TouchDemo[44288:1e432] (AppSSO) canPerformAuthorizationWithURL
+2026-11-30 17:58:07.008 A  TouchDemo[44288:1e432] (AppSSOCore) canPerformAuthorizationWithURL
+2026-11-30 17:58:07.013 Df TouchDemo[44288:1e432] [com.apple.authkit:nto] Fetching native takeover URLs
+2026-11-30 17:58:07.021 Df TouchDemo[44288:1e432] [com.apple.xpc:connection] [0x102726e60] activating connection: mach=true listener=false peer=false name=com.apple.ak.authorizationservices.xpc
+2026-11-30 17:58:07.024 A  TouchDemo[44288:1e432] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-11-30 17:58:07.024 Df TouchDemo[44288:1e432] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = com.apple.nsurlsessiond, group_identifier = systemgroup.com.apple.nsurlstoragedresources, create = 1, temp = 0, euid = 501, uid = 501
+2026-11-30 17:58:07.024 A  TouchDemo[44288:1e432] (libsystem_containermanager.dylib) container_query_t
+2026-11-30 17:58:07.024 Df TouchDemo[44288:1e432] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [com.apple.nsurlsessiond](1), flags = 900000003
+2026-11-30 17:58:07.025 Df TouchDemo[44288:1e432] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-11-30 17:58:07.025 A  TouchDemo[44288:1e432] (libsystem_containermanager.dylib) container_copy_object
+2026-11-30 17:58:07.025 Df TouchDemo[44288:1e432] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-11-30 17:58:07.045 Df TouchDemo[44288:1e4bf] [com.apple.authkit:nto] URL shouldn't be processed
+2026-11-30 17:58:07.046 Df TouchDemo[44288:1e4bf] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient init]  on <SOConfigurationClient: 0x6000002c3580>
+2026-11-30 17:58:07.048 Df TouchDemo[44288:1e4bf] [com.apple.xpc:connection] [0x1029188e0] activating connection: mach=true listener=false peer=false name=com.apple.AppSSO.service-xpc
+2026-11-30 17:58:07.049 Df TouchDemo[44288:1e4bf] [com.apple.AppSSO:SOServiceConnection] <SOServiceConnection: 0x6000002bfa80>: new XPC connection
+2026-11-30 17:58:07.050 Df TouchDemo[44288:1e432] [com.apple.WebKit:AppSSO] SOAuthorizationCoordinator::tryAuthorize: The requested URL is not registered for AppSSO handling. No further action needed.
+2026-11-30 17:58:07.059 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::decidePolicyForNavigationAction: listener called: frameID=4294967297, isMainFrame=1, navigationID=13, policyAction=Use, isAppBoundDomain=0, wasNavigationIntercepted=0
+2026-11-30 17:58:07.060 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::receivedNavigationActionPolicyDecision: frameID=4294967297, isMainFrame=1, navigationID=13, policyAction=Use
+2026-11-30 17:58:07.063 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSwapping] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::decidePolicyForNavigationAction: keep using process 44313 for navigation, reason=Process has not yet committed any provisional loads
+2026-11-30 17:58:07.064 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x1110bc0c0 - [PID=44313] WebProcessProxy::canTerminateAuxiliaryProcess: returns false (pageCount=1, provisionalPageCount=0, suspendedPageCount=0, m_isInProcessCache=0, m_shutdownPreventingScopeCounter=0)
+2026-11-30 17:58:07.333 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: [webFrameID=4294967297, webPageID=7] WebFrameLoaderClient::dispatchDecidePolicyForNavigationAction: Got policyAction Use from async IPC
+2026-11-30 17:58:07.333 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Loading] WebContent[44313] 0x110080700 - [pageID=7, frameID=4294967297] PolicyChecker::checkNavigationPolicy: continuing because this policyAction from dispatchDecidePolicyForNavigationAction is Use
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::stopAllLoaders: m_provisionalDocumentLoader=0, m_documentLoader=4581265408
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: [pageID=7, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 4581261312 (was 0)
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::continueLoadAfterNavigationPolicy: Setting provisional document loader (m_provisionalDocumentLoader=4581261312)
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ProcessSuspension] WebContent[44313]: [webPageID=7] WebPage::freezeLayerTree: Adding a reason to freeze layer tree (reason=1, new=1, old=0)
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 0 (was 4581261312)
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::prepareForLoadStart: Starting frame load
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: ProgressTracker::progressStarted: frameID 4294967297, value 0.100000, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-11-30 17:58:07.334 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: [pageID=7, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource: Starting load
+2026-11-30 17:58:07.335 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313] 0x111108000 - [pageID=7, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource: Returning substitute data
+2026-11-30 17:58:07.335 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313] 0x111108000 - [pageID=7, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource callback: Load canceled because of substitute data
+2026-11-30 17:58:07.337 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::setDocumentLoader: Setting document loader to 4581261312 (was 4581265408)
+2026-11-30 17:58:07.337 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: [pageID=7, frameID=4294967297, isMainFrame=1] DocumentLoader::detachFromFrame
+2026-11-30 17:58:07.337 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: [pageID=7, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-11-30 17:58:07.338 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::transitionToCommitted: Clearing provisional document loader (m_provisionalDocumentLoader=4581261312)
+2026-11-30 17:58:07.338 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 0 (was 4581261312)
+2026-11-30 17:58:07.339 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::didStartProvisionalLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-11-30 17:58:07.339 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x1110bc0c0 - [PID=44313] WebProcessProxy::didStartProvisionalLoadForMainFrame:
+2026-11-30 17:58:07.341 E  TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoadStatistics] WebContent[44313] Unable to hide query parameters from script (missing data)
+2026-11-30 17:58:07.342 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ProcessSuspension] WebContent[44313]: [webPageID=7] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-11-30 17:58:07.342 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ProcessSuspension] WebContent[44313]: [webPageID=7] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-11-30 17:58:07.343 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ProcessSuspension] WebContent[44313]: [webPageID=7] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=32, new=1, old=1)
+2026-11-30 17:58:07.345 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::didCommitLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-11-30 17:58:07.370 Df TouchDemo[44288:1e432] (Foundation) TCWEB viewport 832x255
+2026-11-30 17:58:07.392 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ProcessSuspension] WebContent[44313]: [webPageID=7] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=1, new=0, old=1)
+2026-11-30 17:58:07.392 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Layout] WebContent[44313]: [pageID=7, frameID=4294967297, isMainFrame=1] LocalFrameView::fireLayoutRelatedMilestonesIfNeeded: Firing first visually non-empty layout milestone on the main frame
+2026-11-30 17:58:07.392 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Layout] WebContent[44313]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstVisuallyNonEmptyLayout)
+2026-11-30 17:58:07.392 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Layout] WebContent[44313]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstVisuallyNonEmptyLayoutForFrame
+2026-11-30 17:58:07.392 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Layout] WebContent[44313]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+2026-11-30 17:58:07.403 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Layout] WebContent[44313]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstLayoutForFrame
+2026-11-30 17:58:07.403 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Layout] WebContent[44313]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstLayout)
+2026-11-30 17:58:07.406 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::setState: main frame load completed
+2026-11-30 17:58:07.407 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]: Memory usage info dump at MainFrameLoadCompleted:
+2026-11-30 17:58:07.407 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   page_count: 1
+2026-11-30 17:58:07.407 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   backforward_cache_page_count: 0
+2026-11-30 17:58:07.407 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   document_count: 2
+2026-11-30 17:58:07.407 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   javascript_gc_heap_capacity_mb: 0
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   internal_mb: 18
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   compressed_mb: 0
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   phys_footprint_mb: 20
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   resident_size_mb: 170
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]:   virtual_size_mb: 419160
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: ProgressTracker::progressCompleted: frameID 4294967297, value 0.100000, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Network] WebContent[44313]: ProgressTracker::finalProgressComplete: value 0.100000, tracked frames 0, originating frameID 4294967297, isMainLoad 1, isMainLoadProgressing 0
+2026-11-30 17:58:07.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:ResourceLoading] WebContent[44313]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::checkLoadCompleteForThisFrame: Finished frame load
+2026-11-30 17:58:07.409 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::didFinishDocumentLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-11-30 17:58:07.410 Df TouchDemo[44288:1e432] [com.apple.WebKit:Loading] 0x104050418 - [pageProxyID=6, webPageID=7, PID=44313] WebPageProxy::didFinishLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-11-30 17:58:07.410 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11112c100 - NavigationState will release its process network assertion soon because the page load completed
+2026-11-30 17:58:07.411 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0240 - [PID=44313, throttler=0x1110bc150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Client navigation'
+2026-11-30 17:58:07.413 Df TouchDemo[44288:1ea30] [com.apple.WebKit:RemoteLayerBuffers] WebContent[44313]: [renderingBackend=17] Created rendering backend for pageProxyID=6, webPageID=7
+2026-11-30 17:58:07.413 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Process] WebContent[44313] GPUProcessConnection::create - 0x1100c5b20
+2026-11-30 17:58:07.414 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/tmp/com.example.touchdemo/WebKit/MediaCache'
+2026-11-30 17:58:07.414 Df TouchDemo[44288:1e432] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/383AFE6B-0670-4FE2-A83A-052AC9C5C34A/data/Containers/Data/Application/FBEF7AA0-3170-4508-BA03-61A4594E2F3C/Library/WebKit/com.example.touchdemo/WebsiteData/MediaKeys/v1'
+2026-11-30 17:58:07.414 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1111101e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-11-30 17:58:07.544 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] 0x1111101e0 - GPUProcessProxy::didCreateContextForVisibilityPropagation: webPageProxyID: 6, pagePID: 7, contextID: 3
+2026-11-30 17:58:07.544 Df TouchDemo[44288:1e432] [com.apple.WebKit:Process] Created visibility propagation interaction <_UIVisibilityPropagationInteraction: 0x60000260b060> for process with PID=44870
+2026-11-30 17:58:07.561 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Layout] WebContent[44313]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstMeaningfulPaint)
+2026-11-30 17:58:07.562 Df TouchDemo[44288:1ea30] [com.apple.WebKit:Process] WebContent[44313] 0x1100c5b20 - GPUProcessConnection::didInitialize
+2026-11-30 17:58:07.563 Df TouchDemo[44288:1ea30] [com.apple.Accessibility:AXCommon] WebContent[44313] Read Per-App on Init: Smart invert = (null)
+2026-11-30 17:58:07.563 E  TouchDemo[44288:1ea30] [com.apple.Accessibility:AXRuntimeCommon] WebContent[44313] Could not register system wide server: -25204
+2026-11-30 17:58:07.563 E  TouchDemo[44288:1ea30] [com.apple.Accessibility:AXRuntimeCommon] WebContent[44313] _AXAddToElementCache was called even though the element was in the cache: <WKAccessibilityWebPageObject: 0x600002104b90>
+2026-11-30 17:58:07.694 Df TouchDemo[44288:1e432] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(9) Unhiding layer tree
+2026-11-30 17:58:07.697 Df TouchDemo[44288:1e432] [com.apple.WebKit:ViewState] 0x10404ea00 (pageProxyID=6) -[WKWebView _didCommitLayerTree:] - finally received commit 16.05s after visible content rect update request; transactionID 1
+2026-11-30 17:58:09.762 Df TouchDemo[44288:1ea30] [com.apple.BoardServices:XPCErrors] WebContent[44313] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-11-30 17:58:09.813 Df TouchDemo[44288:1ea30] [com.apple.UIKit:UIScreen] WebContent[44313] Evaluated capturing state as 0 on <UIScreen: 0x105421450> for initial
+2026-11-30 17:58:09.813 Df TouchDemo[44288:1ea30] [com.apple.UIKit:UIScreen] WebContent[44313] Evaluated capturing state as 0 on <UIScreen: 0x105421450> for CADisplay KVO
+2026-11-30 17:58:09.816 Df TouchDemo[44288:1ea30] [com.apple.Accessibility:AXSupportCommon] WebContent[44313] Read CategoryName: per-app = 1, category name = (null)
+2026-11-30 17:58:09.816 Df TouchDemo[44288:1ea30] [com.apple.Accessibility:AXSupportCommon] WebContent[44313] Read CategoryName: per-app = 0, category name = (null)
+2026-11-30 17:58:09.865 Df TouchDemo[44288:1ea30] [com.apple.BackBoard:Display] WebContent[44313] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x600003d3f480; Main; mode: "440x956@3x 60Hz p3 SDR">
+2026-11-30 17:58:10.412 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x11112c100 NavigationState is releasing background process assertion because a page load completed
+2026-11-30 17:58:10.412 Df TouchDemo[44288:1e432] [com.apple.WebKit:ProcessSuspension] 0x1110d0270 - [PID=44313, throttler=0x1110bc150] ProcessThrottler::Activity::invalidate: Ending background activity / 'Page Load'
+2026-11-30 17:58:17.408 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 35938240 bytes of memory after the page load.
+2026-11-30 17:58:22.409 Df TouchDemo[44288:1ea30] [com.apple.WebKit:PerformanceLogging] WebContent[44313]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.1% CPU after the page load.

@@ -1,0 +1,865 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project TouchDemo.xcodeproj -scheme TouchDemo -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath ddphone CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos18.5
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'TouchDemo' in project 'TouchDemo' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: fa3489c000882db552f84e6c420fec2f
+Build description path: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/XCBuildData/fa3489c000882db552f84e6c420fec2f.xcbuilddata
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/TouchDemo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products
+
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/TouchDemo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/TouchDemo.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/TouchDemo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/TouchDemo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo-57b197497a6d9e70da31b1abc8a44443-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/TouchDemo.xcodeproj
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo-57b197497a6d9e70da31b1abc8a44443-VFS-iphoneos/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.hmap (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.DependencyStaticMetadataFileList (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.DependencyMetadataFileList (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-project-headers.hmap (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-own-target-headers.hmap (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-generated-files.hmap (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-target-headers.hmap (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-non-framework-target-headers.hmap (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+-target arm64-apple-ios15.0 '-std=gnu11' -fobjc-arc -fobjc-weak -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex' -fpascal-strings -Os -fno-common '-DNS_BLOCK_ASSERTIONS=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=0' -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -g '-fvisibility=hidden' -iquote /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-generated-files.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-own-target-headers.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-target-headers.hmap -iquote /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-project-headers.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/include -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources-normal/arm64 -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources/arm64 -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources -F/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_const_extract_protocols.json (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftFileList (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftConstValuesFileList (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.LinkFileList (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-OutputFileMap.json (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+-target arm64-apple-ios15.0 '-std=gnu11' -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex' -fpascal-strings -Os -fno-common -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -g '-fvisibility=hidden' -iquote /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-generated-files.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-own-target-headers.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-target-headers.hmap -iquote /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-project-headers.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/include -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources-normal/arm64 -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources/arm64 -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources -F/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos
+
+MkDir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    /bin/mkdir -p /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+ProcessInfoPlistFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/Info.plist /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/Info.plist (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-infoPlistUtility /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -requiredArchitecture arm64 -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/Info.plist
+
+CpResource /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/test.html /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/test.html (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/test.html /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+CpResource /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/pointclick.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/pointclick.json (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/pointclick.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+CpResource /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/platformer.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/platformer.json (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/platformer.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+CpResource /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/demo.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/demo.json (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/demo.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+CpResource /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/default.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/default.json (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/layouts/default.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+SwiftDriver TouchDemo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name TouchDemo -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -F /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-generated-files.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-own-target-headers.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-project-headers.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-Swift.h -import-objc-header /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/TouchDemo-Bridging-Header.h -pch-output-dir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/PrecompiledHeaders -working-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo -no-emit-module-separately-wmo
+
+SwiftGeneratePch normal arm64 Compiling\ bridging\ header (in target 'TouchDemo' from project 'TouchDemo')
+
+PrecompileSwiftBridgingHeader normal arm64 (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+
+SwiftDriver\ Compilation TouchDemo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name TouchDemo -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -F /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-generated-files.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-own-target-headers.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-project-headers.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-Swift.h -import-objc-header /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/TouchDemo-Bridging-Header.h -pch-output-dir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/PrecompiledHeaders -working-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo -no-emit-module-separately-wmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling bridging header (in target 'TouchDemo' from project 'TouchDemo')
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift,\ EngineGameView.swift,\ ViewController.swift /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/AppDelegate.swift /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/EngineGameView.swift /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/ViewController.swift /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/PrecompiledHeaders/TouchDemo-Bridging-Header.pch (in target 'TouchDemo' from project 'TouchDemo')
+
+CompileSwift normal arm64 (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, EngineGameView.swift, ViewController.swift (in target 'TouchDemo' from project 'TouchDemo')
+
+SwiftDriver\ Compilation\ Requirements TouchDemo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name TouchDemo -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -F /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-generated-files.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-own-target-headers.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo-project-headers.hmap -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-Swift.h -import-objc-header /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/App/TouchDemo-Bridging-Header.h -pch-output-dir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/PrecompiledHeaders -working-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources/TouchDemo-Swift.h /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-Swift.h (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo-Swift.h -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/DerivedSources/TouchDemo-Swift.h
+
+Copy /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftdoc (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftdoc /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftmodule (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftmodule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.abi.json (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.abi.json /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftsourceinfo (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftsourceinfo /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+ScanDependencies /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TouchControls.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.o.scan -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TouchControls.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.o
+
+ScanDependencies /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCKeys.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.o.scan -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCKeys.c -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.o
+
+ScanDependencies /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterWeb.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.o.scan -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterWeb.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.o
+
+ScanDependencies /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterSDL.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.o.scan -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterSDL.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.o
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-BXGRH5JEI3LGVLT308H8C8KB4.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-BXGRH5JEI3LGVLT308H8C8KB4.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-2EQTN1I8GLG9LO3A4PHDXE446.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-2EQTN1I8GLG9LO3A4PHDXE446.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_fenv-7K2X6SSUL31IJQMC0PTDMUOUK.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_fenv-7K2X6SSUL31IJQMC0PTDMUOUK.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-9HEI5OLJC4W749OEHVJ6WU1X7.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-9HEI5OLJC4W749OEHVJ6WU1X7.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-B5JXU12QHRKIIQK9BDMKZ0MQX.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-B5JXU12QHRKIIQK9BDMKZ0MQX.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-69CYUHKMV66QY5HCQD4UFCENX.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-69CYUHKMV66QY5HCQD4UFCENX.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-9KHPUNNBSY4KEUOSAAEO0XYY3.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-9KHPUNNBSY4KEUOSAAEO0XYY3.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/TargetConditionals-9FZ01WZGAZ2ARJ0L95ZMATOP9.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/TargetConditionals-9FZ01WZGAZ2ARJ0L95ZMATOP9.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability_internal-2SHPLNMN728HE19EF38MQWCDA.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability_internal-2SHPLNMN728HE19EF38MQWCDA.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/TargetConditionals-5PJHMDMRAGUMJOLOIBK8T281O.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/TargetConditionals-5PJHMDMRAGUMJOLOIBK8T281O.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-9ASSDRFTBRC7230JW9YE4KJ0X.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-9ASSDRFTBRC7230JW9YE4KJ0X.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-EIJTJHHQGPFDI6824TTTI4EVV.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-EIJTJHHQGPFDI6824TTTI4EVV.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability_internal-4I7UD55F3YRQ4HQV7MYF2LSYV.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability_internal-4I7UD55F3YRQ4HQV7MYF2LSYV.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_fenv-EW774U1C3G1ZVCHAHUVJH0XO6.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_fenv-EW774U1C3G1ZVCHAHUVJH0XO6.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-A0GQ2QW4RX9AW6GGPGM2HICGS.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-A0GQ2QW4RX9AW6GGPGM2HICGS.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-ENCSW577NRGTVYIR8V886L1N6.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-ENCSW577NRGTVYIR8V886L1N6.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability-8YTI8S82ZEJ6FHXBGK8VKGXLP.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability-8YTI8S82ZEJ6FHXBGK8VKGXLP.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability-E5EJM7Z68TGJSBJNBGRRRBKRC.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability-E5EJM7Z68TGJSBJNBGRRRBKRC.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_float-50QYXUO5H8M8W50EFMQEJX2YM.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_float-50QYXUO5H8M8W50EFMQEJX2YM.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_float-33XT0T7AP3WTMJ6REZ642KCA9.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_float-33XT0T7AP3WTMJ6REZ642KCA9.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-7BGNJ54JIMW9FOM5NK8SUVIO9.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-7BGNJ54JIMW9FOM5NK8SUVIO9.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/DarwinFoundation-ALD7SUGK4869HVZLE4OJTOHKY.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/DarwinFoundation-ALD7SUGK4869HVZLE4OJTOHKY.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-25Y49QPBEPJ6SIUDQVUYS9BKB.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-25Y49QPBEPJ6SIUDQVUYS9BKB.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-92EX5FI0IB0X14JCQ3HDINVIX.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-92EX5FI0IB0X14JCQ3HDINVIX.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/DarwinFoundation-5LH8CDRL5IY9GX0EK5TL6C605.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/DarwinFoundation-5LH8CDRL5IY9GX0EK5TL6C605.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/AvailabilityMacros-8CVKV9PEYVGIOMGQCTOMOESZ1.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/AvailabilityMacros-8CVKV9PEYVGIOMGQCTOMOESZ1.scan
+
+ScanDependencies /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterEngine.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.o.scan -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterEngine.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.o
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_time-5NJALZ74N4FQ6S1TZ9PUYG4WG.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_time-5NJALZ74N4FQ6S1TZ9PUYG4WG.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-EVJQJOM4RM99W066VXSC6ZY0R.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-EVJQJOM4RM99W066VXSC6ZY0R.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_complex-DNRINYWIT83Y2JEYY6KZSIM70.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_complex-DNRINYWIT83Y2JEYY6KZSIM70.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_locale-5UYFDYL5XRYL09U9IAN7YDGS6.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_locale-5UYFDYL5XRYL09U9IAN7YDGS6.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-7OXH3571JDNTSYY47B41UK1RG.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-7OXH3571JDNTSYY47B41UK1RG.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdint-A4C7FPJRJVOBTPC49TPIK4HB3.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdint-A4C7FPJRJVOBTPC49TPIK4HB3.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_math-BF0ZIWXIMXW1F1L8NODHOCO20.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_math-BF0ZIWXIMXW1F1L8NODHOCO20.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_math-EJWPWL1DLXFTH8H4MO82QKXYB.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_math-EJWPWL1DLXFTH8H4MO82QKXYB.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/alloca-CO3LE652POHYQXVKK62GF7FH7.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/alloca-CO3LE652POHYQXVKK62GF7FH7.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/runetype-BUCVOKDZR8C4MQP25SW1P0MWV.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/runetype-BUCVOKDZR8C4MQP25SW1P0MWV.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/xlocale-94APSW8W2ONR7CDU37F317DVM.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/xlocale-94APSW8W2ONR7CDU37F317DVM.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-3AEDO6IL5LX57ZNC94XCDKMCQ.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-3AEDO6IL5LX57ZNC94XCDKMCQ.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_assert-LDZZVFGHYVMKIEVACL0BIN7E.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_assert-LDZZVFGHYVMKIEVACL0BIN7E.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/uuid-8IW9OCR767341WC9CAFSU7I2T.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/uuid-8IW9OCR767341WC9CAFSU7I2T.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-8TM937568ZQKLGDHDWHSJC3B5.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-8TM937568ZQKLGDHDWHSJC3B5.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_assert-53DIREOPIG9XG82GGY5HZ1GR.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_assert-53DIREOPIG9XG82GGY5HZ1GR.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_sys_select-97LKXY06SF3BW8M45SO2KP3O2.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_sys_select-97LKXY06SF3BW8M45SO2KP3O2.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_complex-53GGMDHSFBST5IWJOR55MKZPU.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_complex-53GGMDHSFBST5IWJOR55MKZPU.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/runetype-CITIDR4ML0L0J4B4FDMTVZ7RC.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/runetype-CITIDR4ML0L0J4B4FDMTVZ7RC.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/netinet_in-DQ9QVID9662ZIQ8Z5GM44OOHV.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/netinet_in-DQ9QVID9662ZIQ8Z5GM44OOHV.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_ctype-3VVCO1BOROHEOI442WQCWK5HP.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_ctype-3VVCO1BOROHEOI442WQCWK5HP.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-EVYTAZ09KUB5XAW3BRR2YVSHN.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-EVYTAZ09KUB5XAW3BRR2YVSHN.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_locale-EX2WPG47EFZ2IKTQANFGJLCC0.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_locale-EX2WPG47EFZ2IKTQANFGJLCC0.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-EUJNH9SK5IWACQK9U4E5OEVV6.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-EUJNH9SK5IWACQK9U4E5OEVV6.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-3PK07NEGEQ7CTHT3690LKOMNI.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-3PK07NEGEQ7CTHT3690LKOMNI.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/xlocale-15I54QQQK4HSB4YFQQ8GZTAX5.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/xlocale-15I54QQQK4HSB4YFQQ8GZTAX5.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/__wctype-9JCZF7I8J3GSF3B8F7T7OQ4Y3.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/__wctype-9JCZF7I8J3GSF3B8F7T7OQ4Y3.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-BFGL7RXZ762YIWEC2SS9FH1ZY.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-BFGL7RXZ762YIWEC2SS9FH1ZY.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_errno-BI440FV7GVZI25KJTCB1T366M.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_errno-BI440FV7GVZI25KJTCB1T366M.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/uuid-56EO1BW19HQ2SARQ5CKPDA58J.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/uuid-56EO1BW19HQ2SARQ5CKPDA58J.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/alloca-7SQEP4VSZ43PD9LUZO86XVWNH.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/alloca-7SQEP4VSZ43PD9LUZO86XVWNH.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-6VMPZW3QISNVE2Z5PCLA7G7LT.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-6VMPZW3QISNVE2Z5PCLA7G7LT.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_strings-DQO4EU6E9V1QXAHHS4KAQ2Y6R.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_strings-DQO4EU6E9V1QXAHHS4KAQ2Y6R.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wctype-5XNV7NVWO9WC364WQU8SHIWMB.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wctype-5XNV7NVWO9WC364WQU8SHIWMB.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_sys_select-DGA3W4ZLEJRWOLDFGWES12MEM.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_sys_select-DGA3W4ZLEJRWOLDFGWES12MEM.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-5UDFU7G3BCXYJ6X45JDL281I2.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-5UDFU7G3BCXYJ6X45JDL281I2.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_ctype-DGLY98ZKB1P0LMF9XWV4ZY5JR.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_ctype-DGLY98ZKB1P0LMF9XWV4ZY5JR.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-DNKW9BID4UHID1H0JVRMVCP4B.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-DNKW9BID4UHID1H0JVRMVCP4B.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/netinet_in-61NNZ8RBORUVXB8SZUD47G0CU.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/netinet_in-61NNZ8RBORUVXB8SZUD47G0CU.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-CKPNR0BFN0D29S15S8L2FVA2J.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-CKPNR0BFN0D29S15S8L2FVA2J.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/__wctype-9HZ7NXK2K45XZ4HRSW0KCAXEU.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/__wctype-9HZ7NXK2K45XZ4HRSW0KCAXEU.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_errno-RUQ5O1PT9POFNHYNDUFR2XU1.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_errno-RUQ5O1PT9POFNHYNDUFR2XU1.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-1QGGILQGRDY4Y39LBFOMP7YV8.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-1QGGILQGRDY4Y39LBFOMP7YV8.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wctype-AXYFP2LGDBWIJCLMA0PA0ZN22.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wctype-AXYFP2LGDBWIJCLMA0PA0ZN22.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_time-426VGELOTX8NSLC81RZBYJQQQ.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_time-426VGELOTX8NSLC81RZBYJQQQ.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-8OIIT94YBC1TCHN7N37JZZP0X.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-8OIIT94YBC1TCHN7N37JZZP0X.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_inttypes-159PHEC543B4AK7GEKJHK0HIL.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_inttypes-159PHEC543B4AK7GEKJHK0HIL.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_strings-ECRIKBKURD77N78BQLCQUING1.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_strings-ECRIKBKURD77N78BQLCQUING1.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdio-7SY7O1JNI5KXSFY3EN69LQ6CE.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdio-7SY7O1JNI5KXSFY3EN69LQ6CE.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_time-9ZG07WZDXQG1RWNJS82XHI195.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_time-9ZG07WZDXQG1RWNJS82XHI195.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/nl_types-D050D06GCJM038LRCOGE20ZWI.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/nl_types-D050D06GCJM038LRCOGE20ZWI.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_string-6C8NEIUUOTTJ5UM0XSPBUWREJ.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_string-6C8NEIUUOTTJ5UM0XSPBUWREJ.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_signal-8LMGXN5049VHK6Y6B1LL6TFQP.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_signal-8LMGXN5049VHK6Y6B1LL6TFQP.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/gethostuuid-547BYBT5R0YV6Q2TWQ9XT9CTZ.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/gethostuuid-547BYBT5R0YV6Q2TWQ9XT9CTZ.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_resource-5BG0MPJ06Y7GH8BGQGU6669KG.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_resource-5BG0MPJ06Y7GH8BGQGU6669KG.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdio-C0RKV1DYL9MQ6C03RCU7CBHCW.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdio-C0RKV1DYL9MQ6C03RCU7CBHCW.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_time-D1RZO1JQEWADV6NITY8IXCCEB.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_time-D1RZO1JQEWADV6NITY8IXCCEB.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/nl_types-3XECSN7Z54P0L1LIOY7M5IGAV.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/nl_types-3XECSN7Z54P0L1LIOY7M5IGAV.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-9JVTHCZ4VWQ78H2CP6MUD5VEM.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-9JVTHCZ4VWQ78H2CP6MUD5VEM.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wchar-3QYH8B6K8UTMSFFS5ZYKDFSMQ.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wchar-3QYH8B6K8UTMSFFS5ZYKDFSMQ.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_select-DPXKCX8LP1P17EU45EARQENDM.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_select-DPXKCX8LP1P17EU45EARQENDM.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/gethostuuid-ALWLAU7US4WMPHCLOEOVWFA70.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/gethostuuid-ALWLAU7US4WMPHCLOEOVWFA70.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/pthread-478WJULUB4OD990TLX8FA86GG.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/pthread-478WJULUB4OD990TLX8FA86GG.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-2PLUJIMWYR1E3N8CC9TVDDCC2.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-2PLUJIMWYR1E3N8CC9TVDDCC2.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wchar-3XST76D49WBV1NZ9WHRF4YQZT.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wchar-3XST76D49WBV1NZ9WHRF4YQZT.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_signal-2O4KSJG0WPAGSLO32V4XU1EQG.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_signal-2O4KSJG0WPAGSLO32V4XU1EQG.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_string-15BBFC6IJT1WTSW7JQJZ5QJLP.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_string-15BBFC6IJT1WTSW7JQJZ5QJLP.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_limits-B9YP2O1NFLOAHJCT0JZ3IDU28.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_limits-B9YP2O1NFLOAHJCT0JZ3IDU28.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-1XQ6WH2AGHGH8L0J6HGSRLB0X.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-1XQ6WH2AGHGH8L0J6HGSRLB0X.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/pthread-6MH3911FWDUF52ITEBZEOW3MB.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/pthread-6MH3911FWDUF52ITEBZEOW3MB.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_select-A22LWVH7ZN3IKWTD6EM1Q9XIW.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_select-A22LWVH7ZN3IKWTD6EM1Q9XIW.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/unistd-CH0PNROKFQWPTY2LLH2S49FQW.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/unistd-CH0PNROKFQWPTY2LLH2S49FQW.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-3BBALI0YZ9C8D74EXH8RRI6CV.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-3BBALI0YZ9C8D74EXH8RRI6CV.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdint-AKNE7ACZC9YQHOH3XBOY85EPD.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdint-AKNE7ACZC9YQHOH3XBOY85EPD.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_limits-AWXNTX0LOAGZ8ADM65S6D9L3R.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_limits-AWXNTX0LOAGZ8ADM65S6D9L3R.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-9VURKONLOEZKU3SSD5YNQJW4S.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-9VURKONLOEZKU3SSD5YNQJW4S.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-70RPDR62B7NI35AXUT6KQRNST.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-70RPDR62B7NI35AXUT6KQRNST.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/unistd-21Z43B2A4NFCUZHXALYHUCLYW.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/unistd-21Z43B2A4NFCUZHXALYHUCLYW.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-65M2VY1DZ62L45HHUKKVN3KPY.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-65M2VY1DZ62L45HHUKKVN3KPY.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_resource-BJHW4AO7HZL1C6JZ5H3HWKUYA.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_resource-BJHW4AO7HZL1C6JZ5H3HWKUYA.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_inttypes-5EK8ALVDROVC1UZ3XQ2NADBS7.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_inttypes-5EK8ALVDROVC1UZ3XQ2NADBS7.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-50AQJZI4WCMZPU36X4KOC1P51.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-50AQJZI4WCMZPU36X4KOC1P51.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-8G76OVDTSHXPBMQUCCNS35AAD.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-8G76OVDTSHXPBMQUCCNS35AAD.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-554MSHFB66ORZG5D536860CGH.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-554MSHFB66ORZG5D536860CGH.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-C0WA0EIL3RHAW1TYIKB7B8NP0.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-C0WA0EIL3RHAW1TYIKB7B8NP0.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-AKCI4BB05IFRVS6OHPVRYBYUP.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-AKCI4BB05IFRVS6OHPVRYBYUP.scan
+
+CompileC /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCKeys.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCKeys.c -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCKeys.o
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-D0WRPF7EBZSIMKUAW24OT5V8M.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-D0WRPF7EBZSIMKUAW24OT5V8M.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-AGPUNY4T4N6HAF688Y76STA8U.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-AGPUNY4T4N6HAF688Y76STA8U.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-9P4I45AVOEL551PPR19LIGQET.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-9P4I45AVOEL551PPR19LIGQET.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-B3QGV2H2HJNEJAF4FHNYDQP6O.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-B3QGV2H2HJNEJAF4FHNYDQP6O.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-887YCPUZP8W2BXTSIFQD565CG.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-887YCPUZP8W2BXTSIFQD565CG.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/dnssd-72N5DV3AKRTVIGOS7YLN6QL42.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/dnssd-72N5DV3AKRTVIGOS7YLN6QL42.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-CM0IILUI7YQQ578GSCOB5H2CS.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-CM0IILUI7YQQ578GSCOB5H2CS.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-D4KE50TE6OCNVJARRPL4IITS3.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-D4KE50TE6OCNVJARRPL4IITS3.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-4T3A963YJ7ZG7U1OVYEUF3N76.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-4T3A963YJ7ZG7U1OVYEUF3N76.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-923M2FXTF4XVAF9DCB6QJ20KY.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-923M2FXTF4XVAF9DCB6QJ20KY.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-BGFXVDWN9KQFVOM4W8CUYLWPD.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-BGFXVDWN9KQFVOM4W8CUYLWPD.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreText-9NITDBZBLT1OTJNO3AUQ0MDW5.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreText-9NITDBZBLT1OTJNO3AUQ0MDW5.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ImageIO-CIOW5BX7CIBE6QN74RTRVI4L4.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/ImageIO-CIOW5BX7CIBE6QN74RTRVI4L4.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserNotifications-3FSQZWNU0JPJU7PIUA1GDD8J3.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserNotifications-3FSQZWNU0JPJU7PIUA1GDD8J3.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Network-2ZJQ1CEG6C3GM822YYVE4SEJZ.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Network-2ZJQ1CEG6C3GM822YYVE4SEJZ.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/FileProvider-76YCOQ53KVANOUAAIKBLEAO5M.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/FileProvider-76YCOQ53KVANOUAAIKBLEAO5M.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Symbols-AGVTNQTHQX8WX14SCG6Q3W7AB.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Symbols-AGVTNQTHQX8WX14SCG6Q3W7AB.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOSurface-7Q71AVULMTOXH058872XZ4RPX.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOSurface-7Q71AVULMTOXH058872XZ4RPX.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Metal-1UJE99OXCVPJIBG8PXOLKEYJ6.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/Metal-1UJE99OXCVPJIBG8PXOLKEYJ6.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/OpenGLES-7I76XZHSY9I0F30L05VESL625.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/OpenGLES-7I76XZHSY9I0F30L05VESL625.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreVideo-1P02XSIKEJ04QAODVGES1J4QK.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreVideo-1P02XSIKEJ04QAODVGES1J4QK.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreImage-1OJDP2E09CA9MMGODDSGGGEIY.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreImage-1OJDP2E09CA9MMGODDSGGGEIY.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/QuartzCore-7THJ2QFMZ2GXLBGIV5NOT5CEY.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/QuartzCore-7THJ2QFMZ2GXLBGIV5NOT5CEY.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIKit-E673BR036YTUTFUKYZJWGXQ66.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIKit-E673BR036YTUTFUKYZJWGXQ66.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/GameController-18ZZ0X22DC0WHJ37117CPZBBU.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/GameController-18ZZ0X22DC0WHJ37117CPZBBU.scan
+
+PrecompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/WebKit-EUHQ1NU3RUGIBMMDGVFVDHQWM.scan
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-precompileModule /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/ExplicitPrecompiledModules/WebKit-EUHQ1NU3RUGIBMMDGVFVDHQWM.scan
+
+CompileC /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TouchControls.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TouchControls.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchControls.o
+
+CompileC /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterWeb.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterWeb.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterWeb.o
+
+CompileC /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterSDL.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterSDL.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterSDL.o
+
+CompileC /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterEngine.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/src/TCAdapterEngine.m -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TCAdapterEngine.o
+
+Ld /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/TouchDemo normal (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -F/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos -filelist /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_dependency_info.dat -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.swiftmodule -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/TouchDemo
+
+ExtractAppIntentsMetadata (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name TouchDemo --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.example.touchdemo --output /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/TouchDemo --dependency-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo_dependency_info.dat --stringsdata-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftFileList --metadata-file-list /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/Objects-normal/arm64/TouchDemo.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-30 18:04:46.274 appintentsmetadataprocessor[55600:151788] Starting appintentsmetadataprocessor export
+2026-11-30 18:04:46.310 appintentsmetadataprocessor[55600:151788] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app.dSYM /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/TouchDemo (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/TouchDemo -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app.dSYM
+
+CopySwiftLibs /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/TouchDemo --scan-folder /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/Frameworks --scan-folder /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/PlugIns --scan-folder /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/SystemExtensions --scan-folder /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/Info.plist --temp-dir-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/ssu --bundle-id com.example.touchdemo --product-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app --extracted-metadata-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app/Metadata.appintents --metadata-file-list /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Intermediates.noindex/TouchDemo.build/Release-iphoneos/TouchDemo.build/TouchDemo.DependencyMetadataFileList --archive-ssu-assets
+2026-11-30 18:04:46.678 appintentsnltrainingprocessor[55742:152135] Parsing options for appintentsnltrainingprocessor
+2026-11-30 18:04:46.779 appintentsnltrainingprocessor[55742:152135] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-RegisterExecutionPolicyException /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+Validate /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    builtin-validationUtility /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app (in target 'TouchDemo' from project 'TouchDemo')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo
+    /usr/bin/touch -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/touch/demo/ddphone/Build/Products/Release-iphoneos/TouchDemo.app
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'TouchDemo' from project 'TouchDemo')
+** BUILD SUCCEEDED **
+
