@@ -6,6 +6,8 @@
 #import <OpenGLES/ES3/gl.h>
 #import <OpenGLES/ES3/glext.h>
 #include "ios_runner.h"
+#import "TouchControls.h"   // ci/touch: on-screen joystick and buttons, driven by touch.json in the app (optional)
+#import "TCAdapters.h"
 
 #define MAX_FINGERS 5
 
@@ -13,6 +15,7 @@
 - (void)startGame;
 - (void)pause;
 - (void)resume;
+@property (nonatomic, weak) TCOverlayView *overlay;
 @end
 
 @implementation GameView {
@@ -22,6 +25,7 @@
     CADisplayLink *_link;
     CFTimeInterval _last, _acc;
     BOOL _started, _needsStorage;
+    char _room[64];
     __unsafe_unretained UITouch *_fingers[MAX_FINGERS];
 }
 
@@ -113,6 +117,10 @@
     int r = IOSRunner_step(_w, _h, (float)frame);
     IOSRunner_beginFrame();
     if (r == 1) exit(0);
+    if (_overlay) {   // tell the overlay which room the game is in, so layout buttons with "when" show only there
+        const char *rn = IOSRunner_roomName();
+        if (strncmp(rn, _room, sizeof(_room)) != 0) { strlcpy(_room, rn, sizeof(_room)); _overlay.context = @(_room); }
+    }
     if (r == 0) {
         glBindRenderbuffer(GL_RENDERBUFFER, _color);
         [_ctx presentRenderbuffer:GL_RENDERBUFFER];
@@ -183,6 +191,26 @@ static int gmlKeyFromHID(UIKeyboardHIDUsage u) {
     [self.view layoutIfNeeded];
     for (UIGestureRecognizer *g in self.view.window.gestureRecognizers) g.delaysTouchesBegan = NO;
     [(GameView *)self.view startGame];
+    [self attachTouchControls];
+}
+// Optional touch controls: only when the app holds touch.json (the layout for this game, from ci/pc/touch/<name>.json).
+static void tcKey(void *ctx, int vk, bool down) { IOSRunner_key(vk, down); }
+static void tcMouse(void *ctx, int button, bool down, float x, float y) {   // x, y in game pixels -> the finger slot of the runner (left button only)
+    GameView *v = (__bridge GameView *)ctx; int gw = 0, gh = 0; IOSRunner_gameSize(&gw, &gh);
+    if (button != 1 || gw <= 0 || gh <= 0) return;
+    CGSize b = v.bounds.size; CGFloat sc = v.contentScaleFactor;
+    IOSRunner_touch(0, down, x / gw * b.width * sc, y / gh * b.height * sc, (int)(b.width * sc), (int)(b.height * sc));
+}
+static void tcMove(void *ctx, float x, float y) { }
+- (void)attachTouchControls {
+    NSString *path = [NSBundle.mainBundle pathForResource:@"touch" ofType:@"json"];
+    if (!path || ((GameView *)self.view).overlay) { NSLog(@"TC: no touch.json in the app, no on-screen controls"); return; }
+    TCEngineCallbacks cb = { (__bridge void *)self.view, tcKey, tcMouse, tcMove };
+    TCOverlayView *o = TCEngineAttach(self.view, path, cb);
+    int gw = 0, gh = 0; IOSRunner_gameSize(&gw, &gh);
+    o.gameView = self.view; if (gw > 0) o.gameSize = CGSizeMake(gw, gh);
+    ((GameView *)self.view).overlay = o;
+    NSLog(@"TC: overlay attached from %@", path.lastPathComponent);
 }
 @end
 

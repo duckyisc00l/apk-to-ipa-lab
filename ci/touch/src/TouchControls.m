@@ -5,13 +5,14 @@
 
 static NSString *const kDefaultLayout = @"{\"joystick\":\"arrows\",\"buttons\":[{\"label\":\"Jump\",\"key\":\"Space\"}]}";
 
-typedef NS_ENUM(int, TCKind) { TCKindJoystick, TCKindButton, TCKindStart };
+typedef NS_ENUM(int, TCKind) { TCKindJoystick, TCKindButton, TCKindStart, TCKindSmall };
 enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
 
 @interface TCControl : NSObject
 @property (nonatomic) TCKind kind;
 @property (nonatomic, copy) NSString *label;
 @property (nonatomic, copy) NSString *key;            // buttons: the key code name
+@property (nonatomic, copy) NSString *when;           // optional: only shown while overlay.context equals this
 @property (nonatomic, copy) NSArray<NSString *> *dirKeys;   // joystick: up, down, left, right
 @property (nonatomic) CGRect frame;
 @property (nonatomic) BOOL pressed;
@@ -72,6 +73,7 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
     TCSniffer *_sniffer; __weak UIWindow *_sniffWindow;
     UIImpactFeedbackGenerator *_haptic;
     id _obsConnect;
+    NSString *_context, *_lastLog;
 }
 
 - (instancetype)initWithFrame:(CGRect)f {
@@ -129,6 +131,19 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
         if (!ki.ok) { NSLog(@"TC: unknown key %@ (button skipped)", b[@"key"]); continue; }
         TCControl *c = [TCControl new]; c.kind = TCKindButton; c.key = @(ki.code);
         c.label = [b[@"label"] isKindOfClass:NSString.class] ? b[@"label"] : c.key;
+        if ([b[@"when"] isKindOfClass:NSString.class]) c.when = b[@"when"];
+        [cs addObject:c];
+    }
+    // "small": a row of small round buttons at the top right, usually with "when" (shown only while the host app says
+    // overlay.context equals it, e.g. the game's current room name). For keys that only one screen of the game needs.
+    NSArray *sm = [d[@"small"] isKindOfClass:NSArray.class] ? d[@"small"] : nil;
+    for (id b in sm) {
+        if (![b isKindOfClass:NSDictionary.class]) continue;
+        TCKeyInfo ki = TCKeyLookup([b[@"key"] isKindOfClass:NSString.class] ? [b[@"key"] UTF8String] : NULL);
+        if (!ki.ok) { NSLog(@"TC: unknown key %@ (small button skipped)", b[@"key"]); continue; }
+        TCControl *c = [TCControl new]; c.kind = TCKindSmall; c.key = @(ki.code);
+        c.label = [b[@"label"] isKindOfClass:NSString.class] ? b[@"label"] : c.key;
+        if ([b[@"when"] isKindOfClass:NSString.class]) c.when = b[@"when"];
         [cs addObject:c];
     }
     if ([d[@"start"] isKindOfClass:NSString.class]) {
@@ -161,10 +176,13 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
     CGFloat unit = MIN(a.size.width, a.size.height);
     CGFloat js = MIN(140, MAX(100, unit * 0.38)), bd = MIN(76, MAX(56, unit * 0.2));
     static const CGFloat off[3][2] = {{0, 0}, {-1.1, -0.55}, {-0.1, -1.25}};
-    int bi = 0;
+    int bi = 0, si = 0, nSmall = 0;
+    for (TCControl *c in _controls) if (c.kind == TCKindSmall) nSmall++;
+    CGFloat sd = 46, gap = 10;
     for (TCControl *c in _controls) {
         CGRect f;
         if (c.kind == TCKindJoystick) f = CGRectMake(a.origin.x, CGRectGetMaxY(a) - js, js, js);
+        else if (c.kind == TCKindSmall) { f = CGRectMake(CGRectGetMaxX(a) - (nSmall - si) * sd - (nSmall - 1 - si) * gap, a.origin.y, sd, sd); si++; }
         else if (c.kind == TCKindStart) f = CGRectMake(CGRectGetMidX(a) - 34, CGRectGetMaxY(a) - 30, 68, 30);
         else {
             int k = MIN(bi, 2); bi++;
@@ -175,7 +193,11 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
         c.frame = f;
     }
     NSMutableArray *ax = [NSMutableArray array];
+    NSMutableString *lg = [NSMutableString string];
     for (TCControl *c in _controls) {
+        if (![self visible:c]) continue;
+        [lg appendFormat:@"TC: control \"%@\" center %.1f %.1f size %.1f view %.1f %.1f\n", c.kind == TCKindJoystick ? @"Joystick" : c.label,
+            CGRectGetMidX(c.frame), CGRectGetMidY(c.frame), c.frame.size.width, W, H];
         UIAccessibilityElement *e = [[UIAccessibilityElement alloc] initWithAccessibilityContainer:self];
         e.accessibilityLabel = c.kind == TCKindJoystick ? @"Joystick" : c.label;
         e.accessibilityTraits = UIAccessibilityTraitButton;
@@ -183,13 +205,24 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
         [ax addObject:e];
     }
     self.isAccessibilityElement = NO; self.accessibilityElements = ax;
+    if (![lg isEqualToString:_lastLog ?: @""]) { _lastLog = [lg copy]; NSLog(@"%@", [lg stringByTrimmingCharactersInSet:NSCharacterSet.newlineCharacterSet]); }   // one line per control; the lab's tapov step reads these
     [_canvas setNeedsDisplay];
+}
+
+- (BOOL)visible:(TCControl *)c { return c.when.length == 0 || [c.when isEqualToString:_context ?: @""]; }
+- (NSString *)context { return _context; }
+- (void)setContext:(NSString *)ctx {
+    if ((ctx ?: @"") == (_context ?: @"") || [ctx isEqualToString:_context]) return;
+    _context = [ctx copy];
+    [self releaseAll];            // a control that goes away must not leave its key held
+    [self setNeedsLayout];
 }
 
 #pragma mark drawing (plain, modern: translucent circles with a thin outline)
 
 - (void)drawControls {
     for (TCControl *c in _controls) {
+        if (![self visible:c]) continue;
         CGRect f = CGRectInset(c.frame, 1.5, 1.5);
         if (c.kind == TCKindJoystick) {
             UIBezierPath *base = [UIBezierPath bezierPathWithOvalInRect:f];
@@ -204,7 +237,7 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
             UIBezierPath *p = c.kind == TCKindStart ? [UIBezierPath bezierPathWithRoundedRect:f cornerRadius:f.size.height / 2] : [UIBezierPath bezierPathWithOvalInRect:f];
             [(c.pressed ? [UIColor colorWithWhite:1 alpha:0.4] : [UIColor colorWithWhite:0 alpha:0.35]) setFill]; [p fill];
             [[UIColor colorWithWhite:1 alpha:0.85] setStroke]; p.lineWidth = 1.5; [p stroke];
-            CGFloat fs = c.kind == TCKindStart ? 12 : f.size.width * 0.27;
+            CGFloat fs = c.kind == TCKindStart ? 12 : f.size.width * (c.kind == TCKindSmall ? 0.34 : 0.27);
             NSDictionary *at = @{NSFontAttributeName: [UIFont systemFontOfSize:fs weight:UIFontWeightSemibold], NSForegroundColorAttributeName: UIColor.whiteColor};
             CGSize ts = [c.label sizeWithAttributes:at];
             if (ts.width > f.size.width * 0.8) { fs *= f.size.width * 0.8 / ts.width; at = @{NSFontAttributeName: [UIFont systemFontOfSize:fs weight:UIFontWeightSemibold], NSForegroundColorAttributeName: UIColor.whiteColor}; ts = [c.label sizeWithAttributes:at]; }
@@ -283,6 +316,7 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
 - (TCControl *)controlAt:(CGPoint)p {
     if (_hidden) return nil;
     for (TCControl *c in _controls.reverseObjectEnumerator) {
+        if (![self visible:c]) continue;
         CGPoint m = CGPointMake(CGRectGetMidX(c.frame), CGRectGetMidY(c.frame));
         if (c.kind == TCKindStart) { if (CGRectContainsPoint(CGRectInset(c.frame, -10, -10), p)) return c; }
         else if (hypot(p.x - m.x, p.y - m.y) <= c.frame.size.width * (c.kind == TCKindJoystick ? 0.7 : 0.6)) return c;

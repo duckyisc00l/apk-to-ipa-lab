@@ -1,25 +1,27 @@
 # axe: v1.6.0
-# Primary Incident RPG (PC GameMaker game -> route-pc -> route-gamemaker, Butterscotch). Keyboard-only game:
-# AXe 'key' sends hardware keys; the app's GameView maps them to GameMaker vk_ codes (pressesBegan in main.m).
-# The game has no touch controls and the route adds none yet.
+# Primary Incident RPG (PC GameMaker game -> route-pc -> route-gamemaker, Butterscotch) with the touch overlay (ci/touch,
+# layout ci/pc/touch/primaryincident.json). TOUCH ONLY: no AXe key presses. tapov / joy find the on-screen controls
+# by name through the overlay's "TC: control" log lines (ci/sim/ov.py).
 tap 50% 50%
 wait 2
 tap 50% 50%
 wait 6
 shot 0-boot-menu
-key space
+tapov Space
 wait 3
 shot 1-after-space
-key z
+tapov OK
 wait 1
-key z
+tapov OK
 wait 2
-shot 2-after-z
-key right
-key right
-key down
+shot 2-in-game
+joy Joystick right 1.5
+joy Joystick down 1.5
+wait 1
+shot 3-after-move
+tapov Menu
 wait 2
-shot 3-after-arrows
-key c
+shot 4-menu-open
+tapov Back
 wait 2
-shot 4-menu-c
+shot 5-menu-closed

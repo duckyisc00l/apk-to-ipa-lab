@@ -13,6 +13,7 @@ void IOSRunner_beginFrame(void);
 // Finger slot in drawable pixels. Slot 0 drives the mouse.
 void IOSRunner_touch(int slot, bool down, double x, double y, int winW, int winH);
 void IOSRunner_key(int gmlKey, bool down);
+const char* IOSRunner_roomName(void);   // current room's name ("" before the first room)
 void IOSRunner_suspendAudio(void);
 void IOSRunner_resumeAudio(void);
 #endif

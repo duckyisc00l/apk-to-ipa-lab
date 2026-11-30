@@ -34,6 +34,8 @@ typedef struct TCCallbacks {
 @property (nonatomic, weak) UIView *gameView;
 @property (nonatomic) CGRect gameRect;
 @property (nonatomic) CGSize gameSize;
+// A name the host app keeps current (e.g. the game's room). Buttons with "when": "<name>" in the layout show only while it matches.
+@property (nonatomic, copy) NSString *context;
 @property (nonatomic) BOOL haptics;                         // default YES (from the layout's "haptics")
 @property (nonatomic, readonly) BOOL controlsHidden;        // YES while a game controller is in use
 @property (nonatomic, strong) id adapterObject;             // adapters keep their own state here

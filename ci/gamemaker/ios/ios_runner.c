@@ -213,6 +213,10 @@ void IOSRunner_key(int gmlKey, bool down) {
     else RunnerKeyboard_onKeyUp(gRunner->keyboard, gmlKey);
 }
 
+const char* IOSRunner_roomName(void) {
+    return (gRunner != nullptr && gRunner->currentRoom != nullptr && gRunner->currentRoom->name != nullptr) ? gRunner->currentRoom->name : "";
+}
+
 void IOSRunner_suspendAudio(void) {
     if (gRunner != nullptr && gRunner->audioSystem != nullptr) gRunner->audioSystem->vtable->suspend(gRunner->audioSystem);
 }

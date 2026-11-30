@@ -215,10 +215,11 @@ jobs:
             cp -R "$(dirname "$DATA")" "$APP/game"     # the data file and the files next to it (sounds, included files), unchanged
             find "$APP/game" \( -name '*.exe' -o -name '*.dll' -o -name '*.dylib' \) -delete   # PC builds: Windows programs have no use on iPhone
             xcrun -sdk $sdk clang -target $target -isysroot "$(xcrun --sdk $sdk --show-sdk-path)" -fobjc-arc -O2 \
-              -Ici/gamemaker/ios ci/gamemaker/ios/main.m -Wl,-all_load $(find build-$kind -name '*.a') -lc++ \
+              -Ici/gamemaker/ios -Ici/touch/src ci/gamemaker/ios/main.m ci/touch/src/TouchControls.m ci/touch/src/TCAdapterEngine.m ci/touch/src/TCKeys.c -Wl,-all_load $(find build-$kind -name '*.a') -lc++ \
               -framework UIKit -framework Foundation -framework QuartzCore -framework OpenGLES -framework CoreGraphics \
-              -framework AVFoundation -framework AudioToolbox -framework CoreAudio -o "$APP/App" > out/link-$kind.log 2>&1
+              -framework GameController -framework AVFoundation -framework AudioToolbox -framework CoreAudio -o "$APP/App" > out/link-$kind.log 2>&1
             echo "link ($kind) exit $?" | tee -a out/ios.md; grep -E "error|Undefined" out/link-$kind.log | head -20 | tee -a out/ios.md
+            [ -z "$PC" ] || { [ -f "ci/pc/touch/$PC.json" ] && cp "ci/pc/touch/$PC.json" "$APP/touch.json" && echo "touch layout: ci/pc/touch/$PC.json" | tee -a out/ios.md; } || true   # per-game touch layout (ci/touch overlay)
             python3 - "$APP/Info.plist" "$NAME" "$BID" "$plat" "$ORIENT" <<'E'
           import plistlib, sys
           out, name, bid, plat, orient = sys.argv[1:]

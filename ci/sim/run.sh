@@ -2,6 +2,7 @@
 # Run an iPhone app in Apple's iPhone Simulator on a GitHub Mac (there are no real iPhones on GitHub).
 # Usage: ci/sim/run.sh <path to .app built for the simulator> <out dir> [seconds to wait, default 25] [input steps]
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
+#   tapov LABEL | holdov LABEL SECONDS | joy LABEL left/right/up/down SECONDS (on-screen controls of ci/touch, found through the app's "TC: control" log lines; see ci/sim/ov.py) |
 #   tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
 #   ui NAME (save the accessibility tree, list its texts) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
@@ -135,6 +136,18 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
               RUN "tapon \"$arg\" (at $xy)" axe tap -x "${xy% *}" -y "${xy#* }" --udid "$UDID"
             else echo "tapon \"$arg\" FAILED: not on screen. On screen: $(python3 "$HERE/ui.py" labels "$OUT/ui-now.json")" >> "$OUT/sim.md"; SF=$((SF+1)); fi
           fi;;
+        tapov|holdov|joy)   # the app's own on-screen controls (ci/touch overlay): found by name in the app's log lines "TC: control ..."
+          # tapov LABEL | holdov LABEL SECONDS | joy LABEL left|right|up|down SECONDS (pushes the joystick: a slow swipe from its centre)
+          if [ "$cmd" = joy ]; then lab="$a"; dir="$b"; secs="${c:-1}"; xy=$(python3 "$HERE/ov.py" "$OUT/sim-console.log" "$lab" "$SW" "$SH" "$dir" 0.8 2>&1)
+          elif [ "$cmd" = holdov ]; then lab="${arg% *}"; secs="${arg##* }"; xy=$(python3 "$HERE/ov.py" "$OUT/sim-console.log" "$lab" "$SW" "$SH" 2>&1)
+          else lab="$arg"; xy=$(python3 "$HERE/ov.py" "$OUT/sim-console.log" "$lab" "$SW" "$SH" 2>&1); fi
+          read -r x1 y1 x2 y2 <<< "$xy"
+          case "$x1" in *%) :;; *) echo "$cmd \"$lab\" FAILED: $xy" >> "$OUT/sim.md"; SF=$((SF+1)); continue;; esac
+          case "$cmd" in
+            tapov) RUN "tapov \"$lab\" (at $x1 $y1)" axe tap -x "$(P "$x1" "$SW")" -y "$(P "$y1" "$SH")" --udid "$UDID";;
+            holdov) RUN "holdov \"$lab\" ${secs}s (at $x1 $y1)" axe touch -x "$(P "$x1" "$SW")" -y "$(P "$y1" "$SH")" --down --up --delay "$secs" --udid "$UDID";;
+            joy) RUN "joy \"$lab\" $dir ${secs}s" axe swipe --start-x "$(P "$x1" "$SW")" --start-y "$(P "$y1" "$SH")" --end-x "$(P "$x2" "$SW")" --end-y "$(P "$y2" "$SH")" --duration "$secs" --udid "$UDID";;
+          esac;;
         softtype)   # tap the letters on iOS's on-screen keyboard (for games that ignore AXe's hardware-key typing)
           # the keys' places come from the whole tree, else (a game whose tree times out, like LÖVE) from point
           # lookups over the keyboard's half of the screen, done once and kept in ui-keys.json
