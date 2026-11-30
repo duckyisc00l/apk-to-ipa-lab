@@ -1,0 +1,73 @@
+name: touch-template
+# Builds the touch-controls demo (ci/touch/demo) for the iPhone Simulator, taps it with AXe through ci/sim/run.sh (web mode and
+# engine mode), builds an unsigned device IPA, syntax-checks the SDL adapter, and publishes everything to r-touch-template.
+on:
+  workflow_dispatch:
+    inputs:
+      runner: { description: "macos-15 (Apple chip) or macos-15-intel", default: "macos-15" }
+  push:
+    branches: [touch-template]
+    paths: [".github/workflows/touch-template.yml", "ci/touch/**", "ci/sim/steps/touch-*"]
+permissions:
+  contents: write
+concurrency:
+  group: touch-template
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  run:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Key table test and project
+        run: |
+          mkdir -p out
+          clang -Wall -Wextra -o /tmp/keys_test ci/touch/test/keys_test.c ci/touch/src/TCKeys.c && /tmp/keys_test | tee out/keys-test.txt
+          brew install xcodegen > /dev/null 2>&1
+          (cd ci/touch/demo && xcodegen generate) 2>&1 | tee out/xcodegen.log
+          xcodebuild -version | tee out/xcode-version.txt
+      - name: SDL adapter compile check (SDL2 and SDL3 headers; not run)
+        continue-on-error: true
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install sdl2 sdl3 > out/brew-sdl.log 2>&1 || tail -5 out/brew-sdl.log
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          for v in sdl2 sdl3; do
+            inc="$(brew --prefix $v)/include"
+            echo "== $v ($inc)" | tee -a out/sdl-check.txt
+            clang -fsyntax-only -fobjc-arc -Wall -target arm64-apple-ios15.0-simulator -isysroot "$SDK" -I ci/touch/src -I "$inc" ci/touch/src/TCAdapterSDL.m 2>&1 | tee -a out/sdl-check.txt
+            echo "exit ${PIPESTATUS[0]}" | tee -a out/sdl-check.txt
+          done
+      - name: Simulator build, web mode, taps
+        run: |
+          mkdir -p out/web
+          SIMCTL_CHILD_TC_MODE=web ci/sim/build-and-run.sh ci/touch/demo/TouchDemo.xcodeproj TouchDemo out/web 20 ci/sim/steps/touch-web.txt || true
+          grep -hE 'TCWEB|TCDEMO|TC:' out/web/sim-console.log 2>/dev/null > out/web/events.txt || echo "no TC lines in console" > out/web/events.txt
+          cp out/web/sim.md out/web-sim.md 2>/dev/null || true
+      - name: Simulator run, engine mode, taps
+        run: |
+          mkdir -p out/engine
+          APP=$(find ci/touch/demo/simdd/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          SIMCTL_CHILD_TC_MODE=engine ci/sim/run.sh "$APP" out/engine 20 ci/sim/steps/touch-engine.txt || true
+          grep -hE 'TCENGINE|TCDEMO|TC:' out/engine/sim-console.log 2>/dev/null > out/engine/events.txt || echo "no TC lines in console" > out/engine/events.txt
+      - name: Unsigned device IPA (iphoneos)
+        run: |
+          set +e
+          cd ci/touch/demo
+          TERM=dumb xcodebuild -project TouchDemo.xcodeproj -scheme TouchDemo -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath ddphone CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../../../out/ipa-build.log 2>&1
+          xc=$?; echo "iphoneos build exit $xc" | tee ../../../out/ipa.md
+          grep -E "error:|\*\* BUILD" ../../../out/ipa-build.log | head -30 | tee -a ../../../out/ipa.md
+          if [ "$xc" = 0 ]; then
+            mkdir -p Payload && cp -R ddphone/Build/Products/Release-iphoneos/TouchDemo.app Payload/ && zip -qry ../../../out/TouchDemo-unsigned.ipa Payload
+            file Payload/TouchDemo.app/TouchDemo | tee -a ../../../out/ipa.md; ls -la ../../../out/TouchDemo-unsigned.ipa | tee -a ../../../out/ipa.md
+          fi
+      - name: Publish to branch r-touch-template
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp -R out/. /tmp/r/ 2>/dev/null || true
+          find /tmp/r -name '*.mp4*' -delete; find /tmp/r -name 'sim-build.log' -size +5M -delete; find /tmp/r -name 'sim-applog.log' -size +3M -delete
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-touch-template && git rm -rfq . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -A && git commit -qm "touch-template ${{ github.run_number }}" && git push -f origin r-touch-template

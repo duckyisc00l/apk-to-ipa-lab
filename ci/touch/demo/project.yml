@@ -1,0 +1,32 @@
+name: TouchDemo
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget: { iOS: "15.0" }
+targets:
+  TouchDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: ../src
+      - path: ../layouts
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.touchdemo
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: App/TouchDemo-Bridging-Header.h
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/../src"]
+        TARGETED_DEVICE_FAMILY: "1"
+        CLANG_ENABLE_OBJC_ARC: YES
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: TouchDemo
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate

@@ -1,0 +1,53 @@
+# Touch template demo, engine mode (portrait iPhone, % of the screen). Controls: joystick left-bottom, Jump and Run right-bottom,
+# Start bottom-centre. Game picture (WKWebView) is the upper 58%, with bars below it.
+# Two harmless taps first (the first touches after launch can be lost), in the bar below the picture.
+tap 50% 70%
+tap 50% 70%
+wait 2
+ui a11y
+shot 00-start
+# tap at 50%,32.4% = the middle of the 4:3 picture: should report game x=160 y=120 (of 320x240)
+# tap at 25%,25%: about x=80 y=68; a tap at 50%,10% is in the bar above the picture: ignored
+tap 50% 32.4%
+wait 1
+tap 25% 25%
+wait 1
+tap 50% 10%
+wait 1
+shot 01-tap-click
+# long press = right click
+hold 75% 40% 1.0
+wait 1
+shot 02-longpress-rightclick
+# drag = held drag
+swipe 20% 15% 80% 45%
+wait 1
+shot 03-drag
+# a tap in the bar below the picture (no control there): must NOT make a mouse event
+tap 50% 70%
+wait 1
+shot 04-bar-tap-ignored
+# joystick: hold right, up, left, down (centre is about 24%,88%)
+hold 35.4% 87.7% 0.6
+hold 24% 82.4% 0.6
+hold 12.5% 87.7% 0.6
+hold 24% 93% 0.6
+wait 1
+shot 05-joystick
+# buttons: a very quick tap on Jump (must still be held 100 ms), Run held, Start
+tap 83.6% 91.1%
+hold 65.2% 86.9% 0.5
+tap 50% 93.2%
+wait 1
+shot 06-buttons
+# two fingers at once is not possible with AXe taps; a diagonal hold: up-right
+hold 31% 83.5% 0.6
+wait 1
+# a game controller is "used" (the pad button stands in): controls hide
+tap 89.8% 60.3%
+wait 1
+shot 07-hidden
+# any touch brings them back (this one also clicks the page)
+tap 50% 25%
+wait 1
+shot 08-back
