@@ -137,7 +137,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
             else echo "tapon \"$arg\" FAILED: not on screen. On screen: $(python3 "$HERE/ui.py" labels "$OUT/ui-now.json")" >> "$OUT/sim.md"; SF=$((SF+1)); fi
           fi;;
         tapov|holdov|joy)   # the app's own on-screen controls (ci/touch overlay): found by name in the app's log lines "TC: control ..."
-          # tapov LABEL | holdov LABEL SECONDS | joy LABEL left|right|up|down SECONDS (pushes the joystick: a slow swipe from its centre)
+          # tapov LABEL | holdov LABEL SECONDS | joy LABEL left|right|up|down SECONDS (pushes the joystick: touch down on the pushed side, hold)
           if [ "$cmd" = joy ]; then lab="$a"; dir="$b"; secs="${c:-1}"; xy=$(python3 "$HERE/ov.py" "$OUT/sim-console.log" "$lab" "$SW" "$SH" "$dir" 0.8 2>&1)
           elif [ "$cmd" = holdov ]; then lab="${arg% *}"; secs="${arg##* }"; xy=$(python3 "$HERE/ov.py" "$OUT/sim-console.log" "$lab" "$SW" "$SH" 2>&1)
           else lab="$arg"; xy=$(python3 "$HERE/ov.py" "$OUT/sim-console.log" "$lab" "$SW" "$SH" 2>&1); fi
@@ -146,7 +146,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           case "$cmd" in
             tapov) RUN "tapov \"$lab\" (at $x1 $y1)" axe tap -x "$(P "$x1" "$SW")" -y "$(P "$y1" "$SH")" --udid "$UDID";;
             holdov) RUN "holdov \"$lab\" ${secs}s (at $x1 $y1)" axe touch -x "$(P "$x1" "$SW")" -y "$(P "$y1" "$SH")" --down --up --delay "$secs" --udid "$UDID";;
-            joy) RUN "joy \"$lab\" $dir ${secs}s" axe swipe --start-x "$(P "$x1" "$SW")" --start-y "$(P "$y1" "$SH")" --end-x "$(P "$x2" "$SW")" --end-y "$(P "$y2" "$SH")" --duration "$secs" --udid "$UDID";;
+            joy) RUN "joy \"$lab\" $dir ${secs}s (touch at $x2 $y2)" axe touch -x "$(P "$x2" "$SW")" -y "$(P "$y2" "$SH")" --down --up --delay "$secs" --udid "$UDID";;   # a touch that starts already pushed to one side, held: the stick reads the direction at once
           esac;;
         softtype)   # tap the letters on iOS's on-screen keyboard (for games that ignore AXe's hardware-key typing)
           # the keys' places come from the whole tree, else (a game whose tree times out, like LÖVE) from point

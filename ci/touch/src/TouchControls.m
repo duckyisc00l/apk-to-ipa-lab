@@ -266,7 +266,7 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
 
 #pragma mark keys (counted, with a minimum hold)
 
-- (void)emitKey:(NSString *)code down:(BOOL)down { if (_callbacks.key) _callbacks.key(_callbacks.ctx, code.UTF8String, down); }
+- (void)emitKey:(NSString *)code down:(BOOL)down { NSLog(@"TC: key %@ %@", code, down ? @"down" : @"up"); if (_callbacks.key) _callbacks.key(_callbacks.ctx, code.UTF8String, down); }
 
 - (void)pressKey:(NSString *)code {
     int n = _keyCount[code].intValue; _keyCount[code] = @(n + 1);
@@ -337,6 +337,7 @@ enum { TCUp = 1, TCDown = 2, TCLeft = 4, TCRight = 8 };
         TCControl *c = [self controlAt:p];
         if (c && !c.touch) {
             c.touch = t; c.pressed = YES; [_owner setObject:c forKey:t];
+            NSLog(@"TC: touch on %@", c.kind == TCKindJoystick ? @"Joystick" : c.label);
             if (c.kind == TCKindJoystick) [self updateJoystick:c at:p]; else { [self pressKey:c.key]; [self buzz]; }
             [_canvas setNeedsDisplay];
         } else if (_mouseOn && [self inGame:p]) [self mouseBegan:t at:p];
