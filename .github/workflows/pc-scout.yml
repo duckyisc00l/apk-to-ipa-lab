@@ -1,0 +1,23 @@
+name: pc-scout
+# PC route: find free open-source games whose PC build is a release asset. Reports to r-pc-scout.
+on:
+  push:
+    branches: [pc-test]
+    paths: ["ci/pc/scout.txt", "ci/pc/scout.sh", ".github/workflows/pc-scout.yml"]
+permissions:
+  contents: write
+concurrency: { group: pc-scout, cancel-in-progress: false }
+jobs:
+  scout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p out && ci/pc/scout.sh ci/pc/scout.txt out/scout.md; cat out/scout.md
+      - name: Publish to branch r-pc-scout
+        run: |
+          mkdir -p /tmp/r && cp out/scout.md /tmp/r/
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout -q --orphan r-pc-scout && git rm -rfq . && rm -rf ci out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "pc scout" && git push -qf origin r-pc-scout
