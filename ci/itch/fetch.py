@@ -68,7 +68,9 @@ if not ok:
             if PICK: keep = [x['name'] for x in only_best([{'name': html.unescape(n2)} for i2, n2 in ups2])]; ups2 = [(i, n) for i, n in ups2 if html.unescape(n) in keep]
             for i, n in ups2:
                 try:
-                    j2 = json.loads(get(f"{url}/file/{i}?source=game_download&key={key}", {'csrf_token': c2}, {'X-Requested-With': 'XMLHttpRequest'}))
+                    # the download page's own script sends no key for a free game (only for purchases); try that first (tested Nov 2026), then with the key
+                    j2 = json.loads(get(f"{url}/file/{i}?source=game_download&after_download_lightbox=1&as_props=1", {'csrf_token': c2}, {'X-Requested-With': 'XMLHttpRequest'}))
+                    if not j2.get('url'): j2 = json.loads(get(f"{url}/file/{i}?source=game_download&key={key}", {'csrf_token': c2}, {'X-Requested-With': 'XMLHttpRequest'}))
                     if j2.get('url'): save(html.unescape(n), j2['url'])
                     else: info.setdefault('errors', []).append(['key', i, j2])
                 except Exception as e: info.setdefault('errors', []).append(['key', i, repr(e)])
