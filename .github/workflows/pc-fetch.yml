@@ -33,7 +33,7 @@ jobs:
       - name: Download newest PC build
         id: dl
         run: |
-          mkdir -p ../work && python3 ci/pc/fetch.py "$URL" ../work | tee ../work/log.txt
+          set -o pipefail; mkdir -p ../work && python3 ci/pc/fetch.py "$URL" ../work | tee ../work/log.txt
           echo "file=$(tail -n1 ../work/log.txt)" >> "$GITHUB_OUTPUT"
       - name: Show what arrived
         run: |
