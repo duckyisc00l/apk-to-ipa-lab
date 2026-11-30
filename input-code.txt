@@ -1,0 +1,433 @@
+## files
+    88 ./conf.lua
+    86 ./lib/cls.lua
+   959 ./lib/lovcmp.lua
+   232 ./lib/lovctrl.lua
+   209 ./lib/lovfl.lua
+   562 ./lib/lovimd.lua
+  1630 ./lib/lovui.lua
+   245 ./lib/model.lua
+   440 ./lib/obj.lua
+    80 ./lib/set.lua
+   390 ./lib/tmr.lua
+   141 ./lib/view.lua
+   122 ./main.lua
+  5184 total
+## conf.lua
+5:    t.identity = 'Asteroids!Data'
+7:    t.appendidentity = false
+10:    -- Attach a console (boolean, Windows only)
+11:    t.console = false
+20:    -- The window title (string)
+21:    t.window.title = 'Asteroids!'
+22:    -- Filepath to an image to use as the window's icon (string)
+23:    t.window.icon = nil
+24:    -- The window width (number)
+25:    t.window.width = 800
+26:    -- The window height (number)
+27:    t.window.height = 600
+28:    -- Remove all border visuals from the window (boolean)
+29:    t.window.borderless = false
+30:    -- Let the window be user-resizable (boolean)
+31:    t.window.resizable = false
+32:    -- Minimum window width if the window is resizable (number)
+33:    t.window.minwidth = 1
+34:    -- Minimum window height if the window is resizable (number)
+35:    t.window.minheight = 1
+36:    -- Enable fullscreen (boolean)
+37:    t.window.fullscreen = false
+38:    -- Choose between 'desktop' fullscreen or 'exclusive' fullscreen mode (string)
+39:    t.window.fullscreentype = 'desktop'
+41:    t.window.vsync = 1
+43:    t.window.msaa = 0
+44:    -- Index of the monitor to show the window in (number)
+45:    t.window.display = 1
+46:    -- Enable high-dpi mode for the window on a Retina display (boolean)
+47:    t.window.highdpi = false
+48:    -- The x-coordinate of the window's position in the specified display (number)
+49:    t.window.x = nil
+50:    -- The y-coordinate of the window's position in the specified display (number)
+51:    t.window.y = nil
+53:    t.modules.audio = true
+55:    t.modules.data = true
+57:    t.modules.event = true
+59:    t.modules.font = true
+61:    t.modules.graphics = true
+63:    t.modules.image = true
+## input excerpts
+./conf.lua-12-    -- Enable the accelerometer on iOS and Android by exposing it as a Joystick (boolean)
+./conf.lua:13:    t.accelerometerjoystick = true
+./conf.lua-14-    -- True to save files (and read from the save directory) in external storage on Android (boolean)
+./conf.lua-15-    t.externalstorage = true
+./conf.lua-16-    -- Enable gamma-correct rendering, when supported by the system (boolean)
+--
+./conf.lua-63-    t.modules.image = true
+./conf.lua:64:    -- Enable the joystick module (boolean)
+./conf.lua:65:    t.modules.joystick = true
+./conf.lua-66-    -- Enable the keyboard module (boolean)
+./conf.lua-67-    t.modules.keyboard = true
+./conf.lua-68-    -- Enable the math module (boolean)
+--
+./lib/lovctrl.lua-53-
+./lib/lovctrl.lua:54:    local events = {'keypressed','keyreleased','mousepressed',
+./lib/lovctrl.lua:55:            'mousereleased','mousemoved','wheelmoved','update'}
+./lib/lovctrl.lua-56-    local default = {}
+./lib/lovctrl.lua-57-    for i=1,#events do
+./lib/lovctrl.lua-58-        default[events[i]] = love[events[i]] or function() end
+--
+./lib/lovctrl.lua-151-        if self.mousetag[key] then
+./lib/lovctrl.lua:152:            if love.mouse.isDown(self.mousetag[key]) then
+./lib/lovctrl.lua-153-                if self.func[action] then self.func[action]() end
+./lib/lovctrl.lua-154-                return true
+./lib/lovctrl.lua-155-            end
+./lib/lovctrl.lua-156-        else
+./lib/lovctrl.lua:157:            if love.keyboard.isDown(key) then
+./lib/lovctrl.lua-158-                if self.func[action] then self.func[action]() end
+./lib/lovctrl.lua-159-                return true
+./lib/lovctrl.lua-160-            end
+--
+./lib/lovctrl.lua-165--- love
+./lib/lovctrl.lua:166:function CTRL:keypressed(key,unicode)
+./lib/lovctrl.lua-167-    self.pressevent[key] = true
+./lib/lovctrl.lua-168-    -- combo
+./lib/lovctrl.lua-169-    if self.combokey and self.combos[self.combokey..'+'..key] then
+--
+./lib/lovctrl.lua-175-
+./lib/lovctrl.lua:176:function CTRL:keyreleased(key,unicode)
+./lib/lovctrl.lua-177-    self.pressevent[key] = nil
+./lib/lovctrl.lua-178-    self.releaseevent[key] = true
+./lib/lovctrl.lua-179-    if self.combokey==key then self.combokey = false end
+--
+./lib/lovctrl.lua-181-
+./lib/lovctrl.lua:182:function CTRL:mousepressed(x,y,button,istouch)
+./lib/lovctrl.lua-183-    self.pressevent[self.mousebut[button]]=true
+./lib/lovctrl.lua-184-    -- double click
+./lib/lovctrl.lua-185-    if self.doubletimer then
+--
+./lib/lovctrl.lua-195-
+./lib/lovctrl.lua:196:function CTRL:mousereleased(x,y,button,istouch)
+./lib/lovctrl.lua-197-    self.pressevent[self.mousebut[button]] = nil
+./lib/lovctrl.lua-198-    self.releaseevent[self.mousebut[button]] = true
+./lib/lovctrl.lua-199-end
+--
+./lib/lovui.lua-90-    local events = {
+./lib/lovui.lua:91:        'keypressed',
+./lib/lovui.lua:92:        'keyreleased',
+./lib/lovui.lua:93:        'mousepressed',
+./lib/lovui.lua:94:        'mousereleased',
+./lib/lovui.lua-95-        'mousemoved',
+./lib/lovui.lua-96-        'wheelmoved',
+./lib/lovui.lua-97-        'update'
+--
+./lib/lovui.lua-114-
+./lib/lovui.lua:115:function UI.keypressed(key,unicode,isrepeat)
+./lib/lovui.lua-116-    UI.kpress = {key,unicode,isrepeat}
+./lib/lovui.lua-117-end
+./lib/lovui.lua:118:function UI.keyreleased(key,unicode)
+./lib/lovui.lua-119-    UI.krelease = {key,unicode}
+./lib/lovui.lua-120-end
+./lib/lovui.lua:121:function UI.mousepressed(x,y,button,istouch)
+./lib/lovui.lua-122-    UI.mpress = {x,y,button,istouch}
+./lib/lovui.lua-123-end
+./lib/lovui.lua:124:function UI.mousereleased(x,y,button,istouch)
+./lib/lovui.lua-125-    UI.mrelease = {x,y,button,istouch}
+./lib/lovui.lua-126-end
+./lib/lovui.lua-127-function UI.mousemoved(x,y,dx,dy,istouch) UI.mouse = {x,y,dx,dy,istouch} end
+--
+./lib/lovui.lua-318-function Proto:mouseCollideDown(but)
+./lib/lovui.lua:319:    if love.mouse.isDown(but) and self:mouseCollide() then return true end
+./lib/lovui.lua-320-end
+./lib/lovui.lua-321-
+./lib/lovui.lua-322-function Proto:mousePress(but,touch)
+--
+./lib/lovui.lua-337-    local xx, yy ,dx, dy, istouch = UI.mousemove()
+./lib/lovui.lua:338:    if love.mouse.isDown(but) then
+./lib/lovui.lua-339-        return xx, yy ,dx, dy, istouch
+./lib/lovui.lua-340-    end
+./lib/lovui.lua-341-end
+--
+./lib/lovui.lua-357-function Proto:keyDown(key)
+./lib/lovui.lua:358:    if love.keyboard.isDown(key) then return true end
+./lib/lovui.lua-359-end
+./lib/lovui.lua-360-
+./lib/lovui.lua-361-function Proto:mouseMove()
+--
+./lib/lovui.lua-728-function UI.Input:new(o)
+./lib/lovui.lua:729:    local textinput = love.textinput or function() end
+./lib/lovui.lua:730:    love.textinput = function(...)
+./lib/lovui.lua:731:        textinput(...)
+./lib/lovui.lua:732:        self.textinput(self,...)
+./lib/lovui.lua-733-    end
+./lib/lovui.lua-734-    self.var = self.var or {val=''}
+./lib/lovui.lua-735-    -- set cursor
+--
+./lib/lovui.lua-870-
+./lib/lovui.lua:871:function UI.Input:textinput(t)
+./lib/lovui.lua-872-    if self.focus and not self.hide then
+./lib/lovui.lua-873-        local itext = self.var.val
+./lib/lovui.lua-874-        itext = itext:sub(1,self.curpos)..t..itext:sub(self.curpos+1, #itext)
+--
+./lib/lovui.lua-1218-    -- fix mouse
+./lib/lovui.lua:1219:    -- love.mouse.setPosition(newx+halfbarwid,self.bar:get('y'))
+./lib/lovui.lua-1220-    self.bar:set({x=newx})
+./lib/lovui.lua-1221-
+./lib/lovui.lua-1222-    self:com()
+--
+./main.lua-116-
+./main.lua:117:function love.keypressed(key,unicode,isrepeat) end
+./main.lua:118:function love.keyreleased(key,unicode) end
+./main.lua:119:function love.mousepressed(x,y,button,istouch) end
+./main.lua:120:function love.mousereleased(x,y,button,istouch) end
+./main.lua-121-function love.mousemoved(x,y,dx,dy,istouch) end
+./main.lua-122-function love.wheelmoved(x, y) end
+## key names and the control object (main, model, obj, view)
+main.lua:36:Ctrl = love.filesystem.load('lib/lovctrl.lua')()
+main.lua:45:    -- set controller
+main.lua:46:    Ctrl.load()
+main.lua:51:    -- ctrl ship
+main.lua:52:    Ctrl:bind('w','forward')
+main.lua:53:    Ctrl:bind('w','stop', function() set.AUD['engine']:stop() end)
+main.lua:54:    Ctrl:bind('d','right')
+main.lua:55:    Ctrl:bind('d','right_stop')
+main.lua:56:    Ctrl:bind('a','left')
+main.lua:57:    Ctrl:bind('a','left_stop')
+main.lua:58:    Ctrl:bind('up','arr_forward')
+main.lua:59:    Ctrl:bind('up','arr_stop', function() set.AUD['engine']:stop() end)
+main.lua:60:    Ctrl:bind('right','arr_right')
+main.lua:61:    Ctrl:bind('right','arr_right_stop')
+main.lua:62:    Ctrl:bind('left','arr_left')
+main.lua:63:    Ctrl:bind('left','arr_left_stop')
+main.lua:64:    -- ctrl game
+main.lua:65:    Ctrl:bind('space','start',function() Model:startgame() end)
+main.lua:66:    -- Ctrl:bind('escape','pause', function() Model:set_pause() end)
+main.lua:67:    Ctrl:bind('lgui+r','cmdr',function() love.event.quit('restart') end)
+main.lua:68:    Ctrl:bind('lgui+q','cmdq', function() love.event.quit(1) end)
+main.lua:79:    -- ctrl ship
+main.lua:80:    if Model.avatar and not Model.pause then
+main.lua:82:        Ctrl:release('stop')
+main.lua:83:        Ctrl:release('arr_stop')
+main.lua:85:        if (Ctrl:release('arr_left_stop') or Ctrl:release('arr_right_stop') or
+main.lua:86:            Ctrl:release('left_stop') or Ctrl:release('right_stop')) then
+main.lua:90:        if Ctrl:down('forward') or Ctrl:down('arr_forward')then ava:move() end
+main.lua:91:        if Ctrl:down('right') or Ctrl:down('arr_right') then
+main.lua:93:        if Ctrl:down('left') or Ctrl:down('arr_left') then
+main.lua:95:        if Ctrl:down('fire', ava.weapon.type.cooldown) then
+main.lua:102:    -- ctrl game
+main.lua:103:    Ctrl:press('start')
+main.lua:104:    Ctrl:press('pause')
+main.lua:105:    Ctrl:press('cmdr')
+main.lua:106:    Ctrl:press('cmdq')
+main.lua:114:    if not focus then Model:set_pause(true) else Model:set_pause(false) end
+lib/model.lua:51:    self.pause = false
+lib/model.lua:64:    -- menu&game particles
+lib/model.lua:70:    -- menu music
+lib/model.lua:73:    Ctrl:bind('space','start',function() self:startgame() end)
+lib/model.lua:74:    View:set_start_scr()
+lib/model.lua:83:function Model:set_pause(pause)
+lib/model.lua:85:        self.pause = pause or not self.pause
+lib/model.lua:86:        View:set_label('PAUSE',self.pause)
+lib/model.lua:90:function Model:startgame()
+lib/model.lua:93:        Ctrl:unbind('space')
+lib/model.lua:94:        Ctrl:bind('space','fire')
+lib/model.lua:161:        -- if self.pause then return end
+lib/model.lua:216:       -- particle menu & game
+lib/obj.lua:99:    self.weapon = {type=O.Bullet,side='right',offset={0,7}}
+lib/obj.lua:144:    self.engine1.update(dt,'left' ,{-3,6}, -self.maxspeed/2)
+lib/obj.lua:145:    self.engine2.update(dt, 'left', {-3,-6}, -self.maxspeed/2)
+lib/obj.lua:185:    self.weapon = {type=O.Rocket,side='right',offset={15,0}}
+lib/obj.lua:231:    self.engine1.update(dt, 'left', {-4,3}, -self.maxspeed/2)
+lib/obj.lua:232:    self.engine2.update(dt, 'left', {-4,-3}, -self.maxspeed/2)
+lib/obj.lua:233:    self.engine3.update(dt, 'left', {8,13}, -self.maxspeed/3)
+lib/obj.lua:234:    self.engine4.update(dt, 'left', {8,-13}, -self.maxspeed/3)
+lib/obj.lua:261:O.Bullet = cls.Class(O.Base,{tag='bullet',collider={'left'}})
+lib/obj.lua:348:        self.engine.update(dt,'left', {0,0})
+lib/view.lua:18:    self.menu_ui = love.graphics.newImage(set.IMG['uifg'])
+lib/view.lua:30:function View:set_start_scr()
+lib/view.lua:33:    -- menu
+lib/view.lua:41:    ui.Button{x=400, y=set.HEI-93, image=set.IMG['start'],frm=0,
+lib/view.lua:43:                                Model:startgame() end}
+lib/view.lua:83:                                    fntclr=set.DARKRED, anchor='s'}
+lib/view.lua:102:    -- particle menu & game
+lib/view.lua:108:        love.graphics.draw(self.menu_ui)
+## how a key press is counted (lovctrl 60-165, model 83-110, main 70-114)
+            local output = {default[events[i]](...)}
+            if #output>0 then
+                CTRL[events[i]](CTRL,unpack(output))
+                return unpack(output)
+            else CTRL[events[i]](CTRL, ...) end
+        end
+    end
+end
+
+function CTRL:bind(key,action,func)
+    self.actions[action] = key
+    if func then self.func[action] = func end
+    if key:find('+') then self.combos[key] = key end
+end
+
+function CTRL:unbind(key)
+    if key=='all' then
+        self.actions={} self.func={} self.combos={}
+        return
+    end
+    for action, key_ in pairs(self.actions) do
+        if key_==key then
+            self.actions[action] = nil
+            self.func[action] = nil
+            self.combos[key] = nil
+        end
+    end
+end
+
+function CTRL:move(action)
+    local key = self.actions[action]
+    if self.moveevent[key] then
+        if self.func[action] then self.func[action]() end
+        return true
+    end
+end
+
+function CTRL:press(action)
+    local key = self.actions[action]
+    if self.pressevent[key] then
+        self.pressevent[key] = nil
+        if self.func[action] then self.func[action]() end
+        return true
+    end
+end
+
+function CTRL:release(action)
+    local key = self.actions[action]
+    if self.releaseevent[key] then
+        self.releaseevent[key] = nil
+        if self.func[action] then self.func[action]() end
+        return true
+    end
+end
+
+function CTRL:position()
+    return self.pos.x,self.pos.y,self.pos.dx,self.pos.dy
+end
+
+function CTRL:down(action, interval, delay)
+    local key = self.actions[action]
+
+    if not self.pressevent[key] and self.repeatevent[key] then
+        if self.repeatevent[key].done then self.repeatevent[key]=nil end
+    end
+
+    if interval and delay then
+        if self.pressevent[key] and not self.repeatevent[key] then
+            self.repeatevent[key]={start=0, interval=interval, delay=delay,
+                                        done=false}
+        elseif self.repeatevent[key] and self.repeatevent[key].done then
+            self.repeatevent[key].start = 0
+            self.repeatevent[key].done = false
+            if self.func[action] then self.func[action]() end
+            return true
+        end
+
+    elseif interval and not delay then
+        if self.pressevent[key] and not self.repeatevent[key] then
+
+            self.repeatevent[key]={start=0, interval=interval, delay=0,
+                                        done=false}
+            if self.func[action] then self.func[action]() end
+            return true
+        elseif self.repeatevent[key] and self.repeatevent[key].done then
+            self.repeatevent[key].start = 0
+            self.repeatevent[key].done = false
+            if self.func[action] then self.func[action]() end
+            return true
+        end
+    else
+        if self.mousetag[key] then
+            if love.mouse.isDown(self.mousetag[key]) then
+                if self.func[action] then self.func[action]() end
+                return true
+            end
+        else
+            if love.keyboard.isDown(key) then
+                if self.func[action] then self.func[action]() end
+                return true
+            end
+        end
+    end
+end
+
+-- love
+----
+function Model:set_pause(pause)
+    if View:get_scr()=='game_scr' then
+        self.pause = pause or not self.pause
+        View:set_label('PAUSE',self.pause)
+    end
+end
+
+function Model:startgame()
+    if not self.avatar then
+        -- update bind for space
+        Ctrl:unbind('space')
+        Ctrl:bind('space','fire')
+
+        set.AUD['intro']:stop()
+
+        self.avatar = self.ships[View:get_avatar()]{x=set.MIDWID,
+                                                       y=set.MIDHEI}
+
+        self.fog = self:objectParticle({1},
+                                       {set.WHITEFF,set.WHITEF,set.WHITEFF},
+                            set.IMG['cloud'], {6,15}, {0.1,15},1,{0.1,0.3})
+        self.fog.particle:setRotation(0.1, 0.3)
+        self.fog.particle:setEmitterLifetime(-1)
+        self.fog.particle:emit(1)
+
+        set.AUD['loop']:setVolume(self.volume)
+        set.AUD['loop']:setLooping(true)
+        set.AUD['loop']:play()
+----
+
+-- dt around 0.016618420952
+function love.update(dt)
+
+    local upd_title = string.format('%s %s', set.APPNAME, set.VER)
+    love.window.setTitle(upd_title)
+
+    -- update model
+    Model:update(dt)
+    -- ctrl ship
+    if Model.avatar and not Model.pause then
+        local ava=Model.avatar
+        Ctrl:release('stop')
+        Ctrl:release('arr_stop')
+
+        if (Ctrl:release('arr_left_stop') or Ctrl:release('arr_right_stop') or
+            Ctrl:release('left_stop') or Ctrl:release('right_stop')) then
+            ava.auto_stop = true
+        end
+
+        if Ctrl:down('forward') or Ctrl:down('arr_forward')then ava:move() end
+        if Ctrl:down('right') or Ctrl:down('arr_right') then
+            ava:rotate(1) ava.auto_stop = false end
+        if Ctrl:down('left') or Ctrl:down('arr_left') then
+            ava:rotate(-1) ava.auto_stop = false end
+        if Ctrl:down('fire', ava.weapon.type.cooldown) then
+            -- change gun
+            ava:setWeapon(nil,nil,{ava.weapon.offset[1],-ava.weapon.offset[2]})
+            ava:shot()
+
+        end
+    end
+    -- ctrl game
+    Ctrl:press('start')
+    Ctrl:press('pause')
+    Ctrl:press('cmdr')
+    Ctrl:press('cmdq')
+end
+
+function love.draw()
+    View:draw()
+ end
+
+function love.focus(focus)
+    if not focus then Model:set_pause(true) else Model:set_pause(false) end
