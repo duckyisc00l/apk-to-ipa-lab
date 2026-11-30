@@ -39,6 +39,14 @@ jobs:
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update -qq && sudo apt-get install -y -qq love xvfb xdotool imagemagick libgl1-mesa-dri >/dev/null
           mkdir -p out; { echo "apt LÖVE: $(love --version 2>&1 | head -1)"; cat pcgame/$PC/detect.json; } | tee -a out/lab.md
+      - name: Read the game's input code (which keys / events start it) - short excerpts only
+        run: |
+          mkdir -p out /tmp/gl; unzip -q -o pcgame/$PC/game.love -d /tmp/gl
+          { echo "## files"; (cd /tmp/gl && find . -name '*.lua' | sort | xargs wc -l | tail -40)
+            echo "## conf.lua"; grep -nE "window|modules|version|identity|console|width|height|resizable|fullscreen|title|touch|keyboard" /tmp/gl/conf.lua | head -40
+            echo "## input excerpts"
+            (cd /tmp/gl && grep -rnE -B1 -A3 "keypressed|keyreleased|isDown|mousepressed|mousereleased|touchpressed|love\.mouse\.|love\.keyboard\.|textinput|joystick|gamepad" --include=*.lua . | head -400)
+          } > out/input-code.txt 2>&1; wc -l out/input-code.txt; head -80 out/input-code.txt
       - name: Run game.love, press keys, take screenshots
         run: |
           G=$PWD/pcgame/$PC/game.love

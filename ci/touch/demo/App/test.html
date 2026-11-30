@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html,body{margin:0;background:#101820;color:#cfe;font:11px/1.35 Menlo,monospace;overflow:hidden;-webkit-user-select:none;user-select:none}
+#h{padding:6px 8px;background:#1d2b3a;font-weight:bold}
+#held,#stats,#vp{padding:2px 8px}
+#log{padding:2px 8px;white-space:pre;color:#9fd}
+canvas{position:fixed;left:0;top:0;pointer-events:none}
+</style></head><body>
+<div id="h">TOUCH TEMPLATE TEST PAGE (WKWebView)</div>
+<div id="held">held: -</div>
+<div id="stats"></div>
+<div id="vp"></div>
+<div id="log"></div>
+<canvas id="c"></canvas>
+<script>
+var c=document.getElementById('c'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+var n={keydown:0,keyup:0,keypress:0,mousedown:0,mouseup:0,click:0,contextmenu:0,mousemove:0,pointerdown:0,pointerup:0,pointermove:0};
+var held={},downAt={},lines=[];
+function post(s){try{webkit.messageHandlers.tclog.postMessage(s)}catch(e){}}
+function stats(){document.getElementById('stats').textContent='keydown '+n.keydown+' keyup '+n.keyup+' | md '+n.mousedown+' mu '+n.mouseup+' click '+n.click+' ctx '+n.contextmenu+' mm '+n.mousemove+' | pd '+n.pointerdown+' pu '+n.pointerup;
+ document.getElementById('held').textContent='held: '+(Object.keys(held).join(' ')||'-');}
+function log(s){s=Math.round(performance.now())+'ms '+s;lines.push(s);if(lines.length>9)lines.shift();document.getElementById('log').textContent=lines.join('\n');post(s);stats();}
+document.getElementById('vp').textContent='viewport '+innerWidth+'x'+innerHeight;post('viewport '+innerWidth+'x'+innerHeight);
+['keydown','keyup','keypress'].forEach(function(t){addEventListener(t,function(e){n[t]++;
+ var extra='';if(t==='keydown'){held[e.code]=1;downAt[e.code]=performance.now();}
+ if(t==='keyup'){delete held[e.code];extra=' held='+Math.round(performance.now()-(downAt[e.code]||0))+'ms';}
+ log(t+' code='+e.code+' key='+JSON.stringify(e.key)+' keyCode='+e.keyCode+' which='+e.which+extra);});});
+function mark(e,col){x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.arc(e.clientX,e.clientY,9,0,7);x.stroke();x.fillStyle=col;x.fillText(Math.round(e.clientX)+','+Math.round(e.clientY),e.clientX+11,e.clientY+3);}
+['mousedown','mouseup','click','contextmenu','pointerdown','pointerup'].forEach(function(t){addEventListener(t,function(e){n[t]++;
+ if(t==='mousedown')mark(e,e.button===2?'#f55':'#5f5');
+ if(t==='contextmenu'){mark(e,'#f55');e.preventDefault();}
+ if(t==='mousedown'||t==='mouseup'||t==='click'||t==='contextmenu')log(t+' button='+e.button+' buttons='+e.buttons+' x='+Math.round(e.clientX)+' y='+Math.round(e.clientY));});});
+['mousemove','pointermove'].forEach(function(t){addEventListener(t,function(e){n[t]++;
+ if(t==='mousemove'&&e.buttons){x.fillStyle='#ff5';x.fillRect(e.clientX-1,e.clientY-1,3,3);}
+ if(t==='mousemove')stats();});});
+stats();
+</script></body></html>

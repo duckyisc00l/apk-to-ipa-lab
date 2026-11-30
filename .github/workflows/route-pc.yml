@@ -7,7 +7,7 @@ name: route-pc
 # Game files are never committed: only reports and screenshots go to r-pc-<name>[-ios] branches.
 on:
   push:
-    branches: [pc-test]
+    branches: [pc-test, pc-touch]
     paths: ["ci/pc/**", ".github/workflows/route-pc.yml", ".github/workflows/route-gamemaker.yml", ".github/workflows/route-love.yml", "ci/gamemaker/**", "ci/love/**", "ci/sim/**"]
 permissions:
   contents: write
