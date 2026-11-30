@@ -33,6 +33,7 @@ jobs:
           mkdir -p out art; : > gm.json; : > love.json; : > other.json
           while IFS='|' read -r name repo tag asset stage; do
             case "$name" in ""|"#"*) continue;; esac
+            [ "$stage" = skip ] && continue   # stage skip: leave this game out of this run (saves Mac minutes while another game is being fixed)
             echo "=================== $name ($repo $tag)" | tee -a out/plan.md
             { ci/pc/get_release.sh "$repo" "$tag" "$asset" "/tmp/dl/$name"
               ci/pc/unpack_pc.sh "$(find /tmp/dl/$name -type f | head -1)" "/tmp/game/$name"
