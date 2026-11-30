@@ -171,6 +171,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         trytap)   # tap the element with this label if it is there; no failure if not (e.g. iOS's one-time keyboard tip "Continue")
           timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null && echo "trytap \"$arg\": tapped" >> "$OUT/sim.md" || echo "trytap \"$arg\": not there" >> "$OUT/sim.md";;
         type) RUN "type \"$arg\"" axe type "$arg" --udid "$UDID";;
+        keyhold) RUN "keyhold $a ${b:-0.3}s" axe key "$(KEY "$a")" --duration "${b:-0.3}" --udid "$UDID";;   # a hardware key held for a while (a quick `key` is down+up within one frame)
         key) RUN "key $arg" axe key "$(KEY "$a")" --udid "$UDID";;
         wait) sleep "$a";;
         relaunch) timeout 60 xcrun simctl terminate "$UDID" "$BID" > /dev/null 2>&1; sleep 2   # quit and start again: do saves survive?

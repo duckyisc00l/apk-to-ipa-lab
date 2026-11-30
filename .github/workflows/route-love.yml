@@ -131,6 +131,17 @@ jobs:
           src=$(find applelibs -maxdepth 3 -type d -path '*iOS/libraries' | head -1)
           mkdir -p love/platform/xcode/ios && cp -R "$src" love/platform/xcode/ios/
           ls love/platform/xcode/ios/libraries | head | tee -a out/love.md
+      - name: Touch controls (ci/touch) as a static library for the SDL app, if this game has a layout (ci/pc/touch/NAME.json)
+        run: |
+          [ -n "$PC" ] && [ -f "ci/pc/touch/$PC.json" ] || { echo "no touch layout for '$PC': no overlay"; exit 0; }
+          hd=$(find applelibs -type d -path '*SDL2.xcframework/ios-arm64/Headers' | head -1)
+          hs=$(find applelibs -type d -path '*SDL2.xcframework/ios-*simulator/Headers' | head -1)
+          echo "SDL headers: device $hd, simulator $hs" | tee -a out/love.md; ls "$hd" | head -5 | tee -a out/love.md
+          ci/touch/build-lib.sh iphoneos "$PWD/$hd" "$PWD/libtouch-device.a" 2>&1 | tee -a out/love.md
+          ci/touch/build-lib.sh iphonesimulator "$PWD/$hs" "$PWD/libtouch-sim.a" 2>&1 | tee -a out/love.md
+          echo "TOUCH=1" >> $GITHUB_ENV
+          fit=$(python3 -I -c "import json;g=json.load(open('ci/pc/touch/$PC.json')).get('gameSize');print('%dx%d'%tuple(g) if g else '')"); echo "TC_FIT=$fit" >> $GITHUB_ENV
+          echo "touch libs built; fit size '$fit'" | tee -a out/love.md
       - name: Build LÖVE for iOS (unsigned)
         run: |
           mkdir -p out; cd love/platform/xcode
@@ -138,7 +149,7 @@ jobs:
           set +e
           TERM=dumb xcodebuild -project love.xcodeproj -scheme love-ios -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            GCC_TREAT_WARNINGS_AS_ERRORS=NO build > ../../../out/xcodebuild.log 2>&1
+            GCC_TREAT_WARNINGS_AS_ERRORS=NO ${TOUCH:+"OTHER_LDFLAGS=\$(inherited) -force_load $GITHUB_WORKSPACE/libtouch-device.a -framework GameController"} build > ../../../out/xcodebuild.log 2>&1
           xc=$?; echo "xcodebuild exit $xc" | tee -a ../../../out/love.md
           grep -E "error:|\*\* BUILD" ../../../out/xcodebuild.log | head -30 | tee -a ../../../out/love.md
           [ "$xc" = 0 ] || exit 1
@@ -147,6 +158,7 @@ jobs:
           app=$(find love/platform/xcode/dd/Build/Products -maxdepth 2 -name '*.app' | head -1); echo "app: $app" | tee -a out/love.md
           ci/love/shim.sh game.love game-shim.love   # iOS only shows the keyboard after setTextInput(true): the shim asks for it on first touch
           cp game-shim.love "$app/game.love"
+          [ -z "${TOUCH:-}" ] || cp "ci/pc/touch/$PC.json" "$app/touch.json"
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $NAME" "$app/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string $NAME" "$app/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.duckyisc00l.$(echo $NAME | tr A-Z a-z)" "$app/Info.plist"
           mkdir -p Payload && cp -R "$app" Payload/ && zip -qry "$NAME.ipa" Payload && ls -la "$NAME.ipa" | tee -a out/love.md
@@ -155,7 +167,13 @@ jobs:
         continue-on-error: true
         run: |
           export NAME
-          ci/love/shim.sh game.love game-shim.love; SIM_PRE_RUN='cp game-shim.love "$APP/game.love"; /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.duckyisc00l.$(echo $NAME | tr A-Z a-z)" "$APP/Info.plist"' \
+          ci/love/shim.sh game.love game-shim.love
+          ax=$(grep -m1 -oE '^# axe: v[0-9.]+' "ci/sim/steps/$NAME.txt" | cut -d' ' -f3); [ -z "$ax" ] || export SIM_AXE_VERSION=$ax
+          if [ -n "${TOUCH:-}" ]; then
+            export SIM_XCODE_ARGS="OTHER_LDFLAGS=\"\\\$(inherited) -force_load $GITHUB_WORKSPACE/libtouch-sim.a -framework GameController\""
+            TJ="cp ci/pc/touch/$PC.json \"\$APP/touch.json\"; "
+          fi
+          SIM_PRE_RUN="${TJ:-}"'cp game-shim.love "$APP/game.love"; /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.duckyisc00l.$(echo $NAME | tr A-Z a-z)" "$APP/Info.plist"' \
             ci/sim/build-and-run.sh love/platform/xcode/love.xcodeproj love-ios out/sim 30 "ci/sim/steps/$NAME.txt"
       - name: Publish to branch r-love (r-pc-NAME-ios for a PC build)
         if: always()

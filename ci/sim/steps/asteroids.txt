@@ -1,24 +1,31 @@
-# Asteroids! (PC game, LÖVE 11.3 fused exe -> route-pc -> route-love). Keyboard game: AXe 'key' sends hardware keys,
-# which love.keypressed receives. The game has no touch controls of its own: these keys stand in for them.
-# Start with harmless taps (the first touches after launch can be lost) and a wait.
+# axe: v1.6.0
+# Asteroids! (PC game, LÖVE 11.3 fused exe -> route-pc -> route-love, LÖVE 11.5 iOS) with the touch overlay (ci/touch via the SDL
+# adapter, layout ci/pc/touch/asteroids.json). TOUCH ONLY first: Start (= Space) past the title, joystick = rotate (left/right) and
+# thrust (up), Fire (= Space) shoots. The shim (ci/love/shim.sh) draws the 800x600 game scaled to fit and logs EV: lines.
+# At the end, three AXe hardware-key steps as a diagnosis (see EV lines in sim-console.log): a quick `key` (down+up in one frame)
+# and a held key (0.4 s).
 tap 50% 50%
 wait 2
 tap 50% 50%
-wait 4
+wait 5
 shot 0-title
-key return
-wait 2
-shot 1-after-return
-key space
+tapov Start
 wait 3
-shot 2-game
-key left
-key left
-key up
-key space
+shot 1-after-start
+joy Joystick up 1.5
+shot 2-thrust
+joy Joystick left 1
+tapov Fire
+wait 0.3
+tapov Fire
+tapov Fire
+joy Joystick up 1.5
+shot 3-flying-and-shooting
+tapov Fire
+tapov Fire
 wait 2
-shot 3-after-keys
-key space
-key space
-wait 4
 shot 4-later
+key space
+wait 1
+keyhold space 0.4
+wait 1

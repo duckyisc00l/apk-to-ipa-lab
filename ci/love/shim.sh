@@ -21,4 +21,35 @@ for _, name in ipairs({ "touchpressed", "mousepressed" }) do
   love[name] = function(...) want(); if orig then return orig(...) end end
 end
 LUA
+cat >> "$root/main.lua" <<'LUA'
+
+-- (added by the apk-to-ipa lab) 1. log what LÖVE receives, with a frame number: a key whose down and up arrive in the same
+-- frame (AXe's instant `key` step) shows as two EV lines with the same frame. Games that read "pressed this frame" miss it.
+local frame = 0
+for _, n in ipairs({ "keypressed", "keyreleased", "textinput", "mousepressed", "mousereleased", "touchpressed" }) do
+  local h = love.handlers and love.handlers[n]
+  if h then love.handlers[n] = function(a, ...)
+    print(string.format("EV:%s %s frame=%d t=%.3f", n, tostring(a), frame, love.timer.getTime())); return h(a, ...) end end
+end
+-- 2. optional fit (env TC_FIT=WxH at packing time): a PC game drawn for a fixed window (800x600) is cropped on a phone screen,
+-- because LÖVE iOS always opens a full-screen window and the game does not scale. Draw it scaled and centred instead.
+local wrapped
+local function wrapdraw()
+  if not FIT_W or love.draw == wrapped then return end
+  local orig = love.draw
+  wrapped = function(...)
+    local w, h = love.graphics.getDimensions()
+    local sc = math.min(w / FIT_W, h / FIT_H); local ox, oy = (w - FIT_W * sc) / 2, (h - FIT_H * sc) / 2
+    love.graphics.push(); love.graphics.translate(ox, oy); love.graphics.scale(sc); love.graphics.setScissor(ox, oy, FIT_W * sc, FIT_H * sc)
+    if orig then orig(...) end
+    love.graphics.setScissor(); love.graphics.pop()
+  end
+  love.draw = wrapped
+end
+local uo = love.update
+love.update = function(...) frame = frame + 1; wrapdraw(); if uo then return uo(...) end end
+wrapdraw()
+LUA
+fit="${TC_FIT:-}"; if [ -n "$fit" ]; then fw="${fit%x*}"; fh="${fit#*x}"; else fw=nil; fh=nil; fi
+{ echo "local FIT_W, FIT_H = $fw, $fh"; cat "$root/main.lua"; } > "$root/main.new" && mv "$root/main.new" "$root/main.lua"
 rm -f "$out"; (cd "$d" && zip -qr "$out" .)
