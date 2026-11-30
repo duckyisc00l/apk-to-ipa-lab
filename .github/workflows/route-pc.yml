@@ -1,0 +1,54 @@
+name: route-pc
+# Skill step C (Convert PC) end to end on free open-source PC games: download the PC build on the runner (C1),
+# unpack it (C2), name the engine by its signs (C3, ci/pc/detect_pc.py), then hand off to the engine's route.
+# Game files are never committed: only reports and screenshots go to r-pc-<name> branches.
+on:
+  push:
+    branches: [pc-test]
+    paths: ["ci/pc/games.txt", ".github/workflows/route-pc.yml"]
+permissions:
+  contents: write
+concurrency: { group: route-pc, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 -I - <<'P' >> $GITHUB_OUTPUT
+          import json
+          rows = [l.strip().split("|") for l in open("ci/pc/games.txt") if l.strip() and not l.startswith("#")]
+          print("matrix=" + json.dumps({"include": [dict(name=r[0], repo=r[1], tag=r[2], asset=r[3], stage=r[4]) for r in rows]}))
+          P
+  lab:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env: { GH_TOKEN: "${{ github.token }}", NAME: "${{ matrix.name }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full innoextract file >/dev/null
+      - name: C1 download, C2 unpack, C3 detect
+        run: |
+          mkdir -p out
+          { ci/pc/get_release.sh "${{ matrix.repo }}" "${{ matrix.tag }}" '${{ matrix.asset }}' /tmp/dl/$NAME
+            f=$(find /tmp/dl/$NAME -type f | head -1)
+            ci/pc/unpack_pc.sh "$f" /tmp/game/$NAME
+            echo "--- top of the unpacked folder"; (cd /tmp/game/$NAME && find . -maxdepth 3 | head -60)
+            echo "--- detect"; python3 -I ci/pc/detect_pc.py /tmp/game/$NAME out/detect.json
+          } 2>&1 | tee out/pc.md
+      - name: Publish to branch r-pc-${{ matrix.name }}
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -R out/. /tmp/r/
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout -q --orphan r-pc-$NAME && git rm -rfq . && rm -rf ci out
+          cp -R /tmp/r/. . && git add -A && git commit -qm "pc $NAME ${{ github.run_number }}" && git push -qf origin r-pc-$NAME
