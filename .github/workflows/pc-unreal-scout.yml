@@ -1,0 +1,60 @@
+name: pc-unreal-scout
+# Skill step C + X1/X2 for a PC (Windows) Unreal game on itch.io: download on the runner, read the engine
+# version, check the .pak (encrypted?), unpack it and list maps, blueprints and content. Report only (no game files)
+# to r-pcue-<slug>.
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: itch.io game page, required: true }
+      slug: { description: short name, required: true }
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: python3 ci/itch/fetch.py "${{ inputs.url }}" work
+      - name: Unpack and read version
+        run: |
+          mkdir -p out x; f=$(ls work/files/* | head -1); echo "## $(basename "$f") $(stat -c %s "$f")" > out/report.md
+          sudo apt-get install -y -q unrar >/dev/null 2>&1 || true
+          unzip -qo "$f" -d x 2>/dev/null || unrar x -o+ -inul "$f" x/ || 7z x -y -ox "$f" >/dev/null
+          {
+          echo '### engine version (exe / log)'
+          for e in $(find x -name 'UE4Game*.exe' -o -name '*-Win64-Shipping.exe' | head -2); do strings -n 6 "$e" | grep -oE '\+\+UE[45]\+Release-[0-9]\.[0-9]+' | sort | uniq -c | head -3; done
+          for l in $(find x -path '*Saved/Logs/*.log' | head -2); do grep -m3 -iE 'Engine Version|Build:|Compatible Engine' "$l"; grep -m5 -iE 'LogPakFile|LogInit: (OS|CPU|Command)' "$l"; done
+          echo '### Saved/ (developer leftovers, not shipped content)'; find x -path '*Saved*' -type f -printf '%s %P\n'
+          echo '### paks'; find x -name '*.pak' -o -name '*.utoc' -o -name '*.ucas' | tee paks.txt | xargs -r ls -la
+          echo '### plugins / thirdparty'; find x -path '*Binaries*' -iname '*.dll' -printf '%f\n' | sort
+          find x -path '*Plugins*' -type d -maxdepth 6 -printf '%P\n' | head -30
+          } >> out/report.md 2>&1
+      - name: repak info + unpack
+        continue-on-error: true
+        run: |
+          url=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/trumank/repak/releases/latest \
+            | python3 -c "import json,sys;r=json.load(sys.stdin);print([a['browser_download_url'] for a in r['assets'] if 'x86_64-unknown-linux' in a['name']][0])")
+          curl -sSL -o repak.txz "$url"; tar -xf repak.txz; R=$(find . -maxdepth 3 -type f -name repak | head -1); chmod +x "$R"
+          mkdir -p unpacked
+          {
+          while read p; do echo "### repak info $(basename "$p")"; "$R" info "$p" 2>&1 | head -15
+            "$R" unpack "$p" -o "unpacked/$(basename "$p" .pak)" >/dev/null 2>/tmp/err.txt; echo "unpack exit $?"; head -5 /tmp/err.txt; done < paks.txt
+          echo "### counts: files $(find unpacked -type f | wc -l), maps $(find unpacked -name '*.umap' | wc -l), uassets $(find unpacked -name '*.uasset' | wc -l)"
+          echo '### game content folders (uasset count)'; find unpacked -path '*/Content/*' -name '*.uasset' -not -path '*/Engine/*' | sed 's#.*/Content/##' | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head -40
+          echo '### maps'; find unpacked -name '*.umap' -not -path '*/Engine/*' -printf '%s %P\n' | sort -rn | head -40
+          echo '### blueprints with code (ExecuteUbergraph)'; grep -l -a -r ExecuteUbergraph unpacked --include='*.uasset' | grep -v '/Engine/' | sed 's#.*/Content/##' | sort | head -120
+          echo "### blueprint count: $(grep -l -a -r ExecuteUbergraph unpacked --include='*.uasset' | grep -v '/Engine/' | wc -l)"
+          echo '### biggest game assets'; find unpacked -path '*/Content/*' -not -path '*/Engine/*' -type f -printf '%s %P\n' | sort -rn | head -25
+          echo '### config'; for c in $(find unpacked -path '*/Config/*.ini' -not -path '*/Engine/*' | head -6); do echo "-- $c"; grep -E 'GameDefaultMap|GlobalDefaultGameMode|ProjectName|EngineVersion|DefaultGraphicsRHI|bUseVSync|ActionMappings|AxisMappings' "$c" | head -60; done
+          } >> out/report.md 2>&1
+          tail -c 60000 out/report.md
+      - name: Publish report
+        if: always()
+        run: |
+          cp work/info.json out/ 2>/dev/null || true
+          cd out && git init -q -b r-pcue-${{ inputs.slug }} && git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git add -A && git commit -qm "pc unreal scout ${{ github.run_number }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r-pcue-${{ inputs.slug }}
