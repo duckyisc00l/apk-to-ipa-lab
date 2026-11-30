@@ -48,6 +48,8 @@ jobs:
             (cd /tmp/gl && grep -rnE -B1 -A3 "keypressed|keyreleased|isDown|mousepressed|mousereleased|touchpressed|love\.mouse\.|love\.keyboard\.|textinput|joystick|gamepad" --include=*.lua . | head -400)
             echo "## key names and the control object (main, model, obj, view)"
             (cd /tmp/gl && grep -nE "ctrl|CTRL|Ctrl|control|'(space|return|enter|escape|up|down|left|right|lshift|rshift|lctrl|a|d|w|s|z|x|p|m)'|\"(space|return|enter|escape|up|down|left|right)\"|START|start|pause|state|menu" main.lua lib/model.lua lib/obj.lua lib/view.lua | head -150)
+            echo "## how a key press is counted (lovctrl 60-165, model 83-110, main 70-114)"
+            sed -n '60,165p' /tmp/gl/lib/lovctrl.lua; echo ----; sed -n '83,110p' /tmp/gl/lib/model.lua; echo ----; sed -n '70,114p' /tmp/gl/main.lua
           } > out/input-code.txt 2>&1; wc -l out/input-code.txt; head -80 out/input-code.txt
       - name: Run game.love, press keys, take screenshots
         run: |
