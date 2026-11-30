@@ -22,24 +22,24 @@ shot 03-drag
 tap 50% 70%
 wait 1
 shot 04-bar-tap-ignored
-# joystick: hold right, up, left, down (centre is about 24%,88%)
-hold 35.4% 87.7% 0.6
-hold 24% 82.4% 0.6
-hold 12.5% 87.7% 0.6
-hold 24% 93% 0.6
+# joystick: hold right, up, left, down (centre is about 24%,86% on the iPhone SE)
+hold 36% 85.9% 0.6
+hold 24% 79.2% 0.6
+hold 12% 85.9% 0.6
+hold 24% 92.7% 0.6
 wait 1
 shot 05-joystick
 # buttons: a very quick tap on Jump (must still be held 100 ms), Run held, Start
-tap 83.6% 91.1%
-hold 65.2% 86.9% 0.5
-tap 50% 93.2%
+tap 83.5% 90.4%
+hold 65% 85.2% 0.5
+tap 50% 92.7%
 wait 1
 shot 06-buttons
 # two fingers at once is not possible with AXe taps; a diagonal hold: up-right
-hold 31% 83.5% 0.6
+hold 32.5% 81.1% 0.6
 wait 1
 # a game controller is "used" (the pad button stands in): controls hide
-tap 89.8% 60.3%
+tap 89.3% 61%
 wait 1
 shot 07-hidden
 # any touch brings them back (this one also clicks the page)

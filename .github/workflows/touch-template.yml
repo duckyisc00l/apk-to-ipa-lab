@@ -49,8 +49,18 @@ jobs:
         run: |
           mkdir -p out/engine
           APP=$(find ci/touch/demo/simdd/Build/Products -maxdepth 2 -name '*.app' | head -1)
-          SIMCTL_CHILD_TC_MODE=engine ci/sim/run.sh "$APP" out/engine 20 ci/sim/steps/touch-engine.txt || true
+          /usr/libexec/PlistBuddy -c "Add :TCMode string engine" "$APP/Info.plist"
+          ci/sim/run.sh "$APP" out/engine 20 ci/sim/steps/touch-engine.txt || true
           grep -hE 'TCENGINE|TCDEMO|TC:' out/engine/sim-console.log 2>/dev/null > out/engine/events.txt || echo "no TC lines in console" > out/engine/events.txt
+      - name: Simulator layout screenshots on a notch phone (portrait, landscape)
+        continue-on-error: true
+        run: |
+          APP=$(find ci/touch/demo/simdd/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          /usr/libexec/PlistBuddy -c "Delete :TCMode" "$APP/Info.plist" 2>/dev/null
+          mkdir -p out/notch-portrait out/notch-landscape
+          SIM_DEVICE="Pro" ci/sim/run.sh "$APP" out/notch-portrait 12 ci/sim/steps/touch-shots.txt || true
+          /usr/libexec/PlistBuddy -c "Add :TCOrient string landscape" "$APP/Info.plist"
+          SIM_DEVICE="Pro" ci/sim/run.sh "$APP" out/notch-landscape 12 ci/sim/steps/touch-shots.txt || true
       - name: Unsigned device IPA (iphoneos)
         run: |
           set +e

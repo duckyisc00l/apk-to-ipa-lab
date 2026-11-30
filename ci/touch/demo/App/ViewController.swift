@@ -4,7 +4,7 @@ import WebKit
 /// Demo: the game picture sits in the upper part of the screen (letterboxed, with bars around it); the overlay covers
 /// the whole screen. TC_MODE=web (default) shows a test page in a WKWebView; TC_MODE=engine shows a mock engine view.
 final class ViewController: UIViewController, WKScriptMessageHandler {
-    let mode = ProcessInfo.processInfo.environment["TC_MODE"] ?? "web"
+    let mode = (Bundle.main.object(forInfoDictionaryKey: "TCMode") as? String) ?? ProcessInfo.processInfo.environment["TC_MODE"] ?? "web"
     var web: WKWebView?
     var game: EngineGameView?
     var overlay: TCOverlayView!
@@ -45,6 +45,14 @@ final class ViewController: UIViewController, WKScriptMessageHandler {
         padButton.addTarget(self, action: #selector(simPad), for: .touchUpInside)
         padButton.backgroundColor = UIColor(white: 0.2, alpha: 0.8); padButton.layer.cornerRadius = 8
         view.addSubview(padButton)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // test hook: Info.plist TCOrient = landscape turns the demo sideways (for the landscape screenshot)
+        if #available(iOS 16.0, *), (Bundle.main.object(forInfoDictionaryKey: "TCOrient") as? String) == "landscape", let ws = view.window?.windowScene {
+            ws.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { e in NSLog("TCDEMO rotate error %@", "\(e)") }
+        }
     }
 
     @objc func simPad() { overlay.noteControllerUsed() }
