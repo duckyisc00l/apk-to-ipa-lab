@@ -91,6 +91,15 @@ jobs:
           done
           echo "unknown functions: $(grep -c . out/unknown-functions.txt)" | tee -a out/gamemaker.md
           ls -la out/*.png 2>/dev/null | tee -a out/gamemaker.md
+      - name: Why a PC game exits (gdb backtrace at exit or crash)
+        if: env.PC != ''
+        timeout-minutes: 6
+        run: |
+          set +e
+          BIN=$(find engine/build -maxdepth 2 -type f -perm -u+x -name 'butterscotch*' | head -1)
+          SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null timeout 120 xvfb-run -a -s "-screen 0 1280x960x24" gdb -q -batch -ex "break exit" -ex "break _exit" -ex "break abort" -ex run -ex bt -ex "info registers rip" \
+            --args "$BIN" --screenshot out/gdb-frame.png --screenshot-at-frame 60 --exit-at-frame 61 "$DATA" > out/exit-gdb.log 2>&1
+          echo "gdb run exit $?" | tee -a out/gamemaker.md; tail -25 out/exit-gdb.log | tee -a out/gamemaker.md
       - name: Tap test (mouse clicks through xdotool, under gdb so a crash prints a backtrace)
         if: env.PC == ''
         timeout-minutes: 6   # gdb ignores the stop signal while the game runs: kill it outright
