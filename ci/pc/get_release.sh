@@ -7,14 +7,16 @@ repo="$1"; tag="$2"; rx="$3"; out="$4"
 mkdir -p "$out"
 [ -z "$(ls -A "$out")" ] || { echo "out dir not empty: $out"; exit 1; }
 echo "licence: $(gh api repos/$repo --jq '.license.spdx_id // "none"')"
-if [ "$tag" = latest ]; then rel=$(gh api "repos/$repo/releases?per_page=30" --jq "[.[]|select(.assets|map(.name|test(\"$rx\"))|any)][0]")
-else rel=$(gh api "repos/$repo/releases/tags/$tag"); fi
-echo "$rel" | python3 -I -c "
+# pick in Python (jq chokes on regex escapes like \.)
+if [ "$tag" = latest ]; then gh api "repos/$repo/releases?per_page=30" > /tmp/rels.$$.json; else gh api "repos/$repo/releases/tags/$tag" > /tmp/rels.$$.json; fi
+python3 -I -c "
 import json,re,sys
-r=json.load(sys.stdin); rx=re.compile(sys.argv[1])
-a=[x for x in r['assets'] if rx.search(x['name'])]
-assert a, 'no asset matches '+sys.argv[1]+' in '+r.get('tag_name','?')
-print(r['tag_name'], a[0]['id'], a[0]['name'], a[0]['size'])" "$rx" > /tmp/pick.$$
+r=json.load(open(sys.argv[2])); rx=re.compile(sys.argv[1])
+rels=r if isinstance(r,list) else [r]
+for rel in rels:
+    a=[x for x in rel['assets'] if rx.search(x['name'])]
+    if a: print(rel['tag_name'], a[0]['id'], a[0]['name'], a[0]['size']); sys.exit(0)
+sys.exit('no asset matches '+sys.argv[1])" "$rx" /tmp/rels.$$.json > /tmp/pick.$$; rm -f /tmp/rels.$$.json
 read -r t id name size < /tmp/pick.$$; rm /tmp/pick.$$
 echo "release $t asset $name ($((size/1048576)) MB)"
 gh api -H "Accept: application/octet-stream" "repos/$repo/releases/assets/$id" > "$out/$name"
