@@ -11,7 +11,9 @@ files = []   # (relative path, size)
 for d, ds, fs in os.walk(root):
     for f in fs:
         p = os.path.join(d, f)
-        files.append((os.path.relpath(p, root), os.path.getsize(p)))
+        rel = os.path.relpath(p, root)
+        if "__MACOSX" in rel or rel.endswith(".DS_Store"): continue   # Mac zip junk
+        files.append((rel, os.path.getsize(p)))
 low = {r.lower(): r for r, _ in files}
 signs = []
 def has(sub): return [r for r, _ in files if sub in r.lower()]
@@ -37,10 +39,10 @@ def gm_info(r):
     while i + 8 <= len(d):
         n, s = d[i:i+4].decode("latin1"), struct.unpack("<I", d[i+4:i+8])[0]
         chunks[n] = s
-        if n == "GEN8": g = d[i+8:i+8+s]; bc = g[1]; ver = struct.unpack("<4I", g[44:60])
+        if n == "GEN8": g = d[i+8:i+8+s]; bc = g[1]; ver = struct.unpack("<4I", g[44:60]); win = struct.unpack("<2I", g[60:68])
         i += 8 + s
     return {"file": r, "form": True, "bytecode": bc, "gm_version_field": ".".join(map(str, ver)), "code_chunk_bytes": chunks.get("CODE"),
-            "yyc": chunks.get("CODE", 0) <= 8, "mb": round(len(d) / 1048576, 1)}
+            "yyc": chunks.get("CODE", 0) <= 8, "window": f"{win[0]}x{win[1]}", "mb": round(len(d) / 1048576, 1)}
 
 def godot_pck(r):
     """Return (kind, version string) for a .pck file or an .exe with an embedded pck (Godot 3 and 4)."""
@@ -61,6 +63,22 @@ def godot_pck(r):
             fmt, ma, mi, pa = struct.unpack("<4I", data[k+4:k+20])
             if ma in (2, 3, 4) and mi < 20: return "embedded(scan)", f"{ma}.{mi}.{pa} (pck format {fmt})"
     return None
+
+def love_version(game_zip_path, game_dir):
+    """LÖVE version: the game's conf.lua (t.version) if it says; else version strings inside love.dll next to the exe."""
+    v = {}
+    try:
+        with zipfile.ZipFile(game_zip_path) as z:
+            c = [n for n in z.namelist() if n.endswith("conf.lua")]
+            if c:
+                m = re.search(rb"version\s*=\s*[\"']([0-9][0-9.]*)[\"']", z.read(c[0]))
+                if m: v["conf_lua"] = m.group(1).decode()
+    except Exception: pass
+    for d in [x for x in files if base(x[0]) == "love.dll"][:1]:
+        data = read(d[0])
+        found = sorted(set(m.decode() for m in re.findall(rb"(?<![0-9.])(0\.\d{1,2}\.\d|11\.\d)(?![0-9.])", data)))
+        v["love_dll_strings"] = found[:12]
+    return v
 
 verdict = {"engine": "unknown", "route": "step R or build from source (nothing matched)", "details": {}}
 def done(engine, route, **details):
@@ -106,12 +124,12 @@ if has("renpy/") and has("game/"):
 # 5. LÖVE: a .love, or a fused exe (a zip with main.lua)
 for r in ext(".love"):
     n = zip_names(r)
-    if n and any(x.endswith("main.lua") for x in n): sign(f"LÖVE game file {r}"); done("love", "step E (LÖVE)", game=r, fused=False)
+    if n and any(x.endswith("main.lua") for x in n): sign(f"LÖVE game file {r}"); done("love", "step E (LÖVE)", game=r, fused=False, **love_version(os.path.join(root, r), root))
 for r in exes:
     n = zip_names(r)
     if n and any(x == "main.lua" or x.endswith("/main.lua") for x in n):
         sign(f"fused LÖVE exe {r} (zip with main.lua and {len(n)} entries)")
-        done("love", "step E (LÖVE): unzip the exe into game.love", game=r, fused=True)
+        done("love", "step E (LÖVE): unzip the exe into game.love", game=r, fused=True, **love_version(os.path.join(root, r), root))
 if (has("love.dll") or has("lovec.exe")) and has("game.love"):
     done("love", "step E (LÖVE)", game=has("game.love")[0], fused=False)
 # 6. RPG Maker MV/MZ (nw.js)

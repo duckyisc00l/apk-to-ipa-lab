@@ -1,7 +1,10 @@
 name: route-pc
-# Skill step C (Convert PC) end to end on free open-source PC games: download the PC build on the runner (C1),
-# unpack it (C2), name the engine by its signs (C3, ci/pc/detect_pc.py), then hand off to the engine's route.
-# Game files are never committed: only reports and screenshots go to r-pc-<name> branches.
+# Skill step C (Convert PC) end to end on free open-source PC games.
+#   plan: for each line of ci/pc/games.txt: download the PC build (C1), unpack it (C2), name the engine by its
+#         signs (C3, ci/pc/detect_pc.py), upload the unpacked game as artifact pc-game-<name>.
+#   then one job per engine hands the game to that engine's existing route workflow (workflow_call):
+#         gamemaker -> route-gamemaker.yml, love -> route-love.yml
+# Game files are never committed: only reports and screenshots go to r-pc-<name>[-ios] branches.
 on:
   push:
     branches: [pc-test]
@@ -12,43 +15,78 @@ concurrency: { group: route-pc, cancel-in-progress: false }
 jobs:
   plan:
     runs-on: ubuntu-24.04
-    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - id: m
-        run: |
-          python3 -I - <<'P' >> $GITHUB_OUTPUT
-          import json
-          rows = [l.strip().split("|") for l in open("ci/pc/games.txt") if l.strip() and not l.startswith("#")]
-          print("matrix=" + json.dumps({"include": [dict(name=r[0], repo=r[1], tag=r[2], asset=r[3], stage=r[4]) for r in rows]}))
-          P
-  lab:
-    needs: plan
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    env: { GH_TOKEN: "${{ github.token }}", NAME: "${{ matrix.name }}" }
+    timeout-minutes: 30
+    outputs:
+      gm: ${{ steps.p.outputs.gm }}
+      love: ${{ steps.p.outputs.love }}
+      other: ${{ steps.p.outputs.other }}
+    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - name: Tools
         run: |
           sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full innoextract file >/dev/null
-      - name: C1 download, C2 unpack, C3 detect
+          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full innoextract file zip unzip >/dev/null
+      - name: C1 download, C2 unpack, C3 detect (every game in ci/pc/games.txt)
+        id: p
         run: |
-          mkdir -p out
-          { ci/pc/get_release.sh "${{ matrix.repo }}" "${{ matrix.tag }}" '${{ matrix.asset }}' /tmp/dl/$NAME
-            f=$(find /tmp/dl/$NAME -type f | head -1)
-            ci/pc/unpack_pc.sh "$f" /tmp/game/$NAME
-            echo "--- top of the unpacked folder"; (cd /tmp/game/$NAME && find . -maxdepth 3 | head -60)
-            echo "--- detect"; python3 -I ci/pc/detect_pc.py /tmp/game/$NAME out/detect.json
-          } 2>&1 | tee out/pc.md
-      - name: Publish to branch r-pc-${{ matrix.name }}
+          mkdir -p out art; : > gm.json; : > love.json; : > other.json
+          while IFS='|' read -r name repo tag asset stage; do
+            case "$name" in ""|"#"*) continue;; esac
+            echo "=================== $name ($repo $tag)" | tee -a out/plan.md
+            { ci/pc/get_release.sh "$repo" "$tag" "$asset" "/tmp/dl/$name"
+              ci/pc/unpack_pc.sh "$(find /tmp/dl/$name -type f | head -1)" "/tmp/game/$name"
+              echo "--- top of the unpacked folder"; (cd "/tmp/game/$name" && find . -maxdepth 3 -not -path '*__MACOSX*' | head -50)
+              echo "--- detect"; python3 -I ci/pc/detect_pc.py "/tmp/game/$name" "/tmp/game/$name.json"
+            } 2>&1 | tee -a out/plan.md
+            eng=$(python3 -I -c "import json;print(json.load(open('/tmp/game/$name.json'))['engine'])")
+            mkdir -p art/$name; cp -R "/tmp/game/$name/." art/$name/; cp "/tmp/game/$name.json" art/$name/detect.json
+            size=$(python3 -I -c "import json;print(json.load(open('/tmp/game/$name.json'))['details'].get('window',''))")
+            jobs=linux; [ "$stage" = ios ] && jobs=both
+            row="{\"name\":\"$name\",\"size\":\"$size\",\"jobs\":\"$jobs\",\"engine\":\"$eng\"}"
+            case "$eng" in
+              gamemaker) echo "$row" >> gm.json;;
+              love)
+                game=$(python3 -I -c "import json;print(json.load(open('/tmp/game/$name.json'))['details']['game'])")
+                ci/pc/make_love.sh "/tmp/game/$name/$game" "art/$name/game.love" 2>&1 | tee -a out/plan.md
+                echo "$row" >> love.json;;
+              *) echo "$row" >> other.json;;
+            esac
+          done < ci/pc/games.txt
+          for k in gm love other; do python3 -I -c "
+          import json,sys
+          rows=[json.loads(l) for l in open('$k.json') if l.strip()]
+          print('$k='+json.dumps({'include':rows}) if rows else '$k=')" >> $GITHUB_OUTPUT; done
+          cat $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: pc-games, path: art, retention-days: 7 }
+      - name: Publish the plan to branch r-pc-plan
         if: always()
         run: |
           mkdir -p /tmp/r && cp -R out/. /tmp/r/
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
-          git checkout -q --orphan r-pc-$NAME && git rm -rfq . && rm -rf ci out
-          cp -R /tmp/r/. . && git add -A && git commit -qm "pc $NAME ${{ github.run_number }}" && git push -qf origin r-pc-$NAME
+          git checkout -q --orphan r-pc-plan && git rm -rfq . && rm -rf ci out art
+          cp -R /tmp/r/. . && git add -A && git commit -qm "pc plan ${{ github.run_number }}" && git push -qf origin r-pc-plan
+  gamemaker:
+    needs: plan
+    if: needs.plan.outputs.gm != ''
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.gm) }}
+    uses: ./.github/workflows/route-gamemaker.yml
+    permissions: { contents: write }
+    with:
+      pc_name: ${{ matrix.name }}
+      jobs: ${{ matrix.jobs }}
+      game_size: ${{ matrix.size }}
+  love:
+    needs: plan
+    if: needs.plan.outputs.love != ''
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.love) }}
+    uses: ./.github/workflows/route-love.yml
+    permissions: { contents: write }
+    with:
+      pc_name: ${{ matrix.name }}
+      jobs: ${{ matrix.jobs }}

@@ -11,15 +11,24 @@ on:
       taps: { default: "", description: "Simulator steps, tap X Y in game pixels, ';'-separated (empty = the chess moves below)" }
       game_size: { default: "1080x2160", description: "the game's real window size, for tap positions (the data file may say 100x100)" }
       orientation: { default: "auto", description: "auto (from AndroidManifest.xml), portrait or landscape" }
+  workflow_call:   # route-pc.yml: the game comes from a PC build (artifact pc-game) instead of an APK
+    inputs:
+      repo: { type: string, default: "" }
+      jobs: { type: string, default: "linux" }
+      taps: { type: string, default: "" }
+      game_size: { type: string, default: "" }
+      orientation: { type: string, default: "auto" }
+      pc_name: { type: string, default: "", description: "set by route-pc.yml: game name; the data file is in artifact pc-game" }
   push:
     branches: [main]
     paths: [".github/workflows/route-gamemaker.yml", "ci/gamemaker/**"]
 permissions:
   contents: write
 concurrency:
-  group: route-gamemaker
-  cancel-in-progress: true
+  group: route-gamemaker-${{ inputs.pc_name }}
+  cancel-in-progress: ${{ inputs.pc_name == '' }}
 env:
+  PC: ${{ inputs.pc_name }}
   REPO: ${{ inputs.repo || 'Ahmadrezadl/legendary-chess' }}
   GH_TOKEN: ${{ github.token }}
 jobs:
@@ -29,7 +38,16 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: env.PC != ''
+        with: { name: pc-games, path: pcgame }
+      - name: PC build - find the data file (unpacked by route-pc.yml)
+        if: env.PC != ''
+        run: |
+          mkdir -p out; data=$(find pcgame/$PC -name data.win -o -name game.unx | head -1); echo "DATA=$data" >> $GITHUB_ENV
+          echo "data file: $data" | tee -a out/gamemaker.md; cat pcgame/$PC/detect.json 2>/dev/null | tee -a out/gamemaker.md
       - name: Download the APK and find the data file
+        if: env.PC == ''
         run: |
           echo "$REPO" > /tmp/one.txt; CANDIDATES=/tmp/one.txt MAX_GAMES=1 python3 ci/scout.py
           python3 ci/detect.py dl work
@@ -73,6 +91,7 @@ jobs:
           echo "unknown functions: $(grep -c . out/unknown-functions.txt)" | tee -a out/gamemaker.md
           ls -la out/*.png 2>/dev/null | tee -a out/gamemaker.md
       - name: Tap test (mouse clicks through xdotool, under gdb so a crash prints a backtrace)
+        if: env.PC == ''
         timeout-minutes: 6   # gdb ignores the stop signal while the game runs: kill it outright
         run: |
           BIN=$(find engine/build -maxdepth 2 -type f -perm -u+x -name 'butterscotch*' | head -1)
@@ -88,13 +107,14 @@ jobs:
           click 120 1700; sleep 2; import -window root out/tap-4-reset.png   # Reset pops the undo history (variable_clone copies)
           sleep 3; pkill -9 -f butterscotch || true; pkill -9 gdb || true; pkill -9 Xvfb || true; sleep 2
           echo "tap test: $(grep -c . out/tap-gdb.log) log lines; signals: $(grep -E 'SIG|signal' out/tap-gdb.log | head -3 | tr '\n' ' ')" | tee -a out/gamemaker.md
-      - name: Publish to branch r-gamemaker
+      - name: Publish to branch r-gamemaker (r-pc-NAME for a PC build)
         if: always()
         run: |
+          B=r-gamemaker; [ -n "$PC" ] && B=r-pc-$PC
           mkdir -p /tmp/r && cp out/*.md out/*.txt out/*.png /tmp/r/ 2>/dev/null; for f in out/*.log; do tail -80 "$f" > /tmp/r/$(basename "$f"); done
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
-          git checkout --orphan r-gamemaker && git rm -rfq . && rm -rf ci dl work out engine
-          cp -r /tmp/r/. . && git add -A && git commit -qm "gamemaker ${{ github.run_number }}" && git push -f origin r-gamemaker
+          git checkout --orphan $B && git rm -rfq . && rm -rf ci dl work out engine pcgame
+          cp -r /tmp/r/. . && git add -A && git commit -qm "gamemaker ${{ github.run_number }}" && git push -f origin $B
 
   ios:
     if: contains(inputs.jobs, 'ios') || contains(inputs.jobs, 'both')   # Mac minutes: only when asked
@@ -107,7 +127,16 @@ jobs:
       ORIENT: ${{ inputs.orientation || 'auto' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: env.PC != ''
+        with: { name: pc-games, path: pcgame }
+      - name: PC build - find the data file (unpacked by route-pc.yml)
+        if: env.PC != ''
+        run: |
+          data=$(find pcgame/$PC -name data.win -o -name game.unx | head -1); echo "DATA=$data" >> $GITHUB_ENV
+          mkdir -p out/sim; echo "data file: $data ($(du -h "$data" | cut -f1))" | tee out/ios.md
       - name: Download the APK and find the data file
+        if: env.PC == ''
         run: |
           echo "$REPO" > /tmp/one.txt; CANDIDATES=/tmp/one.txt MAX_GAMES=1 python3 ci/scout.py > /dev/null
           python3 ci/detect.py dl work > /dev/null
@@ -146,12 +175,13 @@ jobs:
           if [ "$ORIENT" = auto ] && [ -n "$man" ]; then ORIENT=$(python3 -I ci/gamemaker/orientation.py "$man" "$DATA" 2>> out/ios.md); fi
           if [ "$ORIENT" != portrait ] && [ "$ORIENT" != landscape ]; then ORIENT=$([ "$GH" -gt "$GW" ] && echo portrait || echo landscape); fi
           echo "orientation: $ORIENT (manifest: ${man:-none})" | tee -a out/ios.md
-          NAME=$(basename "$REPO"); BID="lab.gamemaker.$(echo "$NAME" | tr -cd 'a-zA-Z0-9')"
+          NAME=$(basename "$REPO"); [ -n "$PC" ] && NAME=$PC; BID="lab.gamemaker.$(echo "$NAME" | tr -cd 'a-zA-Z0-9')"
           for kind in device sim; do
             if [ $kind = device ]; then sdk=iphoneos; target=arm64-apple-ios15.0; plat=iPhoneOS
             else sdk=iphonesimulator; target=x86_64-apple-ios15.0-simulator; plat=iPhoneSimulator; fi
             APP=app-$kind/Payload/App.app; mkdir -p "$APP"
             cp -R "$(dirname "$DATA")" "$APP/game"     # the data file and the files next to it (sounds, included files), unchanged
+            find "$APP/game" \( -name '*.exe' -o -name '*.dll' -o -name '*.dylib' \) -delete   # PC builds: Windows programs have no use on iPhone
             xcrun -sdk $sdk clang -target $target -isysroot "$(xcrun --sdk $sdk --show-sdk-path)" -fobjc-arc -O2 \
               -Ici/gamemaker/ios ci/gamemaker/ios/main.m -Wl,-all_load $(find build-$kind -name '*.a') -lc++ \
               -framework UIKit -framework Foundation -framework QuartzCore -framework OpenGLES -framework CoreGraphics \
@@ -202,10 +232,11 @@ jobs:
           E
           cat out/sim/steps.txt | tee -a out/ios.md
           ci/sim/run.sh app-sim/Payload/App.app out/sim 20 out/sim/steps.txt; echo "sim exit $?" | tee -a out/ios.md
-      - name: Publish to branch r-gamemaker-ios
+      - name: Publish to branch r-gamemaker-ios (r-pc-NAME-ios for a PC build)
         if: always()
         run: |
+          B=r-gamemaker-ios; [ -n "$PC" ] && B=r-pc-$PC-ios
           mkdir -p /tmp/r && cp -R out/. /tmp/r/; for f in out/*.log; do tail -120 "$f" > /tmp/r/$(basename "$f"); done
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
-          git checkout -q --orphan r-gamemaker-ios && git rm -rfq . && rm -rf ci dl work out engine build-* app-*
-          cp -R /tmp/r/. . && git add -A && git commit -qm "gamemaker ios ${{ github.run_number }}" && git push -qf origin r-gamemaker-ios
+          git checkout -q --orphan $B && git rm -rfq . && rm -rf ci dl work out engine build-* app-* pcgame
+          cp -R /tmp/r/. . && git add -A && git commit -qm "gamemaker ios ${{ github.run_number }}" && git push -qf origin $B
