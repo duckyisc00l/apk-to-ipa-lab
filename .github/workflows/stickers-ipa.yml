@@ -1,0 +1,56 @@
+name: stickers-ipa
+# Claude Stickers: 10 WhatsApp sticker packs (stickers/App/Packs) in a small SwiftUI app
+# that hands each pack to WhatsApp (pasteboard + whatsapp://stickerPack). Unsigned IPA + a
+# Simulator screenshot go to release stickers-build-<run>.
+on:
+  push:
+    branches: [main]
+    paths: ["stickers/**", ".github/workflows/stickers-ipa.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stickers-ipa
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults: { run: { working-directory: stickers } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build unsigned IPA
+        run: |
+          set -o pipefail
+          xcodebuild -project ClaudeStickers.xcodeproj -scheme ClaudeStickers -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -40
+          app=build/Build/Products/Release-iphoneos/ClaudeStickers.app
+          test -f "$app/ClaudeStickers" && file "$app/ClaudeStickers"
+          ls "$app/Packs" | head; ls "$app/Packs/pack-01" | wc -l
+          mkdir Payload && cp -R "$app" Payload/ && zip -qry ClaudeStickers.ipa Payload && ls -la ClaudeStickers.ipa
+      - name: Simulator check
+        continue-on-error: true
+        run: |
+          set -x
+          xcodebuild -project ClaudeStickers.xcodeproj -scheme ClaudeStickers -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
+            ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build | tail -5
+          app=$(pwd)/simbuild/Build/Products/Debug-iphonesimulator/ClaudeStickers.app
+          codesign --force --sign - --timestamp=none "$app"
+          udid=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$udid"; sleep 20
+          xcrun simctl install "$udid" "$app"
+          xcrun simctl launch "$udid" com.duckyisc00l.claudestickers; sleep 15
+          xcrun simctl io "$udid" screenshot "$(pwd)/sim-packs.png"
+          xcrun simctl spawn "$udid" launchctl list | grep -i claudestickers && echo "STILL RUNNING"
+      - name: Release
+        run: |
+          files="ClaudeStickers.ipa"; [ -f sim-packs.png ] && files="$files sim-packs.png"
+          gh release create "stickers-build-${{ github.run_number }}" $files \
+            --title "Claude Stickers build ${{ github.run_number }}" \
+            --notes "Unsigned IPA. Install with SideStore / LiveContainer / Sideloadly, open it and tap Add on each pack."
