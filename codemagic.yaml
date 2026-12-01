@@ -18,3 +18,14 @@ workflows:
           echo "exit: ${PIPESTATUS[0]}" | tee -a out/cm-job.txt
     artifacts:
       - out/**
+  stickers:
+    name: Claude Stickers IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build Claude Stickers
+        script: bash ci/cm/stickers.sh
+    artifacts:
+      - out/**

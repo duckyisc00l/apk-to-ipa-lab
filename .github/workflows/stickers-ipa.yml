@@ -3,9 +3,6 @@ name: stickers-ipa
 # that hands each pack to WhatsApp (pasteboard + whatsapp://stickerPack). Unsigned IPA + a
 # Simulator screenshot go to release stickers-build-<run>.
 on:
-  push:
-    branches: [main]
-    paths: ["stickers/**", ".github/workflows/stickers-ipa.yml"]
   workflow_dispatch:
 permissions:
   contents: write
