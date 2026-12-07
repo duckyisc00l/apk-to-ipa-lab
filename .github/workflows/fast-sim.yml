@@ -16,6 +16,7 @@ jobs:
   arm:
     runs-on: macos-15
     timeout-minutes: 30
+    continue-on-error: true   # GitHub cancels it after ~15 min when no Apple-chip Mac is free; the intel job has run by then
     env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: arm, OTHER: intel }
     steps:
       - uses: actions/checkout@v4
