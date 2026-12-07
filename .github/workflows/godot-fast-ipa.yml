@@ -38,7 +38,7 @@ jobs:
           echo "runner=$r" >> "$GITHUB_OUTPUT"
           base="https://github.com/godotengine/godot-builds/releases/download/$TAG"
           if [ "$major" = 4 ]; then curl -sSLf -o g.zip "$base/Godot_v${TAG}_linux.x86_64.zip"; tdir="$HOME/.local/share/godot/export_templates/${V}.stable"
-          else curl -sSLf -o g.zip "$base/Godot_v${TAG}_x11.64.zip"; tdir="$HOME/.local/share/godot/templates/${V}.stable"; sudo apt-get install -y -qq xvfb > /dev/null; fi
+          else curl -sSLf -o g.zip "$base/Godot_v${TAG}_x11.64.zip"; tdir="$HOME/.local/share/godot/templates/${V}.stable"; { sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq xvfb > /dev/null; }; fi
           unzip -q g.zip; GB=$(ls -d "$PWD"/Godot_v* | grep -v '\.zip$' | head -1); chmod +x "$GB"
           curl -sSLf -o tpz.zip "$base/Godot_v${TAG}_export_templates.tpz" && unzip -q tpz.zip -d /tmp/tpz && mkdir -p "$tdir" && cp -R /tmp/tpz/templates/. "$tdir/"
           pip install -q --break-system-packages pillow 2>&1 | tail -1
