@@ -54,7 +54,7 @@ jobs:
           methods=$(python3 -c "import re,json,sys;t=open(sys.argv[1],errors='ignore').read();print(json.dumps(sorted(set(re.findall(r'\.native\.([A-Za-z_]\w*)\(',t))|set(re.findall(r'NativeModules\.\w+\.([A-Za-z_]\w*)\(',t)))))" rn/main.jsbundle)
           python3 -c "import sys;s=open(sys.argv[1]).read().replace('__STUBS__',sys.argv[2]).replace('__METHODS__',sys.argv[3]);open(sys.argv[4],'w').write(s)" ci/rn/stub-prelude.js "$stubs" "$methods" rn/prelude.js
           k=$(printf '%s|%s|%s|%s' "$V" "$kind" "$inst" "$(sha1sum ci/fast/rn_runtime_name.py ci/rn/hermes-prelude.py | cut -c1-12 | tr '\n' ' ')" | sha1sum | cut -c1-10)
-          key="rn-$V-$kind-$k"
+          key="rn-$V-$(printf %s "$kind" | tr -cd 'A-Za-z0-9')-$k"   # asset names: letters, digits, dots and dashes only
           { echo "hostv=$V"; echo "key=$key"; echo "install=$inst"; } >> "$GITHUB_OUTPUT"
           if ci/fast/shells.sh has "$key.zip"; then h=true; else h=false; fi; echo "have=$h" >> "$GITHUB_OUTPUT"
           echo "- RN $rn_version ($kind) on host $V; add-ons: ${inst:-none}; shell $key: $([ $h = true ] && echo prebuilt || echo 'building it once now')" | tee -a out/rn.md
