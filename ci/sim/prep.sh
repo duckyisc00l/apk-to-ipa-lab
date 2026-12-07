@@ -22,6 +22,8 @@ command -v timeout > /dev/null || timeout() { local s="$1"; shift; perl -e 'alar
 # build it took 10 minutes on macos-15 and made the build itself 9x slower on Intel (lab, December 2026).
 # Without SIM_PREP_BOOT=1 run.sh boots it after the build, as before.
 want_boot=${SIM_PREP_BOOT:-0}
+# written at once, so run.sh waits for this boot even before the (slow, ~2 min on a fresh runner) device list is back
+[ "$want_boot" = 1 ] && echo "${SIM_DEVICE:-}" > "$P/boot.wanted"
 [ "$want_boot" = 1 ] && (
 
   UDID=$(xcrun simctl list devices available -j | SIM_DEVICE="${SIM_DEVICE:-}" python3 -c "
