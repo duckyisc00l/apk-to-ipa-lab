@@ -49,7 +49,7 @@ for rt in reversed(rts):
 
 # 3. the recording's frame grabber, compiled once
 (
-  timeout 300 swiftc -O "$HERE/frames.swift" -o "$P/frames" > "$P/frames.log" 2>&1 && log "frames.swift compiled" || log "frames.swift compile failed (run.sh uses 'swift' instead)"
+  timeout 300 xcrun -sdk macosx swiftc -O "$HERE/frames.swift" -o "$P/frames" > "$P/frames.log" 2>&1 && log "frames.swift compiled" || log "frames.swift compile failed (run.sh uses 'swift' instead)"
   touch "$P/frames.done"
 ) &
 
