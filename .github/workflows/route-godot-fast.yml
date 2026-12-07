@@ -108,7 +108,7 @@ jobs:
           mkdir -p blank export
           if [ "$MAJOR" = 4 ]; then
             mm=$(echo "$V" | grep -oE '^[0-9]+\.[0-9]+')
-            printf 'config_version=5\n\n[application]\n\nconfig/name="Game"\nconfig/features=PackedStringArray("%s", "Mobile")\n\n[rendering]\n\nrenderer/rendering_method="mobile"\n' "$mm" > blank/project.godot
+            printf 'config_version=5\n\n[application]\n\nconfig/name="Game"\nconfig/features=PackedStringArray("%s", "Mobile")\n\n[rendering]\n\nrenderer/rendering_method="mobile"\ntextures/vram_compression/import_etc2_astc=true\n' "$mm" > blank/project.godot
           else
             printf 'config_version=4\n\n[application]\n\nconfig/name="Game"\n' > blank/project.godot
           fi
