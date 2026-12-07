@@ -8,6 +8,8 @@ on:
     inputs:
       repo: { description: "owner/repo with an APK release", default: "devhubapp/devhub" }
       tag: { description: "release tag (blank = latest with an APK)", default: "" }
+      sim: { description: "run it in the iPhone Simulator (prebuilt Simulator host, no compile)", type: boolean, default: true }
+      sim_steps: { description: "optional ci/sim steps file", default: "" }
 permissions:
   contents: write
 concurrency:
@@ -25,6 +27,7 @@ jobs:
       key: ${{ steps.k.outputs.key }}
       install: ${{ steps.k.outputs.install }}
       have: ${{ steps.k.outputs.have }}
+      have_sim: ${{ steps.k.outputs.have_sim }}
     steps:
       - uses: actions/checkout@v4
       - id: i
@@ -57,12 +60,14 @@ jobs:
           key="rn-$V-$(printf %s "$kind" | tr -cd 'A-Za-z0-9')-$k"   # asset names: letters, digits, dots and dashes only
           { echo "hostv=$V"; echo "key=$key"; echo "install=$inst"; } >> "$GITHUB_OUTPUT"
           if ci/fast/shells.sh has "$key.zip"; then h=true; else h=false; fi; echo "have=$h" >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "$key-sim.zip"; then echo "have_sim=true" >> "$GITHUB_OUTPUT"; else echo "have_sim=false" >> "$GITHUB_OUTPUT"; fi
           echo "- RN $rn_version ($kind) on host $V; add-ons: ${inst:-none}; shell $key: $([ $h = true ] && echo prebuilt || echo 'building it once now')" | tee -a out/rn.md
       - uses: actions/upload-artifact@v4
         with: { name: rn, path: "rn\nstart.env\nout" }
   shell:
     needs: inspect
-    if: needs.inspect.outputs.have != 'true'
+    # builds whichever host is missing: the phone one, the Simulator one (inputs.sim), or both, on one set of pods
+    if: needs.inspect.outputs.have != 'true' || (inputs.sim != false && needs.inspect.outputs.have_sim != 'true')
     runs-on: macos-15-intel
     timeout-minutes: 120
     env:
@@ -105,6 +110,7 @@ jobs:
           [ "$KIND" = hermes ] && python3 -I ../../ci/rn/hermes-prelude.py "$f"
           python3 -I ../../ci/fast/rn_runtime_name.py "$f"
       - name: Build the host once (arm64, unsigned, no debug symbols)
+        if: needs.inspect.outputs.have != 'true'
         run: |
           y=Host/node_modules/react-native/ReactCommon/yoga/yoga/Yoga.cpp; [ -f "$y" ] && sed -i '' -E 's/(hadOverflow\(\)) \|$/\1 ||/' "$y"
           [ -f "$y" ] && cp "$y" Host/ios/Pods/Yoga/yoga/Yoga.cpp 2>/dev/null || true
@@ -119,6 +125,22 @@ jobs:
           vi=../node_modules/react-native-vector-icons/Fonts; [ -d "$vi" ] && cp "$vi"/*.ttf "$app/"
           (cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/$KEY.zip" "$(basename "$app")")
           cd "$GITHUB_WORKSPACE" && ci/fast/shells.sh put "$KEY.zip"
+      - name: Build the Simulator host once (x86_64 only, as old React Native pods have no arm64 Simulator slices)
+        if: inputs.sim != false && needs.inspect.outputs.have_sim != 'true'
+        run: |
+          y=Host/node_modules/react-native/ReactCommon/yoga/yoga/Yoga.cpp; [ -f "$y" ] && sed -i '' -E 's/(hadOverflow\(\)) \|$/\1 ||/' "$y"
+          [ -f "$y" ] && cp "$y" Host/ios/Pods/Yoga/yoga/Yoga.cpp 2>/dev/null || true
+          cd Host/ios; ws=$(ls -d *.xcworkspace | head -1)
+          export CCC_OVERRIDE_OPTIONS='^-D_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION=1'
+          set -o pipefail
+          SKIP_BUNDLING=1 xcodebuild -workspace "$ws" -scheme Host -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath simbuild ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 \
+            | grep -E "error:|\*\* BUILD|Undefined symbols" | sort -u | head -40 | tee /tmp/b.txt; grep -q "BUILD SUCCEEDED" /tmp/b.txt
+          app=$(find simbuild/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          vi=../node_modules/react-native-vector-icons/Fonts; [ -d "$vi" ] && cp "$vi"/*.ttf "$app/"
+          (cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/$KEY-sim.zip" "$(basename "$app")")
+          cd "$GITHUB_WORKSPACE" && ci/fast/shells.sh put "$KEY-sim.zip"
   pack:
     needs: [inspect, shell]
     if: always() && needs.inspect.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped')
@@ -153,7 +175,23 @@ jobs:
           ICON=(); [ -f g/rn/icon.png ] && ICON=(--icon g/rn/icon.png)
           python3 ci/fast/pack.py --shell "shell/$KEY.zip" --out RN.ipa --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
             --merge fill --set "RNModuleName=$app_name" --set "UIAppFonts=$FONTS" "${ICON[@]}" | tee -a g/out/rn.md
+          if [ "${{ inputs.sim }}" != false ] && ci/fast/shells.sh has "$KEY-sim.zip"; then   # same fill in the Simulator host
+            ci/fast/shells.sh get "$KEY-sim.zip" shell
+            python3 ci/fast/pack.py --shell "shell/$KEY-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+              --merge fill --set "RNModuleName=$app_name" --set "UIAppFonts=$FONTS" > /dev/null
+          fi
           . g/start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/rn.md
           cat g/out/rn.md >> "$GITHUB_STEP_SUMMARY"
           gh release create "rnfast-${{ github.run_number }}" RN.ipa -R "${{ github.repository }}" --prerelease \
             --notes "Unsigned IPA from the fast React Native route (host $KEY reused, no compile)."
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('sim/app.zip') != ''
+        with: { name: rn-sim-app, path: sim/app.zip }
+  sim:
+    needs: pack
+    if: always() && inputs.sim != false && needs.pack.result == 'success'
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: rn-sim-app
+      wait: 40
+      steps_file: ${{ inputs.sim_steps }}

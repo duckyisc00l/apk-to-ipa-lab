@@ -52,12 +52,21 @@ jobs:
             SWIFT_COMPILATION_MODE=wholemodule CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build 2>&1 | grep -E "error:|\*\* BUILD" | tee build.txt
           grep -q "BUILD SUCCEEDED" build.txt
+      - name: Compile the Simulator shell too (arm64 + x86_64, for the fast routes' Simulator check)
+        run: |
+          cd shell; set -o pipefail
+          TERM=dumb xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath simdd ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | grep -E "error:|\*\* BUILD" | tee simbuild.txt
+          grep -q "BUILD SUCCEEDED" simbuild.txt
+          cd simdd/Build/Products/Release-iphonesimulator && lipo -archs App.app/App && zip -qry "$GITHUB_WORKSPACE/web-shell-sim.zip" App.app
       - name: Publish shell
         run: |
           cd shell/dd/Build/Products/Release-iphoneos && plutil -p App.app/Info.plist | head -40
           zip -qry "$GITHUB_WORKSPACE/web-shell.zip" App.app && cd "$GITHUB_WORKSPACE"
           gh release view web-shell > /dev/null 2>&1 || gh release create web-shell --prerelease \
             --title "Prebuilt web shell" --notes "ci/web/template compiled once. Used by route-web-fast.yml. Rebuilt when the template changes."
-          gh release upload web-shell web-shell.zip --clobber
+          gh release upload web-shell web-shell.zip web-shell-sim.zip --clobber
       - name: Test the fast route on the lab apps
         run: gh workflow run route-web-fast.yml -R "${{ github.repository }}" --ref main

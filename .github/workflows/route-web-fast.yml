@@ -13,6 +13,10 @@ on:
         description: "Short name for the IPA file and bundle ID (letters only)"
         required: false
         default: "WebApp"
+      sim:
+        description: "run each app in the iPhone Simulator (prebuilt Simulator shell, no compile)"
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -75,6 +79,9 @@ jobs:
       - name: Make the IPA without Xcode
         run: |
           python3 ci/fast/inject.py shell/web-shell.zip proj "$APP_NAME.ipa" | tee -a out/make.md
+          if [ "${{ inputs.sim }}" != false ] && gh release download web-shell -p web-shell-sim.zip -D shell 2>/dev/null; then
+            mkdir -p sim && python3 ci/fast/inject.py shell/web-shell-sim.zip proj sim/app.zip > /dev/null   # same app, Simulator shell
+          fi
           SECS=$(( $(date +%s) - START ))
           { echo "### $APP_NAME"; cat out/make.md; echo; echo "Shell to IPA: **${SECS}s** (no Xcode)"; } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish IPA
@@ -84,3 +91,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "fast-logs-${{ matrix.app.name }}", path: out }
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('sim/app.zip') != ''
+        with: { name: "web-sim-app-${{ matrix.app.name }}", path: sim/app.zip }
+  sim:
+    needs: [plan, ipa]
+    if: always() && inputs.sim != false && needs.ipa.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: web-sim-app-${{ matrix.app.name }}
+      wait: 30
