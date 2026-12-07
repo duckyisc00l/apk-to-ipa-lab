@@ -28,7 +28,10 @@ UDID=$(xcrun simctl list devices available -j | SIM_DEVICE="${SIM_DEVICE:-}" pyt
 import json,os,sys,re
 d=json.load(sys.stdin)['devices']; want=os.environ['SIM_DEVICE']
 rts=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in re.findall(r'\d+',k)])
-for rt in reversed(rts):
+# Intel Macs boot an older iOS faster (lab: iOS 18.5 in 221 s, iOS 26.2 in 363 s); Apple-chip Macs the newest
+# (56 s vs 67 s). SIM_RUNTIME=newest|oldest overrides.
+order=os.environ.get('SIM_RUNTIME') or ('oldest' if os.uname().machine=='x86_64' else 'newest')
+for rt in (rts if order=='oldest' else list(reversed(rts))):
     ph=[x for x in d[rt] if x['name'].startswith('iPhone') and want in x['name']]
     if ph: print(ph[-1]['udid']); break")
 fi
