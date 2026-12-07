@@ -9,7 +9,7 @@ on:
       asset: { description: "regex for the APK asset name", default: "Android\\.apk$" }
       slug: { description: "short name (branch r-ue5-<slug>)", default: "weltall" }
       level: { description: "level JSON to rebuild (blank: the one with the most meshes)", default: "" }
-      ipa: { description: "also build the IPA and run the Simulator", type: boolean, default: false }
+      ipa: { description: "full Mac build: export + xcodebuild + Simulator run (the fast IPA is always made)", type: boolean, default: false }
 permissions:
   contents: write
 concurrency:
@@ -88,6 +88,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: rebuild-logs, path: out }
+  ipa_fast:
+    needs: rebuild
+    uses: ./.github/workflows/godot-fast-ipa.yml
+    with:
+      project_artifact: godot-project
+      godot_tag: ${{ needs.rebuild.outputs.godot }}
+      name: ${{ inputs.slug }}
+      bundle_id: com.duckyisc00l.${{ inputs.slug }}
   ipa:
     needs: rebuild
     if: inputs.ipa
@@ -136,7 +144,7 @@ jobs:
           path: Rebuilt.ipa
           retention-days: 3
   publish:
-    needs: [rebuild, ipa]
+    needs: [rebuild, ipa, ipa_fast]
     if: always()
     runs-on: ubuntu-latest
     steps:

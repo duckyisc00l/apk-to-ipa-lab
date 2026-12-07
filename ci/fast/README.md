@@ -12,6 +12,7 @@ A Mac is only used the first time an engine version (or React Native add-on set)
 | `route-godot-fast` | `<name>.pck`, exported on Linux with the same Godot + iOS preset | `godot-<version>` |
 | `route-renpy-fast` | `base/game/` | `renpy-<version>` |
 | `route-gamemaker-fast` | `game/` (data file + files beside it) | `gamemaker-<Butterscotch commit>-<hash of ci/gamemaker>` |
+| `route-unreal-rebuild`, `route-unreal-ue5` | level rebuilt as a Godot 4 project → its `.pck` (via the reusable `godot-fast-ipa.yml`) | `godot-<version>` |
 | `route-rn-fast` | `main.jsbundle`, `prelude.js`, images, fonts; module name via `RNModuleName` | `rn-<RN version>-<engine>-<hash of add-ons>` |
 
 Every fast route is `prep` (Linux) → `shell` (Mac, skipped when the shell exists) → `pack` (Linux).

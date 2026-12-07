@@ -5,6 +5,8 @@ name: route-unreal-rebuild
 # The game's license isn't stated, so the IPA is kept as a run artifact, not a public release.
 on:
   workflow_dispatch:
+    inputs:
+      mac_build: { description: "yes = the old full Mac export + xcodebuild + Simulator run (default: fast IPA, no compile)", default: "" }
 permissions:
   contents: write
 concurrency:
@@ -80,8 +82,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: rebuild-logs, path: out }
+  ipa_fast:
+    needs: rebuild
+    if: inputs.mac_build == ''
+    uses: ./.github/workflows/godot-fast-ipa.yml
+    with:
+      project_artifact: godot-project
+      godot_tag: ${{ needs.rebuild.outputs.godot }}
+      name: Wanderer
+      bundle_id: com.duckyisc00l.wanderer
   ipa:
     needs: rebuild
+    if: inputs.mac_build != ''
     runs-on: macos-26   # Godot 4.7's iOS templates use iOS 26 APIs: they need Xcode 26, which macos-15 images don't have
     timeout-minutes: 60
     env:
@@ -124,7 +136,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: Wanderer-ipa, path: Wanderer.ipa, retention-days: 3 }
   publish:
-    needs: [rebuild, ipa]
+    needs: [rebuild, ipa, ipa_fast]
     if: always()
     runs-on: ubuntu-latest
     steps:
