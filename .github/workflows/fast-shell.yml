@@ -4,6 +4,11 @@ name: fast-shell
 # Reruns by itself whenever the template changes, so fixes there reach every fast IPA.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner label (macos-15-intel is a separate pool when Apple Silicon is busy)"
+        required: false
+        default: macos-latest
   push:
     branches: [main]
     paths: ["ci/web/template/**", "ci/fast/**", ".github/workflows/fast-shell.yml"]
@@ -15,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   shell:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
