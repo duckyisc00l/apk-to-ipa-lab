@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
-        run: (nohup ci/sim/prep.sh > /dev/null 2>&1 &)
+        run: (SIM_PREP_BOOT=1 nohup ci/sim/prep.sh > /dev/null 2>&1 &)   # nothing is built in this job: boot right away
       - uses: actions/download-artifact@v4
         with: { name: "${{ inputs.app_artifact }}", path: simapp }
       - name: Run it in the iPhone Simulator (launch, screenshots, crash check)
