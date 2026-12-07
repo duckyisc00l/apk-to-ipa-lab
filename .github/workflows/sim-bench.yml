@@ -17,6 +17,7 @@ jobs:
       - name: Boot, then time the first app launch
         env: { WHICH: "${{ matrix.runtime }}" }
         run: |
+          trap 'cat "$GITHUB_STEP_SUMMARY" | sed "s/^/BENCH /"' EXIT
           echo "### ${{ matrix.runner }} / $WHICH runtime" >> "$GITHUB_STEP_SUMMARY"
           { sysctl -n machdep.cpu.brand_string; sysctl -n hw.ncpu; xcodebuild -version | head -1; } | tr '\n' ' ' | sed 's/^/- machine: /' >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"
           read UDID RT NAME < <(xcrun simctl list devices available -j | WHICH=$WHICH python3 -c "
