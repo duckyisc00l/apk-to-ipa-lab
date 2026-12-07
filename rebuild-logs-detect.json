@@ -1,0 +1,36 @@
+[
+ {
+  "libs": [
+   "gdbserver",
+   "libUE4.so",
+   "libgnustl_shared.so",
+   "libgvr.so"
+  ],
+  "engine": "Unreal",
+  "variant": "UE4",
+  "engine_id": "unreal",
+  "tags": [
+   "unreal",
+   "ue4"
+  ],
+  "evidence": [
+   "libUE4.so"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "X",
+   "what": "rebuild in Godot with the game's own assets"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "ankitpassi141__Wanderer-VR",
+  "file": "MadTitans_WandererVR.apk",
+  "notes": [
+   "OBB main.obb.png: zip, unpacked to all/obb/"
+  ],
+  "root": "work/ankitpassi141__Wanderer-VR",
+  "protection": []
+ }
+]
