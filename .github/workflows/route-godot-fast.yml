@@ -50,8 +50,10 @@ jobs:
           curl -sSL -o gdre.zip "$url" && unzip -qo gdre.zip -d gdre
           bin=$(find gdre -type f \( -name 'gdre_tools*x86_64' -o -name 'gdre_tools.x86_64' \) | head -1); chmod +x "$bin"
           "$bin" --headless --recover=game.apk --output="$PWD/proj" > out/gdre.log 2>&1 || true
-          cs=$(find proj -name '*.cs' | wc -l); gx=$(find proj -name '*.gdextension' -o -name '*.gdnlib' | wc -l)
-          echo "- recovered: $(find proj -type f | wc -l) files, C# $cs, native extensions $gx" | tee -a out/godot.md
+          cs=$(find proj -name '*.cs' | wc -l)
+          # native plugins only matter when they have an iPhone library (desktop-only ones, e.g. Steam, are left out of iOS exports)
+          gx=$(find proj \( -name '*.gdextension' -o -name '*.gdnlib' \) -exec grep -liE '^\s*"?ios' {} + 2>/dev/null | wc -l)
+          echo "- recovered: $(find proj -type f | wc -l) files, C# $cs, native extensions with iOS code $gx" | tee -a out/godot.md
           if [ "$cs" != 0 ] || [ "$gx" != 0 ]; then
             echo "::error::This game has C# or native extensions: they must be compiled. Use route-godot."; exit 1
           fi

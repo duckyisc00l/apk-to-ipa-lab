@@ -1,0 +1,159 @@
+name: route-rn-fast
+# React Native without a compile per app. The host app depends only on (React Native version, Hermes or not,
+# native add-on set), so it is built ONCE per combination (job "shell") and stored as engine-shells/rn-<key>.zip.
+# Each app's own bundle, prelude, images, fonts, name and icon are then put in on Linux.
+# Same host recipe as route-rn / route-rn-hermes; the module name is read from Info.plist (RNModuleName).
+on:
+  workflow_dispatch:
+    inputs:
+      repo: { description: "owner/repo with an APK release", default: "devhubapp/devhub" }
+      tag: { description: "release tag (blank = latest with an APK)", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: route-rn-fast-${{ inputs.repo || 'devhub' }}
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      hostv: ${{ steps.k.outputs.hostv }}
+      kind: ${{ steps.i.outputs.kind }}
+      key: ${{ steps.k.outputs.key }}
+      install: ${{ steps.k.outputs.install }}
+      have: ${{ steps.k.outputs.have }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: i
+        env: { REPO: "${{ inputs.repo || 'devhubapp/devhub' }}", TAG: "${{ inputs.tag }}" }
+        run: |
+          echo "START=$(date +%s)" > start.env; mkdir -p dl out
+          tag="$TAG"
+          if [ -z "$tag" ]; then tag=$(gh api "repos/$REPO/releases?per_page=20" --jq '[.[]|select(any(.assets[];.name|test("\\.apk$")))][0].tag_name'); fi
+          asset=$(gh api "repos/$REPO/releases/tags/$tag" --jq '[.assets[]|select(.name|test("\\.apk$"))]|sort_by(.size)|.[0].name')
+          echo "- $REPO $tag $asset" | tee out/rn.md
+          gh release download "$tag" -R "$REPO" -p "$asset" -D dl
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q androguard
+          python3 -I ci/unpack.py "dl/$asset" work > /dev/null
+          /tmp/v/bin/python -I ci/rn/inspect.py work/all rn > out/inspect.txt; cp rn/rn.json out/
+          cp work/all/$(python3 -c "import json;print(json.load(open('rn/rn.json'))['bundle'])") rn/main.jsbundle
+          cat rn/env >> "$GITHUB_OUTPUT"; cat rn/env >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Host React Native, add-ons and stubs (Linux), shell key
+        id: k
+        run: |
+          minor=$(echo "$rn_version" | cut -d. -f2)
+          V=$(npm view "react-native@~0.$minor.0" version | tail -1 | sed -E "s/.*'([0-9.]+)'.*/\1/; s/^react-native@[^ ]* //")
+          mkdir -p /tmp/h && python3 -I ci/rn/modules.py rn/rn.json /tmp/h rn/main.jsbundle > out/addons.txt
+          inst=$(grep '^INSTALL=' out/addons.txt | cut -d= -f2- | tr ' ' '\n' | sort | tr '\n' ' ' | sed 's/ $//')
+          stubs=$(grep '^STUB=' out/addons.txt | cut -d= -f2- | python3 -c "import json,sys;print(json.dumps(sys.stdin.read().split()))")
+          methods=$(python3 -c "import re,json,sys;t=open(sys.argv[1],errors='ignore').read();print(json.dumps(sorted(set(re.findall(r'\.native\.([A-Za-z_]\w*)\(',t))|set(re.findall(r'NativeModules\.\w+\.([A-Za-z_]\w*)\(',t)))))" rn/main.jsbundle)
+          python3 -c "import sys;s=open(sys.argv[1]).read().replace('__STUBS__',sys.argv[2]).replace('__METHODS__',sys.argv[3]);open(sys.argv[4],'w').write(s)" ci/rn/stub-prelude.js "$stubs" "$methods" rn/prelude.js
+          k=$(printf '%s|%s|%s|%s' "$V" "$kind" "$inst" "$(sha1sum ci/fast/rn_runtime_name.py ci/rn/hermes-prelude.py | cut -c1-12 | tr '\n' ' ')" | sha1sum | cut -c1-10)
+          key="rn-$V-$kind-$k"
+          { echo "hostv=$V"; echo "key=$key"; echo "install=$inst"; } >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "$key.zip"; then h=true; else h=false; fi; echo "have=$h" >> "$GITHUB_OUTPUT"
+          echo "- RN $rn_version ($kind) on host $V; add-ons: ${inst:-none}; shell $key: $([ $h = true ] && echo prebuilt || echo 'building it once now')" | tee -a out/rn.md
+      - uses: actions/upload-artifact@v4
+        with: { name: rn, path: "rn\nstart.env\nout" }
+  shell:
+    needs: inspect
+    if: needs.inspect.outputs.have != 'true'
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    env:
+      V: ${{ needs.inspect.outputs.hostv }}
+      KIND: ${{ needs.inspect.outputs.kind }}
+      KEY: ${{ needs.inspect.outputs.key }}
+      INSTALL: ${{ needs.inspect.outputs.install }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node version for this React Native
+        run: |
+          minor=$(echo "$V" | cut -d. -f2); node=20; [ "$minor" -lt 73 ] && node=18
+          echo "NODE_MAJOR=$node" >> $GITHUB_ENV
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_MAJOR }}" }
+      - name: Host app on the same React Native version, with the add-ons
+        run: |
+          minor=$(echo "$V" | cut -d. -f2)
+          if [ "$minor" -ge 75 ]; then npx -y @react-native-community/cli@latest init Host --version "$V" --skip-install --skip-git-init --pm npm 2>&1 | tail -5
+          else
+            npm pack -q "react-native@$V" && tar xzf react-native-$V.tgz && cp -R package/template Host
+            [ -f Host/_gitignore ] && mv Host/_gitignore Host/.gitignore
+            grep -rlI HelloWorld Host | xargs sed -i '' 's/HelloWorld/Host/g'
+            find Host -depth -name '*HelloWorld*' | while read f; do mv "$f" "$(dirname "$f")/$(basename "$f" | sed 's/HelloWorld/Host/g')"; done
+          fi
+          cd Host && npm install --legacy-peer-deps 2>&1 | tail -3
+          [ -n "$INSTALL" ] && npm install --legacy-peer-deps $INSTALL 2>&1 | tail -3 || true
+      - name: JS engine, pods, runtime module name
+        run: |
+          cd Host/ios
+          if [ "$KIND" = hermes ]; then H=true; else H=false; fi
+          sed -i '' -E "s/:hermes_enabled => [^,)]+/:hermes_enabled => $H/" Podfile || true
+          sed -i '' -E 's/^([[:space:]]*use_flipper!)/# \1/; s/^([[:space:]]*flipper_post_install)/# \1/' Podfile
+          [ "$H" = false ] && export USE_HERMES=0
+          g=../node_modules/react-native/scripts/ios-configure-glog.sh; [ -f "$g" ] && sed -i '' 's/armv7/arm64/g' "$g"
+          cg=../node_modules/react-native/scripts/cocoapods/codegen_utils.rb
+          [ -f "$cg" ] && sed -i '' 's/f\.write(spec\.to_json)/f.write(JSON.generate(spec))/' "$cg"
+          (bundle install 2>/dev/null && bundle exec pod install || pod install) 2>&1 | tail -8
+          f=$(grep -rlE 'moduleName|"Host"' --include=AppDelegate.* . | grep -v Pods | head -1)
+          [ "$KIND" = hermes ] && python3 -I ../../ci/rn/hermes-prelude.py "$f"
+          python3 -I ../../ci/fast/rn_runtime_name.py "$f"
+      - name: Build the host once (arm64, unsigned, no debug symbols)
+        run: |
+          y=Host/node_modules/react-native/ReactCommon/yoga/yoga/Yoga.cpp; [ -f "$y" ] && sed -i '' -E 's/(hadOverflow\(\)) \|$/\1 ||/' "$y"
+          [ -f "$y" ] && cp "$y" Host/ios/Pods/Yoga/yoga/Yoga.cpp 2>/dev/null || true
+          cd Host/ios; ws=$(ls -d *.xcworkspace | head -1)
+          export CCC_OVERRIDE_OPTIONS='^-D_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION=1'
+          set -o pipefail
+          SKIP_BUNDLING=1 xcodebuild -workspace "$ws" -scheme Host -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=YES DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 \
+            | grep -E "error:|\*\* BUILD|Undefined symbols" | sort -u | head -40 | tee /tmp/b.txt; grep -q "BUILD SUCCEEDED" /tmp/b.txt
+          app=$(find build/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          vi=../node_modules/react-native-vector-icons/Fonts; [ -d "$vi" ] && cp "$vi"/*.ttf "$app/"
+          (cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/$KEY.zip" "$(basename "$app")")
+          cd "$GITHUB_WORKSPACE" && ci/fast/shells.sh put "$KEY.zip"
+  pack:
+    needs: [inspect, shell]
+    if: always() && needs.inspect.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KEY: ${{ needs.inspect.outputs.key }}
+      KIND: ${{ needs.inspect.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: rn, path: g }
+      - name: Put the app's bundle, images, fonts, name and icon into the host (no Xcode)
+        run: |
+          pip install -q --break-system-packages pillow 2>&1 | tail -1
+          ci/fast/shells.sh get "$KEY.zip" shell
+          ev() { python3 -c "import sys;d=dict(l.rstrip('\\n').split('=',1) for l in open('g/rn/env') if '=' in l);print(d.get(sys.argv[1],''))" "$1"; }
+          app_name=$(ev app_name); label=$(ev label); package=$(ev package)
+          mkdir -p fill
+          if [ "$KIND" = hermes ]; then cp g/rn/main.jsbundle fill/; cp g/rn/prelude.js fill/
+          else cat g/rn/prelude.js g/rn/main.jsbundle > fill/main.jsbundle; fi
+          [ -d g/rn/fonts ] && cp g/rn/fonts/* fill/
+          [ -d g/rn/app ] && cp -R g/rn/app/. fill/
+          FONTS=$(python3 - "shell/$KEY.zip" <<'P'
+          import json, os, sys, zipfile
+          names = {os.path.basename(n) for n in zipfile.ZipFile(sys.argv[1]).namelist() if n.count("/") == 1}
+          names |= set(os.listdir("fill"))
+          print(json.dumps(sorted(n for n in names if n.lower().endswith((".ttf", ".otf")))))
+          P
+          )
+          NAME="${label:-$app_name}"; ID=$(echo "${package:-$app_name}" | tr -cd 'A-Za-z0-9.' | awk -F. '{print $NF}')
+          ICON=(); [ -f g/rn/icon.png ] && ICON=(--icon g/rn/icon.png)
+          python3 ci/fast/pack.py --shell "shell/$KEY.zip" --out RN.ipa --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+            --merge fill --set "RNModuleName=$app_name" --set "UIAppFonts=$FONTS" "${ICON[@]}" | tee -a g/out/rn.md
+          . g/start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/rn.md
+          cat g/out/rn.md >> "$GITHUB_STEP_SUMMARY"
+          gh release create "rnfast-${{ github.run_number }}" RN.ipa -R "${{ github.repository }}" --prerelease \
+            --notes "Unsigned IPA from the fast React Native route (host $KEY reused, no compile)."

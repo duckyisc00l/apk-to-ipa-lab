@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--version", default="1.0")
     ap.add_argument("--icon", type=Path)
     ap.add_argument("--put", action="append", default=[])
+    ap.add_argument("--merge", action="append", default=[], help="copy a folder's contents into the .app root")
     ap.add_argument("--replace", action="append", default=[])
     ap.add_argument("--rmtree", action="append", default=[])
     ap.add_argument("--set", action="append", default=[])
@@ -75,6 +76,9 @@ def main():
             for h in hits:
                 shutil.copyfile(src, h)
                 print(f"- replaced {h.name} with {src}")
+        for src in a.merge:
+            shutil.copytree(src, app, dirs_exist_ok=True)
+            print(f"- merged {src}/ into the app")
         for spec in a.put:
             src, dest = spec.split("=", 1)
             d = inside(app, dest)
