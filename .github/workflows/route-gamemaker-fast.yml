@@ -165,7 +165,7 @@ jobs:
         with: { name: gm-sim-app, path: sim/app.zip }
   sim:
     needs: pack
-    if: inputs.sim && needs.pack.result == 'success'
+    if: always() && inputs.sim && needs.pack.result == 'success'   # always(): shell jobs skipped upstream must not skip this
     uses: ./.github/workflows/fast-sim.yml
     with:
       app_artifact: gm-sim-app
