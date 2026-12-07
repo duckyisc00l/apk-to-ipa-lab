@@ -106,6 +106,11 @@ jobs:
       GAME_SIZE: ${{ inputs.game_size || '1080x2160' }}
       ORIENT: ${{ inputs.orientation || 'auto' }}
     steps:
+      - uses: actions/checkout@v4   # only ci/sim, so the Simulator can start booting before anything else
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
       - uses: actions/checkout@v4
       - name: Download the APK and find the data file
         run: |
@@ -173,6 +178,8 @@ jobs:
         timeout-minutes: 30
         run: |
           # tap targets are in game pixels; turn them into simulator points (the runner fits the game to the screen, centred)
+          # ci/sim/prep.sh (started at the top of the job) boots this same simulator: wait for it instead of booting again
+          [ -d /tmp/simprep ] && for i in $(seq 1 900); do [ -f /tmp/simprep/boot.done ] && break; sleep 1; done
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys,re
           d=json.load(sys.stdin)['devices']

@@ -38,6 +38,11 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
+      - uses: actions/checkout@v4   # only ci/sim, so the Simulator can start booting before anything else
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
       - uses: actions/checkout@v4
       - name: APK assets -> App/AppAssets, build the SwiftUI rewrite (unsigned IPA)
         run: |
