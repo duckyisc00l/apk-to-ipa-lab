@@ -1,7 +1,9 @@
 name: fast-sim
 # Reusable: run a prebuilt Simulator .app (zipped by a fast route's pack job) in the iPhone Simulator, with no compile.
-# Apple-chip Mac by default: in the lab (December 2026) a fresh simulator booted in 56 s there against 363 s on
-# macos-15-intel, and the first launch took 8 s against 73 s.
+# Apple-chip Macs are much faster here (lab, December 2026: a fresh simulator booted in 56 s on macos-15 against
+# 363 s on macos-15-intel; first launch 8 s against 73 s), but GitHub sometimes has none free for 15 minutes and
+# then cancels the job. So two jobs race: "arm" runs when it gets a Mac; "intel" waits up to ARM_GRACE seconds for
+# "arm" to start, then runs instead. Whichever starts the Simulator run first wins; the other stops at once.
 on:
   workflow_call:
     inputs:
@@ -9,29 +11,49 @@ on:
       wait: { type: number, default: 30 }
       steps_file: { type: string, default: "", description: "ci/sim steps file in the repo (taps, shots, expects)" }
       axe_version: { type: string, default: "", description: "e.g. v1.6.0 for landscape games (see ci/sim/run.sh)" }
-      runner: { type: string, default: "macos-15" }
+      arm_grace: { type: number, default: 240, description: "seconds the Intel job waits for an Apple-chip Mac" }
 jobs:
-  sim:
-    runs-on: ${{ inputs.runner }}
+  arm:
+    runs-on: macos-15
     timeout-minutes: 30
-    env:
-      GH_TOKEN: ${{ github.token }}
-      SIM_AXE_VERSION: ${{ inputs.axe_version }}
+    env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: arm, OTHER: intel }
     steps:
       - uses: actions/checkout@v4
+      - name: Did the Intel job already take over?
+        id: go
+        run: ci/sim/race.sh
       - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        if: steps.go.outputs.run == 'yes'
         run: (SIM_PREP_BOOT=1 nohup ci/sim/prep.sh > /dev/null 2>&1 &)   # nothing is built in this job: boot right away
       - uses: actions/download-artifact@v4
+        if: steps.go.outputs.run == 'yes'
         with: { name: "${{ inputs.app_artifact }}", path: simapp }
-      - name: Run it in the iPhone Simulator (launch, screenshots, crash check)
+      - name: Simulator run
+        if: steps.go.outputs.run == 'yes'
         env: { STEPS: "${{ inputs.steps_file }}", WAIT: "${{ inputs.wait }}" }
-        run: |
-          mkdir -p x && (cd x && unzip -q ../simapp/app.zip)
-          APP=$(find x -maxdepth 2 -name '*.app' | head -1); echo "app: $APP ($(lipo -archs "$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")"))"
-          set +e; ci/sim/run.sh "$APP" out/sim "$WAIT" "$STEPS"; r=$?
-          { echo "### Simulator ($(uname -m) Mac)"; head -1 out/sim/sim.md; echo; sed -n '/## where the time went/,$p' out/sim/sim.md; } >> "$GITHUB_STEP_SUMMARY"
-          sed -n '/## where the time went/,$p' out/sim/sim.md
-          exit $r
+        run: ci/sim/run-zip.sh simapp/app.zip out/sim "$WAIT" "$STEPS"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.go.outputs.run == 'yes'
+        with: { name: "sim-logs-${{ inputs.app_artifact }}", path: out/sim }
+  intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: intel, OTHER: arm, ARM_GRACE: "${{ inputs.arm_grace }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for an Apple-chip Mac to pick up the "arm" job; run here only if none does
+        id: go
+        run: ci/sim/race.sh
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        if: steps.go.outputs.run == 'yes'
+        run: (SIM_PREP_BOOT=1 nohup ci/sim/prep.sh > /dev/null 2>&1 &)
+      - uses: actions/download-artifact@v4
+        if: steps.go.outputs.run == 'yes'
+        with: { name: "${{ inputs.app_artifact }}", path: simapp }
+      - name: Simulator run
+        if: steps.go.outputs.run == 'yes'
+        env: { STEPS: "${{ inputs.steps_file }}", WAIT: "${{ inputs.wait }}" }
+        run: ci/sim/run-zip.sh simapp/app.zip out/sim "$WAIT" "$STEPS"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.go.outputs.run == 'yes'
         with: { name: "sim-logs-${{ inputs.app_artifact }}", path: out/sim }
