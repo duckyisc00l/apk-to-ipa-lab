@@ -17,8 +17,13 @@ T0=$(date +%s)
 log() { echo "[+$(( $(date +%s) - T0 ))s] $*" >> "$P/prep.log"; }
 command -v timeout > /dev/null || timeout() { local s="$1"; shift; perl -e 'alarm shift; exec @ARGV or exit 127' "$s" "$@"; }
 
-# 1. pick and boot the simulator (the slowest part: start it first)
-(
+# 1. pick and boot the simulator (the slowest part: start it first).
+# Only on Apple-chip Macs: there it boots in about a minute; on Intel Macs (4 cores) it takes 4-6 minutes at full
+# load and made a build running beside it 9x slower (lab, December 2026), so run.sh boots it later there.
+# SIM_PREP_BOOT=1 forces the boot, =0 skips it.
+want_boot=${SIM_PREP_BOOT:-}; [ -z "$want_boot" ] && { [ "$(uname -m)" = arm64 ] && want_boot=1 || want_boot=0; }
+[ "$want_boot" = 1 ] && (
+
   UDID=$(xcrun simctl list devices available -j | SIM_DEVICE="${SIM_DEVICE:-}" python3 -c "
 import json,os,sys,re
 d=json.load(sys.stdin)['devices']; want=os.environ['SIM_DEVICE']
@@ -33,6 +38,7 @@ for rt in reversed(rts):
     xcrun simctl spawn "$UDID" defaults write "$dom" KeyboardContinuousPathEnabled -bool false 2>/dev/null; done
   date +%s > "$P/boot.done"; log "simulator booted"
 ) &
+[ "$want_boot" = 1 ] || log "no background boot on this $(uname -m) Mac (run.sh boots it)"
 
 # 2. AXe from its GitHub release (a ready-built program; no Homebrew)
 (

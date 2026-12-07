@@ -1,0 +1,37 @@
+name: fast-sim
+# Reusable: run a prebuilt Simulator .app (zipped by a fast route's pack job) in the iPhone Simulator, with no compile.
+# Apple-chip Mac by default: in the lab (December 2026) a fresh simulator booted in 56 s there against 363 s on
+# macos-15-intel, and the first launch took 8 s against 73 s.
+on:
+  workflow_call:
+    inputs:
+      app_artifact: { type: string, required: true, description: "artifact holding app.zip (Payload/<name>.app built for the Simulator)" }
+      wait: { type: number, default: 30 }
+      steps_file: { type: string, default: "", description: "ci/sim steps file in the repo (taps, shots, expects)" }
+      axe_version: { type: string, default: "", description: "e.g. v1.6.0 for landscape games (see ci/sim/run.sh)" }
+      runner: { type: string, default: "macos-15" }
+jobs:
+  sim:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SIM_AXE_VERSION: ${{ inputs.axe_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        run: (nohup ci/sim/prep.sh > /dev/null 2>&1 &)
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ inputs.app_artifact }}", path: simapp }
+      - name: Run it in the iPhone Simulator (launch, screenshots, crash check)
+        env: { STEPS: "${{ inputs.steps_file }}", WAIT: "${{ inputs.wait }}" }
+        run: |
+          mkdir -p x && (cd x && unzip -q ../simapp/app.zip)
+          APP=$(find x -maxdepth 2 -name '*.app' | head -1); echo "app: $APP ($(lipo -archs "$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")"))"
+          set +e; ci/sim/run.sh "$APP" out/sim "$WAIT" "$STEPS"; r=$?
+          { echo "### Simulator ($(uname -m) Mac)"; head -1 out/sim/sim.md; echo; sed -n '/## where the time went/,$p' out/sim/sim.md; } >> "$GITHUB_STEP_SUMMARY"
+          sed -n '/## where the time went/,$p' out/sim/sim.md
+          exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "sim-logs-${{ inputs.app_artifact }}", path: out/sim }

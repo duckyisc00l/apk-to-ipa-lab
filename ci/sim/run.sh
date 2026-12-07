@@ -23,7 +23,7 @@ PH "start"
 BID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist")
 EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Info.plist")
 # newest iOS runtime, first iPhone on it (or the one ci/sim/prep.sh is booting)
-if [ "$(cat "$PREP/device" 2>/dev/null)" = "${SIM_DEVICE:-}" ] && WAITFOR boot.done 900; then UDID=$(cat "$PREP/udid"); PH "simulator booted by prep.sh"; PREPBOOT=1; else PREPBOOT=0
+if [ -f "$PREP/udid" ] && [ "$(cat "$PREP/device" 2>/dev/null)" = "${SIM_DEVICE:-}" ] && WAITFOR boot.done 900; then UDID=$(cat "$PREP/udid"); PH "simulator booted by prep.sh"; PREPBOOT=1; else PREPBOOT=0
 UDID=$(xcrun simctl list devices available -j | SIM_DEVICE="${SIM_DEVICE:-}" python3 -c "
 import json,os,sys,re
 d=json.load(sys.stdin)['devices']; want=os.environ['SIM_DEVICE']
