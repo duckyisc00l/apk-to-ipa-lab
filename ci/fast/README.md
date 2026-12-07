@@ -29,3 +29,12 @@ Tools:
 - `rn_runtime_name.py`, `godot_orient.py`: helpers.
 
 To force a shell rebuild, delete its asset from the `engine-shells` release.
+
+## Simulator check (no compile)
+
+Each fast route also keeps a Simulator shell (`<key>-sim.zip`; `web-shell-sim.zip` for web), built once on an
+Intel Mac. The pack job puts the same game data into it (`sim/app.zip`), and `fast-sim.yml` runs it:
+an Apple-chip Mac (`macos-15`) if one starts within 4 minutes, else Intel (`ci/sim/race.sh`).
+`ci/sim/prep.sh` gets AXe, the frame grabber and Pillow ready in the background, and boots the simulator only
+in jobs that build nothing (`SIM_PREP_BOOT=1`). Every run's `sim.md` ends with "where the time went".
+Unity: `unity-build` mode `both` exports phone + Simulator projects in one Unity run and builds them on two Macs.
