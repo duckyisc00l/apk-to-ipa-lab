@@ -89,6 +89,8 @@ jobs:
       - name: Blank project -> ios_create
         run: |
           mkdir -p blank/game && printf 'label start:\n    return\n' > blank/game/script.rpy
+          # the iOS project builder reads these (every real game has them)
+          printf 'define config.name = "Game"\ndefine config.version = "1.0"\ndefine build.name = "Game"\ndefine config.save_directory = "Game-shell"\n' > blank/game/options.rpy
           cd "$SDK" && ./renpy.sh launcher ios_create "$GITHUB_WORKSPACE/blank" "$GITHUB_WORKSPACE/xcode" 2>&1 | tail -10
       - name: Link the Python library renios actually ships
         run: |
