@@ -41,7 +41,7 @@ jobs:
           cat export/summary.txt >> out/rebuild.md
       - name: Models CUE4Parse can't read -> UE Viewer (umodel) glTF
         run: |
-          sudo apt-get install -y -qq libsdl2-dev zlib1g-dev libpng-dev > /dev/null 2>&1
+          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq libsdl2-dev zlib1g-dev libpng-dev > /dev/null 2>&1
           git clone -q --depth 1 https://github.com/gildor2/UEViewer uev && (cd uev && ./build.sh > ../out/umodel-build.log 2>&1); ls -la uev/umodel | tee -a out/rebuild.md
           python3 -c "import json,glob;print('\n'.join(sorted({x['mesh'] for f in glob.glob('export/levels/*.json') for x in json.load(open(f))['meshes']})))" > meshes.txt
           echo "{" > export/umodel_map.json
@@ -74,7 +74,7 @@ jobs:
           L=$(ls export/levels/*.json | xargs -n1 basename | grep -viE "editor|test|transition" | head -1); echo "level: $L" | tee -a out/rebuild.md
           ./godot --headless --path $P --script res://build_level.gd -- "$GITHUB_WORKSPACE/export/levels/$L" 2>&1 | grep -E "LEVEL BUILT|missing|ERROR|  MAT " | head -40 | tee -a out/rebuild.md
           printf '\n[autoload]\nShot="*res://shot.gd"\n' >> $P/project.godot
-          sudo apt-get install -y -qq xvfb > /dev/null
+          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq xvfb > /dev/null
           SHOT=$GITHUB_WORKSPACE/out/level.png timeout 120 xvfb-run -a -s "-screen 0 1280x720x24" ./godot --path $P --rendering-driver opengl3 2>&1 | grep -E "SHOT|ERROR|LEVEL BOUNDS" | head -10 | tee -a out/rebuild.md || true
           sed -i '/^\[autoload\]/,$d' $P/project.godot
       - uses: actions/upload-artifact@v4

@@ -79,7 +79,7 @@ jobs:
           echo "level: $L" | tee -a out/rebuild.md
           ./godot --headless --path $P --script res://build_level.gd -- "$GITHUB_WORKSPACE/export/levels/$L" 2>&1 | grep -E "LEVEL BUILT|missing|ERROR|  MAT " | head -40 | tee -a out/rebuild.md
           printf '\n[autoload]\nShot="*res://shot.gd"\n' >> $P/project.godot
-          sudo apt-get install -y -qq xvfb > /dev/null
+          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq xvfb > /dev/null
           SHOT=$GITHUB_WORKSPACE/out/level.png timeout 150 xvfb-run -a -s "-screen 0 1280x720x24" ./godot --path $P --rendering-driver opengl3 2>&1 | grep -E "SHOT|ERROR|LEVEL BOUNDS" | head -10 | tee -a out/rebuild.md || true
           sed -i '/^\[autoload\]/,$d' $P/project.godot
           cp export/levels/*.json out/ 2>/dev/null; for f in out/*.json; do head -c 30000 "$f" > "$f.t" && mv "$f.t" "$f"; done
