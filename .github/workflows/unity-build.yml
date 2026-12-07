@@ -98,6 +98,8 @@ jobs:
     runs-on: macos-15-intel   # Apple-chip Macs often queue for 15+ minutes; Intel ones build iPhone apps too
     timeout-minutes: 90
     steps:
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
         with: { path: lab, sparse-checkout: ci/sim }
       - uses: actions/download-artifact@v4

@@ -26,6 +26,8 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 120
     steps:
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "21" }

@@ -45,6 +45,8 @@ jobs:
       NATIVE: ${{ inputs.native || 'game' }}
       CCC_OVERRIDE_OPTIONS: "^-Wno-error=implicit-function-declaration ^-Wno-error=incompatible-function-pointer-types ^-Wno-error=int-conversion ^-Wno-deprecated-declarations ^-DGLES_SILENCE_DEPRECATION"
     steps:
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
       - name: Download the APK and detect engine, version and script format
         run: |

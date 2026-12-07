@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 40
     defaults: { run: { working-directory: stickers } }
     steps:
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
       - name: Generate project
         run: brew install xcodegen && xcodegen generate
