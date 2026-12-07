@@ -1,0 +1,35 @@
+name: sim-bench
+# How long the iPhone Simulator takes to get ready on each kind of GitHub Mac, newest vs oldest iOS runtime.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-15, macos-26]
+        runtime: [newest, oldest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Boot, then time the first app launch
+        env: { WHICH: "${{ matrix.runtime }}" }
+        run: |
+          echo "### ${{ matrix.runner }} / $WHICH runtime" >> "$GITHUB_STEP_SUMMARY"
+          { sysctl -n machdep.cpu.brand_string; sysctl -n hw.ncpu; xcodebuild -version | head -1; } | tr '\n' ' ' | sed 's/^/- machine: /' >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"
+          read UDID RT NAME < <(xcrun simctl list devices available -j | WHICH=$WHICH python3 -c "
+          import json,os,sys,re
+          d=json.load(sys.stdin)['devices']
+          rts=sorted([k for k in d if 'iOS' in k and any(x['name'].startswith('iPhone') for x in d[k])], key=lambda k:[int(x) for x in re.findall(r'\d+',k)])
+          rt=rts[-1] if os.environ['WHICH']=='newest' else rts[0]
+          ph=[x for x in d[rt] if x['name'].startswith('iPhone')]
+          print(ph[-1]['udid'], rt.split('.')[-1], ph[-1]['name'].replace(' ','_'))")
+          echo "- runtimes: $(xcrun simctl list runtimes | grep -c iOS); picked $RT $NAME" >> "$GITHUB_STEP_SUMMARY"
+          t=$(date +%s); xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
+          echo "- boot: $(( $(date +%s) - t ))s" >> "$GITHUB_STEP_SUMMARY"
+          t=$(date +%s); xcrun simctl launch "$UDID" com.apple.mobilesafari > /dev/null; echo "- first launch (Safari): $(( $(date +%s) - t ))s" >> "$GITHUB_STEP_SUMMARY"
+          t=$(date +%s); xcrun simctl io "$UDID" screenshot /tmp/s.png > /dev/null; echo "- screenshot: $(( $(date +%s) - t ))s" >> "$GITHUB_STEP_SUMMARY"
+          xcrun simctl shutdown "$UDID"; t=$(date +%s); xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
+          echo "- second boot (same device): $(( $(date +%s) - t ))s" >> "$GITHUB_STEP_SUMMARY"
