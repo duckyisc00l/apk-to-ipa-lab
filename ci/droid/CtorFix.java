@@ -58,6 +58,13 @@ public class CtorFix {
             files.put(file, addCtors(files.get(file), e.getKey(), sup.get(e.getKey()), e.getValue()));
             n += e.getValue().size();
         }
+        // locals and stack values whose kind dex2jar got wrong (int 0 vs null, one register for two kinds): see TypeFix
+        for (Map.Entry<String, byte[]> f : files.entrySet()) {
+            if (!f.getKey().endsWith(".class")) continue;
+            try { f.setValue(TypeFix.fix(f.getValue())); } catch (Throwable t) { TypeFix.report.add(f.getKey() + ": " + t); }
+        }
+        System.out.println("ctorfix: " + TypeFix.fixed + " methods with mixed-up value kinds repaired" + (TypeFix.failed > 0 ? ", " + TypeFix.failed + " still rejected" : ""));
+        for (String r : TypeFix.report) System.out.println("ctorfix:   " + r);
         try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(a[1]))) {
             for (Map.Entry<String, byte[]> f : files.entrySet()) { out.putNextEntry(new ZipEntry(f.getKey())); out.write(f.getValue()); out.closeEntry(); }
         }

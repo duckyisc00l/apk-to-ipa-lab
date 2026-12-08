@@ -26,7 +26,9 @@ sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the s
   [ -f $SQLJ ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SQLJ "$MAVEN/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar"
   [ -f $SLF ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
 }
-asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
+asm() {   # ASM core, tree and analysis (TypeFix)
+  local a; for a in asm asm-tree asm-analysis; do [ -f /tmp/$a-9.7.jar ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o /tmp/$a-9.7.jar "$MAVEN/org/ow2/asm/$a/9.7/$a-9.7.jar"; done
+  ASM=/tmp/asm-9.7.jar:/tmp/asm-tree-9.7.jar:/tmp/asm-analysis-9.7.jar; }
 android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
   local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
   if [ -z "$j" ]; then j=/tmp/android-34.jar; [ -f $j ] || curl -sSfL --retry 3 -o $j https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar || j=""; fi
@@ -34,7 +36,7 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 }
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
-  [ -f "$W/tools/AutoStub.class" ] || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java"
+  [ -f "$W/tools/AutoStub.class" ] || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java"
 }
 autostub() {   # give a compiled runtime every Android member the app reaches (stand-ins that log "droid-missing")
   local AJ; AJ=$(android_jar); robovm; tools
