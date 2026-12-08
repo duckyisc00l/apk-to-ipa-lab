@@ -90,6 +90,7 @@ public class AutoStub {
         for (String[] in : a.inners) if (in[1] != null && in[1].equals(n)) { /* nested classes are generated when used */ }
         // types in its signatures: generated classes must link (RoboVM resolves them lazily, the JVM too); keep it lazy
     }
+    static void sigType(Type t) { if (t.getSort() == Type.ARRAY) t = t.getElementType(); if (t.getSort() == Type.OBJECT) needClass(t.getInternalName()); }
     static void needMember(String owner, String member) {
         if (inRuntime(owner, member, new HashSet<String>())) return;
         String d = declarer(owner, member, new HashSet<String>());
@@ -113,8 +114,15 @@ public class AutoStub {
                 byte[] b; try (InputStream in = z.getInputStream(en)) { b = readAll(in); }
                 new ClassReader(b).accept(new ClassVisitor(Opcodes.ASM9) {
                     public void visit(int v, int acc, String name, String sig, String sup, String[] ifs) { needClass(sup); if (ifs != null) for (String i : ifs) needClass(i); }
+                    // framework types named only in the app's own signatures: reflection (getMethod / getDeclaredMethods,
+                    // as AppCompat's ViewUtils does) resolves every one of them and fails on a class that doesn't exist
+                    public FieldVisitor visitField(int acc, String name, String desc, String sig, Object v) { sigType(Type.getType(desc)); return null; }
                     public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                        for (Type t : Type.getArgumentTypes(desc)) sigType(t);
+                        sigType(Type.getReturnType(desc));
+                        if (ex != null) for (String e2 : ex) needClass(e2);
                         return new MethodVisitor(Opcodes.ASM9) {
+                            public void visitTryCatchBlock(Label a, Label b, Label h, String t) { if (t != null) needClass(t); }
                             String fw(String owner) { for (int i = 0; owner != null && i < 40; i++) { if (framework(owner)) return owner; Cls c = app.get(owner); if (c == null) return null; owner = c.sup; } return null; }
                             public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) { if (owner.startsWith("[")) return; if (fw(owner) != null) { needClass(owner); needMember(owner, n + d); } }
                             public void visitFieldInsn(int op, String owner, String n, String d) { if (fw(owner) != null) { needClass(owner); needMember(owner, n + ":" + d); } }
