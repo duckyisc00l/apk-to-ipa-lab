@@ -35,7 +35,13 @@ public final class Main {
                 else if (cmd.equals("back")) { be.back(); be.run(400); res = "ok"; }
                 else if (cmd.equals("rotate")) { be.setOrientation(p[1]); Droid.requestLayout(); be.run(200); res = "ok"; }
                 else if (cmd.equals("shot")) { be.run(50); be.screenshot(new File(out, p[1] + ".png")); res = "saved " + p[1] + ".png"; }
-                else if (cmd.equals("dump")) { be.run(50); write(new File(out, p[1] + ".tree.txt"), be.dump()); res = "saved " + p[1] + ".tree.txt"; }
+                else if (cmd.equals("dump")) {
+                    be.run(50);
+                    AwtCanvas.trace = new StringBuilder(); AwtCanvas.traced = 0;
+                    try { File tmp = File.createTempFile("trace", ".png"); be.screenshot(tmp); tmp.delete(); } catch (Throwable t) { AwtCanvas.trace.append("trace failed: ").append(t).append('\n'); }
+                    String drawn = AwtCanvas.trace.toString(); AwtCanvas.trace = null;
+                    write(new File(out, p[1] + ".tree.txt"), be.dump() + (drawn.isEmpty() ? "" : "\n# drawn (screen position and size)\n" + drawn));
+                    res = "saved " + p[1] + ".tree.txt"; }
                 else if (cmd.equals("expect")) { String sel = s.substring(7); res = be.find(sel) != null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else if (cmd.equals("expectnot")) { String sel = s.substring(10); res = be.find(sel) == null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else res = "unknown step";

@@ -22,7 +22,7 @@ public class PackageManager {
 
     public ApplicationInfo lab$appInfo() {
         ApplicationInfo a = new ApplicationInfo();
-        a.packageName = Droid.res.pkg; a.name = Res.str(Droid.res.manifest.get("application")); a.dataDir = Droid.be.dataDir().getPath();
+        a.packageName = a.processName = a.taskAffinity = Droid.res.pkg; a.uid = android.os.Process.myUid(); a.name = Res.str(Droid.res.manifest.get("application")); a.dataDir = Droid.be.dataDir().getPath();
         a.sourceDir = a.publicSourceDir = Droid.be.bundleDir().getPath(); a.nativeLibraryDir = a.sourceDir;
         a.targetSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("targetSdk") == null ? "34" : Droid.res.manifest.get("targetSdk")));
         a.minSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("minSdk") == null ? "21" : Droid.res.manifest.get("minSdk")));
