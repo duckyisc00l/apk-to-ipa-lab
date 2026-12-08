@@ -221,7 +221,7 @@ public class View {
     // ---- layout params, padding ----
     public ViewGroup.LayoutParams getLayoutParams() { return mLayoutParams; }
     public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; requestLayout(); }
-    public void setPadding(int l, int t, int r, int b) { mPaddingLeft = l; mPaddingTop = t; mPaddingRight = r; mPaddingBottom = b; requestLayout(); }
+    public void setPadding(int l, int t, int r, int b) { if (l == mPaddingLeft && t == mPaddingTop && r == mPaddingRight && b == mPaddingBottom) return; mPaddingLeft = l; mPaddingTop = t; mPaddingRight = r; mPaddingBottom = b; requestLayout(); }
     public void setPaddingRelative(int s, int t, int e, int b) { setPadding(s, t, e, b); }
     public int getPaddingLeft() { return mPaddingLeft; }
     public int getPaddingTop() { return mPaddingTop; }
@@ -434,8 +434,8 @@ public class View {
     }
     protected int getSuggestedMinimumWidth() { return Math.max(mMinWidth, mBackground == null ? 0 : mBackground.getMinimumWidth()); }
     protected int getSuggestedMinimumHeight() { return Math.max(mMinHeight, mBackground == null ? 0 : mBackground.getMinimumHeight()); }
-    public void setMinimumWidth(int w) { mMinWidth = w; requestLayout(); }
-    public void setMinimumHeight(int h) { mMinHeight = h; requestLayout(); }
+    public void setMinimumWidth(int w) { if (mMinWidth == w) return; mMinWidth = w; requestLayout(); }
+    public void setMinimumHeight(int h) { if (mMinHeight == h) return; mMinHeight = h; requestLayout(); }
     public int getMinimumWidth() { return mMinWidth; }
     public int getMinimumHeight() { return mMinHeight; }
     public int getBaseline() { return -1; }

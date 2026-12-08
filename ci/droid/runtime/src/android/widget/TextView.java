@@ -118,12 +118,13 @@ public class TextView extends View {
         if (text == null) text = "";
         for (InputFilter f : mFilters) { CharSequence out = f.filter(text, 0, text.length(), new SpannedString(""), 0, 0); if (out != null) text = out; }
         CharSequence old = mText;
+        boolean same = old != null && old.toString().equals(text.toString());
         for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.beforeTextChanged(old, 0, old.length(), text.length());
         mText = lab$wrap(text);
         lab$pushText();
         for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.onTextChanged(mText, 0, old.length(), mText.length());
         if (!mWatchers.isEmpty() && mText instanceof Editable) for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.afterTextChanged((Editable) mText);
-        requestLayout();
+        if (!same) requestLayout();
     }
     public final void setText(int resid) { setText(getContext().getResources().getText(resid)); }
     public final void setText(int resid, BufferType type) { setText(getContext().getResources().getText(resid), type); }
@@ -159,7 +160,7 @@ public class TextView extends View {
 
     // ---- look ----
     public void setTextSize(float sp) { setTextSize(TypedValue.COMPLEX_UNIT_SP, sp); }
-    public void setTextSize(int unit, float size) { mTextSizePx = TypedValue.applyDimension(unit, size, getResources().getDisplayMetrics()); mPaint.setTextSize(mTextSizePx); lab$pushStyle(); requestLayout(); }
+    public void setTextSize(int unit, float size) { float px = TypedValue.applyDimension(unit, size, getResources().getDisplayMetrics()); if (px == mTextSizePx) return; mTextSizePx = px; mPaint.setTextSize(mTextSizePx); lab$pushStyle(); requestLayout(); }
     public float getTextSize() { return mTextSizePx; }
     public void setTextColor(int color) { mTextColor = color; mColors = null; lab$pushStyle(); }
     public void setTextColor(ColorStateList colors) { if (colors == null) return; mColors = colors; mTextColor = colors.getDefaultColor(); lab$pushStyle(); }
@@ -168,7 +169,7 @@ public class TextView extends View {
     public final ColorStateList getHintTextColors() { return ColorStateList.valueOf(mHintColor); }
     public void setLinkTextColor(int c) {}
     public void setHighlightColor(int c) {}
-    public void setTypeface(Typeface tf) { mTypeface = tf; lab$pushStyle(); requestLayout(); }
+    public void setTypeface(Typeface tf) { if (tf == mTypeface) return; mTypeface = tf; lab$pushStyle(); requestLayout(); }
     public void setTypeface(Typeface tf, int style) { mTypeface = tf; mBold = (style & Typeface.BOLD) != 0; lab$pushStyle(); requestLayout(); }
     public Typeface getTypeface() { return mTypeface; }
     public void setGravity(int g) { mGravity = g; lab$pushStyle(); }
@@ -187,7 +188,7 @@ public class TextView extends View {
     public void setMaxEms(int e) {}
     public void setMinEms(int e) {}
     public void setEllipsize(TextUtils.TruncateAt w) {}
-    public void setAllCaps(boolean c) { mAllCaps = c; lab$pushText(); requestLayout(); }
+    public void setAllCaps(boolean c) { if (c == mAllCaps) return; mAllCaps = c; lab$pushText(); requestLayout(); }
     public boolean isAllCaps() { return mAllCaps; }
     public void setLineSpacing(float add, float mult) {}
     public void setLetterSpacing(float s) {}
