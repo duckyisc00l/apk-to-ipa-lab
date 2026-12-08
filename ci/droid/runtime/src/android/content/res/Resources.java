@@ -62,6 +62,7 @@ public class Resources {
         String n = name; int c = n.indexOf(':'); if (c >= 0) n = n.substring(c + 1);
         String type = defType; int s = n.indexOf('/'); if (s >= 0) { type = n.substring(0, s); n = n.substring(s + 1); }
         if (type == null) return 0;
+        if ("android".equals(defPackage) || name.startsWith("android:")) return lab.droid.Framework.id(type, n);
         Integer i = Droid.res.byName.get(type + "/" + n);
         return i == null ? 0 : i;
     }
