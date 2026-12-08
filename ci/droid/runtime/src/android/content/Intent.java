@@ -66,6 +66,8 @@ public class Intent implements Parcelable, Cloneable {
     public Intent setTypeAndNormalize(String t) { return setType(t); }
     public Intent setDataAndType(Uri d, String t) { mData = d; mType = t; return this; }
     public String resolveType(Context c) { return mType; }
+    public String resolveType(ContentResolver r) { return mType; }
+    public String resolveTypeIfNeeded(ContentResolver r) { return mType; }
     public String getPackage() { return mPackage; }
     public Intent setPackage(String p) { mPackage = p; return this; }
     public ComponentName getComponent() { return mComponent; }

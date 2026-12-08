@@ -231,6 +231,9 @@ public class View {
     public int getPaddingEnd() { return mPaddingRight; }
     public boolean isPaddingRelative() { return false; }
     public int getLayoutDirection() { return LAYOUT_DIRECTION_LTR; }
+    public boolean isLayoutDirectionResolved() { return true; }
+    public boolean isTextDirectionResolved() { return true; }
+    public boolean isTextAlignmentResolved() { return true; }
     public void setLayoutDirection(int d) {}
     private int lab$textAlign = 1; public void setTextAlignment(int a) { lab$textAlign = a; } public int getTextAlignment() { return lab$textAlign; }
     public void setTextDirection(int d) {}

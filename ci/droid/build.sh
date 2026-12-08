@@ -120,6 +120,11 @@ headless() {
     awk '/^Full thread dump/ {d=1} d && /^"main"/ {p=1} p {print} p && /^$/ {exit}' "$OUT/headless-console.log" > "$OUT/hang-main.txt"
     say ""; say "## Hung: the main thread after 5 minutes"; head -30 "$OUT/hang-main.txt" | sed 's/^/    /' | tee -a "$MD"
   fi
+  # the bench's own watchdog: where the main thread sat while a step was stuck (the last report is the latest)
+  if [ ! -f "$OUT/hang-main.txt" ] && grep -q '^droid-watch: ' "$OUT/headless-console.log" 2>/dev/null; then
+    awk '/^droid-watch: / {buf=$0 "\n"; on=1; next} on && /^\tat / {buf=buf $0 "\n"; next} {on=0} END {printf "%s", buf}' "$OUT/headless-console.log" > "$OUT/hang-main.txt"
+    say ""; say "## Hung: where the main thread was stuck"; head -30 "$OUT/hang-main.txt" | sed 's/^/    /' | tee -a "$MD"
+  fi
   # the JVM died mapping a method's frame (bad bytecode): keep the bytecode of the app methods named in the report
   if [ -f "$OUT/hs_err.log" ]; then
     m=$(grep -o "in method [A-Za-z0-9_\$<>]*" "$OUT/hs_err.log" | head -1 | awk '{print $3}')
@@ -135,6 +140,21 @@ headless() {
       unzip -p "$W/app.jar" "$(echo "$c" | tr . /).class" 2>/dev/null | base64 -w0 > "$OUT/cast-class-$c.txt"
       echo "== $c.$m"; javap -c -p -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p'
     done > "$OUT/cast-methods.txt" 2>&1 || true
+  # the root cause of the first crash ("Caused by" at the bottom of its chain): keep the bytecode of the first app
+  # methods it names, so a fault in the translation can be read without the APK
+  awk '/^Caused by: / {c=NR} {l[NR]=$0} END {if (c) for (i=c; i<=c+6 && i in l; i++) print l[i]}' "$OUT/headless-console.log" 2>/dev/null \
+    | grep -oE "^\s+at [A-Za-z0-9_.\$<>]+\(" | sed -E 's/^\s+at //; s/\($//' | grep -vE "^(java|jdk|sun|android|lab|kotlin)\." | head -3 | while read -r cm; do
+      c="${cm%.*}"; m="${cm##*.}"; [ "$m" = "<init>" ] && m="$c"
+      echo "== $cm"; javap -c -p -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p' | head -120
+    done > "$OUT/crash-methods.txt" 2>&1 || true
+  # a native library the app loads that doesn't exist here: list the native methods its package declares, which is
+  # what a runtime stand-in has to provide
+  grep -A1 -h "System.loadLibrary" "$OUT/headless-console.log" 2>/dev/null | grep -oE "^\s+at [A-Za-z0-9_.\$]+" | sed -E 's/^\s+at //' \
+    | grep -vE "^(java|jdk|sun)\." | sed -E 's/\.[^.]+$//; s/\$.*$//; s/\.[^.]+$//' | sort -u | head -3 | while read -r pk; do
+      for c in $(unzip -Z1 "$W/app.jar" "$(echo "$pk" | tr . /)/*.class" 2>/dev/null | sed 's/\.class$//' | tr / .); do
+        javap -p -cp "$W/app.jar" "$c" 2>/dev/null | grep -q " native " && { echo "== $c"; javap -p -cp "$W/app.jar" "$c" | grep -E " native |^(public |final |abstract )*class "; }
+      done
+    done > "$OUT/native-methods.txt" 2>&1 || true
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
   # what a developer most needs: the Android parts this app really called that the runtime doesn't cover yet

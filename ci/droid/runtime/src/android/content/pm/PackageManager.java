@@ -93,17 +93,19 @@ public class PackageManager {
         return null;
     }
     public static final class ComponentInfoFlags { final long v; private ComponentInfoFlags(long v) { this.v = v; } public static ComponentInfoFlags of(long v) { return new ComponentInfoFlags(v); } public long getValue() { return v; } }
+    public static final class ResolveInfoFlags { final long v; private ResolveInfoFlags(long v) { this.v = v; } public static ResolveInfoFlags of(long v) { return new ResolveInfoFlags(v); } public long getValue() { return v; } }
     public PackageInfo getPackageInfo(String packageName, int flags) throws NameNotFoundException {
         if ("android".equals(packageName)) {   // the framework itself: apps read its version (OkHttp's user agent, WebView checks)
             PackageInfo f = new PackageInfo(); f.packageName = "android"; f.versionName = android.os.Build.VERSION.RELEASE; f.versionCode = android.os.Build.VERSION.SDK_INT;
-            f.applicationInfo = new ApplicationInfo(); f.applicationInfo.packageName = "android"; return f;
+            f.applicationInfo = new ApplicationInfo(); f.applicationInfo.packageName = "android";
+            f.signatures = new Signature[] { new Signature(new byte[] { 2 }) }; f.signingInfo = new SigningInfo(f.signatures); return f;
         }
         if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName);
         PackageInfo p = new PackageInfo();
         p.packageName = packageName; p.versionName = Res.str(Droid.res.manifest.get("versionName"));
         p.versionCode = Res.parseInt(String.valueOf(Droid.res.manifest.get("versionCode") == null ? "1" : Droid.res.manifest.get("versionCode")));
         p.applicationInfo = lab$appInfo(); p.firstInstallTime = p.lastUpdateTime = System.currentTimeMillis();
-        p.signatures = new Signature[] { new Signature(new byte[] { 1 }) };
+        p.signatures = new Signature[] { new Signature(new byte[] { 1 }) }; p.signingInfo = new SigningInfo(p.signatures);
         return p;
     }
     public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, 0); }
@@ -119,9 +121,34 @@ public class PackageManager {
     public Intent getLaunchIntentForPackage(String pkg) { if (!Droid.res.pkg.equals(pkg)) return null; Intent i = new Intent(Intent.ACTION_MAIN); i.setClassName(pkg, Res.str(Droid.res.manifest.get("launcher"))); return i; }
     public List<ResolveInfo> queryIntentActivities(Intent intent, int flags) { List<ResolveInfo> l = new ArrayList<ResolveInfo>(); if (intent.resolveActivity(this) != null) l.add(new ResolveInfo()); return l; }
     public ResolveInfo resolveActivity(Intent intent, int flags) { return intent.resolveActivity(this) != null ? new ResolveInfo() : null; }
-    public List<ResolveInfo> queryIntentServices(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
-    public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
-    public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
+    /** the app's own components of one kind that take this intent: by its component, else by its action (manifest intent filters) */
+    private List<ResolveInfo> lab$query(Intent intent, String kind, int flags) {
+        List<ResolveInfo> out = new ArrayList<ResolveInfo>();
+        if (intent == null) return out;
+        String pkg = intent.getComponent() != null ? intent.getComponent().getPackageName() : intent.getPackage();
+        if (pkg != null && !pkg.equals(Droid.res.pkg)) return out;
+        Map<String, Object> all = Res.map(Droid.res.manifest.get("components"));
+        for (Map.Entry<String, Object> e : all.entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            if (!kind.equals(Res.str(c.get("kind")))) continue;
+            if (intent.getComponent() != null) { if (!e.getKey().equals(intent.getComponent().getClassName())) continue; }
+            else { Object acts = c.get("actions"); if (intent.getAction() == null || !(acts instanceof List) || !((List<?>) acts).contains(intent.getAction())) continue; }
+            try {
+                ComponentName cn = new ComponentName(Droid.res.pkg, e.getKey());
+                ResolveInfo r = new ResolveInfo();
+                if (kind.equals("service")) r.serviceInfo = getServiceInfo(cn, flags);
+                else if (kind.equals("provider")) r.providerInfo = getProviderInfo(cn, flags);
+                else r.activityInfo = lab$fill(new ActivityInfo(), cn, kind, flags);
+                out.add(r);
+            } catch (NameNotFoundException x) {}
+        }
+        return out;
+    }
+    public List<ResolveInfo> queryIntentServices(Intent intent, int flags) { return lab$query(intent, "service", flags); }
+    public List<ResolveInfo> queryIntentServices(Intent intent, ResolveInfoFlags flags) { return queryIntentServices(intent, (int) flags.v); }
+    public ResolveInfo resolveService(Intent intent, int flags) { List<ResolveInfo> l = queryIntentServices(intent, flags); return l.isEmpty() ? null : l.get(0); }
+    public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return lab$query(intent, "receiver", flags); }
+    public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return lab$query(intent, "provider", flags); }
     public List<PackageInfo> getInstalledPackages(int flags) { List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {} return l; }
     public List<ApplicationInfo> getInstalledApplications(int flags) { return Collections.singletonList(lab$appInfo()); }
     public boolean hasSystemFeature(String name) {

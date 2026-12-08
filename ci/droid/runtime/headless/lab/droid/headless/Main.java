@@ -17,6 +17,7 @@ public final class Main {
         List<String> steps = new ArrayList<String>();
         if (a.length > 2) { BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(a[2]), "UTF-8")); String l; while ((l = r.readLine()) != null) if (!l.trim().isEmpty() && !l.trim().startsWith("#")) steps.add(l.trim()); r.close(); }
         else { steps.add("wait 1500"); steps.add("shot start"); steps.add("dump start"); }
+        watch(Thread.currentThread());
         HeadlessBackend be = new HeadlessBackend(bundle, new File(out, "data"), 390, 844 - 47 - 34, 3);
         StringBuilder md = new StringBuilder();
         boolean ok = true;
@@ -24,6 +25,7 @@ public final class Main {
         catch (Throwable t) { StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw)); md.append("## start failed\n```\n").append(sw).append("```\n"); ok = false; }
         for (String s : steps) {
             if (!ok && !s.startsWith("shot") && !s.startsWith("dump")) break;
+            step = s; stepAt = System.currentTimeMillis();
             String[] p = s.split(" ", 3); String cmd = p[0];
             String res;
             try {
@@ -40,6 +42,7 @@ public final class Main {
             } catch (Throwable t) { res = "FAIL " + t; ok = false; t.printStackTrace(); }
             md.append("- `").append(s).append("` -> ").append(res).append('\n');
         }
+        step = "smoothness probe"; stepAt = System.currentTimeMillis();
         String smooth = ok || be.root != null ? smoothness(be) : "";
         boolean crashed = false;
         for (String l : be.log) if (l.startsWith("droid-crash")) crashed = true;
@@ -55,6 +58,26 @@ public final class Main {
         write(new File(out, "headless.md"), head.toString());
         System.out.println(head.substring(0, Math.min(head.length(), 4000)));
         System.exit(0);
+    }
+    static volatile String step = "start";
+    static volatile long stepAt = System.currentTimeMillis();
+    /** a step stuck for 30 s or more: print where the main thread is and how full the heap is, every 30 s, so a hang
+     *  shows its cause in the console even if the JVM can't be made to dump its threads later */
+    private static void watch(final Thread main) {
+        Thread w = new Thread(new Runnable() { public void run() {
+            while (true) {
+                try { Thread.sleep(30000); } catch (InterruptedException e) { return; }
+                long stuck = System.currentTimeMillis() - stepAt;
+                if (stuck < 30000) continue;
+                Runtime rt = Runtime.getRuntime();
+                StringBuilder b = new StringBuilder("droid-watch: step '").append(step).append("' running ").append(stuck / 1000).append(" s, heap ")
+                    .append((rt.totalMemory() - rt.freeMemory()) >> 20).append(" of ").append(rt.maxMemory() >> 20).append(" MB; main thread ").append(main.getState()).append('\n');
+                StackTraceElement[] st = main.getStackTrace();
+                for (int i = 0; i < Math.min(st.length, 40); i++) b.append("\tat ").append(st[i]).append('\n');
+                System.err.print(b); System.err.flush();
+            }
+        }}, "droid-watch");
+        w.setDaemon(true); w.start();
     }
     /**
      * Smoothness probe, after the steps. Idle second: a still screen should need no layout and no slow main-thread work

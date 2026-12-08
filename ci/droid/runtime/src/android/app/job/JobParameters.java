@@ -13,6 +13,7 @@ public class JobParameters {
     public int getClipGrantFlags() { return 0; }
     public boolean isOverrideDeadlineExpired() { return overrideDeadlineExpired; }
     public boolean isExpeditedJob() { return info.expedited; }
+    public boolean isUserInitiatedJob() { return false; }
     public android.net.Uri[] getTriggeredContentUris() { return null; }
     public String[] getTriggeredContentAuthorities() { return null; }
     public android.net.Network getNetwork() { return info.networkType == 0 && info.networkRequest == null ? null : new android.net.ConnectivityManager().getActiveNetwork(); }
