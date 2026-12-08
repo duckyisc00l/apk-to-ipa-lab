@@ -40,7 +40,7 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 }
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
-  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java"
+  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java"
 }
 autostub() {   # give a compiled runtime every Android member the app reaches (stand-ins that log "droid-missing")
   local AJ; AJ=$(android_jar); robovm; tools
@@ -79,6 +79,8 @@ for n in zi.namelist():
     zo.writestr(n, zi.read(n)); kept += n.endswith(".class")
 zo.close(); print(f"app classes: {kept} (dropped {dropped} that the runtime provides)")
 PY
+  # 3b. JNI methods whose library the runtime stands in for (lab.natives): Java bodies; System.loadLibrary skips those libraries
+  java -cp "$ASM:$W/tools" NativeFix "$W/app-own.jar" "$W/rt-plain" "$W/app-own.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 4. Java library methods MobiVM's runtime lacks: point them at lab.Compat stand-ins (shared with the libGDX route)
   mkdir -p "$W/compat"; jc --release 8 -d "$W/compat" "$ROOT/ci/libgdx/compat/lab/Compat.java"
   jc -cp "$ASM:$W/compat" -d "$W/compat" "$ROOT/ci/libgdx/compat/Rewrite.java"
