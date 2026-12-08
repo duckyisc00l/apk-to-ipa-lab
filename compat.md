@@ -1,0 +1,94 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 4 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x14
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Double.isFinite(D)Z  x1
+- NO HELPER  java/lang/Double.sum(DD)D  x1
+- NO HELPER  java/lang/Integer.compareUnsigned(II)I  x36
+- NO HELPER  java/lang/Integer.divideUnsigned(II)I  x18
+- NO HELPER  java/lang/Integer.remainderUnsigned(II)I  x19
+- NO HELPER  java/lang/Long.compareUnsigned(JJ)I  x63
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x14
+- NO HELPER  java/lang/Long.remainderUnsigned(JJ)J  x15
+- NO HELPER  java/lang/Math.addExact(II)I  x1
+- NO HELPER  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x1
+- NO HELPER  java/lang/String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;  x1
+- NO HELPER  java/lang/ThreadLocal.withInitial(Ljava/util/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- NO HELPER  java/util/ArrayList.removeIf(Ljava/util/function/Predicate;)Z  x1
+- NO HELPER  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- NO HELPER  java/util/ArrayList.stream()Ljava/util/stream/Stream;  x3
+- NO HELPER  java/util/Arrays.stream([J)Ljava/util/stream/LongStream;  x3
+- NO HELPER  java/util/Arrays.stream([Ljava/lang/Object;)Ljava/util/stream/Stream;  x13
+- NO HELPER  java/util/Comparator.comparing(Ljava/util/function/Function;)Ljava/util/Comparator;  x2
+- NO HELPER  java/util/Comparator.comparing(Ljava/util/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- NO HELPER  java/util/List.forEach(Ljava/util/function/Consumer;)V  x7
+- NO HELPER  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- NO HELPER  java/util/List.stream()Ljava/util/stream/Stream;  x51
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x2
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x1
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x6
+- NO HELPER  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- NO HELPER  java/util/Objects.isNull(Ljava/lang/Object;)Z  x1
+- NO HELPER  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x4
+- NO HELPER  java/util/Set.forEach(Ljava/util/function/Consumer;)V  x1
+- NO HELPER  java/util/Set.stream()Ljava/util/stream/Stream;  x2
+- NO HELPER  java/util/TimeZone.toZoneId()Ljava/time/ZoneId;  x2
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/zip/ZipInputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- class not in rt  java/lang/ClassValue  x1
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/FileSystem  x5
+- class not in rt  java/nio/file/FileSystemException  x5
+- class not in rt  java/nio/file/FileSystemLoopException  x5
+- class not in rt  java/nio/file/Files  x119
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Path  x39
+- class not in rt  java/nio/file/Paths  x5
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x3
+- class not in rt  java/time/Clock  x2
+- class not in rt  java/time/Duration  x142
+- class not in rt  java/time/Instant  x233
+- class not in rt  java/time/LocalDate  x11
+- class not in rt  java/time/LocalDateTime  x41
+- class not in rt  java/time/LocalTime  x4
+- class not in rt  java/time/OffsetDateTime  x43
+- class not in rt  java/time/Period  x5
+- class not in rt  java/time/ZoneId  x14
+- class not in rt  java/time/ZoneOffset  x116
+- class not in rt  java/time/ZonedDateTime  x9
+- class not in rt  java/time/format/DateTimeFormatter  x12
+- class not in rt  java/time/temporal/ChronoUnit  x2
+- class not in rt  java/time/zone/ZoneRules  x5
+- class not in rt  java/util/Optional  x32
+- class not in rt  java/util/Spliterators  x1
+- class not in rt  java/util/StringJoiner  x4
+- class not in rt  java/util/concurrent/CompletableFuture  x16
+- class not in rt  java/util/concurrent/CompletionException  x2
+- class not in rt  java/util/concurrent/CompletionStage  x4
+- class not in rt  java/util/function/Function  x14
+- class not in rt  java/util/function/IntFunction  x1
+- class not in rt  java/util/function/Predicate  x2
+- class not in rt  java/util/function/Supplier  x1
+- class not in rt  java/util/stream/Collectors  x5
+- class not in rt  java/util/stream/DoubleStream  x2
+- class not in rt  java/util/stream/IntStream  x4
+- class not in rt  java/util/stream/LongStream  x10
+- class not in rt  java/util/stream/Stream  x110
+- class not in rt  java/util/stream/StreamSupport  x1
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
