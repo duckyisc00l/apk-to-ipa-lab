@@ -81,18 +81,19 @@ public final class HeadlessBackend implements Backend {
 
     /** run queued work for the given (virtual) milliseconds */
     public void run(long ms) {
-        // virtual time moves in 20 ms slices with a few real milliseconds between them, so work that apps hand to their
-        // own threads (billing, Firebase, network) gets time to answer before a long wait is over
+        // virtual time moves in slices with a little real time between them, so work the app does on
+        // background threads (database, network, WorkManager) gets to post its results back while we wait,
+        // as it would on a phone; one long wait then behaves like several short ones
         long end = now + ms;
         while (true) {
-            long slice = Math.min(end, now + 20);
+            long slice = Math.min(end, now + 50);
             while (true) {
                 Object[] t;
                 synchronized (this) { t = queue.peek(); if (t == null || (Long) t[0] > slice) break; queue.poll(); now = Math.max(now, (Long) t[0]); }
                 try { ((Runnable) t[2]).run(); } catch (Throwable e) { log("headless: uncaught " + e); e.printStackTrace(); }
             }
             now = slice;
-            try { Thread.sleep(slice < end ? 4 : 1); } catch (InterruptedException e) {}
+            try { Thread.sleep(slice >= end ? 1 : 12); } catch (InterruptedException e) {}
             if (slice >= end) break;
         }
     }

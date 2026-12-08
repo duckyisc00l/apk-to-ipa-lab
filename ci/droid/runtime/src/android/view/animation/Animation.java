@@ -54,11 +54,39 @@ public abstract class Animation implements Cloneable {
     public boolean getTransformation(long now, Transformation out) { return false; }
     @Override protected Animation clone() throws CloneNotSupportedException { return (Animation) super.clone(); }
 
+    // An app's own Animation subclass (it overrides applyTransformation, as SwipeRefreshLayout's do) is run here:
+    // each frame its Transformation's alpha and matrix become the view's alpha, scale, rotation and translation.
+    private Transformation lab$t;
+    private float[] lab$m, lab$orig;
     /** set the view for fraction f (0..1, already eased) */
-    abstract void lab$set(View v, float f);
+    void lab$set(View v, float f) {
+        if (lab$t == null) { lab$t = new Transformation(); lab$m = new float[9]; }
+        lab$t.clear();
+        applyTransformation(f, lab$t);
+        float[] o = lab$orig;
+        v.setAlpha((o == null ? 1 : o[0]) * lab$t.getAlpha());
+        lab$t.getMatrix().getValues(lab$m);
+        float[] m = lab$m;
+        if (m[0] == 1 && m[1] == 0 && m[3] == 0 && m[4] == 1 && m[2] == 0 && m[5] == 0 && o == null) return;
+        float sx = (float) Math.sqrt(m[0] * m[0] + m[3] * m[3]), sy = (float) Math.sqrt(m[1] * m[1] + m[4] * m[4]);
+        float rot = (float) Math.toDegrees(Math.atan2(m[3], m[0]));
+        // the matrix works about the view's top-left corner, the view's own transform about its centre
+        float cx = v.getWidth() / 2f, cy = v.getHeight() / 2f;
+        float tx = m[2] + m[0] * cx + m[1] * cy - cx, ty = m[5] + m[3] * cx + m[4] * cy - cy;
+        v.setScaleX((o == null ? 1 : o[1]) * sx); v.setScaleY((o == null ? 1 : o[2]) * sy);
+        v.setRotation((o == null ? 0 : o[5]) + rot);
+        v.setTranslationX((o == null ? 0 : o[3]) + tx); v.setTranslationY((o == null ? 0 : o[4]) + ty);
+    }
     /** remember the view's starting values; called when the animation starts */
-    void lab$begin(View v) {}
-    void lab$restore(View v) {}
+    void lab$begin(View v) {
+        lab$orig = new float[] { v.getAlpha(), v.getScaleX(), v.getScaleY(), v.getTranslationX(), v.getTranslationY(), v.getRotation() };
+        View p = v.getParent() instanceof View ? (View) v.getParent() : v;
+        initialize(v.getWidth(), v.getHeight(), p.getWidth(), p.getHeight());
+    }
+    void lab$restore(View v) {
+        float[] o = lab$orig; if (o == null) return;
+        v.setAlpha(o[0]); v.setScaleX(o[1]); v.setScaleY(o[2]); v.setTranslationX(o[3]); v.setTranslationY(o[4]); v.setRotation(o[5]);
+    }
     public void lab$run(final View v) {
         mStarted = true; mEnded = false;
         lab$begin(v);

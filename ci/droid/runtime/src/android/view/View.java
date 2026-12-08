@@ -564,7 +564,9 @@ public class View {
     public void postOnAnimationDelayed(Runnable r, long d) { postDelayed(r, d); }
     protected void onDraw(Canvas canvas) {}
     protected void dispatchDraw(Canvas canvas) {}
-    public void draw(Canvas canvas) { onDraw(canvas); dispatchDraw(canvas); }
+    public void draw(Canvas canvas) { onDraw(canvas); dispatchDraw(canvas); onDrawForeground(canvas); if (lab$overlay != null) lab$overlay.lab$draw(canvas); }
+    ViewOverlay lab$overlay;
+    public ViewOverlay getOverlay() { if (lab$overlay == null) lab$overlay = new ViewOverlay(this); return lab$overlay; }
     public void onDrawForeground(Canvas canvas) {}
     /** the native side calls this for "canvas" views */
     public void lab$drawNative(NCanvas nc) {

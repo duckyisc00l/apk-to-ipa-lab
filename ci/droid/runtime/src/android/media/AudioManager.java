@@ -59,4 +59,6 @@ public class AudioManager {
     public void dispatchMediaKeyEvent(android.view.KeyEvent e) {}
     public boolean isOffloadedPlaybackSupported(AudioFormat f, AudioAttributes a) { return false; }
     public static boolean isOffloadedPlaybackSupported(AudioFormat f, AudioAttributes a, int x) { return false; }
+    private static final Spatializer sSpatializer = new Spatializer();
+    public Spatializer getSpatializer() { return sSpatializer; }
 }
