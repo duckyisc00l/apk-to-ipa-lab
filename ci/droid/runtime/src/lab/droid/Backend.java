@@ -44,4 +44,6 @@ public interface Backend {
     int[] imageSize(String path);
     /** the SQLite engine (android.database.sqlite runs on it) */
     Sql sql();
+    /** sound: PCM streams and media playback */
+    Audio audio();
 }

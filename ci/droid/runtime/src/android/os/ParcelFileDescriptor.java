@@ -9,7 +9,7 @@ public class ParcelFileDescriptor implements Parcelable, Closeable {
     public ParcelFileDescriptor(ParcelFileDescriptor w) { mFile = w.mFile; }
     public static ParcelFileDescriptor open(File f, int mode) throws FileNotFoundException { if ((mode & MODE_CREATE) == 0 && !f.exists()) throw new FileNotFoundException(f.getPath()); return new ParcelFileDescriptor(f); }
     public static int parseMode(String mode) { return mode.contains("w") ? MODE_READ_WRITE | MODE_CREATE : MODE_READ_ONLY; }
-    public FileDescriptor getFileDescriptor() { try { return new RandomAccessFile(mFile, "rw").getFD(); } catch (IOException e) { return null; } }
+    public FileDescriptor getFileDescriptor() { try { return lab.droid.FdFiles.note(new RandomAccessFile(mFile, "rw").getFD(), mFile); } catch (IOException e) { return null; } }
     public long getStatSize() { return mFile.length(); }
     public int getFd() { return -1; }
     public int detachFd() { return -1; }

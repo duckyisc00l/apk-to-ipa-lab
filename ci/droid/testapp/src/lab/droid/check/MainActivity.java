@@ -24,6 +24,7 @@ public class MainActivity extends Activity {
         // XAPK builds carry OBB game data; the log line shows whether the app can see it
         java.io.File obb = getObbDir(); String[] obbFiles = obb == null ? null : obb.list();
         android.util.Log.i("LabCheck", "obb dir " + obb + ": " + (obbFiles == null ? "none" : java.util.Arrays.toString(obbFiles)));
+        soundCheck();
         countView = (TextView) findViewById(R.id.count);
         greeting = (TextView) findViewById(R.id.greeting);
         seekValue = (TextView) findViewById(R.id.seek_value);
@@ -92,5 +93,37 @@ public class MainActivity extends Activity {
         if (item.getItemId() == R.id.menu_about) { new AlertDialog.Builder(this).setTitle(R.string.about).setMessage("Lab Check " + getPackageName()).setPositiveButton(android.R.string.ok, null).show(); return true; }
         if (item.getItemId() == R.id.menu_reset) { confirmReset(); return true; }
         return super.onOptionsItemSelected(item);
+    }
+
+    /** a short, quiet tone through AudioTrack, then a WAV file through MediaPlayer; the log lines show both reached the speaker */
+    private void soundCheck() {
+        new Thread("sound check") { public void run() {
+            try {
+                int rate = 44100, n = rate / 4;
+                android.media.AudioTrack t = new android.media.AudioTrack(android.media.AudioManager.STREAM_MUSIC, rate, android.media.AudioFormat.CHANNEL_OUT_MONO,
+                    android.media.AudioFormat.ENCODING_PCM_16BIT, android.media.AudioTrack.getMinBufferSize(rate, android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT), android.media.AudioTrack.MODE_STREAM);
+                t.setVolume(0.05f);
+                t.play();
+                short[] tone = new short[n];
+                for (int i = 0; i < n; i++) tone[i] = (short) (Math.sin(2 * Math.PI * 440 * i / rate) * 12000);
+                t.write(tone, 0, n);
+                Thread.sleep(400);
+                android.util.Log.i("LabCheck", "audiotrack played " + t.getPlaybackHeadPosition() + " of " + n + " frames");
+                t.stop(); t.release();
+                // the same tone as a WAV file, for MediaPlayer
+                java.io.File wav = new java.io.File(getCacheDir(), "tone.wav");
+                java.io.DataOutputStream o = new java.io.DataOutputStream(new java.io.FileOutputStream(wav));
+                java.nio.ByteBuffer h = java.nio.ByteBuffer.allocate(44 + n * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+                h.put("RIFF".getBytes()).putInt(36 + n * 2).put("WAVEfmt ".getBytes()).putInt(16).putShort((short) 1).putShort((short) 1).putInt(rate).putInt(rate * 2).putShort((short) 2).putShort((short) 16).put("data".getBytes()).putInt(n * 2);
+                for (short v : tone) h.putShort(v);
+                o.write(h.array()); o.close();
+                final android.media.MediaPlayer mp = new android.media.MediaPlayer();
+                mp.setDataSource(wav.getAbsolutePath());
+                mp.setVolume(0.05f, 0.05f);
+                mp.setOnPreparedListener(new android.media.MediaPlayer.OnPreparedListener() { public void onPrepared(android.media.MediaPlayer m) { android.util.Log.i("LabCheck", "mediaplayer ready, duration " + m.getDuration() + " ms"); m.start(); } });
+                mp.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() { public void onCompletion(android.media.MediaPlayer m) { android.util.Log.i("LabCheck", "mediaplayer finished"); m.release(); } });
+                runOnUiThread(new Runnable() { public void run() { mp.prepareAsync(); } });
+            } catch (Throwable e) { android.util.Log.e("LabCheck", "sound check failed: " + e); }
+        }}.start();
     }
 }

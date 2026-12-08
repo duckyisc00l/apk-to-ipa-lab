@@ -73,6 +73,8 @@ public final class IosBackend implements Backend {
     public void cancelNotification(int id) { Notifications.cancel(id); }
     private Sql sql;
     public Sql sql() { if (sql == null) sql = new NativeSql(); return sql; }
+    private final IosAudio audio = new IosAudio();
+    public lab.droid.Audio audio() { return audio; }
     public void keepAwake(boolean on) { UIApplication.getSharedApplication().setIdleTimerDisabled(on); }
 
     private static final Map<String, UIImage> IMAGES = new LinkedHashMap<String, UIImage>(64, 0.75f, true) {

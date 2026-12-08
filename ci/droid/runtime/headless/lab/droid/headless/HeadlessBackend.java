@@ -71,6 +71,8 @@ public final class HeadlessBackend implements Backend {
     public void cancelNotification(int id) {}
     private final Sql sql = new JdbcSql();
     public Sql sql() { return sql; }
+    private final lab.droid.Audio audio = new HeadlessAudio();
+    public lab.droid.Audio audio() { return audio; }
     public void keepAwake(boolean on) {}
     public int[] imageSize(String path) {
         try { BufferedImage i = javax.imageio.ImageIO.read(new File(path)); return i == null ? null : new int[] { i.getWidth(), i.getHeight() }; }

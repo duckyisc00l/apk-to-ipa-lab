@@ -1,0 +1,38 @@
+package lab.droid;
+
+/** Sound for the Android-lite runtime: raw PCM streams (android.media.AudioTrack) and file/stream playback (android.media.MediaPlayer). */
+public interface Audio {
+    /** a PCM stream: samples are floats in [-1, 1], interleaved by channel */
+    interface Pcm {
+        void play();
+        void pause();
+        void flush();
+        /** queue frames; blocks while more than the buffer is waiting (as AudioTrack's blocking write does) */
+        int write(float[] interleaved, int frames);
+        /** frames played since the stream was made */
+        long framesPlayed();
+        void setVolume(float v);
+        void release();
+    }
+    Pcm openPcm(int sampleRate, int channels, int bufferFrames);
+
+    /** a player for a file path or an http(s) URL */
+    interface Player {
+        /** load the media; calls ready (or failed with a message) on the main thread */
+        void prepare(Runnable ready, Failure failed);
+        void play();
+        void pause();
+        void seek(int ms);
+        int position();
+        /** -1 while unknown (live streams) */
+        int duration();
+        boolean playing();
+        void setVolume(float v);
+        void setLooping(boolean on);
+        void setSpeed(float s);
+        void onEnd(Runnable r);
+        void release();
+    }
+    interface Failure { void failed(String why); }
+    Player openPlayer(String pathOrUrl);
+}

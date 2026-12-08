@@ -8,7 +8,7 @@ public class AssetFileDescriptor implements Closeable {
     private final File mFile;
     public AssetFileDescriptor(File f) { mFile = f; }
     public AssetFileDescriptor(ParcelFileDescriptor fd, long start, long length) { mFile = fd == null ? null : fd.lab$file(); }
-    public FileDescriptor getFileDescriptor() { try { return new FileInputStream(mFile).getFD(); } catch (IOException e) { return null; } }
+    public FileDescriptor getFileDescriptor() { try { return lab.droid.FdFiles.note(new FileInputStream(mFile).getFD(), mFile); } catch (IOException e) { return null; } }
     public ParcelFileDescriptor getParcelFileDescriptor() { return new ParcelFileDescriptor(mFile); }
     public long getStartOffset() { return 0; }
     public long getLength() { return mFile.length(); }
