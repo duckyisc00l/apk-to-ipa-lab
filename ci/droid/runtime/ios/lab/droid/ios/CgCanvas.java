@@ -64,11 +64,55 @@ final class CgCanvas implements NCanvas {
         g.restoreGState();
     }
 
-    // ---- text: Roboto (bundled), like Android; missing glyphs fall back through iOS's font cascade ----
-    static UIFont font(float sizePx, boolean bold, float density) {
+    // ---- text: Roboto (bundled), like Android, and the app's own font files; missing glyphs fall back through iOS's font cascade ----
+    /** a face at one size, with the style it still lacks (a regular-only app font asked for bold) made by drawing */
+    static final class Face { final UIFont f; final boolean fakeBold, fakeItalic; Face(UIFont f, boolean b, boolean i) { this.f = f; fakeBold = b; fakeItalic = i; } }
+    private static final Map<Long, Face> FACES = new HashMap<Long, Face>();
+    private static final Map<String, String> NAMES = new HashMap<String, String>();
+    static UIFont font(float sizePx, int font, float density) { return face(sizePx, font, density).f; }
+    static Face face(float sizePx, int font, float density) {
         float pt = sizePx / density;
-        UIFont f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Regular", pt);
-        return f != null ? f : bold ? UIFont.getBoldSystemFont(pt) : UIFont.getSystemFont(pt);
+        long key = ((long) font << 32) | (Float.floatToIntBits(pt) & 0xffffffffL);
+        synchronized (FACES) {
+            Face f = FACES.get(key);
+            if (f == null) { f = make(pt, font); if (FACES.size() > 512) FACES.clear(); FACES.put(key, f); }
+            return f;
+        }
+    }
+    private static Face make(float pt, int font) {
+        boolean bold = lab.droid.Fonts.bold(font), italic = lab.droid.Fonts.italic(font);
+        String file = lab.droid.Fonts.file(font); UIFont f = null;
+        if (file != null) { String name = psName(file); if (name != null) f = UIFont.getFont(name, pt); }
+        if (f == null) {
+            int g = lab.droid.Fonts.generic(font);
+            // Android's serif and monospace are Noto Serif and Droid Sans Mono: Georgia and Menlo are iOS's nearest
+            if (g == 3) { f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Medium", pt); if (f != null) bold = false; }
+            else if (g == 2) { f = UIFont.getFont(bold ? "Menlo-Bold" : "Menlo-Regular", pt); if (f != null) bold = false; }
+            else if (g == 1) { f = UIFont.getFont(bold ? "Georgia-Bold" : "Georgia", pt); if (f != null) bold = false; }
+            if (f == null) { f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Regular", pt); if (f != null) bold = false; }
+            if (f == null) { f = bold ? UIFont.getBoldSystemFont(pt) : UIFont.getSystemFont(pt); bold = false; }
+        }
+        if (bold || italic) {   // the family's own bold or italic face where it has one
+            UIFontDescriptorSymbolicTraits t = bold && italic ? UIFontDescriptorSymbolicTraits.TraitBold.set(UIFontDescriptorSymbolicTraits.TraitItalic)
+                    : bold ? UIFontDescriptorSymbolicTraits.TraitBold : UIFontDescriptorSymbolicTraits.TraitItalic;
+            UIFontDescriptor d = f.getFontDescriptor().newWithSymbolicTraits(t);
+            if (d != null) { UIFont s = UIFont.getFont(d, pt); if (s != null) { f = s; bold = false; italic = false; } }
+        }
+        return new Face(f, bold, italic);
+    }
+    /** registers an app font file with iOS once, giving its PostScript name (null if iOS can't read it) */
+    private static String psName(String file) {
+        if (NAMES.containsKey(file)) return NAMES.get(file);
+        String name = null;
+        try {
+            CGFont cg = CGFont.create(CGDataProvider.create(new java.io.File(file)));
+            if (cg != null) {
+                name = cg.getPostScriptName();
+                try { org.robovm.apple.coretext.CTFontManager.registerGraphicsFont(cg); } catch (Throwable e) { /* already registered */ }
+            }
+        } catch (Throwable e) { lab.droid.Droid.be.log("font " + new java.io.File(file).getName() + ": " + e); }
+        NAMES.put(file, name);
+        return name;
     }
     private static final Map<Integer, UIColor> COLORS = new HashMap<Integer, UIColor>();
     static UIColor ui(int argb) {
@@ -76,30 +120,33 @@ final class CgCanvas implements NCanvas {
         if (c == null) { c = UIColor.fromRGBA(((argb >> 16) & 255) / 255.0, ((argb >> 8) & 255) / 255.0, (argb & 255) / 255.0, (argb >>> 24) / 255.0); if (COLORS.size() < 512) COLORS.put(argb, c); }
         return c;
     }
-    static NSAttributedString str(String s, float sizePx, boolean bold, int argb, float density) {
+    static NSAttributedString str(String s, float sizePx, int font, int argb, float density) {
         NSAttributedStringAttributes a = new NSAttributedStringAttributes();
-        a.setFont(font(sizePx, bold, density)); a.setForegroundColor(ui(argb));
+        Face f = face(sizePx, font, density);
+        a.setFont(f.f); a.setForegroundColor(ui(argb));
+        if (f.fakeBold) { a.setStrokeWidth(-3.5); a.setStrokeColor(ui(argb)); }   // as Android's fake bold: fill plus a thin stroke
+        if (f.fakeItalic) a.setObliqueness(0.25);
         return new NSAttributedString(s, a);
     }
     /** width in px of one line */
-    static float width(String s, float sizePx, boolean bold, float density) {
+    static float width(String s, float sizePx, int font, float density) {
         if (s.isEmpty()) return 0;
-        return (float) str(s, sizePx, bold, 0xFF000000, density).getSize().getWidth() * density;
+        return (float) str(s, sizePx, font, 0xFF000000, density).getSize().getWidth() * density;
     }
-    public void text(String s, float x, float y, float size, boolean bold, int argb, int align) {
+    public void text(String s, float x, float y, float size, int font, int argb, int align) {
         if (s == null || s.isEmpty()) return;
-        float w = align == 0 ? 0 : textWidth(s, size, bold);
+        float w = align == 0 ? 0 : textWidth(s, size, font);
         float left = align == 1 ? x - w / 2 : align == 2 ? x - w : x;
-        UIFont f = font(size, bold, d);
+        UIFont f = font(size, font, d);
         // NSAttributedString draws from the top of the line box, in points: draw in a point-scaled frame
         g.saveGState();
         g.translateCTM(left, y); g.scaleCTM(d, d);
         UIGraphics.pushContext(g);
-        str(s, size, bold, argb, d).draw(new CGPoint(0, -f.getAscender()));
+        str(s, size, font, argb, d).draw(new CGPoint(0, -f.getAscender()));
         UIGraphics.popContext();
         g.restoreGState();
     }
-    public float textWidth(String s, float size, boolean bold) { return width(s, size, bold, d); }
+    public float textWidth(String s, float size, int font) { return width(s, size, font, d); }
 
     public void image(String path, float l, float t, float r, float b, int alpha255) {
         UIImage img = IosBackend.image(path);

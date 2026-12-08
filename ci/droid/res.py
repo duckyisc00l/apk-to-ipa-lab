@@ -155,7 +155,7 @@ class Builder:
         elif t in ("drawable", "mipmap") and ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
             rel = self.copy(path, f"res/{t}/{name}{'.png' if path.endswith('.9.png') else ext}", ninepatch=path.endswith(".9.png"))
             self.drawables[name] = {"file": rel, "d": dens if dens else 1}
-        elif t in ("menu", "anim", "animator", "xml", "interpolator", "transition", "navigation") and ext == ".xml":
+        elif t in ("menu", "anim", "animator", "xml", "interpolator", "transition", "navigation", "font") and ext == ".xml":
             try: tr = tree(ET.parse(path).getroot()); self.walk_ids(tr); self.xml[f"{t}/{name}"] = tr
             except ET.ParseError: self.files[f"{t}/{name}"] = self.copy(path, f"res/{t}/{os.path.basename(path)}")
         else:

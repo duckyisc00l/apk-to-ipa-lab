@@ -79,7 +79,7 @@ public class TypedArray implements AutoCloseable {
     public int getSourceResourceId(int i, int def) { return getResourceId(i, def); }
     public Drawable getDrawable(int i) { return hasValue(i) ? Drawables.from(mValues[i]) : null; }
     public Drawable getDrawableForDensity(int i, int d) { return getDrawable(i); }
-    public android.graphics.Typeface getFont(int i) { return android.graphics.Typeface.DEFAULT; }
+    public android.graphics.Typeface getFont(int i) { if (!hasValue(i)) return null; return lab.droid.Fonts.typeface(mValues[i]); }
     public boolean getValue(int i, TypedValue out) {
         if (!hasValue(i)) return false;
         Object v = res(i); out.string = v == null ? mValues[i] : v.toString(); out.resourceId = Droid.res.refId(mValues[i]);

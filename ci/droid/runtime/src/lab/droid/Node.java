@@ -17,7 +17,7 @@ public abstract class Node implements NView {
     public float alpha = 1, scaleX = 1, scaleY = 1, rot;
     public String text, hint, image;
     public int color = 0xDE000000, hintColor, gravity = 0x33, maxLines = Integer.MAX_VALUE, inputType, scaleType, progress, max = 100, tint = 0xFF009688;
-    public float size = 42; public boolean bold;
+    public float size = 42; public int font;
     public Runnable onTap, onLong, onChange; public TouchSink sink;
 
     protected Node(String kind, View owner) { this.kind = kind; this.owner = owner; }
@@ -48,7 +48,7 @@ public abstract class Node implements NView {
     public void setEnabled(boolean e) { if (enabled != e) { enabled = e; onLook(); onInput(); } }
     public void setText(String t) { if (t == null ? text != null : !t.equals(text)) { text = t; onLook(); onInput(); } }
     public String getText() { return kind.equals("seek") ? String.valueOf(progress) : text; }
-    public void setTextStyle(int argb, float s, boolean b, int g, int ml) { color = argb; size = s; bold = b; gravity = g; maxLines = ml; onLook(); onInput(); }
+    public void setTextStyle(int argb, float s, int f, int g, int ml) { color = argb; size = s; font = f; gravity = g; maxLines = ml; onLook(); onInput(); }
     public void setHint(String h, int c) { hint = h; hintColor = c; onLook(); onInput(); }
     public void setInputType(int t) { inputType = t; onInput(); }
     public void setChecked(boolean c) { if (checked != c) { checked = c; onLook(); } }

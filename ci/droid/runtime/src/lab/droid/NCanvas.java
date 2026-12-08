@@ -19,8 +19,8 @@ public interface NCanvas {
     void path(float[] xy, int n, boolean close, int argb, int style, float strokeWidth);
     void arc(float l, float t, float r, float b, float start, float sweep, boolean center, int argb, int style, float strokeWidth);
     /** x, y is the baseline start, like Android; align 0 left, 1 center, 2 right */
-    void text(String s, float x, float y, float sizePx, boolean bold, int argb, int align);
-    float textWidth(String s, float sizePx, boolean bold);
+    void text(String s, float x, float y, float sizePx, int font, int argb, int align);
+    float textWidth(String s, float sizePx, int font);
     void image(String path, float l, float t, float r, float b, int alpha);
     void fill(int argb);
 }

@@ -100,7 +100,7 @@ final class INode extends Node {
         if (field != null) field.setFrame(r); else area.setFrame(r);
     }
     private void styleField() {
-        UIFont f = CgCanvas.font(size, bold, d());
+        UIFont f = CgCanvas.font(size, font, d());
         UIColor c = CgCanvas.ui(color);
         String t = text == null ? "" : text;
         int hg = gravity & 0x07;
@@ -108,7 +108,7 @@ final class INode extends Node {
         if (field != null) {
             field.setFont(f); field.setTextColor(c); field.setTextAlignment(al); field.setEnabled(enabled); field.setTintColor(CgCanvas.ui(tint));
             if (!t.equals(field.getText())) field.setText(t);
-            if (hint != null) field.setAttributedPlaceholder(CgCanvas.str(hint, size, bold, hintColor == 0 ? 0x61000000 : hintColor, d()));
+            if (hint != null) field.setAttributedPlaceholder(CgCanvas.str(hint, size, font, hintColor == 0 ? 0x61000000 : hintColor, d()));
             int cls = inputType & 0xF, var = inputType & 0xFF0;
             field.setKeyboardType(cls == 2 ? ((inputType & 0x2000) != 0 ? UIKeyboardType.DecimalPad : UIKeyboardType.NumberPad) : cls == 3 ? UIKeyboardType.PhonePad
                 : var == 0x20 ? UIKeyboardType.EmailAddress : var == 0x10 ? UIKeyboardType.URL : UIKeyboardType.Default);

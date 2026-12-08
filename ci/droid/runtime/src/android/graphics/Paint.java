@@ -27,7 +27,7 @@ public class Paint {
     public Paint() {}
     public Paint(int flags) { mFlags = flags; }
     public Paint(Paint p) { set(p); }
-    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; }
+    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mTextSkewX = p.mTextSkewX; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; }
     public void reset() { set(new Paint()); }
     public int getFlags() { return mFlags; }
     public void setFlags(int f) { mFlags = f; }
@@ -90,15 +90,17 @@ public class Paint {
     public void setTextSize(float s) { if (s > 0) mTextSize = s; }
     public float getTextScaleX() { return mTextScaleX; }
     public void setTextScaleX(float s) { mTextScaleX = s; }
-    public float getTextSkewX() { return 0; }
-    public void setTextSkewX(float s) {}
+    float mTextSkewX;
+    public float getTextSkewX() { return mTextSkewX; }
+    public void setTextSkewX(float s) { mTextSkewX = s; }
     public float getLetterSpacing() { return mLetterSpacing; }
     public void setLetterSpacing(float s) { mLetterSpacing = s; }
     public void setTextLocale(java.util.Locale l) {}
     public void setElegantTextHeight(boolean e) {}
     public void setHinting(int m) {}
-    boolean lab$bold() { return (mFlags & FAKE_BOLD_TEXT_FLAG) != 0 || (mTypeface != null && mTypeface.isBold()); }
-    public float measureText(String text) { return text == null || text.isEmpty() ? 0 : lab.droid.Droid.be.measureText(text, mTextSize, lab$bold(), 1000000, 1)[0]; }
+    /** the font every text call carries: the typeface's face, plus fake bold and the skew StyleSpan uses for fake italic */
+    public int lab$font() { return (mTypeface == null ? 0 : mTypeface.lab$font()) | ((mFlags & FAKE_BOLD_TEXT_FLAG) != 0 ? lab.droid.Fonts.BOLD : 0) | (mTextSkewX < 0 ? lab.droid.Fonts.ITALIC : 0); }
+    public float measureText(String text) { return text == null || text.isEmpty() ? 0 : lab.droid.Droid.be.measureText(text, mTextSize, lab$font(), 1000000, 1)[0]; }
     public float measureText(String text, int start, int end) { return measureText(text.substring(start, end)); }
     public float measureText(CharSequence text, int start, int end) { return measureText(text.subSequence(start, end).toString()); }
     public float measureText(char[] text, int index, int count) { return measureText(new String(text, index, count)); }

@@ -100,7 +100,7 @@ public class Resources {
         if (vs.matches("-?[0-9]+")) { try { out.data = Integer.parseInt(vs); out.type = TypedValue.TYPE_INT_DEC; } catch (NumberFormatException e) {} return; }
         if (vs.matches("-?[0-9.]+(dp|dip|sp|px)")) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(vs)); out.lab$px = Droid.res.dimen(vs); }
     }
-    public android.graphics.Typeface getFont(int id) { return android.graphics.Typeface.DEFAULT; }
+    public android.graphics.Typeface getFont(int id) { String[] n = name(id); if (n == null || !n[0].equals("font")) throw new NotFoundException("font #0x" + Integer.toHexString(id)); return android.graphics.Typeface.lab$fromRes(n[1]); }
     /** a pull parser over a bundled XML resource (layout, menu, xml, anim, animator, transition...) */
     private XmlResourceParser lab$parser(int id, String what) {
         String[] n = Droid.res.name(id);
@@ -155,7 +155,9 @@ public class Resources {
          *  path, e.g. Material's motion easing reads ?attr/motionEasing* that way. */
         private String lab$fileRef(String ref) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("^@(?:android:)?(interpolator|anim|animator|xml|layout|menu|transition|raw|font|navigation)/(.+)$").matcher(ref);
-            return m.find() ? "res/" + m.group(1) + "/" + m.group(2) + ".xml" : null;
+            if (!m.find()) return null;
+            String file = Res.str(Res.map(Droid.res.xml.get("files")).get(m.group(1) + "/" + m.group(2)));   // a font file keeps its own name (.ttf, .otf)
+            return file != null && !file.endsWith(".xml") ? file : "res/" + m.group(1) + "/" + m.group(2) + ".xml";
         }
         public Resources getResources() { return Resources.this; }
         public Drawable getDrawable(int id) { return Resources.this.getDrawable(id); }

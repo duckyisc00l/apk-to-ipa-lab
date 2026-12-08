@@ -41,14 +41,14 @@ final class AwtCanvas implements NCanvas {
         if (trace != null) { Rectangle2D r = p.getBounds2D(); trace("path #" + Integer.toHexString(argb), (float) r.getMinX(), (float) r.getMinY(), (float) r.getMaxX(), (float) r.getMaxY()); }
     }
     public void arc(float l, float t, float r, float b, float start, float sweep, boolean center, int argb, int style, float sw) { paint(new Arc2D.Float(l, t, r - l, b - t, -start, -sweep, center ? Arc2D.PIE : Arc2D.OPEN), argb, style, sw); }
-    public void text(String s, float x, float y, float size, boolean bold, int argb, int align) {
-        g.setColor(new Color(argb, true)); g.setFont(HeadlessBackend.fontFor(s, size, bold));
+    public void text(String s, float x, float y, float size, int font, int argb, int align) {
+        g.setColor(new Color(argb, true)); g.setFont(HeadlessBackend.fontFor(s, size, font));
         float w = g.getFontMetrics().stringWidth(s);
         float x0 = align == 1 ? x - w / 2 : align == 2 ? x - w : x;
         g.drawString(s, x0, y);
         if (trace != null) trace("text '" + (s.length() > 30 ? s.substring(0, 30) : s) + "'", x0, y - size, x0 + w, y);
     }
-    public float textWidth(String s, float size, boolean bold) { return HeadlessBackend.AWT.width(s, size, bold); }
+    public float textWidth(String s, float size, int font) { return HeadlessBackend.AWT.width(s, size, font); }
     public void image(String path, float l, float t, float r, float b, int alpha) { HNode.drawImage(g, path, Math.round(l), Math.round(t), Math.round(r - l), Math.round(b - t)); trace("image", l, t, r, b); }
     public void fill(int argb) { g.setColor(new Color(argb, true)); g.fill(g.getClipBounds() != null ? g.getClipBounds() : new Rectangle(0, 0, 10000, 10000)); }
 }

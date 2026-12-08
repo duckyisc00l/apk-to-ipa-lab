@@ -105,39 +105,39 @@ public final class Painter {
         if (dim == 1 && hasText) col = alpha(col, Math.max(0x42, (col >>> 24) * 38 / 100));
         float pl = n.padL() + inset, pr = n.padR(), pt = n.padT(), pb = n.padB();
         float avail = Math.max(1, n.w - pl - pr);
-        List<String> lines = wrap(t, n.size, n.bold, avail, n.maxLines, c);
+        List<String> lines = wrap(t, n.size, n.font, avail, n.maxLines, c);
         float lineH = n.size * LINE, total = lines.size() * lineH;
         int vg = n.gravity & 0x70, hg = n.gravity & 0x07;
         if (hg == 0 && (n.gravity & 0x00800003) == 0x00800003) hg = 3;
         float ty = vg == 0x10 ? pt + (n.h - pt - pb - total) / 2 : vg == 0x50 ? n.h - pb - total : pt;
         c.save(); c.clipRect(0, 0, n.w, n.h);
         for (String ln : lines) {
-            float lw = c.textWidth(ln, n.size, n.bold);
+            float lw = c.textWidth(ln, n.size, n.font);
             float tx = hg == 1 ? pl + (avail - lw) / 2 : hg == 5 ? n.w - pr - lw : pl;
-            c.text(ln, tx, ty + n.size * ASCENT + (lineH - n.size * (ASCENT + 0.244f)) / 2, n.size, n.bold, col, 0);
+            c.text(ln, tx, ty + n.size * ASCENT + (lineH - n.size * (ASCENT + 0.244f)) / 2, n.size, n.font, col, 0);
             ty += lineH;
         }
         c.restore();
     }
 
     /** text width in px for one line */
-    public interface Width { float width(String s, float sizePx, boolean bold); }
+    public interface Width { float width(String s, float sizePx, int font); }
 
     /** word-wrap like Android's StaticLayout (greedy, breaks long words), ellipsizing the last line when cut */
-    public static List<String> wrap(String t, float size, boolean bold, float maxW, int maxLines, final NCanvas c) {
-        return wrap(t, size, bold, maxW, maxLines, new Width() { public float width(String s, float z, boolean b) { return c.textWidth(s, z, b); } });
+    public static List<String> wrap(String t, float size, int font, float maxW, int maxLines, final NCanvas c) {
+        return wrap(t, size, font, maxW, maxLines, new Width() { public float width(String s, float z, int b) { return c.textWidth(s, z, b); } });
     }
-    public static List<String> wrap(String t, float size, boolean bold, float maxW, int maxLines, Width m) {
+    public static List<String> wrap(String t, float size, int font, float maxW, int maxLines, Width m) {
         List<String> out = new ArrayList<String>();
         for (String para : t.split("\n", -1)) {
             String line = "";
             for (String word : para.split(" ", -1)) {
                 String cand = line.isEmpty() ? word : line + " " + word;
-                if (m.width(cand, size, bold) <= maxW || line.isEmpty() && m.width(word, size, bold) <= maxW) { line = cand; continue; }
+                if (m.width(cand, size, font) <= maxW || line.isEmpty() && m.width(word, size, font) <= maxW) { line = cand; continue; }
                 if (!line.isEmpty()) { out.add(line); line = ""; }
-                while (m.width(word, size, bold) > maxW && word.length() > 1) {   // a word longer than the line: break it
+                while (m.width(word, size, font) > maxW && word.length() > 1) {   // a word longer than the line: break it
                     int cut = word.length() - 1;
-                    while (cut > 1 && m.width(word.substring(0, cut), size, bold) > maxW) cut--;
+                    while (cut > 1 && m.width(word.substring(0, cut), size, font) > maxW) cut--;
                     out.add(word.substring(0, cut)); word = word.substring(cut);
                 }
                 line = word;
@@ -147,7 +147,7 @@ public final class Painter {
         if (out.size() > maxLines && maxLines > 0) {
             List<String> cut = new ArrayList<String>(out.subList(0, maxLines));
             String last = cut.get(maxLines - 1);
-            while (!last.isEmpty() && m.width(last + "…", size, bold) > maxW) last = last.substring(0, last.length() - 1);
+            while (!last.isEmpty() && m.width(last + "…", size, font) > maxW) last = last.substring(0, last.length() - 1);
             cut.set(maxLines - 1, last + "…");
             return cut;
         }
@@ -155,9 +155,9 @@ public final class Painter {
     }
 
     /** Backend.measureText for any backend: {width, height} in px */
-    public static float[] measure(String text, float size, boolean bold, int maxW, int maxLines, Width m) {
-        List<String> lines = wrap(text, size, bold, maxW, maxLines, m);
-        float w = 0; for (String l : lines) w = Math.max(w, m.width(l, size, bold));
+    public static float[] measure(String text, float size, int font, int maxW, int maxLines, Width m) {
+        List<String> lines = wrap(text, size, font, maxW, maxLines, m);
+        float w = 0; for (String l : lines) w = Math.max(w, m.width(l, size, font));
         return new float[] { (float) Math.ceil(Math.min(w, maxW)), (float) Math.ceil(lines.size() * size * LINE) };
     }
 }

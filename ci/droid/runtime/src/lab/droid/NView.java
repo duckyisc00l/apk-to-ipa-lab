@@ -13,7 +13,7 @@ public interface NView {
     void setEnabled(boolean e);
     void setText(String t);
     String getText();
-    void setTextStyle(int argb, float sizePx, boolean bold, int gravity, int maxLines);
+    void setTextStyle(int argb, float sizePx, int font, int gravity, int maxLines);
     void setHint(String h, int argb);
     void setInputType(int inputType);
     void setChecked(boolean c);

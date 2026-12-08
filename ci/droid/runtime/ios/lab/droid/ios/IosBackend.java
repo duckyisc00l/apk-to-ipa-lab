@@ -46,8 +46,8 @@ public final class IosBackend implements Backend {
     public void setOnBack(Runnable r) { back = r; }
     public void log(String line) { Foundation.log("%@", new NSString(line)); }
 
-    public float[] measureText(String text, float sizePx, boolean bold, int maxW, int maxLines) { return Painter.measure(text, sizePx, bold, maxW, maxLines, WIDTH); }
-    final Painter.Width WIDTH = new Painter.Width() { public float width(String s, float z, boolean b) { return CgCanvas.width(s, z, b, density); } };
+    public float[] measureText(String text, float sizePx, int font, int maxW, int maxLines) { return Painter.measure(text, sizePx, font, maxW, maxLines, WIDTH); }
+    final Painter.Width WIDTH = new Painter.Width() { public float width(String s, float z, int b) { return CgCanvas.width(s, z, b, density); } };
 
     public void hideKeyboard() { vc.getView().endEditing(true); }
     void hideKeyboardUnlessField(INode n) { if (n.field == null && n.area == null) hideKeyboard(); }

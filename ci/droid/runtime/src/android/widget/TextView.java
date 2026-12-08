@@ -21,7 +21,7 @@ public class TextView extends View {
     private CharSequence mHint;
     private int mTextColor, mHintColor = 0x61000000, mGravity = Gravity.TOP | Gravity.START, mMaxLines = Integer.MAX_VALUE, mInputType = InputType.TYPE_CLASS_TEXT, mImeOptions, mPaintFlags;
     private float mTextSizePx;
-    private boolean mBold, mAllCaps, mSingleLine;
+    private boolean mAllCaps, mSingleLine;
     private Typeface mTypeface = Typeface.DEFAULT;
     private ColorStateList mColors;
     private final ArrayList<TextWatcher> mWatchers = new ArrayList<TextWatcher>();
@@ -50,9 +50,7 @@ public class TextView extends View {
             if (at.has("textColor")) { mTextColor = at.color("textColor", mTextColor); }
             if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
             Object st = at.resolved("textStyle");
-            if (st != null) { String s1 = st.toString(); mBold = s1.contains("bold") || s1.equals("1") || s1.equals("3"); }
-            Object ff = at.resolved("fontFamily");
-            if (ff != null && ff.toString().contains("medium")) mBold = true;
+            lab$applyFont(at.get("fontFamily"), st == null ? null : st.toString(), at.resolved("textFontWeight"));
             if (at.has("gravity")) mGravity = Gravity.lab$parse(at.get("gravity"), mGravity);
             {
                 String[][] keys = { {"drawableLeft", "drawableStart", "drawableLeftCompat", "drawableStartCompat"}, {"drawableTop", "drawableTopCompat"}, {"drawableRight", "drawableEnd", "drawableRightCompat", "drawableEndCompat"}, {"drawableBottom", "drawableBottomCompat"} };
@@ -106,7 +104,7 @@ public class TextView extends View {
         if (mHint != null) n.setHint(mHint.toString(), mHintColor);
         n.setInputType(mInputType);
     }
-    void lab$pushStyle() { if (lab$hasNative()) nv().setTextStyle(lab$currentColor(), mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), mGravity, mMaxLines); }
+    void lab$pushStyle() { if (lab$hasNative()) nv().setTextStyle(lab$currentColor(), mTextSizePx, lab$font(), mGravity, mMaxLines); }
     int lab$currentColor() { return mColors != null ? mColors.getColorForState(getDrawableState(), mTextColor) : mTextColor; }
     void lab$pushText() { if (lab$hasNative() && !lab$fromNative) nv().setText(lab$display()); }
     String lab$display() { String s = mText == null ? "" : mText.toString(); return mAllCaps ? s.toUpperCase() : s; }
@@ -169,8 +167,21 @@ public class TextView extends View {
     public final ColorStateList getHintTextColors() { return ColorStateList.valueOf(mHintColor); }
     public void setLinkTextColor(int c) {}
     public void setHighlightColor(int c) {}
-    public void setTypeface(Typeface tf) { if (tf == mTypeface) return; mTypeface = tf; lab$pushStyle(); requestLayout(); }
-    public void setTypeface(Typeface tf, int style) { mTypeface = tf; mBold = (style & Typeface.BOLD) != 0; lab$pushStyle(); requestLayout(); }
+    public void setTypeface(Typeface tf) { if (tf == mTypeface) return; mTypeface = tf; mPaint.setTypeface(tf); lab$pushStyle(); requestLayout(); }
+    public void setTypeface(Typeface tf, int style) { setTypeface(style > 0 ? Typeface.create(tf, style) : tf != null ? tf : Typeface.DEFAULT); }
+    /** the font every text call carries */
+    private int lab$font() { return mTypeface == null ? 0 : mTypeface.lab$font(); }
+    /** fontFamily (a name, @font/..., ?attr/...), textStyle and textFontWeight, folded into the typeface as Android does */
+    private void lab$applyFont(String family, String style, Object weight) {
+        Typeface tf = lab.droid.Fonts.typeface(family);
+        int st = 0;
+        if (style != null) { String l = style.toLowerCase(); if (l.contains("bold") || l.equals("1") || l.equals("3")) st |= Typeface.BOLD; if (l.contains("italic") || l.equals("2") || l.equals("3")) st |= Typeface.ITALIC; }
+        int w = -1; if (weight != null) try { w = Integer.parseInt(weight.toString().trim()); } catch (NumberFormatException e) {}
+        if (tf == null && st == 0 && w <= 0) return;
+        Typeface base = tf != null ? tf : mTypeface;
+        Typeface r = w > 0 ? Typeface.create(base, w, (st & Typeface.ITALIC) != 0) : st != 0 ? Typeface.create(base, st) : base;
+        mTypeface = r; mPaint.setTypeface(r);
+    }
     public Typeface getTypeface() { return mTypeface; }
     public void setGravity(int g) { mGravity = g; lab$pushStyle(); }
     public int getGravity() { return mGravity; }
@@ -240,7 +251,9 @@ public class TextView extends View {
         Object v;
         if ((v = items.get("android:textSize")) != null) { mTextSizePx = Droid.res.dimen(v); mPaint.setTextSize(mTextSizePx); }
         if ((v = items.get("android:textColor")) != null) mTextColor = Droid.res.colorOf(v);
-        if ((v = items.get("android:textStyle")) != null) mBold = v.toString().contains("bold");
+        Object fam = items.get("android:fontFamily"); if (fam == null) fam = items.get("fontFamily");
+        Object st = items.get("android:textStyle");
+        lab$applyFont(fam == null ? null : fam.toString(), st == null ? null : st.toString(), items.get("android:textFontWeight"));
         lab$pushStyle(); requestLayout();
     }
     public int getPaintFlags() { return mPaintFlags; }
@@ -255,16 +268,16 @@ public class TextView extends View {
     private android.text.Layout mLabLayout;
 
     // ---- text measuring, remembered: a long text is measured once per (text, size, width, lines), not on every pass ----
-    private final String[] lab$mS = new String[6]; private final float[] lab$mSize = new float[6]; private final boolean[] lab$mBold = new boolean[6];
+    private final String[] lab$mS = new String[6]; private final float[] lab$mSize = new float[6]; private final int[] lab$mFont = new int[6];
     private final int[] lab$mW = new int[6], lab$mLines = new int[6]; private final float[][] lab$mR = new float[6][]; private int lab$mNext;
-    private float[] lab$measure(String text, float size, boolean bold, int w, int lines) {
+    private float[] lab$measure(String text, float size, int font, int w, int lines) {
         for (int i = 0; i < 6; i++) {
             String k = lab$mS[i];
-            if (k != null && lab$mW[i] == w && lab$mLines[i] == lines && lab$mSize[i] == size && lab$mBold[i] == bold && (k == text || k.equals(text))) return lab$mR[i];
+            if (k != null && lab$mW[i] == w && lab$mLines[i] == lines && lab$mSize[i] == size && lab$mFont[i] == font && (k == text || k.equals(text))) return lab$mR[i];
         }
-        float[] r = Droid.be.measureText(text, size, bold, w, lines);
+        float[] r = Droid.be.measureText(text, size, font, w, lines);
         int i = lab$mNext; lab$mNext = i == 5 ? 0 : i + 1;
-        lab$mS[i] = text; lab$mSize[i] = size; lab$mBold[i] = bold; lab$mW[i] = w; lab$mLines[i] = lines; lab$mR[i] = r;
+        lab$mS[i] = text; lab$mSize[i] = size; lab$mFont[i] = font; lab$mW[i] = w; lab$mLines[i] = lines; lab$mR[i] = r;
         return r;
     }
     private String lab$layoutS; private int lab$layoutW = -1; private float lab$layoutSize;
@@ -281,7 +294,7 @@ public class TextView extends View {
     }
     /** the layout Android would have made for this width */
     private void lab$makeLayout(String s, int lw) {
-        boolean bold = mBold || (mTypeface != null && mTypeface.isBold());
+        int bold = lab$font();
         lw = Math.max(1, lw);
         float[] full = lab$measure(s, mTextSizePx, bold, lw, mMaxLines);
         float[] one = lab$measure("X", mTextSizePx, bold, 100000, 1);
@@ -404,7 +417,7 @@ public class TextView extends View {
         String s = lab$display();
         if (s.length() == 0 && mHint != null) s = mHint.toString();
         if (s.length() == 0) s = " ";
-        float[] m = lab$measure(s, mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), avail, mMaxLines);
+        float[] m = lab$measure(s, mTextSizePx, lab$font(), avail, mMaxLines);
         int w = (int) Math.ceil(m[0]) + padH, h = (int) Math.ceil(m[1]) + padV;
         {
             // compound drawables sit beside / above the text, as Android adds them to the size
@@ -422,7 +435,7 @@ public class TextView extends View {
         else { w = Math.max(w, getSuggestedMinimumWidth()); if (wMode == MeasureSpec.AT_MOST) w = Math.min(w, MeasureSpec.getSize(widthSpec)); }
         if (wMode != MeasureSpec.EXACTLY || true) {
             // text wraps inside the final width: measure height again for the real width
-            if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = lab$measure(s, mTextSizePx, mBold, Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
+            if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = lab$measure(s, mTextSizePx, lab$font(), Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
         }
         { int lw = Math.max(1, w - padH); if (mLabLayout == null || lw != lab$layoutW || lab$layoutSize != mTextSizePx || !s.equals(lab$layoutS)) { mLabLayout = null; lab$layoutS = s; lab$layoutW = lw; } }
         if (hMode == MeasureSpec.EXACTLY) h = MeasureSpec.getSize(heightSpec);

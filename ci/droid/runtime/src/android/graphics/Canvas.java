@@ -122,7 +122,7 @@ public class Canvas {
     public void drawPoints(float[] pts, int off, int count, Paint p) { for (int i = off; i + 1 < off + count; i += 2) drawPoint(pts[i], pts[i + 1], p); }
     public void drawPoints(float[] pts, Paint p) { drawPoints(pts, 0, pts.length, p); }
     public void drawPath(Path path, Paint p) { for (Path.Sub s : path.subs) if (s.n > 0) mNc.path(s.xy, s.n, s.closed || p.mStyle != Paint.Style.STROKE, color(p), style(p), sw(p)); }
-    public void drawText(String text, float x, float y, Paint p) { if (text == null || text.isEmpty()) return; mNc.text(text, x, y, p.mTextSize, p.lab$bold(), color(p), p.mAlign.ordinal()); }
+    public void drawText(String text, float x, float y, Paint p) { if (text == null || text.isEmpty()) return; mNc.text(text, x, y, p.mTextSize, p.lab$font(), color(p), p.mAlign.ordinal()); }
     public void drawText(String text, int start, int end, float x, float y, Paint p) { drawText(text.substring(start, end), x, y, p); }
     public void drawText(CharSequence text, int start, int end, float x, float y, Paint p) { drawText(text.subSequence(start, end).toString(), x, y, p); }
     public void drawText(char[] text, int index, int count, float x, float y, Paint p) { drawText(new String(text, index, count), x, y, p); }

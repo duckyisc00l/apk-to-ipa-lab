@@ -24,8 +24,8 @@ public final class Recorder implements NCanvas {
     public void line(final float x1, final float y1, final float x2, final float y2, final int argb, final float w, final boolean round) { ops.add(new Op() { public void run(NCanvas c) { c.line(x1, y1, x2, y2, argb, w, round); } }); }
     public void path(final float[] xy, final int n, final boolean close, final int argb, final int style, final float sw) { final float[] copy = Arrays.copyOf(xy, n * 2); ops.add(new Op() { public void run(NCanvas c) { c.path(copy, n, close, argb, style, sw); } }); }
     public void arc(final float l, final float t, final float r, final float b, final float s, final float sw0, final boolean ctr, final int argb, final int style, final float sw) { ops.add(new Op() { public void run(NCanvas c) { c.arc(l, t, r, b, s, sw0, ctr, argb, style, sw); } }); }
-    public void text(final String s, final float x, final float y, final float size, final boolean bold, final int argb, final int align) { ops.add(new Op() { public void run(NCanvas c) { c.text(s, x, y, size, bold, argb, align); } }); }
-    public float textWidth(String s, float size, boolean bold) { return Droid.be.measureText(s, size, bold, 1000000, 1)[0]; }
+    public void text(final String s, final float x, final float y, final float size, final int font, final int argb, final int align) { ops.add(new Op() { public void run(NCanvas c) { c.text(s, x, y, size, font, argb, align); } }); }
+    public float textWidth(String s, float size, int font) { return Droid.be.measureText(s, size, font, 1000000, 1)[0]; }
     public void image(final String p, final float l, final float t, final float r, final float b, final int alpha) { ops.add(new Op() { public void run(NCanvas c) { c.image(p, l, t, r, b, alpha); } }); }
     public void fill(final int argb) { ops.add(new Op() { public void run(NCanvas c) { c.fill(argb); } }); }
 }

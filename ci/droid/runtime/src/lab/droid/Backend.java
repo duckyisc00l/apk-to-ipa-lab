@@ -23,7 +23,7 @@ public interface Backend {
     void setOnBack(Runnable r);
     void log(String line);
     /** measure text of a label/button/edit in pixels: returns {width, height} */
-    float[] measureText(String text, float sizePx, boolean bold, int maxWidthPx, int maxLines);
+    float[] measureText(String text, float sizePx, int font, int maxWidthPx, int maxLines);
     void hideKeyboard();
     /** open a web link or other URL outside the app */
     void openUrl(String url);
