@@ -409,7 +409,8 @@ public class View {
     public void setTouchDelegate(TouchDelegate d) {}
 
     // ---- measure ----
-    public final void measure(int widthMeasureSpec, int heightMeasureSpec) { onMeasure(widthMeasureSpec, heightMeasureSpec); }
+    private boolean lab$measuredOnce;
+    public final void measure(int widthMeasureSpec, int heightMeasureSpec) { if (!lab$measuredOnce) { lab$measuredOnce = true; Droid.freshMeasures++; } onMeasure(widthMeasureSpec, heightMeasureSpec); }
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec));
     }

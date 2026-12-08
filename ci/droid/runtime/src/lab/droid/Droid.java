@@ -156,6 +156,8 @@ public final class Droid {
 
     private static final Runnable LAYOUT = new Runnable() { public void run() { layoutPending = false; lastLayout = System.nanoTime(); layoutNow(); } };
     private static long lastLayout;
+    /** views measured for the first time in this layout pass */
+    public static int freshMeasures;
     /** layout at most once per 16 ms frame, like Android's vsync (apps that request layout from layout callbacks can't spin) */
     public static void requestLayout() {
         if (layoutPending || be == null) return;
@@ -167,7 +169,11 @@ public final class Droid {
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();
         try {
+            freshMeasures = 0;
             screen.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            // new views get a second measure, as Android's first traversal of a window does: custom views that size
+            // themselves from their parent's measured size (from the pass before) then see real numbers
+            if (freshMeasures > 0) screen.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             screen.layout(0, 0, w, h);
             android.view.ViewTreeObserver.lab$afterLayout();
         } catch (Throwable t) { report("layout", t); }

@@ -69,8 +69,9 @@ public abstract class Node implements NView {
     public void userToggle() { checked = kind.equals("radio") || !checked; onLook(); if (onChange != null) onChange.run(); }
 
     /** padding of the owner view (text is laid out inside it) */
-    public int padL() { return owner == null ? 0 : owner.getPaddingLeft(); }
-    public int padR() { return owner == null ? 0 : owner.getPaddingRight(); }
-    public int padT() { return owner == null ? 0 : owner.getPaddingTop(); }
-    public int padB() { return owner == null ? 0 : owner.getPaddingBottom(); }
+    // text sits inside the padding and any compound drawables (TextView's compound padding)
+    public int padL() { return owner == null ? 0 : owner instanceof android.widget.TextView ? ((android.widget.TextView) owner).getCompoundPaddingLeft() : owner.getPaddingLeft(); }
+    public int padR() { return owner == null ? 0 : owner instanceof android.widget.TextView ? ((android.widget.TextView) owner).getCompoundPaddingRight() : owner.getPaddingRight(); }
+    public int padT() { return owner == null ? 0 : owner instanceof android.widget.TextView ? ((android.widget.TextView) owner).getCompoundPaddingTop() : owner.getPaddingTop(); }
+    public int padB() { return owner == null ? 0 : owner instanceof android.widget.TextView ? ((android.widget.TextView) owner).getCompoundPaddingBottom() : owner.getPaddingBottom(); }
 }

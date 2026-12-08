@@ -115,7 +115,6 @@ public class RelativeLayout extends ViewGroup {
                 R = L + w;
             } else if (L < 0) L = R - w;
             else if (R < 0) R = L + w;
-            else if (lp.width != -1) { if (cH) L = L + (R - L - w) / 2; R = L + w; }
             if (T < 0 && B < 0) {
                 if (cV && hKnown) T = (myH - h) / 2;
                 else if ((mGravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.CENTER_VERTICAL && hKnown) T = (myH - h) / 2;
@@ -124,13 +123,15 @@ public class RelativeLayout extends ViewGroup {
                 B = T + h;
             } else if (T < 0) T = B - h;
             else if (B < 0) B = T + h;
-            else if (lp.height != -1) { if (cV) T = T + (B - T - h) / 2; B = T + h; }
+            // both edges pinned: Android lays the child out between them, whatever size it measured itself
             lp.pl = L; lp.pr = R; lp.pt = T; lp.pb = B;
         }
     }
     private static int spec(int start, int end, int dim, int minStart, int maxEnd, int parentMode, boolean known) {
-        if (dim >= 0) return MeasureSpec.makeMeasureSpec(dim, MeasureSpec.EXACTLY);
         int s = start >= 0 ? start : minStart, e = end >= 0 ? end : maxEnd, avail = Math.max(0, e - s);
+        // both edges pinned (e.g. alignLeft + alignParentRight): the child fills between them, whatever its own size, as on Android
+        if (start >= 0 && end >= 0) return MeasureSpec.makeMeasureSpec(avail, MeasureSpec.EXACTLY);
+        if (dim >= 0) return MeasureSpec.makeMeasureSpec(dim, MeasureSpec.EXACTLY);
         if (parentMode == MeasureSpec.UNSPECIFIED && !known && end < 0) return MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
         if (dim == -1 || (start >= 0 && end >= 0)) return MeasureSpec.makeMeasureSpec(avail, dim == -1 ? MeasureSpec.EXACTLY : MeasureSpec.AT_MOST);
         return MeasureSpec.makeMeasureSpec(avail, MeasureSpec.AT_MOST);
@@ -155,7 +156,7 @@ public class RelativeLayout extends ViewGroup {
         for (int i = 0; i < getChildCount(); i++) {
             View c = getChildAt(i); if (c.getVisibility() == GONE) continue;
             LayoutParams lp = (LayoutParams) c.getLayoutParams();
-            c.layout(lp.pl, lp.pt, lp.pl + c.getMeasuredWidth(), lp.pt + c.getMeasuredHeight());
+            c.layout(lp.pl, lp.pt, lp.pr, lp.pb); // Android lays children out at their rule bounds
         }
     }
 }

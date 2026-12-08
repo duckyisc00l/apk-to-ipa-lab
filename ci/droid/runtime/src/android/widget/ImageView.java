@@ -25,7 +25,7 @@ public class ImageView extends View {
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             String src = at.get("src"); if (src == null) src = at.get("srcCompat");
-            if (src != null) mDrawable = Drawables.from(src);
+            if (src != null) { mDrawable = Drawables.from(src); if (mDrawable != null) mDrawable.setState(getDrawableState()); }
             Object st = at.resolved("scaleType");
             if (st != null) mScale = lab$scale(st.toString());
             mAdjust = at.bool("adjustViewBounds", false);
@@ -50,7 +50,9 @@ public class ImageView extends View {
     }
 
     public void setImageResource(int resId) { setImageDrawable(resId == 0 ? null : getContext().getResources().getDrawable(resId)); }
-    public void setImageDrawable(Drawable d) { mDrawable = d; lab$pushImage(); requestLayout(); }
+    public void setImageDrawable(Drawable d) { mDrawable = d; if (d != null && d.isStateful()) d.setState(getDrawableState()); lab$pushImage(); requestLayout(); }
+    // a selector src (state_enabled / state_pressed items) follows the view's state, as on Android
+    @Override protected void drawableStateChanged() { super.drawableStateChanged(); if (mDrawable != null && mDrawable.isStateful() && mDrawable.setState(getDrawableState())) { lab$pushImage(); requestLayout(); } }
     public void setImageBitmap(Bitmap bm) { setImageDrawable(bm == null ? null : new BitmapDrawable(getResources(), bm)); }
     public void setImageURI(Uri uri) { if (uri != null && "file".equals(uri.getScheme())) setImageDrawable(Drawable.createFromPath(uri.getPath())); else Droid.missing("ImageView.setImageURI " + uri); }
     public void setImageIcon(Icon icon) { Droid.missing("ImageView.setImageIcon"); }

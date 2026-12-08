@@ -302,12 +302,14 @@ public class TextView extends View {
     public void setCompoundDrawablePadding(int p) { mCompoundPadding = p; }
     public int getCompoundDrawablePadding() { return mCompoundPadding; }
     public void setCompoundDrawableTintList(ColorStateList t) {}
-    public int getCompoundPaddingLeft() { return getPaddingLeft(); }
-    public int getCompoundPaddingRight() { return getPaddingRight(); }
-    public int getCompoundPaddingTop() { return getPaddingTop(); }
-    public int getCompoundPaddingBottom() { return getPaddingBottom(); }
-    public int getTotalPaddingLeft() { return getPaddingLeft(); }
-    public int getTotalPaddingTop() { return getPaddingTop(); }
+    private int lab$cw(int i) { Drawable d = mCompound[i]; if (d == null) return 0; int w = d.getBounds().width(); return w > 0 ? w : Math.max(0, d.getIntrinsicWidth()); }
+    private int lab$ch(int i) { Drawable d = mCompound[i]; if (d == null) return 0; int h = d.getBounds().height(); return h > 0 ? h : Math.max(0, d.getIntrinsicHeight()); }
+    public int getCompoundPaddingLeft() { int w = lab$cw(0); return getPaddingLeft() + (w > 0 ? w + mCompoundPadding : 0); }
+    public int getCompoundPaddingRight() { int w = lab$cw(2); return getPaddingRight() + (w > 0 ? w + mCompoundPadding : 0); }
+    public int getCompoundPaddingTop() { int h = lab$ch(1); return getPaddingTop() + (h > 0 ? h + mCompoundPadding : 0); }
+    public int getCompoundPaddingBottom() { int h = lab$ch(3); return getPaddingBottom() + (h > 0 ? h + mCompoundPadding : 0); }
+    public int getTotalPaddingLeft() { return getCompoundPaddingLeft(); }
+    public int getTotalPaddingTop() { return getCompoundPaddingTop(); }
 
     // ---- input ----
     public void setInputType(int t) { mInputType = t; if (lab$hasNative()) nv().setInputType(t); if ((t & InputType.TYPE_TEXT_FLAG_MULTI_LINE) == 0 && (t & InputType.TYPE_MASK_CLASS) != 0 && this instanceof EditText && mMaxLines == Integer.MAX_VALUE) {} }
