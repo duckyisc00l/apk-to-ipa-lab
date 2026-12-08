@@ -1,0 +1,122 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 9 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x4
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x5
+- NO HELPER  java/io/BufferedReader.lines()Ljava/util/stream/Stream;  x2
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x3
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x2
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Iterable.forEach(Ljava/util/function/Consumer;)V  x1
+- NO HELPER  java/lang/Iterable.spliterator()Ljava/util/Spliterator;  x3
+- NO HELPER  java/lang/ThreadLocal.withInitial(Ljava/util/function/Supplier;)Ljava/lang/ThreadLocal;  x4
+- NO HELPER  java/net/URLConnection.getContentLengthLong()J  x1
+- NO HELPER  java/net/URLConnection.getHeaderFieldLong(Ljava/lang/String;J)J  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x2
+- NO HELPER  java/util/ArrayList.removeIf(Ljava/util/function/Predicate;)Z  x4
+- NO HELPER  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x9
+- NO HELPER  java/util/ArrayList.spliterator()Ljava/util/Spliterator;  x1
+- NO HELPER  java/util/Arrays.stream([Ljava/lang/Object;)Ljava/util/stream/Stream;  x2
+- NO HELPER  java/util/Collection.stream()Ljava/util/stream/Stream;  x1
+- NO HELPER  java/util/Comparator.comparing(Ljava/util/function/Function;)Ljava/util/Comparator;  x7
+- NO HELPER  java/util/Comparator.comparing(Ljava/util/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- NO HELPER  java/util/Comparator.reversed()Ljava/util/Comparator;  x1
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x1
+- NO HELPER  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;  x8
+- NO HELPER  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/List.forEach(Ljava/util/function/Consumer;)V  x1
+- NO HELPER  java/util/List.removeIf(Ljava/util/function/Predicate;)Z  x1
+- NO HELPER  java/util/List.sort(Ljava/util/Comparator;)V  x3
+- NO HELPER  java/util/List.stream()Ljava/util/stream/Stream;  x3
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x2
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x4
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- NO HELPER  java/util/Set.stream()Ljava/util/stream/Stream;  x1
+- NO HELPER  java/util/concurrent/CopyOnWriteArrayList.forEach(Ljava/util/function/Consumer;)V  x6
+- NO HELPER  java/util/concurrent/CopyOnWriteArrayList.removeIf(Ljava/util/function/Predicate;)Z  x2
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- class not in rt  java/awt/BasicStroke  x8
+- class not in rt  java/awt/Color  x46
+- class not in rt  java/awt/Container  x3
+- class not in rt  java/awt/Font  x2
+- class not in rt  java/awt/Graphics  x2
+- class not in rt  java/awt/Graphics2D  x75
+- class not in rt  java/awt/Image  x2
+- class not in rt  java/awt/Toolkit  x4
+- class not in rt  java/awt/datatransfer/Clipboard  x1
+- class not in rt  java/awt/datatransfer/Transferable  x2
+- class not in rt  java/awt/datatransfer/UnsupportedFlavorException  x1
+- class not in rt  java/awt/geom/AffineTransform  x1
+- class not in rt  java/awt/geom/RoundRectangle2D$Float  x1
+- class not in rt  java/awt/image/AffineTransformOp  x2
+- class not in rt  java/awt/image/BufferedImage  x54
+- class not in rt  java/awt/image/FilteredImageSource  x1
+- class not in rt  java/awt/image/RGBImageFilter  x1
+- class not in rt  java/beans/BeanInfo  x1
+- class not in rt  java/beans/IntrospectionException  x1
+- class not in rt  java/beans/Introspector  x1
+- class not in rt  java/beans/PropertyDescriptor  x11
+- class not in rt  java/beans/PropertyEditor  x2
+- class not in rt  java/beans/PropertyEditorManager  x1
+- class not in rt  java/io/UncheckedIOException  x6
+- class not in rt  java/lang/ClassValue  x2
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/nio/channels/SeekableByteChannel  x7
+- class not in rt  java/nio/file/DirectoryStream  x3
+- class not in rt  java/nio/file/FileStore  x1
+- class not in rt  java/nio/file/FileSystem  x7
+- class not in rt  java/nio/file/FileSystemException  x4
+- class not in rt  java/nio/file/FileSystemLoopException  x1
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/FileVisitor  x2
+- class not in rt  java/nio/file/Files  x174
+- class not in rt  java/nio/file/NoSuchFileException  x2
+- class not in rt  java/nio/file/Path  x46
+- class not in rt  java/nio/file/PathMatcher  x1
+- class not in rt  java/nio/file/Paths  x7
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x14
+- class not in rt  java/nio/file/StandardOpenOption  x5
+- class not in rt  java/nio/file/attribute/AclFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/DosFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/FileTime  x11
+- class not in rt  java/nio/file/attribute/PosixFileAttributes  x3
+- class not in rt  java/nio/file/spi/FileSystemProvider  x2
+- class not in rt  java/time/Duration  x15
+- class not in rt  java/time/Instant  x15
+- class not in rt  java/time/OffsetDateTime  x1
+- class not in rt  java/time/OffsetTime  x1
+- class not in rt  java/time/ZoneId  x1
+- class not in rt  java/time/chrono/ChronoLocalDate  x2
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x1
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x1
+- class not in rt  java/time/temporal/ChronoUnit  x1
+- class not in rt  java/util/Base64  x2
+- class not in rt  java/util/Base64$Decoder  x1
+- class not in rt  java/util/Base64$Encoder  x2
+- class not in rt  java/util/Optional  x7
+- class not in rt  java/util/Spliterator  x7
+- class not in rt  java/util/Spliterators  x1
+- class not in rt  java/util/function/BiConsumer  x6
+- class not in rt  java/util/function/BiFunction  x5
+- class not in rt  java/util/function/BiPredicate  x2
+- class not in rt  java/util/function/Consumer  x12
+- class not in rt  java/util/function/Function  x13
+- class not in rt  java/util/function/IntPredicate  x1
+- class not in rt  java/util/function/IntUnaryOperator  x1
+- class not in rt  java/util/function/Predicate  x5
+- class not in rt  java/util/function/Supplier  x7
+- class not in rt  java/util/function/UnaryOperator  x2
+- class not in rt  java/util/stream/BaseStream  x8
+- class not in rt  java/util/stream/Collectors  x3
+- class not in rt  java/util/stream/DoubleStream  x2
+- class not in rt  java/util/stream/IntStream  x4
+- class not in rt  java/util/stream/LongStream  x2
+- class not in rt  java/util/stream/Stream  x102
+- class not in rt  java/util/stream/StreamSupport  x2
+- class not in rt  javax/imageio/ImageIO  x8
+- class not in rt  javax/swing/JTextPane  x5
