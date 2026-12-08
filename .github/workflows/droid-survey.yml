@@ -75,6 +75,8 @@ jobs:
           echo "prep=${{ steps.prep.outcome }}" >> out/source.txt
           mkdir -p /tmp/r; cp out/*.md out/*.txt out/*.log out/app.jar out/bundle.zip /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
           rm -rf /tmp/r/headless/data
+          # a run by hand (a few apps) also keeps the app's bundle and code, to replay it off CI
+          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ -d out/work/bundle ]; then (cd out/work && zip -qr /tmp/r/bundle.zip bundle -x 'bundle/fonts/*' && cp app.jar /tmp/r/) || true; fi
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan r-droid-survey-$NAME && git rm -rfq . && rm -rf ci in out
           cp -r /tmp/r/. . && git add -A && git commit -qm "droid survey $NAME ${{ github.run_number }}" && git push -f origin r-droid-survey-$NAME
