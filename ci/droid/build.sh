@@ -164,6 +164,11 @@ headless() {
   # javap later without fetching the APK again (one file, only for these apps)
   if [ -s "$OUT/crash-methods.txt" ] || [ -s "$OUT/cast-methods.txt" ] || [ -f "$OUT/hang-main.txt" ] \
      || grep -qx "$NAME" "$HERE/survey/keep-jar.txt" 2>/dev/null; then cp "$W/app.jar" "$OUT/app.jar"; fi
+  # on the keep list: the prepared bundle too (resources, manifest, assets), so the headless run can be repeated
+  # locally against a changed runtime without the APK
+  if grep -qx "$NAME" "$HERE/survey/keep-jar.txt" 2>/dev/null && [ -d "$W/bundle" ]; then
+    (cd "$W" && zip -qr "$OUT/bundle.zip" bundle) || true
+  fi
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
   # what a developer most needs: the Android parts this app really called that the runtime doesn't cover yet

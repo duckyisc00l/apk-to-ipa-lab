@@ -73,7 +73,7 @@ jobs:
         if: always()
         run: |
           echo "prep=${{ steps.prep.outcome }}" >> out/source.txt
-          mkdir -p /tmp/r; cp out/*.md out/*.txt out/*.log out/app.jar /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
+          mkdir -p /tmp/r; cp out/*.md out/*.txt out/*.log out/app.jar out/bundle.zip /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
           rm -rf /tmp/r/headless/data
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan r-droid-survey-$NAME && git rm -rfq . && rm -rf ci in out
