@@ -1,0 +1,37 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,168 1170x2121]
+        scroll ScrollView [0,0 1170x2121]
+          view LinearLayout [0,0 1170x2191]
+            view LinearLayout [48,48 1074x120]
+              image ImageView #logo [0,0 120x120] img=ic_dot.png
+              label TextView #title [156,17 918x85] "Translated from Android"
+            view LinearLayout #card [48,216 1074x335] bg=#fff1f8e9
+              label TextView #count [48,48 224x71] "Count: 0"
+              view LinearLayout [48,143 978x144]
+                button Button #plus [0,0 477x144] "+1" bg=#ffd6d7d7
+                button Button #reset [501,0 477x144] "RESET" bg=#ffd6d7d7
+            edit EditText #name [48,599 1074x144] hint="Your name"
+            button Button #greet [895,743 227x144] "SAY HI" bg=#ffd6d7d7
+            label TextView #greeting [48,887 1074x64]
+            check CheckBox #dark [48,975 323x144] "Dark card" (off)
+            switch Switch #sound [48,1119 1074x144] "Sound on" (on)
+            view RadioGroup #sizes [48,1263 1074x144]
+              radio RadioButton #size_s [0,0 170x144] "S" (off)
+              radio RadioButton #size_m [170,0 180x144] "M" (on)
+              radio RadioButton #size_l [350,0 166x144] "L" (off)
+            view Spinner #spinner [48,1407 1074x144] bg=#a000000
+              label TextView [0,19 169x105] "Small"
+            seek SeekBar #seek [48,1551 1074x120]
+            label TextView #seek_value [48,1671 24x50] "3"
+            view RelativeLayout [48,1757 1074x218]
+              button Button #open_list [0,0 303x144] "OPEN LIST" bg=#ffd6d7d7
+              button Button #open_draw [740,0 334x144] "DRAW DOTS" bg=#ffd6d7d7
+              label TextView #picked [537,168 0x50]
+            button Button #open_notes [48,1999 1074x144] "NOTES" bg=#ffd6d7d7
+      view LinearLayout [0,0 1170x168] bg=#ff00796b
+        label TextView [12,48 787x71] "Lab Check"
+        view LinearLayout [799,0 359x168]
+          label TextView [0,0 209x168] "ABOUT"
+          label TextView [209,0 150x168] "⋮"
