@@ -1,0 +1,27 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289] bg=#ffffffff
+            canvas CoordinatorLayout [0,0 1170x2289]
+              view AppBarLayout [0,0 1170x192]
+                view MaterialToolbar #toolbar [0,0 1170x192]
+                  canvas ActionMenuView [1170,12 0x168]
+                    image g [0,84 0x0]
+              scroll ScrollView #loginScrollView [0,192 1170x2097]
+                view LinearLayout [0,0 1170x2097]
+                  image AppCompatImageView #loginLogo [345,454 480x534] img=elephant_friend.png
+                  view LinearLayout #loginInputLayout [210,1138 750x457]
+                    view TextInputLayout #domainTextInputLayout [0,0 750x215]
+                      view FrameLayout [0,16 750x144]
+                        edit TextInputEditText #domainEditText [0,0 750x144]
+                      view LinearLayout [0,160 750x55]
+                        view FrameLayout [12,12 726x43]
+                    button MaterialButton #loginButton [0,239 750x144] "LOGIN WITH TUSKY"
+                    label a #whatsAnInstanceTextView [0,383 750x74] "What's an instance?"
+
+# drawn (screen position and size)
+image [345,646 480x534]
+text 'LOGIN WITH TUSKY' [397,1613 376x42]
+text 'What's an instance?' [210,1734 378x42]
