@@ -1,0 +1,34 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 9 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x7
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x31
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Class.getAnnotationsByType(Ljava/lang/Class;)[Ljava/lang/annotation/Annotation;  x1
+- NO HELPER  java/lang/Long.compareUnsigned(JJ)I  x14
+- NO HELPER  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Arrays.stream([Ljava/lang/Object;)Ljava/util/stream/Stream;  x5
+- NO HELPER  java/util/Calendar.toInstant()Ljava/time/Instant;  x1
+- NO HELPER  java/util/Collection.stream()Ljava/util/stream/Stream;  x3
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x1
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- class not in rt  java/time/Duration  x17
+- class not in rt  java/time/Instant  x15
+- class not in rt  java/time/LocalDate  x4
+- class not in rt  java/time/LocalDateTime  x5
+- class not in rt  java/time/OffsetDateTime  x1
+- class not in rt  java/time/ZoneId  x2
+- class not in rt  java/time/ZonedDateTime  x2
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x5
+- class not in rt  java/time/format/DateTimeFormatter  x4
+- class not in rt  java/time/temporal/TemporalAccessor  x3
+- class not in rt  java/time/temporal/TemporalQueries  x3
+- class not in rt  java/util/Optional  x1
+- class not in rt  java/util/function/Consumer  x4
+- class not in rt  java/util/function/IntConsumer  x2
+- class not in rt  java/util/function/Supplier  x4
+- class not in rt  java/util/stream/Collectors  x2
+- class not in rt  java/util/stream/IntStream  x2
+- class not in rt  java/util/stream/Stream  x13
