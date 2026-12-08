@@ -327,27 +327,32 @@ public class MainActivity extends Activity {
         static int shader(int type, String src) { int s = GLES20.glCreateShader(type); GLES20.glShaderSource(s, src); GLES20.glCompileShader(s); return s; }
         public void onSurfaceChanged(GL10 g, int w, int h) { GLES20.glViewport(0, 0, w, h); }
         final java.nio.FloatBuffer v = java.nio.ByteBuffer.allocateDirect(24).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
-        long start, first, last, worst, drawNs; int frames, drawn; boolean timed;
-        void timing(long end) {
-            timed = true;
-            double secs = (end - first) / 1e9, fps = frames / secs;
-            line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps over %.1f s (%d frames), slowest frame %.1f ms", fps, secs, frames, worst / 1e6));
-            // the bridge's own cost: CPU time spent in this method's ~506 GL calls (the GPU work runs later, at the swap)
-            if (drawn > 0) line("INFO", "GL call cost", String.format(java.util.Locale.ROOT, "%.2f ms per frame for 506 GL calls (%.1f us a call)", drawNs / 1e6 / drawn, drawNs / 1e3 / drawn / 506));
-            // the bridge alone: a call the driver answers from its own state, so what's left is the trip from Java to it
-            long b0 = System.nanoTime(); boolean on = false;
-            for (int i = 0; i < 10000; i++) on ^= GLES20.glIsEnabled(GLES20.GL_BLEND);
-            line("INFO", "GL bridge cost", String.format(java.util.Locale.ROOT, "%.0f ns a call (10,000 glIsEnabled calls%s)", (System.nanoTime() - b0) / 10000.0, on ? "" : ""));
+        // frame timing: from the first frame, 8 s of whatever the screen allows, told by a timer so it's reported even if
+        // drawing stops (an alert over the app, the app sent to Safari); pauses of over a second are counted, not hidden
+        volatile long first, last, worst, drawNs; volatile int frames, pauses;
+        void timing() {
+            long secs = 8;
+            try { Thread.sleep(secs * 1000); } catch (InterruptedException e) { return; }
+            int n = frames;
+            line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps over %d s (%d frames), slowest frame %.1f ms%s",
+                n / (double) secs, secs, n, worst / 1e6, pauses == 0 ? "" : ", drawing stopped " + pauses + " times (app not in front)"));
+            // the bridge's own cost: CPU time spent in onDrawFrame's ~506 GL calls (the GPU work runs later, at the swap)
+            if (n > 0) line("INFO", "GL call cost", String.format(java.util.Locale.ROOT, "%.2f ms per frame for 506 GL calls (%.1f us a call)", drawNs / 1e6 / n, drawNs / 1e3 / n / 506));
         }
         public void onDrawFrame(GL10 g) {
             long now = System.nanoTime();
-            // steady state: 1 s after the first frame or after any pause (an alert up, the app in the background: frames stop),
-            // then time 3 s of unbroken drawing
-            if (!timed && last != 0 && now - last > 1_000_000_000L && first != 0 && last - first >= 1_000_000_000L) timing(last);   // paused after a second or more of timing: that much counts
-            if (start == 0 || (!timed && last != 0 && now - last > 1_000_000_000L)) { start = now; first = 0; frames = 0; worst = 0; drawNs = 0; drawn = 0; }
-            if (!timed && now - start >= 1_000_000_000L) {
-                if (first == 0) first = now; else { worst = Math.max(worst, now - last); frames++; }
-                if (now - first > 3_000_000_000L) timing(now);   // ~506 GL calls a frame
+            if (first == 0) {
+                first = now;
+                // the bridge alone: a call the driver answers from its own state, so what's left is the trip from Java to it
+                long b0 = System.nanoTime(); boolean on = false;
+                for (int i = 0; i < 10000; i++) on ^= GLES20.glIsEnabled(GLES20.GL_BLEND);
+                line("INFO", "GL bridge cost", String.format(java.util.Locale.ROOT, "%.0f ns a call (10,000 glIsEnabled calls%s)", (System.nanoTime() - b0) / 10000.0, on ? "" : ""));
+                Thread t = new Thread() { public void run() { timing(); } }; t.setDaemon(true); t.start();
+                now = System.nanoTime();
+            } else if (now - first <= 8_000_000_000L) {
+                long gap = now - last;
+                if (gap > 1_000_000_000L) pauses++; else worst = Math.max(worst, gap);
+                frames++;
             }
             last = now;
             GLES20.glClearColor(0.95f, 0.95f, 0.9f, 1f); GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
@@ -356,7 +361,7 @@ public class MainActivity extends Activity {
             int p = GLES20.glGetAttribLocation(prog, "p");
             GLES20.glEnableVertexAttribArray(p);
             for (int i = 0; i < 250; i++) { GLES20.glVertexAttribPointer(p, 2, GLES20.GL_FLOAT, false, 0, v); GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, 3); }
-            if (first != 0 && !timed) { drawNs += System.nanoTime() - now; drawn++; }
+            if (now - first <= 8_000_000_000L && frames > 0) drawNs += System.nanoTime() - now;
             if (!said) { said = true; int e = GLES20.glGetError(); report("GL frame", e == 0, GLES20.glGetString(GLES20.GL_VERSION) + (e == 0 ? "" : " error " + e)); }
         }
     }
