@@ -1,0 +1,258 @@
+2026-12-08 21:52:31.846 UltraStarPlay[7818:27329] Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Development', Scripting Backend 'il2cpp'
+2026-12-08 21:52:31.849 UltraStarPlay[7818:27329] MemoryManager: Using 'Dynamic Heap' Allocator.
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+-> applicationDidFinishLaunching()
+Found 1 interfaces on host : 0) 192.168.64.4
+Player connection [4564038144]  Target information:
+
+Player connection [4564038144]  * "[IP] 192.168.64.4 [Port] 55000 [Flags] 2 [Guid] 4177441364 [EditorId] 0 [Version] 1048832 [Id] iPhonePlayer(8,sjc20-cw761-1de4ba20-e6e8-4e99-83fd-7113a316cb8a-963811EC0B06.local):56000 [Debug] 0 [PackageName] iPhonePlayer [ProjectName] <no name>" 
+
+Player connection [4564038144] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 4 workers.
+[Subsystems] Discovering subsystems at path /Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Bundle/Application/0C5F685C-600C-4033-9A7B-59A8A7013AA8/UltraStarPlay.app/Data/UnitySubsystems
+Initializing Metal device caps: Apple iOS simulator GPU
+Initialize engine version: 2022.3.62f3 (96770f904ca7)
+WARNING: RGBA Compressed ASTC6X6 UNorm format is not supported, decompressing texture
+[INF] ===== Initialized Serilog Logger =====
+(UnityLogEventSink)
+-> applicationDidBecomeActive()
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+WARNING: RGBA Compressed ASTC4X4 UNorm format is not supported, decompressing texture
+[PhysX] Initialized MultithreadedTaskDispatcher with 4 workers.
+UnloadTime: 14.139692 ms
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+IngameDebugConsole.DebugLogManager:Awake()
+
+[./Runtime/SceneManager/SceneManager.cpp line -1190358696]
+
+SceneInjectionManager - Analyzing scene LoadingScene took 128 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:AnalyzeScene()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+SceneInjectionManager - Creating bindings took 5 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:CreateBindings()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Settings file not found. Creating default settings at /Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Data/Application/11030EE7-A856-48C9-8C5F-2CA4608E94BE/Documents/Settings.json.
+SettingsManager:Reload()
+<>c:<GetBindings>b__0_3()
+UniInject.ExistingInstanceProvider`1:Get(Injector, Boolean&)
+UniInject.Injector:GetValuesForInjectionKeys(Object[], Object, Type)
+UniInject.Injector:InjectMemberFromBindings(Object, MemberInfo, Object[], Boolean)
+UniInject.Injector:Inject(Object, Object)
+UniInject.SceneInjectionManager:InjectScriptsThatNeedInjection()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Failed to create initial recording device profile.
+SettingsManager:CreateDefaultSettings()
+SettingsManager:Reload()
+<>c:<GetBindings>b__0_3()
+UniInject.ExistingInstanceProvider`1:Get(Injector, Boolean&)
+UniInject.Injector:GetValuesForInjectionKeys(Object[], Object, Type)
+UniInject.Injector:InjectMemberFromBindings(Object, MemberInfo, Object[], Boolean)
+UniInject.Injector:Inject(Object, Object)
+UniInject.SceneInjectionManager:InjectScriptsThatNeedInjection()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+System.NullReferenceException: Object reference not set to an instance of an object.
+  at SettingsManager.CreateDefaultSettings () [0x00000] in <00000000000000000000000000000000>:0 
+  at SettingsManager.Reload () [0x00000] in <00000000000000000000000000000000>:0 
+  at CommonSceneObjectsBinder+<>c.<GetBindings>b__0_3 () [0x00000] in <00000000000000000000000000000000>:0 
+  at UniInject.ExistingInstanceProvider`1[T].Get (UniInject.Injector injector, System.Boolean& resultNeedsInjection) [0x00000] in <00000000000000000000000000000000>:0 
+  at UniInject.Injector.GetValuesForInjectionKeys (System.Object[] injectionKeys, System.Object target, System.Type targetType) [0x00000] in <00000000000000000000000000000000>:0 
+  at UniInject.Injector.InjectMemberFromBindings (System.Object target, System.Reflection.MemberInfo memberInfo, System.Object[] injectionKeys, System.Boolean isOptional) [0x00000] in <00000000000000000000000000000000>:0 
+  at UniInject.Injector.Inject (System.Object target, System.Object injectionKey) [0x00000] in <00000000000000000000000000000000>:0 
+  at UniInject.SceneInjectionManager.InjectScriptsThatNeedInjection () [0x00000] in <00000000000000000000000000000000>:0 
+  at UniInject.SceneInjectionManager.DoSceneInjection () [0x00000] in <00000000000000000000000000000000>:0 
+SettingsManager:CreateDefaultSettings()
+SettingsManager:Reload()
+<>c:<GetBindings>b__0_3()
+UniInject.ExistingInstanceProvider`1:Get(Injector, Boolean&)
+UniInject.Injector:GetValuesForInjectionKeys(Object[], Object, Type)
+UniInject.Injector:InjectMemberFromBindings(Object, MemberInfo, Object[], Boolean)
+UniInject.Injector:Inject(Object, Object)
+UniInject.SceneInjectionManager:InjectScriptsThatNeedInjection()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Loading the settings took 47 ms
+DisposableStopwatch:LogTextWithPlaceholders(Stopwatch, String, Single)
+SettingsManager:Reload()
+<>c:<GetBindings>b__0_3()
+UniInject.ExistingInstanceProvider`1:Get(Injector, Boolean&)
+UniInject.Injector:GetValuesForInjectionKeys(Object[], Object, Type)
+UniInject.Injector:InjectMemberFromBindings(Object, MemberInfo, Object[], Boolean)
+UniInject.Injector:Inject(Object, Object)
+UniInject.SceneInjectionManager:InjectScriptsThatNeedInjection()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+SceneInjectionManager - Injecting scripts took 65 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:InjectScriptsThatNeedInjection()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+SceneInjectionManager - Analyzing, binding and injecting scene took 231 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Updated 0 ITranslator instances in scene took 0 ms
+ApplyTranslationsOnSceneInjectionFinished:UpdateTranslatorsInScene()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Found 6 themes: [default_blue,ocean,pumpkin,static_background,valentine,watermelon]
+ThemeManager:GetThemeMetas()
+ThemeManager:GetThemeByName(String)
+ThemeManager:LoadCurrentTheme()
+UltraStarPlaySceneChangeAnimationControl:OnSceneInjectionFinished()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Loading theme 'default_blue'
+ThemeManager:LoadCurrentTheme()
+UltraStarPlaySceneChangeAnimationControl:OnSceneInjectionFinished()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Found 6 player profile images: {"Silhouette01.png":"/Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Bundle/Application/0C5F685C-600C-4033-9A7B-59A8A7013AA8/UltraStarPlay.app/Data/Raw/PlayerProfileImages/Silhouette01.png","Silhouette02.png":"/Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Bundle/Application/0C5F685C-600C-4033-9A7B-59A8A7013AA8/UltraStarPlay.app/Data/Raw/PlayerProfileImages/Silhouette02.png","Silhouette03.png":"/Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Bundle/Application/0C5F685C-600C-4033-9A7B-59A8A7013AA8/UltraStarPlay.app/Data/Raw/PlayerProfileImages/Silhouette03.png","Silhouette04.png":"/Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Bundle/Application/0C5F685C-600C-4033-9A7B-59A8A7013AA8/UltraStarPlay.app/Data/Raw/PlayerProfileImages/Silhouette04.png","Silhouette05.png":"/Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Bundle/Application/0C5F685C-600C-4033-9A7B-59A8A7013AA8/UltraStarPlay.app/Data/Raw/PlayerProfileImages/Silhouette05.png","Silhouette06.png":"/Users/runner/Library/Developer/CoreSimulator/Devices/8D5449CF-92D0-4211-A0C8-55CFF17BD35E/data/Containers/Bundle/Application/0C5F685C-600C-4033-9A7B-59A8A7013AA8/UltraStarPlay.app/Data/Raw/PlayerProfileImages/Silhouette06.png"}
+PlayerProfileUtils:FindPlayerProfileImages()
+UiManager:AwakeSingleton()
+
+Loaded 312 translations from Translations/messages
+ProTrans.TranslationManager:TryReloadFallbackLanguageTranslations()
+ProTrans.TranslationManager:Awake()
+
+[INF] loaded settings:{"GameSettings":{"ScoreMode":"Individual","CommonScoreNameSeparator":" & ","language":"English","songDirs":[]},"GraphicSettings":{"AnimateSceneChange":true,"resolution":{"Width":800,"Height":600,"RefreshRate":60},"fullScreenMode":"Windowed","targetFps":30,"noteDisplayMode":"SentenceBySentence","showPitchIndicator":false,"useImageAsCursor":true,"showLyricsOnNotes":false,"showStaticLyrics":true,"analyzeBeatsWithoutTargetNote":true,"themeName":"default_blue"},"AudioSettings":{"PreviewVolumePercent":50,"VolumePercent":100,"BackgroundMusicVolumePercent":50,"SceneChangeSoundVolumePercent":50,"pitchDetectionAlgorithm":"Dywa"},"PlayerProfiles":[{"Name":"Player01","Difficulty":"Medium","ImagePath":"Silhouette01.png","IsEnabled":true,"IsSelected":true},{"Name":"Player02","Difficulty":"Easy","ImagePath":"Silhouette02.png","IsEnabled":true,"IsSelected":true}],"MicProfiles":[],"LastMicProfileNameInRecordingOptionsScene":null,"WebcamSettings":{"CurrentDeviceName":null,"UseAsBackgroundInSingScene":false},"SongEditorSettings":{"AutoSave":true,"MusicVolume":1.0,"MusicPlaybackSpeed":1.0,"GoToLastPlaybackPosition":true,"RecordingSource":"Off","MicProfile":null,"MicOctaveOffset":0,"MicDelayInMillis":450,"MidiNoteForButtonRecording":69,"ButtonDisplayNameForButtonRecording":"N","AdjustFollowingNotes":false,"MidiVelocity":100,"MidiGain":1.0,"MidiSoundPlayAlongEnabled":true,"MidiPlaybackOffsetInMillis":0,"LastMidiFilePath":"","ShowLyricsArea":true,"ShowVideoArea":true,"ShowStatusBar":true,"ShowVirtualPianoArea":true,"SmallLeftSideBar":false,"ShowControlHints":true,"ShowNotePitchLabel":true,"GridSizeInPx":1.0,"SentenceLineSizeInPx":2.0},"SongSelectSettings":{"songOrder":"Artist","searchProperties":["Artist","Title"],"playlistName":""},"DeveloperSettings":{"showFps":false,"disableDynamicThemes":false,"enableEventSystemOnAndroid":false,"useUniversalCharsetDetector":true},"IgnoredReleases":[],"UdpPortOnServer":34567,"UdpPortOnClient":34568,"OwnHost":null}
+(UnityLogEventSink)
+ScanFilesAsynchronously
+SongMetaManager:ScanFilesAsynchronously()
+SongMetaManager:ScanFilesIfNotDoneYet()
+LoadingSceneControl:Start()
+
+Found 0 songs in 1 configured song directories
+SongMetaManager:ScanForTxtFiles(FolderScanner, List`1)
+SongMetaManager:ScanFilesAsynchronously()
+SongMetaManager:ScanFilesIfNotDoneYet()
+LoadingSceneControl:Start()
+
+[INF] started loading songs.
+(UnityLogEventSink)
+Started song-scan-thread.
+<>c__DisplayClass33_0:<ScanFilesAsynchronously>b__0(PoolHandle)
+ThreadPool:ThreadProc()
+System.Threading.ExecutionContext:RunInternal(ExecutionContext, ContextCallback, Object, Boolean)
+
+Loaded 312 translations from Translations/messages
+ProTrans.TranslationManager:TryReloadFallbackLanguageTranslations()
+ProTrans.TranslationManager:ReloadTranslationsAndUpdateScene()
+LoadingSceneControl:Start()
+
+Updated ITranslator instances in scene: 0
+ProTrans.TranslationManager:UpdateTranslatorsInScene()
+LoadingSceneControl:Start()
+
+Finished song-scan-thread after 103 ms. Loaded 0 songs. Errors: 0, Warnings: 0.
+<>c__DisplayClass33_0:<ScanFilesAsynchronously>b__0(PoolHandle)
+ThreadPool:ThreadProc()
+System.Threading.ExecutionContext:RunInternal(ExecutionContext, ContextCallback, Object, Boolean)
+
+Screen size (inches): 4.69441, DPI: 326
+StyleSheetControl:StartSingleton()
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Server listening for connect request on 0.0.0.0:34567
+ServerSideConnectRequestManager:ServerAcceptMessageFromClient()
+ServerSideConnectRequestManager:<StartSingleton>b__14_0(PoolHandle)
+ThreadPool:ThreadProc()
+System.Threading.ExecutionContext:RunInternal(ExecutionContext, ContextCallback, Object, Boolean)
+
+Starting HttpListener on 192.168.64.4:6789
+SimpleHttpServerForUnity.HttpServer:StartHttpListener()
+UltraStarPlayHttpServer:Start()
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 4 workers.
+UnloadTime: 8.264581 ms
+SceneInjectionManager - Analyzing scene MainScene took 5 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:AnalyzeScene()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+SceneInjectionManager - Creating bindings took 1 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:CreateBindings()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+SceneInjectionManager - Injecting scripts took 3 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:InjectScriptsThatNeedInjection()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+SceneInjectionManager - Analyzing, binding and injecting scene took 11 ms
+UniInject.SceneInjectionManager:StopAndLogTime(Stopwatch, String)
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Updated 1 ITranslator instances in scene took 6 ms
+ApplyTranslationsOnSceneInjectionFinished:UpdateTranslatorsInScene()
+UniInject.SceneInjectionManager:DoSceneInjection()
+
+Changing scenes took 0 ms
+<>c__DisplayClass14_0:<StartSingleton>b__1(SceneChangedEvent)
+UniRx.InternalUtil.ListObserver`1:OnNext(T)
+
+Getting tags from: https://api.github.com/repos/UltraStar-Deluxe/Play/tags
+NewVersionChecker:StartGetTagsRequest(String)
+
+Unloading 5 unused Assets / (0 B). Loaded Objects now: 2334.
+Memory consumption went from 94.8 MB to 94.8 MB.
+Total: 31.248216 ms (FindLiveObjects: 0.724582 ms CreateObjectMapping: 0.124327 ms MarkObjects: 30.325208 ms  DeleteObjects: 0.072847 ms)
+
+Getting version file from: https://raw.githubusercontent.com/UltraStar-Deluxe/Play/v1.7.1-beta1/UltraStar%20Play/Assets/VERSION.txt
+NewVersionChecker:StartGetRemoteVersionFileRequest(String)
+UniRx.Operators.FromCoroutine:OnNext(T)
+UniRx.<AsObservableCore>d__2`1:MoveNext()
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+Getting version file from 'https://raw.githubusercontent.com/UltraStar-Deluxe/Play/v1.7.1-beta1/UltraStar%20Play/Assets/VERSION.txt' has result ProtocolError.
+HTTP/1.1 404 Not Found
+NewVersionChecker:UpdateGetRemoteVersionFileRequest(UnityWebRequest)
+UniRx.Operators.FromCoroutine:OnNext(T)
+UniRx.<AsObservableCore>d__2`1:MoveNext()
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
