@@ -207,6 +207,9 @@ PY
     landscape) OR='<string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
     *) OR='<string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
   esac
+  # a media player (foreground media playback, a media browser or session service) keeps playing with the screen off
+  BG=""; grep -qE 'FOREGROUND_SERVICE_MEDIA_PLAYBACK|mediaPlayback|android\.media\.browse\.MediaBrowserService|androidx\.media3\.session\.MediaSessionService|androidx\.media3\.session\.MediaLibraryService' "$W/dec/AndroidManifest.xml" 2>/dev/null \
+    && BG='<key>UIBackgroundModes</key><array><string>audio</string></array>'
   cat > "$B/Info.plist.xml" <<X
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -231,6 +234,7 @@ PY
 <key>UIAppFonts</key><array><string>Roboto-Regular.ttf</string><string>Roboto-Medium.ttf</string><string>Roboto-Bold.ttf</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
+$BG
 $ICONS
 </dict></plist>
 X
@@ -259,7 +263,7 @@ P
   </forceLinkClasses>
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
-    <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework>
+    <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>MediaPlayer</framework>
   </frameworks>
   <libs><lib>sqlite3</lib></libs>
 </config>

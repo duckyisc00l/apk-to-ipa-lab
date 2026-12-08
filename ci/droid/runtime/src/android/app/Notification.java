@@ -37,6 +37,7 @@ public class Notification implements Parcelable {
         @Deprecated public Builder setTicker(CharSequence t, android.widget.RemoteViews v) { return setTicker(t); }
         public Builder setContentText(CharSequence t) { n.lab$text = t; n.extras.putCharSequence(EXTRA_TEXT, t); return this; }
         public Builder setSubText(CharSequence t) { return this; }
+        public Builder setContentInfo(CharSequence t) { return this; }
         public Builder setTicker(CharSequence t) { n.tickerText = t; return this; }
         public Builder setSmallIcon(int i) { n.icon = i; return this; }
         public Builder setSmallIcon(int i, int level) { n.icon = i; return this; }
@@ -83,5 +84,7 @@ public class Notification implements Parcelable {
     public static class BigTextStyle extends Style { public BigTextStyle() {} public BigTextStyle(Builder b) {} public BigTextStyle bigText(CharSequence t) { return this; } public BigTextStyle setBigContentTitle(CharSequence t) { return this; } public BigTextStyle setSummaryText(CharSequence t) { return this; } }
     public static class BigPictureStyle extends Style { public BigPictureStyle() {} public BigPictureStyle bigPicture(Bitmap b) { return this; } }
     public static class InboxStyle extends Style { public InboxStyle() {} public InboxStyle addLine(CharSequence l) { return this; } }
+    public static class MediaStyle extends Style { public MediaStyle() {} public MediaStyle(Builder b) {} public MediaStyle setMediaSession(android.media.session.MediaSession.Token t) { return this; } public MediaStyle setShowActionsInCompactView(int... a) { return this; } public MediaStyle setRemotePlaybackInfo(CharSequence d, int icon, android.app.PendingIntent p) { return this; } }
+    public static class DecoratedMediaCustomViewStyle extends MediaStyle { public DecoratedMediaCustomViewStyle() {} }
     public static class Action { public Action(int icon, CharSequence title, PendingIntent intent) {} public static final class Builder { public Builder(int icon, CharSequence title, PendingIntent intent) {} public Action build() { return new Action(0, null, null); } } }
 }

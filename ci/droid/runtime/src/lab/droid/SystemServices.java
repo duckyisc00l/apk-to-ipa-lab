@@ -19,6 +19,7 @@ public final class SystemServices {
         sByClass.put(android.app.ActivityManager.class, Context.ACTIVITY_SERVICE);
         sByClass.put(android.view.accessibility.AccessibilityManager.class, Context.ACCESSIBILITY_SERVICE);
         sByClass.put(android.os.BatteryManager.class, Context.BATTERY_SERVICE);
+        sByClass.put(android.media.session.MediaSessionManager.class, Context.MEDIA_SESSION_SERVICE);
         sByClass.put(android.app.KeyguardManager.class, Context.KEYGUARD_SERVICE);
         sByClass.put(android.app.UiModeManager.class, Context.UI_MODE_SERVICE);
         sByClass.put(android.net.ConnectivityManager.class, "connectivity");
@@ -49,6 +50,7 @@ public final class SystemServices {
         else if (Context.ACTIVITY_SERVICE.equals(name)) o = new android.app.ActivityManager();
         else if (Context.ACCESSIBILITY_SERVICE.equals(name)) o = new android.view.accessibility.AccessibilityManager();
         else if (Context.BATTERY_SERVICE.equals(name)) o = new android.os.BatteryManager();
+        else if (Context.MEDIA_SESSION_SERVICE.equals(name)) o = new android.media.session.MediaSessionManager();
         else if (Context.KEYGUARD_SERVICE.equals(name)) o = new android.app.KeyguardManager();
         else if (Context.UI_MODE_SERVICE.equals(name)) o = new android.app.UiModeManager();
         else if ("connectivity".equals(name)) o = new android.net.ConnectivityManager();
