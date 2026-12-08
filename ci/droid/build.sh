@@ -86,24 +86,8 @@ ios() {
   # app files: the bundle (res.json, images, assets) under droid/, Roboto at the top (UIAppFonts)
   mkdir -p "$B/res/droid"; cp -R "$W/bundle/." "$B/res/droid/"; cp "$HERE/runtime/fonts/"*.ttf "$B/res/"
   cp "$W/jdkrefs.txt" "$B/res/droid/lab-jdkrefs.txt" 2>/dev/null || true
-  IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON < <(python3 - "$W/bundle/res.json" <<'PY'
-import json, sys, re
-d = json.load(open(sys.argv[1])); m = d["manifest"]; v = d.get("values", {})
-def s(x, depth=0):
-    if not x or depth > 5: return x
-    mm = re.match(r"@(?:\+)?string/(.+)", x)
-    return s(v.get("string", {}).get(mm.group(1), x), depth + 1) if mm else x
-from xml.sax.saxutils import escape
-label = escape((s(m.get("label")) or d["package"].split(".")[-1]).strip().replace("\t", " "))
-act = m.get("activities", {}).get(m.get("launcher") or "", {})
-o = act.get("orientation", "")
-orient = {"1": "portrait", "7": "portrait", "9": "portrait", "12": "portrait", "0": "landscape", "6": "landscape", "8": "landscape", "11": "landscape"}.get(o, "any")
-icon = (m.get("icon") or "").split("/")[-1]
-dr = d["drawables"].get(icon) if icon else None
-f = dr.get("file", "-") if isinstance(dr, dict) else "-"
-print("\t".join([label or "App", m.get("versionName") or "1.0", str(m.get("versionCode") or "1"), orient, f or "-"]))
-PY
-)
+  python3 "$HERE/appinfo.py" "$W/bundle/res.json" > "$W/appinfo.txt"
+  IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON < "$W/appinfo.txt"
   say "app: $LABEL $VNAME ($VCODE), orientation $ORIENT"
   # icon: the launcher icon scaled for iPhone home screens (on a white square: iOS has no transparent icons)
   ICONS=""
