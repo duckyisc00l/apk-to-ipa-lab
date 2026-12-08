@@ -27,7 +27,7 @@ public class Paint {
     public Paint() {}
     public Paint(int flags) { mFlags = flags; }
     public Paint(Paint p) { set(p); }
-    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; }
+    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; }
     public void reset() { set(new Paint()); }
     public int getFlags() { return mFlags; }
     public void setFlags(int f) { mFlags = f; }
@@ -71,7 +71,17 @@ public class Paint {
     public MaskFilter setMaskFilter(MaskFilter m) { mMaskFilter = m; return m; }
     public void setShadowLayer(float r, float dx, float dy, int c) {}
     public void clearShadowLayer() {}
-    public void setBlendMode(BlendMode m) {}
+    BlendMode mBlendMode;
+    public void setBlendMode(BlendMode m) { mBlendMode = m; }
+    public BlendMode getBlendMode() { return mBlendMode; }
+    /** drawing with this paint erases (BlendMode.CLEAR or a PorterDuff CLEAR xfermode) */
+    boolean lab$clears() { return mBlendMode == BlendMode.CLEAR || (mXfermode instanceof PorterDuffXfermode && ((PorterDuffXfermode) mXfermode).lab$mode == PorterDuff.Mode.CLEAR); }
+    /** the colour a tinting filter paints a bitmap's drawing in, or 0 when it doesn't tint */
+    int lab$tint() {
+        if (!(mColorFilter instanceof PorterDuffColorFilter)) return 0;
+        PorterDuffColorFilter f = (PorterDuffColorFilter) mColorFilter; PorterDuff.Mode m = f.lab$mode();
+        return m == PorterDuff.Mode.SRC_IN || m == PorterDuff.Mode.SRC_ATOP || m == PorterDuff.Mode.SRC ? (f.lab$color() == 0 ? 0x00FFFFFF : f.lab$color()) : 0;
+    }
     public Typeface getTypeface() { return mTypeface; }
     public Typeface setTypeface(Typeface t) { mTypeface = t; return t; }
     public Align getTextAlign() { return mAlign; }

@@ -96,11 +96,15 @@ public class Canvas {
     public void drawColor(int c) { mNc.fill(c); }
     public void drawColor(long c) { drawColor(Color.toArgb(c)); }
     public void drawColor(int c, PorterDuff.Mode m) { if (m == PorterDuff.Mode.CLEAR) { if (mNc instanceof Recorder && mBitmap != null) ((Recorder) mNc).clear(); else mNc.fill(0); } else mNc.fill(c); }
-    public void drawColor(int c, BlendMode m) { drawColor(c); }
+    public void drawColor(int c, BlendMode m) { if (m == BlendMode.CLEAR) drawColor(c, PorterDuff.Mode.CLEAR); else drawColor(c); }
     public void drawRGB(int r, int g, int b) { drawColor(Color.rgb(r, g, b)); }
     public void drawARGB(int a, int r, int g, int b) { drawColor(Color.argb(a, r, g, b)); }
-    public void drawPaint(Paint p) { mNc.fill(color(p)); }
-    public void drawRect(float l, float t, float r, float b, Paint p) { mNc.rect(l, t, r, b, 0, color(p), style(p), sw(p)); }
+    public void drawPaint(Paint p) { if (p.lab$clears()) { lab$clear(); return; } mNc.fill(color(p)); }
+    /** erase: a bitmap's drawing starts over; elsewhere there's nothing under a view's own drawing to erase to */
+    private void lab$clear() { if (mNc instanceof Recorder && mBitmap != null) ((Recorder) mNc).clear(); }
+    public void drawRect(float l, float t, float r, float b, Paint p) {
+        if (p.lab$clears()) { if (mBitmap != null && l <= 0 && t <= 0 && r >= mBitmap.getWidth() && b >= mBitmap.getHeight()) lab$clear(); return; }
+        mNc.rect(l, t, r, b, 0, color(p), style(p), sw(p)); }
     public void drawRect(RectF r, Paint p) { drawRect(r.left, r.top, r.right, r.bottom, p); }
     public void drawRect(Rect r, Paint p) { drawRect(r.left, r.top, r.right, r.bottom, p); }
     public void drawRoundRect(float l, float t, float r, float b, float rx, float ry, Paint p) { mNc.rect(l, t, r, b, Math.min(rx, ry), color(p), style(p), sw(p)); }
@@ -127,8 +131,14 @@ public class Canvas {
     public void drawTextOnPath(String text, Path path, float h, float v, Paint p) { RectF b = new RectF(); path.computeBounds(b, true); drawText(text, b.left + h, b.top + v, p); }
     @Deprecated public void drawPosText(String text, float[] pos, Paint p) { for (int i = 0; i < text.length() && i * 2 + 1 < pos.length; i++) drawText(text.substring(i, i + 1), pos[i * 2], pos[i * 2 + 1], p); }
     private static int alpha(Paint p) { return p == null ? 255 : p.getAlpha(); }
-    public void drawBitmap(Bitmap b, float left, float top, Paint p) { b.lab$draw(mNc, left, top, left + b.getWidth(), top + b.getHeight(), alpha(p)); }
-    public void drawBitmap(Bitmap b, Rect src, RectF dst, Paint p) { Bitmap s = src == null ? b : Bitmap.createBitmap(b, src.left, src.top, src.width(), src.height()); s.lab$draw(mNc, dst.left, dst.top, dst.right, dst.bottom, alpha(p)); }
+    public void drawBitmap(Bitmap b, float left, float top, Paint p) { b.lab$draw(lab$tinted(p), left, top, left + b.getWidth(), top + b.getHeight(), alpha(p)); }
+    public void drawBitmap(Bitmap b, Rect src, RectF dst, Paint p) { Bitmap s = src == null ? b : Bitmap.createBitmap(b, src.left, src.top, src.width(), src.height()); s.lab$draw(lab$tinted(p), dst.left, dst.top, dst.right, dst.bottom, alpha(p)); }
+    private lab.droid.TintCanvas lab$tintC; private NCanvas lab$tintOn; private int lab$tintColor;
+    private NCanvas lab$tinted(Paint p) {
+        int t = p == null ? 0 : p.lab$tint(); if (t == 0) return mNc;
+        if (lab$tintC == null || lab$tintOn != mNc || lab$tintColor != t) { lab$tintC = new lab.droid.TintCanvas(mNc, t); lab$tintOn = mNc; lab$tintColor = t; }
+        return lab$tintC;
+    }
     public void drawBitmap(Bitmap b, Rect src, Rect dst, Paint p) { drawBitmap(b, src, new RectF(dst), p); }
     public void drawBitmap(Bitmap b, Matrix m, Paint p) { save(); concat(m); drawBitmap(b, 0, 0, p); restore(); }
     public void drawBitmap(int[] colors, int off, int stride, float x, float y, int w, int h, boolean alpha, Paint p) { Droid.missing("Canvas.drawBitmap(int[])"); }
