@@ -1,0 +1,101 @@
+name: droid-survey
+# Android-lite survey: run a set of open-source F-Droid apps through the translator (Linux prep + headless run),
+# then rank the missing Android features by how many apps hit them. Results go to r-droid-survey (no artifacts).
+on:
+  workflow_dispatch:
+    inputs:
+      apps: { default: "", description: "space-separated Name=package pairs; empty = ci/droid/survey/apps.txt" }
+  push:
+    branches: [droid-survey, "droid-survey-*"]
+    paths: [".github/workflows/droid-survey.yml", "ci/droid/**"]
+permissions:
+  contents: write
+concurrency:
+  group: droid-survey-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.l.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/droid/survey }
+      - id: l
+        env: { IN: "${{ inputs.apps }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          src = os.environ.get("IN", "").strip()
+          if src: rows = [p.split("=", 1) for p in src.split()]
+          else: rows = [l.split()[:2] for l in open("ci/droid/survey/apps.txt") if l.strip() and not l.startswith("#")]
+          print("apps=" + json.dumps([{"name": n, "pkg": p} for n, p in rows]))
+          PY
+  app:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        app: ${{ fromJSON(needs.list.outputs.apps) }}
+    env:
+      NAME: ${{ matrix.app.name }}
+      PKG: ${{ matrix.app.pkg }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: Get the APK from F-Droid
+        run: |
+          mkdir -p in out
+          vc=$(curl -sSfL --retry 3 "https://f-droid.org/api/v1/packages/$PKG" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("suggestedVersionCode") or d["packages"][0]["versionCode"])')
+          echo "$PKG $vc" | tee out/source.txt
+          curl -sSfL --retry 3 -o in/app.apk "https://f-droid.org/repo/${PKG}_${vc}.apk"
+          ls -la in
+      - name: Python helpers
+        run: pip install --quiet cairosvg pillow
+      - name: Prep (decode, resources, Java, coverage)
+        id: prep
+        continue-on-error: true
+        run: ci/droid/build.sh in/app.apk "$NAME" out prep
+      - name: Headless run
+        if: steps.prep.outcome == 'success'
+        continue-on-error: true
+        run: |
+          S=""; [ -f "ci/droid/steps/$NAME.txt" ] && S="ci/droid/steps/$NAME.txt"
+          ci/droid/build.sh in/app.apk "$NAME" out headless $S
+      - name: Publish to branch r-droid-survey-${{ env.NAME }}
+        if: always()
+        run: |
+          echo "prep=${{ steps.prep.outcome }}" >> out/source.txt
+          mkdir -p /tmp/r; cp out/*.md out/*.txt out/*.log /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
+          rm -rf /tmp/r/headless/data
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-survey-$NAME && git rm -rfq . && rm -rf ci in out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "droid survey $NAME ${{ github.run_number }}" && git push -f origin r-droid-survey-$NAME
+  rank:
+    needs: [list, app]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rank the missing features
+        env: { APPS: "${{ needs.list.outputs.apps }}" }
+        run: |
+          mkdir -p /tmp/s
+          for n in $(echo "$APPS" | python3 -c 'import json,sys; print(" ".join(a["name"] for a in json.load(sys.stdin)))') AntennaPod; do
+            b=r-droid-survey-$n; [ "$n" = AntennaPod ] && b=r-droid-AntennaPod
+            git fetch -q --depth 1 origin "$b" 2>/dev/null || { echo "no results for $n"; continue; }
+            mkdir -p /tmp/s/$n && git archive FETCH_HEAD | tar -x -C /tmp/s/$n
+          done
+          python3 ci/droid/survey/rank.py /tmp/s /tmp/survey.md
+          cat /tmp/survey.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to branch r-droid-survey
+        run: |
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-survey && git rm -rfq . && rm -rf ci
+          cp /tmp/survey.md README.md && git add -A && git commit -qm "droid survey ${{ github.run_number }}" && git push -f origin r-droid-survey
