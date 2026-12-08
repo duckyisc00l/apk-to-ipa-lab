@@ -123,6 +123,13 @@ headless() {
       echo "== $c.$m"; javap -c -p -v -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p'
     done > "$OUT/hs-methods.txt" 2>&1 || true
   fi
+  # a bad cast or verify error inside app code can be a translation fault: keep the bytecode of the first app method it names
+  grep -A3 -E "^(java\.lang\.ClassCastException|java\.lang\.VerifyError|java\.lang\.IncompatibleClassChangeError)" "$OUT/headless-console.log" 2>/dev/null \
+    | grep -oE "^\s+at [A-Za-z0-9_.\$]+\(" | sed -E 's/^\s+at //; s/\($//' | grep -vE "^(java|jdk|sun|android|lab|kotlin)\." | sort -u | head -4 | while read -r cm; do
+      c="${cm%.*}"; m="${cm##*.}"
+      unzip -p "$W/app.jar" "$(echo "$c" | tr . /).class" 2>/dev/null | base64 -w0 > "$OUT/cast-class-$c.txt"
+      echo "== $c.$m"; javap -c -p -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p'
+    done > "$OUT/cast-methods.txt" 2>&1 || true
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
   grep -h "droid-missing\|droid-crash" "$OUT/headless-console.log" | sort | uniq -c | sort -rn | head -40 | tee -a "$MD" || true
