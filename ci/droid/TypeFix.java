@@ -14,7 +14,7 @@ import org.objectweb.asm.tree.analysis.*;
  * kind its user expects.
  */
 public class TypeFix {
-    static int fixed, failed; static final List<String> report = new ArrayList<String>();
+    static int fixed, failed, stackFixed; static final List<String> report = new ArrayList<String>();
 
     static byte[] fix(byte[] b) {
         ClassReader cr = new ClassReader(b);
@@ -22,7 +22,10 @@ public class TypeFix {
         boolean changed = false;
         for (MethodNode m : cn.methods) {
             if (m.instructions.size() == 0) continue;
-            String err = check(cn.name, m); if (err == null) continue;
+            stackGrown = false;
+            String err = check(cn.name, m);
+            if (stackGrown) { changed = true; stackFixed++; }
+            if (err == null) continue;
             String first = err;
             for (int round = 0; round < 12 && err != null; round++) {
                 if (!repair(cn.name, m, round)) break;
@@ -36,10 +39,17 @@ public class TypeFix {
         return cw.toByteArray();
     }
 
+    static boolean stackGrown;
     static String check(String owner, MethodNode m) {
-        try { new Analyzer<BasicValue>(new BasicVerifier()).analyze(owner, m); return null; }
-        catch (AnalyzerException e) { int at = e.node == null ? -1 : m.instructions.indexOf(e.node); return "#" + at + " " + e.getMessage(); }
-        catch (Throwable t) { return t.toString(); }
+        for (int tries = 0; ; tries++) {
+            try { new Analyzer<BasicValue>(new BasicVerifier()).analyze(owner, m); return null; }
+            catch (AnalyzerException e) {
+                // dex2jar sometimes records too small a max stack; the class is then rewritten with it recomputed
+                if (tries < 8 && String.valueOf(e.getMessage()).contains("Insufficient maximum stack size")) { m.maxStack = m.maxStack * 2 + 4; stackGrown = true; continue; }
+                int at = e.node == null ? -1 : m.instructions.indexOf(e.node); return "#" + at + " " + e.getMessage();
+            }
+            catch (Throwable t) { return t.toString(); }
+        }
     }
 
     static char kind(int op) {

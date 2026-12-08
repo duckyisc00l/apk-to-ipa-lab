@@ -63,7 +63,7 @@ public class CtorFix {
             if (!f.getKey().endsWith(".class")) continue;
             try { f.setValue(TypeFix.fix(f.getValue())); } catch (Throwable t) { TypeFix.report.add(f.getKey() + ": " + t); }
         }
-        System.out.println("ctorfix: " + TypeFix.fixed + " methods with mixed-up value kinds repaired" + (TypeFix.failed > 0 ? ", " + TypeFix.failed + " still rejected" : ""));
+        System.out.println("ctorfix: " + TypeFix.fixed + " methods with mixed-up value kinds repaired, " + TypeFix.stackFixed + " with too small a max stack" + (TypeFix.failed > 0 ? ", " + TypeFix.failed + " still rejected" : ""));
         for (String r : TypeFix.report) System.out.println("ctorfix:   " + r);
         try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(a[1]))) {
             for (Map.Entry<String, byte[]> f : files.entrySet()) { out.putNextEntry(new ZipEntry(f.getKey())); out.write(f.getValue()); out.closeEntry(); }
