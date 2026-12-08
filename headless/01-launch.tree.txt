@@ -1,0 +1,27 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff111111
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView [0,0 1170x2289]
+              view FrameLayout [0,0 1170x2289]
+                view LinearLayout [0,0 1170x2289]
+                  label is0 [72,1389 1026x50] "Welcome!"
+                    image [393,0 240x240] img=logo.png
+                  view LinearLayout #expert [72,1535 1026x317] bg=#ffb6d46f
+                    label is0 [24,72 978x50] "Advanced"
+                    label is0 [24,146 978x99] "I would like to check the read content and open it manually."
+                  view LinearLayout #simple [72,1900 1026x317] bg=#ffb6d46f
+                    label is0 [24,72 978x50] "Simple"
+                    label is0 [24,146 978x99] "I just want to read barcodes and have them opened immediately."
+
+# drawn (screen position and size)
+text 'Welcome!' [492,1530 186x42]
+image [465,1389 240x240]
+text 'Advanced' [493,1604 185x42]
+text 'I would like to check the read' [122,1678 921x42]
+text 'manually.' [494,1727 183x42]
+text 'Simple' [521,1969 130x42]
+text 'I just want to read barcodes a' [101,2043 963x42]
+text 'immediately.' [463,2092 245x42]
