@@ -1,69 +1,182 @@
 name: apk-lab
-# The lab's front door: send an APK in, get an IPA back. Detects what the app is built with, then starts the matching
-# route. Native Java/Kotlin apps go to route-droid (their own code on the Android-lite runtime); other engines are named
-# with the route that handles them.
-#   apk: a link to the APK (or APKM/XAPK), a release asset as tag/file, or a file already in the "inbox" release
+run-name: "APK to IPA: ${{ inputs.name || inputs.apk || 'newest inbox file' }}"
+# The lab's one-tap converter: send an APK in, get an IPA back, all in this one run.
+#   1. detect: fetch the APK (or APKM/XAPK), store it in the "inbox" release, and work out what it is built with.
+#   2. the matching route runs inside this run: native Java/Kotlin apps go through route-droid (the app's own code on
+#      the Android-lite runtime, compiled for iPhone with MobiVM); web apps (Cordova, Capacitor, HTML5) go through
+#      route-web-fast. No AI is involved anywhere in the conversion.
+#   3. deliver: the unsigned IPA is attached to this run (Artifacts) and released as NAME-ipa-RUN, with the link
+#      at the top of the run's summary page.
+# Leave "apk" blank to convert the newest file in the inbox release (upload it there first, from any browser).
 on:
   workflow_dispatch:
     inputs:
-      apk: { required: true, description: "APK link, gh:owner/repo (newest release APK of a public project), fdroid:package.id, release asset (tag/file), or a file in the inbox release" }
-      name: { required: true, description: "short app name (letters and digits) for the IPA and its reports" }
-      go: { default: "true", description: "start the matching route (false = only report what it is)" }
+      apk: { required: false, default: "", description: "APK link, gh:owner/repo, fdroid:package.id, tag/file, a file in the inbox release, or blank = newest inbox file" }
+      name: { required: false, default: "", description: "short app name, letters and digits (blank = from the file name)" }
+      go: { default: "true", description: "build the IPA (false = only report what the app is built with)" }
 permissions:
   contents: write
   actions: write
 env:
   GH_TOKEN: ${{ github.token }}
   APK_IN: ${{ inputs.apk }}
-  NAME: ${{ inputs.name }}
+  NAME_IN: ${{ inputs.name }}
 jobs:
   detect:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      n: ${{ steps.what.outputs.n }}
+      engine: ${{ steps.what.outputs.engine }}
+      route: ${{ steps.what.outputs.route }}
+      tag: ${{ steps.what.outputs.tag }}
+      droid_apk: ${{ steps.what.outputs.droid_apk }}
+      web_url: ${{ steps.what.outputs.web_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Get the APK into the inbox release
+      - name: Get the APK
         run: |
-          N=$(echo "$NAME" | tr -cd 'A-Za-z0-9'); echo "N=$N" >> $GITHUB_ENV
-          mkdir -p "dl/$N"
+          REPO="${{ github.repository }}"
+          if [ -z "$APK_IN" ]; then
+            APK_IN=$(gh api "repos/$REPO/releases/tags/inbox" --jq '[.assets[] | select(.name | test("\\.(apk|xapk|apkm|apks)$"; "i"))] | sort_by(.updated_at) | last | .name // empty')
+            [ -n "$APK_IN" ] || { echo "::error::No apk given and the inbox release has no APK. Upload one to the inbox release, or give a link."; exit 1; }
+            echo "Newest file in the inbox release: $APK_IN"
+          fi
+          # name: the one given, else the file name (letters and digits only)
+          N=$(printf '%s' "$NAME_IN" | tr -cd 'A-Za-z0-9')
+          if [ -z "$N" ]; then
+            B="${APK_IN%%\?*}"; B="${B##*/}"; B="${B##*:}"; B="${B%.*}"; B="${B##*.}"
+            N=$(printf '%s' "$B" | tr -cd 'A-Za-z0-9' | cut -c1-24)
+          fi
+          N=${N:-App}
+          case "$(printf '%s' "${APK_IN%%\?*}" | tr 'A-Z' 'a-z')" in *.xapk) EXT=xapk;; *.apkm) EXT=apkm;; *.apks) EXT=apks;; *) EXT=apk;; esac
+          echo "N=$N" >> $GITHUB_ENV; echo "EXT=$EXT" >> $GITHUB_ENV
+          mkdir -p "dl/$N"; F="dl/$N/$N.$EXT"
           case "$APK_IN" in
-            http*) curl -sSfL -o "dl/$N/$N.apk" "$APK_IN" ;;
+            http*) curl -sSfL --retry 3 -o "$F" "$APK_IN" ;;
             gh:*) R="${APK_IN#gh:}"; mkdir -p /tmp/ghr
                   for t in $(gh api "repos/$R/releases?per_page=10" --jq '.[] | select([.assets[].name | endswith(".apk")] | any) | .tag_name' | head -1); do
                     gh release download "$t" -R "$R" -p '*.apk' -D /tmp/ghr --clobber; done
                   ls -la /tmp/ghr
                   A=$(ls -S /tmp/ghr/*.apk | grep -viE 'debug|x86' | head -1); [ -n "$A" ] || A=$(ls -S /tmp/ghr/*.apk | head -1)
-                  cp "$A" "dl/$N/$N.apk" ;;
+                  cp "$A" "$F" ;;
             fdroid:*) P="${APK_IN#fdroid:}"
                   V=$(curl -sSfL "https://f-droid.org/api/v1/packages/$P" | python3 -c "import json,sys; print(json.load(sys.stdin)['suggestedVersionCode'])")
                   echo "F-Droid $P version code $V"
-                  curl -sSfL -o "dl/$N/$N.apk" "https://f-droid.org/repo/${P}_${V}.apk" ;;
-            */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O "dl/$N/$N.apk" -R "${{ github.repository }}" ;;
-            *) gh release download inbox -p "$APK_IN" -O "dl/$N/$N.apk" -R "${{ github.repository }}" ;;
+                  curl -sSfL -o "$F" "https://f-droid.org/repo/${P}_${V}.apk" ;;
+            */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O "$F" -R "$REPO" ;;
+            *) gh release download inbox -p "$APK_IN" -O "$F" -R "$REPO" ;;
           esac
           ls -la "dl/$N"
-          gh release view inbox -R "${{ github.repository }}" > /dev/null 2>&1 || gh release create inbox -R "${{ github.repository }}" --prerelease --title inbox --notes "APKs sent to the lab"
-          gh release upload inbox "dl/$N/$N.apk" --clobber -R "${{ github.repository }}"
       - name: What is it built with?
+        id: what
         run: |
+          REPO="${{ github.repository }}"
           python3 ci/detect.py dl work | tail -3
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, os
           r = json.load(open("out/detect.json"))[0]
           rt = r["route"]
-          print(f"## {os.environ['NAME']}\n")
+          print(f"## {os.environ['N']}\n")
           print(f"- **Built with:** {r['engine']} {r.get('variant', '')}")
           print(f"- **Route:** {rt['kind']} (skill step {rt['step']}): {rt.get('what', '')}")
           print(f"- **Protection:** " + ("; ".join(x['level'] + ': ' + x['name'] for x in r.get('protection', [])) or "none"))
           open(os.environ["GITHUB_ENV"], "a").write(f"ENGINE={r['engine_id']}\n")
           PY
-      - name: Start the route
-        if: ${{ inputs.go == 'true' }}
-        run: |
+          # the inbox keeps the file as sent; a split bundle's base APK goes in too, for the routes that need one APK
+          gh release view inbox -R "$REPO" > /dev/null 2>&1 || gh release create inbox -R "$REPO" --prerelease --title inbox --notes "APKs sent to the lab"
+          gh release upload inbox "dl/$N/$N.$EXT" --clobber -R "$REPO"
+          DROID="inbox/$N.$EXT"
+          if [ "$EXT" != apk ]; then
+            BASE=$(find work -maxdepth 1 -name '*.base.apk' | head -1)
+            if [ -n "$BASE" ]; then cp "$BASE" "/tmp/$N.apk"; gh release upload inbox "/tmp/$N.apk" --clobber -R "$REPO"; DROID="inbox/$N.apk"; fi
+          fi
           case "$ENGINE" in
-            native)
-              gh workflow run route-droid.yml -R "${{ github.repository }}" -f apk="inbox/$N.apk" -f name="$N"
-              echo "Started **route-droid** for $N: the app's own Java/Kotlin on the Android-lite runtime. The IPA appears in Releases as $N-droid-…" >> "$GITHUB_STEP_SUMMARY" ;;
-            *)
-              echo "This engine ($ENGINE) uses its own route (see the table above and the skill); it was not started automatically." >> "$GITHUB_STEP_SUMMARY" ;;
+            native) ROUTE=droid ;;
+            web-cordova|web-capacitor|web-html5) ROUTE=web ;;
+            *) ROUTE=none ;;
           esac
+          [ "${{ inputs.go }}" = true ] || ROUTE=none
+          TAG="$N-ipa-${{ github.run_number }}"; [ "${{ github.run_attempt }}" = 1 ] || TAG="$TAG-a${{ github.run_attempt }}"
+          { echo "n=$N"; echo "engine=$ENGINE"; echo "route=$ROUTE"; echo "tag=$TAG"; echo "droid_apk=$DROID"
+            echo "web_url=https://github.com/$REPO/releases/download/inbox/$N.$EXT"; } | tee -a "$GITHUB_OUTPUT"
+
+  droid:
+    needs: detect
+    if: needs.detect.outputs.route == 'droid'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/route-droid.yml
+    with:
+      apk: ${{ needs.detect.outputs.droid_apk }}
+      name: ${{ needs.detect.outputs.n }}
+      ios: "true"
+      wait: "30"
+      tag: ${{ needs.detect.outputs.tag }}
+
+  web:
+    needs: detect
+    if: needs.detect.outputs.route == 'web'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/route-web-fast.yml
+    with:
+      apk_url: ${{ needs.detect.outputs.web_url }}
+      name: ${{ needs.detect.outputs.n }}
+      sim: true
+      tag: ${{ needs.detect.outputs.tag }}
+
+  deliver:
+    needs: [detect, droid, web]
+    if: always() && needs.detect.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      N: ${{ needs.detect.outputs.n }}
+      TAG: ${{ needs.detect.outputs.tag }}
+      ROUTE: ${{ needs.detect.outputs.route }}
+      ENGINE: ${{ needs.detect.outputs.engine }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Hand back the IPA
+        run: |
+          URL=$(gh api "repos/$REPO/releases/tags/$TAG" --jq '[.assets[] | select(.name | endswith(".ipa"))][0].browser_download_url // empty' 2>/dev/null || true)
+          if [ -n "$URL" ]; then
+            mkdir -p ipa && curl -sSfL -o "ipa/$N.ipa" "$URL"
+            SIZE=$(du -h "ipa/$N.ipa" | cut -f1)
+            {
+              echo "# ✅ $N.ipa is ready"
+              echo
+              echo "**[Download $N.ipa]($URL)** ($SIZE, unsigned). It is also under **Artifacts** at the bottom of this page,"
+              echo "and on the release [$TAG](https://github.com/$REPO/releases/tag/$TAG)."
+              echo
+              echo "Sign and install it the way you sideload any IPA (SideStore, AltStore, LiveContainer, TrollStore...)."
+              if [ "$ROUTE" = droid ]; then
+                echo
+                echo "iPhone Simulator screenshots and logs: [r-droid-$N-ios](https://github.com/$REPO/tree/r-droid-$N-ios);"
+                echo "Linux test bench report: [r-droid-$N](https://github.com/$REPO/tree/r-droid-$N)."
+              fi
+            } > /tmp/head.md
+            echo "IPA_OK=1" >> $GITHUB_ENV
+          else
+            {
+              if [ "$ROUTE" = none ]; then
+                echo "# No IPA for $N yet"
+                echo
+                echo "It is built with **$ENGINE**. The one-tap converter builds native Java/Kotlin apps and web apps"
+                echo "(Cordova, Capacitor, HTML5) so far; the route for this engine is named above."
+              else
+                echo "# ❌ $N: the IPA was not made"
+                echo
+                echo "The $ROUTE route failed; open its failed job on this page for the log."
+                if [ "$ROUTE" = droid ]; then
+                  echo "Reports: [r-droid-$N](https://github.com/$REPO/tree/r-droid-$N) and [r-droid-$N-ios](https://github.com/$REPO/tree/r-droid-$N-ios)."
+                fi
+              fi
+            } > /tmp/head.md
+          fi
+          cat /tmp/head.md >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/head.md
+      - uses: actions/upload-artifact@v4
+        if: env.IPA_OK == '1'
+        with: { name: "${{ needs.detect.outputs.n }}-ipa", path: ipa, retention-days: 14, compression-level: 0 }

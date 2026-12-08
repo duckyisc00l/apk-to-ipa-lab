@@ -9,6 +9,14 @@ on:
       name: { default: "LabCheck" }
       ios: { default: "true", description: "also build the IPA on a Mac (false = Linux checks only)" }
       wait: { default: "30", description: "seconds to watch the app in the Simulator" }
+      tag: { default: "", description: "release tag for the IPA (blank = NAME-droid-RUN)" }
+  workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
+    inputs:
+      apk: { type: string, default: "testapp" }
+      name: { type: string, default: "LabCheck" }
+      ios: { type: string, default: "true" }
+      wait: { type: string, default: "30" }
+      tag: { type: string, default: "" }
   push:
     branches: [main]
     paths: [".github/workflows/route-droid.yml", "ci/droid/**"]
@@ -104,7 +112,8 @@ jobs:
         continue-on-error: true
         run: |
           ipa=$(ls out/ipa/*.ipa | head -1); ls -la "$ipa"
-          gh release create "$NAME-droid-${{ github.run_number }}" "$ipa" -R "${{ github.repository }}" --prerelease \
+          TAG="${{ inputs.tag }}"; [ -n "$TAG" ] || TAG="$NAME-droid-${{ github.run_number }}"
+          gh release create "$TAG" "$ipa" -R "${{ github.repository }}" --prerelease \
             --notes "Unsigned IPA from the Android-lite route (the app's own Java on the lab's Android runtime for iPhone)."
       - name: Publish to branch r-droid-${{ env.NAME }}-ios
         if: always()

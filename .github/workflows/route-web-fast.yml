@@ -17,6 +17,16 @@ on:
         description: "run each app in the iPhone Simulator (prebuilt Simulator shell, no compile)"
         type: boolean
         default: true
+      tag:
+        description: "release tag for the IPA (blank = NAME-webfast-RUN)"
+        required: false
+        default: ""
+  workflow_call:   # apk-lab.yml calls this for web apps (Cordova, Capacitor, HTML5)
+    inputs:
+      apk_url: { type: string, default: "" }
+      name: { type: string, default: "WebApp" }
+      sim: { type: boolean, default: true }
+      tag: { type: string, default: "" }
 permissions:
   contents: write
 concurrency:
@@ -86,7 +96,8 @@ jobs:
           { echo "### $APP_NAME"; cat out/make.md; echo; echo "Shell to IPA: **${SECS}s** (no Xcode)"; } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish IPA
         run: |
-          gh release create "$APP_NAME-webfast-${{ github.run_number }}" "$APP_NAME.ipa" -R "${{ github.repository }}" \
+          TAG="${{ inputs.tag }}"; [ -n "$TAG" ] || TAG="$APP_NAME-webfast-${{ github.run_number }}"
+          gh release create "$TAG" "$APP_NAME.ipa" -R "${{ github.repository }}" \
             --prerelease --notes "Unsigned IPA from the fast web route (prebuilt shell, no Xcode compile)."
       - uses: actions/upload-artifact@v4
         if: always()
