@@ -220,7 +220,11 @@ public class View implements Drawable.Callback {
 
     // ---- layout params, padding ----
     public ViewGroup.LayoutParams getLayoutParams() { return mLayoutParams; }
-    public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; requestLayout(); }
+    public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; lab$resolvedParams = null; lab$resolveParams(); requestLayout(); }
+    // as Android's resolveLayoutParams: layout params turn start/end into left/right for the view's direction
+    // (ConstraintLayout's start/end constraints only take effect here), once per params object
+    private ViewGroup.LayoutParams lab$resolvedParams;
+    final void lab$resolveParams() { ViewGroup.LayoutParams p = mLayoutParams; if (p != null && p != lab$resolvedParams) { lab$resolvedParams = p; p.resolveLayoutDirection(getLayoutDirection()); } }
     public void setPadding(int l, int t, int r, int b) { if (l == mPaddingLeft && t == mPaddingTop && r == mPaddingRight && b == mPaddingBottom) return; mPaddingLeft = l; mPaddingTop = t; mPaddingRight = r; mPaddingBottom = b; requestLayout(); }
     public void setPaddingRelative(int s, int t, int e, int b) { setPadding(s, t, e, b); }
     public int getPaddingLeft() { return mPaddingLeft; }
@@ -456,6 +460,7 @@ public class View implements Drawable.Callback {
         if (fresh) { lab$measuredOnce = true; Droid.freshMeasures++; }
         if (!lab$measureDirty && widthMeasureSpec == lab$oldWSpec && heightMeasureSpec == lab$oldHSpec) return;
         Droid.measures++;
+        lab$resolveParams();
         lab$measureDirty = false;   // cleared first: a request made while measuring (by this view or a child) holds for the next pass
         lab$oldWSpec = widthMeasureSpec; lab$oldHSpec = heightMeasureSpec;
         lab$layoutRequired = true;
