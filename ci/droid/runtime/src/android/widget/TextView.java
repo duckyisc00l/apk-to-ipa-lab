@@ -358,9 +358,9 @@ public class TextView extends View {
     }
     public void onEditorAction(int code) { lab$editorAction(); }
     public boolean isInputMethodTarget() { return false; }
-    public int getSelectionStart() { return mText.length(); }
-    public int getSelectionEnd() { return mText.length(); }
-    public boolean hasSelection() { return false; }
+    public int getSelectionStart() { int s = android.text.Selection.getSelectionStart(mText); return s < 0 ? mText.length() : s; }
+    public int getSelectionEnd() { int s = android.text.Selection.getSelectionEnd(mText); return s < 0 ? mText.length() : s; }
+    public boolean hasSelection() { return getSelectionStart() != getSelectionEnd(); }
     public boolean didTouchFocusSelect() { return false; }
     public void setSelectAllOnFocus(boolean s) {}
     public void setShowSoftInputOnFocus(boolean s) {}

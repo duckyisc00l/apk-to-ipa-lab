@@ -189,8 +189,26 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void setClipToPadding(boolean c) {}
     public boolean getClipToPadding() { return true; }
     public boolean getClipChildren() { return true; }
-    public void setDescendantFocusability(int f) {}
-    public int getDescendantFocusability() { return FOCUS_BEFORE_DESCENDANTS; }
+    private int lab$descFocus = FOCUS_BEFORE_DESCENDANTS;
+    public void setDescendantFocusability(int f) { lab$descFocus = f; }
+    public int getDescendantFocusability() { return lab$descFocus; }
+    @Override public void addFocusables(java.util.ArrayList<View> views, int direction, int mode) {
+        if (getVisibility() != VISIBLE) return;
+        if (lab$descFocus != FOCUS_AFTER_DESCENDANTS) super.addFocusables(views, direction, mode);
+        if (lab$descFocus != FOCUS_BLOCK_DESCENDANTS) for (int i = 0; i < getChildCount(); i++) getChildAt(i).addFocusables(views, direction, mode);
+        if (lab$descFocus == FOCUS_AFTER_DESCENDANTS) super.addFocusables(views, direction, mode);
+    }
+    public void offsetDescendantRectToMyCoords(View d, android.graphics.Rect r) { lab$offset(d, r, 1); }
+    public void offsetRectIntoDescendantCoords(View d, android.graphics.Rect r) { lab$offset(d, r, -1); }
+    private void lab$offset(View d, android.graphics.Rect r, int sign) {
+        View v = d;
+        while (v != null && v != this) {
+            r.offset(sign * (v.getLeft() - v.getScrollX()), sign * (v.getTop() - v.getScrollY()));
+            ViewParent p = v.getParent(); if (!(p instanceof View)) throw new IllegalArgumentException("parameter must be a descendant of this view");
+            v = (View) p;
+        }
+        if (v == null) throw new IllegalArgumentException("parameter must be a descendant of this view");
+    }
     public void setMotionEventSplittingEnabled(boolean s) {}
     private android.animation.LayoutTransition lab$lt; public void setLayoutTransition(android.animation.LayoutTransition t) { lab$lt = t; } public android.animation.LayoutTransition getLayoutTransition() { return lab$lt; }
     public void setAddStatesFromChildren(boolean a) {}
@@ -259,4 +277,6 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     @Override protected abstract void onLayout(boolean changed, int l, int t, int r, int b);
     public boolean requestSendAccessibilityEvent(View child, android.view.accessibility.AccessibilityEvent e) { return onRequestSendAccessibilityEvent(child, e); }
     public boolean onRequestSendAccessibilityEvent(View child, android.view.accessibility.AccessibilityEvent e) { AccessibilityDelegate d = getAccessibilityDelegate(); return d == null || d.onRequestSendAccessibilityEvent(this, child, e); }
+    /** a child below drew differently; passes up so the window redraws */
+    public void onDescendantInvalidated(View child, View target) { if (getParent() instanceof ViewGroup) ((ViewGroup) getParent()).onDescendantInvalidated(this, target); }
 }

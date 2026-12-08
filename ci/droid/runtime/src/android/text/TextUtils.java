@@ -3,6 +3,7 @@ package android.text;
 import java.util.*;
 
 public class TextUtils {
+    public interface EllipsizeCallback { void ellipsized(int start, int end); }
     public enum TruncateAt { START, MIDDLE, END, MARQUEE, END_SMALL }
     public interface StringSplitter extends Iterable<String> { void setString(String s); }
     public static class SimpleStringSplitter implements StringSplitter {

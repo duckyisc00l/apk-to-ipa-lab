@@ -9,7 +9,7 @@ abstract class SpannableStringInternal implements Spanned, GetChars {
     final ArrayList<Object[]> mSpans = new ArrayList<Object[]>();   // {span, start, end, flags}
     SpannableStringInternal(CharSequence s) {
         mText = new StringBuilder(s == null ? "" : s);
-        if (s instanceof Spanned) { Spanned sp = (Spanned) s; for (Object o : sp.getSpans(0, s.length(), Object.class)) mSpans.add(new Object[]{o, sp.getSpanStart(o), sp.getSpanEnd(o), sp.getSpanFlags(o)}); }
+        if (s instanceof Spanned) { Spanned sp = (Spanned) s; for (Object o : sp.getSpans(0, s.length(), Object.class)) if (!(o instanceof NoCopySpan)) mSpans.add(new Object[]{o, sp.getSpanStart(o), sp.getSpanEnd(o), sp.getSpanFlags(o)}); }
     }
     public int length() { return mText.length(); }
     public char charAt(int i) { return mText.charAt(i); }
@@ -17,6 +17,7 @@ abstract class SpannableStringInternal implements Spanned, GetChars {
     /** copy src's spans in [s, e) into dst, shifted to start at off, clipped to the range (as Android's TextUtils.copySpansFrom does) */
     static void lab$copySpans(Spanned src, int s, int e, SpannableStringInternal dst, int off) {
         for (Object o : src.getSpans(s, e, Object.class)) {
+            if (o instanceof NoCopySpan) continue;
             int a = src.getSpanStart(o), b = src.getSpanEnd(o);
             if (b < s || a > e || (b == s && a != b) || (a == e && a != b)) continue;
             dst.mSpans.add(new Object[]{o, Math.max(a, s) - s + off, Math.min(b, e) - s + off, src.getSpanFlags(o)});

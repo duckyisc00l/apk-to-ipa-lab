@@ -133,11 +133,16 @@ public class Canvas {
     public void drawBitmap(Bitmap b, Matrix m, Paint p) { save(); concat(m); drawBitmap(b, 0, 0, p); restore(); }
     public void drawBitmap(int[] colors, int off, int stride, float x, float y, int w, int h, boolean alpha, Paint p) { Droid.missing("Canvas.drawBitmap(int[])"); }
     public void drawBitmapMesh(Bitmap b, int mw, int mh, float[] verts, int vo, int[] colors, int co, Paint p) { drawBitmap(b, 0, 0, p); }
-    public void drawPicture(Picture pic) {}
-    public void drawPicture(Picture pic, RectF dst) {}
-    public void drawPicture(Picture pic, Rect dst) {}
+    public void drawPicture(Picture pic) { pic.draw(this); }
+    public void drawPicture(Picture pic, RectF dst) { save(); translate(dst.left, dst.top); if (pic.getWidth() > 0 && pic.getHeight() > 0) scale(dst.width() / pic.getWidth(), dst.height() / pic.getHeight()); clipRect(0, 0, pic.getWidth(), pic.getHeight()); pic.draw(this); restore(); }
+    public void drawPicture(Picture pic, Rect dst) { drawPicture(pic, new RectF(dst)); }
     public void drawVertices(VertexMode m, int vc, float[] v, int vo, float[] t, int to, int[] c, int co, short[] i, int io, int ic, Paint p) {}
-    public void drawRenderNode(Object node) {}
+    /** draw a render node's recording with its position, transform, alpha and clip; inside another recording the node is drawn live at replay */
+    public void drawRenderNode(final RenderNode node) {
+        if (node == null) return;
+        if (mNc instanceof Recorder) ((Recorder) mNc).op(new Recorder.Op() { public void run(NCanvas c) { node.lab$draw(c); } });
+        else node.lab$draw(mNc);
+    }
     public void enableZ() {}
     public void disableZ() {}
     public void setDrawFilter(DrawFilter f) {}

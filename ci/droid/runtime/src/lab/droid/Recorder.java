@@ -4,7 +4,9 @@ import java.util.*;
 
 /** An NCanvas that remembers drawing calls, for Canvas(Bitmap): the bitmap replays them wherever it is drawn. */
 public final class Recorder implements NCanvas {
-    interface Op { void run(NCanvas c); }
+    public interface Op { void run(NCanvas c); }
+    /** record a call that runs at replay time (a render node drawn inside another one stays live) */
+    public void op(Op o) { ops.add(o); }
     private final List<Op> ops = new ArrayList<Op>();
     public void clear() { ops.clear(); }
     public boolean isEmpty() { return ops.isEmpty(); }

@@ -719,8 +719,45 @@ public class View {
     public CharSequence getAccessibilityClassName() { return getClass().getName(); }
     // attribute-inspector bookkeeping (debug tooling only) and small helpers apps and AndroidX call
     public void saveAttributeDataForStyleable(android.content.Context c, int[] styleable, android.util.AttributeSet attrs, android.content.res.TypedArray t, int defStyleAttr, int defStyleRes) {}
+    public static final int FOCUSABLES_ALL = 0, FOCUSABLES_TOUCH_MODE = 1;
+    public boolean isInTouchMode() { return true; }
+    public void addFocusables(java.util.ArrayList<View> views, int direction) { addFocusables(views, direction, isInTouchMode() ? FOCUSABLES_TOUCH_MODE : FOCUSABLES_ALL); }
+    public void addFocusables(java.util.ArrayList<View> views, int direction, int mode) {
+        if (getVisibility() == VISIBLE && isFocusable() && isEnabled() && (mode != FOCUSABLES_TOUCH_MODE || isFocusableInTouchMode())) views.add(this);
+    }
+    public java.util.ArrayList<View> getFocusables(int direction) { java.util.ArrayList<View> r = new java.util.ArrayList<View>(); addFocusables(r, direction); return r; }
     public boolean hasFocusable() { return getVisibility() == VISIBLE && isFocusable(); }
     public void cancelPendingInputEvents() {}
     public void bringToFront() { ViewParent p = getParent(); if (p instanceof ViewGroup) ((ViewGroup) p).bringChildToFront(this); }
     public android.view.inputmethod.InputConnection onCreateInputConnection(android.view.inputmethod.EditorInfo info) { return null; }
+
+    // ---- what Compose and newer AndroidX ask of a view ----
+    private static long lab$nextDrawingId = 1;
+    private long lab$drawingId;
+    private boolean lab$forceDarkAllowed = true;
+    private int lab$importantForContentCapture;
+    private android.view.translation.ViewTranslationCallback lab$translationCallback;
+    public long getUniqueDrawingId() { if (lab$drawingId == 0) lab$drawingId = lab$nextDrawingId++; return lab$drawingId; }
+    public boolean hasWindowFocus() { return lab$attached; }
+    public void setForceDarkAllowed(boolean a) { lab$forceDarkAllowed = a; }
+    public boolean isForceDarkAllowed() { return lab$forceDarkAllowed; }
+    public static final int IMPORTANT_FOR_CONTENT_CAPTURE_AUTO = 0, IMPORTANT_FOR_CONTENT_CAPTURE_YES = 1, IMPORTANT_FOR_CONTENT_CAPTURE_NO = 2,
+            IMPORTANT_FOR_CONTENT_CAPTURE_YES_EXCLUDE_DESCENDANTS = 4, IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS = 8;
+    public void setImportantForContentCapture(int m) { lab$importantForContentCapture = m; }
+    public int getImportantForContentCapture() { return lab$importantForContentCapture; }
+    public boolean isImportantForContentCapture() { return false; }
+    public android.view.contentcapture.ContentCaptureSession getContentCaptureSession() { return null; }
+    public void setContentCaptureSession(android.view.contentcapture.ContentCaptureSession s) {}
+    public void setViewTranslationCallback(android.view.translation.ViewTranslationCallback cb) { lab$translationCallback = cb; }
+    public void clearViewTranslationCallback() { lab$translationCallback = null; }
+    /** maps this view's coordinates to the window's: the parents' transforms first, then this view's offset and own transform */
+    public void transformMatrixToGlobal(android.graphics.Matrix m) {
+        if (mParent instanceof View) { View p = (View) mParent; p.transformMatrixToGlobal(m); m.preTranslate(-p.mScrollX, -p.mScrollY); }
+        m.preTranslate(mLeft, mTop);
+        if (mScaleX != 1 || mScaleY != 1 || mRotation != 0 || mTx != 0 || mTy != 0) m.preConcat(getMatrix());
+    }
+    public void transformMatrixToLocal(android.graphics.Matrix m) {
+        android.graphics.Matrix g = new android.graphics.Matrix(); transformMatrixToGlobal(g);
+        android.graphics.Matrix inv = new android.graphics.Matrix(); if (g.invert(inv)) m.postConcat(inv);
+    }
 }
