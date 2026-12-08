@@ -287,6 +287,9 @@ public final class Res {
         String attr = androidAttrs.get(attrId);
         if (attr == null) { String[] n = name(attrId); if (n == null) return null; attr = n[1]; }
         Object m = map(values.get("attrsym")).get(attr);
+        // framework gravity attributes (android:layout_gravity, android:gravity) carry no symbol table in the app's
+        // resources; DrawerLayout and others read them with getInt, so name them here
+        if (!(m instanceof Map) && attr.endsWith("ravity")) { int g = android.view.Gravity.lab$parse(s, -1); return g == -1 || g == 0 ? null : g; }
         if (!(m instanceof Map)) return null;
         int r = 0; boolean any = false;
         for (String part : s.split("\\|")) { Object v = ((Map<String, Object>) m).get(part.trim()); if (v instanceof Number) { r |= ((Number) v).intValue(); any = true; } }

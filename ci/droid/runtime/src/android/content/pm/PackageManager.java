@@ -135,4 +135,8 @@ public class PackageManager {
     public String getNameForUid(int uid) { return Droid.res.pkg; }
     public boolean isSafeMode() { return false; }
     public static final class PackageInfoFlags { public static PackageInfoFlags of(long v) { return new PackageInfoFlags(); } }
+    // the app's own resources (the only package installed here)
+    public android.content.res.Resources getResourcesForApplication(String pkg) throws NameNotFoundException { return lab$appResources(); }
+    public android.content.res.Resources getResourcesForApplication(ApplicationInfo info) throws NameNotFoundException { return lab$appResources(); }
+    private static android.content.res.Resources lab$appResources() { return lab.droid.Droid.app != null ? lab.droid.Droid.app.getResources() : android.content.res.Resources.getSystem(); }
 }
