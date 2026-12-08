@@ -36,13 +36,59 @@ public class TypeFix {
         if (!changed) return b;
         ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         cn.accept(cw);
+        return slotStacks(cw.toByteArray());
+    }
+
+    /** ASM's COMPUTE_MAXS can still come out short of the stack the method really needs in slots (seen on dex2jar
+     *  output with long arithmetic), so the written class is measured again and any short max stack raised. */
+    static byte[] slotStacks(byte[] b) {
+        ClassNode cn = new ClassNode(); new ClassReader(b).accept(cn, 0);
+        boolean raised = false;
+        for (MethodNode m : cn.methods) {
+            if (m.instructions.size() == 0) continue;
+            int need = need(cn.name, m);
+            if (need > m.maxStack) { m.maxStack = need; raised = true; }
+        }
+        if (!raised) return b;
+        ClassWriter cw = new ClassWriter(0); cn.accept(cw);
         return cw.toByteArray();
+    }
+
+    static int slots(Frame<BasicValue>[] fs) {
+        int need = 0;
+        for (Frame<BasicValue> f : fs) {
+            if (f == null) continue;
+            int s = 0; for (int j = 0; j < f.getStackSize(); j++) s += f.getStack(j).getSize();
+            if (s > need) need = s;
+        }
+        return need;
+    }
+
+    static int need(String owner, MethodNode m) {
+        int keep = m.maxStack;
+        try {
+            for (int cap = keep * 2 + 8; cap <= 0xffff; cap *= 2) {
+                m.maxStack = cap;
+                Frame<BasicValue>[] fs;
+                try { fs = new Analyzer<BasicValue>(new BasicInterpreter()).analyze(owner, m); }
+                catch (AnalyzerException e) { if (String.valueOf(e.getMessage()).contains("Insufficient maximum stack size")) continue; return 0; }
+                return slots(fs);
+            }
+            return 0;
+        } catch (Throwable t) { return 0; } finally { m.maxStack = keep; }
     }
 
     static boolean stackGrown;
     static String check(String owner, MethodNode m) {
         for (int tries = 0; ; tries++) {
-            try { new Analyzer<BasicValue>(new BasicVerifier()).analyze(owner, m); return null; }
+            try {
+                Frame<BasicValue>[] fs = new Analyzer<BasicValue>(new BasicVerifier()).analyze(owner, m);
+                // ASM counts a long or double as one stack entry, HotSpot as two: dex2jar's max stack can pass ASM's
+                // check and still be too small for the GC's frame mapper, so measure the stack in slots as well
+                int need = slots(fs);
+                if (need > m.maxStack) { m.maxStack = need; stackGrown = true; }
+                return null;
+            }
             catch (AnalyzerException e) {
                 // dex2jar sometimes records too small a max stack; the class is then rewritten with it recomputed
                 if (tries < 8 && String.valueOf(e.getMessage()).contains("Insufficient maximum stack size")) { m.maxStack = m.maxStack * 2 + 4; stackGrown = true; continue; }
