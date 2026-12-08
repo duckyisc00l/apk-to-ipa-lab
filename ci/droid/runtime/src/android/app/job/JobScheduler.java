@@ -7,6 +7,8 @@ import lab.droid.Droid;
  * Background jobs, run inside the app while it is open (iPhone lets apps run code in the background only in narrow
  * cases): each job starts after its minimum delay, on the main thread like Android, and periodic ones repeat.
  * Jobs a closed app had pending run at its next launch if the app schedules them again (WorkManager does).
+ * A job that waits for content to change (addTriggerContentUri, as gallery apps watch MediaStore) stays pending until
+ * {@link #lab$contentChanged} reports a change under one of its URIs; it doesn't run on its own.
  */
 public abstract class JobScheduler {
     public static final int RESULT_FAILURE = 0, RESULT_SUCCESS = 1;
@@ -36,6 +38,7 @@ public abstract class JobScheduler {
     private static void plan(final JobInfo job, long delay, final int attempt) {
         final int gen;
         synchronized (sPending) { sPending.put(job.id, job); gen = bump(job.id); }
+        if (job.triggers.length > 0 && attempt == 0 && !job.lab$fired) return;   // waits for a content change
         Droid.be.post(new Runnable() { public void run() {
             synchronized (sPending) { Integer g = sGeneration.get(job.id); if (g == null || g != gen) return; if (!job.periodic) sPending.remove(job.id); }
             start(job, attempt);
@@ -49,6 +52,18 @@ public abstract class JobScheduler {
             if (!(s instanceof JobService)) { Droid.log("droid: job service " + cls + " not created"); return; }
             ((JobService) s).onStartJob(new JobParameters(job, false, attempt));
         }});
+    }
+    /** content changed under uri (a ContentResolver.notifyChange): start the pending jobs that watch it */
+    public static void lab$contentChanged(android.net.Uri uri) {
+        if (uri == null) return;
+        String u = uri.toString(); List<JobInfo> due = new ArrayList<JobInfo>();
+        synchronized (sPending) {
+            for (JobInfo j : sPending.values()) for (JobInfo.TriggerContentUri t : j.triggers) {
+                String w = t.getUri() == null ? "" : t.getUri().toString();
+                if (u.equals(w) || ((t.getFlags() & JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS) != 0 && u.startsWith(w.endsWith("/") ? w : w + "/"))) { due.add(j); break; }
+            }
+        }
+        for (JobInfo j : due) { j.lab$fired = true; plan(j, Math.max(0, j.triggerDelay), 0); j.lab$fired = false; }
     }
     static void lab$finished(JobParameters p, boolean reschedule) {
         if (!reschedule) return;
