@@ -46,3 +46,17 @@ jobs:
       wait: "40"
       tag: ExtCheck-droid-ext-${{ github.run_number }}
     secrets: inherit
+  work:
+    # the converted app (bundle + app.jar) on a branch, so the test bench can be rerun by hand against runtime changes
+    needs: route
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: droid-work, path: /tmp/w }
+      - name: Publish to branch r-droid-ExtCheck-work
+        run: |
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-ExtCheck-work && git rm -rfq . && rm -rf ci
+          cp -R /tmp/w/. . && git add -A && git commit -qm "ExtCheck work ${{ github.run_number }}" && git push -f origin r-droid-ExtCheck-work

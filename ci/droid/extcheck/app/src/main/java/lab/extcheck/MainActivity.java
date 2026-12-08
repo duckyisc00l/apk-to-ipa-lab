@@ -82,18 +82,26 @@ public class MainActivity extends Activity {
         root.addView(sv, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
 
-        if (FirebaseApp.getApps(this).isEmpty())   // no google-services.json here: the options an app's Firebase project would give
-            FirebaseApp.initializeApp(this, new FirebaseOptions.Builder().setApplicationId("1:1234567890:android:0123456789abcdef")
-                    .setApiKey("AIzaSyLabCheck-not-a-real-key-000000000").setProjectId("labcheck-demo").setGcmSenderId("1234567890").build());
-
-        availability();
-        main.postDelayed(new Runnable() { public void run() { requestPermissions(new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, 1); } }, 200);
-        main.postDelayed(new Runnable() { public void run() { push(); } }, 400);
-        main.postDelayed(new Runnable() { public void run() { referrer(); } }, 600);
-        main.postDelayed(new Runnable() { public void run() { links(); } }, 800);
-        main.postDelayed(new Runnable() { public void run() { signIn(); } }, 1500);
-        main.postDelayed(new Runnable() { public void run() { geocoder(); } }, 1700);
+        check("Firebase start", 0, new Runnable() { public void run() {
+            if (FirebaseApp.getApps(MainActivity.this).isEmpty())   // no google-services.json here: the options an app's Firebase project would give
+                FirebaseApp.initializeApp(MainActivity.this, new FirebaseOptions.Builder().setApplicationId("1:1234567890:android:0123456789abcdef")
+                        .setApiKey("AIzaSyLabCheck-not-a-real-key-000000000").setProjectId("labcheck-demo").setGcmSenderId("1234567890").build());
+        }});
+        check("Play services available", 0, new Runnable() { public void run() { availability(); } });
+        check("location permission", 200, new Runnable() { public void run() { requestPermissions(new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, 1); } });
+        check("push register", 400, new Runnable() { public void run() { push(); } });
+        check("install referrer", 600, new Runnable() { public void run() { referrer(); } });
+        check("open link", 800, new Runnable() { public void run() { links(); } });
+        check("sign in", 1500, new Runnable() { public void run() { signIn(); } });
+        check("geocoder", 1700, new Runnable() { public void run() { geocoder(); } });
+        check("billing connect", 6000, new Runnable() { public void run() { billing(); } });
         main.postDelayed(new Runnable() { public void run() { line("DONE", "all checks", "finished (anything missing above never answered)"); } }, 20000);
+    }
+    /** run one check later; if it throws, that check fails and the others still run */
+    void check(final String name, long delay, final Runnable r) {
+        main.postDelayed(new Runnable() { public void run() {
+            try { r.run(); } catch (Throwable t) { Log.e("ExtCheck", name, t); report(name, false, "crashed: " + t); }
+        }}, delay);
     }
 
     // ---- Play services present (the client-side check every Google library makes first) ----
@@ -106,7 +114,7 @@ public class MainActivity extends Activity {
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         boolean ok = res.length > 0 && res[0] == 0;
         report("location permission", ok, ok ? "granted" : "refused");
-        if (ok) location();
+        if (ok) check("location current", 0, new Runnable() { public void run() { location(); } });
     }
     void location() {
         fused = LocationServices.getFusedLocationProviderClient(this);
@@ -192,6 +200,10 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != 9001) return;
+        final Intent d = data;
+        check("sign in", 0, new Runnable() { public void run() { signedIn(d); } });
+    }
+    void signedIn(Intent data) {
         try {
             GoogleSignInAccount a = GoogleSignIn.getSignedInAccountFromIntent(data).getResult(ApiException.class);
             report("sign in", a != null && a.getId() != null, "id " + a.getId() + ", email " + a.getEmail() + ", name " + a.getDisplayName() + ", token " + (a.getIdToken() == null ? "none" : a.getIdToken().length() + " chars"));
@@ -199,7 +211,7 @@ public class MainActivity extends Activity {
         } catch (ApiException e) { report("sign in", false, err(e)); }
         signIn.silentSignIn().addOnCompleteListener(new OnCompleteListener<GoogleSignInAccount>() { public void onComplete(Task<GoogleSignInAccount> t) {
             report("silent sign in", t.isSuccessful(), t.isSuccessful() ? "id " + t.getResult().getId() : err(t.getException()));
-            billing();
+
         }});
     }
 
