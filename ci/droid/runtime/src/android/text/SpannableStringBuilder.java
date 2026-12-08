@@ -4,6 +4,7 @@ package android.text;
 public class SpannableStringBuilder extends SpannableStringInternal implements CharSequence, GetChars, Spannable, Editable, Appendable {
     public android.widget.TextView lab$owner;
     private InputFilter[] mFilters = new InputFilter[0];
+    private static final int MARK = 1;
     public SpannableStringBuilder() { super(""); }
     public SpannableStringBuilder(CharSequence text) { super(text); }
     public SpannableStringBuilder(CharSequence text, int start, int end) { super(text.subSequence(start, end)); }
@@ -22,7 +23,16 @@ public class SpannableStringBuilder extends SpannableStringInternal implements C
         String before = mText.toString();
         mText.replace(st, en, src.toString());
         int delta = src.length() - (en - st);
-        for (Object[] s : mSpans) { int a = (Integer) s[1], b = (Integer) s[2]; if (a >= en) s[1] = a + delta; else if (a > st) s[1] = st; if (b >= en) s[2] = b + delta; else if (b > st) s[2] = st + src.length(); }
+        for (Object[] s : mSpans) {
+            int a = (Integer) s[1], b = (Integer) s[2], f = (Integer) s[3];
+            // a pure insertion at a span's edge: a MARK edge stays put, a POINT edge moves past the new text (Spanned.SPAN_* flags)
+            if (st == en && a == st) { if (((f >> 4) & 3) != MARK) s[1] = a + delta; }
+            else if (a >= en) s[1] = a + delta; else if (a > st) s[1] = st;
+            if (st == en && b == st) { if ((f & 3) != MARK) s[2] = b + delta; }
+            else if (b >= en) s[2] = b + delta; else if (b > st) s[2] = st + src.length();
+            if ((Integer) s[1] > (Integer) s[2]) s[1] = s[2];
+        }
+        if (src instanceof Spanned) lab$copySpans((Spanned) src, 0, src.length(), this, st);
         changed(before);
         return this;
     }
@@ -38,6 +48,6 @@ public class SpannableStringBuilder extends SpannableStringInternal implements C
     public void clearSpans() { mSpans.clear(); }
     public void setFilters(InputFilter[] filters) { mFilters = filters == null ? new InputFilter[0] : filters; }
     public InputFilter[] getFilters() { return mFilters; }
-    @Override public CharSequence subSequence(int s, int e) { return new SpannableStringBuilder(mText.substring(s, e)); }
+    @Override public CharSequence subSequence(int s, int e) { SpannableStringBuilder r = new SpannableStringBuilder(mText.substring(s, e)); lab$copySpans(this, s, e, r, 0); return r; }
     public int getTextWatcherDepth() { return 0; }
 }

@@ -3,7 +3,7 @@ package android.text;
 import java.lang.reflect.Array;
 import java.util.*;
 
-/** Text plus spans (kept so apps that read their own spans back still work; styling is not drawn yet). */
+/** Text plus spans (kept so apps that read their own spans back still work, and copied along with the text). */
 abstract class SpannableStringInternal implements Spanned, GetChars {
     StringBuilder mText;
     final ArrayList<Object[]> mSpans = new ArrayList<Object[]>();   // {span, start, end, flags}
@@ -13,7 +13,15 @@ abstract class SpannableStringInternal implements Spanned, GetChars {
     }
     public int length() { return mText.length(); }
     public char charAt(int i) { return mText.charAt(i); }
-    public CharSequence subSequence(int s, int e) { return mText.substring(s, e); }
+    public CharSequence subSequence(int s, int e) { if (mSpans.isEmpty()) return mText.substring(s, e); SpannableString r = new SpannableString(mText.substring(s, e)); lab$copySpans(this, s, e, r, 0); return r; }
+    /** copy src's spans in [s, e) into dst, shifted to start at off, clipped to the range (as Android's TextUtils.copySpansFrom does) */
+    static void lab$copySpans(Spanned src, int s, int e, SpannableStringInternal dst, int off) {
+        for (Object o : src.getSpans(s, e, Object.class)) {
+            int a = src.getSpanStart(o), b = src.getSpanEnd(o);
+            if (b < s || a > e || (b == s && a != b) || (a == e && a != b)) continue;
+            dst.mSpans.add(new Object[]{o, Math.max(a, s) - s + off, Math.min(b, e) - s + off, src.getSpanFlags(o)});
+        }
+    }
     public String toString() { return mText.toString(); }
     public void getChars(int s, int e, char[] dest, int off) { mText.getChars(s, e, dest, off); }
     public void setSpan(Object what, int start, int end, int flags) { removeSpan(what); mSpans.add(new Object[]{what, start, end, flags}); }
