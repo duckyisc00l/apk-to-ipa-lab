@@ -245,6 +245,7 @@ jobs:
     with:
       app_artifact: unity-sim-app
       wait_for_app: 90
+      race: false   # Intel only: its boot overlaps the Simulator compile anyway
       wait: 60
   publish:
     needs: [export, ipa, simbuild, sim]
