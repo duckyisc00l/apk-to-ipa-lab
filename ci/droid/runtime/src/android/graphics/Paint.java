@@ -27,7 +27,7 @@ public class Paint {
     public Paint() {}
     public Paint(int flags) { mFlags = flags; }
     public Paint(Paint p) { set(p); }
-    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mTextSkewX = p.mTextSkewX; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; }
+    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mTextSkewX = p.mTextSkewX; mFeatures = p.mFeatures; mVariations = p.mVariations; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; }
     public void reset() { set(new Paint()); }
     public int getFlags() { return mFlags; }
     public void setFlags(int f) { mFlags = f; }
@@ -91,6 +91,23 @@ public class Paint {
     public float getTextScaleX() { return mTextScaleX; }
     public void setTextScaleX(float s) { mTextScaleX = s; }
     float mTextSkewX;
+    String mFeatures, mVariations;
+    private static final java.util.regex.Pattern WGHT = java.util.regex.Pattern.compile("[\'\"]wght[\'\"]\\s+(-?[0-9.]+)");
+    public String getFontFeatureSettings() { return mFeatures; }
+    public void setFontFeatureSettings(String s) { mFeatures = s == null || s.length() == 0 ? null : s; }
+    public String getFontVariationSettings() { return mVariations; }
+    /** A "wght" axis picks the nearest real weight of the typeface (iPhone draws the app's fonts as fixed faces); other axes are kept but not drawn. */
+    public boolean setFontVariationSettings(String s) {
+        mVariations = s == null || s.length() == 0 ? null : s;
+        if (mVariations == null) return true;
+        java.util.regex.Matcher m = WGHT.matcher(mVariations);
+        if (m.find()) {
+            int w = Math.max(1, Math.min(1000, Math.round(Float.parseFloat(m.group(1)))));
+            Typeface t = mTypeface == null ? Typeface.DEFAULT : mTypeface;
+            mTypeface = Typeface.create(t, w, t.isItalic());
+        }
+        return true;
+    }
     public float getTextSkewX() { return mTextSkewX; }
     public void setTextSkewX(float s) { mTextSkewX = s; }
     public float getLetterSpacing() { return mLetterSpacing; }

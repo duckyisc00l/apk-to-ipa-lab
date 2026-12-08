@@ -11,7 +11,7 @@ public final class ShortcutInfo {
     public static final String SHORTCUT_CATEGORY_CONVERSATION = "android.shortcut.conversation";
     public static final int RANK_NOT_SET = Integer.MAX_VALUE;
     private String mId; private CharSequence mShort, mLong, mDisabled; private Icon mIcon; private Intent[] mIntents; private int mRank = RANK_NOT_SET;
-    private PersistableBundle mExtras; private Set<String> mCategories; private ComponentName mActivity; private boolean mLongLived; private String mPackage;
+    private PersistableBundle mExtras; private Set<String> mCategories; private ComponentName mActivity; private boolean mLongLived; private String mPackage; private int mExcluded;
     ShortcutInfo() {}
     public String getId() { return mId; }
     public String getPackage() { return mPackage; }
@@ -24,6 +24,9 @@ public final class ShortcutInfo {
     public PersistableBundle getExtras() { return mExtras; }
     public Set<String> getCategories() { return mCategories; }
     public ComponentName getActivity() { return mActivity; }
+    public static final int SURFACE_LAUNCHER = 1;
+    public int getExcludedFromSurfaces() { return mExcluded; }
+    public boolean isExcludedFromSurfaces(int s) { return (mExcluded & s) != 0; }
     public boolean isDynamic() { return true; }
     public boolean isPinned() { return false; }
     public boolean isEnabled() { return true; }
@@ -38,6 +41,7 @@ public final class ShortcutInfo {
         public Builder setShortLabel(CharSequence l) { s.mShort = l; return this; }
         public Builder setLongLabel(CharSequence l) { s.mLong = l; return this; }
         public Builder setDisabledMessage(CharSequence m) { s.mDisabled = m; return this; }
+        public Builder setExcludedFromSurfaces(int surfaces) { s.mExcluded = surfaces; return this; }
         public Builder setIcon(Icon i) { s.mIcon = i; return this; }
         public Builder setIntent(Intent i) { s.mIntents = new Intent[] { i }; return this; }
         public Builder setIntents(Intent[] i) { s.mIntents = i == null ? null : i.clone(); return this; }

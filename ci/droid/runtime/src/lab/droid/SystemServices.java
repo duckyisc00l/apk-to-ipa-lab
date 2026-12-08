@@ -33,6 +33,8 @@ public final class SystemServices {
         sByClass.put(android.hardware.SensorManager.class, "sensor");
         sByClass.put(android.net.wifi.WifiManager.class, "wifi");
         sByClass.put(android.os.VibratorManager.class, "vibrator_manager");
+        sByClass.put(android.hardware.usb.UsbManager.class, "usb");
+        sByClass.put(android.accounts.AccountManager.class, "account");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -64,6 +66,8 @@ public final class SystemServices {
         else if ("sensor".equals(name)) o = new android.hardware.SensorManager();
         else if ("wifi".equals(name)) o = new android.net.wifi.WifiManager();
         else if ("vibrator_manager".equals(name)) o = new android.os.VibratorManager();
+        else if ("usb".equals(name)) o = new android.hardware.usb.UsbManager();
+        else if ("account".equals(name)) o = android.accounts.AccountManager.get(ctx);
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;

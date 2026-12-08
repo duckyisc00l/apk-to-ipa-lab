@@ -19,7 +19,7 @@ public abstract class Context {
             WIFI_SERVICE = "wifi", DISPLAY_SERVICE = "display", STORAGE_SERVICE = "storage", DOWNLOAD_SERVICE = "download",
             ACCESSIBILITY_SERVICE = "accessibility", UI_MODE_SERVICE = "uimode", VIBRATOR_MANAGER_SERVICE = "vibrator_manager",
             JOB_SCHEDULER_SERVICE = "jobscheduler", CAMERA_SERVICE = "camera", USER_SERVICE = "user", APP_OPS_SERVICE = "appops",
-            SEARCH_SERVICE = "search", MEDIA_SESSION_SERVICE = "media_session", BATTERY_SERVICE = "batterymanager", SHORTCUT_SERVICE = "shortcut";
+            SEARCH_SERVICE = "search", MEDIA_SESSION_SERVICE = "media_session", BATTERY_SERVICE = "batterymanager", SHORTCUT_SERVICE = "shortcut", USB_SERVICE = "usb", ACCOUNT_SERVICE = "account";
 
     private static Resources sResources;
     private Resources.Theme mTheme;
@@ -63,6 +63,10 @@ public abstract class Context {
     public Context createPackageContext(String pkg, int flags) { return this; }
     public Context createAttributionContext(String tag) { return this; }
     public android.view.Display getDisplay() { return new android.view.Display(); }
+    public static final int DEVICE_ID_DEFAULT = 0, DEVICE_ID_INVALID = -1;
+    /** The phone itself: iPhone has no virtual devices for apps to stream to. */
+    public int getDeviceId() { return DEVICE_ID_DEFAULT; }
+    public Context createDeviceContext(int deviceId) { if (deviceId != DEVICE_ID_DEFAULT) throw new IllegalArgumentException("not a valid device id: " + deviceId); return this; }
 
     public SharedPreferences getSharedPreferences(String name, int mode) { return Prefs.get(name == null ? "null" : name); }
     public boolean deleteSharedPreferences(String name) { new File(new File(Droid.be.dataDir(), "shared_prefs"), name + ".json").delete(); return true; }
