@@ -12,13 +12,15 @@ workflow and uploading an APK to the inbox release take.
   apk2ipa.py wait <run id> [--timeout SECONDS]
   apk2ipa.py list [--limit N]       recent conversions
 
-Repo: --repo owner/name, or APK2IPA_REPO, default duckyisc00l/apk-to-ipa-lab. Python 3.8+, standard library only.
+Which lab: --repo owner/name, else APK2IPA_REPO, else your own copy named apk-to-ipa-lab (a fork or a copy made from
+it), else the original duckyisc00l/apk-to-ipa-lab, which only its owner's token can run. Python 3.8+, standard library only.
 """
 import argparse, calendar, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://api.github.com"
 WORKFLOW = "apk-lab.yml"
-DEFAULT_REPO = os.environ.get("APK2IPA_REPO", "duckyisc00l/apk-to-ipa-lab")
+UPSTREAM = "duckyisc00l/apk-to-ipa-lab"
+DEFAULT_REPO = None  # worked out on first use: see default_repo()
 
 
 class Apk2IpaError(Exception):
@@ -76,14 +78,34 @@ def upload(repo, path):
     return name
 
 
+def default_repo():
+    """Which lab to use: APK2IPA_REPO if set; else the token owner's own copy (a fork or a copy from the template,
+    named apk-to-ipa-lab); else the original lab (which only its owner's token can run)."""
+    global DEFAULT_REPO
+    if DEFAULT_REPO:
+        return DEFAULT_REPO
+    env = os.environ.get("APK2IPA_REPO", "").strip()
+    if env:
+        DEFAULT_REPO = env
+        return env
+    try:
+        me = call("GET", "/user")["login"]
+        call("GET", f"/repos/{me}/apk-to-ipa-lab/actions/workflows/{WORKFLOW}")
+        DEFAULT_REPO = f"{me}/apk-to-ipa-lab"
+    except (Apk2IpaError, KeyError):
+        DEFAULT_REPO = UPSTREAM
+    return DEFAULT_REPO
+
+
 def run_info(repo, run):
     return {"run_id": run["id"], "run_number": run["run_number"], "title": run.get("display_title", ""),
             "status": run["status"], "conclusion": run.get("conclusion"), "run_url": run["html_url"],
             "started": run.get("created_at")}
 
 
-def convert(apk, name="", repo=DEFAULT_REPO, go=True):
+def convert(apk, name="", repo=None, go=True):
     """Start a conversion. Returns the run's id and link straight away (the build takes about 5 to 30 minutes)."""
+    repo = repo or default_repo()
     uploaded = None
     if apk and os.path.isfile(os.path.expanduser(apk)):
         uploaded = upload(repo, os.path.expanduser(apk))
@@ -128,7 +150,8 @@ def result_of(repo, jobs):
     return None
 
 
-def status(run_id, repo=DEFAULT_REPO):
+def status(run_id, repo=None):
+    repo = repo or default_repo()
     run = call("GET", f"/repos/{repo}/actions/runs/{int(run_id)}")
     out = run_info(repo, run)
     jobs = call("GET", f"/repos/{repo}/actions/runs/{int(run_id)}/jobs?per_page=50")["jobs"]
@@ -161,7 +184,8 @@ def status(run_id, repo=DEFAULT_REPO):
     return out
 
 
-def wait(run_id, repo=DEFAULT_REPO, timeout=5400, every=30):
+def wait(run_id, repo=None, timeout=5400, every=30):
+    repo = repo or default_repo()
     end = time.time() + timeout
     while True:
         s = status(run_id, repo)
@@ -171,14 +195,15 @@ def wait(run_id, repo=DEFAULT_REPO, timeout=5400, every=30):
         time.sleep(every)
 
 
-def recent(repo=DEFAULT_REPO, limit=10):
+def recent(repo=None, limit=10):
+    repo = repo or default_repo()
     runs = call("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs?per_page={int(limit)}")["workflow_runs"]
     return [run_info(repo, r) for r in runs]
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="apk2ipa", description=__doc__.split("\n")[0])
-    p.add_argument("--repo", default=DEFAULT_REPO)
+    p.add_argument("--repo", default=None, help="owner/name of the lab (default: APK2IPA_REPO, else your own apk-to-ipa-lab, else the original)")
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("convert"); c.add_argument("apk", nargs="?", default=""); c.add_argument("--name", default="")
     c.add_argument("--detect-only", action="store_true"); c.add_argument("--wait", action="store_true")

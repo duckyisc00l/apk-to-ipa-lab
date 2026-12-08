@@ -62,13 +62,17 @@ jobs:
       APP_URL: ${{ matrix.app.url }}
       APP_REPO: ${{ matrix.app.repo }}
       APP_NAME: ${{ matrix.app.name }}
+      SHELLS_FROM: duckyisc00l/apk-to-ipa-lab   # prebuilt shells, used when this copy has not built its own
+      OWNER_ID: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@v4
       - name: Get the prebuilt shell
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
-          gh release download web-shell -p web-shell.zip -D shell \
-            || { echo "::error::No web-shell release yet: run fast-shell.yml once"; exit 1; }
+          # this repo's own shell (fast-shell.yml), else the original lab's public one, so forks work out of the box
+          gh release download web-shell -p web-shell.zip -D shell 2>/dev/null \
+            || gh release download web-shell -p web-shell.zip -D shell -R "$SHELLS_FROM" \
+            || { echo "::error::No web-shell release here or in $SHELLS_FROM: run fast-shell.yml once"; exit 1; }
       - name: Download and unpack
         run: |
           mkdir -p dl out
@@ -84,12 +88,12 @@ jobs:
       - name: Make the project (skill steps 2-3, same as route-web)
         run: |
           pip install -q --break-system-packages androguard pillow 2>&1 | tail -1
-          ID=$(printf '%s' "$APP_NAME" | tr 'A-Z' 'a-z')
-          python3 ci/web/make.py app.apk "$(find work -mindepth 1 -maxdepth 1 -type d ! -name '*_unpack' | head -1)" proj "com.duckyisc00l.$ID" | tee out/make.md
+          ID=$(printf '%s' "$APP_NAME" | tr 'A-Z' 'a-z'); OWN=$(printf '%s' "$OWNER_ID" | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9-')
+          python3 ci/web/make.py app.apk "$(find work -mindepth 1 -maxdepth 1 -type d ! -name '*_unpack' | head -1)" proj "com.$OWN.$ID" | tee out/make.md
       - name: Make the IPA without Xcode
         run: |
           python3 ci/fast/inject.py shell/web-shell.zip proj "$APP_NAME.ipa" | tee -a out/make.md
-          if [ "${{ inputs.sim }}" != false ] && gh release download web-shell -p web-shell-sim.zip -D shell 2>/dev/null; then
+          if [ "${{ inputs.sim }}" != false ] && { gh release download web-shell -p web-shell-sim.zip -D shell 2>/dev/null || gh release download web-shell -p web-shell-sim.zip -D shell -R "$SHELLS_FROM" 2>/dev/null; }; then
             mkdir -p sim && python3 ci/fast/inject.py shell/web-shell-sim.zip proj sim/app.zip > /dev/null   # same app, Simulator shell
           fi
           SECS=$(( $(date +%s) - START ))

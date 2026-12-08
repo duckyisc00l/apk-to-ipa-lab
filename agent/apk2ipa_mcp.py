@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import apk2ipa  # noqa: E402
 
 PROTOCOL = "2025-06-18"
-REPO_PROP = {"type": "string", "description": "owner/repo of the lab (default: APK2IPA_REPO or duckyisc00l/apk-to-ipa-lab)"}
+REPO_PROP = {"type": "string", "description": "owner/name of the lab to run on (default: APK2IPA_REPO, else the token owner's own apk-to-ipa-lab, else the original lab)"}
 TOOLS = [
     {
         "name": "convert_apk",
@@ -62,7 +62,7 @@ TOOLS = [
 
 
 def run_tool(name, a):
-    repo = a.get("repo") or apk2ipa.DEFAULT_REPO
+    repo = a.get("repo") or apk2ipa.default_repo()
     if name == "convert_apk":
         out = apk2ipa.convert(a.get("apk", ""), a.get("name", ""), repo, go=not a.get("detect_only", False))
         if a.get("wait"):

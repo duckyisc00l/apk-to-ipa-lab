@@ -21,11 +21,22 @@ code on the Android-lite runtime (`route-droid`); Cordova, Capacitor and HTML5 a
 (`route-web-fast`); other engines are detected and the run says which route handles them. No AI is involved in the
 conversion. `bundle-check` proves the package handling on real split sets.
 
+### Your own copy
+
+Each person runs conversions on their own copy and their own Actions minutes. Fork this repo (or copy it), keep the
+name `apk-to-ipa-lab`, open its **Actions** tab once and allow workflows, and it works as is: every workflow uses
+its own repo's releases, and the web route borrows this lab's prebuilt shell until the copy builds its own
+(`fast-shell`). Your IPAs, inbox and reports stay in your copy.
+
 ### From a script or an AI agent
 
 `agent/apk2ipa.py` starts a conversion, waits, and prints JSON (standard-library Python, nothing to install). It
 uses **your own** GitHub token from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`; nothing is stored. The token
-needs Actions and Contents write access on this repo.
+needs Actions and Contents write access on the lab it runs.
+
+Which lab it runs on: `--repo owner/name` (MCP: the `repo` argument), else `APK2IPA_REPO`, else **your own**
+`apk-to-ipa-lab` (found from the token's account), else this original lab, which only its owner's token can run.
+So an agent with your token uses your copy without being told.
 
 ```
 python3 agent/apk2ipa.py convert fdroid:org.example.app --wait
@@ -39,6 +50,7 @@ python3 agent/apk2ipa.py list
 
 ```
 claude mcp add apk2ipa -e GH_TOKEN=<your token> -- python3 /path/to/apk-to-ipa-lab/agent/apk2ipa_mcp.py
+# a lab under another name: add  -e APK2IPA_REPO=you/your-lab
 ```
 
 Any MCP client works the same way: command `python3`, argument the script's path, `GH_TOKEN` in its environment.
