@@ -1,0 +1,99 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 20 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x9
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x11
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x6
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x84
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Character.hashCode(C)I  x2
+- NO HELPER  java/lang/IndexOutOfBoundsException.<init>(I)V  x1
+- NO HELPER  java/lang/Integer.compareUnsigned(II)I  x5
+- NO HELPER  java/lang/Integer.divideUnsigned(II)I  x1
+- NO HELPER  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x2
+- NO HELPER  java/lang/Iterable.spliterator()Ljava/util/Spliterator;  x4
+- NO HELPER  java/lang/Long.compareUnsigned(JJ)I  x20
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x1
+- NO HELPER  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x2
+- NO HELPER  java/lang/String.codePoints()Ljava/util/stream/IntStream;  x2
+- NO HELPER  java/lang/ThreadLocal.withInitial(Ljava/util/function/Supplier;)Ljava/lang/ThreadLocal;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x2
+- NO HELPER  java/lang/reflect/Type.getTypeName()Ljava/lang/String;  x2
+- NO HELPER  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- NO HELPER  java/util/AbstractMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- NO HELPER  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x4
+- NO HELPER  java/util/Calendar.getCalendarType()Ljava/lang/String;  x1
+- NO HELPER  java/util/Collection.removeIf(Ljava/util/function/Predicate;)Z  x1
+- NO HELPER  java/util/Collection.stream()Ljava/util/stream/Stream;  x7
+- NO HELPER  java/util/Comparator.comparingInt(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- NO HELPER  java/util/Date.from(Ljava/time/Instant;)Ljava/util/Date;  x2
+- NO HELPER  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;  x3
+- NO HELPER  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- NO HELPER  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Locale.getExtension(C)Ljava/lang/String;  x1
+- NO HELPER  java/util/Locale.getExtensionKeys()Ljava/util/Set;  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x4
+- NO HELPER  java/util/Locale.getUnicodeLocaleAttributes()Ljava/util/Set;  x1
+- NO HELPER  java/util/Locale.getUnicodeLocaleKeys()Ljava/util/Set;  x1
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/Map.computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;  x8
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x5
+- NO HELPER  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- NO HELPER  java/util/TimeZone.getTimeZone(Ljava/time/ZoneId;)Ljava/util/TimeZone;  x2
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;  x4
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/io/UncheckedIOException  x9
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/lang/reflect/Executable  x1
+- class not in rt  java/lang/reflect/Parameter  x2
+- class not in rt  java/nio/channels/SeekableByteChannel  x1
+- class not in rt  java/nio/file/Files  x6
+- class not in rt  java/nio/file/Path  x6
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/Clock  x2
+- class not in rt  java/time/DayOfWeek  x1
+- class not in rt  java/time/Duration  x4
+- class not in rt  java/time/Instant  x99
+- class not in rt  java/time/LocalDate  x5
+- class not in rt  java/time/LocalDateTime  x1
+- class not in rt  java/time/LocalTime  x5
+- class not in rt  java/time/Month  x1
+- class not in rt  java/time/OffsetDateTime  x3
+- class not in rt  java/time/OffsetTime  x1
+- class not in rt  java/time/ZoneId  x5
+- class not in rt  java/time/ZoneOffset  x2
+- class not in rt  java/time/ZonedDateTime  x16
+- class not in rt  java/time/chrono/ChronoLocalDate  x1
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x1
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x5
+- class not in rt  java/time/format/DateTimeFormatter  x2
+- class not in rt  java/time/zone/ZoneRules  x1
+- class not in rt  java/util/Locale$Builder  x10
+- class not in rt  java/util/Optional  x4
+- class not in rt  java/util/Spliterators  x2
+- class not in rt  java/util/StringJoiner  x5
+- class not in rt  java/util/concurrent/CompletableFuture  x7
+- class not in rt  java/util/concurrent/ConcurrentHashMap$KeySetView  x4
+- class not in rt  java/util/function/BiConsumer  x3
+- class not in rt  java/util/function/Consumer  x6
+- class not in rt  java/util/function/Function  x2
+- class not in rt  java/util/function/IntConsumer  x16
+- class not in rt  java/util/function/Predicate  x1
+- class not in rt  java/util/function/Supplier  x2
+- class not in rt  java/util/stream/Collector  x1
+- class not in rt  java/util/stream/Collectors  x4
+- class not in rt  java/util/stream/IntStream  x6
+- class not in rt  java/util/stream/Stream  x26
+- class not in rt  java/util/stream/StreamSupport  x9
+- class not in rt  javax/lang/model/element/Element  x2
+- class not in rt  javax/lang/model/element/ElementKind  x2
