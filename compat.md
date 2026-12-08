@@ -1,0 +1,46 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 9 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x7
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x1
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x38
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Character.hashCode(C)I  x1
+- NO HELPER  java/lang/Iterable.forEach(Ljava/util/function/Consumer;)V  x1
+- NO HELPER  java/lang/Long.compareUnsigned(JJ)I  x14
+- NO HELPER  java/lang/Math.toIntExact(J)I  x15
+- NO HELPER  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x10
+- NO HELPER  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Arrays.stream([Ljava/lang/Object;)Ljava/util/stream/Stream;  x2
+- NO HELPER  java/util/Collection.stream()Ljava/util/stream/Stream;  x15
+- NO HELPER  java/util/LinkedHashMap.forEach(Ljava/util/function/BiConsumer;)V  x2
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Map.computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x2
+- class not in rt  java/nio/file/Files  x2
+- class not in rt  java/nio/file/Path  x1
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/time/Instant  x4
+- class not in rt  java/time/LocalDate  x5
+- class not in rt  java/time/LocalDateTime  x3
+- class not in rt  java/time/LocalTime  x5
+- class not in rt  java/time/MonthDay  x3
+- class not in rt  java/time/OffsetDateTime  x3
+- class not in rt  java/time/OffsetTime  x3
+- class not in rt  java/time/Period  x4
+- class not in rt  java/time/Year  x2
+- class not in rt  java/time/YearMonth  x3
+- class not in rt  java/time/ZoneId  x2
+- class not in rt  java/time/ZoneOffset  x2
+- class not in rt  java/time/ZonedDateTime  x4
+- class not in rt  java/time/format/DateTimeFormatter  x2
+- class not in rt  java/time/temporal/TemporalAccessor  x5
+- class not in rt  java/util/Optional  x4
+- class not in rt  java/util/function/Consumer  x4
+- class not in rt  java/util/function/IntConsumer  x2
+- class not in rt  java/util/function/Supplier  x3
+- class not in rt  java/util/stream/Collectors  x6
+- class not in rt  java/util/stream/IntStream  x10
+- class not in rt  java/util/stream/Stream  x32

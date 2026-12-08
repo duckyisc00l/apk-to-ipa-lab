@@ -1,0 +1,123 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289]
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MySearchMenu #main_menu [0,0 1170x192]
+                view FrameLayout #search_bar_container [0,0 1170x192]
+                  view RelativeLayout #toolbar_container [48,24 1074x144]
+                    image AppCompatImageView #top_toolbar_search_icon [0,0 120x144] img=ic_search_vector.png tint=#ffffffff
+                    edit hj #top_toolbar_search [120,0 582x144] hint="Search"
+                    view MaterialToolbar #top_toolbar [702,0 360x144]
+                      canvas ActionMenuView [48,0 312x144]
+                        label ActionMenuItemView #sort [0,24 120x96]
+                          image [24,12 72x72] img=ic_sort_vector.png tint=#ffffffff
+                        label ActionMenuItemView #add_favorite [120,24 120x96]
+                          image [24,12 72x72] img=ic_star_outline_vector.png tint=#ffffffff
+                        image t3 [240,36 72x72] img=ic_three_dots_vector.png tint=#ffffffff
+              view RelativeLayout #main_holder [0,192 1170x2097]
+                canvas MyViewPager #main_view_pager [0,0 1170x1905]
+                  view ItemsFragment #items_fragment [0,0 1170x1905]
+                    canvas CoordinatorLayout #items_coordinator [0,0 1170x1905]
+                      view RelativeLayout #items_wrapper [0,0 1170x1905]
+                        hscroll Breadcrumbs #breadcrumbs [0,24 1170x144]
+                          view LinearLayout [48,0 245x144]
+                            label MyTextView #breadcrumb_text [0,12 233x120] "Internal" bg=#ffece6f0
+                        view MySwipeRefreshLayout #items_swipe_refresh [0,168 1170x1737]
+                          view RecyclerViewFastScroller #items_fastscroller [0,0 1170x1737]
+                            label ur1 #fastscrollPopupTV [996,0 96x129] bg=#ffef5451
+                            view LinearLayout #trackView [1092,0 78x1737]
+                              image AppCompatImageView #thumbIV [0,0 78x120] bg=#ffef5451
+                            canvas MyRecyclerView #items_list [0,0 1170x1737]
+                              view FrameLayout #item_frame [0,0 1170x174]
+                                view ConstraintLayout #item_holder [0,6 1170x162]
+                                  image AppCompatImageView #item_icon [12,0 162x162] img=ic_folder_vector.png tint=#ffffff
+                                  label ur1 #item_name [174,24 936x57] "files"
+                                  label ur1 #item_details [174,81 936x57] "0 items" alpha=0.6
+                      image MyFloatingActionButton #items_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                  view RecentsFragment #recents_fragment [1170,0 1170x1905]
+                    label MyTextView #recents_placeholder [0,48 1170x57] "No items found." alpha=0.8
+                    view MySwipeRefreshLayout #recents_swipe_refresh [0,0 1170x1905]
+                  view StorageFragment #storage_fragment [2340,0 1170x1905]
+                    view NestedScrollView #storage_nested_scrollview [0,0 1170x1568]
+                      view LinearLayout #storage_volumes_holder [0,0 1170x1568]
+                        view ConstraintLayout #storage_holder [0,0 1170x1568]
+                          view RelativeLayout #free_space_holder [0,0 1170x470]
+                            label MyTextView #storage_name [48,48 183x64] "Internal"
+                            label MyTextView #free_space_value [48,112 92x162] "…"
+                            canvas LinearProgressIndicator #main_storage_usage_progressbar [48,298 1074x12]
+                            label MyTextView #total_space [48,334 383x64] "Total storage: …"
+                          view RelativeLayout #images_holder [0,470 1170x183]
+                            label MyTextView #images_label [48,36 1046x57] "Images"
+                            label MyTextView #images_size [1094,36 28x50] "…" alpha=0.7
+                            canvas LinearProgressIndicator #images_progressbar [48,117 1074x6]
+                          view RelativeLayout #videos_holder [0,653 1170x183]
+                            label MyTextView #videos_label [48,36 1046x57] "Videos"
+                            label MyTextView #videos_size [1094,36 28x50] "…" alpha=0.7
+                            canvas LinearProgressIndicator #videos_progressbar [48,117 1074x6]
+                          view RelativeLayout #audio_holder [0,836 1170x183]
+                            label MyTextView #audio_label [48,36 1046x57] "Audio"
+                            label MyTextView #audio_size [1094,36 28x50] "…" alpha=0.7
+                            canvas LinearProgressIndicator #audio_progressbar [48,117 1074x6]
+                          view RelativeLayout #documents_holder [0,1019 1170x183]
+                            label MyTextView #documents_label [48,36 1046x57] "Documents"
+                            label MyTextView #documents_size [1094,36 28x50] "…" alpha=0.7
+                            canvas LinearProgressIndicator #documents_progressbar [48,117 1074x6]
+                          view RelativeLayout #archives_holder [0,1202 1170x183]
+                            label MyTextView #archives_label [48,36 1046x57] "Archives"
+                            label MyTextView #archives_size [1094,36 28x50] "…" alpha=0.7
+                            canvas LinearProgressIndicator #archives_progressbar [48,117 1074x6]
+                          view RelativeLayout #others_holder [0,1385 1170x183]
+                            label MyTextView #others_label [48,36 1046x57] "Others"
+                            label MyTextView #others_size [1094,36 28x50] "…" alpha=0.7
+                            canvas LinearProgressIndicator #others_progressbar [48,117 1074x6]
+                hscroll TabLayout #main_tabs_holder [0,1905 1170x192]
+                  view a53 [0,0 1170x192]
+                    view e53 [0,0 390x192]
+                      view LinearLayout #tab_item_holder [153,36 84x156]
+                        image AppCompatImageView #tab_item_icon [0,0 84x84] img=ic_folder_vector.png
+                        label ur1 #tab_item_label [11,84 62x72] "Files"
+                    view e53 [390,0 390x192]
+                      view LinearLayout #tab_item_holder [140,36 109x156]
+                        image AppCompatImageView #tab_item_icon [12,0 84x84] img=ic_clock_vector.png
+                        label ur1 #tab_item_label [0,84 109x72] "Recents"
+                    view e53 [780,0 390x192]
+                      view LinearLayout #tab_item_holder [142,36 106x156]
+                        image AppCompatImageView #tab_item_icon [11,0 84x84] img=ic_storage_vector.png
+                        label ur1 #tab_item_label [0,84 106x72] "Storage"
+
+# drawn (screen position and size)
+image [96,60 72x72]
+text 'Search' [180,60 167x54]
+image [822,60 72x72]
+image [942,60 72x72]
+image [1038,60 72x72]
+text 'Internal' [84,256 162x48]
+image [36,390 114x114]
+text 'files' [180,387 89x48]
+text '0 items' [180,444 158x48]
+image [1002,1929 72x72]
+text 'No items found.' [1586,237 339x48]
+text 'Internal' [2388,236 183x54]
+text '…' [2388,294 92x138]
+text 'Total storage: …' [2388,522 383x54]
+text 'Images' [2388,695 158x48]
+text '…' [3434,695 28x42]
+text 'Videos' [2388,878 145x48]
+text '…' [3434,878 28x42]
+text 'Audio' [2388,1061 122x48]
+text '…' [3434,1061 28x42]
+text 'Documents' [2388,1244 243x48]
+text '…' [3434,1244 28x42]
+text 'Archives' [2388,1427 181x48]
+text '…' [3434,1427 28x42]
+text 'Others' [2388,1610 141x48]
+text '…' [3434,1610 28x42]
+image [153,2133 84x84]
+text 'Files' [164,2227 61x30]
+image [542,2133 84x84]
+text 'Recents' [530,2227 109x30]
+image [933,2133 84x84]
+text 'Storage' [922,2227 106x30]
