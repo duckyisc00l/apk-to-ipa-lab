@@ -21,6 +21,6 @@ public final class TintCanvas implements NCanvas {
     public void arc(float l, float tp, float r, float b, float s, float sw0, boolean ctr, int argb, int style, float sw) { c.arc(l, tp, r, b, s, sw0, ctr, t(argb), style, sw); }
     public void text(String s, float x, float y, float size, int font, int argb, int align) { c.text(s, x, y, size, font, t(argb), align); }
     public float textWidth(String s, float size, int font) { return c.textWidth(s, size, font); }
-    public void image(String p, float l, float tp, float r, float b, int alpha) { c.image(p, l, tp, r, b, alpha); }
+    public void image(String p, float l, float tp, float r, float b, int alpha, int tint) { c.image(p, l, tp, r, b, alpha, tint == 0 ? (a << 24) | rgb : t(tint)); }
     public void fill(int argb) { c.fill(t(argb)); }
 }

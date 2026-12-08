@@ -54,7 +54,7 @@ public class TextView extends View {
             if (at.has("gravity")) mGravity = Gravity.lab$parse(at.get("gravity"), mGravity);
             {
                 String[][] keys = { {"drawableLeft", "drawableStart", "drawableLeftCompat", "drawableStartCompat"}, {"drawableTop", "drawableTopCompat"}, {"drawableRight", "drawableEnd", "drawableRightCompat", "drawableEndCompat"}, {"drawableBottom", "drawableBottomCompat"} };
-                for (int i = 0; i < 4; i++) for (String k : keys[i]) { String v = at.get(k); if (v != null && !"@null".equals(v)) { Drawable d = lab.droid.Drawables.from(v); if (d != null) { mCompound[i] = d; break; } } }
+                for (int i = 0; i < 4; i++) for (String k : keys[i]) { String v = at.get(k); if (v != null && !"@null".equals(v)) { Drawable d = lab.droid.Drawables.from(v, getContext().getTheme().lab$style); if (d != null) { mCompound[i] = d; break; } } }
                 if (at.has("drawablePadding")) mCompoundPadding = Math.round(at.dimen("drawablePadding", 0));
             }
             if (at.has("maxLines")) mMaxLines = at.integer("maxLines", mMaxLines);
@@ -363,7 +363,7 @@ public class TextView extends View {
             else if (i == 1) { x = pl + (w - pl - pr - dw) / 2; y = pt; }
             else { x = pl + (w - pl - pr - dw) / 2; y = h - pb - dh; }
             if (lab$compoundViews[i] == null) { lab$compoundViews[i] = Droid.be.create("image", null); nv().add(lab$compoundViews[i]); }
-            lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */);
+            lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */, bg.tint);
             lab$compoundViews[i].setFrame(x, y, dw, dh);
         }
     }

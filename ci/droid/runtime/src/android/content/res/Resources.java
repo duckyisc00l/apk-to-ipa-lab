@@ -55,13 +55,13 @@ public class Resources {
     public float getFloat(int id) { Object v = Droid.res.resolve(lab$ref(id)); return v == null ? 0 : Float.parseFloat(v.toString()); }
     public int getInteger(int id) { name(id); return Droid.res.integer(id); }
     public boolean getBoolean(int id) { name(id); return Droid.res.bool(id); }
-    public Drawable getDrawable(int id) {
-        String ref = lab$ref(id); Drawable d = Drawables.from(ref);
+    public Drawable getDrawable(int id) { return getDrawable(id, null); }
+    public Drawable getDrawable(int id, Theme t) {
+        String ref = lab$ref(id); Drawable d = Drawables.from(ref, t == null ? null : t.lab$style);
         // the platform's own drawables (selectors, dividers) aren't bundled: stand in a clear one rather than crash
         if (d == null && ref != null && ref.startsWith("@android:")) { Droid.missing("framework drawable " + ref); return new android.graphics.drawable.ColorDrawable(0); }
         if (d == null) throw new NotFoundException("Drawable " + ref); return d;
     }
-    public Drawable getDrawable(int id, Theme t) { return getDrawable(id); }
     public Drawable getDrawableForDensity(int id, int density) { return getDrawable(id); }
     public int getIdentifier(String name, String defType, String defPackage) {
         String n = name; int c = n.indexOf(':'); if (c >= 0) n = n.substring(c + 1);

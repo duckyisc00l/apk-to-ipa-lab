@@ -77,7 +77,7 @@ public class Paint {
     /** drawing with this paint erases (BlendMode.CLEAR or a PorterDuff CLEAR xfermode) */
     boolean lab$clears() { return mBlendMode == BlendMode.CLEAR || (mXfermode instanceof PorterDuffXfermode && ((PorterDuffXfermode) mXfermode).lab$mode == PorterDuff.Mode.CLEAR); }
     /** the colour a tinting filter paints a bitmap's drawing in, or 0 when it doesn't tint */
-    int lab$tint() {
+    public int lab$tint() {
         if (!(mColorFilter instanceof PorterDuffColorFilter)) return 0;
         PorterDuffColorFilter f = (PorterDuffColorFilter) mColorFilter; PorterDuff.Mode m = f.lab$mode();
         return m == PorterDuff.Mode.SRC_IN || m == PorterDuff.Mode.SRC_ATOP || m == PorterDuff.Mode.SRC ? (f.lab$color() == 0 ? 0x00FFFFFF : f.lab$color()) : 0;

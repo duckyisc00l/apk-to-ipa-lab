@@ -18,7 +18,8 @@ public interface NView {
     void setInputType(int inputType);
     void setChecked(boolean c);
     boolean isChecked();
-    void setImage(String path, int scaleType);
+    /** an image file; tint != 0 draws it in that colour (Android's image tint, SRC_IN) */
+    void setImage(String path, int scaleType, int tint);
     void setProgress(int value, int max);
     void setContentSize(int w, int h);
     void scrollTo(int x, int y);

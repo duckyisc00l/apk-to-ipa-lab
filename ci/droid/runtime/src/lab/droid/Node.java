@@ -16,7 +16,7 @@ public abstract class Node implements NView {
     public Bg bg; public boolean visible = true, enabled = true, checked;
     public float alpha = 1, scaleX = 1, scaleY = 1, rot;
     public String text, hint, image;
-    public int color = 0xDE000000, hintColor, gravity = 0x33, maxLines = Integer.MAX_VALUE, inputType, scaleType, progress, max = 100, tint = 0xFF009688;
+    public int color = 0xDE000000, hintColor, gravity = 0x33, maxLines = Integer.MAX_VALUE, inputType, scaleType, imageTint, progress, max = 100, tint = 0xFF009688;
     public float size = 42; public int font;
     public Runnable onTap, onLong, onChange; public TouchSink sink;
 
@@ -53,7 +53,7 @@ public abstract class Node implements NView {
     public void setInputType(int t) { inputType = t; onInput(); }
     public void setChecked(boolean c) { if (checked != c) { checked = c; onLook(); } }
     public boolean isChecked() { return checked; }
-    public void setImage(String p, int s) { image = p; scaleType = s; onLook(); }
+    public void setImage(String p, int s, int t) { if (s == scaleType && t == imageTint && (p == null ? image == null : p.equals(image))) return; image = p; scaleType = s; imageTint = t; onLook(); }
     public void setProgress(int v, int m) { if (v != progress || m != max) { progress = v; max = m; onLook(); } }
     public void setContentSize(int w, int h) { cw = w; ch = h; onScroll(); }
     public void scrollTo(int x, int y) { sx = x; sy = y; onScroll(); }

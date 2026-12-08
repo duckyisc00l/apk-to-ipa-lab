@@ -10,6 +10,27 @@ public final class Drawables {
     private Drawables() {}
     public static Bg toBg(Drawable d) { return d == null ? null : d.lab$bg(); }
 
+    /** the theme (style name) a drawable is being loaded for: icons whose colour is a theme attribute take it from here */
+    private static final ThreadLocal<String> THEME = new ThreadLocal<String>();
+    /** like from(ref), for a context with this theme style (null: the app's theme) */
+    public static Drawable from(String ref, String themeStyle) {
+        if (themeStyle == null) return from(ref);
+        String was = THEME.get(); THEME.set(themeStyle);
+        try { return from(ref); } finally { THEME.set(was); }
+    }
+    /** a colour reference resolved in a theme: ?attr chains look in the theme's style first, then the app's theme */
+    public static int themeColor(String ref, String themeStyle) {
+        Object v = ref;
+        for (int i = 0; i < 12 && v instanceof String && ((String) v).startsWith("?"); i++) {
+            String s = (String) v, an = s.substring(s.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", "");
+            Object n = themeStyle == null ? null : Droid.res.styleItem(themeStyle, an, 0);
+            if (n == null) n = Droid.res.themeAttr(an);
+            if (n == null) return 0;
+            v = n;
+        }
+        return Droid.res.colorOf(v);
+    }
+
     /** "@drawable/x", "@mipmap/x", "@color/x", "#rrggbb", "?attr/x" -> a new Drawable (null for @null) */
     public static Drawable from(String ref) {
         if (ref == null) return null;
@@ -41,6 +62,9 @@ public final class Drawables {
             float bucket = m.get("d") == null ? Droid.res.density() : ((Number) m.get("d")).floatValue();
             float scale = bucket <= 0 ? 1 : Droid.res.density() / bucket;
             Drawable img = new BitmapDrawable(null, Bitmap.lab$file(path, Math.max(1, Math.round(wh[0] * scale)), Math.max(1, Math.round(wh[1] * scale))));
+            // an icon drawn in a theme colour (?attr/colorControlNormal): drawn white at build time, tinted here
+            Object tn = m.get("tint");
+            if (tn != null) { int c = themeColor(tn.toString(), THEME.get()); if (c == 0 && m.get("tintDefault") != null) c = Res.parseColor(m.get("tintDefault").toString()); img.setTint(c == 0 ? 0xDE000000 : c); }
             if (Boolean.TRUE.equals(m.get("animated"))) return new android.graphics.drawable.AnimatedVectorDrawable(img);
             return Boolean.TRUE.equals(m.get("vector")) ? new VectorDrawable(img) : img;
         }

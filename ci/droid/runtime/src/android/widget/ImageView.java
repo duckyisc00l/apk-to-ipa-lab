@@ -25,7 +25,7 @@ public class ImageView extends View {
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             String src = at.get("src"); if (src == null) src = at.get("srcCompat");
-            if (src != null) { mDrawable = Drawables.from(src); if (mDrawable != null) mDrawable.setState(getDrawableState()); }
+            if (src != null) { mDrawable = Drawables.from(src, c.getTheme().lab$style); if (mDrawable != null) mDrawable.setState(getDrawableState()); }
             Object st = at.resolved("scaleType");
             if (st != null) mScale = lab$scale(st.toString());
             mAdjust = at.bool("adjustViewBounds", false);
@@ -44,13 +44,15 @@ public class ImageView extends View {
     void lab$pushImage() {
         if (!lab$hasNative()) return;
         Bg bg = Drawables.toBg(mDrawable);
-        if (bg != null && bg.image != null) nv().setImage(bg.image, mScale.ordinal());
-        else { nv().setImage(null, 0); if (bg != null && getBackground() == null) nv().setBackground(bg); }
+        if (bg != null && bg.image != null) nv().setImage(bg.image, mScale.ordinal(), bg.tint);
+        else { nv().setImage(null, 0, 0); if (bg != null && getBackground() == null) nv().setBackground(bg); }
         if (mAlpha != 255) nv().setAlpha(mAlpha / 255f);
     }
 
     public void setImageResource(int resId) { setImageDrawable(resId == 0 ? null : getContext().getResources().getDrawable(resId)); }
-    public void setImageDrawable(Drawable d) { mDrawable = d; if (d != null && d.isStateful()) d.setState(getDrawableState()); lab$pushImage(); requestLayout(); }
+    // a drawable that changes itself (a new tint, a new state) shows again, as Android redraws the view
+    @Override public void invalidateDrawable(Drawable who) { if (who == mDrawable && who != null) lab$pushImage(); super.invalidateDrawable(who); }
+    public void setImageDrawable(Drawable d) { if (mDrawable != null && mDrawable != d && mDrawable.getCallback() == this) mDrawable.setCallback(null); mDrawable = d; if (d != null) d.setCallback(this); if (d != null && d.isStateful()) d.setState(getDrawableState()); lab$pushImage(); requestLayout(); }
     // a selector src (state_enabled / state_pressed items) follows the view's state, as on Android
     @Override protected void drawableStateChanged() { super.drawableStateChanged(); if (mDrawable != null && mDrawable.isStateful() && mDrawable.setState(getDrawableState())) { lab$pushImage(); requestLayout(); } }
     public void setImageBitmap(Bitmap bm) { setImageDrawable(bm == null ? null : new BitmapDrawable(getResources(), bm)); }

@@ -156,8 +156,8 @@ final class CgCanvas implements NCanvas {
     }
     public float textWidth(String s, float size, int font) { return width(s, size, font, d); }
 
-    public void image(String path, float l, float t, float r, float b, int alpha255) {
-        UIImage img = IosBackend.image(path);
+    public void image(String path, float l, float t, float r, float b, int alpha255, int tint) {
+        UIImage img = IosBackend.image(path, tint);
         if (img == null) return;
         UIGraphics.pushContext(g);
         img.draw(new CGRect(l, t, r - l, b - t), CGBlendMode.Normal, alpha255 / 255.0);

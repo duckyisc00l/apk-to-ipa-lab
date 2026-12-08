@@ -30,7 +30,7 @@ public abstract class Context {
     public final CharSequence getText(int resId) { return getResources().getText(resId); }
     public final int getColor(int id) { return getResources().getColor(id); }
     public final ColorStateList getColorStateList(int id) { return getResources().getColorStateList(id); }
-    public final Drawable getDrawable(int id) { return getResources().getDrawable(id); }
+    public final Drawable getDrawable(int id) { return getResources().getDrawable(id, getTheme()); }
     public Resources.Theme getTheme() { if (mTheme == null) { mTheme = getResources().newTheme(); } return mTheme; }
     public void setTheme(int resid) { getTheme().lab$style = Droid.res.name(resid) == null ? null : Droid.res.name(resid)[1]; }
     public final TypedArray obtainStyledAttributes(int[] attrs) { return getTheme().obtainStyledAttributes(attrs); }

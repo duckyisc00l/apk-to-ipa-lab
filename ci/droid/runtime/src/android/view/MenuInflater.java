@@ -32,7 +32,7 @@ public class MenuInflater {
             if (sub != null) { SubMenu sm = menu.addSubMenu(group, id, order, title == null ? "" : Res.unescape(title.toString())); fill((Map<String, Object>) sub.get(0), sm, 0); item = sm.getItem(); }
             else item = menu.add(group, id, order, title == null ? "" : Res.unescape(title.toString()));
             String icon = (String) (a.get("android:icon") != null ? a.get("android:icon") : a.get("app:icon"));
-            if (icon != null) item.setIcon(Drawables.from(icon));
+            if (icon != null) item.setIcon(Drawables.from(icon, mContext == null ? null : mContext.getTheme().lab$style));
             Object show = a.get("app:showAsAction") != null ? a.get("app:showAsAction") : a.get("android:showAsAction");
             if (show != null) { String s = Droid.res.resolve(show).toString(); int f = 0; if (s.contains("always")) f |= 2; if (s.contains("ifRoom")) f |= 1; if (s.contains("withText")) f |= 4; if (s.matches("[0-9]+")) f = Integer.parseInt(s); item.setShowAsAction(f); }
             if ("false".equals(String.valueOf(a.get("android:visible")))) item.setVisible(false);

@@ -152,6 +152,14 @@ public final class IosBackend implements Backend {
         if (i == null && !IMAGES.containsKey(path)) { File f = new File(path); i = f.exists() ? UIImage.getImage(f) : null; IMAGES.put(path, i); }
         return i;
     }
+    /** an image drawn in one colour (Android's SRC_IN tint), made once per image and colour */
+    static UIImage image(String path, int tint) {
+        if (tint == 0) return image(path);
+        String key = path + "#" + Integer.toHexString(tint);
+        UIImage i = IMAGES.get(key);
+        if (i == null && !IMAGES.containsKey(key)) { UIImage base = image(path); i = base == null ? null : base.imageWithTintColor(CgCanvas.ui(tint), UIImageRenderingMode.AlwaysOriginal); IMAGES.put(key, i); }
+        return i;
+    }
     public int[] imageSize(String path) {
         UIImage i = image(path); if (i == null) return null;
         return new int[] { (int) Math.round(i.getSize().getWidth() * i.getScale()), (int) Math.round(i.getSize().getHeight() * i.getScale()) };

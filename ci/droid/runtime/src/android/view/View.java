@@ -113,7 +113,7 @@ public class View implements Drawable.Callback {
         mPaddingRight = Math.round(a.dimen("paddingRight", a.dimen("paddingEnd", Math.max(ph, 0))));
         mPaddingTop = Math.round(a.dimen("paddingTop", Math.max(pv, 0)));
         mPaddingBottom = Math.round(a.dimen("paddingBottom", Math.max(pv, 0)));
-        if (a.has("background")) setBackground(lab.droid.Drawables.from(a.get("background")));
+        if (a.has("background")) setBackground(lab.droid.Drawables.from(a.get("background"), getContext() == null ? null : getContext().getTheme().lab$style));
         if (a.has("backgroundTint") && mBackground != null) mBackground.setTint(a.color("backgroundTint", 0));
         String vis = a.get("visibility");
         if (vis != null) { Object r = Droid.res.resolve(vis); String v = r == null ? "" : r.toString();

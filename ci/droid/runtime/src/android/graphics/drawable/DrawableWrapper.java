@@ -11,7 +11,7 @@ public abstract class DrawableWrapper extends Drawable implements Drawable.Callb
     public void draw(Canvas c) { if (mDrawable != null) { mDrawable.setBounds(getBounds()); mDrawable.draw(c); } }
     public void setAlpha(int a) { if (mDrawable != null) mDrawable.setAlpha(a); lab$alpha(a); }
     public void setColorFilter(ColorFilter cf) { if (mDrawable != null) mDrawable.setColorFilter(cf); }
-    @Override public void setTint(int t) { super.setTint(t); if (mDrawable != null) mDrawable.setTint(t); }
+    @Override public void setTint(int t) { if (mDrawable != null) mDrawable.setTint(t); super.setTint(t); }
     public int getOpacity() { return mDrawable == null ? PixelFormat.TRANSPARENT : mDrawable.getOpacity(); }
     public int getIntrinsicWidth() { return mDrawable == null ? -1 : mDrawable.getIntrinsicWidth(); }
     public int getIntrinsicHeight() { return mDrawable == null ? -1 : mDrawable.getIntrinsicHeight(); }

@@ -10,9 +10,10 @@ public class TypedArray implements AutoCloseable {
     private final Resources mRes;
     private final String[] mValues;
     private final int[] mAttrs;
+    private String mTheme;   // the theme style these values were read in, for drawables tinted from the theme
 
     TypedArray(Resources res, Attrs set, int[] attrs, String defStyle, String theme) {
-        mRes = res; mAttrs = attrs == null ? new int[0] : attrs; mValues = new String[mAttrs.length];
+        mRes = res; mTheme = theme; mAttrs = attrs == null ? new int[0] : attrs; mValues = new String[mAttrs.length];
         Map<String, Object> styleItems = new HashMap<String, Object>();
         if (defStyle != null) Droid.res.styleItems(defStyle, styleItems, 0);
         for (int i = 0; i < mAttrs.length; i++) {
@@ -77,7 +78,7 @@ public class TypedArray implements AutoCloseable {
     public float getFraction(int i, int base, int pbase, float def) { Object v = res(i); if (v == null) return def; String s = v.toString(); boolean p = s.endsWith("%p"); try { return Float.parseFloat(s.replace("%p", "").replace("%", "")) / 100f * (p ? pbase : base); } catch (NumberFormatException e) { return def; } }
     public int getResourceId(int i, int def) { if (!hasValue(i)) return def; String s = mValues[i]; if (s.startsWith("?")) { Object r = Droid.res.themeAttr(s.substring(s.indexOf('/') + 1).replace("?", "")); s = r == null ? null : r.toString(); } int id = s == null ? 0 : Droid.res.refId(s); return id == 0 ? def : id; }
     public int getSourceResourceId(int i, int def) { return getResourceId(i, def); }
-    public Drawable getDrawable(int i) { return hasValue(i) ? Drawables.from(mValues[i]) : null; }
+    public Drawable getDrawable(int i) { return hasValue(i) ? Drawables.from(mValues[i], mTheme) : null; }
     public Drawable getDrawableForDensity(int i, int d) { return getDrawable(i); }
     public android.graphics.Typeface getFont(int i) { if (!hasValue(i)) return null; return lab.droid.Fonts.typeface(mValues[i]); }
     public boolean getValue(int i, TypedValue out) {

@@ -7,6 +7,7 @@ public final class Bg {
     public float strokeWidth;    // px
     public int strokeColor;
     public String image;         // file path under the bundle, or null
+    public int tint;             // argb the image is drawn in (SRC_IN, its own alpha kept), 0 = as is
     public boolean oval;
     public Bg() {}
     public Bg(int color) { this.color = color; }

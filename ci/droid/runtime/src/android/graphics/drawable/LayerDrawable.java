@@ -44,7 +44,7 @@ public class LayerDrawable extends Drawable implements Drawable.Callback {
         for (Drawable d : mLayers) {
             Bg b = d == null ? null : d.lab$bg(); if (b == null) continue;
             if (out == null) { out = b; continue; }
-            if (b.image != null && out.image == null && (out.color >>> 24) == 0) out.image = b.image;
+            if (b.image != null && out.image == null && (out.color >>> 24) == 0) { out.image = b.image; out.tint = b.tint; }
             if (b.strokeWidth > 0 && out.strokeWidth == 0) { out.strokeWidth = b.strokeWidth; out.strokeColor = b.strokeColor; }
             if ((out.color >>> 24) == 0 && (b.color >>> 24) != 0) out.color = b.color;
         }

@@ -24,6 +24,7 @@ public interface NCanvas {
     /** x, y is the baseline start, like Android; align 0 left, 1 center, 2 right */
     void text(String s, float x, float y, float sizePx, int font, int argb, int align);
     float textWidth(String s, float sizePx, int font);
-    void image(String path, float l, float t, float r, float b, int alpha);
+    /** an image file scaled into l,t,r,b; tint != 0 draws it in that colour (SRC_IN: the image's alpha times the tint's) */
+    void image(String path, float l, float t, float r, float b, int alpha, int tint);
     void fill(int argb);
 }

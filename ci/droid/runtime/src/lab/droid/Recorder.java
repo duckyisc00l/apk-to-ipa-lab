@@ -57,6 +57,6 @@ public final class Recorder implements NCanvas {
     public void arc(final float l, final float t, final float r, final float b, final float s, final float sw0, final boolean ctr, final int argb, final int style, final float sw) { ops.add(new Op() { public void run(NCanvas c) { c.arc(l, t, r, b, s, sw0, ctr, argb, style, sw); } }); }
     public void text(final String s, final float x, final float y, final float size, final int font, final int argb, final int align) { ops.add(new Op() { public void run(NCanvas c) { c.text(s, x, y, size, font, argb, align); } }); }
     public float textWidth(String s, float size, int font) { return Droid.be.measureText(s, size, font, 1000000, 1)[0]; }
-    public void image(final String p, final float l, final float t, final float r, final float b, final int alpha) { ops.add(new Op() { public void run(NCanvas c) { c.image(p, l, t, r, b, alpha); } }); }
+    public void image(final String p, final float l, final float t, final float r, final float b, final int alpha, final int tint) { ops.add(new Op() { public void run(NCanvas c) { c.image(p, l, t, r, b, alpha, tint); } }); }
     public void fill(final int argb) { ops.add(new Op() { public void run(NCanvas c) { c.fill(argb); } }); }
 }

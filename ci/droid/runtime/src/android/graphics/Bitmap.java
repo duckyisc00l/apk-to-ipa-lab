@@ -28,10 +28,10 @@ public final class Bitmap implements android.os.Parcelable {
     public void lab$draw(NCanvas c, float l, float t, float r, float b, int alpha) {
         if (mRecycled) return;
         if (mPath != null) {
-            if (mSrcL == 0 && mSrcT == 0 && mSrcR == 1 && mSrcB == 1) { c.image(mPath, l, t, r, b, alpha); return; }
+            if (mSrcL == 0 && mSrcT == 0 && mSrcR == 1 && mSrcB == 1) { c.image(mPath, l, t, r, b, alpha, 0); return; }
             // a crop: draw the whole image scaled so the crop lands on dst, clipped to dst
             float fw = (r - l) / (mSrcR - mSrcL), fh = (b - t) / (mSrcB - mSrcT);
-            c.save(); c.clipRect(l, t, r, b); c.image(mPath, l - mSrcL * fw, t - mSrcT * fh, l - mSrcL * fw + fw, t - mSrcT * fh + fh, alpha); c.restore();
+            c.save(); c.clipRect(l, t, r, b); c.image(mPath, l - mSrcL * fw, t - mSrcT * fh, l - mSrcL * fw + fw, t - mSrcT * fh + fh, alpha, 0); c.restore();
             return;
         }
         c.save(); c.clipRect(l, t, r, b); c.translate(l, t);

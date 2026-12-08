@@ -29,14 +29,23 @@ public class BitmapDrawable extends Drawable {
     public void setMipMap(boolean m) {}
     public int getIntrinsicWidth() { return mBitmap == null ? -1 : mBitmap.getWidth(); }
     public int getIntrinsicHeight() { return mBitmap == null ? -1 : mBitmap.getHeight(); }
-    public void draw(Canvas c) { if (mBitmap != null) c.drawBitmap(mBitmap, null, getBounds(), mPaint); }
+    private Paint mTinted; private int mTintedFor;
+    public void draw(Canvas c) {
+        if (mBitmap == null) return;
+        Paint p = mPaint;
+        if (lab$tint != 0 && mPaint.getColorFilter() == null) {   // setTint without a colour filter: draw through a cached SRC_IN paint
+            if (mTinted == null || mTintedFor != lab$tint) { mTinted = new Paint(mPaint); mTinted.setColorFilter(new PorterDuffColorFilter(lab$tint, PorterDuff.Mode.SRC_IN)); mTintedFor = lab$tint; }
+            mTinted.setAlpha(mPaint.getAlpha()); p = mTinted;
+        }
+        c.drawBitmap(mBitmap, null, getBounds(), p);
+    }
     public void setAlpha(int a) { mPaint.setAlpha(a); lab$alpha(a); }
     public int getAlpha() { return mPaint.getAlpha(); }
-    public void setColorFilter(ColorFilter cf) { mPaint.setColorFilter(cf); }
+    public void setColorFilter(ColorFilter cf) { if (mPaint.getColorFilter() != cf) { mPaint.setColorFilter(cf); invalidateSelf(); } }
     public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     @Override public Bg lab$bg() {
         if (mBitmap == null || mBitmap.lab$path() == null) return null;
-        Bg g = new Bg(); g.image = mBitmap.lab$path(); return g;
+        Bg g = new Bg(); g.image = mBitmap.lab$path(); int f = mPaint.lab$tint(); g.tint = f != 0 ? f : lab$tint; return g;   // a colour filter wins over the tint, as on Android
     }
     static final class Gravity { static final int FILL = 119; }
 }

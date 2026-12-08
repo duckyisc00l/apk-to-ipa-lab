@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 
 NS_A = "{http://schemas.android.com/apk/res/android}"
 DENS = {"ldpi": 0.75, "mdpi": 1, "tvdpi": 1.33, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4, "nodpi": 0, "anydpi": 0}
-SKIP_QUAL = re.compile(r"^(land|port|night|notnight|sw\d+dp|w\d+dp|h\d+dp|small|large|xlarge|long|notlong|round|notround|car|television|watch|desk|appliance|vrheadset|ldrtl|ldltr|keyshidden|keysexposed|nokeys|qwerty|nonav|dpad|finger|notouch|stylus|mcc\d+|mnc\d+|b\+.*|[a-z]{2}|[a-z]{2}-r[A-Z]{2}|watch|television|highdr|lowdr|widecg|nowidecg)$")
+SKIP_QUAL = re.compile(r"^(land|port|night|notnight|sw\d+dp|w\d+dp|h\d+dp|small|large|xlarge|long|notlong|round|notround|car|television|watch|desk|appliance|vrheadset|ldrtl|ldltr|keyshidden|keysexposed|nokeys|qwerty|nonav|dpad|finger|notouch|stylus|mcc\d+|mnc\d+|b\+.*|[a-z]{2,3}|r[A-Z]{2}|watch|television|highdr|lowdr|widecg|nowidecg)$")
 FALLBACK_ANDROID = {  # android.R ids apps use by number, if android.jar isn't available
     0x01090003: "layout/simple_list_item_1", 0x01090004: "layout/simple_list_item_2", 0x01090005: "layout/simple_list_item_checked",
     0x01090008: "layout/simple_spinner_item", 0x01090009: "layout/simple_spinner_dropdown_item", 0x0109000a: "layout/simple_dropdown_item_1line",
@@ -149,7 +149,8 @@ class Builder:
             tr = tree(ET.parse(path).getroot()); self.walk_ids(tr)
             if tr["tag"] in ("vector", "animated-vector"):
                 png = self.vector_png(t, name, path, tr)
-                self.drawables[name] = ({"file": png, "d": 3, "vector": True, **({"animated": True} if tr["tag"] == "animated-vector" else {})}) if png else tr
+                ttint = getattr(self, "_vector_tint", None)
+                self.drawables[name] = ({"file": png, "d": 3, "vector": True, **({"animated": True} if tr["tag"] == "animated-vector" else {}), **({"tint": ttint, "tintDefault": self.resolve_color(ttint) or "#de000000"} if ttint else {})}) if png else tr
             else:
                 self.drawables[name] = tr
         elif t in ("drawable", "mipmap") and ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
@@ -194,10 +195,27 @@ class Builder:
         vw, vh = num(a.get("android:viewportWidth")), num(a.get("android:viewportHeight"))
         w, h = num(a.get("android:width")), num(a.get("android:height"))
         tint = a.get("android:tint")
+        # a colour from the theme (?attr/colorControlNormal, ?attr/colorOnSurface) can't be drawn once at build time: the
+        # same icon is white on a dark toolbar and dark on a light list. Draw it white and let the runtime tint it from
+        # the theme of the context that loads it, when the whole icon is that one theme colour.
+        self._vector_tint = None
+        def pcols(node):
+            out = []
+            for k in node.get("children", []):
+                if k["tag"] == "group": out += pcols(k)
+                elif k["tag"] == "path":
+                    for at in ("android:fillColor", "android:strokeColor"):
+                        v = k["attrs"].get(at)
+                        if v and not str(v).startswith("#00") and str(v) not in ("@android:color/transparent",): out.append(str(v))
+            return out
+        if tint and str(tint).startswith("?"): self._vector_tint = str(tint)
+        elif not tint:
+            cs = set(pcols(tr))
+            if len(cs) == 1 and next(iter(cs)).startswith("?"): self._vector_tint = next(iter(cs))
         def col(c):
             if not c or not str(c).startswith("#"):
                 r = self.resolve_color(c)
-                if not r: return ("#000000", 0.87) if c and str(c).startswith("?") else ("none", 1)
+                if not r: return (("#ffffff", 1) if self._vector_tint else ("#000000", 0.87)) if c and str(c).startswith("?") else ("none", 1)
                 c = r
             c = c[1:]
             if len(c) == 3: c = "".join(x * 2 for x in c)
@@ -223,7 +241,9 @@ class Builder:
                     out.append(f'<path d="{ka.get("android:pathData", "")}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
             return out
         body = "".join(paths(tr))
-        if tint:
+        if self._vector_tint:   # white, keeping each path's alpha; the runtime gives the colour
+            body = re.sub(r'(fill|stroke)="#[0-9a-fA-F]{6}"', r'\1="#ffffff"', body)
+        elif tint:
             tc, ta = col(tint)
             if tc != "none": body = re.sub(r'fill="#[0-9a-fA-F]{6}"', f'fill="{tc}"', body)
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * 3}" height="{h * 3}" viewBox="0 0 {vw} {vh}">{body}</svg>'
