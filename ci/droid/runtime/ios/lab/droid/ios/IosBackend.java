@@ -39,8 +39,16 @@ public final class IosBackend implements Backend {
         if (delayMs <= 0) DispatchQueue.getMainQueue().async(safe); else DispatchQueue.getMainQueue().after(delayMs, TimeUnit.MILLISECONDS, safe);
     }
     // ---- frames: Android's vsync on the display's refresh (120 Hz on ProMotion), paused while nothing waits ----
-    private CADisplayLink link; private volatile Runnable frame; private boolean linkOn, noLink; private int idle;
+    private Vsync vs; private volatile Runnable frame; private boolean linkOn, noLink; private int idle, watched;
     private final Runnable START = new Runnable() { public void run() { startLink(); } };
+    // a link that never calls back (it should, at once) must not freeze the app: after 250 ms the frames go to timers
+    private final Runnable WATCH = new Runnable() { public void run() {
+        if (noLink || vs == null || vs.ticks > 0) return;
+        if (++watched < 3) { post(this, 250); return; }   // three looks, so a busy start-up alone can't trip it
+        log("frames: display link silent, using 16 ms timers"); noLink = true; linkOn = false;
+        try { vs.link.invalidate(); } catch (Throwable ignored) {}
+        Runnable r = frame; frame = null; if (r != null) post(r, 0);
+    } };
     public void nextFrame(Runnable r) {
         if (noLink) { post(r, 16); return; }
         frame = r;
@@ -49,11 +57,10 @@ public final class IosBackend implements Backend {
     private void startLink() {
         if (linkOn) return;
         try {
-            if (link == null) {
-                link = new CADisplayLink(new CADisplayLink.OnUpdateListener() { public void onUpdate(CADisplayLink l) { vsync(); } });
-                link.setPreferredFramesPerSecond(0);   // the screen's own maximum
-                link.addToRunLoop(NSRunLoop.getMain(), NSRunLoopMode.Common);   // Common: frames keep coming while a native scroll view tracks a finger
-            } else link.setPaused(false);
+            if (vs == null) {
+                vs = new Vsync(new Vsync.Tick() { public void tick(CADisplayLink l) { vsync(); } });
+                post(WATCH, 250);
+            } else vs.link.setPaused(false);
             linkOn = true; idle = 0;
         } catch (Throwable t) {
             log("frames: no display link (" + t + "), using 16 ms timers"); noLink = true;
@@ -62,7 +69,7 @@ public final class IosBackend implements Backend {
     }
     private void vsync() {
         Runnable r = frame;
-        if (r == null) { if (++idle > 2) { link.setPaused(true); linkOn = false; } return; }
+        if (r == null) { if (++idle > 2) { vs.link.setPaused(true); linkOn = false; } return; }
         frame = null; idle = 0;
         if (IosPerf.ON) { long t = System.nanoTime(); guard(r); IosPerf.work(System.nanoTime() - t); }
         else guard(r);

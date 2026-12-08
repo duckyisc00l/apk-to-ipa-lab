@@ -428,7 +428,7 @@ public class View implements Drawable.Callback {
     private boolean lab$measuredOnce;
     // as Android: a view whose specs are unchanged and that asked for no layout keeps its last measurement, so a pass
     // after one small change only re-measures the path from that view to the window (not the whole screen)
-    private boolean lab$measureDirty = true, lab$layoutRequired = true;
+    private boolean lab$measureDirty = true, lab$layoutRequired = true, lab$laidOutOnce;
     private int lab$oldWSpec = Integer.MIN_VALUE, lab$oldHSpec = Integer.MIN_VALUE;
     public final void measure(int widthMeasureSpec, int heightMeasureSpec) {
         boolean fresh = !lab$measuredOnce;
@@ -479,7 +479,7 @@ public class View implements Drawable.Callback {
         lab$pushFrame();
         if (changed && (r - l != or - ol || b - t != ob - ot)) onSizeChanged(r - l, b - t, or - ol, ob - ot);
         if (changed || lab$layoutRequired || lab$layoutNeeded) { lab$layoutRequired = false; onLayout(changed, l, t, r, b); }
-        lab$layoutNeeded = false;
+        lab$layoutNeeded = false; lab$laidOutOnce = true;
         if (changed && mLayoutListeners != null) for (OnLayoutChangeListener li : new ArrayList<OnLayoutChangeListener>(mLayoutListeners)) li.onLayoutChange(this, l, t, r, b, ol, ot, or, ob);
         if (changed && lab$native != null && "canvas".equals(lab$kind())) lab$native.invalidate();
     }
@@ -609,6 +609,7 @@ public class View implements Drawable.Callback {
     public void onDrawForeground(Canvas canvas) {}
     /** the native side calls this for "canvas" views */
     public void lab$drawNative(NCanvas nc) {
+        if (!lab$laidOutOnce) return;   // as Android: no onDraw before the view's first layout (onSizeChanged sets up what it draws)
         final Canvas c = new Canvas(nc, getWidth(), getHeight());
         Droid.guard("onDraw", new Runnable() { public void run() { draw(c); } });
     }

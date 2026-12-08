@@ -1,6 +1,7 @@
 # AntennaPod (Android-lite) in the iPhone Simulator: tabs, the More sheet, and scrolling Settings.
 # The app's perf probe logs launch to first frame, frame rate, missed frames and tap-to-frame times (sim.md, "smoothness").
 wait 12
+trytap Allow
 shot home
 expect Subscriptions
 tapon Queue

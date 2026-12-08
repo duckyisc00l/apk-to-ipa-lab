@@ -3,8 +3,6 @@ package lab.droid.ios;
 import lab.droid.Droid;
 import lab.droid.Frames;
 import org.robovm.apple.coreanimation.CADisplayLink;
-import org.robovm.apple.foundation.NSRunLoop;
-import org.robovm.apple.foundation.NSRunLoopMode;
 
 /**
  * Smoothness probe, only when the app is started with DROID_PERF=1 (the lab's Simulator runs do this; a normal launch
@@ -16,7 +14,7 @@ import org.robovm.apple.foundation.NSRunLoopMode;
 final class IosPerf {
     static final boolean ON = "1".equals(System.getenv("DROID_PERF"));
     static final long MAIN_MS = System.currentTimeMillis();
-    private static CADisplayLink link;
+    private static Vsync link;
     private static double last, windowStart; private static int frames, missed, missedAll, framesAll; private static double worst, worstAll;
     private static long workNs, workMax, workMaxAll, framesSeen; private static int work;
     private static long tapAt, tapFrame; private static boolean first;
@@ -24,9 +22,7 @@ final class IosPerf {
     static void start() {
         if (!ON || link != null) return;
         try {
-            link = new CADisplayLink(new CADisplayLink.OnUpdateListener() { public void onUpdate(CADisplayLink l) { tick(l); } });
-            link.setPreferredFramesPerSecond(0);
-            link.addToRunLoop(NSRunLoop.getMain(), NSRunLoopMode.Common);
+            link = new Vsync(new Vsync.Tick() { public void tick(CADisplayLink l) { IosPerf.tick(l); } });
         } catch (Throwable t) { Droid.log("perf: no display link: " + t); }
     }
 
