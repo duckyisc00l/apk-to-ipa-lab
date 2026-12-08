@@ -491,6 +491,17 @@ public class View {
     void lab$pushTransform() { if (lab$native != null) lab$native.setTransform(mScaleX, mScaleY, mRotation); }
     public void setRotationX(float r) {}
     public void setRotationY(float r) {}
+    private final android.graphics.Matrix lab$matrix = new android.graphics.Matrix();
+    /** the view's own transform (translation, scale, rotation about the pivot; the centre when no pivot was set) */
+    public android.graphics.Matrix getMatrix() {
+        float px = mPivotX, py = mPivotY; if (px == 0 && py == 0) { px = getWidth() / 2f; py = getHeight() / 2f; }
+        lab$matrix.reset();
+        if (mScaleX != 1 || mScaleY != 1) lab$matrix.postScale(mScaleX, mScaleY, px, py);
+        if (mRotation != 0) { android.graphics.Matrix r = new android.graphics.Matrix(); r.setRotate(mRotation, px, py); lab$matrix.postConcat(r); }
+        if (mTx != 0 || mTy != 0) lab$matrix.postTranslate(mTx, mTy);
+        return lab$matrix;
+    }
+    public boolean hasIdentityMatrix() { return getMatrix().isIdentity(); }
     public float getPivotX() { return mPivotX; }
     public float getPivotY() { return mPivotY; }
     public void setPivotX(float p) { mPivotX = p; }
