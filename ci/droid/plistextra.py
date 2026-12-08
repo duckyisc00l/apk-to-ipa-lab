@@ -6,6 +6,7 @@
 - the app's custom link schemes (intent filters with <data android:scheme="myapp">) so other apps and Safari can open it
 - file types it opens (ACTION_VIEW / ACTION_SEND filters with a mimeType) so "Open in" / the share sheet offer it
 - its Documents folder in the Files app (where ACTION_CREATE_DOCUMENT saves land)
+- background push (remote-notification) when it uses Firebase Cloud Messaging
 """
 import json, sys
 from xml.sax.saxutils import escape
@@ -32,6 +33,10 @@ def main():
     key("NSPhotoLibraryAddUsageDescription", f"{label} saves photos and videos to your library.")
     key("NSMicrophoneUsageDescription", f"{label} records audio for the features that need it.")
     key("NSContactsUsageDescription", f"{label} reads contacts you choose.")
+    # Firebase Cloud Messaging (APNs on iPhone): data-only pushes wake the app in the background
+    acts = {a for c in (man.get("components") or {}).values() for a in (c.get("actions") or [])}
+    if acts & {"com.google.firebase.MESSAGING_EVENT", "com.google.android.c2dm.intent.RECEIVE"}:
+        out.append("<key>UIBackgroundModes</key><array><string>remote-notification</string></array>")
     # Files app: the app's Documents folder (CREATE_DOCUMENT saves), opened in place
     key("UIFileSharingEnabled", True); key("LSSupportsOpeningDocumentsInPlace", True)
     # custom link schemes
