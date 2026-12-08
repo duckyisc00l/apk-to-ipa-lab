@@ -32,6 +32,7 @@ final class HNode extends Node {
         if (sx != 0 || sy != 0) b.append(" scrolled=").append(sx).append(',').append(sy);
         if (scaleX != 1 || scaleY != 1 || rot != 0) b.append(" transform=").append(scaleX).append('/').append(scaleY).append('/').append(rot);
         b.append('\n');
+        if (kind.equals("canvas") && owner != null && owner.getClass().getName().endsWith("AndroidComposeView")) ComposeDump.dump(owner, b, depth + 1);
         for (HNode k : children()) k.dump(b, depth + 1);
     }
     static Color c(int argb) { return new Color(argb, true); }
