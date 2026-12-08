@@ -1,0 +1,22 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 4 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x2
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/util/AbstractCollection.forEach(Ljava/util/function/Consumer;)V  x1
+- NO HELPER  java/util/Collection.spliterator()Ljava/util/Spliterator;  x1
+- NO HELPER  java/util/Comparator.comparing(Ljava/util/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x1
+- NO HELPER  java/util/Map.forEach(Ljava/util/function/BiConsumer;)V  x1
+- NO HELPER  java/util/Set.spliterator()Ljava/util/Spliterator;  x1
+- class not in rt  java/util/Locale$Builder  x3
+- class not in rt  java/util/Spliterator  x5
+- class not in rt  java/util/function/BiFunction  x1
+- class not in rt  java/util/function/Consumer  x1
+- class not in rt  java/util/function/Function  x3
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1
+- class not in rt  javax/microedition/khronos/egl/EGL10  x16
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x3
+- class not in rt  javax/microedition/khronos/opengles/GL10  x9
