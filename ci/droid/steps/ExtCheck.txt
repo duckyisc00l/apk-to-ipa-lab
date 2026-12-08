@@ -1,0 +1,31 @@
+# Ext Check (ci/droid/extcheck): Google's real Play services, Firebase, Billing and Install Referrer libraries, GL and links.
+# The app runs every check by itself and writes PASS / INFO / FAIL lines; the test bench fakes Apple's side.
+wait 8000
+push lab_check=hello;n=1
+wait 6000
+shot 01-checks
+dump 01-checks
+expectnot text:FAIL
+expect text:PASS Play services available
+expect text:PASS location permission
+expect text:PASS location current
+expect text:PASS location updates
+expect text:PASS location settings
+expect text:PASS push register
+expect text:PASS push message
+expect text:PASS install referrer
+expect text:PASS open link
+expect text:PASS share sheet
+expect text:PASS sign in
+expect text:PASS last signed in
+expect text:PASS silent sign in
+expect text:PASS billing connect
+expect text:PASS billing products subs
+expect text:PASS billing products inapp
+expect text:PASS billing buy
+expect text:PASS billing consume
+expect text:PASS billing owned after consume
+expect text:PASS GL shaders
+expect text:PASS GL frame
+wait 6000
+expect text:DONE all checks

@@ -124,7 +124,17 @@ public final class HeadlessExtras implements Extras {
 
     // ---- Apple services, faked so the converted app's Play Services paths run in CI ----
     // LAB_TEST_PUSH="key=value;key2=value2" sends one push 2 seconds after the app registers.
+    // The steps line "push key=value;key2=value2" (Main) sends one through testPush once the app has registered.
+    private static PushSink sPushSink;
+    public static boolean testPush(String kv) {
+        if (sPushSink == null) return false;
+        Map<String, String> m = new LinkedHashMap<String, String>();
+        for (String p : kv.split(";")) { int i = p.indexOf('='); if (i > 0) m.put(p.substring(0, i), p.substring(i + 1)); }
+        sPushSink.message(m, "Test push", "Sent by the test bench");
+        return true;
+    }
     public void pushRegister(final PushSink sink) {
+        sPushSink = sink;
         note("push: asked for notifications (allowed), APNs token issued");
         be.post(new Runnable() { public void run() { sink.token("1abpus4700000000000000000000000000000000000000000000000000000001", null); } }, 300);
         final String t = System.getenv("LAB_TEST_PUSH");
