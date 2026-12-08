@@ -40,12 +40,14 @@ public final class Main {
             } catch (Throwable t) { res = "FAIL " + t; ok = false; t.printStackTrace(); }
             md.append("- `").append(s).append("` -> ").append(res).append('\n');
         }
+        String smooth = ok || be.root != null ? smoothness(be) : "";
         boolean crashed = false;
         for (String l : be.log) if (l.startsWith("droid-crash")) crashed = true;
         if (crashed) ok = false;
         StringBuilder head = new StringBuilder("SUMMARY: ").append(ok ? "PASS" : "FAIL").append(crashed ? " (app errors logged)" : "").append("\n\n## Steps\n").append(md);
         head.append("\n## Missing Android features hit\n");
         for (String l : be.log) if (l.startsWith("droid-missing")) head.append("- ").append(l.substring(15)).append('\n');
+        head.append(smooth);
         head.append("\n## Notes (system actions)\n"); for (String n : be.notes) head.append("- ").append(n).append('\n');
         head.append("\n## Log (last 200 lines)\n```\n");
         for (String l : be.log.subList(Math.max(0, be.log.size() - 200), be.log.size())) head.append(l).append('\n');
@@ -53,6 +55,29 @@ public final class Main {
         write(new File(out, "headless.md"), head.toString());
         System.out.println(head.substring(0, Math.min(head.length(), 4000)));
         System.exit(0);
+    }
+    /**
+     * Smoothness probe, after the steps. Idle second: a still screen should need no layout and no slow main-thread work
+     * (a layout every frame means something requests layout from drawing or layout callbacks). Full relayout: the time
+     * to measure and lay out the whole screen once JIT-warm, the cost of any requestLayout in this runtime.
+     */
+    static String smoothness(HeadlessBackend be) {
+        StringBuilder r = new StringBuilder("\n## Smoothness\n");
+        try {
+            be.run(500);
+            Droid.layoutPasses = 0; Droid.measures = 0; be.maxTaskNs = 0; be.slowTasks = 0; be.tasks = 0;
+            be.run(1000);
+            int idleLayouts = Droid.layoutPasses, idleMeasures = Droid.measures, idleSlow = be.slowTasks; long idleMax = be.maxTaskNs;
+            long[] t = new long[9]; int perPass = 0;
+            for (int i = 0; i < t.length; i++) {
+                Droid.measures = 0; long t0 = System.nanoTime(); Droid.layoutNow(); t[i] = System.nanoTime() - t0; perPass = Droid.measures;
+            }
+            long[] warm = java.util.Arrays.copyOfRange(t, 4, t.length); java.util.Arrays.sort(warm);
+            r.append("- idle layouts: ").append(idleLayouts).append(" in 1 s (").append(idleMeasures).append(" views measured)\n");
+            r.append("- idle main thread: longest task ").append(idleMax / 1000000).append(" ms, ").append(idleSlow).append(" over 16 ms\n");
+            r.append(String.format(java.util.Locale.ROOT, "- full relayout: %.1f ms, %d views measured%n", warm[warm.length / 2] / 1e6, perPass));
+        } catch (Throwable e) { r.append("- probe failed: ").append(e).append('\n'); }
+        return r.toString();
     }
     static boolean run(Runnable r) { r.run(); return true; }
     static void write(File f, String s) throws IOException { Writer w = new OutputStreamWriter(new FileOutputStream(f), "UTF-8"); w.write(s); w.close(); }

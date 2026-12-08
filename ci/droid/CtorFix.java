@@ -16,6 +16,8 @@ public class CtorFix {
     static final Map<String, Set<String>> want = new TreeMap<String, Set<String>>();
     static final Set<String> ifaces = new HashSet<String>();
     static final Set<String> badRef = new HashSet<String>();   // app classes holding a call whose interface flag is wrong
+    static final Map<String, String[]> direct = new HashMap<String, String[]>();   // app class -> its direct interfaces
+    static final Set<String> superCalls = new HashSet<String>();   // "class owner" of invokespecial calls on interface methods
 
     public static void main(String[] a) throws Exception {
         Map<String, byte[]> files = new LinkedHashMap<String, byte[]>();
@@ -29,13 +31,14 @@ public class CtorFix {
             if (!f.getKey().endsWith(".class")) continue;
             new ClassReader(f.getValue()).accept(new ClassVisitor(Opcodes.ASM9) {
                 String me;
-                public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { me = name; sup.put(name, s); ctors.put(name, new HashSet<String>()); if ((acc & Opcodes.ACC_INTERFACE) != 0) ifaces.add(name); }
+                public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { me = name; sup.put(name, s); direct.put(name, ifs == null ? new String[0] : ifs); ctors.put(name, new HashSet<String>()); if ((acc & Opcodes.ACC_INTERFACE) != 0) ifaces.add(name); }
                 public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
                     if (name.equals("<init>")) ctors.get(me).add(desc);
                     return new MethodVisitor(Opcodes.ASM9) {
                         public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
                             if (op == Opcodes.INVOKESPECIAL && n.equals("<init>")) want.computeIfAbsent(owner, k -> new TreeSet<String>()).add(d);
                             calls.add(me + " " + owner + " " + itf);
+                            if (op == Opcodes.INVOKESPECIAL && itf && !n.equals("<init>") && !owner.equals(me)) superCalls.add(me + " " + owner);
                         }
                     };
                 }
@@ -48,6 +51,22 @@ public class CtorFix {
         int fixedRefs = 0;
         for (String c : badRef) { int[] k = {0}; files.put(c + ".class", fixItf(files.get(c + ".class"), k)); fixedRefs += k[0]; }
         if (fixedRefs > 0) System.out.println("ctorfix: " + fixedRefs + " interface-method calls fixed in " + badRef.size() + " classes");
+        // dex allows invoke-super on a default method of any superinterface; the JVM only on a direct one
+        // ("IncompatibleClassChangeError: Interface method reference ... is in an indirect superinterface"). Such a
+        // call is sent through the direct superinterface that inherits it, or the superclass when that is the route.
+        Map<String, Map<String, String[]>> via = new HashMap<String, Map<String, String[]>>();
+        for (String c : superCalls) {
+            String[] p = c.split(" "); String me = p[0], owner = p[1];
+            String[] ds = direct.get(me); if (ds == null || Arrays.asList(ds).contains(owner)) continue;
+            String[] to = null;
+            for (String d : ds) if (inherits(d, owner, new HashSet<String>())) { to = new String[] { d, "true" }; break; }
+            if (to == null) for (String k = sup.get(me); k != null && direct.containsKey(k); k = sup.get(k))
+                if (inherits(k, owner, new HashSet<String>())) { to = new String[] { sup.get(me), "false" }; break; }
+            if (to != null) via.computeIfAbsent(me, k -> new HashMap<String, String[]>()).put(owner, to);
+        }
+        int sc = 0;
+        for (Map.Entry<String, Map<String, String[]>> e : via.entrySet()) { int[] k = {0}; files.put(e.getKey() + ".class", fixSuper(files.get(e.getKey() + ".class"), e.getValue(), k)); sc += k[0]; }
+        if (sc > 0) System.out.println("ctorfix: " + sc + " super calls on indirect superinterfaces routed through a direct one in " + via.size() + " classes");
         // which app classes lack a constructor someone calls (and their app superclasses down the chain)
         Map<String, Set<String>> add = new TreeMap<String, Set<String>>();
         for (Map.Entry<String, Set<String>> w : want.entrySet())
@@ -103,6 +122,30 @@ public class CtorFix {
                                 if (i && op == Opcodes.INVOKEVIRTUAL) op = Opcodes.INVOKEINTERFACE;
                                 else if (!i && op == Opcodes.INVOKEINTERFACE) op = Opcodes.INVOKEVIRTUAL; }
                         }
+                        super.visitMethodInsn(op, owner, n, d, itf);
+                    }
+                };
+            }
+        }, 0);
+        return cw.toByteArray();
+    }
+    /** whether app type t is, or extends/implements, interface target (app types only; unknown types end the walk) */
+    static boolean inherits(String t, String target, Set<String> seen) {
+        if (t == null || !seen.add(t)) return false;
+        if (t.equals(target)) return true;
+        String[] ds = direct.get(t); if (ds == null) return false;
+        for (String d : ds) if (inherits(d, target, seen)) return true;
+        return !ifaces.contains(t) && inherits(sup.get(t), target, seen);
+    }
+    static byte[] fixSuper(byte[] b, final Map<String, String[]> to, final int[] k) {
+        ClassReader cr = new ClassReader(b);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                return new MethodVisitor(Opcodes.ASM9, super.visitMethod(acc, name, desc, sig, ex)) {
+                    public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
+                        String[] r = op == Opcodes.INVOKESPECIAL && itf && !n.equals("<init>") ? to.get(owner) : null;
+                        if (r != null) { k[0]++; owner = r[0]; itf = Boolean.parseBoolean(r[1]); }
                         super.visitMethodInsn(op, owner, n, d, itf);
                     }
                 };

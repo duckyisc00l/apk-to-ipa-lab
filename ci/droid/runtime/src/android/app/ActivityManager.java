@@ -8,7 +8,35 @@ public class ActivityManager {
     public static class RunningServiceInfo {}
     public static class RunningTaskInfo {}
     public static class AppTask {}
-    public static class TaskDescription { public TaskDescription() {} public TaskDescription(String label) {} public TaskDescription(String label, android.graphics.Bitmap icon, int color) {} public TaskDescription(String label, int icon, int color) {} public TaskDescription(String label, int icon) {} }
+    public static class TaskDescription implements android.os.Parcelable {
+        private String label; private android.graphics.Bitmap iconBitmap; private int icon, primary, background, statusBar, navigationBar;
+        public TaskDescription() {}
+        public TaskDescription(String label) { this.label = label; }
+        public TaskDescription(String label, android.graphics.Bitmap icon) { this.label = label; iconBitmap = icon; }
+        public TaskDescription(String label, android.graphics.Bitmap icon, int color) { this.label = label; iconBitmap = icon; primary = color; }
+        public TaskDescription(String label, int icon, int color) { this.label = label; this.icon = icon; primary = color; }
+        public TaskDescription(String label, int icon) { this.label = label; this.icon = icon; }
+        public TaskDescription(TaskDescription o) { if (o != null) { label = o.label; iconBitmap = o.iconBitmap; icon = o.icon; primary = o.primary; background = o.background; statusBar = o.statusBar; navigationBar = o.navigationBar; } }
+        public String getLabel() { return label; }
+        public android.graphics.Bitmap getIcon() { return iconBitmap; }
+        public int getPrimaryColor() { return primary; }
+        public int getBackgroundColor() { return background; }
+        public int getStatusBarColor() { return statusBar; }
+        public int getNavigationBarColor() { return navigationBar; }
+        public int describeContents() { return 0; }
+        public void writeToParcel(android.os.Parcel p, int flags) {}
+        public static final class Builder {
+            private final TaskDescription d = new TaskDescription();
+            public Builder() {}
+            public Builder setLabel(String l) { d.label = l; return this; }
+            public Builder setIcon(int res) { d.icon = res; return this; }
+            public Builder setPrimaryColor(int c) { d.primary = c; return this; }
+            public Builder setBackgroundColor(int c) { d.background = c; return this; }
+            public Builder setStatusBarColor(int c) { d.statusBar = c; return this; }
+            public Builder setNavigationBarColor(int c) { d.navigationBar = c; return this; }
+            public TaskDescription build() { return new TaskDescription(d); }
+        }
+    }
     public void getMemoryInfo(MemoryInfo out) { long max = Runtime.getRuntime().maxMemory(); out.totalMem = Math.max(out.totalMem, max); }
     public int getMemoryClass() { return 512; }
     public int getLargeMemoryClass() { return 512; }

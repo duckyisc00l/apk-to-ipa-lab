@@ -208,6 +208,9 @@ public class TextView extends View {
     public void setLinksClickable(boolean c) {}
     public void setFreezesText(boolean f) {}
     public void setBreakStrategy(int s) {}
+    private int lab$lbStyle, lab$lbWordStyle;
+    public void setLineBreakStyle(int s) { lab$lbStyle = s; } public int getLineBreakStyle() { return lab$lbStyle; }
+    public void setLineBreakWordStyle(int s) { lab$lbWordStyle = s; } public int getLineBreakWordStyle() { return lab$lbWordStyle; }
     public void setHyphenationFrequency(int f) {}
     public void setJustificationMode(int m) {}
     public void setTextLocale(java.util.Locale l) {}

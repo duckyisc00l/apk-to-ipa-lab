@@ -257,4 +257,6 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         return MeasureSpec.makeMeasureSpec(resultSize, resultMode);
     }
     @Override protected abstract void onLayout(boolean changed, int l, int t, int r, int b);
+    public boolean requestSendAccessibilityEvent(View child, android.view.accessibility.AccessibilityEvent e) { return onRequestSendAccessibilityEvent(child, e); }
+    public boolean onRequestSendAccessibilityEvent(View child, android.view.accessibility.AccessibilityEvent e) { AccessibilityDelegate d = getAccessibilityDelegate(); return d == null || d.onRequestSendAccessibilityEvent(this, child, e); }
 }

@@ -77,6 +77,17 @@ for name in sorted(os.listdir(root)):
             if re.search(r"\[\d+,\d+ [1-9]\d*x[1-9]\d*\]", l):
                 shown += 1
     a["shown"] = shown
+    sm = section(hl, "Smoothness")
+    il = re.search(r"idle layouts: (\d+)", sm); sl = re.search(r"(\d+) over 16 ms", sm); fr = re.search(r"full relayout: ([\d.]+) ms, (\d+) views", sm)
+    if not il or not fr:
+        a["smooth"] = "?"
+    else:
+        n, slow, ms, views = int(il.group(1)), int(sl.group(1)) if sl else 0, float(fr.group(1)), int(fr.group(2))
+        if n >= 30: a["smooth"] = f"relayouts every frame while idle ({n}/s)"
+        elif n > 3: a["smooth"] = f"relayouts while idle ({n}/s)"
+        elif slow: a["smooth"] = f"main thread stalls while idle ({slow})"
+        elif ms > 16: a["smooth"] = f"slow relayout ({ms:g} ms, {views} views)"
+        else: a["smooth"] = f"smooth (relayout {ms:g} ms, {views} views)"
     if "prep=failure" in src or not droid:
         a["stage"] = "prep failed"
     elif not hl:
@@ -106,9 +117,11 @@ def rank(get, weight=None):
 
 
 L = [f"# Android-lite survey: {len(apps)} apps", ""]
-L += ["| App | F-Droid build | Coverage | Headless result |", "|---|---|---|---|"]
+L += ["| App | F-Droid build | Coverage | Headless result | Smoothness |", "|---|---|---|---|---|"]
 for a in apps:
-    L.append(f"| {a['name']} | {a['src']} | {a['cov']} | {a['stage']} |")
+    L.append(f"| {a['name']} | {a['src']} | {a['cov']} | {a['stage']} | {a.get('smooth', '?')} |")
+L += ["", "Smoothness is measured on the Linux bench after the steps: layouts and main-thread work during one idle second,",
+      "and the time to measure and lay out the whole screen once warm (JVM time; a guide to relative cost, not iPhone ms).", ""]
 L += ["", "## What stops apps at launch (crashes, by apps hit)", ""]
 for k, ns in rank(lambda a: a["crashes"])[0]:
     L.append(f"- **{len(ns)}** {k}  _({', '.join(sorted(ns))})_")

@@ -16,12 +16,13 @@ public final class PendingIntent implements Parcelable {
     public static PendingIntent getBroadcast(Context c, int req, Intent i, int flags) { return new PendingIntent(c, i, 1); }
     public static PendingIntent getService(Context c, int req, Intent i, int flags) { return new PendingIntent(c, i, 2); }
     public static PendingIntent getForegroundService(Context c, int req, Intent i, int flags) { return new PendingIntent(c, i, 2); }
-    public void send() throws CanceledException { if (mKind == 0) mContext.startActivity(mIntent); else if (mKind == 1) mContext.sendBroadcast(mIntent); else mContext.startService(mIntent); }
+    public void send() throws CanceledException { lab$send(mIntent); }
+    private void lab$send(Intent i) { if (mKind == 0) mContext.startActivity(i); else if (mKind == 1) mContext.sendBroadcast(i); else mContext.startService(i); }
     public void send(int code) throws CanceledException { send(); }
-    public void send(Context c, int code, Intent i) throws CanceledException { send(); }
+    public void send(Context c, int code, Intent fill) throws CanceledException { if (fill == null) { send(); return; } Intent i = new Intent(mIntent); i.putExtras(fill); lab$send(i); }
     public void send(int code, OnFinished f, Handler h) throws CanceledException { send(); }
     public void cancel() {}
-    public IntentSender getIntentSender() { return new IntentSender(); }
+    public IntentSender getIntentSender() { IntentSender s = new IntentSender(); s.lab$target = this; return s; }
     public String getCreatorPackage() { return mContext.getPackageName(); }
     public String getTargetPackage() { return mContext.getPackageName(); }
     public boolean isActivity() { return mKind == 0; }

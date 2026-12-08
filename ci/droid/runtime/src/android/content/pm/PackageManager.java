@@ -134,6 +134,9 @@ public class PackageManager {
     private final Map<String, Integer> mEnabled = new HashMap<String, Integer>();
     public int getComponentEnabledSetting(ComponentName c) { Integer v = mEnabled.get(c.getClassName()); return v == null ? COMPONENT_ENABLED_STATE_DEFAULT : v; }
     public String getInstallerPackageName(String pkg) { return null; }
+    private PackageInstaller lab$installer;
+    public PackageInstaller getPackageInstaller() { if (lab$installer == null) lab$installer = new PackageInstaller(); return lab$installer; }
+    public boolean canRequestPackageInstalls() { return false; }
     public InstallSourceInfo getInstallSourceInfo(String pkg) { return new InstallSourceInfo(); }
     public String[] getPackagesForUid(int uid) { return new String[] { Droid.res.pkg }; }
     public String getNameForUid(int uid) { return Droid.res.pkg; }

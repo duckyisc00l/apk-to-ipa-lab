@@ -155,6 +155,8 @@ public final class Droid {
     public static void removeOverlay(View v) { if (v.getParent() == screen) screen.removeView(v); requestLayout(); }
 
     private static final Runnable LAYOUT = new Runnable() { public void run() { layoutPending = false; lastLayout = System.nanoTime(); layoutNow(); } };
+    /** smoothness counters (read by the headless bench): layout passes, their time, and views measured */
+    public static int layoutPasses, measures; public static long layoutNs, layoutNsMax;
     private static long lastLayout;
     /** views measured for the first time in this layout pass */
     public static int freshMeasures;
@@ -168,6 +170,7 @@ public final class Droid {
     public static void layoutNow() {
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();
+        long t0 = System.nanoTime();
         try {
             freshMeasures = 0;
             screen.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
@@ -177,6 +180,7 @@ public final class Droid {
             screen.layout(0, 0, w, h);
             android.view.ViewTreeObserver.lab$afterLayout();
         } catch (Throwable t) { report("layout", t); }
+        long dt = System.nanoTime() - t0; layoutPasses++; layoutNs += dt; if (dt > layoutNsMax) layoutNsMax = dt;
     }
 
     public static void runOnMain(Runnable r) { if (be.isMainThread()) r.run(); else be.post(r, 0); }

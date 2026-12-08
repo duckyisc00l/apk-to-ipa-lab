@@ -23,7 +23,7 @@ public class View {
             SYSTEM_UI_FLAG_IMMERSIVE = 2048, SYSTEM_UI_FLAG_IMMERSIVE_STICKY = 4096, SYSTEM_UI_FLAG_LIGHT_STATUS_BAR = 8192;
     public static final int LAYER_TYPE_NONE = 0, LAYER_TYPE_SOFTWARE = 1, LAYER_TYPE_HARDWARE = 2;
     public static final int FOCUS_BACKWARD = 1, FOCUS_FORWARD = 2, FOCUS_LEFT = 17, FOCUS_UP = 33, FOCUS_RIGHT = 66, FOCUS_DOWN = 130;
-    public static final int IMPORTANT_FOR_ACCESSIBILITY_AUTO = 0, IMPORTANT_FOR_ACCESSIBILITY_YES = 1, IMPORTANT_FOR_ACCESSIBILITY_NO = 2;
+    public static final int IMPORTANT_FOR_ACCESSIBILITY_AUTO = 0, IMPORTANT_FOR_ACCESSIBILITY_YES = 1, IMPORTANT_FOR_ACCESSIBILITY_NO = 2, IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS = 4;
     public static final int OVER_SCROLL_ALWAYS = 0, OVER_SCROLL_IF_CONTENT_SCROLLS = 1, OVER_SCROLL_NEVER = 2;
     public static final int SCROLLBARS_INSIDE_OVERLAY = 0, SCROLLBARS_OUTSIDE_OVERLAY = 0x2000000;
     public static final int DRAWING_CACHE_QUALITY_AUTO = 0;
@@ -330,14 +330,14 @@ public class View {
     private android.animation.StateListAnimator lab$sla; public void setStateListAnimator(android.animation.StateListAnimator a) { lab$sla = a; } public android.animation.StateListAnimator getStateListAnimator() { return lab$sla; }
     public void setForeground(Drawable d) {}
     public Drawable getForeground() { return null; }
-    public void setTooltipText(CharSequence t) {}
+    private CharSequence lab$tooltip; public void setTooltipText(CharSequence t) { lab$tooltip = t; } public CharSequence getTooltipText() { return lab$tooltip; }
     public void setAutofillHints(String... h) {}
     private int lab$autofill; public void setImportantForAutofill(int m) { lab$autofill = m; } public int getImportantForAutofill() { return lab$autofill; }
     private android.view.autofill.AutofillId mAutofillId;
     public android.view.autofill.AutofillId getAutofillId() { if (mAutofillId == null) mAutofillId = new android.view.autofill.AutofillId(); return mAutofillId; }
     public void setAutofillId(android.view.autofill.AutofillId id) { mAutofillId = id; }
     public void announceForAccessibility(CharSequence t) {}
-    public void sendAccessibilityEvent(int t) {}
+    public void sendAccessibilityEvent(int t) { if (lab$a11yDelegate != null) lab$a11yDelegate.sendAccessibilityEvent(this, t); else lab$sendA11y(t); }
     public void setScrollContainer(boolean s) {}
     public void setTransitionName(String n) {}
     public void setDuplicateParentStateEnabled(boolean e) {}
@@ -421,7 +421,7 @@ public class View {
 
     // ---- measure ----
     private boolean lab$measuredOnce;
-    public final void measure(int widthMeasureSpec, int heightMeasureSpec) { if (!lab$measuredOnce) { lab$measuredOnce = true; Droid.freshMeasures++; } onMeasure(widthMeasureSpec, heightMeasureSpec); }
+    public final void measure(int widthMeasureSpec, int heightMeasureSpec) { Droid.measures++; if (!lab$measuredOnce) { lab$measuredOnce = true; Droid.freshMeasures++; } onMeasure(widthMeasureSpec, heightMeasureSpec); }
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec));
     }
@@ -620,7 +620,87 @@ public class View {
     public android.view.animation.Animation getAnimation() { return null; }
     public boolean startDragAndDrop(android.content.ClipData d, DragShadowBuilder b, Object local, int flags) { return false; }
     public static class DragShadowBuilder { public DragShadowBuilder(View v) {} public DragShadowBuilder() {} }
-    public static class AccessibilityDelegate { }
+    public static class AccessibilityDelegate {
+        public AccessibilityDelegate() {}
+        public void sendAccessibilityEvent(View host, int eventType) { host.lab$sendA11y(eventType); }
+        public boolean performAccessibilityAction(View host, int action, android.os.Bundle args) { return host.lab$performA11y(action, args); }
+        public void sendAccessibilityEventUnchecked(View host, android.view.accessibility.AccessibilityEvent e) { host.lab$sendA11yUnchecked(e); }
+        public boolean dispatchPopulateAccessibilityEvent(View host, android.view.accessibility.AccessibilityEvent e) { return host.lab$dispatchPopulateA11y(e); }
+        public void onPopulateAccessibilityEvent(View host, android.view.accessibility.AccessibilityEvent e) { host.lab$onPopulateA11y(e); }
+        public void onInitializeAccessibilityEvent(View host, android.view.accessibility.AccessibilityEvent e) { host.lab$onInitA11yEvent(e); }
+        public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) { host.lab$onInitA11yNode(info); }
+        public void addExtraDataToAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info, String key, android.os.Bundle args) {}
+        public boolean onRequestSendAccessibilityEvent(ViewGroup host, View child, android.view.accessibility.AccessibilityEvent e) { return true; }
+        public android.view.accessibility.AccessibilityNodeProvider getAccessibilityNodeProvider(View host) { return null; }
+    }
+    // Accessibility: the node and event plumbing apps and AndroidX drive. Nothing on the iPhone reads it yet, but
+    // performAccessibilityAction runs the real click, long click, focus and selection, as Android does.
+    public static final int ACCESSIBILITY_LIVE_REGION_NONE = 0, ACCESSIBILITY_LIVE_REGION_POLITE = 1, ACCESSIBILITY_LIVE_REGION_ASSERTIVE = 2;
+    public static final int ACCESSIBILITY_DATA_SENSITIVE_AUTO = 0, ACCESSIBILITY_DATA_SENSITIVE_YES = 1, ACCESSIBILITY_DATA_SENSITIVE_NO = 2;
+    private int lab$liveRegion, lab$a11yTraversalBefore = -1, lab$a11yTraversalAfter = -1, lab$labelFor = -1, lab$dataSensitive;
+    private boolean lab$heading, lab$srFocusable;
+    private CharSequence lab$paneTitle, lab$stateDescription;
+    public void setAccessibilityLiveRegion(int m) { lab$liveRegion = m; } public int getAccessibilityLiveRegion() { return lab$liveRegion; }
+    public void setAccessibilityHeading(boolean b) { lab$heading = b; } public boolean isAccessibilityHeading() { return lab$heading; }
+    public void setScreenReaderFocusable(boolean b) { lab$srFocusable = b; } public boolean isScreenReaderFocusable() { return lab$srFocusable; }
+    public void setAccessibilityPaneTitle(CharSequence t) { lab$paneTitle = t; } public CharSequence getAccessibilityPaneTitle() { return lab$paneTitle; }
+    public void setStateDescription(CharSequence t) { lab$stateDescription = t; } public CharSequence getStateDescription() { return lab$stateDescription; }
+    public void setAccessibilityTraversalBefore(int id) { lab$a11yTraversalBefore = id; } public int getAccessibilityTraversalBefore() { return lab$a11yTraversalBefore; }
+    public void setAccessibilityTraversalAfter(int id) { lab$a11yTraversalAfter = id; } public int getAccessibilityTraversalAfter() { return lab$a11yTraversalAfter; }
+    public int getLabelFor() { return lab$labelFor; }
+    public void setAccessibilityDataSensitive(int m) { lab$dataSensitive = m; } public int getAccessibilityDataSensitive() { return lab$dataSensitive; } public boolean isAccessibilityDataSensitive() { return lab$dataSensitive == ACCESSIBILITY_DATA_SENSITIVE_YES; }
+    public boolean isImportantForAccessibility() { return lab$a11y != IMPORTANT_FOR_ACCESSIBILITY_NO && lab$a11y != IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS; }
+    public boolean isAccessibilityFocused() { return false; }
+    public void setAccessibilitySelection(int start, int end) {}
+    public boolean hasExplicitFocusable() { return isFocusable(); }
+    public android.view.accessibility.AccessibilityNodeProvider getAccessibilityNodeProvider() { return lab$a11yDelegate != null ? lab$a11yDelegate.getAccessibilityNodeProvider(this) : null; }
+    public android.view.accessibility.AccessibilityNodeInfo createAccessibilityNodeInfo() {
+        android.view.accessibility.AccessibilityNodeProvider p = getAccessibilityNodeProvider();
+        if (p != null) { android.view.accessibility.AccessibilityNodeInfo i = p.createAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeProvider.HOST_VIEW_ID); if (i != null) return i; }
+        android.view.accessibility.AccessibilityNodeInfo info = android.view.accessibility.AccessibilityNodeInfo.obtain(this);
+        onInitializeAccessibilityNodeInfo(info);
+        return info;
+    }
+    public void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info) { if (lab$a11yDelegate != null) lab$a11yDelegate.onInitializeAccessibilityNodeInfo(this, info); else lab$onInitA11yNode(info); }
+    void lab$onInitA11yNode(android.view.accessibility.AccessibilityNodeInfo info) {
+        android.graphics.Rect r = new android.graphics.Rect(getLeft(), getTop(), getRight(), getBottom()); info.setBoundsInParent(r);
+        int[] at = new int[2]; getLocationOnScreen(at); info.setBoundsInScreen(new android.graphics.Rect(at[0], at[1], at[0] + getWidth(), at[1] + getHeight()));
+        if (getContext() != null) info.setPackageName(getContext().getPackageName());
+        if (getParent() instanceof View) info.setParent((View) getParent());
+        info.setClassName(getAccessibilityClassName()); info.setContentDescription(getContentDescription());
+        info.setEnabled(isEnabled()); info.setClickable(isClickable()); info.setLongClickable(isLongClickable());
+        info.setFocusable(isFocusable()); info.setFocused(isFocused()); info.setSelected(isSelected()); info.setVisibleToUser(isShown());
+        info.setImportantForAccessibility(isImportantForAccessibility()); info.setLiveRegion(lab$liveRegion); info.setHeading(lab$heading);
+        info.setScreenReaderFocusable(lab$srFocusable); info.setPaneTitle(lab$paneTitle); info.setStateDescription(lab$stateDescription); info.setTooltipText(lab$tooltip);
+        if (isFocusable()) info.addAction(isFocused() ? android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_FOCUS : android.view.accessibility.AccessibilityNodeInfo.ACTION_FOCUS);
+        info.addAction(isSelected() ? android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_SELECTION : android.view.accessibility.AccessibilityNodeInfo.ACTION_SELECT);
+        if (isClickable() && isEnabled()) info.addAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+        if (isLongClickable() && isEnabled()) info.addAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);
+        if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) info.addChild(g.getChildAt(i)); }
+    }
+    public void addExtraDataToAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info, String key, android.os.Bundle args) {}
+    public boolean performAccessibilityAction(int action, android.os.Bundle args) { return lab$a11yDelegate != null ? lab$a11yDelegate.performAccessibilityAction(this, action, args) : lab$performA11y(action, args); }
+    boolean lab$performA11y(int action, android.os.Bundle args) {
+        switch (action) {
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK: if (isClickable() && isEnabled()) { performClick(); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK: if (isLongClickable() && isEnabled()) { performLongClick(); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_FOCUS: return requestFocus();
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_FOCUS: if (isFocused()) { clearFocus(); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_SELECT: if (!isSelected()) { setSelected(true); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_SELECTION: if (isSelected()) { setSelected(false); return true; } return false;
+            default: return false;
+        }
+    }
+    public void sendAccessibilityEventUnchecked(android.view.accessibility.AccessibilityEvent e) { if (lab$a11yDelegate != null) lab$a11yDelegate.sendAccessibilityEventUnchecked(this, e); else lab$sendA11yUnchecked(e); }
+    void lab$sendA11y(int type) {}
+    void lab$sendA11yUnchecked(android.view.accessibility.AccessibilityEvent e) {}
+    public boolean dispatchPopulateAccessibilityEvent(android.view.accessibility.AccessibilityEvent e) { return lab$a11yDelegate != null ? lab$a11yDelegate.dispatchPopulateAccessibilityEvent(this, e) : lab$dispatchPopulateA11y(e); }
+    boolean lab$dispatchPopulateA11y(android.view.accessibility.AccessibilityEvent e) { onPopulateAccessibilityEvent(e); return false; }
+    public void onPopulateAccessibilityEvent(android.view.accessibility.AccessibilityEvent e) { if (lab$a11yDelegate != null) lab$a11yDelegate.onPopulateAccessibilityEvent(this, e); else lab$onPopulateA11y(e); }
+    void lab$onPopulateA11y(android.view.accessibility.AccessibilityEvent e) {}
+    public void onInitializeAccessibilityEvent(android.view.accessibility.AccessibilityEvent e) { if (lab$a11yDelegate != null) lab$a11yDelegate.onInitializeAccessibilityEvent(this, e); else lab$onInitA11yEvent(e); }
+    void lab$onInitA11yEvent(android.view.accessibility.AccessibilityEvent e) { e.setSource(this); e.setClassName(getAccessibilityClassName()); e.setEnabled(isEnabled()); e.setContentDescription(getContentDescription()); if (getContext() != null) e.setPackageName(getContext().getPackageName()); }
+    public void addChildrenForAccessibility(java.util.ArrayList<View> out) { if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) out.add(g.getChildAt(i)); } }
     public static class BaseSavedState extends android.view.AbsSavedState {
         public BaseSavedState(android.os.Parcelable superState) { super(superState); }
         public BaseSavedState(android.os.Parcel source) { super(source); }

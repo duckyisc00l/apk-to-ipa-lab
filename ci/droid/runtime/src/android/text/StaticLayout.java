@@ -32,6 +32,7 @@ public class StaticLayout extends Layout {
         public Builder setEllipsizedWidth(int w) { ellipsizedWidth = w; return this; }
         public Builder setEllipsize(TextUtils.TruncateAt t) { ellipsize = t; return this; }
         public Builder setMaxLines(int m) { maxLines = m; return this; }
+        public Builder setLineBreakConfig(android.graphics.text.LineBreakConfig c) { return this; }
         public Builder setBreakStrategy(int s) { return this; }
         public Builder setHyphenationFrequency(int f) { return this; }
         public Builder setIndents(int[] left, int[] right) { return this; }
