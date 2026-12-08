@@ -36,11 +36,19 @@ public final class ViewTreeObserver {
     public void removeOnWindowAttachListener(OnWindowAttachListener l) {}
     public void addOnWindowFocusChangeListener(OnWindowFocusChangeListener l) {}
     public void removeOnWindowFocusChangeListener(OnWindowFocusChangeListener l) {}
-    public final void dispatchOnGlobalLayout() { for (final OnGlobalLayoutListener l : new ArrayList<OnGlobalLayoutListener>(mLayout)) Droid.guard("onGlobalLayout", new Runnable() { public void run() { l.onGlobalLayout(); } }); }
+    public final void dispatchOnGlobalLayout() {
+        for (final Object o : new ArrayList<Object>(mLayout)) {
+            if (!(o instanceof OnGlobalLayoutListener)) { Droid.missing("OnGlobalLayoutListener that isn't one: " + (o == null ? "null" : o.getClass().getName())); mLayout.remove(o); continue; }
+            Droid.guard("onGlobalLayout", new Runnable() { public void run() { ((OnGlobalLayoutListener) o).onGlobalLayout(); } });
+        }
+    }
     public final boolean dispatchOnPreDraw() {
         boolean cancel = false;
-        for (final OnPreDrawListener l : new ArrayList<OnPreDrawListener>(mPreDraw)) { final boolean[] r = { true }; Droid.guard("onPreDraw", new Runnable() { public void run() { r[0] = l.onPreDraw(); } }); cancel |= !r[0]; }
-        for (final OnDrawListener l : new ArrayList<OnDrawListener>(mDraw)) Droid.guard("onDraw", new Runnable() { public void run() { l.onDraw(); } });
+        for (final Object o : new ArrayList<Object>(mPreDraw)) {
+            if (!(o instanceof OnPreDrawListener)) { Droid.missing("OnPreDrawListener that isn't one: " + (o == null ? "null" : o.getClass().getName())); mPreDraw.remove(o); continue; }
+            final boolean[] r = { true }; Droid.guard("onPreDraw", new Runnable() { public void run() { r[0] = ((OnPreDrawListener) o).onPreDraw(); } }); cancel |= !r[0];
+        }
+        for (final Object o : new ArrayList<Object>(mDraw)) if (o instanceof OnDrawListener) Droid.guard("onDraw", new Runnable() { public void run() { ((OnDrawListener) o).onDraw(); } });
         return cancel;
     }
     public final void dispatchOnDraw() {}

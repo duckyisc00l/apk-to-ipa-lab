@@ -6,7 +6,7 @@ import org.objectweb.asm.*;
 
 /**
  * How much of the Android framework an app uses that the Android-lite runtime provides.
- *   java -cp asm.jar:. Coverage <runtime classes dir or jar> <app.jar> <out.md> [android.jar]
+ *   java -cp asm.jar:. Coverage <runtime classes dir or jar> <app.jar> <out.md> [android.jar] [robovm-rt.jar]
  * Every call and field use the app makes on android.* (directly, or through its own subclasses of android classes) is
  * resolved through the class hierarchy against the runtime. Missing ones are listed, most-used first, with a coverage %.
  * With android.jar, references to things that aren't in Android either (dead library code) are left out of the count.
@@ -59,6 +59,7 @@ public class Coverage {
 
     public static void main(String[] a) throws Exception {
         load(new File(a[0]), runtime);
+        if (a.length > 4 && new File(a[4]).exists()) load(new File(a[4]), runtime);   // the Java library the app runs on (robovm-rt.jar)
         load(new File(a[1]), app);
         if (a.length > 3 && new File(a[3]).exists()) load(new File(a[3]), android);
         final Map<String, Integer> missing = new TreeMap<String, Integer>(), missingClasses = new TreeMap<String, Integer>();

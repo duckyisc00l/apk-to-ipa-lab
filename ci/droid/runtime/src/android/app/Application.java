@@ -43,7 +43,7 @@ public class Application extends ContextWrapper implements ComponentCallbacks2 {
     public void onTrimMemory(int level) { for (ComponentCallbacks cb : new ArrayList<ComponentCallbacks>(mComponentCallbacks)) if (cb instanceof ComponentCallbacks2) ((ComponentCallbacks2) cb).onTrimMemory(level); }
     public void registerComponentCallbacks(ComponentCallbacks cb) { mComponentCallbacks.add(cb); }
     public void unregisterComponentCallbacks(ComponentCallbacks cb) { mComponentCallbacks.remove(cb); }
-    public void registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks cb) { mCallbacks.add(cb); }
+    public void registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks cb) { if (!(((Object) cb) instanceof Application.ActivityLifecycleCallbacks)) { lab.droid.Droid.missing("lifecycle callback that isn't one (R8 dropped its class): " + ((Object) cb).getClass().getName()); return; } mCallbacks.add(cb); }
     public void unregisterActivityLifecycleCallbacks(ActivityLifecycleCallbacks cb) { mCallbacks.remove(cb); }
     public void registerOnProvideAssistDataListener(OnProvideAssistDataListener l) {}
     public void unregisterOnProvideAssistDataListener(OnProvideAssistDataListener l) {}

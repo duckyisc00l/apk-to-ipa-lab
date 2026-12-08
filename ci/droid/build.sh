@@ -27,7 +27,20 @@ sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the s
   [ -f $SLF ] || curl -sSfL --retry 3 -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
 }
 asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
-android_jar() { ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true; }
+android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
+  local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
+  if [ -z "$j" ]; then j=/tmp/android-34.jar; [ -f $j ] || curl -sSfL --retry 3 -o $j https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar || j=""; fi
+  echo "$j"
+}
+tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
+  asm; mkdir -p "$W/tools"
+  [ -f "$W/tools/AutoStub.class" ] || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java"
+}
+autostub() {   # give a compiled runtime every Android member the app reaches (stand-ins that log "droid-missing")
+  local AJ; AJ=$(android_jar); robovm; tools
+  [ -n "$AJ" ] || { say "autostub: no android.jar, skipped"; return 0; }
+  java -cp "$ASM:$W/tools" AutoStub "$1" "$W/app.jar" "$AJ" "$RL/robovm-rt.jar" "$OUT/autostub.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
+}
 
 prep() {
   : > "$MD"; say "# Android-lite: $NAME"; say ""
@@ -39,7 +52,9 @@ prep() {
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
   # 2. the app's own Java, back from classes*.dex
-  "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-raw.jar" | tee -a "$MD"
+  D2J_PATCH="$HERE/d2j/NewTransformer.java" "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-d2j.jar" | tee -a "$MD"
+  # constructors R8 removed (subclass ctors that only called super): put back
+  tools; java -cp "$ASM:$W/tools" CtorFix "$W/app-d2j.jar" "$W/app-raw.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 3. drop classes the runtime itself provides (some apps bundle copies of framework classes)
   robovm; asm
   rm -rf "$W/rt-plain"; mkdir -p "$W/rt-plain"
@@ -64,8 +79,7 @@ PY
   java -cp "$ASM:$W/compat" Rewrite "$RL/robovm-rt.jar" "$W/app-own.jar" "$OUT/compat.md" "$W/jdkrefs.txt" "$W/app.jar" 2>&1 | grep -v "^Picked up" | tail -3 | tee -a "$MD"
   (cd "$W/compat" && zip -qr "$W/app.jar" lab)
   # 5. coverage: which Android features the app uses that the runtime lacks
-  mkdir -p "$W/cov"; jc -cp "$ASM" -d "$W/cov" "$HERE/Coverage.java"
-  java -cp "$ASM:$W/cov" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" ${AJ:+"$AJ"} 2>&1 | grep -v "^Picked up" | tee -a "$MD"
+  java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   sed -n '3,25p' "$OUT/coverage.md" >> "$MD"
 }
 
@@ -73,9 +87,10 @@ headless() {
   sqlitejdbc
   rm -rf "$W/rt-headless"; mkdir -p "$W/rt-headless"
   jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java')
+  autostub "$W/rt-headless"
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
-  timeout 300 java -Xmx2g -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF" \
+  timeout 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
@@ -89,6 +104,7 @@ ios() {
   jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
      $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java')
   [ -f "$B/classes/lab/droid/ios/Main.class" ] || { say "runtime didn't compile"; exit 1; }
+  autostub "$B/classes"
   # app files: the bundle (res.json, images, assets) under droid/, Roboto at the top (UIAppFonts)
   mkdir -p "$B/res/droid"; cp -R "$W/bundle/." "$B/res/droid/"; cp "$HERE/runtime/fonts/"*.ttf "$B/res/"
   cp "$W/jdkrefs.txt" "$B/res/droid/lab-jdkrefs.txt" 2>/dev/null || true

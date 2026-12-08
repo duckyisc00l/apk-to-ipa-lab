@@ -124,7 +124,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         if (mApplication != null) l.addAll(mApplication.lab$callbacks());
         return l;
     }
-    public void registerActivityLifecycleCallbacks(Application.ActivityLifecycleCallbacks c) { mCallbacks.add(c); }
+    public void registerActivityLifecycleCallbacks(Application.ActivityLifecycleCallbacks c) { if (!(((Object) c) instanceof Application.ActivityLifecycleCallbacks)) { lab.droid.Droid.missing("lifecycle callback that isn't one (R8 dropped its class): " + ((Object) c).getClass().getName()); return; } mCallbacks.add(c); }
     public void unregisterActivityLifecycleCallbacks(Application.ActivityLifecycleCallbacks c) { mCallbacks.remove(c); }
 
     // ---- lifecycle methods apps override ----
