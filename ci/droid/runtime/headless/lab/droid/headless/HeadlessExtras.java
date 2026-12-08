@@ -178,5 +178,6 @@ public final class HeadlessExtras implements Extras {
     }
     public void storeFinish(String transactionId) { note("StoreKit transaction finished " + transactionId); }
     public void storeRestore() { note("StoreKit restore"); final StoreSink s = store; if (s != null) be.post(new Runnable() { public void run() { s.restoreFinished(null); } }, 300); }
+    public void storeReview() { Droid.log("droid-headless: rating prompt asked for"); }
     public String storeReceipt() { return "TEST_RECEIPT"; }
 }

@@ -21,7 +21,8 @@ MAP = [
     ("com/google/android/play/core/integrity/", "Play Integrity", "not available: the call fails (no faking Google's verdict)", "App Attest on iPhone, checked by your server"),
     ("com/google/android/play/integrity/", "Play Integrity", "not available: the call fails (no faking Google's verdict)", "App Attest on iPhone, checked by your server"),
     ("com/google/android/gms/safetynet/", "SafetyNet", "not available: the call fails", "App Attest / DeviceCheck on iPhone"),
-    ("com/google/android/gms/maps/", "Google Maps", "not mapped yet: the map stays empty", "Apple Maps (MapKit) would need the map screens redone"),
+    ("com/google/android/gms/maps/", "Google Maps", "works on Apple Maps (MapKit): camera, markers, lines, polygons, circles, taps, drags and my location; "
+     "Street View, tile and ground overlays, JSON map styles and custom info windows aren't drawn", "nothing: no Google Maps API key or Maps billing (MapKit is free with the app)"),
     ("com/google/android/gms/ads/", "Google Mobile Ads", "not available (it loads code from Play services)", "the Google Mobile Ads iOS SDK in a native app"),
     ("com/google/android/gms/wearable/", "Wear OS", "not available", ""),
     ("com/google/android/gms/cast/", "Google Cast", "not available", "AirPlay"),
@@ -29,7 +30,7 @@ MAP = [
     ("com/google/android/gms/nearby/", "Nearby", "not available", "Multipeer Connectivity"),
     ("com/google/android/gms/wallet/", "Google Pay", "not available", "Apple Pay"),
     ("com/google/mlkit/", "ML Kit", "only the parts bundled in the app work", "Vision framework"),
-    ("com/google/android/play/core/review/", "In-app review", "not mapped: the review sheet doesn't show", "SKStoreReviewController"),
+    ("com/google/android/play/core/review/", "In-app review", "works as Apple's rating prompt (SKStoreReviewController); iPhone decides when it shows", "nothing"),
     ("com/google/android/play/core/appupdate/", "In-app updates", "not available: updates come from the App Store", ""),
 ]
 

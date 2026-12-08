@@ -451,6 +451,11 @@ public final class IosExtras implements Extras {
         }}, 0);
     }
     public void storeRestore() { be.post(new Runnable() { public void run() { SKPaymentQueue.getDefaultQueue().restoreCompletedTransactions(); } }, 0); }
+    public void storeReview() {
+        UIWindow w = be.vc.getView().getWindow();
+        if (w != null && w.getWindowScene() != null) org.robovm.apple.storekit.SKStoreReviewController.requestReviewInScene(w.getWindowScene());
+        else org.robovm.apple.storekit.SKStoreReviewController.requestReview();
+    }
     public String storeReceipt() {
         try {
             NSURL u = NSBundle.getMainBundle().getAppStoreReceiptURL();

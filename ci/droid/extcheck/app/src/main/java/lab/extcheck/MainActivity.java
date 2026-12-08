@@ -100,6 +100,7 @@ public class MainActivity extends Activity {
         check("sign in", 1500, new Runnable() { public void run() { signIn(); } });
         check("geocoder", 1700, new Runnable() { public void run() { geocoder(); } });
         check("map ready", 2500, new Runnable() { public void run() { map(); } });
+        check("review flow", 2000, new Runnable() { public void run() { review(); } });
         check("billing connect", 6000, new Runnable() { public void run() { billing(); } });
         main.postDelayed(new Runnable() { public void run() { line("DONE", "all checks", "finished (anything missing above never answered)"); } }, 20000);
     }
@@ -107,6 +108,19 @@ public class MainActivity extends Activity {
     @Override protected void onResume() { super.onResume(); if (mapView != null) mapView.onResume(); }
     @Override protected void onPause() { if (mapView != null) mapView.onPause(); super.onPause(); }
     @Override protected void onDestroy() { if (mapView != null) mapView.onDestroy(); super.onDestroy(); }
+
+    // ---- Play in-app review (Apple's rating prompt on iPhone) ----
+    void review() {
+        final com.google.android.play.core.review.ReviewManager rm = com.google.android.play.core.review.ReviewManagerFactory.create(this);
+        rm.requestReviewFlow().addOnCompleteListener(new com.google.android.gms.tasks.OnCompleteListener<com.google.android.play.core.review.ReviewInfo>() {
+            public void onComplete(com.google.android.gms.tasks.Task<com.google.android.play.core.review.ReviewInfo> t) {
+                if (!t.isSuccessful()) { report("review flow", false, "request failed: " + t.getException()); return; }
+                rm.launchReviewFlow(MainActivity.this, t.getResult()).addOnCompleteListener(new com.google.android.gms.tasks.OnCompleteListener<Void>() {
+                    public void onComplete(com.google.android.gms.tasks.Task<Void> d) { report("review flow", d.isSuccessful(), d.isSuccessful() ? "rating prompt shown and closed" : "launch failed: " + d.getException()); }
+                });
+            }
+        });
+    }
 
     // ---- Google Maps (MapKit on iPhone) ----
     void map() {

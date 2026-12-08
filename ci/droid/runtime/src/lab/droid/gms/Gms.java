@@ -64,6 +64,7 @@ public final class Gms implements Extensions.PackageProvider, Extensions.BinderP
         if (act.equals("com.android.vending.billing.InAppBillingService.BIND")) return Billing.binder();
         if (act.contains("integrity") || act.contains("safetynet")) { flag("Play Integrity / SafetyNet asked for: not available on iPhone (Google's servers can't vouch for this app here), the app gets an error"); return null; }
         if (act.equals("com.google.android.finsky.BIND_GET_INSTALL_REFERRER_SERVICE")) return Referrer.binder();
+        if (act.equals("com.google.android.finsky.BIND_IN_APP_REVIEW_SERVICE")) return Review.binder();
         if (act.endsWith(".START") || act.startsWith("com.google.android.gms")) return Broker.binder(act);
         flag("bind " + act + " (" + pkg + "): not available");
         return null;
@@ -86,6 +87,7 @@ public final class Gms implements Extensions.PackageProvider, Extensions.BinderP
         if (act.equals("com.google.android.gms.auth.GOOGLE_SIGN_IN") && !Droid.res.pkg.equals(i.getPackage())) { SignIn.start(i, requestCode, from); return true; }
         if (act.equals(Billing.BUY_ACTION)) { Billing.buy(i, requestCode, from); return true; }
         if (act.equals(Location.SETTINGS_ACTION)) { Location.settingsDialog(requestCode, from); return true; }
+        if (act.equals(Review.ACTION)) { Review.show(requestCode, from); return true; }
         String pkg = i.getPackage() != null ? i.getPackage() : i.getComponent() != null ? i.getComponent().getPackageName() : null;
         if (GMS.equals(pkg)) {   // another Play services screen (settings, account picker...): finish it as cancelled
             flag("Play services screen " + act + ": not available, returned as cancelled");

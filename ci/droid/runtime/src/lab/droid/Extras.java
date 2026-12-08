@@ -148,6 +148,8 @@ public interface Extras {
     void storeBuy(String productId, int quantity, String accountId);
     void storeFinish(String transactionId);
     void storeRestore();
+    /** Apple's "rate this app" prompt (shown or not as iPhone decides) */
+    void storeReview();
     /** the app's App Store receipt, base64 (for the developer's server to check with Apple), or null */
     String storeReceipt();
 
