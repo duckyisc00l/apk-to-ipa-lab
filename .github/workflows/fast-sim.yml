@@ -16,7 +16,7 @@ on:
 jobs:
   arm:
     runs-on: macos-15
-    timeout-minutes: ${{ 30 + inputs.wait_for_app }}   # a job started early also waits for the app
+    timeout-minutes: 150   # room for a job started early to wait (up to wait_for_app) for the app, then run
     continue-on-error: true   # GitHub cancels it after ~15 min when no Apple-chip Mac is free; the intel job has run by then
     env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: arm, OTHER: intel }
     steps:
@@ -43,7 +43,7 @@ jobs:
         with: { name: "sim-logs-${{ inputs.app_artifact }}", path: out/sim }
   intel:
     runs-on: macos-15-intel
-    timeout-minutes: ${{ 45 + inputs.wait_for_app }}   # a job started early also waits for the app
+    timeout-minutes: 160   # room for a job started early to wait (up to wait_for_app) for the app, then run
     env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: intel, OTHER: arm, ARM_GRACE: "${{ inputs.arm_grace }}" }
     steps:
       - uses: actions/checkout@v4
