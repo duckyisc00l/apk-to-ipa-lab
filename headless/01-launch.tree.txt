@@ -1,0 +1,18 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,168 1170x2121]
+        scroll ScrollView #vscroll [24,0 1122x2097]
+          hscroll HorizontalScrollView #hscroll [0,0 1122x2097]
+            edit EditText #text [0,0 1122x2097]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        view LinearLayout [720,0 438x168]
+          image ImageView [0,0 144x168] img=ic_edit_white_24dp.png
+          image ImageView [144,0 144x168] img=ic_add_white_24dp.png
+          label TextView [288,0 150x168] "⋮"
+        label TextView #count [12,0 708x168]
+
+# drawn (screen position and size)
+image [756,48 72x72]
+image [900,48 72x72]
+text '⋮' [1050,41 66x66]
