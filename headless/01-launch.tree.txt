@@ -1,0 +1,130 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffeeeeee
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas FocusAwareDrawerLayout [0,0 1170x2289]
+              canvas FocusAwareCoordinator [0,0 1170x2289]
+                view FragmentContainerView #fragment_holder [0,168 1170x2121]
+                  view RelativeLayout [0,0 1170x2121]
+                    hscroll ScrollableTabLayout #main_tab_layout [0,0 1170x144] bg=#ffe53935
+                      view TabLayout$SlidingTabIndicator [0,0 1170x144]
+                        view TabLayout$TabView [0,0 292x144]
+                          image AppCompatImageView [110,36 72x72] img=ic_live_tv.png tint=#ffffffff
+                        view TabLayout$TabView [292,0 292x144]
+                          image AppCompatImageView [110,36 72x72] img=ic_subscriptions.png tint=#ffffffff
+                        view TabLayout$TabView [584,0 293x144]
+                          image AppCompatImageView [110,36 72x72] img=ic_tv.png tint=#ffffffff
+                        view TabLayout$TabView [877,0 293x144]
+                          image AppCompatImageView [110,36 72x72] img=ic_bookmark.png tint=#ffffffff
+                    canvas ViewPager #pager [0,144 1170x1977]
+                      view RelativeLayout [0,0 1170x1977]
+                        canvas NewPipeRecyclerView #items_list [0,0 1170x1977]
+                          view ConstraintLayout #itemRoot [0,0 1170x282] alpha=0.004277557
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,43 708x99] "🚨The Sports Bar LIVE on talkSPORT | 08-Dec-26"
+                            label NewPipeTextView #itemUploaderView [426,150 708x39] "The Sports Bar: Lock In"
+                            label NewPipeTextView #itemAdditionalDetails [426,196 708x43] "3.3K watching"
+                          view ConstraintLayout #itemRoot [0,282 1170x282] alpha=0.004277557
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,43 708x99] "#AD INSANE LEVELS ALL DAYYYyYyYy"
+                            label NewPipeTextView #itemUploaderView [426,150 708x39] "Vampyro111"
+                            label NewPipeTextView #itemAdditionalDetails [426,196 708x43] "2.4K watching"
+                          view ConstraintLayout #itemRoot [0,564 1170x282] alpha=0.004277557
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,56 708x50] "A LEGENDARY STREAM"
+                            label NewPipeTextView #itemUploaderView [426,125 708x39] "Jynxzi"
+                            label NewPipeTextView #itemAdditionalDetails [426,184 708x43] "29K watching"
+                          view ConstraintLayout #itemRoot [0,846 1170x282] alpha=0.002739042
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,43 708x99] "TWO Points DROPPED! OUT Played! Man United 1 - 1 RB Leipzig| Fans Forum"
+                            label NewPipeTextView #itemUploaderView [426,150 708x39] "The United Stand"
+                            label NewPipeTextView #itemAdditionalDetails [426,196 708x43] "8.4K watching"
+                          view ConstraintLayout #itemRoot [0,1128 1170x282] alpha=0.004277557
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,43 708x99] "🚨The Sports Bar LIVE on talkSPORT | 08-Dec-26"
+                            label NewPipeTextView #itemUploaderView [426,150 708x39] "talkSPORT"
+                            label NewPipeTextView #itemAdditionalDetails [426,196 708x43] "1.6K watching"
+                          view ConstraintLayout #itemRoot [0,1410 1170x282] alpha=0.004277557
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,43 708x99] "LIVE: Trump’s DEATH SPIRAL IS HERE!!! 12/08/2026"
+                            label NewPipeTextView #itemUploaderView [426,150 708x39] "MeidasTouch"
+                            label NewPipeTextView #itemAdditionalDetails [426,196 708x43] "7.6K watching"
+                          view ConstraintLayout #itemRoot [0,1692 1170x282] alpha=0.002739042
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,43 708x99] "Patrick Christys Tonight | Tuesday 8th December"
+                            label NewPipeTextView #itemUploaderView [426,150 708x39] "GBNews"
+                            label NewPipeTextView #itemAdditionalDetails [426,196 708x43] "1.9K watching"
+                          view ConstraintLayout #itemRoot [0,1974 1170x282] alpha=0.004277557
+                            image AppCompatImageView #itemThumbnailView [36,36 372x210] img=placeholder_thumbnail_video.png
+                            label NewPipeTextView #itemDurationView [305,195 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [426,43 708x99] "🎄 CORE BOYS IRL STREAM 🎄 CORE CHRISTMAS 🎄"
+                            label NewPipeTextView #itemUploaderView [426,150 708x39] "Stable Ronaldo Live"
+                            label NewPipeTextView #itemAdditionalDetails [426,196 708x43] "16K watching"
+                        view View [0,0 1170x12] bg=#5a000000
+                      view RelativeLayout [1170,0 1170x1977]
+                        view RelativeLayout #refresh_root_view [0,0 1170x101]
+                          view LinearLayout #refresh_info_container [36,24 1008x50]
+                            label NewPipeTextView #refresh_text [0,0 1008x50] "Feed last updated: —"
+                          image AppCompatImageView #refreshIcon [1062,24 72x50] img=ic_refresh.png
+                          view View [24,98 1122x3] bg=#32000000
+                        view SwipeRefreshLayout #swipeRefreshLayout [0,101 1170x1876]
+                        view LinearLayout [585,988 0x0]
+                        view LinearLayout #empty_state_view [298,796 574x384]
+                          label NewPipeTextView [195,133 183x50] "¯\\_(ツ)_/¯"
+                          label NewPipeTextView [0,201 574x50] "Nothing here but crickets"
+                        view View [0,0 1170x12] bg=#5a000000
+                view LinearLayout #toolbar_layout [0,0 1170x168]
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ffe53935
+                    label AppCompatTextView [216,59 75x50] "Live"
+                    image AppCompatImageButton [0,0 72x168]
+                    canvas ActionMenuView [1050,0 120x168]
+                      label ActionMenuItemView #action_search [0,36 120x96]
+                        image [24,12 72x72] img=ic_search.png tint=#ffffffff
+                view FragmentContainerView #fragment_player_holder [0,2289 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,637 1002x1014] bg=#ffffffff
+      view LinearLayout [0,0 1002x1014]
+        view FrameLayout [0,0 1002x1014]
+          view LinearLayout [0,0 1002x1014]
+            label TextView [0,60 1002x107] "Keep Android Open"
+            scroll ScrollView [0,167 1002x655]
+              label TextView [0,0 1002x655] "Google has started enforcing a new Android developer verification requirement that makes it harder to install NewPipe in Brazil, Indonesia, Singapore, and Thailand, with a global rollout planned for 2027.\n\nUnless the requirements are changed, NewPipe may become harder or impossible to install on certified Android devices in near future."
+            view LinearLayout [0,822 1002x168]
+              button Button [24,24 262x144] "DETAILS"
+              view View [286,95 500x1]
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+image [110,204 72x72]
+image [402,204 72x72]
+image [694,204 72x72]
+image [987,204 72x72]
+text 'Feed last updated: —' [1206,333 390x42]
+image [2243,336 50x50]
+text '¯\\_(ツ)_/¯' [1663,1238 183x42]
+text 'Nothing here but crickets' [1516,1306 476x42]
+text 'Live' [216,56 75x42]
+image [1074,48 72x72]
+text 'Keep Android Open' [156,693 523x60]
+text 'Google has started enforcing a' [156,801 755x48]
+text 'Android developer verification' [156,857 632x48]
+text 'requirement that makes it hard' [156,913 754x48]
+text 'install NewPipe in Brazil, Ind' [156,969 748x48]
+text 'Singapore, and Thailand, with ' [156,1026 807x48]
+text 'rollout planned for 2027.' [156,1082 523x48]
+text '' [156,1138 0x48]
+text 'Unless the requirements are ch' [156,1194 798x48]
+text 'NewPipe may become harder or' [156,1251 679x48]
+text 'impossible to install on certi' [156,1307 855x48]
+text 'devices in near future.' [156,1363 466x48]
+text 'DETAILS' [156,1527 166x42]
+text 'OK' [938,1527 56x42]

@@ -1,0 +1,109 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 16 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x6
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x10
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Iterable.spliterator()Ljava/util/Spliterator;  x1
+- NO HELPER  java/lang/String.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.findStatic(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x91
+- NO HELPER  java/lang/invoke/MethodHandles.constant(Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.dropArguments(Ljava/lang/invoke/MethodHandle;ILjava/util/List;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.insertArguments(Ljava/lang/invoke/MethodHandle;I[Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x6
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x8
+- NO HELPER  java/lang/invoke/MethodHandles.permuteArguments(Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;[I)Ljava/lang/invoke/MethodHandle;  x4
+- NO HELPER  java/lang/invoke/MethodType.changeReturnType(Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x6
+- NO HELPER  java/lang/invoke/MethodType.insertParameterTypes(I[Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x1
+- NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x5
+- NO HELPER  java/lang/invoke/MethodType.parameterList()Ljava/util/List;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x1
+- NO HELPER  java/net/HttpURLConnection.getContentLengthLong()J  x1
+- NO HELPER  java/security/Principal.implies(Ljavax/security/auth/Subject;)Z  x3
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x2
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/beans/BeanDescriptor  x1
+- class not in rt  java/beans/BeanInfo  x2
+- class not in rt  java/beans/Introspector  x1
+- class not in rt  java/beans/PropertyDescriptor  x3
+- class not in rt  java/io/UncheckedIOException  x9
+- class not in rt  java/nio/channels/AsynchronousChannel  x1
+- class not in rt  java/nio/file/AtomicMoveNotSupportedException  x1
+- class not in rt  java/nio/file/DirectoryIteratorException  x4
+- class not in rt  java/nio/file/DirectoryStream  x2
+- class not in rt  java/nio/file/DirectoryStream$Filter  x2
+- class not in rt  java/nio/file/FileAlreadyExistsException  x5
+- class not in rt  java/nio/file/FileSystem  x14
+- class not in rt  java/nio/file/FileSystemAlreadyExistsException  x1
+- class not in rt  java/nio/file/FileSystemException  x7
+- class not in rt  java/nio/file/FileSystemNotFoundException  x1
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/NoSuchFileException  x4
+- class not in rt  java/nio/file/Path  x28
+- class not in rt  java/nio/file/PathMatcher  x1
+- class not in rt  java/nio/file/WatchEvent$Kind  x2
+- class not in rt  java/nio/file/WatchService  x1
+- class not in rt  java/nio/file/attribute/AclFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/AttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x5
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x27
+- class not in rt  java/nio/file/attribute/DosFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/FileAttribute  x4
+- class not in rt  java/nio/file/attribute/FileOwnerAttributeView  x7
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/nio/file/attribute/PosixFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/UserDefinedFileAttributeView  x1
+- class not in rt  java/nio/file/spi/FileSystemProvider  x28
+- class not in rt  java/util/Optional  x4
+- class not in rt  java/util/OptionalDouble  x4
+- class not in rt  java/util/OptionalInt  x4
+- class not in rt  java/util/OptionalLong  x4
+- class not in rt  java/util/PrimitiveIterator$OfDouble  x6
+- class not in rt  java/util/PrimitiveIterator$OfInt  x6
+- class not in rt  java/util/PrimitiveIterator$OfLong  x6
+- class not in rt  java/util/Spliterator  x30
+- class not in rt  java/util/Spliterator$OfDouble  x9
+- class not in rt  java/util/Spliterator$OfInt  x9
+- class not in rt  java/util/Spliterator$OfLong  x9
+- class not in rt  java/util/Spliterator$OfPrimitive  x4
+- class not in rt  java/util/concurrent/locks/StampedLock  x27
+- class not in rt  java/util/function/BiConsumer  x19
+- class not in rt  java/util/function/BiFunction  x19
+- class not in rt  java/util/function/BinaryOperator  x7
+- class not in rt  java/util/function/BooleanSupplier  x1
+- class not in rt  java/util/function/Consumer  x84
+- class not in rt  java/util/function/DoubleBinaryOperator  x2
+- class not in rt  java/util/function/DoubleConsumer  x20
+- class not in rt  java/util/function/DoubleFunction  x4
+- class not in rt  java/util/function/DoubleSupplier  x1
+- class not in rt  java/util/function/DoubleUnaryOperator  x5
+- class not in rt  java/util/function/Function  x37
+- class not in rt  java/util/function/IntBinaryOperator  x2
+- class not in rt  java/util/function/IntConsumer  x22
+- class not in rt  java/util/function/IntFunction  x12
+- class not in rt  java/util/function/IntPredicate  x11
+- class not in rt  java/util/function/IntUnaryOperator  x6
+- class not in rt  java/util/function/LongBinaryOperator  x2
+- class not in rt  java/util/function/LongConsumer  x17
+- class not in rt  java/util/function/LongFunction  x4
+- class not in rt  java/util/function/ObjDoubleConsumer  x1
+- class not in rt  java/util/function/ObjIntConsumer  x1
+- class not in rt  java/util/function/ObjLongConsumer  x1
+- class not in rt  java/util/function/Predicate  x20
+- class not in rt  java/util/function/Supplier  x25
+- class not in rt  java/util/function/ToDoubleFunction  x4
+- class not in rt  java/util/function/ToIntFunction  x4
+- class not in rt  java/util/function/ToLongFunction  x4
+- class not in rt  java/util/stream/BaseStream  x28
+- class not in rt  java/util/stream/Collector  x5
+- class not in rt  java/util/stream/DoubleStream  x39
+- class not in rt  java/util/stream/IntStream  x41
+- class not in rt  java/util/stream/LongStream  x40
+- class not in rt  java/util/stream/Stream  x35
+- class not in rt  javax/script/AbstractScriptEngine  x1
+- class not in rt  javax/script/Bindings  x6
+- class not in rt  javax/script/CompiledScript  x1
+- class not in rt  javax/script/ScriptContext  x5
+- class not in rt  javax/script/ScriptException  x12
+- class not in rt  javax/script/SimpleBindings  x1
