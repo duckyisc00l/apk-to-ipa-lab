@@ -8,6 +8,57 @@ import org.robovm.rt.bro.ptr.BytePtr;
 
 /** The GL calls whose Java form C can't take as-is (strings out, string arrays, mapped buffers). The rest: IosGlBase. */
 final class IosGl extends IosGlBase {
+    /** this thread's stand-in for framebuffer 0: {framebuffer id, 1 if ES 1}; iOS draws to screen through a framebuffer object */
+    static final ThreadLocal<int[]> DEFAULT_FBO = new ThreadLocal<int[]>();
+    private static int fb(int fb) { if (fb != 0) return fb; int[] d = DEFAULT_FBO.get(); return d == null ? 0 : d[0]; }
+    /** set while an OpenGL ES 1 context is current on this thread: framebuffer calls then go to their OES forms */
+    static final ThreadLocal<Boolean> ES1 = new ThreadLocal<Boolean>();
+    @Library("OpenGLES")
+    static final class O {
+        static { Bro.bind(O.class); }
+        @Bridge(symbol = "glBindFramebufferOES", optional = true) static native void glBindFramebufferOES(int p0, int p1);
+        @Bridge(symbol = "glBindRenderbufferOES", optional = true) static native void glBindRenderbufferOES(int p0, int p1);
+        @Bridge(symbol = "glCheckFramebufferStatusOES", optional = true) static native int glCheckFramebufferStatusOES(int p0);
+        @Bridge(symbol = "glDeleteFramebuffersOES", optional = true) static native void glDeleteFramebuffersOES(int p0, @Pointer long p1);
+        @Bridge(symbol = "glDeleteRenderbuffersOES", optional = true) static native void glDeleteRenderbuffersOES(int p0, @Pointer long p1);
+        @Bridge(symbol = "glFramebufferRenderbufferOES", optional = true) static native void glFramebufferRenderbufferOES(int p0, int p1, int p2, int p3);
+        @Bridge(symbol = "glFramebufferTexture2DOES", optional = true) static native void glFramebufferTexture2DOES(int p0, int p1, int p2, int p3, int p4);
+        @Bridge(symbol = "glGenFramebuffersOES", optional = true) static native void glGenFramebuffersOES(int p0, @Pointer long p1);
+        @Bridge(symbol = "glGenRenderbuffersOES", optional = true) static native void glGenRenderbuffersOES(int p0, @Pointer long p1);
+        @Bridge(symbol = "glGenerateMipmapOES", optional = true) static native void glGenerateMipmapOES(int p0);
+        @Bridge(symbol = "glGetFramebufferAttachmentParameterivOES", optional = true) static native void glGetFramebufferAttachmentParameterivOES(int p0, int p1, int p2, @Pointer long p3);
+        @Bridge(symbol = "glGetRenderbufferParameterivOES", optional = true) static native void glGetRenderbufferParameterivOES(int p0, int p1, @Pointer long p2);
+        @Bridge(symbol = "glIsFramebufferOES", optional = true) static native boolean glIsFramebufferOES(int p0);
+        @Bridge(symbol = "glIsRenderbufferOES", optional = true) static native boolean glIsRenderbufferOES(int p0);
+        @Bridge(symbol = "glRenderbufferStorageOES", optional = true) static native void glRenderbufferStorageOES(int p0, int p1, int p2, int p3);
+        @Bridge(symbol = "glBlendEquationOES", optional = true) static native void glBlendEquationOES(int p0);
+        @Bridge(symbol = "glBlendEquationSeparateOES", optional = true) static native void glBlendEquationSeparateOES(int p0, int p1);
+        @Bridge(symbol = "glBlendFuncSeparateOES", optional = true) static native void glBlendFuncSeparateOES(int p0, int p1, int p2, int p3);
+    }
+    @Override public void glBindFramebuffer(int a0, int a1) { if (ES1.get() != null) O.glBindFramebufferOES(a0, fb(a1)); else super.glBindFramebuffer(a0, fb(a1)); }
+    @Override public void glBindRenderbuffer(int a0, int a1) { if (ES1.get() != null) O.glBindRenderbufferOES(a0, a1); else super.glBindRenderbuffer(a0, a1); }
+    @Override public int glCheckFramebufferStatus(int a0) { if (ES1.get() != null) return O.glCheckFramebufferStatusOES(a0); else return super.glCheckFramebufferStatus(a0); }
+    @Override public void glDeleteFramebuffers(int a0, int[] a1, int a2) { if (ES1.get() != null) O.glDeleteFramebuffersOES(a0, A(a1, a2, 2)); else super.glDeleteFramebuffers(a0, a1, a2); }
+    @Override public void glDeleteFramebuffers(int a0, java.nio.IntBuffer a1) { if (ES1.get() != null) O.glDeleteFramebuffersOES(a0, B(a1)); else super.glDeleteFramebuffers(a0, a1); }
+    @Override public void glDeleteRenderbuffers(int a0, int[] a1, int a2) { if (ES1.get() != null) O.glDeleteRenderbuffersOES(a0, A(a1, a2, 2)); else super.glDeleteRenderbuffers(a0, a1, a2); }
+    @Override public void glDeleteRenderbuffers(int a0, java.nio.IntBuffer a1) { if (ES1.get() != null) O.glDeleteRenderbuffersOES(a0, B(a1)); else super.glDeleteRenderbuffers(a0, a1); }
+    @Override public void glFramebufferRenderbuffer(int a0, int a1, int a2, int a3) { if (ES1.get() != null) O.glFramebufferRenderbufferOES(a0, a1, a2, a3); else super.glFramebufferRenderbuffer(a0, a1, a2, a3); }
+    @Override public void glFramebufferTexture2D(int a0, int a1, int a2, int a3, int a4) { if (ES1.get() != null) O.glFramebufferTexture2DOES(a0, a1, a2, a3, a4); else super.glFramebufferTexture2D(a0, a1, a2, a3, a4); }
+    @Override public void glGenFramebuffers(int a0, int[] a1, int a2) { if (ES1.get() != null) O.glGenFramebuffersOES(a0, A(a1, a2, 2)); else super.glGenFramebuffers(a0, a1, a2); }
+    @Override public void glGenFramebuffers(int a0, java.nio.IntBuffer a1) { if (ES1.get() != null) O.glGenFramebuffersOES(a0, B(a1)); else super.glGenFramebuffers(a0, a1); }
+    @Override public void glGenRenderbuffers(int a0, int[] a1, int a2) { if (ES1.get() != null) O.glGenRenderbuffersOES(a0, A(a1, a2, 2)); else super.glGenRenderbuffers(a0, a1, a2); }
+    @Override public void glGenRenderbuffers(int a0, java.nio.IntBuffer a1) { if (ES1.get() != null) O.glGenRenderbuffersOES(a0, B(a1)); else super.glGenRenderbuffers(a0, a1); }
+    @Override public void glGenerateMipmap(int a0) { if (ES1.get() != null) O.glGenerateMipmapOES(a0); else super.glGenerateMipmap(a0); }
+    @Override public void glGetFramebufferAttachmentParameteriv(int a0, int a1, int a2, int[] a3, int a4) { if (ES1.get() != null) O.glGetFramebufferAttachmentParameterivOES(a0, a1, a2, A(a3, a4, 2)); else super.glGetFramebufferAttachmentParameteriv(a0, a1, a2, a3, a4); }
+    @Override public void glGetFramebufferAttachmentParameteriv(int a0, int a1, int a2, java.nio.IntBuffer a3) { if (ES1.get() != null) O.glGetFramebufferAttachmentParameterivOES(a0, a1, a2, B(a3)); else super.glGetFramebufferAttachmentParameteriv(a0, a1, a2, a3); }
+    @Override public void glGetRenderbufferParameteriv(int a0, int a1, int[] a2, int a3) { if (ES1.get() != null) O.glGetRenderbufferParameterivOES(a0, a1, A(a2, a3, 2)); else super.glGetRenderbufferParameteriv(a0, a1, a2, a3); }
+    @Override public void glGetRenderbufferParameteriv(int a0, int a1, java.nio.IntBuffer a2) { if (ES1.get() != null) O.glGetRenderbufferParameterivOES(a0, a1, B(a2)); else super.glGetRenderbufferParameteriv(a0, a1, a2); }
+    @Override public boolean glIsFramebuffer(int a0) { if (ES1.get() != null) return O.glIsFramebufferOES(a0); else return super.glIsFramebuffer(a0); }
+    @Override public boolean glIsRenderbuffer(int a0) { if (ES1.get() != null) return O.glIsRenderbufferOES(a0); else return super.glIsRenderbuffer(a0); }
+    @Override public void glRenderbufferStorage(int a0, int a1, int a2, int a3) { if (ES1.get() != null) O.glRenderbufferStorageOES(a0, a1, a2, a3); else super.glRenderbufferStorage(a0, a1, a2, a3); }
+    @Override public void glBlendEquation(int a0) { if (ES1.get() != null) O.glBlendEquationOES(a0); else super.glBlendEquation(a0); }
+    @Override public void glBlendEquationSeparate(int a0, int a1) { if (ES1.get() != null) O.glBlendEquationSeparateOES(a0, a1); else super.glBlendEquationSeparate(a0, a1); }
+    @Override public void glBlendFuncSeparate(int a0, int a1, int a2, int a3) { if (ES1.get() != null) O.glBlendFuncSeparateOES(a0, a1, a2, a3); else super.glBlendFuncSeparate(a0, a1, a2, a3); }
     @Library("OpenGLES")
     static final class R {
         static { Bro.bind(R.class); }

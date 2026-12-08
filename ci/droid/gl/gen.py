@@ -185,6 +185,8 @@ for n, r, p in impl:
     if (n, p) in done: continue
     done.add((n, p))
     if (n, p) in glm: lines.append(f"    public {r} {n}({jdecl(p)}) {{ {'return ' if r != 'void' else ''}GlHolder.gl.{n}({jcall(p)}); }}\n")
+    elif n.endswith("OES") and (n[:-3], p) in glm:   # framebuffer objects and friends: the core call (the platform picks the OES form for ES 1 contexts)
+        lines.append(f"    public {r} {n}({jdecl(p)}) {{ {'return ' if r != 'void' else ''}GlHolder.gl.{n[:-3]}({jcall(p)}); }}\n")
     else: lines.append(f"    public {r} {n}({jdecl(p)}) {{ lab.droid.Droid.missing(\"GL10 {n}\"); {'return ' + default(r) + ';' if r != 'void' else ''} }}\n")
 write("src/lab/droid/gl/GL10Impl.java", HDR + "package lab.droid.gl;\n\nimport javax.microedition.khronos.opengles.*;\n\n/** The gl object GLSurfaceView passes to Renderer callbacks (OpenGL ES 1.x apps draw through it). */\n"
       "public class GL10Impl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack {\n" + "".join(lines) + "}\n")

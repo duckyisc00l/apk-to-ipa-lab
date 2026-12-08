@@ -216,36 +216,36 @@ public class GL10Impl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack
     public void glMatrixIndexPointerOES(int a0, int a1, int a2, int a3) { lab.droid.Droid.missing("GL10 glMatrixIndexPointerOES");  }
     public void glWeightPointerOES(int a0, int a1, int a2, java.nio.Buffer a3) { lab.droid.Droid.missing("GL10 glWeightPointerOES");  }
     public void glWeightPointerOES(int a0, int a1, int a2, int a3) { lab.droid.Droid.missing("GL10 glWeightPointerOES");  }
-    public void glBindFramebufferOES(int a0, int a1) { lab.droid.Droid.missing("GL10 glBindFramebufferOES");  }
-    public void glBindRenderbufferOES(int a0, int a1) { lab.droid.Droid.missing("GL10 glBindRenderbufferOES");  }
+    public void glBindFramebufferOES(int a0, int a1) { GlHolder.gl.glBindFramebuffer(a0, a1); }
+    public void glBindRenderbufferOES(int a0, int a1) { GlHolder.gl.glBindRenderbuffer(a0, a1); }
     public void glBlendEquation(int a0) { GlHolder.gl.glBlendEquation(a0); }
     public void glBlendEquationSeparate(int a0, int a1) { GlHolder.gl.glBlendEquationSeparate(a0, a1); }
     public void glBlendFuncSeparate(int a0, int a1, int a2, int a3) { GlHolder.gl.glBlendFuncSeparate(a0, a1, a2, a3); }
-    public int glCheckFramebufferStatusOES(int a0) { lab.droid.Droid.missing("GL10 glCheckFramebufferStatusOES"); return 0; }
-    public void glDeleteFramebuffersOES(int a0, int[] a1, int a2) { lab.droid.Droid.missing("GL10 glDeleteFramebuffersOES");  }
-    public void glDeleteFramebuffersOES(int a0, java.nio.IntBuffer a1) { lab.droid.Droid.missing("GL10 glDeleteFramebuffersOES");  }
-    public void glDeleteRenderbuffersOES(int a0, int[] a1, int a2) { lab.droid.Droid.missing("GL10 glDeleteRenderbuffersOES");  }
-    public void glDeleteRenderbuffersOES(int a0, java.nio.IntBuffer a1) { lab.droid.Droid.missing("GL10 glDeleteRenderbuffersOES");  }
-    public void glFramebufferRenderbufferOES(int a0, int a1, int a2, int a3) { lab.droid.Droid.missing("GL10 glFramebufferRenderbufferOES");  }
-    public void glFramebufferTexture2DOES(int a0, int a1, int a2, int a3, int a4) { lab.droid.Droid.missing("GL10 glFramebufferTexture2DOES");  }
-    public void glGenerateMipmapOES(int a0) { lab.droid.Droid.missing("GL10 glGenerateMipmapOES");  }
-    public void glGenFramebuffersOES(int a0, int[] a1, int a2) { lab.droid.Droid.missing("GL10 glGenFramebuffersOES");  }
-    public void glGenFramebuffersOES(int a0, java.nio.IntBuffer a1) { lab.droid.Droid.missing("GL10 glGenFramebuffersOES");  }
-    public void glGenRenderbuffersOES(int a0, int[] a1, int a2) { lab.droid.Droid.missing("GL10 glGenRenderbuffersOES");  }
-    public void glGenRenderbuffersOES(int a0, java.nio.IntBuffer a1) { lab.droid.Droid.missing("GL10 glGenRenderbuffersOES");  }
-    public void glGetFramebufferAttachmentParameterivOES(int a0, int a1, int a2, int[] a3, int a4) { lab.droid.Droid.missing("GL10 glGetFramebufferAttachmentParameterivOES");  }
-    public void glGetFramebufferAttachmentParameterivOES(int a0, int a1, int a2, java.nio.IntBuffer a3) { lab.droid.Droid.missing("GL10 glGetFramebufferAttachmentParameterivOES");  }
-    public void glGetRenderbufferParameterivOES(int a0, int a1, int[] a2, int a3) { lab.droid.Droid.missing("GL10 glGetRenderbufferParameterivOES");  }
-    public void glGetRenderbufferParameterivOES(int a0, int a1, java.nio.IntBuffer a2) { lab.droid.Droid.missing("GL10 glGetRenderbufferParameterivOES");  }
+    public int glCheckFramebufferStatusOES(int a0) { return GlHolder.gl.glCheckFramebufferStatus(a0); }
+    public void glDeleteFramebuffersOES(int a0, int[] a1, int a2) { GlHolder.gl.glDeleteFramebuffers(a0, a1, a2); }
+    public void glDeleteFramebuffersOES(int a0, java.nio.IntBuffer a1) { GlHolder.gl.glDeleteFramebuffers(a0, a1); }
+    public void glDeleteRenderbuffersOES(int a0, int[] a1, int a2) { GlHolder.gl.glDeleteRenderbuffers(a0, a1, a2); }
+    public void glDeleteRenderbuffersOES(int a0, java.nio.IntBuffer a1) { GlHolder.gl.glDeleteRenderbuffers(a0, a1); }
+    public void glFramebufferRenderbufferOES(int a0, int a1, int a2, int a3) { GlHolder.gl.glFramebufferRenderbuffer(a0, a1, a2, a3); }
+    public void glFramebufferTexture2DOES(int a0, int a1, int a2, int a3, int a4) { GlHolder.gl.glFramebufferTexture2D(a0, a1, a2, a3, a4); }
+    public void glGenerateMipmapOES(int a0) { GlHolder.gl.glGenerateMipmap(a0); }
+    public void glGenFramebuffersOES(int a0, int[] a1, int a2) { GlHolder.gl.glGenFramebuffers(a0, a1, a2); }
+    public void glGenFramebuffersOES(int a0, java.nio.IntBuffer a1) { GlHolder.gl.glGenFramebuffers(a0, a1); }
+    public void glGenRenderbuffersOES(int a0, int[] a1, int a2) { GlHolder.gl.glGenRenderbuffers(a0, a1, a2); }
+    public void glGenRenderbuffersOES(int a0, java.nio.IntBuffer a1) { GlHolder.gl.glGenRenderbuffers(a0, a1); }
+    public void glGetFramebufferAttachmentParameterivOES(int a0, int a1, int a2, int[] a3, int a4) { GlHolder.gl.glGetFramebufferAttachmentParameteriv(a0, a1, a2, a3, a4); }
+    public void glGetFramebufferAttachmentParameterivOES(int a0, int a1, int a2, java.nio.IntBuffer a3) { GlHolder.gl.glGetFramebufferAttachmentParameteriv(a0, a1, a2, a3); }
+    public void glGetRenderbufferParameterivOES(int a0, int a1, int[] a2, int a3) { GlHolder.gl.glGetRenderbufferParameteriv(a0, a1, a2, a3); }
+    public void glGetRenderbufferParameterivOES(int a0, int a1, java.nio.IntBuffer a2) { GlHolder.gl.glGetRenderbufferParameteriv(a0, a1, a2); }
     public void glGetTexGenfv(int a0, int a1, float[] a2, int a3) { lab.droid.Droid.missing("GL10 glGetTexGenfv");  }
     public void glGetTexGenfv(int a0, int a1, java.nio.FloatBuffer a2) { lab.droid.Droid.missing("GL10 glGetTexGenfv");  }
     public void glGetTexGeniv(int a0, int a1, int[] a2, int a3) { lab.droid.Droid.missing("GL10 glGetTexGeniv");  }
     public void glGetTexGeniv(int a0, int a1, java.nio.IntBuffer a2) { lab.droid.Droid.missing("GL10 glGetTexGeniv");  }
     public void glGetTexGenxv(int a0, int a1, int[] a2, int a3) { lab.droid.Droid.missing("GL10 glGetTexGenxv");  }
     public void glGetTexGenxv(int a0, int a1, java.nio.IntBuffer a2) { lab.droid.Droid.missing("GL10 glGetTexGenxv");  }
-    public boolean glIsFramebufferOES(int a0) { lab.droid.Droid.missing("GL10 glIsFramebufferOES"); return false; }
-    public boolean glIsRenderbufferOES(int a0) { lab.droid.Droid.missing("GL10 glIsRenderbufferOES"); return false; }
-    public void glRenderbufferStorageOES(int a0, int a1, int a2, int a3) { lab.droid.Droid.missing("GL10 glRenderbufferStorageOES");  }
+    public boolean glIsFramebufferOES(int a0) { return GlHolder.gl.glIsFramebuffer(a0); }
+    public boolean glIsRenderbufferOES(int a0) { return GlHolder.gl.glIsRenderbuffer(a0); }
+    public void glRenderbufferStorageOES(int a0, int a1, int a2, int a3) { GlHolder.gl.glRenderbufferStorage(a0, a1, a2, a3); }
     public void glTexGenf(int a0, int a1, float a2) { lab.droid.Droid.missing("GL10 glTexGenf");  }
     public void glTexGenfv(int a0, int a1, float[] a2, int a3) { lab.droid.Droid.missing("GL10 glTexGenfv");  }
     public void glTexGenfv(int a0, int a1, java.nio.FloatBuffer a2) { lab.droid.Droid.missing("GL10 glTexGenfv");  }
