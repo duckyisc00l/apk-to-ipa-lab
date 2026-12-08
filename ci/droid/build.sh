@@ -112,9 +112,16 @@ headless() {
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
   # the bench's SQLite driver and its logger first: apps that bundle a trimmed slf4j would otherwise break the driver
-  timeout 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$SQLJ:$SLF:$W/app.jar" \
+  timeout 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$SQLJ:$SLF:$W/app.jar" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
+  # the JVM died mapping a method's frame (bad bytecode): keep the bytecode of the app methods named in the report
+  if [ -f "$OUT/hs_err.log" ]; then
+    m=$(grep -o "in method [A-Za-z0-9_\$<>]*" "$OUT/hs_err.log" | head -1 | awk '{print $3}')
+    grep -oE "^j  [^ ]+\.$m\(" "$OUT/hs_err.log" | sed -E "s/^j  //; s/\.$m\($//" | grep -vE "^(java|jdk|sun|android|lab)\." | sort -u | head -5 | while read -r c; do
+      echo "== $c.$m"; javap -c -p -v -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p'
+    done > "$OUT/hs-methods.txt" 2>&1 || true
+  fi
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
   grep -h "droid-missing\|droid-crash" "$OUT/headless-console.log" | sort | uniq -c | sort -rn | head -40 | tee -a "$MD" || true
