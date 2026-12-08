@@ -13,6 +13,7 @@ public final class TintCanvas implements NCanvas {
     public void concat(float a1, float b, float cc, float d, float tx, float ty) { c.concat(a1, b, cc, d, tx, ty); }
     public void setAlpha(float al) { c.setAlpha(al); }
     public void clipRect(float l, float tp, float r, float b) { c.clipRect(l, tp, r, b); }
+    public void clipPaths(float[] xy, int[] ends, int count, boolean evenOdd) { c.clipPaths(xy, ends, count, evenOdd); }
     public void rect(float l, float tp, float r, float b, float rad, int argb, int style, float sw) { c.rect(l, tp, r, b, rad, t(argb), style, sw); }
     public void oval(float l, float tp, float r, float b, int argb, int style, float sw) { c.oval(l, tp, r, b, t(argb), style, sw); }
     public void line(float x1, float y1, float x2, float y2, int argb, float w, boolean round) { c.line(x1, y1, x2, y2, t(argb), w, round); }

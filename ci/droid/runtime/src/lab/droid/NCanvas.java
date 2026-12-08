@@ -12,6 +12,8 @@ public interface NCanvas {
     /** draw with this opacity until restore() (saveLayerAlpha) */
     void setAlpha(float a);
     void clipRect(float l, float t, float r, float b);
+    /** clip to closed outlines (a circle avatar, a rounded card), points laid out as in fillPaths */
+    void clipPaths(float[] xy, int[] ends, int count, boolean evenOdd);
     /** style: 0 fill, 1 stroke, 2 fill and stroke */
     void rect(float l, float t, float r, float b, float radius, int argb, int style, float strokeWidth);
     void oval(float l, float t, float r, float b, int argb, int style, float strokeWidth);

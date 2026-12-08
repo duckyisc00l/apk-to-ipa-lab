@@ -40,6 +40,14 @@ final class AwtCanvas implements NCanvas {
         paint(p, argb, close ? style : 1, sw);
         if (trace != null) { Rectangle2D r = p.getBounds2D(); trace("path #" + Integer.toHexString(argb), (float) r.getMinX(), (float) r.getMinY(), (float) r.getMaxX(), (float) r.getMaxY()); }
     }
+    public void clipPaths(float[] xy, int[] ends, int count, boolean evenOdd) {
+        Path2D.Float p = new Path2D.Float(evenOdd ? Path2D.WIND_EVEN_ODD : Path2D.WIND_NON_ZERO);
+        for (int k = 0, i = 0; k < count; k++) {
+            int e = ends[k]; if (e <= i) continue;
+            p.moveTo(xy[i * 2], xy[i * 2 + 1]); for (int j = i + 1; j < e; j++) p.lineTo(xy[j * 2], xy[j * 2 + 1]); p.closePath(); i = e;
+        }
+        g.clip(p);
+    }
     public void fillPaths(float[] xy, int[] ends, int count, boolean evenOdd, int argb) {
         Path2D.Float p = new Path2D.Float(evenOdd ? Path2D.WIND_EVEN_ODD : Path2D.WIND_NON_ZERO);
         for (int k = 0, i = 0; k < count; k++) {

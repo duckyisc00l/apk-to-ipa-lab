@@ -47,6 +47,10 @@ public final class Recorder implements NCanvas {
     public void concat(final float a, final float b, final float cc, final float d, final float tx, final float ty) { st(SET, new Op() { public void run(NCanvas c) { c.concat(a, b, cc, d, tx, ty); } }); }
     public void setAlpha(final float a) { st(SET, new Op() { public void run(NCanvas c) { c.setAlpha(a); } }); }
     public void clipRect(final float l, final float t, final float r, final float b) { st(SET, new Op() { public void run(NCanvas c) { c.clipRect(l, t, r, b); } }); }
+    public void clipPaths(float[] xy, final int[] ends, final int count, final boolean evenOdd) {
+        if (count <= 0) return;
+        final float[] p = Arrays.copyOf(xy, ends[count - 1] * 2); final int[] e = Arrays.copyOf(ends, count);
+        st(SET, new Op() { public void run(NCanvas c) { c.clipPaths(p, e, count, evenOdd); } }); }
     public void rect(final float l, final float t, final float r, final float b, final float rad, final int argb, final int style, final float sw) { ops.add(new Op() { public void run(NCanvas c) { c.rect(l, t, r, b, rad, argb, style, sw); } }); }
     public void oval(final float l, final float t, final float r, final float b, final int argb, final int style, final float sw) { ops.add(new Op() { public void run(NCanvas c) { c.oval(l, t, r, b, argb, style, sw); } }); }
     public void line(final float x1, final float y1, final float x2, final float y2, final int argb, final float w, final boolean round) { ops.add(new Op() { public void run(NCanvas c) { c.line(x1, y1, x2, y2, argb, w, round); } }); }

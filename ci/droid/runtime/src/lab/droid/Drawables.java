@@ -138,9 +138,10 @@ public final class Drawables {
             return null;
         }
         if (tag.equals("adaptive-icon")) {
-            List<Drawable> ls = new ArrayList<Drawable>();
-            for (Map<String, Object> k : kids(t)) { Drawable d = itemDrawable(k); if (d != null) ls.add(d); }
-            return new LayerDrawable(ls.toArray(new Drawable[0]));
+            // background and foreground only: the monochrome layer is for themed icons, never drawn on top
+            Drawable bgd = null, fgd = null;
+            for (Map<String, Object> k : kids(t)) { Object kt = k.get("tag"); if ("background".equals(kt)) bgd = itemDrawable(k); else if ("foreground".equals(kt)) fgd = itemDrawable(k); }
+            return new android.graphics.drawable.AdaptiveIconDrawable(bgd, fgd);
         }
         if (tag.equals("vector") || tag.equals("animated-vector")) {
             Droid.missing("vector drawable that wasn't turned into an image at build time");

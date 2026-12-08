@@ -73,7 +73,17 @@ public class Canvas {
     public boolean clipOutRect(RectF r) { return true; }
     public boolean clipOutRect(Rect r) { return true; }
     public boolean clipOutRect(float l, float t, float r, float b) { return true; }
-    public boolean clipPath(Path p) { RectF b = new RectF(); p.computeBounds(b, true); return clipRect(b); }
+    public boolean clipPath(Path p) {
+        int subs = p.subs.size(), total = 0, k = 0;
+        for (int i = 0; i < subs; i++) if (p.subs.get(i).n > 2) total += p.subs.get(i).n;
+        if (total == 0) { RectF b = new RectF(); p.computeBounds(b, true); return clipRect(b); }
+        if (lab$pxy.length < total * 2) lab$pxy = new float[Math.max(total * 2, lab$pxy.length * 2)];
+        if (lab$pend.length < subs) lab$pend = new int[Math.max(subs, lab$pend.length * 2)];
+        int at = 0;
+        for (int i = 0; i < subs; i++) { Path.Sub s = p.subs.get(i); if (s.n <= 2) continue; System.arraycopy(s.xy, 0, lab$pxy, at * 2, s.n * 2); at += s.n; lab$pend[k++] = at; }
+        mNc.clipPaths(lab$pxy, lab$pend, k, p.getFillType() == Path.FillType.EVEN_ODD);
+        return true;
+    }
     public boolean clipPath(Path p, Region.Op op) { return op == Region.Op.INTERSECT ? clipPath(p) : true; }
     public boolean clipOutPath(Path p) { return true; }
     public boolean getClipBounds(Rect b) { b.set(0, 0, mWidth, mHeight); return true; }

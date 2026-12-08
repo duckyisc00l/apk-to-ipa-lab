@@ -53,6 +53,14 @@ final class CgCanvas implements NCanvas {
         g.setLineCap(CGLineCap.Round); g.setLineJoin(CGLineJoin.Round);
         paint(argb, close ? style : 1, sw);
     }
+    public void clipPaths(float[] xy, int[] ends, int count, boolean evenOdd) {
+        g.beginPath();
+        for (int k = 0, i = 0; k < count; k++) {
+            int e = ends[k]; if (e <= i) continue;
+            g.moveToPoint(xy[i * 2], xy[i * 2 + 1]); for (int j = i + 1; j < e; j++) g.addLineToPoint(xy[j * 2], xy[j * 2 + 1]); g.closePath(); i = e;
+        }
+        if (evenOdd) g.evenOddClip(); else g.clip();
+    }
     public void fillPaths(float[] xy, int[] ends, int count, boolean evenOdd, int argb) {
         g.beginPath();
         for (int k = 0, i = 0; k < count; k++) {
