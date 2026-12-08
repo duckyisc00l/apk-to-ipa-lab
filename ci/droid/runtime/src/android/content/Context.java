@@ -45,6 +45,8 @@ public abstract class Context {
     /** callbacks live on the Application, as on Android */
     public void registerComponentCallbacks(ComponentCallbacks cb) { android.app.Application a = Droid.app; if (a != null && a != this) a.registerComponentCallbacks(cb); }
     public void unregisterComponentCallbacks(ComponentCallbacks cb) { android.app.Application a = Droid.app; if (a != null && a != this) a.unregisterComponentCallbacks(cb); }
+    /** activities (and contexts made from them) can show UI; the Application cannot */
+    public boolean isUiContext() { Context c = this; while (c instanceof ContextWrapper) { if (c instanceof android.app.Activity) return true; Context b = ((ContextWrapper) c).getBaseContext(); if (b == c) break; c = b; } return c instanceof android.app.Activity; }
     public Context getApplicationContext() { return Droid.app; }
     public ApplicationInfo getApplicationInfo() { return getPackageManager().lab$appInfo(); }
     public PackageManager getPackageManager() { return PackageManager.lab$get(); }

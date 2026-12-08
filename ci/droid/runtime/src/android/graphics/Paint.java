@@ -44,6 +44,7 @@ public class Paint {
     public void setSubpixelText(boolean s) {}
     public int getColor() { return mColor; }
     public void setColor(int c) { mColor = c; }
+    public long getColorLong() { return Color.pack(mColor); }
     public void setColor(long c) { mColor = Color.toArgb(c); }
     public void setARGB(int a, int r, int g, int b) { mColor = Color.argb(a, r, g, b); }
     public int getAlpha() { return mColor >>> 24; }

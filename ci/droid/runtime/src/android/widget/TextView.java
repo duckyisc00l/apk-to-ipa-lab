@@ -191,7 +191,13 @@ public class TextView extends View {
     public void setAllCaps(boolean c) { if (c == mAllCaps) return; mAllCaps = c; lab$pushText(); requestLayout(); }
     public boolean isAllCaps() { return mAllCaps; }
     public void setLineSpacing(float add, float mult) {}
-    public void setLetterSpacing(float s) {}
+    public void setLetterSpacing(float s) { if (s == mPaint.getLetterSpacing()) return; mPaint.setLetterSpacing(s); requestLayout(); }
+    public float getLetterSpacing() { return mPaint.getLetterSpacing(); }
+    private android.graphics.drawable.Drawable lab$cursor;
+    /** the caret is the iPhone's own, tinted to the text colour; this is the drawable apps read and tint */
+    public android.graphics.drawable.Drawable getTextCursorDrawable() { if (lab$cursor == null) lab$cursor = new android.graphics.drawable.ColorDrawable(getCurrentTextColor()); return lab$cursor; }
+    public void setTextCursorDrawable(android.graphics.drawable.Drawable d) { lab$cursor = d; }
+    public void setTextCursorDrawable(int res) { lab$cursor = res == 0 ? null : getContext().getDrawable(res); }
     public void setTextScaleX(float s) {}
     public void setShadowLayer(float r, float dx, float dy, int c) {}
     public void setIncludeFontPadding(boolean i) {}
@@ -365,7 +371,6 @@ public class TextView extends View {
     public void setSelectAllOnFocus(boolean s) {}
     public void setShowSoftInputOnFocus(boolean s) {}
     public void setTextSelectHandle(int r) {}
-    public void setTextCursorDrawable(int r) {}
     public void beginBatchEdit() {}
     public void endBatchEdit() {}
 

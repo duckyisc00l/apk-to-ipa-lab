@@ -309,7 +309,7 @@ public class View {
     public void setVerticalScrollBarEnabled(boolean e) {}
     public void setHorizontalScrollBarEnabled(boolean e) {}
     public void setScrollBarStyle(int s) {}
-    public void setNestedScrollingEnabled(boolean e) {}
+    public void setNestedScrollingEnabled(boolean e) { lab$nestedScrolling = e; }
     public void setFitsSystemWindows(boolean f) {}
     public boolean getFitsSystemWindows() { return false; }
     public void setSaveEnabled(boolean e) {}
@@ -340,7 +340,7 @@ public class View {
     public void sendAccessibilityEvent(int t) { if (lab$a11yDelegate != null) lab$a11yDelegate.sendAccessibilityEvent(this, t); else lab$sendA11y(t); }
     public void setScrollContainer(boolean s) {}
     public void setTransitionName(String n) {}
-    public void setDuplicateParentStateEnabled(boolean e) {}
+    public void setDuplicateParentStateEnabled(boolean e) { lab$dupParentState = e; }
     public void setSaveFromParentEnabled(boolean e) {}
     public void setFilterTouchesWhenObscured(boolean e) {}
     public void setLabelFor(int id) {}
@@ -760,4 +760,21 @@ public class View {
         android.graphics.Matrix g = new android.graphics.Matrix(); transformMatrixToGlobal(g);
         android.graphics.Matrix inv = new android.graphics.Matrix(); if (g.invert(inv)) m.postConcat(inv);
     }
+
+    // ---- hover, pointer icons, nested-scroll and duplicate-state flags, unhandled keys ----
+    private boolean lab$hovered, lab$nestedScrolling, lab$dupParentState;
+    private android.view.PointerIcon lab$pointerIcon;
+    private java.util.ArrayList<OnUnhandledKeyEventListener> lab$unhandledKey;
+    public interface OnUnhandledKeyEventListener { boolean onUnhandledKeyEvent(View v, KeyEvent event); }
+    public boolean isHovered() { return lab$hovered; }
+    public void setHovered(boolean h) { if (h != lab$hovered) { lab$hovered = h; refreshDrawableState(); onHoverChanged(h); } }
+    public void onHoverChanged(boolean h) {}
+    public final boolean isShowingLayoutBounds() { return false; }
+    public void setPointerIcon(android.view.PointerIcon p) { lab$pointerIcon = p; }
+    public android.view.PointerIcon getPointerIcon() { return lab$pointerIcon; }
+    public android.view.PointerIcon onResolvePointerIcon(MotionEvent e, int pointerIndex) { return lab$pointerIcon; }
+    public boolean isNestedScrollingEnabled() { return lab$nestedScrolling; }
+    public boolean isDuplicateParentStateEnabled() { return lab$dupParentState; }
+    public void addOnUnhandledKeyEventListener(OnUnhandledKeyEventListener l) { if (lab$unhandledKey == null) lab$unhandledKey = new java.util.ArrayList<OnUnhandledKeyEventListener>(); lab$unhandledKey.add(l); }
+    public void removeOnUnhandledKeyEventListener(OnUnhandledKeyEventListener l) { if (lab$unhandledKey != null) lab$unhandledKey.remove(l); }
 }

@@ -42,6 +42,11 @@ public final class Bitmap implements android.os.Parcelable {
     public static Bitmap createBitmap(int w, int h, Config config) { if (w <= 0 || h <= 0) throw new IllegalArgumentException("width and height must be > 0"); return new Bitmap(w, h, config); }
     public static Bitmap createBitmap(int w, int h, Config config, boolean hasAlpha) { return createBitmap(w, h, config); }
     public static Bitmap createBitmap(android.util.DisplayMetrics d, int w, int h, Config config) { return createBitmap(w, h, config); }
+    public static Bitmap createBitmap(int w, int h, Config config, boolean hasAlpha, ColorSpace cs) { return createBitmap(w, h, config); }
+    public static Bitmap createBitmap(android.util.DisplayMetrics d, int w, int h, Config config, boolean hasAlpha) { return createBitmap(w, h, config); }
+    public static Bitmap createBitmap(android.util.DisplayMetrics d, int w, int h, Config config, boolean hasAlpha, ColorSpace cs) { return createBitmap(w, h, config); }
+    public ColorSpace getColorSpace() { return mConfig == Config.ALPHA_8 ? null : ColorSpace.get(ColorSpace.Named.SRGB); }
+    public void setColorSpace(ColorSpace cs) {}
     public static Bitmap createBitmap(int[] colors, int w, int h, Config config) { Bitmap b = createBitmap(w, h, config); Droid.missing("Bitmap from pixel arrays"); return b; }
     public static Bitmap createBitmap(int[] colors, int off, int stride, int w, int h, Config config) { return createBitmap(colors, w, h, config); }
     public static Bitmap createBitmap(Bitmap src) { return src.copy(src.mConfig, true); }

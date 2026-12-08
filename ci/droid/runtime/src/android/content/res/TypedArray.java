@@ -24,6 +24,12 @@ public class TypedArray implements AutoCloseable {
             mValues[i] = v;
         }
     }
+    /** Resources.obtainAttributes: only what the XML says, no style or theme (as on Android) */
+    static TypedArray lab$plain(Resources res, Attrs set, int[] attrs) {
+        int[] a = attrs == null ? new int[0] : attrs; String[] v = new String[a.length];
+        for (int i = 0; i < a.length; i++) v[i] = set == null ? null : set.byAttrId(a[i]);
+        TypedArray t = new TypedArray(res, v); System.arraycopy(a, 0, t.mAttrs, 0, a.length); return t;
+    }
     private TypedArray(Resources res, String[] values) { mRes = res; mValues = values; mAttrs = new int[values.length]; }
     static TypedArray lab$ofArray(Resources res, String[] items, int id) {
         // array resources hold raw items like "@drawable/x": keep the references

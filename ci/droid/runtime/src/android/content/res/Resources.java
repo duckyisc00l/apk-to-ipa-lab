@@ -117,6 +117,8 @@ public class Resources {
     public final Theme newTheme() { return new Theme(); }
     public final void flushLayoutCache() {}
 
+    public TypedArray obtainAttributes(android.util.AttributeSet set, int[] attrs) { return TypedArray.lab$plain(this, Attrs.of(set), attrs); }
+
     public final class Theme {
         public String lab$style;
         public void applyStyle(int resId, boolean force) { String[] n = Droid.res.name(resId); if (n != null) lab$style = n[1]; }

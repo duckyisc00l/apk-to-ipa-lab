@@ -38,6 +38,7 @@ public class Notification implements Parcelable {
         public Builder setSubText(CharSequence t) { return this; }
         public Builder setTicker(CharSequence t) { n.tickerText = t; return this; }
         public Builder setSmallIcon(int i) { n.icon = i; return this; }
+        public Builder setSmallIcon(int i, int level) { n.icon = i; return this; }
         public Builder setSmallIcon(Icon i) { return this; }
         public Builder setLargeIcon(Bitmap b) { return this; }
         public Builder setLargeIcon(Icon i) { return this; }
