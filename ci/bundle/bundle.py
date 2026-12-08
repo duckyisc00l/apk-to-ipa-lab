@@ -64,9 +64,10 @@ def split_id(filename, xapk_ids):
     else:
         s = b[:-4]
     s = re.sub(r"^(split_)?config\.", "", s)
-    if s in ("base", "base-master", "master") or b == "base.apk":
+    if s in ("base", "master") or re.fullmatch(r"base-master(_\d+)?", s) or b == "base.apk":
         return "base"
     s = re.sub(r"^base-", "", s)  # bundletool: base-arm64_v8a.apk, base-xxhdpi.apk, base-fr.apk
+    s = re.sub(r"_\d+$", "", s) if b.startswith("base-") else s  # variant number (one_variant kept one set)
     return s.replace("-", "_")
 
 
@@ -128,8 +129,26 @@ def merge(split_dir, out_apk, report):
     report["merge"] = "fallback: base APK plus the splits' files (resource tables NOT joined, split strings/images may be missing)"
 
 
+def one_variant(apk_files, report):
+    """bundletool's split sets hold one full set per Android-version variant (base-master.apk, base-master_2.apk...,
+    base-xxhdpi_2.apk...). Keep only the newest variant's files, so one consistent set is merged."""
+    names = {os.path.basename(f): f for f in apk_files}
+    vs = [int(m.group(1) or 1) for n in names for m in [re.fullmatch(r"base-master(?:_(\d+))?\.apk", n)] if m]
+    if len(vs) < 2:
+        return apk_files
+    v = max(vs)
+    keep = []
+    for n, f in names.items():
+        m = re.fullmatch(r"(.+?)(?:_(\d+))?\.apk", n)
+        if int(m.group(2) or 1) == v:
+            keep.append(f)
+    report["variant"] = f"bundletool variant {v} of {len(vs)} (each variant is a full set for a range of Android versions)"
+    return keep
+
+
 def pick_splits(apk_files, xapk_ids, report):
     """Choose which inner APKs to merge. Returns {split id: path}, base under 'base'."""
+    apk_files = one_variant(apk_files, report)
     by_id = {}
     for f in apk_files:
         sid = split_id(f, xapk_ids)
@@ -243,6 +262,15 @@ def from_aab(path, work, out, report):
         with z.open("universal.apk") as s, open(os.path.join(out, "app.apk"), "wb") as d:
             shutil.copyfileobj(s, d)
     report["merge"] = "bundletool universal APK from the app bundle"
+    ed = tool("apkeditor.jar")
+    if ed:  # bundletool leaves split bookkeeping in the manifest; APKEditor's merge of the one APK clears it
+        d = os.path.join(work, "u")
+        os.makedirs(d, exist_ok=True)
+        shutil.copy(os.path.join(out, "app.apk"), os.path.join(d, "base.apk"))
+        r = subprocess.run(["java", "-jar", ed, "m", "-i", d, "-o", os.path.join(work, "clean.apk"), "-f"], capture_output=True, text=True)
+        if r.returncode == 0 and zipfile.is_zipfile(os.path.join(work, "clean.apk")):
+            shutil.copy(os.path.join(work, "clean.apk"), os.path.join(out, "app.apk"))
+            report["merge"] += ", manifest cleaned by APKEditor"
 
 
 def mb(n):
@@ -277,6 +305,8 @@ def main():
     if report.get("splits"):
         parts = [f"{s} ({k})" if k != "base" else "base" for s, k in report["splits"].items()]
         lines.append(f"- **Splits merged:** {len(parts)}: " + ", ".join(parts))
+    if report.get("variant"):
+        lines.append(f"- **Variant:** {report['variant']}")
     if report.get("skipped"):
         lines.append("- **Splits left out:** " + ", ".join(report["skipped"]))
     lines.append(f"- **Merge:** {report['merge']}")

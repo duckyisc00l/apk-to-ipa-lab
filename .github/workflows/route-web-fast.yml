@@ -74,7 +74,7 @@ jobs:
           mkdir -p dl out
           if [ -n "$APP_URL" ]; then
             case "$APP_URL" in *.xapk*) EXT=xapk;; *.apkm*) EXT=apkm;; *) EXT=apk;; esac
-            curl -fL --retry 3 -o "dl/app.$EXT" "$APP_URL"
+            mkdir -p dl/app; curl -fL --retry 3 -o "dl/app/app.$EXT" "$APP_URL"   # detect.py reads dl/<app>/<files>
           else
             echo "$APP_REPO" > /tmp/one.txt; CANDIDATES=/tmp/one.txt MAX_GAMES=1 python3 ci/scout.py
           fi

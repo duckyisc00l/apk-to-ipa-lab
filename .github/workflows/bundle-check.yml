@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ["ci/bundle/**", ".github/workflows/bundle-check.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -21,6 +21,13 @@ jobs:
       - run: pip install --quiet cairosvg pillow
       - name: Split packages in, one APK out
         run: ci/bundle/check.sh work
+      - name: Keep the test packages as samples (release bundle-samples), for apk-lab runs
+        if: success()
+        run: |
+          R="${{ github.repository }}"
+          gh release view bundle-samples -R "$R" > /dev/null 2>&1 || gh release create bundle-samples -R "$R" --prerelease --title bundle-samples \
+            --notes "Split packages of the Lab Check app made by bundle-check.yml, to test apk-lab with: apk = bundle-samples/LabCheck.xapk"
+          gh release upload bundle-samples work/pkgs/LabCheck.xapk work/pkgs/LabCheck.apkm work/pkgs/LabCheck.apks work/pkgs/LabCheck.aab --clobber -R "$R"
       - name: Report
         if: always()
         run: cat work/check.md >> "$GITHUB_STEP_SUMMARY"

@@ -63,8 +63,9 @@ echo "### The split set bundletool made" >> "$MD"; echo '```' >> "$MD"; unzip -l
 X="$S/x"; mkdir -p "$X"; (cd "$X" && unzip -q "$P/LabCheck.apks" 'splits/*')
 mkdir -p "$S/xapk/Android/obb/lab.droid.check" "$S/apkm"
 IDS=""
-for f in "$X"/splits/*.apk; do
+for f in "$X"/splits/*.apk; do  # one variant, as a phone's XAPK/APKM holds (the _2, _3... files are other variants)
   b=$(basename "$f" .apk); id=${b#base-}
+  case "$id" in *_[0-9]) continue ;; esac
   if [ "$id" = master ]; then n=base.apk; id=base; else n="config.$id.apk"; id="config.$id"; fi
   cp "$f" "$S/xapk/$n"; cp "$f" "$S/apkm/${n/config./split_config.}"
   IDS="$IDS{\"file\":\"$n\",\"id\":\"$id\"},"
@@ -92,7 +93,9 @@ for f in LabCheck.xapk LabCheck.apkm LabCheck.apks LabCheck.aab Misnamed.apk; do
   if [ "$f" != LabCheck.aab ]; then  # a universal APK from bundletool keeps every CPU; split sets keep only arm64
     grep -q "lib/armeabi-v7a/" "$O.ls" && bad "$f: 32-bit library was kept" || ok "$f: other CPUs left out"
   fi
-  grep -qiE "isSplitRequired|requiredSplitTypes|com.android.vending.splits" "$O.man" && bad "$f: manifest still asks for splits" || ok "$f: manifest needs no splits"
+  if grep -qiE "isSplitRequired|requiredSplitTypes|com.android.vending.splits" "$O.man"; then
+    bad "$f: manifest still asks for splits: $(grep -iE 'isSplitRequired|requiredSplitTypes|com.android.vending.splits' "$O.man" | head -3 | tr -s ' ' | tr '\n' ' ')"
+  else ok "$f: manifest needs no splits"; fi
   case "$f" in *xapk|Misnamed.apk) [ -s "$O/obb/main.3.lab.droid.check.obb" ] && ok "$f: OBB pulled out ($(du -k "$O/obb/main.3.lab.droid.check.obb" | cut -f1) KB)" || bad "$f: OBB missing" ;; esac
 done
 

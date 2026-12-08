@@ -12,8 +12,8 @@ run-name: "APK to IPA: ${{ inputs.name || inputs.apk || 'newest inbox file' }}"
 on:
   workflow_dispatch:
     inputs:
-      apk: { required: false, default: "", description: "APK/XAPK/APKM/APKS/AAB link, gh:owner/repo, fdroid:package.id, tag/file, a file in the inbox release, or blank = newest inbox file" }
-      name: { required: false, default: "", description: "short app name, letters and digits (blank = from the file name)" }
+      apk: { required: false, default: "", description: "APK/XAPK/APKM/APKS/AAB link, gh:owner/repo, testapp, fdroid:package.id, tag/file, a file in the inbox release, or blank = newest inbox file" }
+      name: { required: false, default: "", description: "short app name, letters and digits (blank = the app's own name)" }
       go: { default: "true", description: "build the IPA (false = only report what the app is built with)" }
 permissions:
   contents: write
@@ -36,6 +36,8 @@ jobs:
       obb: ${{ steps.what.outputs.obb }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
       - name: Get the APK
         run: |
           REPO="${{ github.repository }}"
@@ -44,17 +46,15 @@ jobs:
             [ -n "$APK_IN" ] || { echo "::error::No apk given and the inbox release has no APK. Upload one to the inbox release, or give a link."; exit 1; }
             echo "Newest file in the inbox release: $APK_IN"
           fi
-          # name: the one given, else the file name (letters and digits only)
-          N=$(printf '%s' "$NAME_IN" | tr -cd 'A-Za-z0-9')
-          if [ -z "$N" ]; then
-            B="${APK_IN%%\?*}"; B="${B##*/}"; B="${B##*:}"; B="${B%.*}"; B="${B##*.}"
-            N=$(printf '%s' "$B" | tr -cd 'A-Za-z0-9' | cut -c1-24)
-          fi
-          N=${N:-App}
+          # name from the file for now (the app's own label replaces it once the APK is open, unless a name was given)
+          B="${APK_IN%%\?*}"; B="${B##*/}"; B="${B##*:}"
+          case "$(printf '%s' "$B" | tr 'A-Z' 'a-z')" in *.apk|*.xapk|*.apkm|*.apks|*.aab|*.zip) B="${B%.*}" ;; esac
+          B="${B##*.}"; FILEN=$(printf '%s' "$B" | tr -cd 'A-Za-z0-9' | cut -c1-24)
           case "$(printf '%s' "${APK_IN%%\?*}" | tr 'A-Z' 'a-z')" in *.xapk) EXT=xapk;; *.apkm) EXT=apkm;; *.apks) EXT=apks;; *.aab) EXT=aab;; *.zip) EXT=zip;; *) EXT=apk;; esac
-          echo "N=$N" >> $GITHUB_ENV; echo "EXT=$EXT" >> $GITHUB_ENV
-          mkdir -p in; F="in/$N.$EXT"
+          echo "FILEN=${FILEN:-App}" >> $GITHUB_ENV; echo "EXT=$EXT" >> $GITHUB_ENV
+          mkdir -p in; F="in/input.$EXT"
           case "$APK_IN" in
+            testapp) ci/droid/testapp/build-apk.sh "$F" ;;
             http*) curl -sSfL --retry 3 -o "$F" "$APK_IN" ;;
             gh:*) R="${APK_IN#gh:}"; mkdir -p /tmp/ghr
                   for t in $(gh api "repos/$R/releases?per_page=10" --jq '.[] | select([.assets[].name | endswith(".apk")] | any) | .tag_name' | head -1); do
@@ -70,12 +70,19 @@ jobs:
             *) gh release download inbox -p "$APK_IN" -O "$F" -R "$REPO" ;;
           esac
           ls -la in
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: "17" }
       - name: One APK from any package (APK, XAPK, APKM, APKS, AAB)
         run: |
           ci/bundle/tools.sh
-          python3 ci/bundle/bundle.py "in/$N.$EXT" bundle | tee bundle.md
+          python3 ci/bundle/bundle.py "in/input.$EXT" bundle | tee bundle.md
+          N=$(printf '%s' "$NAME_IN" | tr -cd 'A-Za-z0-9')
+          if [ -z "$N" ]; then  # the app's own name, as its launcher shows it
+            AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2
+            L=$("$AAPT2" dump badging bundle/app.apk 2>/dev/null | sed -n "s/^application-label:'\(.*\)'$/\1/p" | head -1)
+            N=$(printf '%s' "$L" | tr -cd 'A-Za-z0-9' | cut -c1-24)
+            [ -n "$L" ] && echo "App label: $L"
+          fi
+          N=${N:-$FILEN}; echo "N=$N" >> $GITHUB_ENV
+          mv "in/input.$EXT" "in/$N.$EXT"
           mkdir -p "dl/$N"; cp bundle/app.apk "dl/$N/$N.apk"
           [ -d bundle/obb ] && cp bundle/obb/* "dl/$N/" || true
           ls -la "dl/$N"
