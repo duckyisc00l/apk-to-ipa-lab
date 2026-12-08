@@ -332,7 +332,7 @@ public class MainActivity extends Activity {
             long now = System.nanoTime();
             // steady state: 1 s after the first frame or after any pause (an alert up, the app in the background: frames stop),
             // then time 3 s of unbroken drawing
-            if (start == 0 || (!timed && last != 0 && now - last > 250_000_000L)) { start = now; first = 0; frames = 0; worst = 0; drawNs = 0; drawn = 0; }
+            if (start == 0 || (!timed && last != 0 && now - last > 1_000_000_000L)) { start = now; first = 0; frames = 0; worst = 0; drawNs = 0; drawn = 0; }
             if (!timed && now - start >= 1_000_000_000L) {
                 if (first == 0) first = now; else { worst = Math.max(worst, now - last); frames++; }
                 if (now - first > 3_000_000_000L) {   // ~506 GL calls a frame
