@@ -1,13 +1,18 @@
-# Ext Check (Play services, push, billing, maps, GL, links) in the iPhone Simulator: answer iPhone's permission
-# prompts the way a person would, then let the checks run; results are in sim-console.log (I/ExtCheck lines)
-wait 3
-shot prompt
+# Ext Check (Play services, push, billing, maps, GL, links) in the iPhone Simulator. The steps start after the
+# first 40 s watch, when the app has already opened its test link in Safari; so answer iPhone's permission prompts
+# the way a person would, then start the app again so every check runs with the permissions given. Results are in
+# sim-console.log (I/ExtCheck lines; the second launch's are the ones that count).
+wait 1
+trytap Allow While Using App
+trytap Allow
+relaunch
+wait 2
 trytap Allow While Using App
 wait 2
 trytap Allow
 wait 2
 trytap Allow
-wait 6
+wait 8
 shot checks
-wait 10
+wait 14
 shot later
