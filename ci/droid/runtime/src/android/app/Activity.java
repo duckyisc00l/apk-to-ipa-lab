@@ -52,7 +52,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         super.setTheme(resid);
         { String[] tn = Droid.res.name(resid); if (tn != null) Droid.res.activityTheme = tn[1]; }
         String[] n = Droid.res.name(resid);
-        if (mWindow != null && n != null && !lab$contentSet) mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1]));
+        if (mWindow != null && n != null && !lab$contentSet) { mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1])); mWindow.lab$themeChanged(); }
     }
     Map<String, Object> lab$info() { return Res.map(Res.map(Droid.res.manifest.get("activities")).get(getClass().getName())); }
     boolean lab$wantsActionBar(String theme) {

@@ -69,16 +69,30 @@ public class Window {
             @Override public boolean dispatchTouchEvent(MotionEvent e) { return mCallback != null ? mCallback.dispatchTouchEvent(e) : super.dispatchTouchEvent(e); }
         };
         mDecor.setId(0x01020002 + 0x10);
-        int bg = Droid.res.colorOf(Droid.res.themeAttr("windowBackground"));
-        Object wb = Droid.res.resolve(Droid.res.themeAttr("windowBackground"));
-        if (wb instanceof String && (((String) wb).startsWith("@drawable/") || ((String) wb).startsWith("@mipmap/"))) mDecor.setBackground(Drawables.from((String) wb));
-        else mDecor.setBackgroundColor(bg == 0 ? 0xFFFAFAFA : bg);
+        lab$themeBackground();
         mFrame = new LinearLayout(context); mFrame.setOrientation(LinearLayout.VERTICAL);
         mContent = new FrameLayout(context); mContent.setId(ID_ANDROID_CONTENT);
         mFrame.addView(mContent, new LinearLayout.LayoutParams(-1, 0, 1));
         mDecor.addView(mFrame, new FrameLayout.LayoutParams(-1, -1));
+        lab$themeBars();
+    }
+    private boolean mBgByApp, mStatusByApp;
+    /** the decor's background from the theme's windowBackground */
+    private void lab$themeBackground() {
+        int bg = Droid.res.colorOf(Droid.res.themeAttr("windowBackground"));
+        Object wb = Droid.res.resolve(Droid.res.themeAttr("windowBackground"));
+        if (wb instanceof String && (((String) wb).startsWith("@drawable/") || ((String) wb).startsWith("@mipmap/"))) mDecor.setBackground(Drawables.from((String) wb));
+        else mDecor.setBackgroundColor(bg == 0 ? 0xFFFAFAFA : bg);
+    }
+    private void lab$themeBars() {
         mStatusColor = Droid.res.colorOf(Droid.res.themeAttr("statusBarColor"));
         if (mStatusColor == 0) mStatusColor = Droid.res.colorOf(Droid.res.themeAttr("colorPrimaryDark"));
+    }
+    /** the activity switched theme before its content (a splash theme swapped for the app's): the window follows, as
+     *  Android's window takes its background and bar colours from the theme when the decor is made */
+    public void lab$themeChanged() {
+        if (!mBgByApp) lab$themeBackground();
+        if (!mStatusByApp) { lab$themeBars(); Droid.be.post(new Runnable() { public void run() { lab$systemBars(); } }, 0); }
     }
 
     // ---- action bar ----
@@ -247,7 +261,7 @@ public class Window {
     public void setSoftInputMode(int mode) { mAttrs.softInputMode = mode; }
     public void setElevation(float e) {}
     public void setClipToOutline(boolean c) {}
-    public void setStatusBarColor(int c) { mStatusColor = c; Droid.be.post(new Runnable() { public void run() { lab$systemBars(); } }, 0); }
+    public void setStatusBarColor(int c) { mStatusByApp = true; mStatusColor = c; Droid.be.post(new Runnable() { public void run() { lab$systemBars(); } }, 0); }
     public int getStatusBarColor() { return mStatusColor; }
     public void setNavigationBarColor(int c) { mNavColor = c; }
     public int getNavigationBarColor() { return mNavColor; }
@@ -255,8 +269,8 @@ public class Window {
     public void setStatusBarContrastEnforced(boolean e) {}
     public void setNavigationBarContrastEnforced(boolean e) {}
     public void setDecorFitsSystemWindows(boolean f) {}
-    public void setBackgroundDrawable(Drawable d) { mDecor.setBackground(d); }
-    public void setBackgroundDrawableResource(int resId) { mDecor.setBackground(resId == 0 ? null : mContext.getResources().getDrawable(resId)); }
+    public void setBackgroundDrawable(Drawable d) { mBgByApp = true; mDecor.setBackground(d); }
+    public void setBackgroundDrawableResource(int resId) { mBgByApp = true; mDecor.setBackground(resId == 0 ? null : mContext.getResources().getDrawable(resId)); }
     public void setLocalFocus(boolean has, boolean inTouch) {}
     public void takeKeyEvents(boolean get) {}
     public void setAllowEnterTransitionOverlap(boolean a) {}

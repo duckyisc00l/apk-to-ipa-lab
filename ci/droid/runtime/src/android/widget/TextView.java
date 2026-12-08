@@ -39,7 +39,9 @@ public class TextView extends View {
     public TextView(Context c, AttributeSet a, int s) { this(c, a, s, 0); }
     public TextView(Context c, AttributeSet a, int s, int r) {
         super(c, a, s, r);
-        mTextColor = Droid.res.colorOf(Droid.res.themeAttr("textColorPrimary"));
+        // colours from the theme are the context's: a dark toolbar's theme makes its title white
+        String th = c == null ? null : c.getTheme().lab$style;
+        mTextColor = lab.droid.Drawables.themeColor("?android:attr/textColorPrimary", th);
         if (mTextColor == 0) mTextColor = 0xDE000000;
         mTextSizePx = lab$defaultSizeSp() * Droid.res.density();
         lab$defaults();
@@ -47,7 +49,7 @@ public class TextView extends View {
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             if (at.has("textSize")) mTextSizePx = at.dimen("textSize", mTextSizePx);
-            if (at.has("textColor")) { mTextColor = at.color("textColor", mTextColor); }
+            if (at.has("textColor")) { String tv = at.get("textColor"); mTextColor = tv != null && tv.startsWith("?") ? lab.droid.Drawables.themeColor(tv, th) : at.color("textColor", mTextColor); }
             if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
             Object st = at.resolved("textStyle");
             lab$applyFont(at.get("fontFamily"), st == null ? null : st.toString(), at.resolved("textFontWeight"));
@@ -252,7 +254,8 @@ public class TextView extends View {
         Map<String, Object> items = new LinkedHashMap<String, Object>(); Droid.res.styleItems(n[1], items, 0);
         Object v;
         if ((v = items.get("android:textSize")) != null) { mTextSizePx = Droid.res.dimen(v); mPaint.setTextSize(mTextSizePx); }
-        if ((v = items.get("android:textColor")) != null) mTextColor = Droid.res.colorOf(v);
+        // ?android:textColorPrimary is white in a dark toolbar's theme and dark elsewhere: resolve it in the context's theme
+        if ((v = items.get("android:textColor")) != null) { Context tc = c != null ? c : getContext(); mTextColor = lab.droid.Drawables.themeColor(v.toString(), tc == null ? null : tc.getTheme().lab$style); }
         Object fam = items.get("android:fontFamily"); if (fam == null) fam = items.get("fontFamily");
         Object st = items.get("android:textStyle");
         lab$applyFont(fam == null ? null : fam.toString(), st == null ? null : st.toString(), items.get("android:textFontWeight"));

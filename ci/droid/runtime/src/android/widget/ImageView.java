@@ -31,7 +31,7 @@ public class ImageView extends View {
             mAdjust = at.bool("adjustViewBounds", false);
             if (at.has("maxWidth")) mMaxW = Math.round(at.dimen("maxWidth", 0));
             if (at.has("maxHeight")) mMaxH = Math.round(at.dimen("maxHeight", 0));
-            if (at.has("tint") && mDrawable != null) mDrawable.setTint(at.color("tint", 0));
+            if (at.has("tint") && mDrawable != null) { String tv = at.get("tint"); int tc = tv != null && tv.startsWith("?") ? Drawables.themeColor(tv, c.getTheme().lab$style) : at.color("tint", 0); mDrawable.setTint(tc); }
         }
     }
     static ScaleType lab$scale(String s) {
