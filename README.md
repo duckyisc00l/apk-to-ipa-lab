@@ -58,3 +58,7 @@ claude mcp add apk2ipa -e GH_TOKEN=<your token> -- python3 /path/to/apk-to-ipa-l
 Any MCP client works the same way: command `python3`, argument the script's path, `GH_TOKEN` in its environment.
 An agent calls `convert_apk`, then `get_conversion_status` until `done` is true; `ipa_url` is the IPA. Each run's
 `deliver` job also leaves one JSON line (a check-run annotation titled `apk2ipa-result`) for other tools to read.
+
+## Licence
+
+The lab is under the [MIT licence](LICENSE). A few files come from other projects and keep their own licences; they're listed in [THIRD_PARTY.md](THIRD_PARTY.md), along with what that means for the apps you convert.
