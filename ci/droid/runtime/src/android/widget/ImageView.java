@@ -41,8 +41,13 @@ public class ImageView extends View {
     }
     @Override protected String lab$kind() { return "image"; }
     @Override protected void lab$initNative(NView n) { super.lab$initNative(n); lab$pushImage(); }
+    /** the drawable is layered (a shape behind an icon, an inset dot): drawn by onDraw, not as one image */
+    private boolean lab$drawn;
     void lab$pushImage() {
         if (!lab$hasNative()) return;
+        boolean drawn = mDrawable instanceof LayerDrawable && ((LayerDrawable) mDrawable).lab$needsDraw();
+        if (drawn || lab$drawn) { lab$drawn = drawn; nv().setOwnerDraws(drawn); }
+        if (drawn) { nv().setImage(null, 0, 0); nv().invalidate(); if (mAlpha != 255) nv().setAlpha(mAlpha / 255f); return; }
         Bg bg = Drawables.toBg(mDrawable);
         if (bg != null && bg.image != null) nv().setImage(bg.image, mScale.ordinal(), bg.tint);
         else { nv().setImage(null, 0, 0); if (bg != null && getBackground() == null) nv().setBackground(bg); }
@@ -79,6 +84,31 @@ public class ImageView extends View {
     public Matrix getImageMatrix() { return new Matrix(); }
     public void setCropToPadding(boolean c) {}
     public void setBaseline(int b) {}
+
+    /** as Android's ImageView: the drawable placed by the scale type inside the padding (only layered drawables come here) */
+    @Override protected void onDraw(Canvas c) {
+        if (!lab$drawn || mDrawable == null) return;
+        int l = getPaddingLeft(), t = getPaddingTop(), aw = getWidth() - l - getPaddingRight(), ah = getHeight() - t - getPaddingBottom();
+        if (aw <= 0 || ah <= 0) return;
+        int iw = mDrawable.getIntrinsicWidth(), ih = mDrawable.getIntrinsicHeight();
+        float dw = aw, dh = ah;
+        if (iw > 0 && ih > 0 && mScale != ScaleType.FIT_XY) {
+            float fx = aw / (float) iw, fy = ah / (float) ih, sc;
+            switch (mScale) {
+                case MATRIX: case CENTER: sc = 1; break;
+                case CENTER_CROP: sc = Math.max(fx, fy); break;
+                case CENTER_INSIDE: sc = Math.min(1, Math.min(fx, fy)); break;
+                default: sc = Math.min(fx, fy);
+            }
+            dw = iw * sc; dh = ih * sc;
+        }
+        boolean start = mScale == ScaleType.FIT_START || mScale == ScaleType.MATRIX, end = mScale == ScaleType.FIT_END;
+        float x = l + (start ? 0 : end ? aw - dw : (aw - dw) / 2), y = t + (start ? 0 : end ? ah - dh : (ah - dh) / 2);
+        int save = c.save(); c.clipRect(l, t, l + aw, t + ah);
+        mDrawable.setBounds(Math.round(x), Math.round(y), Math.round(x + dw), Math.round(y + dh));
+        mDrawable.draw(c);
+        c.restoreToCount(save);
+    }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         int dw = mDrawable == null ? 0 : Math.max(0, mDrawable.getIntrinsicWidth()), dh = mDrawable == null ? 0 : Math.max(0, mDrawable.getIntrinsicHeight());

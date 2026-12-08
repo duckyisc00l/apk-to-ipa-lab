@@ -31,6 +31,8 @@ public interface NView {
     void setTint(int argb);
     /** canvas views: redraw by calling owner.draw(Canvas) */
     void invalidate();
+    /** an image view whose picture is more than one image (a layered drawable): the owner draws it, as a canvas view */
+    void setOwnerDraws(boolean b);
     /** canvas views and any view with an OnTouchListener: touch callbacks (action, x, y in view pixels) */
     void setTouchSink(TouchSink sink);
 

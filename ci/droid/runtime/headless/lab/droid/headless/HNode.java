@@ -28,6 +28,7 @@ final class HNode extends Node {
         if (kind.equals("check") || kind.equals("switch") || kind.equals("radio")) b.append(checked ? " (on)" : " (off)");
         if (bg != null && (bg.color >>> 24) != 0) b.append(" bg=#").append(Integer.toHexString(bg.color));
         if (image != null) b.append(" img=").append(new File(image).getName()).append(imageTint == 0 ? "" : " tint=#" + Integer.toHexString(imageTint));
+        if (ownerDraws) b.append(" drawn");
         if (alpha < 1) b.append(" alpha=").append(alpha);
         if (sx != 0 || sy != 0) b.append(" scrolled=").append(sx).append(',').append(sy);
         if (scaleX != 1 || scaleY != 1 || rot != 0) b.append(" transform=").append(scaleX).append('/').append(scaleY).append('/').append(rot);
@@ -43,7 +44,7 @@ final class HNode extends Node {
         if (alpha < 1) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
         if (scaleX != 1 || scaleY != 1 || rot != 0) { g.translate(w / 2.0, h / 2.0); g.rotate(Math.toRadians(rot)); g.scale(scaleX, scaleY); g.translate(-w / 2.0, -h / 2.0); }
         Painter.paint(this, new AwtCanvas(g, be), be.density(), false);
-        if (kind.equals("canvas") && owner != null) owner.lab$drawNative(new AwtCanvas(g, be));
+        if ((kind.equals("canvas") || ownerDraws) && owner != null) owner.lab$drawNative(new AwtCanvas(g, be));
         Shape clip = g.getClip();
         if (kind.equals("scroll") || kind.equals("hscroll")) g.clipRect(0, 0, w, h);
         g.translate(-sx, -sy);

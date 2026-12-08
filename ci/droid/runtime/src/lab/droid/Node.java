@@ -64,6 +64,8 @@ public abstract class Node implements NView {
     public void setOnChange(Runnable r) { onChange = r; onHandlers(); }
     public void setTint(int argb) { tint = argb; onLook(); }
     public void invalidate() { onLook(); }
+    public boolean ownerDraws;
+    public void setOwnerDraws(boolean b) { if (ownerDraws != b) { ownerDraws = b; onLook(); } }
     public void setTouchSink(TouchSink s) { sink = s; onHandlers(); }
 
     public boolean isToggle() { return kind.equals("check") || kind.equals("switch") || kind.equals("radio"); }

@@ -33,6 +33,17 @@ public class LayerDrawable extends Drawable implements Drawable.Callback {
         for (int i = 0; i < mLayers.size(); i++) { Drawable d = mLayers.get(i); if (d == null) continue; int[] in = mInsets.get(i); d.setBounds(b.left + in[0], b.top + in[1], b.right - in[2], b.bottom - in[3]); d.draw(c); }
     }
     public void setAlpha(int a) { for (Drawable d : mLayers) if (d != null) d.setAlpha(a); lab$alpha(a); }
+    @Override public void setTint(int t) { for (Drawable d : mLayers) if (d != null) d.setTint(t); super.setTint(t); }
+    /** more than one layer shows, or a layer is inset: one background or image can't show it, so the view draws it */
+    public boolean lab$needsDraw() {
+        int shown = 0; boolean inset = false;
+        for (int i = 0; i < mLayers.size(); i++) {
+            Drawable d = mLayers.get(i); Bg b = d == null ? null : d.lab$bg();
+            if (b == null || b.image == null && (b.color >>> 24) == 0 && b.strokeWidth == 0) continue;
+            shown++; int[] in = mInsets.get(i); if (in[0] != 0 || in[1] != 0 || in[2] != 0 || in[3] != 0) inset = true;
+        }
+        return shown > 1 || inset;
+    }
     public void setColorFilter(ColorFilter cf) { for (Drawable d : mLayers) if (d != null) d.setColorFilter(cf); }
     public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     public int getIntrinsicWidth() { int w = -1; for (int i = 0; i < mLayers.size(); i++) if (mLayers.get(i) != null) w = Math.max(w, mLayers.get(i).getIntrinsicWidth() + mInsets.get(i)[0] + mInsets.get(i)[2]); return w; }

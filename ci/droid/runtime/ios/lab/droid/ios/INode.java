@@ -185,7 +185,7 @@ final class INode extends Node {
             boolean nativeText = n.field != null || n.area != null;
             Painter.paint(n, c, n.d(), nativeText);
             if (n.pressed && n.onTap != null && !n.isToggle()) c.rect(0, 0, n.w, n.h, n.bg != null ? n.bg.radius : 0, 0x1F000000, 0, 0);  // Android's press ripple, simplified
-            if (n.kind.equals("canvas") && n.owner != null) n.owner.lab$drawNative(c);
+            if ((n.kind.equals("canvas") || n.ownerDraws) && n.owner != null) n.owner.lab$drawNative(c);
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text
         @org.robovm.objc.annotation.Method(selector = "isAccessibilityElement")
