@@ -36,6 +36,13 @@ public final class Attrs implements android.util.AttributeSet {
         if (own != null) for (Map.Entry<String, Object> e : own.entrySet()) map.put(e.getKey(), String.valueOf(e.getValue()));
     }
 
+    /** the runtime's attributes behind any AttributeSet: itself, or the current tag of a resource parser */
+    public static Attrs of(android.util.AttributeSet set) {
+        if (set instanceof Attrs) return (Attrs) set;
+        if (set instanceof TreeParser) return ((TreeParser) set).lab$attrs();
+        return null;
+    }
+
     /** value by bare name: android:, then app:, then bare */
     public String get(String n) {
         String v = map.get("android:" + n); if (v != null) return v;

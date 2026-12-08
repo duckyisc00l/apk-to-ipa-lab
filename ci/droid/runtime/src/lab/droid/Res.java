@@ -15,6 +15,8 @@ public final class Res {
     public final Map<String, Map<String, Object>> values = new HashMap<String, Map<String, Object>>();
     public final Map<String, Object> layouts, drawables, styles, manifest, xml;
     public final Map<Integer, String> androidAttrs = new HashMap<Integer, String>();
+    /** android.R ids by "type/name" (framework resources the app refers to as @android:type/name) */
+    public final Map<String, Integer> androidByName = new HashMap<String, Integer>();
     public final String pkg;
     float density = 3f;
     public float density() { return density; }
@@ -36,6 +38,7 @@ public final class Res {
         manifest = map(m.get("manifest")); xml = new HashMap<String, Object>(map(m.get("xml")));
         xml.put("android", map(m.get("android"))); xml.put("files", map(m.get("files"))); xml.put("extensions", m.get("extensions"));
         for (Map.Entry<String, Object> e : map(m.get("attrs")).entrySet()) androidAttrs.put((int) Long.parseLong(e.getKey()), str(e.getValue()));
+        for (Map.Entry<String, Object> e : map(m.get("android")).entrySet()) androidByName.put(str(e.getValue()), (int) Long.parseLong(e.getKey()));
     }
     @SuppressWarnings("unchecked") public static Map<String, Object> map(Object o) { return o == null ? new HashMap<String, Object>() : (Map<String, Object>) o; }
     public static String str(Object o) { return o == null ? null : o.toString(); }
@@ -57,7 +60,8 @@ public final class Res {
     }
     /** "@type/name", "@+id/name", "@android:type/name" -> id (0 if unknown) */
     public int refId(String ref) {
-        if (ref == null || !ref.startsWith("@") || ref.startsWith("@android:") || ref.equals("@null")) return 0;
+        if (ref == null || !ref.startsWith("@") || ref.equals("@null")) return 0;
+        if (ref.startsWith("@android:")) { Integer a = androidByName.get(ref.substring(9)); return a == null ? 0 : a; }
         String r = ref.substring(ref.startsWith("@+") ? 2 : 1);
         int p = r.indexOf(':'); if (p >= 0) r = r.substring(p + 1);
         int s = r.indexOf('/'); if (s < 0) return 0;
@@ -92,6 +96,16 @@ public final class Res {
         if (tn.startsWith("color/holo_green")) return "#FF99CC00";
         if (tn.startsWith("color/holo_orange")) return "#FFFFBB33";
         if (tn.equals("color/darker_gray")) return "#FFAAAAAA";
+        // Material light/dark text and background colours (the defaults of the framework's selectors)
+        if (tn.startsWith("color/primary_text_light")) return "#DE000000";
+        if (tn.startsWith("color/secondary_text_light")) return "#8A000000";
+        if (tn.startsWith("color/tertiary_text_light")) return "#61000000";
+        if (tn.startsWith("color/primary_text_dark")) return "#FFFFFFFF";
+        if (tn.startsWith("color/secondary_text_dark")) return "#B3FFFFFF";
+        if (tn.startsWith("color/tertiary_text_dark")) return "#80FFFFFF";
+        if (tn.equals("color/background_light")) return "#FFFFFFFF";
+        if (tn.equals("color/background_dark")) return "#FF000000";
+        if (tn.equals("color/holo_purple")) return "#FFAA66CC";
         if (tn.equals("string/ok")) return "OK";
         if (tn.equals("string/cancel")) return "Cancel";
         if (tn.equals("string/yes")) return "Yes";
@@ -107,8 +121,10 @@ public final class Res {
         if (name.equals("colorPrimary")) return "#FF6200EE";
         if (name.equals("colorPrimaryDark") || name.equals("colorPrimaryVariant")) return "#FF3700B3";
         if (name.equals("colorAccent") || name.equals("colorSecondary")) return "#FF03DAC5";
-        if (name.equals("textColorPrimary")) return "#DE000000";
-        if (name.equals("textColorSecondary")) return "#8A000000";
+        // as the framework's light theme: references (apps ask for their resource ids, e.g. Material's navigation bar)
+        if (name.equals("textColorPrimary")) return "@android:color/primary_text_light";
+        if (name.equals("textColorSecondary")) return "@android:color/secondary_text_light";
+        if (name.equals("textColorTertiary")) return "@android:color/tertiary_text_light";
         if (name.equals("windowBackground") || name.equals("colorBackground")) return "#FFFAFAFA";
         return null;
     }
@@ -237,6 +253,17 @@ public final class Res {
     public float dimen(int id) { String[] n = ids.get(id); return n == null ? 0 : dimen("@" + n[0] + "/" + n[1]); }
     public int integer(int id) { String[] n = ids.get(id); if (n == null) return 0; Object v = resolve("@" + n[0] + "/" + n[1]); return v == null ? 0 : parseInt(v.toString()); }
     public boolean bool(int id) { String[] n = ids.get(id); if (n == null) return false; Object v = resolve("@" + n[0] + "/" + n[1]); return v != null && "true".equals(v.toString()); }
+    /** an enum or flag attribute's value by name ("disjoint", "start|top"); null if the attr has no such names */
+    @SuppressWarnings("unchecked")
+    public Integer attrSymbol(int attrId, String s) {
+        String attr = androidAttrs.get(attrId);
+        if (attr == null) { String[] n = name(attrId); if (n == null) return null; attr = n[1]; }
+        Object m = map(values.get("attrsym")).get(attr);
+        if (!(m instanceof Map)) return null;
+        int r = 0; boolean any = false;
+        for (String part : s.split("\\|")) { Object v = ((Map<String, Object>) m).get(part.trim()); if (v instanceof Number) { r |= ((Number) v).intValue(); any = true; } }
+        return any ? r : null;
+    }
     public static int parseInt(String s) {
         try { s = s.trim(); if (s.startsWith("0x") || s.startsWith("0X")) return (int) Long.parseLong(s.substring(2), 16); return (int) Double.parseDouble(s); }
         catch (NumberFormatException e) { return 0; }

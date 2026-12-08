@@ -89,6 +89,9 @@ public class AutoStub {
         String d = declarer(owner, member, new HashSet<String>());
         if (d == null || !framework(d)) return;
         if (!runtime.containsKey(d)) { needClass(d); return; }       // generated classes get every member
+        // owner is a class the runtime lacks (it gets generated) but the declaring class is the runtime's and has it:
+        // nothing to add (adding it again would put a second copy in the class, which MobiVM refuses)
+        if (inRuntime(d, member, new HashSet<String>())) return;
         Cls a = android.get(d);
         M m = (member.indexOf(':') > 0 ? a.fields : a.methods).get(member);
         addMembers.computeIfAbsent(d, k -> new LinkedHashMap<String, M>()).put(member, m);

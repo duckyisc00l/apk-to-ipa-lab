@@ -50,6 +50,7 @@ public final class Droid {
             app = a != null ? a : new Application();
         }});
         if (app == null) app = new Application();
+        startProviders();
         Extensions.startAll((java.util.List<Object>) res.xml.get("extensions"));
         screen = new FrameLayout(app);
         screen.setBackgroundColor(0xFFFFFFFF);
@@ -62,11 +63,33 @@ public final class Droid {
         launch(i, -1, null);
     }
 
+    /** the manifest's content providers, created and attached before Application.onCreate as Android does (AndroidX App Startup runs from one) */
+    static void startProviders() {
+        List<Map.Entry<String, Object>> ps = new ArrayList<Map.Entry<String, Object>>();
+        for (Map.Entry<String, Object> e : Res.map(res.manifest.get("components")).entrySet())
+            if ("provider".equals(Res.str(Res.map(e.getValue()).get("kind"))) && !"false".equals(Res.str(Res.map(e.getValue()).get("enabled")))) ps.add(e);
+        Collections.sort(ps, new Comparator<Map.Entry<String, Object>>() { public int compare(Map.Entry<String, Object> a, Map.Entry<String, Object> b) {
+            return Res.parseInt(String.valueOf(Res.map(b.getValue()).get("initOrder") == null ? "0" : Res.map(b.getValue()).get("initOrder")))
+                 - Res.parseInt(String.valueOf(Res.map(a.getValue()).get("initOrder") == null ? "0" : Res.map(a.getValue()).get("initOrder"))); } });
+        for (final Map.Entry<String, Object> e : ps) {
+            guard("provider " + e.getKey(), new Runnable() { public void run() {
+                android.content.ContentProvider p;
+                try { p = (android.content.ContentProvider) Class.forName(e.getKey()).newInstance(); }
+                catch (Throwable t) { log("droid: provider " + e.getKey() + " not created: " + t); return; }
+                android.content.pm.ProviderInfo info;
+                try { info = app.getPackageManager().getProviderInfo(new ComponentName(res.pkg, e.getKey()), android.content.pm.PackageManager.GET_META_DATA); }
+                catch (Throwable t) { info = new android.content.pm.ProviderInfo(); info.name = e.getKey(); info.packageName = res.pkg; }
+                android.content.ContentResolver.lab$register(info.authority, p);
+                p.attachInfo(app, info);
+            }});
+        }
+    }
+
     public static Activity top() { return stack.isEmpty() ? null : stack.get(stack.size() - 1); }
 
     public static void back() {
         final Activity a = top(); if (a == null) return;
-        guard("onBackPressed", new Runnable() { public void run() { a.onBackPressed(); } });
+        guard("onBackPressed", new Runnable() { public void run() { a.lab$back(); } });
     }
 
     /** start the activity an Intent names (or open its URL outside the app) */
@@ -188,18 +211,25 @@ public final class Droid {
         return 0xFFFAFAFA;
     }
 
+    private static final Map<String, Integer> reported = new HashMap<String, Integer>();
+    private static int overlays;
     public static void report(String what, Throwable t) {
+        // the same error again (a layout that keeps failing): log it a few times, show it once, never loop
+        String keyOf = what + ": " + t;
+        Integer seen = reported.get(keyOf); reported.put(keyOf, seen == null ? 1 : seen + 1);
+        if (seen != null) { if (seen < 3 || seen % 1000 == 0) log("droid-crash: " + what + " (again, x" + (seen + 1) + "): " + t); return; }
         StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw));
         log("droid-crash: " + what + ": " + sw);
         try {
-            if (screen == null) return;
+            if (screen == null || overlays >= 2) return;
+            overlays++;
             TextView tv = new TextView(app);
             String s = sw.toString(); if (s.length() > 1800) s = s.substring(0, 1800) + "...";
             tv.setText("The app hit an error (" + what + "):\n\n" + s + "\n\nTap to dismiss.");
             tv.setTextSize(11); tv.setTextColor(0xFFFFFFFF); tv.setBackgroundColor(0xE0300000);
             int p = (int) (16 * res.density); tv.setPadding(p, p * 3, p, p);
             final TextView ref = tv;
-            tv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { removeOverlay(ref); } });
+            tv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { overlays--; removeOverlay(ref); } });
             addOverlay(tv);
         } catch (Throwable ignored) {}
     }

@@ -11,7 +11,7 @@ public final class Services {
     private static final Map<ServiceConnection, Object[]> sBound = new HashMap<ServiceConnection, Object[]>();
     private static int sStartId;
     private static String name(Intent i) { return i.getComponent() == null ? null : i.getComponent().getClassName(); }
-    static Service get(String cls) {
+    public static Service get(String cls) {
         Service s = sRunning.get(cls);
         if (s != null) return s;
         try { s = (Service) Class.forName(cls).newInstance(); } catch (Throwable t) { Droid.log("droid: can't create service " + cls + ": " + t); return null; }

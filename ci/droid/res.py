@@ -104,9 +104,9 @@ class Builder:
             if tag == "eat-comment" or tag == "skip": continue
             if tag in ("declare-styleable",):
                 for a in e:
-                    if a.tag == "attr" and a.get("name") and not a.get("name").startswith("android:"): self.id_for("attr", a.get("name"))
+                    if a.tag == "attr" and a.get("name") and not a.get("name").startswith("android:"): self.id_for("attr", a.get("name")); self.attr_symbols(a)
                 continue
-            if tag == "attr": self.id_for("attr", name); continue
+            if tag == "attr": self.id_for("attr", name); self.attr_symbols(e); continue
             if tag == "style":
                 items = {}
                 for it in e:
@@ -125,6 +125,16 @@ class Builder:
             self.values.setdefault(tag, {})[name] = val
             self.id_for(tag, name)
 
+    def attr_symbols(self, a):
+        """an attr's <enum>/<flag> names and values, so "disjoint" or "start|top" read as numbers"""
+        syms = {}
+        for k in a:
+            if k.tag in ("enum", "flag") and k.get("name") is not None and k.get("value") is not None:
+                v = k.get("value").strip()
+                try: syms[k.get("name")] = int(v, 16) if v.lower().startswith("0x") else int(v)
+                except ValueError: pass
+        if syms: self.values.setdefault("attrsym", {})[a.get("name")] = syms
+
     def file_res(self, t, name, path, dens, api):
         """choose the best file per name: highest api (<=34), then highest density"""
         key = (t, name)
@@ -139,7 +149,7 @@ class Builder:
             tr = tree(ET.parse(path).getroot()); self.walk_ids(tr)
             if tr["tag"] in ("vector", "animated-vector"):
                 png = self.vector_png(t, name, path, tr)
-                self.drawables[name] = {"file": png, "d": 3} if png else tr
+                self.drawables[name] = {"file": png, "d": 3, "vector": True} if png else tr
             else:
                 self.drawables[name] = tr
         elif t in ("drawable", "mipmap") and ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
@@ -292,10 +302,10 @@ class Builder:
             m["application"] = full(app.get(NS_A + "name"))
             m["label"] = app.get(NS_A + "label"); m["theme"] = app.get(NS_A + "theme"); m["themeParents"] = chain(app.get(NS_A + "theme"))
             m["icon"] = app.get(NS_A + "icon") or app.get(NS_A + "roundIcon")
-            acts, launcher, receivers, meta = {}, None, {}, {}
+            acts, launcher, receivers, meta, components = {}, None, {}, {}, {}
             for el in app:
                 tag = el.tag; nm = el.get(NS_A + "name")
-                if tag == "meta-data" and nm: meta[nm] = el.get(NS_A + "value") or el.get(NS_A + "resource")
+                if tag == "meta-data" and nm: meta[nm] = el.get(NS_A + "value") if el.get(NS_A + "resource") is None else {"r": el.get(NS_A + "resource")}
                 if tag in ("activity", "activity-alias"):
                     cls = full(el.get(NS_A + "targetActivity") if tag == "activity-alias" else nm)
                     if tag == "activity":
@@ -306,10 +316,23 @@ class Builder:
                         if "android.intent.action.MAIN" in a and "android.intent.category.LAUNCHER" in c and launcher is None: launcher = cls
                 if tag == "receiver":
                     receivers[full(nm)] = [x.get(NS_A + "name") for f in el.findall("intent-filter") for x in f.findall("action")]
+                if tag in ("activity", "service", "receiver", "provider") and nm:
+                    # every component, with its own meta-data (AndroidX reads these: App Startup, locales, WorkManager)
+                    cm = {}
+                    for x in el.findall("meta-data"):
+                        k = x.get(NS_A + "name")
+                        if not k: continue
+                        if x.get(NS_A + "resource") is not None: cm[k] = {"r": x.get(NS_A + "resource")}
+                        else: cm[k] = x.get(NS_A + "value")
+                    c = {"kind": tag, "metaData": cm, "exported": el.get(NS_A + "exported"), "enabled": el.get(NS_A + "enabled"),
+                         "permission": el.get(NS_A + "permission"), "authorities": el.get(NS_A + "authorities"), "process": el.get(NS_A + "process"),
+                         "grantUriPermissions": el.get(NS_A + "grantUriPermissions"), "initOrder": el.get(NS_A + "initOrder"),
+                         "actions": [x.get(NS_A + "name") for f in el.findall("intent-filter") for x in f.findall("action")]}
+                    components[full(nm)] = {k: v for k, v in c.items() if v not in (None, [], {}) or k in ("kind", "metaData")}
             orient = {"portrait": 1, "landscape": 0, "sensorPortrait": 7, "sensorLandscape": 6, "reverseLandscape": 8, "reversePortrait": 9, "userPortrait": 12, "userLandscape": 11}
             for a in acts.values():
                 if "orientation" in a: a["orientation"] = str(orient.get(a["orientation"], a["orientation"]))
-            m.update(activities=acts, launcher=launcher or (next(iter(acts)) if acts else None), receivers=receivers, metaData=meta)
+            m.update(activities=acts, launcher=launcher or (next(iter(acts)) if acts else None), receivers=receivers, metaData=meta, components=components)
         yml = os.path.join(self.src, "apktool.yml")
         if os.path.exists(yml):
             y = open(yml, encoding="utf-8", errors="replace").read()

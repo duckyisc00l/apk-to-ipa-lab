@@ -21,7 +21,8 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         public LayoutParams(int width, int height) { this.width = width; this.height = height; }
         public LayoutParams(LayoutParams source) { this.width = source.width; this.height = source.height; }
         public LayoutParams(Context c, AttributeSet attrs) {
-            if (attrs instanceof Attrs) { width = ((Attrs) attrs).size("layout_width", WRAP_CONTENT); height = ((Attrs) attrs).size("layout_height", WRAP_CONTENT); }
+            Attrs la = Attrs.of(attrs);
+            if (la != null) { width = la.size("layout_width", WRAP_CONTENT); height = la.size("layout_height", WRAP_CONTENT); }
             else { width = WRAP_CONTENT; height = WRAP_CONTENT; }
         }
         LayoutParams() {}
@@ -35,8 +36,8 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         public MarginLayoutParams(LayoutParams s) { super(s); if (s instanceof MarginLayoutParams) { MarginLayoutParams m = (MarginLayoutParams) s; leftMargin = m.leftMargin; topMargin = m.topMargin; rightMargin = m.rightMargin; bottomMargin = m.bottomMargin; } }
         public MarginLayoutParams(Context c, AttributeSet attrs) {
             super(c, attrs);
-            if (attrs instanceof Attrs) {
-                Attrs a = (Attrs) attrs;
+            if (Attrs.of(attrs) != null) {
+                Attrs a = Attrs.of(attrs);
                 float m = a.dimen("layout_margin", -1);
                 float mh = a.dimen("layout_marginHorizontal", m), mv = a.dimen("layout_marginVertical", m);
                 leftMargin = Math.round(a.dimen("layout_marginLeft", a.dimen("layout_marginStart", Math.max(mh, 0))));
@@ -89,10 +90,26 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     }
     protected boolean addViewInLayout(View child, int index, LayoutParams p) { addView(child, index, p); return true; }
     protected boolean addViewInLayout(View child, int index, LayoutParams p, boolean prevent) { return addViewInLayout(child, index, p); }
-    protected void attachViewToParent(View child, int index, LayoutParams p) { addView(child, index, p); }
-    protected void detachViewFromParent(View child) { removeView(child); }
-    protected void detachViewFromParent(int index) { removeViewAt(index); }
-    protected void detachAllViewsFromParent() { removeAllViews(); }
+    // as Android: attach/detach move a child in and out of the list without the add/remove callbacks
+    // (RecyclerView recycles this way; ViewPager2 attaches its RecyclerView so and refuses any other child)
+    protected void attachViewToParent(View child, int index, LayoutParams p) {
+        child.mLayoutParams = p != null ? p : child.mLayoutParams;
+        if (index < 0 || index > mChildren.size()) index = mChildren.size();
+        mChildren.add(index, child);
+        child.mParent = this;
+        lab$nativeParent().add(child.nv());
+        if (lab$attached && !child.lab$attached) lab$attachTree(child, true);
+    }
+    protected void detachViewFromParent(View child) { int i = mChildren.indexOf(child); if (i >= 0) detachViewFromParent(i); }
+    protected void detachViewFromParent(int index) {
+        if (index < 0 || index >= mChildren.size()) return;
+        View c = mChildren.remove(index);
+        lab$nativeParent().remove(c.nv());
+        c.mParent = null;
+    }
+    protected void detachViewsFromParent(int start, int count) { for (int i = 0; i < count; i++) detachViewFromParent(start); }
+    protected void detachAllViewsFromParent() { while (!mChildren.isEmpty()) detachViewFromParent(mChildren.size() - 1); }
+    protected void removeDetachedView(View child, boolean animate) { if (child.lab$attached) lab$attachTree(child, false); }
     /** where children's native widgets go (ScrollView: its scroll area) */
     protected NView lab$nativeParent() { return nv(); }
     protected int lab$childScrollX() { return 0; }

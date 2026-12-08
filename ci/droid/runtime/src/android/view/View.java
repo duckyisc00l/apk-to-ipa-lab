@@ -92,7 +92,7 @@ public class View {
     public View(Context context, AttributeSet attrs, int defStyleAttr) { this(context, attrs, defStyleAttr, 0); }
     public View(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         mContext = context;
-        if (attrs instanceof Attrs) lab$apply((Attrs) attrs);
+        if (Attrs.of(attrs) != null) lab$apply(Attrs.of(attrs));
     }
 
     /** standard attributes every view reads from its layout element */
@@ -315,6 +315,9 @@ public class View {
     public void setTooltipText(CharSequence t) {}
     public void setAutofillHints(String... h) {}
     public void setImportantForAutofill(int m) {}
+    private android.view.autofill.AutofillId mAutofillId;
+    public android.view.autofill.AutofillId getAutofillId() { if (mAutofillId == null) mAutofillId = new android.view.autofill.AutofillId(); return mAutofillId; }
+    public void setAutofillId(android.view.autofill.AutofillId id) { mAutofillId = id; }
     public void announceForAccessibility(CharSequence t) {}
     public void sendAccessibilityEvent(int t) {}
     public void setScrollContainer(boolean s) {}
@@ -348,8 +351,10 @@ public class View {
     // ---- background ----
     public void setBackgroundColor(int color) { if (mBackground instanceof ColorDrawable) ((ColorDrawable) mBackground).setColor(color); else mBackground = new ColorDrawable(color); lab$pushBackground(); }
     public void setBackgroundResource(int resid) { setBackground(resid == 0 ? null : mContext.getResources().getDrawable(resid)); }
-    public void setBackground(Drawable d) { mBackground = d; if (d != null) d.setState(getDrawableState()); lab$pushBackground(); requestLayout(); }
-    @Deprecated public void setBackgroundDrawable(Drawable d) { setBackground(d); }
+    // as Android: setBackground goes through setBackgroundDrawable, which does the work (widgets override either)
+    public static View inflate(android.content.Context context, int resource, ViewGroup root) { return LayoutInflater.from(context).inflate(resource, root); }
+    public void setBackground(Drawable d) { setBackgroundDrawable(d); }
+    @Deprecated public void setBackgroundDrawable(Drawable d) { mBackground = d; if (d != null) d.setState(getDrawableState()); lab$pushBackground(); requestLayout(); }
     public Drawable getBackground() { return mBackground; }
     public void setBackgroundTintList(android.content.res.ColorStateList t) { if (mBackground != null && t != null) { mBackground.setTintList(t); lab$pushBackground(); } }
     public void setBackgroundTintMode(android.graphics.PorterDuff.Mode m) {}
@@ -359,6 +364,13 @@ public class View {
     public void setOnClickListener(OnClickListener l) { if (l != null) mClickable = true; mOnClick = l; lab$wireTouch(); }
     public void setOnLongClickListener(OnLongClickListener l) { if (l != null) mLongClickable = true; mOnLongClick = l; lab$wireTouch(); }
     public void setOnTouchListener(OnTouchListener l) { mOnTouch = l; lab$wireTouch(); }
+    private static final WindowId sWindowId = new WindowId();
+    public WindowId getWindowId() { return isAttachedToWindow() ? sWindowId : null; }
+    public android.window.OnBackInvokedDispatcher findOnBackInvokedDispatcher() {
+        android.content.Context c = getContext();
+        for (int i = 0; i < 20 && c instanceof android.content.ContextWrapper && !(c instanceof android.app.Activity); i++) { android.content.Context b = ((android.content.ContextWrapper) c).getBaseContext(); if (b == c) break; c = b; }
+        return c instanceof android.app.Activity ? ((android.app.Activity) c).getOnBackInvokedDispatcher() : null;
+    }
     public boolean performClick() {
         if (mOnClick == null) return false;
         final View self = this;

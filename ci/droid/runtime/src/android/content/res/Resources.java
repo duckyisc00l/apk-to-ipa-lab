@@ -51,11 +51,11 @@ public class Resources {
     public float getDimension(int id) { name(id); return Droid.res.dimen(id); }
     public int getDimensionPixelSize(int id) { float f = getDimension(id); int r = Math.round(f); return r == 0 && f > 0 ? 1 : r; }
     public int getDimensionPixelOffset(int id) { return (int) getDimension(id); }
-    public float getFraction(int id, int base, int pbase) { String[] n = name(id); Object v = Droid.res.resolve("@" + n[0] + "/" + n[1]); String s = v == null ? "0" : v.toString(); boolean p = s.endsWith("%p"); float f = Float.parseFloat(s.replace("%p", "").replace("%", "")) / 100f; return f * (p ? pbase : base); }
-    public float getFloat(int id) { String[] n = name(id); Object v = Droid.res.resolve("@" + n[0] + "/" + n[1]); return v == null ? 0 : Float.parseFloat(v.toString()); }
+    public float getFraction(int id, int base, int pbase) { Object v = Droid.res.resolve(lab$ref(id)); String s = v == null ? "0" : v.toString(); boolean p = s.endsWith("%p"); float f = Float.parseFloat(s.replace("%p", "").replace("%", "")) / 100f; return f * (p ? pbase : base); }
+    public float getFloat(int id) { Object v = Droid.res.resolve(lab$ref(id)); return v == null ? 0 : Float.parseFloat(v.toString()); }
     public int getInteger(int id) { name(id); return Droid.res.integer(id); }
     public boolean getBoolean(int id) { name(id); return Droid.res.bool(id); }
-    public Drawable getDrawable(int id) { String[] n = name(id); Drawable d = Drawables.from("@" + n[0] + "/" + n[1]); if (d == null) throw new NotFoundException("Drawable " + n[1]); return d; }
+    public Drawable getDrawable(int id) { String ref = lab$ref(id); Drawable d = Drawables.from(ref); if (d == null) throw new NotFoundException("Drawable " + ref); return d; }
     public Drawable getDrawable(int id, Theme t) { return getDrawable(id); }
     public Drawable getDrawableForDensity(int id, int density) { return getDrawable(id); }
     public int getIdentifier(String name, String defType, String defPackage) {
@@ -82,11 +82,32 @@ public class Resources {
     }
     public InputStream openRawResource(int id, TypedValue v) { return openRawResource(id); }
     public AssetFileDescriptor openRawResourceFd(int id) { String[] n = name(id); String path = Res.str(Res.map(Droid.res.xml.get("files")).get(n[0] + "/" + n[1])); return new AssetFileDescriptor(new File(Droid.be.bundleDir(), path)); }
-    public void getValue(int id, TypedValue out, boolean resolve) { String[] n = name(id); Object v = Droid.res.resolve("@" + n[0] + "/" + n[1]); out.string = v == null ? null : v.toString(); out.resourceId = id; out.type = TypedValue.TYPE_STRING; if (v != null) { try { out.data = Res.parseInt(v.toString()); out.type = TypedValue.TYPE_INT_DEC; } catch (Exception e) {} } }
+    /** "@type/name" for the app's resources, "@android:type/name" for the framework's */
+    private String lab$ref(int id) { String[] n = name(id); return (Droid.res.name(id) == null ? "@android:" : "@") + n[0] + "/" + n[1]; }
+    public void getValue(int id, TypedValue out, boolean resolve) {
+        String[] n = name(id); String ref = (Droid.res.name(id) == null ? "@android:" : "@") + n[0] + "/" + n[1];
+        Object v = Droid.res.resolve(ref); String vs = v == null ? null : v.toString();
+        out.string = vs; out.resourceId = id; out.type = TypedValue.TYPE_STRING; out.assetCookie = 1;
+        if (vs == null) return;
+        if (vs.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(vs); return; }
+        if (vs.equals("true") || vs.equals("false")) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = vs.equals("true") ? 1 : 0; return; }
+        if (vs.matches("-?[0-9]+")) { try { out.data = Integer.parseInt(vs); out.type = TypedValue.TYPE_INT_DEC; } catch (NumberFormatException e) {} return; }
+        if (vs.matches("-?[0-9.]+(dp|dip|sp|px)")) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(vs)); out.lab$px = Droid.res.dimen(vs); }
+    }
     public android.graphics.Typeface getFont(int id) { return android.graphics.Typeface.DEFAULT; }
-    public XmlResourceParser getXml(int id) { Droid.missing("Resources.getXml"); throw new NotFoundException("xml " + id); }
-    public XmlResourceParser getLayout(int id) { Droid.missing("Resources.getLayout"); throw new NotFoundException("layout " + id); }
-    public XmlResourceParser getAnimation(int id) { throw new NotFoundException("anim " + id); }
+    /** a pull parser over a bundled XML resource (layout, menu, xml, anim, animator, transition...) */
+    private XmlResourceParser lab$parser(int id, String what) {
+        String[] n = Droid.res.name(id);
+        if (n == null) throw new NotFoundException(what + " #0x" + Integer.toHexString(id));
+        Object t = n[0].equals("layout") ? Droid.res.layouts.get(n[1]) : Droid.res.xml.get(n[0] + "/" + n[1]);
+        if (t == null && (n[0].equals("drawable") || n[0].equals("color") || n[0].equals("mipmap"))) t = Droid.res.drawable(n[1]);
+        if (!(t instanceof java.util.Map) || ((java.util.Map<?, ?>) t).get("tag") == null) throw new NotFoundException(what + " " + n[0] + "/" + n[1] + " is not a bundled XML file");
+        @SuppressWarnings("unchecked") java.util.Map<String, Object> m = (java.util.Map<String, Object>) t;
+        return new lab.droid.TreeParser(m, n[0] + "/" + n[1]);
+    }
+    public XmlResourceParser getXml(int id) { return lab$parser(id, "xml"); }
+    public XmlResourceParser getLayout(int id) { return lab$parser(id, "layout"); }
+    public XmlResourceParser getAnimation(int id) { return lab$parser(id, "anim"); }
     public final Theme newTheme() { return new Theme(); }
     public final void flushLayoutCache() {}
 
@@ -100,7 +121,7 @@ public class Resources {
             String def = null;
             if (defStyleRes != 0) { String[] n = Droid.res.name(defStyleRes); if (n != null) def = n[1]; }
             if (def == null && defStyleAttr != 0) { String an = Droid.res.androidAttrs.get(defStyleAttr); if (an == null && Droid.res.name(defStyleAttr) != null) an = Droid.res.name(defStyleAttr)[1]; Object v = an == null ? null : Droid.res.themeAttr(an); if (v != null) def = v.toString().replace("@style/", "").replace("@android:style/", ""); }
-            return new TypedArray(Resources.this, set instanceof Attrs ? (Attrs) set : null, attrs, def, lab$style);
+            return new TypedArray(Resources.this, Attrs.of(set), attrs, def, lab$style);
         }
         public boolean resolveAttribute(int resid, TypedValue out, boolean resolveRefs) {
             String an = Droid.res.androidAttrs.get(resid); if (an == null && Droid.res.name(resid) != null) an = Droid.res.name(resid)[1];

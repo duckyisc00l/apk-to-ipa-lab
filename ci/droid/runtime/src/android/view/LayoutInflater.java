@@ -19,6 +19,7 @@ public class LayoutInflater {
     private Factory mFactory;
     private Factory2 mFactory2, mPrivateFactory;
     private Filter mFilter;
+    private boolean mFactorySet;
 
     protected LayoutInflater(Context context) { mContext = context; }
     protected LayoutInflater(LayoutInflater original, Context newContext) { mContext = newContext; mFactory = original.mFactory; mFactory2 = original.mFactory2; mFilter = original.mFilter; }
@@ -34,8 +35,30 @@ public class LayoutInflater {
     public Context getContext() { return mContext; }
     public final Factory getFactory() { return mFactory; }
     public final Factory2 getFactory2() { return mFactory2; }
-    public void setFactory(Factory f) { if (mFactory != null) throw new IllegalStateException("A factory has already been set on this LayoutInflater"); mFactory = f; }
-    public void setFactory2(Factory2 f) { if (mFactory != null) throw new IllegalStateException("A factory has already been set on this LayoutInflater"); mFactory = mFactory2 = f; }
+    // as Android: once per inflater; a clone inherits its parent's factory and chains its own in front of it
+    public void setFactory(Factory f) {
+        if (mFactorySet) throw new IllegalStateException("A factory has already been set on this LayoutInflater");
+        if (f == null) throw new NullPointerException("Given factory can not be null");
+        mFactorySet = true;
+        mFactory = mFactory == null ? f : new Merger(f, null, mFactory, mFactory2);
+    }
+    public void setFactory2(Factory2 f) {
+        if (mFactorySet) throw new IllegalStateException("A factory has already been set on this LayoutInflater");
+        if (f == null) throw new NullPointerException("Given factory can not be null");
+        mFactorySet = true;
+        if (mFactory == null) mFactory = mFactory2 = f;
+        else { Merger m = new Merger(f, f, mFactory, mFactory2); mFactory = mFactory2 = m; }
+    }
+    private static final class Merger implements Factory2 {
+        private final Factory f1, f2; private final Factory2 f12, f22;
+        Merger(Factory f1, Factory2 f12, Factory f2, Factory2 f22) { this.f1 = f1; this.f12 = f12; this.f2 = f2; this.f22 = f22; }
+        public View onCreateView(String name, Context c, AttributeSet a) { View v = f1.onCreateView(name, c, a); return v != null ? v : f2.onCreateView(name, c, a); }
+        public View onCreateView(View parent, String name, Context c, AttributeSet a) {
+            View v = f12 != null ? f12.onCreateView(parent, name, c, a) : f1.onCreateView(name, c, a);
+            if (v != null) return v;
+            return f22 != null ? f22.onCreateView(parent, name, c, a) : f2.onCreateView(name, c, a);
+        }
+    }
     public void setPrivateFactory(Factory2 f) { mPrivateFactory = f; }
     public Filter getFilter() { return mFilter; }
     public void setFilter(Filter f) { mFilter = f; }

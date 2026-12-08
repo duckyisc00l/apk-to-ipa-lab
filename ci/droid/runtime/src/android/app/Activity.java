@@ -63,6 +63,10 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public final Intent resultData() { return mResultData; }
     public final void deliverResult(int request, int result, Intent data) { onActivityResult(request, result, data); }
 
+    private final android.window.OnBackInvokedDispatcher.Lab mBackDispatcher = new android.window.OnBackInvokedDispatcher.Lab();
+    public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher() { return mBackDispatcher; }
+    /** Back from the system (left-edge swipe): Android 13+ callbacks first, else onBackPressed */
+    public final void lab$back() { if (!mBackDispatcher.lab$dispatch()) onBackPressed(); }
     public final void performCreate() {
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, null);
         onCreate(null);

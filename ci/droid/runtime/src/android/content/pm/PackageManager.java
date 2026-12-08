@@ -29,18 +29,70 @@ public class PackageManager {
         a.labelRes = 0; a.nonLocalizedLabel = Res.str(Droid.res.manifest.get("label")); a.metaData = lab$metaData(); a.enabled = true;
         return a;
     }
-    @SuppressWarnings("unchecked")
-    static android.os.Bundle lab$metaData() {
+    static android.os.Bundle lab$metaData() { return lab$bundle(Res.map(Droid.res.manifest.get("metaData"))); }
+    /** a manifest meta-data map as Android hands it over: typed values, and resource ids for android:resource */
+    public static android.os.Bundle lab$bundle(Map<String, Object> m) {
         android.os.Bundle b = new android.os.Bundle();
-        Map<String, Object> m = Res.map(Droid.res.manifest.get("metaData"));
         for (Map.Entry<String, Object> e : m.entrySet()) {
-            Object v = e.getValue(); String s = String.valueOf(v);
-            if (s.equals("true") || s.equals("false")) b.putBoolean(e.getKey(), Boolean.parseBoolean(s));
-            else if (s.matches("-?[0-9]+")) b.putInt(e.getKey(), Integer.parseInt(s));
-            else b.putString(e.getKey(), s);
+            Object v = e.getValue(); String k = e.getKey();
+            if (v instanceof Map) { b.putInt(k, Droid.res.refId(Res.str(((Map<?, ?>) v).get("r")))); continue; }
+            if (v == null) { b.putString(k, null); continue; }
+            String s = String.valueOf(v);
+            if (s.startsWith("@") && !s.startsWith("@android:")) { Object r = Droid.res.resolve(s); if (r != null) s = String.valueOf(r); }
+            if (s.equals("true") || s.equals("false")) b.putBoolean(k, Boolean.parseBoolean(s));
+            else if (s.matches("-?[0-9]+")) { try { b.putInt(k, Integer.parseInt(s)); } catch (NumberFormatException x) { b.putString(k, s); } }
+            else if (s.matches("-?[0-9]*\\.[0-9]+")) b.putFloat(k, Float.parseFloat(s));
+            else b.putString(k, s);
         }
         return b;
     }
+    /** the manifest's entry for a component of this app (activity, service, receiver, provider), or null */
+    public static Map<String, Object> lab$component(String cls) {
+        if (cls == null) return null;
+        Map<String, Object> all = Res.map(Droid.res.manifest.get("components"));
+        Object c = all.get(cls.startsWith(".") ? Droid.res.pkg + cls : cls);
+        return c == null ? null : Res.map(c);
+    }
+    private <T extends ComponentInfo> T lab$fill(T i, ComponentName cn, String kind, int flags) throws NameNotFoundException {
+        if (cn == null || !Droid.res.pkg.equals(cn.getPackageName())) throw new NameNotFoundException(cn == null ? "null" : cn.toString());
+        Map<String, Object> c = lab$component(cn.getClassName());
+        if (c == null || (kind != null && !kind.equals(Res.str(c.get("kind"))))) throw new NameNotFoundException(cn.flattenToString());
+        i.name = cn.getClassName(); i.packageName = cn.getPackageName(); i.applicationInfo = lab$appInfo(); i.processName = Droid.res.pkg;
+        i.exported = "true".equals(Res.str(c.get("exported"))); i.enabled = !"false".equals(Res.str(c.get("enabled")));
+        i.metaData = (flags & GET_META_DATA) != 0 ? lab$bundle(Res.map(c.get("metaData"))) : null;
+        return i;
+    }
+    public ServiceInfo getServiceInfo(ComponentName c, int flags) throws NameNotFoundException {
+        ServiceInfo i = lab$fill(new ServiceInfo(), c, "service", flags); i.permission = Res.str(lab$component(c.getClassName()).get("permission")); return i;
+    }
+    public ServiceInfo getServiceInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getServiceInfo(c, (int) flags.v); }
+    public ActivityInfo getReceiverInfo(ComponentName c, int flags) throws NameNotFoundException { return lab$fill(new ActivityInfo(), c, "receiver", flags); }
+    public ActivityInfo getReceiverInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getReceiverInfo(c, (int) flags.v); }
+    public ProviderInfo getProviderInfo(ComponentName c, int flags) throws NameNotFoundException {
+        ProviderInfo i = lab$fill(new ProviderInfo(), c, "provider", flags); Map<String, Object> m = lab$component(c.getClassName());
+        i.authority = lab$authorities(Res.str(m.get("authorities"))); i.readPermission = i.writePermission = Res.str(m.get("permission"));
+        i.grantUriPermissions = "true".equals(Res.str(m.get("grantUriPermissions"))); i.initOrder = Res.parseInt(String.valueOf(m.get("initOrder") == null ? "0" : m.get("initOrder")));
+        return i;
+    }
+    public ProviderInfo getProviderInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getProviderInfo(c, (int) flags.v); }
+    /** android:authorities with ${applicationId} and @string references filled in */
+    public static String lab$authorities(String a) {
+        if (a == null) return null;
+        if (a.startsWith("@")) { Object r = Droid.res.resolve(a); if (r != null) a = String.valueOf(r); }
+        return a.replace("${applicationId}", Droid.res.pkg);
+    }
+    public ProviderInfo resolveContentProvider(String authority, int flags) {
+        for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            if (!"provider".equals(Res.str(c.get("kind")))) continue;
+            String a = lab$authorities(Res.str(c.get("authorities")));
+            if (a != null) for (String x : a.split(";")) if (x.trim().equals(authority)) {
+                try { return getProviderInfo(new ComponentName(Droid.res.pkg, e.getKey()), flags); } catch (NameNotFoundException n) { return null; }
+            }
+        }
+        return null;
+    }
+    public static final class ComponentInfoFlags { final long v; private ComponentInfoFlags(long v) { this.v = v; } public static ComponentInfoFlags of(long v) { return new ComponentInfoFlags(v); } public long getValue() { return v; } }
     public PackageInfo getPackageInfo(String packageName, int flags) throws NameNotFoundException {
         if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName);
         PackageInfo p = new PackageInfo();
@@ -52,7 +104,11 @@ public class PackageManager {
     }
     public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, 0); }
     public ApplicationInfo getApplicationInfo(String packageName, int flags) throws NameNotFoundException { if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName); return lab$appInfo(); }
-    public ActivityInfo getActivityInfo(ComponentName c, int flags) throws NameNotFoundException { ActivityInfo a = new ActivityInfo(); a.name = c.getClassName(); a.packageName = c.getPackageName(); a.metaData = lab$metaData(); return a; }
+    public ActivityInfo getActivityInfo(ComponentName c, int flags) throws NameNotFoundException {
+        if (lab$component(c.getClassName()) != null) return lab$fill(new ActivityInfo(), c, null, flags);
+        ActivityInfo a = new ActivityInfo(); a.name = c.getClassName(); a.packageName = c.getPackageName(); a.applicationInfo = lab$appInfo(); return a;
+    }
+    public ActivityInfo getActivityInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getActivityInfo(c, (int) flags.v); }
     public CharSequence getApplicationLabel(ApplicationInfo info) { return info.nonLocalizedLabel != null ? info.nonLocalizedLabel : Droid.res.pkg; }
     public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return new android.graphics.drawable.ColorDrawable(0); }
     public Drawable getApplicationIcon(ApplicationInfo info) { return new android.graphics.drawable.ColorDrawable(0); }
@@ -61,6 +117,7 @@ public class PackageManager {
     public ResolveInfo resolveActivity(Intent intent, int flags) { return intent.resolveActivity(this) != null ? new ResolveInfo() : null; }
     public List<ResolveInfo> queryIntentServices(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
     public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
+    public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
     public List<PackageInfo> getInstalledPackages(int flags) { List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {} return l; }
     public List<ApplicationInfo> getInstalledApplications(int flags) { return Collections.singletonList(lab$appInfo()); }
     public boolean hasSystemFeature(String name) {
@@ -69,8 +126,9 @@ public class PackageManager {
     }
     public boolean hasSystemFeature(String name, int version) { return hasSystemFeature(name); }
     public int checkPermission(String permission, String pkg) { return Permissions.granted(permission) ? PERMISSION_GRANTED : PERMISSION_DENIED; }
-    public void setComponentEnabledSetting(ComponentName c, int state, int flags) {}
-    public int getComponentEnabledSetting(ComponentName c) { return COMPONENT_ENABLED_STATE_DEFAULT; }
+    public void setComponentEnabledSetting(ComponentName c, int state, int flags) { mEnabled.put(c.getClassName(), state); }
+    private final Map<String, Integer> mEnabled = new HashMap<String, Integer>();
+    public int getComponentEnabledSetting(ComponentName c) { Integer v = mEnabled.get(c.getClassName()); return v == null ? COMPONENT_ENABLED_STATE_DEFAULT : v; }
     public String getInstallerPackageName(String pkg) { return null; }
     public InstallSourceInfo getInstallSourceInfo(String pkg) { return new InstallSourceInfo(); }
     public String[] getPackagesForUid(int uid) { return new String[] { Droid.res.pkg }; }

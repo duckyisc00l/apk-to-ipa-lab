@@ -40,7 +40,8 @@ public final class Drawables {
             if (wh == null) { Droid.missing("image " + file); return new ColorDrawable(0); }
             float bucket = m.get("d") == null ? Droid.res.density() : ((Number) m.get("d")).floatValue();
             float scale = bucket <= 0 ? 1 : Droid.res.density() / bucket;
-            return new BitmapDrawable(null, Bitmap.lab$file(path, Math.max(1, Math.round(wh[0] * scale)), Math.max(1, Math.round(wh[1] * scale))));
+            Drawable img = new BitmapDrawable(null, Bitmap.lab$file(path, Math.max(1, Math.round(wh[0] * scale)), Math.max(1, Math.round(wh[1] * scale))));
+            return Boolean.TRUE.equals(m.get("vector")) ? new VectorDrawable(img) : img;
         }
         if (m.get("tag") != null) return fromXml(m);
         if (m.get("color") != null) return new ColorDrawable(Droid.res.colorOf(m.get("color")));
@@ -120,7 +121,7 @@ public final class Drawables {
             Droid.missing("vector drawable that wasn't turned into an image at build time");
             GradientDrawable g = new GradientDrawable(); g.setColor(0);
             g.setSize(Math.round(Droid.res.dimen(nz(a(at, "width"), "24dp"))), Math.round(Droid.res.dimen(nz(a(at, "height"), "24dp"))));
-            return g;
+            return new VectorDrawable(g);
         }
         Droid.missing("drawable xml <" + tag + ">");
         return null;

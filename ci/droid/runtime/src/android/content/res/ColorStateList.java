@@ -16,7 +16,10 @@ public class ColorStateList implements Parcelable {
         mDefault = d;
     }
     public static ColorStateList valueOf(int color) { return new ColorStateList(new int[][]{ new int[0] }, new int[]{ color }); }
-    static ColorStateList lab$of(int id) { String[] n = Droid.res.name(id); return n == null ? valueOf(0) : lab$fromValue("@" + n[0] + "/" + n[1]); }
+    static ColorStateList lab$of(int id) {
+        String[] n = Droid.res.name(id); if (n != null) return lab$fromValue("@" + n[0] + "/" + n[1]);
+        String[] a = Droid.res.androidName(id); return a == null ? valueOf(0) : lab$fromValue("@android:" + a[0] + "/" + a[1]);
+    }
     /** a colour value, or a colour selector: states as Android state ids */
     @SuppressWarnings("unchecked")
     public static ColorStateList lab$fromValue(String v) {

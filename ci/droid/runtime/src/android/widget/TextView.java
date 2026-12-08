@@ -194,7 +194,9 @@ public class TextView extends View {
     public void setMovementMethod(MovementMethod m) {}
     public void setKeyListener(KeyListener k) { if (k == null) setInputType(InputType.TYPE_NULL); }
     public KeyListener getKeyListener() { return null; }
-    public void setTransformationMethod(TransformationMethod m) { if (m instanceof PasswordTransformationMethod) setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD); else if (m == null && (mInputType & InputType.TYPE_TEXT_VARIATION_PASSWORD) != 0) setInputType(InputType.TYPE_CLASS_TEXT); }
+    private TransformationMethod mTransformation;
+    public final TransformationMethod getTransformationMethod() { return mTransformation; }
+    public void setTransformationMethod(TransformationMethod m) { mTransformation = m; if (m instanceof PasswordTransformationMethod) setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD); else if (m == null && (mInputType & InputType.TYPE_TEXT_VARIATION_PASSWORD) != 0) setInputType(InputType.TYPE_CLASS_TEXT); }
     public void setAutoLinkMask(int m) {}
     public void setLinksClickable(boolean c) {}
     public void setFreezesText(boolean f) {}
@@ -220,8 +222,42 @@ public class TextView extends View {
     public void setPaintFlags(int f) { mPaintFlags = f; }
     public TextPaint getPaint() { return mPaint; }
     public int getLineCount() { return Math.max(1, Math.round((getHeight() - getPaddingTop() - getPaddingBottom()) / Math.max(1f, getLineHeight()))); }
-    public int getLineHeight() { return Math.round(mTextSizePx * 1.2f); }
-    public android.text.Layout getLayout() { return null; }
+    private int mLineHeightPx = -1;
+    public int getLineHeight() { return mLineHeightPx > 0 ? mLineHeightPx : Math.round(mTextSizePx * 1.2f); }
+    public void setLineHeight(int px) { mLineHeightPx = px; requestLayout(); }
+    public void setLineHeight(int unit, float size) { setLineHeight(Math.round(TypedValue.applyDimension(unit, size, getResources().getDisplayMetrics()))); }
+    /** the text's layout from the last measure (line count and widths from the platform's own text measuring) */
+    private android.text.Layout mLabLayout;
+    public android.text.Layout getLayout() { return mLabLayout; }
+    private static final class LabLayout extends android.text.Layout {
+        final CharSequence text; final int width, lines, lineH; final float[] lineW; final int[] starts;
+        LabLayout(CharSequence text, int width, int lines, int lineH, float firstW, float restW) {
+            this.text = text; this.width = width; this.lines = Math.max(1, lines); this.lineH = Math.max(1, lineH);
+            lineW = new float[this.lines]; starts = new int[this.lines + 1];
+            int n = text.length();
+            for (int i = 0; i < this.lines; i++) { lineW[i] = i == 0 ? firstW : restW; starts[i] = (int) ((long) n * i / this.lines); }
+            starts[this.lines] = n;
+        }
+        public int getLineCount() { return lines; }
+        public int getLineTop(int line) { return Math.max(0, Math.min(line, lines)) * lineH; }
+        public int getLineStart(int line) { return starts[Math.max(0, Math.min(line, lines))]; }
+        public int getLineEnd(int line) { return starts[Math.max(0, Math.min(line + 1, lines))]; }
+        public int getEllipsisCount(int line) { return 0; }
+        public int getWidth() { return width; }
+        public float getLineWidth(int line) { return line >= 0 && line < lines ? lineW[line] : 0; }
+        public float getLineMax(int line) { return getLineWidth(line); }
+        public float getLineLeft(int line) { return 0; }
+        public float getLineRight(int line) { return getLineWidth(line); }
+        public int getLineForOffset(int o) { for (int i = lines - 1; i >= 0; i--) if (o >= starts[i]) return i; return 0; }
+        public int getLineForVertical(int v) { return Math.max(0, Math.min(lines - 1, v / lineH)); }
+        public int getLineDescent(int line) { return lineH / 5; }
+        public int getLineAscent(int line) { return -(lineH - lineH / 5); }
+        public float getPrimaryHorizontal(int o) { int l = getLineForOffset(o); int a = getLineStart(l), b = getLineEnd(l); return b > a ? getLineWidth(l) * (o - a) / (b - a) : 0; }
+        public int getOffsetForHorizontal(int line, float h) { int a = getLineStart(line), b = getLineEnd(line); float w = getLineWidth(line); return w <= 0 ? a : a + Math.round((b - a) * Math.max(0, Math.min(1, h / w))); }
+        public int getEllipsizedWidth() { return width; }
+        public CharSequence getText() { return text; }
+        public TextPaint getPaint() { return null; }
+    }
     public int getBaseline() { return getPaddingTop() + Math.round(mTextSizePx); }
     public void setCompoundDrawablesWithIntrinsicBounds(Drawable l, Drawable t, Drawable r, Drawable b) { mCompound = new Drawable[]{l, t, r, b}; }
     public void setCompoundDrawablesWithIntrinsicBounds(int l, int t, int r, int b) {}
@@ -285,6 +321,19 @@ public class TextView extends View {
         if (wMode != MeasureSpec.EXACTLY || true) {
             // text wraps inside the final width: measure height again for the real width
             if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = Droid.be.measureText(s, mTextSizePx, mBold, Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
+        }
+        {
+            // the layout Android would have made for this width
+            boolean bold = mBold || (mTypeface != null && mTypeface.isBold());
+            int lw = Math.max(1, w - padH);
+            float[] full = Droid.be.measureText(s, mTextSizePx, bold, lw, mMaxLines);
+            float[] one = Droid.be.measureText("X", mTextSizePx, bold, 100000, 1);
+            int lineH = Math.max(1, (int) Math.ceil(one[1]));
+            int lines = Math.max(1, Math.round(full[1] / lineH));
+            float[] unwrapped = lines > 1 ? Droid.be.measureText(s, mTextSizePx, bold, 100000, 1) : full;
+            float first = Math.min(lw, lines > 1 ? lw : full[0]);
+            float rest = lines > 1 ? Math.min(lw, Math.max(0, unwrapped[0] - lw * (lines - 1))) : first;
+            mLabLayout = new LabLayout(lab$display(), lw, lines, lineH, first, lines > 1 ? Math.max(rest, 1) : first);
         }
         if (hMode == MeasureSpec.EXACTLY) h = MeasureSpec.getSize(heightSpec);
         else { h = Math.max(h, getSuggestedMinimumHeight()); if (hMode == MeasureSpec.AT_MOST) h = Math.min(h, MeasureSpec.getSize(heightSpec)); }

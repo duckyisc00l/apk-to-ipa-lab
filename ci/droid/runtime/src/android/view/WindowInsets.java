@@ -14,6 +14,16 @@ public final class WindowInsets {
     public int getStableInsetTop() { return 0; }
     public int getStableInsetBottom() { return 0; }
     public Insets getSystemWindowInsets() { return Insets.NONE; }
+    public int getStableInsetLeft() { return 0; }
+    public int getStableInsetRight() { return 0; }
+    public Insets getStableInsets() { return Insets.NONE; }
+    public Insets getSystemGestureInsets() { return Insets.NONE; }
+    public Insets getMandatorySystemGestureInsets() { return Insets.NONE; }
+    public Insets getTappableElementInsets() { return Insets.NONE; }
+    public boolean hasStableInsets() { return false; }
+    public WindowInsets consumeSystemWindowInsets(boolean l, boolean t, boolean r, boolean b) { return this; }
+    public WindowInsets replaceSystemWindowInsets(android.graphics.Rect r) { return this; }
+    public WindowInsets inset(Insets i) { return this; }
     public Insets getInsets(int typeMask) { return Insets.NONE; }
     public Insets getInsetsIgnoringVisibility(int typeMask) { return Insets.NONE; }
     public boolean isVisible(int typeMask) { return true; }

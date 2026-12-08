@@ -47,7 +47,11 @@ public class TypedArray implements AutoCloseable {
     public boolean getBoolean(int i, boolean def) { Object v = res(i); return v == null ? def : "true".equals(v.toString()) || "1".equals(v.toString()); }
     public int getInt(int i, int def) {
         Object v = res(i); if (v == null) return def;
-        String s = v.toString();
+        String s = v.toString().trim();
+        if (!s.isEmpty() && !Character.isDigit(s.charAt(0)) && s.charAt(0) != '-' && s.charAt(0) != '+' && s.charAt(0) != '.') {
+            Integer sym = Droid.res.attrSymbol(i < mAttrs.length ? mAttrs[i] : 0, s);
+            return sym != null ? sym : def;
+        }
         try { return Res.parseInt(s); } catch (Exception e) { return def; }
     }
     public int getInteger(int i, int def) { return getInt(i, def); }

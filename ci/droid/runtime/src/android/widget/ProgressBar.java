@@ -42,12 +42,20 @@ public class ProgressBar extends View {
     public final synchronized void incrementSecondaryProgressBy(int d) { mSecondary += d; }
     public synchronized void setIndeterminate(boolean i) { mIndeterminate = i; lab$push(); }
     public synchronized boolean isIndeterminate() { return mIndeterminate; }
-    public void setIndeterminateDrawable(Drawable d) {}
-    public void setProgressDrawable(Drawable d) {}
-    public Drawable getProgressDrawable() { return null; }
-    public Drawable getIndeterminateDrawable() { return null; }
-    public void setProgressTintList(ColorStateList t) {}
-    public void setIndeterminateTintList(ColorStateList t) {}
+    // kept as set (custom indicators such as Material's draw through them); the bar itself is the native one
+    private Drawable mProgressDrawable, mIndeterminateDrawable;
+    private ColorStateList mProgressTint, mIndeterminateTint;
+    public void setIndeterminateDrawable(Drawable d) { mIndeterminateDrawable = d; }
+    public void setIndeterminateDrawableTiled(Drawable d) { setIndeterminateDrawable(d); }
+    public void setProgressDrawable(Drawable d) { mProgressDrawable = d; }
+    public void setProgressDrawableTiled(Drawable d) { setProgressDrawable(d); }
+    public Drawable getProgressDrawable() { return mProgressDrawable; }
+    public Drawable getIndeterminateDrawable() { return mIndeterminateDrawable; }
+    public Drawable getCurrentDrawable() { return mIndeterminate ? mIndeterminateDrawable : mProgressDrawable; }
+    public void setProgressTintList(ColorStateList t) { mProgressTint = t; if (t != null && lab$hasNative()) nv().setTint(t.getDefaultColor()); }
+    public ColorStateList getProgressTintList() { return mProgressTint; }
+    public void setIndeterminateTintList(ColorStateList t) { mIndeterminateTint = t; if (t != null && lab$hasNative()) nv().setTint(t.getDefaultColor()); }
+    public ColorStateList getIndeterminateTintList() { return mIndeterminateTint; }
     public void setProgressBackgroundTintList(ColorStateList t) {}
     public void setSecondaryProgressTintList(ColorStateList t) {}
     @Override protected void onMeasure(int w, int h) {
