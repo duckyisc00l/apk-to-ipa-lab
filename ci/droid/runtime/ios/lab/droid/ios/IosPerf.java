@@ -49,7 +49,8 @@ final class IosPerf {
             Droid.log("perf: first frame " + (at > 0 ? (now - at) + " ms after launch, " : "") + (now - MAIN_MS) + " ms after main()");
         }
         if (tapAt != 0 && (Frames.count > tapFrame || t - tapAt > 300000000L)) {
-            Droid.log("perf: tap to frame " + (t - tapAt) / 100000 / 10.0 + " ms");
+            if (Frames.count > tapFrame) Droid.log("perf: tap to frame " + (t - tapAt) / 100000 / 10.0 + " ms");
+            else Droid.log("perf: tap redrew nothing in the runtime within 300 ms (a native control, or nothing to change)");
             tapAt = 0;
         }
         if (last == 0) { last = windowStart = t; framesSeen = Frames.count; return; }

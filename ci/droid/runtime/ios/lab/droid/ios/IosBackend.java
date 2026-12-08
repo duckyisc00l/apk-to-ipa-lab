@@ -41,16 +41,20 @@ public final class IosBackend implements Backend {
     // ---- frames: Android's vsync on the display's refresh (120 Hz on ProMotion), paused while nothing waits ----
     // A link that never calls back, or crawls (a Simulator with no window on screen runs it at about 1 Hz), must not make
     // the app feel slow: then frames go to timers paced at 60 Hz instead.
-    private Vsync vs; private volatile Runnable frame; private boolean linkOn, noLink; private int idle, watched, slow;
+    private Vsync vs; private volatile Runnable frame; private boolean linkOn, noLink; private int idle, slow;
     private volatile long asked, pinged; private long lastTimed; private int checks = 40;
     // early on, each ask also pings the main queue: a link that comes >100 ms after the ask while the main thread was free
     // (the ping ran within 20 ms) is crawling, not just late behind busy work. 40 frames, then no more pings.
     private final Runnable PING = new Runnable() { public void run() { pinged = System.nanoTime(); } };
     private final Runnable START = new Runnable() { public void run() { startLink(); } };
-    private final Runnable WATCH = new Runnable() { public void run() {
-        if (noLink || vs == null || vs.ticks > 0) return;
-        if (++watched < 3) { post(this, 250); return; }   // three looks, so a busy start-up alone can't trip it
-        toTimers("silent");
+    // until the link has ticked once, each frame also has a timer 33 ms out: a link that is silent (the CI Simulator's,
+    // with no window on screen) costs at most that, and after 300 ms of silence frames go to timers for good
+    private long linkMade;
+    private final Runnable BACKSTOP = new Runnable() { public void run() {
+        if (noLink || (vs != null && vs.ticks > 0)) return;
+        if (vs == null) { post(this, 33); return; }   // the link is still being made on the main thread
+        if (System.nanoTime() - linkMade > 300000000L) { toTimers("silent"); return; }
+        Runnable r = frame; frame = null; if (r != null) runFrame(r);
     } };
     private final Runnable TIMED = new Runnable() { public void run() {
         Runnable r = frame; frame = null; if (r == null) return;
@@ -64,9 +68,11 @@ public final class IosBackend implements Backend {
             post(TIMED, Math.max(0, wait));
             return;
         }
-        if (frame == null) { asked = System.nanoTime(); if (checks > 0) { pinged = 0; DispatchQueue.getMainQueue().async(PING); } }
+        boolean fresh = frame == null;
+        if (fresh) { asked = System.nanoTime(); if (checks > 0) { pinged = 0; DispatchQueue.getMainQueue().async(PING); } }
         frame = r;
         if (isMainThread()) startLink(); else DispatchQueue.getMainQueue().async(START);
+        if (fresh && (vs == null || vs.ticks == 0)) post(BACKSTOP, 33);
     }
     private void toTimers(String why) {
         log("frames: display link " + why + ", using timers at 60 Hz"); noLink = true; linkOn = false;
@@ -78,7 +84,7 @@ public final class IosBackend implements Backend {
         try {
             if (vs == null) {
                 vs = new Vsync(new Vsync.Tick() { public void tick(CADisplayLink l) { vsync(); } });
-                post(WATCH, 250);
+                linkMade = System.nanoTime();
             } else vs.link.setPaused(false);
             linkOn = true; idle = 0;
         } catch (Throwable t) { toTimers("unavailable (" + t + ")"); }

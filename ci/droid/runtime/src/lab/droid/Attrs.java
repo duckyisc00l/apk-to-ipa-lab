@@ -139,10 +139,8 @@ public final class Attrs implements android.util.AttributeSet {
 
     /** the value for an attribute resource id (android or app), for TypedArray */
     public String byAttrId(int attrId) {
-        String n = Droid.res.androidAttrs.get(attrId);
-        if (n != null) { String v = map.get("android:" + n); return v != null ? v : map.get("app:" + n); }
-        String[] tn = Droid.res.name(attrId);
-        if (tn != null) { String v = map.get("app:" + tn[1]); return v != null ? v : map.get("android:" + tn[1]); }
-        return null;
+        String[] k = Droid.res.attrKey(attrId);
+        if (k == null) return null;
+        String v = map.get(k[2]); return v != null ? v : map.get(k[3]);
     }
 }

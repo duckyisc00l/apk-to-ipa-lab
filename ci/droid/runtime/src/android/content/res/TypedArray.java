@@ -13,13 +13,12 @@ public class TypedArray implements AutoCloseable {
 
     TypedArray(Resources res, Attrs set, int[] attrs, String defStyle, String theme) {
         mRes = res; mAttrs = attrs == null ? new int[0] : attrs; mValues = new String[mAttrs.length];
-        Map<String, Object> styleItems = new HashMap<String, Object>();
-        if (defStyle != null) Droid.res.styleItems(defStyle, styleItems, 0);
+        Map<String, Object> styleItems = defStyle != null ? Droid.res.styleItemsView(defStyle) : null;   // read only here
         for (int i = 0; i < mAttrs.length; i++) {
             String v = set == null ? null : set.byAttrId(mAttrs[i]);
-            String name = Droid.res.androidAttrs.get(mAttrs[i]); boolean android = name != null;
-            if (name == null && Droid.res.name(mAttrs[i]) != null) name = Droid.res.name(mAttrs[i])[1];
-            if (v == null && name != null) { Object o = styleItems.get((android ? "android:" : "") + name); if (o == null) o = styleItems.get(name); if (o != null) v = o.toString(); }
+            if (v != null) { mValues[i] = v; continue; }
+            String[] an = Droid.res.attrKey(mAttrs[i]); String name = an == null ? null : an[1];
+            if (styleItems != null && name != null) { Object o = styleItems.get(an[0]); if (o == null && an[0] != name) o = styleItems.get(name); if (o != null) v = o.toString(); }
             if (v == null && name != null) { Object o = theme != null ? Droid.res.styleItem(theme, name, 0) : null; if (o == null) o = Droid.res.themeAttr(name); if (o != null) v = o.toString(); }
             mValues[i] = v;
         }
