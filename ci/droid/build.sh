@@ -138,7 +138,12 @@ headless() {
     | grep -oE "^\s+at [A-Za-z0-9_.\$]+\(" | sed -E 's/^\s+at //; s/\($//' | grep -vE "^(java|jdk|sun|android|lab|kotlin)\." | sort -u | head -4 | while read -r cm; do
       c="${cm%.*}"; m="${cm##*.}"
       unzip -p "$W/app.jar" "$(echo "$c" | tr . /).class" 2>/dev/null | base64 -w0 > "$OUT/cast-class-$c.txt"
-      echo "== $c.$m"; javap -c -p -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p'
+      echo "== $c.$m"; javap -c -p -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p' | tee "$W/cast-m.txt"
+      # the classes whose fields that method reads: their whole class files, so who fills a field (constructors,
+      # merged classes) can be read too
+      grep -oE "// Field [A-Za-z0-9_/\$]+\." "$W/cast-m.txt" | sed -E 's|// Field ||; s|\.$||' | grep -vE "^(java|android|kotlin)/" | sort -u | head -8 | while read -r fo; do
+        unzip -p "$W/app.jar" "$fo.class" 2>/dev/null | base64 -w0 > "$OUT/cast-class-$(echo "$fo" | tr / .).txt"
+      done
     done > "$OUT/cast-methods.txt" 2>&1 || true
   # the root cause of the first crash ("Caused by" at the bottom of its chain): keep the bytecode of the first app
   # methods it names, so a fault in the translation can be read without the APK

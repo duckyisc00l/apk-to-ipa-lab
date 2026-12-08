@@ -63,6 +63,8 @@ for name in sorted(os.listdir(root)):
     hl = read(os.path.join(d, "headless", "headless.md"))
     con = read(os.path.join(d, "headless-console.log"))
     a["missing"] = [k for k, _ in bullets(section(hl, "Missing Android features hit"))]
+    # Compose catches errors in composition itself and logs them; the screen stays empty, so count them as crashes
+    con = re.sub(r"(?m)^E/ComposeInternal: Error was captured in composition\.\n([\w.$]+(?:Exception|Error))", r"droid-crash: composition: \1", con)
     blocks = re.split(r"(?m)^(?=droid-crash: )", con)
     a["crashes"] = sorted({crash_key(b) for b in blocks if b.startswith("droid-crash: ")})
     started = re.search(r"^## start failed\n```\n(.*?)\n", hl, re.M | re.S)

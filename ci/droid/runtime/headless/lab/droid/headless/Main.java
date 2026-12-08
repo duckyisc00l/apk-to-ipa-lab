@@ -45,7 +45,8 @@ public final class Main {
         step = "smoothness probe"; stepAt = System.currentTimeMillis();
         String smooth = ok || be.root != null ? smoothness(be) : "";
         boolean crashed = false;
-        for (String l : be.log) if (l.startsWith("droid-crash")) crashed = true;
+        // a crash the runtime caught, or one Compose caught in composition (the screen then stays empty)
+        for (String l : be.log) if (l.startsWith("droid-crash") || l.startsWith("E/ComposeInternal: Error was captured")) crashed = true;
         if (crashed) ok = false;
         StringBuilder head = new StringBuilder("SUMMARY: ").append(ok ? "PASS" : "FAIL").append(crashed ? " (app errors logged)" : "").append("\n\n## Steps\n").append(md);
         head.append("\n## Missing Android features hit\n");
