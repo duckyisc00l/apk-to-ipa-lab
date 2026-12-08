@@ -13,7 +13,7 @@ on:
       unity_version: { description: "Blank = the project's own. Use 2022.3.x when Xcode crashes in System.ConsolePal (IL2CPP) on 2021/2022.1-2022.2", default: "" }
 permissions:
   contents: write
-  actions: read
+  actions: write   # delete superseded caches
 concurrency:
   group: unity-build-${{ inputs.name }}
   cancel-in-progress: true
@@ -108,14 +108,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4   # only ci/sim, so the Simulator can start booting before anything else
-        with: { path: simprep-src, sparse-checkout: "ci/sim\nci/ccache" }
+        with: { path: simprep-src, sparse-checkout: ci/sim }
       - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
       - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
         run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
-        with: { path: lab, sparse-checkout: "ci/sim\nci/ccache" }
+        with: { path: lab, sparse-checkout: ci/sim }
       - uses: actions/download-artifact@v4
         with: { name: xcode-project, path: ios }
       - name: Build and run in the iPhone Simulator
@@ -134,15 +134,6 @@ jobs:
           path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/artifacts
           key: bee-${{ inputs.name }}-dev-${{ github.run_id }}
           restore-keys: bee-${{ inputs.name }}-dev-
-      - name: Restore the compile cache (ccache)
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.ccache
-          key: ccache-${{ inputs.name }}-dev-${{ github.run_id }}
-          restore-keys: ccache-${{ inputs.name }}-dev-
-      - name: Compile through ccache (only C++ whose content changed is compiled again)
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh"
       - name: Build unsigned IPA
         if: inputs.mode == 'ipa' || inputs.mode == 'both'
         run: |
@@ -151,7 +142,7 @@ jobs:
           set +e
           # TERM=dumb: Unity's IL2CPP tool (.NET) crashes in System.ConsolePal ("Array dimensions exceeded") with the runner's TERM.
           TERM=dumb xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphoneos \
-            -destination 'generic/platform=iOS' -derivedDataPath dd $XC_CCACHE \
+            -destination 'generic/platform=iOS' -derivedDataPath dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../out/xcodebuild.log 2>&1
           xc=$?; echo "xcodebuild exit $xc" | tee -a ../out/log.txt
           grep -E "error:|\*\* BUILD" ../out/xcodebuild.log | head -40 | tee -a ../out/log.txt
@@ -159,21 +150,16 @@ jobs:
           app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); [ -n "$app" ] || exit 1
           mkdir -p Payload && cp -R "$app" Payload/ && zip -qry "../${{ inputs.name }}.ipa" Payload
           cd .. && ls -la *.ipa | tee -a out/log.txt
-      - name: Compile cache stats
-        if: always()
-        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh" stats | tee -a out/ccache.txt
-      - name: Save the compile cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.ccache
-          key: ccache-${{ inputs.name }}-dev-${{ github.run_id }}
       - name: Save IL2CPP's C++ build cache
         if: always()
         uses: actions/cache/save@v4
         with:
           path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/artifacts
           key: bee-${{ inputs.name }}-dev-${{ github.run_id }}
+      - name: Delete older copies of that cache (repo cache space is 10 GB)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", PREFIX: "bee-${{ inputs.name }}-dev-" }
+        run: gh cache list -R "$GITHUB_REPOSITORY" --key "$PREFIX" --limit 50 --json key -q '.[].key' | grep -vx "$PREFIX$GITHUB_RUN_ID" | xargs -r -n1 gh cache delete -R "$GITHUB_REPOSITORY" || true
       - name: Publish the IPA as a release
         if: inputs.mode == 'ipa' || inputs.mode == 'both'
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -189,7 +175,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { path: lab, sparse-checkout: "ci/ccache" }
+        with: { path: lab, sparse-checkout: ci/sim }
       - uses: actions/download-artifact@v4
         with: { name: xcode-project-sim, path: ios }
       - name: Restore IL2CPP's C++ build cache (Bee artifacts, kept between runs)
@@ -198,20 +184,11 @@ jobs:
           path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphonesimulator/artifacts
           key: bee-${{ inputs.name }}-sim-${{ github.run_id }}
           restore-keys: bee-${{ inputs.name }}-sim-
-      - name: Restore the compile cache (ccache)
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.ccache
-          key: ccache-${{ inputs.name }}-sim-${{ github.run_id }}
-          restore-keys: ccache-${{ inputs.name }}-sim-
-      - name: Compile through ccache (only C++ whose content changed is compiled again)
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh"
       - name: Build for the iPhone Simulator (x86_64; Apple-chip Macs run it through Rosetta)
         run: |
           mkdir -p out; cd ios; set +e
           TERM=dumb xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" $XC_CCACHE \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" \
             DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > ../out/xcodebuild-sim.log 2>&1
           xc=$?; echo "xcodebuild (simulator) exit $xc" | tee ../out/sim-build.txt; grep -E "error:|\*\* BUILD" ../out/xcodebuild-sim.log | head -30 | tee -a ../out/sim-build.txt
           [ "$xc" = 0 ] || exit 1
@@ -219,21 +196,16 @@ jobs:
           mkdir -p ../sim/Payload && cp -R "$app" ../sim/Payload/ && (cd ../sim && zip -qry app.zip Payload)
       - uses: actions/upload-artifact@v4
         with: { name: unity-sim-app, path: sim/app.zip }
-      - name: Compile cache stats
-        if: always()
-        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh" stats | tee -a out/ccache.txt
-      - name: Save the compile cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.ccache
-          key: ccache-${{ inputs.name }}-sim-${{ github.run_id }}
       - name: Save IL2CPP's C++ build cache
         if: always()
         uses: actions/cache/save@v4
         with:
           path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphonesimulator/artifacts
           key: bee-${{ inputs.name }}-sim-${{ github.run_id }}
+      - name: Delete older copies of that cache (repo cache space is 10 GB)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", PREFIX: "bee-${{ inputs.name }}-sim-" }
+        run: gh cache list -R "$GITHUB_REPOSITORY" --key "$PREFIX" --limit 50 --json key -q '.[].key' | grep -vx "$PREFIX$GITHUB_RUN_ID" | xargs -r -n1 gh cache delete -R "$GITHUB_REPOSITORY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: simbuild-logs, path: out }
