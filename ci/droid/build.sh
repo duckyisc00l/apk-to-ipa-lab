@@ -13,21 +13,25 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; W="$OUT/work"; MD="$OUT/droid.md"; mkdir -p "$W"
 [ -n "$APK" ] && APK="$(cd "$(dirname "$APK")" && pwd)/$(basename "$APK")"
 RVM_VERSION="${RVM_VERSION:-2.3.24}"; MAVEN=https://repo1.maven.org/maven2
+# Maven Central rate-limits busy CI (429); Google's mirror of it is the fallback. mget <path under maven2> <out|->
+mget() { local u; for u in "$MAVEN" https://maven-central.storage-download.googleapis.com/maven2; do
+    if [ "$2" = - ]; then curl -sSfL --retry 3 --retry-delay 10 --retry-all-errors "$u/$1" && return 0
+    else curl -sSfL --retry 3 --retry-delay 10 --retry-all-errors -o "$2" "$u/$1" && return 0; fi; done; return 1; }
 say() { echo "$*" | tee -a "$MD"; }
 jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|warning" || true; }
 
 robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RVM=/tmp/rvm/robovm-$RVM_VERSION
-  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors "$MAVEN/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
+  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; mget "com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" /tmp/rvm/dist.tgz && tar xzf /tmp/rvm/dist.tgz -C /tmp/rvm && rm -f /tmp/rvm/dist.tgz; }
   RL="$RVM/lib"
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
-  [ -f $SQLJ ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SQLJ "$MAVEN/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar"
-  [ -f $SLF ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
+  [ -f $SQLJ ] || mget org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar $SQLJ
+  [ -f $SLF ] || mget org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar $SLF
 }
 asm() {   # ASM core, tree and analysis (TypeFix)
-  local a; for a in asm asm-tree asm-analysis; do [ -f /tmp/$a-9.7.jar ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o /tmp/$a-9.7.jar "$MAVEN/org/ow2/asm/$a/9.7/$a-9.7.jar"; done
+  local a; for a in asm asm-tree asm-analysis; do [ -f /tmp/$a-9.7.jar ] || mget org/ow2/asm/$a/9.7/$a-9.7.jar /tmp/$a-9.7.jar; done
   ASM=/tmp/asm-9.7.jar:/tmp/asm-tree-9.7.jar:/tmp/asm-analysis-9.7.jar; }
 android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
   local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
