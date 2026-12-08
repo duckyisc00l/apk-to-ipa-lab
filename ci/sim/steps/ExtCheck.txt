@@ -1,18 +1,18 @@
 # Ext Check (Play services, push, billing, maps, GL, links) in the iPhone Simulator. The steps start after the
-# first 40 s watch, when the app has already opened its test link in Safari; so answer iPhone's permission prompts
-# the way a person would, then start the app again so every check runs with the permissions given. Results are in
-# sim-console.log (I/ExtCheck lines; the second launch's are the ones that count).
-wait 1
-trytap Allow While Using App
-trytap Allow
+# first 40 s watch, when the app has already opened its test link in Safari. iPhone's location alert can't be
+# tapped from outside (the input tool can't reach a system alert sitting over another alert), so location is
+# granted ahead, the way a person who said "Allow While Using App" would leave it, and the Simulator is given a
+# place to be (it has no fix otherwise). Then the app starts again so every check runs with that permission;
+# the notifications alert is the only one left, and gets "Allow". Results are in sim-applog.log (I/ExtCheck
+# lines of the second launch).
+grant location
+simlocation 51.5007 -0.1246
 relaunch
-wait 2
-trytap Allow While Using App
-wait 2
+wait 3
 trytap Allow
 wait 2
 trytap Allow
-wait 8
+wait 6
 shot checks
 wait 14
 shot later

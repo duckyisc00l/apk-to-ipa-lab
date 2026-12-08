@@ -330,11 +330,12 @@ public class MainActivity extends Activity {
         long start, first, last, worst, drawNs; int frames, drawn; boolean timed;
         public void onDrawFrame(GL10 g) {
             long now = System.nanoTime();
-            if (start == 0) start = now;
-            if (now - start >= 4_000_000_000L) {   // steady state: skip the app's first 4 s (start-up work), then time 3 s
+            // steady state: 1 s after the first frame or after any pause (an alert up, the app in the background: frames stop),
+            // then time 3 s of unbroken drawing
+            if (start == 0 || (!timed && last != 0 && now - last > 250_000_000L)) { start = now; first = 0; frames = 0; worst = 0; drawNs = 0; drawn = 0; }
+            if (!timed && now - start >= 1_000_000_000L) {
                 if (first == 0) first = now; else { worst = Math.max(worst, now - last); frames++; }
-                last = now;
-                if (!timed && now - first > 3_000_000_000L) {   // ~506 GL calls a frame
+                if (now - first > 3_000_000_000L) {   // ~506 GL calls a frame
                     timed = true;
                     double fps = frames / ((now - first) / 1e9);
                     line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps over 3 s (%d frames), slowest frame %.1f ms", fps, frames, worst / 1e6));
@@ -342,6 +343,7 @@ public class MainActivity extends Activity {
                     if (drawn > 0) line("INFO", "GL call cost", String.format(java.util.Locale.ROOT, "%.2f ms per frame for 506 GL calls (%.1f us a call)", drawNs / 1e6 / drawn, drawNs / 1e3 / drawn / 506));
                 }
             }
+            last = now;
             GLES20.glClearColor(0.95f, 0.95f, 0.9f, 1f); GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
             v.position(0); v.put(-0.6f).put(-0.6f).put(0.6f).put(-0.6f).put(0f).put(0.7f).position(0);
             GLES20.glUseProgram(prog);
