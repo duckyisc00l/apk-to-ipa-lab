@@ -114,19 +114,21 @@ public class Resources {
     public final class Theme {
         public String lab$style;
         public void applyStyle(int resId, boolean force) { String[] n = Droid.res.name(resId); if (n != null) lab$style = n[1]; }
+        /** this theme's own value for an attribute, then the app's */
+        public Object lab$attr(String an) { Object v = lab$style == null ? null : Droid.res.styleItem(lab$style, an, 0); return v != null ? v : Droid.res.themeAttr(an); }
         public void setTo(Theme o) { lab$style = o.lab$style; }
         public TypedArray obtainStyledAttributes(int[] attrs) { return new TypedArray(Resources.this, null, attrs, null, lab$style); }
         public TypedArray obtainStyledAttributes(int resId, int[] attrs) { String[] n = Droid.res.name(resId); return new TypedArray(Resources.this, null, attrs, n == null ? null : n[1], lab$style); }
         public TypedArray obtainStyledAttributes(android.util.AttributeSet set, int[] attrs, int defStyleAttr, int defStyleRes) {
             String def = null;
             if (defStyleRes != 0) { String[] n = Droid.res.name(defStyleRes); if (n != null) def = n[1]; }
-            if (def == null && defStyleAttr != 0) { String an = Droid.res.androidAttrs.get(defStyleAttr); if (an == null && Droid.res.name(defStyleAttr) != null) an = Droid.res.name(defStyleAttr)[1]; Object v = an == null ? null : Droid.res.themeAttr(an); if (v != null) def = v.toString().replace("@style/", "").replace("@android:style/", ""); }
+            if (def == null && defStyleAttr != 0) { String an = Droid.res.androidAttrs.get(defStyleAttr); if (an == null && Droid.res.name(defStyleAttr) != null) an = Droid.res.name(defStyleAttr)[1]; Object v = an == null ? null : lab$attr(an); if (v != null) def = v.toString().replace("@style/", "").replace("@android:style/", ""); }
             return new TypedArray(Resources.this, Attrs.of(set), attrs, def, lab$style);
         }
         public boolean resolveAttribute(int resid, TypedValue out, boolean resolveRefs) {
             String an = Droid.res.androidAttrs.get(resid); if (an == null && Droid.res.name(resid) != null) an = Droid.res.name(resid)[1];
             if (an == null) return false;
-            Object raw = Droid.res.themeAttr(an); if (raw == null) return false;
+            Object raw = lab$attr(an); if (raw == null) return false;
             String s = raw.toString();
             out.resourceId = Droid.res.refId(s);
             Object v = Droid.res.resolve(s);
@@ -134,9 +136,18 @@ public class Resources {
             if (v != null && v.toString().startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(v.toString()); }
             else if (v != null && (v.toString().endsWith("dp") || v.toString().endsWith("sp") || v.toString().endsWith("px") || v.toString().endsWith("dip"))) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(v)); out.lab$px = Droid.res.dimen(v); }
             else if ("true".equals(String.valueOf(v)) || "false".equals(String.valueOf(v))) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = "true".equals(String.valueOf(v)) ? 1 : 0; }
+            else if (resolveRefs && v != null && s.matches("^@(android:)?string/.+")) { out.type = TypedValue.TYPE_STRING; out.data = 0; }
+            else if (resolveRefs && v != null && s.matches("^@(android:)?integer/.+") && v.toString().matches("-?\\d+")) { out.type = TypedValue.TYPE_INT_DEC; out.data = Integer.parseInt(v.toString()); }
+            else if (out.resourceId != 0 && resolveRefs && lab$fileRef(s) != null) { out.type = TypedValue.TYPE_STRING; out.string = lab$fileRef(s); out.data = 0; }
             else if (out.resourceId != 0) { out.type = TypedValue.TYPE_REFERENCE; out.data = out.resourceId; }
             else { out.type = TypedValue.TYPE_STRING; }
             return true;
+        }
+        /** Android resolves a reference to a file resource (interpolator, anim, layout, xml...) to a string holding its
+         *  path, e.g. Material's motion easing reads ?attr/motionEasing* that way. */
+        private String lab$fileRef(String ref) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("^@(?:android:)?(interpolator|anim|animator|xml|layout|menu|transition|raw|font|navigation)/(.+)$").matcher(ref);
+            return m.find() ? "res/" + m.group(1) + "/" + m.group(2) + ".xml" : null;
         }
         public Resources getResources() { return Resources.this; }
         public Drawable getDrawable(int id) { return Resources.this.getDrawable(id); }

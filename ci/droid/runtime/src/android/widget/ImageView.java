@@ -21,6 +21,7 @@ public class ImageView extends View {
     public ImageView(Context c, AttributeSet a, int s) { this(c, a, s, 0); }
     public ImageView(Context c, AttributeSet a, int s, int r) {
         super(c, a, s, r);
+        if (a == null && lab$defAttrs != null) a = lab$defAttrs;
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             String src = at.get("src"); if (src == null) src = at.get("srcCompat");

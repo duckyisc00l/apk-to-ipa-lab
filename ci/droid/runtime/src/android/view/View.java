@@ -89,10 +89,17 @@ public class View {
 
     public View(Context context) { mContext = context; }
     public View(Context context, AttributeSet attrs) { this(context, attrs, 0); }
+    /** attributes from the widget's default style when it was made in code (no layout element) */
+    protected Attrs lab$defAttrs;
     public View(Context context, AttributeSet attrs, int defStyleAttr) { this(context, attrs, defStyleAttr, 0); }
     public View(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         mContext = context;
-        if (Attrs.of(attrs) != null) lab$apply(Attrs.of(attrs));
+        Attrs at = Attrs.of(attrs);
+        if (defStyleAttr != 0 || defStyleRes != 0) {
+            String ds = Attrs.defStyle(context, defStyleAttr, defStyleRes);
+            if (ds != null) { if (at != null) at.addDefaults(ds); else at = lab$defAttrs = Attrs.ofStyle(ds); }
+        }
+        if (at != null) lab$apply(at);
     }
 
     /** standard attributes every view reads from its layout element */

@@ -20,7 +20,7 @@ public class TypedArray implements AutoCloseable {
             String name = Droid.res.androidAttrs.get(mAttrs[i]); boolean android = name != null;
             if (name == null && Droid.res.name(mAttrs[i]) != null) name = Droid.res.name(mAttrs[i])[1];
             if (v == null && name != null) { Object o = styleItems.get((android ? "android:" : "") + name); if (o == null) o = styleItems.get(name); if (o != null) v = o.toString(); }
-            if (v == null && name != null && set == null) { Object o = theme != null ? Droid.res.styleItem(theme, name, 0) : null; if (o == null) o = Droid.res.themeAttr(name); if (o != null) v = o.toString(); }
+            if (v == null && name != null) { Object o = theme != null ? Droid.res.styleItem(theme, name, 0) : null; if (o == null) o = Droid.res.themeAttr(name); if (o != null) v = o.toString(); }
             mValues[i] = v;
         }
     }

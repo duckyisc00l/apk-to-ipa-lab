@@ -17,7 +17,7 @@ public final class Attrs implements android.util.AttributeSet {
         Object style = own == null ? null : own.get("style");
         if (style != null && r != null) {
             Map<String, Object> items = new LinkedHashMap<String, Object>();
-            r.styleItems(style.toString().replace("@style/", "").replace("?attr/", ""), items, 0);
+            r.styleItems(r.styleName(style.toString()), items, 0);
             for (Map.Entry<String, Object> e : items.entrySet()) {
                 String k = e.getKey(); if (!k.contains(":")) k = "app:" + k;
                 map.put(k, String.valueOf(e.getValue()));
@@ -27,13 +27,36 @@ public final class Attrs implements android.util.AttributeSet {
         Object ta = own == null ? null : own.get("android:textAppearance");
         if (ta != null && r != null) {
             Map<String, Object> items = new LinkedHashMap<String, Object>();
-            r.styleItems(ta.toString().replace("@style/", ""), items, 0);
+            r.styleItems(r.styleName(ta.toString()), items, 0);
             for (Map.Entry<String, Object> e : items.entrySet()) {
                 String k = e.getKey(); if (!k.contains(":")) k = "app:" + k;
                 if (!map.containsKey(k)) map.put(k, String.valueOf(e.getValue()));
             }
         }
         if (own != null) for (Map.Entry<String, Object> e : own.entrySet()) map.put(e.getKey(), String.valueOf(e.getValue()));
+    }
+
+    /** a widget's default style (its defStyleAttr from the theme, or defStyleRes) under the element's own values and style */
+    public void addDefaults(String style) {
+        if (style == null || Droid.res == null) return;
+        Map<String, Object> items = new LinkedHashMap<String, Object>();
+        Droid.res.styleItems(style, items, 0);
+        for (Map.Entry<String, Object> e : items.entrySet()) {
+            String k = e.getKey(); if (!k.contains(":")) k = "app:" + k;
+            if (!map.containsKey(k)) map.put(k, String.valueOf(e.getValue()));
+        }
+    }
+    public static Attrs ofStyle(String style) { Attrs a = new Attrs("", null); a.addDefaults(style); return a; }
+    /** the style a widget's constructor asks for: defStyleRes, or the theme's value for defStyleAttr */
+    public static String defStyle(android.content.Context c, int defStyleAttr, int defStyleRes) {
+        if (Droid.res == null) return null;
+        if (defStyleAttr != 0) {
+            String an = Droid.res.androidAttrs.get(defStyleAttr); if (an == null && Droid.res.name(defStyleAttr) != null) an = Droid.res.name(defStyleAttr)[1];
+            Object v = an == null ? null : (c != null ? c.getTheme().lab$attr(an) : Droid.res.themeAttr(an));
+            if (v != null) { String s = Droid.res.styleName(v.toString()); if (s != null && Droid.res.styles.containsKey(s)) return s; }
+        }
+        if (defStyleRes != 0) { String[] n = Droid.res.name(defStyleRes); if (n != null && Droid.res.styles.containsKey(n[1])) return n[1]; }
+        return null;
     }
 
     /** the runtime's attributes behind any AttributeSet: itself, or the current tag of a resource parser */

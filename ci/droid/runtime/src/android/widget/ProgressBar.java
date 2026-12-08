@@ -17,6 +17,7 @@ public class ProgressBar extends View {
     public ProgressBar(Context c, AttributeSet a, int s, int r) {
         super(c, a, s, r);
         mIndeterminate = true;
+        if (a == null && lab$defAttrs != null) a = lab$defAttrs;
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             String style = at.map.get("style");

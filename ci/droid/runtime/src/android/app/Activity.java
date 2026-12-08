@@ -50,6 +50,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     /** a theme set in code before the content view (as apps switching from a splash theme do) decides the title bar too */
     @Override public void setTheme(int resid) {
         super.setTheme(resid);
+        { String[] tn = Droid.res.name(resid); if (tn != null) Droid.res.activityTheme = tn[1]; }
         String[] n = Droid.res.name(resid);
         if (mWindow != null && n != null && !lab$contentSet) mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1]));
     }

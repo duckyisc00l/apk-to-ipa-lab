@@ -114,15 +114,20 @@ public final class Res {
     }
 
     /** Theme attribute values: the app's theme items first, then sensible defaults. */
+    /** the theme the current activity set (setTheme or its manifest theme); app theme otherwise */
+    public String activityTheme;
     public Object themeAttr(String name) {
+        Object v = activityTheme == null ? null : styleItem(activityTheme, name, 0);
+        if (v != null) return v;
         String theme = str(manifest.get("theme"));
-        Object v = theme == null ? null : styleItem(theme.replace("@style/", ""), name, 0);
+        v = theme == null ? null : styleItem(theme.replace("@style/", ""), name, 0);
         if (v != null) return v;
         if (name.equals("colorPrimary")) return "#FF6200EE";
         if (name.equals("colorPrimaryDark") || name.equals("colorPrimaryVariant")) return "#FF3700B3";
         if (name.equals("colorAccent") || name.equals("colorSecondary")) return "#FF03DAC5";
         // as the framework's light theme: references (apps ask for their resource ids, e.g. Material's navigation bar)
         if (name.equals("actionBarSize")) return "56dp";
+        if (name.equals("textAppearance")) return "@android:style/TextAppearance";
         if (name.equals("textColorPrimary")) return "@android:color/primary_text_light";
         if (name.equals("textColorSecondary")) return "@android:color/secondary_text_light";
         if (name.equals("textColorTertiary")) return "@android:color/tertiary_text_light";
@@ -160,6 +165,15 @@ public final class Res {
     }
     /** All items of a style, parents first (so children win). */
     @SuppressWarnings("unchecked")
+    /** a style reference as written in a layout: "@style/X", or "?attr/x" / "?x" naming a theme attribute that holds one */
+    public String styleName(String ref) {
+        String s = ref;
+        for (int i = 0; s != null && s.startsWith("?") && i < 5; i++) {
+            String an = s.substring(1); if (an.startsWith("attr/")) an = an.substring(5); int c = an.indexOf(':'); if (c >= 0) an = an.substring(c + 1); if (an.startsWith("attr/")) an = an.substring(5);
+            Object v = themeAttr(an); s = v == null ? null : v.toString();
+        }
+        return s == null ? null : s.replace("@style/", "").replace("@android:style/", "");
+    }
     public void styleItems(String style, Map<String, Object> out, int depth) {
         if (style == null || depth > 20) return;
         Map<String, Object> st = (Map<String, Object>) styles.get(style);

@@ -43,6 +43,7 @@ public class TextView extends View {
         if (mTextColor == 0) mTextColor = 0xDE000000;
         mTextSizePx = lab$defaultSizeSp() * Droid.res.density();
         lab$defaults();
+        if (a == null && lab$defAttrs != null) a = lab$defAttrs;
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             if (at.has("textSize")) mTextSizePx = at.dimen("textSize", mTextSizePx);
@@ -53,6 +54,11 @@ public class TextView extends View {
             Object ff = at.resolved("fontFamily");
             if (ff != null && ff.toString().contains("medium")) mBold = true;
             if (at.has("gravity")) mGravity = Gravity.lab$parse(at.get("gravity"), mGravity);
+            {
+                String[][] keys = { {"drawableLeft", "drawableStart", "drawableLeftCompat", "drawableStartCompat"}, {"drawableTop", "drawableTopCompat"}, {"drawableRight", "drawableEnd", "drawableRightCompat", "drawableEndCompat"}, {"drawableBottom", "drawableBottomCompat"} };
+                for (int i = 0; i < 4; i++) for (String k : keys[i]) { String v = at.get(k); if (v != null && !"@null".equals(v)) { Drawable d = lab.droid.Drawables.from(v); if (d != null) { mCompound[i] = d; break; } } }
+                if (at.has("drawablePadding")) mCompoundPadding = Math.round(at.dimen("drawablePadding", 0));
+            }
             if (at.has("maxLines")) mMaxLines = at.integer("maxLines", mMaxLines);
             if (at.has("lines")) mMaxLines = at.integer("lines", mMaxLines);
             if (at.bool("singleLine", false)) { mSingleLine = true; mMaxLines = 1; }
@@ -259,10 +265,35 @@ public class TextView extends View {
         public TextPaint getPaint() { return null; }
     }
     public int getBaseline() { return getPaddingTop() + Math.round(mTextSizePx); }
-    public void setCompoundDrawablesWithIntrinsicBounds(Drawable l, Drawable t, Drawable r, Drawable b) { mCompound = new Drawable[]{l, t, r, b}; }
-    public void setCompoundDrawablesWithIntrinsicBounds(int l, int t, int r, int b) {}
+    public void setCompoundDrawablesWithIntrinsicBounds(Drawable l, Drawable t, Drawable r, Drawable b) { mCompound = new Drawable[]{l, t, r, b}; lab$pushCompound(); requestLayout(); }
+    public void setCompoundDrawablesWithIntrinsicBounds(int l, int t, int r, int b) { setCompoundDrawablesWithIntrinsicBounds(lab$drawable(l), lab$drawable(t), lab$drawable(r), lab$drawable(b)); }
+    private Drawable lab$drawable(int id) { if (id == 0) return null; try { return getContext().getResources().getDrawable(id); } catch (RuntimeException e) { return null; } }
     public void setCompoundDrawablesRelativeWithIntrinsicBounds(Drawable s, Drawable t, Drawable e, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(s, t, e, b); }
-    public void setCompoundDrawablesRelativeWithIntrinsicBounds(int s, int t, int e, int b) {}
+    public void setCompoundDrawablesRelativeWithIntrinsicBounds(int s, int t, int e, int b) { setCompoundDrawablesWithIntrinsicBounds(s, t, e, b); }
+
+    // ---- compound drawables: small native images laid over the label at the edges Android puts them ----
+    private lab.droid.NView[] lab$compoundViews = new lab.droid.NView[4];
+    @Override protected void onLayout(boolean changed, int l, int t, int r, int b) { super.onLayout(changed, l, t, r, b); lab$pushCompound(); }
+    void lab$pushCompound() {
+        if (!lab$hasNative()) return;
+        int w = getWidth(), h = getHeight();
+        for (int i = 0; i < 4; i++) {
+            Drawable d = mCompound[i];
+            lab.droid.Bg bg = d == null ? null : lab.droid.Drawables.toBg(d);
+            if (bg == null || bg.image == null) { if (lab$compoundViews[i] != null) { nv().remove(lab$compoundViews[i]); lab$compoundViews[i] = null; } continue; }
+            android.graphics.Rect bd = d.getBounds();
+            int dw = bd.width() > 0 ? bd.width() : Math.max(0, d.getIntrinsicWidth()), dh = bd.height() > 0 ? bd.height() : Math.max(0, d.getIntrinsicHeight());
+            int pl = getPaddingLeft(), pr = getPaddingRight(), pt = getPaddingTop(), pb = getPaddingBottom();
+            int x, y;
+            if (i == 0) { x = pl; y = pt + (h - pt - pb - dh) / 2; }
+            else if (i == 2) { x = w - pr - dw; y = pt + (h - pt - pb - dh) / 2; }
+            else if (i == 1) { x = pl + (w - pl - pr - dw) / 2; y = pt; }
+            else { x = pl + (w - pl - pr - dw) / 2; y = h - pb - dh; }
+            if (lab$compoundViews[i] == null) { lab$compoundViews[i] = Droid.be.create("image", null); nv().add(lab$compoundViews[i]); }
+            lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */);
+            lab$compoundViews[i].setFrame(x, y, dw, dh);
+        }
+    }
     public void setCompoundDrawables(Drawable l, Drawable t, Drawable r, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(l, t, r, b); }
     public void setCompoundDrawablesRelative(Drawable s, Drawable t, Drawable e, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(s, t, e, b); }
     public Drawable[] getCompoundDrawables() { return mCompound; }
@@ -316,6 +347,18 @@ public class TextView extends View {
         if (s.length() == 0) s = " ";
         float[] m = Droid.be.measureText(s, mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), avail, mMaxLines);
         int w = (int) Math.ceil(m[0]) + padH, h = (int) Math.ceil(m[1]) + padV;
+        {
+            // compound drawables sit beside / above the text, as Android adds them to the size
+            int[] cw = new int[4], ch = new int[4];
+            for (int i = 0; i < 4; i++) { Drawable d = mCompound[i]; if (d == null) continue; android.graphics.Rect b = d.getBounds(); cw[i] = b.width() > 0 ? b.width() : Math.max(0, d.getIntrinsicWidth()); ch[i] = b.height() > 0 ? b.height() : Math.max(0, d.getIntrinsicHeight()); }
+            boolean noText = lab$display().length() == 0;
+            int side = cw[0] + cw[2] + (cw[0] > 0 && !noText ? mCompoundPadding : 0) + (cw[2] > 0 && !noText ? mCompoundPadding : 0);
+            int vert = ch[1] + ch[3] + (ch[1] > 0 ? mCompoundPadding : 0) + (ch[3] > 0 ? mCompoundPadding : 0);
+            if (noText && (cw[0] > 0 || cw[2] > 0)) w = padH + Math.max(side, Math.max(cw[1], cw[3]));
+            else w += side;
+            if (cw[1] > 0 || cw[3] > 0) w = Math.max(w, padH + Math.max(cw[1], cw[3]));
+            h = Math.max(h + vert, padV + Math.max(ch[0], ch[2]));
+        }
         if (wMode == MeasureSpec.EXACTLY) w = MeasureSpec.getSize(widthSpec);
         else { w = Math.max(w, getSuggestedMinimumWidth()); if (wMode == MeasureSpec.AT_MOST) w = Math.min(w, MeasureSpec.getSize(widthSpec)); }
         if (wMode != MeasureSpec.EXACTLY || true) {
