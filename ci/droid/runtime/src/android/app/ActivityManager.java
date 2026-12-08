@@ -19,6 +19,9 @@ public class ActivityManager {
     public List<RunningServiceInfo> getRunningServices(int max) { return new ArrayList<RunningServiceInfo>(); }
     public List<AppTask> getAppTasks() { return new ArrayList<AppTask>(); }
     public void killBackgroundProcesses(String pkg) {}
+    /** why earlier runs of the app ended: iOS keeps no such record */
+    public List<Object> getHistoricalProcessExitReasons(String pkg, int pid, int max) { return new ArrayList<Object>(); }
+    public void setProcessStateSummary(byte[] state) {}
     public boolean clearApplicationUserData() { return false; }
     public static void getMyMemoryState(RunningAppProcessInfo out) { out.importance = RunningAppProcessInfo.IMPORTANCE_FOREGROUND; }
 }

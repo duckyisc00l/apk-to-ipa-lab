@@ -27,6 +27,8 @@ public final class SystemServices {
         sByClass.put(android.content.pm.ShortcutManager.class, "shortcut");
         sByClass.put(android.appwidget.AppWidgetManager.class, "appwidget");
         sByClass.put(android.os.storage.StorageManager.class, "storage");
+        sByClass.put(android.os.UserManager.class, "user");
+        sByClass.put(android.app.LocaleManager.class, "locale");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -52,6 +54,8 @@ public final class SystemServices {
         else if ("shortcut".equals(name)) o = new android.content.pm.ShortcutManager();
         else if ("appwidget".equals(name)) o = android.appwidget.AppWidgetManager.getInstance(ctx);
         else if ("storage".equals(name)) o = new android.os.storage.StorageManager();
+        else if ("user".equals(name)) o = new android.os.UserManager();
+        else if ("locale".equals(name)) o = new android.app.LocaleManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;

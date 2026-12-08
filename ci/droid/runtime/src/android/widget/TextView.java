@@ -214,6 +214,15 @@ public class TextView extends View {
     public void setElegantTextHeight(boolean e) {}
     public void setFontFeatureSettings(String s) {}
     public void setAutoSizeTextTypeWithDefaults(int t) {}
+    public int getAutoSizeTextType() { return 0; }
+    public int getAutoSizeStepGranularity() { return -1; }
+    public int getAutoSizeMinTextSize() { return -1; }
+    public int getAutoSizeMaxTextSize() { return -1; }
+    public int[] getAutoSizeTextAvailableSizes() { return new int[0]; }
+    public void setAutoSizeTextTypeUniformWithPresetSizes(int[] sizes, int unit) {}
+    /** text is kept in a SpannableStringBuilder here whatever the factory would build */
+    public final void setEditableFactory(android.text.Editable.Factory f) {}
+    public final void setSpannableFactory(android.text.Spannable.Factory f) {}
     public void setAutoSizeTextTypeUniformWithConfiguration(int a, int b, int c, int u) {}
     public void setTextAppearance(int resId) { setTextAppearance(getContext(), resId); }
     public void setTextAppearance(Context c, int resId) {

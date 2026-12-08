@@ -290,7 +290,18 @@ public class View {
     public void setOnSystemUiVisibilityChangeListener(OnSystemUiVisibilityChangeListener l) {}
     public void setLayerType(int t, android.graphics.Paint p) {}
     public int getLayerType() { return LAYER_TYPE_NONE; }
-    public void setWillNotDraw(boolean w) {}
+    public void setWillNotDraw(boolean w) { lab$willNotDraw = w; }
+    private boolean lab$willNotDraw, lab$navCluster, lab$focusHighlight = true, lab$focusedByDefault;
+    public boolean willNotDraw() { return lab$willNotDraw; }
+    public void setKeyboardNavigationCluster(boolean c) { lab$navCluster = c; }
+    public boolean isKeyboardNavigationCluster() { return lab$navCluster; }
+    public void setDefaultFocusHighlightEnabled(boolean e) { lab$focusHighlight = e; }
+    public boolean getDefaultFocusHighlightEnabled() { return lab$focusHighlight; }
+    public void setFocusedByDefault(boolean f) { lab$focusedByDefault = f; }
+    public boolean isFocusedByDefault() { return lab$focusedByDefault; }
+    private WindowInsetsAnimation.Callback lab$insetsAnimCb;
+    /** the keyboard slides in on iPhone too, but its animation isn't reported step by step: the callback is kept, insets arrive whole */
+    public void setWindowInsetsAnimationCallback(WindowInsetsAnimation.Callback cb) { lab$insetsAnimCb = cb; }
     public void setDrawingCacheEnabled(boolean e) {}
     private int lab$a11y; public void setImportantForAccessibility(int m) { lab$a11y = m; } public int getImportantForAccessibility() { return lab$a11y; }
     private AccessibilityDelegate lab$a11yDelegate; public void setAccessibilityDelegate(AccessibilityDelegate d) { lab$a11yDelegate = d; } public AccessibilityDelegate getAccessibilityDelegate() { return lab$a11yDelegate; }
