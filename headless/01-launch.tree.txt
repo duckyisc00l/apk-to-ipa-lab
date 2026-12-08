@@ -1,0 +1,22 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289]
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MyAppBarLayout #main_appbar [0,0 1170x192]
+                view MaterialToolbar #main_toolbar [0,0 1170x192]
+                  canvas ActionMenuView [858,12 312x168]
+                    label ActionMenuItemView #open_search [0,36 120x96]
+                      image [24,12 72x72] img=ic_search_vector.png tint=#ffffffff
+                    label ActionMenuItemView #new_note [120,36 120x96]
+                      image [24,12 72x72] img=ic_plus_vector.png tint=#ffffffff
+                    image i [240,48 72x72] img=ic_three_dots_vector.png tint=#ffffffff
+              view LinearLayout #main_linear_layout [0,192 1170x2097]
+                canvas MyViewPager #view_pager [0,0 1170x2097]
+
+# drawn (screen position and size)
+image [882,60 72x72]
+image [1002,60 72x72]
+image [1098,60 72x72]
