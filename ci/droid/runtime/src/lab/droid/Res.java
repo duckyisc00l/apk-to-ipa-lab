@@ -122,11 +122,25 @@ public final class Res {
         if (name.equals("colorPrimaryDark") || name.equals("colorPrimaryVariant")) return "#FF3700B3";
         if (name.equals("colorAccent") || name.equals("colorSecondary")) return "#FF03DAC5";
         // as the framework's light theme: references (apps ask for their resource ids, e.g. Material's navigation bar)
+        if (name.equals("actionBarSize")) return "56dp";
         if (name.equals("textColorPrimary")) return "@android:color/primary_text_light";
         if (name.equals("textColorSecondary")) return "@android:color/secondary_text_light";
         if (name.equals("textColorTertiary")) return "@android:color/tertiary_text_light";
         if (name.equals("windowBackground") || name.equals("colorBackground")) return "#FFFAFAFA";
         return null;
+    }
+    @SuppressWarnings("unchecked")
+    public String styleChain(String style) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; style != null && !style.isEmpty() && i < 25; i++) {
+            b.append(style).append(' ');
+            Map<String, Object> st = (Map<String, Object>) styles.get(style);
+            String parent = st == null ? null : str(st.get("parent"));
+            if (parent == null || parent.isEmpty()) { int dot = style.lastIndexOf('.'); parent = dot > 0 ? style.substring(0, dot) : null; }
+            else parent = parent.replace("@style/", "").replace("@android:style/", "android:");
+            style = parent;
+        }
+        return b.toString();
     }
     @SuppressWarnings("unchecked")
     public Object styleItem(String style, String attr, int depth) {

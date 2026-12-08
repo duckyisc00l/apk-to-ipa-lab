@@ -197,7 +197,7 @@ class Builder:
         def col(c):
             if not c or not str(c).startswith("#"):
                 r = self.resolve_color(c)
-                if not r: return "none", 1
+                if not r: return ("#000000", 0.87) if c and str(c).startswith("?") else ("none", 1)
                 c = r
             c = c[1:]
             if len(c) == 3: c = "".join(x * 2 for x in c)
@@ -247,9 +247,39 @@ class Builder:
                     return self.resolve_color(tr["children"][-1]["attrs"].get("android:color"), depth + 1)
             return self.resolve_color(nv, depth + 1)
         if v.startswith("?"):
+            # a theme attribute: look it up in the app's light themes (the picture is drawn once, at build time)
+            attr = v[1:].replace("attr/", "").replace("android:", "")
+            for th in self.light_themes():
+                val = self.style_item(th, attr)
+                if val is not None and val != v:
+                    r = self.resolve_color(val, depth + 1)
+                    if r: return r
             return None
         if v.startswith("@android:color/"):
             return {"white": "#ffffff", "black": "#000000", "transparent": "#00000000"}.get(v.split("/")[1])
+        return None
+
+    def light_themes(self):
+        if getattr(self, "_themes", None) is None:
+            bad = ("Dark", "Night", "Black", "Splash", "TrueBlack", "Overlay", "Base.", "Platform.")
+            names = [n for n in self.styles if (n.startswith("Theme") or n.startswith("AppTheme") or ".Theme" in n) and not any(b in n for b in bad)]
+            names.sort(key=lambda n: (0 if "Light" in n else 1, len(n), n))
+            self._themes = names[:40]
+        return self._themes
+
+    def style_item(self, style, attr, depth=0):
+        """an item of a style or its parents (explicit or dotted)"""
+        while style and depth < 25:
+            st = self.styles.get(style)
+            if st:
+                items = st["items"]
+                for k in ("android:" + attr, attr):
+                    if k in items: return items[k]
+                parent = st["parent"].replace("@style/", "")
+            else: parent = ""
+            if not parent: parent = style.rsplit(".", 1)[0] if "." in style else ""
+            if parent.startswith("@android:") or parent.startswith("android:"): return None
+            style, depth = parent, depth + 1
         return None
 
     def run(self):

@@ -47,9 +47,16 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         mWindow.setCallback(this);
         mWindow.lab$setActionBarVisible(lab$wantsActionBar(theme));
     }
+    /** a theme set in code before the content view (as apps switching from a splash theme do) decides the title bar too */
+    @Override public void setTheme(int resid) {
+        super.setTheme(resid);
+        String[] n = Droid.res.name(resid);
+        if (mWindow != null && n != null && !lab$contentSet) mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1]));
+    }
     Map<String, Object> lab$info() { return Res.map(Res.map(Droid.res.manifest.get("activities")).get(getClass().getName())); }
     boolean lab$wantsActionBar(String theme) {
-        String chain = String.valueOf(theme) + " " + Droid.res.manifest.get("themeParents") + " " + Res.map(lab$info()).get("themeParents");
+        String chain = String.valueOf(theme) + " " + Droid.res.manifest.get("themeParents") + " " + Res.map(lab$info()).get("themeParents")
+            + " " + (theme == null ? "" : Droid.res.styleChain(theme.replace("@style/", "")));
         if (chain.contains("NoActionBar") || chain.contains("NoTitleBar") || chain.contains("Fullscreen") || chain.contains("AppCompat") || chain.contains("MaterialComponents") || chain.contains("Material3") || chain.contains("Theme.Design") || chain.contains("Translucent") || chain.contains("Wallpaper") || chain.contains("Dialog")) return false;
         Object noTitle = theme == null ? null : Droid.res.styleItem(theme.replace("@style/", ""), "windowNoTitle", 0);
         if ("true".equals(String.valueOf(noTitle))) return false;
@@ -163,9 +170,10 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void onTopResumedActivityChanged(boolean top) { }
 
     // ---- content ----
-    public void setContentView(int layoutResID) { mWindow.setContentView(layoutResID); onContentChanged(); }
-    public void setContentView(View view) { mWindow.setContentView(view); onContentChanged(); }
-    public void setContentView(View view, ViewGroup.LayoutParams params) { mWindow.setContentView(view, params); onContentChanged(); }
+    private boolean lab$contentSet;
+    public void setContentView(int layoutResID) { lab$contentSet = true; mWindow.setContentView(layoutResID); onContentChanged(); }
+    public void setContentView(View view) { lab$contentSet = true; mWindow.setContentView(view); onContentChanged(); }
+    public void setContentView(View view, ViewGroup.LayoutParams params) { lab$contentSet = true; mWindow.setContentView(view, params); onContentChanged(); }
     public void addContentView(View view, ViewGroup.LayoutParams params) { mWindow.addContentView(view, params); onContentChanged(); }
     public <T extends View> T findViewById(int id) { return mWindow.findViewById(id); }
     public final <T extends View> T requireViewById(int id) { T v = findViewById(id); if (v == null) throw new IllegalArgumentException("ID does not reference a View inside this Activity"); return v; }
