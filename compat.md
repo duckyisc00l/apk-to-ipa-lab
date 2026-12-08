@@ -1,0 +1,33 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 10 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x7
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x69
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Character.hashCode(C)I  x2
+- NO HELPER  java/lang/Math.floorMod(II)I  x1
+- NO HELPER  java/lang/String.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1
+- NO HELPER  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/LinkedHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- NO HELPER  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- class not in rt  java/security/cert/PKIXRevocationChecker  x2
+- class not in rt  java/security/spec/XECPrivateKeySpec  x1
+- class not in rt  java/util/Spliterators  x1
+- class not in rt  java/util/function/BiFunction  x2
+- class not in rt  java/util/function/Consumer  x4
+- class not in rt  java/util/function/IntConsumer  x2
+- class not in rt  java/util/function/Supplier  x1
+- class not in rt  java/util/stream/IntStream  x1
+- class not in rt  javax/net/ssl/ExtendedSSLSession  x1
+- class not in rt  javax/net/ssl/SNIHostName  x5
+- class not in rt  javax/net/ssl/SNIMatcher  x1
+- class not in rt  javax/net/ssl/SNIServerName  x1
+- class not in rt  javax/net/ssl/X509ExtendedTrustManager  x4
