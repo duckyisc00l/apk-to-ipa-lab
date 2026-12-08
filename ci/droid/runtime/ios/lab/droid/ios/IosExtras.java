@@ -192,6 +192,7 @@ public final class IosExtras implements Extras {
     }
     public void requestLocationPermission(final Done<Boolean> done) {
         if (locationPermission() != 0) { if (done != null) done.done(locationPermission() == 1); return; }
+        if (!be.isMainThread()) { be.post(new Runnable() { public void run() { requestLocationPermission(done); } }, 0); return; }   // its answer comes on the maker's run loop
         final CLLocationManager m = new CLLocationManager();
         CLLocationManagerDelegateAdapter d = new CLLocationManagerDelegateAdapter() {
             @Override public void didChangeAuthorizationStatus(CLLocationManager mm, CLAuthorizationStatus s) {
@@ -208,36 +209,51 @@ public final class IosExtras implements Extras {
         return new double[] { c.getLatitude(), c.getLongitude(), l.getAltitude(), l.getHorizontalAccuracy(), l.getSpeed(), l.getCourse(), l.getVerticalAccuracy() };
     }
     static long time(CLLocation l) { return l.getTimestamp() == null ? System.currentTimeMillis() : (long) (l.getTimestamp().getTimeIntervalSince1970() * 1000); }
+    /**
+     * Core Location answers a manager's delegate on the run loop of the thread that made it, and only the main thread
+     * has one here (Play services calls arrive on the app's worker threads): so every manager is made, started and
+     * stopped on the main thread, or it would sit silent.
+     */
     public Object startLocation(final LocationSink sink, final int accuracyMeters, final long intervalMs) {
-        final CLLocationManager m = new CLLocationManager();
-        m.setDesiredAccuracy(accuracyMeters <= 10 ? -1 /* best */ : accuracyMeters <= 100 ? 10 : accuracyMeters <= 1000 ? 100 : 1000);
-        final long[] last = { 0 };
-        CLLocationManagerDelegateAdapter d = new CLLocationManagerDelegateAdapter() {
-            @Override public void didUpdateLocations(CLLocationManager mm, NSArray<CLLocation> locs) {
-                if (locs == null || locs.isEmpty()) return;
-                CLLocation l = locs.get(locs.size() - 1);
-                long t = time(l);
-                if (intervalMs > 0 && t - last[0] < intervalMs / 2) return;   // Android's interval, roughly
-                last[0] = t;
-                sink.location(values(l), t);
-            }
-            @Override public void didFail(CLLocationManager mm, NSError e) { sink.error(e == null ? "location failed" : e.getLocalizedDescription()); }
-            @Override public void didChangeAuthorizationStatus(CLLocationManager mm, CLAuthorizationStatus s) {
-                if (s == CLAuthorizationStatus.AuthorizedWhenInUse || s == CLAuthorizationStatus.AuthorizedAlways) mm.startUpdatingLocation();
-                else if (s != CLAuthorizationStatus.NotDetermined) sink.error("location permission refused");
-            }
-        };
-        m.setDelegate(d);
-        Object[] handle = { m, d };
+        final Object[] handle = new Object[3];   // manager, delegate, stopped
         keep.add(handle);
-        if (locationPermission() == 0) m.requestWhenInUseAuthorization(); else m.startUpdatingLocation();
+        Runnable go = new Runnable() { public void run() {
+            synchronized (handle) { if (handle[2] != null) return; }
+            final CLLocationManager m = new CLLocationManager();
+            m.setDesiredAccuracy(accuracyMeters <= 10 ? -1 /* best */ : accuracyMeters <= 100 ? 10 : accuracyMeters <= 1000 ? 100 : 1000);
+            final long[] last = { 0 };
+            CLLocationManagerDelegateAdapter d = new CLLocationManagerDelegateAdapter() {
+                @Override public void didUpdateLocations(CLLocationManager mm, NSArray<CLLocation> locs) {
+                    if (locs == null || locs.isEmpty()) return;
+                    CLLocation l = locs.get(locs.size() - 1);
+                    long t = time(l);
+                    if (intervalMs > 0 && t - last[0] < intervalMs / 2) return;   // Android's interval, roughly
+                    last[0] = t;
+                    sink.location(values(l), t);
+                }
+                @Override public void didFail(CLLocationManager mm, NSError e) { sink.error(e == null ? "location failed" : e.getLocalizedDescription()); }
+                @Override public void didChangeAuthorizationStatus(CLLocationManager mm, CLAuthorizationStatus s) {
+                    if (s == CLAuthorizationStatus.AuthorizedWhenInUse || s == CLAuthorizationStatus.AuthorizedAlways) mm.startUpdatingLocation();
+                    else if (s != CLAuthorizationStatus.NotDetermined) sink.error("location permission refused");
+                }
+            };
+            m.setDelegate(d);
+            synchronized (handle) { handle[0] = m; handle[1] = d; }
+            if (locationPermission() == 0) m.requestWhenInUseAuthorization(); else m.startUpdatingLocation();
+        }};
+        if (be.isMainThread()) go.run(); else be.post(go, 0);
         return handle;
     }
     public void stopLocation(Object handle) {
         if (!(handle instanceof Object[])) return;
-        CLLocationManager m = (CLLocationManager) ((Object[]) handle)[0];
-        m.stopUpdatingLocation(); m.setDelegate(null);
-        keep.remove(handle);
+        final Object[] h = (Object[]) handle;
+        Runnable stop = new Runnable() { public void run() {
+            CLLocationManager m;
+            synchronized (h) { h[2] = Boolean.TRUE; m = (CLLocationManager) h[0]; }
+            if (m != null) { m.stopUpdatingLocation(); m.setDelegate(null); }
+            keep.remove(h);
+        }};
+        if (be.isMainThread()) stop.run(); else be.post(stop, 0);
     }
     public double[] lastLocation() {
         CLLocation l = new CLLocationManager().getLocation();
