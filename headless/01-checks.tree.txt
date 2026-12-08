@@ -1,0 +1,46 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LinearLayout [0,0 1170x2289]
+          label TextView [0,0 1170x124] "Ext Check: Play services, push, billing, GL, links"
+          view GLSurfaceView [0,124 1170x220]
+          view MapView [0,344 1170x420]
+            view Host [0,0 1170x420]
+          scroll ScrollView [0,764 1170x1525]
+            view LinearLayout [0,0 1170x2306]
+              label TextView [0,0 1170x58] "PASS Play services available: code 0"
+              label TextView [0,58 1170x58] "PASS GL shaders: linked"
+              label TextView [0,116 1170x58] "INFO GL bridge cost: 110 ns a call (10,000 glIsEnabled calls)"
+              label TextView [0,174 1170x58] "PASS GL frame: OpenGL ES 3.0 Headless"
+              label TextView [0,232 1170x58] "PASS location permission: granted"
+              label TextView [0,290 1170x58] "INFO location last: 51.5007,-0.1246 ±8m"
+              label TextView [0,348 1170x58] "PASS location current: 51.5007,-0.1246 ±8m"
+              label TextView [0,406 1170x58] "INFO location availability: true"
+              label TextView [0,464 1170x58] "PASS location settings: location on"
+              label TextView [0,522 1170x104] "PASS install referrer: utm_source=app_store&utm_medium=organic"
+              label TextView [0,626 1170x58] "PASS push register: token 64 characters"
+              label TextView [0,684 1170x58] "INFO geocoder: London 51.501,-0.125"
+              label TextView [0,742 1170x150] "PASS sign in: id 000123.labtestuser.0001, email test@privaterelay.appleid.com, name Test User, token 111 chars"
+              label TextView [0,892 1170x58] "PASS last signed in: kept by the app"
+              label TextView [0,950 1170x58] "PASS silent sign in: id 000123.labtestuser.0001"
+              label TextView [0,1008 1170x58] "PASS location updates: 2 fixes, last 51.5007,-0.1246 ±8m"
+              label TextView [0,1066 1170x58] "PASS review flow: rating prompt shown and closed"
+              label TextView [0,1124 1170x58] "PASS push new token: 64 characters"
+              label TextView [0,1182 1170x58] "INFO Firebase getToken: token 64 characters"
+              label TextView [0,1240 1170x58] "PASS map ready: map type 1"
+              label TextView [0,1298 1170x58] "PASS map camera: 51.5007,-0.12459999999998672 zoom 15.0"
+              label TextView [0,1356 1170x58] "PASS map marker: Big Ben at lat/lng: (51.5007,-0.1246)"
+              label TextView [0,1414 1170x58] "PASS map shapes: line, circle, polygon"
+              label TextView [0,1472 1170x104] "PASS map projection: screen 585,210 -> lat/lng: (51.5007,-0.12459999999998672)"
+              label TextView [0,1576 1170x58] "PASS map animate: zoom 16.0"
+              label TextView [0,1634 1170x58] "PASS billing connect: code 0 "
+              label TextView [0,1692 1170x58] "PASS billing products inapp: lab.coins Test lab.coins £1.99"
+              label TextView [0,1750 1170x104] "PASS billing products subs: lab.premium.month Test lab.premium.month £1.99"
+              label TextView [0,1854 1170x58] "PASS billing buy: [lab.coins] token 20000001000 state 1"
+              label TextView [0,1912 1170x58] "PASS billing consume: code 0"
+              label TextView [0,1970 1170x58] "PASS billing owned after consume: code 0, 0 owned"
+              label TextView [0,2028 1170x104] "PASS push message: data {lab_check=hello, n=1}, title Test push"
+              label TextView [0,2132 1170x58] "PASS open link: handed to another app"
+              label TextView [0,2190 1170x58] "PASS share sheet: shown"
+              label TextView [0,2248 1170x58] "INFO opened by link: no (launcher)"
