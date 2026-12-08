@@ -1,0 +1,193 @@
+2026-12-08 23:55:13.810 ExtCheck[14422:45437] droid: start lab.extcheck density 2.0 screen 750x1294
+2026-12-08 23:55:13.815 ExtCheck[14422:45437] W/FirebaseApp: Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.
+2026-12-08 23:55:13.815 ExtCheck[14422:45437] I/FirebaseInitProvider: FirebaseApp initialization unsuccessful
+2026-12-08 23:55:13.821 ExtCheck[14422:45437] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-08 23:55:13.831 ExtCheck[14422:45437] D/MapsInitializer: preferredRenderer: null
+2026-12-08 23:55:13.831 ExtCheck[14422:45437] D/zzcc: preferredRenderer: null
+2026-12-08 23:55:13.832 ExtCheck[14422:45437] droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+2026-12-08 23:55:13.833 ExtCheck[14422:45437] I/zzcc: Making Creator dynamically
+2026-12-08 23:55:13.835 ExtCheck[14422:45437] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-08 23:55:13.835 ExtCheck[14422:45437] W/DynamiteModule: Local module descriptor class for com.google.android.gms.maps_core_dynamite not found.
+2026-12-08 23:55:13.836 ExtCheck[14422:45437] I/DynamiteModule: Considering local module com.google.android.gms.maps_core_dynamite:0 and remote module com.google.android.gms.maps_core_dynamite:0
+2026-12-08 23:55:13.836 ExtCheck[14422:45437] D/zzcc: Attempting to load maps_dynamite again.
+2026-12-08 23:55:13.837 ExtCheck[14422:45437] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-08 23:55:13.837 ExtCheck[14422:45437] W/DynamiteModule: Local module descriptor class for com.google.android.gms.maps_dynamite not found.
+2026-12-08 23:55:13.837 ExtCheck[14422:45437] I/DynamiteModule: Considering local module com.google.android.gms.maps_dynamite:0 and remote module com.google.android.gms.maps_dynamite:0
+2026-12-08 23:55:13.838 ExtCheck[14422:45437] E/zzcc: Failed to load maps module, use pre-Chimera
+com.google.android.gms.dynamite.DynamiteModule$LoadingException: No acceptable module com.google.android.gms.maps_dynamite found. Local version is 0 and remote version is 0.
+	at com.google.android.gms.dynamite.DynamiteModule.load(Unknown Source)
+	at com.google.android.gms.maps.internal.zzcc.zzc(Unknown Source)
+	at com.google.android.gms.maps.internal.zzcc.zzd(Unknown Source)
+	at com.google.android.gms.maps.internal.zzcc.zza(Unknown Source)
+	at com.google.android.gms.maps.MapsInitializer.initialize(Unknown Source)
+	at com.google.android.gms.maps.MapsInitializer.initialize(Unknown Source)
+	at com.google.android.gms.maps.zzai.zzb(Unknown Source)
+	at com.google.android.gms.maps.zzai.createDelegate(Unknown Source)
+	at com.google.android.gms.dynamic.DeferredLifecycleHelper.zaf(Unknown Source)
+	at com.google.android.gms.dynamic.DeferredLifecycleHelper.onCreate(Unknown Source)
+	at com.google.android.gms.maps.MapView.onCreate(Unknown Source)
+	at lab.extcheck.MainActivity.onCreate(Unknown Source)
+	at android.app.Activity.performCreate(Activity.java:80)
+	at lab.droid.Droid$7.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:204)
+	at lab.droid.Droid.launch(Droid.java:127)
+	at lab.droid.Droid.start(Droid.java:63)
+	at lab.droid.ios.Controller.layout(Controller.java:65)
+	at lab.droid.ios.Controller.viewSafeAreaInsetsDidChange(Controller.java:53)
+	at lab.droid.ios.Controller.$cb$viewSafeAreaInsetsDidChange(Controller.java)
+	at org.robovm.objc.$M.void_objc_msgSend(Native Method)
+	at org.robovm.objc.$M.void_objc_msgSend_instance($M.java:238)
+	at org.robovm.apple.uikit.UIWindow.makeKeyAndVisible(UIWindow.java)
+	at lab.droid.ios.Main.didFinishLaunching(Main.java:16)
+	at lab.droid.ios.Main.$cb$application$didFinishLaunchingWithOptions$(Main.java)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+	at lab.droid.ios.Main.main(Main.java:41)
+2026-12-08 23:55:13.838 ExtCheck[14422:45437] droid-gms: Google Maps drawn with Apple Maps (MapKit): no Google Maps API key or Maps billing needed
+2026-12-08 23:55:13.839 ExtCheck[14422:45437] D/MapsInitializer: loadedRenderer: LATEST
+2026-12-08 23:55:13.839 ExtCheck[14422:45437] D/zzcc: preferredRenderer: null
+2026-12-08 23:55:17.310 ExtCheck[14422:45437] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-08 23:55:17.479 ExtCheck[14422:45437] I/FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+2026-12-08 23:55:17.488 ExtCheck[14422:45437] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-08 23:55:17.488 ExtCheck[14422:45437] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-08 23:55:17.495 ExtCheck[14422:45806] W/FirebaseMessaging: Failed to resolve IID implementation package, falling back
+2026-12-08 23:55:17.495 ExtCheck[14422:45804] E/FirebaseMessaging: error configuring notification delegate for package lab.extcheck
+2026-12-08 23:55:17.497 ExtCheck[14422:45804] E/FirebaseMessaging: error configuring notification delegate for package lab.extcheck
+2026-12-08 23:55:17.497 ExtCheck[14422:45804] E/FirebaseMessaging: error retrieving notification delegate for package lab.extcheck
+2026-12-08 23:55:17.499 ExtCheck[14422:45804] E/FirebaseMessaging: error configuring notification delegate for package lab.extcheck
+2026-12-08 23:55:17.500 ExtCheck[14422:45437] I/ExtCheck: PASS Play services available: code 0
+2026-12-08 23:55:17.501 ExtCheck[14422:45804] E/FirebaseMessaging: error retrieving notification delegate for package lab.extcheck
+2026-12-08 23:55:17.535 ExtCheck[14422:45437] droid-gms: Google Sign-In -> Sign in with Apple: the ID token is Apple's (check it on your server with Apple's keys, audience = the app's bundle id), not Google's
+2026-12-08 23:55:17.552 ExtCheck[14422:45437] I/PlayCore: UID: [10042]  PID: [4242] ReviewService : requestInAppReview (lab.extcheck)
+2026-12-08 23:55:17.554 ExtCheck[14422:45812] I/PlayCore: UID: [10042]  PID: [4242] ReviewService : Initiate binding to the service.
+2026-12-08 23:55:17.569 ExtCheck[14422:45437] droid-gms: Install Referrer: no Play referrer on iPhone; reported as an organic App Store install
+2026-12-08 23:55:17.569 ExtCheck[14422:45437] I/ExtCheck: PASS install referrer: utm_source=app_store&utm_medium=organic
+2026-12-08 23:55:17.625 ExtCheck[14422:45437] I/ExtCheck: PASS map ready: map type 1
+2026-12-08 23:55:17.626 ExtCheck[14422:45437] I/ExtCheck: PASS map camera: 51.5007,-0.12459999999998672 zoom 15.0
+2026-12-08 23:55:17.626 ExtCheck[14422:45437] I/ExtCheck: PASS map marker: Big Ben at lat/lng: (51.5007,-0.1246)
+2026-12-08 23:55:17.627 ExtCheck[14422:45437] I/ExtCheck: PASS map shapes: line, circle, polygon
+2026-12-08 23:55:17.627 ExtCheck[14422:45437] droid-gms: maps: zoom buttons: iPhone maps zoom with a pinch or a double tap (Apple Maps has no zoom buttons)
+2026-12-08 23:55:17.628 ExtCheck[14422:45437] I/ExtCheck: PASS map projection: screen 375,210 -> lat/lng: (51.50070000000001,-0.12459999999998672)
+2026-12-08 23:55:17.628 ExtCheck[14422:45437] I/PlayCore: UID: [10042]  PID: [4242] ReviewService : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.BIND_IN_APP_REVIEW_SERVICE})
+2026-12-08 23:55:17.649 ExtCheck[14422:45812] I/PlayCore: UID: [10042]  PID: [4242] ReviewService : linkToDeath
+2026-12-08 23:55:17.654 ExtCheck[14422:45812] I/PlayCore: UID: [10042]  PID: [4242] OnRequestInstallCallback : onGetLaunchReviewFlowInfo
+2026-12-08 23:55:17.655 ExtCheck[14422:45812] I/PlayCore: UID: [10042]  PID: [4242] ReviewService : Unbind from service.
+2026-12-08 23:55:17.836 ExtCheck[14422:45437] droid-gms: Firebase Cloud Messaging -> APNs: the app's push token is the iPhone's APNs device token; the developer's server sends through APNs (needs the aps-environment entitlement and an APNs key)
+2026-12-08 23:55:17.871 ExtCheck[14422:45437] droid-gms: Sign in with Apple failed: The operation couldn’t be completed. (com.apple.AuthenticationServices.AuthorizationError error 1000.) (1000)
+2026-12-08 23:55:17.879 ExtCheck[14422:45437] droid-gms: In-app review: Apple's rating prompt (iPhone decides when it shows, like Google Play does)
+2026-12-08 23:55:17.936 ExtCheck[14422:45437] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-08 23:55:17.938 ExtCheck[14422:45814] W/Firebase-Installations: Error when communicating with the Firebase Installations server API. HTTP response: [400 Bad Request: {
+  "error": {
+    "code": 400,
+    "message": "API key not valid. Please pass a valid API key.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "API_KEY_INVALID",
+        "domain": "googleapis.com",
+        "metadata": {
+          "service": "firebaseinstallations.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+        "locale": "en-US",
+        "message": "API key not valid. Please pass a valid API key."
+      }
+    ]
+  }
+}
+]
+2026-12-08 23:55:17.938 ExtCheck[14422:45814] W/Firebase-Installations: Firebase options used while communicating with Firebase server APIs: AIzaSyLabCheck-not-a-real-key-000000000, labcheck-demo, 1:1234567890:android:0123456789abcdef
+2026-12-08 23:55:17.939 ExtCheck[14422:45814] E/Firebase-Installations: Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.
+2026-12-08 23:55:17.948 ExtCheck[14422:45806] E/FirebaseMessaging: Failed to get FIS auth token
+java.util.concurrent.ExecutionException: com.google.firebase.installations.FirebaseInstallationsException
+	at com.google.android.gms.tasks.Tasks.zza(Unknown Source)
+	at com.google.android.gms.tasks.Tasks.await(Unknown Source)
+	at com.google.firebase.messaging.GmsRpc.setDefaultAttributesToBundle(Unknown Source)
+	at com.google.firebase.messaging.GmsRpc.startRpc(Unknown Source)
+	at com.google.firebase.messaging.GmsRpc.getToken(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging.lambda$blockingGetToken$14$com_google_firebase_messaging_FirebaseMessaging(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda14.start(Unknown Source)
+	at com.google.firebase.messaging.RequestDeduplicator.getOrStartGetTokenRequest(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging.blockingGetToken(Unknown Source)
+	at com.google.firebase.messaging.SyncTask.maybeRefreshToken(Unknown Source)
+	at com.google.firebase.messaging.SyncTask.run(Unknown Source)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:422)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.access$201(ScheduledThreadPoolExecutor.java:152)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:265)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1112)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+	at com.google.android.gms.common.util.concurrent.zza.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:837)
+Caused by: com.google.firebase.installations.FirebaseInstallationsException
+	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(Unknown Source)
+	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com_google_firebase_installations_FirebaseInstallations(Unknown Source)
+	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(Unknown Source)
+	at com.google.firebase.concurrent.SequentialExecutor$1.run(Unknown Source)
+	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(Unknown Source)
+	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1112)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com_google_firebase_concurrent_CustomThreadFactory(Unknown Source)
+	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(Unknown Source)
+	... 1 more
+2026-12-08 23:55:17.995 ExtCheck[14422:45437] I/ExtCheck: PASS map animate: zoom 16.0
+2026-12-08 23:55:17.995 ExtCheck[14422:45437] I/ExtCheck: PASS review flow: rating prompt shown and closed
+2026-12-08 23:55:17.996 ExtCheck[14422:45437] I/ExtCheck: FAIL sign in: ApiException 12500 12500: 
+2026-12-08 23:55:18.020 ExtCheck[14422:45437] droid-extras: push token failed: no valid “aps-environment” entitlement string found for application
+2026-12-08 23:55:18.175 ExtCheck[14422:45804] E/FirebaseMessaging: Failed to get FIS auth token
+java.util.concurrent.ExecutionException: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+	at com.google.android.gms.tasks.Tasks.zza(Unknown Source)
+	at com.google.android.gms.tasks.Tasks.await(Unknown Source)
+	at com.google.firebase.messaging.GmsRpc.setDefaultAttributesToBundle(Unknown Source)
+	at com.google.firebase.messaging.GmsRpc.startRpc(Unknown Source)
+	at com.google.firebase.messaging.GmsRpc.getToken(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging.lambda$blockingGetToken$14$com_google_firebase_messaging_FirebaseMessaging(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda14.start(Unknown Source)
+	at com.google.firebase.messaging.RequestDeduplicator.getOrStartGetTokenRequest(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging.blockingGetToken(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging.lambda$getToken$7$com_google_firebase_messaging_FirebaseMessaging(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda11.run(Unknown Source)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:422)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.access$201(ScheduledThreadPoolExecutor.java:152)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:265)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1112)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+	at com.google.android.gms.common.util.concurrent.zza.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:837)
+Caused by: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(Unknown Source)
+	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(Unknown Source)
+	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(Unknown Source)
+	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com_google_firebase_installations_FirebaseInstallations(Unknown Source)
+	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(Unknown Source)
+	at com.google.firebase.concurrent.SequentialExecutor$1.run(Unknown Source)
+	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(Unknown Source)
+	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1112)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com_google_firebase_concurrent_CustomThreadFactory(Unknown Source)
+	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(Unknown Source)
+	... 1 more
+2026-12-08 23:55:18.237 ExtCheck[14422:45611] I/ExtCheck: PASS GL shaders: linked
+2026-12-08 23:55:18.239 ExtCheck[14422:45611] I/ExtCheck: INFO GL bridge cost: 91 ns a call (10,000 glIsEnabled calls)
+2026-12-08 23:55:18.692 ExtCheck[14422:45437] I/ExtCheck: FAIL silent sign in: ApiException 4 4: Sign in with Apple needed
+2026-12-08 23:55:18.692 ExtCheck[14422:45437] droid-gms: APNs registration failed: no valid “aps-environment” entitlement string found for application
+2026-12-08 23:55:18.828 ExtCheck[14422:45611] I/ExtCheck: PASS GL frame: OpenGL ES 2.0 APPLE-21.1.1
+2026-12-08 23:55:18.935 ExtCheck[14422:45437] I/ExtCheck: FAIL push register: answer Bundle[{error=SERVICE_NOT_AVAILABLE}]
+2026-12-08 23:55:20.420 ExtCheck[14422:45437] droid-gms: Google Play Billing -> StoreKit: products come from App Store Connect (same product ids); purchases carry no Google signature, so check them on your server with Apple
+2026-12-08 23:55:20.467 ExtCheck[14422:45973] I/ExtCheck: PASS billing connect: code 0 
+2026-12-08 23:55:22.471 ExtCheck[14422:45811] I/ExtCheck: INFO geocoder: no match
+2026-12-08 23:55:24.893 ExtCheck[14422:45582] droid-extras: not in App Store Connect: [lab.premium.month]
+2026-12-08 23:55:24.923 ExtCheck[14422:46001] I/ExtCheck: FAIL billing products subs: code 0 
+2026-12-08 23:55:25.307 ExtCheck[14422:45580] droid-extras: not in App Store Connect: [lab.coins]
+2026-12-08 23:55:25.307 ExtCheck[14422:46002] I/ExtCheck: FAIL billing products inapp: code 0 
+2026-12-08 23:55:26.242 ExtCheck[14422:45878] I/ExtCheck: INFO GL frame rate: 0 fps over 8 s (0 frames), slowest frame 0.0 ms
+2026-12-08 23:55:35.149 ExtCheck[14422:45437] I/ExtCheck: PASS open link: handed to another app
+2026-12-08 23:55:35.403 ExtCheck[14422:45437] I/ExtCheck: PASS share sheet: shown
+2026-12-08 23:55:35.404 ExtCheck[14422:45437] I/ExtCheck: INFO opened by link: no (launcher)
+2026-12-08 23:55:40.970 ExtCheck[14422:45437] I/ExtCheck: DONE all checks: finished (anything missing above never answered)
