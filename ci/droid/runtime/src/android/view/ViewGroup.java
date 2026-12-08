@@ -6,6 +6,7 @@ import java.util.*;
 import lab.droid.*;
 
 public abstract class ViewGroup extends View implements ViewParent, ViewManager {
+    @Override public ViewGroupOverlay getOverlay() { if (lab$overlay == null) lab$overlay = new ViewGroupOverlay(this); return (ViewGroupOverlay) lab$overlay; }
     public static final int FOCUS_BEFORE_DESCENDANTS = 0x20000, FOCUS_AFTER_DESCENDANTS = 0x40000, FOCUS_BLOCK_DESCENDANTS = 0x60000;
     public static final int LAYOUT_MODE_CLIP_BOUNDS = 0, LAYOUT_MODE_OPTICAL_BOUNDS = 1;
     public static final int PERSISTENT_NO_CACHE = 0;

@@ -56,6 +56,7 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
             create();
             onStart();
             mShowing = true;
+            lab$showing.remove(Dialog.this); lab$showing.add(Dialog.this);
             float d = Droid.res.density();
             mDim = new FrameLayout(mContext);
             mDim.setBackgroundColor(Color.argb(Math.round(255 * (mWindow.getAttributes().dimAmount < 0 ? 0.32f : mWindow.getAttributes().dimAmount)), 0, 0, 0));
@@ -79,6 +80,7 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
         Droid.runOnMain(new Runnable() { public void run() {
             if (!mShowing) return;
             mShowing = false;
+            lab$showing.remove(Dialog.this);
             Droid.be.hideKeyboard();
             if (mDim != null) { Droid.removeOverlay(mDim); mDim.removeAllViews(); mDim = null; }
             onStop();
@@ -90,6 +92,13 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
         dismiss();
     }
     public void onBackPressed() { if (mCancelable) cancel(); }
+    // Android 13+ back handling for the dialog's own window; Back goes to the newest showing dialog before its activity
+    private final android.window.OnBackInvokedDispatcher.Lab mBackDispatcher = new android.window.OnBackInvokedDispatcher.Lab();
+    public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher() { return mBackDispatcher; }
+    static final java.util.ArrayList<Dialog> lab$showing = new java.util.ArrayList<Dialog>();
+    /** the newest showing dialog of this activity, if any */
+    static Dialog lab$top(Activity a) { for (int i = lab$showing.size() - 1; i >= 0; i--) { Dialog d = lab$showing.get(i); if (d.mShowing && (d.mOwner == null || d.mOwner == a) && (d.mDim == null || d.mDim.getVisibility() == View.VISIBLE)) return d; } return null; }
+    void lab$back() { if (!mBackDispatcher.lab$dispatch()) onBackPressed(); }
     public void setCancelable(boolean c) { mCancelable = c; }
     public void setCanceledOnTouchOutside(boolean c) { if (c) mCancelable = true; mCanceledOnTouchOutside = c; }
     public void setOnCancelListener(OnCancelListener l) { mOnCancel = l; }

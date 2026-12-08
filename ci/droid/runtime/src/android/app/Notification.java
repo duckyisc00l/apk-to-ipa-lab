@@ -39,6 +39,7 @@ public class Notification implements Parcelable {
         public Builder setTicker(CharSequence t) { n.tickerText = t; return this; }
         public Builder setSmallIcon(int i) { n.icon = i; return this; }
         public Builder setSmallIcon(Icon i) { return this; }
+        public Builder setSmallIcon(int i, int level) { n.icon = i; return this; }
         public Builder setLargeIcon(Bitmap b) { return this; }
         public Builder setLargeIcon(Icon i) { return this; }
         public Builder setContentIntent(PendingIntent p) { n.contentIntent = p; return this; }
@@ -62,8 +63,8 @@ public class Notification implements Parcelable {
         public Builder setChannelId(String id) { return this; }
         public Builder setGroup(String g) { return this; }
         public Builder setGroupSummary(boolean g) { return this; }
-        public Builder setExtras(Bundle b) { n.extras.putAll(b); return this; }
-        public Builder addExtras(Bundle b) { n.extras.putAll(b); return this; }
+        public Builder setExtras(Bundle b) { n.extras = new Bundle(); if (b != null) n.extras.putAll(b); return this; }
+        public Builder addExtras(Bundle b) { if (b != null) n.extras.putAll(b); return this; }
         public Builder setFullScreenIntent(PendingIntent p, boolean h) { return this; }
         public Builder setForegroundServiceBehavior(int b) { return this; }
         public Builder setTimeoutAfter(long ms) { return this; }

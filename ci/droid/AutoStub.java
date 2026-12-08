@@ -178,11 +178,26 @@ public class AutoStub {
             case Type.FLOAT: mv.visitInsn(Opcodes.FCONST_0); mv.visitInsn(Opcodes.FRETURN); break;
             case Type.DOUBLE: mv.visitInsn(Opcodes.DCONST_0); mv.visitInsn(Opcodes.DRETURN); break;
             default:
-                if (r.getDescriptor().equals("Ljava/lang/String;") || r.getDescriptor().equals("Ljava/lang/CharSequence;")) mv.visitLdcInsn("");
+                String rd = r.getDescriptor();
+                if (rd.equals("Ljava/lang/String;") || rd.equals("Ljava/lang/CharSequence;")) mv.visitLdcInsn("");
+                // a builder's setter hands back the builder, so a chain like b.setX().setY().build() keeps going
+                else if (!ctor && (m.access & Opcodes.ACC_STATIC) == 0 && r.getSort() == Type.OBJECT && selfType(owner, r.getInternalName())) mv.visitVarInsn(Opcodes.ALOAD, 0);
+                // an empty collection rather than null, as Android itself almost never returns a null list
+                else if (rd.equals("Ljava/util/List;") || rd.equals("Ljava/util/Collection;")) mv.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Collections", "emptyList", "()Ljava/util/List;", false);
+                else if (rd.equals("Ljava/util/Set;")) mv.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Collections", "emptySet", "()Ljava/util/Set;", false);
+                else if (rd.equals("Ljava/util/Map;")) mv.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Collections", "emptyMap", "()Ljava/util/Map;", false);
                 else mv.visitInsn(Opcodes.ACONST_NULL);
                 mv.visitInsn(Opcodes.ARETURN);
         }
         mv.visitMaxs(0, 0); mv.visitEnd();
+    }
+    /** true when the method returns its own class or one of its superclasses (the builder pattern) */
+    static boolean selfType(String owner, String ret) {
+        for (int i = 0; owner != null && i < 40; i++) {
+            if (owner.equals(ret)) return !ret.equals("java/lang/Object");
+            Cls c = rt(owner); if (c == null) c = android.get(owner); if (c == null) return false; owner = c.sup;
+        }
+        return false;
     }
     /** call the super constructor with the same arguments if the superclass has it, else the simplest one, with neutral values */
     static void superCall(MethodVisitor mv, String owner, String sup, M m) {

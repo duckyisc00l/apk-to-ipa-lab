@@ -92,11 +92,28 @@ public final class Droid {
         guard("onBackPressed", new Runnable() { public void run() { a.lab$back(); } });
     }
 
+    /** an activity of this app whose intent-filter takes the intent's action; links (VIEW) stay outside the app unless the intent names this app */
+    static String ownActivity(Intent intent) {
+        String act = intent.getAction(); if (act == null) return null;
+        String pkg = intent.getPackage();
+        if (pkg != null && !pkg.equals(res.pkg)) return null;
+        if ((Intent.ACTION_VIEW.equals(act) || Intent.ACTION_SEND.equals(act) || Intent.ACTION_SENDTO.equals(act) || Intent.ACTION_DIAL.equals(act) || Intent.ACTION_CHOOSER.equals(act)) && pkg == null) return null;
+        for (Map.Entry<String, Object> e : Res.map(res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            if (!"activity".equals(Res.str(c.get("kind")))) continue;
+            Object acts = c.get("actions");
+            if (acts instanceof java.util.List && ((java.util.List<?>) acts).contains(act)) return e.getKey();
+        }
+        return null;
+    }
     /** start the activity an Intent names (or open its URL outside the app) */
     public static void launch(final Intent intent, final int requestCode, final Activity from) {
         String cls = intent.getComponent() == null ? null : intent.getComponent().getClassName();
         if (cls == null) {
             String act = intent.getAction();
+            // the app's own activity whose intent-filter names this action (apps often start their screens this way)
+            String own = ownActivity(intent);
+            if (own != null) { intent.setComponent(new ComponentName(res.pkg, own)); launch(intent, requestCode, from); return; }
             if (Intent.ACTION_VIEW.equals(act) && intent.getData() != null) { be.openUrl(intent.getData().toString()); return; }
             if (Intent.ACTION_SEND.equals(act)) { CharSequence t = intent.getCharSequenceExtra(Intent.EXTRA_TEXT); be.share(t == null ? "" : t.toString()); return; }
             if (Intent.ACTION_CHOOSER.equals(act)) { Intent inner = (Intent) intent.getParcelableExtra(Intent.EXTRA_INTENT); if (inner != null) launch(inner, requestCode, from); return; }

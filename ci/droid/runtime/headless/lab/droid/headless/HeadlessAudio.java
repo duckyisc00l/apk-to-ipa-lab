@@ -15,7 +15,7 @@ final class HeadlessAudio implements Audio {
             public synchronized void flush() { written = played(); }
             public int write(float[] d, int frames) {
                 for (int i = 0; i < frames * channels && i < d.length; i++) peak = Math.max(peak, Math.abs(d[i]));
-                if (++writes == 3) Droid.log("audio: pcm peak " + Math.round(peak * 100) / 100f + " after " + writes + " writes");
+                ++writes; if (writes == 3 || writes == 30 || writes == 300) Droid.log("audio: pcm peak " + Math.round(peak * 100) / 100f + " after " + writes + " writes");
                 synchronized (this) { written += frames; }
                 while (!released) {
                     long wait; synchronized (this) { if (since < 0 || written - played() <= bufferFrames) break; wait = (written - played() - bufferFrames) * 1000L / rate; }
