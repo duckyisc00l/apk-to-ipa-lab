@@ -17,6 +17,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import com.android.billingclient.api.*;
+import com.google.android.gms.maps.*;
+import com.google.android.gms.maps.model.*;
 import com.android.installreferrer.api.InstallReferrerClient;
 import com.android.installreferrer.api.InstallReferrerStateListener;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -78,6 +80,9 @@ public class MainActivity extends Activity {
         gl.setEGLContextClientVersion(2);
         gl.setRenderer(new Triangle());
         root.addView(gl, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 220));
+        mapView = new MapView(this, new GoogleMapOptions().mapType(GoogleMap.MAP_TYPE_NORMAL));
+        mapView.onCreate(b);
+        root.addView(mapView, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 420));
         ScrollView sv = new ScrollView(this); list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL); sv.addView(list);
         root.addView(sv, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
@@ -94,9 +99,42 @@ public class MainActivity extends Activity {
         check("open link", 800, new Runnable() { public void run() { links(); } });
         check("sign in", 1500, new Runnable() { public void run() { signIn(); } });
         check("geocoder", 1700, new Runnable() { public void run() { geocoder(); } });
+        check("map ready", 2500, new Runnable() { public void run() { map(); } });
         check("billing connect", 6000, new Runnable() { public void run() { billing(); } });
         main.postDelayed(new Runnable() { public void run() { line("DONE", "all checks", "finished (anything missing above never answered)"); } }, 20000);
     }
+    MapView mapView;
+    @Override protected void onResume() { super.onResume(); if (mapView != null) mapView.onResume(); }
+    @Override protected void onPause() { if (mapView != null) mapView.onPause(); super.onPause(); }
+    @Override protected void onDestroy() { if (mapView != null) mapView.onDestroy(); super.onDestroy(); }
+
+    // ---- Google Maps (MapKit on iPhone) ----
+    void map() {
+        mapView.getMapAsync(new OnMapReadyCallback() { public void onMapReady(final GoogleMap m) {
+            report("map ready", m != null, "map type " + m.getMapType());
+            final LatLng bigBen = new LatLng(51.5007, -0.1246);
+            m.moveCamera(CameraUpdateFactory.newLatLngZoom(bigBen, 15f));
+            CameraPosition c = m.getCameraPosition();
+            report("map camera", c != null && Math.abs(c.target.latitude - 51.5007) < 0.01 && Math.abs(c.zoom - 15f) < 1.5f, c == null ? "null" : c.target.latitude + "," + c.target.longitude + " zoom " + c.zoom);
+            Marker mk = m.addMarker(new MarkerOptions().position(bigBen).title("Big Ben").snippet("Westminster").icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+            report("map marker", mk != null && "Big Ben".equals(mk.getTitle()) && Math.abs(mk.getPosition().longitude + 0.1246) < 1e-6, mk == null ? "null" : mk.getTitle() + " at " + mk.getPosition());
+            Polyline pl = m.addPolyline(new PolylineOptions().add(bigBen, new LatLng(51.5033, -0.1196)).width(8f).color(0xff2266cc));
+            Circle ci = m.addCircle(new CircleOptions().center(bigBen).radius(120).strokeColor(0xffcc2222));
+            Polygon pg = m.addPolygon(new PolygonOptions().add(bigBen, new LatLng(51.501, -0.12), new LatLng(51.499, -0.123)).fillColor(0x3300aa00));
+            report("map shapes", pl != null && pl.getPoints().size() == 2 && ci != null && ci.getRadius() == 120 && pg != null, "line, circle, polygon");
+            m.getUiSettings().setZoomControlsEnabled(true);
+            m.setOnMarkerClickListener(new GoogleMap.OnMarkerClickListener() { public boolean onMarkerClick(Marker k) { return false; } });
+            m.setOnMapClickListener(new GoogleMap.OnMapClickListener() { public void onMapClick(LatLng l) {} });
+            android.graphics.Point pt = m.getProjection().toScreenLocation(bigBen);
+            LatLng back = m.getProjection().fromScreenLocation(pt);
+            report("map projection", back != null && Math.abs(back.latitude - 51.5007) < 0.01, "screen " + pt.x + "," + pt.y + " -> " + back);
+            m.animateCamera(CameraUpdateFactory.zoomTo(16f), 300, new GoogleMap.CancelableCallback() {
+                public void onFinish() { report("map animate", true, "zoom " + m.getCameraPosition().zoom); }
+                public void onCancel() { report("map animate", false, "cancelled"); }
+            });
+        }});
+    }
+
     /** run one check later; if it throws, that check fails and the others still run */
     void check(final String name, long delay, final Runnable r) {
         main.postDelayed(new Runnable() { public void run() {

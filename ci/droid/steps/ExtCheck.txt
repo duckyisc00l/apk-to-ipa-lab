@@ -27,5 +27,11 @@ expect text:PASS billing consume
 expect text:PASS billing owned after consume
 expect text:PASS GL shaders
 expect text:PASS GL frame
+expect text:PASS map ready
+expect text:PASS map camera
+expect text:PASS map marker
+expect text:PASS map shapes
+expect text:PASS map projection
+expect text:PASS map animate
 wait 6000
 expect text:DONE all checks
