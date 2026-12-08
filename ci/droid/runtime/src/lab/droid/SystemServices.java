@@ -26,6 +26,7 @@ public final class SystemServices {
         sByClass.put(android.media.AudioManager.class, Context.AUDIO_SERVICE);
         sByClass.put(android.content.pm.ShortcutManager.class, "shortcut");
         sByClass.put(android.appwidget.AppWidgetManager.class, "appwidget");
+        sByClass.put(android.os.storage.StorageManager.class, "storage");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -50,6 +51,7 @@ public final class SystemServices {
         else if (Context.AUDIO_SERVICE.equals(name)) o = new android.media.AudioManager();
         else if ("shortcut".equals(name)) o = new android.content.pm.ShortcutManager();
         else if ("appwidget".equals(name)) o = android.appwidget.AppWidgetManager.getInstance(ctx);
+        else if ("storage".equals(name)) o = new android.os.storage.StorageManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;
