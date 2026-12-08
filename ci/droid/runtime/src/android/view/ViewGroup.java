@@ -258,4 +258,5 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         return MeasureSpec.makeMeasureSpec(resultSize, resultMode);
     }
     @Override protected abstract void onLayout(boolean changed, int l, int t, int r, int b);
+    @Override void lab$dispatchVisibility(View changed, int v) { super.lab$dispatchVisibility(changed, v); for (int i = 0; i < getChildCount(); i++) getChildAt(i).lab$dispatchVisibility(changed, v); }
 }

@@ -100,9 +100,16 @@ public abstract class Animation implements Cloneable {
         mAnim.addListener(new AnimatorListenerAdapter() {
             public void onAnimationStart(Animator a) { if (mListener != null) mListener.onAnimationStart(Animation.this); }
             public void onAnimationRepeat(Animator a) { if (mListener != null) mListener.onAnimationRepeat(Animation.this); }
-            public void onAnimationEnd(Animator a) { mEnded = true; if (!mFillAfter) lab$restore(v); if (mListener != null) Droid.guard("onAnimationEnd", new Runnable() { public void run() { mListener.onAnimationEnd(Animation.this); } }); }
+            public void onAnimationEnd(Animator a) { if (mEnded) return; mEnded = true; if (!mFillAfter) lab$restore(v); if (mListener != null) Droid.guard("onAnimationEnd", new Runnable() { public void run() { mListener.onAnimationEnd(Animation.this); } }); if (!mCancelling) v.lab$animationEnded(Animation.this); }
         });
         mAnim.start();
+    }
+    private boolean mCancelling;
+    /** View.clearAnimation: stop here; the listener still hears the end (Android's detach), the view's onAnimationEnd doesn't */
+    public void lab$cancel(View v) {
+        if (mAnim == null || mEnded) return;
+        mCancelling = true;
+        try { mAnim.cancel(); } finally { mCancelling = false; }
     }
     public static class Description { public int type; public float value; }
 }

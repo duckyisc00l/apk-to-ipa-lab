@@ -13,7 +13,7 @@ import java.util.*;
 import lab.droid.*;
 
 /** android.view.View on the Android-lite runtime: Android's measure/layout, drawn by a native widget. */
-public class View {
+public class View implements Drawable.Callback {
     public static final int VISIBLE = 0, INVISIBLE = 4, GONE = 8, NO_ID = -1;
     public static final int MEASURED_STATE_MASK = 0xff000000, MEASURED_SIZE_MASK = 0x00ffffff, MEASURED_STATE_TOO_SMALL = 0x01000000, MEASURED_HEIGHT_STATE_SHIFT = 16;
     public static final int LAYOUT_DIRECTION_LTR = 0, LAYOUT_DIRECTION_RTL = 1, LAYOUT_DIRECTION_INHERIT = 2, LAYOUT_DIRECTION_LOCALE = 3;
@@ -242,8 +242,9 @@ public class View {
         boolean wasGone = mVisibility == GONE; mVisibility = v;
         if (lab$native != null) lab$native.setVisible(v == VISIBLE);
         if (wasGone || v == GONE) requestLayout();
-        onVisibilityChanged(this, v);
+        if (lab$attached) lab$dispatchVisibility(this, v);   // Android tells the whole subtree (Material's indicators start and stop on it)
     }
+    void lab$dispatchVisibility(View changed, int v) { onVisibilityChanged(changed, v); }
     protected void onVisibilityChanged(View changed, int v) {}
     public boolean isShown() { View v = this; while (v != null) { if (v.mVisibility != VISIBLE) return false; v = v.mParent instanceof View ? (View) v.mParent : null; } return lab$attached; }
     public boolean isEnabled() { return mEnabled; }
@@ -361,7 +362,22 @@ public class View {
     // as Android: setBackground goes through setBackgroundDrawable, which does the work (widgets override either)
     public static View inflate(android.content.Context context, int resource, ViewGroup root) { return LayoutInflater.from(context).inflate(resource, root); }
     public void setBackground(Drawable d) { setBackgroundDrawable(d); }
-    @Deprecated public void setBackgroundDrawable(Drawable d) { mBackground = d; if (d != null) d.setState(getDrawableState()); lab$pushBackground(); requestLayout(); }
+    @Deprecated public void setBackgroundDrawable(Drawable d) {
+        if (mBackground != null && mBackground != d && mBackground.getCallback() == this) mBackground.setCallback(null);
+        mBackground = d; if (d != null) { d.setCallback(this); d.setState(getDrawableState()); }
+        lab$pushBackground(); requestLayout();
+    }
+    // ---- Drawable.Callback: drawables that change or animate (Material indicators, animated vectors) redraw their view ----
+    private boolean lab$repushing;
+    public void invalidateDrawable(Drawable who) {
+        if (!verifyDrawable(who)) return;
+        if (who == mBackground && !lab$repushing) { lab$repushing = true; try { lab$pushBackground(); } finally { lab$repushing = false; } }
+        lab$inval();
+    }
+    public void scheduleDrawable(Drawable who, Runnable what, long when) { if (what != null) Droid.be.post(lab$wrap(what), Math.max(0, when - android.os.SystemClock.uptimeMillis())); }
+    public void unscheduleDrawable(Drawable who, Runnable what) { if (what != null) lab$cancel(what); }
+    public void unscheduleDrawable(Drawable who) {}
+    protected boolean verifyDrawable(Drawable who) { return who != null && who == mBackground; }
     public Drawable getBackground() { return mBackground; }
     public void setBackgroundTintList(android.content.res.ColorStateList t) { if (mBackground != null && t != null) { mBackground.setTintList(t); lab$pushBackground(); } }
     public void setBackgroundTintMode(android.graphics.PorterDuff.Mode m) {}
@@ -554,15 +570,17 @@ public class View {
     protected boolean awakenScrollBars() { return false; }
 
     // ---- drawing ----
-    public void invalidate() {
+    public void invalidate() { lab$inval(); }
+    /** the work of invalidate, without calling an app's override of it (Android's invalidate(Rect) and invalidateDrawable don't) */
+    final void lab$inval() {
         if (lab$native != null) lab$native.invalidate();
         if (lab$scrolls()) lab.droid.Frames.scroll(this);   // Android's next draw pass calls computeScroll: Scroller-driven views move on
     }
     private static final Map<Class<?>, Boolean> SCROLLS = new HashMap<Class<?>, Boolean>();
     private Boolean lab$scrolls;
     final boolean lab$scrolls() { Boolean b = lab$scrolls; if (b == null) lab$scrolls = b = overrides(SCROLLS, getClass(), "computeScroll", null); return b; }
-    public void invalidate(int l, int t, int r, int b) { invalidate(); }
-    public void invalidate(Rect r) { invalidate(); }
+    public void invalidate(int l, int t, int r, int b) { lab$inval(); }
+    public void invalidate(Rect r) { lab$inval(); }
     public void postInvalidate() { post(new Runnable() { public void run() { invalidate(); } }); }
     public void postInvalidateDelayed(long d) { postDelayed(new Runnable() { public void run() { invalidate(); } }, d); }
     public void postInvalidateOnAnimation() { lab.droid.Frames.post(lab$invalidate); }
@@ -594,8 +612,9 @@ public class View {
     void lab$attach(boolean a) {
         if (a == lab$attached) return;
         lab$attached = a;
-        if (a) { onAttachedToWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewAttachedToWindow(this); }
-        else { onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
+        if (a) { onAttachedToWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewAttachedToWindow(this);
+            onWindowVisibilityChanged(VISIBLE); onVisibilityChanged(this, mVisibility); }   // as Android's dispatchAttachedToWindow
+        else { onWindowVisibilityChanged(GONE); onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
     }
     public void lab$finishInflate() { onFinishInflate(); }
 
@@ -612,10 +631,19 @@ public class View {
     static void lab$cancel(Runnable r) { synchronized (lab$posted) { lab$posted.remove(r); } }
 
     public ViewPropertyAnimator animate() { return new ViewPropertyAnimator(this); }
-    public void clearAnimation() {}
-    public void startAnimation(android.view.animation.Animation a) { if (a != null) a.lab$run(this); }
-    public void setAnimation(android.view.animation.Animation a) {}
-    public android.view.animation.Animation getAnimation() { return null; }
+    private android.view.animation.Animation lab$anim;
+    public void clearAnimation() { android.view.animation.Animation a = lab$anim; lab$anim = null; if (a != null) a.lab$cancel(this); }
+    public void startAnimation(android.view.animation.Animation a) { clearAnimation(); if (a == null) return; lab$anim = a; onAnimationStart(); a.lab$run(this); }
+    public void setAnimation(android.view.animation.Animation a) { lab$anim = a; }
+    public android.view.animation.Animation getAnimation() { return lab$anim; }
+    protected void onAnimationStart() {}
+    protected void onAnimationEnd() {}
+    /** a view animation finished by itself: Android then calls the view's onAnimationEnd (after the listener) */
+    public void lab$animationEnded(android.view.animation.Animation a) {
+        if (lab$anim != a) return;
+        if (!a.getFillAfter()) lab$anim = null;
+        Droid.guard("onAnimationEnd", new Runnable() { public void run() { onAnimationEnd(); } });
+    }
     public boolean startDragAndDrop(android.content.ClipData d, DragShadowBuilder b, Object local, int flags) { return false; }
     public static class DragShadowBuilder { public DragShadowBuilder(View v) {} public DragShadowBuilder() {} }
     public static class AccessibilityDelegate { }

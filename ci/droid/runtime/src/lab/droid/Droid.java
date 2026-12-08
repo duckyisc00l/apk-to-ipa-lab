@@ -40,6 +40,7 @@ public final class Droid {
     @SuppressWarnings("unchecked")
     public static void start(Backend b) {
         be = b;
+        if (b.isMainThread()) android.os.Looper.lab$main(Thread.currentThread());
         res = Res.load(new File(b.bundleDir(), "res.json"));
         res.density = b.density();
         log("droid: start " + res.pkg + " density " + res.density + " screen " + b.screenWidth() + "x" + b.screenHeight());
