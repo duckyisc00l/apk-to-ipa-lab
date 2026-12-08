@@ -12,7 +12,7 @@ public class Html {
     /** Parses the HTML subset Android's Html handles into text with spans: bold, italic, underline, strike, links, colour, sizes, quotes, bullets, images. */
     public static Spanned fromHtml(String source, int flags, ImageGetter g, TagHandler h) {
         if (source == null) source = "";
-        source = source.replaceAll("(?s)<!--.*?-->", "").replaceAll("(?is)<(script|style|head)[^>]*>.*?</\\1>", "");
+        source = source.replaceAll("(?s)<!--.*?-->", "").replaceAll("<![^>]*>", "").replaceAll("<\\?[^>]*\\?>", "").replaceAll("(?is)<(script|style|head)[^>]*>.*?</\\1>", "");
         SpannableStringBuilder out = new SpannableStringBuilder();
         java.util.ArrayList<Object[]> open = new java.util.ArrayList<Object[]>();   // {tag, start, attrs}
         java.util.regex.Matcher m = TAG.matcher(source);

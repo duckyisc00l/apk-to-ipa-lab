@@ -253,24 +253,45 @@ public class TextView extends View {
     public void setLineHeight(int unit, float size) { setLineHeight(Math.round(TypedValue.applyDimension(unit, size, getResources().getDisplayMetrics()))); }
     /** the text's layout from the last measure (line count and widths from the platform's own text measuring) */
     private android.text.Layout mLabLayout;
+
+    // ---- text measuring, remembered: a long text is measured once per (text, size, width, lines), not on every pass ----
+    private final String[] lab$mS = new String[6]; private final float[] lab$mSize = new float[6]; private final boolean[] lab$mBold = new boolean[6];
+    private final int[] lab$mW = new int[6], lab$mLines = new int[6]; private final float[][] lab$mR = new float[6][]; private int lab$mNext;
+    private float[] lab$measure(String text, float size, boolean bold, int w, int lines) {
+        for (int i = 0; i < 6; i++) {
+            String k = lab$mS[i];
+            if (k != null && lab$mW[i] == w && lab$mLines[i] == lines && lab$mSize[i] == size && lab$mBold[i] == bold && (k == text || k.equals(text))) return lab$mR[i];
+        }
+        float[] r = Droid.be.measureText(text, size, bold, w, lines);
+        int i = lab$mNext; lab$mNext = i == 5 ? 0 : i + 1;
+        lab$mS[i] = text; lab$mSize[i] = size; lab$mBold[i] = bold; lab$mW[i] = w; lab$mLines[i] = lines; lab$mR[i] = r;
+        return r;
+    }
+    private String lab$layoutS; private int lab$layoutW = -1; private float lab$layoutSize;
     // Android has a layout once the view is measured; some apps ask sooner (from a post or a text watcher), so make
     // one for the current width (or the unwrapped text) rather than hand back null
     public android.text.Layout getLayout() {
-        if (mLabLayout == null) { int lw = getWidth() - getPaddingLeft() - getPaddingRight(); lab$makeLayout(lab$display(), lw > 0 ? lw : 100000); }
+        // text or size changed since the last measure: Android remakes its layout at once, so do the same
+        if (mLabLayout != null && (lab$layoutSize != mTextSizePx || (lab$layoutS != null && !lab$layoutS.equals(lab$display())))) { mLabLayout = null; lab$layoutS = null; }
+        if (mLabLayout == null) {
+            if (lab$layoutS != null) lab$makeLayout(lab$layoutS, lab$layoutW);
+            else { int lw = getWidth() - getPaddingLeft() - getPaddingRight(); lab$makeLayout(lab$display(), lw > 0 ? lw : 100000); }
+        }
         return mLabLayout;
     }
     /** the layout Android would have made for this width */
     private void lab$makeLayout(String s, int lw) {
         boolean bold = mBold || (mTypeface != null && mTypeface.isBold());
         lw = Math.max(1, lw);
-        float[] full = Droid.be.measureText(s, mTextSizePx, bold, lw, mMaxLines);
-        float[] one = Droid.be.measureText("X", mTextSizePx, bold, 100000, 1);
+        float[] full = lab$measure(s, mTextSizePx, bold, lw, mMaxLines);
+        float[] one = lab$measure("X", mTextSizePx, bold, 100000, 1);
         int lineH = Math.max(1, (int) Math.ceil(one[1]));
         int lines = Math.max(1, Math.round(full[1] / lineH));
-        float[] unwrapped = lines > 1 ? Droid.be.measureText(s, mTextSizePx, bold, 100000, 1) : full;
+        float[] unwrapped = lines > 1 ? lab$measure(s, mTextSizePx, bold, 100000, 1) : full;
         float first = Math.min(lw, lines > 1 ? lw : full[0]);
         float rest = lines > 1 ? Math.min(lw, Math.max(0, unwrapped[0] - lw * (lines - 1))) : first;
         mLabLayout = new LabLayout(s, lw, lines, lineH, first, lines > 1 ? Math.max(rest, 1) : first);
+        lab$layoutS = s; lab$layoutW = lw; lab$layoutSize = mTextSizePx;
     }
     private static final class LabLayout extends android.text.Layout {
         final CharSequence text; final int width, lines, lineH; final float[] lineW; final int[] starts;
@@ -383,7 +404,7 @@ public class TextView extends View {
         String s = lab$display();
         if (s.length() == 0 && mHint != null) s = mHint.toString();
         if (s.length() == 0) s = " ";
-        float[] m = Droid.be.measureText(s, mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), avail, mMaxLines);
+        float[] m = lab$measure(s, mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), avail, mMaxLines);
         int w = (int) Math.ceil(m[0]) + padH, h = (int) Math.ceil(m[1]) + padV;
         {
             // compound drawables sit beside / above the text, as Android adds them to the size
@@ -401,9 +422,9 @@ public class TextView extends View {
         else { w = Math.max(w, getSuggestedMinimumWidth()); if (wMode == MeasureSpec.AT_MOST) w = Math.min(w, MeasureSpec.getSize(widthSpec)); }
         if (wMode != MeasureSpec.EXACTLY || true) {
             // text wraps inside the final width: measure height again for the real width
-            if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = Droid.be.measureText(s, mTextSizePx, mBold, Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
+            if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = lab$measure(s, mTextSizePx, mBold, Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
         }
-        lab$makeLayout(s, Math.max(1, w - padH));
+        { int lw = Math.max(1, w - padH); if (mLabLayout == null || lw != lab$layoutW || lab$layoutSize != mTextSizePx || !s.equals(lab$layoutS)) { mLabLayout = null; lab$layoutS = s; lab$layoutW = lw; } }
         if (hMode == MeasureSpec.EXACTLY) h = MeasureSpec.getSize(heightSpec);
         else { h = Math.max(h, getSuggestedMinimumHeight()); if (hMode == MeasureSpec.AT_MOST) h = Math.min(h, MeasureSpec.getSize(heightSpec)); }
         setMeasuredDimension(w, h);
