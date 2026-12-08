@@ -96,7 +96,7 @@ public class MainActivity extends Activity {
         check("location permission", 200, new Runnable() { public void run() { requestPermissions(new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, 1); } });
         check("push register", 400, new Runnable() { public void run() { push(); } });
         check("install referrer", 600, new Runnable() { public void run() { referrer(); } });
-        check("open link", 800, new Runnable() { public void run() { links(); } });
+        check("open link", 14000, new Runnable() { public void run() { links(); } });   // last: on iPhone the link leaves the app for Safari
         check("sign in", 1500, new Runnable() { public void run() { signIn(); } });
         check("geocoder", 1700, new Runnable() { public void run() { geocoder(); } });
         check("map ready", 2500, new Runnable() { public void run() { map(); } });
@@ -327,15 +327,18 @@ public class MainActivity extends Activity {
         static int shader(int type, String src) { int s = GLES20.glCreateShader(type); GLES20.glShaderSource(s, src); GLES20.glCompileShader(s); return s; }
         public void onSurfaceChanged(GL10 g, int w, int h) { GLES20.glViewport(0, 0, w, h); }
         final java.nio.FloatBuffer v = java.nio.ByteBuffer.allocateDirect(24).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
-        long first, last, worst; int frames; boolean timed;
+        long start, first, last, worst; int frames; boolean timed;
         public void onDrawFrame(GL10 g) {
             long now = System.nanoTime();
-            if (first == 0) first = now; else { worst = Math.max(worst, now - last); frames++; }
-            last = now;
-            if (!timed && now - first > 3_000_000_000L) {   // frame pacing over 3 seconds, ~1000 GL calls a frame
-                timed = true;
-                double fps = frames / ((now - first) / 1e9);
-                line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps, slowest frame %.1f ms", fps, worst / 1e6));
+            if (start == 0) start = now;
+            if (now - start >= 4_000_000_000L) {   // steady state: skip the app's first 4 s (start-up work), then time 3 s
+                if (first == 0) first = now; else { worst = Math.max(worst, now - last); frames++; }
+                last = now;
+                if (!timed && now - first > 3_000_000_000L) {   // ~1000 GL calls a frame
+                    timed = true;
+                    double fps = frames / ((now - first) / 1e9);
+                    line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps over 3 s (%d frames), slowest frame %.1f ms", fps, frames, worst / 1e6));
+                }
             }
             GLES20.glClearColor(0.95f, 0.95f, 0.9f, 1f); GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
             v.position(0); v.put(-0.6f).put(-0.6f).put(0.6f).put(-0.6f).put(0f).put(0.7f).position(0);

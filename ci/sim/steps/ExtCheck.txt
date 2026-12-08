@@ -1,0 +1,13 @@
+# Ext Check (Play services, push, billing, maps, GL, links) in the iPhone Simulator: answer iPhone's permission
+# prompts the way a person would, then let the checks run; results are in sim-console.log (I/ExtCheck lines)
+wait 3
+shot prompt
+trytap Allow While Using App
+wait 2
+trytap Allow
+wait 2
+trytap Allow
+wait 6
+shot checks
+wait 10
+shot later

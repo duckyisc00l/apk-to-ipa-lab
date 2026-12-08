@@ -102,12 +102,15 @@ public final class Gms implements Extensions.PackageProvider, Extensions.BinderP
     /** call method code on the app's binder; returns the reply (positioned after the exception header) or null */
     public static Parcel call(IBinder b, String descriptor, int code, Args args, boolean oneway) {
         if (b == null) return null;
-        Parcel d = Parcel.obtain(), r = oneway ? null : Parcel.obtain();
+        // a reply parcel even for one-way calls: in-process the app's stub runs here, and some stubs (ISignInCallbacks)
+        // write their reply header whatever the flag says
+        Parcel d = Parcel.obtain(), r = Parcel.obtain();
         try {
             d.writeInterfaceToken(descriptor);
             if (args != null) args.write(d);
             b.transact(code, d, r, oneway ? IBinder.FLAG_ONEWAY : 0);
-            if (r != null) r.readException();
+            if (oneway) return null;
+            r.setDataPosition(0); r.readException();
             return r;
         } catch (Throwable t) { Droid.log("droid-gms: callback " + descriptor + "#" + code + " failed: " + t); return null; }
     }

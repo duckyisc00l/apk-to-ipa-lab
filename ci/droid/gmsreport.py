@@ -44,8 +44,40 @@ def main():
     for pre, feat, ios, dev in MAP:
         if feat in seen or not any(n.startswith(pre) for n in names): continue
         seen.add(feat); rows.append((feat, ios, dev))
-    if not rows: return
+    # entitlements the developer turns on when signing (an unsigned IPA carries none)
+    ent = []
+    if any(n.startswith("com/google/firebase/messaging/") for n in names):
+        ent.append(("aps-environment", "<string>production</string>", "push (APNs); use development for Xcode test builds"))
+    if any(n.startswith("com/google/android/gms/auth/api/signin/") for n in names):
+        ent.append(("com.apple.developer.applesignin", "<array><string>Default</string></array>", "Sign in with Apple"))
+    hosts = []
+    try:
+        man = json.load(open(sys.argv[2])).get("manifest") or {}
+        for l in man.get("links") or []:
+            for d in l.get("data") or []:
+                h = (d.get("host") or "").strip()
+                if (d.get("scheme") or "").lower() in ("http", "https") and h and not h.startswith("@") and h not in hosts: hosts.append(h)
+    except Exception: pass
+    if hosts:
+        ent.append(("com.apple.developer.associated-domains", "<array>" + "".join(f"<string>applinks:{h}</string>" for h in hosts) + "</array>",
+                    "web links open the app (Universal Links): each site also serves /.well-known/apple-app-site-association naming the app"))
+    if not rows and not ent: return
+    if not rows:
+        print_ent(ent); return
     print("\n## Google Play services on iPhone\n")
     print("Google's own server checks (sign-in tokens, Play Integrity, purchase signatures) are never faked: they fail, and the developer checks with Apple instead.\n")
     print("| Feature | On iPhone | Developer setup |\n|---|---|---|")
     for f, i, d in rows: print(f"| {f} | {i} | {d or '-'} |")
+    print_ent(ent)
+
+def print_ent(ent):
+    if not ent: return
+    print("\n### Entitlements to turn on when signing\n")
+    print("The IPA is unsigned. In your Apple developer account turn these capabilities on for the bundle id, and sign with this entitlements file:\n")
+    for k, v, why in ent: print(f"- `{k}`: {why}")
+    print("\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\"><dict>")
+    for k, v, why in ent: print(f"  <key>{k}</key>{v}")
+    print("</dict></plist>\n```")
+
+if __name__ == "__main__":
+    main()

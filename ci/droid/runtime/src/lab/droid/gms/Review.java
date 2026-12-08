@@ -27,7 +27,7 @@ final class Review extends Aidl {
         b.putBoolean("is_review_no_op", false);
         if (cb != null) for (int c : new int[] { 2, 1 }) {   // onGetLaunchReviewFlowInfo(in Bundle)
             Parcel p = Parcel.obtain(); p.writeInterfaceToken(CALLBACK); p.writeInt(1); b.writeToParcel(p, 0);
-            try { if (cb.transact(c, p, null, IBinder.FLAG_ONEWAY)) break; } catch (Exception e) { Droid.log("droid-gms: review callback failed: " + e); break; }
+            try { if (cb.transact(c, p, Parcel.obtain(), IBinder.FLAG_ONEWAY)) break; } catch (Exception e) { Droid.log("droid-gms: review callback failed: " + e); break; }
         }
         if (reply != null) reply.writeNoException();
         return true;

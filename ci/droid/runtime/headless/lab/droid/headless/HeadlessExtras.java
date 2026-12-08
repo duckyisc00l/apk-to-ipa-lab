@@ -150,6 +150,10 @@ public final class HeadlessExtras implements Extras {
         }}, 2000);
     }
     public void appleSignIn(boolean wantEmail, boolean wantName, Done<String[]> done) {
+        if (System.getenv("LAB_SIGNIN_FAIL") != null) {   // the failure path an unsigned iPhone build takes (no Sign in with Apple entitlement)
+            note("Sign in with Apple shown, failed (test bench: LAB_SIGNIN_FAIL)");
+            later(done, new String[] { null, null, null, null, null, null, "AuthorizationError 1000 (test bench)" }); return;
+        }
         note("Sign in with Apple shown (email " + wantEmail + ", name " + wantName + "), test user signed in");
         later(done, new String[] { "000123.labtestuser.0001", "eyJhbGciOiJub25lIn0.eyJpc3MiOiJodHRwczovL2FwcGxlaWQuYXBwbGUuY29tIiwic3ViIjoiMDAwMTIzLmxhYnRlc3R1c2VyLjAwMDEifQ.",
                 "labtestauthcode", wantEmail ? "test@privaterelay.appleid.com" : null, wantName ? "Test" : null, wantName ? "User" : null });
