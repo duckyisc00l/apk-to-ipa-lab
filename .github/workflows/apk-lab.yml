@@ -6,7 +6,7 @@ name: apk-lab
 on:
   workflow_dispatch:
     inputs:
-      apk: { required: true, description: "APK link, gh:owner/repo (newest release APK of a public project), release asset (tag/file), or a file in the inbox release" }
+      apk: { required: true, description: "APK link, gh:owner/repo (newest release APK of a public project), fdroid:package.id, release asset (tag/file), or a file in the inbox release" }
       name: { required: true, description: "short app name (letters and digits) for the IPA and its reports" }
       go: { default: "true", description: "start the matching route (false = only report what it is)" }
 permissions:
@@ -28,8 +28,16 @@ jobs:
           mkdir -p "dl/$N"
           case "$APK_IN" in
             http*) curl -sSfL -o "dl/$N/$N.apk" "$APK_IN" ;;
-            gh:*) R="${APK_IN#gh:}"; mkdir -p /tmp/ghr && gh release download -R "$R" -p '*.apk' -D /tmp/ghr --clobber && ls -la /tmp/ghr
-                  cp "$(ls -S /tmp/ghr/*.apk | grep -viE 'debug|x86' | head -1 || ls -S /tmp/ghr/*.apk | head -1)" "dl/$N/$N.apk" ;;
+            gh:*) R="${APK_IN#gh:}"; mkdir -p /tmp/ghr
+                  for t in $(gh api "repos/$R/releases?per_page=10" --jq '.[] | select([.assets[].name | endswith(".apk")] | any) | .tag_name' | head -1); do
+                    gh release download "$t" -R "$R" -p '*.apk' -D /tmp/ghr --clobber; done
+                  ls -la /tmp/ghr
+                  A=$(ls -S /tmp/ghr/*.apk | grep -viE 'debug|x86' | head -1); [ -n "$A" ] || A=$(ls -S /tmp/ghr/*.apk | head -1)
+                  cp "$A" "dl/$N/$N.apk" ;;
+            fdroid:*) P="${APK_IN#fdroid:}"
+                  V=$(curl -sSfL "https://f-droid.org/api/v1/packages/$P" | python3 -c "import json,sys; print(json.load(sys.stdin)['suggestedVersionCode'])")
+                  echo "F-Droid $P version code $V"
+                  curl -sSfL -o "dl/$N/$N.apk" "https://f-droid.org/repo/${P}_${V}.apk" ;;
             */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O "dl/$N/$N.apk" -R "${{ github.repository }}" ;;
             *) gh release download inbox -p "$APK_IN" -O "dl/$N/$N.apk" -R "${{ github.repository }}" ;;
           esac
