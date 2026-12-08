@@ -94,6 +94,10 @@ public class PackageManager {
     }
     public static final class ComponentInfoFlags { final long v; private ComponentInfoFlags(long v) { this.v = v; } public static ComponentInfoFlags of(long v) { return new ComponentInfoFlags(v); } public long getValue() { return v; } }
     public PackageInfo getPackageInfo(String packageName, int flags) throws NameNotFoundException {
+        if ("android".equals(packageName)) {   // the framework itself: apps read its version (OkHttp's user agent, WebView checks)
+            PackageInfo f = new PackageInfo(); f.packageName = "android"; f.versionName = android.os.Build.VERSION.RELEASE; f.versionCode = android.os.Build.VERSION.SDK_INT;
+            f.applicationInfo = new ApplicationInfo(); f.applicationInfo.packageName = "android"; return f;
+        }
         if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName);
         PackageInfo p = new PackageInfo();
         p.packageName = packageName; p.versionName = Res.str(Droid.res.manifest.get("versionName"));

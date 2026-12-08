@@ -52,7 +52,9 @@ public abstract class Context {
     public boolean isRestricted() { return false; }
     public boolean isDeviceProtectedStorage() { return false; }
     public Context createDeviceProtectedStorageContext() { return this; }
-    public Context createConfigurationContext(Configuration c) { return this; }
+    /** a context over the same resources (configurations aren't swapped here). Not `this`: AppCompat asks the returned
+     *  context for its resources from inside its own getResources(), which looped until the stack overflowed. */
+    public Context createConfigurationContext(Configuration c) { return new ContextWrapper(this); }
     public Context createPackageContext(String pkg, int flags) { return this; }
     public Context createAttributionContext(String tag) { return this; }
     public android.view.Display getDisplay() { return new android.view.Display(); }
@@ -71,6 +73,7 @@ public abstract class Context {
     public File[] getExternalCacheDirs() { return new File[] { getExternalCacheDir() }; }
     public File getExternalFilesDir(String type) { return dir("external/files" + (type == null ? "" : "/" + type)); }
     public File[] getExternalFilesDirs(String type) { return new File[] { getExternalFilesDir(type) }; }
+    public File[] getExternalMediaDirs() { File d = getExternalFilesDir("media"); return new File[] { d }; }
     /**
      * An XAPK's game data (OBB) travels inside the app (the converter puts it in the app's obb folder, read-only);
      * when it is there the app gets that folder, else a writable one where Android would keep it.
