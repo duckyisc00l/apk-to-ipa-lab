@@ -7,11 +7,12 @@ run-name: "APK to IPA: ${{ inputs.name || inputs.apk || 'newest inbox file' }}"
 #      route-web-fast. No AI is involved anywhere in the conversion.
 #   3. deliver: the unsigned IPA is attached to this run (Artifacts) and released as NAME-ipa-RUN, with the link
 #      at the top of the run's summary page.
+# APK, XAPK, APKM, APKS and AAB all work: the format is read from the file (ci/bundle/bundle.py merges the splits).
 # Leave "apk" blank to convert the newest file in the inbox release (upload it there first, from any browser).
 on:
   workflow_dispatch:
     inputs:
-      apk: { required: false, default: "", description: "APK link, gh:owner/repo, fdroid:package.id, tag/file, a file in the inbox release, or blank = newest inbox file" }
+      apk: { required: false, default: "", description: "APK/XAPK/APKM/APKS/AAB link, gh:owner/repo, fdroid:package.id, tag/file, a file in the inbox release, or blank = newest inbox file" }
       name: { required: false, default: "", description: "short app name, letters and digits (blank = from the file name)" }
       go: { default: "true", description: "build the IPA (false = only report what the app is built with)" }
 permissions:
@@ -32,13 +33,14 @@ jobs:
       tag: ${{ steps.what.outputs.tag }}
       droid_apk: ${{ steps.what.outputs.droid_apk }}
       web_url: ${{ steps.what.outputs.web_url }}
+      obb: ${{ steps.what.outputs.obb }}
     steps:
       - uses: actions/checkout@v4
       - name: Get the APK
         run: |
           REPO="${{ github.repository }}"
           if [ -z "$APK_IN" ]; then
-            APK_IN=$(gh api "repos/$REPO/releases/tags/inbox" --jq '[.assets[] | select(.name | test("\\.(apk|xapk|apkm|apks)$"; "i"))] | sort_by(.updated_at) | last | .name // empty')
+            APK_IN=$(gh api "repos/$REPO/releases/tags/inbox" --jq '[.assets[] | select(.name | test("\\.(apk|xapk|apkm|apks|aab|zip)$"; "i")) | select(.name | test("\\.obb\\.zip$") | not)] | sort_by(.updated_at) | last | .name // empty')
             [ -n "$APK_IN" ] || { echo "::error::No apk given and the inbox release has no APK. Upload one to the inbox release, or give a link."; exit 1; }
             echo "Newest file in the inbox release: $APK_IN"
           fi
@@ -49,9 +51,9 @@ jobs:
             N=$(printf '%s' "$B" | tr -cd 'A-Za-z0-9' | cut -c1-24)
           fi
           N=${N:-App}
-          case "$(printf '%s' "${APK_IN%%\?*}" | tr 'A-Z' 'a-z')" in *.xapk) EXT=xapk;; *.apkm) EXT=apkm;; *.apks) EXT=apks;; *) EXT=apk;; esac
+          case "$(printf '%s' "${APK_IN%%\?*}" | tr 'A-Z' 'a-z')" in *.xapk) EXT=xapk;; *.apkm) EXT=apkm;; *.apks) EXT=apks;; *.aab) EXT=aab;; *.zip) EXT=zip;; *) EXT=apk;; esac
           echo "N=$N" >> $GITHUB_ENV; echo "EXT=$EXT" >> $GITHUB_ENV
-          mkdir -p "dl/$N"; F="dl/$N/$N.$EXT"
+          mkdir -p in; F="in/$N.$EXT"
           case "$APK_IN" in
             http*) curl -sSfL --retry 3 -o "$F" "$APK_IN" ;;
             gh:*) R="${APK_IN#gh:}"; mkdir -p /tmp/ghr
@@ -67,6 +69,15 @@ jobs:
             */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O "$F" -R "$REPO" ;;
             *) gh release download inbox -p "$APK_IN" -O "$F" -R "$REPO" ;;
           esac
+          ls -la in
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: One APK from any package (APK, XAPK, APKM, APKS, AAB)
+        run: |
+          ci/bundle/tools.sh
+          python3 ci/bundle/bundle.py "in/$N.$EXT" bundle | tee bundle.md
+          mkdir -p "dl/$N"; cp bundle/app.apk "dl/$N/$N.apk"
+          [ -d bundle/obb ] && cp bundle/obb/* "dl/$N/" || true
           ls -la "dl/$N"
       - name: What is it built with?
         id: what
@@ -81,16 +92,21 @@ jobs:
           print(f"- **Built with:** {r['engine']} {r.get('variant', '')}")
           print(f"- **Route:** {rt['kind']} (skill step {rt['step']}): {rt.get('what', '')}")
           print(f"- **Protection:** " + ("; ".join(x['level'] + ': ' + x['name'] for x in r.get('protection', [])) or "none"))
-          open(os.environ["GITHUB_ENV"], "a").write(f"ENGINE={r['engine_id']}\n")
           PY
-          # the inbox keeps the file as sent; a split bundle's base APK goes in too, for the routes that need one APK
+          ENGINE=$(python3 -c "import json; print(json.load(open('out/detect.json'))[0]['engine_id'])")
+          cat bundle.md >> "$GITHUB_STEP_SUMMARY"
+          # the inbox keeps the file as sent and the one APK made from it (the routes read that one)
           gh release view inbox -R "$REPO" > /dev/null 2>&1 || gh release create inbox -R "$REPO" --prerelease --title inbox --notes "APKs sent to the lab"
-          gh release upload inbox "dl/$N/$N.$EXT" --clobber -R "$REPO"
-          DROID="inbox/$N.$EXT"
-          if [ "$EXT" != apk ]; then
-            BASE=$(find work -maxdepth 1 -name '*.base.apk' | head -1)
-            if [ -n "$BASE" ]; then cp "$BASE" "/tmp/$N.apk"; gh release upload inbox "/tmp/$N.apk" --clobber -R "$REPO"; DROID="inbox/$N.apk"; fi
+          FMT=$(python3 -c "import json; print(json.load(open('bundle/bundle.json'))['format'])")
+          if [ "$FMT" != apk ]; then
+            X=$FMT; [ "$X" = split-zip ] && X=zip
+            [ "in/$N.$EXT" = "in/$N.$X" ] || mv "in/$N.$EXT" "in/$N.$X"
+            gh release upload inbox "in/$N.$X" --clobber -R "$REPO"
           fi
+          gh release upload inbox "dl/$N/$N.apk" --clobber -R "$REPO"
+          OBB=""
+          if [ -d bundle/obb ]; then (cd bundle/obb && zip -q0 "../../$N.obb.zip" *); gh release upload inbox "$N.obb.zip" --clobber -R "$REPO"; OBB="$N.obb.zip"; fi
+          DROID="inbox/$N.apk"
           case "$ENGINE" in
             native) ROUTE=droid ;;
             web-cordova|web-capacitor|web-html5) ROUTE=web ;;
@@ -98,8 +114,8 @@ jobs:
           esac
           [ "${{ inputs.go }}" = true ] || ROUTE=none
           TAG="$N-ipa-${{ github.run_number }}"; [ "${{ github.run_attempt }}" = 1 ] || TAG="$TAG-a${{ github.run_attempt }}"
-          { echo "n=$N"; echo "engine=$ENGINE"; echo "route=$ROUTE"; echo "tag=$TAG"; echo "droid_apk=$DROID"
-            echo "web_url=https://github.com/$REPO/releases/download/inbox/$N.$EXT"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "n=$N"; echo "engine=$ENGINE"; echo "route=$ROUTE"; echo "tag=$TAG"; echo "droid_apk=$DROID"; echo "obb=$OBB"
+            echo "web_url=https://github.com/$REPO/releases/download/inbox/$N.apk"; } | tee -a "$GITHUB_OUTPUT"
 
   droid:
     needs: detect
@@ -136,13 +152,26 @@ jobs:
       TAG: ${{ needs.detect.outputs.tag }}
       ROUTE: ${{ needs.detect.outputs.route }}
       ENGINE: ${{ needs.detect.outputs.engine }}
+      OBB: ${{ needs.detect.outputs.obb }}
       REPO: ${{ github.repository }}
     steps:
       - name: Hand back the IPA
         run: |
-          URL=$(gh api "repos/$REPO/releases/tags/$TAG" --jq '[.assets[] | select(.name | endswith(".ipa"))][0].browser_download_url // empty' 2>/dev/null || true)
+          URL=""
+          if gh release view "$TAG" -R "$REPO" > /dev/null 2>&1; then
+            URL=$(gh api "repos/$REPO/releases/tags/$TAG" --jq '[.assets[] | select(.name | endswith(".ipa"))][0].browser_download_url // empty')
+          fi
+          case "$URL" in https://*) ;; *) URL="" ;; esac
           if [ -n "$URL" ]; then
             mkdir -p ipa && curl -sSfL -o "ipa/$N.ipa" "$URL"
+            if [ -n "$OBB" ]; then  # XAPK game data rides along inside the app: Payload/<App>.app/obb/
+              gh release download inbox -p "$OBB" -O /tmp/obb.zip -R "$REPO"
+              rm -rf /tmp/ipa && mkdir -p /tmp/ipa && (cd /tmp/ipa && unzip -q "$GITHUB_WORKSPACE/ipa/$N.ipa")
+              APP=$(ls -d /tmp/ipa/Payload/*.app | head -1); mkdir -p "$APP/obb" && unzip -q -o /tmp/obb.zip -d "$APP/obb"
+              rm "ipa/$N.ipa" && (cd /tmp/ipa && zip -qr -X "$GITHUB_WORKSPACE/ipa/$N.ipa" Payload)
+              gh release upload "$TAG" "ipa/$N.ipa" --clobber -R "$REPO"
+              OBBNOTE="The XAPK's OBB game data is inside the app, in its obb folder."
+            fi
             SIZE=$(du -h "ipa/$N.ipa" | cut -f1)
             {
               echo "# ✅ $N.ipa is ready"
@@ -151,6 +180,7 @@ jobs:
               echo "and on the release [$TAG](https://github.com/$REPO/releases/tag/$TAG)."
               echo
               echo "Sign and install it the way you sideload any IPA (SideStore, AltStore, LiveContainer, TrollStore...)."
+              [ -n "${OBBNOTE:-}" ] && { echo; echo "$OBBNOTE"; }
               if [ "$ROUTE" = droid ]; then
                 echo
                 echo "iPhone Simulator screenshots and logs: [r-droid-$N-ios](https://github.com/$REPO/tree/r-droid-$N-ios);"
