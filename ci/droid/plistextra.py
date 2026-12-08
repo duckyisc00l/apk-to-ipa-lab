@@ -37,6 +37,8 @@ def main():
     acts = {a for c in (man.get("components") or {}).values() for a in (c.get("actions") or [])}
     if acts & {"com.google.firebase.MESSAGING_EVENT", "com.google.android.c2dm.intent.RECEIVE"}:
         out.append("<key>UIBackgroundModes</key><array><string>remote-notification</string></array>")
+    # ProMotion: let animations and render threads run at the screen's 120 Hz, as Android apps do on 120 Hz phones
+    key("CADisableMinimumFrameDurationOnPhone", True)
     # Files app: the app's Documents folder (CREATE_DOCUMENT saves), opened in place
     key("UIFileSharingEnabled", True); key("LSSupportsOpeningDocumentsInPlace", True)
     # custom link schemes
