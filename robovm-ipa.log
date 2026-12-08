@@ -1,0 +1,38 @@
+RoboVM has detected that you are running on a slow HDD. Please consider mounting a RAM disk.
+To create a 2GB RAM disk, run this in your terminal:
+SIZE=2048 ; diskutil erasevolume HFS+ 'RoboVM RAM Disk' `hdiutil attach -nomount ram://$((SIZE * 2048))`
+See http://docs.robovm.com/ for more info
+Warning: android.preference.Preference$OnPreferenceChangeListener is a phantom class!
+Warning: android.preference.Preference$OnPreferenceClickListener is a phantom class!
+Warning: android.preference.PreferenceDataStore is a phantom class!
+Warning: android.preference.Preference$BaseSavedState is a phantom class!
+Warning: android.preference.PreferenceFragment$OnPreferenceStartFragmentCallback is a phantom class!
+Warning: android.telephony.BarringInfo is a phantom class!
+Warning: android.telephony.CellLocation is a phantom class!
+Warning: android.telephony.TelephonyDisplayInfo is a phantom class!
+Warning: android.telephony.ims.ImsReasonInfo is a phantom class!
+Warning: android.telephony.PreciseDataConnectionState is a phantom class!
+Warning: android.telephony.CellIdentity is a phantom class!
+Warning: android.telephony.ServiceState is a phantom class!
+Warning: android.telephony.SignalStrength is a phantom class!
+Warning: android.telephony.SignalStrengthUpdateRequest is a phantom class!
+Warning: android.telecom.PhoneAccountHandle is a phantom class!
+Warning: java.util.function.Consumer is a phantom class!
+Warning: android.os.OutcomeReceiver is a phantom class!
+Warning: android.telephony.IccOpenLogicalChannelResponse is a phantom class!
+Warning: android.telephony.TelephonyCallback is a phantom class!
+Warning: android.telephony.TelephonyManager$CellInfoCallback is a phantom class!
+Warning: android.telephony.NetworkScan is a phantom class!
+Warning: android.telephony.NetworkScanRequest is a phantom class!
+Warning: android.telephony.TelephonyScanManager$NetworkScanCallback is a phantom class!
+Warning: android.telephony.TelephonyManager$UssdResponseCallback is a phantom class!
+Warning: android.telephony.VisualVoicemailSmsFilterSettings is a phantom class!
+Warning: java.nio.file.Path is a phantom class!
+Warning: android.telephony.TelephonyManager$ModemErrorException is a phantom class!
+Warning: android.telephony.TelephonyManager$CallComposerException is a phantom class!
+Warning: android.telephony.TelephonyManager$TimeoutException is a phantom class!
+Warning: android.telephony.TelephonyManager$NetworkSlicingException is a phantom class!
+Warning: android.telephony.TelephonyScanManager is a phantom class!
+Warning: android.widget.PopupMenu$OnDismissListener is a phantom class!
+ld: warning: ignoring duplicate libraries: '-lsqlite3'
+Skipping code signing. The resulting app will be unsigned and will not run on unjailbroken devices
