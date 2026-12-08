@@ -41,8 +41,9 @@ final class SignIn extends Aidl {
 
     // ---- the sign-in "screen" (SignInHubActivity starts it for result) ----
     static void start(Intent i, final int requestCode, final Activity from) {
-        Bundle cfgB = i.getBundleExtra("config");
-        Object cfg = cfgB == null ? null : cfgB.get("config");
+        // SignInHubActivity puts the SignInConfiguration straight in the intent; older versions wrapped it in a Bundle
+        Object cfg = i.getExtras() == null ? null : i.getExtras().get("config");
+        if (cfg instanceof Bundle) cfg = ((Bundle) cfg).get("config");
         SafeParcel.R c = cfg instanceof Parcelable ? SafeParcel.of((Parcelable) cfg) : null;
         final Options o = Options.read(c == null ? null : c.obj(5));
         Gms.flag("Google Sign-In -> Sign in with Apple: the ID token is Apple's (check it on your server with Apple's keys, audience = the app's bundle id), not Google's");
@@ -51,19 +52,23 @@ final class SignIn extends Aidl {
         x.appleSignIn(o.email, o.profile, new Extras.Done<String[]>() { public void done(String[] r) {
             if (r == null) { fail(from, requestCode, SIGN_IN_CANCELLED); return; }
             if (r[0] == null) { Droid.log("droid-gms: Sign in with Apple failed: " + (r.length > 6 ? r[6] : "")); fail(from, requestCode, SIGN_IN_FAILED); return; }
+            try { succeed(from, requestCode, o, r); }
+            catch (Throwable t) { Droid.report("Sign in with Apple result", t); fail(from, requestCode, SIGN_IN_FAILED); }
+        }});
+    }
+    static void succeed(Activity from, int requestCode, Options o, String[] r) {
             remember(r);
             Object gsa = account(o, true);
             SafeParcel.W w = new SafeParcel.W();
             w.i(1, 1).s(4, email(r[0]));
             accountInto(w.obj(7), o, true).end();
-            w.s(8, "");
+            w.s(8, r[0]);   // userId: must not be empty
             Object sia = w.make("com.google.android.gms.auth.api.signin.SignInAccount");
             Intent out = new Intent();
             out.putExtra("signInAccount", (Parcelable) sia);
             out.putExtra("googleSignInAccount", (Parcelable) gsa);
             out.putExtra("googleSignInStatus", (Parcelable) SafeParcel.status(SafeParcel.SUCCESS, null).make());
             deliver(from, requestCode, Activity.RESULT_OK, out);
-        }});
     }
     static void fail(Activity from, int requestCode, int code) {
         Intent out = new Intent(); out.putExtra("errorCode", code);

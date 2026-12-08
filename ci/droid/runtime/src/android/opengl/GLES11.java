@@ -179,6 +179,7 @@ public class GLES11 extends GLES10 {
     public static void glPointParameterx(int a0, int a1) { lab.droid.gl.GlHolder.gl.glPointParameterx(a0, a1); }
     public static void glPointParameterxv(int a0, int[] a1, int a2) { lab.droid.gl.GlHolder.gl.glPointParameterxv(a0, a1, a2); }
     public static void glPointParameterxv(int a0, java.nio.IntBuffer a1) { lab.droid.gl.GlHolder.gl.glPointParameterxv(a0, a1); }
+    public static void glPointSizePointerOES(int a0, int a1, java.nio.Buffer a2) { lab.droid.gl.GlHolder.gl.glPointSizePointerOES(a0, a1, a2); }
     public static void glTexCoordPointer(int a0, int a1, int a2, int a3) { lab.droid.gl.GlHolder.gl.glTexCoordPointer(a0, a1, a2, a3); }
     public static void glTexEnvi(int a0, int a1, int a2) { lab.droid.gl.GlHolder.gl.glTexEnvi(a0, a1, a2); }
     public static void glTexEnviv(int a0, int a1, int[] a2, int a3) { lab.droid.gl.GlHolder.gl.glTexEnviv(a0, a1, a2, a3); }

@@ -22,6 +22,7 @@ public final class SystemServices {
         sByClass.put(android.app.KeyguardManager.class, Context.KEYGUARD_SERVICE);
         sByClass.put(android.app.UiModeManager.class, Context.UI_MODE_SERVICE);
         sByClass.put(android.net.ConnectivityManager.class, "connectivity");
+        sByClass.put(android.telephony.TelephonyManager.class, "phone");
         sByClass.put(android.app.job.JobScheduler.class, "jobscheduler");
         sByClass.put(android.media.AudioManager.class, Context.AUDIO_SERVICE);
         sByClass.put(android.location.LocationManager.class, Context.LOCATION_SERVICE);
@@ -50,6 +51,7 @@ public final class SystemServices {
         else if (Context.AUDIO_SERVICE.equals(name)) o = new android.media.AudioManager();
         else if (Context.LOCATION_SERVICE.equals(name)) o = new android.location.LocationManager();
         else if ("user".equals(name)) o = new android.os.UserManager();
+        else if ("phone".equals(name)) o = new android.telephony.TelephonyManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;

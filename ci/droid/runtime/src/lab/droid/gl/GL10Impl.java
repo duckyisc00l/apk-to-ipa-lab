@@ -20,7 +20,7 @@ public class GL10Impl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack
     public void glColor4f(float a0, float a1, float a2, float a3) { GlHolder.gl.glColor4f(a0, a1, a2, a3); }
     public void glColor4x(int a0, int a1, int a2, int a3) { GlHolder.gl.glColor4x(a0, a1, a2, a3); }
     public void glColorMask(boolean a0, boolean a1, boolean a2, boolean a3) { GlHolder.gl.glColorMask(a0, a1, a2, a3); }
-    public void glColorPointer(int a0, int a1, int a2, java.nio.Buffer a3) { lab.droid.Droid.missing("GL10 glColorPointer");  }
+    public void glColorPointer(int a0, int a1, int a2, java.nio.Buffer a3) { GlHolder.gl.glColorPointer(a0, a1, a2, a3); }
     public void glCompressedTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, java.nio.Buffer a7) { GlHolder.gl.glCompressedTexImage2D(a0, a1, a2, a3, a4, a5, a6, a7); }
     public void glCompressedTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8) { GlHolder.gl.glCompressedTexSubImage2D(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     public void glCopyTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) { GlHolder.gl.glCopyTexImage2D(a0, a1, a2, a3, a4, a5, a6, a7); }
@@ -91,7 +91,7 @@ public class GL10Impl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack
     public void glMultiTexCoord4x(int a0, int a1, int a2, int a3, int a4) { GlHolder.gl.glMultiTexCoord4x(a0, a1, a2, a3, a4); }
     public void glNormal3f(float a0, float a1, float a2) { GlHolder.gl.glNormal3f(a0, a1, a2); }
     public void glNormal3x(int a0, int a1, int a2) { GlHolder.gl.glNormal3x(a0, a1, a2); }
-    public void glNormalPointer(int a0, int a1, java.nio.Buffer a2) { lab.droid.Droid.missing("GL10 glNormalPointer");  }
+    public void glNormalPointer(int a0, int a1, java.nio.Buffer a2) { GlHolder.gl.glNormalPointer(a0, a1, a2); }
     public void glOrthof(float a0, float a1, float a2, float a3, float a4, float a5) { GlHolder.gl.glOrthof(a0, a1, a2, a3, a4, a5); }
     public void glOrthox(int a0, int a1, int a2, int a3, int a4, int a5) { GlHolder.gl.glOrthox(a0, a1, a2, a3, a4, a5); }
     public void glPixelStorei(int a0, int a1) { GlHolder.gl.glPixelStorei(a0, a1); }
@@ -113,7 +113,7 @@ public class GL10Impl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack
     public void glStencilFunc(int a0, int a1, int a2) { GlHolder.gl.glStencilFunc(a0, a1, a2); }
     public void glStencilMask(int a0) { GlHolder.gl.glStencilMask(a0); }
     public void glStencilOp(int a0, int a1, int a2) { GlHolder.gl.glStencilOp(a0, a1, a2); }
-    public void glTexCoordPointer(int a0, int a1, int a2, java.nio.Buffer a3) { lab.droid.Droid.missing("GL10 glTexCoordPointer");  }
+    public void glTexCoordPointer(int a0, int a1, int a2, java.nio.Buffer a3) { GlHolder.gl.glTexCoordPointer(a0, a1, a2, a3); }
     public void glTexEnvf(int a0, int a1, float a2) { GlHolder.gl.glTexEnvf(a0, a1, a2); }
     public void glTexEnvfv(int a0, int a1, float[] a2, int a3) { GlHolder.gl.glTexEnvfv(a0, a1, a2, a3); }
     public void glTexEnvfv(int a0, int a1, java.nio.FloatBuffer a2) { GlHolder.gl.glTexEnvfv(a0, a1, a2); }
@@ -126,7 +126,7 @@ public class GL10Impl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack
     public void glTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8) { GlHolder.gl.glTexSubImage2D(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     public void glTranslatef(float a0, float a1, float a2) { GlHolder.gl.glTranslatef(a0, a1, a2); }
     public void glTranslatex(int a0, int a1, int a2) { GlHolder.gl.glTranslatex(a0, a1, a2); }
-    public void glVertexPointer(int a0, int a1, int a2, java.nio.Buffer a3) { lab.droid.Droid.missing("GL10 glVertexPointer");  }
+    public void glVertexPointer(int a0, int a1, int a2, java.nio.Buffer a3) { GlHolder.gl.glVertexPointer(a0, a1, a2, a3); }
     public void glViewport(int a0, int a1, int a2, int a3) { GlHolder.gl.glViewport(a0, a1, a2, a3); }
     public int glQueryMatrixxOES(int[] a0, int a1, int[] a2, int a3) { lab.droid.Droid.missing("GL10 glQueryMatrixxOES"); return 0; }
     public int glQueryMatrixxOES(java.nio.IntBuffer a0, java.nio.IntBuffer a1) { lab.droid.Droid.missing("GL10 glQueryMatrixxOES"); return 0; }
@@ -185,7 +185,7 @@ public class GL10Impl implements GL10, GL10Ext, GL11, GL11Ext, GL11ExtensionPack
     public void glPointParameterx(int a0, int a1) { GlHolder.gl.glPointParameterx(a0, a1); }
     public void glPointParameterxv(int a0, int[] a1, int a2) { GlHolder.gl.glPointParameterxv(a0, a1, a2); }
     public void glPointParameterxv(int a0, java.nio.IntBuffer a1) { GlHolder.gl.glPointParameterxv(a0, a1); }
-    public void glPointSizePointerOES(int a0, int a1, java.nio.Buffer a2) { lab.droid.Droid.missing("GL10 glPointSizePointerOES");  }
+    public void glPointSizePointerOES(int a0, int a1, java.nio.Buffer a2) { GlHolder.gl.glPointSizePointerOES(a0, a1, a2); }
     public void glTexCoordPointer(int a0, int a1, int a2, int a3) { GlHolder.gl.glTexCoordPointer(a0, a1, a2, a3); }
     public void glTexEnvi(int a0, int a1, int a2) { GlHolder.gl.glTexEnvi(a0, a1, a2); }
     public void glTexEnviv(int a0, int a1, int[] a2, int a3) { GlHolder.gl.glTexEnviv(a0, a1, a2, a3); }

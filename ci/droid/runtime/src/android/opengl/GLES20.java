@@ -493,5 +493,6 @@ public class GLES20 {
     public static void glVertexAttrib4fv(int a0, float[] a1, int a2) { lab.droid.gl.GlHolder.gl.glVertexAttrib4fv(a0, a1, a2); }
     public static void glVertexAttrib4fv(int a0, java.nio.FloatBuffer a1) { lab.droid.gl.GlHolder.gl.glVertexAttrib4fv(a0, a1); }
     public static void glVertexAttribPointer(int a0, int a1, int a2, boolean a3, int a4, int a5) { lab.droid.gl.GlHolder.gl.glVertexAttribPointer(a0, a1, a2, a3, a4, a5); }
+    public static void glVertexAttribPointer(int a0, int a1, int a2, boolean a3, int a4, java.nio.Buffer a5) { lab.droid.gl.GlHolder.gl.glVertexAttribPointer(a0, a1, a2, a3, a4, a5); }
     public static void glViewport(int a0, int a1, int a2, int a3) { lab.droid.gl.GlHolder.gl.glViewport(a0, a1, a2, a3); }
 }

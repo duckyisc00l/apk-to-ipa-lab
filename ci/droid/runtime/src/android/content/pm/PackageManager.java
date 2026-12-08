@@ -129,14 +129,20 @@ public class PackageManager {
     public ResolveInfo resolveActivity(Intent intent, int flags) { return intent.resolveActivity(this) != null ? new ResolveInfo() : null; }
     public List<ResolveInfo> queryIntentServices(Intent intent, int flags) {
         List<ResolveInfo> l = new ArrayList<ResolveInfo>();
-        if (intent.getPackage() == null || intent.getPackage().equals(Droid.res.pkg)) {   // the app's own services
+        String pkg = intent.getPackage() != null ? intent.getPackage() : intent.getComponent() != null ? intent.getComponent().getPackageName() : null;
+        if (pkg == null || pkg.equals(Droid.res.pkg)) {   // the app's own services
             String cls = intent.getComponent() != null ? (lab$component(intent.getComponent().getClassName()) != null ? intent.getComponent().getClassName() : null)
                     : intent.getAction() == null ? null : lab$find("service", intent.getAction());
             if (cls != null) try { ResolveInfo r = new ResolveInfo(); r.serviceInfo = getServiceInfo(new ComponentName(Droid.res.pkg, cls), flags); l.add(r); } catch (NameNotFoundException e) {}
             return l;
         }
-        if (intent.getPackage() != null && !intent.getPackage().equals(Droid.res.pkg) && Extensions.packageInfo(intent.getPackage(), 0) != null && Extensions.binder(intent) != null) {
-            ResolveInfo r = new ResolveInfo(); r.serviceInfo = new ServiceInfo(); r.serviceInfo.packageName = intent.getPackage(); r.serviceInfo.name = String.valueOf(intent.getAction()); l.add(r);
+        // a service of a stand-in package (Play services, Play Store): answered by an extension
+        if (Extensions.packageInfo(pkg, 0) != null && Extensions.binder(intent) != null) {
+            ResolveInfo r = new ResolveInfo(); r.serviceInfo = new ServiceInfo(); r.serviceInfo.packageName = pkg;
+            r.serviceInfo.name = intent.getComponent() != null ? intent.getComponent().getClassName() : String.valueOf(intent.getAction());
+            r.serviceInfo.exported = true; r.serviceInfo.enabled = true;
+            try { r.serviceInfo.applicationInfo = getApplicationInfo(pkg, 0); } catch (NameNotFoundException e) {}
+            l.add(r);
         }
         return l;
     }

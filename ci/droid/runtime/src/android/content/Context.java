@@ -40,6 +40,7 @@ public abstract class Context {
     public AssetManager getAssets() { return getResources().getAssets(); }
     public String getPackageName() { return Droid.res.pkg; }
     public String getOpPackageName() { return getPackageName(); }
+    public String getAttributionTag() { return null; }
     public String getPackageCodePath() { return Droid.be.bundleDir().getPath(); }
     public String getPackageResourcePath() { return Droid.be.bundleDir().getPath(); }
     public Context getApplicationContext() { return Droid.app; }

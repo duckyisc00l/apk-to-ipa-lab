@@ -255,6 +255,7 @@ public class GLES10 {
     public static void glColor4f(float a0, float a1, float a2, float a3) { lab.droid.gl.GlHolder.gl.glColor4f(a0, a1, a2, a3); }
     public static void glColor4x(int a0, int a1, int a2, int a3) { lab.droid.gl.GlHolder.gl.glColor4x(a0, a1, a2, a3); }
     public static void glColorMask(boolean a0, boolean a1, boolean a2, boolean a3) { lab.droid.gl.GlHolder.gl.glColorMask(a0, a1, a2, a3); }
+    public static void glColorPointer(int a0, int a1, int a2, java.nio.Buffer a3) { lab.droid.gl.GlHolder.gl.glColorPointer(a0, a1, a2, a3); }
     public static void glCompressedTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, java.nio.Buffer a7) { lab.droid.gl.GlHolder.gl.glCompressedTexImage2D(a0, a1, a2, a3, a4, a5, a6, a7); }
     public static void glCompressedTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8) { lab.droid.gl.GlHolder.gl.glCompressedTexSubImage2D(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     public static void glCopyTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) { lab.droid.gl.GlHolder.gl.glCopyTexImage2D(a0, a1, a2, a3, a4, a5, a6, a7); }
@@ -325,6 +326,7 @@ public class GLES10 {
     public static void glMultiTexCoord4x(int a0, int a1, int a2, int a3, int a4) { lab.droid.gl.GlHolder.gl.glMultiTexCoord4x(a0, a1, a2, a3, a4); }
     public static void glNormal3f(float a0, float a1, float a2) { lab.droid.gl.GlHolder.gl.glNormal3f(a0, a1, a2); }
     public static void glNormal3x(int a0, int a1, int a2) { lab.droid.gl.GlHolder.gl.glNormal3x(a0, a1, a2); }
+    public static void glNormalPointer(int a0, int a1, java.nio.Buffer a2) { lab.droid.gl.GlHolder.gl.glNormalPointer(a0, a1, a2); }
     public static void glOrthof(float a0, float a1, float a2, float a3, float a4, float a5) { lab.droid.gl.GlHolder.gl.glOrthof(a0, a1, a2, a3, a4, a5); }
     public static void glOrthox(int a0, int a1, int a2, int a3, int a4, int a5) { lab.droid.gl.GlHolder.gl.glOrthox(a0, a1, a2, a3, a4, a5); }
     public static void glPixelStorei(int a0, int a1) { lab.droid.gl.GlHolder.gl.glPixelStorei(a0, a1); }
@@ -346,6 +348,7 @@ public class GLES10 {
     public static void glStencilFunc(int a0, int a1, int a2) { lab.droid.gl.GlHolder.gl.glStencilFunc(a0, a1, a2); }
     public static void glStencilMask(int a0) { lab.droid.gl.GlHolder.gl.glStencilMask(a0); }
     public static void glStencilOp(int a0, int a1, int a2) { lab.droid.gl.GlHolder.gl.glStencilOp(a0, a1, a2); }
+    public static void glTexCoordPointer(int a0, int a1, int a2, java.nio.Buffer a3) { lab.droid.gl.GlHolder.gl.glTexCoordPointer(a0, a1, a2, a3); }
     public static void glTexEnvf(int a0, int a1, float a2) { lab.droid.gl.GlHolder.gl.glTexEnvf(a0, a1, a2); }
     public static void glTexEnvfv(int a0, int a1, float[] a2, int a3) { lab.droid.gl.GlHolder.gl.glTexEnvfv(a0, a1, a2, a3); }
     public static void glTexEnvfv(int a0, int a1, java.nio.FloatBuffer a2) { lab.droid.gl.GlHolder.gl.glTexEnvfv(a0, a1, a2); }
@@ -358,5 +361,6 @@ public class GLES10 {
     public static void glTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8) { lab.droid.gl.GlHolder.gl.glTexSubImage2D(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
     public static void glTranslatef(float a0, float a1, float a2) { lab.droid.gl.GlHolder.gl.glTranslatef(a0, a1, a2); }
     public static void glTranslatex(int a0, int a1, int a2) { lab.droid.gl.GlHolder.gl.glTranslatex(a0, a1, a2); }
+    public static void glVertexPointer(int a0, int a1, int a2, java.nio.Buffer a3) { lab.droid.gl.GlHolder.gl.glVertexPointer(a0, a1, a2, a3); }
     public static void glViewport(int a0, int a1, int a2, int a3) { lab.droid.gl.GlHolder.gl.glViewport(a0, a1, a2, a3); }
 }

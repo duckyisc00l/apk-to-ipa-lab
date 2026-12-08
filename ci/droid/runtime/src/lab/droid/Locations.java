@@ -53,7 +53,7 @@ public final class Locations {
         List<Object[]> out = new ArrayList<Object[]>();
         synchronized (Locations.class) {
             Location base = Location.lab$of("fused", v, t); sLast = base;
-            long now = android.os.SystemClock.elapsedRealtime();
+            long now = t > 0 ? t : System.currentTimeMillis();   // throttle on the fixes' own times
             for (Iterator<Map.Entry<Object, Sub>> it = sSubs.entrySet().iterator(); it.hasNext(); ) {
                 Sub s = it.next().getValue();
                 if (s.last != null && now - s.lastMs < (s.minInterval > 0 ? s.minInterval : s.interval * 9 / 10)) continue;

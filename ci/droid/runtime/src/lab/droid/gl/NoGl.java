@@ -18,6 +18,7 @@ public class NoGl implements Gl {
     public void glColor4f(float a0, float a1, float a2, float a3) { }
     public void glColor4x(int a0, int a1, int a2, int a3) { }
     public void glColorMask(boolean a0, boolean a1, boolean a2, boolean a3) { }
+    public void glColorPointer(int a0, int a1, int a2, java.nio.Buffer a3) { }
     public void glCompressedTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, java.nio.Buffer a7) { }
     public void glCompressedTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8) { }
     public void glCopyTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) { }
@@ -88,6 +89,7 @@ public class NoGl implements Gl {
     public void glMultiTexCoord4x(int a0, int a1, int a2, int a3, int a4) { }
     public void glNormal3f(float a0, float a1, float a2) { }
     public void glNormal3x(int a0, int a1, int a2) { }
+    public void glNormalPointer(int a0, int a1, java.nio.Buffer a2) { }
     public void glOrthof(float a0, float a1, float a2, float a3, float a4, float a5) { }
     public void glOrthox(int a0, int a1, int a2, int a3, int a4, int a5) { }
     public void glPixelStorei(int a0, int a1) { }
@@ -109,6 +111,7 @@ public class NoGl implements Gl {
     public void glStencilFunc(int a0, int a1, int a2) { }
     public void glStencilMask(int a0) { }
     public void glStencilOp(int a0, int a1, int a2) { }
+    public void glTexCoordPointer(int a0, int a1, int a2, java.nio.Buffer a3) { }
     public void glTexEnvf(int a0, int a1, float a2) { }
     public void glTexEnvfv(int a0, int a1, float[] a2, int a3) { }
     public void glTexEnvfv(int a0, int a1, java.nio.FloatBuffer a2) { }
@@ -121,6 +124,7 @@ public class NoGl implements Gl {
     public void glTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8) { }
     public void glTranslatef(float a0, float a1, float a2) { }
     public void glTranslatex(int a0, int a1, int a2) { }
+    public void glVertexPointer(int a0, int a1, int a2, java.nio.Buffer a3) { }
     public void glViewport(int a0, int a1, int a2, int a3) { }
     public void glBindBuffer(int a0, int a1) { }
     public void glBufferData(int a0, int a1, java.nio.Buffer a2, int a3) { }
@@ -178,6 +182,7 @@ public class NoGl implements Gl {
     public void glPointParameterx(int a0, int a1) { }
     public void glPointParameterxv(int a0, int[] a1, int a2) { }
     public void glPointParameterxv(int a0, java.nio.IntBuffer a1) { }
+    public void glPointSizePointerOES(int a0, int a1, java.nio.Buffer a2) { }
     public void glTexCoordPointer(int a0, int a1, int a2, int a3) { }
     public void glTexEnvi(int a0, int a1, int a2) { }
     public void glTexEnviv(int a0, int a1, int[] a2, int a3) { }
@@ -308,6 +313,7 @@ public class NoGl implements Gl {
     public void glVertexAttrib4fv(int a0, float[] a1, int a2) { }
     public void glVertexAttrib4fv(int a0, java.nio.FloatBuffer a1) { }
     public void glVertexAttribPointer(int a0, int a1, int a2, boolean a3, int a4, int a5) { }
+    public void glVertexAttribPointer(int a0, int a1, int a2, boolean a3, int a4, java.nio.Buffer a5) { }
     public void glReadBuffer(int a0) { }
     public void glDrawRangeElements(int a0, int a1, int a2, int a3, int a4, java.nio.Buffer a5) { }
     public void glDrawRangeElements(int a0, int a1, int a2, int a3, int a4, int a5) { }
@@ -370,6 +376,7 @@ public class NoGl implements Gl {
     public void glGetTransformFeedbackVarying(int a0, int a1, int a2, java.nio.IntBuffer a3, java.nio.IntBuffer a4, java.nio.IntBuffer a5, java.nio.ByteBuffer a6) { }
     public java.lang.String glGetTransformFeedbackVarying(int a0, int a1, int[] a2, int a3, int[] a4, int a5) { return null; }
     public java.lang.String glGetTransformFeedbackVarying(int a0, int a1, java.nio.IntBuffer a2, java.nio.IntBuffer a3) { return null; }
+    public void glVertexAttribIPointer(int a0, int a1, int a2, int a3, java.nio.Buffer a4) { }
     public void glVertexAttribIPointer(int a0, int a1, int a2, int a3, int a4) { }
     public void glGetVertexAttribIiv(int a0, int a1, int[] a2, int a3) { }
     public void glGetVertexAttribIiv(int a0, int a1, java.nio.IntBuffer a2) { }

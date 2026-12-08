@@ -18,6 +18,7 @@ public interface Gl {
     void glColor4f(float a0, float a1, float a2, float a3);
     void glColor4x(int a0, int a1, int a2, int a3);
     void glColorMask(boolean a0, boolean a1, boolean a2, boolean a3);
+    void glColorPointer(int a0, int a1, int a2, java.nio.Buffer a3);
     void glCompressedTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, java.nio.Buffer a7);
     void glCompressedTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8);
     void glCopyTexImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -88,6 +89,7 @@ public interface Gl {
     void glMultiTexCoord4x(int a0, int a1, int a2, int a3, int a4);
     void glNormal3f(float a0, float a1, float a2);
     void glNormal3x(int a0, int a1, int a2);
+    void glNormalPointer(int a0, int a1, java.nio.Buffer a2);
     void glOrthof(float a0, float a1, float a2, float a3, float a4, float a5);
     void glOrthox(int a0, int a1, int a2, int a3, int a4, int a5);
     void glPixelStorei(int a0, int a1);
@@ -109,6 +111,7 @@ public interface Gl {
     void glStencilFunc(int a0, int a1, int a2);
     void glStencilMask(int a0);
     void glStencilOp(int a0, int a1, int a2);
+    void glTexCoordPointer(int a0, int a1, int a2, java.nio.Buffer a3);
     void glTexEnvf(int a0, int a1, float a2);
     void glTexEnvfv(int a0, int a1, float[] a2, int a3);
     void glTexEnvfv(int a0, int a1, java.nio.FloatBuffer a2);
@@ -121,6 +124,7 @@ public interface Gl {
     void glTexSubImage2D(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, java.nio.Buffer a8);
     void glTranslatef(float a0, float a1, float a2);
     void glTranslatex(int a0, int a1, int a2);
+    void glVertexPointer(int a0, int a1, int a2, java.nio.Buffer a3);
     void glViewport(int a0, int a1, int a2, int a3);
     void glBindBuffer(int a0, int a1);
     void glBufferData(int a0, int a1, java.nio.Buffer a2, int a3);
@@ -178,6 +182,7 @@ public interface Gl {
     void glPointParameterx(int a0, int a1);
     void glPointParameterxv(int a0, int[] a1, int a2);
     void glPointParameterxv(int a0, java.nio.IntBuffer a1);
+    void glPointSizePointerOES(int a0, int a1, java.nio.Buffer a2);
     void glTexCoordPointer(int a0, int a1, int a2, int a3);
     void glTexEnvi(int a0, int a1, int a2);
     void glTexEnviv(int a0, int a1, int[] a2, int a3);
@@ -308,6 +313,7 @@ public interface Gl {
     void glVertexAttrib4fv(int a0, float[] a1, int a2);
     void glVertexAttrib4fv(int a0, java.nio.FloatBuffer a1);
     void glVertexAttribPointer(int a0, int a1, int a2, boolean a3, int a4, int a5);
+    void glVertexAttribPointer(int a0, int a1, int a2, boolean a3, int a4, java.nio.Buffer a5);
     void glReadBuffer(int a0);
     void glDrawRangeElements(int a0, int a1, int a2, int a3, int a4, java.nio.Buffer a5);
     void glDrawRangeElements(int a0, int a1, int a2, int a3, int a4, int a5);
@@ -370,6 +376,7 @@ public interface Gl {
     void glGetTransformFeedbackVarying(int a0, int a1, int a2, java.nio.IntBuffer a3, java.nio.IntBuffer a4, java.nio.IntBuffer a5, java.nio.ByteBuffer a6);
     java.lang.String glGetTransformFeedbackVarying(int a0, int a1, int[] a2, int a3, int[] a4, int a5);
     java.lang.String glGetTransformFeedbackVarying(int a0, int a1, java.nio.IntBuffer a2, java.nio.IntBuffer a3);
+    void glVertexAttribIPointer(int a0, int a1, int a2, int a3, java.nio.Buffer a4);
     void glVertexAttribIPointer(int a0, int a1, int a2, int a3, int a4);
     void glGetVertexAttribIiv(int a0, int a1, int[] a2, int a3);
     void glGetVertexAttribIiv(int a0, int a1, java.nio.IntBuffer a2);

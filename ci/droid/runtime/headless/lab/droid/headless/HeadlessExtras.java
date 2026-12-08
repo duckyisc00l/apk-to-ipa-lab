@@ -77,11 +77,12 @@ public final class HeadlessExtras implements Extras {
     public Object startLocation(final LocationSink sink, int accuracyMeters, final long intervalMs) {
         note("location updates started (accuracy " + accuracyMeters + " m, every " + intervalMs + " ms)");
         final boolean[] on = { true };
+        final long wall = System.currentTimeMillis(), virt = be.now;   // fixes carry the bench's virtual time
         be.post(new Runnable() {
             int n;
             public void run() {
                 if (!on[0] || n++ > 30) return;
-                sink.location(HERE.clone(), System.currentTimeMillis());
+                sink.location(HERE.clone(), wall + be.now - virt);
                 be.post(this, Math.max(1000, intervalMs));
             }
         }, 500);

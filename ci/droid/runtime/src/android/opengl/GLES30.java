@@ -370,6 +370,7 @@ public class GLES30 extends GLES20 {
     public static void glGetTransformFeedbackVarying(int a0, int a1, int a2, java.nio.IntBuffer a3, java.nio.IntBuffer a4, java.nio.IntBuffer a5, java.nio.ByteBuffer a6) { lab.droid.gl.GlHolder.gl.glGetTransformFeedbackVarying(a0, a1, a2, a3, a4, a5, a6); }
     public static java.lang.String glGetTransformFeedbackVarying(int a0, int a1, int[] a2, int a3, int[] a4, int a5) { return lab.droid.gl.GlHolder.gl.glGetTransformFeedbackVarying(a0, a1, a2, a3, a4, a5); }
     public static java.lang.String glGetTransformFeedbackVarying(int a0, int a1, java.nio.IntBuffer a2, java.nio.IntBuffer a3) { return lab.droid.gl.GlHolder.gl.glGetTransformFeedbackVarying(a0, a1, a2, a3); }
+    public static void glVertexAttribIPointer(int a0, int a1, int a2, int a3, java.nio.Buffer a4) { lab.droid.gl.GlHolder.gl.glVertexAttribIPointer(a0, a1, a2, a3, a4); }
     public static void glVertexAttribIPointer(int a0, int a1, int a2, int a3, int a4) { lab.droid.gl.GlHolder.gl.glVertexAttribIPointer(a0, a1, a2, a3, a4); }
     public static void glGetVertexAttribIiv(int a0, int a1, int[] a2, int a3) { lab.droid.gl.GlHolder.gl.glGetVertexAttribIiv(a0, a1, a2, a3); }
     public static void glGetVertexAttribIiv(int a0, int a1, java.nio.IntBuffer a2) { lab.droid.gl.GlHolder.gl.glGetVertexAttribIiv(a0, a1, a2); }

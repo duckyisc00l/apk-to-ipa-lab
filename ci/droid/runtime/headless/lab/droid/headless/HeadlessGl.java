@@ -55,6 +55,13 @@ final class HeadlessGl extends NoGl {
     @Override public void glDrawArrays(int m, int f, int c) { calls++; }
     @Override public void glDrawElements(int m, int c, int t, int o) { calls++; }
     @Override public void glDrawElements(int m, int c, int t, Buffer b) { calls++; }
+    @Override public void glVertexAttribPointer(int i, int s, int t, boolean n, int st, Buffer b) { calls++; }
+    @Override public void glVertexAttribIPointer(int i, int s, int t, int st, Buffer b) { calls++; }
+    @Override public void glVertexPointer(int s, int t, int st, Buffer b) { calls++; }
+    @Override public void glColorPointer(int s, int t, int st, Buffer b) { calls++; }
+    @Override public void glNormalPointer(int t, int st, Buffer b) { calls++; }
+    @Override public void glTexCoordPointer(int s, int t, int st, Buffer b) { calls++; }
+    @Override public void glPointSizePointerOES(int t, int st, Buffer b) { calls++; }
     @Override public void glClear(int m) { calls++; }
     @Override public Buffer glMapBufferRange(int t, int o, int l, int a) { return ByteBuffer.allocateDirect(Math.max(0, l)).order(ByteOrder.nativeOrder()); }
 }

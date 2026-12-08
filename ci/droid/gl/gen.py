@@ -34,7 +34,7 @@ def javap(cls, consts=False):
 def methods(cls, static=True):
     out = []
     for l in javap(cls).splitlines():
-        m = re.match(r"\s*public (?:static native |abstract )([\w.\[\]]+) (gl\w+)\((.*)\);", l)
+        m = re.match(r"\s*public (?:static native |static |abstract )([\w.\[\]]+) (gl\w+)\((.*)\);", l)   # static: the client-array wrappers (glVertexAttribPointer(..., Buffer) and friends)
         if m:
             ps = tuple(p.strip() for p in m.group(3).split(",") if p.strip())
             out.append((m.group(2), m.group(1), ps))

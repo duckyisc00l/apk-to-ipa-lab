@@ -406,6 +406,7 @@ public class View {
     public boolean onKeyUp(int keyCode, KeyEvent e) { return false; }
     public boolean dispatchKeyEvent(KeyEvent e) { return false; }
     public void cancelLongPress() {}
+    public void cancelPendingInputEvents() {}
     public void setTouchDelegate(TouchDelegate d) {}
 
     // ---- measure ----
