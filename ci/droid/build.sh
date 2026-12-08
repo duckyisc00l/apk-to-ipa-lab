@@ -136,6 +136,7 @@ im = Image.open(sys.argv[1]).convert("RGBA"); bg = Image.new("RGBA", im.size, "w
 for n, s in (("AppIcon60x60@2x.png", 120), ("AppIcon60x60@3x.png", 180)): im.resize((s, s), Image.LANCZOS).save(f"{sys.argv[2]}/{n}")
 PY
   fi
+  EXTRA_PLIST=$(python3 "$HERE/plistextra.py" "$W/bundle/res.json" 2>/dev/null || true)   # privacy prompts, link schemes, file types
   case "$ORIENT" in
     portrait) OR='<string>UIInterfaceOrientationPortrait</string>';;
     landscape) OR='<string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
@@ -166,6 +167,7 @@ PY
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 $ICONS
+$EXTRA_PLIST
 </dict></plist>
 X
   # everything the app might create by name (activities, views in layouts, reflection) must survive the tree shaker

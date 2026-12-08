@@ -13,14 +13,17 @@ public class ClipData {
         public Intent getIntent() { return null; }
         public CharSequence coerceToText(Context c) { return mText != null ? mText : mUri != null ? mUri.toString() : ""; }
     }
-    final CharSequence mLabel; final Item mItem;
-    public ClipData(CharSequence label, String[] mimeTypes, Item item) { mLabel = label; mItem = item; }
+    final CharSequence mLabel; final java.util.List<Item> mItems = new java.util.ArrayList<Item>(); final String[] mTypes;
+    public ClipData(CharSequence label, String[] mimeTypes, Item item) { mLabel = label; mTypes = mimeTypes; if (item != null) mItems.add(item); }
+    public ClipData(ClipDescription d, Item item) { this(d == null ? null : d.getLabel(), null, item); }
+    public ClipData(ClipData other) { mLabel = other.mLabel; mTypes = other.mTypes; mItems.addAll(other.mItems); }
     public static ClipData newPlainText(CharSequence label, CharSequence text) { return new ClipData(label, new String[]{"text/plain"}, new Item(text)); }
     public static ClipData newHtmlText(CharSequence label, CharSequence text, String html) { return newPlainText(label, text); }
     public static ClipData newRawUri(CharSequence label, Uri uri) { return new ClipData(label, new String[]{"text/uri-list"}, new Item(uri)); }
     public static ClipData newUri(ContentResolver r, CharSequence label, Uri uri) { return newRawUri(label, uri); }
-    public int getItemCount() { return mItem == null ? 0 : 1; }
-    public Item getItemAt(int i) { return mItem; }
+    public int getItemCount() { return mItems.size(); }
+    public Item getItemAt(int i) { return mItems.get(i); }
     public ClipDescription getDescription() { return new ClipDescription(mLabel); }
-    public void addItem(Item i) {}
+    public void addItem(Item i) { mItems.add(i); }
+    public void addItem(ContentResolver r, Item i) { mItems.add(i); }
 }

@@ -94,7 +94,7 @@ public class PackageManager {
     }
     public static final class ComponentInfoFlags { final long v; private ComponentInfoFlags(long v) { this.v = v; } public static ComponentInfoFlags of(long v) { return new ComponentInfoFlags(v); } public long getValue() { return v; } }
     public PackageInfo getPackageInfo(String packageName, int flags) throws NameNotFoundException {
-        if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName);
+        if (!Droid.res.pkg.equals(packageName)) { PackageInfo o = Extensions.packageInfo(packageName, flags); if (o != null) return o; throw new NameNotFoundException(packageName); }
         PackageInfo p = new PackageInfo();
         p.packageName = packageName; p.versionName = Res.str(Droid.res.manifest.get("versionName"));
         p.versionCode = Res.parseInt(String.valueOf(Droid.res.manifest.get("versionCode") == null ? "1" : Droid.res.manifest.get("versionCode")));
@@ -103,7 +103,10 @@ public class PackageManager {
         return p;
     }
     public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, 0); }
-    public ApplicationInfo getApplicationInfo(String packageName, int flags) throws NameNotFoundException { if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName); return lab$appInfo(); }
+    public ApplicationInfo getApplicationInfo(String packageName, int flags) throws NameNotFoundException {
+        if (!Droid.res.pkg.equals(packageName)) { PackageInfo o = Extensions.packageInfo(packageName, flags); if (o != null && o.applicationInfo != null) return o.applicationInfo; throw new NameNotFoundException(packageName); }
+        return lab$appInfo();
+    }
     public ActivityInfo getActivityInfo(ComponentName c, int flags) throws NameNotFoundException {
         if (lab$component(c.getClassName()) != null) return lab$fill(new ActivityInfo(), c, null, flags);
         ActivityInfo a = new ActivityInfo(); a.name = c.getClassName(); a.packageName = c.getPackageName(); a.applicationInfo = lab$appInfo(); return a;
@@ -115,10 +118,21 @@ public class PackageManager {
     public Intent getLaunchIntentForPackage(String pkg) { if (!Droid.res.pkg.equals(pkg)) return null; Intent i = new Intent(Intent.ACTION_MAIN); i.setClassName(pkg, Res.str(Droid.res.manifest.get("launcher"))); return i; }
     public List<ResolveInfo> queryIntentActivities(Intent intent, int flags) { List<ResolveInfo> l = new ArrayList<ResolveInfo>(); if (intent.resolveActivity(this) != null) l.add(new ResolveInfo()); return l; }
     public ResolveInfo resolveActivity(Intent intent, int flags) { return intent.resolveActivity(this) != null ? new ResolveInfo() : null; }
-    public List<ResolveInfo> queryIntentServices(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
+    public List<ResolveInfo> queryIntentServices(Intent intent, int flags) {
+        List<ResolveInfo> l = new ArrayList<ResolveInfo>();
+        if (intent.getPackage() != null && !intent.getPackage().equals(Droid.res.pkg) && Extensions.packageInfo(intent.getPackage(), 0) != null && Extensions.binder(intent) != null) {
+            ResolveInfo r = new ResolveInfo(); r.serviceInfo = new ServiceInfo(); r.serviceInfo.packageName = intent.getPackage(); r.serviceInfo.name = String.valueOf(intent.getAction()); l.add(r);
+        }
+        return l;
+    }
+    public ResolveInfo resolveService(Intent intent, int flags) { List<ResolveInfo> l = queryIntentServices(intent, flags); return l.isEmpty() ? null : l.get(0); }
     public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
     public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
-    public List<PackageInfo> getInstalledPackages(int flags) { List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {} return l; }
+    public List<PackageInfo> getInstalledPackages(int flags) {
+        List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {}
+        for (String p : new String[] { "com.google.android.gms", "com.android.vending" }) { PackageInfo o = Extensions.packageInfo(p, flags); if (o != null) l.add(o); }
+        return l;
+    }
     public List<ApplicationInfo> getInstalledApplications(int flags) { return Collections.singletonList(lab$appInfo()); }
     public boolean hasSystemFeature(String name) {
         return name.equals(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)

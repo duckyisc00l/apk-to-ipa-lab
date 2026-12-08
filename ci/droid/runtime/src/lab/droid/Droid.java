@@ -96,6 +96,7 @@ public final class Droid {
     public static void launch(final Intent intent, final int requestCode, final Activity from) {
         String cls = intent.getComponent() == null ? null : intent.getComponent().getClassName();
         if (cls == null) {
+            if (Extensions.intent(intent, requestCode, from)) return;   // links to other apps, pickers, camera (lab.droid.links)
             String act = intent.getAction();
             if (Intent.ACTION_VIEW.equals(act) && intent.getData() != null) { be.openUrl(intent.getData().toString()); return; }
             if (Intent.ACTION_SEND.equals(act)) { CharSequence t = intent.getCharSequenceExtra(Intent.EXTRA_TEXT); be.share(t == null ? "" : t.toString()); return; }

@@ -83,8 +83,9 @@ public class Intent implements Parcelable, Cloneable {
     public boolean hasCategory(String c) { return mCategories != null && mCategories.contains(c); }
     public Set<String> getCategories() { return mCategories; }
     public Intent setSelector(Intent s) { return this; }
-    public void setClipData(ClipData c) {}
-    public ClipData getClipData() { return null; }
+    private ClipData mClip;
+    public void setClipData(ClipData c) { mClip = c; }
+    public ClipData getClipData() { return mClip; }
     public void setSourceBounds(android.graphics.Rect r) {}
     public Intent setIdentifier(String id) { return this; }
     public boolean filterEquals(Intent o) { return o != null && String.valueOf(mAction).equals(String.valueOf(o.mAction)) && String.valueOf(mData).equals(String.valueOf(o.mData)) && String.valueOf(mComponent).equals(String.valueOf(o.mComponent)); }

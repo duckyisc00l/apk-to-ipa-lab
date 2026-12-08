@@ -39,7 +39,16 @@ public final class Services {
         return true;
     }
     public static boolean bind(Context c, final Intent intent, final ServiceConnection conn) {
-        final String cls = name(intent); if (cls == null) return false;
+        final String cls = name(intent);
+        if (cls == null || (intent.getPackage() != null && !intent.getPackage().equals(Droid.res.pkg)) || (intent.getComponent() != null && !intent.getComponent().getPackageName().equals(Droid.res.pkg) && !cls.startsWith(Droid.res.pkg))) {
+            // another app's service (Google Play services, Play Store billing...): a stand-in from an extension, if any
+            final IBinder ext = Extensions.binder(intent);
+            if (ext == null) { if (cls == null) Droid.missing("bindService " + intent.getAction() + " " + intent.getPackage()); return false; }
+            final ComponentName cn = intent.getComponent() != null ? intent.getComponent() : new ComponentName(intent.getPackage() == null ? "ext" : intent.getPackage(), String.valueOf(intent.getAction()));
+            sBound.put(conn, new Object[] { null, intent });
+            Droid.be.post(new Runnable() { public void run() { Droid.guard("onServiceConnected", new Runnable() { public void run() { conn.onServiceConnected(cn, ext); } }); } }, 0);
+            return true;
+        }
         Droid.be.post(new Runnable() { public void run() {
             final Service s = get(cls); if (s == null) return;
             final IBinder[] b = new IBinder[1];
@@ -50,7 +59,7 @@ public final class Services {
         return true;
     }
     public static void unbind(ServiceConnection conn) {
-        Object[] b = sBound.remove(conn); if (b == null) return;
+        Object[] b = sBound.remove(conn); if (b == null || b[0] == null) return;
         final Service s = sRunning.get(b[0]); final Intent i = (Intent) b[1];
         if (s != null) Droid.guard("onUnbind", new Runnable() { public void run() { s.onUnbind(i); } });
     }
