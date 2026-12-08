@@ -327,17 +327,19 @@ public class MainActivity extends Activity {
         static int shader(int type, String src) { int s = GLES20.glCreateShader(type); GLES20.glShaderSource(s, src); GLES20.glCompileShader(s); return s; }
         public void onSurfaceChanged(GL10 g, int w, int h) { GLES20.glViewport(0, 0, w, h); }
         final java.nio.FloatBuffer v = java.nio.ByteBuffer.allocateDirect(24).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
-        long start, first, last, worst; int frames; boolean timed;
+        long start, first, last, worst, drawNs; int frames, drawn; boolean timed;
         public void onDrawFrame(GL10 g) {
             long now = System.nanoTime();
             if (start == 0) start = now;
             if (now - start >= 4_000_000_000L) {   // steady state: skip the app's first 4 s (start-up work), then time 3 s
                 if (first == 0) first = now; else { worst = Math.max(worst, now - last); frames++; }
                 last = now;
-                if (!timed && now - first > 3_000_000_000L) {   // ~1000 GL calls a frame
+                if (!timed && now - first > 3_000_000_000L) {   // ~506 GL calls a frame
                     timed = true;
                     double fps = frames / ((now - first) / 1e9);
                     line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps over 3 s (%d frames), slowest frame %.1f ms", fps, frames, worst / 1e6));
+                    // the bridge's own cost: CPU time spent in this method's ~506 GL calls (the GPU work runs later, at the swap)
+                    if (drawn > 0) line("INFO", "GL call cost", String.format(java.util.Locale.ROOT, "%.2f ms per frame for 506 GL calls (%.1f us a call)", drawNs / 1e6 / drawn, drawNs / 1e3 / drawn / 506));
                 }
             }
             GLES20.glClearColor(0.95f, 0.95f, 0.9f, 1f); GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
@@ -346,6 +348,7 @@ public class MainActivity extends Activity {
             int p = GLES20.glGetAttribLocation(prog, "p");
             GLES20.glEnableVertexAttribArray(p);
             for (int i = 0; i < 250; i++) { GLES20.glVertexAttribPointer(p, 2, GLES20.GL_FLOAT, false, 0, v); GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, 3); }
+            if (first != 0 && !timed) { drawNs += System.nanoTime() - now; drawn++; }
             if (!said) { said = true; int e = GLES20.glGetError(); report("GL frame", e == 0, GLES20.glGetString(GLES20.GL_VERSION) + (e == 0 ? "" : " error " + e)); }
         }
     }
