@@ -115,6 +115,7 @@ public final class HeadlessExtras implements Extras {
     public boolean glMakeCurrent(Object context, GlSurface surface) { return true; }
     public Gl gl() { return gl; }
     public long waitVsync() { return -1; }   // the bench has no display: render threads pace themselves
+    public MapSurface map(android.view.View owner, MapSink sink) { return new HeadlessMap(be, owner, sink); }
     public int refreshRate() { return 60; }
     public int[] pixels(android.graphics.Bitmap b) {
         int w = b.getWidth(), h = b.getHeight();

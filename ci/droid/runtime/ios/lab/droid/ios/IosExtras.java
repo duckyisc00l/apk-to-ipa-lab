@@ -502,6 +502,7 @@ public final class IosExtras implements Extras {
     private IosVsync vsync;
     private synchronized IosVsync vsync() { if (vsync == null) vsync = new IosVsync(be); return vsync; }
     public long waitVsync() { return vsync().await(); }
+    public MapSurface map(android.view.View owner, MapSink sink) { return new IosMap(be, owner, sink); }
     public int refreshRate() { return vsync().rate(); }
     public int[] pixels(android.graphics.Bitmap b) {
         int w = b.getWidth(), h = b.getHeight();

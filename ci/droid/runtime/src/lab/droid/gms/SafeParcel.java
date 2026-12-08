@@ -42,6 +42,8 @@ public final class SafeParcel {
         public Bundle bundle(int id) { return at(id) ? p.readBundle() : null; }
         public String[] strings(int id) { return at(id) ? p.createStringArray() : null; }
         public ArrayList<String> stringList(int id) { return at(id) ? p.createStringArrayList() : null; }
+        /** a java List field (written with Parcel.writeList) */
+        public ArrayList<?> list(int id, ClassLoader cl) { return at(id) ? p.readArrayList(cl) : null; }
         /** a nested SafeParcelable */
         public R obj(int id) { return at(id) ? new R(p) : null; }
         /** a list or array of nested SafeParcelables */

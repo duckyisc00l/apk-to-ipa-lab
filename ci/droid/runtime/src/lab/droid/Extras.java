@@ -78,6 +78,49 @@ public interface Extras {
     int[] pixels(android.graphics.Bitmap bitmap);
 
 
+    // ---- maps (Google Maps views shown with Apple Maps) ----
+    /** what the person does on a map; all on the main thread */
+    interface MapSink {
+        void tapped(double lat, double lng, boolean longPress);
+        void markerTapped(int id);
+        /** phase 0 started, 1 moving, 2 ended */
+        void markerDragged(int id, int phase, double lat, double lng);
+        void infoTapped(int id);
+        /** the camera began moving: by the person's fingers, or by the app (camera() calls) */
+        void cameraStarted(boolean gesture);
+        void cameraMoved();
+        void cameraIdle();
+        /** the map's tiles finished loading */
+        void loaded();
+    }
+    /** a map shown inside a view (MapKit on iPhone); sizes and points are in pixels, zoom is Google's (256-dp tiles); main thread */
+    interface MapSurface {
+        /** move the camera so (lat, lng) is in the middle of the view; animateMs 0 jumps */
+        void camera(double lat, double lng, double zoom, double tilt, double bearing, int animateMs);
+        /** the camera now: {lat, lng, zoom, tilt, bearing} of the view's middle */
+        void camera(double[] out);
+        /** Google's map types: 0 none, 1 normal, 2 satellite, 3 terrain, 4 hybrid */
+        void type(int googleType);
+        void gestures(boolean scroll, boolean zoom, boolean rotate, boolean tilt);
+        void options(boolean compass, boolean myLocation, boolean traffic, boolean buildings, boolean pointsOfInterest);
+        void zoomRange(double min, double max);
+        /** add or change a marker; icon is an android.graphics.Bitmap or null for the standard pin in color (ARGB) */
+        void marker(int id, double lat, double lng, String title, String snippet, int color, Object icon, float anchorU, float anchorV,
+                    float alpha, float rotation, boolean visible, boolean draggable, float z);
+        /** add or change a line through {lat0, lng0, lat1, lng1, ...} */
+        void line(int id, double[] points, int color, float widthPx, boolean geodesic, boolean visible, float z);
+        void polygon(int id, double[] points, double[][] holes, int strokeColor, int fillColor, float widthPx, boolean geodesic, boolean visible, float z);
+        void circle(int id, double lat, double lng, double radiusMeters, int strokeColor, int fillColor, float widthPx, boolean visible, float z);
+        void remove(int id);
+        void info(int id, boolean show);
+        /** pixel of a place in the view; false if the map can't say yet */
+        boolean toScreen(double lat, double lng, float[] out);
+        boolean fromScreen(float x, float y, double[] out);
+        void release();
+    }
+    /** a map inside owner (a laid-out view): the platform's map, or null where there is none */
+    MapSurface map(android.view.View owner, MapSink sink);
+
     // ---- Apple services that stand in for Google Play services ----
     /** push notifications (APNs, standing in for Firebase Cloud Messaging) */
     interface PushSink {
