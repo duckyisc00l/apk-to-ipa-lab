@@ -50,6 +50,7 @@ for dom in com.apple.keyboard.ContinuousPath com.apple.Preferences; do
   xcrun simctl spawn "$UDID" defaults write "$dom" KeyboardContinuousPathEnabled -bool false 2>/dev/null; done
 fi
 export SIMCTL_CHILD_NSUnbufferedIO=YES   # passed to the app: Foundation output not held back
+export SIMCTL_CHILD_DROID_PERF=1   # Android-lite apps log frame rate, missed frames, launch and tap times (perf: lines)
 # let the home screen finish starting, or the first launch is refused too (not needed if it booted long ago)
 since=15; [ "$PREPBOOT" = 1 ] && since=$(( $(date +%s) - $(cat "$PREP/boot.done") ))
 [ "$since" -lt 15 ] && sleep $(( 15 - since ))
@@ -58,6 +59,7 @@ xcrun simctl install "$UDID" "$APP" || { echo "INSTALL FAILED" | tee -a "$OUT/si
 PH "installed"
 before=$(date +%s)
 for try in 1 2 3; do
+  export SIMCTL_CHILD_DROID_LAUNCH_MS=$(python3 -c 'import time; print(int(time.time()*1000))')   # launch time, for launch-to-first-frame
   if [ "$try" = 1 ]; then args=(--terminate-running-process --stdout="$OUT/sim-console.log" --stderr="$OUT/sim-console.log")
   else args=(--terminate-running-process); fi   # later tries: plain launch, in case the redirect is what's refused
   if timeout 150 xcrun simctl launch "${args[@]}" "$UDID" "$BID" >> "$OUT/sim.md" 2>&1; then
@@ -265,6 +267,9 @@ timeout 120 xcrun simctl spawn "$UDID" log show --start "$(date -r "$before" '+%
 # another object name, number or address counts once, with how many times it came
 echo "## first distinct errors (app output, then system log)" >> "$OUT/sim.md"
 python3 "$HERE/ui.py" errors "$OUT/sim-console.log" "$OUT/sim-applog.log" >> "$OUT/sim.md"
+# Android-lite apps: the perf probe's lines (launch to first frame, frame rate and missed frames each second something moved, tap to frame)
+PF="$OUT/sim-console.log"; grep -aq "perf: " "$PF" 2>/dev/null || PF="$OUT/sim-applog.log"
+if grep -aq "perf: " "$PF" 2>/dev/null; then echo "## smoothness (perf probe)" >> "$OUT/sim.md"; grep -a "perf: " "$PF" | sed 's/.*perf: /perf: /' | head -80 >> "$OUT/sim.md"; fi
 echo "## last lines of the app's output" >> "$OUT/sim.md"
 tail -40 "$OUT/sim-console.log" >> "$OUT/sim.md" 2>/dev/null
 echo "## app's system log (last lines, full in sim-applog.log)" >> "$OUT/sim.md"; tail -25 "$OUT/sim-applog.log" >> "$OUT/sim.md"

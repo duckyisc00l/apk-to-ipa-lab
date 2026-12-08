@@ -161,6 +161,7 @@ PY
 <key>UISupportedInterfaceOrientations</key><array>$OR</array>
 <key>UISupportedInterfaceOrientations~ipad</key><array>$OR</array>
 <key>UILaunchScreen</key><dict/>
+<key>CADisableMinimumFrameDurationOnPhone</key><true/>
 <key>UIViewControllerBasedStatusBarAppearance</key><true/>
 <key>UIAppFonts</key><array><string>Roboto-Regular.ttf</string><string>Roboto-Medium.ttf</string><string>Roboto-Bold.ttf</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>

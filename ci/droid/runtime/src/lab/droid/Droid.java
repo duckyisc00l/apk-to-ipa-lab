@@ -171,18 +171,20 @@ public final class Droid {
     public static void addOverlay(View v, FrameLayout.LayoutParams lp) { v.setTag("overlay"); screen.addView(v, lp); requestLayout(); }
     public static void removeOverlay(View v) { if (v.getParent() == screen) screen.removeView(v); requestLayout(); }
 
-    private static final Runnable LAYOUT = new Runnable() { public void run() { layoutPending = false; lastLayout = System.nanoTime(); layoutNow(); } };
-    private static long lastLayout;
-    /** views measured for the first time in this layout pass */
-    public static int freshMeasures;
-    /** layout at most once per 16 ms frame, like Android's vsync (apps that request layout from layout callbacks can't spin) */
+    /** layout at most once per frame, at the display's refresh like Android's traversal (apps that request layout from
+     *  layout callbacks can't spin) */
     public static void requestLayout() {
         if (layoutPending || be == null) return;
         layoutPending = true;
-        long since = (System.nanoTime() - lastLayout) / 1000000;
-        be.post(LAYOUT, since >= 16 ? 0 : 16 - since);
+        Frames.layout();
     }
+    public static boolean layoutPending() { return layoutPending; }
+    /** views measured for the first time in this layout pass */
+    public static int freshMeasures;
+    /** layout passes so far */
+    public static int layouts;
     public static void layoutNow() {
+        layoutPending = false; layouts++;
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();
         try {

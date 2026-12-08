@@ -151,7 +151,7 @@ public class View {
         if (b == null) {
             b = false;
             for (Class<?> k = c; k != null && !lab$isRuntime(k); k = k.getSuperclass())
-                try { k.getDeclaredMethod(name, arg); b = true; break; } catch (NoSuchMethodException e) { /* keep looking */ } catch (Throwable t) { break; }
+                try { if (arg == null) k.getDeclaredMethod(name); else k.getDeclaredMethod(name, arg); b = true; break; } catch (NoSuchMethodException e) { /* keep looking */ } catch (Throwable t) { break; }
             cache.put(c, b);
         }
         return b;
@@ -554,14 +554,21 @@ public class View {
     protected boolean awakenScrollBars() { return false; }
 
     // ---- drawing ----
-    public void invalidate() { if (lab$native != null) lab$native.invalidate(); }
+    public void invalidate() {
+        if (lab$native != null) lab$native.invalidate();
+        if (lab$scrolls()) lab.droid.Frames.scroll(this);   // Android's next draw pass calls computeScroll: Scroller-driven views move on
+    }
+    private static final Map<Class<?>, Boolean> SCROLLS = new HashMap<Class<?>, Boolean>();
+    private Boolean lab$scrolls;
+    final boolean lab$scrolls() { Boolean b = lab$scrolls; if (b == null) lab$scrolls = b = overrides(SCROLLS, getClass(), "computeScroll", null); return b; }
     public void invalidate(int l, int t, int r, int b) { invalidate(); }
     public void invalidate(Rect r) { invalidate(); }
     public void postInvalidate() { post(new Runnable() { public void run() { invalidate(); } }); }
     public void postInvalidateDelayed(long d) { postDelayed(new Runnable() { public void run() { invalidate(); } }, d); }
-    public void postInvalidateOnAnimation() { postInvalidate(); }
-    public void postOnAnimation(Runnable r) { post(r); }
-    public void postOnAnimationDelayed(Runnable r, long d) { postDelayed(r, d); }
+    public void postInvalidateOnAnimation() { lab.droid.Frames.post(lab$invalidate); }
+    private final Runnable lab$invalidate = new Runnable() { public void run() { invalidate(); } };
+    public void postOnAnimation(Runnable r) { lab.droid.Frames.post(lab$wrap(r)); }
+    public void postOnAnimationDelayed(Runnable r, long d) { if (d <= 0) { postOnAnimation(r); return; } final Runnable w = lab$wrap(r); Droid.be.post(new Runnable() { public void run() { lab.droid.Frames.post(w); } }, d); }
     protected void onDraw(Canvas canvas) {}
     protected void dispatchDraw(Canvas canvas) {}
     public void draw(Canvas canvas) { onDraw(canvas); dispatchDraw(canvas); onDrawForeground(canvas); if (lab$overlay != null) lab$overlay.lab$draw(canvas); }

@@ -14,6 +14,8 @@ public interface Backend {
     int screenWidth();
     int screenHeight();
     void post(Runnable r, long delayMs);
+    /** run r once on the main thread at the display's next refresh (Android's vsync); called at most once per frame */
+    void nextFrame(Runnable r);
     boolean isMainThread();
     /** folder for the app's own files (SharedPreferences, getFilesDir) */
     java.io.File dataDir();

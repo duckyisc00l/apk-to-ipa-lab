@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import lab.droid.*;
+import org.robovm.apple.coreanimation.CADisplayLink;
 import org.robovm.apple.coregraphics.*;
 import org.robovm.apple.dispatch.DispatchQueue;
 import org.robovm.apple.foundation.*;
@@ -22,6 +23,7 @@ public final class IosBackend implements Backend {
         bundle = new File(NSBundle.getMainBundle().getBundlePath(), "droid");
         NSURL docs = NSFileManager.getDefaultManager().getURLsForDirectory(NSSearchPathDirectory.DocumentDirectory, NSSearchPathDomainMask.UserDomainMask).get(0);
         data = new File(docs.getPath(), "droid-data"); data.mkdirs();
+        IosPerf.start();
     }
 
     public NView create(String kind, View owner) { return new INode(this, kind, owner); }
@@ -36,6 +38,36 @@ public final class IosBackend implements Backend {
         Runnable safe = new Runnable() { public void run() { guard(r); } };
         if (delayMs <= 0) DispatchQueue.getMainQueue().async(safe); else DispatchQueue.getMainQueue().after(delayMs, TimeUnit.MILLISECONDS, safe);
     }
+    // ---- frames: Android's vsync on the display's refresh (120 Hz on ProMotion), paused while nothing waits ----
+    private CADisplayLink link; private volatile Runnable frame; private boolean linkOn, noLink; private int idle;
+    private final Runnable START = new Runnable() { public void run() { startLink(); } };
+    public void nextFrame(Runnable r) {
+        if (noLink) { post(r, 16); return; }
+        frame = r;
+        if (isMainThread()) startLink(); else DispatchQueue.getMainQueue().async(START);
+    }
+    private void startLink() {
+        if (linkOn) return;
+        try {
+            if (link == null) {
+                link = new CADisplayLink(new CADisplayLink.OnUpdateListener() { public void onUpdate(CADisplayLink l) { vsync(); } });
+                link.setPreferredFramesPerSecond(0);   // the screen's own maximum
+                link.addToRunLoop(NSRunLoop.getMain(), NSRunLoopMode.Common);   // Common: frames keep coming while a native scroll view tracks a finger
+            } else link.setPaused(false);
+            linkOn = true; idle = 0;
+        } catch (Throwable t) {
+            log("frames: no display link (" + t + "), using 16 ms timers"); noLink = true;
+            Runnable r = frame; frame = null; if (r != null) post(r, 16);
+        }
+    }
+    private void vsync() {
+        Runnable r = frame;
+        if (r == null) { if (++idle > 2) { link.setPaused(true); linkOn = false; } return; }
+        frame = null; idle = 0;
+        if (IosPerf.ON) { long t = System.nanoTime(); guard(r); IosPerf.work(System.nanoTime() - t); }
+        else guard(r);
+    }
+
     void guard(Runnable r) {
         try { r.run(); }
         catch (Throwable t) { Droid.report(t); }

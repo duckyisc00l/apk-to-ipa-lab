@@ -46,6 +46,9 @@ public final class HeadlessBackend implements Backend {
     public float density() { return density; }
     public int screenWidth() { return orientation.equals("landscape") ? Math.max(width, height) : width; }
     public int screenHeight() { return orientation.equals("landscape") ? Math.min(width, height) : height; }
+    long lastFrame = -16;
+    /** frames every 16 ms of virtual time */
+    public synchronized void nextFrame(Runnable r) { long at = Math.max(now, lastFrame + 16); lastFrame = at; post(r, at - now); }
     public synchronized void post(Runnable r, long delayMs) { queue.add(new Object[] { now + Math.max(0, delayMs), seq++, r }); }
     public boolean isMainThread() { return Thread.currentThread() == main; }
     public File dataDir() { return data; }

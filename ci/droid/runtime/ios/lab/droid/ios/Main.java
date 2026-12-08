@@ -24,6 +24,7 @@ public final class Main extends UIApplicationDelegateAdapter {
     @Override public void didReceiveMemoryWarning(UIApplication app) { Droid.lifecycle("lowmemory"); }
 
     public static void main(String[] args) {
+        if (IosPerf.ON) Foundation.log("perf: probe on");   // also starts its clock here, at main()
         try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
             UIApplication.main(args, null, Main.class);
         }

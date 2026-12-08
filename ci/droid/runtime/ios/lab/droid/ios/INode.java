@@ -153,6 +153,7 @@ final class INode extends Node {
         if (pressed && (p[0] < -8 * d() || p[1] < -8 * d() || p[0] > w + 8 * d() || p[1] > h + 8 * d())) { pressed = false; cancelLong(); onLook(); }
     }
     void ended(NSSet<UITouch> touches, boolean cancelled) {
+        if (IosPerf.ON && !cancelled) IosPerf.tap();
         boolean wasPressed = pressed; pressed = false; cancelLong(); onLook();
         if (!enabled) return;
         float[] p = loc(touches);
