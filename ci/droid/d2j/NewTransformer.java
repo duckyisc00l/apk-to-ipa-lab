@@ -106,7 +106,7 @@ public class NewTransformer implements Transformer {
                             Value[] nOps = Arrays.copyOfRange(orgOps, 1, orgOps.length);
                             // apk-to-ipa lab: keep the class of the NEW (R8 calls a superclass <init> on a subclass
                             // instance when it removed the subclass's trivial constructor); ci/droid/CtorFix adds it back
-                            InvokeExpr invokeNew = Exprs.nInvokeNew(nOps, ie.getArgs(), newExpr.type);
+                            InvokeExpr invokeNew = labNew(nOps, ie.getArgs(), newExpr.type, ie.getOwner());
                             method.stmts.insertBefore(p, Stmts.nVoidInvoke(invokeNew));
                             it.remove();
                         }
@@ -114,6 +114,17 @@ public class NewTransformer implements Transformer {
                 }
             }
         }
+    }
+
+    /** apk-to-ipa lab: new X(...) where R8 runs an ancestor's constructor instead of X's: call X.<init>(args, null) with a
+     *  lab/r8/<ancestor> marker type, which ci/droid/CtorFix turns into a constructor that only runs the ancestor's */
+    static InvokeExpr labNew(Value[] ops, String[] args, String newType, String owner) {
+        if (newType == null || owner == null || newType.equals(owner)) return Exprs.nInvokeNew(ops, args, newType);
+        Value[] o = Arrays.copyOf(ops, ops.length + 1); o[ops.length] = Exprs.nNull();
+        String in = owner.startsWith("L") && owner.endsWith(";") ? owner.substring(1, owner.length() - 1) : owner;
+        String[] a = Arrays.copyOf(args, args.length + 1);
+        a[args.length] = "Llab/r8/" + in.replace("_", "_u").replace("/", "_s").replace("$", "_d") + ";";
+        return Exprs.nInvokeNew(o, a, newType);
     }
 
     void replace0(IrMethod method, Map<Local, TObject> init, int size) {
@@ -162,7 +173,7 @@ public class NewTransformer implements Transformer {
             // apk-to-ipa lab: the class of the NEW, not of the <init> called on it (see replaceAST)
             String newType = obj.init.getOp2() instanceof com.googlecode.dex2jar.ir.expr.NewExpr
                     ? ((com.googlecode.dex2jar.ir.expr.NewExpr) obj.init.getOp2()).type : ie.getOwner();
-            InvokeExpr invokeNew = Exprs.nInvokeNew(nOps, ie.getArgs(), newType);
+            InvokeExpr invokeNew = labNew(nOps, ie.getArgs(), newType, ie.getOwner());
             method.stmts.replace(obj.invokeStmt, Stmts.nAssign(obj.local, invokeNew));
         }
     }

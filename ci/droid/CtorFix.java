@@ -71,7 +71,11 @@ public class CtorFix {
         Map<String, Set<String>> add = new TreeMap<String, Set<String>>();
         for (Map.Entry<String, Set<String>> w : want.entrySet())
             for (String d : w.getValue()) need(w.getKey(), d, add);
-        int n = 0;
+        int n = 0, marked = 0;
+        Set<String> markers = new TreeSet<String>();
+        for (Set<String> ds : add.values()) for (String d : ds) if (markerTarget(d) != null) { marked++; markers.add(d.substring(d.lastIndexOf(MARK) + 1, d.length() - 3)); }
+        for (String m : markers) files.put(m + ".class", markerClass(m));
+        if (marked > 0) System.out.println("ctorfix: " + marked + " pass-through constructors added where R8 builds an object with an ancestor's constructor (the class's own constructor stays unrun)");
         for (Map.Entry<String, Set<String>> e : add.entrySet()) {
             String file = e.getKey() + ".class";
             files.put(file, addCtors(files.get(file), e.getKey(), sup.get(e.getKey()), e.getValue()));
@@ -93,7 +97,31 @@ public class CtorFix {
     static void need(String c, String d, Map<String, Set<String>> add) {
         Set<String> have = ctors.get(c);
         if (have == null || have.contains(d)) return;                         // not the app's (framework/JDK), or present
-        if (add.computeIfAbsent(c, k -> new TreeSet<String>()).add(d)) need(sup.get(c), d, add);
+        if (!add.computeIfAbsent(c, k -> new TreeSet<String>()).add(d)) return;
+        String target = markerTarget(d), s = sup.get(c);
+        if (target != null && (target.equals(s) || !ctors.containsKey(s))) return;   // this one calls the real target
+        need(s, d, add);
+    }
+    // R8 can skip a class's constructor and run only an ancestor's on the new object (then fill the fields itself);
+    // the patched dex2jar (ci/droid/d2j) writes that as X.<init>(args, lab.r8.<ancestor> marker) so X's own
+    // constructor body, which may do something else entirely (R8 merges unrelated classes), is never run.
+    // Each class up to that ancestor gets a constructor that only passes the call on.
+    static final String MARK = "Llab/r8/";
+    static String markerTarget(String d) {
+        int i = d.lastIndexOf(MARK); if (i < 0 || !d.endsWith(";)V") || d.indexOf(';', i) != d.length() - 3) return null;
+        String e = d.substring(i + MARK.length(), d.length() - 3);
+        StringBuilder b = new StringBuilder();
+        for (int k = 0; k < e.length(); k++) {
+            char ch = e.charAt(k);
+            if (ch == '_' && k + 1 < e.length()) { char n = e.charAt(++k); b.append(n == 's' ? '/' : n == 'd' ? '$' : '_'); } else b.append(ch);
+        }
+        return b.toString();
+    }
+    static String unmarked(String d) { return d.substring(0, d.lastIndexOf(MARK)) + ")V"; }
+    static byte[] markerClass(String name) {
+        ClassWriter cw = new ClassWriter(0);
+        cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL | Opcodes.ACC_SUPER, name, null, "java/lang/Object", null);
+        cw.visitEnd(); return cw.toByteArray();
     }
     static final Set<String> calls = new HashSet<String>();
     static final Map<String, Boolean> jdk = new HashMap<String, Boolean>();
@@ -161,8 +189,11 @@ public class CtorFix {
                 for (String d : descs) {
                     MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC, "<init>", d, null, null);
                     mv.visitCode(); mv.visitVarInsn(Opcodes.ALOAD, 0);
-                    int slot = 1; for (Type t : Type.getArgumentTypes(d)) { mv.visitVarInsn(t.getOpcode(Opcodes.ILOAD), slot); slot += t.getSize(); }
-                    mv.visitMethodInsn(Opcodes.INVOKESPECIAL, s, "<init>", d, false);
+                    String target = markerTarget(d), call = d;
+                    if (target != null && (target.equals(s) || !ctors.containsKey(s))) call = unmarked(d);   // the ancestor R8 meant
+                    Type[] args = Type.getArgumentTypes(call);
+                    int slot = 1; for (Type t : args) { mv.visitVarInsn(t.getOpcode(Opcodes.ILOAD), slot); slot += t.getSize(); }
+                    mv.visitMethodInsn(Opcodes.INVOKESPECIAL, s, "<init>", call, false);
                     mv.visitInsn(Opcodes.RETURN); mv.visitMaxs(0, 0); mv.visitEnd();
                 }
                 super.visitEnd();
