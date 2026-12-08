@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [droid-ext]
-    paths: [".github/workflows/droid-ext.yml", "ci/droid/**"]
+    paths: [".github/workflows/droid-ext.yml", "ci/droid/**", "ci/sim/steps/ExtCheck.txt"]
 permissions:
   contents: write
 concurrency:
