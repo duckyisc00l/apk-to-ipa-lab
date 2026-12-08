@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 4
       matrix:
         app: ${{ fromJSON(needs.list.outputs.apps) }}
     env:
@@ -87,7 +87,9 @@ jobs:
         env: { APPS: "${{ needs.list.outputs.apps }}" }
         run: |
           mkdir -p /tmp/s
-          for n in $(echo "$APPS" | python3 -c 'import json,sys; print(" ".join(a["name"] for a in json.load(sys.stdin)))') AntennaPod; do
+          # every app in the list plus any run by hand, so a one-app re-run keeps the others' latest results
+          names=$( (echo "$APPS" | python3 -c 'import json,sys; print("\n".join(a["name"] for a in json.load(sys.stdin)))'; grep -v '^#' ci/droid/survey/apps.txt | awk 'NF{print $1}' | cut -d= -f1) | sort -u)
+          for n in $names AntennaPod; do
             b=r-droid-survey-$n; [ "$n" = AntennaPod ] && b=r-droid-AntennaPod
             git fetch -q --depth 1 origin "$b" 2>/dev/null || { echo "no results for $n"; continue; }
             mkdir -p /tmp/s/$n && git archive FETCH_HEAD | tar -x -C /tmp/s/$n
