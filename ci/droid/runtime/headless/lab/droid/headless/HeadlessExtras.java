@@ -121,4 +121,48 @@ public final class HeadlessExtras implements Extras {
         try { b.lab$draw(new AwtCanvas(g, be), 0, 0, w, h, 255); } finally { g.dispose(); }
         return img.getRGB(0, 0, w, h, null, 0, w);
     }
+
+    // ---- Apple services, faked so the converted app's Play Services paths run in CI ----
+    // LAB_TEST_PUSH="key=value;key2=value2" sends one push 2 seconds after the app registers.
+    public void pushRegister(final PushSink sink) {
+        note("push: asked for notifications (allowed), APNs token issued");
+        be.post(new Runnable() { public void run() { sink.token("1abpus4700000000000000000000000000000000000000000000000000000001", null); } }, 300);
+        final String t = System.getenv("LAB_TEST_PUSH");
+        if (t != null && t.length() > 0) be.post(new Runnable() { public void run() {
+            Map<String, String> m = new LinkedHashMap<String, String>();
+            for (String kv : t.split(";")) { int i = kv.indexOf('='); if (i > 0) m.put(kv.substring(0, i), kv.substring(i + 1)); }
+            note("push: test message delivered " + m.keySet());
+            sink.message(m, "Test push", "Sent by the test bench");
+        }}, 2000);
+    }
+    public void appleSignIn(boolean wantEmail, boolean wantName, Done<String[]> done) {
+        note("Sign in with Apple shown (email " + wantEmail + ", name " + wantName + "), test user signed in");
+        later(done, new String[] { "000123.labtestuser.0001", "eyJhbGciOiJub25lIn0.eyJpc3MiOiJodHRwczovL2FwcGxlaWQuYXBwbGUuY29tIiwic3ViIjoiMDAwMTIzLmxhYnRlc3R1c2VyLjAwMDEifQ.",
+                "labtestauthcode", wantEmail ? "test@privaterelay.appleid.com" : null, wantName ? "Test" : null, wantName ? "User" : null });
+    }
+    private StoreSink store; private int txn = 1000;
+    private final Map<String, String[]> fakeProducts = new LinkedHashMap<String, String[]>();
+    public void storeObserve(StoreSink sink) { store = sink; note("StoreKit observer added"); }
+    public boolean storeCanPay() { return true; }
+    public void storeProducts(String[] ids, Done<List<String[]>> done) {
+        List<String[]> out = new ArrayList<String[]>();
+        for (String id : ids) {
+            boolean sub = id.contains("sub") || id.contains("month") || id.contains("year") || id.contains("premium");
+            String[] p = { id, "Test " + id, "Test product " + id, "\u00a31.99", "1990000", "GBP", sub ? (id.contains("year") ? "P1Y" : "P1M") : null };
+            fakeProducts.put(id, p); out.add(p);
+        }
+        note("StoreKit products asked " + Arrays.toString(ids));
+        later(done, out);
+    }
+    public void storeBuy(final String productId, final int quantity, String accountId) {
+        note("StoreKit purchase sheet for " + productId + " x" + quantity + " (test bench buys it)");
+        final String id = "2000000" + (txn++);
+        final StoreSink s = store;
+        if (s == null) return;
+        be.post(new Runnable() { public void run() { s.transaction(productId, quantity, null, null, System.currentTimeMillis(), 0, null); } }, 200);
+        be.post(new Runnable() { public void run() { s.transaction(productId, quantity, id, id, System.currentTimeMillis(), 1, null); } }, 600);
+    }
+    public void storeFinish(String transactionId) { note("StoreKit transaction finished " + transactionId); }
+    public void storeRestore() { note("StoreKit restore"); final StoreSink s = store; if (s != null) be.post(new Runnable() { public void run() { s.restoreFinished(null); } }, 300); }
+    public String storeReceipt() { return "TEST_RECEIPT"; }
 }

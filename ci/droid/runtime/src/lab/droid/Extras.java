@@ -70,6 +70,37 @@ public interface Extras {
     /** a bitmap's pixels as ARGB, width x height (for GLUtils.texImage2D), or null */
     int[] pixels(android.graphics.Bitmap bitmap);
 
+
+    // ---- Apple services that stand in for Google Play services ----
+    /** push notifications (APNs, standing in for Firebase Cloud Messaging) */
+    interface PushSink {
+        /** the device token as hex, or an error (no push entitlement, no network, notifications refused) */
+        void token(String hex, String error);
+        /** a push arrived: its custom keys (the "data" of an FCM message) and the alert's title and body if any */
+        void message(java.util.Map<String, String> data, String title, String body);
+    }
+    /** ask to show notifications, then register with APNs; the sink also hears pushes from then on */
+    void pushRegister(PushSink sink);
+    /** Sign in with Apple (standing in for Google Sign-In): {userId, identityToken (a JWT from Apple), authorizationCode,
+     *  email, givenName, familyName} or null if cancelled; failures give {null, null, null, null, null, null, error} */
+    void appleSignIn(boolean wantEmail, boolean wantName, Done<String[]> done);
+    /** StoreKit (standing in for Google Play Billing) */
+    interface StoreSink {
+        /** a payment changed: state 0 purchasing, 1 purchased, 2 failed (error set; cancelled = "cancelled"), 3 restored, 4 deferred */
+        void transaction(String productId, int quantity, String transactionId, String originalTransactionId, long timeMs, int state, String error);
+        void restoreFinished(String error);
+    }
+    /** start hearing transactions (including ones left unfinished from before) */
+    void storeObserve(StoreSink sink);
+    boolean storeCanPay();
+    /** product details from App Store Connect, each {id, title, description, priceText, priceMicros, currencyCode, subscriptionPeriod (ISO 8601, null if not a subscription)}; error -> null */
+    void storeProducts(String[] ids, Done<List<String[]>> done);
+    void storeBuy(String productId, int quantity, String accountId);
+    void storeFinish(String transactionId);
+    void storeRestore();
+    /** the app's App Store receipt, base64 (for the developer's server to check with Apple), or null */
+    String storeReceipt();
+
     /** set by the platform part at startup */
     final class Holder { public static Extras extras; private Holder() {} }
 }

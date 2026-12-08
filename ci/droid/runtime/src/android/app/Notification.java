@@ -9,6 +9,7 @@ import lab.droid.Droid;
 
 /** A notification shown as an iPhone local notification (title and text). */
 public class Notification implements Parcelable {
+    public static final android.os.Parcelable.Creator<Notification> CREATOR = new android.os.Parcel.lab$Ref<Notification>(Notification.class);
     public static final int PRIORITY_DEFAULT = 0, PRIORITY_LOW = -1, PRIORITY_MIN = -2, PRIORITY_HIGH = 1, PRIORITY_MAX = 2;
     public static final int DEFAULT_ALL = -1, DEFAULT_SOUND = 1, DEFAULT_VIBRATE = 2, DEFAULT_LIGHTS = 4;
     public static final int FLAG_ONGOING_EVENT = 2, FLAG_AUTO_CANCEL = 16, FLAG_NO_CLEAR = 32, FLAG_FOREGROUND_SERVICE = 64, FLAG_INSISTENT = 4, FLAG_ONLY_ALERT_ONCE = 8;
@@ -27,7 +28,7 @@ public class Notification implements Parcelable {
     void lab$post(int id) { Droid.be.notify(id, lab$title == null ? "" : lab$title.toString(), lab$text == null ? (tickerText == null ? "" : tickerText.toString()) : lab$text.toString(), 0); }
     public String getChannelId() { return null; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 
     public static class Builder {
         private final Notification n = new Notification();

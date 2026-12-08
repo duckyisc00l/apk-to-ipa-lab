@@ -73,6 +73,6 @@ public class ColorStateList implements Parcelable {
     public ColorStateList withAlpha(int alpha) { int[] c = mColors.clone(); for (int i = 0; i < c.length; i++) c[i] = (c[i] & 0xFFFFFF) | (alpha << 24); return new ColorStateList(mStates, c); }
     public int getChangingConfigurations() { return 0; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
     public String toString() { return "ColorStateList{default=" + Integer.toHexString(mDefault) + "}"; }
 }

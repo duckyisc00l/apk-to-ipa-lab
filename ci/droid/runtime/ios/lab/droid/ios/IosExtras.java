@@ -18,6 +18,9 @@ import org.robovm.apple.opengles.*;
 import org.robovm.apple.photosui.*;
 import org.robovm.apple.safariservices.SFSafariViewController;
 import org.robovm.apple.uikit.*;
+import org.robovm.apple.authservices.*;
+import org.robovm.apple.storekit.*;
+import org.robovm.apple.usernotifications.*;
 import org.robovm.objc.annotation.Method;
 import org.robovm.objc.block.VoidBlock2;
 import org.robovm.objc.block.VoidBooleanBlock;
@@ -268,6 +271,178 @@ public final class IosExtras implements Extras {
         StringBuilder b = new StringBuilder();
         for (String p : parts) if (p != null && p.length() > 0) { if (b.length() > 0) b.append(", "); b.append(p); }
         return b.toString();
+    }
+
+    // ---- push notifications (APNs, in place of Firebase Cloud Messaging) ----
+    private static volatile PushSink sPush; private static String sToken, sTokenError;
+    public void pushRegister(final PushSink sink) {
+        sPush = sink;
+        if (sToken != null || sTokenError != null) { final String t = sToken, e = sTokenError; be.post(new Runnable() { public void run() { sink.token(t, e); } }, 0); return; }
+        be.post(new Runnable() { public void run() {
+            try {
+                UNUserNotificationCenter.currentNotificationCenter().requestAuthorization(UNAuthorizationOptions.with(UNAuthorizationOptions.Alert, UNAuthorizationOptions.Sound, UNAuthorizationOptions.Badge),
+                    new VoidBlock2<Boolean, NSError>() { public void invoke(Boolean ok, NSError e) { Droid.log("droid-extras: notifications " + (ok ? "allowed" : "not allowed")); } });
+            } catch (Throwable t) { Droid.log("droid-extras: notification permission " + t); }
+            // a token comes even if alerts are refused (silent data pushes still arrive)
+            UIApplication.getSharedApplication().registerForRemoteNotifications();
+        }}, 0);
+    }
+    /** from Main: APNs gave a token (or failed) */
+    static void pushRegistered(byte[] token, final String error) {
+        if (token != null) { StringBuilder b = new StringBuilder(); for (byte x : token) b.append(String.format("%02x", x & 255)); sToken = b.toString(); sTokenError = null; }
+        else { sTokenError = error == null ? "push registration failed" : error; }
+        Droid.log("droid-extras: push token " + (sToken != null ? "received" : "failed: " + sTokenError));
+        final PushSink p = sPush; final String t = sToken, e = sTokenError;
+        if (p != null && Droid.be != null) Droid.be.post(new Runnable() { public void run() { p.token(t, e); } }, 0);
+    }
+    static void pushReceived(UNNotificationContent c) {
+        pushReceived(c.getUserInfo(), c.getTitle(), c.getBody());
+    }
+    static void pushReceived(NSDictionary<?, ?> info) { pushReceived(info, null, null); }
+    static void pushReceived(NSDictionary<?, ?> info, String title, String body) {
+        final Map<String, String> data = new LinkedHashMap<String, String>();
+        if (info != null) for (Map.Entry<?, ?> e : info.entrySet()) {
+            String k = String.valueOf(e.getKey());
+            if (k.equals("aps")) {
+                Object aps = e.getValue();
+                if (aps instanceof NSDictionary && title == null) {
+                    Object alert = ((NSDictionary<?, ?>) aps).get("alert");
+                    if (alert instanceof NSDictionary) { Object t = ((NSDictionary<?, ?>) alert).get("title"), b = ((NSDictionary<?, ?>) alert).get("body"); title = t == null ? null : t.toString(); body = b == null ? null : b.toString(); }
+                    else if (alert != null) body = alert.toString();
+                }
+                continue;
+            }
+            data.put(k, String.valueOf(e.getValue()));
+        }
+        final String ft = title == null || title.length() == 0 ? null : title, fb = body == null || body.length() == 0 ? null : body;
+        final PushSink p = sPush;
+        Droid.log("droid-extras: push message with " + data.size() + " data keys");
+        if (p != null) Droid.be.post(new Runnable() { public void run() { p.message(data, ft, fb); } }, 0);
+    }
+
+    // ---- Sign in with Apple (in place of Google Sign-In) ----
+    public void appleSignIn(final boolean wantEmail, final boolean wantName, final Done<String[]> done) {
+        be.post(new Runnable() { public void run() {
+            try {
+                ASAuthorizationAppleIDRequest r = new ASAuthorizationAppleIDProvider().createRequest();
+                NSMutableArray<NSString> scopes = new NSMutableArray<NSString>();
+                if (wantEmail) scopes.add(ASAuthorizationScope.Email.value());
+                if (wantName) scopes.add(ASAuthorizationScope.FullName.value());
+                r.setRequestedScopes(scopes);
+                NSArray<ASAuthorizationRequest> rs = new NSArray<ASAuthorizationRequest>(r);
+                final ASAuthorizationController c = new ASAuthorizationController(rs);
+                ASAuthorizationControllerDelegateAdapter d = new ASAuthorizationControllerDelegateAdapter() {
+                    @Override public void didComplete(ASAuthorizationController cc, ASAuthorization a) {
+                        keep.remove(this); keep.remove(cc);
+                        if (!(a.getCredential() instanceof ASAuthorizationAppleIDCredential)) { done.done(new String[] { null, null, null, null, null, null, "unexpected credential" }); return; }
+                        ASAuthorizationAppleIDCredential k = (ASAuthorizationAppleIDCredential) a.getCredential();
+                        NSPersonNameComponents n = k.getFullName();
+                        done.done(new String[] { k.getUser(), utf8(k.getIdentityToken()), utf8(k.getAuthorizationCode()), k.getEmail(),
+                                n == null ? null : n.getGivenName(), n == null ? null : n.getFamilyName() });
+                    }
+                    @Override public void didComplete(ASAuthorizationController cc, NSError e) {
+                        keep.remove(this); keep.remove(cc);
+                        if (e != null && e.getCode() == 1001) { done.done(null); return; }   // ASAuthorizationErrorCanceled
+                        done.done(new String[] { null, null, null, null, null, null, e == null ? "failed" : e.getLocalizedDescription() + " (" + e.getCode() + ")" });
+                    }
+                };
+                ASAuthorizationControllerPresentationContextProvidingAdapter anchor = new ASAuthorizationControllerPresentationContextProvidingAdapter() {
+                    @Override public UIWindow presentationAnchorForAuthorizationController(ASAuthorizationController cc) { return be.vc.getView().getWindow(); }
+                };
+                keep.add(d); keep.add(anchor); keep.add(c);
+                c.setDelegate(d); c.setPresentationContextProvider(anchor);
+                c.performRequests();
+            } catch (Throwable t) { Droid.log("droid-extras: Sign in with Apple " + t); done.done(new String[] { null, null, null, null, null, null, String.valueOf(t) }); }
+        }}, 0);
+    }
+    static String utf8(NSData d) { if (d == null) return null; try { return new String(d.getBytes(), "UTF-8"); } catch (Exception e) { return null; } }
+
+    // ---- StoreKit (in place of Google Play Billing) ----
+    private SKPaymentTransactionObserverAdapter observer;
+    private final Map<String, SKProduct> products = Collections.synchronizedMap(new HashMap<String, SKProduct>());
+    private final Map<String, SKPaymentTransaction> open = Collections.synchronizedMap(new HashMap<String, SKPaymentTransaction>());
+    public void storeObserve(final StoreSink sink) {
+        be.post(new Runnable() { public void run() {
+            if (observer != null) SKPaymentQueue.getDefaultQueue().removeTransactionObserver(observer);
+            observer = new SKPaymentTransactionObserverAdapter() {
+                @Override public void updatedTransactions(SKPaymentQueue q, NSArray<SKPaymentTransaction> ts) {
+                    for (SKPaymentTransaction t : ts) {
+                        SKPaymentTransactionState st = t.getTransactionState();
+                        int state = st == SKPaymentTransactionState.Purchased ? 1 : st == SKPaymentTransactionState.Failed ? 2 : st == SKPaymentTransactionState.Restored ? 3 : st == SKPaymentTransactionState.Deferred ? 4 : 0;
+                        String id = t.getTransactionIdentifier();
+                        if (id != null && (state == 1 || state == 3)) open.put(id, t);
+                        String err = null;
+                        if (state == 2) {
+                            NSError e = t.getError();
+                            err = e != null && e.getCode() == 2 ? "cancelled" : e == null ? "failed" : e.getLocalizedDescription() + " (" + e.getCode() + ")";   // SKErrorPaymentCancelled
+                            q.finishTransaction(t);   // a failed payment is finished at once
+                        }
+                        SKPaymentTransaction orig = t.getOriginalTransaction();
+                        long when = t.getTransactionDate() == null ? System.currentTimeMillis() : (long) (t.getTransactionDate().getTimeIntervalSince1970() * 1000);
+                        sink.transaction(t.getPayment().getProductIdentifier(), (int) t.getPayment().getQuantity(), id, orig == null ? id : orig.getTransactionIdentifier(), when, state, err);
+                    }
+                }
+                @Override public void restoreCompletedTransactionsFinished(SKPaymentQueue q) { sink.restoreFinished(null); }
+                @Override public void restoreCompletedTransactionsFailed(SKPaymentQueue q, NSError e) { sink.restoreFinished(e == null ? "failed" : e.getLocalizedDescription()); }
+            };
+            SKPaymentQueue.getDefaultQueue().addTransactionObserver(observer);
+        }}, 0);
+    }
+    public boolean storeCanPay() { return SKPaymentQueue.canMakePayments(); }
+    public void storeProducts(final String[] ids, final Done<List<String[]>> done) {
+        be.post(new Runnable() { public void run() {
+            final SKProductsRequest r = new SKProductsRequest(new HashSet<String>(Arrays.asList(ids)));
+            SKProductsRequestDelegateAdapter d = new SKProductsRequestDelegateAdapter() {
+                @Override public void didReceiveResponse(SKProductsRequest rr, SKProductsResponse res) {
+                    List<String[]> out = new ArrayList<String[]>();
+                    for (SKProduct p : res.getProducts()) {
+                        products.put(p.getProductIdentifier(), p);
+                        NSNumberFormatter f = new NSNumberFormatter(); f.setNumberStyle(NSNumberFormatterStyle.Currency); f.setLocale(p.getPriceLocale());
+                        String text = f.format(p.getPrice());
+                        long micros = Math.round(p.getPrice().doubleValue() * 1000000.0);
+                        SKProductSubscriptionPeriod sp = p.getSubscriptionPeriod();
+                        String period = null;
+                        if (sp != null && sp.getNumberOfUnits() > 0) {
+                            SKProductPeriodUnit u = sp.getUnit();
+                            period = "P" + sp.getNumberOfUnits() + (u == SKProductPeriodUnit.Day ? "D" : u == SKProductPeriodUnit.Week ? "W" : u == SKProductPeriodUnit.Month ? "M" : "Y");
+                        }
+                        out.add(new String[] { p.getProductIdentifier(), p.getLocalizedTitle(), p.getLocalizedDescription(), text, String.valueOf(micros), p.getPriceLocale().getCurrencyCode(), period });
+                    }
+                    if (res.getInvalidProductIdentifiers() != null && !res.getInvalidProductIdentifiers().isEmpty())
+                        Droid.log("droid-extras: not in App Store Connect: " + res.getInvalidProductIdentifiers());
+                    keep.remove(this); keep.remove(rr);
+                    done.done(out);
+                }
+                @Override public void didFail(SKRequest rr, NSError e) { keep.remove(this); keep.remove(rr); Droid.log("droid-extras: products " + (e == null ? "" : e.getLocalizedDescription())); done.done(null); }
+            };
+            keep.add(d); keep.add(r); r.setDelegate(d); r.start();
+        }}, 0);
+    }
+    public void storeBuy(final String productId, final int quantity, final String accountId) {
+        be.post(new Runnable() { public void run() {
+            SKProduct p = products.get(productId);
+            SKMutablePayment pay = p != null ? new SKMutablePayment(p) : new SKMutablePayment();
+            if (p == null) pay.setProductIdentifier(productId);
+            pay.setQuantity(Math.max(1, quantity));
+            if (accountId != null) pay.setApplicationUsername(accountId);
+            SKPaymentQueue.getDefaultQueue().addPayment(pay);
+        }}, 0);
+    }
+    public void storeFinish(final String transactionId) {
+        be.post(new Runnable() { public void run() {
+            SKPaymentTransaction t = open.remove(transactionId);
+            if (t != null) SKPaymentQueue.getDefaultQueue().finishTransaction(t);
+            else for (SKPaymentTransaction x : SKPaymentQueue.getDefaultQueue().getTransactions()) if (transactionId.equals(x.getTransactionIdentifier())) SKPaymentQueue.getDefaultQueue().finishTransaction(x);
+        }}, 0);
+    }
+    public void storeRestore() { be.post(new Runnable() { public void run() { SKPaymentQueue.getDefaultQueue().restoreCompletedTransactions(); } }, 0); }
+    public String storeReceipt() {
+        try {
+            NSURL u = NSBundle.getMainBundle().getAppStoreReceiptURL();
+            if (u == null || u.getPath() == null || !new File(u.getPath()).exists()) return null;
+            NSData d = NSData.read(new File(u.getPath()));
+            return d == null ? null : d.toBase64EncodedString(NSDataBase64EncodingOptions.None);
+        } catch (Throwable t) { return null; }
     }
 
     // ---- OpenGL ES ----

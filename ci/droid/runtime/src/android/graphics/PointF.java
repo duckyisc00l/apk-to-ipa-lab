@@ -1,6 +1,7 @@
 package android.graphics;
 
 public class PointF implements android.os.Parcelable {
+    public static final android.os.Parcelable.Creator<PointF> CREATOR = new android.os.Parcel.lab$Ref<PointF>(PointF.class);
     public float x, y;
     public PointF() {}
     public PointF(float x, float y) { this.x = x; this.y = y; }
@@ -17,5 +18,5 @@ public class PointF implements android.os.Parcelable {
     public int hashCode() { return Float.floatToIntBits(x) * 31 + Float.floatToIntBits(y); }
     public String toString() { return "PointF(" + x + ", " + y + ")"; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

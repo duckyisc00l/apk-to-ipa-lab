@@ -8,6 +8,7 @@ import lab.droid.*;
  * which is kept as recorded drawing calls and replayed wherever the bitmap is drawn. Reading pixels back isn't supported yet.
  */
 public final class Bitmap implements android.os.Parcelable {
+    public static final android.os.Parcelable.Creator<Bitmap> CREATOR = new android.os.Parcel.lab$Ref<Bitmap>(Bitmap.class);
     public enum Config { ALPHA_8, RGB_565, ARGB_4444, ARGB_8888, RGBA_F16, HARDWARE, RGBA_1010102 }
     public enum CompressFormat { JPEG, PNG, WEBP, WEBP_LOSSY, WEBP_LOSSLESS }
     public static final int DENSITY_NONE = 0;
@@ -121,5 +122,5 @@ public final class Bitmap implements android.os.Parcelable {
         catch (IOException e) { return false; }
     }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

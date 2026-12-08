@@ -3,6 +3,7 @@ package android.content;
 import android.os.Parcelable;
 
 public final class ComponentName implements Parcelable, Cloneable, Comparable<ComponentName> {
+    public static final android.os.Parcelable.Creator<ComponentName> CREATOR = new android.os.Parcel.lab$Ref<ComponentName>(ComponentName.class);
     private final String mPackage, mClass;
     public ComponentName(String pkg, String cls) { mPackage = pkg; mClass = cls; }
     public ComponentName(Context c, String cls) { this(c.getPackageName(), cls); }
@@ -21,5 +22,5 @@ public final class ComponentName implements Parcelable, Cloneable, Comparable<Co
     public int compareTo(ComponentName o) { return flattenToString().compareTo(o.flattenToString()); }
     public String toString() { return "ComponentInfo{" + flattenToString() + "}"; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

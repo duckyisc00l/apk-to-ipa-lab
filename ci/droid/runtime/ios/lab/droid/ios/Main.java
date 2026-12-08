@@ -30,6 +30,11 @@ public final class Main extends UIApplicationDelegateAdapter {
     }
     @Override public void didRegisterForRemoteNotifications(UIApplication app, NSData token) { IosExtras.pushRegistered(token.getBytes(), null); }
     @Override public void didFailToRegisterForRemoteNotifications(UIApplication app, NSError e) { IosExtras.pushRegistered(null, e.getLocalizedDescription()); }
+    /** a background ("content-available") push: its data goes to the app */
+    @Override public void didReceiveRemoteNotification(UIApplication app, UIRemoteNotification n, org.robovm.objc.block.VoidBlock1<UIBackgroundFetchResult> done) {
+        IosExtras.pushReceived(n.getDictionary());
+        if (done != null) done.invoke(UIBackgroundFetchResult.NewData);
+    }
 
     public static void main(String[] args) {
         try (NSAutoreleasePool pool = new NSAutoreleasePool()) {

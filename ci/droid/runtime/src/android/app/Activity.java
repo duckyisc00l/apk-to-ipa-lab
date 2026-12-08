@@ -236,7 +236,13 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void startActivityForResult(Intent intent, int requestCode, Bundle options) { startActivityForResult(intent, requestCode); }
     public boolean startActivityIfNeeded(Intent intent, int requestCode) { startActivityForResult(intent, requestCode); return true; }
     public void startActivityFromChild(Activity child, Intent intent, int requestCode) { startActivityForResult(intent, requestCode); }
-    public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra) { Droid.missing("startIntentSenderForResult"); }
+    public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra) {
+        PendingIntent p = s == null ? null : s.lab$pending;
+        if (p == null) { Droid.missing("startIntentSenderForResult (no target)"); return; }
+        if (p.isActivity()) startActivityForResult(p.lab$filled(fill), requestCode);
+        else try { p.send(this, 0, fill); } catch (PendingIntent.CanceledException e) {}
+    }
+    public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra, Bundle options) { startIntentSenderForResult(s, requestCode, fill, mask, values, extra); }
     public final void setResult(int resultCode) { mResultCode = resultCode; mResultData = null; }
     public final void setResult(int resultCode, Intent data) { mResultCode = resultCode; mResultData = data; }
     // as Android, the destroy is queued: a finish() inside onCreate (splash screens) lands after create has completed,
@@ -258,11 +264,9 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
 
     // ---- permissions ----
     public final void requestPermissions(final String[] permissions, final int requestCode) {
-        Droid.be.post(new Runnable() { public void run() {
-            final int[] res = new int[permissions.length];
-            for (int i = 0; i < permissions.length; i++) res[i] = Permissions.granted(permissions[i]) ? 0 : -1;
+        Permissions.request(permissions, new Permissions.Result() { public void done(final int[] res) {
             Droid.guard("onRequestPermissionsResult", new Runnable() { public void run() { onRequestPermissionsResult(requestCode, permissions, res); } });
-        }}, 0);
+        }});
     }
     public boolean shouldShowRequestPermissionRationale(String permission) { return false; }
 

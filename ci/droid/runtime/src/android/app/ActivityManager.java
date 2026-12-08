@@ -3,7 +3,7 @@ package android.app;
 import java.util.*;
 
 public class ActivityManager {
-    public static class MemoryInfo implements android.os.Parcelable { public long availMem = 2L << 30, totalMem = 6L << 30, threshold = 256L << 20; public boolean lowMemory; public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) {} }
+    public static class MemoryInfo implements android.os.Parcelable { public long availMem = 2L << 30, totalMem = 6L << 30, threshold = 256L << 20; public boolean lowMemory; public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); } }
     public static class RunningAppProcessInfo { public static final int IMPORTANCE_FOREGROUND = 100, IMPORTANCE_VISIBLE = 200, IMPORTANCE_BACKGROUND = 400; public String processName; public int pid, uid, importance = IMPORTANCE_FOREGROUND; public String[] pkgList; }
     public static class RunningServiceInfo {}
     public static class RunningTaskInfo {}

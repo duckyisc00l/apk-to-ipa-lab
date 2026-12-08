@@ -157,6 +157,6 @@ public class Intent implements Parcelable, Cloneable {
     public CharSequence[] getCharSequenceArrayExtra(String n) { return mExtras == null ? null : mExtras.getCharSequenceArray(n); }
     public Bundle getBundleExtra(String n) { return mExtras == null ? null : mExtras.getBundle(n); }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
-    public static final Creator<Intent> CREATOR = new Creator<Intent>() { public Intent createFromParcel(android.os.Parcel p) { return new Intent(); } public Intent[] newArray(int n) { return new Intent[n]; } };
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
+    public static final Creator<Intent> CREATOR = new android.os.Parcel.lab$Ref<Intent>(Intent.class);
 }

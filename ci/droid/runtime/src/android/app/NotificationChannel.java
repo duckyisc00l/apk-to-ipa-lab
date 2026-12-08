@@ -21,5 +21,5 @@ public final class NotificationChannel implements android.os.Parcelable {
     public void setLockscreenVisibility(int v) {}
     public void setBypassDnd(boolean b) {}
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }
