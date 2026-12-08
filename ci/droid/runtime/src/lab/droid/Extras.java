@@ -65,6 +65,13 @@ public interface Extras {
         void swap();
         void release();
     }
+    /**
+     * the display's refresh clock for render threads: blocks until the next refresh and returns its time (System.nanoTime),
+     * or -1 where there is no display clock (the caller paces itself)
+     */
+    long waitVsync();
+    /** how many times a second the screen refreshes (60, or 120 on ProMotion iPhones) */
+    int refreshRate();
     /** the GL functions (android.opengl.GLES10..32 and GL10 call these) */
     lab.droid.gl.Gl gl();
     /** a bitmap's pixels as ARGB, width x height (for GLUtils.texImage2D), or null */

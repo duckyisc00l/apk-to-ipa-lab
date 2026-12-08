@@ -42,10 +42,11 @@ final class IosGlSurface implements Extras.GlSurface {
             g.glGenRenderbuffers(1, id, 0); color = id[0];
             if (depth > 0 || stencil > 0) { g.glGenRenderbuffers(1, id, 0); ds = id[0]; }
             if (!storage(c, g)) return false;
-            IosGl.DEFAULT_FBO.set(new int[] { fbo, es1 ? 1 : 0 });
             g.glViewport(0, 0, w, h);   // EGL sets the viewport to the surface the first time it's made current
         }
-        IosGl.DEFAULT_FBO.set(new int[] { fbo, es1 ? 1 : 0 });
+        int[] d = IosGl.DEFAULT_FBO.get();   // this thread's default framebuffer (what binding 0 means), reused
+        if (d == null) { d = new int[2]; IosGl.DEFAULT_FBO.set(d); }
+        d[0] = fbo; d[1] = es1 ? 1 : 0;
         g.glBindFramebuffer(FB, fbo);
         return true;
     }

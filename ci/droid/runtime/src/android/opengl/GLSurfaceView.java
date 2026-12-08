@@ -109,7 +109,8 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
     private final class GLThread extends Thread {
         private final Object lock = new Object();
         private final ArrayList<Runnable> events = new ArrayList<Runnable>();
-        private boolean hasSurface, paused, quit, requested = true, sizeChanged = true;
+        private boolean hasSurface, paused, quit, requested = true, sizeChanged = true, current;
+        private final int[] sizeOut = new int[1];
         volatile boolean exited;
         private int width, height;
         private EGL10 egl; private EGLDisplay display; private EGLConfig config; private EGLContext context; private EGLSurface surface;
@@ -147,7 +148,7 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
                         else { changed = sizeChanged; sizeChanged = false; requested = false; }
                     }
                 }
-                if (event != null) { event.run(); continue; }
+                if (event != null) { current = false; event.run(); continue; }   // queueEvent work may switch contexts
                 if (!hasSurface) { destroySurface(); if (!mPreserve) destroyContext(); continue; }
                 if (context == null && !makeContext()) return;
                 if (surface == null) {
@@ -156,19 +157,23 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
                     if (!egl.eglMakeCurrent(display, surface, surface, context)) { Droid.log("droid-gl: eglMakeCurrent failed"); return; }
                     created();
                     changed = true;
-                } else if (!egl.eglMakeCurrent(display, surface, surface, context)) { Droid.log("droid-gl: eglMakeCurrent failed"); return; }
+                } else if (!current && !egl.eglMakeCurrent(display, surface, surface, context)) { Droid.log("droid-gl: eglMakeCurrent failed"); return; }
+                current = true;   // stays current on this thread until an event or the surface changes it
                 if (changed) {
-                    int[] v = new int[1];
+                    int[] v = sizeOut;
                     if (egl.eglQuerySurface(display, surface, EGL10.EGL_WIDTH, v) && v[0] > 0) w = v[0];
                     if (egl.eglQuerySurface(display, surface, EGL10.EGL_HEIGHT, v) && v[0] > 0) h = v[0];
                     mRenderer.onSurfaceChanged(gl, w, h);
                 }
                 mRenderer.onDrawFrame(gl);
                 egl.eglSwapBuffers(display, surface);
-                if (mRenderMode == RENDERMODE_CONTINUOUSLY) {   // about 60 frames a second
-                    long now = System.nanoTime(), wait = 16_666_667L - (now - last);
-                    if (wait > 1_000_000L) Thread.sleep(wait / 1_000_000L);
-                    last = System.nanoTime();
+                if (mRenderMode == RENDERMODE_CONTINUOUSLY) {   // paced by the screen's refresh (60 or 120 Hz), as Android's vsync does
+                    lab.droid.Extras x = lab.droid.Extras.Holder.extras;
+                    if (x == null || x.waitVsync() < 0) {
+                        long now = System.nanoTime(), wait = 16_666_667L - (now - last);
+                        if (wait > 1_000_000L) Thread.sleep(wait / 1_000_000L);
+                        last = System.nanoTime();
+                    }
                 }
             }
         }
@@ -191,12 +196,14 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
             createdOnce = true;
         }
         private void destroySurface() {
+            current = false;
             if (surface == null) return;
             egl.eglMakeCurrent(display, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_CONTEXT);
             mSurfaceFactory.destroySurface(egl, display, surface);
             surface = null;
         }
         private void destroyContext() {
+            current = false;
             if (context == null) return;
             mContextFactory.destroyContext(egl, display, context);
             context = null; createdOnce = false;

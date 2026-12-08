@@ -499,6 +499,10 @@ public final class IosExtras implements Extras {
         return surface == null || ((IosGlSurface) surface).bind(c);
     }
     public Gl gl() { return gl; }
+    private IosVsync vsync;
+    private synchronized IosVsync vsync() { if (vsync == null) vsync = new IosVsync(be); return vsync; }
+    public long waitVsync() { return vsync().await(); }
+    public int refreshRate() { return vsync().rate(); }
     public int[] pixels(android.graphics.Bitmap b) {
         int w = b.getWidth(), h = b.getHeight();
         if (w <= 0 || h <= 0) return null;

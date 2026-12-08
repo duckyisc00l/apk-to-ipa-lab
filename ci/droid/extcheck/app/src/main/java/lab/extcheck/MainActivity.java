@@ -274,14 +274,23 @@ public class MainActivity extends Activity {
         }
         static int shader(int type, String src) { int s = GLES20.glCreateShader(type); GLES20.glShaderSource(s, src); GLES20.glCompileShader(s); return s; }
         public void onSurfaceChanged(GL10 g, int w, int h) { GLES20.glViewport(0, 0, w, h); }
+        final java.nio.FloatBuffer v = java.nio.ByteBuffer.allocateDirect(24).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+        long first, last, worst; int frames; boolean timed;
         public void onDrawFrame(GL10 g) {
+            long now = System.nanoTime();
+            if (first == 0) first = now; else { worst = Math.max(worst, now - last); frames++; }
+            last = now;
+            if (!timed && now - first > 3_000_000_000L) {   // frame pacing over 3 seconds, ~1000 GL calls a frame
+                timed = true;
+                double fps = frames / ((now - first) / 1e9);
+                line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps, slowest frame %.1f ms", fps, worst / 1e6));
+            }
             GLES20.glClearColor(0.95f, 0.95f, 0.9f, 1f); GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
-            java.nio.FloatBuffer v = java.nio.ByteBuffer.allocateDirect(24).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
-            v.put(new float[] { -0.6f, -0.6f, 0.6f, -0.6f, 0f, 0.7f }).position(0);
+            v.position(0); v.put(-0.6f).put(-0.6f).put(0.6f).put(-0.6f).put(0f).put(0.7f).position(0);
             GLES20.glUseProgram(prog);
             int p = GLES20.glGetAttribLocation(prog, "p");
-            GLES20.glEnableVertexAttribArray(p); GLES20.glVertexAttribPointer(p, 2, GLES20.GL_FLOAT, false, 0, v);
-            GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, 3);
+            GLES20.glEnableVertexAttribArray(p);
+            for (int i = 0; i < 250; i++) { GLES20.glVertexAttribPointer(p, 2, GLES20.GL_FLOAT, false, 0, v); GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, 3); }
             if (!said) { said = true; int e = GLES20.glGetError(); report("GL frame", e == 0, GLES20.glGetString(GLES20.GL_VERSION) + (e == 0 ? "" : " error " + e)); }
         }
     }

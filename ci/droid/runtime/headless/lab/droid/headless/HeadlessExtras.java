@@ -114,6 +114,8 @@ public final class HeadlessExtras implements Extras {
     }
     public boolean glMakeCurrent(Object context, GlSurface surface) { return true; }
     public Gl gl() { return gl; }
+    public long waitVsync() { return -1; }   // the bench has no display: render threads pace themselves
+    public int refreshRate() { return 60; }
     public int[] pixels(android.graphics.Bitmap b) {
         int w = b.getWidth(), h = b.getHeight();
         if (w <= 0 || h <= 0) return null;
