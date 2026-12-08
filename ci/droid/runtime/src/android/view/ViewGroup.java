@@ -75,7 +75,10 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     }
     public void addView(View child, int w, int h) { LayoutParams p = generateDefaultLayoutParams(); p.width = w; p.height = h; addView(child, -1, p); }
     public void addView(View child, LayoutParams p) { addView(child, -1, p); }
-    public void addView(View child, int index, LayoutParams p) {
+    public void addView(View child, int index, LayoutParams p) { lab$addViewInner(child, index, p, true); }
+    // shared by addView and addViewInLayout; the latter must not call the overridable addView (ViewPager's addView
+    // calls addViewInLayout while laying out, so going back through addView loops until the stack runs out)
+    private void lab$addViewInner(View child, int index, LayoutParams p, boolean relayout) {
         if (child.mParent != null) throw new IllegalStateException("The specified child already has a parent. You must call removeView() on the child's parent first.");
         if (!checkLayoutParams(p)) p = generateLayoutParams(p);
         child.mLayoutParams = p;
@@ -86,9 +89,9 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         if (lab$attached) lab$attachTree(child, true);
         onViewAdded(child);
         if (mHierarchyListener != null) mHierarchyListener.onChildViewAdded(this, child);
-        requestLayout();
+        if (relayout) requestLayout();
     }
-    protected boolean addViewInLayout(View child, int index, LayoutParams p) { addView(child, index, p); return true; }
+    protected boolean addViewInLayout(View child, int index, LayoutParams p) { if (p == null) p = generateDefaultLayoutParams(); lab$addViewInner(child, index, p, false); return true; }
     protected boolean addViewInLayout(View child, int index, LayoutParams p, boolean prevent) { return addViewInLayout(child, index, p); }
     // as Android: attach/detach move a child in and out of the list without the add/remove callbacks
     // (RecyclerView recycles this way; ViewPager2 attaches its RecyclerView so and refuses any other child)
@@ -189,7 +192,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void setDescendantFocusability(int f) {}
     public int getDescendantFocusability() { return FOCUS_BEFORE_DESCENDANTS; }
     public void setMotionEventSplittingEnabled(boolean s) {}
-    public void setLayoutTransition(android.animation.LayoutTransition t) {}
+    private android.animation.LayoutTransition lab$lt; public void setLayoutTransition(android.animation.LayoutTransition t) { lab$lt = t; } public android.animation.LayoutTransition getLayoutTransition() { return lab$lt; }
     public void setAddStatesFromChildren(boolean a) {}
     public void setChildrenDrawingOrderEnabled(boolean e) {}
     public void setTouchscreenBlocksFocus(boolean b) {}

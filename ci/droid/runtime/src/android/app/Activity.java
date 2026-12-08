@@ -239,7 +239,9 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra) { Droid.missing("startIntentSenderForResult"); }
     public final void setResult(int resultCode) { mResultCode = resultCode; mResultData = null; }
     public final void setResult(int resultCode, Intent data) { mResultCode = resultCode; mResultData = data; }
-    public void finish() { if (mFinished) return; mFinished = true; Droid.runOnMain(new Runnable() { public void run() { Droid.finished(Activity.this); } }); }
+    // as Android, the destroy is queued: a finish() inside onCreate (splash screens) lands after create has completed,
+    // so AndroidX's lifecycle has reached CREATED before it is taken down
+    public void finish() { if (mFinished) return; mFinished = true; Droid.be.post(new Runnable() { public void run() { Droid.finished(Activity.this); } }, 0); }
     public void finishAffinity() { for (Activity a : new ArrayList<Activity>(Droid.stack)) a.finish(); }
     public void finishAndRemoveTask() { finishAffinity(); }
     public void finishAfterTransition() { finish(); }

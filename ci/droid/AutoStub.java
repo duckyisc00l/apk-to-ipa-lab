@@ -55,7 +55,13 @@ public class AutoStub {
     /** in the runtime (+JDK), does owner have member (inherited included)? */
     static boolean inRuntime(String owner, String member, Set<String> seen) {
         if (owner == null || !seen.add(owner)) return false;
-        Cls c = rt(owner); if (c == null) return false;
+        Cls c = rt(owner);
+        if (c == null) {   // a class the runtime lacks (generated): look through its android.jar supers for a runtime class that has it
+            Cls a = android.get(owner); if (a == null) return false;
+            if (inRuntime(a.sup, member, seen)) return true;
+            for (String i : a.ifs) if (inRuntime(i, member, seen)) return true;
+            return false;
+        }
         if ((member.indexOf(':') > 0 ? c.fields : c.methods).containsKey(member)) return true;
         if (inRuntime(c.sup, member, seen)) return true;
         for (String i : c.ifs) if (inRuntime(i, member, seen)) return true;
@@ -84,6 +90,7 @@ public class AutoStub {
         for (String[] in : a.inners) if (in[1] != null && in[1].equals(n)) { /* nested classes are generated when used */ }
         // types in its signatures: generated classes must link (RoboVM resolves them lazily, the JVM too); keep it lazy
     }
+    static void sigType(Type t) { if (t.getSort() == Type.ARRAY) t = t.getElementType(); if (t.getSort() == Type.OBJECT) needClass(t.getInternalName()); }
     static void needMember(String owner, String member) {
         if (inRuntime(owner, member, new HashSet<String>())) return;
         String d = declarer(owner, member, new HashSet<String>());
@@ -107,8 +114,15 @@ public class AutoStub {
                 byte[] b; try (InputStream in = z.getInputStream(en)) { b = readAll(in); }
                 new ClassReader(b).accept(new ClassVisitor(Opcodes.ASM9) {
                     public void visit(int v, int acc, String name, String sig, String sup, String[] ifs) { needClass(sup); if (ifs != null) for (String i : ifs) needClass(i); }
+                    // framework types named only in the app's own signatures: reflection (getMethod / getDeclaredMethods,
+                    // as AppCompat's ViewUtils does) resolves every one of them and fails on a class that doesn't exist
+                    public FieldVisitor visitField(int acc, String name, String desc, String sig, Object v) { sigType(Type.getType(desc)); return null; }
                     public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                        for (Type t : Type.getArgumentTypes(desc)) sigType(t);
+                        sigType(Type.getReturnType(desc));
+                        if (ex != null) for (String e2 : ex) needClass(e2);
                         return new MethodVisitor(Opcodes.ASM9) {
+                            public void visitTryCatchBlock(Label a, Label b, Label h, String t) { if (t != null) needClass(t); }
                             String fw(String owner) { for (int i = 0; owner != null && i < 40; i++) { if (framework(owner)) return owner; Cls c = app.get(owner); if (c == null) return null; owner = c.sup; } return null; }
                             public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) { if (owner.startsWith("[")) return; if (fw(owner) != null) { needClass(owner); needMember(owner, n + d); } }
                             public void visitFieldInsn(int op, String owner, String n, String d) { if (fw(owner) != null) { needClass(owner); needMember(owner, n + ":" + d); } }
@@ -136,12 +150,12 @@ public class AutoStub {
             Files.write(f.toPath(), patched); added += e.getValue().size();
         }
         try (PrintWriter w = new PrintWriter(new FileWriter(args[4]))) {
-            w.printf("AUTOSTUB: %d classes generated from android.jar (%d members), %d members added to runtime classes%n%n", genClasses.size(), genMethods, added);
+            w.printf("AUTOSTUB: %d classes generated from android.jar (%d members, %d overrides left to the runtime superclass), %d members added to runtime classes%n%n", genClasses.size(), genMethods - inherited, inherited, added);
             w.println("## Generated classes"); for (String n : genClasses) w.println("- " + n.replace('/', '.'));
             w.println("\n## Added members");
             for (Map.Entry<String, Map<String, M>> e : addMembers.entrySet()) for (String m : e.getValue().keySet()) w.println("- " + e.getKey().replace('/', '.') + "." + m);
         }
-        System.out.printf("autostub: %d classes generated, %d members added%n", genClasses.size(), added);
+        System.out.printf("autostub: %d classes generated (%d overrides inherited from the runtime), %d members added%n", genClasses.size(), inherited, added);
     }
 
     // ---- bytecode ----
@@ -214,6 +228,8 @@ public class AutoStub {
         boolean iface = isInterface(a);
         for (M m : a.methods.values()) {
             if ((m.access & Opcodes.ACC_PRIVATE) != 0 || m.name.equals("<clinit>")) continue;
+            // an override of something a runtime superclass already does (onMeasure, setVisibility...): inherit the real one
+            if (!iface && !m.name.equals("<init>") && (m.access & (Opcodes.ACC_STATIC | Opcodes.ACC_ABSTRACT)) == 0 && inherits(a, m.name + m.desc)) { inherited++; continue; }
             int ma = m.access & ~Opcodes.ACC_NATIVE & ~Opcodes.ACC_FINAL;
             MethodVisitor mv = cw.visitMethod(ma, m.name, m.desc, m.sig, m.ex);
             if ((ma & Opcodes.ACC_ABSTRACT) != 0) { mv.visitEnd(); continue; }
@@ -225,6 +241,16 @@ public class AutoStub {
         }
         cw.visitEnd();
         return cw.toByteArray();
+    }
+    static int inherited = 0;
+    /** does a runtime superclass of this android.jar class implement member (a body, not abstract)? */
+    static boolean inherits(Cls a, String member) {
+        for (String s = a.sup; s != null; ) {
+            Cls c = rt(s);
+            if (c != null) { M m = c.methods.get(member); if (m != null) return (m.access & Opcodes.ACC_ABSTRACT) == 0; s = c.sup; }
+            else { Cls x = android.get(s); if (x == null) return false; s = x.sup; }
+        }
+        return false;
     }
     static int countCtors(Cls a) { int n = 0; for (M m : a.methods.values()) if (m.name.equals("<init>")) n++; return n; }
 
@@ -246,12 +272,14 @@ public class AutoStub {
     }
     static byte[] patch(byte[] b, final String owner, final Collection<M> add) {
         ClassReader cr = new ClassReader(b);
+        final Cls have = read(b);
         final String[] sup = new String[1]; final boolean[] iface = new boolean[1];
         ClassWriter cw = writer();
         cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
             public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { sup[0] = s; iface[0] = (acc & Opcodes.ACC_INTERFACE) != 0; super.visit(Math.max(v, Opcodes.V1_8), acc, name, sig, s, ifs); }
             public void visitEnd() {
                 for (M m : add) {
+                    if ((m.desc.startsWith("(") ? have.methods : have.fields).containsKey(m.desc.startsWith("(") ? m.name + m.desc : m.name + ":" + m.desc)) continue;
                     if (m.desc.startsWith("(")) {
                         int ma = m.access & ~Opcodes.ACC_NATIVE & ~Opcodes.ACC_FINAL & ~Opcodes.ACC_ABSTRACT;
                         MethodVisitor mv = cv.visitMethod(ma, m.name, m.desc, m.sig, m.ex);

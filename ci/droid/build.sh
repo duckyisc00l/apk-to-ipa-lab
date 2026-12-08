@@ -18,15 +18,15 @@ jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|war
 
 robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RVM=/tmp/rvm/robovm-$RVM_VERSION
-  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; curl -sSfL "$MAVEN/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
+  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors "$MAVEN/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
   RL="$RVM/lib"
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
-  [ -f $SQLJ ] || curl -sSfL --retry 3 -o $SQLJ "$MAVEN/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar"
-  [ -f $SLF ] || curl -sSfL --retry 3 -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
+  [ -f $SQLJ ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SQLJ "$MAVEN/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar"
+  [ -f $SLF ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
 }
-asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
+asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
 android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
   local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
   if [ -z "$j" ]; then j=/tmp/android-34.jar; [ -f $j ] || curl -sSfL --retry 3 -o $j https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar || j=""; fi
@@ -78,6 +78,19 @@ PY
   jc -cp "$ASM:$W/compat" -d "$W/compat" "$ROOT/ci/libgdx/compat/Rewrite.java"
   java -cp "$ASM:$W/compat" Rewrite "$RL/robovm-rt.jar" "$W/app-own.jar" "$OUT/compat.md" "$W/jdkrefs.txt" "$W/app.jar" 2>&1 | grep -v "^Picked up" | tail -3 | tee -a "$MD"
   (cd "$W/compat" && zip -qr "$W/app.jar" lab)
+  # 4b. the APK's Java resources (files beside classes.dex: SQL migrations, META-INF/services for ServiceLoader such as
+  #     kotlinx.coroutines' Main dispatcher, properties files): getResourceAsStream and ServiceLoader read them from app.jar
+  python3 - "$APK" "$W/app.jar" <<'PY2' | tee -a "$MD"
+import re, sys, zipfile
+apk, jar = sys.argv[1:3]
+skip = re.compile(r"^(classes\d*\.dex|AndroidManifest\.xml|resources\.arsc|res/|assets/|lib/|r/|META-INF/[^/]+\.(SF|RSA|DSA|EC|MF)$|META-INF/com/android/|stamp-cert-sha256$)")
+have = set(zipfile.ZipFile(jar).namelist()); n = 0
+with zipfile.ZipFile(apk) as z, zipfile.ZipFile(jar, "a", zipfile.ZIP_DEFLATED) as o:
+    for e in z.infolist():
+        if e.is_dir() or skip.match(e.filename) or e.filename in have: continue
+        o.writestr(e.filename, z.read(e.filename)); n += 1
+print(f"java resources: {n} files from the APK added to app.jar")
+PY2
   # 5. coverage: which Android features the app uses that the runtime lacks
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   sed -n '3,25p' "$OUT/coverage.md" >> "$MD"
@@ -88,6 +101,8 @@ headless() {
   rm -rf "$W/rt-headless"; mkdir -p "$W/rt-headless"
   jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java')
   autostub "$W/rt-headless"
+  # Android's org.json is part of the platform; the iPhone build gets it from robovm-rt, the Linux bench needs a copy
+  robovm; (cd "$W/rt-headless" && unzip -qo "$RL/robovm-rt.jar" 'org/json/*' 2>/dev/null) || true
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
   timeout 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF" \

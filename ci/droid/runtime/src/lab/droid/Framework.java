@@ -20,6 +20,17 @@ public final class Framework {
         return id;
     }
 
+    /** the id of android.R.<type>.<name> (from the android.jar table, else made up so lookups by name still agree) */
+    public static int id(String type, String name) {
+        String want = type + "/" + name;
+        for (java.util.Map.Entry<String, Object> e : Res.map(Droid.res.xml.get("android")).entrySet()) if (want.equals(e.getValue())) return Integer.parseInt(e.getKey());
+        for (java.util.Map.Entry<Integer, String> e : LOCAL.entrySet()) if (want.equals(e.getValue())) return e.getKey();
+        if (!type.equals("id")) return 0;   // like Android: an unknown name has no id (ids are made up so views can carry them)
+        int id = 0x7d010000 + (want.hashCode() & 0xffff);
+        LOCAL.put(id, want);
+        return id;
+    }
+
     public static View layout(int id, Context c) {
         String n = name(id);
         if (n == null) return null;

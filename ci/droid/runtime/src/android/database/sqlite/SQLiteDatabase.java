@@ -154,8 +154,17 @@ public final class SQLiteDatabase extends SQLiteClosable {
     public boolean isInMemoryDatabase() { return MEMORY_DB_PATH.equals(mPath); }
     @Override protected void onAllReferencesReleased() { synchronized (lock) { if (mDb != 0) { sql().close(mDb); mDb = 0; } } }
 
-    public void execSQL(String s) { run(s, null, 0); }
-    public void execSQL(String s, Object[] bindArgs) { if (bindArgs == null) throw new IllegalArgumentException("Empty bindArgs"); Object[] a = new Object[bindArgs.length]; for (int i = 0; i < a.length; i++) a[i] = sqlValue(bindArgs[i]); run(s, a, 0); }
+    public void execSQL(String s) { if (!special(s)) run(s, null, 0); }
+    /** like Android's SQLiteSession: BEGIN / COMMIT / END / ROLLBACK run as SQL become the nested transaction calls */
+    private boolean special(String s) {
+        String t = s == null ? "" : s.trim(); if (t.length() < 3) return false;
+        String p = t.substring(0, 3).toUpperCase(java.util.Locale.ROOT);
+        if (p.equals("BEG")) { beginTransaction(); return true; }
+        if (p.equals("COM") || p.equals("END")) { setTransactionSuccessful(); endTransaction(); return true; }
+        if (p.equals("ROL") && !t.toUpperCase(java.util.Locale.ROOT).contains(" TO ")) { endTransaction(); return true; }
+        return false;
+    }
+    public void execSQL(String s, Object[] bindArgs) { if (bindArgs == null) throw new IllegalArgumentException("Empty bindArgs"); if (special(s)) return; Object[] a = new Object[bindArgs.length]; for (int i = 0; i < a.length; i++) a[i] = sqlValue(bindArgs[i]); run(s, a, 0); }
     public void execPerConnectionSQL(String s, Object[] bindArgs) { if (bindArgs == null) execSQL(s); else execSQL(s, bindArgs); }
     public void validateSql(String s, CancellationSignal c) { synchronized (lock) { sql().finish(prepare(s)); } }
     public SQLiteStatement compileStatement(String s) { return new SQLiteStatement(this, s, null); }

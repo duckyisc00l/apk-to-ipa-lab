@@ -54,6 +54,8 @@ public class Window {
     final FrameLayout mContent;
     private LinearLayout mBar;
     private TextView mTitleView, mUp;
+    private ImageView mNavIcon;
+    private Toolbar mBarToolbar;
     private LinearLayout mMenuArea;
     private boolean mBarVisible;
     private final WindowManager.LayoutParams mAttrs = new WindowManager.LayoutParams();
@@ -103,6 +105,17 @@ public class Window {
             }
         }});
         mBar.addView(mUp, new LinearLayout.LayoutParams(-2, -1));
+        // a navigation icon an app sets on the framework bar (through android.R.id.action_bar, see lab$barToolbar)
+        mNavIcon = new ImageView(mContext); mNavIcon.setScaleType(ImageView.ScaleType.CENTER_INSIDE); mNavIcon.setVisibility(View.GONE);
+        mNavIcon.setPadding(Math.round(12 * d), Math.round(14 * d), Math.round(12 * d), Math.round(14 * d));
+        final View.OnClickListener home = new View.OnClickListener() { public void onClick(View v) {
+            if (mContext instanceof android.app.Activity) {
+                android.app.Activity a = (android.app.Activity) mContext;
+                a.lab$menuItemSelected(new LabMenu.Item(new LabMenu(a), 16908332, 0, ""));
+            }
+        }};
+        mNavIcon.setOnClickListener(home);
+        mBar.addView(mNavIcon, 0, new LinearLayout.LayoutParams(Math.round(56 * d), -1));
         mTitleView = new TextView(mContext); mTitleView.setTextSize(20); mTitleView.setTextColor(fg); mTitleView.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         mTitleView.setMaxLines(1); mTitleView.setPadding(Math.round(12 * d), 0, 0, 0);
         if (mContext instanceof android.app.Activity) mTitleView.setText(((android.app.Activity) mContext).getTitle());
@@ -110,6 +123,16 @@ public class Window {
         mMenuArea = new LinearLayout(mContext); mMenuArea.setGravity(Gravity.CENTER_VERTICAL);
         mBar.addView(mMenuArea, new LinearLayout.LayoutParams(-2, -1));
         mFrame.addView(mBar, 0, new LinearLayout.LayoutParams(-1, Math.round(56 * d)));
+        // Android's Material bar is a Toolbar with id android:id/action_bar; apps find it by that id and call Toolbar methods
+        mBarToolbar = new Toolbar(mContext) {
+            @Override public void setNavigationIcon(Drawable icon) { mNavIcon.setImageDrawable(icon); mNavIcon.setVisibility(icon == null ? View.GONE : View.VISIBLE); if (icon != null) mUp.setVisibility(View.GONE); }
+            @Override public void setNavigationOnClickListener(View.OnClickListener l) { if (l != null) { mNavIcon.setOnClickListener(l); mUp.setOnClickListener(l); } }
+            @Override public void setTitle(CharSequence t) { if (mContext instanceof android.app.Activity) ((android.app.Activity) mContext).setTitle(t); else mTitleView.setText(t); }
+            @Override public CharSequence getTitle() { return mTitleView.getText(); }
+            @Override public void setTitleTextColor(int c) { mTitleView.setTextColor(c); mUp.setTextColor(c); }
+        };
+        mBarToolbar.setId(Framework.id("id", "action_bar")); mBarToolbar.setVisibility(View.GONE);
+        mDecor.addView(mBarToolbar, new FrameLayout.LayoutParams(0, 0));
         if (mStatusColor == 0) mStatusColor = primary;
     }
     static boolean lab$isLight(int c) { int r = (c >> 16) & 0xff, g = (c >> 8) & 0xff, b = c & 0xff; return (r * 299 + g * 587 + b * 114) / 1000 > 160; }
@@ -250,7 +273,8 @@ public class Window {
     public void setSustainedPerformanceMode(boolean e) {}
     public void setHideOverlayWindows(boolean h) {}
     public void setNavigationBarContrastEnforced() {}
-    public WindowInsetsController getInsetsController() { return new WindowInsetsController(); }
+    private WindowInsetsController mInsetsController;
+    public WindowInsetsController getInsetsController() { if (mInsetsController == null) mInsetsController = new WindowInsetsController.Lab(); return mInsetsController; }
     public boolean superDispatchTouchEvent(MotionEvent e) { return mDecor.dispatchTouchEvent(e); }
     public boolean superDispatchKeyEvent(KeyEvent e) { return false; }
     public boolean superDispatchKeyShortcutEvent(KeyEvent e) { return false; }

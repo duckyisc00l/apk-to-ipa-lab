@@ -14,6 +14,8 @@ public class CtorFix {
     static final Map<String, String> sup = new HashMap<String, String>();
     static final Map<String, Set<String>> ctors = new HashMap<String, Set<String>>();
     static final Map<String, Set<String>> want = new TreeMap<String, Set<String>>();
+    static final Set<String> ifaces = new HashSet<String>();
+    static final Set<String> badRef = new HashSet<String>();   // app classes holding a call whose interface flag is wrong
 
     public static void main(String[] a) throws Exception {
         Map<String, byte[]> files = new LinkedHashMap<String, byte[]>();
@@ -27,17 +29,25 @@ public class CtorFix {
             if (!f.getKey().endsWith(".class")) continue;
             new ClassReader(f.getValue()).accept(new ClassVisitor(Opcodes.ASM9) {
                 String me;
-                public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { me = name; sup.put(name, s); ctors.put(name, new HashSet<String>()); }
+                public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { me = name; sup.put(name, s); ctors.put(name, new HashSet<String>()); if ((acc & Opcodes.ACC_INTERFACE) != 0) ifaces.add(name); }
                 public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
                     if (name.equals("<init>")) ctors.get(me).add(desc);
                     return new MethodVisitor(Opcodes.ASM9) {
                         public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
                             if (op == Opcodes.INVOKESPECIAL && n.equals("<init>")) want.computeIfAbsent(owner, k -> new TreeSet<String>()).add(d);
+                            calls.add(me + " " + owner + " " + itf);
                         }
                     };
                 }
             }, ClassReader.SKIP_FRAMES);
         }
+        // dex has one method-reference kind; dex2jar marks some calls on an interface (Kotlin default methods, statics)
+        // as class Methodrefs, which the JVM rejects with IncompatibleClassChangeError. Set the flag from the owner.
+        for (String c : calls) { String[] p = c.split(" "); Boolean i = isIface(p[1]); if (i == null) continue;
+            if (i != Boolean.parseBoolean(p[2])) badRef.add(p[0]); }
+        int fixedRefs = 0;
+        for (String c : badRef) { int[] k = {0}; files.put(c + ".class", fixItf(files.get(c + ".class"), k)); fixedRefs += k[0]; }
+        if (fixedRefs > 0) System.out.println("ctorfix: " + fixedRefs + " interface-method calls fixed in " + badRef.size() + " classes");
         // which app classes lack a constructor someone calls (and their app superclasses down the chain)
         Map<String, Set<String>> add = new TreeMap<String, Set<String>>();
         for (Map.Entry<String, Set<String>> w : want.entrySet())
@@ -58,6 +68,40 @@ public class CtorFix {
         Set<String> have = ctors.get(c);
         if (have == null || have.contains(d)) return;                         // not the app's (framework/JDK), or present
         if (add.computeIfAbsent(c, k -> new TreeSet<String>()).add(d)) need(sup.get(c), d, add);
+    }
+    static final Set<String> calls = new HashSet<String>();
+    static final Map<String, Boolean> jdk = new HashMap<String, Boolean>();
+    /** whether owner is an interface: the app's own classes, and the JDK's java.* / javax.* (same on MobiVM); else unknown */
+    static Boolean isIface(String owner) {
+        if (ctors.containsKey(owner)) return ifaces.contains(owner);
+        if (!owner.startsWith("java/") && !owner.startsWith("javax/")) return null;
+        if (!jdk.containsKey(owner)) {
+            Boolean r = null;
+            try { r = Class.forName(owner.replace('/', '.'), false, ClassLoader.getSystemClassLoader()).isInterface(); } catch (Throwable t) {}
+            jdk.put(owner, r);
+        }
+        return jdk.get(owner);
+    }
+    static byte[] fixItf(byte[] b, final int[] k) {
+        ClassReader cr = new ClassReader(b);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                return new MethodVisitor(Opcodes.ASM9, super.visitMethod(acc, name, desc, sig, ex)) {
+                    public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
+                        Boolean known = isIface(owner);
+                        if (known != null) {
+                            boolean i = known;
+                            if (i != itf) { k[0]++; itf = i;
+                                if (i && op == Opcodes.INVOKEVIRTUAL) op = Opcodes.INVOKEINTERFACE;
+                                else if (!i && op == Opcodes.INVOKEINTERFACE) op = Opcodes.INVOKEVIRTUAL; }
+                        }
+                        super.visitMethodInsn(op, owner, n, d, itf);
+                    }
+                };
+            }
+        }, 0);
+        return cw.toByteArray();
     }
     static byte[] addCtors(byte[] b, final String owner, final String s, final Set<String> descs) {
         ClassReader cr = new ClassReader(b);
