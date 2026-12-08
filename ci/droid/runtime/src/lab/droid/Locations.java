@@ -13,7 +13,7 @@ public final class Locations {
     static final class Sub { Sink sink; int accuracy; long interval, minInterval; float minDistance; Location last; long lastMs; int left = Integer.MAX_VALUE; String provider; }
     private static final Map<Object, Sub> sSubs = new LinkedHashMap<Object, Sub>();
     private static Object sHandle; private static int sAccuracy = -1; private static long sInterval = -1;
-    private static Location sLast;
+    private static Location sLast; private static double[] sLastV; private static long sLastAt; private static Thread sRepeat;
 
     static Extras ex() { return Extras.Holder.extras; }
     public static boolean available() { return ex() != null; }
@@ -40,7 +40,7 @@ public final class Locations {
         Extras x = ex(); if (x == null) return;
         int acc = Integer.MAX_VALUE; long iv = Long.MAX_VALUE;
         for (Sub s : sSubs.values()) { acc = Math.min(acc, s.accuracy); iv = Math.min(iv, s.interval); }
-        if (sSubs.isEmpty()) { if (sHandle != null) { x.stopLocation(sHandle); sHandle = null; sAccuracy = -1; sInterval = -1; } return; }
+        if (sSubs.isEmpty()) { if (sHandle != null) { x.stopLocation(sHandle); sHandle = null; sAccuracy = -1; sInterval = -1; } sLastV = null; return; }   // a later stream repeats only its own fixes
         if (sHandle != null && acc == sAccuracy && iv == sInterval) return;
         if (sHandle != null) x.stopLocation(sHandle);
         sAccuracy = acc; sInterval = iv;
@@ -48,11 +48,34 @@ public final class Locations {
             public void location(double[] v, long t) { deliver(v, t); }
             public void error(String why) { fail(why); }
         }, acc, iv);
+        repeat();
+    }
+    /**
+     * Core Location only speaks when the position changes; Android's providers keep giving a fix every interval while
+     * the phone sits still, and apps count on that (a "waiting for 2 fixes" screen, a run tracker's clock). So while a
+     * stream is on, the last fix is given again, with the time now, once an interval passes with nothing new.
+     * One sleeping thread, only while someone is listening.
+     */
+    private static void repeat() {
+        if (sRepeat != null) return;
+        sRepeat = new Thread("droid-location-repeat") { public void run() {
+            while (true) {
+                long iv; double[] v = null;
+                synchronized (Locations.class) {
+                    if (sHandle == null) { sRepeat = null; return; }
+                    iv = sInterval > 0 ? Math.max(500, sInterval) : 1000;
+                    if (sLastV != null && System.currentTimeMillis() - sLastAt >= iv) v = sLastV;
+                }
+                if (v != null) deliver(v, System.currentTimeMillis());
+                try { Thread.sleep(iv); } catch (InterruptedException e) { synchronized (Locations.class) { sRepeat = null; } return; }
+            }
+        }};
+        sRepeat.setDaemon(true); sRepeat.start();
     }
     static void deliver(double[] v, long t) {
         List<Object[]> out = new ArrayList<Object[]>();
         synchronized (Locations.class) {
-            Location base = Location.lab$of("fused", v, t); sLast = base;
+            Location base = Location.lab$of("fused", v, t); sLast = base; sLastV = v; sLastAt = System.currentTimeMillis();
             long now = t > 0 ? t : System.currentTimeMillis();   // throttle on the fixes' own times
             for (Iterator<Map.Entry<Object, Sub>> it = sSubs.entrySet().iterator(); it.hasNext(); ) {
                 Sub s = it.next().getValue();

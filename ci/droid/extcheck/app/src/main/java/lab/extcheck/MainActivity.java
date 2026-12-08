@@ -341,6 +341,10 @@ public class MainActivity extends Activity {
                     line("INFO", "GL frame rate", String.format(java.util.Locale.ROOT, "%.0f fps over 3 s (%d frames), slowest frame %.1f ms", fps, frames, worst / 1e6));
                     // the bridge's own cost: CPU time spent in this method's ~506 GL calls (the GPU work runs later, at the swap)
                     if (drawn > 0) line("INFO", "GL call cost", String.format(java.util.Locale.ROOT, "%.2f ms per frame for 506 GL calls (%.1f us a call)", drawNs / 1e6 / drawn, drawNs / 1e3 / drawn / 506));
+                    // the bridge alone: a call the driver answers from its own state, so what's left is the trip from Java to it
+                    long b0 = System.nanoTime(); boolean on = false;
+                    for (int i = 0; i < 10000; i++) on ^= GLES20.glIsEnabled(GLES20.GL_BLEND);
+                    line("INFO", "GL bridge cost", String.format(java.util.Locale.ROOT, "%.0f ns a call (10,000 glIsEnabled calls%s)", (System.nanoTime() - b0) / 10000.0, on ? "" : ""));
                 }
             }
             last = now;
