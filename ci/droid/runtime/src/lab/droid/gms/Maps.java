@@ -117,6 +117,7 @@ public final class Maps {
                 case 7: case 8: Gms.flag("Street View: not available on iPhone (Apple's Look Around has no equivalent here)"); return false;
                 case 9: ret(r, 2); return true;                                                          // getRendererType: LATEST
                 case 10: d.readStrongBinder(); d.readInt(); ret(r); return true;                         // logInitialization
+                case 11: d.readStrongBinder(); ret(r); return true;                                      // init with the app's Context (LATEST renderer)
             }
             return false;
         }
