@@ -44,7 +44,7 @@ public final class IosBackend implements Backend {
     public File dataDir() { return data; }
     public File bundleDir() { return bundle; }
     public void setOnBack(Runnable r) { back = r; }
-    public void log(String line) { System.err.println(line); Foundation.log("%@", new NSString(line)); }
+    public void log(String line) { Foundation.log("%@", new NSString(line)); }
 
     public float[] measureText(String text, float sizePx, boolean bold, int maxW, int maxLines) { return Painter.measure(text, sizePx, bold, maxW, maxLines, WIDTH); }
     final Painter.Width WIDTH = new Painter.Width() { public float width(String s, float z, boolean b) { return CgCanvas.width(s, z, b, density); } };
@@ -71,6 +71,8 @@ public final class IosBackend implements Backend {
     public boolean isLandscape() { return vc.getView().getBounds().getWidth() > vc.getView().getBounds().getHeight(); }
     public void notify(int id, String title, String text, long delayMs) { Notifications.show(id, title, text, delayMs); }
     public void cancelNotification(int id) { Notifications.cancel(id); }
+    private Sql sql;
+    public Sql sql() { if (sql == null) sql = new NativeSql(); return sql; }
     public void keepAwake(boolean on) { UIApplication.getSharedApplication().setIdleTimerDisabled(on); }
 
     private static final Map<String, UIImage> IMAGES = new LinkedHashMap<String, UIImage>(64, 0.75f, true) {

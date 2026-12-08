@@ -69,6 +69,8 @@ public final class HeadlessBackend implements Backend {
     public boolean isLandscape() { return orientation.equals("landscape"); }
     public void notify(int id, String title, String text, long delayMs) { notes.add("notify " + title + ": " + text); log("headless: notification " + title + " / " + text); }
     public void cancelNotification(int id) {}
+    private final Sql sql = new JdbcSql();
+    public Sql sql() { return sql; }
     public void keepAwake(boolean on) {}
     public int[] imageSize(String path) {
         try { BufferedImage i = javax.imageio.ImageIO.read(new File(path)); return i == null ? null : new int[] { i.getWidth(), i.getHeight() }; }

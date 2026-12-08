@@ -440,7 +440,7 @@ public class View {
     }
     protected void onLayout(boolean changed, int l, int t, int r, int b) {}
     protected void onSizeChanged(int w, int h, int ow, int oh) {}
-    public void requestLayout() { lab$layoutNeeded = true; if (mParent != null) mParent.requestLayout(); else if (lab$attached) Droid.requestLayout(); }
+    public void requestLayout() { lab$layoutNeeded = true; if (mParent != null) mParent.requestLayout(); else if (lab$attached || this == Droid.screen) Droid.requestLayout(); }
     public void forceLayout() { lab$layoutNeeded = true; }
     public void addOnLayoutChangeListener(OnLayoutChangeListener l) { if (mLayoutListeners == null) mLayoutListeners = new ArrayList<OnLayoutChangeListener>(); mLayoutListeners.add(l); }
     public void removeOnLayoutChangeListener(OnLayoutChangeListener l) { if (mLayoutListeners != null) mLayoutListeners.remove(l); }

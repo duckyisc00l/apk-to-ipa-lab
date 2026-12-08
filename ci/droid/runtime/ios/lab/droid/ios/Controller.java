@@ -22,12 +22,25 @@ final class Controller extends UIViewController {
         v.setBackgroundColor(UIColor.white());
         v.addSubview(statusBar); v.addSubview(navBar); v.addSubview(content);
         content.setClipsToBounds(true);
-        UIScreenEdgePanGestureRecognizer edge = new UIScreenEdgePanGestureRecognizer(new UIGestureRecognizer.OnGestureListener() {
+        // Android's Back: a swipe in from the left edge. A pan recogniser on the whole screen sees touches before the
+        // app's views, so it wins even over views that take every touch (games, drawing views); it only starts for drags
+        // that begin within 24 points of the left edge and go right.
+        final UIPanGestureRecognizer edge = new UIPanGestureRecognizer(new UIGestureRecognizer.OnGestureListener() {
             @Override public void onGesture(UIGestureRecognizer g) {
-                if (g.getState() == UIGestureRecognizerState.Ended && be != null && be.back != null) be.guard(be.back);
+                if (g.getState() != UIGestureRecognizerState.Ended) return;
+                CGPoint t = ((UIPanGestureRecognizer) g).getTranslation(getView());
+                if (t.getX() > 60 && Math.abs(t.getY()) < t.getX() && be != null && be.back != null) be.guard(be.back);
             }
         });
-        edge.setEdges(UIRectEdge.Left);
+        edge.setDelegate(new UIGestureRecognizerDelegateAdapter() {
+            @Override public boolean shouldBegin(UIGestureRecognizer g) {
+                UIPanGestureRecognizer p = (UIPanGestureRecognizer) g;
+                CGPoint at = p.getLocationInView(getView()), t = p.getTranslation(getView());
+                double startX = at.getX() - t.getX() - getView().getSafeAreaInsets().getLeft();
+                return startX < 24 && t.getX() > Math.abs(t.getY());
+            }
+        });
+        edge.setCancelsTouchesInView(true);
         v.addGestureRecognizer(edge);
         // the keyboard: lift the content so the focused field stays visible (Android's adjustResize)
         UIWindow.Notifications.observeKeyboardWillChangeFrame(new VoidBlock1<UIKeyboardAnimation>() {

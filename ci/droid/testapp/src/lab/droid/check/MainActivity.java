@@ -58,6 +58,9 @@ public class MainActivity extends Activity {
         findViewById(R.id.open_list).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { startActivityForResult(new Intent(MainActivity.this, PickActivity.class), 7); }
         });
+        findViewById(R.id.open_notes).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { startActivity(new Intent(MainActivity.this, NotesActivity.class)); }
+        });
         findViewById(R.id.open_draw).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { startActivity(new Intent(MainActivity.this, DrawActivity.class)); }
         });

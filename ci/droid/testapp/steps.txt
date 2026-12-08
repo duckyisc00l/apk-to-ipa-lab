@@ -46,3 +46,24 @@ tap text:About
 expect text:Lab Check lab.droid.check
 tap text:OK
 shot 07-end
+tap text:Notes
+wait 500
+expect text:First note from SQLite
+expect text:Stars: 3
+expect text:1 note, version 2
+type class:EditText Milk and bread
+tap text:Add note
+wait 300
+expect text:Milk and bread
+expect text:2 notes, version 2
+shot 08-notes
+long text:First note from SQLite
+wait 300
+expectnot text:First note from SQLite
+expect text:1 note, version 2
+back
+wait 300
+tap text:Notes
+wait 300
+expect text:Milk and bread
+shot 09-notes-again

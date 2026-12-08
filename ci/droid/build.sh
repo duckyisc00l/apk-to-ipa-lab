@@ -21,6 +21,11 @@ robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   [ -d "$RVM" ] || { mkdir -p /tmp/rvm; curl -sSfL "$MAVEN/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
   RL="$RVM/lib"
 }
+sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
+  SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
+  [ -f $SQLJ ] || curl -sSfL --retry 3 -o $SQLJ "$MAVEN/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar"
+  [ -f $SLF ] || curl -sSfL --retry 3 -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
+}
 asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
 android_jar() { ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true; }
 
@@ -65,11 +70,12 @@ PY
 }
 
 headless() {
+  sqlitejdbc
   rm -rf "$W/rt-headless"; mkdir -p "$W/rt-headless"
   jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java')
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
-  timeout 300 java -Xmx2g -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar" \
+  timeout 300 java -Xmx2g -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
@@ -158,6 +164,7 @@ P
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
     <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework>
   </frameworks>
+  <libs><lib>sqlite3</lib></libs>
 </config>
 X
   BID="com.duckyisc00l.$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)"

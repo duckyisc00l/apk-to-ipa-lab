@@ -28,6 +28,9 @@ final class HNode extends Node {
         if (kind.equals("check") || kind.equals("switch") || kind.equals("radio")) b.append(checked ? " (on)" : " (off)");
         if (bg != null && (bg.color >>> 24) != 0) b.append(" bg=#").append(Integer.toHexString(bg.color));
         if (image != null) b.append(" img=").append(new File(image).getName());
+        if (alpha < 1) b.append(" alpha=").append(alpha);
+        if (sx != 0 || sy != 0) b.append(" scrolled=").append(sx).append(',').append(sy);
+        if (scaleX != 1 || scaleY != 1 || rot != 0) b.append(" transform=").append(scaleX).append('/').append(scaleY).append('/').append(rot);
         b.append('\n');
         for (HNode k : children()) k.dump(b, depth + 1);
     }

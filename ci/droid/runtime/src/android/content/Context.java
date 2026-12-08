@@ -75,6 +75,11 @@ public abstract class Context {
     public File getDir(String name, int mode) { return dir("app_" + name); }
     public File getDatabasePath(String name) { if (name.startsWith("/")) return new File(name); return new File(dir("databases"), name); }
     public String[] databaseList() { return dir("databases").list(); }
+    public android.database.sqlite.SQLiteDatabase openOrCreateDatabase(String name, int mode, android.database.sqlite.SQLiteDatabase.CursorFactory f) { return openOrCreateDatabase(name, mode, f, null); }
+    public android.database.sqlite.SQLiteDatabase openOrCreateDatabase(String name, int mode, android.database.sqlite.SQLiteDatabase.CursorFactory f, android.database.DatabaseErrorHandler h) {
+        return android.database.sqlite.SQLiteDatabase.openDatabase(getDatabasePath(name).getPath(), f, android.database.sqlite.SQLiteDatabase.CREATE_IF_NECESSARY | ((mode & 8) != 0 ? android.database.sqlite.SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING : 0), h);
+    }
+    public boolean moveDatabaseFrom(Context source, String name) { return false; }
     public boolean deleteDatabase(String name) { return getDatabasePath(name).delete(); }
     public File getFileStreamPath(String name) { return new File(getFilesDir(), name); }
     public FileInputStream openFileInput(String name) throws FileNotFoundException { return new FileInputStream(new File(getFilesDir(), name)); }

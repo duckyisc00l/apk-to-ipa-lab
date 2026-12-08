@@ -42,4 +42,6 @@ public interface Backend {
     void keepAwake(boolean on);
     /** load an image file and return {width, height} in pixels, or null */
     int[] imageSize(String path);
+    /** the SQLite engine (android.database.sqlite runs on it) */
+    Sql sql();
 }
