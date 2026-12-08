@@ -115,7 +115,14 @@ def convert(apk, name="", repo=None, go=True):
     r = call("POST", f"/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches",
              {"ref": "main", "inputs": inputs, "return_run_details": True})
     if r.get("workflow_run_id"):
-        run = call("GET", f"/repos/{repo}/actions/runs/{r['workflow_run_id']}")
+        for i in range(10):  # a brand-new run can take a few seconds to show up
+            try:
+                run = call("GET", f"/repos/{repo}/actions/runs/{r['workflow_run_id']}")
+                break
+            except Apk2IpaError:
+                if i == 9:
+                    return {"run_id": r["workflow_run_id"], "run_url": r.get("html_url", ""), "status": "queued"}
+                time.sleep(3)
     else:  # older API: find the run we just started
         title = f"APK to IPA: {name or apk or 'newest inbox file'}"
         run = None
@@ -141,7 +148,11 @@ def result_of(repo, jobs):
     """The deliver job's JSON line (a check-run annotation titled apk2ipa-result), or None."""
     for j in jobs:
         if j["name"] == "deliver" and j.get("conclusion"):
-            for a in call("GET", f"/repos/{repo}/check-runs/{j['id']}/annotations?per_page=50"):
+            try:  # needs Checks: read on a fine-grained token; without it the release lookup below still finds the IPA
+                notes = call("GET", f"/repos/{repo}/check-runs/{j['id']}/annotations?per_page=50")
+            except Apk2IpaError:
+                return None
+            for a in notes:
                 if a.get("title") == "apk2ipa-result":
                     try:
                         return json.loads(a["message"])
