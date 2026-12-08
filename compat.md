@@ -1,0 +1,50 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 19 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x8
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x11
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/util/Optional  x4
+- class not in rt  java/util/OptionalDouble  x4
+- class not in rt  java/util/OptionalInt  x4
+- class not in rt  java/util/OptionalLong  x4
+- class not in rt  java/util/PrimitiveIterator$OfDouble  x6
+- class not in rt  java/util/PrimitiveIterator$OfInt  x6
+- class not in rt  java/util/PrimitiveIterator$OfLong  x6
+- class not in rt  java/util/Spliterator  x30
+- class not in rt  java/util/Spliterator$OfDouble  x9
+- class not in rt  java/util/Spliterator$OfInt  x9
+- class not in rt  java/util/Spliterator$OfLong  x9
+- class not in rt  java/util/Spliterator$OfPrimitive  x4
+- class not in rt  java/util/function/BiConsumer  x13
+- class not in rt  java/util/function/BiFunction  x15
+- class not in rt  java/util/function/BiPredicate  x6
+- class not in rt  java/util/function/BinaryOperator  x7
+- class not in rt  java/util/function/BooleanSupplier  x1
+- class not in rt  java/util/function/Consumer  x87
+- class not in rt  java/util/function/DoubleBinaryOperator  x2
+- class not in rt  java/util/function/DoubleConsumer  x17
+- class not in rt  java/util/function/DoubleFunction  x3
+- class not in rt  java/util/function/Function  x29
+- class not in rt  java/util/function/IntBinaryOperator  x2
+- class not in rt  java/util/function/IntConsumer  x18
+- class not in rt  java/util/function/IntFunction  x14
+- class not in rt  java/util/function/IntPredicate  x11
+- class not in rt  java/util/function/IntSupplier  x2
+- class not in rt  java/util/function/LongBinaryOperator  x2
+- class not in rt  java/util/function/LongConsumer  x18
+- class not in rt  java/util/function/LongFunction  x4
+- class not in rt  java/util/function/ObjDoubleConsumer  x1
+- class not in rt  java/util/function/ObjIntConsumer  x1
+- class not in rt  java/util/function/ObjLongConsumer  x1
+- class not in rt  java/util/function/Predicate  x17
+- class not in rt  java/util/function/Supplier  x18
+- class not in rt  java/util/function/ToDoubleFunction  x3
+- class not in rt  java/util/function/ToIntFunction  x3
+- class not in rt  java/util/function/ToLongFunction  x3
+- class not in rt  java/util/stream/BaseStream  x28
+- class not in rt  java/util/stream/Collector  x5
+- class not in rt  java/util/stream/DoubleStream  x39
+- class not in rt  java/util/stream/IntStream  x41
+- class not in rt  java/util/stream/LongStream  x40
+- class not in rt  java/util/stream/Stream  x34

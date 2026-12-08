@@ -1,0 +1,45 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289]
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view m #fragment_wrap [0,0 1170x2289]
+          view m [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,184 1002x1920] bg=#ffffffff
+      view LinearLayout [0,0 1002x1920]
+        view FrameLayout [0,0 1002x1920]
+          view SizeListenerFrameLayout [0,0 1002x1920]
+            view View #blue_fill [0,0 1002x1] bg=#ff50d5ed transform=1.0/1650.0/0.0
+            view FrameLayout #art_container [-39,0 1080x1920] transform=0.92777777/0.92777777/0.0
+              image ImageView #art_clouds [-81,111 1242x1623] img=splash_art_layer0.png alpha=0.3
+              image ImageView #art_plane_elephant [-152,552 737x218] img=splash_art_layer4.png alpha=0.3
+              image ImageView #art_right_hill [834,732 453x529] img=splash_art_layer1.png
+              image ImageView #art_left_hill [-132,756 592x461] img=splash_art_layer2.png
+              image ImageView #art_center_hill [-60,720 1200x1038] img=splash_art_layer3.png
+            view View #green_fill [0,1919 1002x1] bg=#ff478e6a transform=1.0/270.0/0.0
+            view LinearLayout [0,0 1002x1920]
+              image ImageView [51,96 900x234] img=splash_logo.png
+              view Space [0,330 1x1002]
+              view FrameLayout [0,1332 1002x144]
+                button ProgressBarButton #btn_join_default_server [48,0 906x144] "Join mastodon.social"
+              button Button #btn_get_started [48,1500 906x144] "Pick another server"
+              view LinearLayout [48,1668 906x60]
+                view View [0,28 401x3] bg=#b2ffffff
+                label TextView [425,0 55x60] "OR"
+                view View [504,28 402x3] bg=#b2ffffff
+              view LinearLayout [24,1728 954x192]
+                button Button #btn_learn_more [24,24 429x144] "Learn more"
+                button Button #btn_log_in [501,24 429x144] "Log in"
+
+# drawn (screen position and size)
+image [9,356 1152x1506]
+image [-55,765 680x202]
+image [858,932 420x491]
+image [-38,955 549x427]
+image [31,921 1108x963]
+image [135,283 900x228]
+text 'Join mastodon.social' [379,1560 414x42]
+text 'Pick another server' [403,1728 365x42]
+text 'OR' [557,1849 55x42]
+text 'Learn more' [240,1980 214x42]
+text 'Log in' [766,1980 116x42]
