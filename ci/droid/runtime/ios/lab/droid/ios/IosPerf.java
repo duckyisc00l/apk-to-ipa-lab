@@ -1,0 +1,74 @@
+package lab.droid.ios;
+
+import java.util.concurrent.TimeUnit;
+import lab.droid.Droid;
+import lab.droid.Frames;
+import org.robovm.apple.dispatch.DispatchQueue;
+
+/**
+ * Smoothness probe, only when the app is started with DROID_PERF=1 (the lab's Simulator runs do this; a normal launch
+ * costs one boolean check). It does not trust the display link (a Simulator with no window on screen slows it to about
+ * 1 Hz): a heartbeat on the main queue every 4 ms finds every stall of the main thread, which is what a person feels
+ * as a dropped frame. Once a second while the app draws, it logs the frames the runtime drew, stalls past one 60 Hz
+ * frame (16.7 ms) and past three, the longest, and the runtime's own work per frame (animations, scrolling, layout).
+ * It also logs launch to first frame (DROID_LAUNCH_MS is the launch time the lab passes in) and each tap's time to the
+ * next drawn frame.
+ */
+final class IosPerf {
+    static final boolean ON = "1".equals(System.getenv("DROID_PERF"));
+    static final long MAIN_MS = System.currentTimeMillis();
+    private static boolean started, first;
+    private static long last, windowStart, framesSeen, longest, longestAll;
+    private static int stalls, bigStalls, stallsAll, bigAll, seconds;
+    private static long workNs, workMax, workMaxAll; private static int work;
+    private static long tapAt, tapFrame;
+    private static final Runnable BEAT = new Runnable() { public void run() { beat(); } };
+
+    static void start() {
+        if (!ON || started) return;
+        started = true;
+        DispatchQueue.getMainQueue().async(BEAT);
+    }
+
+    /** the runtime's work in one frame (called by the backend around Frames' pass) */
+    static void work(long ns) { workNs += ns; work++; if (ns > workMax) workMax = ns; }
+    /** a tap ended: time it to the next frame the runtime draws */
+    static void tap() { tapAt = System.nanoTime(); tapFrame = Frames.count; }
+
+    private static void beat() {
+        long t = System.nanoTime();
+        try { check(t); } catch (Throwable e) { Droid.log("perf: probe error " + e); }
+        DispatchQueue.getMainQueue().after(4, TimeUnit.MILLISECONDS, BEAT);
+    }
+    private static void check(long t) {
+        if (!first && Droid.layouts > 0) {
+            first = true;
+            String launch = System.getenv("DROID_LAUNCH_MS");
+            long now = System.currentTimeMillis(), at = -1;
+            try { if (launch != null) at = Long.parseLong(launch.trim()); } catch (NumberFormatException ignored) {}
+            Droid.log("perf: first frame " + (at > 0 ? (now - at) + " ms after launch, " : "") + (now - MAIN_MS) + " ms after main()");
+        }
+        if (tapAt != 0 && (Frames.count > tapFrame || t - tapAt > 300000000L)) {
+            Droid.log("perf: tap to frame " + (t - tapAt) / 100000 / 10.0 + " ms");
+            tapAt = 0;
+        }
+        if (last == 0) { last = windowStart = t; framesSeen = Frames.count; return; }
+        long gap = t - last; last = t;
+        if (gap > 16700000L) { stalls++; stallsAll++; }
+        if (gap > 50000000L) { bigStalls++; bigAll++; }
+        if (gap > longest) longest = gap;
+        if (t - windowStart >= 1000000000L) {
+            long drawn = Frames.count - framesSeen;
+            if (drawn > 0) {   // only seconds in which the app drew something
+                seconds++;
+                if (longest > longestAll) longestAll = longest;
+                if (workMax > workMaxAll) workMaxAll = workMax;
+                Droid.log("perf: " + drawn + " frames, main thread stalls " + stalls + " over 16.7 ms, " + bigStalls + " over 50 ms, longest "
+                    + longest / 100000 / 10.0 + " ms, runtime work " + (work == 0 ? 0 : workNs / work / 1000) + " us avg, " + workMax / 1000 + " us max"
+                    + " | so far " + seconds + " s drawing, " + stallsAll + " stalls, " + bigAll + " over 50 ms, longest " + longestAll / 100000 / 10.0
+                    + " ms, work max " + workMaxAll / 1000 + " us");
+            }
+            windowStart = t; stalls = 0; bigStalls = 0; longest = 0; workNs = 0; work = 0; workMax = 0; framesSeen = Frames.count;
+        }
+    }
+}

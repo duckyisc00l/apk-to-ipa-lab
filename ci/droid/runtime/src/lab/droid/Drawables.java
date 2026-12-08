@@ -41,6 +41,7 @@ public final class Drawables {
             float bucket = m.get("d") == null ? Droid.res.density() : ((Number) m.get("d")).floatValue();
             float scale = bucket <= 0 ? 1 : Droid.res.density() / bucket;
             Drawable img = new BitmapDrawable(null, Bitmap.lab$file(path, Math.max(1, Math.round(wh[0] * scale)), Math.max(1, Math.round(wh[1] * scale))));
+            if (Boolean.TRUE.equals(m.get("animated"))) return new android.graphics.drawable.AnimatedVectorDrawable(img);
             return Boolean.TRUE.equals(m.get("vector")) ? new VectorDrawable(img) : img;
         }
         if (m.get("tag") != null) return fromXml(m);
@@ -121,7 +122,7 @@ public final class Drawables {
             Droid.missing("vector drawable that wasn't turned into an image at build time");
             GradientDrawable g = new GradientDrawable(); g.setColor(0);
             g.setSize(Math.round(Droid.res.dimen(nz(a(at, "width"), "24dp"))), Math.round(Droid.res.dimen(nz(a(at, "height"), "24dp"))));
-            return new VectorDrawable(g);
+            return tag.equals("animated-vector") ? new android.graphics.drawable.AnimatedVectorDrawable(g) : new VectorDrawable(g);
         }
         Droid.missing("drawable xml <" + tag + ">");
         return null;

@@ -40,7 +40,7 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 }
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
-  [ -f "$W/tools/AutoStub.class" ] || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java"
+  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java"
 }
 autostub() {   # give a compiled runtime every Android member the app reaches (stand-ins that log "droid-missing")
   local AJ; AJ=$(android_jar); robovm; tools
@@ -230,6 +230,7 @@ PY
 <key>UISupportedInterfaceOrientations</key><array>$OR</array>
 <key>UISupportedInterfaceOrientations~ipad</key><array>$OR</array>
 <key>UILaunchScreen</key><dict/>
+<key>CADisableMinimumFrameDurationOnPhone</key><true/>
 <key>UIViewControllerBasedStatusBarAppearance</key><true/>
 <key>UIAppFonts</key><array><string>Roboto-Regular.ttf</string><string>Roboto-Medium.ttf</string><string>Roboto-Bold.ttf</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>

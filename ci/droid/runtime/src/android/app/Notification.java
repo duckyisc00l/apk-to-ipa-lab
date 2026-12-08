@@ -24,7 +24,9 @@ public class Notification implements Parcelable {
     CharSequence lab$title, lab$text;
     public Notification() {}
     public Notification(int icon, CharSequence ticker, long when) { this.icon = icon; tickerText = ticker; this.when = when; }
-    void lab$post(int id) { Droid.be.notify(id, lab$title == null ? "" : lab$title.toString(), lab$text == null ? (tickerText == null ? "" : tickerText.toString()) : lab$text.toString(), 0); }
+    // an ongoing or foreground-service notification is Android's "still working" sign (a download, playback, a sync); iOS has
+    // none, and posting each update would ask for notification permission at launch and show a banner per update
+    void lab$post(int id) { if ((flags & (FLAG_ONGOING_EVENT | FLAG_FOREGROUND_SERVICE)) != 0) return; Droid.be.notify(id, lab$title == null ? "" : lab$title.toString(), lab$text == null ? (tickerText == null ? "" : tickerText.toString()) : lab$text.toString(), 0); }
     public String getChannelId() { return null; }
     public int describeContents() { return 0; }
     public void writeToParcel(android.os.Parcel p, int f) {}
@@ -65,8 +67,8 @@ public class Notification implements Parcelable {
         public Builder setChannelId(String id) { return this; }
         public Builder setGroup(String g) { return this; }
         public Builder setGroupSummary(boolean g) { return this; }
-        public Builder setExtras(Bundle b) { n.extras.putAll(b); return this; }
-        public Builder addExtras(Bundle b) { n.extras.putAll(b); return this; }
+        public Builder setExtras(Bundle b) { n.extras = new Bundle(); if (b != null) n.extras.putAll(b); return this; }
+        public Builder addExtras(Bundle b) { if (b != null) n.extras.putAll(b); return this; }
         public Builder setFullScreenIntent(PendingIntent p, boolean h) { return this; }
         public Builder setForegroundServiceBehavior(int b) { return this; }
         public Builder setTimeoutAfter(long ms) { return this; }

@@ -27,9 +27,20 @@ public class ProgressBar extends View {
             mMax = at.integer("max", 100); mProgress = at.integer("progress", 0); mMin = at.integer("min", 0);
         }
     }
-    @Override protected String lab$kind() { return mHorizontal || !mIndeterminate ? "hprogress" : "progress"; }
-    @Override protected void lab$initNative(NView n) { super.lab$initNative(n);  n.setTint(Droid.accent());n.setProgress(mIndeterminate ? -1 : mProgress - mMin, mMax - mMin); }
-    void lab$push() { if (lab$hasNative()) nv().setProgress(mIndeterminate ? -1 : mProgress - mMin, mMax - mMin); }
+    // a bar that draws itself (Material's LinearProgressIndicator, CircularProgressIndicator) draws through its own drawables, as on Android
+    @Override protected String lab$kind() { return lab$drawsItself() ? "canvas" : mHorizontal || !mIndeterminate ? "hprogress" : "progress"; }
+    @Override protected void lab$initNative(NView n) { super.lab$initNative(n); if (lab$kind().equals("canvas")) return; n.setTint(Droid.accent()); n.setProgress(mIndeterminate ? -1 : mProgress - mMin, mMax - mMin); }
+    /** Android's doRefreshProgress: the progress drawable's level is the fraction (0..10000); a self-drawn bar redraws */
+    void lab$level() {
+        Drawable d = mProgressDrawable;
+        if (d == null) return;
+        int range = mMax - mMin;
+        int level = range > 0 ? Math.round((mProgress - mMin) * 10000f / range) : 0;
+        Drawable p = d instanceof android.graphics.drawable.LayerDrawable ? ((android.graphics.drawable.LayerDrawable) d).findDrawableByLayerId(0x0102000d /* android.R.id.progress */) : null;
+        (p != null ? p : d).setLevel(level);
+        invalidate();
+    }
+    void lab$push() { lab$level(); if (lab$hasNative() && !lab$kind().equals("canvas")) nv().setProgress(mIndeterminate ? -1 : mProgress - mMin, mMax - mMin); }
     public synchronized void setProgress(int p) { mProgress = Math.max(mMin, Math.min(mMax, p)); Droid.runOnMain(new Runnable() { public void run() { lab$push(); } }); }
     public void setProgress(int p, boolean animate) { setProgress(p); }
     public synchronized int getProgress() { return mIndeterminate ? 0 : mProgress; }
@@ -46,9 +57,10 @@ public class ProgressBar extends View {
     // kept as set (custom indicators such as Material's draw through them); the bar itself is the native one
     private Drawable mProgressDrawable, mIndeterminateDrawable;
     private ColorStateList mProgressTint, mIndeterminateTint;
-    public void setIndeterminateDrawable(Drawable d) { mIndeterminateDrawable = d; }
+    public void setIndeterminateDrawable(Drawable d) { if (d != null) d.setCallback(this); mIndeterminateDrawable = d; invalidate(); }
     public void setIndeterminateDrawableTiled(Drawable d) { setIndeterminateDrawable(d); }
-    public void setProgressDrawable(Drawable d) { mProgressDrawable = d; }
+    public void setProgressDrawable(Drawable d) { if (d != null) d.setCallback(this); mProgressDrawable = d; lab$level(); }
+    @Override protected boolean verifyDrawable(Drawable who) { return who == mProgressDrawable || who == mIndeterminateDrawable || super.verifyDrawable(who); }
     public void setProgressDrawableTiled(Drawable d) { setProgressDrawable(d); }
     public Drawable getProgressDrawable() { return mProgressDrawable; }
     public Drawable getIndeterminateDrawable() { return mIndeterminateDrawable; }

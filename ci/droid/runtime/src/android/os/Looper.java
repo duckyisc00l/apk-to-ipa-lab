@@ -9,7 +9,7 @@ import lab.droid.Droid;
 public final class Looper {
     private static Looper sMain;
     private static final ThreadLocal<Looper> sThread = new ThreadLocal<Looper>();
-    final Thread mThread;
+    Thread mThread;   // the main looper's is set when the runtime starts on the main thread
     final java.util.concurrent.DelayQueue<Handler.Task> mQueue;   // null for the main looper
     private volatile boolean mQuit;
     private final MessageQueue mMessageQueue = new MessageQueue();
@@ -17,8 +17,11 @@ public final class Looper {
     private Looper(Thread t, boolean main) { mThread = t; mQueue = main ? null : new java.util.concurrent.DelayQueue<Handler.Task>(); }
     public static synchronized Looper getMainLooper() {
         if (sMain == null) sMain = new Looper(Droid.be != null && Droid.be.isMainThread() ? Thread.currentThread() : null, true);
+        else if (sMain.mThread == null && Droid.be != null && Droid.be.isMainThread()) sMain.mThread = Thread.currentThread();
         return sMain;
     }
+    /** called on the main thread at start: getThread() must be right even if a background thread asked first */
+    public static synchronized void lab$main(Thread t) { getMainLooper(); sMain.mThread = t; }
     public static Looper myLooper() {
         Looper l = sThread.get();
         if (l != null) return l;

@@ -137,7 +137,7 @@ public final class Res {
     @SuppressWarnings("unchecked")
     public String styleChain(String style) {
         StringBuilder b = new StringBuilder();
-        for (int i = 0; style != null && !style.isEmpty() && i < 25; i++) {
+        for (int i = 0; style != null && !style.isEmpty() && i < 48; i++) {
             b.append(style).append(' ');
             Map<String, Object> st = (Map<String, Object>) styles.get(style);
             String parent = st == null ? null : str(st.get("parent"));
@@ -148,8 +148,9 @@ public final class Res {
         return b.toString();
     }
     @SuppressWarnings("unchecked")
+    static boolean selfRef(Object v, String attr) { String s = String.valueOf(v); return s.equals("?android:" + attr) || s.equals("?android:attr/" + attr); }
     public Object styleItem(String style, String attr, int depth) {
-        if (style == null || depth > 20) return null;
+        if (style == null || depth > 48) return null;
         Map<String, Object> st = (Map<String, Object>) styles.get(style);
         if (st == null) {
             int dot = style.lastIndexOf('.');
@@ -157,7 +158,10 @@ public final class Res {
         }
         Map<String, Object> items = map(st.get("items"));
         Object v = items.get("android:" + attr); if (v == null) v = items.get(attr);
-        if (v != null) return v;
+        // AppCompat's newer base themes point their own attribute at the framework's one of the same name
+        // ("?android:homeAsUpIndicator"); the framework's theme isn't here, so the older base theme further up
+        // the chain, which names AppCompat's own resource, stands in for it
+        if (v != null && !selfRef(v, attr)) return v;
         String parent = str(st.get("parent"));
         if (parent == null || parent.isEmpty()) { int dot = style.lastIndexOf('.'); parent = dot > 0 ? style.substring(0, dot) : null; }
         else parent = parent.replace("@style/", "").replace("@android:style/", "");
@@ -175,14 +179,14 @@ public final class Res {
         return s == null ? null : s.replace("@style/", "").replace("@android:style/", "");
     }
     public void styleItems(String style, Map<String, Object> out, int depth) {
-        if (style == null || depth > 20) return;
+        if (style == null || depth > 48) return;
         Map<String, Object> st = (Map<String, Object>) styles.get(style);
         if (st == null) return;
         String parent = str(st.get("parent"));
         if (parent == null || parent.isEmpty()) { int dot = style.lastIndexOf('.'); parent = dot > 0 ? style.substring(0, dot) : null; }
         else parent = parent.replace("@style/", "");
         styleItems(parent, out, depth + 1);
-        out.putAll(map(st.get("items")));
+        for (Map.Entry<String, Object> e : map(st.get("items")).entrySet()) if (!(selfRef(e.getValue(), e.getKey()) && out.containsKey(e.getKey()))) out.put(e.getKey(), e.getValue());
     }
 
     // ---- typed getters ----

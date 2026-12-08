@@ -142,6 +142,8 @@ public class TextView extends View {
             for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.onTextChanged(mText, 0, old.length(), s.length());
             if (mText instanceof Editable) for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.afterTextChanged((Editable) mText);
         } finally { lab$fromNative = false; }
+        // a field that can wrap may grow as it is typed into (Android re-lays it out); a one-line field never does
+        if (mMaxLines != 1 && getLayoutParams() != null && getLayoutParams().height == ViewGroup.LayoutParams.WRAP_CONTENT) requestLayout();
     }
     public void addTextChangedListener(TextWatcher w) { mWatchers.add(w); }
     public void removeTextChangedListener(TextWatcher w) { mWatchers.remove(w); }

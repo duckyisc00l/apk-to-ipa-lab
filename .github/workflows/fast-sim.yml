@@ -12,11 +12,13 @@ on:
       steps_file: { type: string, default: "", description: "ci/sim steps file in the repo (taps, shots, expects)" }
       axe_version: { type: string, default: "", description: "e.g. v1.6.0 for landscape games (see ci/sim/run.sh)" }
       arm_grace: { type: number, default: 240, description: "seconds the Intel job waits for an Apple-chip Mac" }
+      race: { type: boolean, default: true, description: "false: Intel only. Use it with wait_for_app: the slow Intel boot then happens while the app compiles (Unity: the check took 2 min 15 s once the app arrived), and no Apple-chip job sits queued until GitHub cancels it, which marks the whole run failed" }
       wait_for_app: { type: number, default: 0, description: "minutes to wait for app_artifact to be uploaded: lets the caller start this job alongside the job that builds the app, so the simulator boots while the app compiles" }
 jobs:
   arm:
+    if: inputs.race
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 150   # room for a job started early to wait (up to wait_for_app) for the app, then run
     continue-on-error: true   # GitHub cancels it after ~15 min when no Apple-chip Mac is free; the intel job has run by then
     env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: arm, OTHER: intel }
     steps:
@@ -43,8 +45,8 @@ jobs:
         with: { name: "sim-logs-${{ inputs.app_artifact }}", path: out/sim }
   intel:
     runs-on: macos-15-intel
-    timeout-minutes: 40
-    env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: intel, OTHER: arm, ARM_GRACE: "${{ inputs.arm_grace }}" }
+    timeout-minutes: 160   # room for a job started early to wait (up to wait_for_app) for the app, then run
+    env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}", ME: intel, OTHER: arm, ARM_GRACE: "${{ inputs.race && inputs.arm_grace || 0 }}" }
     steps:
       - uses: actions/checkout@v4
       - name: Wait for an Apple-chip Mac to pick up the "arm" job; run here only if none does

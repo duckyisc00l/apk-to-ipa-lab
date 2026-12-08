@@ -16,7 +16,13 @@ public class ValueAnimator extends Animator {
     boolean mRunning, mStarted, mReversed, mPaused;
     float mFraction, mAnimated;
     ArrayList<AnimatorUpdateListener> mUpdate;
-    private final Runnable mTick = new Runnable() { public void run() { lab$tick(); } };
+    private final Runnable mTick = new Runnable() { public void run() { mQueued = false; lab$tick(); } };
+    private final Runnable mLater = new Runnable() { public void run() { mWaiting = false; lab$frame(); } };
+    private boolean mQueued, mWaiting;
+    /** the next display frame (one tick per frame, however often this is asked) */
+    void lab$frame() { if (!mQueued) { mQueued = true; lab.droid.Frames.post(mTick); } }
+    /** a frame after a delay (start delays), without keeping the display awake meanwhile */
+    void lab$frameIn(long ms) { if (ms <= 0) { lab$frame(); return; } if (!mWaiting) { mWaiting = true; Droid.be.post(mLater, ms); } }
 
     public ValueAnimator() {}
     public static ValueAnimator ofInt(int... v) { ValueAnimator a = new ValueAnimator(); a.setIntValues(v); return a; }
@@ -69,13 +75,13 @@ public class ValueAnimator extends Animator {
         lab$apply(0);
         mStart = android.os.SystemClock.uptimeMillis() + mStartDelay; mRunning = mStartDelay == 0;
         if (mDuration == 0 && mStartDelay == 0) { lab$apply(1); lab$finish(); return; }
-        Droid.be.post(mTick, Math.max(16, mStartDelay));
+        lab$frameIn(mStartDelay);
     }
     void lab$setupStart() {}
     void lab$tick() {
         if (!mStarted || mPaused) return;
         long now = android.os.SystemClock.uptimeMillis();
-        if (now < mStart) { Droid.be.post(mTick, mStart - now); return; }
+        if (now < mStart) { lab$frameIn(mStart - now); return; }
         mRunning = true;
         float f = mDuration == 0 ? 1 : (now - mStart) / (mDuration * sScale);
         if (f >= 1) {
@@ -83,12 +89,12 @@ public class ValueAnimator extends Animator {
                 mRepeated++; mStart = now;
                 if (mRepeatMode == REVERSE) mReversed = !mReversed;
                 for (AnimatorListener l : lab$listeners()) l.onAnimationRepeat(this);
-                lab$apply(0); Droid.be.post(mTick, 16); return;
+                lab$apply(0); lab$frame(); return;
             }
             lab$apply(1); lab$finish(); return;
         }
         lab$apply(f);
-        Droid.be.post(mTick, 16);
+        lab$frame();
     }
     void lab$apply(float raw) {
         mFraction = raw;
@@ -96,7 +102,10 @@ public class ValueAnimator extends Animator {
         TimeInterpolator in = mInterp != null ? mInterp : defaultInterpolator();
         mAnimated = in.getInterpolation(Math.max(0, Math.min(1, f)));
         animateValue(mAnimated);
-        if (mUpdate != null) for (final AnimatorUpdateListener l : new ArrayList<AnimatorUpdateListener>(mUpdate)) Droid.guard("onAnimationUpdate", new Runnable() { public void run() { l.onAnimationUpdate(ValueAnimator.this); } });
+        if (mUpdate != null) for (int i = 0; i < mUpdate.size(); i++) {   // every frame: no copies or wrappers
+            AnimatorUpdateListener l = mUpdate.get(i);
+            try { l.onAnimationUpdate(this); } catch (Throwable t) { Droid.report("onAnimationUpdate", t); }
+        }
     }
     static TimeInterpolator defaultInterpolator() {
         if (sDefault == null) sDefault = new TimeInterpolator() { public float getInterpolation(float t) { return (float) (Math.cos((t + 1) * Math.PI) / 2.0f) + 0.5f; } };
@@ -110,6 +119,6 @@ public class ValueAnimator extends Animator {
     @Override public void cancel() { if (!mStarted) return; mStarted = false; mRunning = false; for (AnimatorListener l : lab$listeners()) l.onAnimationCancel(this); for (AnimatorListener l : lab$listeners()) l.onAnimationEnd(this, mReversed); }
     @Override public void end() { if (!mStarted) { lab$setupStart(); mStarted = true; } lab$apply(1); lab$finish(); }
     @Override public void pause() { if (mStarted && !mPaused) { mPaused = true; mPlayed = android.os.SystemClock.uptimeMillis() - mStart; if (mPauseListeners != null) for (AnimatorPauseListener l : mPauseListeners) l.onAnimationPause(this); } }
-    @Override public void resume() { if (mPaused) { mPaused = false; mStart = android.os.SystemClock.uptimeMillis() - mPlayed; if (mPauseListeners != null) for (AnimatorPauseListener l : mPauseListeners) l.onAnimationResume(this); Droid.be.post(mTick, 16); } }
+    @Override public void resume() { if (mPaused) { mPaused = false; mStart = android.os.SystemClock.uptimeMillis() - mPlayed; if (mPauseListeners != null) for (AnimatorPauseListener l : mPauseListeners) l.onAnimationResume(this); lab$frame(); } }
     @Override public ValueAnimator clone() { ValueAnimator a = (ValueAnimator) super.clone(); if (mUpdate != null) a.mUpdate = new ArrayList<AnimatorUpdateListener>(mUpdate); if (mValues != null) { a.mValues = new PropertyValuesHolder[mValues.length]; for (int i = 0; i < mValues.length; i++) a.mValues[i] = mValues[i].clone(); } a.mStarted = a.mRunning = false; return a; }
 }

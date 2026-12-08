@@ -92,8 +92,13 @@ public class PackageManager {
         }
         return null;
     }
-    public static final class ComponentInfoFlags { final long v; private ComponentInfoFlags(long v) { this.v = v; } public static ComponentInfoFlags of(long v) { return new ComponentInfoFlags(v); } public long getValue() { return v; } }
     public static final class ResolveInfoFlags { final long v; private ResolveInfoFlags(long v) { this.v = v; } public static ResolveInfoFlags of(long v) { return new ResolveInfoFlags(v); } public long getValue() { return v; } }
+    public List<ResolveInfo> queryIntentActivities(Intent i, ResolveInfoFlags f) { return queryIntentActivities(i, (int) f.v); }
+    public List<ResolveInfo> queryIntentServices(Intent i, ResolveInfoFlags f) { return queryIntentServices(i, (int) f.v); }
+    public List<ResolveInfo> queryBroadcastReceivers(Intent i, ResolveInfoFlags f) { return queryBroadcastReceivers(i, (int) f.v); }
+    public ResolveInfo resolveActivity(Intent i, ResolveInfoFlags f) { return resolveActivity(i, (int) f.v); }
+    public ResolveInfo resolveService(Intent i, ResolveInfoFlags f) { return resolveService(i, (int) f.v); }
+    public static final class ComponentInfoFlags { final long v; private ComponentInfoFlags(long v) { this.v = v; } public static ComponentInfoFlags of(long v) { return new ComponentInfoFlags(v); } public long getValue() { return v; } }
     public PackageInfo getPackageInfo(String packageName, int flags) throws NameNotFoundException {
         if ("android".equals(packageName)) {   // the framework itself: apps read its version (OkHttp's user agent, WebView checks)
             PackageInfo f = new PackageInfo(); f.packageName = "android"; f.versionName = android.os.Build.VERSION.RELEASE; f.versionCode = android.os.Build.VERSION.SDK_INT;
@@ -119,33 +124,43 @@ public class PackageManager {
     public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return new android.graphics.drawable.ColorDrawable(0); }
     public Drawable getApplicationIcon(ApplicationInfo info) { return new android.graphics.drawable.ColorDrawable(0); }
     public Intent getLaunchIntentForPackage(String pkg) { if (!Droid.res.pkg.equals(pkg)) return null; Intent i = new Intent(Intent.ACTION_MAIN); i.setClassName(pkg, Res.str(Droid.res.manifest.get("launcher"))); return i; }
-    public List<ResolveInfo> queryIntentActivities(Intent intent, int flags) { List<ResolveInfo> l = new ArrayList<ResolveInfo>(); if (intent.resolveActivity(this) != null) l.add(new ResolveInfo()); return l; }
-    public ResolveInfo resolveActivity(Intent intent, int flags) { return intent.resolveActivity(this) != null ? new ResolveInfo() : null; }
-    /** the app's own components of one kind that take this intent: by its component, else by its action (manifest intent filters) */
-    private List<ResolveInfo> lab$query(Intent intent, String kind, int flags) {
-        List<ResolveInfo> out = new ArrayList<ResolveInfo>();
-        if (intent == null) return out;
+    /** this app's own components of a kind that take the intent: the one it names, or those whose intent-filter has its action */
+    List<ResolveInfo> lab$query(Intent intent, String kind, int flags) {
+        List<ResolveInfo> l = new ArrayList<ResolveInfo>();
+        if (intent == null) return l;
         String pkg = intent.getComponent() != null ? intent.getComponent().getPackageName() : intent.getPackage();
-        if (pkg != null && !pkg.equals(Droid.res.pkg)) return out;
-        Map<String, Object> all = Res.map(Droid.res.manifest.get("components"));
-        for (Map.Entry<String, Object> e : all.entrySet()) {
+        if (pkg != null && !pkg.equals(Droid.res.pkg)) return l;
+        String act = intent.getAction();
+        for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
             Map<String, Object> c = Res.map(e.getValue());
             if (!kind.equals(Res.str(c.get("kind")))) continue;
-            if (intent.getComponent() != null) { if (!e.getKey().equals(intent.getComponent().getClassName())) continue; }
-            else { Object acts = c.get("actions"); if (intent.getAction() == null || !(acts instanceof List) || !((List<?>) acts).contains(intent.getAction())) continue; }
+            boolean hit = intent.getComponent() != null ? e.getKey().equals(intent.getComponent().getClassName())
+                    : act != null && c.get("actions") instanceof List && ((List<?>) c.get("actions")).contains(act);
+            if (!hit) continue;
+            // a disabled component isn't offered (the manifest's enabled="false", or turned off since), unless asked for
+            Integer st = mEnabled.get(e.getKey());
+            boolean on = st == null || st == COMPONENT_ENABLED_STATE_DEFAULT ? !"false".equals(Res.str(c.get("enabled"))) : st == COMPONENT_ENABLED_STATE_ENABLED;
+            if (!on && (flags & 0x200) == 0) continue;
             try {
-                ComponentName cn = new ComponentName(Droid.res.pkg, e.getKey());
                 ResolveInfo r = new ResolveInfo();
-                if (kind.equals("service")) r.serviceInfo = getServiceInfo(cn, flags);
-                else if (kind.equals("provider")) r.providerInfo = getProviderInfo(cn, flags);
-                else r.activityInfo = lab$fill(new ActivityInfo(), cn, kind, flags);
-                out.add(r);
-            } catch (NameNotFoundException x) {}
+                ComponentName cn = new ComponentName(Droid.res.pkg, e.getKey());
+                if (kind.equals("service")) { r.serviceInfo = getServiceInfo(cn, flags); r.activityInfo = null; }
+                else if (kind.equals("provider")) { r.providerInfo = getProviderInfo(cn, flags); r.activityInfo = null; }
+                else if (kind.equals("receiver")) r.activityInfo = getReceiverInfo(cn, flags);
+                else r.activityInfo = getActivityInfo(cn, flags);
+                r.isDefault = true; r.match = 0x108000;
+                l.add(r);
+            } catch (NameNotFoundException x) { }
         }
-        return out;
+        return l;
     }
+    public List<ResolveInfo> queryIntentActivities(Intent intent, int flags) {
+        List<ResolveInfo> l = lab$query(intent, "activity", flags);
+        if (l.isEmpty() && intent.resolveActivity(this) != null) l.add(new ResolveInfo());
+        return l;
+    }
+    public ResolveInfo resolveActivity(Intent intent, int flags) { List<ResolveInfo> l = queryIntentActivities(intent, flags); return l.isEmpty() ? null : l.get(0); }
     public List<ResolveInfo> queryIntentServices(Intent intent, int flags) { return lab$query(intent, "service", flags); }
-    public List<ResolveInfo> queryIntentServices(Intent intent, ResolveInfoFlags flags) { return queryIntentServices(intent, (int) flags.v); }
     public ResolveInfo resolveService(Intent intent, int flags) { List<ResolveInfo> l = queryIntentServices(intent, flags); return l.isEmpty() ? null : l.get(0); }
     public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return lab$query(intent, "receiver", flags); }
     public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return lab$query(intent, "provider", flags); }

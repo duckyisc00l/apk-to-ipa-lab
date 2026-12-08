@@ -40,6 +40,7 @@ public final class Droid {
     @SuppressWarnings("unchecked")
     public static void start(Backend b) {
         be = b;
+        if (b.isMainThread()) android.os.Looper.lab$main(Thread.currentThread());
         res = Res.load(new File(b.bundleDir(), "res.json"));
         res.density = b.density();
         log("droid: start " + res.pkg + " density " + res.density + " screen " + b.screenWidth() + "x" + b.screenHeight());
@@ -92,11 +93,28 @@ public final class Droid {
         guard("onBackPressed", new Runnable() { public void run() { a.lab$back(); } });
     }
 
+    /** an activity of this app whose intent-filter takes the intent's action; links (VIEW) stay outside the app unless the intent names this app */
+    static String ownActivity(Intent intent) {
+        String act = intent.getAction(); if (act == null) return null;
+        String pkg = intent.getPackage();
+        if (pkg != null && !pkg.equals(res.pkg)) return null;
+        if ((Intent.ACTION_VIEW.equals(act) || Intent.ACTION_SEND.equals(act) || Intent.ACTION_SENDTO.equals(act) || Intent.ACTION_DIAL.equals(act) || Intent.ACTION_CHOOSER.equals(act)) && pkg == null) return null;
+        for (Map.Entry<String, Object> e : Res.map(res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            if (!"activity".equals(Res.str(c.get("kind")))) continue;
+            Object acts = c.get("actions");
+            if (acts instanceof java.util.List && ((java.util.List<?>) acts).contains(act)) return e.getKey();
+        }
+        return null;
+    }
     /** start the activity an Intent names (or open its URL outside the app) */
     public static void launch(final Intent intent, final int requestCode, final Activity from) {
         String cls = intent.getComponent() == null ? null : intent.getComponent().getClassName();
         if (cls == null) {
             String act = intent.getAction();
+            // the app's own activity whose intent-filter names this action (apps often start their screens this way)
+            String own = ownActivity(intent);
+            if (own != null) { intent.setComponent(new ComponentName(res.pkg, own)); launch(intent, requestCode, from); return; }
             if (Intent.ACTION_VIEW.equals(act) && intent.getData() != null) { be.openUrl(intent.getData().toString()); return; }
             if (Intent.ACTION_SEND.equals(act)) { CharSequence t = intent.getCharSequenceExtra(Intent.EXTRA_TEXT); be.share(t == null ? "" : t.toString()); return; }
             if (Intent.ACTION_CHOOSER.equals(act)) { Intent inner = (Intent) intent.getParcelableExtra(Intent.EXTRA_INTENT); if (inner != null) launch(inner, requestCode, from); return; }
@@ -154,21 +172,17 @@ public final class Droid {
     public static void addOverlay(View v, FrameLayout.LayoutParams lp) { v.setTag("overlay"); screen.addView(v, lp); requestLayout(); }
     public static void removeOverlay(View v) { if (v.getParent() == screen) screen.removeView(v); requestLayout(); }
 
-    private static final Runnable LAYOUT = new Runnable() { public void run() { layoutPending = false; lastLayout = System.nanoTime(); layoutNow(); } };
     /** smoothness counters (read by the headless bench): layout passes, their time, and views measured */
     public static int layoutPasses, measures; public static long layoutNs, layoutNsMax;
-    private static long lastLayout;
-    /** views measured for the first time in this layout pass */
-    public static int freshMeasures;
-    /** layout at most once per 16 ms frame, like Android's vsync (apps that request layout from layout callbacks can't spin) */
     /** set by the headless bench only: counts where layout requests come from (null in apps, so it costs nothing) */
     public static java.util.Map<String, Integer> layoutTrace;
+    /** layout at most once per frame, at the display's refresh like Android's traversal (apps that request layout from
+     *  layout callbacks can't spin) */
     public static void requestLayout() {
         if (layoutPending || be == null) return;
         layoutPending = true;
         if (layoutTrace != null) traceLayout();
-        long since = (System.nanoTime() - lastLayout) / 1000000;
-        be.post(LAYOUT, since >= 16 ? 0 : 16 - since);
+        Frames.layout();
     }
     private static void traceLayout() {
         StringBuilder k = new StringBuilder(); int n = 0;
@@ -180,7 +194,13 @@ public final class Droid {
         }
         String key = k.toString(); Integer v = layoutTrace.get(key); layoutTrace.put(key, v == null ? 1 : v + 1);
     }
+    public static boolean layoutPending() { return layoutPending; }
+    /** views measured for the first time in this layout pass */
+    public static int freshMeasures;
+    /** layout passes so far */
+    public static int layouts;
     public static void layoutNow() {
+        layoutPending = false; layouts++;
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();
         long t0 = System.nanoTime();

@@ -149,7 +149,7 @@ class Builder:
             tr = tree(ET.parse(path).getroot()); self.walk_ids(tr)
             if tr["tag"] in ("vector", "animated-vector"):
                 png = self.vector_png(t, name, path, tr)
-                self.drawables[name] = {"file": png, "d": 3, "vector": True} if png else tr
+                self.drawables[name] = ({"file": png, "d": 3, "vector": True, **({"animated": True} if tr["tag"] == "animated-vector" else {})}) if png else tr
             else:
                 self.drawables[name] = tr
         elif t in ("drawable", "mipmap") and ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
