@@ -8,7 +8,7 @@ import lab.droid.Sql;
 /** SQLite for the Linux test bench through the SQLite JDBC driver (org.xerial:sqlite-jdbc on the classpath). */
 final class JdbcSql implements Sql {
     private static final class Db { Connection c; int changes; long lastId; }
-    private static final class St { Db db; PreparedStatement ps; String sql; ResultSet rs; boolean ran; Object[] row; ResultSetMetaData meta; }
+    private static final class St { Db db; PreparedStatement ps; String sql; ResultSet rs; boolean ran; Object[] row; ResultSetMetaData meta; String[] cols; }
     private final Map<Long, Db> dbs = new HashMap<Long, Db>(); private final Map<Long, St> sts = new HashMap<Long, St>();
     private long next = 1;
 
@@ -32,7 +32,7 @@ final class JdbcSql implements Sql {
     }
     public synchronized void close(long h) { Db d = dbs.remove(h); if (d != null) try { d.c.close(); } catch (SQLException e) { /* closing */ } }
     public synchronized long prepare(long h, String sql) throws SqlError {
-        try { St s = new St(); s.db = db(h); s.sql = sql.trim(); s.ps = s.db.c.prepareStatement(s.sql); long k = next++; sts.put(k, s); return k; }
+        try { St s = new St(); s.db = db(h); s.sql = sql.trim(); s.ps = s.db.c.prepareStatement(s.sql); cols(s); long k = next++; sts.put(k, s); return k; }
         catch (SQLException e) { throw err(e); }
     }
     public synchronized void bind(long h, int idx, Object v) throws SqlError {
@@ -70,9 +70,19 @@ final class JdbcSql implements Sql {
     }
     public synchronized void reset(long h) { St s = st(h); s.ran = false; s.row = null; if (s.rs != null) try { s.rs.close(); } catch (SQLException e) { /* ignore */ } s.rs = null; }
     public synchronized void finish(long h) { St s = sts.remove(h); if (s != null) try { if (s.rs != null) s.rs.close(); s.ps.close(); } catch (SQLException e) { /* ignore */ } }
-    private ResultSetMetaData meta(St s) throws SQLException { return s.meta != null ? s.meta : s.ps.getMetaData(); }
-    public synchronized int columnCount(long h) { St s = st(h); try { ResultSetMetaData m = meta(s); return m == null ? 0 : m.getColumnCount(); } catch (SQLException e) { return 0; } }
-    public synchronized String columnName(long h, int c) { try { return meta(st(h)).getColumnLabel(c + 1); } catch (SQLException e) { return "?"; } }
+    // a statement's column names, read once: SQLite knows them from prepare, but sqlite-jdbc's metadata goes stale once a
+    // result set is closed, and Room asks for the names again on a reused statement before stepping it
+    private String[] cols(St s) {
+        if (s.cols != null) return s.cols;
+        try {
+            ResultSetMetaData m = s.rs != null ? s.meta : s.ps.getMetaData();
+            int n = m == null ? 0 : m.getColumnCount(); String[] c = new String[n];
+            for (int i = 0; i < n; i++) c[i] = m.getColumnLabel(i + 1);
+            return s.cols = c;
+        } catch (SQLException e) { return new String[0]; }
+    }
+    public synchronized int columnCount(long h) { return cols(st(h)).length; }
+    public synchronized String columnName(long h, int c) { String[] n = cols(st(h)); return c >= 0 && c < n.length ? n[c] : "?"; }
     public synchronized int columnType(long h, int c) {
         Object v = st(h).row[c];
         return v == null ? NULL : v instanceof Integer || v instanceof Long || v instanceof Short || v instanceof Byte || v instanceof Boolean ? INTEGER

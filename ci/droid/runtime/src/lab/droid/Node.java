@@ -16,6 +16,8 @@ public abstract class Node implements NView {
     public Bg bg; public boolean visible = true, enabled = true, checked;
     public float alpha = 1, scaleX = 1, scaleY = 1, rot;
     public String text, hint, image;
+    /** the last wrap of this node's text (Painter.text), so a redraw doesn't measure its lines again */
+    String wrapT; float wrapW, wrapSize; int wrapFont, wrapMax; java.util.List<String> wrapLines; float[] wrapWidths;
     public int color = 0xDE000000, hintColor, gravity = 0x33, maxLines = Integer.MAX_VALUE, inputType, scaleType, imageTint, progress, max = 100, tint = 0xFF009688;
     public float size = 42; public int font;
     public Runnable onTap, onLong, onChange; public TouchSink sink;

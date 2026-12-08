@@ -105,14 +105,19 @@ public final class Painter {
         if (dim == 1 && hasText) col = alpha(col, Math.max(0x42, (col >>> 24) * 38 / 100));
         float pl = n.padL() + inset, pr = n.padR(), pt = n.padT(), pb = n.padB();
         float avail = Math.max(1, n.w - pl - pr);
-        List<String> lines = wrap(t, n.size, n.font, avail, n.maxLines, c);
+        if (n.wrapLines == null || n.wrapW != avail || n.wrapSize != n.size || n.wrapFont != n.font || n.wrapMax != n.maxLines || !(n.wrapT == t || n.wrapT.equals(t))) {
+            List<String> ls = wrap(t, n.size, n.font, avail, n.maxLines, c);
+            float[] ws = new float[ls.size()]; for (int i = 0; i < ws.length; i++) ws[i] = c.textWidth(ls.get(i), n.size, n.font);
+            n.wrapT = t; n.wrapW = avail; n.wrapSize = n.size; n.wrapFont = n.font; n.wrapMax = n.maxLines; n.wrapLines = ls; n.wrapWidths = ws;
+        }
+        List<String> lines = n.wrapLines; float[] widths = n.wrapWidths;
         float lineH = n.size * LINE, total = lines.size() * lineH;
         int vg = n.gravity & 0x70, hg = n.gravity & 0x07;
         if (hg == 0 && (n.gravity & 0x00800003) == 0x00800003) hg = 3;
         float ty = vg == 0x10 ? pt + (n.h - pt - pb - total) / 2 : vg == 0x50 ? n.h - pb - total : pt;
         c.save(); c.clipRect(0, 0, n.w, n.h);
-        for (String ln : lines) {
-            float lw = c.textWidth(ln, n.size, n.font);
+        for (int li = 0; li < lines.size(); li++) {
+            String ln = lines.get(li); float lw = widths[li];
             float tx = hg == 1 ? pl + (avail - lw) / 2 : hg == 5 ? n.w - pr - lw : pl;
             c.text(ln, tx, ty + n.size * ASCENT + (lineH - n.size * (ASCENT + 0.244f)) / 2, n.size, n.font, col, 0);
             ty += lineH;
@@ -136,18 +141,25 @@ public final class Painter {
                 if (m.width(cand, size, font) <= maxW || line.isEmpty() && m.width(word, size, font) <= maxW) { line = cand; continue; }
                 if (!line.isEmpty()) { out.add(line); line = ""; }
                 while (m.width(word, size, font) > maxW && word.length() > 1) {   // a word longer than the line: break it
-                    int cut = word.length() - 1;
-                    while (cut > 1 && m.width(word.substring(0, cut), size, font) > maxW) cut--;
+                    int lo = 1, hi = word.length() - 1;   // longest piece that fits, by halving
+                    while (lo < hi) { int mid = (lo + hi + 1) >>> 1; if (m.width(word.substring(0, mid), size, font) <= maxW) lo = mid; else hi = mid - 1; }
+                    int cut = lo;
                     out.add(word.substring(0, cut)); word = word.substring(cut);
                 }
                 line = word;
+                if (maxLines > 0 && out.size() > maxLines) break;
             }
             out.add(line);
+            if (maxLines > 0 && out.size() > maxLines) break;   // past the last line shown: the rest is never measured
         }
         if (out.size() > maxLines && maxLines > 0) {
             List<String> cut = new ArrayList<String>(out.subList(0, maxLines));
             String last = cut.get(maxLines - 1);
-            while (!last.isEmpty() && m.width(last + "…", size, font) > maxW) last = last.substring(0, last.length() - 1);
+            if (m.width(last + "…", size, font) > maxW) {   // longest prefix that fits with the ellipsis, by halving
+                int lo = 0, hi = last.length() - 1;
+                while (lo < hi) { int mid = (lo + hi + 1) >>> 1; if (m.width(last.substring(0, mid) + "…", size, font) <= maxW) lo = mid; else hi = mid - 1; }
+                last = last.substring(0, lo);
+            }
             cut.set(maxLines - 1, last + "…");
             return cut;
         }
