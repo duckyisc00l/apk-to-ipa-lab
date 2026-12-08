@@ -1,0 +1,48 @@
+package android.os;
+
+import lab.droid.Droid;
+
+/**
+ * The main looper is the iPhone main thread's run loop. Background threads that call Looper.prepare() + loop()
+ * get a real message loop of their own (HandlerThread does this).
+ */
+public final class Looper {
+    private static Looper sMain;
+    private static final ThreadLocal<Looper> sThread = new ThreadLocal<Looper>();
+    final Thread mThread;
+    final java.util.concurrent.DelayQueue<Handler.Task> mQueue;   // null for the main looper
+    private volatile boolean mQuit;
+    private final MessageQueue mMessageQueue = new MessageQueue();
+
+    private Looper(Thread t, boolean main) { mThread = t; mQueue = main ? null : new java.util.concurrent.DelayQueue<Handler.Task>(); }
+    public static synchronized Looper getMainLooper() {
+        if (sMain == null) sMain = new Looper(Droid.be != null && Droid.be.isMainThread() ? Thread.currentThread() : null, true);
+        return sMain;
+    }
+    public static Looper myLooper() {
+        Looper l = sThread.get();
+        if (l != null) return l;
+        if (Droid.be == null || Droid.be.isMainThread()) return getMainLooper();
+        return null;
+    }
+    public static MessageQueue myQueue() { Looper l = myLooper(); return l == null ? null : l.mMessageQueue; }
+    public static void prepare() { if (sThread.get() != null) throw new RuntimeException("Only one Looper may be created per thread"); sThread.set(new Looper(Thread.currentThread(), false)); }
+    @Deprecated public static void prepareMainLooper() { getMainLooper(); }
+    public static void loop() {
+        Looper me = myLooper();
+        if (me == null) throw new RuntimeException("No Looper; Looper.prepare() wasn't called on this thread.");
+        if (me.mQueue == null) return;   // the main run loop is the iPhone's own
+        while (!me.mQuit) {
+            try { Handler.Task t = me.mQueue.take(); if (t.quit) break; t.run(); }
+            catch (InterruptedException e) { break; }
+            catch (Throwable e) { Droid.report("Looper", e); }
+        }
+    }
+    public void quit() { mQuit = true; if (mQueue != null) mQueue.add(Handler.Task.quitTask()); }
+    public void quitSafely() { quit(); }
+    public Thread getThread() { return mThread; }
+    public MessageQueue getQueue() { return mMessageQueue; }
+    public boolean isCurrentThread() { return this == myLooper(); }
+    public void setMessageLogging(android.util.Printer p) {}
+    public String toString() { return "Looper (" + (mQueue == null ? "main" : mThread.getName()) + ")"; }
+}

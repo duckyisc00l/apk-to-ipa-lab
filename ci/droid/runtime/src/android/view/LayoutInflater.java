@@ -1,0 +1,170 @@
+package android.view;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import java.lang.reflect.Constructor;
+import java.util.*;
+import lab.droid.*;
+
+/** Builds views from the APK's layouts (converted to JSON trees by ci/droid/res.py). */
+public class LayoutInflater {
+    public interface Factory { View onCreateView(String name, Context context, AttributeSet attrs); }
+    public interface Factory2 extends Factory { View onCreateView(View parent, String name, Context context, AttributeSet attrs); }
+    public interface Filter { boolean onLoadClass(Class clazz); }
+
+    private static final WeakHashMap<Context, LayoutInflater> sByContext = new WeakHashMap<Context, LayoutInflater>();
+    private static final HashMap<String, Constructor<? extends View>> sConstructors = new HashMap<String, Constructor<? extends View>>();
+    private static final String[] PREFIXES = { "android.widget.", "android.view.", "android.webkit.", "android.app." };
+    protected final Context mContext;
+    private Factory mFactory;
+    private Factory2 mFactory2, mPrivateFactory;
+    private Filter mFilter;
+
+    protected LayoutInflater(Context context) { mContext = context; }
+    protected LayoutInflater(LayoutInflater original, Context newContext) { mContext = newContext; mFactory = original.mFactory; mFactory2 = original.mFactory2; mFilter = original.mFilter; }
+    public static LayoutInflater from(Context context) {
+        if (context == null) throw new AssertionError("LayoutInflater not found.");
+        synchronized (sByContext) {
+            LayoutInflater li = sByContext.get(context);
+            if (li == null) { li = new LayoutInflater(context); if (context instanceof Factory2) li.mPrivateFactory = (Factory2) context; sByContext.put(context, li); }
+            return li;
+        }
+    }
+    public LayoutInflater cloneInContext(Context newContext) { LayoutInflater li = new LayoutInflater(this, newContext); if (newContext instanceof Factory2) li.mPrivateFactory = (Factory2) newContext; return li; }
+    public Context getContext() { return mContext; }
+    public final Factory getFactory() { return mFactory; }
+    public final Factory2 getFactory2() { return mFactory2; }
+    public void setFactory(Factory f) { if (mFactory != null) throw new IllegalStateException("A factory has already been set on this LayoutInflater"); mFactory = f; }
+    public void setFactory2(Factory2 f) { if (mFactory != null) throw new IllegalStateException("A factory has already been set on this LayoutInflater"); mFactory = mFactory2 = f; }
+    public void setPrivateFactory(Factory2 f) { mPrivateFactory = f; }
+    public Filter getFilter() { return mFilter; }
+    public void setFilter(Filter f) { mFilter = f; }
+
+    public View inflate(int resource, ViewGroup root) { return inflate(resource, root, root != null); }
+    public View inflate(org.xmlpull.v1.XmlPullParser parser, ViewGroup root) { return inflate(parser, root, root != null); }
+    public View inflate(org.xmlpull.v1.XmlPullParser parser, ViewGroup root, boolean attachToRoot) { throw new InflateException("inflate(XmlPullParser) is not supported on this runtime"); }
+    public View inflate(int resource, ViewGroup root, boolean attachToRoot) {
+        Map<String, Object> tree = Droid.res.layout(resource);
+        if (tree == null) {
+            View fw = Framework.layout(resource, mContext);
+            if (fw == null) throw new InflateException("Layout resource #0x" + Integer.toHexString(resource) + " not found");
+            if (root != null) { ViewGroup.LayoutParams p = fw.getLayoutParams() != null ? fw.getLayoutParams() : root.generateLayoutParams(new Attrs("", new HashMap<String, Object>())); if (attachToRoot) { root.addView(fw, p); return root; } fw.setLayoutParams(root.generateLayoutParams(new Attrs("", lab$wh()))); }
+            return fw;
+        }
+        return lab$inflate(tree, root, attachToRoot);
+    }
+    private static Map<String, Object> lab$wh() { Map<String, Object> m = new HashMap<String, Object>(); m.put("android:layout_width", "match_parent"); m.put("android:layout_height", "wrap_content"); return m; }
+
+    @SuppressWarnings("unchecked")
+    View lab$inflate(Map<String, Object> node, ViewGroup root, boolean attach) {
+        String tag = (String) node.get("tag");
+        Map<String, Object> a = Res.map(node.get("attrs"));
+        if ("merge".equals(tag)) {
+            if (root == null || !attach) throw new InflateException("<merge /> can be used only with a valid ViewGroup root and attachToRoot=true");
+            lab$children(node, root);
+            return root;
+        }
+        Attrs attrs = new Attrs(tag, a);
+        View v = createViewFromTag(root, tag, mContext, attrs);
+        ViewGroup.LayoutParams params = null;
+        if (root != null) { params = root.generateLayoutParams(attrs); if (!attach) v.setLayoutParams(params); }
+        if (v instanceof ViewGroup) lab$children(node, (ViewGroup) v);
+        else lab$tags(node, v);
+        v.lab$finishInflate();
+        if (root != null && attach) { root.addView(v, params); return root; }
+        return v;
+    }
+    @SuppressWarnings("unchecked")
+    void lab$children(Map<String, Object> node, ViewGroup parent) {
+        List<Object> kids = (List<Object>) node.get("children");
+        if (kids == null) return;
+        for (Object k : kids) {
+            Map<String, Object> child = (Map<String, Object>) k;
+            String tag = (String) child.get("tag");
+            Map<String, Object> a = Res.map(child.get("attrs"));
+            if ("requestFocus".equals(tag) || "blink".equals(tag)) continue;
+            if ("tag".equals(tag)) { int id = Droid.res.refId(String.valueOf(a.get("android:id"))); Object val = Droid.res.resolve(a.get("android:value")); if (id != 0) parent.setTag(id, val); continue; }
+            if ("include".equals(tag)) { lab$include(child, parent); continue; }
+            Attrs attrs = new Attrs(tag, a);
+            View v = createViewFromTag(parent, tag, mContext, attrs);
+            ViewGroup.LayoutParams params = parent.generateLayoutParams(attrs);
+            if (v instanceof ViewGroup) lab$children(child, (ViewGroup) v);
+            else lab$tags(child, v);
+            v.lab$finishInflate();
+            parent.addView(v, params);
+        }
+    }
+    @SuppressWarnings("unchecked")
+    void lab$tags(Map<String, Object> node, View v) {
+        List<Object> kids = (List<Object>) node.get("children"); if (kids == null) return;
+        for (Object k : kids) { Map<String, Object> c = (Map<String, Object>) k; if ("tag".equals(c.get("tag"))) { Map<String, Object> a = Res.map(c.get("attrs")); int id = Droid.res.refId(String.valueOf(a.get("android:id"))); if (id != 0) v.setTag(id, Droid.res.resolve(a.get("android:value"))); } }
+    }
+    void lab$include(Map<String, Object> node, ViewGroup parent) {
+        Map<String, Object> a = Res.map(node.get("attrs"));
+        Object layout = a.get("layout"); if (layout == null) layout = a.get("app:layout");
+        int id = Droid.res.refId(String.valueOf(layout));
+        if (id == 0) { Object th = Droid.res.resolve(layout); id = th == null ? 0 : Droid.res.refId(th.toString()); }
+        Map<String, Object> tree = Droid.res.layout(id);
+        if (tree == null) { Droid.missing("include of " + layout); return; }
+        if ("merge".equals(tree.get("tag"))) { lab$children(tree, parent); return; }
+        // the include's own id, visibility and layout_* attributes win over the included root's
+        Map<String, Object> merged = new LinkedHashMap<String, Object>(Res.map(tree.get("attrs")));
+        boolean hasSize = a.containsKey("android:layout_width") && a.containsKey("android:layout_height");
+        for (Map.Entry<String, Object> e : a.entrySet()) {
+            String k = e.getKey();
+            if (k.equals("android:id") || k.equals("android:visibility") || (hasSize && k.startsWith("android:layout_"))) merged.put(k, e.getValue());
+        }
+        Map<String, Object> t2 = new LinkedHashMap<String, Object>(tree); t2.put("attrs", merged);
+        lab$children(Collections.<String, Object>singletonMap("children", Collections.<Object>singletonList(t2)), parent);
+    }
+
+    /** a view for an element name: the factories first, then android.widget/view classes, then a full class name */
+    public View createViewFromTag(View parent, String name, Context context, AttributeSet attrs) {
+        if ("view".equals(name)) name = ((Attrs) attrs).map.get("class");
+        View v = null;
+        try {
+            if (mFactory2 != null) v = mFactory2.onCreateView(parent, name, context, attrs);
+            else if (mFactory != null) v = mFactory.onCreateView(name, context, attrs);
+            if (v == null && mPrivateFactory != null) v = mPrivateFactory.onCreateView(parent, name, context, attrs);
+            if (v == null) v = name.indexOf('.') < 0 ? onCreateView(parent, name, attrs) : createView(name, null, attrs);
+        } catch (InflateException e) { throw e; }
+        catch (ClassNotFoundException e) { v = lab$placeholder(name, context, attrs, e); }
+        catch (Throwable t) { throw new InflateException("Error inflating class " + name + ": " + t, t); }
+        return v;
+    }
+    View lab$placeholder(String name, Context c, AttributeSet attrs, Throwable why) {
+        Droid.missing("view class " + name);
+        View v = name.contains("Layout") || name.contains("Group") || name.contains("Container") || name.contains("Pager") || name.contains("Scroll") ? new android.widget.FrameLayout(c, attrs) : new View(c, attrs);
+        return v;
+    }
+    protected View onCreateView(View parent, String name, AttributeSet attrs) throws ClassNotFoundException { return onCreateView(name, attrs); }
+    protected View onCreateView(String name, AttributeSet attrs) throws ClassNotFoundException {
+        for (String p : PREFIXES) {
+            try { return createView(name, p, attrs); } catch (ClassNotFoundException e) { /* next prefix */ }
+        }
+        throw new ClassNotFoundException(name);
+    }
+    public View onCreateView(Context viewContext, View parent, String name, AttributeSet attrs) throws ClassNotFoundException { return onCreateView(parent, name, attrs); }
+    @SuppressWarnings("unchecked")
+    public final View createView(String name, String prefix, AttributeSet attrs) throws ClassNotFoundException, InflateException {
+        String full = prefix == null ? name : prefix + name;
+        Constructor<? extends View> c;
+        synchronized (sConstructors) { c = sConstructors.get(full); }
+        try {
+            if (c == null) {
+                Class<?> cls = Class.forName(full);
+                if (!View.class.isAssignableFrom(cls)) throw new InflateException(full + " is not a View");
+                if (mFilter != null && !mFilter.onLoadClass(cls)) throw new InflateException("Class not allowed to be inflated " + full);
+                c = ((Class<? extends View>) cls).getConstructor(Context.class, AttributeSet.class);
+                c.setAccessible(true);
+                synchronized (sConstructors) { sConstructors.put(full, c); }
+            }
+            return c.newInstance(mContext, attrs);
+        } catch (ClassNotFoundException e) { throw e; }
+        catch (NoClassDefFoundError e) { throw new ClassNotFoundException(full, e); }
+        catch (NoSuchMethodException e) { throw new InflateException(full + " has no (Context, AttributeSet) constructor", e); }
+        catch (java.lang.reflect.InvocationTargetException e) { throw new InflateException("Error inflating class " + full + ": " + e.getCause(), e.getCause()); }
+        catch (InflateException e) { throw e; }
+        catch (Exception e) { throw new InflateException("Error inflating class " + full, e); }
+    }
+}

@@ -1,0 +1,252 @@
+package lab.droid;
+
+import java.io.*;
+import java.util.*;
+
+/**
+ * The APK's resources, converted at build time by ci/droid/res.py into res.json:
+ * { package, ids: {"2131...": ["layout","main"]}, values: {type: {name: value}}, layouts: {name: tree},
+ *   drawables: {name: path | tree}, styles: {name: {parent, items}}, attrs: {"16842..": "textSize"}, manifest: {...} }
+ * Values are strings as written in the XML ("16dp", "#FF0000", "@string/x", "?attr/colorPrimary").
+ */
+public final class Res {
+    public final Map<Integer, String[]> ids = new HashMap<Integer, String[]>();
+    public final Map<String, Integer> byName = new HashMap<String, Integer>();
+    public final Map<String, Map<String, Object>> values = new HashMap<String, Map<String, Object>>();
+    public final Map<String, Object> layouts, drawables, styles, manifest, xml;
+    public final Map<Integer, String> androidAttrs = new HashMap<Integer, String>();
+    public final String pkg;
+    float density = 3f;
+    public float density() { return density; }
+    private int nextId = 0x7e000000;
+
+    @SuppressWarnings("unchecked")
+    public Res(String json) {
+        Map<String, Object> m = (Map<String, Object>) Json.parse(json);
+        pkg = str(m.get("package"));
+        Map<String, Object> idm = map(m.get("ids"));
+        for (Map.Entry<String, Object> e : idm.entrySet()) {
+            List<Object> tn = (List<Object>) e.getValue();
+            int id = (int) Long.parseLong(e.getKey());
+            String[] v = { str(tn.get(0)), str(tn.get(1)) };
+            ids.put(id, v); byName.put(v[0] + "/" + v[1], id);
+        }
+        for (Map.Entry<String, Object> e : map(m.get("values")).entrySet()) values.put(e.getKey(), map(e.getValue()));
+        layouts = map(m.get("layouts")); drawables = map(m.get("drawables")); styles = map(m.get("styles"));
+        manifest = map(m.get("manifest")); xml = new HashMap<String, Object>(map(m.get("xml")));
+        xml.put("android", map(m.get("android"))); xml.put("files", map(m.get("files"))); xml.put("extensions", m.get("extensions"));
+        for (Map.Entry<String, Object> e : map(m.get("attrs")).entrySet()) androidAttrs.put((int) Long.parseLong(e.getKey()), str(e.getValue()));
+    }
+    @SuppressWarnings("unchecked") public static Map<String, Object> map(Object o) { return o == null ? new HashMap<String, Object>() : (Map<String, Object>) o; }
+    public static String str(Object o) { return o == null ? null : o.toString(); }
+
+    public static Res load(File f) {
+        try {
+            InputStream in = new FileInputStream(f); ByteArrayOutputStream b = new ByteArrayOutputStream();
+            byte[] buf = new byte[65536]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); in.close();
+            return new Res(new String(b.toByteArray(), "UTF-8"));
+        } catch (IOException e) { throw new RuntimeException("can't read " + f, e); }
+    }
+
+    public String[] name(int id) { return ids.get(id); }
+    public int id(String type, String name) {
+        Integer i = byName.get(type + "/" + name);
+        if (i != null) return i;
+        if (type.equals("id")) { int n = nextId++; ids.put(n, new String[]{type, name}); byName.put(type + "/" + name, n); return n; }
+        return 0;
+    }
+    /** "@type/name", "@+id/name", "@android:type/name" -> id (0 if unknown) */
+    public int refId(String ref) {
+        if (ref == null || !ref.startsWith("@") || ref.startsWith("@android:") || ref.equals("@null")) return 0;
+        String r = ref.substring(ref.startsWith("@+") ? 2 : 1);
+        int p = r.indexOf(':'); if (p >= 0) r = r.substring(p + 1);
+        int s = r.indexOf('/'); if (s < 0) return 0;
+        return id(r.substring(0, s), r.substring(s + 1));
+    }
+
+    /** Follow @type/name and ?attr/name references until a plain value (or null). */
+    public Object resolve(Object v) {
+        for (int guard = 0; guard < 12 && v instanceof String; guard++) {
+            String s = (String) v;
+            if (s.startsWith("?")) { v = themeAttr(s.substring(s.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", "")); continue; }
+            if (!s.startsWith("@") || s.startsWith("@null")) return s.startsWith("@null") ? null : s;
+            if (s.startsWith("@android:")) return android(s.substring(9));
+            String r = s.substring(s.startsWith("@+") ? 2 : 1); int q = r.indexOf(':'); if (q >= 0) r = r.substring(q + 1);
+            int sl = r.indexOf('/'); if (sl < 0) return s;
+            String type = r.substring(0, sl), name = r.substring(sl + 1);
+            if (type.equals("drawable") || type.equals("mipmap") || type.equals("layout") || type.equals("id") || type.equals("style")) return s;
+            Map<String, Object> t = values.get(type);
+            Object nv = t == null ? null : t.get(name);
+            if (nv == null && type.equals("color")) { Object d = drawables.get(name); if (d != null) return s; }
+            if (nv == null) return null;
+            v = nv;
+        }
+        return v;
+    }
+    static Object android(String tn) {
+        if (tn.equals("color/white")) return "#FFFFFFFF";
+        if (tn.equals("color/black")) return "#FF000000";
+        if (tn.equals("color/transparent")) return "#00000000";
+        if (tn.startsWith("color/holo_blue")) return "#FF33B5E5";
+        if (tn.startsWith("color/holo_red")) return "#FFFF4444";
+        if (tn.startsWith("color/holo_green")) return "#FF99CC00";
+        if (tn.startsWith("color/holo_orange")) return "#FFFFBB33";
+        if (tn.equals("color/darker_gray")) return "#FFAAAAAA";
+        if (tn.equals("string/ok")) return "OK";
+        if (tn.equals("string/cancel")) return "Cancel";
+        if (tn.equals("string/yes")) return "Yes";
+        if (tn.equals("string/no")) return "No";
+        return null;
+    }
+
+    /** Theme attribute values: the app's theme items first, then sensible defaults. */
+    public Object themeAttr(String name) {
+        String theme = str(manifest.get("theme"));
+        Object v = theme == null ? null : styleItem(theme.replace("@style/", ""), name, 0);
+        if (v != null) return v;
+        if (name.equals("colorPrimary")) return "#FF6200EE";
+        if (name.equals("colorPrimaryDark") || name.equals("colorPrimaryVariant")) return "#FF3700B3";
+        if (name.equals("colorAccent") || name.equals("colorSecondary")) return "#FF03DAC5";
+        if (name.equals("textColorPrimary")) return "#DE000000";
+        if (name.equals("textColorSecondary")) return "#8A000000";
+        if (name.equals("windowBackground") || name.equals("colorBackground")) return "#FFFAFAFA";
+        return null;
+    }
+    @SuppressWarnings("unchecked")
+    public Object styleItem(String style, String attr, int depth) {
+        if (style == null || depth > 20) return null;
+        Map<String, Object> st = (Map<String, Object>) styles.get(style);
+        if (st == null) {
+            int dot = style.lastIndexOf('.');
+            return dot > 0 ? styleItem(style.substring(0, dot), attr, depth + 1) : null;
+        }
+        Map<String, Object> items = map(st.get("items"));
+        Object v = items.get("android:" + attr); if (v == null) v = items.get(attr);
+        if (v != null) return v;
+        String parent = str(st.get("parent"));
+        if (parent == null || parent.isEmpty()) { int dot = style.lastIndexOf('.'); parent = dot > 0 ? style.substring(0, dot) : null; }
+        else parent = parent.replace("@style/", "").replace("@android:style/", "");
+        return parent == null ? null : styleItem(parent, attr, depth + 1);
+    }
+    /** All items of a style, parents first (so children win). */
+    @SuppressWarnings("unchecked")
+    public void styleItems(String style, Map<String, Object> out, int depth) {
+        if (style == null || depth > 20) return;
+        Map<String, Object> st = (Map<String, Object>) styles.get(style);
+        if (st == null) return;
+        String parent = str(st.get("parent"));
+        if (parent == null || parent.isEmpty()) { int dot = style.lastIndexOf('.'); parent = dot > 0 ? style.substring(0, dot) : null; }
+        else parent = parent.replace("@style/", "");
+        styleItems(parent, out, depth + 1);
+        out.putAll(map(st.get("items")));
+    }
+
+    // ---- typed getters ----
+    /** android.R.* ids (from android.jar at build time) -> "type/name" */
+    public String[] androidName(int id) { Object n = map(xml.get("android")).get(String.valueOf(id)); if (n == null) return null; String s = n.toString(); int i = s.indexOf('/'); return new String[]{ s.substring(0, i), s.substring(i + 1) }; }
+    public String string(int id) {
+        String[] n = ids.get(id);
+        if (n == null) { String[] a = androidName(id); if (a == null) return null; Object v = android(a[0] + "/" + a[1]); return v == null ? a[1] : v.toString(); }
+        Object v = resolve(values.containsKey(n[0]) ? values.get(n[0]).get(n[1]) : null);
+        if (v instanceof Map) { Object o = ((Map<?, ?>) v).get("other"); if (o == null) o = ((Map<?, ?>) v).values().iterator().next(); v = resolve(o); }
+        return v == null ? null : unescape(v.toString());
+    }
+    public static String unescape(String s) {
+        if (s.length() >= 2 && s.startsWith("\"") && s.endsWith("\"")) s = s.substring(1, s.length() - 1);
+        return s.replace("\\'", "'").replace("\\\"", "\"").replace("\\n", "\n").replace("\\t", "\t").replace("\\@", "@").replace("\\?", "?");
+    }
+    public String plural(int id, int qty) {
+        String[] n = ids.get(id); if (n == null) return null;
+        Object v = values.containsKey("plurals") ? values.get("plurals").get(n[1]) : null;
+        if (!(v instanceof Map)) return string(id);
+        Map<?, ?> m = (Map<?, ?>) v;
+        Object o = m.get(qty == 0 ? "zero" : qty == 1 ? "one" : qty == 2 ? "two" : "other");
+        if (o == null) o = m.get(qty == 1 ? "one" : "other"); if (o == null) o = m.get("other");
+        o = resolve(o); return o == null ? null : unescape(o.toString());
+    }
+    @SuppressWarnings("unchecked")
+    public String[] stringArray(int id) {
+        String[] n = ids.get(id); if (n == null) return new String[0];
+        Object v = null;
+        for (String t : new String[]{"array", "string-array", "integer-array"}) if (values.containsKey(t) && values.get(t).get(n[1]) != null) v = values.get(t).get(n[1]);
+        if (!(v instanceof List)) return new String[0];
+        List<Object> l = (List<Object>) v; String[] out = new String[l.size()];
+        for (int i = 0; i < out.length; i++) { Object r = resolve(l.get(i)); out[i] = r == null ? "" : unescape(r.toString()); }
+        return out;
+    }
+    public int color(int id) { String[] n = ids.get(id); if (n == null) { String[] a = androidName(id); return a == null ? 0 : parseColor(String.valueOf(android(a[0] + "/" + a[1]))); } return colorOf("@" + n[0] + "/" + n[1]); }
+    /** a colour value or reference (also a colour selector: its default item) */
+    @SuppressWarnings("unchecked")
+    public int colorOf(Object v) {
+        Object r = resolve(v);
+        if (r instanceof String && ((String) r).startsWith("@color/")) {
+            Object sel = drawables.get(((String) r).substring(7));
+            if (sel instanceof Map) return selectorColor((Map<String, Object>) sel);
+        }
+        if (r instanceof String && ((String) r).startsWith("@drawable/")) {
+            Object sel = drawables.get(((String) r).substring(10));
+            if (sel instanceof Map) return selectorColor((Map<String, Object>) sel);
+        }
+        if (r instanceof Map) return selectorColor((Map<String, Object>) r);
+        return parseColor(r == null ? null : r.toString());
+    }
+    @SuppressWarnings("unchecked")
+    int selectorColor(Map<String, Object> tree) {
+        List<Object> kids = (List<Object>) tree.get("children");
+        if (kids == null) return 0;
+        Object pick = null;
+        for (Object k : kids) {
+            Map<String, Object> a = map(((Map<String, Object>) k).get("attrs"));
+            boolean stateful = false; for (String key : a.keySet()) if (key.contains("state_")) stateful = true;
+            if (!stateful) { pick = k; break; }
+            if (pick == null && !"false".equals(a.get("android:state_enabled"))) pick = null;
+        }
+        if (pick == null && !kids.isEmpty()) pick = kids.get(kids.size() - 1);
+        Map<String, Object> a = map(((Map<String, Object>) pick).get("attrs"));
+        int c = colorOf(a.get("android:color"));
+        Object alpha = resolve(a.get("android:alpha")); if (alpha == null) alpha = resolve(a.get("alpha"));
+        if (alpha != null) try { c = (c & 0xFFFFFF) | (Math.round(((c >>> 24) & 0xFF) * Float.parseFloat(alpha.toString())) << 24); } catch (NumberFormatException e) {}
+        return c;
+    }
+    public static int parseColor(String s) {
+        if (s == null || !s.startsWith("#")) return 0;
+        String h = s.substring(1);
+        try {
+            if (h.length() == 3) h = "F" + h;
+            if (h.length() == 4) { StringBuilder b = new StringBuilder(); for (char c : h.toCharArray()) b.append(c).append(c); h = b.toString(); }
+            if (h.length() == 6) h = "FF" + h;
+            return (int) Long.parseLong(h, 16);
+        } catch (NumberFormatException e) { return 0; }
+    }
+    /** a dimension value or reference -> pixels */
+    public float dimen(Object v) {
+        Object r = resolve(v); if (r == null) return 0;
+        String s = r.toString().trim();
+        float f;
+        try {
+            if (s.endsWith("dip")) return Float.parseFloat(s.substring(0, s.length() - 3)) * density;
+            if (s.endsWith("dp") || s.endsWith("sp")) return Float.parseFloat(s.substring(0, s.length() - 2)) * density;
+            if (s.endsWith("px")) return Float.parseFloat(s.substring(0, s.length() - 2));
+            if (s.endsWith("pt")) return Float.parseFloat(s.substring(0, s.length() - 2)) * density * 160f / 72f;
+            if (s.endsWith("in")) return Float.parseFloat(s.substring(0, s.length() - 2)) * density * 160f;
+            if (s.endsWith("mm")) return Float.parseFloat(s.substring(0, s.length() - 2)) * density * 160f / 25.4f;
+            f = Float.parseFloat(s);
+        } catch (NumberFormatException e) { return 0; }
+        return f;
+    }
+    public float dimen(int id) { String[] n = ids.get(id); return n == null ? 0 : dimen("@" + n[0] + "/" + n[1]); }
+    public int integer(int id) { String[] n = ids.get(id); if (n == null) return 0; Object v = resolve("@" + n[0] + "/" + n[1]); return v == null ? 0 : parseInt(v.toString()); }
+    public boolean bool(int id) { String[] n = ids.get(id); if (n == null) return false; Object v = resolve("@" + n[0] + "/" + n[1]); return v != null && "true".equals(v.toString()); }
+    public static int parseInt(String s) {
+        try { s = s.trim(); if (s.startsWith("0x") || s.startsWith("0X")) return (int) Long.parseLong(s.substring(2), 16); return (int) Double.parseDouble(s); }
+        catch (NumberFormatException e) { return 0; }
+    }
+    /** drawable name -> image path (relative to bundle), XML tree (Map), or a colour value */
+    public Object drawable(String name) { return drawables.get(name); }
+
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> layout(int id) {
+        String[] n = ids.get(id);
+        return n == null ? null : (Map<String, Object>) layouts.get(n[1]);
+    }
+}

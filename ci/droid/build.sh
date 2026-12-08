@@ -1,0 +1,201 @@
+#!/bin/bash
+# Android-lite route: run a native Android app (Java/Kotlin, Android views) on iPhone with its own code, no rewrite.
+#   ci/droid/build.sh <apk> <name> <out dir> [prep|headless|ios|all] [steps file]
+# prep     (any OS)  apktool decode -> res.json bundle (res.py); classes.dex -> app.jar (dex2jar); JDK compat rewrite;
+#                    coverage report (which Android features the app uses that the runtime lacks)
+# headless (Linux)   run it on the lab's headless Android-lite backend: screenshots, a tap script, crash log
+# ios      (Mac)     runtime + UIKit backend + app.jar compiled ahead of time by MobiVM: Simulator app + unsigned IPA
+# all      prep + headless + ios. Each stage reuses <out>/work from the stage before (CI passes it between jobs).
+# Writes <out>/droid.md (summary), coverage.md, headless/ (screenshots, headless.md), sim-app/<Name>.app, ipa/<Name>.ipa
+set -euo pipefail
+APK="$1"; NAME="$2"; OUT="$3"; MODE="${4:-all}"; STEPS="${5:-}"
+HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
+mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; W="$OUT/work"; MD="$OUT/droid.md"; mkdir -p "$W"
+[ -n "$APK" ] && APK="$(cd "$(dirname "$APK")" && pwd)/$(basename "$APK")"
+RVM_VERSION="${RVM_VERSION:-2.3.24}"; MAVEN=https://repo1.maven.org/maven2
+say() { echo "$*" | tee -a "$MD"; }
+jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|warning" || true; }
+
+robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
+  RVM=/tmp/rvm/robovm-$RVM_VERSION
+  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; curl -sSfL "$MAVEN/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
+  RL="$RVM/lib"
+}
+asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
+android_jar() { ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true; }
+
+prep() {
+  : > "$MD"; say "# Android-lite: $NAME"; say ""
+  # 1. resources and manifest, back to source XML (apktool), then the runtime's bundle
+  AT=/tmp/apktool.jar
+  [ -f $AT ] || gh release download -R iBotPeaches/Apktool -p 'apktool_*.jar' -O $AT --clobber
+  rm -rf "$W/dec"; java -jar $AT d -s -f -o "$W/dec" "$APK" 2>&1 | grep -v "^Picked up" | tail -3
+  AJ=$(android_jar); say "android.jar: ${AJ:-none}"
+  python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
+  mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
+  # 2. the app's own Java, back from classes*.dex
+  "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-raw.jar" | tee -a "$MD"
+  # 3. drop classes the runtime itself provides (some apps bundle copies of framework classes)
+  robovm; asm
+  rm -rf "$W/rt-plain"; mkdir -p "$W/rt-plain"
+  jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$W/rt-plain" $(find "$HERE/runtime/src" -name '*.java')
+  python3 - "$W/app-raw.jar" "$W/rt-plain" "$W/app-own.jar" <<'PY' | tee -a "$MD"
+import sys, os, zipfile
+src, rt, out = sys.argv[1:4]
+have = set()
+for d, _, fs in os.walk(rt):
+    for f in fs:
+        if f.endswith(".class"): have.add(os.path.relpath(os.path.join(d, f), rt))
+zi = zipfile.ZipFile(src); zo = zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED); dropped = 0; kept = 0
+for n in zi.namelist():
+    if n in have:
+        dropped += 1; continue
+    zo.writestr(n, zi.read(n)); kept += n.endswith(".class")
+zo.close(); print(f"app classes: {kept} (dropped {dropped} that the runtime provides)")
+PY
+  # 4. Java library methods MobiVM's runtime lacks: point them at lab.Compat stand-ins (shared with the libGDX route)
+  mkdir -p "$W/compat"; jc --release 8 -d "$W/compat" "$ROOT/ci/libgdx/compat/lab/Compat.java"
+  jc -cp "$ASM:$W/compat" -d "$W/compat" "$ROOT/ci/libgdx/compat/Rewrite.java"
+  java -cp "$ASM:$W/compat" Rewrite "$RL/robovm-rt.jar" "$W/app-own.jar" "$OUT/compat.md" "$W/jdkrefs.txt" "$W/app.jar" 2>&1 | grep -v "^Picked up" | tail -3 | tee -a "$MD"
+  (cd "$W/compat" && zip -qr "$W/app.jar" lab)
+  # 5. coverage: which Android features the app uses that the runtime lacks
+  mkdir -p "$W/cov"; jc -cp "$ASM" -d "$W/cov" "$HERE/Coverage.java"
+  java -cp "$ASM:$W/cov" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" ${AJ:+"$AJ"} 2>&1 | grep -v "^Picked up" | tee -a "$MD"
+  sed -n '3,25p' "$OUT/coverage.md" >> "$MD"
+}
+
+headless() {
+  rm -rf "$W/rt-headless"; mkdir -p "$W/rt-headless"
+  jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java')
+  S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
+  set +e
+  timeout 300 java -Xmx2g -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar" \
+    lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
+  rc=$?; set -e
+  say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
+  head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
+  grep -h "droid-missing\|droid-crash" "$OUT/headless-console.log" | sort | uniq -c | sort -rn | head -40 | tee -a "$MD" || true
+}
+
+ios() {
+  robovm
+  B="$W/ios"; rm -rf "$B"; mkdir -p "$B/classes" "$B/res"
+  jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
+     $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java')
+  [ -f "$B/classes/lab/droid/ios/Main.class" ] || { say "runtime didn't compile"; exit 1; }
+  # app files: the bundle (res.json, images, assets) under droid/, Roboto at the top (UIAppFonts)
+  mkdir -p "$B/res/droid"; cp -R "$W/bundle/." "$B/res/droid/"; cp "$HERE/runtime/fonts/"*.ttf "$B/res/"
+  cp "$W/jdkrefs.txt" "$B/res/droid/lab-jdkrefs.txt" 2>/dev/null || true
+  IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON < <(python3 - "$W/bundle/res.json" <<'PY'
+import json, sys, re
+d = json.load(open(sys.argv[1])); m = d["manifest"]; v = d.get("values", {})
+def s(x, depth=0):
+    if not x or depth > 5: return x
+    mm = re.match(r"@(?:\+)?string/(.+)", x)
+    return s(v.get("string", {}).get(mm.group(1), x), depth + 1) if mm else x
+from xml.sax.saxutils import escape
+label = escape((s(m.get("label")) or d["package"].split(".")[-1]).strip().replace("\t", " "))
+act = m.get("activities", {}).get(m.get("launcher") or "", {})
+o = act.get("orientation", "")
+orient = {"1": "portrait", "7": "portrait", "9": "portrait", "12": "portrait", "0": "landscape", "6": "landscape", "8": "landscape", "11": "landscape"}.get(o, "any")
+icon = (m.get("icon") or "").split("/")[-1]
+dr = d["drawables"].get(icon) if icon else None
+f = dr.get("file", "-") if isinstance(dr, dict) else "-"
+print("\t".join([label or "App", m.get("versionName") or "1.0", str(m.get("versionCode") or "1"), orient, f or "-"]))
+PY
+)
+  say "app: $LABEL $VNAME ($VCODE), orientation $ORIENT"
+  # icon: the launcher icon scaled for iPhone home screens (on a white square: iOS has no transparent icons)
+  ICONS=""
+  if [ "$ICON" != "-" ] && [ -f "$W/bundle/$ICON" ]; then
+    python3 - "$W/bundle/$ICON" "$B/res" <<'PY' && ICONS='<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array></dict></dict>'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGBA"); bg = Image.new("RGBA", im.size, "white"); bg.alpha_composite(im); im = bg.convert("RGB")
+for n, s in (("AppIcon60x60@2x.png", 120), ("AppIcon60x60@3x.png", 180)): im.resize((s, s), Image.LANCZOS).save(f"{sys.argv[2]}/{n}")
+PY
+  fi
+  case "$ORIENT" in
+    portrait) OR='<string>UIInterfaceOrientationPortrait</string>';;
+    landscape) OR='<string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
+    *) OR='<string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
+  esac
+  cat > "$B/Info.plist.xml" <<X
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleDisplayName</key><string>$LABEL</string>
+<key>CFBundleExecutable</key><string>\${app.executable}</string>
+<key>CFBundleIdentifier</key><string>\${app.id}</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleName</key><string>$LABEL</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>$VNAME</string>
+<key>CFBundleVersion</key><string>$VCODE</string>
+<key>LSRequiresIPhoneOS</key><true/>
+<key>MinimumOSVersion</key><string>14.0</string>
+<key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+<key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
+<key>UISupportedInterfaceOrientations</key><array>$OR</array>
+<key>UISupportedInterfaceOrientations~ipad</key><array>$OR</array>
+<key>UILaunchScreen</key><dict/>
+<key>UIViewControllerBasedStatusBarAppearance</key><true/>
+<key>UIAppFonts</key><array><string>Roboto-Regular.ttf</string><string>Roboto-Medium.ttf</string><string>Roboto-Bold.ttf</string></array>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
+<key>ITSAppUsesNonExemptEncryption</key><false/>
+$ICONS
+</dict></plist>
+X
+  # everything the app might create by name (activities, views in layouts, reflection) must survive the tree shaker
+  PKGS=$(python3 - "$W/app.jar" <<'P'
+import sys, zipfile
+s = set()
+for n in zipfile.ZipFile(sys.argv[1]).namelist():
+    if n.endswith(".class") and "/" in n:
+        p = n.split("/"); s.add(".".join(p[:min(2, len(p) - 1)]))
+print("".join(f"<pattern>{p}.**</pattern>" for p in sorted(s)))
+P
+)
+  cat > "$B/robovm.xml" <<X
+<config>
+  <executableName>\${app.executable}</executableName>
+  <mainClass>lab.droid.ios.Main</mainClass>
+  <os>ios</os><target>ios</target>
+  <iosInfoPList>Info.plist.xml</iosInfoPList>
+  <treeShaker>${TREESHAKER:-conservative}</treeShaker>
+  <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
+  <forceLinkClasses>
+    <pattern>android.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
+    $PKGS
+    <pattern>com.android.okhttp.HttpHandler</pattern><pattern>com.android.okhttp.HttpsHandler</pattern><pattern>com.android.org.conscrypt.**</pattern>
+  </forceLinkClasses>
+  <frameworks>
+    <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
+    <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework>
+  </frameworks>
+</config>
+X
+  BID="com.duckyisc00l.$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)"
+  printf 'app.version=%s\napp.id=%s\napp.mainclass=lab.droid.ios.Main\napp.executable=%s\napp.build=%s\napp.name=%s\n' "$VNAME" "$BID" "$NAME" "$VCODE" "$NAME" > "$B/robovm.properties"
+  cd "$B"
+  RCP="classes:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
+  set +e
+  t0=$(date +%s)
+  "$RVM/bin/robovm" -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
+  rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
+  grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
+  t0=$(date +%s)
+  "$RVM/bin/robovm" -properties robovm.properties -config robovm.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
+  rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
+  grep -E "ERROR|error:" "$OUT/robovm-ipa.log" | head -20 | tee -a "$MD"
+  set -e
+  ls -la "$OUT/ipa" 2>/dev/null | tee -a "$MD" || true
+  [ "$rc" = 0 ] && [ "$rc2" = 0 ]
+}
+
+case "$MODE" in
+  prep) prep;; headless) headless;; ios) ios;;
+  all) prep; headless; ios;;
+  *) echo "mode: prep|headless|ios|all"; exit 2;;
+esac

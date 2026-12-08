@@ -1,0 +1,293 @@
+package android.widget;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.*;
+import android.text.method.*;
+import android.util.AttributeSet;
+import android.util.TypedValue;
+import android.view.*;
+import java.util.*;
+import lab.droid.*;
+
+public class TextView extends View {
+    public enum BufferType { NORMAL, SPANNABLE, EDITABLE }
+    public interface OnEditorActionListener { boolean onEditorAction(TextView v, int actionId, KeyEvent event); }
+    public static class SavedState extends View.BaseSavedState { SavedState(android.os.Parcelable p) { super(p); } }
+
+    CharSequence mText = "";
+    private CharSequence mHint;
+    private int mTextColor, mHintColor = 0x61000000, mGravity = Gravity.TOP | Gravity.START, mMaxLines = Integer.MAX_VALUE, mInputType = InputType.TYPE_CLASS_TEXT, mImeOptions, mPaintFlags;
+    private float mTextSizePx;
+    private boolean mBold, mAllCaps, mSingleLine;
+    private Typeface mTypeface = Typeface.DEFAULT;
+    private ColorStateList mColors;
+    private final ArrayList<TextWatcher> mWatchers = new ArrayList<TextWatcher>();
+    private OnEditorActionListener mEditorAction;
+    private InputFilter[] mFilters = new InputFilter[0];
+    private Drawable[] mCompound = new Drawable[4];
+    private int mCompoundPadding;
+    private CharSequence mError;
+    private final TextPaint mPaint = new TextPaint();
+    private int mMaxWidth = Integer.MAX_VALUE;
+    boolean lab$fromNative;
+
+    public TextView(Context c) { this(c, null); }
+    public TextView(Context c, AttributeSet a) { this(c, a, 0); }
+    public TextView(Context c, AttributeSet a, int s) { this(c, a, s, 0); }
+    public TextView(Context c, AttributeSet a, int s, int r) {
+        super(c, a, s, r);
+        mTextColor = Droid.res.colorOf(Droid.res.themeAttr("textColorPrimary"));
+        if (mTextColor == 0) mTextColor = 0xDE000000;
+        mTextSizePx = lab$defaultSizeSp() * Droid.res.density();
+        lab$defaults();
+        if (a instanceof Attrs) {
+            Attrs at = (Attrs) a;
+            if (at.has("textSize")) mTextSizePx = at.dimen("textSize", mTextSizePx);
+            if (at.has("textColor")) { mTextColor = at.color("textColor", mTextColor); }
+            if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
+            Object st = at.resolved("textStyle");
+            if (st != null) { String s1 = st.toString(); mBold = s1.contains("bold") || s1.equals("1") || s1.equals("3"); }
+            Object ff = at.resolved("fontFamily");
+            if (ff != null && ff.toString().contains("medium")) mBold = true;
+            if (at.has("gravity")) mGravity = Gravity.lab$parse(at.get("gravity"), mGravity);
+            if (at.has("maxLines")) mMaxLines = at.integer("maxLines", mMaxLines);
+            if (at.has("lines")) mMaxLines = at.integer("lines", mMaxLines);
+            if (at.bool("singleLine", false)) { mSingleLine = true; mMaxLines = 1; }
+            if (at.has("textAllCaps")) mAllCaps = at.bool("textAllCaps", false);
+            if (at.has("inputType")) mInputType = lab$inputType(at.resolved("inputType").toString());
+            if (at.has("maxLength")) mFilters = new InputFilter[] { new InputFilter.LengthFilter(at.integer("maxLength", Integer.MAX_VALUE)) };
+            if (at.has("maxWidth")) mMaxWidth = Math.round(at.dimen("maxWidth", 0));
+            if (at.has("hint")) mHint = at.text("hint");
+            String t = at.text("text");
+            if (t != null) mText = lab$wrap(t);
+        }
+        mText = lab$wrap(mText);
+        mPaint.setTextSize(mTextSizePx);
+    }
+    protected float lab$defaultSizeSp() { return 14; }
+    /** subclass hook for widget defaults applied before the layout's own attributes */
+    protected void lab$defaults() {}
+    protected CharSequence lab$wrap(CharSequence t) { return t == null ? "" : t; }
+    static int lab$inputType(String s) {
+        if (Character.isDigit(s.charAt(0)) || s.startsWith("0x")) return Res.parseInt(s);
+        int t = 0;
+        for (String p : s.split("\\|")) {
+            p = p.trim();
+            if (p.equals("text")) t |= InputType.TYPE_CLASS_TEXT;
+            else if (p.equals("number")) t |= InputType.TYPE_CLASS_NUMBER;
+            else if (p.equals("numberDecimal")) t |= InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL;
+            else if (p.equals("numberSigned")) t |= InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED;
+            else if (p.equals("phone")) t |= InputType.TYPE_CLASS_PHONE;
+            else if (p.equals("textPassword")) t |= InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
+            else if (p.equals("numberPassword")) t |= InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD;
+            else if (p.equals("textEmailAddress")) t |= InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
+            else if (p.equals("textUri")) t |= InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI;
+            else if (p.equals("textMultiLine")) t |= InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE;
+            else if (p.equals("textCapSentences")) t |= InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES;
+            else if (p.equals("textCapWords")) t |= InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS;
+            else if (p.equals("none")) t |= InputType.TYPE_NULL;
+        }
+        return t;
+    }
+
+    protected String lab$kind() { return "label"; }
+    @Override protected void lab$initNative(lab.droid.NView n) {
+        super.lab$initNative(n);
+        lab$pushStyle(); lab$pushText();
+        if (mHint != null) n.setHint(mHint.toString(), mHintColor);
+        n.setInputType(mInputType);
+    }
+    void lab$pushStyle() { if (lab$hasNative()) nv().setTextStyle(lab$currentColor(), mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), mGravity, mMaxLines); }
+    int lab$currentColor() { return mColors != null ? mColors.getColorForState(getDrawableState(), mTextColor) : mTextColor; }
+    void lab$pushText() { if (lab$hasNative() && !lab$fromNative) nv().setText(lab$display()); }
+    String lab$display() { String s = mText == null ? "" : mText.toString(); return mAllCaps ? s.toUpperCase() : s; }
+    @Override protected void drawableStateChanged() { super.drawableStateChanged(); if (mColors != null) lab$pushStyle(); }
+
+    // ---- text ----
+    public void setText(CharSequence text) { setText(text, BufferType.NORMAL); }
+    public void setText(CharSequence text, BufferType type) {
+        if (text == null) text = "";
+        for (InputFilter f : mFilters) { CharSequence out = f.filter(text, 0, text.length(), new SpannedString(""), 0, 0); if (out != null) text = out; }
+        CharSequence old = mText;
+        for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.beforeTextChanged(old, 0, old.length(), text.length());
+        mText = lab$wrap(text);
+        lab$pushText();
+        for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.onTextChanged(mText, 0, old.length(), mText.length());
+        if (!mWatchers.isEmpty() && mText instanceof Editable) for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.afterTextChanged((Editable) mText);
+        requestLayout();
+    }
+    public final void setText(int resid) { setText(getContext().getResources().getText(resid)); }
+    public final void setText(int resid, BufferType type) { setText(getContext().getResources().getText(resid), type); }
+    public final void setText(char[] text, int start, int len) { setText(new String(text, start, len)); }
+    public CharSequence getText() { return mText; }
+    public int length() { return mText.length(); }
+    public final void append(CharSequence t) { setText(mText.toString() + t); }
+    public void append(CharSequence t, int s, int e) { append(t.subSequence(s, e)); }
+    public void setTextKeepState(CharSequence t) { setText(t); }
+    /** the native text field changed (typing) */
+    public void lab$nativeChanged(String s) {
+        CharSequence old = mText;
+        for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.beforeTextChanged(old, 0, old.length(), s.length());
+        lab$fromNative = true;
+        try {
+            if (mText instanceof SpannableStringBuilder) { ((SpannableStringBuilder) mText).lab$setSilently(s); } else mText = lab$wrap(s);
+            for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.onTextChanged(mText, 0, old.length(), s.length());
+            if (mText instanceof Editable) for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.afterTextChanged((Editable) mText);
+        } finally { lab$fromNative = false; }
+    }
+    public void addTextChangedListener(TextWatcher w) { mWatchers.add(w); }
+    public void removeTextChangedListener(TextWatcher w) { mWatchers.remove(w); }
+    public CharSequence getHint() { return mHint; }
+    public void setHint(CharSequence h) { mHint = h; if (lab$hasNative()) nv().setHint(h == null ? "" : h.toString(), mHintColor); requestLayout(); }
+    public final void setHint(int resid) { setHint(getContext().getResources().getText(resid)); }
+    public final void setHintTextColor(int c) { mHintColor = c; setHint(mHint); }
+    public final void setHintTextColor(ColorStateList c) { setHintTextColor(c.getDefaultColor()); }
+    public void setError(CharSequence e) { mError = e; if (e != null) Droid.log("droid: setError " + e); }
+    public void setError(CharSequence e, Drawable icon) { setError(e); }
+    public CharSequence getError() { return mError; }
+    public void setFilters(InputFilter[] f) { mFilters = f == null ? new InputFilter[0] : f; }
+    public InputFilter[] getFilters() { return mFilters; }
+
+    // ---- look ----
+    public void setTextSize(float sp) { setTextSize(TypedValue.COMPLEX_UNIT_SP, sp); }
+    public void setTextSize(int unit, float size) { mTextSizePx = TypedValue.applyDimension(unit, size, getResources().getDisplayMetrics()); mPaint.setTextSize(mTextSizePx); lab$pushStyle(); requestLayout(); }
+    public float getTextSize() { return mTextSizePx; }
+    public void setTextColor(int color) { mTextColor = color; mColors = null; lab$pushStyle(); }
+    public void setTextColor(ColorStateList colors) { if (colors == null) return; mColors = colors; mTextColor = colors.getDefaultColor(); lab$pushStyle(); }
+    public final int getCurrentTextColor() { return lab$currentColor(); }
+    public final ColorStateList getTextColors() { return mColors != null ? mColors : ColorStateList.valueOf(mTextColor); }
+    public final ColorStateList getHintTextColors() { return ColorStateList.valueOf(mHintColor); }
+    public void setLinkTextColor(int c) {}
+    public void setHighlightColor(int c) {}
+    public void setTypeface(Typeface tf) { mTypeface = tf; lab$pushStyle(); requestLayout(); }
+    public void setTypeface(Typeface tf, int style) { mTypeface = tf; mBold = (style & Typeface.BOLD) != 0; lab$pushStyle(); requestLayout(); }
+    public Typeface getTypeface() { return mTypeface; }
+    public void setGravity(int g) { mGravity = g; lab$pushStyle(); }
+    public int getGravity() { return mGravity; }
+    public void setMaxLines(int n) { mMaxLines = n; lab$pushStyle(); requestLayout(); }
+    public int getMaxLines() { return mMaxLines; }
+    public void setLines(int n) { setMaxLines(n); }
+    public void setMinLines(int n) {}
+    public void setSingleLine() { setSingleLine(true); }
+    public void setSingleLine(boolean s) { mSingleLine = s; setMaxLines(s ? 1 : Integer.MAX_VALUE); }
+    public void setMaxWidth(int w) { mMaxWidth = w; requestLayout(); }
+    public void setMinWidth(int w) { setMinimumWidth(w); }
+    public void setMaxHeight(int h) {}
+    public void setMinHeight(int h) { setMinimumHeight(h); }
+    public void setEms(int e) {}
+    public void setMaxEms(int e) {}
+    public void setMinEms(int e) {}
+    public void setEllipsize(TextUtils.TruncateAt w) {}
+    public void setAllCaps(boolean c) { mAllCaps = c; lab$pushText(); requestLayout(); }
+    public boolean isAllCaps() { return mAllCaps; }
+    public void setLineSpacing(float add, float mult) {}
+    public void setLetterSpacing(float s) {}
+    public void setTextScaleX(float s) {}
+    public void setShadowLayer(float r, float dx, float dy, int c) {}
+    public void setIncludeFontPadding(boolean i) {}
+    public void setTextIsSelectable(boolean s) {}
+    public void setHorizontallyScrolling(boolean h) {}
+    public void setCursorVisible(boolean v) {}
+    public void setMovementMethod(MovementMethod m) {}
+    public void setKeyListener(KeyListener k) { if (k == null) setInputType(InputType.TYPE_NULL); }
+    public KeyListener getKeyListener() { return null; }
+    public void setTransformationMethod(TransformationMethod m) { if (m instanceof PasswordTransformationMethod) setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD); else if (m == null && (mInputType & InputType.TYPE_TEXT_VARIATION_PASSWORD) != 0) setInputType(InputType.TYPE_CLASS_TEXT); }
+    public void setAutoLinkMask(int m) {}
+    public void setLinksClickable(boolean c) {}
+    public void setFreezesText(boolean f) {}
+    public void setBreakStrategy(int s) {}
+    public void setHyphenationFrequency(int f) {}
+    public void setJustificationMode(int m) {}
+    public void setTextLocale(java.util.Locale l) {}
+    public void setElegantTextHeight(boolean e) {}
+    public void setFontFeatureSettings(String s) {}
+    public void setAutoSizeTextTypeWithDefaults(int t) {}
+    public void setAutoSizeTextTypeUniformWithConfiguration(int a, int b, int c, int u) {}
+    public void setTextAppearance(int resId) { setTextAppearance(getContext(), resId); }
+    public void setTextAppearance(Context c, int resId) {
+        String[] n = Droid.res.name(resId); if (n == null) return;
+        Map<String, Object> items = new LinkedHashMap<String, Object>(); Droid.res.styleItems(n[1], items, 0);
+        Object v;
+        if ((v = items.get("android:textSize")) != null) { mTextSizePx = Droid.res.dimen(v); mPaint.setTextSize(mTextSizePx); }
+        if ((v = items.get("android:textColor")) != null) mTextColor = Droid.res.colorOf(v);
+        if ((v = items.get("android:textStyle")) != null) mBold = v.toString().contains("bold");
+        lab$pushStyle(); requestLayout();
+    }
+    public int getPaintFlags() { return mPaintFlags; }
+    public void setPaintFlags(int f) { mPaintFlags = f; }
+    public TextPaint getPaint() { return mPaint; }
+    public int getLineCount() { return Math.max(1, Math.round((getHeight() - getPaddingTop() - getPaddingBottom()) / Math.max(1f, getLineHeight()))); }
+    public int getLineHeight() { return Math.round(mTextSizePx * 1.2f); }
+    public android.text.Layout getLayout() { return null; }
+    public int getBaseline() { return getPaddingTop() + Math.round(mTextSizePx); }
+    public void setCompoundDrawablesWithIntrinsicBounds(Drawable l, Drawable t, Drawable r, Drawable b) { mCompound = new Drawable[]{l, t, r, b}; }
+    public void setCompoundDrawablesWithIntrinsicBounds(int l, int t, int r, int b) {}
+    public void setCompoundDrawablesRelativeWithIntrinsicBounds(Drawable s, Drawable t, Drawable e, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(s, t, e, b); }
+    public void setCompoundDrawablesRelativeWithIntrinsicBounds(int s, int t, int e, int b) {}
+    public void setCompoundDrawables(Drawable l, Drawable t, Drawable r, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(l, t, r, b); }
+    public void setCompoundDrawablesRelative(Drawable s, Drawable t, Drawable e, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(s, t, e, b); }
+    public Drawable[] getCompoundDrawables() { return mCompound; }
+    public Drawable[] getCompoundDrawablesRelative() { return mCompound; }
+    public void setCompoundDrawablePadding(int p) { mCompoundPadding = p; }
+    public int getCompoundDrawablePadding() { return mCompoundPadding; }
+    public void setCompoundDrawableTintList(ColorStateList t) {}
+    public int getCompoundPaddingLeft() { return getPaddingLeft(); }
+    public int getCompoundPaddingRight() { return getPaddingRight(); }
+    public int getCompoundPaddingTop() { return getPaddingTop(); }
+    public int getCompoundPaddingBottom() { return getPaddingBottom(); }
+    public int getTotalPaddingLeft() { return getPaddingLeft(); }
+    public int getTotalPaddingTop() { return getPaddingTop(); }
+
+    // ---- input ----
+    public void setInputType(int t) { mInputType = t; if (lab$hasNative()) nv().setInputType(t); if ((t & InputType.TYPE_TEXT_FLAG_MULTI_LINE) == 0 && (t & InputType.TYPE_MASK_CLASS) != 0 && this instanceof EditText && mMaxLines == Integer.MAX_VALUE) {} }
+    public int getInputType() { return mInputType; }
+    public void setRawInputType(int t) { setInputType(t); }
+    public void setImeOptions(int o) { mImeOptions = o; }
+    public int getImeOptions() { return mImeOptions; }
+    public void setImeActionLabel(CharSequence l, int id) {}
+    public void setOnEditorActionListener(OnEditorActionListener l) { mEditorAction = l; }
+    /** the keyboard's return key */
+    public void lab$editorAction() {
+        final int action = (mImeOptions & 0xff) != 0 ? (mImeOptions & 0xff) : android.view.inputmethod.EditorInfo.IME_ACTION_DONE;
+        final TextView self = this;
+        if (mEditorAction != null) Droid.guard("onEditorAction", new Runnable() { public void run() { if (!mEditorAction.onEditorAction(self, action, null)) Droid.be.hideKeyboard(); } });
+        else Droid.be.hideKeyboard();
+    }
+    public void onEditorAction(int code) { lab$editorAction(); }
+    public boolean isInputMethodTarget() { return false; }
+    public int getSelectionStart() { return mText.length(); }
+    public int getSelectionEnd() { return mText.length(); }
+    public boolean hasSelection() { return false; }
+    public boolean didTouchFocusSelect() { return false; }
+    public void setSelectAllOnFocus(boolean s) {}
+    public void setShowSoftInputOnFocus(boolean s) {}
+    public void setTextSelectHandle(int r) {}
+    public void setTextCursorDrawable(int r) {}
+    public void beginBatchEdit() {}
+    public void endBatchEdit() {}
+
+    // ---- measure ----
+    @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        int wMode = MeasureSpec.getMode(widthSpec), hMode = MeasureSpec.getMode(heightSpec);
+        int padH = getPaddingLeft() + getPaddingRight(), padV = getPaddingTop() + getPaddingBottom();
+        int avail = wMode == MeasureSpec.UNSPECIFIED ? 100000 : Math.max(0, MeasureSpec.getSize(widthSpec) - padH);
+        avail = Math.min(avail, mMaxWidth == Integer.MAX_VALUE ? avail : mMaxWidth - padH);
+        String s = lab$display();
+        if (s.length() == 0 && mHint != null) s = mHint.toString();
+        if (s.length() == 0) s = " ";
+        float[] m = Droid.be.measureText(s, mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), avail, mMaxLines);
+        int w = (int) Math.ceil(m[0]) + padH, h = (int) Math.ceil(m[1]) + padV;
+        if (wMode == MeasureSpec.EXACTLY) w = MeasureSpec.getSize(widthSpec);
+        else { w = Math.max(w, getSuggestedMinimumWidth()); if (wMode == MeasureSpec.AT_MOST) w = Math.min(w, MeasureSpec.getSize(widthSpec)); }
+        if (wMode != MeasureSpec.EXACTLY || true) {
+            // text wraps inside the final width: measure height again for the real width
+            if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = Droid.be.measureText(s, mTextSizePx, mBold, Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
+        }
+        if (hMode == MeasureSpec.EXACTLY) h = MeasureSpec.getSize(heightSpec);
+        else { h = Math.max(h, getSuggestedMinimumHeight()); if (hMode == MeasureSpec.AT_MOST) h = Math.min(h, MeasureSpec.getSize(heightSpec)); }
+        setMeasuredDimension(w, h);
+    }
+}

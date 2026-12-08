@@ -1,0 +1,47 @@
+package lab.droid;
+
+import android.content.Context;
+import java.util.*;
+
+/** Context.getSystemService: the services that make sense on iPhone; the rest are logged as missing. */
+public final class SystemServices {
+    private static final Map<String, Object> sCache = new HashMap<String, Object>();
+    private static final Map<Class<?>, String> sByClass = new HashMap<Class<?>, String>();
+    static {
+        sByClass.put(android.view.LayoutInflater.class, Context.LAYOUT_INFLATER_SERVICE);
+        sByClass.put(android.view.inputmethod.InputMethodManager.class, Context.INPUT_METHOD_SERVICE);
+        sByClass.put(android.os.Vibrator.class, Context.VIBRATOR_SERVICE);
+        sByClass.put(android.view.WindowManager.class, Context.WINDOW_SERVICE);
+        sByClass.put(android.content.ClipboardManager.class, Context.CLIPBOARD_SERVICE);
+        sByClass.put(android.app.NotificationManager.class, Context.NOTIFICATION_SERVICE);
+        sByClass.put(android.app.AlarmManager.class, Context.ALARM_SERVICE);
+        sByClass.put(android.os.PowerManager.class, Context.POWER_SERVICE);
+        sByClass.put(android.app.ActivityManager.class, Context.ACTIVITY_SERVICE);
+        sByClass.put(android.view.accessibility.AccessibilityManager.class, Context.ACCESSIBILITY_SERVICE);
+        sByClass.put(android.os.BatteryManager.class, Context.BATTERY_SERVICE);
+        sByClass.put(android.app.KeyguardManager.class, Context.KEYGUARD_SERVICE);
+        sByClass.put(android.app.UiModeManager.class, Context.UI_MODE_SERVICE);
+    }
+    public static String nameOf(Class<?> c) { return sByClass.get(c); }
+    public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
+    public static synchronized Object get(Context ctx, String name) {
+        if (Context.LAYOUT_INFLATER_SERVICE.equals(name)) return android.view.LayoutInflater.from(ctx);
+        Object o = sCache.get(name);
+        if (o != null) return o;
+        if (Context.INPUT_METHOD_SERVICE.equals(name)) o = new android.view.inputmethod.InputMethodManager();
+        else if (Context.VIBRATOR_SERVICE.equals(name)) o = new android.os.Vibrator();
+        else if (Context.WINDOW_SERVICE.equals(name)) o = new android.view.WindowManager.Lab();
+        else if (Context.CLIPBOARD_SERVICE.equals(name)) o = new android.content.ClipboardManager();
+        else if (Context.NOTIFICATION_SERVICE.equals(name)) o = new android.app.NotificationManager();
+        else if (Context.ALARM_SERVICE.equals(name)) o = new android.app.AlarmManager();
+        else if (Context.POWER_SERVICE.equals(name)) o = new android.os.PowerManager();
+        else if (Context.ACTIVITY_SERVICE.equals(name)) o = new android.app.ActivityManager();
+        else if (Context.ACCESSIBILITY_SERVICE.equals(name)) o = new android.view.accessibility.AccessibilityManager();
+        else if (Context.BATTERY_SERVICE.equals(name)) o = new android.os.BatteryManager();
+        else if (Context.KEYGUARD_SERVICE.equals(name)) o = new android.app.KeyguardManager();
+        else if (Context.UI_MODE_SERVICE.equals(name)) o = new android.app.UiModeManager();
+        else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
+        sCache.put(name, o);
+        return o;
+    }
+}
