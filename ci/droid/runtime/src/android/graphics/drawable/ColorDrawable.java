@@ -9,7 +9,8 @@ public class ColorDrawable extends Drawable {
     public ColorDrawable(int color) { mColor = color; }
     public int getColor() { return lab$tint != 0 ? lab$tint : mColor; }
     public void setColor(int color) { mColor = color; invalidateSelf(); }
-    public void draw(Canvas c) { int col = getColor(); if ((col >>> 24) == 0) return; Paint p = new Paint(); p.setColor(col); c.drawRect(getBounds(), p); }
+    private Paint mPaint;   // one paint, not one per frame
+    public void draw(Canvas c) { int col = getColor(); if ((col >>> 24) == 0) return; if (mPaint == null) mPaint = new Paint(); mPaint.setColor(col); c.drawRect(getBounds(), mPaint); }
     public void setAlpha(int a) { mColor = (mColor & 0xFFFFFF) | ((((mColor >>> 24) * a) / 255) << 24); lab$alpha(a); }
     public int getAlpha() { return mColor >>> 24; }
     public void setColorFilter(ColorFilter cf) {}

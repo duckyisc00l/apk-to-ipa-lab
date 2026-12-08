@@ -28,7 +28,7 @@ public class ShapeDrawable extends Drawable {
     public void setColorFilter(ColorFilter cf) { mPaint.setColorFilter(cf); }
     public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     @Override public Bg lab$bg() {
-        Bg g = new Bg(mPaint.getColor());
+        Bg g = new Bg(lab$tint != 0 ? lab$tint : mPaint.getColor());
         if (mShape instanceof OvalShape) g.oval = true;
         if (mShape instanceof RoundRectShape) g.radius = ((RoundRectShape) mShape).lab$radius();
         if (mPaint.getStyle() == Paint.Style.STROKE) { g.strokeColor = g.color; g.strokeWidth = Math.max(1, mPaint.getStrokeWidth()); g.color = 0; }
