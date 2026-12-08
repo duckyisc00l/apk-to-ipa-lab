@@ -156,6 +156,14 @@ public class PackageManager {
                 || name.equals(FEATURE_WIFI) || name.equals(FEATURE_BLUETOOTH) || name.startsWith("android.hardware.sensor.") || name.equals("android.hardware.faketouch") || name.equals("android.hardware.screen.portrait");
     }
     public boolean hasSystemFeature(String name, int version) { return hasSystemFeature(name); }
+    public FeatureInfo[] getSystemAvailableFeatures() {
+        String[] names = { FEATURE_TOUCHSCREEN, "android.hardware.faketouch", "android.hardware.camera", "android.hardware.camera.any", "android.hardware.location",
+            FEATURE_MICROPHONE, FEATURE_WIFI, FEATURE_BLUETOOTH, "android.hardware.screen.portrait" };
+        FeatureInfo[] out = new FeatureInfo[names.length + 1];
+        for (int i = 0; i < names.length; i++) { out[i] = new FeatureInfo(); out[i].name = names[i]; }
+        out[names.length] = new FeatureInfo(); out[names.length].reqGlEsVersion = 0x30002;   // OpenGL ES 3.2, as an entry with no name
+        return out;
+    }
     public int checkPermission(String permission, String pkg) { return Permissions.granted(permission) ? PERMISSION_GRANTED : PERMISSION_DENIED; }
     public void setComponentEnabledSetting(ComponentName c, int state, int flags) { mEnabled.put(c.getClassName(), state); }
     private final Map<String, Integer> mEnabled = new HashMap<String, Integer>();

@@ -34,6 +34,7 @@ public class Notification implements Parcelable {
         public Builder(Context c) {}
         public Builder(Context c, String channelId) {}
         public Builder setContentTitle(CharSequence t) { n.lab$title = t; n.extras.putCharSequence(EXTRA_TITLE, t); return this; }
+        @Deprecated public Builder setTicker(CharSequence t, android.widget.RemoteViews v) { return setTicker(t); }
         public Builder setContentText(CharSequence t) { n.lab$text = t; n.extras.putCharSequence(EXTRA_TEXT, t); return this; }
         public Builder setSubText(CharSequence t) { return this; }
         public Builder setTicker(CharSequence t) { n.tickerText = t; return this; }
