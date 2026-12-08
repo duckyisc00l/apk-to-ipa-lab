@@ -1,0 +1,26 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffcfcfc
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289] bg=#7f06024c
+            canvas CoordinatorLayout [0,0 1170x2289]
+              view AppBarLayout [0,0 1170x192]
+                view MaterialToolbar #toolbar [0,0 1170x192]
+                  label AppCompatTextView [48,57 212x78] "Catima"
+                  canvas ActionMenuView [1170,12 0x168]
+                    image ActionMenuPresenter$OverflowMenuButton [0,84 0x0]
+              view RelativeLayout #include [0,192 1170x2097]
+                view LinearLayout #helpSection [0,0 1170x910]
+                  image AppCompatImageView #welcome_icon [0,0 1170x552] img=ic_launcher_foreground.png
+                  label MaterialTextView #welcome_text [0,552 1170x113] "Welcome to Catima"
+                  label MaterialTextView #add_card_instruction [0,665 1170x245] "Click the + plus button to add a card, or import from the ⋮ menu"
+              image FloatingActionButton #fabAdd [954,2073 168x168] img=ic_add_white_24dp.png tint=#61201a1a
+
+# drawn (screen position and size)
+text 'Catima' [48,52 212x66]
+image [309,192 552x552]
+text 'Welcome to Catima' [166,737 840x96]
+text 'Click the + plus button to add' [95,920 987x48]
+text 'from the ⋮ menu' [374,976 422x48]
+image [1002,2121 72x72]

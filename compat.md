@@ -1,0 +1,52 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 12 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x4
+- class not in rt  java/io/UncheckedIOException  x2
+- class not in rt  java/util/Optional  x4
+- class not in rt  java/util/OptionalDouble  x4
+- class not in rt  java/util/OptionalInt  x4
+- class not in rt  java/util/OptionalLong  x4
+- class not in rt  java/util/PrimitiveIterator$OfDouble  x6
+- class not in rt  java/util/PrimitiveIterator$OfInt  x6
+- class not in rt  java/util/PrimitiveIterator$OfLong  x6
+- class not in rt  java/util/Spliterator  x30
+- class not in rt  java/util/Spliterator$OfDouble  x9
+- class not in rt  java/util/Spliterator$OfInt  x9
+- class not in rt  java/util/Spliterator$OfLong  x9
+- class not in rt  java/util/Spliterator$OfPrimitive  x4
+- class not in rt  java/util/concurrent/Flow$Subscriber  x3
+- class not in rt  java/util/function/BiConsumer  x12
+- class not in rt  java/util/function/BiFunction  x19
+- class not in rt  java/util/function/BinaryOperator  x7
+- class not in rt  java/util/function/BooleanSupplier  x1
+- class not in rt  java/util/function/Consumer  x61
+- class not in rt  java/util/function/DoubleBinaryOperator  x2
+- class not in rt  java/util/function/DoubleConsumer  x17
+- class not in rt  java/util/function/DoubleFunction  x3
+- class not in rt  java/util/function/DoubleUnaryOperator  x5
+- class not in rt  java/util/function/Function  x21
+- class not in rt  java/util/function/IntBinaryOperator  x2
+- class not in rt  java/util/function/IntConsumer  x17
+- class not in rt  java/util/function/IntFunction  x12
+- class not in rt  java/util/function/LongBinaryOperator  x2
+- class not in rt  java/util/function/LongConsumer  x17
+- class not in rt  java/util/function/LongFunction  x4
+- class not in rt  java/util/function/ObjDoubleConsumer  x1
+- class not in rt  java/util/function/ObjIntConsumer  x1
+- class not in rt  java/util/function/ObjLongConsumer  x1
+- class not in rt  java/util/function/Predicate  x16
+- class not in rt  java/util/function/Supplier  x16
+- class not in rt  java/util/function/ToDoubleFunction  x3
+- class not in rt  java/util/function/ToIntFunction  x3
+- class not in rt  java/util/function/ToLongFunction  x3
+- class not in rt  java/util/stream/BaseStream  x28
+- class not in rt  java/util/stream/Collector  x10
+- class not in rt  java/util/stream/DoubleStream  x39
+- class not in rt  java/util/stream/IntStream  x41
+- class not in rt  java/util/stream/LongStream  x40
+- class not in rt  java/util/stream/Stream  x35
