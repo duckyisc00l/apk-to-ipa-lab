@@ -1,0 +1,79 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289]
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MySearchMenu #main_menu [0,0 1170x192]
+                view FrameLayout #search_bar_container [0,0 1170x192]
+                  view RelativeLayout #toolbar_container [48,24 1074x144]
+                    image AppCompatImageView #top_toolbar_search_icon [0,0 120x144] img=ic_search_vector.png tint=#ffffffff
+                    edit l #top_toolbar_search [120,0 582x144] hint="Search"
+                    view MaterialToolbar #top_toolbar [702,0 360x144]
+                      canvas ActionMenuView [48,0 312x144]
+                        label ActionMenuItemView #sort [0,24 120x96]
+                          image [24,12 72x72] img=ic_sort_vector.png tint=#ffffffff
+                        image d [240,36 72x72] img=ic_three_dots_vector.png tint=#ffffffff
+                        label ActionMenuItemView #filter [120,24 120x96]
+                          image [24,12 72x72] img=ic_filter_vector.png tint=#ffffffff
+              view ConstraintLayout #main_holder [0,192 1170x2097]
+                canvas MyViewPager #view_pager [0,0 1170x1905]
+                  canvas ContactsFragment #contacts_fragment [0,0 1170x1905]
+                    view RelativeLayout #fragment_wrapper [0,0 1170x1905]
+                      canvas MyRecyclerView #fragment_list [0,0 1170x1905]
+                      view FastScrollerView #letter_fastscroller [1074,0 96x144]
+                      view FastScrollerThumbView #letter_fastscroller_thumb [858,0 168x144]
+                        view FrameLayout #fast_scroller_thumb [0,0 168x168] bg=#ffffffff
+                          label a #fast_scroller_thumb_text [0,0 168x168]
+                          image AppCompatImageView #fast_scroller_thumb_icon [0,0 168x168]
+                    image MyFloatingActionButton #fragment_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                  canvas FavoritesFragment #favorites_fragment [1170,0 1170x1905]
+                    view RelativeLayout #fragment_wrapper [0,0 1170x1905]
+                      canvas MyRecyclerView #fragment_list [0,0 1170x1905]
+                      view FastScrollerView #letter_fastscroller [1074,0 96x144]
+                      view FastScrollerThumbView #letter_fastscroller_thumb [858,0 168x144]
+                        view FrameLayout #fast_scroller_thumb [0,0 168x168] bg=#ffffffff
+                          label a #fast_scroller_thumb_text [0,0 168x168]
+                          image AppCompatImageView #fast_scroller_thumb_icon [0,0 168x168]
+                    image MyFloatingActionButton #fragment_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                  canvas GroupsFragment #groups_fragment [2340,0 1170x1905]
+                    view RelativeLayout #fragment_wrapper [0,0 1170x1905]
+                      view RecyclerViewFastScroller #fragment_fastscroller [0,0 1170x1905]
+                        label a #fastscrollPopupTV [996,0 96x129] bg=#ffef5451
+                        view LinearLayout #trackView [1092,0 78x1905]
+                          image AppCompatImageView #thumbIV [0,0 78x120] bg=#ffef5451
+                        canvas MyRecyclerView #fragment_list [0,0 1170x1905]
+                    image MyFloatingActionButton #fragment_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                image AppCompatImageView #main_dialpad_button [495,1677 180x180] bg=#ff106d1f img=ic_dialpad_vector.png tint=#ffffffff
+                hscroll TabLayout #main_tabs_holder [0,1905 1170x192]
+                  view f [0,0 1170x192]
+                    view i [0,0 390x192]
+                      view LinearLayout #tab_item_holder [133,36 124x156]
+                        image AppCompatImageView #tab_item_icon [20,0 84x84] img=ic_person_vector.png
+                        label a #tab_item_label [0,84 124x72] "Contacts"
+                    view i [390,0 390x192]
+                      view LinearLayout #tab_item_holder [132,36 125x156]
+                        image AppCompatImageView #tab_item_icon [20,0 84x84] img=ic_star_outline_vector.png
+                        label a #tab_item_label [0,84 125x72] "Favorites"
+                    view i [780,0 390x192]
+                      view LinearLayout #tab_item_holder [146,36 98x156]
+                        image AppCompatImageView #tab_item_icon [7,0 84x84] img=ic_people_outline_vector.png
+                        label a #tab_item_label [0,84 98x72] "Groups"
+
+# drawn (screen position and size)
+image [96,60 72x72]
+text 'Search' [180,60 167x54]
+image [822,60 72x72]
+image [1038,60 72x72]
+image [942,60 72x72]
+image [1002,1929 72x72]
+image [2172,1929 72x72]
+image [3342,1929 72x72]
+image [543,1917 84x84]
+image [153,2133 84x84]
+text 'Contacts' [133,2227 124x30]
+image [542,2133 84x84]
+text 'Favorites' [522,2227 124x30]
+image [933,2133 84x84]
+text 'Groups' [926,2227 97x30]

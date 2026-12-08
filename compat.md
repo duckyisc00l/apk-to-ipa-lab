@@ -1,0 +1,25 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 5 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x79
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Long.compareUnsigned(JJ)I  x14
+- NO HELPER  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- class not in rt  java/io/UncheckedIOException  x1
+- class not in rt  java/nio/file/Files  x3
+- class not in rt  java/time/Instant  x3
+- class not in rt  java/time/LocalDate  x10
+- class not in rt  java/time/LocalDateTime  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/time/OffsetDateTime  x5
+- class not in rt  java/time/ZoneId  x3
+- class not in rt  java/time/ZoneOffset  x8
+- class not in rt  java/time/format/DateTimeFormatter  x2
+- class not in rt  java/time/temporal/TemporalAccessor  x2
+- class not in rt  java/util/function/Consumer  x4
+- class not in rt  java/util/function/IntConsumer  x2
+- class not in rt  java/util/function/Supplier  x3
