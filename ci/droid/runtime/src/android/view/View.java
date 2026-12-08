@@ -377,9 +377,16 @@ public class View implements Drawable.Callback {
     public static View inflate(android.content.Context context, int resource, ViewGroup root) { return LayoutInflater.from(context).inflate(resource, root); }
     public void setBackground(Drawable d) { setBackgroundDrawable(d); }
     @Deprecated public void setBackgroundDrawable(Drawable d) {
-        if (mBackground != null && mBackground != d && mBackground.getCallback() == this) mBackground.setCallback(null);
+        // the same drawable again is nothing new (Material's FloatingActionButton sets it on every measure: a layout
+        // request here would relayout every frame); a new one needs layout only when its size can differ, like Android
+        if (d == mBackground) return;
+        Drawable old = mBackground;
+        if (old != null && old.getCallback() == this) old.setCallback(null);
         mBackground = d; if (d != null) { d.setCallback(this); d.setState(getDrawableState()); }
-        lab$pushBackground(); requestLayout();
+        lab$pushBackground();
+        if (old == null || d == null || old.getIntrinsicWidth() != d.getIntrinsicWidth() || old.getIntrinsicHeight() != d.getIntrinsicHeight()
+            || old.getMinimumWidth() != d.getMinimumWidth() || old.getMinimumHeight() != d.getMinimumHeight()) requestLayout();
+        else { if (getWidth() > 0) d.setBounds(0, 0, getWidth(), getHeight()); invalidate(); }
     }
     // ---- Drawable.Callback: drawables that change or animate (Material indicators, animated vectors) redraw their view ----
     private boolean lab$repushing;
