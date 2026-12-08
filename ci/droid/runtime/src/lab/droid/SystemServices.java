@@ -23,6 +23,7 @@ public final class SystemServices {
         sByClass.put(android.app.UiModeManager.class, Context.UI_MODE_SERVICE);
         sByClass.put(android.net.ConnectivityManager.class, "connectivity");
         sByClass.put(android.app.job.JobScheduler.class, "jobscheduler");
+        sByClass.put(android.media.AudioManager.class, Context.AUDIO_SERVICE);
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -44,6 +45,7 @@ public final class SystemServices {
         else if (Context.UI_MODE_SERVICE.equals(name)) o = new android.app.UiModeManager();
         else if ("connectivity".equals(name)) o = new android.net.ConnectivityManager();
         else if ("jobscheduler".equals(name)) o = android.app.job.JobScheduler.lab$get();
+        else if (Context.AUDIO_SERVICE.equals(name)) o = new android.media.AudioManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;

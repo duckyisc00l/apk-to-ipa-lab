@@ -7,7 +7,13 @@ import org.robovm.apple.avfoundation.*;
 import org.robovm.apple.coremedia.CMTime;
 import org.robovm.apple.foundation.*;
 import org.robovm.objc.block.VoidBlock1;
+import org.robovm.apple.coreaudio.AudioFormatFlags;
+import org.robovm.apple.coreaudio.AudioStreamBasicDescription;
+import org.robovm.apple.coreaudio.AudioStreamPacketDescription;
+import org.robovm.objc.block.Block2;
+import org.robovm.rt.VM;
 import org.robovm.rt.bro.ptr.FloatPtr;
+import org.robovm.rt.bro.ptr.MachineSizedSIntPtr;
 
 /** Android sound on iPhone: AudioTrack PCM through AVAudioEngine, MediaPlayer through AVPlayer. */
 final class IosAudio implements Audio {
@@ -21,6 +27,74 @@ final class IosAudio implements Audio {
 
     public Pcm openPcm(int rate, int channels, int bufferFrames) { return new IPcm(rate, channels, bufferFrames); }
     public Player openPlayer(String src) { return new IPlayer(src); }
+    public Decoder openDecoder(String mime, int rate, int channels, byte[] csd) {
+        try {
+            if ("audio/mpeg".equals(mime)) return new IDecoder(mime, org.robovm.apple.coreaudio.AudioFormat.MPEGLayer3, 0, 1152, rate, channels, null);
+            if ("audio/mp4a-latm".equals(mime)) {
+                int obj = csd != null && csd.length > 0 ? (csd[0] & 0xff) >> 3 : 2;
+                return new IDecoder(mime, org.robovm.apple.coreaudio.AudioFormat.MPEG4AAC, obj == 0 || obj == 31 ? 2 : obj, 1024, rate, channels, csd);
+            }
+        } catch (Throwable t) { Droid.log("droid: decoder " + mime + ": " + t); }
+        return null;
+    }
+
+    /** compressed packets to 16-bit PCM with AVAudioConverter (AudioToolbox's MP3 and AAC decoders) */
+    static final class IDecoder implements Decoder {
+        final String mime; final org.robovm.apple.coreaudio.AudioFormat id; final int flags, fpp, rate, ch; byte[] cookie;
+        AVAudioFormat in, out; AVAudioConverter conv; boolean logged, retried;
+        IDecoder(String mime, org.robovm.apple.coreaudio.AudioFormat id, int flags, int fpp, int rate, int channels, byte[] cookie) {
+            this.mime = mime; this.id = id; this.flags = flags; this.fpp = fpp; this.rate = rate > 0 ? rate : 44100; this.ch = Math.max(1, Math.min(2, channels)); this.cookie = cookie;
+            open();
+        }
+        void open() {
+            AudioStreamBasicDescription d = new AudioStreamBasicDescription(rate, id, new AudioFormatFlags(flags), 0, fpp, 0, ch, 0);
+            in = new AVAudioFormat(d);
+            out = new AVAudioFormat(AVAudioCommonFormat.PCMFormatInt16, rate, ch, true);
+            conv = new AVAudioConverter(in, out);
+            if (cookie != null && cookie.length > 0) conv.setMagicCookie(new NSData(cookie));
+        }
+        public short[] decode(byte[] p, int off, int len) {
+            short[] r = run(p, off, len);
+            if (r == null && !retried && cookie != null) { retried = true; cookie = null; open(); r = run(p, off, len); }   // some streams decode better without the config as a cookie
+            return r == null ? new short[0] : r;
+        }
+        private short[] run(byte[] p, int off, int len) {
+            final AVAudioCompressedBuffer cb = new AVAudioCompressedBuffer(in, 1, len);
+            VM.newDirectByteBuffer(cb.getDataPointer(), len).put(p, off, len);
+            AudioStreamPacketDescription pd = cb.getPacketDescriptions();
+            pd.setStartOffset(0); pd.setVariableFramesInPacket(0); pd.setDataByteSize(len);
+            cb.setPacketCount(1); cb.setByteLength(len);
+            final boolean[] given = { false };
+            Block2<Integer, MachineSizedSIntPtr, AVAudioBuffer> feed = new Block2<Integer, MachineSizedSIntPtr, AVAudioBuffer>() {
+                public AVAudioBuffer invoke(Integer n, MachineSizedSIntPtr st) {
+                    if (given[0]) { st.set(AVAudioConverterInputStatus.NoDataNow.value()); return null; }
+                    given[0] = true; st.set(AVAudioConverterInputStatus.HaveData.value()); return cb;
+                }
+            };
+            short[] acc = new short[0];
+            for (int round = 0; round < 8; round++) {
+                AVAudioPCMBuffer ob = new AVAudioPCMBuffer(out, 8192);
+                AVAudioConverterOutputStatus st;
+                try { st = conv.convert(ob, feed); }
+                catch (Throwable t) { if (!logged) Droid.log("droid: " + mime + " decode: " + t); return null; }
+                int n = ob.getFrameLength();
+                if (n > 0) {
+                    short[] got = new short[n * ch];
+                    ob.getInt16ChannelData().get().get(got, 0, got.length);
+                    short[] all = new short[acc.length + got.length];
+                    System.arraycopy(acc, 0, all, 0, acc.length); System.arraycopy(got, 0, all, acc.length, got.length); acc = all;
+                }
+                if (st == AVAudioConverterOutputStatus.Error) { if (!logged) Droid.log("droid: " + mime + " decode error"); return acc.length > 0 ? acc : null; }
+                if (st != AVAudioConverterOutputStatus.HaveData || n < 8192) break;
+            }
+            if (!logged && acc.length > 0) { logged = true; Droid.log("droid: decoding " + mime + " " + rate + " Hz x" + ch + " on iOS"); }
+            return acc;
+        }
+        public int sampleRate() { return rate; }
+        public int channels() { return ch; }
+        public void reset() { conv.reset(); }
+        public void release() {}
+    }
 
     static final class IPcm implements Pcm {
         final AVAudioEngine engine = new AVAudioEngine();

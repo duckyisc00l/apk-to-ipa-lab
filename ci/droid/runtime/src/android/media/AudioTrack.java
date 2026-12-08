@@ -86,6 +86,11 @@ public class AudioTrack {
     public PlaybackParams getPlaybackParams() { return new PlaybackParams(); }
     public void setPlaybackParams(PlaybackParams p) {}
     public int attachAuxEffect(int id) { return SUCCESS; }
+    public AudioDeviceInfo getRoutedDevice() { return new AudioDeviceInfo(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER); }
+    public boolean setPreferredDevice(AudioDeviceInfo d) { return true; }
+    public AudioDeviceInfo getPreferredDevice() { return null; }
+    public void setOffloadDelayPadding(int delay, int padding) {}
+    public boolean isOffloadedPlayback() { return false; }
     public int setAuxEffectSendLevel(float l) { return SUCCESS; }
 
     public void play() {

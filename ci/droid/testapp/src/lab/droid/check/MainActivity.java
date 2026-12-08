@@ -123,7 +123,48 @@ public class MainActivity extends Activity {
                 mp.setOnPreparedListener(new android.media.MediaPlayer.OnPreparedListener() { public void onPrepared(android.media.MediaPlayer m) { android.util.Log.i("LabCheck", "mediaplayer ready, duration " + m.getDuration() + " ms"); m.start(); } });
                 mp.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() { public void onCompletion(android.media.MediaPlayer m) { android.util.Log.i("LabCheck", "mediaplayer finished"); m.release(); } });
                 runOnUiThread(new Runnable() { public void run() { mp.prepareAsync(); } });
+                codecCheck();
             } catch (Throwable e) { android.util.Log.e("LabCheck", "sound check failed: " + e); }
         }}.start();
+    }
+
+    /** an MP3 decoded frame by frame through MediaCodec, as ExoPlayer-based players do */
+    private void codecCheck() throws Exception {
+        java.io.InputStream in = getResources().openRawResource(R.raw.tone);
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream(); byte[] buf = new byte[4096]; int n;
+        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+        in.close();
+        byte[] mp3 = bo.toByteArray();
+        android.media.MediaCodec c = android.media.MediaCodec.createDecoderByType("audio/mpeg");
+        c.configure(android.media.MediaFormat.createAudioFormat("audio/mpeg", 44100, 1), null, null, 0);
+        c.start();
+        android.media.MediaCodec.BufferInfo info = new android.media.MediaCodec.BufferInfo();
+        int pos = 0, frames = 0, samples = 0, peak = 0; boolean eos = false, done = false;
+        int[] rates = { 44100, 48000, 32000 };
+        while (!done) {
+            if (!eos) {
+                int i = c.dequeueInputBuffer(10000);
+                if (i >= 0) {
+                    int len = 0;
+                    if (pos + 4 <= mp3.length && (mp3[pos] & 0xff) == 0xff && (mp3[pos + 1] & 0xe0) == 0xe0) {
+                        int br = new int[] { 0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0 }[(mp3[pos + 2] >> 4) & 15];
+                        len = 144000 * br / rates[(mp3[pos + 2] >> 2) & 3] + ((mp3[pos + 2] >> 1) & 1);
+                    }
+                    if (len <= 0 || pos + len > mp3.length) { c.queueInputBuffer(i, 0, 0, 0, android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM); eos = true; }
+                    else { java.nio.ByteBuffer b = c.getInputBuffer(i); b.put(mp3, pos, len); c.queueInputBuffer(i, 0, len, frames * 26122L, 0); pos += len; frames++; }
+                }
+            }
+            int o = c.dequeueOutputBuffer(info, 10000);
+            if (o >= 0) {
+                java.nio.ShortBuffer sb = c.getOutputBuffer(o).order(java.nio.ByteOrder.nativeOrder()).asShortBuffer();
+                for (int k = 0; k < info.size / 2; k++) peak = Math.max(peak, Math.abs(sb.get(k)));
+                samples += info.size / 2;
+                if ((info.flags & android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) done = true;
+                c.releaseOutputBuffer(o, false);
+            } else if (o == android.media.MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) android.util.Log.i("LabCheck", "mediacodec output " + c.getOutputFormat());
+            else if (eos && o == android.media.MediaCodec.INFO_TRY_AGAIN_LATER) done = true;
+        }
+        c.stop(); c.release();
+        android.util.Log.i("LabCheck", "mediacodec decoded " + frames + " mp3 frames to " + samples + " samples, peak " + peak);
     }
 }

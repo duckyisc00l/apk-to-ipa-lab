@@ -49,4 +49,18 @@ final class HeadlessAudio implements Audio {
             public void release() { since = -1; }
         };
     }
+    /** no codecs on the bench: each packet decodes to silence of the codec's frame length, so players' pipelines can be exercised */
+    public Decoder openDecoder(final String mime, final int rate, final int channels, byte[] csd) {
+        final int frames = mime.equals("audio/mpeg") ? 1152 : mime.equals("audio/mp4a-latm") ? 1024 : mime.equals("audio/flac") ? 4096 : -1;
+        if (frames < 0) return null;
+        Droid.log("audio: decoder " + mime + " " + rate + " Hz x" + channels + (csd == null ? "" : ", csd " + csd.length + " bytes"));
+        return new Decoder() {
+            int packets;
+            public short[] decode(byte[] p, int off, int len) { if (++packets == 50) Droid.log("audio: decoded 50 " + mime + " packets"); return new short[frames * Math.max(1, channels)]; }
+            public int sampleRate() { return rate; }
+            public int channels() { return Math.max(1, channels); }
+            public void reset() {}
+            public void release() {}
+        };
+    }
 }

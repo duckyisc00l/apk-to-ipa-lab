@@ -35,4 +35,16 @@ public interface Audio {
     }
     interface Failure { void failed(String why); }
     Player openPlayer(String pathOrUrl);
+
+    /** a decoder for compressed audio packets (MP3, AAC...), for android.media.MediaCodec */
+    interface Decoder {
+        /** decode one packet into interleaved 16-bit PCM; may return no frames while the decoder primes */
+        short[] decode(byte[] packet, int off, int len);
+        int sampleRate();
+        int channels();
+        void reset();
+        void release();
+    }
+    /** mime: audio/mpeg, audio/mp4a-latm, audio/flac, audio/opus; csd: codec-specific data (AAC AudioSpecificConfig), or null. Null when the platform can't decode it. */
+    Decoder openDecoder(String mime, int sampleRate, int channels, byte[] csd);
 }
