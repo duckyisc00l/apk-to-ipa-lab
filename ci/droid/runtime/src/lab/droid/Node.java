@@ -21,6 +21,8 @@ public abstract class Node implements NView {
     public Runnable onTap, onLong, onChange; public TouchSink sink;
 
     protected Node(String kind, View owner) { this.kind = kind; this.owner = owner; }
+    /** the browser engine of a "web" node, where the backend has one */
+    public NWeb lab$web() { return null; }
 
     // hooks for real views (all optional)
     protected void onFrame() {}

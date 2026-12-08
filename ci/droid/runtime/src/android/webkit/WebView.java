@@ -10,9 +10,10 @@ import java.util.*;
 import lab.droid.Droid;
 
 /**
- * Android's WebView. For now it shows a page's text (HTML through Html.fromHtml, scrollable) instead of running a
- * browser engine, so apps that build their screens around one (Markdown previews, help pages) start and show content.
- * Settings, clients, history and JavaScript interfaces behave as an app expects; scripts don't run.
+ * Android's WebView. Where the platform has a browser engine (WKWebView on iPhone, through {@link lab.droid.NWeb}) pages
+ * load and run for real: scripts, evaluateJavascript, addJavascriptInterface (calls from the page reach the app's
+ * object), WebViewClient and WebChromeClient callbacks, back and forward. Where it has none (the Linux bench) it shows
+ * the page's text (HTML through Html.fromHtml, scrollable), so screens built around one still start and show content.
  */
 public class WebView extends AbsoluteLayout {
     public static final String SCHEME_TEL = "tel:", SCHEME_MAILTO = "mailto:", SCHEME_GEO = "geo:0,0?q=";
@@ -27,8 +28,10 @@ public class WebView extends AbsoluteLayout {
     public class WebViewTransport { private WebView mWebview; public synchronized void setWebView(WebView w) { mWebview = w; } public synchronized WebView getWebView() { return mWebview; } }
 
     private final WebSettings mSettings = new WebSettings();
-    private final ScrollView mScroll;
-    private final TextView mText;
+    private ScrollView mScroll;
+    private TextView mText;
+    /** the real engine, or null where the platform has none */
+    private final lab.droid.NWeb mWeb;
     private WebViewClient mClient;
     private WebChromeClient mChrome;
     private final Map<String, Object> mJs = new HashMap<String, Object>();
@@ -42,6 +45,9 @@ public class WebView extends AbsoluteLayout {
     public WebView(Context c, AttributeSet a, int s) { this(c, a, s, 0); }
     public WebView(Context c, AttributeSet a, int s, int r) {
         super(c, a, s, r);
+        lab.droid.NView nv = nv();
+        mWeb = nv instanceof lab.droid.Node ? ((lab.droid.Node) nv).lab$web() : null;
+        if (mWeb != null) { mWeb.webSink(new Sink()); mSettings.lab$attach(mWeb); return; }
         mScroll = new ScrollView(c);
         mText = new TextView(c);
         float d = c.getResources().getDisplayMetrics().density;
@@ -52,14 +58,17 @@ public class WebView extends AbsoluteLayout {
     }
     @Deprecated public WebView(Context c, AttributeSet a, int s, boolean privateBrowsing) { this(c, a, s, 0); }
 
+    @Override protected String lab$kind() { return "web"; }
+
     // the page view fills the WebView
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        if (mWeb != null) { setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthSpec), getDefaultSize(getSuggestedMinimumHeight(), heightSpec)); return; }
         int w = MeasureSpec.getMode(widthSpec) == MeasureSpec.UNSPECIFIED ? 0 : MeasureSpec.getSize(widthSpec);
         int h = MeasureSpec.getMode(heightSpec) == MeasureSpec.UNSPECIFIED ? 0 : MeasureSpec.getSize(heightSpec);
         mScroll.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY));
         setMeasuredDimension(resolveSize(Math.max(w, getSuggestedMinimumWidth()), widthSpec), resolveSize(Math.max(h, getSuggestedMinimumHeight()), heightSpec));
     }
-    @Override protected void onLayout(boolean changed, int l, int t, int r, int b) { mScroll.layout(0, 0, r - l, b - t); }
+    @Override protected void onLayout(boolean changed, int l, int t, int r, int b) { if (mScroll != null) mScroll.layout(0, 0, r - l, b - t); }
 
     public WebSettings getSettings() { return mSettings; }
     public void setWebViewClient(WebViewClient c) { mClient = c; }
@@ -67,7 +76,7 @@ public class WebView extends AbsoluteLayout {
     public void setWebChromeClient(WebChromeClient c) { mChrome = c; }
     public WebChromeClient getWebChromeClient() { return mChrome; }
     public void setDownloadListener(DownloadListener l) { mDownload = l; }
-    public void addJavascriptInterface(Object o, String name) { mJs.put(name, o); }
+    public void addJavascriptInterface(Object o, String name) { mJs.put(name, o); if (mWeb != null) mWeb.bridgeObject(name); }
     public void removeJavascriptInterface(String name) { mJs.remove(name); }
     public static void setWebContentsDebuggingEnabled(boolean e) {}
     public static String getDefaultUserAgent(Context c) { return WebSettings.UA; }
@@ -75,6 +84,11 @@ public class WebView extends AbsoluteLayout {
     public void loadUrl(String url) { loadUrl(url, null); }
     public void loadUrl(String url, Map<String, String> headers) {
         if (url == null) return;
+        if (mWeb != null) {
+            if (url.startsWith("javascript:")) { String js = url.substring(11); try { js = java.net.URLDecoder.decode(js.replace("+", "%2B"), "UTF-8"); } catch (Exception e) {} mWeb.evaluate(js, null); }
+            else mWeb.loadUrl(url, headers);
+            return;
+        }
         if (url.startsWith("javascript:")) { Droid.missing("WebView JavaScript"); return; }
         String html = null;
         try {
@@ -87,40 +101,44 @@ public class WebView extends AbsoluteLayout {
     public void loadData(String data, String mime, String encoding) {
         String s = data == null ? "" : data;
         if ("base64".equalsIgnoreCase(encoding)) try { s = new String(android.util.Base64.decode(s, 0), "UTF-8"); } catch (Exception e) {}
+        if (mWeb != null) { mWeb.loadHtml(plain(mime) ? "<pre>" + Html.escapeHtml(s) + "</pre>" : s, null); return; }
         show("data:" + (mime == null ? "text/html" : mime), plain(mime) ? "<pre>" + Html.escapeHtml(s) + "</pre>" : s, true);
     }
     public void loadDataWithBaseURL(String base, String data, String mime, String encoding, String historyUrl) {
+        if (mWeb != null) { String d = data == null ? "" : data; mWeb.loadHtml(plain(mime) ? "<pre>" + Html.escapeHtml(d) + "</pre>" : d, base); return; }
         show(historyUrl != null ? historyUrl : base != null ? base : "about:blank", plain(mime) ? "<pre>" + Html.escapeHtml(data == null ? "" : data) + "</pre>" : data == null ? "" : data, true);
     }
     public void postUrl(String url, byte[] postData) { loadUrl(url); }
-    public void evaluateJavascript(String script, ValueCallback<String> cb) { Droid.missing("WebView JavaScript"); if (cb != null) cb.onReceiveValue("null"); }
-    public void reload() { if (mIndex >= 0) show(mHistory.get(mIndex), mPage, false); }
-    public void stopLoading() {}
-    public boolean canGoBack() { return mIndex > 0; }
-    public boolean canGoForward() { return mIndex >= 0 && mIndex < mHistory.size() - 1; }
+    public void evaluateJavascript(String script, final ValueCallback<String> cb) {
+        if (mWeb != null) { mWeb.evaluate(script, cb == null ? null : new lab.droid.NWeb.Value() { public void value(String json) { cb.onReceiveValue(json == null ? "null" : json); } }); return; }
+        Droid.missing("WebView JavaScript"); if (cb != null) cb.onReceiveValue("null"); }
+    public void reload() { if (mWeb != null) { mWeb.reload(); return; } if (mIndex >= 0) show(mHistory.get(mIndex), mPage, false); }
+    public void stopLoading() { if (mWeb != null) mWeb.stop(); }
+    public boolean canGoBack() { return mWeb != null ? mWeb.canGoBack() : mIndex > 0; }
+    public boolean canGoForward() { return mWeb != null ? mWeb.canGoForward() : mIndex >= 0 && mIndex < mHistory.size() - 1; }
     public boolean canGoBackOrForward(int steps) { int i = mIndex + steps; return i >= 0 && i < mHistory.size(); }
-    public void goBack() { if (canGoBack()) { mIndex--; reloadUrl(); } }
-    public void goForward() { if (canGoForward()) { mIndex++; reloadUrl(); } }
-    public void goBackOrForward(int steps) { if (canGoBackOrForward(steps)) { mIndex += steps; reloadUrl(); } }
+    public void goBack() { if (mWeb != null) { mWeb.goBack(); return; } if (canGoBack()) { mIndex--; reloadUrl(); } }
+    public void goForward() { if (mWeb != null) { mWeb.goForward(); return; } if (canGoForward()) { mIndex++; reloadUrl(); } }
+    public void goBackOrForward(int steps) { if (mWeb != null) { for (int i = 0; i < Math.abs(steps); i++) if (steps < 0) mWeb.goBack(); else mWeb.goForward(); return; } if (canGoBackOrForward(steps)) { mIndex += steps; reloadUrl(); } }
     private void reloadUrl() { String u = mHistory.get(mIndex); if (u.startsWith("file:")) { mHistory.remove(mIndex); mIndex--; loadUrl(u); } }
     public void clearHistory() { if (mIndex >= 0) { String u = mHistory.get(mIndex); mHistory.clear(); mHistory.add(u); mIndex = 0; } }
     public void clearCache(boolean includeDiskFiles) {}
     public void clearFormData() {}
     public void clearMatches() {}
     public void clearSslPreferences() {}
-    public String getUrl() { return mIndex >= 0 ? mHistory.get(mIndex) : null; }
+    public String getUrl() { if (mWeb != null) return mWeb.url(); return mIndex >= 0 ? mHistory.get(mIndex) : null; }
     public String getOriginalUrl() { return getUrl(); }
-    public String getTitle() { return mTitle; }
-    public int getProgress() { return 100; }
-    public int getContentHeight() { return Math.round(mText.getMeasuredHeight() / getContext().getResources().getDisplayMetrics().density); }
+    public String getTitle() { return mWeb != null ? mWeb.title() : mTitle; }
+    public int getProgress() { return mWeb != null ? mWeb.progress() : 100; }
+    public int getContentHeight() { if (mWeb != null) return mWeb.contentHeight(); return Math.round(mText.getMeasuredHeight() / getContext().getResources().getDisplayMetrics().density); }
     public float getScale() { return getContext().getResources().getDisplayMetrics().density; }
     public void setInitialScale(int percent) {}
     public boolean zoomIn() { return false; }
     public boolean zoomOut() { return false; }
     public void zoomBy(float f) {}
-    public boolean pageUp(boolean top) { mScroll.fullScroll(View.FOCUS_UP); return true; }
-    public boolean pageDown(boolean bottom) { mScroll.fullScroll(View.FOCUS_DOWN); return true; }
-    public void flingScroll(int vx, int vy) {}
+    public boolean pageUp(boolean top) { if (mWeb != null) { mWeb.scrollBy(0, -getHeight()); return true; } mScroll.fullScroll(View.FOCUS_UP); return true; }
+    public boolean pageDown(boolean bottom) { if (mWeb != null) { mWeb.scrollBy(0, getHeight()); return true; } mScroll.fullScroll(View.FOCUS_DOWN); return true; }
+    public void flingScroll(int vx, int vy) { if (mWeb != null) mWeb.scrollBy(vx / 4, vy / 4); }
     public void findAllAsync(String find) {}
     public void findNext(boolean forward) {}
     public void setFindListener(FindListener l) {}
@@ -153,6 +171,143 @@ public class WebView extends AbsoluteLayout {
             if (mClient != null) { mClient.onPageStarted(self, url, null); mClient.onPageFinished(self, url); }
             if (mChrome != null) { mChrome.onProgressChanged(self, 100); mChrome.onReceivedTitle(self, mTitle); }
         }});
+    }
+    /** the engine's events, turned into the app's WebViewClient and WebChromeClient calls */
+    private final class Sink implements lab.droid.NWeb.Sink {
+        public boolean override(final String url, final boolean gesture) {
+            if (mClient == null) return false;
+            return mClient.shouldOverrideUrlLoading(WebView.this, new Request(url, gesture));
+        }
+        public void started(String url) { if (mClient != null) mClient.onPageStarted(WebView.this, url, null); }
+        public void finished(String url) { if (mClient != null) mClient.onPageFinished(WebView.this, url); }
+        public void failed(final String url, final int code, final String desc) {
+            if (mClient != null) mClient.onReceivedError(WebView.this, new Request(url, false), new WebResourceError() {
+                public int getErrorCode() { return code; } public CharSequence getDescription() { return desc; } });
+        }
+        public void progress(int p) { if (mChrome != null) mChrome.onProgressChanged(WebView.this, p); }
+        public void title(String t) { if (mChrome != null) mChrome.onReceivedTitle(WebView.this, t); }
+        public boolean dialog(int kind, String url, String message, String def, final lab.droid.NWeb.Answer answer) {
+            if (mChrome == null) return false;
+            if (kind == 2) {
+                final JsPromptResult r = new JsPromptResult(new JsResult.ResultReceiver() { public void onJsResultComplete(JsResult res) { answer.answer(res.getResult(), ((JsPromptResult) res).getStringResult()); } });
+                return mChrome.onJsPrompt(WebView.this, url, message, def, r);
+            }
+            final JsResult r = new JsResult(new JsResult.ResultReceiver() { public void onJsResultComplete(JsResult res) { answer.answer(res.getResult(), null); } });
+            return kind == 0 ? mChrome.onJsAlert(WebView.this, url, message, r) : mChrome.onJsConfirm(WebView.this, url, message, r);
+        }
+        public void console(int level, String message) {
+            ConsoleMessage.MessageLevel l = level == 1 ? ConsoleMessage.MessageLevel.WARNING : level == 2 ? ConsoleMessage.MessageLevel.ERROR : level == 3 ? ConsoleMessage.MessageLevel.DEBUG : ConsoleMessage.MessageLevel.LOG;
+            if (mChrome == null || !mChrome.onConsoleMessage(new ConsoleMessage(message, getUrl(), 0, l))) Droid.log("web console: " + message);
+        }
+        public String bridge(String object, String method, String argsJson) {
+            Object o = mJs.get(object);
+            if (o == null) return null;
+            List<Object> args = Json.array(argsJson);
+            java.lang.reflect.Method best = null;
+            for (java.lang.reflect.Method m : o.getClass().getMethods()) {
+                if (!m.getName().equals(method) || m.getParameterTypes().length != args.size()) continue;
+                if (best == null || m.isAnnotationPresent(JavascriptInterface.class)) best = m;
+            }
+            if (best == null) { Droid.missing("WebView JavaScript call " + object + "." + method); return null; }
+            Class<?>[] types = best.getParameterTypes();
+            Object[] a = new Object[types.length];
+            for (int i = 0; i < a.length; i++) a[i] = Json.as(args.get(i), types[i]);
+            try { return Json.of(best.getReturnType() == void.class ? null : best.invoke(o, a), best.getReturnType() == void.class); }
+            catch (java.lang.reflect.InvocationTargetException e) { Droid.report("WebView JavaScript interface " + object + "." + method, e.getCause()); }
+            catch (Exception e) { Droid.report("WebView JavaScript interface " + object + "." + method, e); }
+            return null;
+        }
+    }
+    private static final class Request implements WebResourceRequest {
+        private final String url; private final boolean gesture;
+        Request(String url, boolean gesture) { this.url = url; this.gesture = gesture; }
+        public android.net.Uri getUrl() { return android.net.Uri.parse(url); }
+        public boolean isForMainFrame() { return true; }
+        public boolean isRedirect() { return false; }
+        public boolean hasGesture() { return gesture; }
+        public String getMethod() { return "GET"; }
+        public Map<String, String> getRequestHeaders() { return Collections.emptyMap(); }
+    }
+    /** just enough JSON for the arguments of a call from the page: strings, numbers, booleans, null, nested arrays and objects as text */
+    static final class Json {
+        private final String s; private int i;
+        private Json(String s) { this.s = s; }
+        static List<Object> array(String s) {
+            List<Object> out = new ArrayList<Object>();
+            if (s == null) return out;
+            Json j = new Json(s); j.ws();
+            if (j.i >= s.length() || s.charAt(j.i) != '[') return out;
+            j.i++; j.ws();
+            if (j.i < s.length() && s.charAt(j.i) == ']') return out;
+            while (j.i < s.length()) { out.add(j.value()); j.ws(); if (j.i < s.length() && s.charAt(j.i) == ',') { j.i++; j.ws(); } else break; }
+            return out;
+        }
+        private void ws() { while (i < s.length() && s.charAt(i) <= ' ') i++; }
+        private Object value() {
+            char c = s.charAt(i);
+            if (c == '"') return str();
+            if (c == '[' || c == '{') { int start = i; skip(); return s.substring(start, i); }
+            int start = i; while (i < s.length() && ",]} \t\r\n".indexOf(s.charAt(i)) < 0) i++;
+            String t = s.substring(start, i);
+            if (t.equals("null")) return null; if (t.equals("true")) return Boolean.TRUE; if (t.equals("false")) return Boolean.FALSE;
+            try { return Double.valueOf(t); } catch (NumberFormatException e) { return t; }
+        }
+        private String str() {
+            StringBuilder b = new StringBuilder(); i++;
+            while (i < s.length()) {
+                char c = s.charAt(i++);
+                if (c == '"') break;
+                if (c != '\\' || i >= s.length()) { b.append(c); continue; }
+                char e = s.charAt(i++);
+                switch (e) {
+                    case 'n': b.append('\n'); break; case 't': b.append('\t'); break; case 'r': b.append('\r'); break;
+                    case 'b': b.append('\b'); break; case 'f': b.append('\f'); break;
+                    case 'u': if (i + 4 <= s.length()) { b.append((char) Integer.parseInt(s.substring(i, i + 4), 16)); i += 4; } break;
+                    default: b.append(e);
+                }
+            }
+            return b.toString();
+        }
+        private void skip() {
+            int depth = 0;
+            while (i < s.length()) {
+                char c = s.charAt(i);
+                if (c == '"') { str(); continue; }
+                i++;
+                if (c == '[' || c == '{') depth++;
+                else if ((c == ']' || c == '}') && --depth == 0) return;
+            }
+        }
+        static Object as(Object v, Class<?> t) {
+            if (t == String.class) return v == null ? null : v instanceof Double && ((Double) v) == Math.rint((Double) v) && !Double.isInfinite((Double) v) ? String.valueOf(((Double) v).longValue()) : String.valueOf(v);
+            double d = v instanceof Double ? (Double) v : v instanceof Boolean ? (((Boolean) v) ? 1 : 0) : v instanceof String ? parse((String) v) : 0;
+            if (t == int.class || t == Integer.class) return (int) d;
+            if (t == long.class || t == Long.class) return (long) d;
+            if (t == double.class || t == Double.class) return d;
+            if (t == float.class || t == Float.class) return (float) d;
+            if (t == short.class || t == Short.class) return (short) d;
+            if (t == byte.class || t == Byte.class) return (byte) d;
+            if (t == boolean.class || t == Boolean.class) return v instanceof Boolean ? v : d != 0 || "true".equals(v);
+            if (t == char.class || t == Character.class) return v instanceof String && ((String) v).length() > 0 ? ((String) v).charAt(0) : (char) d;
+            return t.isInstance(v) ? v : null;
+        }
+        /** a method's result for the page: JSON text, or null for undefined */
+        static String of(Object v, boolean isVoid) {
+            if (isVoid || v == null) return null;
+            if (v instanceof Boolean) return v.toString();
+            if (v instanceof Number) { double d = ((Number) v).doubleValue(); return Double.isNaN(d) || Double.isInfinite(d) ? "null" : v instanceof Double || v instanceof Float ? String.valueOf(d) : v.toString(); }
+            String t = String.valueOf(v); StringBuilder b = new StringBuilder(t.length() + 2).append('"');
+            for (int i = 0; i < t.length(); i++) {
+                char c = t.charAt(i);
+                switch (c) {
+                    case '"': b.append("\\\""); break; case '\\': b.append("\\\\"); break;
+                    case '\n': b.append("\\n"); break; case '\r': b.append("\\r"); break; case '\t': b.append("\\t"); break;
+                    default: if (c < 0x20 || c == 0x2028 || c == 0x2029) b.append(String.format("\\u%04x", (int) c)); else b.append(c);
+                }
+            }
+            return b.append('"').toString();
+        }
+        private static double parse(String s) { try { return Double.parseDouble(s); } catch (NumberFormatException e) { return 0; } }
     }
     private static boolean plain(String mime) { return mime != null && mime.startsWith("text/plain"); }
     private static String strip(String path) { int q = path.indexOf('?'); if (q >= 0) path = path.substring(0, q); int h = path.indexOf('#'); if (h >= 0) path = path.substring(0, h); try { return java.net.URLDecoder.decode(path, "UTF-8"); } catch (Exception e) { return path; } }

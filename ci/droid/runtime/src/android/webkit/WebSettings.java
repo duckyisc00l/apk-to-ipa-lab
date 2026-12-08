@@ -22,7 +22,10 @@ public class WebSettings {
     public WebSettings() {}
     public static String getDefaultUserAgent(Context c) { return UA; }
 
-    public void setJavaScriptEnabled(boolean f) { js = f; } public boolean getJavaScriptEnabled() { return js; }
+    /** the real engine, when the platform has one; settings that change how pages run are pushed to it */
+    lab.droid.NWeb lab$engine;
+    void lab$attach(lab.droid.NWeb w) { lab$engine = w; w.setJavaScript(js); if (ua != UA) w.setUserAgent(ua); }
+    public void setJavaScriptEnabled(boolean f) { js = f; if (lab$engine != null) lab$engine.setJavaScript(f); } public boolean getJavaScriptEnabled() { return js; }
     public void setDomStorageEnabled(boolean f) { dom = f; } public boolean getDomStorageEnabled() { return dom; }
     public void setDatabaseEnabled(boolean f) { db = f; } public boolean getDatabaseEnabled() { return db; }
     public void setAllowFileAccess(boolean f) { fileAccess = f; } public boolean getAllowFileAccess() { return fileAccess; }
@@ -50,7 +53,7 @@ public class WebSettings {
     public void setDefaultFixedFontSize(int s) { fixedFontSize = s; } public int getDefaultFixedFontSize() { return fixedFontSize; }
     public void setMinimumFontSize(int s) { minFontSize = s; } public int getMinimumFontSize() { return minFontSize; }
     public void setMinimumLogicalFontSize(int s) { minLogicalFontSize = s; } public int getMinimumLogicalFontSize() { return minLogicalFontSize; }
-    public void setUserAgentString(String s) { ua = s == null ? UA : s; } public String getUserAgentString() { return ua; }
+    public void setUserAgentString(String s) { ua = s == null ? UA : s; if (lab$engine != null) lab$engine.setUserAgent(ua); } public String getUserAgentString() { return ua; }
     public void setDefaultTextEncodingName(String s) { encoding = s; } public String getDefaultTextEncodingName() { return encoding; }
     public void setStandardFontFamily(String s) { standardFont = s; } public String getStandardFontFamily() { return standardFont; }
     public void setLayoutAlgorithm(LayoutAlgorithm l) { layout = l; } public LayoutAlgorithm getLayoutAlgorithm() { return layout; }

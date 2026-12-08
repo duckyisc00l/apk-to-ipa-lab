@@ -14,6 +14,7 @@ import org.robovm.apple.uikit.*;
 final class INode extends Node {
     final IosBackend be; final UIView view; final UIView content;  // content: where children go (the scroll view itself for scrolls)
     UITextField field; UITextView area;
+    IWeb web;   // kind "web": a WKWebView filling the view
     boolean pressed;
 
     INode(IosBackend be, String kind, View owner) {
@@ -31,7 +32,9 @@ final class INode extends Node {
         view.setContentMode(UIViewContentMode.Redraw);
         view.setMultipleTouchEnabled(true);
         if (kind.equals("edit")) makeField();
+        if (kind.equals("web")) web = new IWeb(be, view);
     }
+    @Override public NWeb lab$web() { return web; }
 
     private float d() { return be.density(); }
     private CGRect pt(float x, float y, float w, float h) { float d = d(); return new CGRect(x / d, y / d, w / d, h / d); }
