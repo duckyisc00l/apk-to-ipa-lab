@@ -78,6 +78,19 @@ PY
   jc -cp "$ASM:$W/compat" -d "$W/compat" "$ROOT/ci/libgdx/compat/Rewrite.java"
   java -cp "$ASM:$W/compat" Rewrite "$RL/robovm-rt.jar" "$W/app-own.jar" "$OUT/compat.md" "$W/jdkrefs.txt" "$W/app.jar" 2>&1 | grep -v "^Picked up" | tail -3 | tee -a "$MD"
   (cd "$W/compat" && zip -qr "$W/app.jar" lab)
+  # 4b. the APK's Java resources (files beside classes.dex: SQL migrations, META-INF/services for ServiceLoader such as
+  #     kotlinx.coroutines' Main dispatcher, properties files): getResourceAsStream and ServiceLoader read them from app.jar
+  python3 - "$APK" "$W/app.jar" <<'PY2' | tee -a "$MD"
+import re, sys, zipfile
+apk, jar = sys.argv[1:3]
+skip = re.compile(r"^(classes\d*\.dex|AndroidManifest\.xml|resources\.arsc|res/|assets/|lib/|r/|META-INF/[^/]+\.(SF|RSA|DSA|EC|MF)$|META-INF/com/android/|stamp-cert-sha256$)")
+have = set(zipfile.ZipFile(jar).namelist()); n = 0
+with zipfile.ZipFile(apk) as z, zipfile.ZipFile(jar, "a", zipfile.ZIP_DEFLATED) as o:
+    for e in z.infolist():
+        if e.is_dir() or skip.match(e.filename) or e.filename in have: continue
+        o.writestr(e.filename, z.read(e.filename)); n += 1
+print(f"java resources: {n} files from the APK added to app.jar")
+PY2
   # 5. coverage: which Android features the app uses that the runtime lacks
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   sed -n '3,25p' "$OUT/coverage.md" >> "$MD"
