@@ -1,0 +1,30 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 2 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x14
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Integer.max(II)I  x2
+- NO HELPER  java/lang/Math.toIntExact(J)I  x15
+- NO HELPER  java/lang/Thread.threadId()J  x1
+- NO HELPER  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- NO HELPER  java/util/Collection.removeIf(Ljava/util/function/Predicate;)Z  x1
+- NO HELPER  java/util/Comparator.comparing(Ljava/util/function/Function;)Ljava/util/Comparator;  x2
+- NO HELPER  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/time/Instant  x3
+- class not in rt  java/time/LocalDate  x4
+- class not in rt  java/time/LocalDateTime  x3
+- class not in rt  java/time/LocalTime  x5
+- class not in rt  java/time/MonthDay  x3
+- class not in rt  java/time/OffsetDateTime  x3
+- class not in rt  java/time/OffsetTime  x3
+- class not in rt  java/time/Period  x4
+- class not in rt  java/time/Year  x2
+- class not in rt  java/time/YearMonth  x3
+- class not in rt  java/time/ZoneId  x2
+- class not in rt  java/time/ZoneOffset  x2
+- class not in rt  java/time/ZonedDateTime  x4
+- class not in rt  java/util/Spliterators  x1
+- class not in rt  java/util/function/Supplier  x3
