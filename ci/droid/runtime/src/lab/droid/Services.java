@@ -10,7 +10,15 @@ public final class Services {
     private static final Map<String, Service> sRunning = new HashMap<String, Service>();
     private static final Map<ServiceConnection, Object[]> sBound = new HashMap<ServiceConnection, Object[]>();
     private static int sStartId;
-    private static String name(Intent i) { return i.getComponent() == null ? null : i.getComponent().getClassName(); }
+    private static String name(Intent i) {
+        if (i.getComponent() != null) return i.getComponent().getClassName();
+        if (i.getPackage() != null && !i.getPackage().equals(Droid.res.pkg)) return null;
+        return i.getAction() == null ? null : android.content.pm.PackageManager.lab$find("service", i.getAction());   // an implicit intent for one of the app's own services
+    }
+    private static boolean foreign(Intent i) {
+        String p = i.getComponent() != null ? i.getComponent().getPackageName() : i.getPackage();
+        return p != null && !p.equals(Droid.res.pkg) && (i.getComponent() == null || !i.getComponent().getClassName().startsWith(Droid.res.pkg));
+    }
     public static Service get(String cls) {
         Service s = sRunning.get(cls);
         if (s != null) return s;
@@ -22,6 +30,11 @@ public final class Services {
         return s;
     }
     public static ComponentName start(Context c, final Intent intent) {
+        if (foreign(intent)) {   // another app's service (Google Play services): a stand-in from an extension, if any
+            if (Extensions.outbound(intent, "service")) return intent.getComponent() != null ? intent.getComponent() : new ComponentName(intent.getPackage(), String.valueOf(intent.getAction()));
+            Droid.missing("startService " + intent.getAction() + " " + intent.getPackage());
+            return null;
+        }
         final String cls = name(intent);
         if (cls == null) { Droid.missing("implicit service intent " + intent.getAction()); return null; }
         Droid.runOnMain(new Runnable() { public void run() {
@@ -40,7 +53,7 @@ public final class Services {
     }
     public static boolean bind(Context c, final Intent intent, final ServiceConnection conn) {
         final String cls = name(intent);
-        if (cls == null || (intent.getPackage() != null && !intent.getPackage().equals(Droid.res.pkg)) || (intent.getComponent() != null && !intent.getComponent().getPackageName().equals(Droid.res.pkg) && !cls.startsWith(Droid.res.pkg))) {
+        if (cls == null || foreign(intent)) {
             // another app's service (Google Play services, Play Store billing...): a stand-in from an extension, if any
             final IBinder ext = Extensions.binder(intent);
             if (ext == null) { if (cls == null) Droid.missing("bindService " + intent.getAction() + " " + intent.getPackage()); return false; }
@@ -54,7 +67,9 @@ public final class Services {
             final IBinder[] b = new IBinder[1];
             Droid.guard("onBind", new Runnable() { public void run() { b[0] = s.onBind(intent); } });
             sBound.put(conn, new Object[] { cls, intent });
-            Droid.guard("onServiceConnected", new Runnable() { public void run() { conn.onServiceConnected(intent.getComponent(), b[0]); } });
+            final ComponentName cn = new ComponentName(Droid.res.pkg, cls);
+            if (b[0] != null) Droid.guard("onServiceConnected", new Runnable() { public void run() { conn.onServiceConnected(cn, b[0]); } });
+            else Droid.guard("onNullBinding", new Runnable() { public void run() { conn.onNullBinding(cn); } });
         }}, 0);
         return true;
     }

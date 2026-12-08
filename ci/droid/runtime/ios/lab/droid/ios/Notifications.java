@@ -18,8 +18,8 @@ final class Notifications {
                     done.invoke(UNNotificationPresentationOptions.with(UNNotificationPresentationOptions.Banner, UNNotificationPresentationOptions.Sound, UNNotificationPresentationOptions.List));
                 }
                 @Override public void didReceiveNotificationResponse(UNUserNotificationCenter c, UNNotificationResponse r, Runnable done) {
-                    // a tapped push: its data goes to the app too
-                    if (r.getNotification().getRequest().getTrigger() instanceof UNPushNotificationTrigger) IosExtras.pushReceived(r.getNotification().getRequest().getContent());
+                    // a tapped push opens the app with its data, as on Android
+                    if (r.getNotification().getRequest().getTrigger() instanceof UNPushNotificationTrigger) IosExtras.pushOpened(r.getNotification().getRequest().getContent());
                     if (done != null) done.run();
                 }
             });

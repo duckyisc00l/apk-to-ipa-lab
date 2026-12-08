@@ -24,6 +24,8 @@ public final class Extensions {
     public interface IntentHandler { boolean handle(Intent intent, int requestCode, Activity from); }
     /** bindService to another app's service (Google Play services, Play Store billing...): an IBinder, or null */
     public interface BinderProvider { IBinder bind(Intent intent); }
+    /** startService or sendBroadcast addressed to another app's package (how = "service" or "broadcast"): true when handled */
+    public interface Outbound { boolean send(Intent intent, String how); }
     /** another "installed" package this runtime stands in for: its PackageInfo, or null */
     public interface PackageProvider { PackageInfo info(String packageName, int flags); }
 
@@ -31,6 +33,7 @@ public final class Extensions {
     private static final List<IntentHandler> sIntents = new ArrayList<IntentHandler>();
     private static final List<BinderProvider> sBinders = new ArrayList<BinderProvider>();
     private static final List<PackageProvider> sPackages = new ArrayList<PackageProvider>();
+    private static final List<Outbound> sOutbound = new ArrayList<Outbound>();
     private static final Set<String> sStarted = new LinkedHashSet<String>();
 
     public static void addServices(ServiceFactory f) { sFactories.add(f); }
@@ -38,6 +41,11 @@ public final class Extensions {
     public static void addIntentHandler(IntentHandler h) { sIntents.add(0, h); }
     public static void addBinders(BinderProvider p) { sBinders.add(p); }
     public static void addPackages(PackageProvider p) { sPackages.add(p); }
+    public static void addOutbound(Outbound o) { sOutbound.add(o); }
+    public static boolean outbound(Intent i, String how) {
+        for (Outbound o : sOutbound) { try { if (o.send(i, how)) return true; } catch (Throwable t) { Droid.report(how + " " + i.getAction(), t); return true; } }
+        return false;
+    }
 
     static Object service(Context c, String name) { for (ServiceFactory f : sFactories) { Object o = f.create(c, name); if (o != null) return o; } return null; }
     /** route an intent no activity of the app handles; true when a part took it */

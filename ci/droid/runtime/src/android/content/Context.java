@@ -111,7 +111,10 @@ public abstract class Context {
     public void startActivities(Intent[] intents) { for (Intent i : intents) startActivity(i); }
     public void sendBroadcast(Intent intent) { Broadcasts.send(this, intent); }
     public void sendBroadcast(Intent intent, String permission) { sendBroadcast(intent); }
-    public void sendOrderedBroadcast(Intent intent, String permission) { sendBroadcast(intent); }
+    public void sendOrderedBroadcast(Intent intent, String permission) { Broadcasts.send(this, intent, true, null, null, 0, null, null); }
+    public void sendOrderedBroadcast(Intent intent, String permission, BroadcastReceiver resultReceiver, Handler scheduler, int initialCode, String initialData, android.os.Bundle initialExtras) {
+        Broadcasts.send(this, intent, true, resultReceiver, scheduler, initialCode, initialData, initialExtras);
+    }
     public Intent registerReceiver(BroadcastReceiver r, IntentFilter f) { Broadcasts.register(r, f); return null; }
     public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, int flags) { return registerReceiver(r, f); }
     public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h) { return registerReceiver(r, f); }

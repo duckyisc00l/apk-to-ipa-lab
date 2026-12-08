@@ -46,6 +46,15 @@ public class PackageManager {
         }
         return b;
     }
+    /** the first of this app's components of a kind ("service", "receiver"...) whose intent filters have this action, or null */
+    public static String lab$find(String kind, String action) {
+        for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            Object a = c.get("actions");
+            if (kind.equals(Res.str(c.get("kind"))) && a instanceof List && ((List<?>) a).contains(action) && !"false".equals(Res.str(c.get("enabled")))) return e.getKey();
+        }
+        return null;
+    }
     /** the manifest's entry for a component of this app (activity, service, receiver, provider), or null */
     public static Map<String, Object> lab$component(String cls) {
         if (cls == null) return null;
@@ -120,13 +129,28 @@ public class PackageManager {
     public ResolveInfo resolveActivity(Intent intent, int flags) { return intent.resolveActivity(this) != null ? new ResolveInfo() : null; }
     public List<ResolveInfo> queryIntentServices(Intent intent, int flags) {
         List<ResolveInfo> l = new ArrayList<ResolveInfo>();
+        if (intent.getPackage() == null || intent.getPackage().equals(Droid.res.pkg)) {   // the app's own services
+            String cls = intent.getComponent() != null ? (lab$component(intent.getComponent().getClassName()) != null ? intent.getComponent().getClassName() : null)
+                    : intent.getAction() == null ? null : lab$find("service", intent.getAction());
+            if (cls != null) try { ResolveInfo r = new ResolveInfo(); r.serviceInfo = getServiceInfo(new ComponentName(Droid.res.pkg, cls), flags); l.add(r); } catch (NameNotFoundException e) {}
+            return l;
+        }
         if (intent.getPackage() != null && !intent.getPackage().equals(Droid.res.pkg) && Extensions.packageInfo(intent.getPackage(), 0) != null && Extensions.binder(intent) != null) {
             ResolveInfo r = new ResolveInfo(); r.serviceInfo = new ServiceInfo(); r.serviceInfo.packageName = intent.getPackage(); r.serviceInfo.name = String.valueOf(intent.getAction()); l.add(r);
         }
         return l;
     }
     public ResolveInfo resolveService(Intent intent, int flags) { List<ResolveInfo> l = queryIntentServices(intent, flags); return l.isEmpty() ? null : l.get(0); }
-    public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
+    public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) {
+        List<ResolveInfo> l = new ArrayList<ResolveInfo>();
+        if (intent.getPackage() != null && !intent.getPackage().equals(Droid.res.pkg) || intent.getAction() == null) return l;
+        for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue()); Object a = c.get("actions");
+            if ("receiver".equals(Res.str(c.get("kind"))) && a instanceof List && ((List<?>) a).contains(intent.getAction()))
+                try { ResolveInfo r = new ResolveInfo(); r.activityInfo = getReceiverInfo(new ComponentName(Droid.res.pkg, e.getKey()), flags); l.add(r); } catch (NameNotFoundException x) {}
+        }
+        return l;
+    }
     public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
     public List<PackageInfo> getInstalledPackages(int flags) {
         List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {}

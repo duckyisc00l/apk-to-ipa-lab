@@ -153,6 +153,8 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     protected void onSaveInstanceState(Bundle outState) { }
     protected void onRestoreInstanceState(Bundle savedInstanceState) { }
     protected void onNewIntent(Intent intent) { }
+    /** (lab) deliver a new intent to this running activity, as a singleTop launch does */
+    public final void lab$newIntent(final Intent intent) { lab.droid.Droid.guard("onNewIntent", new Runnable() { public void run() { onNewIntent(intent); } }); }
     protected void onActivityResult(int requestCode, int resultCode, Intent data) { }
     public void onActivityReenter(int resultCode, Intent data) { }
     public void onConfigurationChanged(Configuration c) { }

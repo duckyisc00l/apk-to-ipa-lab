@@ -275,8 +275,13 @@ public final class IosExtras implements Extras {
 
     // ---- push notifications (APNs, in place of Firebase Cloud Messaging) ----
     private static volatile PushSink sPush; private static String sToken, sTokenError;
+    private static final List<Object[]> sPending = new ArrayList<Object[]>();
     public void pushRegister(final PushSink sink) {
         sPush = sink;
+        synchronized (sPending) {   // pushes that came before the app asked (a tap that launched it)
+            for (final Object[] m : sPending) be.post(new Runnable() { @SuppressWarnings("unchecked") public void run() { sink.message((Map<String, String>) m[0], (String) m[1], (String) m[2]); } }, 0);
+            sPending.clear();
+        }
         if (sToken != null || sTokenError != null) { final String t = sToken, e = sTokenError; be.post(new Runnable() { public void run() { sink.token(t, e); } }, 0); return; }
         be.post(new Runnable() { public void run() {
             try {
@@ -295,11 +300,11 @@ public final class IosExtras implements Extras {
         final PushSink p = sPush; final String t = sToken, e = sTokenError;
         if (p != null && Droid.be != null) Droid.be.post(new Runnable() { public void run() { p.token(t, e); } }, 0);
     }
-    static void pushReceived(UNNotificationContent c) {
-        pushReceived(c.getUserInfo(), c.getTitle(), c.getBody());
-    }
-    static void pushReceived(NSDictionary<?, ?> info) { pushReceived(info, null, null); }
-    static void pushReceived(NSDictionary<?, ?> info, String title, String body) {
+    static void pushReceived(UNNotificationContent c) { pushReceived(c.getUserInfo(), c.getTitle(), c.getBody(), false); }
+    /** the person tapped a push: on Android that opens the app with the message's data */
+    static void pushOpened(UNNotificationContent c) { pushReceived(c.getUserInfo(), c.getTitle(), c.getBody(), true); }
+    static void pushReceived(NSDictionary<?, ?> info) { pushReceived(info, null, null, false); }
+    static void pushReceived(NSDictionary<?, ?> info, String title, String body, boolean opened) {
         final Map<String, String> data = new LinkedHashMap<String, String>();
         if (info != null) for (Map.Entry<?, ?> e : info.entrySet()) {
             String k = String.valueOf(e.getKey());
@@ -314,10 +319,12 @@ public final class IosExtras implements Extras {
             }
             data.put(k, String.valueOf(e.getValue()));
         }
+        if (opened) data.put("lab.opened", "1");
         final String ft = title == null || title.length() == 0 ? null : title, fb = body == null || body.length() == 0 ? null : body;
         final PushSink p = sPush;
-        Droid.log("droid-extras: push message with " + data.size() + " data keys");
+        Droid.log("droid-extras: push " + (opened ? "tapped" : "message") + " with " + data.size() + " data keys");
         if (p != null) Droid.be.post(new Runnable() { public void run() { p.message(data, ft, fb); } }, 0);
+        else synchronized (sPending) { sPending.add(new Object[] { data, ft, fb }); }
     }
 
     // ---- Sign in with Apple (in place of Google Sign-In) ----
@@ -361,7 +368,9 @@ public final class IosExtras implements Extras {
     private SKPaymentTransactionObserverAdapter observer;
     private final Map<String, SKProduct> products = Collections.synchronizedMap(new HashMap<String, SKProduct>());
     private final Map<String, SKPaymentTransaction> open = Collections.synchronizedMap(new HashMap<String, SKPaymentTransaction>());
+    private static StoreSink sStoreSink;
     public void storeObserve(final StoreSink sink) {
+        sStoreSink = sink;
         be.post(new Runnable() { public void run() {
             if (observer != null) SKPaymentQueue.getDefaultQueue().removeTransactionObserver(observer);
             observer = new SKPaymentTransactionObserverAdapter() {
@@ -419,10 +428,16 @@ public final class IosExtras implements Extras {
         }}, 0);
     }
     public void storeBuy(final String productId, final int quantity, final String accountId) {
+        if (products.get(productId) == null) {   // a payment needs the SKProduct: load it first
+            storeProducts(new String[] { productId }, new Done<List<String[]>>() { public void done(List<String[]> r) {
+                if (products.get(productId) != null) storeBuy(productId, quantity, accountId);
+                else if (sStoreSink != null) sStoreSink.transaction(productId, quantity, null, null, System.currentTimeMillis(), 2, "This product isn't set up in App Store Connect");
+            }});
+            return;
+        }
         be.post(new Runnable() { public void run() {
             SKProduct p = products.get(productId);
-            SKMutablePayment pay = p != null ? new SKMutablePayment(p) : new SKMutablePayment();
-            if (p == null) pay.setProductIdentifier(productId);
+            SKMutablePayment pay = new SKMutablePayment(p);
             pay.setQuantity(Math.max(1, quantity));
             if (accountId != null) pay.setApplicationUsername(accountId);
             SKPaymentQueue.getDefaultQueue().addPayment(pay);
