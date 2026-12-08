@@ -99,7 +99,7 @@ print(f"java resources: {n} files from the APK added to app.jar")
 PY2
   # 5. coverage: which Android features the app uses that the runtime lacks
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
-  sed -n '3,25p' "$OUT/coverage.md" >> "$MD"
+  sed -n '3,25p' "$OUT/coverage.md" | sed "s/^## Missing Android classes (uses)/## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)/" >> "$MD"
 }
 
 headless() {
@@ -132,7 +132,17 @@ headless() {
     done > "$OUT/cast-methods.txt" 2>&1 || true
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
-  grep -h "droid-missing\|droid-crash" "$OUT/headless-console.log" | sort | uniq -c | sort -rn | head -40 | tee -a "$MD" || true
+  # what a developer most needs: the Android parts this app really called that the runtime doesn't cover yet
+  say ""; say "## Not covered yet: Android parts the app called while running (calls)"
+  if grep -q "droid-missing: " "$OUT/headless-console.log" 2>/dev/null; then
+    grep -h "droid-missing: " "$OUT/headless-console.log" | sed 's/^.*droid-missing: //' | sort | uniq -c | sort -rn | head -40 \
+      | awk '{c=$1; $1=""; sub(/^ /, ""); print "- " $0 " (" c ")"}' | tee -a "$MD"
+  else say "- none: everything it called on the test run is covered"; fi
+  if grep -q "droid-crash: " "$OUT/headless-console.log" 2>/dev/null; then
+    say ""; say "## Errors the runtime caught (the app kept going)"
+    grep -h "droid-crash: " "$OUT/headless-console.log" | sed 's/^.*droid-crash: //' | cut -c1-200 | sort | uniq -c | sort -rn | head -15 \
+      | awk '{c=$1; $1=""; sub(/^ /, ""); print "- " $0 " (" c ")"}' | tee -a "$MD"
+  fi
 }
 
 ios() {
