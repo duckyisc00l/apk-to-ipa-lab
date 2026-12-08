@@ -43,8 +43,8 @@ public class CtorFix {
         }
         // dex has one method-reference kind; dex2jar marks some calls on an interface (Kotlin default methods, statics)
         // as class Methodrefs, which the JVM rejects with IncompatibleClassChangeError. Set the flag from the owner.
-        for (String c : calls) { String[] p = c.split(" "); if (!ctors.containsKey(p[1])) continue;
-            if (ifaces.contains(p[1]) != Boolean.parseBoolean(p[2])) badRef.add(p[0]); }
+        for (String c : calls) { String[] p = c.split(" "); Boolean i = isIface(p[1]); if (i == null) continue;
+            if (i != Boolean.parseBoolean(p[2])) badRef.add(p[0]); }
         int fixedRefs = 0;
         for (String c : badRef) { int[] k = {0}; files.put(c + ".class", fixItf(files.get(c + ".class"), k)); fixedRefs += k[0]; }
         if (fixedRefs > 0) System.out.println("ctorfix: " + fixedRefs + " interface-method calls fixed in " + badRef.size() + " classes");
@@ -70,6 +70,18 @@ public class CtorFix {
         if (add.computeIfAbsent(c, k -> new TreeSet<String>()).add(d)) need(sup.get(c), d, add);
     }
     static final Set<String> calls = new HashSet<String>();
+    static final Map<String, Boolean> jdk = new HashMap<String, Boolean>();
+    /** whether owner is an interface: the app's own classes, and the JDK's java.* / javax.* (same on MobiVM); else unknown */
+    static Boolean isIface(String owner) {
+        if (ctors.containsKey(owner)) return ifaces.contains(owner);
+        if (!owner.startsWith("java/") && !owner.startsWith("javax/")) return null;
+        if (!jdk.containsKey(owner)) {
+            Boolean r = null;
+            try { r = Class.forName(owner.replace('/', '.'), false, ClassLoader.getSystemClassLoader()).isInterface(); } catch (Throwable t) {}
+            jdk.put(owner, r);
+        }
+        return jdk.get(owner);
+    }
     static byte[] fixItf(byte[] b, final int[] k) {
         ClassReader cr = new ClassReader(b);
         ClassWriter cw = new ClassWriter(cr, 0);
@@ -77,8 +89,9 @@ public class CtorFix {
             public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
                 return new MethodVisitor(Opcodes.ASM9, super.visitMethod(acc, name, desc, sig, ex)) {
                     public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
-                        if (ctors.containsKey(owner)) {
-                            boolean i = ifaces.contains(owner);
+                        Boolean known = isIface(owner);
+                        if (known != null) {
+                            boolean i = known;
                             if (i != itf) { k[0]++; itf = i;
                                 if (i && op == Opcodes.INVOKEVIRTUAL) op = Opcodes.INVOKEINTERFACE;
                                 else if (!i && op == Opcodes.INVOKEINTERFACE) op = Opcodes.INVOKEVIRTUAL; }

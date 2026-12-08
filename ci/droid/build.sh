@@ -18,15 +18,15 @@ jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|war
 
 robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RVM=/tmp/rvm/robovm-$RVM_VERSION
-  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; curl -sSfL "$MAVEN/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
+  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors "$MAVEN/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
   RL="$RVM/lib"
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
-  [ -f $SQLJ ] || curl -sSfL --retry 3 -o $SQLJ "$MAVEN/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar"
-  [ -f $SLF ] || curl -sSfL --retry 3 -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
+  [ -f $SQLJ ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SQLJ "$MAVEN/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar"
+  [ -f $SLF ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $SLF "$MAVEN/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar"
 }
-asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
+asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors -o $ASM "$MAVEN/org/ow2/asm/asm/9.7/asm-9.7.jar"; }
 android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
   local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
   if [ -z "$j" ]; then j=/tmp/android-34.jar; [ -f $j ] || curl -sSfL --retry 3 -o $j https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar || j=""; fi

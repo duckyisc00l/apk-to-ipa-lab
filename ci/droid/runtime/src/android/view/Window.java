@@ -273,7 +273,8 @@ public class Window {
     public void setSustainedPerformanceMode(boolean e) {}
     public void setHideOverlayWindows(boolean h) {}
     public void setNavigationBarContrastEnforced() {}
-    public WindowInsetsController getInsetsController() { return new WindowInsetsController(); }
+    private WindowInsetsController mInsetsController;
+    public WindowInsetsController getInsetsController() { if (mInsetsController == null) mInsetsController = new WindowInsetsController.Lab(); return mInsetsController; }
     public boolean superDispatchTouchEvent(MotionEvent e) { return mDecor.dispatchTouchEvent(e); }
     public boolean superDispatchKeyEvent(KeyEvent e) { return false; }
     public boolean superDispatchKeyShortcutEvent(KeyEvent e) { return false; }

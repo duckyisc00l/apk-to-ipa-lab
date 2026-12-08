@@ -225,7 +225,7 @@ public class View {
     public boolean isPaddingRelative() { return false; }
     public int getLayoutDirection() { return LAYOUT_DIRECTION_LTR; }
     public void setLayoutDirection(int d) {}
-    public void setTextAlignment(int a) {}
+    private int lab$textAlign = 1; public void setTextAlignment(int a) { lab$textAlign = a; } public int getTextAlignment() { return lab$textAlign; }
     public void setTextDirection(int d) {}
 
     // ---- visibility, state ----
@@ -285,9 +285,9 @@ public class View {
     public int getLayerType() { return LAYER_TYPE_NONE; }
     public void setWillNotDraw(boolean w) {}
     public void setDrawingCacheEnabled(boolean e) {}
-    public void setImportantForAccessibility(int m) {}
-    public void setAccessibilityDelegate(AccessibilityDelegate d) {}
-    public void setOverScrollMode(int m) {}
+    private int lab$a11y; public void setImportantForAccessibility(int m) { lab$a11y = m; } public int getImportantForAccessibility() { return lab$a11y; }
+    private AccessibilityDelegate lab$a11yDelegate; public void setAccessibilityDelegate(AccessibilityDelegate d) { lab$a11yDelegate = d; } public AccessibilityDelegate getAccessibilityDelegate() { return lab$a11yDelegate; }
+    private int lab$overScroll = 1; public void setOverScrollMode(int m) { lab$overScroll = m; } public int getOverScrollMode() { return lab$overScroll; }
     public void setVerticalScrollBarEnabled(boolean e) {}
     public void setHorizontalScrollBarEnabled(boolean e) {}
     public void setScrollBarStyle(int s) {}
@@ -307,14 +307,14 @@ public class View {
     public WindowInsets dispatchApplyWindowInsets(WindowInsets i) { return i; }
     public WindowInsets getRootWindowInsets() { return new WindowInsets(); }
     public void requestApplyInsets() {}
-    public void setOutlineProvider(ViewOutlineProvider p) {}
+    private ViewOutlineProvider lab$outline = ViewOutlineProvider.BACKGROUND; public void setOutlineProvider(ViewOutlineProvider p) { lab$outline = p; } public ViewOutlineProvider getOutlineProvider() { return lab$outline; }
     public void setClipToOutline(boolean c) {}
-    public void setStateListAnimator(android.animation.StateListAnimator a) {}
+    private android.animation.StateListAnimator lab$sla; public void setStateListAnimator(android.animation.StateListAnimator a) { lab$sla = a; } public android.animation.StateListAnimator getStateListAnimator() { return lab$sla; }
     public void setForeground(Drawable d) {}
     public Drawable getForeground() { return null; }
     public void setTooltipText(CharSequence t) {}
     public void setAutofillHints(String... h) {}
-    public void setImportantForAutofill(int m) {}
+    private int lab$autofill; public void setImportantForAutofill(int m) { lab$autofill = m; } public int getImportantForAutofill() { return lab$autofill; }
     private android.view.autofill.AutofillId mAutofillId;
     public android.view.autofill.AutofillId getAutofillId() { if (mAutofillId == null) mAutofillId = new android.view.autofill.AutofillId(); return mAutofillId; }
     public void setAutofillId(android.view.autofill.AutofillId id) { mAutofillId = id; }
@@ -596,5 +596,10 @@ public class View {
         public BaseSavedState(android.os.Parcel source) { super(source); }
     }
     public CharSequence getAccessibilityClassName() { return getClass().getName(); }
+    // attribute-inspector bookkeeping (debug tooling only) and small helpers apps and AndroidX call
+    public void saveAttributeDataForStyleable(android.content.Context c, int[] styleable, android.util.AttributeSet attrs, android.content.res.TypedArray t, int defStyleAttr, int defStyleRes) {}
+    public boolean hasFocusable() { return getVisibility() == VISIBLE && isFocusable(); }
+    public void cancelPendingInputEvents() {}
+    public void bringToFront() { ViewParent p = getParent(); if (p instanceof ViewGroup) ((ViewGroup) p).bringChildToFront(this); }
     public android.view.inputmethod.InputConnection onCreateInputConnection(android.view.inputmethod.EditorInfo info) { return null; }
 }

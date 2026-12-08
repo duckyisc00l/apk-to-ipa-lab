@@ -189,7 +189,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void setDescendantFocusability(int f) {}
     public int getDescendantFocusability() { return FOCUS_BEFORE_DESCENDANTS; }
     public void setMotionEventSplittingEnabled(boolean s) {}
-    public void setLayoutTransition(android.animation.LayoutTransition t) {}
+    private android.animation.LayoutTransition lab$lt; public void setLayoutTransition(android.animation.LayoutTransition t) { lab$lt = t; } public android.animation.LayoutTransition getLayoutTransition() { return lab$lt; }
     public void setAddStatesFromChildren(boolean a) {}
     public void setChildrenDrawingOrderEnabled(boolean e) {}
     public void setTouchscreenBlocksFocus(boolean b) {}

@@ -55,7 +55,12 @@ public class Resources {
     public float getFloat(int id) { Object v = Droid.res.resolve(lab$ref(id)); return v == null ? 0 : Float.parseFloat(v.toString()); }
     public int getInteger(int id) { name(id); return Droid.res.integer(id); }
     public boolean getBoolean(int id) { name(id); return Droid.res.bool(id); }
-    public Drawable getDrawable(int id) { String ref = lab$ref(id); Drawable d = Drawables.from(ref); if (d == null) throw new NotFoundException("Drawable " + ref); return d; }
+    public Drawable getDrawable(int id) {
+        String ref = lab$ref(id); Drawable d = Drawables.from(ref);
+        // the platform's own drawables (selectors, dividers) aren't bundled: stand in a clear one rather than crash
+        if (d == null && ref != null && ref.startsWith("@android:")) { Droid.missing("framework drawable " + ref); return new android.graphics.drawable.ColorDrawable(0); }
+        if (d == null) throw new NotFoundException("Drawable " + ref); return d;
+    }
     public Drawable getDrawable(int id, Theme t) { return getDrawable(id); }
     public Drawable getDrawableForDensity(int id, int density) { return getDrawable(id); }
     public int getIdentifier(String name, String defType, String defPackage) {
@@ -135,9 +140,16 @@ public class Resources {
             if (v != null && v.toString().startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(v.toString()); }
             else if (v != null && (v.toString().endsWith("dp") || v.toString().endsWith("sp") || v.toString().endsWith("px") || v.toString().endsWith("dip"))) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(v)); out.lab$px = Droid.res.dimen(v); }
             else if ("true".equals(String.valueOf(v)) || "false".equals(String.valueOf(v))) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = "true".equals(String.valueOf(v)) ? 1 : 0; }
+            else if (out.resourceId != 0 && resolveRefs && lab$fileRef(s) != null) { out.type = TypedValue.TYPE_STRING; out.string = lab$fileRef(s); out.data = 0; }
             else if (out.resourceId != 0) { out.type = TypedValue.TYPE_REFERENCE; out.data = out.resourceId; }
             else { out.type = TypedValue.TYPE_STRING; }
             return true;
+        }
+        /** Android resolves a reference to a file resource (interpolator, anim, layout, xml...) to a string holding its
+         *  path, e.g. Material's motion easing reads ?attr/motionEasing* that way. */
+        private String lab$fileRef(String ref) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("^@(?:android:)?(interpolator|anim|animator|xml|layout|menu|transition|raw|font|navigation)/(.+)$").matcher(ref);
+            return m.find() ? "res/" + m.group(1) + "/" + m.group(2) + ".xml" : null;
         }
         public Resources getResources() { return Resources.this; }
         public Drawable getDrawable(int id) { return Resources.this.getDrawable(id); }
