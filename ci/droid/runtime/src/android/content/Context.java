@@ -71,7 +71,20 @@ public abstract class Context {
     public File[] getExternalCacheDirs() { return new File[] { getExternalCacheDir() }; }
     public File getExternalFilesDir(String type) { return dir("external/files" + (type == null ? "" : "/" + type)); }
     public File[] getExternalFilesDirs(String type) { return new File[] { getExternalFilesDir(type) }; }
-    public File getObbDir() { return dir("obb"); }
+    /**
+     * An XAPK's game data (OBB) travels inside the app (the converter puts it in the app's obb folder, read-only);
+     * when it is there the app gets that folder, else a writable one where Android would keep it.
+     */
+    public File getObbDir() {
+        File b = Droid.be.bundleDir();
+        for (File c : new File[] { new File(b, "obb"), b.getParentFile() == null ? null : new File(b.getParentFile(), "obb") }) {
+            if (c == null) continue;
+            String[] l = c.list();
+            if (l != null) for (String n : l) if (n.toLowerCase().endsWith(".obb")) return c;
+        }
+        return dir("external/Android/obb/" + getPackageName());
+    }
+    public File[] getObbDirs() { return new File[] { getObbDir() }; }
     public File getDir(String name, int mode) { return dir("app_" + name); }
     public File getDatabasePath(String name) { if (name.startsWith("/")) return new File(name); return new File(dir("databases"), name); }
     public String[] databaseList() { return dir("databases").list(); }

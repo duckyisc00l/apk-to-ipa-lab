@@ -21,6 +21,9 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         prefs = getSharedPreferences("lab", MODE_PRIVATE);
         count = prefs.getInt("count", 0);
+        // XAPK builds carry OBB game data; the log line shows whether the app can see it
+        java.io.File obb = getObbDir(); String[] obbFiles = obb == null ? null : obb.list();
+        android.util.Log.i("LabCheck", "obb dir " + obb + ": " + (obbFiles == null ? "none" : java.util.Arrays.toString(obbFiles)));
         countView = (TextView) findViewById(R.id.count);
         greeting = (TextView) findViewById(R.id.greeting);
         seekValue = (TextView) findViewById(R.id.seek_value);
