@@ -34,6 +34,7 @@ jobs:
       droid_apk: ${{ steps.what.outputs.droid_apk }}
       web_url: ${{ steps.what.outputs.web_url }}
       obb: ${{ steps.what.outputs.obb }}
+      fmt: ${{ steps.what.outputs.fmt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -121,7 +122,7 @@ jobs:
           esac
           [ "${{ inputs.go }}" = true ] || ROUTE=none
           TAG="$N-ipa-${{ github.run_number }}"; [ "${{ github.run_attempt }}" = 1 ] || TAG="$TAG-a${{ github.run_attempt }}"
-          { echo "n=$N"; echo "engine=$ENGINE"; echo "route=$ROUTE"; echo "tag=$TAG"; echo "droid_apk=$DROID"; echo "obb=$OBB"
+          { echo "n=$N"; echo "engine=$ENGINE"; echo "route=$ROUTE"; echo "tag=$TAG"; echo "droid_apk=$DROID"; echo "obb=$OBB"; echo "fmt=$FMT"
             echo "web_url=https://github.com/$REPO/releases/download/inbox/$N.apk"; } | tee -a "$GITHUB_OUTPUT"
 
   droid:
@@ -160,6 +161,8 @@ jobs:
       ROUTE: ${{ needs.detect.outputs.route }}
       ENGINE: ${{ needs.detect.outputs.engine }}
       OBB: ${{ needs.detect.outputs.obb }}
+      FMT: ${{ needs.detect.outputs.fmt }}
+      ROUTE_RESULT: ${{ needs.detect.outputs.route == 'droid' && needs.droid.result || needs.web.result }}
       REPO: ${{ github.repository }}
     steps:
       - name: Hand back the IPA
@@ -194,7 +197,7 @@ jobs:
                 echo "Linux test bench report: [r-droid-$N](https://github.com/$REPO/tree/r-droid-$N)."
               fi
             } > /tmp/head.md
-            echo "IPA_OK=1" >> $GITHUB_ENV
+            echo "IPA_OK=1" >> $GITHUB_ENV; export IPA_URL="$URL"
           else
             {
               if [ "$ROUTE" = none ]; then
@@ -214,6 +217,16 @@ jobs:
           fi
           cat /tmp/head.md >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/head.md
+          # one machine-readable line for scripts and AI agents (agent/apk2ipa.py reads it from the check run's annotations)
+          python3 - <<'PY'
+          import json, os
+          e = os.environ
+          r = {"ok": bool(e.get("IPA_URL")), "name": e["N"], "format": e.get("FMT", ""), "engine": e.get("ENGINE", ""),
+               "route": e.get("ROUTE", ""), "route_result": e.get("ROUTE_RESULT", ""), "tag": e["TAG"], "ipa_url": e.get("IPA_URL", ""),
+               "release_url": f"https://github.com/{e['REPO']}/releases/tag/{e['TAG']}" if e.get("IPA_URL") else "",
+               "obb_inside": bool(e.get("OBB")) and bool(e.get("IPA_URL"))}
+          print("::notice title=apk2ipa-result::" + json.dumps(r, separators=(",", ":")))
+          PY
       - uses: actions/upload-artifact@v4
         if: env.IPA_OK == '1'
         with: { name: "${{ needs.detect.outputs.n }}-ipa", path: ipa, retention-days: 14, compression-level: 0 }

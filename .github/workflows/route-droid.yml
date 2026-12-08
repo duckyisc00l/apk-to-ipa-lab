@@ -23,7 +23,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: route-droid-${{ inputs.name || 'LabCheck' }}
+  group: route-droid-${{ inputs.tag || inputs.name || 'LabCheck' }}   # apk-lab runs pass a unique tag, so tests never cancel them
   cancel-in-progress: true
 env:
   GH_TOKEN: ${{ github.token }}
