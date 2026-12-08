@@ -17,6 +17,7 @@ public final class TintCanvas implements NCanvas {
     public void oval(float l, float tp, float r, float b, int argb, int style, float sw) { c.oval(l, tp, r, b, t(argb), style, sw); }
     public void line(float x1, float y1, float x2, float y2, int argb, float w, boolean round) { c.line(x1, y1, x2, y2, t(argb), w, round); }
     public void path(float[] xy, int n, boolean close, int argb, int style, float sw) { c.path(xy, n, close, t(argb), style, sw); }
+    public void fillPaths(float[] xy, int[] ends, int count, boolean evenOdd, int argb) { c.fillPaths(xy, ends, count, evenOdd, t(argb)); }
     public void arc(float l, float tp, float r, float b, float s, float sw0, boolean ctr, int argb, int style, float sw) { c.arc(l, tp, r, b, s, sw0, ctr, t(argb), style, sw); }
     public void text(String s, float x, float y, float size, int font, int argb, int align) { c.text(s, x, y, size, font, t(argb), align); }
     public float textWidth(String s, float size, int font) { return c.textWidth(s, size, font); }

@@ -27,7 +27,7 @@ public class Paint {
     public Paint() {}
     public Paint(int flags) { mFlags = flags; }
     public Paint(Paint p) { set(p); }
-    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mTextSkewX = p.mTextSkewX; mFeatures = p.mFeatures; mVariations = p.mVariations; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; }
+    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mTextSkewX = p.mTextSkewX; mFeatures = p.mFeatures; mVariations = p.mVariations; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; mTextLocale = p.mTextLocale; mTextLocales = p.mTextLocales; }
     public void reset() { set(new Paint()); }
     public int getFlags() { return mFlags; }
     public void setFlags(int f) { mFlags = f; }
@@ -112,7 +112,12 @@ public class Paint {
     public void setTextSkewX(float s) { mTextSkewX = s; }
     public float getLetterSpacing() { return mLetterSpacing; }
     public void setLetterSpacing(float s) { mLetterSpacing = s; }
-    public void setTextLocale(java.util.Locale l) {}
+    /** the locale text is shaped for; null means the device's own (Android never returns null here) */
+    private java.util.Locale mTextLocale; private android.os.LocaleList mTextLocales;
+    public java.util.Locale getTextLocale() { return mTextLocale != null ? mTextLocale : java.util.Locale.getDefault(); }
+    public void setTextLocale(java.util.Locale l) { if (l == null) throw new IllegalArgumentException("locale cannot be null"); mTextLocale = l; mTextLocales = null; }
+    public android.os.LocaleList getTextLocales() { if (mTextLocales == null) mTextLocales = new android.os.LocaleList(getTextLocale()); return mTextLocales; }
+    public void setTextLocales(android.os.LocaleList l) { if (l == null || l.isEmpty()) throw new IllegalArgumentException("locales cannot be null or empty"); mTextLocales = l; mTextLocale = l.get(0); }
     public void setElegantTextHeight(boolean e) {}
     public void setHinting(int m) {}
     /** the font every text call carries: the typeface's face, plus fake bold and the skew StyleSpan uses for fake italic */

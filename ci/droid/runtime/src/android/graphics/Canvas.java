@@ -121,7 +121,24 @@ public class Canvas {
     public void drawPoint(float x, float y, Paint p) { float r = sw(p) / 2; if (p.mCap == Paint.Cap.ROUND) mNc.oval(x - r, y - r, x + r, y + r, color(p), 0, 0); else mNc.rect(x - r, y - r, x + r, y + r, 0, color(p), 0, 0); }
     public void drawPoints(float[] pts, int off, int count, Paint p) { for (int i = off; i + 1 < off + count; i += 2) drawPoint(pts[i], pts[i + 1], p); }
     public void drawPoints(float[] pts, Paint p) { drawPoints(pts, 0, pts.length, p); }
-    public void drawPath(Path path, Paint p) { for (Path.Sub s : path.subs) if (s.n > 0) mNc.path(s.xy, s.n, s.closed || p.mStyle != Paint.Style.STROKE, color(p), style(p), sw(p)); }
+    public void drawPath(Path path, Paint p) {
+        int subs = path.subs.size();
+        if (subs > 1 && p.mStyle != Paint.Style.STROKE) {
+            // filled with several outlines: one shape, so the inner ones cut holes (Android's winding / even-odd rule)
+            int total = 0, k = 0;
+            for (int i = 0; i < subs; i++) total += path.subs.get(i).n;
+            if (lab$pxy.length < total * 2) lab$pxy = new float[Math.max(total * 2, lab$pxy.length * 2)];
+            if (lab$pend.length < subs) lab$pend = new int[Math.max(subs, lab$pend.length * 2)];
+            int at = 0;
+            for (int i = 0; i < subs; i++) { Path.Sub s = path.subs.get(i); System.arraycopy(s.xy, 0, lab$pxy, at * 2, s.n * 2); at += s.n; lab$pend[k++] = at; }
+            if (total > 0) mNc.fillPaths(lab$pxy, lab$pend, k, path.getFillType() == Path.FillType.EVEN_ODD || path.getFillType() == Path.FillType.INVERSE_EVEN_ODD, color(p));
+            if (p.mStyle == Paint.Style.FILL) return;
+            for (int i = 0; i < subs; i++) { Path.Sub s = path.subs.get(i); if (s.n > 0) mNc.path(s.xy, s.n, s.closed, color(p), 1, sw(p)); }
+            return;
+        }
+        for (Path.Sub s : path.subs) if (s.n > 0) mNc.path(s.xy, s.n, s.closed || p.mStyle != Paint.Style.STROKE, color(p), style(p), sw(p));
+    }
+    private float[] lab$pxy = new float[64]; private int[] lab$pend = new int[8];
     public void drawText(String text, float x, float y, Paint p) { if (text == null || text.isEmpty()) return; mNc.text(text, x, y, p.mTextSize, p.lab$font(), color(p), p.mAlign.ordinal()); }
     public void drawText(String text, int start, int end, float x, float y, Paint p) { drawText(text.substring(start, end), x, y, p); }
     public void drawText(CharSequence text, int start, int end, float x, float y, Paint p) { drawText(text.subSequence(start, end).toString(), x, y, p); }

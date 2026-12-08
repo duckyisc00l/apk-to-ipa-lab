@@ -151,6 +151,22 @@ public final class HeadlessBackend implements Backend {
         }
         return false;
     }
+    /** a tap at a screen point (pixels), for screens drawn on a canvas (Compose) that have no widgets to name:
+     *  it reaches the topmost touch-handling view under the point, at the point's own place in that view */
+    public boolean tapXY(float X, float Y) {
+        if (root == null) return false;
+        Object[] hit = new Object[3]; hitAt(root, 0, 0, X, Y, hit);
+        if (hit[0] == null) return false;
+        HNode n = (HNode) hit[0]; float lx = (Float) hit[1], ly = (Float) hit[2];
+        n.sink.touch(0, lx, ly); run(60); n.sink.touch(1, lx, ly); return true;
+    }
+    private static void hitAt(HNode n, float ox, float oy, float X, float Y, Object[] hit) {
+        if (!n.visible) return;
+        float ax = ox + n.x, ay = oy + n.y;
+        if (X < ax || Y < ay || X >= ax + n.w || Y >= ay + n.h) return;
+        if (n.sink != null && n.enabled) { hit[0] = n; hit[1] = X - ax; hit[2] = Y - ay; }
+        for (HNode k : n.children()) hitAt(k, ax - n.sx, ay - n.sy, X, Y, hit);
+    }
     public boolean type(HNode n, String s) { if (!n.kind.equals("edit")) return false; n.text = s; if (n.onChange != null) n.onChange.run(); return true; }
     public void back() { if (back != null) back.run(); }
 

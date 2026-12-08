@@ -16,6 +16,11 @@ public final class InputMethodManager {
     public boolean isAcceptingText() { return true; }
     public void restartInput(View v) {}
     public void updateSelection(View v, int a, int b, int c, int d) {}
+    /** iOS's keyboard places itself and its suggestions from the native text field, so these reports are taken and dropped */
+    public void updateCursorAnchorInfo(View v, CursorAnchorInfo info) {}
+    public void updateExtractedText(View v, int token, ExtractedText text) {}
+    public boolean isFullscreenMode() { return false; }
+    public void invalidateInput(View v) {}
     public void showInputMethodPicker() {}
     public void viewClicked(View v) {}
     public java.util.List<InputMethodInfo> getEnabledInputMethodList() { return new java.util.ArrayList<InputMethodInfo>(); }

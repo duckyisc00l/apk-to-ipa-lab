@@ -38,6 +38,8 @@ public final class MotionEvent extends InputEvent {
     public static MotionEvent lab$multi(long down, long time, int action, float[] xs, float[] ys, int[] ids, int count) { MotionEvent e = new MotionEvent(); e.mDown = down; e.mTime = time; e.mAction = action; e.mCount = Math.min(10, count); for (int i = 0; i < e.mCount; i++) { e.mX[i] = xs[i]; e.mY[i] = ys[i]; e.mIds[i] = ids[i]; } return e; }
     public void recycle() {}
     public final int getAction() { return mAction; }
+    public static final int CLASSIFICATION_NONE = 0, CLASSIFICATION_AMBIGUOUS_GESTURE = 1, CLASSIFICATION_DEEP_PRESS = 2, CLASSIFICATION_TWO_FINGER_SWIPE = 3, CLASSIFICATION_MULTI_FINGER_SWIPE = 4, CLASSIFICATION_PINCH = 5;
+    public int getClassification() { return CLASSIFICATION_NONE; }
     public final int getActionMasked() { return mAction & ACTION_MASK; }
     public final int getActionIndex() { return (mAction & ACTION_POINTER_INDEX_MASK) >> ACTION_POINTER_INDEX_SHIFT; }
     public final void setAction(int a) { mAction = a; }

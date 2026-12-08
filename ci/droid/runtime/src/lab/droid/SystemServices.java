@@ -35,6 +35,8 @@ public final class SystemServices {
         sByClass.put(android.os.VibratorManager.class, "vibrator_manager");
         sByClass.put(android.hardware.usb.UsbManager.class, "usb");
         sByClass.put(android.accounts.AccountManager.class, "account");
+        sByClass.put(android.view.autofill.AutofillManager.class, "autofill");
+        sByClass.put(android.telephony.TelephonyManager.class, "phone");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -68,6 +70,8 @@ public final class SystemServices {
         else if ("vibrator_manager".equals(name)) o = new android.os.VibratorManager();
         else if ("usb".equals(name)) o = new android.hardware.usb.UsbManager();
         else if ("account".equals(name)) o = android.accounts.AccountManager.get(ctx);
+        else if ("autofill".equals(name)) o = new android.view.autofill.AutofillManager();
+        else if ("phone".equals(name)) o = new android.telephony.TelephonyManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;
