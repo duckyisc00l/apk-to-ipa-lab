@@ -1,0 +1,61 @@
+name: apk-lab
+# The lab's front door: send an APK in, get an IPA back. Detects what the app is built with, then starts the matching
+# route. Native Java/Kotlin apps go to route-droid (their own code on the Android-lite runtime); other engines are named
+# with the route that handles them.
+#   apk: a link to the APK (or APKM/XAPK), a release asset as tag/file, or a file already in the "inbox" release
+on:
+  workflow_dispatch:
+    inputs:
+      apk: { required: true, description: "APK link, gh:owner/repo (newest release APK of a public project), release asset (tag/file), or a file in the inbox release" }
+      name: { required: true, description: "short app name (letters and digits) for the IPA and its reports" }
+      go: { default: "true", description: "start the matching route (false = only report what it is)" }
+permissions:
+  contents: write
+  actions: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  APK_IN: ${{ inputs.apk }}
+  NAME: ${{ inputs.name }}
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the APK into the inbox release
+        run: |
+          N=$(echo "$NAME" | tr -cd 'A-Za-z0-9'); echo "N=$N" >> $GITHUB_ENV
+          mkdir -p "dl/$N"
+          case "$APK_IN" in
+            http*) curl -sSfL -o "dl/$N/$N.apk" "$APK_IN" ;;
+            gh:*) R="${APK_IN#gh:}"; mkdir -p /tmp/ghr && gh release download -R "$R" -p '*.apk' -D /tmp/ghr --clobber && ls -la /tmp/ghr
+                  cp "$(ls -S /tmp/ghr/*.apk | grep -viE 'debug|x86' | head -1 || ls -S /tmp/ghr/*.apk | head -1)" "dl/$N/$N.apk" ;;
+            */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O "dl/$N/$N.apk" -R "${{ github.repository }}" ;;
+            *) gh release download inbox -p "$APK_IN" -O "dl/$N/$N.apk" -R "${{ github.repository }}" ;;
+          esac
+          ls -la "dl/$N"
+          gh release view inbox -R "${{ github.repository }}" > /dev/null 2>&1 || gh release create inbox -R "${{ github.repository }}" --prerelease --title inbox --notes "APKs sent to the lab"
+          gh release upload inbox "dl/$N/$N.apk" --clobber -R "${{ github.repository }}"
+      - name: What is it built with?
+        run: |
+          python3 ci/detect.py dl work | tail -3
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os
+          r = json.load(open("out/detect.json"))[0]
+          rt = r["route"]
+          print(f"## {os.environ['NAME']}\n")
+          print(f"- **Built with:** {r['engine']} {r.get('variant', '')}")
+          print(f"- **Route:** {rt['kind']} (skill step {rt['step']}): {rt.get('what', '')}")
+          print(f"- **Protection:** " + ("; ".join(x['level'] + ': ' + x['name'] for x in r.get('protection', [])) or "none"))
+          open(os.environ["GITHUB_ENV"], "a").write(f"ENGINE={r['engine_id']}\n")
+          PY
+      - name: Start the route
+        if: ${{ inputs.go == 'true' }}
+        run: |
+          case "$ENGINE" in
+            native)
+              gh workflow run route-droid.yml -R "${{ github.repository }}" -f apk="inbox/$N.apk" -f name="$N"
+              echo "Started **route-droid** for $N: the app's own Java/Kotlin on the Android-lite runtime. The IPA appears in Releases as $N-droid-…" >> "$GITHUB_STEP_SUMMARY" ;;
+            *)
+              echo "This engine ($ENGINE) uses its own route (see the table above and the skill); it was not started automatically." >> "$GITHUB_STEP_SUMMARY" ;;
+          esac
