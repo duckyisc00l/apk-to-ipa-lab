@@ -66,18 +66,45 @@ public final class Main {
         try {
             be.run(500);
             Droid.layoutPasses = 0; Droid.measures = 0; be.maxTaskNs = 0; be.slowTasks = 0; be.tasks = 0;
+            Droid.layoutTrace = new java.util.HashMap<String, Integer>();
             be.run(1000);
+            java.util.Map<String, Integer> trace = Droid.layoutTrace; Droid.layoutTrace = null;
             int idleLayouts = Droid.layoutPasses, idleMeasures = Droid.measures, idleSlow = be.slowTasks; long idleMax = be.maxTaskNs;
-            long[] t = new long[9]; int perPass = 0;
+            // full relayout: every view asks for layout (a rotation, or a change at the root); one-view relayout: a leaf deep
+            // in the tree asks (a text or image change), which the measure cache keeps to the path from it to the root
+            long[] t = new long[9], u = new long[9]; int perPass = 0, perLeaf = 0;
+            android.view.View leaf = deepest(Droid.screen);
             for (int i = 0; i < t.length; i++) {
+                forceAll(Droid.screen);
                 Droid.measures = 0; long t0 = System.nanoTime(); Droid.layoutNow(); t[i] = System.nanoTime() - t0; perPass = Droid.measures;
+                leaf.forceLayout(); for (android.view.ViewParent p = leaf.getParent(); p instanceof android.view.View; p = p.getParent()) ((android.view.View) p).forceLayout();
+                Droid.measures = 0; t0 = System.nanoTime(); Droid.layoutNow(); u[i] = System.nanoTime() - t0; perLeaf = Droid.measures;
             }
             long[] warm = java.util.Arrays.copyOfRange(t, 4, t.length); java.util.Arrays.sort(warm);
+            long[] warmLeaf = java.util.Arrays.copyOfRange(u, 4, u.length); java.util.Arrays.sort(warmLeaf);
             r.append("- idle layouts: ").append(idleLayouts).append(" in 1 s (").append(idleMeasures).append(" views measured)\n");
             r.append("- idle main thread: longest task ").append(idleMax / 1000000).append(" ms, ").append(idleSlow).append(" over 16 ms\n");
             r.append(String.format(java.util.Locale.ROOT, "- full relayout: %.1f ms, %d views measured%n", warm[warm.length / 2] / 1e6, perPass));
+            r.append(String.format(java.util.Locale.ROOT, "- one-view relayout: %.2f ms, %d views measured%n", warmLeaf[warmLeaf.length / 2] / 1e6, perLeaf));
+            if (idleLayouts > 3) {
+                java.util.List<java.util.Map.Entry<String, Integer>> es = new java.util.ArrayList<java.util.Map.Entry<String, Integer>>(trace.entrySet());
+                java.util.Collections.sort(es, new java.util.Comparator<java.util.Map.Entry<String, Integer>>() { public int compare(java.util.Map.Entry<String, Integer> a, java.util.Map.Entry<String, Integer> b) { return b.getValue() - a.getValue(); } });
+                for (int i = 0; i < Math.min(3, es.size()); i++) r.append("- idle layout requested by (").append(es.get(i).getValue()).append("x): ").append(es.get(i).getKey()).append('\n');
+            }
         } catch (Throwable e) { r.append("- probe failed: ").append(e).append('\n'); }
         return r.toString();
+    }
+    static void forceAll(android.view.View v) {
+        v.forceLayout();
+        if (v instanceof android.view.ViewGroup) { android.view.ViewGroup g = (android.view.ViewGroup) v; for (int i = 0; i < g.getChildCount(); i++) forceAll(g.getChildAt(i)); }
+    }
+    static android.view.View deepest(android.view.View v) {
+        android.view.View best = v; int bestD = -1;
+        java.util.ArrayDeque<Object[]> q = new java.util.ArrayDeque<Object[]>(); q.add(new Object[]{v, 0});
+        while (!q.isEmpty()) { Object[] e = q.poll(); android.view.View x = (android.view.View) e[0]; int d = (Integer) e[1];
+            if (d > bestD && x.getVisibility() == android.view.View.VISIBLE) { best = x; bestD = d; }
+            if (x instanceof android.view.ViewGroup) { android.view.ViewGroup g = (android.view.ViewGroup) x; for (int i = 0; i < g.getChildCount(); i++) q.add(new Object[]{g.getChildAt(i), d + 1}); } }
+        return best;
     }
     static boolean run(Runnable r) { r.run(); return true; }
     static void write(File f, String s) throws IOException { Writer w = new OutputStreamWriter(new FileOutputStream(f), "UTF-8"); w.write(s); w.close(); }

@@ -161,11 +161,24 @@ public final class Droid {
     /** views measured for the first time in this layout pass */
     public static int freshMeasures;
     /** layout at most once per 16 ms frame, like Android's vsync (apps that request layout from layout callbacks can't spin) */
+    /** set by the headless bench only: counts where layout requests come from (null in apps, so it costs nothing) */
+    public static java.util.Map<String, Integer> layoutTrace;
     public static void requestLayout() {
         if (layoutPending || be == null) return;
         layoutPending = true;
+        if (layoutTrace != null) traceLayout();
         long since = (System.nanoTime() - lastLayout) / 1000000;
         be.post(LAYOUT, since >= 16 ? 0 : 16 - since);
+    }
+    private static void traceLayout() {
+        StringBuilder k = new StringBuilder(); int n = 0;
+        for (StackTraceElement e : new Throwable().getStackTrace()) {
+            String c = e.getClassName();
+            if (c.equals("lab.droid.Droid") || (e.getMethodName().equals("requestLayout") && n == 0)) continue;
+            if (k.length() > 0) k.append(" < "); k.append(c.substring(c.lastIndexOf('.') + 1)).append('.').append(e.getMethodName());
+            if (++n == 5) break;
+        }
+        String key = k.toString(); Integer v = layoutTrace.get(key); layoutTrace.put(key, v == null ? 1 : v + 1);
     }
     public static void layoutNow() {
         if (screen == null) return;

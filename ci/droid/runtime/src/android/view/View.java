@@ -421,7 +421,17 @@ public class View {
 
     // ---- measure ----
     private boolean lab$measuredOnce;
-    public final void measure(int widthMeasureSpec, int heightMeasureSpec) { Droid.measures++; if (!lab$measuredOnce) { lab$measuredOnce = true; Droid.freshMeasures++; } onMeasure(widthMeasureSpec, heightMeasureSpec); }
+    /** Android's measure cache: a view that hasn't asked for layout and gets the same specs keeps its size, so a
+     *  requestLayout costs only the views on the path to the one that changed, not the whole screen */
+    private int lab$wSpec, lab$hSpec;
+    private boolean lab$layoutRequired;
+    public final void measure(int widthMeasureSpec, int heightMeasureSpec) {
+        if (lab$measuredOnce && !lab$layoutNeeded && widthMeasureSpec == lab$wSpec && heightMeasureSpec == lab$hSpec) return;
+        Droid.measures++; if (!lab$measuredOnce) { lab$measuredOnce = true; Droid.freshMeasures++; }
+        lab$wSpec = widthMeasureSpec; lab$hSpec = heightMeasureSpec;
+        onMeasure(widthMeasureSpec, heightMeasureSpec);
+        lab$layoutRequired = true;
+    }
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec));
     }
@@ -459,8 +469,9 @@ public class View {
         mLeft = l; mTop = t; mRight = r; mBottom = b;
         lab$pushFrame();
         if (changed && (r - l != or - ol || b - t != ob - ot)) onSizeChanged(r - l, b - t, or - ol, ob - ot);
-        onLayout(changed, l, t, r, b);
-        lab$layoutNeeded = false;
+        // like Android, children are laid out again only when they moved, were re-measured or asked for layout
+        if (changed || lab$layoutNeeded || lab$layoutRequired) onLayout(changed, l, t, r, b);
+        lab$layoutNeeded = false; lab$layoutRequired = false;
         if (changed && mLayoutListeners != null) for (OnLayoutChangeListener li : new ArrayList<OnLayoutChangeListener>(mLayoutListeners)) li.onLayoutChange(this, l, t, r, b, ol, ot, or, ob);
         if (changed && lab$native != null && "canvas".equals(lab$kind())) lab$native.invalidate();
     }

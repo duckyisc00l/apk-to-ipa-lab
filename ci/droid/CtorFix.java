@@ -38,7 +38,7 @@ public class CtorFix {
                         public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
                             if (op == Opcodes.INVOKESPECIAL && n.equals("<init>")) want.computeIfAbsent(owner, k -> new TreeSet<String>()).add(d);
                             calls.add(me + " " + owner + " " + itf);
-                            if (op == Opcodes.INVOKESPECIAL && itf && !n.equals("<init>") && !owner.equals(me)) superCalls.add(me + " " + owner);
+                            if (op == Opcodes.INVOKESPECIAL && !n.equals("<init>") && !owner.equals(me)) superCalls.add(me + " " + owner);   // dex2jar may not mark itf yet
                         }
                     };
                 }
@@ -57,7 +57,7 @@ public class CtorFix {
         Map<String, Map<String, String[]>> via = new HashMap<String, Map<String, String[]>>();
         for (String c : superCalls) {
             String[] p = c.split(" "); String me = p[0], owner = p[1];
-            String[] ds = direct.get(me); if (ds == null || Arrays.asList(ds).contains(owner)) continue;
+            String[] ds = direct.get(me); if (ds == null || !ifaces.contains(owner) || Arrays.asList(ds).contains(owner)) continue;
             String[] to = null;
             for (String d : ds) if (inherits(d, owner, new HashSet<String>())) { to = new String[] { d, "true" }; break; }
             if (to == null) for (String k = sup.get(me); k != null && direct.containsKey(k); k = sup.get(k))
@@ -144,7 +144,7 @@ public class CtorFix {
             public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
                 return new MethodVisitor(Opcodes.ASM9, super.visitMethod(acc, name, desc, sig, ex)) {
                     public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
-                        String[] r = op == Opcodes.INVOKESPECIAL && itf && !n.equals("<init>") ? to.get(owner) : null;
+                        String[] r = op == Opcodes.INVOKESPECIAL && !n.equals("<init>") ? to.get(owner) : null;
                         if (r != null) { k[0]++; owner = r[0]; itf = Boolean.parseBoolean(r[1]); }
                         super.visitMethodInsn(op, owner, n, d, itf);
                     }

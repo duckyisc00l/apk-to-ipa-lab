@@ -329,7 +329,7 @@ public class TextView extends View {
     public void setCompoundDrawablesRelative(Drawable s, Drawable t, Drawable e, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(s, t, e, b); }
     public Drawable[] getCompoundDrawables() { return mCompound; }
     public Drawable[] getCompoundDrawablesRelative() { return mCompound; }
-    public void setCompoundDrawablePadding(int p) { mCompoundPadding = p; }
+    public void setCompoundDrawablePadding(int p) { if (p == mCompoundPadding) return; mCompoundPadding = p; requestLayout(); }
     public int getCompoundDrawablePadding() { return mCompoundPadding; }
     public void setCompoundDrawableTintList(ColorStateList t) {}
     private int lab$cw(int i) { Drawable d = mCompound[i]; if (d == null) return 0; int w = d.getBounds().width(); return w > 0 ? w : Math.max(0, d.getIntrinsicWidth()); }
