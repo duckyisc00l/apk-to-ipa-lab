@@ -1,0 +1,27 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  label TextView [0,0 1170x2289] "The app hit an error (start com.android.calendar.AllInOneActivity):\n\njava.lang.NullPointerException: Cannot invoke "android.net.Uri.getScheme()" because "<parameter1>" is null\n	at android.content.ContentResolver.query(ContentResolver.java:46)\n	at com.android.calendar.alerts.UtilsKt.createPerCalendarChannels(Unknown Source)\n	at com.android.calendar.alerts.AlertService.createChannels(Unknown Source)\n	at com.android.calendar.AllInOneActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$7.run(Droid.java:140)\n	at lab.droid.Droid.guard(Droid.java:223)\n	at lab.droid.Droid.launch(Droid.java:127)\n	at lab.droid.Droid.start(Droid.java:64)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (start co' [48,142 958x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 666x33]
+text '"android.net.Uri.getScheme()" ' [48,258 885x33]
+text '	at android.content.ContentRes' [48,296 983x33]
+text '	at' [48,335 29x33]
+text 'com.android.calendar.alerts.Ut' [48,374 1063x33]
+text 'n Source)' [48,412 137x33]
+text '	at com.android.calendar.alert' [48,451 1014x33]
+text 'Source)' [48,490 111x33]
+text '	at com.android.calendar.AllIn' [48,528 1001x33]
+text '	at android.app.Activity.perfo' [48,567 792x33]
+text '	at lab.droid.Droid$7.run(Droi' [48,606 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,644 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,683 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,722 542x33]
+text '	at lab.droid.headless.Main.ma' [48,760 678x33]
+text '' [48,799 0x33]
+text '' [48,838 0x33]
+text 'Tap to dismiss.' [48,876 227x33]

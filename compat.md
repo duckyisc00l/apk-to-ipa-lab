@@ -1,0 +1,66 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 2 calls, 2 methods
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- NO HELPER  java/lang/Boolean.hashCode(Z)I  x17
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/CharSequence.chars()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/CharSequence.codePoints()Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/lang/Math.addExact(II)I  x2
+- NO HELPER  java/lang/Math.addExact(JJ)J  x14
+- NO HELPER  java/lang/Math.floorDiv(JJ)J  x8
+- NO HELPER  java/lang/Math.floorMod(JJ)J  x7
+- NO HELPER  java/lang/Math.multiplyExact(JJ)J  x2
+- NO HELPER  java/lang/Math.subtractExact(JJ)J  x2
+- NO HELPER  java/lang/Math.toIntExact(J)I  x1
+- NO HELPER  java/lang/Object.<init>(Landroid/app/Service;)V  x1
+- NO HELPER  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- NO HELPER  java/util/Arrays.stream([I)Ljava/util/stream/IntStream;  x1
+- NO HELPER  java/util/Collection.stream()Ljava/util/stream/Stream;  x1
+- NO HELPER  java/util/Comparator.comparing(Ljava/util/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- NO HELPER  java/util/Comparator.comparingInt(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;  x2
+- NO HELPER  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- NO HELPER  java/util/List.stream()Ljava/util/stream/Stream;  x1
+- NO HELPER  java/util/Locale.getDefault(Ljava/util/Locale$Category;)Ljava/util/Locale;  x2
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x1
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- NO HELPER  java/util/Objects.isNull(Ljava/lang/Object;)Z  x1
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- class not in rt  java/lang/ClassValue  x2
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/FileSystem  x2
+- class not in rt  java/nio/file/FileSystemException  x4
+- class not in rt  java/nio/file/FileSystemLoopException  x1
+- class not in rt  java/nio/file/Files  x47
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Path  x12
+- class not in rt  java/nio/file/Paths  x2
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x2
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/time/Instant  x1
+- class not in rt  java/time/LocalDate  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/util/Optional  x13
+- class not in rt  java/util/OptionalInt  x2
+- class not in rt  java/util/Spliterators  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x16
+- class not in rt  java/util/concurrent/CompletionException  x2
+- class not in rt  java/util/concurrent/CompletionStage  x4
+- class not in rt  java/util/function/Function  x13
+- class not in rt  java/util/function/IntConsumer  x1
+- class not in rt  java/util/function/Predicate  x2
+- class not in rt  java/util/function/Supplier  x1
+- class not in rt  java/util/stream/Collectors  x2
+- class not in rt  java/util/stream/DoubleStream  x2
+- class not in rt  java/util/stream/IntStream  x4
+- class not in rt  java/util/stream/LongStream  x2
+- class not in rt  java/util/stream/Stream  x10
+- class not in rt  java/util/stream/StreamSupport  x1
