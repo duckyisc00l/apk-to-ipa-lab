@@ -1,0 +1,29 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffefbff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              view ViewPager2 #pager [0,0 1170x2064]
+                canvas ViewPager2$RecyclerViewImpl [0,0 1170x2064]
+                  view FrameLayout [0,0 1170x2064]
+                    view ConstraintLayout [0,0 1170x2064]
+                      label MaterialTextView #titleText [96,186 978x85] "Welcome"
+                      label MaterialTextView #descriptionText [96,301 978x113] "Aegis is a free, secure and open source 2FA app"
+                      image AppCompatImageView #imgLogo [270,594 630x630] img=app_icon.png
+                      button MaterialButton #btnImport [371,1716 429x144] "IMPORT AEGIS VAULT"
+                      label MaterialTextView #txtImportHelp [145,1890 880x78] "Want to import from a different 2FA app? Complete the setup first and then head over to the settings menu."
+              canvas SlideIndicator #slideIndicator [255,2064 660x195]
+              button MaterialButton #btnNext [915,2064 195x195]
+                image [60,52 90x90] img=ic_outline_arrow_right_alt_24.png tint=#611b1b1f
+
+# drawn (screen position and size)
+text 'Welcome' [96,181 300x72]
+text 'Aegis is a free, secure and op' [96,298 922x48]
+text 'app' [96,354 81x48]
+image [270,594 630x630]
+text 'IMPORT AEGIS VAULT' [419,1766 332x33]
+text 'Want to import from a differen' [145,1888 801x33]
+text 'setup first and then head over' [145,1926 752x33]
+image [975,2116 90x90]
