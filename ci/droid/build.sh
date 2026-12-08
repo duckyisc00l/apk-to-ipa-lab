@@ -119,6 +119,7 @@ headless() {
   if [ -f "$OUT/hs_err.log" ]; then
     m=$(grep -o "in method [A-Za-z0-9_\$<>]*" "$OUT/hs_err.log" | head -1 | awk '{print $3}')
     grep -oE "^j  [^ ]+\.$m\(" "$OUT/hs_err.log" | sed -E "s/^j  //; s/\.$m\($//" | grep -vE "^(java|jdk|sun|android|lab)\." | sort -u | head -5 | while read -r c; do
+      unzip -p "$W/app.jar" "$(echo "$c" | tr . /).class" 2>/dev/null | base64 -w0 > "$OUT/hs-class-$c.txt"
       echo "== $c.$m"; javap -c -p -v -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p'
     done > "$OUT/hs-methods.txt" 2>&1 || true
   fi
