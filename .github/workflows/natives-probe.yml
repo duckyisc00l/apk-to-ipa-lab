@@ -46,7 +46,7 @@ jobs:
           (cd out && clang -c lx.s -o lx.o)
           clang -O2 -Wall -Wno-unused-parameter -c $S/lx_libc.c $S/lx_stdio.c $S/lx_pthread.c $S/lx_dl.c $S/lx_va.s names/lx_names.c ci/natives/lx/probe/host.c
           clang -o probe_mac lx_libc.o lx_stdio.o lx_pthread.o lx_dl.o lx_va.o lx_names.o host.o out/lx.o
-          ./probe_mac 2>&1 | tee mac.txt
+          set -o pipefail; ./probe_mac 2>&1 | tee mac.txt
       - name: Build for the iPhone simulator and run
         if: always()
         run: |
@@ -57,7 +57,7 @@ jobs:
           clang $T -o probe_sim *.o
           dev=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$dev" || true
-          xcrun simctl spawn "$dev" "$PWD/probe_sim" 2>&1 | tee ../sim.txt
+          set -o pipefail; xcrun simctl spawn "$dev" "$PWD/probe_sim" 2>&1 | tee ../sim.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

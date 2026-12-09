@@ -16,6 +16,7 @@ Usage: python3 -I translate.py OUTDIR --shim-names FILE [--passthrough FILE] lib
 """
 import argparse, os, re, struct, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ehfix import fixups as eh_fixups
 from elf import Elf, R, RNAME, PF_W, PF_X  # noqa: E402
 
 GUARD = 0x5ADC0FFEE15CA7E5   # stack canary: any constant works, it only has to match itself
@@ -47,7 +48,11 @@ class Lib:
             self.rw_end = max(p["vaddr"] + p["memsz"] for p in rw)
         else:
             self.rw_floor = self.rw_end = (self.text_end + PAGE - 1) & ~(PAGE - 1)
-        self.exec_ranges = [(p["vaddr"], p["vaddr"] + p["filesz"]) for p in loads if p["flags"] & PF_X]
+        # scan only code: executable sections when the library still has a section table (old linkers put read-only
+        # data such as .rodata and .eh_frame in the executable segment, and data must not be decoded as instructions)
+        xs = [(s["addr"], s["addr"] + s["size"]) for s in self.e.sections if s["flags"] & 4 and s["type"] == 1 and s["addr"]]
+        self.exec_ranges = xs or [(p["vaddr"], p["vaddr"] + p["filesz"]) for p in loads if p["flags"] & PF_X]
+        self.exec_ranges = [((lo + 3) & ~3, hi & ~3) for lo, hi in self.exec_ranges]
         self.notes = []
         self.tls_off = None
 
@@ -171,6 +176,14 @@ def main():
         patches = {}     # vaddr -> list of asm lines replacing the 4-byte word there
         dpages = set()   # data page offsets that code reaches with ADRP (each gets a label)
         rets = set()     # code offsets that thread pointer stubs branch back to (each gets a label)
+        psize = {}       # patch sizes other than 4 bytes
+        ehf, nfde = eh_fixups(e, L.rw_floor, L.rw_end)
+        for at, size, tgt in ehf:
+            if at < L.text_end:
+                dpages.add(tgt - L.rw_floor)
+                patches[at] = [f"  .{'long' if size == 4 else 'quad'} {L.tag}_dp{tgt - L.rw_floor:x} - ."]
+                psize[at] = size
+        counts_eh = len(ehf)
         counts = dict(adrp=0, guard=0, tp=0, adr_rw=0, svc=0, tp_write=0)
         for lo, hi in L.exec_ranges:
             words = struct.unpack_from(f"<{(hi - lo) // 4}I", img, lo)
@@ -231,7 +244,7 @@ def main():
                 asm.append(f"{L.tag}_r{pc:x}:")
             if pc in patches:
                 asm += patches[pc]
-                cur = pc + 4
+                cur = pc + psize.get(pc, 4)
         if cur < len(img):
             asm.append(f'.incbin "{os.path.basename(bin_t)}", {cur}, {len(img) - cur}')
 
@@ -303,7 +316,7 @@ def main():
         for j, s in enumerate(exps):
             asm.append(f'L{L.tag}_s{j}: .asciz "{s.name}"')
         report["libs"].append({"lib": L.name, "text": L.text_end, "data": L.rw_end - L.rw_floor, "relocs": nrel,
-                               "exports": len(exps), "needed": e.needed, "inits": len(inits), "patches": counts, "notes": L.notes})
+                               "exports": len(exps), "needed": e.needed, "inits": len(inits), "patches": counts, "unwind_fixups": counts_eh, "notes": L.notes})
 
     # ---------- thread pointer stubs ----------
     asm += [".section __TEXT,__lx_stubs,regular,pure_instructions", ".p2align 2"]
@@ -335,7 +348,8 @@ def main():
     json.dump(report, open(os.path.join(a.out, "lx.json"), "w"), indent=1)
     for r in report["libs"]:
         print(f"{r['lib']}: code {r['text'] // 1024} KB, data {r['data'] // 1024} KB, {r['relocs']} pointers, {r['exports']} exports, "
-              f"ADRP re-aimed {r['patches']['adrp']}, canary loads {r['patches']['guard']}, thread pointer stubs {r['patches']['tp']}")
+              f"ADRP re-aimed {r['patches']['adrp']}, canary loads {r['patches']['guard']}, thread pointer stubs {r['patches']['tp']}, "
+              f"unwind table fixes {r['unwind_fixups']}")
         for n in r["notes"]:
             print("  note:", n)
     print(f"imports: {len(imports)} bound ({sum(1 for v in imports.values() if v == 'shim')} shim), {len(missing)} missing" +
