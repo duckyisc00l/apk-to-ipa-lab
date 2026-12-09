@@ -74,7 +74,7 @@ for n in zi.namelist():
 zo.close(); print(f"app classes: {kept} (dropped {dropped} that the runtime provides)")
 PY
   # 4. Java library methods MobiVM's runtime lacks: point them at lab.Compat stand-ins (shared with the libGDX route)
-  mkdir -p "$W/compat"; jc --release 8 -d "$W/compat" "$ROOT/ci/libgdx/compat/lab/Compat.java"
+  mkdir -p "$W/compat"; jc --release 8 -d "$W/compat" $(find "$ROOT/ci/libgdx/compat/lab" -name "*.java")
   jc -cp "$ASM:$W/compat" -d "$W/compat" "$ROOT/ci/libgdx/compat/Rewrite.java"
   java -cp "$ASM:$W/compat" Rewrite "$RL/robovm-rt.jar" "$W/app-own.jar" "$OUT/compat.md" "$W/jdkrefs.txt" "$W/app.jar" 2>&1 | grep -v "^Picked up" | tail -3 | tee -a "$MD"
   (cd "$W/compat" && zip -qr "$W/app.jar" lab)

@@ -22,18 +22,32 @@ public class AutoStub {
     }
     static final Map<String, Cls> runtime = new HashMap<String, Cls>(), app = new HashMap<String, Cls>(), android = new HashMap<String, Cls>(), jdk = new HashMap<String, Cls>();
 
-    static Cls read(byte[] b) {
+    static Cls read(byte[] b) { return read(b, false); }
+    // Java 8 library types MobiVM lacks, as ci/libgdx/compat/Rewrite.java renames them in the app: android.jar's
+    // signatures are read the same way, so a stand-in matches the call the app now makes (an IntConsumer argument
+    // becomes lab.j8.function.IntConsumer)
+    static final String[][] J8 = {
+        { "java/util/function/", "lab/j8/function/" }, { "java/util/stream/", "lab/j8/stream/" },
+        { "java/util/Optional", "lab/j8/Optional" }, { "java/util/StringJoiner", "lab/j8/StringJoiner" },
+        { "java/util/Spliterator", "lab/j8/Spliterator" }, { "java/util/PrimitiveIterator", "lab/j8/PrimitiveIterator" } };
+    static String j8(String s) { if (s == null) return null; for (String[] m : J8) if (s.contains(m[0])) s = s.replace(m[0], m[1]); return s; }
+    static Cls read(byte[] b, final boolean map) {
         final Cls c = new Cls();
         new ClassReader(b).accept(new ClassVisitor(Opcodes.ASM9) {
-            public void visit(int v, int acc, String name, String sig, String sup, String[] ifs) { c.name = name; c.sup = sup; c.access = acc; c.sig = sig; c.ifs = ifs == null ? new String[0] : ifs; }
-            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) { c.methods.put(name + desc, new M(acc, name, desc, sig, ex, null)); return null; }
-            public FieldVisitor visitField(int acc, String name, String desc, String sig, Object v) { c.fields.put(name + ":" + desc, new M(acc, name, desc, sig, null, v)); return null; }
+            String m(String x) { return map ? j8(x) : x; }
+            public void visit(int v, int acc, String name, String sig, String sup, String[] ifs) {
+                c.name = name; c.sup = m(sup); c.access = acc; c.sig = m(sig); c.ifs = ifs == null ? new String[0] : ifs.clone();
+                for (int i = 0; i < c.ifs.length; i++) c.ifs[i] = m(c.ifs[i]);
+            }
+            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) { desc = m(desc); c.methods.put(name + desc, new M(acc, name, desc, m(sig), ex, null)); return null; }
+            public FieldVisitor visitField(int acc, String name, String desc, String sig, Object v) { desc = m(desc); c.fields.put(name + ":" + desc, new M(acc, name, desc, m(sig), null, v)); return null; }
             public void visitInnerClass(String name, String outer, String inner, int acc) { c.inners.add(new String[] { name, outer, inner, String.valueOf(acc) }); }
             public void visitOuterClass(String owner, String n, String d) { c.outer = owner; }
         }, ClassReader.SKIP_CODE);
         return c;
     }
-    static void load(File f, Map<String, Cls> into) throws IOException {
+    static void load(File f, Map<String, Cls> into) throws IOException { load(f, into, false); }
+    static void load(File f, Map<String, Cls> into, boolean map) throws IOException {
         if (f.isDirectory()) {
             for (Path p : (Iterable<Path>) Files.walk(f.toPath())::iterator)
                 if (p.toString().endsWith(".class")) { Cls c = read(Files.readAllBytes(p)); into.put(c.name, c); }
@@ -43,7 +57,7 @@ public class AutoStub {
             for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
                 ZipEntry en = e.nextElement();
                 if (!en.getName().endsWith(".class")) continue;
-                try (InputStream in = z.getInputStream(en)) { Cls c = read(readAll(in)); into.put(c.name, c); } catch (Exception ex) { /* skip */ }
+                try (InputStream in = z.getInputStream(en)) { Cls c = read(readAll(in), map); into.put(c.name, c); } catch (Exception ex) { /* skip */ }
             }
         }
     }
@@ -106,7 +120,7 @@ public class AutoStub {
 
     public static void main(String[] args) throws Exception {
         File rtDir = new File(args[0]);
-        load(rtDir, runtime); load(new File(args[1]), app); load(new File(args[2]), android); load(new File(args[3]), jdk);
+        load(rtDir, runtime); load(new File(args[1]), app); load(new File(args[2]), android, true); load(new File(args[3]), jdk);
         // 1. what the app reaches: calls, field uses, new, casts, and its own classes' supers and interfaces
         try (ZipFile z = new ZipFile(args[1])) {
             for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
