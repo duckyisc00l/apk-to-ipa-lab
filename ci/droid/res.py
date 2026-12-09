@@ -352,7 +352,7 @@ class Builder:
             m["application"] = full(app.get(NS_A + "name"))
             m["label"] = app.get(NS_A + "label"); m["theme"] = app.get(NS_A + "theme"); m["themeParents"] = chain(app.get(NS_A + "theme"))
             m["icon"] = app.get(NS_A + "icon") or app.get(NS_A + "roundIcon")
-            acts, launcher, receivers, meta, components = {}, None, {}, {}, {}
+            acts, launcher, receivers, meta, components, links = {}, None, {}, {}, {}, []
             for el in app:
                 tag = el.tag; nm = el.get(NS_A + "name")
                 if tag == "meta-data" and nm: meta[nm] = el.get(NS_A + "value") if el.get(NS_A + "resource") is None else {"r": el.get(NS_A + "resource")}
@@ -364,6 +364,9 @@ class Builder:
                     for f in el.findall("intent-filter"):
                         a = [x.get(NS_A + "name") for x in f.findall("action")]; c = [x.get(NS_A + "name") for x in f.findall("category")]
                         if "android.intent.action.MAIN" in a and "android.intent.category.LAUNCHER" in c and launcher is None: launcher = cls
+                        elif a:   # links other apps can open this app with (custom URL schemes, shared files): lab.droid.links + Info.plist
+                            d = [{k: x.get(NS_A + k) for k in ("scheme", "host", "pathPrefix", "mimeType") if x.get(NS_A + k)} for x in f.findall("data")]
+                            links.append({"activity": cls, "actions": a, "categories": c, "data": d})
                 if tag == "receiver":
                     receivers[full(nm)] = [x.get(NS_A + "name") for f in el.findall("intent-filter") for x in f.findall("action")]
                 if tag in ("activity", "service", "receiver", "provider") and nm:
@@ -382,7 +385,11 @@ class Builder:
             orient = {"portrait": 1, "landscape": 0, "sensorPortrait": 7, "sensorLandscape": 6, "reverseLandscape": 8, "reversePortrait": 9, "userPortrait": 12, "userLandscape": 11}
             for a in acts.values():
                 if "orientation" in a: a["orientation"] = str(orient.get(a["orientation"], a["orientation"]))
-            m.update(activities=acts, launcher=launcher or (next(iter(acts)) if acts else None), receivers=receivers, metaData=meta, components=components)
+            m.update(activities=acts, launcher=launcher or (next(iter(acts)) if acts else None), receivers=receivers, metaData=meta, components=components, links=links)
+        m["permissions"] = sorted({x.get(NS_A + "name") for x in root.findall("uses-permission") + root.findall("uses-permission-sdk-23") if x.get(NS_A + "name")})
+        m["features"] = sorted({x.get(NS_A + "name") for x in root.findall("uses-feature") if x.get(NS_A + "name")})
+        gles = [x.get(NS_A + "glEsVersion") for x in root.findall("uses-feature") if x.get(NS_A + "glEsVersion")]
+        if gles: m["glEsVersion"] = gles[0]
         yml = os.path.join(self.src, "apktool.yml")
         if os.path.exists(yml):
             y = open(yml, encoding="utf-8", errors="replace").read()

@@ -4,6 +4,7 @@ import java.io.UnsupportedEncodingException;
 import java.util.*;
 
 public abstract class Uri implements Comparable<Uri>, android.os.Parcelable {
+    public static final android.os.Parcelable.Creator<Uri> CREATOR = new android.os.Parcel.lab$Ref<Uri>(Uri.class);
     public static final Uri EMPTY = parse("");
     public static Uri parse(String s) { return new Str(s == null ? "" : s); }
     public static Uri fromFile(java.io.File f) { return new Str("file://" + f.getAbsolutePath()); }
@@ -40,7 +41,7 @@ public abstract class Uri implements Comparable<Uri>, android.os.Parcelable {
     public boolean equals(Object o) { return o instanceof Uri && toString().equals(o.toString()); }
     public int hashCode() { return toString().hashCode(); }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
     public static String encode(String s) { return encode(s, null); }
     public static String encode(String s, String allow) {
         if (s == null) return null;

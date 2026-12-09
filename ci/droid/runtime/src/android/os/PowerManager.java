@@ -13,6 +13,7 @@ public final class PowerManager {
         public void release(int flags) { release(); }
         public boolean isHeld() { return mHeld; }
         public void setReferenceCounted(boolean r) {}
+        public void setWorkSource(WorkSource ws) {}
     }
     public WakeLock newWakeLock(int flags, String tag) { return new WakeLock(flags); }
     public boolean isInteractive() { return true; }

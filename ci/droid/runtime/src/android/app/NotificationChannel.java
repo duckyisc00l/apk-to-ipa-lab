@@ -49,10 +49,7 @@ public final class NotificationChannel implements android.os.Parcelable {
     public boolean hasUserSetImportance() { return false; }
     public boolean hasUserSetSound() { return false; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
-    public static final Creator<NotificationChannel> CREATOR = new Creator<NotificationChannel>() {
-        public NotificationChannel createFromParcel(android.os.Parcel p) { return new NotificationChannel(DEFAULT_CHANNEL_ID, "", NotificationManager.IMPORTANCE_DEFAULT); }
-        public NotificationChannel[] newArray(int n) { return new NotificationChannel[n]; }
-    };
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
+    public static final android.os.Parcelable.Creator<NotificationChannel> CREATOR = new android.os.Parcel.lab$Ref<NotificationChannel>(NotificationChannel.class);
     public String toString() { return "NotificationChannel(" + mId + ", " + mName + ", importance " + mImportance + ")"; }
 }

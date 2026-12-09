@@ -13,5 +13,5 @@ public final class UserHandle implements Parcelable {
     public static int getUserId(int uid) { return 0; }
     public int getIdentifier() { return 0; }
     public int describeContents() { return 0; }
-    public void writeToParcel(Parcel p, int f) {}
+    public void writeToParcel(Parcel p, int f) { p.lab$put(this); }
 }

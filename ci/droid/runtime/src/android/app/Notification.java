@@ -18,6 +18,7 @@ import lab.droid.Droid;
  * kept but not shown.
  */
 public class Notification implements Parcelable {
+    public static final android.os.Parcelable.Creator<Notification> CREATOR = new android.os.Parcel.lab$Ref<Notification>(Notification.class);
     public static final int PRIORITY_DEFAULT = 0, PRIORITY_LOW = -1, PRIORITY_MIN = -2, PRIORITY_HIGH = 1, PRIORITY_MAX = 2;
     public static final int DEFAULT_ALL = -1, DEFAULT_SOUND = 1, DEFAULT_VIBRATE = 2, DEFAULT_LIGHTS = 4;
     public static final int FLAG_SHOW_LIGHTS = 1, FLAG_ONGOING_EVENT = 2, FLAG_INSISTENT = 4, FLAG_ONLY_ALERT_ONCE = 8, FLAG_AUTO_CANCEL = 16, FLAG_NO_CLEAR = 32,
@@ -117,11 +118,7 @@ public class Notification implements Parcelable {
         return n;
     }
     public int describeContents() { return 0; }
-    public void writeToParcel(Parcel p, int f) {}
-    public static final Parcelable.Creator<Notification> CREATOR = new Parcelable.Creator<Notification>() {
-        public Notification createFromParcel(Parcel p) { return new Notification(p); }
-        public Notification[] newArray(int n) { return new Notification[n]; }
-    };
+    public void writeToParcel(Parcel p, int f) { p.lab$put(this); }
     public String toString() { return "Notification(channel=" + lab$channel + " flags=0x" + Integer.toHexString(flags) + " title=" + lab$title + ")"; }
 
     public static class Builder {

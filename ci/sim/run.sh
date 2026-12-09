@@ -193,6 +193,9 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           sleep 1; echo "serve $a on port ${b:-8765}" >> "$OUT/sim.md";;
         relaunch) timeout 60 xcrun simctl terminate "$UDID" "$BID" > /dev/null 2>&1; sleep 2   # quit and start again: do saves survive?
           RUN "relaunch" xcrun simctl launch "$UDID" "$BID";;
+        grant)   # answer an iOS permission ahead (location, photos, contacts, microphone...): its alert then never shows. Quits the app if running
+          RUN "grant $a" xcrun simctl privacy "$UDID" grant "$a" "$BID";;
+        simlocation) RUN "simlocation $a,$b" xcrun simctl location "$UDID" set "$a,$b";;   # where the Simulator says it is (it has no fix otherwise)
         shot) xcrun simctl io "$UDID" screenshot "$OUT/sim-$a.png" > /dev/null 2>&1 && echo "shot $a" >> "$OUT/sim.md";;
         uiat) timeout 60 axe describe-ui --point "$(P "$a" "$SW"),$(P "$b" "$SH")" --udid "$UDID" > "$OUT/ui-at.json" 2>> "$OUT/input.log" < /dev/null
           echo "uiat $a $b: $(python3 "$HERE/ui.py" labels "$OUT/ui-at.json")" >> "$OUT/sim.md";;

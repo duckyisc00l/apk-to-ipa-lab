@@ -43,7 +43,7 @@ public interface WindowManager extends ViewManager {
         public void setFitInsetsSides(int s) {}
         public void setFitInsetsIgnoringVisibility(boolean i) {}
         public int describeContents() { return 0; }
-        public void writeToParcel(android.os.Parcel p, int f) {}
+        public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
     }
 
     /** the WindowManager the runtime hands out */

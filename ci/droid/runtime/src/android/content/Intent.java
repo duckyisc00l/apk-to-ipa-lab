@@ -137,8 +137,9 @@ public class Intent implements Parcelable, Cloneable {
     public boolean hasCategory(String c) { return mCategories != null && mCategories.contains(c); }
     public Set<String> getCategories() { return mCategories; }
     public Intent setSelector(Intent s) { return this; }
-    public void setClipData(ClipData c) {}
-    public ClipData getClipData() { return null; }
+    private ClipData mClip;
+    public void setClipData(ClipData c) { mClip = c; }
+    public ClipData getClipData() { return mClip; }
     public void setSourceBounds(android.graphics.Rect r) {}
     public Intent setIdentifier(String id) { return this; }
     public boolean filterEquals(Intent o) { return o != null && String.valueOf(mAction).equals(String.valueOf(o.mAction)) && String.valueOf(mData).equals(String.valueOf(o.mData)) && String.valueOf(mComponent).equals(String.valueOf(o.mComponent)); }
@@ -233,6 +234,6 @@ public class Intent implements Parcelable, Cloneable {
     public CharSequence[] getCharSequenceArrayExtra(String n) { return mExtras == null ? null : mExtras.getCharSequenceArray(n); }
     public Bundle getBundleExtra(String n) { return mExtras == null ? null : mExtras.getBundle(n); }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
-    public static final Creator<Intent> CREATOR = new Creator<Intent>() { public Intent createFromParcel(android.os.Parcel p) { return new Intent(); } public Intent[] newArray(int n) { return new Intent[n]; } };
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
+    public static final Creator<Intent> CREATOR = new android.os.Parcel.lab$Ref<Intent>(Intent.class);
 }

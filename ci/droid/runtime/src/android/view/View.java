@@ -301,6 +301,7 @@ public class View implements Drawable.Callback {
     public void setKeepScreenOn(boolean k) {}
     public void setSystemUiVisibility(int v) {}
     public int getSystemUiVisibility() { return 0; }
+    public int getWindowSystemUiVisibility() { return 0; }
     public void setOnSystemUiVisibilityChangeListener(OnSystemUiVisibilityChangeListener l) {}
     public void setLayerType(int t, android.graphics.Paint p) {}
     public int getLayerType() { return LAYER_TYPE_NONE; }

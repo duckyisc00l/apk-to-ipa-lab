@@ -1,0 +1,19 @@
+plugins { id "com.android.application" }
+android {
+    namespace "lab.extcheck"
+    compileSdk 35
+    defaultConfig { applicationId "lab.extcheck"; minSdk 23; targetSdk 35; versionCode 1; versionName "1.0"; multiDexEnabled true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    buildTypes { debug { minifyEnabled false } }
+}
+dependencies {
+    // the real Google libraries an Android app ships with: the iPhone runtime answers them with Apple's services
+    implementation "com.google.android.gms:play-services-location:21.3.0"
+    implementation "com.google.android.gms:play-services-auth:21.3.0"
+    implementation "com.google.firebase:firebase-messaging:24.1.0"
+    implementation "com.google.android.gms:play-services-cloud-messaging:17.2.0"   // Rpc: the registration Firebase makes
+    implementation "com.android.billingclient:billing:7.1.1"
+    implementation "com.android.installreferrer:installreferrer:2.2"
+    implementation "com.google.android.gms:play-services-maps:19.0.0"
+    implementation "com.google.android.play:review:2.0.2"
+}

@@ -11,5 +11,5 @@ public final class AutofillId implements android.os.Parcelable {
     @Override public int hashCode() { return mId; }
     @Override public String toString() { return String.valueOf(mId); }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

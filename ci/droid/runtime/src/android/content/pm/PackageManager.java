@@ -46,6 +46,15 @@ public class PackageManager {
         }
         return b;
     }
+    /** the first of this app's components of a kind ("service", "receiver"...) whose intent filters have this action, or null */
+    public static String lab$find(String kind, String action) {
+        for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            Object a = c.get("actions");
+            if (kind.equals(Res.str(c.get("kind"))) && a instanceof List && ((List<?>) a).contains(action) && !"false".equals(Res.str(c.get("enabled")))) return e.getKey();
+        }
+        return null;
+    }
     /** the manifest's entry for a component of this app (activity, service, receiver, provider), or null */
     public static Map<String, Object> lab$component(String cls) {
         if (cls == null) return null;
@@ -105,7 +114,7 @@ public class PackageManager {
             f.applicationInfo = new ApplicationInfo(); f.applicationInfo.packageName = "android";
             f.signatures = new Signature[] { new Signature(new byte[] { 2 }) }; f.signingInfo = new SigningInfo(f.signatures); return f;
         }
-        if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName);
+        if (!Droid.res.pkg.equals(packageName)) { PackageInfo o = Extensions.packageInfo(packageName, flags); if (o != null) return o; throw new NameNotFoundException(packageName); }
         PackageInfo p = new PackageInfo();
         p.packageName = packageName; p.versionName = Res.str(Droid.res.manifest.get("versionName"));
         p.versionCode = Res.parseInt(String.valueOf(Droid.res.manifest.get("versionCode") == null ? "1" : Droid.res.manifest.get("versionCode")));
@@ -114,7 +123,10 @@ public class PackageManager {
         return p;
     }
     public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, 0); }
-    public ApplicationInfo getApplicationInfo(String packageName, int flags) throws NameNotFoundException { if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName); return lab$appInfo(); }
+    public ApplicationInfo getApplicationInfo(String packageName, int flags) throws NameNotFoundException {
+        if (!Droid.res.pkg.equals(packageName)) { PackageInfo o = Extensions.packageInfo(packageName, flags); if (o != null && o.applicationInfo != null) return o.applicationInfo; throw new NameNotFoundException(packageName); }
+        return lab$appInfo();
+    }
     public ActivityInfo getActivityInfo(ComponentName c, int flags) throws NameNotFoundException {
         if (lab$component(c.getClassName()) != null) return lab$fill(new ActivityInfo(), c, null, flags);
         ActivityInfo a = new ActivityInfo(); a.name = c.getClassName(); a.packageName = c.getPackageName(); a.applicationInfo = lab$appInfo(); return a;
@@ -160,11 +172,27 @@ public class PackageManager {
         return l;
     }
     public ResolveInfo resolveActivity(Intent intent, int flags) { List<ResolveInfo> l = queryIntentActivities(intent, flags); return l.isEmpty() ? null : l.get(0); }
-    public List<ResolveInfo> queryIntentServices(Intent intent, int flags) { return lab$query(intent, "service", flags); }
+    public List<ResolveInfo> queryIntentServices(Intent intent, int flags) {
+        List<ResolveInfo> l = lab$query(intent, "service", flags);
+        String pkg = intent.getPackage() != null ? intent.getPackage() : intent.getComponent() != null ? intent.getComponent().getPackageName() : null;
+        // a service of a stand-in package (Play services, Play Store): answered by an extension
+        if (l.isEmpty() && pkg != null && !pkg.equals(Droid.res.pkg) && Extensions.packageInfo(pkg, 0) != null && Extensions.binder(intent) != null) {
+            ResolveInfo r = new ResolveInfo(); r.serviceInfo = new ServiceInfo(); r.serviceInfo.packageName = pkg;
+            r.serviceInfo.name = intent.getComponent() != null ? intent.getComponent().getClassName() : String.valueOf(intent.getAction());
+            r.serviceInfo.exported = true; r.serviceInfo.enabled = true;
+            try { r.serviceInfo.applicationInfo = getApplicationInfo(pkg, 0); } catch (NameNotFoundException e) {}
+            l.add(r);
+        }
+        return l;
+    }
     public ResolveInfo resolveService(Intent intent, int flags) { List<ResolveInfo> l = queryIntentServices(intent, flags); return l.isEmpty() ? null : l.get(0); }
     public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return lab$query(intent, "receiver", flags); }
     public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return lab$query(intent, "provider", flags); }
-    public List<PackageInfo> getInstalledPackages(int flags) { List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {} return l; }
+    public List<PackageInfo> getInstalledPackages(int flags) {
+        List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {}
+        for (String p : new String[] { "com.google.android.gms", "com.android.vending" }) { PackageInfo o = Extensions.packageInfo(p, flags); if (o != null) l.add(o); }
+        return l;
+    }
     public List<ApplicationInfo> getInstalledApplications(int flags) { return Collections.singletonList(lab$appInfo()); }
     public boolean hasSystemFeature(String name) {
         return name.equals(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)

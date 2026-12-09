@@ -3,6 +3,7 @@ package android.os;
 import java.util.Locale;
 
 public final class LocaleList implements Parcelable {
+    public static final android.os.Parcelable.Creator<LocaleList> CREATOR = new android.os.Parcel.lab$Ref<LocaleList>(LocaleList.class);
     private final Locale[] mList;
     public LocaleList(Locale... list) { mList = list; }
     public static LocaleList getDefault() { return new LocaleList(Locale.getDefault()); }
@@ -17,5 +18,5 @@ public final class LocaleList implements Parcelable {
     public String toLanguageTags() { StringBuilder b = new StringBuilder(); for (Locale l : mList) { if (b.length() > 0) b.append(','); b.append(l.getLanguage()); if (l.getCountry().length() > 0) b.append('-').append(l.getCountry()); } return b.toString(); }
     public Locale getFirstMatch(String[] tags) { return mList.length > 0 ? mList[0] : null; }
     public int describeContents() { return 0; }
-    public void writeToParcel(Parcel p, int f) {}
+    public void writeToParcel(Parcel p, int f) { p.lab$put(this); }
 }

@@ -14,5 +14,5 @@ public class RemoteViews implements android.os.Parcelable {
     public void setBoolean(int id, String m, boolean v) {}
     public void setString(int id, String m, String v) {}
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

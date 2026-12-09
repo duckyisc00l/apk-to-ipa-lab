@@ -6,7 +6,7 @@ import java.util.*;
 
 public final class Bundle extends BaseBundle implements Cloneable, Parcelable {
     public static final Bundle EMPTY = new Bundle();
-    public static final Creator<Bundle> CREATOR = new Creator<Bundle>() { public Bundle createFromParcel(Parcel p) { return new Bundle(); } public Bundle[] newArray(int n) { return new Bundle[n]; } };
+    public static final Creator<Bundle> CREATOR = new android.os.Parcel.lab$Ref<Bundle>(Bundle.class);
     public Bundle() {}
     public Bundle(int capacity) {}
     public Bundle(ClassLoader loader) {}
@@ -73,7 +73,7 @@ public final class Bundle extends BaseBundle implements Cloneable, Parcelable {
     public CharSequence[] getCharSequenceArray(String k) { return as(k, CharSequence[].class); }
     public IBinder getBinder(String k) { return as(k, IBinder.class); }
     public int describeContents() { return 0; }
-    public void writeToParcel(Parcel p, int f) { p.lab$put(this); }
-    public void readFromParcel(Parcel p) {}
+    public void writeToParcel(Parcel p, int f) { p.lab$put(new Bundle(this)); }
+    public void readFromParcel(Parcel p) { Object o = p.lab$take(); if (o instanceof Bundle) putAll((Bundle) o); }
     public String toString() { return "Bundle[" + mMap + "]"; }
 }

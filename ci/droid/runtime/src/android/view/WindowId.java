@@ -7,5 +7,5 @@ public class WindowId implements android.os.Parcelable {
     public void registerFocusObserver(FocusObserver o) {}
     public void unregisterFocusObserver(FocusObserver o) {}
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }
