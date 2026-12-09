@@ -43,7 +43,9 @@ public abstract class Context {
     public String getPackageCodePath() { return Droid.be.bundleDir().getPath(); }
     public String getPackageResourcePath() { return Droid.be.bundleDir().getPath(); }
     public Context getApplicationContext() { return Droid.app; }
-    public ApplicationInfo getApplicationInfo() { return getPackageManager().lab$appInfo(); }
+    // one shared object, as on Android: views ask for it while measuring (right-to-left support, target SDK)
+    private static volatile ApplicationInfo sAppInfo;
+    public ApplicationInfo getApplicationInfo() { ApplicationInfo a = sAppInfo; if (a == null) sAppInfo = a = getPackageManager().lab$appInfo(); return a; }
     public PackageManager getPackageManager() { return PackageManager.lab$get(); }
     public ContentResolver getContentResolver() { return ContentResolver.lab$get(); }
     public Looper getMainLooper() { return Looper.getMainLooper(); }

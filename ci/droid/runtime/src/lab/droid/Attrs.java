@@ -68,9 +68,19 @@ public final class Attrs implements android.util.AttributeSet {
 
     /** value by bare name: android:, then app:, then bare */
     public String get(String n) {
-        String v = map.get("android:" + n); if (v != null) return v;
-        v = map.get("app:" + n); if (v != null) return v;
+        if (map.isEmpty()) return null;
+        String[] k = keys(n);
+        String v = map.get(k[0]); if (v != null) return v;
+        v = map.get(k[1]); if (v != null) return v;
         return map.get(n);
+    }
+    // the prefixed keys for a bare name, made once: views ask for the same few dozen names for every view inflated,
+    // and a fresh "android:" + name string has to be built and hashed each time
+    private static final java.util.concurrent.ConcurrentHashMap<String, String[]> KEYS = new java.util.concurrent.ConcurrentHashMap<String, String[]>();
+    private static String[] keys(String n) {
+        String[] k = KEYS.get(n);
+        if (k == null) { k = new String[]{"android:" + n, "app:" + n}; if (KEYS.size() < 8192) KEYS.put(n, k); }
+        return k;
     }
     public boolean has(String n) { return get(n) != null; }
     public Object resolved(String n) { String v = get(n); return v == null ? null : Droid.res.resolve(v); }
