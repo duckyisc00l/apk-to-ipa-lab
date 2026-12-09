@@ -1,0 +1,17 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView #scrollView [0,0 1170x2289]
+              view RelativeLayout #relativeLayout [0,0 1170x2289]
+                image AppCompatImageView #image [48,718 1074x288] img=ic_launcher_foreground_full.png tint=#ff999999
+                label MaterialTextView #welcome_text [287,1102 596x85] "Welcome to Notes"
+                button MaterialButton #add_button [352,1331 466x144] "CHOOSE ACCOUNT"
+                label MaterialTextView #status [585,1571 0x64]
+
+# drawn (screen position and size)
+image [441,718 288x288]
+text 'Welcome to Notes' [287,1097 594x72]
+text 'CHOOSE ACCOUNT' [400,1375 370x42]

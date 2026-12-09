@@ -1,0 +1,321 @@
+== androidx.tracing.TraceApi29Impl.getColorStateList
+  public static android.content.res.ColorStateList getColorStateList(android.content.Context, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #132                // Method android/content/Context.getResources:()Landroid/content/res/Resources;
+       4: astore        7
+       6: aload_0
+       7: invokevirtual #136                // Method android/content/Context.getTheme:()Landroid/content/res/Resources$Theme;
+      10: astore        6
+      12: new           #138                // class androidx/core/content/res/ResourcesCompat$ColorStateListCacheKey
+      15: dup
+      16: aload         7
+      18: aload         6
+      20: invokespecial #141                // Method androidx/core/content/res/ResourcesCompat$ColorStateListCacheKey."<init>":(Landroid/content/res/Resources;Landroid/content/res/Resources$Theme;)V
+      23: astore        5
+      25: getstatic     #147                // Field androidx/core/content/res/ResourcesCompat.sColorStateCacheLock:Ljava/lang/Object;
+      28: astore        4
+      30: aload         4
+      32: monitorenter
+      33: getstatic     #151                // Field androidx/core/content/res/ResourcesCompat.sColorStateCaches:Ljava/util/WeakHashMap;
+      36: aload         5
+      38: invokevirtual #157                // Method java/util/WeakHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #159                // class android/util/SparseArray
+      44: astore_0
+      45: aconst_null
+      46: astore_3
+      47: aload_0
+      48: ifnull        133
+      51: aload_0
+      52: invokevirtual #162                // Method android/util/SparseArray.size:()I
+      55: ifle          133
+      58: aload_0
+      59: iload_1
+      60: invokevirtual #165                // Method android/util/SparseArray.get:(I)Ljava/lang/Object;
+      63: checkcast     #167                // class androidx/core/content/res/ResourcesCompat$ColorStateListCacheEntry
+      66: astore        8
+      68: aload         8
+      70: ifnull        133
+      73: aload         8
+      75: getfield      #171                // Field androidx/core/content/res/ResourcesCompat$ColorStateListCacheEntry.mConfiguration:Landroid/content/res/Configuration;
+      78: aload         7
+      80: invokevirtual #177                // Method android/content/res/Resources.getConfiguration:()Landroid/content/res/Configuration;
+      83: invokevirtual #182                // Method android/content/res/Configuration.equals:(Landroid/content/res/Configuration;)Z
+      86: ifeq          128
+      89: aload         8
+      91: getfield      #185                // Field androidx/core/content/res/ResourcesCompat$ColorStateListCacheEntry.mThemeHash:I
+      94: istore_2
+      95: aload         6
+      97: ifnonnull     107
+     100: iload_2
+     101: ifeq          116
+     104: goto          128
+     107: iload_2
+     108: aload         6
+     110: invokevirtual #190                // Method android/content/res/Resources$Theme.hashCode:()I
+     113: if_icmpne     128
+     116: aload         8
+     118: getfield      #194                // Field androidx/core/content/res/ResourcesCompat$ColorStateListCacheEntry.mValue:Landroid/content/res/ColorStateList;
+     121: astore_0
+     122: aload         4
+     124: monitorexit
+     125: goto          138
+     128: aload_0
+     129: iload_1
+     130: invokevirtual #198                // Method android/util/SparseArray.remove:(I)V
+     133: aload         4
+     135: monitorexit
+     136: aconst_null
+     137: astore_0
+     138: aload_0
+     139: ifnull        144
+     142: aload_0
+     143: areturn
+     144: getstatic     #202                // Field androidx/core/content/res/ResourcesCompat.sTempTypedValue:Ljava/lang/ThreadLocal;
+     147: astore        8
+     149: aload         8
+     151: invokevirtual #206                // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+     154: checkcast     #208                // class android/util/TypedValue
+     157: astore        4
+     159: aload         4
+     161: astore_0
+     162: aload         4
+     164: ifnonnull     181
+     167: new           #208                // class android/util/TypedValue
+     170: dup
+     171: invokespecial #211                // Method android/util/TypedValue."<init>":()V
+     174: astore_0
+     175: aload         8
+     177: aload_0
+     178: invokevirtual #215                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+     181: aload         7
+     183: iload_1
+     184: aload_0
+     185: iconst_1
+     186: invokevirtual #219                // Method android/content/res/Resources.getValue:(ILandroid/util/TypedValue;Z)V
+     189: aload_0
+     190: getfield      #222                // Field android/util/TypedValue.type:I
+     193: istore_2
+     194: iload_2
+     195: bipush        28
+     197: if_icmplt     208
+     200: aload_3
+     201: astore_0
+     202: iload_2
+     203: bipush        31
+     205: if_icmple     239
+     208: aload         7
+     210: iload_1
+     211: invokevirtual #226                // Method android/content/res/Resources.getXml:(I)Landroid/content/res/XmlResourceParser;
+     214: astore_0
+     215: aload         7
+     217: aload_0
+     218: aload         6
+     220: invokestatic  #232                // Method androidx/core/content/res/ColorStateListInflaterCompat.createFromXml:(Landroid/content/res/Resources;Landroid/content/res/XmlResourceParser;Landroid/content/res/Resources$Theme;)Landroid/content/res/ColorStateList;
+     223: astore_0
+     224: goto          239
+     227: astore_0
+     228: ldc           #234                // String ResourcesCompat
+     230: ldc           #236                // String Failed to inflate ColorStateList, leaving it to the framework
+     232: aload_0
+     233: invokestatic  #242                // Method android/util/Log.w:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+== com.google.android.material.navigation.NavigationBarMenuView.createDefaultColorStateList
+  public final android.content.res.ColorStateList createDefaultColorStateList();
+    Code:
+       0: new           #435                // class android/util/TypedValue
+       3: dup
+       4: invokespecial #436                // Method android/util/TypedValue."<init>":()V
+       7: astore        5
+       9: aload_0
+      10: invokevirtual #150                // Method android/view/View.getContext:()Landroid/content/Context;
+      13: invokevirtual #442                // Method android/content/Context.getTheme:()Landroid/content/res/Resources$Theme;
+      16: ldc_w         #443                // int 16842808
+      19: aload         5
+      21: iconst_1
+      22: invokevirtual #449                // Method android/content/res/Resources$Theme.resolveAttribute:(ILandroid/util/TypedValue;Z)Z
+      25: ifeq          61
+      28: aload_0
+      29: invokevirtual #150                // Method android/view/View.getContext:()Landroid/content/Context;
+      32: aload         5
+      34: getfield      #452                // Field android/util/TypedValue.resourceId:I
+      37: invokestatic  #458                // Method androidx/tracing/TraceApi29Impl.getColorStateList:(Landroid/content/Context;I)Landroid/content/res/ColorStateList;
+      40: astore        4
+      42: aload_0
+      43: invokevirtual #150                // Method android/view/View.getContext:()Landroid/content/Context;
+      46: invokevirtual #442                // Method android/content/Context.getTheme:()Landroid/content/res/Resources$Theme;
+      49: ldc_w         #459                // int 2130968898
+      52: aload         5
+      54: iconst_1
+      55: invokevirtual #449                // Method android/content/res/Resources$Theme.resolveAttribute:(ILandroid/util/TypedValue;Z)Z
+      58: ifne          63
+      61: aconst_null
+      62: areturn
+      63: aload         5
+      65: getfield      #462                // Field android/util/TypedValue.data:I
+      68: istore_2
+      69: aload         4
+      71: invokevirtual #467                // Method android/content/res/ColorStateList.getDefaultColor:()I
+      74: istore_3
+      75: getstatic     #76                 // Field CHECKED_STATE_SET:[I
+      78: astore        5
+      80: getstatic     #470                // Field android/view/ViewGroup.EMPTY_STATE_SET:[I
+      83: astore        7
+      85: getstatic     #79                 // Field DISABLED_STATE_SET:[I
+      88: astore        6
+      90: aload         4
+      92: aload         6
+      94: iload_3
+      95: invokevirtual #474                // Method android/content/res/ColorStateList.getColorForState:([II)I
+      98: istore_1
+      99: new           #464                // class android/content/res/ColorStateList
+     102: dup
+     103: iconst_3
+     104: anewarray     #475                // class "[I"
+     107: dup
+     108: iconst_0
+     109: aload         6
+     111: aastore
+     112: dup
+     113: iconst_1
+     114: aload         5
+     116: aastore
+     117: dup
+     118: iconst_2
+     119: aload         7
+     121: aastore
+     122: iconst_3
+     123: newarray       int
+     125: dup
+     126: iconst_0
+     127: iload_1
+     128: iastore
+     129: dup
+     130: iconst_1
+     131: iload_2
+     132: iastore
+     133: dup
+     134: iconst_2
+     135: iload_3
+     136: iastore
+     137: invokespecial #478                // Method android/content/res/ColorStateList."<init>":([[I[I)V
+     140: areturn
+
+== com.google.android.material.navigation.NavigationBarMenuView.<init>
+  public com.google.android.material.navigation.NavigationBarMenuView(android.content.Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #83                 // Method android/view/ViewGroup."<init>":(Landroid/content/Context;)V
+       5: aload_0
+       6: new           #85                 // class android/util/SparseArray
+       9: dup
+      10: invokespecial #87                 // Method android/util/SparseArray."<init>":()V
+      13: putfield      #89                 // Field onTouchListeners:Landroid/util/SparseArray;
+      16: aload_0
+      17: iconst_m1
+      18: putfield      #91                 // Field selectedItemId:I
+      21: aload_0
+      22: iconst_m1
+      23: putfield      #93                 // Field selectedItemPosition:I
+      26: aload_0
+      27: new           #85                 // class android/util/SparseArray
+      30: dup
+      31: invokespecial #87                 // Method android/util/SparseArray."<init>":()V
+      34: putfield      #95                 // Field badgeDrawables:Landroid/util/SparseArray;
+      37: aload_0
+      38: iconst_m1
+      39: putfield      #97                 // Field itemPaddingTop:I
+      42: aload_0
+      43: iconst_m1
+      44: putfield      #99                 // Field itemPaddingBottom:I
+      47: aload_0
+      48: iconst_m1
+      49: putfield      #101                // Field itemActiveIndicatorLabelPadding:I
+      52: aload_0
+      53: iconst_m1
+      54: putfield      #103                // Field iconLabelHorizontalSpacing:I
+      57: aload_0
+      58: bipush        49
+      60: putfield      #105                // Field itemGravity:I
+      63: aload_0
+      64: iconst_0
+      65: putfield      #107                // Field itemActiveIndicatorResizeable:Z
+      68: aload_0
+      69: iconst_1
+      70: putfield      #109                // Field labelMaxLines:I
+      73: aload_0
+      74: iconst_0
+      75: putfield      #111                // Field itemPoolSize:I
+      78: aload_0
+      79: aconst_null
+      80: putfield      #113                // Field checkedItem:Landroid/view/MenuItem;
+      83: aload_0
+      84: bipush        7
+      86: putfield      #115                // Field collapsedMaxItemCount:I
+      89: aload_0
+      90: iconst_0
+      91: putfield      #117                // Field dividersEnabled:Z
+      94: aload_0
+      95: new           #119                // class android/graphics/Rect
+      98: dup
+      99: invokespecial #120                // Method android/graphics/Rect."<init>":()V
+     102: putfield      #122                // Field itemActiveIndicatorExpandedPadding:Landroid/graphics/Rect;
+     105: aload_0
+     106: aload_0
+     107: invokevirtual #126                // Method createDefaultColorStateList:()Landroid/content/res/ColorStateList;
+     110: putfield      #128                // Field itemTextColorDefault:Landroid/content/res/ColorStateList;
+     113: aload_0
+     114: invokevirtual #134                // Method android/view/View.isInEditMode:()Z
+     117: ifeq          128
+     120: aload_0
+     121: aconst_null
+     122: putfield      #136                // Field set:Landroidx/transition/AutoTransition;
+     125: goto          201
+     128: new           #138                // class androidx/transition/AutoTransition
+     131: dup
+     132: invokespecial #139                // Method androidx/transition/AutoTransition."<init>":()V
+     135: astore_1
+     136: aload_0
+     137: aload_1
+     138: putfield      #136                // Field set:Landroidx/transition/AutoTransition;
+     141: aload_1
+     142: iconst_0
+     143: invokevirtual #143                // Method androidx/transition/AutoTransition.setOrdering:(I)V
+     146: aload_1
+     147: invokevirtual #146                // Method androidx/transition/AutoTransition.excludeTarget:()V
+     150: aload_1
+     151: aload_0
+     152: invokevirtual #150                // Method android/view/View.getContext:()Landroid/content/Context;
+     155: ldc           #151                // int 2130969749
+     157: aload_0
+     158: invokevirtual #155                // Method android/view/View.getResources:()Landroid/content/res/Resources;
+     161: ldc           #156                // int 2131427376
+     163: invokevirtual #162                // Method android/content/res/Resources.getInteger:(I)I
+     166: invokestatic  #168                // Method kotlin/ResultKt.resolveInteger:(Landroid/content/Context;II)I
+     169: i2l
+     170: invokevirtual #172                // Method androidx/transition/AutoTransition.setDuration$1:(J)V
+     173: aload_1
+     174: aload_0
+     175: invokevirtual #150                // Method android/view/View.getContext:()Landroid/content/Context;
+     178: ldc           #173                // int 2130969762
+     180: getstatic     #179                // Field com/google/android/material/animation/AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR:Landroidx/interpolator/view/animation/FastOutSlowInInterpolator;
+     183: invokestatic  #185                // Method kotlin/math/MathKt.resolveThemeInterpolator:(Landroid/content/Context;ILandroid/view/animation/Interpolator;)Landroid/animation/TimeInterpolator;
+     186: invokevirtual #189                // Method androidx/transition/AutoTransition.setInterpolator$1:(Landroid/animation/TimeInterpolator;)V
+     189: aload_1
+     190: new           #191                // class com/google/android/material/internal/TextScale
+     193: dup
+     194: aconst_null
+     195: invokespecial #194                // Method com/google/android/material/internal/TextScale."<init>":(Llab/r8/androidx_stransition_sTransition;)V
+     198: invokevirtual #198                // Method androidx/transition/AutoTransition.addTransition:(Landroidx/transition/Transition;)V
+     201: aload_0
+     202: new           #200                // class com/google/android/material/navigation/NavigationBarMenuView$1
+     205: dup
+     206: aload_0
+     207: checkcast     #202                // class com/google/android/material/bottomnavigation/BottomNavigationMenuView
+     210: invokespecial #205                // Method com/google/android/material/navigation/NavigationBarMenuView$1."<init>":(Lcom/google/android/material/bottomnavigation/BottomNavigationMenuView;)V
+     213: putfield      #207                // Field onClickListener:Lcom/google/android/material/navigation/NavigationBarMenuView$1;
+     216: aload_0
+     217: iconst_1
+     218: invokevirtual #210                // Method android/view/View.setImportantForAccessibility:(I)V
+     221: return
+

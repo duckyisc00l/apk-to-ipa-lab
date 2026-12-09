@@ -1,0 +1,110 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff141218
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #background [0,0 1170x2289]
+              canvas AppIntroViewPager #view_pager [0,0 1170x2289]
+                view ConstraintLayout #main [0,0 1170x2289] bg=#ff23232d
+                  label AppCompatTextView #title [48,72 1074x389] "Welcome"
+                  image c0 #image [48,461 1074x974] img=app_banner.png tint=#ffe6e1e5
+                  label AppCompatTextView #description [48,1435 1074x584] "Focus, meditate and relax with natural calming noise.\n\nExplore all the features by swiping left!"
+                view ConstraintLayout #main [1170,0 1170x2289] bg=#ff23232d
+                  label AppCompatTextView #title [48,72 1074x389] "Design your ideal environment"
+                  image c0 #image [48,461 1074x974] img=ecosystem_200.png tint=#ffe6e1e5
+                  label AppCompatTextView #description [48,1435 1074x584] "Use the volume slider to adjust the volume of each sound. Some sounds will repeat seamlessly, while others will repeat with a random delay."
+              view View #bottom_separator [0,2078 1170x1] bg=#22000000
+              view View #bottom [0,2079 1170x210]
+              button MaterialButton #skip [36,2109 192x144] "SKIP" bg=#1fe6e0e9
+              view FrameLayout #indicator_container [441,2160 288x48]
+                view DotIndicatorController [0,0 288x48]
+                  image ImageView [0,0 48x48] drawn
+                  image ImageView [48,0 48x48] drawn
+                  image ImageView [96,0 48x48] drawn
+                  image ImageView [144,0 48x48] drawn
+                  image ImageView [192,0 48x48] drawn
+                  image ImageView [240,0 48x48] drawn
+              image a0 #next [990,2112 144x144] img=ic_appintro_next.png
+  label TextView [0,0 1170x2289] "The app hit an error (posted):\n\njava.lang.NullPointerException: Cannot invoke "android.view.KeyCharacterMap.getKeyboardType()" because the return value of "android.view.KeyCharacterMap.load(int)" is null\n	at e.k0.K(Unknown Source)\n	at e.k0.x(Unknown Source)\n	at e.w.run(Unknown Source)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at android.view.View$13.run(View.java:680)\n	at lab.droid.Frames.frame(Frames.java:52)\n	at lab.droid.Frames$1.run(Frames.java:41)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:122)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+  label TextView [0,0 1170x2289] "The app hit an error (uncaught on main):\n\njava.lang.ClassCastException: class android.os.Bundle cannot be cast to class android.media.MediaMetadata (android.os.Bundle and android.media.MediaMetadata are in unnamed module of loader 'app')\n	at android.media.MediaMetadata$1.createFromParcel(MediaMetadata.java:40)\n	at android.media.MediaMetadata$1.createFromParcel(MediaMetadata.java:40)\n	at g2.u0.E(Unknown Source)\n	at g2.s0.D(Unknown Source)\n	at g2.s0.i(Unknown Source)\n	at g2.e0.O(Unknown Source)\n	at k1.s.O(Unknown Source)\n	at k1.u0.c(Unknown Source)\n	at n1.i.run(Unknown Source)\n	at w.e.g(Unknown Source)\n	at k1.l1.e1(Unknown Source)\n	at k1.l1.a1(Unknown Source)\n	at i4.j.j(Unknown Source)\n	at kotlinx.coroutines.flow.o.c(Unknown Source)\n	at com.github.ashutoshgngwr.noice.service.SoundPlaybackService$onCreate$1.t(Unknown Source)\n	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.l(Unknown Source)\n	at f8.a.b(Unknown Source)\n	at a8.x.I(Unknown Source)\n	at a8.a.f0(Unknown Source)\n	at x5.e.R(Unknown Source)\n	at com.github.ashutoshgngwr.noice.service.SoundPlaybackService.onCreate(Unknown Source)\n	at lab.droid.Services$1.run(Services.java:29)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Services.get(Services.java:29)\n	at lab.droid.Services$5.run(Services.java:66)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:122)\n	at lab.droid.headless.Main.main(Main.java:24)\n	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [h1{Cancelling}@5339bbad, Dispatchers.Main.immediate]\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'Welcome' [409,211 351x84]
+image [285,873 600x150]
+text 'Focus, meditate and relax with' [180,1611 814x48]
+text 'calming noise.' [432,1667 307x48]
+text '' [585,1724 0x48]
+text 'Explore all the features by sw' [177,1780 821x48]
+text 'Design your ideal' [1430,162 650x84]
+text 'environment' [1518,260 474x84]
+image [1455,648 600x600]
+text 'Use the volume slider to adjus' [1278,1611 956x48]
+text 'each sound. Some sounds will r' [1362,1667 789x48]
+text 'seamlessly, while others will ' [1311,1724 890x48]
+text 'random delay.' [1605,1780 303x48]
+text 'SKIP' [87,2153 90x42]
+image [1008,2130 108x108]
+text 'The app hit an error (posted):' [48,142 423x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 666x33]
+text '"android.view.KeyCharacterMap.' [48,258 1042x33]
+text 'value of "android.view.KeyChar' [48,296 825x33]
+text '	at e.k0.K(Unknown Source)' [48,335 392x33]
+text '	at e.k0.x(Unknown Source)' [48,374 387x33]
+text '	at e.w.run(Unknown Source)' [48,412 408x33]
+text '	at lab.droid.Droid.guard(Droi' [48,451 577x33]
+text '	at android.view.View$13.run(V' [48,490 638x33]
+text '	at lab.droid.Frames.frame(Fra' [48,528 628x33]
+text '	at lab.droid.Frames$1.run(Fra' [48,567 626x33]
+text '	at lab.droid.headless.Headles' [48,606 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,644 678x33]
+text '' [48,683 0x33]
+text '' [48,722 0x33]
+text 'Tap to dismiss.' [48,760 227x33]
+text 'The app hit an error (uncaught' [48,142 582x33]
+text '' [48,180 0x33]
+text 'java.lang.ClassCastException: ' [48,219 1065x33]
+text 'class android.media.MediaMetad' [48,258 885x33]
+text 'android.media.MediaMetadata ar' [48,296 1024x33]
+text '	at' [48,335 29x33]
+text 'android.media.MediaMetadata$1.' [48,374 1074x33]
+text '40)' [48,412 49x33]
+text '	at' [48,451 29x33]
+text 'android.media.MediaMetadata$1.' [48,490 1074x33]
+text '40)' [48,528 49x33]
+text '	at g2.u0.E(Unknown Source)' [48,567 413x33]
+text '	at g2.s0.D(Unknown Source)' [48,606 416x33]
+text '	at g2.s0.i(Unknown Source)' [48,644 401x33]
+text '	at g2.e0.O(Unknown Source)' [48,683 416x33]
+text '	at k1.s.O(Unknown Source)' [48,722 395x33]
+text '	at k1.u0.c(Unknown Source)' [48,760 408x33]
+text '	at n1.i.run(Unknown Source)' [48,799 410x33]
+text '	at w.e.g(Unknown Source)' [48,838 380x33]
+text '	at k1.l1.e1(Unknown Source)' [48,876 418x33]
+text '	at k1.l1.a1(Unknown Source)' [48,915 419x33]
+text '	at i4.j.j(Unknown Source)' [48,954 359x33]
+text '	at kotlinx.coroutines.flow.o.' [48,992 684x33]
+text '	at' [48,1031 29x33]
+text 'com.github.ashutoshgngwr.noice' [48,1070 1071x33]
+text 'e$1.t(Unknown Source)' [48,1109 339x33]
+text '	at kotlin.coroutines.jvm.inte' [48,1147 1071x33]
+text '	at f8.a.b(Unknown Source)' [48,1186 386x33]
+text '	at a8.x.I(Unknown Source)' [48,1225 381x33]
+text '	at a8.a.f0(Unknown Source)' [48,1263 405x33]
+text '	at x5.e.R(Unknown Source)' [48,1302 392x33]
+text '	at' [48,1341 29x33]
+text 'com.github.ashutoshgngwr.noice' [48,1379 1061x33]
+text 'e(Unknown Source)' [48,1418 281x33]
+text '	at lab.droid.Services$1.run(S' [48,1457 648x33]
+text '	at lab.droid.Droid.guard(Droi' [48,1495 577x33]
+text '	at lab.droid.Services.get(Ser' [48,1534 610x33]
+text '	at lab.droid.Services$5.run(S' [48,1573 648x33]
+text '	at lab.droid.headless.Headles' [48,1611 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,1650 678x33]
+text '	Suppressed:' [48,1689 183x33]
+text 'kotlinx.coroutines.internal.Di' [48,1727 940x33]
+text '[h1{Cancelling}@5339bbad, Disp' [48,1766 846x33]
+text '' [48,1805 0x33]
+text '' [48,1843 0x33]
+text 'Tap to dismiss.' [48,1882 227x33]

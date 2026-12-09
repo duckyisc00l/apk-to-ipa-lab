@@ -1,0 +1,74 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MyAppBarLayout #main_appbar [0,0 1170x192] bg=#fffffbfe
+                view MaterialToolbar #main_toolbar [0,0 1170x192] bg=#fffffbfe
+                  canvas ActionMenuView [978,12 192x168]
+                    label ActionMenuItemView #settings [0,36 120x96]
+                      image [24,12 72x72] img=ic_settings_cog_vector.png tint=#ff333333
+                    image i [120,48 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view NestedScrollView #main_nested_scrollview [0,192 1170x2097]
+                view RelativeLayout #main_holder [0,0 1170x2097]
+                  view RelativeLayout #change_keyboard_holder [36,36 517x129]
+                    label MyTextView #change_keyboard [0,0 517x129] "Change Keyboard" bg=#ff9a82db
+                  view LinearLayout [0,201 1170x960]
+                    edit MyEditText #text_edittext [48,48 1074x144] hint=""
+                    edit MyEditText #text_editphone [48,288 1074x144] hint=""
+                    edit MyEditText #text_editemail [48,528 1074x144] hint=""
+                    edit MyEditText #text_editpassword [48,768 1074x144] hint=""
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,886 1002x517]
+      view LinearLayout [0,0 1002x517]
+        view FrameLayout [0,0 1002x517]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x517]
+            view ContentFrameLayout [0,0 1002x517]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x517]
+                view FrameLayout #customPanel [0,0 1002x289]
+                  view FrameLayout #custom [0,0 1002x289]
+                    scroll ScrollView #message_scrollview [0,0 1002x289]
+                      label MyTextView #message [0,0 1002x289] "Please enable Fossify Keyboard on the next screen, to make it an available keyboard. Press 'Back' once enabled."
+                scroll ScrollView #buttonPanel [0,289 1002x228]
+                  view ButtonBarLayout [0,0 1002x228]
+                    view Space #spacer [72,186 642x0]
+                    button MaterialButton [738,42 192x144] "OK"
+  label TextView [0,0 1170x2289] "The app hit an error (start org.fossify.keyboard.activities.MainActivity):\n\njava.lang.NullPointerException: findDrawableByLayerId(...) must not be null\n	at org.fossify.keyboard.activities.MainActivity.onResume(Unknown Source)\n	at android.app.Activity.performResume(Activity.java:99)\n	at android.app.Activity.performCreate(Activity.java:86)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at android.app.Activity.startActivityForResult(Activity.java:237)\n	at b.j.startActivityForResult(Unknown Source)\n	at android.app.Activity.startActivity(Activity.java:235)\n	at b5.i.a(Unknown Source)\n	at D0.c.Z(Unknown Source)\n	at org.fossify.keyboard.activities.SplashActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [1002,60 72x72]
+image [1098,60 72x72]
+text 'Change Keyboard' [108,261 376x48]
+text 'Please enable Fossify Keyboard' [156,955 820x48]
+text 'next screen, to make it an ava' [156,1011 749x48]
+text 'keyboard. Press 'Back' once en' [156,1067 781x48]
+text 'OK' [891,1261 55x42]
+text 'The app hit an error (start or' [48,142 1024x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 1032x33]
+text 'null' [48,258 54x33]
+text '	at org.fossify.keyboard.activ' [48,296 973x33]
+text 'Source)' [48,335 111x33]
+text '	at android.app.Activity.perfo' [48,374 817x33]
+text '	at android.app.Activity.perfo' [48,412 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,451 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,490 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,528 590x33]
+text '	at android.app.Activity.start' [48,567 916x33]
+text '	at b.j.startActivityForResult' [48,606 661x33]
+text '	at android.app.Activity.start' [48,644 775x33]
+text '	at b5.i.a(Unknown Source)' [48,683 381x33]
+text '	at D0.c.Z(Unknown Source)' [48,722 397x33]
+text '	at org.fossify.keyboard.activ' [48,760 977x33]
+text 'Source)' [48,799 111x33]
+text '	at android.app.Activity.perfo' [48,838 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,876 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,915 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,954 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,992 542x33]
+text '	at lab.droid.headless.Main.ma' [48,1031 678x33]
+text '' [48,1070 0x33]
+text '' [48,1109 0x33]
+text 'Tap to dismiss.' [48,1147 227x33]

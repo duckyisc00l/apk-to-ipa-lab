@@ -1,0 +1,28 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 58 calls, 15 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x39
+- fixed  com/google/common/collect/ImmutableCollection.spliterator()Llab/j8/Spliterator;  x1
+- fixed  com/google/common/collect/ImmutableList.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  com/google/common/collect/ImmutableList.spliterator()Llab/j8/Spliterator;  x1
+- fixed  com/google/common/collect/RegularImmutableBiMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/String.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/List.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Set.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x3
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x6
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- class not in rt  java/nio/file/DirectoryIteratorException  x2
+- class not in rt  java/nio/file/DirectoryStream  x7
+- class not in rt  java/nio/file/FileSystem  x1
+- class not in rt  java/nio/file/FileSystemException  x4
+- class not in rt  java/nio/file/Files  x7
+- class not in rt  java/nio/file/Path  x8
+- class not in rt  java/nio/file/SecureDirectoryStream  x7
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x1

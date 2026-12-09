@@ -1,0 +1,62 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff1c1b1f
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ShaderView #preview [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view LinearLayout #main_layout [0,0 1170x2289]
+                view Toolbar #toolbar [0,0 1170x192] bg=#88222222
+                  button cf0 #menu_btn [1014,24 144x144]
+                    image [48,36 72x72] img=ic_more_vert.png tint=#ffe6e1e5
+                  button cf0 #toggle_code [858,24 144x144]
+                    image [48,36 72x72] img=ic_visibility.png tint=#ffe6e1e5
+                  button cf0 #show_errors [702,24 144x144]
+                    image [48,36 72x72] img=ic_error.png tint=#ffe6e1e5
+                  view r7 #quality [496,24 194x144] bg=#a000000
+                    label TextView [0,19 122x105] "1/1"
+                  label e8 [84,71 137x50] "Default"
+                  image y6 [0,12 72x168]
+                  canvas ActionMenuView [1170,12 0x168]
+                canvas TouchThruDrawerLayout #drawer_layout [0,192 1170x2097]
+                  canvas CoordinatorLayout #content_frame [0,0 1170x2097]
+                    scroll ScrollView #editor_container [0,0 1170x2097] bg=#88000000
+                      hscroll HorizontalScrollView [0,0 1170x2097]
+                        edit ShaderEditor #editor [0,0 1170x2097] "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n\nuniform float time;\nuniform int pointerCount;\nuniform vec3 pointers[10];\nuniform vec2 resolution;\n\nvoid main(void) {\n	float mx = max(resolution.x, resolution.y);\n	vec2 uv = gl_FragCoord.xy / mx;\n	vec3 color = vec3(\n		uv,\n		0.25 + 0.5 * sin(time));\n\n	for (int n = 0; n < pointerCount; ++n) {\n		vec3 hole = vec3(sin(1.5 - distance(\n			uv,\n			pointers[n].xy / mx) * 8.0));\n\n		color = mix(color, hole, -0.5);\n	}\n\n	gl_FragColor = vec4(color, 1.0);\n}\n"
+
+# drawn (screen position and size)
+image [1062,60 72x72]
+image [906,60 72x72]
+image [750,60 72x72]
+text '1/1' [520,64 74x48]
+text 'Default' [84,68 136x42]
+text '#ifdef GL_FRAGMENT_PRECISION_H' [12,225 726x36]
+text 'precision highp float;' [12,268 484x36]
+text '#else' [12,310 110x36]
+text 'precision mediump float;' [12,352 528x36]
+text '#endif' [12,394 132x36]
+text '' [12,436 0x36]
+text 'uniform float time;' [12,479 418x36]
+text 'uniform int pointerCount;' [12,521 550x36]
+text 'uniform vec3 pointers[10];' [12,563 572x36]
+text 'uniform vec2 resolution;' [12,605 528x36]
+text '' [12,647 0x36]
+text 'void main(void) {' [12,690 374x36]
+text '	float mx = max(resolution.x, ' [12,732 946x36]
+text '	vec2 uv = gl_FragCoord.xy / m' [12,774 682x36]
+text '	vec3 color = vec3(' [12,816 396x36]
+text '		uv,' [12,858 66x36]
+text '		0.25 + 0.5 * sin(time));' [12,900 528x36]
+text '' [12,943 0x36]
+text '	for (int n = 0; n < pointerCo' [12,985 880x36]
+text '		vec3 hole = vec3(sin(1.5 - d' [12,1027 792x36]
+text '			uv,' [12,1069 66x36]
+text '			pointers[n].xy / mx) * 8.0)' [12,1111 638x36]
+text '' [12,1154 0x36]
+text '		color = mix(color, hole, -0.' [12,1196 682x36]
+text '	}' [12,1238 22x36]
+text '' [12,1280 0x36]
+text '	gl_FragColor = vec4(color, 1.' [12,1322 704x36]
+text '}' [12,1365 22x36]
+text '' [12,1407 0x36]

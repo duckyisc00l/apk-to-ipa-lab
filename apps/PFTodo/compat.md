@@ -1,0 +1,37 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 238 calls, 10 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x225
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- class not in rt  java/lang/ClassValue  x2
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/FileSystem  x2
+- class not in rt  java/nio/file/FileSystemException  x4
+- class not in rt  java/nio/file/FileSystemLoopException  x1
+- class not in rt  java/nio/file/Files  x47
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Path  x12
+- class not in rt  java/nio/file/Paths  x2
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x2
+- class not in rt  java/time/Duration  x9
+- class not in rt  java/time/Instant  x5
+- class not in rt  java/time/temporal/ChronoUnit  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x7
+- class not in rt  java/util/concurrent/CompletionException  x1
+- class not in rt  java/util/concurrent/CompletionStage  x2

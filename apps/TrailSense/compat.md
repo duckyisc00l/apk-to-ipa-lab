@@ -1,0 +1,36 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 499 calls, 25 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x25
+- fixed  java/lang/Boolean.hashCode(Z)I  x53
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x30
+- fixed  java/lang/Double.max(DD)D  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x68
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x114
+- fixed  java/lang/Math.addExact(II)I  x2
+- fixed  java/lang/Math.addExact(JJ)J  x26
+- fixed  java/lang/Math.floorDiv(JJ)J  x15
+- fixed  java/lang/Math.floorMod(II)I  x7
+- fixed  java/lang/Math.floorMod(JJ)J  x16
+- fixed  java/lang/Math.multiplyExact(JJ)J  x52
+- fixed  java/lang/Math.subtractExact(JJ)J  x38
+- fixed  java/lang/Math.toIntExact(J)I  x25
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/LinkedHashMap.forEach(Llab/j8/function/BiConsumer;)V  x2
+- fixed  java/util/List.replaceAll(Llab/j8/function/UnaryOperator;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x6
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/concurrent/ConcurrentHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x10
+- NO HELPER  java/util/PriorityQueue.<init>(Ljava/util/Comparator;)V  x1
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;  x1
+- class not in rt  java/time/Clock  x2
+- class not in rt  java/time/Duration  x1
+- class not in rt  java/time/Instant  x3
+- class not in rt  java/time/LocalDate  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/time/ZoneId  x1
+- class not in rt  java/util/concurrent/ConcurrentHashMap$KeySetView  x2

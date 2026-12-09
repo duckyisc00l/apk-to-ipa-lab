@@ -1,0 +1,57 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 445 calls, 27 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x236
+- fixed  java/lang/Boolean.hashCode(Z)I  x17
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x5
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x60
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x73
+- fixed  java/lang/Math.addExact(II)I  x2
+- fixed  java/lang/Math.addExact(JJ)J  x14
+- fixed  java/lang/Math.floorDiv(JJ)J  x8
+- fixed  java/lang/Math.floorMod(JJ)J  x7
+- fixed  java/lang/Math.multiplyExact(JJ)J  x2
+- fixed  java/lang/Math.subtractExact(JJ)J  x2
+- fixed  java/lang/Math.toIntExact(J)I  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Arrays.stream([I)Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x2
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.isNull(Ljava/lang/Object;)Z  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Object.<init>(Landroid/app/Service;)V  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x1
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- class not in rt  java/lang/ClassValue  x2
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/FileSystem  x2
+- class not in rt  java/nio/file/FileSystemException  x4
+- class not in rt  java/nio/file/FileSystemLoopException  x1
+- class not in rt  java/nio/file/Files  x47
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Path  x12
+- class not in rt  java/nio/file/Paths  x2
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x2
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/time/Instant  x1
+- class not in rt  java/time/LocalDate  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x16
+- class not in rt  java/util/concurrent/CompletionException  x2
+- class not in rt  java/util/concurrent/CompletionStage  x4

@@ -1,0 +1,31 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 44 calls, 14 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x15
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x2
+- fixed  java/lang/Boolean.hashCode(Z)I  x11
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x5
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x8
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- class not in rt  java/nio/file/Files  x10
+- class not in rt  java/nio/file/Path  x13
+- class not in rt  java/nio/file/Paths  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/Duration  x1
+- class not in rt  java/time/ZoneId  x2
+- class not in rt  java/time/ZoneOffset  x1
+- class not in rt  java/time/ZonedDateTime  x3
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x1
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x1
+- class not in rt  java/time/zone/ZoneRules  x1
+- class not in rt  javax/microedition/khronos/egl/EGL10  x8

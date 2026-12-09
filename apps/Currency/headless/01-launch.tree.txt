@@ -1,0 +1,97 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,168 1170x2121]
+        view LinearLayout [0,0 1170x2121]
+          view LinearLayout [24,24 1122x218]
+            image ImageView #flag [0,19 306x180] img=flag_eur.png
+            view LinearLayout [306,0 816x218]
+              view LinearLayout [0,0 816x144]
+                label TextView #name [24,0 77x50] "EUR"
+                label TextView #symbol [125,0 23x50] "€"
+                edit EditText #edit [148,0 668x144] "1.000"
+              label TextView #long_name [24,144 276x50] "European Euro"
+          view LinearLayout [24,242 1122x50]
+            label TextView #date [0,0 424x50] "Updated: Feb 11, 2026"
+            label TextView #status [424,0 698x50] "Updating"
+          scroll ListView #list [24,316 1122x822]
+            view FrameLayout [0,0 1122x206]
+              view LinearLayout [0,0 1122x204]
+                image ImageView #flag [0,12 306x180] img=flag_usd.png
+                view LinearLayout [330,52 792x100]
+                  view LinearLayout [0,0 792x50]
+                    label TextView #name [0,0 81x50] "USD"
+                    label TextView #symbol [105,0 23x50] "$"
+                    label TextView #value [128,0 664x50] "1.190"
+                  label TextView #long_name [0,50 169x50] "US dollar"
+              view View [0,204 1122x2] bg=#1f000000
+            view FrameLayout [0,206 1122x206]
+              view LinearLayout [0,0 1122x204]
+                image ImageView #flag [0,12 306x180] img=flag_gbp.png
+                view LinearLayout [330,52 792x100]
+                  view LinearLayout [0,0 792x50]
+                    label TextView #name [0,0 79x50] "GBP"
+                    label TextView #symbol [103,0 24x50] "£"
+                    label TextView #value [127,0 665x50] "0.870"
+                  label TextView #long_name [0,50 274x50] "Pound sterling"
+              view View [0,204 1122x2] bg=#1f000000
+            view FrameLayout [0,412 1122x206]
+              view LinearLayout [0,0 1122x204]
+                image ImageView #flag [0,12 306x180] img=flag_cad.png
+                view LinearLayout [330,52 792x100]
+                  view LinearLayout [0,0 792x50]
+                    label TextView #name [0,0 81x50] "CAD"
+                    label TextView #symbol [105,0 23x50] "$"
+                    label TextView #value [128,0 664x50] "1.614"
+                  label TextView #long_name [0,50 293x50] "Canadian dollar"
+              view View [0,204 1122x2] bg=#1f000000
+            view FrameLayout [0,618 1122x204]
+              view LinearLayout [0,0 1122x204]
+                image ImageView #flag [0,12 306x180] img=flag_aud.png
+                view LinearLayout [330,52 792x100]
+                  view LinearLayout [0,0 792x50]
+                    label TextView #name [0,0 82x50] "AUD"
+                    label TextView #symbol [106,0 23x50] "$"
+                    label TextView #value [129,0 663x50] "1.674"
+                  label TextView #long_name [0,50 307x50] "Australian dollar"
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        image ImageView [12,0 168x168] img=ic_menu_white_24dp.png
+        label TextView [180,48 540x71] "Currency"
+        view LinearLayout [720,0 438x168]
+          image ImageView [0,0 144x168] img=ic_add_white_24dp.png
+          image ImageView [144,0 144x168] img=ic_autorenew_white_24dp.png
+          label TextView [288,0 150x168] "⋮"
+
+# drawn (screen position and size)
+image [24,211 306x180]
+text 'EUR' [354,189 77x42]
+text '€' [455,189 23x42]
+text '1.000' [490,224 134x54]
+text 'European Euro' [354,333 275x42]
+text 'Updated: Feb 11, 2026' [24,407 423x42]
+text 'Updating' [974,407 173x42]
+image [24,496 306x180]
+text 'USD' [354,533 80x42]
+text '$' [459,533 23x42]
+text '1.190' [482,533 107x42]
+text 'US dollar' [354,583 168x42]
+image [24,702 306x180]
+text 'GBP' [354,739 79x42]
+text '£' [457,739 24x42]
+text '0.870' [481,739 107x42]
+text 'Pound sterling' [354,789 274x42]
+image [24,908 306x180]
+text 'CAD' [354,945 81x42]
+text '$' [459,945 23x42]
+text '1.614' [482,945 107x42]
+text 'Canadian dollar' [354,995 294x42]
+image [24,1114 306x180]
+text 'AUD' [354,1151 82x42]
+text '$' [460,1151 23x42]
+text '1.674' [483,1151 107x42]
+text 'Australian dollar' [354,1201 308x42]
+image [60,48 72x72]
+text 'Currency' [216,44 247x60]
+image [756,48 72x72]
+image [900,48 72x72]
+text '⋮' [1050,41 66x66]

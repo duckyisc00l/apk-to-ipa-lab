@@ -1,0 +1,76 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1086 calls, 30 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x71
+- fixed  java/lang/Boolean.hashCode(Z)I  x202
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x206
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x4
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x2
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x408
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x22
+- fixed  java/lang/Math.floorDiv(JJ)J  x23
+- fixed  java/lang/Math.floorMod(JJ)J  x22
+- fixed  java/lang/Math.multiplyExact(II)I  x4
+- fixed  java/lang/Math.multiplyExact(JJ)J  x44
+- fixed  java/lang/Math.subtractExact(JJ)J  x34
+- fixed  java/lang/Math.toIntExact(J)I  x2
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x6
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x3
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x7
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x3
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;Ljava/util/Set;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/channels/FileChannel;  x1
+- NO HELPER  java/nio/channels/SocketChannel.getLocalAddress()Ljava/net/SocketAddress;  x1
+- NO HELPER  java/nio/channels/SocketChannel.getRemoteAddress()Ljava/net/SocketAddress;  x1
+- NO HELPER  java/nio/channels/SocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/SocketChannel;  x2
+- NO HELPER  java/nio/channels/SocketChannel.shutdownInput()Ljava/nio/channels/SocketChannel;  x2
+- NO HELPER  java/nio/channels/SocketChannel.shutdownOutput()Ljava/nio/channels/SocketChannel;  x2
+- NO HELPER  java/security/Principal.implies(Ljavax/security/auth/Subject;)Z  x3
+- NO HELPER  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setServerNames(Ljava/util/List;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/io/UncheckedIOException  x3
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/nio/channels/AsynchronousChannel  x1
+- class not in rt  java/nio/file/AtomicMoveNotSupportedException  x1
+- class not in rt  java/nio/file/DirectoryIteratorException  x2
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/DirectoryStream$Filter  x2
+- class not in rt  java/nio/file/FileAlreadyExistsException  x5
+- class not in rt  java/nio/file/FileSystem  x14
+- class not in rt  java/nio/file/FileSystemAlreadyExistsException  x1
+- class not in rt  java/nio/file/FileSystemException  x6
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/NoSuchFileException  x4
+- class not in rt  java/nio/file/Path  x28
+- class not in rt  java/nio/file/PathMatcher  x1
+- class not in rt  java/nio/file/WatchEvent$Kind  x2
+- class not in rt  java/nio/file/WatchService  x1
+- class not in rt  java/nio/file/attribute/AclFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/AttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x5
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x27
+- class not in rt  java/nio/file/attribute/DosFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/FileAttribute  x4
+- class not in rt  java/nio/file/attribute/FileOwnerAttributeView  x7
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/nio/file/attribute/PosixFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/UserDefinedFileAttributeView  x1
+- class not in rt  java/nio/file/spi/FileSystemProvider  x28
+- class not in rt  java/util/Locale$Builder  x7
+- class not in rt  javax/inject/Provider  x264
+- class not in rt  javax/net/ssl/SNIHostName  x1

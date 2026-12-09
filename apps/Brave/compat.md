@@ -1,0 +1,70 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 2289 calls, 43 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x1705
+- fixed  java/lang/Boolean.hashCode(Z)I  x45
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x16
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x137
+- fixed  java/lang/Integer.max(II)I  x1
+- fixed  java/lang/Integer.min(II)I  x1
+- fixed  java/lang/Integer.sum(II)I  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x6
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x10
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x140
+- fixed  java/lang/Math.floorMod(II)I  x2
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x15
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;  x6
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x7
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x11
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x35
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x11
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x5
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x12
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x7
+- fixed  java/util/Comparator.comparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x3
+- fixed  java/util/Comparator.naturalOrder()Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x5
+- fixed  java/util/Comparator.thenComparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x12
+- fixed  java/util/HashMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x28
+- fixed  java/util/HashMap.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x6
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x12
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x23
+- fixed  java/util/Map$Entry.comparingByKey()Ljava/util/Comparator;  x1
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x5
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x3
+- fixed  java/util/concurrent/atomic/AtomicInteger.getAndUpdate(Llab/j8/function/IntUnaryOperator;)I  x3
+- fixed  java/util/concurrent/atomic/AtomicInteger.updateAndGet(Llab/j8/function/IntUnaryOperator;)I  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x4
+- NO HELPER  java/lang/Byte.toUnsignedInt(B)I  x3
+- NO HELPER  java/lang/Float.isFinite(F)Z  x4
+- NO HELPER  java/lang/Short.toUnsignedInt(S)I  x3
+- NO HELPER  java/lang/reflect/Method.getParameterCount()I  x2
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x1
+- NO HELPER  java/util/PriorityQueue.<init>(Ljava/util/Comparator;)V  x1
+- class not in rt  java/nio/file/Files  x7
+- class not in rt  java/nio/file/Path  x3
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x1
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/Clock  x2
+- class not in rt  java/time/Duration  x43
+- class not in rt  java/time/Instant  x7
+- class not in rt  java/time/LocalDate  x44
+- class not in rt  java/time/LocalDateTime  x3
+- class not in rt  java/time/OffsetDateTime  x1
+- class not in rt  java/time/ZoneId  x10
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x1
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x3
+- class not in rt  java/time/format/DateTimeFormatter  x2
+- class not in rt  java/time/temporal/ChronoUnit  x2
+- class not in rt  java/util/Locale$Builder  x12
+- class not in rt  java/util/concurrent/CompletableFuture  x46

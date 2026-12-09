@@ -1,0 +1,32 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 89 calls, 14 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x9
+- fixed  java/lang/Boolean.hashCode(Z)I  x20
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x18
+- fixed  java/lang/Integer.max(II)I  x2
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x15
+- fixed  java/lang/Math.toIntExact(J)I  x15
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- NO HELPER  java/util/Date.from(Ljava/time/Instant;)Ljava/util/Date;  x4
+- class not in rt  java/time/Duration  x1
+- class not in rt  java/time/Instant  x1
+- class not in rt  java/time/LocalDate  x1
+- class not in rt  java/time/LocalDateTime  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/time/MonthDay  x1
+- class not in rt  java/time/OffsetDateTime  x1
+- class not in rt  java/time/OffsetTime  x1
+- class not in rt  java/time/Period  x1
+- class not in rt  java/time/Year  x1
+- class not in rt  java/time/YearMonth  x1
+- class not in rt  java/time/ZoneId  x3
+- class not in rt  java/time/ZoneOffset  x1
+- class not in rt  java/time/ZonedDateTime  x9
+- class not in rt  java/time/format/DateTimeFormatter  x9

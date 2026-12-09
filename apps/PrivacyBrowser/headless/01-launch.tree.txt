@@ -1,0 +1,42 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#fffafafa
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+        view FitWindowsLinearLayout #action_bar_root [0,0 2289x1170]
+          view ContentFrameLayout [0,0 2289x1170]
+            view FrameLayout [0,0 2289x1170]
+              view FrameLayout #browser_framelayout [0,0 2289x1170]
+                canvas DrawerLayout #drawerlayout [0,0 2289x1170]
+                  canvas CoordinatorLayout #coordinatorlayout [0,0 2289x1170]
+                    view AppBarLayout #appbar_layout [0,0 2289x312]
+                      view Toolbar #toolbar [0,0 2289x168]
+                      view LinearLayout #tabs_linearlayout [0,168 264x144]
+                        image g5 [0,0 132x144] img=close.png
+                        hscroll TabLayout #tablayout [132,0 0x144]
+                          view fb0 [0,0 0x144]
+                        image g5 [132,0 132x144] img=add.png
+                    view SwipeRefreshLayout #swiperefreshlayout [0,312 2289x1170]
+                      view ViewPager2 #webview_viewpager2 [0,0 2289x1170]
+                        canvas vg0 [0,0 2289x1170]
+                view RelativeLayout #loading_filterlists_relativelayout [0,0 2289x1170]
+                  image g5 #privacy_browser_logo [760,201 768x768] img=privacy_browser_foreground.png
+                  label k6 #loading_filterlist_textview [1144,999 0x57]
+  label TextView [0,0 2289x1170] "The app hit an error (start com.stoutner.privacybrowser.activities.MainWebViewActivity):\n\njava.lang.NullPointerException: Cannot invoke "Object.getClass()" because "<local1>" is null\n	at com.stoutner.privacybrowser.activities.MainWebViewActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [30,204 72x72]
+image [162,204 72x72]
+image [760,201 768x768]
+text 'The app hit an error (start co' [48,142 1284x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 1326x33]
+text '	at com.stoutner.privacybrowse' [48,258 1327x33]
+text '	at android.app.Activity.perfo' [48,296 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,335 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,374 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,412 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,451 542x33]
+text '	at lab.droid.headless.Main.ma' [48,490 678x33]
+text '' [48,528 0x33]
+text '' [48,567 0x33]
+text 'Tap to dismiss.' [48,606 227x33]

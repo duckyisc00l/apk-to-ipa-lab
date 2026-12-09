@@ -1,0 +1,45 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view DrawerLayout #drawer_layout [0,0 1170x2289] bg=#ff5d80f0
+              view LinearLayout [0,0 1170x2289]
+                view AppBarLayout [0,0 1170x168] bg=#ff3f51b5
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ff3f51b5
+                    label ab [216,59 495x50] "Simple Solitaire Collection"
+                    image o [0,0 72x168]
+                    view ActionMenuView [1170,0 0x168]
+                view RelativeLayout [0,168 1170x2121]
+                  view View [0,0 1170x12]
+                  scroll ScrollView #scrollViewGameChooser [0,0 1170x2121]
+                    view TableLayout #tableLayoutGameChooser [0,0 1170x59]
+                      view TableRow [30,30 1110x293]
+                        image ImageView [0,0 278x293]
+                        image ImageView [278,0 278x293]
+                        image ImageView [556,0 277x293]
+                        image ImageView [833,0 277x293]
+                      view TableRow [1140,30 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                      view TableRow [1140,30 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                      view TableRow [1140,30 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                      view TableRow [1140,30 0x16777215]
+                        image ImageView [0,0 0x16777215]
+                        view FrameLayout [0,0 0x16777215]
+                        view FrameLayout [0,0 0x16777215]
+                        view FrameLayout [0,0 0x16777215]
+
+# drawn (screen position and size)
+text 'Simple Solitaire Collection' [216,56 494x42]

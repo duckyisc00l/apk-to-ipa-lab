@@ -1,0 +1,363 @@
+== org.osmdroid.views.MapView.<init>
+  public org.osmdroid.views.MapView(android.content.Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: aconst_null
+       4: aconst_null
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: aconst_null
+       4: aload_2
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aconst_null
+       4: invokespecial #123                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;)V
+       7: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aconst_null
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: invokestatic  #129                // Method org/osmdroid/config/Configuration.getInstance:()Lorg/osmdroid/config/IConfigurationProvider;
+       9: invokeinterface #135,  1          // InterfaceMethod org/osmdroid/config/IConfigurationProvider.isMapViewHardwareAccelerated:()Z
+      14: invokespecial #138                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;Z)V
+      17: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler, android.util.AttributeSet, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload         4
+       4: invokespecial #140                // Method android/view/ViewGroup."<init>":(Landroid/content/Context;Landroid/util/AttributeSet;)V
+       7: aload_0
+       8: dconst_0
+       9: putfield      #142                // Field mZoomLevel:D
+      12: aload_0
+      13: new           #144                // class java/util/concurrent/atomic/AtomicBoolean
+      16: dup
+      17: iconst_0
+      18: invokespecial #147                // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+      21: putfield      #149                // Field mIsAnimating:Ljava/util/concurrent/atomic/AtomicBoolean;
+      24: aload_0
+      25: new           #151                // class android/graphics/PointF
+      28: dup
+      29: invokespecial #152                // Method android/graphics/PointF."<init>":()V
+      32: putfield      #154                // Field mMultiTouchScaleInitPoint:Landroid/graphics/PointF;
+      35: aload_0
+      36: new           #156                // class org/osmdroid/util/GeoPoint
+      39: dup
+      40: dconst_0
+      41: dconst_0
+      42: invokespecial #159                // Method org/osmdroid/util/GeoPoint."<init>":(DD)V
+      45: putfield      #161                // Field mMultiTouchScaleGeoPoint:Lorg/osmdroid/util/GeoPoint;
+      48: aload_0
+      49: fconst_0
+      50: putfield      #163                // Field mapOrientation:F
+      53: aload_0
+      54: new           #165                // class android/graphics/Rect
+      57: dup
+      58: invokespecial #166                // Method android/graphics/Rect."<init>":()V
+      61: putfield      #168                // Field mInvalidateRect:Landroid/graphics/Rect;
+      64: aload_0
+      65: iconst_0
+      66: putfield      #170                // Field mTilesScaledToDpi:Z
+      69: aload_0
+      70: fconst_1
+      71: putfield      #172                // Field mTilesScaleFactor:F
+      74: aload_0
+      75: new           #174                // class android/graphics/Point
+      78: dup
+      79: invokespecial #175                // Method android/graphics/Point."<init>":()V
+      82: putfield      #177                // Field mRotateScalePoint:Landroid/graphics/Point;
+      85: aload_0
+      86: new           #174                // class android/graphics/Point
+      89: dup
+      90: invokespecial #175                // Method android/graphics/Point."<init>":()V
+      93: putfield      #179                // Field mLayoutPoint:Landroid/graphics/Point;
+      96: aload_0
+      97: new           #181                // class java/util/LinkedList
+     100: dup
+     101: invokespecial #182                // Method java/util/LinkedList."<init>":()V
+     104: putfield      #184                // Field mOnFirstLayoutListeners:Ljava/util/LinkedList;
+     107: aload_0
+     108: iconst_0
+     109: putfield      #186                // Field mLayoutOccurred:Z
+     112: aload_0
+     113: iconst_1
+     114: putfield      #188                // Field horizontalMapRepetitionEnabled:Z
+     117: aload_0
+     118: iconst_1
+     119: putfield      #190                // Field verticalMapRepetitionEnabled:Z
+     122: aload_0
+     123: new           #192                // class java/util/ArrayList
+     126: dup
+     127: invokespecial #193                // Method java/util/ArrayList."<init>":()V
+== org.osmdroid.views.MapView.<init>
+  public org.osmdroid.views.MapView(android.content.Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: aconst_null
+       4: aconst_null
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: aconst_null
+       4: aload_2
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aconst_null
+       4: invokespecial #123                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;)V
+       7: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aconst_null
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: invokestatic  #129                // Method org/osmdroid/config/Configuration.getInstance:()Lorg/osmdroid/config/IConfigurationProvider;
+       9: invokeinterface #135,  1          // InterfaceMethod org/osmdroid/config/IConfigurationProvider.isMapViewHardwareAccelerated:()Z
+      14: invokespecial #138                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;Z)V
+      17: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler, android.util.AttributeSet, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload         4
+       4: invokespecial #140                // Method android/view/ViewGroup."<init>":(Landroid/content/Context;Landroid/util/AttributeSet;)V
+       7: aload_0
+       8: dconst_0
+       9: putfield      #142                // Field mZoomLevel:D
+      12: aload_0
+      13: new           #144                // class java/util/concurrent/atomic/AtomicBoolean
+      16: dup
+      17: iconst_0
+      18: invokespecial #147                // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+      21: putfield      #149                // Field mIsAnimating:Ljava/util/concurrent/atomic/AtomicBoolean;
+      24: aload_0
+      25: new           #151                // class android/graphics/PointF
+      28: dup
+      29: invokespecial #152                // Method android/graphics/PointF."<init>":()V
+      32: putfield      #154                // Field mMultiTouchScaleInitPoint:Landroid/graphics/PointF;
+      35: aload_0
+      36: new           #156                // class org/osmdroid/util/GeoPoint
+      39: dup
+      40: dconst_0
+      41: dconst_0
+      42: invokespecial #159                // Method org/osmdroid/util/GeoPoint."<init>":(DD)V
+      45: putfield      #161                // Field mMultiTouchScaleGeoPoint:Lorg/osmdroid/util/GeoPoint;
+      48: aload_0
+      49: fconst_0
+      50: putfield      #163                // Field mapOrientation:F
+      53: aload_0
+      54: new           #165                // class android/graphics/Rect
+      57: dup
+      58: invokespecial #166                // Method android/graphics/Rect."<init>":()V
+      61: putfield      #168                // Field mInvalidateRect:Landroid/graphics/Rect;
+      64: aload_0
+      65: iconst_0
+      66: putfield      #170                // Field mTilesScaledToDpi:Z
+      69: aload_0
+      70: fconst_1
+      71: putfield      #172                // Field mTilesScaleFactor:F
+      74: aload_0
+      75: new           #174                // class android/graphics/Point
+      78: dup
+      79: invokespecial #175                // Method android/graphics/Point."<init>":()V
+      82: putfield      #177                // Field mRotateScalePoint:Landroid/graphics/Point;
+      85: aload_0
+      86: new           #174                // class android/graphics/Point
+      89: dup
+      90: invokespecial #175                // Method android/graphics/Point."<init>":()V
+      93: putfield      #179                // Field mLayoutPoint:Landroid/graphics/Point;
+      96: aload_0
+      97: new           #181                // class java/util/LinkedList
+     100: dup
+     101: invokespecial #182                // Method java/util/LinkedList."<init>":()V
+     104: putfield      #184                // Field mOnFirstLayoutListeners:Ljava/util/LinkedList;
+     107: aload_0
+     108: iconst_0
+     109: putfield      #186                // Field mLayoutOccurred:Z
+     112: aload_0
+     113: iconst_1
+     114: putfield      #188                // Field horizontalMapRepetitionEnabled:Z
+     117: aload_0
+     118: iconst_1
+     119: putfield      #190                // Field verticalMapRepetitionEnabled:Z
+     122: aload_0
+     123: new           #192                // class java/util/ArrayList
+     126: dup
+     127: invokespecial #193                // Method java/util/ArrayList."<init>":()V
+== org.osmdroid.views.MapView.<init>
+  public org.osmdroid.views.MapView(android.content.Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: aconst_null
+       4: aconst_null
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: aconst_null
+       4: aload_2
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aconst_null
+       4: invokespecial #123                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;)V
+       7: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aconst_null
+       5: invokespecial #118                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;)V
+       8: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: invokestatic  #129                // Method org/osmdroid/config/Configuration.getInstance:()Lorg/osmdroid/config/IConfigurationProvider;
+       9: invokeinterface #135,  1          // InterfaceMethod org/osmdroid/config/IConfigurationProvider.isMapViewHardwareAccelerated:()Z
+      14: invokespecial #138                // Method "<init>":(Landroid/content/Context;Lorg/osmdroid/tileprovider/MapTileProviderBase;Landroid/os/Handler;Landroid/util/AttributeSet;Z)V
+      17: return
+
+  public org.osmdroid.views.MapView(android.content.Context, org.osmdroid.tileprovider.MapTileProviderBase, android.os.Handler, android.util.AttributeSet, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload         4
+       4: invokespecial #140                // Method android/view/ViewGroup."<init>":(Landroid/content/Context;Landroid/util/AttributeSet;)V
+       7: aload_0
+       8: dconst_0
+       9: putfield      #142                // Field mZoomLevel:D
+      12: aload_0
+      13: new           #144                // class java/util/concurrent/atomic/AtomicBoolean
+      16: dup
+      17: iconst_0
+      18: invokespecial #147                // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+      21: putfield      #149                // Field mIsAnimating:Ljava/util/concurrent/atomic/AtomicBoolean;
+      24: aload_0
+      25: new           #151                // class android/graphics/PointF
+      28: dup
+      29: invokespecial #152                // Method android/graphics/PointF."<init>":()V
+      32: putfield      #154                // Field mMultiTouchScaleInitPoint:Landroid/graphics/PointF;
+      35: aload_0
+      36: new           #156                // class org/osmdroid/util/GeoPoint
+      39: dup
+      40: dconst_0
+      41: dconst_0
+      42: invokespecial #159                // Method org/osmdroid/util/GeoPoint."<init>":(DD)V
+      45: putfield      #161                // Field mMultiTouchScaleGeoPoint:Lorg/osmdroid/util/GeoPoint;
+      48: aload_0
+      49: fconst_0
+      50: putfield      #163                // Field mapOrientation:F
+      53: aload_0
+      54: new           #165                // class android/graphics/Rect
+      57: dup
+      58: invokespecial #166                // Method android/graphics/Rect."<init>":()V
+      61: putfield      #168                // Field mInvalidateRect:Landroid/graphics/Rect;
+      64: aload_0
+      65: iconst_0
+      66: putfield      #170                // Field mTilesScaledToDpi:Z
+      69: aload_0
+      70: fconst_1
+      71: putfield      #172                // Field mTilesScaleFactor:F
+      74: aload_0
+      75: new           #174                // class android/graphics/Point
+      78: dup
+      79: invokespecial #175                // Method android/graphics/Point."<init>":()V
+      82: putfield      #177                // Field mRotateScalePoint:Landroid/graphics/Point;
+      85: aload_0
+      86: new           #174                // class android/graphics/Point
+      89: dup
+      90: invokespecial #175                // Method android/graphics/Point."<init>":()V
+      93: putfield      #179                // Field mLayoutPoint:Landroid/graphics/Point;
+      96: aload_0
+      97: new           #181                // class java/util/LinkedList
+     100: dup
+     101: invokespecial #182                // Method java/util/LinkedList."<init>":()V
+     104: putfield      #184                // Field mOnFirstLayoutListeners:Ljava/util/LinkedList;
+     107: aload_0
+     108: iconst_0
+     109: putfield      #186                // Field mLayoutOccurred:Z
+     112: aload_0
+     113: iconst_1
+     114: putfield      #188                // Field horizontalMapRepetitionEnabled:Z
+     117: aload_0
+     118: iconst_1
+     119: putfield      #190                // Field verticalMapRepetitionEnabled:Z
+     122: aload_0
+     123: new           #192                // class java/util/ArrayList
+     126: dup
+     127: invokespecial #193                // Method java/util/ArrayList."<init>":()V

@@ -1,0 +1,109 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1441 calls, 15 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x1408
+- fixed  com/google/common/cache/LocalCache.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x3
+- fixed  com/google/common/collect/AbstractBiMap.replaceAll(Llab/j8/function/BiFunction;)V  x2
+- fixed  com/google/common/collect/Collections2$FilteredCollection.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  com/google/common/collect/HashBiMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  com/google/common/collect/ImmutableList.forEach(Llab/j8/function/Consumer;)V  x6
+- fixed  com/google/common/collect/RegularImmutableBiMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfDouble.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfInt.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfLong.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x8
+- NO HELPER  java/lang/Object.<init>(Landroid/app/Service;)V  x1
+- NO HELPER  java/lang/Object.<init>(Landroid/widget/Filter_IA;)V  x1
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Constructor.getAnnotatedParameterTypes()[Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Constructor.getAnnotatedReturnType()Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Method.getAnnotatedParameterTypes()[Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Method.getAnnotatedReturnType()Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Method.getParameters()[Ljava/lang/reflect/Parameter;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x3
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/io/UncheckedIOException  x4
+- class not in rt  java/lang/ClassValue  x5
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/lang/reflect/Parameter  x2
+- class not in rt  java/nio/channels/SeekableByteChannel  x6
+- class not in rt  java/nio/file/DirectoryIteratorException  x2
+- class not in rt  java/nio/file/DirectoryStream  x2
+- class not in rt  java/nio/file/FileSystem  x4
+- class not in rt  java/nio/file/FileSystemException  x6
+- class not in rt  java/nio/file/FileSystemLoopException  x1
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/Files  x49
+- class not in rt  java/nio/file/NoSuchFileException  x3
+- class not in rt  java/nio/file/Path  x14
+- class not in rt  java/nio/file/Paths  x2
+- class not in rt  java/nio/file/SecureDirectoryStream  x6
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/AclEntry  x1
+- class not in rt  java/nio/file/attribute/AclEntry$Builder  x5
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x8
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/nio/file/attribute/PosixFilePermissions  x2
+- class not in rt  java/nio/file/attribute/UserPrincipalLookupService  x1
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/time/Instant  x2
+- class not in rt  java/util/concurrent/CompletableFuture  x9
+- class not in rt  java/util/concurrent/CompletionException  x1
+- class not in rt  java/util/concurrent/CompletionStage  x2
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/annotation/processing/AbstractProcessor  x3
+- class not in rt  javax/annotation/processing/Filer  x2
+- class not in rt  javax/annotation/processing/Messager  x6
+- class not in rt  javax/annotation/processing/ProcessingEnvironment  x10
+- class not in rt  javax/annotation/processing/RoundEnvironment  x6
+- class not in rt  javax/lang/model/SourceVersion  x2
+- class not in rt  javax/lang/model/element/AnnotationMirror  x16
+- class not in rt  javax/lang/model/element/AnnotationValue  x11
+- class not in rt  javax/lang/model/element/AnnotationValueVisitor  x2
+- class not in rt  javax/lang/model/element/Element  x38
+- class not in rt  javax/lang/model/element/ElementKind  x16
+- class not in rt  javax/lang/model/element/ExecutableElement  x46
+- class not in rt  javax/lang/model/element/Name  x6
+- class not in rt  javax/lang/model/element/PackageElement  x4
+- class not in rt  javax/lang/model/element/TypeElement  x56
+- class not in rt  javax/lang/model/element/TypeParameterElement  x5
+- class not in rt  javax/lang/model/element/VariableElement  x7
+- class not in rt  javax/lang/model/type/ArrayType  x9
+- class not in rt  javax/lang/model/type/DeclaredType  x32
+- class not in rt  javax/lang/model/type/ErrorType  x1
+- class not in rt  javax/lang/model/type/ExecutableType  x17
+- class not in rt  javax/lang/model/type/IntersectionType  x2
+- class not in rt  javax/lang/model/type/NoType  x2
+- class not in rt  javax/lang/model/type/PrimitiveType  x1
+- class not in rt  javax/lang/model/type/TypeKind  x27
+- class not in rt  javax/lang/model/type/TypeMirror  x51
+- class not in rt  javax/lang/model/type/TypeVariable  x12
+- class not in rt  javax/lang/model/type/WildcardType  x15
+- class not in rt  javax/lang/model/util/AbstractElementVisitor8  x1
+- class not in rt  javax/lang/model/util/ElementFilter  x5
+- class not in rt  javax/lang/model/util/Elements  x7
+- class not in rt  javax/lang/model/util/SimpleAnnotationValueVisitor8  x12
+- class not in rt  javax/lang/model/util/SimpleElementVisitor8  x2
+- class not in rt  javax/lang/model/util/SimpleTypeVisitor8  x10
+- class not in rt  javax/lang/model/util/Types  x28
+- class not in rt  javax/microedition/khronos/egl/EGL10  x57
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x4
+- class not in rt  javax/tools/FileObject  x4

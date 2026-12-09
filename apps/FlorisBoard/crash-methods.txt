@@ -1,0 +1,109 @@
+== dev.patrickgold.florisboard.FlorisApplicationKt.florisApplication
+  public static final dev.patrickgold.florisboard.FlorisApplication florisApplication(android.content.Context);
+    Code:
+       0: aload_0
+       1: instanceof    #39                 // class dev/patrickgold/florisboard/FlorisApplication
+       4: ifeq          12
+       7: aload_0
+       8: checkcast     #39                 // class dev/patrickgold/florisboard/FlorisApplication
+      11: areturn
+      12: aload_0
+      13: instanceof    #53                 // class android/content/ContextWrapper
+      16: ifeq          61
+      19: aload_0
+      20: checkcast     #53                 // class android/content/ContextWrapper
+      23: astore_0
+      24: aload_0
+      25: invokevirtual #57                 // Method android/content/ContextWrapper.getBaseContext:()Landroid/content/Context;
+      28: ifnull        45
+      31: aload_0
+      32: invokevirtual #57                 // Method android/content/ContextWrapper.getBaseContext:()Landroid/content/Context;
+      35: astore_0
+      36: aload_0
+      37: ldc           #59                 // String getBaseContext(...)
+      39: invokestatic  #62                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      42: goto          0
+      45: getstatic     #16                 // Field FlorisApplicationReference:Ljava/lang/ref/WeakReference;
+      48: invokevirtual #68                 // Method java/lang/ref/Reference.get:()Ljava/lang/Object;
+      51: astore_0
+      52: aload_0
+      53: invokestatic  #71                 // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+      56: aload_0
+      57: checkcast     #39                 // class dev/patrickgold/florisboard/FlorisApplication
+      60: areturn
+      61: aload_0
+      62: invokevirtual #76                 // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+      65: astore_0
+      66: aload_0
+      67: ldc           #78                 // String null cannot be cast to non-null type dev.patrickgold.florisboard.FlorisApplication
+      69: invokestatic  #80                 // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)V
+      72: aload_0
+      73: checkcast     #39                 // class dev/patrickgold/florisboard/FlorisApplication
+      76: astore_0
+      77: goto          83
+      80: astore_0
+      81: aconst_null
+      82: astore_0
+      83: aload_0
+      84: astore_1
+      85: aload_0
+      86: ifnonnull     105
+      89: getstatic     #16                 // Field FlorisApplicationReference:Ljava/lang/ref/WeakReference;
+      92: invokevirtual #68                 // Method java/lang/ref/Reference.get:()Ljava/lang/Object;
+      95: astore_0
+      96: aload_0
+      97: invokestatic  #71                 // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+     100: aload_0
+     101: checkcast     #39                 // class dev/patrickgold/florisboard/FlorisApplication
+     104: astore_1
+     105: aload_1
+     106: areturn
+    Exception table:
+       from    to  target type
+          61    77    80   any
+
+== dev.patrickgold.florisboard.FlorisApplicationKt.appContext
+  public static final kotlin.InitializedLazyImpl appContext(android.content.Context);
+    Code:
+       0: aload_0
+       1: ldc           #20                 // String <this>
+       3: invokestatic  #26                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: new           #28                 // class kotlin/InitializedLazyImpl
+       9: dup
+      10: aload_0
+      11: invokestatic  #32                 // Method florisApplication:(Landroid/content/Context;)Ldev/patrickgold/florisboard/FlorisApplication;
+      14: invokespecial #35                 // Method kotlin/InitializedLazyImpl."<init>":(Ldev/patrickgold/florisboard/FlorisApplication;)V
+      17: areturn
+
+== dev.patrickgold.florisboard.app.FlorisAppActivity.<init>
+  public dev.patrickgold.florisboard.app.FlorisAppActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #62                 // Method androidx/activity/ComponentActivity."<init>":()V
+       4: getstatic     #68                 // Field dev/patrickgold/florisboard/app/AppPrefsKt.FlorisPreferenceStore:Lcoil3/ImageLoader$Builder;
+       7: astore_1
+       8: aload_0
+       9: aload_0
+      10: invokestatic  #74                 // Method dev/patrickgold/florisboard/FlorisApplicationKt.appContext:(Landroid/content/Context;)Lkotlin/InitializedLazyImpl;
+      13: putfield      #76                 // Field appContext$delegate:Lkotlin/InitializedLazyImpl;
+      16: aload_0
+      17: aload_0
+      18: invokestatic  #80                 // Method dev/patrickgold/florisboard/FlorisApplicationKt.cacheManager:(Landroid/content/Context;)Lkotlin/SynchronizedLazyImpl;
+      21: putfield      #82                 // Field cacheManager$delegate:Lkotlin/SynchronizedLazyImpl;
+      24: aload_0
+      25: getstatic     #88                 // Field dev/patrickgold/florisboard/app/AppTheme.AUTO:Ldev/patrickgold/florisboard/app/AppTheme;
+      28: invokestatic  #94                 // Method androidx/compose/runtime/AnchoredGroupPath.mutableStateOf$default:(Ljava/lang/Object;)Landroidx/compose/runtime/ParcelableSnapshotMutableState;
+      31: putfield      #96                 // Field appTheme$delegate:Landroidx/compose/runtime/ParcelableSnapshotMutableState;
+      34: aload_0
+      35: iconst_1
+      36: putfield      #98                 // Field showAppIcon:Z
+      39: aload_0
+      40: aload_0
+      41: invokestatic  #94                 // Method androidx/compose/runtime/AnchoredGroupPath.mutableStateOf$default:(Ljava/lang/Object;)Landroidx/compose/runtime/ParcelableSnapshotMutableState;
+      44: putfield      #100                // Field resourcesContext$delegate:Landroidx/compose/runtime/ParcelableSnapshotMutableState;
+      47: aload_0
+      48: aconst_null
+      49: invokestatic  #94                 // Method androidx/compose/runtime/AnchoredGroupPath.mutableStateOf$default:(Ljava/lang/Object;)Landroidx/compose/runtime/ParcelableSnapshotMutableState;
+      52: putfield      #102                // Field intentToBeHandled$delegate:Landroidx/compose/runtime/ParcelableSnapshotMutableState;
+      55: return
+

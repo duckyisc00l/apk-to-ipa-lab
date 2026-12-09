@@ -1,0 +1,80 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 2012 calls, 36 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x117
+- fixed  de/siegmar/fastcsv/reader/CsvReader.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x937
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x19
+- fixed  java/lang/Integer.compareUnsigned(II)I  x5
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x555
+- fixed  java/lang/Integer.min(II)I  x1
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x14
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x309
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x3
+- fixed  java/lang/Math.floorDiv(JJ)J  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x3
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x3
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x3
+- fixed  java/util/HashMap.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/Iterator.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/LinkedHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x7
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/Map.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x6
+- fixed  java/util/concurrent/ConcurrentMap.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/atomic/AtomicReference.updateAndGet(Llab/j8/function/UnaryOperator;)Ljava/lang/Object;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x1
+- NO HELPER  java/lang/Long.parseUnsignedLong(Ljava/lang/String;I)J  x1
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2
+- NO HELPER  java/lang/invoke/MethodHandle.invoke(Ljava/nio/MappedByteBuffer;)V  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.findVirtual(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflect(Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;  x2
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.dropArguments(Ljava/lang/invoke/MethodHandle;I[Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.foldArguments(Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodHandle;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x4
+- NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x1
+- NO HELPER  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x2
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/io/UncheckedIOException  x5
+- class not in rt  java/nio/file/Files  x3
+- class not in rt  java/nio/file/Paths  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/Duration  x35
+- class not in rt  java/time/Instant  x85
+- class not in rt  java/time/LocalDate  x43
+- class not in rt  java/time/LocalDateTime  x88
+- class not in rt  java/time/OffsetDateTime  x35
+- class not in rt  java/time/ZoneId  x21
+- class not in rt  java/time/ZoneOffset  x1
+- class not in rt  java/time/ZonedDateTime  x34
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x2
+- class not in rt  java/time/format/DateTimeFormatter  x29
+- class not in rt  java/time/temporal/ChronoUnit  x16
+- class not in rt  java/time/zone/ZoneRules  x1
+- class not in rt  java/util/Base64  x14
+- class not in rt  java/util/Base64$Decoder  x8
+- class not in rt  java/util/Base64$Encoder  x10
+- class not in rt  java/util/Locale$Builder  x4
+- class not in rt  java/util/concurrent/CompletableFuture  x7
+- class not in rt  java/util/concurrent/ConcurrentHashMap$KeySetView  x3

@@ -1,0 +1,17 @@
+== msi.m
+  public static q21 m(com.google.android.gms.common.api.Status);
+    Code:
+       0: aload_0
+       1: getfield      #1756               // Field com/google/android/gms/common/api/Status.Y:Landroid/app/PendingIntent;
+       4: ifnull        16
+       7: new           #1758               // class xli
+      10: dup
+      11: aload_0
+      12: invokespecial #1761               // Method xli."<init>":(Lcom/google/android/gms/common/api/Status;)V
+      15: areturn
+      16: new           #1763               // class q21
+      19: dup
+      20: aload_0
+      21: invokespecial #1764               // Method q21."<init>":(Lcom/google/android/gms/common/api/Status;)V
+      24: areturn
+

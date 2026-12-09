@@ -1,0 +1,44 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff9f9ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout #root_view [0,0 1170x2289] bg=#fff9f9ff
+              view FragmentContainerView #main_host_container [0,0 1170x2289]
+                view FragmentContainerView #main_host_container [0,0 1170x2289]
+                  view LinearLayout #player_fragment [0,0 1170x2289]
+                    canvas CoordinatorLayout [0,0 1170x2289] bg=#fff9f9ff
+                      canvas RecyclerView #station_list [0,0 1170x2289]
+                        view ConstraintLayout [0,0 1170x240]
+                          button MaterialButton #card_add_new_station [24,48 752x144] "ADD NEW STATION"
+                            image [48,45 54x54] img=ic_add_18dp.png
+                          button MaterialButton #card_settings [800,48 346x144] "SETTINGS"
+                            image [48,45 54x54] img=ic_settings_18dp.png
+                      view ConstraintLayout #onboarding_layout [0,0 1170x1171]
+                        label MaterialTextView #onboarding_headline [406,288 360x85] "Get started"
+                        image d7 #arrow_left [238,295 72x72] img=ic_arrow_upward_24dp.png tint=#ff191c20
+                        image d7 #arrow_right [862,295 72x72] img=ic_arrow_upward_24dp.png tint=#ff191c20
+                        image d7 #app_icon [478,517 216x216] drawn
+                        label MaterialTextView #app_name [393,781 386x99] "Transistor"
+                        label MaterialTextView #app_description [504,880 164x43] "Radio App"
+                        label MaterialTextView #rodriguez_quote_1 [315,1067 542x50] "It started out with butterflies"
+                        label MaterialTextView #rodriguez_quote_2 [385,1117 402x50] "On a velvet afternoon"
+                        canvas Group #onboarding_quote_views [0,0 0x0]
+              view MaterialCardView #player_card [24,2241 1122x0]
+                view ConstraintLayout [0,0 1122x0]
+
+# drawn (screen position and size)
+text 'ADD NEW STATION' [242,92 371x42]
+image [72,93 54x54]
+text 'SETTINGS' [902,92 196x42]
+image [848,93 54x54]
+text 'Get started' [406,283 359x72]
+image [238,295 72x72]
+image [862,295 72x72]
+image [424,463 324x324]
+image [424,463 324x324]
+text 'Transistor' [393,775 385x84]
+text 'Radio App' [504,877 164x36]
+text 'It started out with butterflie' [315,1064 541x42]
+text 'On a velvet afternoon' [385,1114 399x42]

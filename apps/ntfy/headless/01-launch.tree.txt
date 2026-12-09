@@ -1,0 +1,35 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout [0,0 1170x2289]
+              view AppBarLayout #app_bar_drawer [0,0 1170x192] bg=#ff338574
+                view MaterialToolbar #toolbar [0,0 1170x192]
+                  canvas ActionMenuView [1050,12 120x168]
+                    label ActionMenuItemView #main_menu_notifications_enabled [0,36 120x96]
+                      image [24,12 72x72] img=ic_notifications_white_24dp.png tint=#ffffffff
+                    image OverflowMenuButton [120,84 0x0]
+                  label AppCompatTextView [48,57 529x78] "Subscribed topics"
+              view ConstraintLayout [0,192 1170x2049]
+                view LinearLayout #main_no_subscriptions [0,565 1170x680]
+                  image AppCompatImageView #main_no_subscriptions_image [0,0 1170x144] img=ic_sms_gray_48dp.png
+                  label MaterialTextView #main_no_subscriptions_text [0,144 1140x159] "It looks like you don't have any subscriptions yet."
+                  label MaterialTextView #main_how_to_intro [150,363 870x197] "Click the + to create or subscribe to a topic. Afterwards you receive notifications on your device when sending messages via PUT or POST."
+                  label MaterialTextView #main_how_to_link [150,581 870x99] "Detailed instructions available on ntfy.sh, and in the docs."
+                image FloatingActionButton #fab [930,1809 168x168] img=ic_add_black_24dp.png tint=#ffffffff
+
+# drawn (screen position and size)
+image [1074,60 72x72]
+text 'Subscribed topics' [48,52 528x66]
+image [513,757 144x144]
+text 'It looks like you don't have a' [150,928 839x42]
+text 'yet.' [536,977 68x42]
+text 'Click the + to create or subsc' [150,1117 815x42]
+text 'Afterwards you receive notific' [150,1166 830x42]
+text 'device when sending messages v' [150,1215 800x42]
+text 'POST.' [150,1265 115x42]
+text 'Detailed instructions availabl' [150,1335 857x42]
+text 'in the docs.' [150,1384 219x42]
+image [978,2049 72x72]

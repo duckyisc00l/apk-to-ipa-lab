@@ -1,0 +1,84 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff303030
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              view ConstraintLayout #main_content [0,0 1170x2289]
+                view AppBarLayout #appbar [0,0 1170x168]
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ff607d8b
+                    label AppCompatTextView [216,59 192x50] "AnyMemo"
+                    image AppCompatImageButton [0,0 72x168] img=ic_menu.png tint=#ffffffff
+                    canvas ActionMenuView [1170,0 0x168]
+                      image OverflowMenuButton [0,84 0x0]
+                view FrameLayout #page_fragment_container [0,168 1170x1953]
+                  view FrameLayout [0,0 1170x1953]
+                    canvas RecyclerView #recent_open_list [0,0 1170x1953]
+                      view FrameLayout [0,0 1170x264]
+                        view LinearLayout [0,0 1170x264]
+                          image AppCompatImageView #open_screen_db_icon [30,72 120x120] img=database.png tint=#ffffffff
+                          view LinearLayout [168,60 789x109]
+                            label AppCompatTextView #recent_item_filename [0,0 789x50] "french-body-parts.db"
+                            label AppCompatTextView #recent_item_info [0,59 789x50] "Total:28 New:28 Rev:0"
+                          button AppCompatButton #recent_item_more_button [957,60 213x144] "MORE" bg=#ffd6d7d7
+                    image FloatingActionButton #import_fab [954,1737 168x168] img=import_icon.png tint=#ffffffff
+                view BottomNavigationView #bottom_navigation [0,2121 1170x168]
+                  view BottomNavigationMenuView [7,9 1156x149]
+                    view BottomNavigationItemView #recent_tab_menu [0,0 289x149] bg=#ff607d8b
+                      view LinearLayout #navigation_bar_item_content_container [78,24 133x125]
+                        view FrameLayout #navigation_bar_item_icon_container [30,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=clock.png tint=#ffffffff
+                        view BaselineLayout #navigation_bar_item_labels_group [0,75 133x50]
+                          label AppCompatTextView #navigation_bar_item_large_label_view [0,0 133x50] "Recent"
+                    view BottomNavigationItemView #open_tab_menu [289,0 289x149] bg=#ff607d8b
+                      view LinearLayout #navigation_bar_item_content_container [108,38 72x72]
+                        view FrameLayout #navigation_bar_item_icon_container [0,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=cabinet.png tint=#ffffffff
+                    view BottomNavigationItemView #download_tab_menu [578,0 289x149] bg=#ff607d8b
+                      view LinearLayout #navigation_bar_item_content_container [108,38 72x72]
+                        view FrameLayout #navigation_bar_item_icon_container [0,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=download_tab.png tint=#ffffffff
+                    view BottomNavigationItemView #misc_tab_menu [867,0 289x149] bg=#ff607d8b
+                      view LinearLayout #navigation_bar_item_content_container [108,38 72x72]
+                        view FrameLayout #navigation_bar_item_icon_container [0,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=misc.png tint=#ffffffff
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,756 1002x776] bg=#ffffffff
+      view LinearLayout [0,0 1002x776]
+        view FrameLayout [0,0 1002x776]
+          view LinearLayout [0,0 1002x776]
+            label TextView [0,60 1002x107] "New version installed"
+            scroll ScrollView #linke_alertscrollView [0,167 1002x417]
+              label AppCompatTextView #link_alert_message [42,6 930x375] "See graphical guide of new features, please click version history button. or visit official website:https://anymemo.org/versions-viewIMPORTANT: Due to new Android Storage access permissions, database files are now stored internally in the AnyMemo app. Click here to import your original AnyMemo folder."
+            view LinearLayout [0,584 1002x168]
+              button Button [331,24 455x144] "VERSION HISTORY"
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+text 'AnyMemo' [216,56 191x42]
+image [0,48 72x72]
+image [30,240 120x120]
+text 'french-body-parts.db' [168,225 402x42]
+text 'Total:28 New:28 Rev:0' [168,284 421x42]
+text 'MORE' [1005,272 117x42]
+image [1002,1953 72x72]
+image [115,2154 72x72]
+text 'Recent' [85,2226 133x42]
+image [404,2168 72x72]
+image [693,2168 72x72]
+image [982,2168 72x72]
+text 'New version installed' [156,812 582x60]
+text 'See graphical guide of new fea' [141,941 815x42]
+text 'click version history button. ' [141,990 798x42]
+text 'website:https://anymemo.org/ve' [141,1039 887x42]
+text 'PORTANT: Due to new Android St' [141,1089 875x42]
+text 'permissions, database files ar' [141,1138 809x42]
+text 'internally in the AnyMemo app.' [141,1187 824x42]
+text 'import your original AnyMemo f' [141,1236 700x42]
+text 'VERSION HISTORY' [463,1408 359x42]
+text 'OK' [938,1408 56x42]

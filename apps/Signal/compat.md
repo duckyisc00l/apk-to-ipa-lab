@@ -1,0 +1,44 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1460 calls, 10 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x1423
+- fixed  j$/util/e0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/i0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/m0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x5
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x24
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- NO HELPER  java/nio/channels/DatagramChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/DatagramChannel;  x1
+- NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x2
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- NO HELPER  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/nio/file/Files  x11
+- class not in rt  java/nio/file/Path  x3
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/security/cert/PKIXRevocationChecker  x4
+- class not in rt  java/time/Instant  x2
+- class not in rt  java/util/concurrent/CompletableFuture  x28
+- class not in rt  java/util/concurrent/CompletionStage  x5
+- class not in rt  javax/inject/Provider  x286
+- class not in rt  javax/microedition/khronos/egl/EGL10  x57
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x3
+- class not in rt  javax/naming/directory/DirContext  x2
+- class not in rt  javax/naming/directory/InitialDirContext  x1
+- class not in rt  javax/net/ssl/ExtendedSSLSession  x1
+- class not in rt  javax/net/ssl/SNIHostName  x3
+- class not in rt  javax/net/ssl/SNIMatcher  x1
+- class not in rt  javax/net/ssl/SNIServerName  x1
+- class not in rt  javax/net/ssl/X509ExtendedTrustManager  x7

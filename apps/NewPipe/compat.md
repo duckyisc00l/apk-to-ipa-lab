@@ -1,0 +1,68 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 729 calls, 11 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x704
+- fixed  j$/util/e0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/i0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/m0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/String.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x6
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x10
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.findStatic(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x91
+- NO HELPER  java/lang/invoke/MethodHandles.constant(Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.dropArguments(Ljava/lang/invoke/MethodHandle;ILjava/util/List;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.insertArguments(Ljava/lang/invoke/MethodHandle;I[Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x6
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x8
+- NO HELPER  java/lang/invoke/MethodHandles.permuteArguments(Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;[I)Ljava/lang/invoke/MethodHandle;  x4
+- NO HELPER  java/lang/invoke/MethodType.changeReturnType(Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x6
+- NO HELPER  java/lang/invoke/MethodType.insertParameterTypes(I[Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x1
+- NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x5
+- NO HELPER  java/lang/invoke/MethodType.parameterList()Ljava/util/List;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x1
+- NO HELPER  java/net/HttpURLConnection.getContentLengthLong()J  x1
+- NO HELPER  java/security/Principal.implies(Ljavax/security/auth/Subject;)Z  x3
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/beans/BeanDescriptor  x1
+- class not in rt  java/beans/BeanInfo  x2
+- class not in rt  java/beans/Introspector  x1
+- class not in rt  java/beans/PropertyDescriptor  x3
+- class not in rt  java/io/UncheckedIOException  x9
+- class not in rt  java/nio/channels/AsynchronousChannel  x1
+- class not in rt  java/nio/file/AtomicMoveNotSupportedException  x1
+- class not in rt  java/nio/file/DirectoryIteratorException  x4
+- class not in rt  java/nio/file/DirectoryStream  x2
+- class not in rt  java/nio/file/DirectoryStream$Filter  x2
+- class not in rt  java/nio/file/FileAlreadyExistsException  x5
+- class not in rt  java/nio/file/FileSystem  x14
+- class not in rt  java/nio/file/FileSystemAlreadyExistsException  x1
+- class not in rt  java/nio/file/FileSystemException  x7
+- class not in rt  java/nio/file/FileSystemNotFoundException  x1
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/NoSuchFileException  x4
+- class not in rt  java/nio/file/Path  x28
+- class not in rt  java/nio/file/PathMatcher  x1
+- class not in rt  java/nio/file/WatchEvent$Kind  x2
+- class not in rt  java/nio/file/WatchService  x1
+- class not in rt  java/nio/file/attribute/AclFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/AttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x5
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x27
+- class not in rt  java/nio/file/attribute/DosFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/FileAttribute  x4
+- class not in rt  java/nio/file/attribute/FileOwnerAttributeView  x7
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/nio/file/attribute/PosixFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/UserDefinedFileAttributeView  x1
+- class not in rt  java/nio/file/spi/FileSystemProvider  x28
+- class not in rt  java/util/concurrent/locks/StampedLock  x27
+- class not in rt  javax/script/AbstractScriptEngine  x1
+- class not in rt  javax/script/Bindings  x6
+- class not in rt  javax/script/CompiledScript  x1
+- class not in rt  javax/script/ScriptContext  x5
+- class not in rt  javax/script/ScriptException  x12
+- class not in rt  javax/script/SimpleBindings  x1

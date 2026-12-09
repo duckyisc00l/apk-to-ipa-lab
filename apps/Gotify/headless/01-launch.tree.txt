@@ -1,0 +1,21 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView [0,0 1170x2289]
+              view ConstraintLayout [0,0 1170x2289]
+                button MaterialButton #open_logs [0,0 202x120] "LOGS"
+                image AppCompatImageView #gotify_logo_image [24,48 1146x540] img=gotify.png
+                view TextInputLayout #gotify_url [165,636 840x160]
+                  view FrameLayout [0,16 840x144]
+                    edit TextInputEditText #gotify_url_editext [0,0 840x144] hint=""
+                button MaterialButton #checkurl [165,820 666x144] "CHECK URL"
+                image AppCompatImageButton #advanced_settings [855,856 150x72] img=ic_settings.png
+
+# drawn (screen position and size)
+text 'LOGS' [48,26 106x42]
+image [264,48 666x540]
+text 'CHECK URL' [388,864 220x42]
+image [894,856 72x72]

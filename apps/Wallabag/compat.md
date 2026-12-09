@@ -1,0 +1,61 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 240 calls, 10 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x227
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- NO HELPER  java/lang/Object.<init>(Landroid/app/Service;)V  x1
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x1
+- NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1
+- NO HELPER  java/util/Date.from(Ljava/time/Instant;)Ljava/util/Date;  x1
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- NO HELPER  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- class not in rt  java/lang/ClassValue  x1
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/FileSystem  x3
+- class not in rt  java/nio/file/FileSystemException  x4
+- class not in rt  java/nio/file/FileSystemLoopException  x1
+- class not in rt  java/nio/file/Files  x47
+- class not in rt  java/nio/file/NoSuchFileException  x2
+- class not in rt  java/nio/file/Path  x12
+- class not in rt  java/nio/file/Paths  x2
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x8
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/security/cert/PKIXRevocationChecker  x2
+- class not in rt  java/time/Duration  x6
+- class not in rt  java/time/Instant  x4
+- class not in rt  java/util/concurrent/CompletableFuture  x6
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/net/ssl/ExtendedSSLSession  x2
+- class not in rt  javax/net/ssl/SNIHostName  x2
+- class not in rt  javax/net/ssl/SNIMatcher  x1
+- class not in rt  javax/net/ssl/SNIServerName  x1
+- class not in rt  javax/net/ssl/X509ExtendedTrustManager  x7

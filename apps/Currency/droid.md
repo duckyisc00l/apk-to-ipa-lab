@@ -1,0 +1,58 @@
+# Android-lite: Currency
+
+android.jar: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+dex2jar: 1 dex files -> 328 classes
+ctorfix: 0 methods with mixed-up value kinds repaired, 0 with too small a max stack
+ctorfix: 0 constructors put back in 0 classes
+app classes: 328 (dropped 0 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 0
+compat: 0 missing methods rewritten, 0 without helper, 0 classes absent from the rt
+java resources: 1 files from the APK added to app.jar
+coverage: 99.3% (4803 of 4839 framework uses), 7 missing classes, 1 missing members
+## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)
+- android.preference.PreferenceFragment (15)
+- android.preference.ListPreference (8)
+- android.widget.PopupMenu (4)
+- android.preference.PreferenceScreen (3)
+- android.preference.DialogPreference (2)
+- android.preference.Preference (2)
+- android.os.ParcelFormatException (1)
+
+## Missing methods and fields in classes the runtime has (uses)
+- android.widget.EditText.getEditableText()Landroid/text/Editable; (1)
+
+## Missing uses by package
+- android.preference: 30
+- android.widget: 5
+- android.os: 1
+autostub: 10 classes generated (11 overrides inherited from the runtime), 1 members added
+
+## Linux test run (headless Android-lite)
+exit 0
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 24 views measured
+- one-view relayout: 0.05 ms, 15 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start org.billthefarmer.currency density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+```
+
+## Not covered yet: Android parts the app called while running (calls)
+- none: everything it called on the test run is covered

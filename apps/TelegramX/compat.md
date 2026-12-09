@@ -1,0 +1,21 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 346 calls, 7 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x330
+- fixed  j$/util/g0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/k0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/o0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- NO HELPER  java/util/Locale.of(Ljava/lang/String;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Locale.of(Ljava/lang/String;Ljava/lang/String;)Ljava/util/Locale;  x1
+- NO HELPER  java/util/Locale.of(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Locale;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/nio/file/Files  x1
+- class not in rt  java/nio/file/Paths  x1
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/util/Locale$Builder  x5
+- class not in rt  javax/microedition/khronos/egl/EGL10  x94
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x6
+- class not in rt  javax/microedition/khronos/opengles/GL10  x6

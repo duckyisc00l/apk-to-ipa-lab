@@ -1,0 +1,25 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289] bg=#fffffbff
+              image AppCompatImageButton #menu_icon [1098,0 72x72] img=ic_more.png tint=#de000000
+              view TextInputLayout #login_instance_layout [72,947 1026x215]
+                view FrameLayout [0,16 1026x144]
+                  edit MaterialAutoCompleteTextView #login_instance [0,0 1026x144]
+                view LinearLayout [0,160 1026x55]
+                  view FrameLayout [12,12 1002x43]
+                    label AppCompatTextView #textinput_helper_text [0,0 1002x43] "E.g.: mastodon.social"
+              button MaterialButton #continue_button [453,1198 265x144] "Continue"
+              label MaterialTextView #no_account_q [72,2156 439x50] "Don't have an account?"
+              button MaterialButton #no_account_a [526,2109 501x144] "JOIN THE FEDIVERSE"
+
+# drawn (screen position and size)
+image [1098,0 72x72]
+text 'E.g.: mastodon.social' [84,1116 347x36]
+text 'Continue' [501,1242 170x42]
+text 'Don't have an account?' [72,2153 437x42]
+text 'JOIN THE FEDIVERSE' [574,2153 405x42]

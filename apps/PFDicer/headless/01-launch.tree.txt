@@ -1,0 +1,24 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff9f9fc
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view LinearLayout [0,0 1170x2289] bg=#ff0274b2
+                  label MaterialTextView [383,-15 403x106] "Welcome!"
+                  view GridLayout #images [0,91 1170x2183]
+                    image ImageView [0,0 0x0] img=ic_splash.png
+                  label MaterialTextView [10,2304 1150x0] "Choose the number of dice of adjusting the slider. Roll the dice by pressing the button or shaking the smartphone."
+              view LinearLayout #layoutDots [0,2139 1170x90]
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button Button #btn_next [940,2145 206x144] "OKAY" bg=#ff0274b2
+
+# drawn (screen position and size)
+text 'Welcome!' [383,-21 402x90]
+image [0,91 0x0]
+text 'Choose the number of dice of a' [130,2216 914x48]
+text 'slider. Roll the dice by press' [146,2272 885x48]
+text 'or shaking the smartphone.' [296,2329 581x48]
+text 'OKAY' [988,2189 110x42]

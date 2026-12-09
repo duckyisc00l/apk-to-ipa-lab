@@ -1,0 +1,56 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 376 calls, 20 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x27
+- fixed  java/lang/Boolean.hashCode(Z)I  x22
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x96
+- fixed  java/lang/Integer.max(II)I  x2
+- fixed  java/lang/Integer.toUnsignedLong(I)J  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x14
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x171
+- fixed  java/lang/Math.toIntExact(J)I  x15
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x8
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x23
+- NO HELPER  java/lang/Byte.toUnsignedInt(B)I  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x18
+- class not in rt  java/awt/Graphics2D  x2
+- class not in rt  java/awt/Image  x3
+- class not in rt  java/awt/geom/AffineTransform  x2
+- class not in rt  java/awt/image/BufferedImage  x4
+- class not in rt  java/nio/channels/SeekableByteChannel  x143
+- class not in rt  java/nio/file/Files  x25
+- class not in rt  java/nio/file/Path  x29
+- class not in rt  java/nio/file/Paths  x4
+- class not in rt  java/nio/file/attribute/AclFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x1
+- class not in rt  java/nio/file/attribute/FileOwnerAttributeView  x1
+- class not in rt  java/nio/file/attribute/PosixFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/PosixFileAttributes  x3
+- class not in rt  java/nio/file/attribute/PosixFilePermissions  x1
+- class not in rt  java/time/Duration  x5
+- class not in rt  java/time/Instant  x3
+- class not in rt  java/time/LocalDate  x4
+- class not in rt  java/time/LocalDateTime  x3
+- class not in rt  java/time/LocalTime  x5
+- class not in rt  java/time/MonthDay  x3
+- class not in rt  java/time/OffsetDateTime  x3
+- class not in rt  java/time/OffsetTime  x3
+- class not in rt  java/time/Period  x4
+- class not in rt  java/time/Year  x2
+- class not in rt  java/time/YearMonth  x3
+- class not in rt  java/time/ZoneId  x2
+- class not in rt  java/time/ZoneOffset  x2
+- class not in rt  java/time/ZonedDateTime  x4
+- class not in rt  javax/imageio/ImageIO  x9
+- class not in rt  javax/imageio/ImageWriter  x2
+- class not in rt  javax/swing/filechooser/FileFilter  x1

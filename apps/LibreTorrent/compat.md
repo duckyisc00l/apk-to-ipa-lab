@@ -1,0 +1,37 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 228 calls, 31 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x37
+- fixed  java/lang/Boolean.hashCode(Z)I  x10
+- fixed  java/lang/Boolean.logicalOr(ZZ)Z  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x34
+- fixed  java/lang/Integer.sum(II)I  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x12
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x12
+- fixed  java/lang/Math.floorDiv(JJ)J  x11
+- fixed  java/lang/Math.floorMod(JJ)J  x12
+- fixed  java/lang/Math.multiplyExact(JJ)J  x22
+- fixed  java/lang/Math.subtractExact(JJ)J  x2
+- fixed  java/lang/Math.toIntExact(J)I  x16
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x5
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x22
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.thenComparing(Ljava/util/Comparator;)Ljava/util/Comparator;  x2
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x10
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;  x1
+- class not in rt  java/io/UncheckedIOException  x1
+- class not in rt  java/util/concurrent/ConcurrentHashMap$KeySetView  x6
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1

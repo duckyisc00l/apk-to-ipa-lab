@@ -1,0 +1,69 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_frame [0,0 1170x2289] bg=#ffe5eae8
+              view NestedScrollView #mainScrollView [0,0 1170x2289]
+                view LinearLayout [0,0 1170x2289]
+                  view LinearLayout #top_row [0,72 1170x264]
+                    view MaterialCardView [48,48 216x216]
+                      image u9 #appLogo [0,0 216x216] img=gitnex.png
+                    label MaterialTextView [282,165 253x99] "GitNex"
+                  view MaterialCardView #card_view [48,384 1074x1784]
+                    view LinearLayout [0,0 1074x1784]
+                      view TextInputLayout #providerSpinnerLayout [48,84 978x160]
+                        view FrameLayout [0,16 978x144]
+                          edit k91 #providerSpinner [0,0 978x144] "Gitea"
+                          view nd0 [822,0 156x144]
+                            view FrameLayout [0,0 156x144]
+                              image CheckableImageButton #text_input_end_icon [12,0 144x144] img=mtrl_ic_arrow_drop_down.png tint=#ff368f73
+                      view TextInputLayout #httpsSpinnerLayout [48,292 978x160]
+                        view FrameLayout [0,16 978x144]
+                          edit k91 #httpsSpinner [0,0 978x144] "HTTPS"
+                          view nd0 [822,0 156x144]
+                            view FrameLayout [0,0 156x144]
+                              image CheckableImageButton #text_input_end_icon [12,0 144x144] img=mtrl_ic_arrow_drop_down.png tint=#ff368f73
+                      view TextInputLayout #instance_urlLayout [48,500 978x215]
+                        view FrameLayout [0,16 978x144]
+                          edit TextInputEditText #instance_url [0,0 978x144]
+                          view bg2 [0,0 156x144]
+                            image CheckableImageButton #text_input_start_icon [0,0 144x144] img=ic_link.png tint=#ff368f73
+                        view LinearLayout [0,160 978x55]
+                          view FrameLayout [12,12 954x43]
+                            label va #textinput_helper_text [0,0 954x43] "Enter URL without http or https. Example: codeberg.org"
+                      view TextInputLayout #loginTokenCodeLayout [48,763 978x160]
+                        view FrameLayout [0,16 978x144]
+                          edit TextInputEditText #loginTokenCode [0,0 978x144]
+                          view bg2 [0,0 156x144]
+                            image CheckableImageButton #text_input_start_icon [0,0 144x144] img=ic_lock.png tint=#ff368f73
+                      label MaterialTextView #token_helper [220,995 634x50] "Where can I get an access token?"
+                      view ConstraintLayout [48,1141 978x492]
+                        view FrameLayout #login_frame [0,0 978x168]
+                          button MaterialButton #login_button [0,0 978x168] "LOGIN"
+                        button MaterialButton #setup_proxy_auth [0,204 978x144] "SETUP PROXY AUTHORIZATION"
+                          image [48,45 54x54] img=ic_lock.png tint=#ff368f73
+                        button MaterialButton #restore_from_backup [0,348 978x144] "RESTORE FROM BACKUP"
+                          image [48,45 54x54] img=ic_export.png tint=#ff368f73
+                      label MaterialTextView #appVersion [48,1681 978x43] "15.1.0"
+
+# drawn (screen position and size)
+image [48,120 216x216]
+text 'GitNex' [282,231 253x84]
+image [96,484 978x144]
+text 'Gitea' [108,517 113x48]
+image [966,520 72x72]
+image [96,692 978x144]
+text 'HTTPS' [108,725 148x48]
+image [966,728 72x72]
+image [132,936 72x72]
+text 'Enter URL without http or http' [108,1053 874x36]
+image [132,1199 72x72]
+text 'Where can I get an access toke' [268,1376 627x42]
+text 'LOGIN' [525,1581 121x42]
+text 'SETUP PROXY AUTHORIZATION' [318,1773 612x42]
+image [144,1774 54x54]
+text 'RESTORE FROM BACKUP' [385,1917 478x42]
+image [144,1918 54x54]
+text '15.1.0' [535,2063 100x36]

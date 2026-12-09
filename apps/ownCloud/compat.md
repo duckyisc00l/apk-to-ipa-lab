@@ -1,0 +1,36 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 144 calls, 26 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x26
+- fixed  java/lang/Boolean.hashCode(Z)I  x39
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x20
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x3
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x29
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/AbstractMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Arrays.setAll([Ljava/lang/Object;Llab/j8/function/IntFunction;)V  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reverseOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/HashMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x2
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/concurrent/ConcurrentMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/Byte.toUnsignedInt(B)I  x1
+- NO HELPER  java/util/TimeZone.observesDaylightTime()Z  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/nio/file/Files  x3
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1

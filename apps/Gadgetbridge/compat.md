@@ -1,0 +1,42 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 597 calls, 11 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x580
+- fixed  j$/util/f0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/j0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/n0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/Arrays.setAll([Ljava/lang/Object;Llab/j8/function/IntFunction;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x5
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x1
+- NO HELPER  java/lang/Math.fma(DDD)D  x1
+- NO HELPER  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- NO HELPER  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/io/UncheckedIOException  x5
+- class not in rt  java/nio/file/Files  x4
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/Duration  x1
+- class not in rt  java/time/Instant  x1
+- class not in rt  java/time/LocalDate  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/time/ZoneOffset  x1
+- class not in rt  javax/inject/Provider  x264
+- class not in rt  javax/mail/Authenticator  x1
+- class not in rt  javax/mail/Multipart  x1
+- class not in rt  javax/mail/PasswordAuthentication  x1
+- class not in rt  javax/mail/Session  x1
+- class not in rt  javax/mail/Transport  x1
+- class not in rt  javax/mail/internet/InternetAddress  x2
+- class not in rt  javax/mail/internet/MimeBodyPart  x3
+- class not in rt  javax/mail/internet/MimeMessage  x7
+- class not in rt  javax/mail/internet/MimeMultipart  x1

@@ -1,0 +1,82 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 498 calls, 20 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x224
+- fixed  java/lang/Boolean.hashCode(Z)I  x29
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Integer.compareUnsigned(II)I  x37
+- fixed  java/lang/Integer.divideUnsigned(II)I  x18
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x39
+- fixed  java/lang/Integer.remainderUnsigned(II)I  x19
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x64
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x49
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.isNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x14
+- NO HELPER  java/lang/Long.remainderUnsigned(JJ)J  x15
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Method.getParameters()[Ljava/lang/reflect/Parameter;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x2
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x2
+- NO HELPER  java/sql/Timestamp.from(Ljava/time/Instant;)Ljava/sql/Timestamp;  x1
+- NO HELPER  java/util/Date.from(Ljava/time/Instant;)Ljava/util/Date;  x1
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x2
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/lang/ClassValue  x1
+- class not in rt  java/lang/ProcessHandle  x1
+- class not in rt  java/lang/StackWalker  x4
+- class not in rt  java/lang/StackWalker$StackFrame  x4
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/lang/management/ManagementFactory  x3
+- class not in rt  java/lang/management/RuntimeMXBean  x3
+- class not in rt  java/lang/reflect/Parameter  x2
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/FileSystem  x6
+- class not in rt  java/nio/file/FileSystemException  x5
+- class not in rt  java/nio/file/FileSystemLoopException  x5
+- class not in rt  java/nio/file/Files  x136
+- class not in rt  java/nio/file/NoSuchFileException  x3
+- class not in rt  java/nio/file/Path  x40
+- class not in rt  java/nio/file/Paths  x6
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x10
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/Duration  x18
+- class not in rt  java/time/Instant  x19
+- class not in rt  java/time/LocalDate  x1
+- class not in rt  java/time/OffsetDateTime  x3
+- class not in rt  java/time/ZoneId  x1
+- class not in rt  java/time/format/DateTimeFormatter  x7
+- class not in rt  java/time/temporal/ChronoUnit  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x23
+- class not in rt  java/util/concurrent/CompletionException  x2
+- class not in rt  java/util/concurrent/CompletionStage  x4
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/Resource$AuthenticationType  x2
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/naming/InitialContext  x3
+- class not in rt  javax/servlet/http/HttpServletRequest  x12

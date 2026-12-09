@@ -1,0 +1,22 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 482 calls, 9 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x450
+- fixed  j$/util/h0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/l0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/p0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x14
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x12
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x4
+- NO HELPER  java/lang/Object.<init>(Landroid/app/Service;)V  x1
+- NO HELPER  java/net/HttpURLConnection.getContentLengthLong()J  x2
+- NO HELPER  java/util/Locale.getDisplayScript(Ljava/util/Locale;)Ljava/lang/String;  x1
+- class not in rt  java/lang/Character$UnicodeScript  x2
+- class not in rt  java/nio/file/Files  x4
+- class not in rt  java/nio/file/Path  x4
+- class not in rt  java/util/Locale$Builder  x7
+- class not in rt  javax/microedition/khronos/egl/EGL10  x165
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x10
+- class not in rt  javax/microedition/khronos/opengles/GL10  x1

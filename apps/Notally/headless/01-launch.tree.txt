@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #DrawerLayout [0,0 1170x2289]
+              view RelativeLayout #RelativeLayout [0,0 1170x2289]
+                view MaterialToolbar #Toolbar [0,0 1170x168]
+                  label s0 [216,52 169x64] "Notally"
+                  image y [0,0 72x168]
+                  canvas ActionMenuView [1050,0 120x168]
+                    label ActionMenuItemView [0,36 120x96]
+                      image [24,12 72x72] img=search.png tint=#de000000
+                view FragmentContainerView #NavHostFragment [0,0 1170x2289]
+                  view FragmentContainerView #NavHostFragment [0,0 1170x2289]
+                    view RelativeLayout [0,0 1170x2289]
+                      image z #ImageView [441,1000 288x288] img=notebook.png
+                      canvas RecyclerView #RecyclerView [0,0 1170x2289]
+                image FloatingActionButton #MakeList [954,1857 168x168] img=checkbox.png tint=#ff03a9f4
+                image FloatingActionButton #TakeNote [954,2073 168x168] img=edit.png tint=#61000000
+
+# drawn (screen position and size)
+text 'Notally' [216,48 171x54]
+image [1074,48 72x72]
+image [441,1000 288x288]
+image [1002,1905 72x72]
+image [1002,2121 72x72]

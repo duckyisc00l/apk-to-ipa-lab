@@ -1,0 +1,65 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view Toolbar #toolbar [0,0 1170x192] bg=#fff3edf7
+                canvas wx [0,24 960x144]
+                  view LinearLayout #search_bar [0,0 960x144]
+                    view LinearLayout #search_edit_frame [24,0 912x144]
+                      image g4 #search_mag_icon [24,36 96x72] img=abc_ic_search_api_material.png tint=#de000000
+                      view LinearLayout #search_plate [120,0 792x144]
+                        edit SearchView$SearchAutoComplete #search_src_text [0,18 792x108] hint="Search Text"
+                canvas ActionMenuView [1170,12 0x168]
+                  image x0 [0,84 0x0]
+              scroll ListView [0,192 1170x2097]
+                view FrameLayout [0,0 1170x110]
+                  view LinearLayout #onDeviceHeaderLayout [0,0 1170x110] bg=#ff777777
+                    label np [30,30 1110x50] "Dictionaries on device"
+                view FrameLayout [0,110 1170x204]
+                  view LinearLayout [0,0 1170x204] bg=#ff777777
+                    view LinearLayout [30,30 1110x144] bg=#ff777777
+                      label np [0,0 999x50] "Downloadable dictionaries"
+                      button r5 #hideDownloadable [999,0 111x144] "Hide" bg=#ff6750a4
+  label TextView [0,0 1170x2289] "The app hit an error (start com.hughes.android.dictionary.DictionaryManagerActivity):\n\njava.lang.NullPointerException: Cannot invoke "Object.getClass()" because "<local6>" is null\n	at com.hughes.android.dictionary.DictionaryManagerActivity.u(Unknown Source)\n	at mc.getView(Unknown Source)\n	at android.widget.AbsListView.lab$fillItems(AbsListView.java:102)\n	at android.widget.AbsListView.lab$rebuild(AbsListView.java:93)\n	at android.widget.ListView.lab$rebuild(ListView.java:84)\n	at android.widget.AbsListView.setAdapter(AbsListView.java:64)\n	at com.hughes.android.dictionary.DictionaryManagerActivity.w(Unknown Source)\n	at zc.onCheckedChanged(Unknown Source)\n	at android.widget.CompoundButton.setChecked(CompoundButton.java:58)\n	at android.widget.ToggleButton.setChecked(ToggleButton.java:21)\n	at com.hughes.android.dictionary.DictionaryManagerActivity.onResume(Unknown Source)\n	at android.app.Activity.performResume(Activity.java:99)\n	at android.app.Activity.performCreate(Activity.java:86)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [60,60 72x72]
+image [144,24 792x144]
+text 'Search Text' [156,74 285x54]
+text 'Dictionaries on device' [30,219 415x42]
+text 'Downloadable dictionaries' [30,329 500x42]
+text 'Hide' [1041,376 86x42]
+text 'The app hit an error (start' [48,142 371x33]
+text 'com.hughes.android.dictionary.' [48,180 861x33]
+text '' [48,219 0x33]
+text 'java.lang.NullPointerException' [48,258 949x33]
+text 'because "<local6>" is null' [48,296 369x33]
+text '	at com.hughes.android.diction' [48,335 1051x33]
+text 'Source)' [48,374 111x33]
+text '	at mc.getView(Unknown Source)' [48,412 473x33]
+text '	at android.widget.AbsListView' [48,451 976x33]
+text '	at android.widget.AbsListView' [48,490 935x33]
+text '	at android.widget.ListView.la' [48,528 819x33]
+text '	at android.widget.AbsListView' [48,567 935x33]
+text '	at com.hughes.android.diction' [48,606 1058x33]
+text 'Source)' [48,644 111x33]
+text '	at zc.onCheckedChanged(Unknow' [48,683 635x33]
+text '	at' [48,722 29x33]
+text 'android.widget.CompoundButton.' [48,760 1056x33]
+text '	at android.widget.ToggleButto' [48,799 977x33]
+text '	at' [48,838 29x33]
+text 'com.hughes.android.dictionary.' [48,876 1073x33]
+text 'nown Source)' [48,915 198x33]
+text '	at android.app.Activity.perfo' [48,954 817x33]
+text '	at android.app.Activity.perfo' [48,992 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,1031 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,1070 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,1109 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,1147 542x33]
+text '	at lab.droid.headless.Main.ma' [48,1186 678x33]
+text '' [48,1225 0x33]
+text '' [48,1263 0x33]
+text 'Tap to dismiss.' [48,1302 227x33]

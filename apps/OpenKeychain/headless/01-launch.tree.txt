@@ -1,0 +1,38 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view Toolbar #toolbar [0,0 1170x168] bg=#ff7bad45
+                label AppCompatTextView [48,59 271x50] "OpenKeychain"
+                canvas ActionMenuView [1170,0 0x168]
+              view FrameLayout #create_key_fragment_container [0,168 1170x2121]
+                view RelativeLayout [0,0 1170x2121]
+                  view LinearLayout [0,0 1170x1353]
+                    image AppCompatImageView [48,48 1074x1257] img=first_time_1.png
+                  view LinearLayout #create_key_buttons [0,1353 1170x768] bg=#33cccccc
+                    label AppCompatTextView #create_key_create_key_button [0,0 1170x192] "CREATE MY KEY"
+                      image [1050,60 72x72] img=ic_chevron_right_grey_24dp.png
+                    view RelativeLayout #create_key_security_token_button [0,192 1170x192]
+                      label AppCompatTextView #textView4 [584,0 502x50] "USE SECURITY TOKEN"
+                      image AppCompatImageView #imageView5 [1086,0 84x192] img=ic_chevron_right_grey_24dp.png
+                      label AppCompatTextView #textView3 [276,142 810x50] "(Fidesmo, YubiKey NEO, SIGILANCE, …)"
+                    label AppCompatTextView #create_key_import_button [0,384 1170x192] "IMPORT KEY FROM FILE"
+                      image [1050,60 72x72] img=ic_chevron_right_grey_24dp.png
+                    label AppCompatTextView #create_key_cancel [0,576 1170x192] "SKIP SETUP"
+                      image [1050,60 72x72] img=ic_close_grey_24dp.png
+
+# drawn (screen position and size)
+text 'OpenKeychain' [48,56 270x42]
+image [48,308 1074x1074]
+text 'CREATE MY KEY' [716,1589 308x42]
+image [1050,1581 72x72]
+text 'USE SECURITY TOKEN' [632,1710 421x42]
+image [1086,1773 72x72]
+text '(Fidesmo, YubiKey NEO, SIGILAN' [324,1852 730x42]
+text 'IMPORT KEY FROM FILE' [575,1973 450x42]
+image [1050,1965 72x72]
+text 'SKIP SETUP' [797,2165 227x42]
+image [1050,2157 72x72]

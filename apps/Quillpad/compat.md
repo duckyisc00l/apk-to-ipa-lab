@@ -1,0 +1,56 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 365 calls, 35 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x60
+- fixed  ep1.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  ep1.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x29
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x9
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x76
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x70
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x13
+- fixed  java/lang/Math.floorDiv(JJ)J  x14
+- fixed  java/lang/Math.floorMod(II)I  x2
+- fixed  java/lang/Math.floorMod(JJ)J  x15
+- fixed  java/lang/Math.multiplyExact(JJ)J  x22
+- fixed  java/lang/Math.subtractExact(JJ)J  x2
+- fixed  java/lang/Math.toIntExact(J)I  x2
+- fixed  java/util/AbstractCollection.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/AbstractCollection.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Collection.parallelStream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/Collection.spliterator()Llab/j8/Spliterator;  x4
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x5
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Set.spliterator()Llab/j8/Spliterator;  x5
+- fixed  kp1.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  oo1.spliterator()Llab/j8/Spliterator;  x3
+- fixed  rp3.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  xo1.forEach(Llab/j8/function/Consumer;)V  x4
+- fixed  xo1.spliterator()Llab/j8/Spliterator;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Float.min(FF)F  x1
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Method.getParameters()[Ljava/lang/reflect/Parameter;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/lang/reflect/Parameter  x2
+- class not in rt  java/nio/file/Files  x4
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x7
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1

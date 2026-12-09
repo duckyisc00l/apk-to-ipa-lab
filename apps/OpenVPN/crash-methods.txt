@@ -1,0 +1,270 @@
+== com.google.android.material.tabs.TabLayout.createColorStateList
+  private static android.content.res.ColorStateList createColorStateList(int, int);
+    Code:
+       0: new           #432                // class android/content/res/ColorStateList
+       3: dup
+       4: iconst_2
+       5: anewarray     #753                // class "[I"
+       8: dup
+       9: iconst_0
+      10: getstatic     #756                // Field SELECTED_STATE_SET:[I
+      13: aastore
+      14: dup
+      15: iconst_1
+      16: getstatic     #759                // Field EMPTY_STATE_SET:[I
+      19: aastore
+      20: iconst_2
+      21: newarray       int
+      23: dup
+      24: iconst_0
+      25: iload_1
+      26: iastore
+      27: dup
+      28: iconst_1
+      29: iload_0
+      30: iastore
+      31: invokespecial #762                // Method android/content/res/ColorStateList."<init>":([[I[I)V
+      34: areturn
+
+== com.google.android.material.tabs.TabLayout.<init>
+  public com.google.android.material.tabs.TabLayout(android.content.Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: invokespecial #186                // Method "<init>":(Landroid/content/Context;Landroid/util/AttributeSet;)V
+       6: return
+
+  public com.google.android.material.tabs.TabLayout(android.content.Context, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: getstatic     #191                // Field com/google/android/material/R$attr.tabStyle:I
+       6: invokespecial #194                // Method "<init>":(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+       9: return
+
+  public com.google.android.material.tabs.TabLayout(android.content.Context, android.util.AttributeSet, int);
+    Code:
+       0: getstatic     #174                // Field DEF_STYLE_RES:I
+       3: istore        4
+       5: aload_0
+       6: aload_1
+       7: aload_2
+       8: iload_3
+       9: iload         4
+      11: invokestatic  #200                // Method com/google/android/material/theme/overlay/MaterialThemeOverlay.wrap:(Landroid/content/Context;Landroid/util/AttributeSet;II)Landroid/content/Context;
+      14: aload_2
+      15: iload_3
+      16: invokespecial #201                // Method android/widget/HorizontalScrollView."<init>":(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+      19: aload_0
+      20: iconst_m1
+      21: putfield      #203                // Field indicatorPosition:I
+      24: aload_0
+      25: new           #205                // class java/util/ArrayList
+      28: dup
+      29: invokespecial #207                // Method java/util/ArrayList."<init>":()V
+      32: putfield      #209                // Field tabs:Ljava/util/ArrayList;
+      35: aload_0
+      36: iconst_m1
+      37: putfield      #211                // Field selectedTabTextAppearance:I
+      40: aload_0
+      41: iconst_0
+      42: putfield      #213                // Field tabSelectedIndicatorColor:I
+      45: aload_0
+      46: ldc           #214                // int 2147483647
+      48: putfield      #216                // Field tabMaxWidth:I
+      51: aload_0
+      52: iconst_m1
+      53: putfield      #218                // Field tabIndicatorHeight:I
+      56: aload_0
+      57: new           #205                // class java/util/ArrayList
+      60: dup
+      61: invokespecial #207                // Method java/util/ArrayList."<init>":()V
+      64: putfield      #220                // Field selectedListeners:Ljava/util/ArrayList;
+      67: aload_0
+      68: new           #222                // class androidx/core/util/Pools$SimplePool
+      71: dup
+      72: bipush        12
+      74: invokespecial #223                // Method androidx/core/util/Pools$SimplePool."<init>":(I)V
+      77: putfield      #225                // Field tabViewPool:Landroidx/core/util/Pools$Pool;
+      80: aload_0
+      81: invokevirtual #229                // Method getContext:()Landroid/content/Context;
+      84: astore_1
+      85: aload_0
+      86: iconst_0
+      87: invokevirtual #233                // Method setHorizontalScrollBarEnabled:(Z)V
+      90: new           #27                 // class com/google/android/material/tabs/TabLayout$SlidingTabIndicator
+      93: dup
+      94: aload_0
+      95: aload_1
+      96: invokespecial #236                // Method com/google/android/material/tabs/TabLayout$SlidingTabIndicator."<init>":(Lcom/google/android/material/tabs/TabLayout;Landroid/content/Context;)V
+      99: astore        5
+     101: aload_0
+     102: aload         5
+     104: putfield      #238                // Field slidingTabIndicator:Lcom/google/android/material/tabs/TabLayout$SlidingTabIndicator;
+     107: aload_0
+     108: aload         5
+     110: iconst_0
+     111: new           #240                // class android/widget/FrameLayout$LayoutParams
+     114: dup
+     115: bipush        -2
+     117: iconst_m1
+     118: invokespecial #243                // Method android/widget/FrameLayout$LayoutParams."<init>":(II)V
+     121: invokespecial #247                // Method android/widget/HorizontalScrollView.addView:(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+     124: aload_1
+     125: aload_2
+     126: getstatic     #252                // Field com/google/android/material/R$styleable.TabLayout:[I
+     129: iload_3
+     130: iload         4
+     132: iconst_1
+     133: newarray       int
+     135: dup
+     136: iconst_0
+     137: getstatic     #255                // Field com/google/android/material/R$styleable.TabLayout_tabTextAppearance:I
+     140: iastore
+     141: invokestatic  #261                // Method com/google/android/material/internal/ThemeEnforcement.obtainStyledAttributes:(Landroid/content/Context;Landroid/util/AttributeSet;[III[I)Landroid/content/res/TypedArray;
+     144: astore_2
+     145: aload_0
+     146: invokevirtual #265                // Method getBackground:()Landroid/graphics/drawable/Drawable;
+     149: invokestatic  #271                // Method com/google/android/material/drawable/DrawableUtils.getColorStateListOrNull:(Landroid/graphics/drawable/Drawable;)Landroid/content/res/ColorStateList;
+     152: astore        7
+     154: aload         7
+     156: ifnull        196
+     159: new           #273                // class com/google/android/material/shape/MaterialShapeDrawable
+     162: dup
+     163: invokespecial #274                // Method com/google/android/material/shape/MaterialShapeDrawable."<init>":()V
+     166: astore        6
+     168: aload         6
+     170: aload         7
+     172: invokevirtual #278                // Method com/google/android/material/shape/MaterialShapeDrawable.setFillColor:(Landroid/content/res/ColorStateList;)V
+     175: aload         6
+     177: aload_1
+     178: invokevirtual #281                // Method com/google/android/material/shape/MaterialShapeDrawable.initializeElevationOverlay:(Landroid/content/Context;)V
+     181: aload         6
+     183: aload_0
+     184: invokevirtual #285                // Method getElevation:()F
+     187: invokevirtual #289                // Method com/google/android/material/shape/MaterialShapeDrawable.setElevation:(F)V
+     190: aload_0
+     191: aload         6
+== com.google.android.material.tabs.TabLayout.<init>
+  public com.google.android.material.tabs.TabLayout(android.content.Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: invokespecial #186                // Method "<init>":(Landroid/content/Context;Landroid/util/AttributeSet;)V
+       6: return
+
+  public com.google.android.material.tabs.TabLayout(android.content.Context, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: getstatic     #191                // Field com/google/android/material/R$attr.tabStyle:I
+       6: invokespecial #194                // Method "<init>":(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+       9: return
+
+  public com.google.android.material.tabs.TabLayout(android.content.Context, android.util.AttributeSet, int);
+    Code:
+       0: getstatic     #174                // Field DEF_STYLE_RES:I
+       3: istore        4
+       5: aload_0
+       6: aload_1
+       7: aload_2
+       8: iload_3
+       9: iload         4
+      11: invokestatic  #200                // Method com/google/android/material/theme/overlay/MaterialThemeOverlay.wrap:(Landroid/content/Context;Landroid/util/AttributeSet;II)Landroid/content/Context;
+      14: aload_2
+      15: iload_3
+      16: invokespecial #201                // Method android/widget/HorizontalScrollView."<init>":(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+      19: aload_0
+      20: iconst_m1
+      21: putfield      #203                // Field indicatorPosition:I
+      24: aload_0
+      25: new           #205                // class java/util/ArrayList
+      28: dup
+      29: invokespecial #207                // Method java/util/ArrayList."<init>":()V
+      32: putfield      #209                // Field tabs:Ljava/util/ArrayList;
+      35: aload_0
+      36: iconst_m1
+      37: putfield      #211                // Field selectedTabTextAppearance:I
+      40: aload_0
+      41: iconst_0
+      42: putfield      #213                // Field tabSelectedIndicatorColor:I
+      45: aload_0
+      46: ldc           #214                // int 2147483647
+      48: putfield      #216                // Field tabMaxWidth:I
+      51: aload_0
+      52: iconst_m1
+      53: putfield      #218                // Field tabIndicatorHeight:I
+      56: aload_0
+      57: new           #205                // class java/util/ArrayList
+      60: dup
+      61: invokespecial #207                // Method java/util/ArrayList."<init>":()V
+      64: putfield      #220                // Field selectedListeners:Ljava/util/ArrayList;
+      67: aload_0
+      68: new           #222                // class androidx/core/util/Pools$SimplePool
+      71: dup
+      72: bipush        12
+      74: invokespecial #223                // Method androidx/core/util/Pools$SimplePool."<init>":(I)V
+      77: putfield      #225                // Field tabViewPool:Landroidx/core/util/Pools$Pool;
+      80: aload_0
+      81: invokevirtual #229                // Method getContext:()Landroid/content/Context;
+      84: astore_1
+      85: aload_0
+      86: iconst_0
+      87: invokevirtual #233                // Method setHorizontalScrollBarEnabled:(Z)V
+      90: new           #27                 // class com/google/android/material/tabs/TabLayout$SlidingTabIndicator
+      93: dup
+      94: aload_0
+      95: aload_1
+      96: invokespecial #236                // Method com/google/android/material/tabs/TabLayout$SlidingTabIndicator."<init>":(Lcom/google/android/material/tabs/TabLayout;Landroid/content/Context;)V
+      99: astore        5
+     101: aload_0
+     102: aload         5
+     104: putfield      #238                // Field slidingTabIndicator:Lcom/google/android/material/tabs/TabLayout$SlidingTabIndicator;
+     107: aload_0
+     108: aload         5
+     110: iconst_0
+     111: new           #240                // class android/widget/FrameLayout$LayoutParams
+     114: dup
+     115: bipush        -2
+     117: iconst_m1
+     118: invokespecial #243                // Method android/widget/FrameLayout$LayoutParams."<init>":(II)V
+     121: invokespecial #247                // Method android/widget/HorizontalScrollView.addView:(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+     124: aload_1
+     125: aload_2
+     126: getstatic     #252                // Field com/google/android/material/R$styleable.TabLayout:[I
+     129: iload_3
+     130: iload         4
+     132: iconst_1
+     133: newarray       int
+     135: dup
+     136: iconst_0
+     137: getstatic     #255                // Field com/google/android/material/R$styleable.TabLayout_tabTextAppearance:I
+     140: iastore
+     141: invokestatic  #261                // Method com/google/android/material/internal/ThemeEnforcement.obtainStyledAttributes:(Landroid/content/Context;Landroid/util/AttributeSet;[III[I)Landroid/content/res/TypedArray;
+     144: astore_2
+     145: aload_0
+     146: invokevirtual #265                // Method getBackground:()Landroid/graphics/drawable/Drawable;
+     149: invokestatic  #271                // Method com/google/android/material/drawable/DrawableUtils.getColorStateListOrNull:(Landroid/graphics/drawable/Drawable;)Landroid/content/res/ColorStateList;
+     152: astore        7
+     154: aload         7
+     156: ifnull        196
+     159: new           #273                // class com/google/android/material/shape/MaterialShapeDrawable
+     162: dup
+     163: invokespecial #274                // Method com/google/android/material/shape/MaterialShapeDrawable."<init>":()V
+     166: astore        6
+     168: aload         6
+     170: aload         7
+     172: invokevirtual #278                // Method com/google/android/material/shape/MaterialShapeDrawable.setFillColor:(Landroid/content/res/ColorStateList;)V
+     175: aload         6
+     177: aload_1
+     178: invokevirtual #281                // Method com/google/android/material/shape/MaterialShapeDrawable.initializeElevationOverlay:(Landroid/content/Context;)V
+     181: aload         6
+     183: aload_0
+     184: invokevirtual #285                // Method getElevation:()F
+     187: invokevirtual #289                // Method com/google/android/material/shape/MaterialShapeDrawable.setElevation:(F)V
+     190: aload_0
+     191: aload         6

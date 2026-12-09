@@ -1,0 +1,64 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1073 calls, 28 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x39
+- fixed  java/lang/Boolean.hashCode(Z)I  x97
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x31
+- fixed  java/lang/Integer.compareUnsigned(II)I  x5
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x161
+- fixed  java/lang/Integer.max(II)I  x2
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x19
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x685
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Math.floorMod(JJ)J  x1
+- fixed  java/lang/String.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Byte.toUnsignedInt(B)I  x1
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/lang/Character$UnicodeScript  x2
+- class not in rt  java/lang/reflect/Executable  x2
+- class not in rt  java/lang/reflect/Parameter  x2
+- class not in rt  java/nio/file/Files  x6
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/DayOfWeek  x3
+- class not in rt  java/time/Instant  x25
+- class not in rt  java/time/LocalDate  x79
+- class not in rt  java/time/LocalTime  x49
+- class not in rt  java/time/Month  x4
+- class not in rt  java/time/OffsetDateTime  x2
+- class not in rt  java/time/YearMonth  x5
+- class not in rt  java/time/ZoneId  x2
+- class not in rt  java/time/ZoneOffset  x3
+- class not in rt  java/time/ZonedDateTime  x14
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x2
+- class not in rt  java/time/format/DateTimeFormatter  x12
+- class not in rt  java/time/temporal/ChronoUnit  x5
+- class not in rt  java/time/temporal/TemporalAdjusters  x2
+- class not in rt  java/time/temporal/WeekFields  x2
+- class not in rt  java/time/zone/ZoneRules  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x7

@@ -1,0 +1,60 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 682 calls, 21 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x37
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x50
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x9
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x106
+- fixed  java/lang/Integer.max(II)I  x2
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x449
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x4
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x7
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/util/Locale.of(Ljava/lang/String;)Ljava/util/Locale;  x1
+- NO HELPER  javax/crypto/spec/PBEParameterSpec.getParameterSpec()Ljava/security/spec/AlgorithmParameterSpec;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/nio/channels/InterruptedByTimeoutException  x2
+- class not in rt  java/nio/file/Files  x6
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Paths  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/rmi/UnmarshalException  x6
+- class not in rt  java/security/cert/Extension  x5
+- class not in rt  java/security/cert/PKIXRevocationChecker  x12
+- class not in rt  java/time/Duration  x4
+- class not in rt  java/util/Base64  x1
+- class not in rt  java/util/Base64$Decoder  x4
+- class not in rt  javax/el/BeanELResolver  x1
+- class not in rt  javax/el/ELContext  x1
+- class not in rt  javax/el/ExpressionFactory  x3
+- class not in rt  javax/el/FunctionMapper  x1
+- class not in rt  javax/el/ValueExpression  x1
+- class not in rt  javax/el/VariableMapper  x1
+- class not in rt  javax/naming/directory/Attribute  x1
+- class not in rt  javax/naming/directory/Attributes  x1
+- class not in rt  javax/naming/directory/DirContext  x1
+- class not in rt  javax/naming/directory/InitialDirContext  x1
+- class not in rt  javax/xml/stream/Location  x1
+- class not in rt  javax/xml/stream/XMLEventReader  x1
+- class not in rt  javax/xml/stream/XMLInputFactory  x3
+- class not in rt  javax/xml/stream/events/Attribute  x4
+- class not in rt  javax/xml/stream/events/Characters  x1
+- class not in rt  javax/xml/stream/events/StartElement  x4
+- class not in rt  javax/xml/stream/events/XMLEvent  x7

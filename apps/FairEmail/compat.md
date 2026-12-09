@@ -1,0 +1,253 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 610 calls, 11 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x581
+- fixed  j$/util/g0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/k0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/o0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/String.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x10
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x11
+- NO HELPER  java/lang/Class.getAnnotationsByType(Ljava/lang/Class;)[Ljava/lang/annotation/Annotation;  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;Ljava/util/Set;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/channels/FileChannel;  x1
+- NO HELPER  java/security/Principal.implies(Ljavax/security/auth/Subject;)Z  x3
+- NO HELPER  java/security/cert/CertPathBuilder.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/sql/Timestamp.from(Lj$/time/Instant;)Ljava/sql/Timestamp;  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x11
+- NO HELPER  java/util/zip/ZipEntry.getCreationTime()Ljava/nio/file/attribute/FileTime;  x1
+- NO HELPER  java/util/zip/ZipEntry.getLastAccessTime()Ljava/nio/file/attribute/FileTime;  x1
+- NO HELPER  java/util/zip/ZipEntry.getLastModifiedTime()Ljava/nio/file/attribute/FileTime;  x1
+- NO HELPER  java/util/zip/ZipEntry.setCreationTime(Ljava/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x4
+- NO HELPER  java/util/zip/ZipEntry.setLastAccessTime(Ljava/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x4
+- NO HELPER  java/util/zip/ZipEntry.setLastModifiedTime(Ljava/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLSocketFactory.createSocket(Ljava/net/Socket;Ljava/io/InputStream;Z)Ljava/net/Socket;  x1
+- class not in rt  java/io/UncheckedIOException  x15
+- class not in rt  java/lang/Character$UnicodeScript  x6
+- class not in rt  java/lang/ProcessHandle  x1
+- class not in rt  java/lang/StackWalker  x3
+- class not in rt  java/lang/StackWalker$StackFrame  x4
+- class not in rt  java/lang/management/ManagementFactory  x3
+- class not in rt  java/lang/management/RuntimeMXBean  x3
+- class not in rt  java/nio/channels/AsynchronousChannel  x1
+- class not in rt  java/nio/channels/SeekableByteChannel  x43
+- class not in rt  java/nio/file/AtomicMoveNotSupportedException  x1
+- class not in rt  java/nio/file/DirectoryIteratorException  x3
+- class not in rt  java/nio/file/DirectoryStream  x2
+- class not in rt  java/nio/file/DirectoryStream$Filter  x2
+- class not in rt  java/nio/file/FileAlreadyExistsException  x5
+- class not in rt  java/nio/file/FileSystem  x14
+- class not in rt  java/nio/file/FileSystemAlreadyExistsException  x1
+- class not in rt  java/nio/file/FileSystemException  x8
+- class not in rt  java/nio/file/FileSystemLoopException  x1
+- class not in rt  java/nio/file/FileSystemNotFoundException  x1
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/NoSuchFileException  x4
+- class not in rt  java/nio/file/Path  x28
+- class not in rt  java/nio/file/PathMatcher  x1
+- class not in rt  java/nio/file/WatchEvent$Kind  x2
+- class not in rt  java/nio/file/WatchService  x1
+- class not in rt  java/nio/file/attribute/AclFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/AttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x5
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x27
+- class not in rt  java/nio/file/attribute/DosFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/FileAttribute  x4
+- class not in rt  java/nio/file/attribute/FileOwnerAttributeView  x7
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/nio/file/attribute/PosixFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/UserDefinedFileAttributeView  x1
+- class not in rt  java/nio/file/spi/FileSystemProvider  x28
+- class not in rt  java/security/AlgorithmConstraints  x3
+- class not in rt  java/security/CryptoPrimitive  x12
+- class not in rt  java/security/cert/Extension  x5
+- class not in rt  java/security/cert/PKIXRevocationChecker  x12
+- class not in rt  java/time/ZoneId  x1
+- class not in rt  java/time/ZonedDateTime  x1
+- class not in rt  java/util/concurrent/Flow$Subscriber  x4
+- class not in rt  javax/activation/ActivationDataFlavor  x15
+- class not in rt  javax/activation/CommandInfo  x6
+- class not in rt  javax/activation/CommandInfo$Beans  x1
+- class not in rt  javax/activation/CommandInfo$Beans$1  x1
+- class not in rt  javax/activation/CommandMap  x14
+- class not in rt  javax/activation/CommandObject  x1
+- class not in rt  javax/activation/DataContentHandler  x14
+- class not in rt  javax/activation/DataContentHandlerFactory  x1
+- class not in rt  javax/activation/DataHandler  x71
+- class not in rt  javax/activation/DataHandlerDataSource  x1
+- class not in rt  javax/activation/DataSource  x21
+- class not in rt  javax/activation/DataSourceDataContentHandler  x2
+- class not in rt  javax/activation/FileDataSource  x15
+- class not in rt  javax/activation/FileTypeMap  x11
+- class not in rt  javax/activation/MailcapCommandMap  x15
+- class not in rt  javax/activation/MailcapCommandMap$1  x1
+- class not in rt  javax/activation/MimeType  x21
+- class not in rt  javax/activation/MimeTypeParameterList  x20
+- class not in rt  javax/activation/MimeTypeParseException  x15
+- class not in rt  javax/activation/MimetypesFileTypeMap  x12
+- class not in rt  javax/activation/MimetypesFileTypeMap$1  x1
+- class not in rt  javax/activation/ObjectDataContentHandler  x3
+- class not in rt  javax/activation/SecuritySupport  x16
+- class not in rt  javax/activation/SecuritySupport$1  x1
+- class not in rt  javax/activation/SecuritySupport$2  x1
+- class not in rt  javax/activation/SecuritySupport$3  x1
+- class not in rt  javax/activation/SecuritySupport$4  x1
+- class not in rt  javax/activation/SecuritySupport$5  x1
+- class not in rt  javax/activation/URLDataSource  x1
+- class not in rt  javax/activation/UnsupportedDataTypeException  x1
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/mail/Address  x29
+- class not in rt  javax/mail/AuthenticationFailedException  x22
+- class not in rt  javax/mail/Authenticator  x5
+- class not in rt  javax/mail/BodyPart  x8
+- class not in rt  javax/mail/EncodingAware  x1
+- class not in rt  javax/mail/EventQueue  x12
+- class not in rt  javax/mail/EventQueue$QueueElement  x2
+- class not in rt  javax/mail/EventQueue$TerminatorEvent  x1
+- class not in rt  javax/mail/FetchProfile  x73
+- class not in rt  javax/mail/FetchProfile$Item  x7
+- class not in rt  javax/mail/Flags  x116
+- class not in rt  javax/mail/Flags$Flag  x11
+- class not in rt  javax/mail/Folder  x184
+- class not in rt  javax/mail/FolderClosedException  x61
+- class not in rt  javax/mail/FolderNotFoundException  x11
+- class not in rt  javax/mail/Header  x35
+- class not in rt  javax/mail/IllegalWriteException  x35
+- class not in rt  javax/mail/Message  x124
+- class not in rt  javax/mail/Message$RecipientType  x5
+- class not in rt  javax/mail/MessageAware  x2
+- class not in rt  javax/mail/MessageContext  x7
+- class not in rt  javax/mail/MessageRemovedException  x37
+- class not in rt  javax/mail/MessagingException  x261
+- class not in rt  javax/mail/MethodNotSupportedException  x18
+- class not in rt  javax/mail/Multipart  x55
+- class not in rt  javax/mail/MultipartDataSource  x2
+- class not in rt  javax/mail/NoSuchProviderException  x11
+- class not in rt  javax/mail/Part  x178
+- class not in rt  javax/mail/PasswordAuthentication  x11
+- class not in rt  javax/mail/Provider  x31
+- class not in rt  javax/mail/Provider$Type  x2
+- class not in rt  javax/mail/Quota  x2
+- class not in rt  javax/mail/Quota$Resource  x3
+- class not in rt  javax/mail/ReadOnlyFolderException  x2
+- class not in rt  javax/mail/SendFailedException  x30
+- class not in rt  javax/mail/Service  x74
+- class not in rt  javax/mail/Session  x206
+- class not in rt  javax/mail/Session$1  x2
+- class not in rt  javax/mail/Session$2  x1
+- class not in rt  javax/mail/Session$3  x1
+- class not in rt  javax/mail/Session$4  x2
+- class not in rt  javax/mail/Session$5  x2
+- class not in rt  javax/mail/Session$6  x2
+- class not in rt  javax/mail/Session$7  x2
+- class not in rt  javax/mail/Session$8  x2
+- class not in rt  javax/mail/Store  x42
+- class not in rt  javax/mail/StoreClosedException  x16
+- class not in rt  javax/mail/StreamLoader  x3
+- class not in rt  javax/mail/Transport  x10
+- class not in rt  javax/mail/UIDFolder$FetchProfileItem  x1
+- class not in rt  javax/mail/URLName  x60
+- class not in rt  javax/mail/event/ConnectionEvent  x2
+- class not in rt  javax/mail/event/ConnectionListener  x3
+- class not in rt  javax/mail/event/FolderAdapter  x1
+- class not in rt  javax/mail/event/FolderEvent  x10
+- class not in rt  javax/mail/event/FolderListener  x4
+- class not in rt  javax/mail/event/MailEvent  x8
+- class not in rt  javax/mail/event/MessageChangedEvent  x3
+- class not in rt  javax/mail/event/MessageChangedListener  x1
+- class not in rt  javax/mail/event/MessageCountAdapter  x1
+- class not in rt  javax/mail/event/MessageCountEvent  x5
+- class not in rt  javax/mail/event/MessageCountListener  x2
+- class not in rt  javax/mail/event/StoreEvent  x3
+- class not in rt  javax/mail/event/StoreListener  x1
+- class not in rt  javax/mail/event/TransportEvent  x1
+- class not in rt  javax/mail/event/TransportListener  x3
+- class not in rt  javax/mail/internet/AddressException  x20
+- class not in rt  javax/mail/internet/AsciiOutputStream  x7
+- class not in rt  javax/mail/internet/ContentDisposition  x13
+- class not in rt  javax/mail/internet/ContentType  x165
+- class not in rt  javax/mail/internet/HeaderTokenizer  x41
+- class not in rt  javax/mail/internet/HeaderTokenizer$Token  x36
+- class not in rt  javax/mail/internet/InternetAddress  x312
+- class not in rt  javax/mail/internet/InternetHeaders  x82
+- class not in rt  javax/mail/internet/InternetHeaders$InternetHeader  x7
+- class not in rt  javax/mail/internet/InternetHeaders$MatchEnum  x6
+- class not in rt  javax/mail/internet/InternetHeaders$MatchHeaderEnum  x4
+- class not in rt  javax/mail/internet/InternetHeaders$MatchStringEnum  x3
+- class not in rt  javax/mail/internet/MailDateFormat  x20
+- class not in rt  javax/mail/internet/MailDateFormat$AbstractDateParser  x107
+- class not in rt  javax/mail/internet/MailDateFormat$Rfc2822LenientParser  x6
+- class not in rt  javax/mail/internet/MailDateFormat$Rfc2822StrictParser  x14
+- class not in rt  javax/mail/internet/MimeBodyPart  x128
+- class not in rt  javax/mail/internet/MimeBodyPart$EncodedFileDataSource  x1
+- class not in rt  javax/mail/internet/MimeBodyPart$MimePartDataHandler  x5
+- class not in rt  javax/mail/internet/MimeMessage  x387
+- class not in rt  javax/mail/internet/MimeMessage$RecipientType  x1
+- class not in rt  javax/mail/internet/MimeMultipart  x71
+- class not in rt  javax/mail/internet/MimePart  x20
+- class not in rt  javax/mail/internet/MimePartDataSource  x2
+- class not in rt  javax/mail/internet/MimeUtility  x116
+- class not in rt  javax/mail/internet/NewsAddress  x7
+- class not in rt  javax/mail/internet/ParameterList  x53
+- class not in rt  javax/mail/internet/ParameterList$LiteralValue  x2
+- class not in rt  javax/mail/internet/ParameterList$MultiValue  x2
+- class not in rt  javax/mail/internet/ParameterList$ParamEnum  x2
+- class not in rt  javax/mail/internet/ParameterList$ToStringBuffer  x8
+- class not in rt  javax/mail/internet/ParameterList$Value  x4
+- class not in rt  javax/mail/internet/ParseException  x23
+- class not in rt  javax/mail/internet/SharedInputStream  x17
+- class not in rt  javax/mail/internet/UniqueValue  x2
+- class not in rt  javax/mail/search/AddressStringTerm  x6
+- class not in rt  javax/mail/search/AddressTerm  x10
+- class not in rt  javax/mail/search/AndTerm  x9
+- class not in rt  javax/mail/search/BodyTerm  x5
+- class not in rt  javax/mail/search/ComparisonTerm  x6
+- class not in rt  javax/mail/search/DateTerm  x10
+- class not in rt  javax/mail/search/FlagTerm  x12
+- class not in rt  javax/mail/search/FromStringTerm  x2
+- class not in rt  javax/mail/search/HeaderTerm  x3
+- class not in rt  javax/mail/search/IntegerComparisonTerm  x8
+- class not in rt  javax/mail/search/MessageIDTerm  x5
+- class not in rt  javax/mail/search/NotTerm  x4
+- class not in rt  javax/mail/search/OrTerm  x9
+- class not in rt  javax/mail/search/ReceivedDateTerm  x6
+- class not in rt  javax/mail/search/RecipientStringTerm  x7
+- class not in rt  javax/mail/search/RecipientTerm  x1
+- class not in rt  javax/mail/search/SearchException  x11
+- class not in rt  javax/mail/search/SearchTerm  x18
+- class not in rt  javax/mail/search/SentDateTerm  x1
+- class not in rt  javax/mail/search/SizeTerm  x1
+- class not in rt  javax/mail/search/StringTerm  x28
+- class not in rt  javax/mail/search/SubjectTerm  x2
+- class not in rt  javax/mail/util/ByteArrayDataSource  x2
+- class not in rt  javax/mail/util/ByteArrayDataSource$DSByteArrayOutputStream  x3
+- class not in rt  javax/mail/util/SharedByteArrayInputStream  x5
+- class not in rt  javax/mail/util/SharedFileInputStream  x21
+- class not in rt  javax/mail/util/SharedFileInputStream$SharedFile  x6
+- class not in rt  javax/microedition/khronos/egl/EGL10  x6
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x1
+- class not in rt  javax/naming/InitialContext  x3
+- class not in rt  javax/naming/NameClassPair  x1
+- class not in rt  javax/naming/NamingEnumeration  x12
+- class not in rt  javax/naming/NamingException  x1
+- class not in rt  javax/naming/directory/Attribute  x6
+- class not in rt  javax/naming/directory/Attributes  x6
+- class not in rt  javax/naming/directory/DirContext  x12
+- class not in rt  javax/naming/directory/InitialDirContext  x5
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2
+- class not in rt  javax/net/ssl/ExtendedSSLSession  x24
+- class not in rt  javax/net/ssl/SNIHostName  x1
+- class not in rt  javax/net/ssl/SNIMatcher  x3
+- class not in rt  javax/net/ssl/SNIServerName  x3
+- class not in rt  javax/net/ssl/X509ExtendedTrustManager  x13

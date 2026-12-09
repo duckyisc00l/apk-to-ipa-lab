@@ -1,0 +1,5 @@
+# Detect
+
+| game | file | unpack | engine | backend | Unity | arches | game DLLs | variant | route | protection |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PixelDroid | PixelDroid.apk | 1 APK(s) | native (Java/Kotlin only) |  |  | x86_64 |  | Kotlin + Jetpack Compose, helper libs: libavcodec.so libavdevice.so libavfilter.so libavformat.so libavutil.so libc++_shared.so | rewrite (step R) | none |

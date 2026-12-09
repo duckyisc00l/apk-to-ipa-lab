@@ -1,0 +1,66 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1467 calls, 23 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x31
+- fixed  java/lang/Boolean.hashCode(Z)I  x230
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x12
+- fixed  java/lang/Integer.compareUnsigned(II)I  x5
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x235
+- fixed  java/lang/Integer.min(II)I  x1
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x2
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x20
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x877
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x2
+- fixed  java/lang/Math.floorDiv(JJ)J  x1
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x5
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x25
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/atomic/AtomicInteger.updateAndGet(Llab/j8/function/IntUnaryOperator;)I  x2
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x14
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Byte.toUnsignedInt(B)I  x1
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x1
+- NO HELPER  java/lang/Process.destroyForcibly()Ljava/lang/Process;  x3
+- NO HELPER  java/lang/Process.isAlive()Z  x1
+- NO HELPER  java/lang/Process.waitFor(JLjava/util/concurrent/TimeUnit;)Z  x4
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x2
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x56
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/lang/reflect/Executable  x2
+- class not in rt  java/lang/reflect/Parameter  x2
+- class not in rt  java/nio/file/DirectoryIteratorException  x1
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/Files  x13
+- class not in rt  java/nio/file/Path  x5
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x16
+- class not in rt  java/nio/file/attribute/FileTime  x5
+- class not in rt  java/time/Duration  x137
+- class not in rt  java/time/Instant  x180
+- class not in rt  java/time/LocalDate  x34
+- class not in rt  java/time/LocalDateTime  x2
+- class not in rt  java/time/LocalTime  x4
+- class not in rt  java/time/OffsetDateTime  x2
+- class not in rt  java/time/ZoneId  x17
+- class not in rt  java/time/ZoneOffset  x1
+- class not in rt  java/time/ZonedDateTime  x24
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x2
+- class not in rt  java/time/format/DateTimeFormatter  x36
+- class not in rt  java/time/temporal/ChronoUnit  x8
+- class not in rt  java/time/zone/ZoneRules  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x7
+- class not in rt  java/util/concurrent/ConcurrentHashMap$KeySetView  x4

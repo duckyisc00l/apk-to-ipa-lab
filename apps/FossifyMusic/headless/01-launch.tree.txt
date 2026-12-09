@@ -1,0 +1,104 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MySearchMenu #main_menu [0,0 1170x192] bg=#fffffbfe
+                view FrameLayout #search_bar_container [0,0 1170x192]
+                  view RelativeLayout #toolbar_container [48,24 1074x144] bg=#ff9a82db
+                    image AppCompatImageView #top_toolbar_search_icon [0,0 120x144] img=ic_search_vector.png tint=#ff333333
+                    edit gm #top_toolbar_search [120,0 582x144] hint="Search"
+                    view MaterialToolbar #top_toolbar [702,0 360x144]
+                      canvas ActionMenuView [48,0 312x144]
+                        label ActionMenuItemView #sort [0,24 120x96]
+                          image [24,12 72x72] img=ic_sort_vector.png tint=#ff333333
+                        label ActionMenuItemView #equalizer [120,24 120x96]
+                          image [24,12 72x72] img=ic_equalizer_vector.png tint=#ff333333
+                        image c5 [240,36 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view RelativeLayout #main_nested_scrollview [0,192 1170x2097]
+                view ConstraintLayout #main_holder [0,0 1170x2097]
+                  canvas LinearProgressIndicator #loading_progress_bar [0,0 1170x12]
+                  canvas MyViewPager #view_pager [0,0 1170x0]
+                    view PlaylistsFragment #playlists_fragment_holder [0,0 1170x0]
+                      view RecyclerViewFastScroller #playlists_fastscroller [0,0 1170x0]
+                        label ik2 #fastscrollPopupTV [996,0 96x0] bg=#ff9a82db
+                        view LinearLayout #trackView [1092,0 78x0]
+                          image AppCompatImageView #thumbIV [0,0 78x120] bg=#ff9a82db
+                        canvas MyRecyclerView #playlists_list [0,0 1170x0]
+                      label MyTextView #playlists_placeholder [0,0 1170x0] "Loading files…" alpha=0.8
+                    view FoldersFragment #folders_fragment_holder [1170,0 1170x0]
+                      label MyTextView #folders_placeholder [0,0 1170x0] "Loading files…" alpha=0.8
+                      label MyTextView #folders_placeholder_2 [270,0 629x0] "Manage excluded folders"
+                      view RecyclerViewFastScroller #folders_fastscroller [0,0 1170x0]
+                        label ik2 #fastscrollPopupTV [996,0 96x0] bg=#ff9a82db
+                        view LinearLayout #trackView [1092,0 78x0]
+                          image AppCompatImageView #thumbIV [0,0 78x120] bg=#ff9a82db
+                        canvas MyRecyclerView #folders_list [0,0 1170x0]
+                    view ArtistsFragment #artists_fragment_holder [2340,0 1170x0]
+                      label MyTextView #artists_placeholder [0,0 1170x0] "Loading files…" alpha=0.8
+                      view RecyclerViewFastScroller #artists_fastscroller [0,0 1170x0]
+                        label ik2 #fastscrollPopupTV [996,0 96x0] bg=#ff9a82db
+                        view LinearLayout #trackView [1092,0 78x0]
+                          image AppCompatImageView #thumbIV [0,0 78x120] bg=#ff9a82db
+                        canvas MyRecyclerView #artists_list [0,0 1170x0]
+                    view AlbumsFragment #albums_fragment_holder [3510,0 1170x0]
+                      label MyTextView #albums_placeholder [0,0 1170x0] "Loading files…" alpha=0.8
+                      view RecyclerViewFastScroller #albums_fastscroller [0,0 1170x0]
+                        label ik2 #fastscrollPopupTV [996,0 96x0] bg=#ff9a82db
+                        view LinearLayout #trackView [1092,0 78x0]
+                          image AppCompatImageView #thumbIV [0,0 78x120] bg=#ff9a82db
+                        canvas MyRecyclerView #albums_list [0,0 1170x0]
+                    view TracksFragment #tracks_fragment_holder [4680,0 1170x0]
+                      label MyTextView #tracks_placeholder [0,0 1170x0] "Loading files…" alpha=0.8
+                      view RecyclerViewFastScroller #tracks_fastscroller [0,0 1170x0]
+                        label ik2 #fastscrollPopupTV [996,0 96x0] bg=#ff9a82db
+                        view LinearLayout #trackView [1092,0 78x0]
+                          image AppCompatImageView #thumbIV [0,0 78x120] bg=#ff9a82db
+                        canvas MyRecyclerView #tracks_list [0,0 1170x0]
+                  hscroll TabLayout #main_tabs_holder [0,1905 1170x192] bg=#fff6edff
+                    view xj4 [0,0 1170x192]
+                      view bk4 [0,0 234x192]
+                        view LinearLayout #tab_item_holder [60,36 113x156]
+                          image AppCompatImageView #tab_item_icon [14,0 84x84] img=ic_playlist_vector.png tint=#ff21005d
+                          label ik2 #tab_item_label [0,84 113x72] "Playlists"
+                      view bk4 [234,0 234x192]
+                        view LinearLayout #tab_item_holder [67,36 99x156]
+                          image AppCompatImageView #tab_item_icon [7,0 84x84] img=ic_folders_vector.png tint=#ff9a82db
+                          label ik2 #tab_item_label [0,84 99x72] "Folders"
+                      view bk4 [468,0 234x192]
+                        view LinearLayout #tab_item_holder [71,36 91x156]
+                          image AppCompatImageView #tab_item_icon [3,0 84x84] img=ic_person_vector.png tint=#ff21005d
+                          label ik2 #tab_item_label [0,84 91x72] "Artists"
+                      view bk4 [702,0 234x192]
+                        view LinearLayout #tab_item_holder [65,36 104x156]
+                          image AppCompatImageView #tab_item_icon [10,0 84x84] img=ic_album_vector.png tint=#ff21005d
+                          label ik2 #tab_item_label [0,84 104x72] "Albums"
+                      view bk4 [936,0 234x192]
+                        view LinearLayout #tab_item_holder [71,36 91x156]
+                          image AppCompatImageView #tab_item_icon [3,0 84x84] img=ic_music_note_vector.png tint=#ff21005d
+                          label ik2 #tab_item_label [0,84 91x72] "Tracks"
+
+# drawn (screen position and size)
+image [96,60 72x72]
+text 'Search' [180,60 167x54]
+image [822,60 72x72]
+image [942,60 72x72]
+image [1038,60 72x72]
+text 'Loading files…' [435,184 303x48]
+text 'Loading files…' [1605,184 303x48]
+text 'Manage excluded folders' [1488,160 537x48]
+text 'Loading files…' [2775,184 303x48]
+text 'Loading files…' [3945,184 303x48]
+text 'Loading files…' [5115,184 303x48]
+image [74,2133 84x84]
+text 'Playlists' [60,2227 111x30]
+image [308,2133 84x84]
+text 'Folders' [301,2227 98x30]
+image [542,2133 84x84]
+text 'Artists' [539,2227 89x30]
+image [777,2133 84x84]
+text 'Albums' [767,2227 103x30]
+image [1010,2133 84x84]
+text 'Tracks' [1007,2227 91x30]

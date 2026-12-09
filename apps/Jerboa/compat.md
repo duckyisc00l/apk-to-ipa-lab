@@ -1,0 +1,54 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1350 calls, 31 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x42
+- fixed  java/lang/Boolean.hashCode(Z)I  x235
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/Integer.compareUnsigned(II)I  x5
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x141
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x2
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x20
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x841
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x2
+- fixed  java/lang/Math.floorDiv(JJ)J  x2
+- fixed  java/lang/Math.floorMod(JJ)J  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x7
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/ArrayList.replaceAll(Llab/j8/function/UnaryOperator;)V  x10
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x3
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/HashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/LinkedHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x10
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x10
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Byte.toUnsignedInt(B)I  x1
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x1
+- NO HELPER  java/util/Date.from(Ljava/time/Instant;)Ljava/util/Date;  x1
+- NO HELPER  java/util/Locale.lookup(Ljava/util/List;Ljava/util/Collection;)Ljava/util/Locale;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/lang/ClassValue  x2
+- class not in rt  java/nio/file/Files  x19
+- class not in rt  java/nio/file/Path  x5
+- class not in rt  java/nio/file/Paths  x4
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x8
+- class not in rt  java/nio/file/attribute/DosFileAttributeView  x5
+- class not in rt  java/nio/file/attribute/DosFileAttributes  x4
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/nio/file/attribute/PosixFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/PosixFileAttributes  x1
+- class not in rt  java/time/Instant  x9
+- class not in rt  java/time/OffsetDateTime  x4
+- class not in rt  java/util/Locale$LanguageRange  x1

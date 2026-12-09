@@ -1,0 +1,87 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1265 calls, 33 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x102
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x149
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x3
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x29
+- fixed  java/lang/Integer.compareUnsigned(II)I  x7
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x156
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x19
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x685
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Math.addExact(JJ)J  x2
+- fixed  java/lang/Math.floorDiv(JJ)J  x2
+- fixed  java/lang/Math.floorMod(JJ)J  x1
+- fixed  java/lang/Math.multiplyExact(II)I  x4
+- fixed  java/lang/Math.multiplyExact(JJ)J  x4
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;  x4
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x8
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x2
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x40
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x7
+- fixed  java/util/Comparator.thenComparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x8
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x5
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x15
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Objects.requireNonNull(Ljava/lang/Object;Llab/j8/function/Supplier;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Class.getPackageName()Ljava/lang/String;  x1
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x1
+- NO HELPER  java/lang/Object.<init>(Landroid/view/View;)V  x1
+- NO HELPER  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- NO HELPER  java/util/Date.from(Ljava/time/Instant;)Ljava/util/Date;  x2
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x6
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  java/util/TimeZone.toZoneId()Ljava/time/ZoneId;  x3
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/nio/file/Files  x4
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/time/DateTimeException  x1
+- class not in rt  java/time/DayOfWeek  x16
+- class not in rt  java/time/Duration  x37
+- class not in rt  java/time/Instant  x376
+- class not in rt  java/time/LocalDate  x67
+- class not in rt  java/time/LocalDateTime  x104
+- class not in rt  java/time/LocalTime  x33
+- class not in rt  java/time/Month  x4
+- class not in rt  java/time/OffsetDateTime  x3
+- class not in rt  java/time/Period  x28
+- class not in rt  java/time/YearMonth  x6
+- class not in rt  java/time/ZoneId  x28
+- class not in rt  java/time/ZoneOffset  x27
+- class not in rt  java/time/ZonedDateTime  x14
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x1
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x9
+- class not in rt  java/time/chrono/Chronology  x21
+- class not in rt  java/time/format/DateTimeFormatter  x18
+- class not in rt  java/time/format/DateTimeFormatterBuilder  x23
+- class not in rt  java/time/format/DecimalStyle  x1
+- class not in rt  java/time/temporal/ChronoField  x1
+- class not in rt  java/time/temporal/TemporalAdjusters  x1
+- class not in rt  java/time/temporal/TemporalAmount  x2
+- class not in rt  java/time/temporal/TemporalUnit  x1
+- class not in rt  java/time/temporal/ValueRange  x5
+- class not in rt  java/time/temporal/WeekFields  x4
+- class not in rt  java/time/zone/ZoneOffsetTransition  x5
+- class not in rt  java/time/zone/ZoneOffsetTransitionRule  x10
+- class not in rt  java/time/zone/ZoneRules  x6
+- class not in rt  java/util/Base64  x3
+- class not in rt  java/util/Base64$Decoder  x1
+- class not in rt  java/util/Base64$Encoder  x3
+- class not in rt  java/util/concurrent/ConcurrentHashMap$KeySetView  x5

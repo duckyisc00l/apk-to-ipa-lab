@@ -1,0 +1,63 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 379 calls, 32 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x135
+- fixed  java/lang/Boolean.hashCode(Z)I  x17
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x56
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x10
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x32
+- fixed  java/lang/Math.addExact(JJ)J  x2
+- fixed  java/lang/String.chars()Llab/j8/stream/IntStream;  x4
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x13
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x3
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Arrays.stream([I)Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x10
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x54
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reverseOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/HashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/LinkedHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x5
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x10
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x4
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/atomic/AtomicInteger.updateAndGet(Llab/j8/function/IntUnaryOperator;)I  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x9
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x1
+- NO HELPER  java/util/concurrent/ConcurrentHashMap.newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;  x2
+- class not in rt  java/io/UncheckedIOException  x24
+- class not in rt  java/nio/channels/SeekableByteChannel  x1
+- class not in rt  java/nio/file/Files  x20
+- class not in rt  java/nio/file/Path  x3
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/time/Instant  x6
+- class not in rt  java/time/LocalDate  x2
+- class not in rt  java/time/LocalDateTime  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/time/OffsetDateTime  x5
+- class not in rt  java/time/ZoneId  x9
+- class not in rt  java/time/ZoneOffset  x10
+- class not in rt  java/time/ZonedDateTime  x3
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x1
+- class not in rt  java/time/format/DateTimeFormatter  x4
+- class not in rt  java/time/temporal/TemporalAccessor  x2
+- class not in rt  java/time/zone/ZoneRules  x1
+- class not in rt  java/util/concurrent/ConcurrentHashMap$KeySetView  x9
+- class not in rt  javax/persistence/Basic  x1
+- class not in rt  javax/persistence/Column  x7
+- class not in rt  javax/persistence/Entity  x2
+- class not in rt  javax/persistence/Enumerated  x1
+- class not in rt  javax/persistence/JoinColumn  x6
+- class not in rt  javax/persistence/ManyToOne  x1
+- class not in rt  javax/persistence/OneToMany  x2
+- class not in rt  javax/persistence/Table  x2

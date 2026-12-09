@@ -1,0 +1,99 @@
+== D6.b.d
+  public static D6.a d(java.lang.String);
+    Code:
+       0: invokestatic  #193                // Method c:()Lorg/slf4j/ILoggerFactory;
+       3: aload_0
+       4: invokeinterface #197,  2          // InterfaceMethod org/slf4j/ILoggerFactory.f:(Ljava/lang/String;)LD6/a;
+       9: areturn
+
+== T4.h.<clinit>
+== X3.a.c
+  public final java.lang.Object c(java.lang.Object);
+    Code:
+       0: getstatic     #27                 // Field s5/y.a:Ls5/y;
+       3: astore_2
+       4: aload_0
+       5: getfield      #16                 // Field j:LX3/c;
+       8: astore_3
+       9: aload_0
+      10: getfield      #14                 // Field i:I
+      13: tableswitch   { // 0 to 0
+                     0: 59
+               default: 32
+          }
+      32: aload_1
+      33: checkcast     #29                 // class R4/c
+      36: astore_1
+      37: aload_3
+      38: ldc           #31                 // String this$0
+      40: invokestatic  #37                 // Method G5/k.f:(Ljava/lang/Object;Ljava/lang/String;)V
+      43: aload_1
+      44: ldc           #39                 // String $this$engine
+      46: invokestatic  #37                 // Method G5/k.f:(Ljava/lang/Object;Ljava/lang/String;)V
+      49: aload_1
+      50: aload_3
+      51: getfield      #44                 // Field X3/c.f:Ljava/net/Proxy;
+      54: putfield      #46                 // Field R4/c.a:Ljava/net/Proxy;
+      57: aload_2
+      58: areturn
+      59: aload_1
+      60: checkcast     #48                 // class N4/h
+      63: astore_1
+      64: aload_3
+      65: ldc           #31                 // String this$0
+      67: invokestatic  #37                 // Method G5/k.f:(Ljava/lang/Object;Ljava/lang/String;)V
+      70: aload_1
+      71: ldc           #50                 // String $this$HttpClient
+      73: invokestatic  #37                 // Method G5/k.f:(Ljava/lang/Object;Ljava/lang/String;)V
+      76: aload_1
+      77: iconst_1
+      78: putfield      #54                 // Field N4/h.g:Z
+      81: aload_1
+      82: getstatic     #59                 // Field V4/g.c:LV4/c;
+      85: new           #61                 // class A4/i
+      88: dup
+      89: bipush        19
+      91: invokespecial #64                 // Method A4/i."<init>":(I)V
+      94: invokevirtual #67                 // Method N4/h.a:(LT4/w;LF5/c;)V
+      97: aload_1
+      98: getstatic     #73                 // Field U4/d.d:LU4/b;
+     101: new           #61                 // class A4/i
+     104: dup
+     105: bipush        20
+     107: invokespecial #64                 // Method A4/i."<init>":(I)V
+     110: invokevirtual #67                 // Method N4/h.a:(LT4/w;LF5/c;)V
+     113: aload_3
+     114: getfield      #44                 // Field X3/c.f:Ljava/net/Proxy;
+     117: ifnull        146
+     120: new           #2                  // class X3/a
+     123: dup
+     124: aload_3
+     125: iconst_1
+     126: invokespecial #75                 // Method "<init>":(LX3/c;I)V
+     129: astore_3
+     130: aload_1
+     131: new           #77                 // class A0/l0
+     134: dup
+     135: aload_1
+     136: getfield      #80                 // Field N4/h.d:LG5/l;
+     139: aload_3
+     140: invokespecial #83                 // Method A0/l0."<init>":(LF5/c;LX3/a;)V
+     143: putfield      #80                 // Field N4/h.d:LG5/l;
+     146: new           #61                 // class A4/i
+     149: dup
+     150: bipush        21
+     152: invokespecial #64                 // Method A4/i."<init>":(I)V
+     155: astore        4
+     157: getstatic     #88                 // Field T4/h.a:LD6/a;
+     160: astore_3
+     161: aload_1
+     162: getstatic     #94                 // Field T4/g.b:LT4/a;
+     165: new           #96                 // class O2/D
+     168: dup
+     169: iconst_1
+     170: aload         4
+     172: invokespecial #99                 // Method O2/D."<init>":(ILF5/c;)V
+     175: invokevirtual #67                 // Method N4/h.a:(LT4/w;LF5/c;)V
+     178: aload_2
+     179: areturn
+}

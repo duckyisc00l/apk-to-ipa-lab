@@ -1,0 +1,22 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 63 calls, 14 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x28
+- fixed  java/lang/Boolean.hashCode(Z)I  x4
+- fixed  java/lang/Double.min(DD)D  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x12
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x4
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.nullsLast(Ljava/util/Comparator;)Ljava/util/Comparator;  x3
+- fixed  java/util/Comparator.thenComparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x2
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/HashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  javax/inject/Provider  x59
+- class not in rt  javax/microedition/khronos/egl/EGL10  x31
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x4
+- class not in rt  javax/microedition/khronos/opengles/GL10  x1

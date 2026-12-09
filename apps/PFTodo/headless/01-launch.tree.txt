@@ -1,0 +1,43 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289] bg=#ff024265
+              canvas ViewPager #view_pager [0,0 1170x2142]
+                view LinearLayout [0,0 1170x2142] bg=#ff0274b2
+                  label AppCompatTextView [383,738 403x106] "Welcome!"
+                  image AppCompatImageView [405,844 360x360]
+                  label AppCompatTextView [7,1234 1156x169] "Welcome to your privacy friendly To-Do list. This app contains no tracking or advertising."
+                view LinearLayout [1170,0 1170x2142] bg=#ff0274b2
+                  label AppCompatTextView [487,766 196x106] "Lists"
+                  image AppCompatImageView [405,872 360x360]
+                  label AppCompatTextView [64,1262 1042x113] "You can manage your tasks in labeled To-Do lists."
+              view View #hor_line [0,2142 1170x3] bg=#ffffffff alpha=0.5
+              button AppCompatButton #btn_skip [48,2145 192x144] "SKIP"
+              view LinearLayout #layoutDots [498,2155 175x124]
+                label TextView [0,0 35x124] "•"
+                label TextView [35,0 35x124] "•"
+                label TextView [70,0 35x124] "•"
+                label TextView [105,0 35x124] "•"
+                label TextView [140,0 35x124] "•"
+              button AppCompatButton #btn_next [919,2145 203x144] "NEXT"
+
+# drawn (screen position and size)
+text 'Welcome!' [383,732 402x90]
+image [405,844 360x360]
+text 'Welcome to your privacy friend' [127,1231 918x48]
+text 'This app contains no tracking ' [246,1287 682x48]
+text 'advertising.' [463,1343 246x48]
+text 'Lists' [1657,760 196x90]
+image [1575,872 360x360]
+text 'You can manage your tasks in l' [1354,1259 806x48]
+text 'To-Do lists.' [1636,1315 238x48]
+text 'SKIP' [98,2189 91x42]
+text '•' [498,2147 35x105]
+text '•' [533,2147 35x105]
+text '•' [568,2147 35x105]
+text '•' [603,2147 35x105]
+text '•' [638,2147 35x105]
+text 'NEXT' [967,2189 107x42]

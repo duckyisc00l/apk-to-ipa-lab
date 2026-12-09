@@ -1,0 +1,35 @@
+== chat.simplex.common.platform.AppCommon_androidKt.getAndroidAppContext
+  public static final android.content.Context getAndroidAppContext();
+    Code:
+       0: getstatic     #109                // Field androidAppContext:Landroid/content/Context;
+       3: astore_0
+       4: aload_0
+       5: ifnull        10
+       8: aload_0
+       9: areturn
+      10: ldc           #110                // String androidAppContext
+      12: invokestatic  #114                // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      15: aconst_null
+      16: areturn
+
+== chat.simplex.common.platform.Resources_androidKt.isInNightMode
+  public static final boolean isInNightMode();
+    Code:
+       0: invokestatic  #240                // Method chat/simplex/common/platform/AppCommon_androidKt.getAndroidAppContext:()Landroid/content/Context;
+       3: ldc           #242                // String uimode
+       5: invokevirtual #246                // Method android/content/Context.getSystemService:(Ljava/lang/String;)Ljava/lang/Object;
+       8: astore_0
+       9: aload_0
+      10: ldc           #248                // String null cannot be cast to non-null type android.app.UiModeManager
+      12: invokestatic  #251                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)V
+      15: aload_0
+      16: checkcast     #253                // class android/app/UiModeManager
+      19: invokevirtual #256                // Method android/app/UiModeManager.getNightMode:()I
+      22: iconst_2
+      23: if_icmpne     28
+      26: iconst_1
+      27: ireturn
+      28: iconst_0
+      29: ireturn
+
+== chat.simplex.common.ui.theme.ThemeKt.<clinit>

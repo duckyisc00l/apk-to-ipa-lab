@@ -1,0 +1,80 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1023 calls, 22 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x46
+- fixed  java/lang/Boolean.hashCode(Z)I  x116
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x4
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x34
+- fixed  java/lang/Integer.compareUnsigned(II)I  x10
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x269
+- fixed  java/lang/Integer.remainderUnsigned(II)I  x2
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x28
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x465
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/List.of(Ljava/lang/Object;)Ljava/util/List;  x4
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x10
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Objects.checkIndex(II)I  x23
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x2
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x6
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x1
+- NO HELPER  java/lang/Long.parseUnsignedLong(Ljava/lang/String;)J  x1
+- NO HELPER  java/lang/Long.remainderUnsigned(JJ)J  x2
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x2
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  javax/crypto/spec/PBEParameterSpec.getParameterSpec()Ljava/security/spec/AlgorithmParameterSpec;  x1
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/lang/reflect/Executable  x1
+- class not in rt  java/nio/file/FileSystem  x6
+- class not in rt  java/nio/file/FileSystemException  x1
+- class not in rt  java/nio/file/FileSystemLoopException  x4
+- class not in rt  java/nio/file/Files  x28
+- class not in rt  java/nio/file/Path  x28
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/SimpleFileVisitor  x7
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x9
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/security/cert/Extension  x5
+- class not in rt  java/security/cert/PKIXRevocationChecker  x9
+- class not in rt  java/time/Clock  x1
+- class not in rt  java/time/DayOfWeek  x13
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/time/Instant  x90
+- class not in rt  java/time/LocalDate  x146
+- class not in rt  java/time/LocalDateTime  x9
+- class not in rt  java/time/LocalTime  x6
+- class not in rt  java/time/Month  x8
+- class not in rt  java/time/Period  x2
+- class not in rt  java/time/YearMonth  x3
+- class not in rt  java/time/ZoneId  x36
+- class not in rt  java/time/ZonedDateTime  x40
+- class not in rt  java/time/chrono/ChronoLocalDateTime  x3
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x21
+- class not in rt  java/time/chrono/Chronology  x1
+- class not in rt  java/time/format/DateTimeFormatter  x25
+- class not in rt  java/time/format/DateTimeFormatterBuilder  x13
+- class not in rt  java/time/format/DecimalStyle  x1
+- class not in rt  java/time/temporal/ChronoUnit  x11
+- class not in rt  java/time/temporal/TemporalAdjusters  x3
+- class not in rt  java/time/temporal/WeekFields  x12
+- class not in rt  java/util/Base64  x2
+- class not in rt  java/util/Base64$Decoder  x1
+- class not in rt  java/util/Base64$Encoder  x1
+- class not in rt  java/util/Locale$Builder  x4
+- class not in rt  java/util/concurrent/CompletableFuture  x3
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/inject/Provider  x198
+- class not in rt  javax/naming/NamingEnumeration  x10
+- class not in rt  javax/naming/directory/Attribute  x3
+- class not in rt  javax/naming/directory/Attributes  x3
+- class not in rt  javax/naming/directory/DirContext  x8
+- class not in rt  javax/naming/directory/InitialDirContext  x3
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2

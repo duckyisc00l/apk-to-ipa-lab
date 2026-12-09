@@ -1,0 +1,33 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  label TextView [0,0 1170x2289] "The app hit an error (Application.onCreate):\n\njava.lang.NoSuchFieldError: unsafe\n	at com.machiav3lli.fdroid.NeoApp.onCreate(Unknown Source)\n	at lab.droid.Droid$5.run(Droid.java:66)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.start(Droid.java:66)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+  label TextView [0,0 1170x2289] "The app hit an error (start com.machiav3lli.fdroid.NeoActivity):\n\ncoil3.network.HttpException: lateinit property preferences has not been initialized\n	at com.machiav3lli.fdroid.data.content.Preferences.get(Unknown Source)\n	at com.machiav3lli.fdroid.NeoApp$Companion.wrap(Unknown Source)\n	at com.machiav3lli.fdroid.NeoActivity.attachBaseContext(Unknown Source)\n	at android.app.Activity.attach(Activity.java:38)\n	at lab.droid.Droid$9.run(Droid.java:144)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (Applicat' [48,142 626x33]
+text '' [48,180 0x33]
+text 'java.lang.NoSuchFieldError: un' [48,219 512x33]
+text '	at com.machiav3lli.fdroid.Neo' [48,258 904x33]
+text '	at lab.droid.Droid$5.run(Droi' [48,296 558x33]
+text '	at lab.droid.Droid.guard(Droi' [48,335 577x33]
+text '	at lab.droid.Droid.start(Droi' [48,374 542x33]
+text '	at lab.droid.headless.Main.ma' [48,412 678x33]
+text '' [48,451 0x33]
+text '' [48,490 0x33]
+text 'Tap to dismiss.' [48,528 227x33]
+text 'The app hit an error (start co' [48,142 908x33]
+text '' [48,180 0x33]
+text 'coil3.network.HttpException: l' [48,219 1032x33]
+text 'initialized' [48,258 137x33]
+text '	at com.machiav3lli.fdroid.dat' [48,296 1071x33]
+text '	at com.machiav3lli.fdroid.Neo' [48,335 1031x33]
+text '	at com.machiav3lli.fdroid.Neo' [48,374 980x33]
+text 'Source)' [48,412 111x33]
+text '	at android.app.Activity.attac' [48,451 673x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,490 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,528 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,567 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,606 542x33]
+text '	at lab.droid.headless.Main.ma' [48,644 678x33]
+text '' [48,683 0x33]
+text '' [48,722 0x33]
+text 'Tap to dismiss.' [48,760 227x33]

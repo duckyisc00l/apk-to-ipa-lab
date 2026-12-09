@@ -1,0 +1,35 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 805 calls, 14 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x24
+- fixed  java/lang/Boolean.hashCode(Z)I  x156
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x16
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x152
+- fixed  java/lang/Integer.min(II)I  x4
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x17
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x418
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x10
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x3
+- NO HELPER  java/lang/reflect/Constructor.getParameterCount()I  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/nio/file/Files  x26
+- class not in rt  java/nio/file/Path  x4
+- class not in rt  java/nio/file/Paths  x3
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/time/Duration  x54
+- class not in rt  java/time/Instant  x26
+- class not in rt  java/time/OffsetDateTime  x9
+- class not in rt  java/time/ZoneId  x4
+- class not in rt  java/time/ZonedDateTime  x25
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x9
+- class not in rt  java/time/format/DateTimeFormatter  x8
+- class not in rt  java/util/Locale$Builder  x3

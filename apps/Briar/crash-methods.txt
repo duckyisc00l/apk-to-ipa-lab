@@ -1,0 +1,175 @@
+== io.github.kobakei.materialfabspeeddial.FabSpeedDialMenuItem.setShowAsAction
+  public void setShowAsAction(int);
+    Code:
+       0: new           #56                 // class java/lang/RuntimeException
+       3: dup
+       4: ldc           #58                 // String Not implemented
+       6: invokespecial #61                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+       9: athrow
+
+== io.github.kobakei.materialfabspeeddial.FabSpeedDial.initLayout
+  private void initLayout(android.content.Context, android.util.AttributeSet, int);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: getstatic     #299                // Field io/github/kobakei/materialfabspeeddial/R$styleable.FabSpeedDial:[I
+       5: iload_3
+       6: iconst_0
+       7: invokevirtual #305                // Method android/content/Context.obtainStyledAttributes:(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;
+      10: astore        5
+      12: aload         5
+      14: getstatic     #308                // Field io/github/kobakei/materialfabspeeddial/R$styleable.FabSpeedDial_fab_showHorizontallyOnLandscape:I
+      17: iconst_1
+      18: invokevirtual #314                // Method android/content/res/TypedArray.getBoolean:(IZ)Z
+      21: ifeq          44
+      24: aload_1
+      25: invokevirtual #318                // Method android/content/Context.getResources:()Landroid/content/res/Resources;
+      28: invokevirtual #324                // Method android/content/res/Resources.getConfiguration:()Landroid/content/res/Configuration;
+      31: getfield      #329                // Field android/content/res/Configuration.orientation:I
+      34: iconst_2
+      35: if_icmpne     44
+      38: iconst_1
+      39: istore        4
+      41: goto          47
+      44: iconst_0
+      45: istore        4
+      47: aload_0
+      48: iload         4
+      50: putfield      #94                 // Field isLandscapeLayout:Z
+      53: aload_1
+      54: invokestatic  #131                // Method android/view/LayoutInflater.from:(Landroid/content/Context;)Landroid/view/LayoutInflater;
+      57: astore_2
+      58: aload_0
+      59: getfield      #94                 // Field isLandscapeLayout:Z
+      62: ifeq          78
+      65: aload_2
+      66: getstatic     #332                // Field io/github/kobakei/materialfabspeeddial/R$layout.fab_speed_dial_land:I
+      69: aload_0
+      70: iconst_0
+      71: invokevirtual #140                // Method android/view/LayoutInflater.inflate:(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+      74: astore_2
+      75: goto          88
+      78: aload_2
+      79: getstatic     #335                // Field io/github/kobakei/materialfabspeeddial/R$layout.fab_speed_dial:I
+      82: aload_0
+      83: iconst_0
+      84: invokevirtual #140                // Method android/view/LayoutInflater.inflate:(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+      87: astore_2
+      88: new           #337                // class android/widget/FrameLayout$LayoutParams
+      91: dup
+      92: iconst_m1
+      93: iconst_m1
+      94: invokespecial #340                // Method android/widget/FrameLayout$LayoutParams."<init>":(II)V
+      97: astore        6
+      99: aload         6
+     101: ldc_w         #341                // int 8388693
+     104: putfield      #344                // Field android/widget/FrameLayout$LayoutParams.gravity:I
+     107: aload_0
+     108: aload_2
+     109: aload         6
+     111: invokevirtual #350                // Method android/view/ViewGroup.addView:(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+     114: aload_0
+     115: getstatic     #353                // Field io/github/kobakei/materialfabspeeddial/R$id.fab_main:I
+     118: invokevirtual #152                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     121: checkcast     #154                // class com/google/android/material/floatingactionbutton/FloatingActionButton
+     124: astore_2
+     125: aload_0
+     126: aload_2
+     127: putfield      #114                // Field fabMain:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
+     130: aload_2
+     131: new           #9                  // class io/github/kobakei/materialfabspeeddial/FabSpeedDial$1
+     134: dup
+     135: aload_0
+     136: invokespecial #356                // Method io/github/kobakei/materialfabspeeddial/FabSpeedDial$1."<init>":(Lio/github/kobakei/materialfabspeeddial/FabSpeedDial;)V
+     139: invokevirtual #292                // Method android/view/View.setOnClickListener:(Landroid/view/View$OnClickListener;)V
+     142: aload_0
+     143: aload_0
+     144: getstatic     #359                // Field io/github/kobakei/materialfabspeeddial/R$id.fabs_container:I
+     147: invokevirtual #152                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     150: checkcast     #361                // class android/widget/LinearLayout
+     153: putfield      #110                // Field fabsContainer:Landroid/widget/LinearLayout;
+     156: aload_0
+     157: aload_0
+     158: getstatic     #364                // Field io/github/kobakei/materialfabspeeddial/R$id.menu_container:I
+     161: invokevirtual #152                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     164: checkcast     #361                // class android/widget/LinearLayout
+     167: putfield      #117                // Field menuContainer:Landroid/widget/LinearLayout;
+     170: aload_0
+     171: getstatic     #367                // Field io/github/kobakei/materialfabspeeddial/R$id.touch_guard:I
+     174: invokevirtual #152                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     177: astore_2
+     178: aload_0
+     179: aload_2
+     180: putfield      #106                // Field touchGuard:Landroid/view/View;
+     183: aload_2
+     184: new           #11                 // class io/github/kobakei/materialfabspeeddial/FabSpeedDial$2
+     187: dup
+     188: aload_0
+     189: invokespecial #368                // Method io/github/kobakei/materialfabspeeddial/FabSpeedDial$2."<init>":(Lio/github/kobakei/materialfabspeeddial/FabSpeedDial;)V
+     192: invokevirtual #292                // Method android/view/View.setOnClickListener:(Landroid/view/View$OnClickListener;)V
+     195: aload_0
+     196: iconst_1
+     197: invokevirtual #371                // Method android/view/View.setFocusable:(Z)V
+     200: aload_0
+     201: iconst_1
+     202: invokevirtual #374                // Method android/view/View.setFocusableInTouchMode:(Z)V
+     205: aload_0
+     206: invokevirtual #377                // Method android/view/View.requestFocus:()Z
+     209: pop
+     210: aload_0
+     211: new           #13                 // class io/github/kobakei/materialfabspeeddial/FabSpeedDial$3
+     214: dup
+     215: aload_0
+     216: invokespecial #378                // Method io/github/kobakei/materialfabspeeddial/FabSpeedDial$3."<init>":(Lio/github/kobakei/materialfabspeeddial/FabSpeedDial;)V
+     219: invokevirtual #382                // Method android/view/View.setOnKeyListener:(Landroid/view/View$OnKeyListener;)V
+     222: aload_0
+     223: aload         5
+     225: getstatic     #385                // Field io/github/kobakei/materialfabspeeddial/R$styleable.FabSpeedDial_fab_extraMargin:I
+     228: iconst_0
+     229: invokevirtual #389                // Method android/content/res/TypedArray.getDimensionPixelSize:(II)I
+     232: putfield      #84                 // Field extraMarginPixel:I
+== io.github.kobakei.materialfabspeeddial.FabSpeedDial.<init>
+  public io.github.kobakei.materialfabspeeddial.FabSpeedDial(android.content.Context, android.util.AttributeSet);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #70                 // Method android/widget/FrameLayout."<init>":(Landroid/content/Context;Landroid/util/AttributeSet;)V
+       6: aload_0
+       7: new           #72                 // class java/util/ArrayList
+      10: dup
+      11: invokespecial #75                 // Method java/util/ArrayList."<init>":()V
+      14: putfield      #77                 // Field menuClickListeners:Ljava/util/List;
+      17: aload_0
+      18: new           #72                 // class java/util/ArrayList
+      21: dup
+      22: invokespecial #75                 // Method java/util/ArrayList."<init>":()V
+      25: putfield      #79                 // Field stateChangeListeners:Ljava/util/List;
+      28: aload_0
+      29: ldc           #80                 // float 45.0f
+      31: putfield      #82                 // Field fabRotationAngle:F
+      34: aload_0
+      35: iconst_0
+      36: putfield      #84                 // Field extraMarginPixel:I
+      39: aload_0
+      40: iconst_0
+      41: putfield      #86                 // Field isOpened:Z
+      44: aload_0
+      45: iconst_1
+      46: putfield      #88                 // Field useTouchGuard:Z
+      49: aload_0
+      50: iconst_1
+      51: putfield      #90                 // Field useRevealEffect:Z
+      54: aload_0
+      55: iconst_1
+      56: putfield      #92                 // Field useRippleOnPreLollipop:Z
+      59: aload_0
+      60: iconst_0
+      61: putfield      #94                 // Field isLandscapeLayout:Z
+      64: aload_0
+      65: aload_1
+      66: aload_2
+      67: iconst_0
+      68: invokespecial #98                 // Method initLayout:(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+      71: return
+

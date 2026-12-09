@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  label TextView [0,0 1170x2289] "The app hit an error (start ch.deletescape.lawnchair.Launcher):\n\njava.lang.NullPointerException: Cannot invoke "android.content.pm.LauncherApps.registerCallback(android.content.pm.LauncherApps$Callback)" because "this.mLauncherApps" is null\n	at ch.deletescape.lawnchair.compat.LauncherAppsCompatVL.addOnAppsChangedCallback(Unknown Source)\n	at ch.deletescape.lawnchair.LauncherAppState.<init>(Unknown Source)\n	at ch.deletescape.lawnchair.LauncherAppState.getInstance(Unknown Source)\n	at ch.deletescape.lawnchair.Launcher.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (start ch' [48,142 915x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 666x33]
+text '"android.content.pm.LauncherAp' [48,258 1070x33]
+text 'LauncherApps$Callback)" becaus' [48,296 938x33]
+text '	at' [48,335 29x33]
+text 'ch.deletescape.lawnchair.compa' [48,374 1076x33]
+text 'hangedCallback(Unknown Source)' [48,412 499x33]
+text '	at ch.deletescape.lawnchair.L' [48,451 1039x33]
+text '	at ch.deletescape.lawnchair.L' [48,490 1017x33]
+text 'Source)' [48,528 111x33]
+text '	at ch.deletescape.lawnchair.L' [48,567 958x33]
+text '	at android.app.Activity.perfo' [48,606 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,644 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,683 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,722 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,760 542x33]
+text '	at lab.droid.headless.Main.ma' [48,799 678x33]
+text '' [48,838 0x33]
+text '' [48,876 0x33]
+text 'Tap to dismiss.' [48,915 227x33]

@@ -1,0 +1,130 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1019 calls, 20 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x68
+- fixed  com/google/common/collect/ImmutableCollection.spliterator()Llab/j8/Spliterator;  x2
+- fixed  com/google/common/collect/ImmutableList.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  com/google/common/collect/ImmutableList.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x229
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x8
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x168
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x515
+- fixed  java/lang/Math.floorDiv(JJ)J  x2
+- fixed  java/lang/Math.floorMod(JJ)J  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Collection.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x4
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x4
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Set.spliterator()Llab/j8/Spliterator;  x3
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x2
+- NO HELPER  java/lang/Object.<init>(Landroid/app/Service;)V  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x3
+- NO HELPER  java/util/Locale.of(Ljava/lang/String;Ljava/lang/String;)Ljava/util/Locale;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/lang/ClassValue  x2
+- class not in rt  java/nio/file/Files  x4
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Paths  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x7
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/security/cert/Extension  x5
+- class not in rt  java/security/cert/PKIXRevocationChecker  x9
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1
+- class not in rt  javax/inject/Provider  x373
+- class not in rt  javax/jmdns/JmDNS  x8
+- class not in rt  javax/jmdns/NetworkTopologyDiscovery  x1
+- class not in rt  javax/jmdns/NetworkTopologyDiscovery$Factory  x2
+- class not in rt  javax/jmdns/ServiceEvent  x34
+- class not in rt  javax/jmdns/ServiceInfo  x56
+- class not in rt  javax/jmdns/ServiceInfo$Fields  x5
+- class not in rt  javax/jmdns/ServiceListener  x5
+- class not in rt  javax/jmdns/impl/DNSCache  x32
+- class not in rt  javax/jmdns/impl/DNSEntry  x167
+- class not in rt  javax/jmdns/impl/DNSIncoming  x26
+- class not in rt  javax/jmdns/impl/DNSIncoming$MessageInputStream  x44
+- class not in rt  javax/jmdns/impl/DNSListener  x2
+- class not in rt  javax/jmdns/impl/DNSMessage  x109
+- class not in rt  javax/jmdns/impl/DNSOutgoing  x33
+- class not in rt  javax/jmdns/impl/DNSOutgoing$MessageOutputStream  x61
+- class not in rt  javax/jmdns/impl/DNSQuestion  x26
+- class not in rt  javax/jmdns/impl/DNSQuestion$AllRecords  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$DNS4Address  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$DNS6Address  x2
+- class not in rt  javax/jmdns/impl/DNSQuestion$HostInformation  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$Pointer  x3
+- class not in rt  javax/jmdns/impl/DNSQuestion$Service  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$Text  x1
+- class not in rt  javax/jmdns/impl/DNSRecord  x53
+- class not in rt  javax/jmdns/impl/DNSRecord$Address  x22
+- class not in rt  javax/jmdns/impl/DNSRecord$HostInformation  x2
+- class not in rt  javax/jmdns/impl/DNSRecord$IPv4Address  x2
+- class not in rt  javax/jmdns/impl/DNSRecord$IPv6Address  x2
+- class not in rt  javax/jmdns/impl/DNSRecord$Pointer  x15
+- class not in rt  javax/jmdns/impl/DNSRecord$Service  x14
+- class not in rt  javax/jmdns/impl/DNSRecord$Text  x4
+- class not in rt  javax/jmdns/impl/DNSStatefulObject  x1
+- class not in rt  javax/jmdns/impl/DNSStatefulObject$DNSStatefulObjectSemaphore  x7
+- class not in rt  javax/jmdns/impl/DNSStatefulObject$DefaultImplementation  x55
+- class not in rt  javax/jmdns/impl/DNSTaskStarter  x12
+- class not in rt  javax/jmdns/impl/DNSTaskStarter$DNSTaskStarterImpl  x1
+- class not in rt  javax/jmdns/impl/DNSTaskStarter$DNSTaskStarterImpl$StarterTimer  x2
+- class not in rt  javax/jmdns/impl/DNSTaskStarter$Factory  x28
+- class not in rt  javax/jmdns/impl/FDroidServiceInfo  x8
+- class not in rt  javax/jmdns/impl/FDroidServiceInfo$1  x3
+- class not in rt  javax/jmdns/impl/HostInfo  x97
+- class not in rt  javax/jmdns/impl/HostInfo$HostInfoState  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl  x288
+- class not in rt  javax/jmdns/impl/JmDNSImpl$1  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$2  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$3  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$4  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$5  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$6  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$Operation  x6
+- class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceCollector  x2
+- class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceTypeEntry  x12
+- class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceTypeEntry$SubTypeEntry  x7
+- class not in rt  javax/jmdns/impl/ListenerStatus  x12
+- class not in rt  javax/jmdns/impl/ListenerStatus$ServiceListenerStatus  x9
+- class not in rt  javax/jmdns/impl/NameRegister  x5
+- class not in rt  javax/jmdns/impl/NameRegister$BaseRegister  x3
+- class not in rt  javax/jmdns/impl/NameRegister$Factory  x5
+- class not in rt  javax/jmdns/impl/NameRegister$NameType  x3
+- class not in rt  javax/jmdns/impl/NameRegister$UniqueNamePerInterface  x1
+- class not in rt  javax/jmdns/impl/NetworkTopologyDiscoveryImpl  x2
+- class not in rt  javax/jmdns/impl/ServiceEventImpl  x19
+- class not in rt  javax/jmdns/impl/ServiceInfoImpl  x236
+- class not in rt  javax/jmdns/impl/ServiceInfoImpl$ServiceInfoState  x4
+- class not in rt  javax/jmdns/impl/SocketListener  x1
+- class not in rt  javax/jmdns/impl/constants/DNSLabel  x9
+- class not in rt  javax/jmdns/impl/constants/DNSOptionCode  x9
+- class not in rt  javax/jmdns/impl/constants/DNSRecordClass  x17
+- class not in rt  javax/jmdns/impl/constants/DNSRecordType  x71
+- class not in rt  javax/jmdns/impl/constants/DNSResultCode  x15
+- class not in rt  javax/jmdns/impl/constants/DNSState  x35
+- class not in rt  javax/jmdns/impl/constants/DNSState$StateClass  x7
+- class not in rt  javax/jmdns/impl/tasks/DNSTask  x128
+- class not in rt  javax/jmdns/impl/tasks/RecordReaper  x3
+- class not in rt  javax/jmdns/impl/tasks/Responder  x8
+- class not in rt  javax/jmdns/impl/tasks/resolver/DNSResolverTask  x7
+- class not in rt  javax/jmdns/impl/tasks/resolver/ServiceInfoResolver  x1
+- class not in rt  javax/jmdns/impl/tasks/resolver/ServiceResolver  x1
+- class not in rt  javax/jmdns/impl/tasks/state/Announcer  x3
+- class not in rt  javax/jmdns/impl/tasks/state/Canceler  x3
+- class not in rt  javax/jmdns/impl/tasks/state/DNSStateTask  x57
+- class not in rt  javax/jmdns/impl/tasks/state/Prober  x3
+- class not in rt  javax/jmdns/impl/tasks/state/Renewer  x3
+- class not in rt  javax/jmdns/impl/util/ByteWrangler  x13
+- class not in rt  javax/jmdns/impl/util/NamedThreadFactory  x1
+- class not in rt  javax/naming/directory/Attribute  x1
+- class not in rt  javax/naming/directory/Attributes  x1
+- class not in rt  javax/naming/directory/DirContext  x3
+- class not in rt  javax/naming/directory/InitialDirContext  x1
+- class not in rt  javax/naming/directory/SearchControls  x4

@@ -1,0 +1,91 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MyAppBarLayout #main_appbar [0,0 1170x192] bg=#fffffbfe
+                view MaterialToolbar #main_toolbar [0,0 1170x192] bg=#fffffbfe
+                  canvas ActionMenuView [1098,12 72x168]
+                    image i [0,48 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view RelativeLayout #main_holder [0,192 1170x2097]
+                canvas RtlViewPager #view_pager [0,0 1170x1905]
+                  canvas CoordinatorLayout #clock_fragment [0,0 1170x1905]
+                    view RelativeLayout #clock_holder [0,0 1170x1905]
+                      label MyTextClock #clock_time [72,48 1026x282]
+                      label MyTextClock #clock_date [0,342 1170x64]
+                      label MyTextView #clock_alarm [549,430 72x72]
+                        image [0,0 72x72] img=ic_clock_vector.png
+                    image MyFloatingActionButton #clock_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                  canvas CoordinatorLayout #alarm_fragment [1170,0 1170x1905]
+                    view RelativeLayout #alarm_holder [0,0 1170x1905]
+                      canvas MyRecyclerView #alarms_list [0,0 1170x1905]
+                    image MyFloatingActionButton #alarm_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                  view ConstraintLayout #stopwatch_fragment [2340,0 1170x1905]
+                    label AutoFitTextView #stopwatch_time [0,590 1170x306] "0.0"
+                    image AppCompatImageView #stopwatch_play_pause [489,1641 192x192] bg=#ff9a82db img=ic_play_vector.png tint=#ffffffff
+                  view ConstraintLayout #timer_fragment [3510,0 1170x1905]
+                    view RelativeLayout #timer_holder [0,0 1170x1905]
+                      canvas MyRecyclerView #timers_list [0,0 1170x1905]
+                      label MyTextView #timers_placeholder [0,12 1170x105] "No timers found" alpha=0.8
+                    image MyFloatingActionButton #timer_add [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                hscroll TabLayout #main_tabs_holder [0,1905 1170x192] bg=#fff6edff
+                  view g [0,0 1170x192]
+                    view k [0,0 292x192]
+                      view LinearLayout #tab_item_holder [104,36 84x156]
+                        image AppCompatImageView #tab_item_icon [0,0 84x84] img=ic_clock_filled_vector.png tint=#ff9a82db
+                        label a #tab_item_label [5,84 74x72] "Clock"
+                    view k [292,0 292x192]
+                      view LinearLayout #tab_item_holder [104,36 84x156]
+                        image AppCompatImageView #tab_item_icon [0,0 84x84] img=ic_alarm_vector.png tint=#ff21005d
+                        label a #tab_item_label [1,84 81x72] "Alarm"
+                    view k [584,0 293x192]
+                      view LinearLayout #tab_item_holder [73,36 146x156]
+                        image AppCompatImageView #tab_item_icon [31,0 84x84] img=ic_stopwatch_vector.png tint=#ff21005d
+                        label a #tab_item_label [0,84 146x72] "Stopwatch"
+                    view k [877,0 293x192]
+                      view LinearLayout #tab_item_holder [104,36 84x156]
+                        image AppCompatImageView #tab_item_icon [0,0 84x84] img=ic_hourglass_vector.png tint=#ff21005d
+                        label a #tab_item_label [3,84 78x72] "Timer"
+  label TextView [0,0 1170x2289] "The app hit an error (uncaught on Thread-6):\n\njava.lang.NullPointerException: Cannot invoke "android.net.Uri.toString()" because the return value of "android.media.RingtoneManager.getDefaultUri(int)" is null\n	at f4.f.y(Unknown Source)\n	at j5.e.c(Unknown Source)\n	at m5.h.onCreate(Unknown Source)\n	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:66)\n	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:36)\n	at m5.h.<init>(Unknown Source)\n	at j5.e.l(Unknown Source)\n	at A5.p0.a(Unknown Source)\n	at J0.u.run(Unknown Source)\n	at java.base/java.lang.Thread.run(Thread.java:840)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [1098,60 72x72]
+image [549,622 72x72]
+image [1002,1929 72x72]
+image [2172,1929 72x72]
+text '0.0' [2759,777 333x240]
+image [2865,1869 120x120]
+text 'No timers found' [3924,249 343x48]
+image [4512,1929 72x72]
+image [104,2133 84x84]
+text 'Clock' [109,2227 75x30]
+image [396,2133 84x84]
+text 'Alarm' [397,2227 81x30]
+image [688,2133 84x84]
+text 'Stopwatch' [657,2227 147x30]
+image [981,2133 84x84]
+text 'Timer' [984,2227 78x30]
+text 'The app hit an error (uncaught' [48,142 642x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 1052x33]
+text 'because the return value of' [48,258 395x33]
+text '"android.media.RingtoneManager' [48,296 852x33]
+text '	at f4.f.y(Unknown Source)' [48,335 378x33]
+text '	at j5.e.c(Unknown Source)' [48,374 379x33]
+text '	at m5.h.onCreate(Unknown Sour' [48,412 516x33]
+text '	at' [48,451 29x33]
+text 'android.database.sqlite.SQLite' [48,490 1073x33]
+text 'enHelper.java:66)' [48,528 257x33]
+text '	at' [48,567 29x33]
+text 'android.database.sqlite.SQLite' [48,606 1069x33]
+text 'penHelper.java:36)' [48,644 276x33]
+text '	at m5.h.<init>(Unknown Source' [48,683 461x33]
+text '	at j5.e.l(Unknown Source)' [48,722 371x33]
+text '	at A5.p0.a(Unknown Source)' [48,760 416x33]
+text '	at J0.u.run(Unknown Source)' [48,799 422x33]
+text '	at java.base/java.lang.Thread' [48,838 748x33]
+text '' [48,876 0x33]
+text '' [48,915 0x33]
+text 'Tap to dismiss.' [48,954 227x33]

@@ -1,0 +1,251 @@
+== androidx.activity.ComponentActivity.<init>
+  public androidx.activity.ComponentActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #101                // Method androidx/core/app/ComponentActivity."<init>":()V
+       4: aload_0
+       5: new           #103                // class com/bumptech/glide/util/GlideSuppliers$1
+       8: dup
+       9: invokespecial #104                // Method com/bumptech/glide/util/GlideSuppliers$1."<init>":()V
+      12: putfield      #106                // Field contextAwareHelper:Lcom/bumptech/glide/util/GlideSuppliers$1;
+      15: aload_0
+      16: new           #108                // class androidx/core/view/MenuHostHelper
+      19: dup
+      20: new           #110                // class androidx/activity/ComponentActivity$$ExternalSyntheticLambda0
+      23: dup
+      24: aload_0
+      25: iconst_0
+      26: invokespecial #113                // Method androidx/activity/ComponentActivity$$ExternalSyntheticLambda0."<init>":(Landroidx/activity/ComponentActivity;I)V
+      29: invokespecial #116                // Method androidx/core/view/MenuHostHelper."<init>":(Ljava/lang/Runnable;)V
+      32: putfield      #118                // Field menuHostHelper:Landroidx/core/view/MenuHostHelper;
+      35: new           #120                // class com/beetstra/jutf7/Base64Util
+      38: dup
+      39: new           #122                // class androidx/savedstate/internal/SavedStateRegistryImpl
+      42: dup
+      43: aload_0
+      44: new           #124                // class coil3/gif/GifDecoder$$ExternalSyntheticLambda0
+      47: dup
+      48: bipush        10
+      50: aload_0
+      51: invokespecial #127                // Method coil3/gif/GifDecoder$$ExternalSyntheticLambda0."<init>":(ILjava/lang/Object;)V
+      54: invokespecial #130                // Method androidx/savedstate/internal/SavedStateRegistryImpl."<init>":(Landroidx/savedstate/SavedStateRegistryOwner;Lcoil3/gif/GifDecoder$$ExternalSyntheticLambda0;)V
+      57: bipush        6
+      59: invokespecial #133                // Method com/beetstra/jutf7/Base64Util."<init>":(Landroidx/savedstate/internal/SavedStateRegistryImpl;I)V
+      62: astore_2
+      63: aload_0
+      64: aload_2
+      65: putfield      #135                // Field savedStateRegistryController:Lcom/beetstra/jutf7/Base64Util;
+      68: aload_0
+      69: new           #137                // class androidx/activity/ComponentActivity$ReportFullyDrawnExecutorImpl
+      72: dup
+      73: aload_0
+      74: invokespecial #139                // Method androidx/activity/ComponentActivity$ReportFullyDrawnExecutorImpl."<init>":(Landroidx/activity/ComponentActivity;)V
+      77: putfield      #141                // Field reportFullyDrawnExecutor:Landroidx/activity/ComponentActivity$ReportFullyDrawnExecutorImpl;
+      80: aload_0
+      81: new           #143                // class kotlin/SynchronizedLazyImpl
+      84: dup
+      85: new           #145                // class androidx/activity/ComponentActivity$$ExternalSyntheticLambda1
+      88: dup
+      89: aload_0
+      90: iconst_0
+      91: invokespecial #146                // Method androidx/activity/ComponentActivity$$ExternalSyntheticLambda1."<init>":(Landroidx/activity/ComponentActivity;I)V
+      94: invokespecial #149                // Method kotlin/SynchronizedLazyImpl."<init>":(Lkotlin/jvm/functions/Function0;)V
+      97: putfield      #151                // Field fullyDrawnReporter$delegate:Lkotlin/SynchronizedLazyImpl;
+     100: new           #153                // class java/util/concurrent/atomic/AtomicInteger
+     103: dup
+     104: invokespecial #154                // Method java/util/concurrent/atomic/AtomicInteger."<init>":()V
+     107: pop
+     108: aload_0
+     109: new           #156                // class androidx/activity/ComponentActivity$activityResultRegistry$1
+     112: dup
+     113: aload_0
+     114: invokespecial #157                // Method androidx/activity/ComponentActivity$activityResultRegistry$1."<init>":(Landroidx/activity/ComponentActivity;)V
+     117: putfield      #159                // Field activityResultRegistry:Landroidx/activity/ComponentActivity$activityResultRegistry$1;
+     120: aload_0
+     121: new           #161                // class java/util/concurrent/CopyOnWriteArrayList
+     124: dup
+     125: invokespecial #162                // Method java/util/concurrent/CopyOnWriteArrayList."<init>":()V
+     128: putfield      #164                // Field onConfigurationChangedListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+     131: aload_0
+     132: new           #161                // class java/util/concurrent/CopyOnWriteArrayList
+     135: dup
+     136: invokespecial #162                // Method java/util/concurrent/CopyOnWriteArrayList."<init>":()V
+     139: putfield      #166                // Field onTrimMemoryListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+     142: aload_0
+     143: new           #161                // class java/util/concurrent/CopyOnWriteArrayList
+     146: dup
+     147: invokespecial #162                // Method java/util/concurrent/CopyOnWriteArrayList."<init>":()V
+     150: putfield      #168                // Field onNewIntentListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+     153: aload_0
+     154: new           #161                // class java/util/concurrent/CopyOnWriteArrayList
+     157: dup
+     158: invokespecial #162                // Method java/util/concurrent/CopyOnWriteArrayList."<init>":()V
+     161: putfield      #170                // Field onMultiWindowModeChangedListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+     164: aload_0
+     165: new           #161                // class java/util/concurrent/CopyOnWriteArrayList
+     168: dup
+     169: invokespecial #162                // Method java/util/concurrent/CopyOnWriteArrayList."<init>":()V
+     172: putfield      #172                // Field onPictureInPictureModeChangedListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+     175: aload_0
+     176: new           #161                // class java/util/concurrent/CopyOnWriteArrayList
+     179: dup
+     180: invokespecial #162                // Method java/util/concurrent/CopyOnWriteArrayList."<init>":()V
+     183: putfield      #174                // Field onPictureInPictureUiStateChangedListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+     186: aload_0
+     187: new           #161                // class java/util/concurrent/CopyOnWriteArrayList
+     190: dup
+     191: invokespecial #162                // Method java/util/concurrent/CopyOnWriteArrayList."<init>":()V
+     194: putfield      #176                // Field onUserLeaveHintListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+     197: aload_0
+     198: new           #143                // class kotlin/SynchronizedLazyImpl
+     201: dup
+     202: new           #145                // class androidx/activity/ComponentActivity$$ExternalSyntheticLambda1
+     205: dup
+     206: aload_0
+     207: iconst_2
+     208: invokespecial #146                // Method androidx/activity/ComponentActivity$$ExternalSyntheticLambda1."<init>":(Landroidx/activity/ComponentActivity;I)V
+     211: invokespecial #149                // Method kotlin/SynchronizedLazyImpl."<init>":(Lkotlin/jvm/functions/Function0;)V
+     214: putfield      #178                // Field onBackPressedInput$delegate:Lkotlin/SynchronizedLazyImpl;
+     217: aload_0
+     218: getfield      #182                // Field androidx/core/app/ComponentActivity.lifecycleRegistry:Landroidx/lifecycle/LifecycleRegistry;
+     221: astore_1
+     222: aload_1
+     223: ifnull        354
+     226: aload_1
+     227: new           #184                // class androidx/activity/ComponentActivity$$ExternalSyntheticLambda3
+     230: dup
+     231: aload_0
+     232: iconst_0
+     233: invokespecial #185                // Method androidx/activity/ComponentActivity$$ExternalSyntheticLambda3."<init>":(Landroidx/activity/ComponentActivity;I)V
+     236: invokevirtual #191                // Method androidx/lifecycle/LifecycleRegistry.addObserver:(Landroidx/lifecycle/LifecycleObserver;)V
+     239: aload_0
+== androidx.appcompat.app.AppCompatActivity.<init>
+  public androidx.appcompat.app.AppCompatActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #20                 // Method androidx/activity/ComponentActivity."<init>":()V
+       4: aload_0
+       5: new           #22                 // class androidx/fragment/app/Fragment$7
+       8: dup
+       9: new           #24                 // class androidx/fragment/app/FragmentActivity$HostCallbacks
+      12: dup
+      13: aload_0
+      14: invokespecial #27                 // Method androidx/fragment/app/FragmentActivity$HostCallbacks."<init>":(Landroidx/appcompat/app/AppCompatActivity;)V
+      17: invokespecial #30                 // Method androidx/fragment/app/Fragment$7."<init>":(Ljava/lang/Object;)V
+      20: putfield      #32                 // Field mFragments:Landroidx/fragment/app/Fragment$7;
+      23: aload_0
+      24: new           #34                 // class androidx/lifecycle/LifecycleRegistry
+      27: dup
+      28: aload_0
+      29: iconst_1
+      30: invokespecial #37                 // Method androidx/lifecycle/LifecycleRegistry."<init>":(Landroidx/lifecycle/LifecycleOwner;Z)V
+      33: putfield      #39                 // Field mFragmentLifecycleRegistry:Landroidx/lifecycle/LifecycleRegistry;
+      36: aload_0
+      37: iconst_1
+      38: putfield      #41                 // Field mStopped:Z
+      41: aload_0
+      42: getfield      #45                 // Field androidx/activity/ComponentActivity.savedStateRegistryController:Lcom/beetstra/jutf7/Base64Util;
+      45: getfield      #51                 // Field com/beetstra/jutf7/Base64Util.inverseAlphabet:Ljava/lang/Object;
+      48: checkcast     #47                 // class com/beetstra/jutf7/Base64Util
+      51: ldc           #53                 // String android:support:lifecycle
+      53: new           #55                 // class androidx/activity/ComponentActivity$$ExternalSyntheticLambda5
+      56: dup
+      57: iconst_2
+      58: aload_0
+      59: invokespecial #58                 // Method androidx/activity/ComponentActivity$$ExternalSyntheticLambda5."<init>":(ILjava/lang/Object;)V
+      62: invokevirtual #62                 // Method com/beetstra/jutf7/Base64Util.registerSavedStateProvider:(Ljava/lang/String;Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;)V
+      65: new           #64                 // class androidx/fragment/app/FragmentActivity$$ExternalSyntheticLambda1
+      68: dup
+      69: aload_0
+      70: iconst_0
+      71: invokespecial #67                 // Method androidx/fragment/app/FragmentActivity$$ExternalSyntheticLambda1."<init>":(Landroidx/appcompat/app/AppCompatActivity;I)V
+      74: astore_1
+      75: aload_0
+      76: getfield      #71                 // Field androidx/activity/ComponentActivity.onConfigurationChangedListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+      79: aload_1
+      80: invokevirtual #77                 // Method java/util/concurrent/CopyOnWriteArrayList.add:(Ljava/lang/Object;)Z
+      83: pop
+      84: new           #64                 // class androidx/fragment/app/FragmentActivity$$ExternalSyntheticLambda1
+      87: dup
+      88: aload_0
+      89: iconst_1
+      90: invokespecial #67                 // Method androidx/fragment/app/FragmentActivity$$ExternalSyntheticLambda1."<init>":(Landroidx/appcompat/app/AppCompatActivity;I)V
+      93: astore_1
+      94: aload_0
+      95: getfield      #80                 // Field androidx/activity/ComponentActivity.onNewIntentListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+      98: aload_1
+      99: invokevirtual #77                 // Method java/util/concurrent/CopyOnWriteArrayList.add:(Ljava/lang/Object;)Z
+     102: pop
+     103: aload_0
+     104: new           #82                 // class androidx/activity/ComponentActivity$$ExternalSyntheticLambda6
+     107: dup
+     108: aload_0
+     109: iconst_1
+     110: invokespecial #85                 // Method androidx/activity/ComponentActivity$$ExternalSyntheticLambda6."<init>":(Landroidx/activity/ComponentActivity;I)V
+     113: invokevirtual #89                 // Method androidx/activity/ComponentActivity.addOnContextAvailableListener:(Landroidx/activity/contextaware/OnContextAvailableListener;)V
+     116: aload_0
+     117: getfield      #45                 // Field androidx/activity/ComponentActivity.savedStateRegistryController:Lcom/beetstra/jutf7/Base64Util;
+     120: getfield      #51                 // Field com/beetstra/jutf7/Base64Util.inverseAlphabet:Ljava/lang/Object;
+     123: checkcast     #47                 // class com/beetstra/jutf7/Base64Util
+     126: ldc           #91                 // String androidx:appcompat
+     128: new           #93                 // class androidx/appcompat/app/AppCompatActivity$1
+     131: dup
+     132: aload_0
+     133: invokespecial #94                 // Method androidx/appcompat/app/AppCompatActivity$1."<init>":(Landroidx/appcompat/app/AppCompatActivity;)V
+     136: invokevirtual #62                 // Method com/beetstra/jutf7/Base64Util.registerSavedStateProvider:(Ljava/lang/String;Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;)V
+     139: aload_0
+     140: new           #96                 // class androidx/appcompat/app/AppCompatActivity$2
+     143: dup
+     144: aload_0
+     145: invokespecial #97                 // Method androidx/appcompat/app/AppCompatActivity$2."<init>":(Landroidx/appcompat/app/AppCompatActivity;)V
+     148: invokevirtual #89                 // Method androidx/activity/ComponentActivity.addOnContextAvailableListener:(Landroidx/activity/contextaware/OnContextAvailableListener;)V
+     151: return
+
+== com.fsck.k9.ui.base.BaseActivity.<init>
+  public com.fsck.k9.ui.base.BaseActivity();
+    Code:
+       0: aload_0
+       1: getstatic     #19                 // Field com/fsck/k9/ui/base/ThemeType.DEFAULT:Lcom/fsck/k9/ui/base/ThemeType;
+       4: invokespecial #22                 // Method "<init>":(Lcom/fsck/k9/ui/base/ThemeType;)V
+       7: return
+
+  public com.fsck.k9.ui.base.BaseActivity(com.fsck.k9.ui.base.ThemeType);
+    Code:
+       0: aload_0
+       1: invokespecial #24                 // Method androidx/appcompat/app/AppCompatActivity."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #26                 // Field themeType:Lcom/fsck/k9/ui/base/ThemeType;
+       9: new           #28                 // class com/fsck/k9/ui/base/BaseActivity$special$$inlined$inject$default$1
+      12: dup
+      13: aload_0
+      14: iconst_0
+      15: invokespecial #31                 // Method com/fsck/k9/ui/base/BaseActivity$special$$inlined$inject$default$1."<init>":(Lcom/fsck/k9/ui/base/BaseActivity;I)V
+      18: astore_1
+      19: getstatic     #37                 // Field kotlin/LazyThreadSafetyMode.SYNCHRONIZED:Lkotlin/LazyThreadSafetyMode;
+      22: astore_2
+      23: aload_0
+      24: aload_2
+      25: aload_1
+      26: invokestatic  #43                 // Method kotlin/ResultKt.lazy:(Lkotlin/LazyThreadSafetyMode;Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+      29: putfield      #45                 // Field pushController$delegate:Lkotlin/Lazy;
+      32: aload_0
+      33: aload_2
+      34: new           #28                 // class com/fsck/k9/ui/base/BaseActivity$special$$inlined$inject$default$1
+      37: dup
+      38: aload_0
+      39: iconst_1
+      40: invokespecial #31                 // Method com/fsck/k9/ui/base/BaseActivity$special$$inlined$inject$default$1."<init>":(Lcom/fsck/k9/ui/base/BaseActivity;I)V
+      43: invokestatic  #43                 // Method kotlin/ResultKt.lazy:(Lkotlin/LazyThreadSafetyMode;Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+      46: putfield      #47                 // Field themeManager$delegate:Lkotlin/Lazy;
+      49: aload_0
+      50: aload_2
+      51: new           #28                 // class com/fsck/k9/ui/base/BaseActivity$special$$inlined$inject$default$1
+      54: dup
+      55: aload_0
+      56: iconst_2
+      57: invokespecial #31                 // Method com/fsck/k9/ui/base/BaseActivity$special$$inlined$inject$default$1."<init>":(Lcom/fsck/k9/ui/base/BaseActivity;I)V
+      60: invokestatic  #43                 // Method kotlin/ResultKt.lazy:(Lkotlin/LazyThreadSafetyMode;Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+      63: putfield      #49                 // Field appLanguageManager$delegate:Lkotlin/Lazy;
+      66: return
+

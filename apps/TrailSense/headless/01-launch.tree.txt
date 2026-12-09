@@ -1,0 +1,32 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffff8f6
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #coordinator [0,0 1170x2289]
+              scroll ScrollView [0,0 1170x2049]
+                view LinearLayout [0,0 1170x1097]
+                  view Toolbar #page_name [48,0 1074x160]
+                    view ConstraintLayout [0,0 1074x160]
+                      view LinearLayout #toolbar_text_container [48,48 978x64]
+                        label vr2 #toolbar_title [397,0 183x64] "Explore"
+                  image mc #page_image [48,160 1074x300] img=steps.png tint=#ff1c1b1f
+                  label vr2 #page_contents [48,508 1074x493] "Designed for hiking, backpacking, camping, and geocaching\nPlace beacons and navigate to them\nFollow paths\nRetrace your steps with backtrack\nPlan what to pack\nBe alerted before the sun sets\nPredict the weather\nUse your phone as a flashlight\nAnd much more!"
+                  view LinearLayout #page_settings [48,1049 1074x0]
+              button MaterialButton #next_button [484,2097 203x144] "NEXT"
+
+# drawn (screen position and size)
+text 'Explore' [493,44 182x54]
+image [435,160 300x300]
+text 'Designed for hiking, backpacki' [48,505 897x42]
+text 'geocaching' [48,554 220x42]
+text 'Place beacons and navigate to ' [48,603 685x42]
+text 'Follow paths' [48,653 241x42]
+text 'Retrace your steps with backtr' [48,702 637x42]
+text 'Plan what to pack' [48,751 336x42]
+text 'Be alerted before the sun sets' [48,800 560x42]
+text 'Predict the weather' [48,850 367x42]
+text 'Use your phone as a flashlight' [48,899 568x42]
+text 'And much more!' [48,948 312x42]
+text 'NEXT' [532,2141 107x42]

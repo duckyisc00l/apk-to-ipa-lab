@@ -1,0 +1,136 @@
+== io.element.android.x.initializer.CrashInitializer.create
+  public final java.lang.Object create(android.content.Context);
+    Code:
+       0: aload_1
+       1: invokevirtual #33                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: pop
+       5: new           #35                 // class io/element/android/features/rageshake/impl/crash/VectorUncaughtExceptionHandler
+       8: dup
+       9: aload_1
+      10: ldc           #37                 // class io/element/android/x/di/AppGraph$Impl
+      12: invokestatic  #43                 // Method org/slf4j/helpers/Util.bindings:(Landroid/content/Context;Ljava/lang/Class;)Ljava/lang/Object;
+      15: checkcast     #37                 // class io/element/android/x/di/AppGraph$Impl
+      18: invokevirtual #47                 // Method io/element/android/x/di/AppGraph$Impl.preferencesCrashDataStore:()Lio/element/android/features/rageshake/impl/crash/PreferencesCrashDataStore;
+      21: invokespecial #50                 // Method io/element/android/features/rageshake/impl/crash/VectorUncaughtExceptionHandler."<init>":(Lio/element/android/features/rageshake/impl/crash/PreferencesCrashDataStore;)V
+      24: astore_1
+      25: aload_1
+      26: invokestatic  #56                 // Method java/lang/Thread.getDefaultUncaughtExceptionHandler:()Ljava/lang/Thread$UncaughtExceptionHandler;
+      29: putfield      #60                 // Field io/element/android/features/rageshake/impl/crash/VectorUncaughtExceptionHandler.previousHandler:Ljava/lang/Thread$UncaughtExceptionHandler;
+      32: aload_1
+      33: invokestatic  #64                 // Method java/lang/Thread.setDefaultUncaughtExceptionHandler:(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+      36: getstatic     #70                 // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      39: areturn
+
+== io.element.android.x.MainActivity.onCreate
+  public final void onCreate(android.os.Bundle);
+    Code:
+       0: getstatic     #229                // Field timber/log/Timber.Forest:Ltimber/log/Timber$Forest;
+       3: astore        4
+       5: aload         4
+       7: getstatic     #235                // Field io/element/android/x/MainActivityKt.loggerTag:Lio/sentry/BaggageHeader;
+      10: getfield      #241                // Field io/sentry/BaggageHeader.value:Ljava/lang/String;
+      13: invokevirtual #246                // Method timber/log/Timber$Forest.tag:(Ljava/lang/String;)V
+      16: aload_1
+      17: ifnull        25
+      20: iconst_1
+      21: istore_2
+      22: goto          27
+      25: iconst_0
+      26: istore_2
+      27: new           #248                // class java/lang/StringBuilder
+      30: dup
+      31: ldc           #250                // String onCreate, with savedInstanceState:
+      33: invokespecial #252                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      36: astore_3
+      37: aload_3
+      38: iload_2
+      39: invokevirtual #256                // Method java/lang/StringBuilder.append:(Z)Ljava/lang/StringBuilder;
+      42: pop
+      43: aload         4
+      45: aload_3
+      46: invokevirtual #260                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      49: iconst_0
+      50: anewarray     #262                // class java/lang/Object
+      53: invokevirtual #266                // Method timber/log/Timber$Forest.d:(Ljava/lang/String;[Ljava/lang/Object;)V
+      56: getstatic     #271                // Field android/os/Build$VERSION.SDK_INT:I
+      59: bipush        31
+      61: if_icmplt     76
+      64: new           #273                // class androidx/core/splashscreen/SplashScreen$Impl31
+      67: dup
+      68: aload_0
+      69: invokespecial #274                // Method androidx/core/splashscreen/SplashScreen$Impl31."<init>":(Lio/element/android/x/MainActivity;)V
+      72: astore_3
+      73: goto          85
+      76: new           #276                // class coil3/memory/MemoryCacheService
+      79: dup
+      80: aload_0
+      81: invokespecial #278                // Method coil3/memory/MemoryCacheService."<init>":(Ljava/lang/Object;)V
+      84: astore_3
+      85: aload_3
+      86: invokevirtual #281                // Method coil3/memory/MemoryCacheService.install:()V
+      89: aload_0
+      90: aload_1
+      91: invokevirtual #284                // Method onCreate$com$bumble$appyx$core$integrationpoint$NodeActivity:(Landroid/os/Bundle;)V
+      94: aload_0
+      95: ldc           #39                 // class io/element/android/x/di/AppGraph$Impl
+      97: invokestatic  #290                // Method org/slf4j/helpers/Util.bindings:(Landroid/content/Context;Ljava/lang/Class;)Ljava/lang/Object;
+     100: checkcast     #39                 // class io/element/android/x/di/AppGraph$Impl
+     103: astore_1
+     104: aload_0
+     105: aload_1
+     106: putfield      #292                // Field appBindings:Lio/element/android/x/di/AppGraph$Impl;
+     109: aload_1
+     110: invokevirtual #296                // Method io/element/android/x/di/AppGraph$Impl.lockScreenService:()Lio/element/android/features/lockscreen/impl/DefaultLockScreenService;
+     113: astore_3
+     114: aload_0
+     115: getfield      #292                // Field appBindings:Lio/element/android/x/di/AppGraph$Impl;
+     118: ifnull        203
+     121: new           #298                // class io/element/android/features/lockscreen/impl/DefaultLockScreenEntryPoint
+     124: dup
+     125: aconst_null
+     126: invokespecial #301                // Method io/element/android/features/lockscreen/impl/DefaultLockScreenEntryPoint."<init>":(Llab/r8/java_slang_sObject;)V
+     129: astore_1
+     130: aload_3
+     131: aload_0
+     132: invokestatic  #307                // Method coil3/util/UtilsKt.handleSecureFlag:(Lio/element/android/features/lockscreen/impl/DefaultLockScreenService;Landroidx/activity/ComponentActivity;)V
+     135: aload_0
+     136: getfield      #313                // Field androidx/core/app/ComponentActivity.lifecycleRegistry:Landroidx/lifecycle/LifecycleRegistry;
+     139: invokestatic  #319                // Method androidx/lifecycle/LifecycleKt.getCoroutineScope:(Landroidx/lifecycle/LifecycleRegistry;)Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
+     142: aconst_null
+     143: aconst_null
+     144: new           #321                // class io/element/android/x/MainActivity$setupLockManagement$1
+     147: dup
+     148: aload_0
+     149: aload_3
+     150: aload_1
+     151: aconst_null
+     152: invokespecial #324                // Method io/element/android/x/MainActivity$setupLockManagement$1."<init>":(Lio/element/android/x/MainActivity;Lio/element/android/features/lockscreen/impl/DefaultLockScreenService;Lio/element/android/features/lockscreen/impl/DefaultLockScreenEntryPoint;Lkotlin/coroutines/Continuation;)V
+     155: iconst_3
+     156: invokestatic  #330                // Method kotlinx/coroutines/AwaitKt.launch$default:(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;I)Lkotlinx/coroutines/StandaloneCoroutine;
+     159: pop
+     160: aload_0
+     161: invokestatic  #336                // Method androidx/activity/EdgeToEdge.enable$default:(Landroidx/activity/ComponentActivity;)V
+     164: aload_0
+     165: new           #338                // class androidx/compose/runtime/internal/ComposableLambdaImpl
+     168: dup
+     169: ldc_w         #339                // int 48835651
+     172: new           #188                // class io/element/android/x/MainActivity$$ExternalSyntheticLambda0
+     175: dup
+     176: aload_0
+     177: invokespecial #340                // Method io/element/android/x/MainActivity$$ExternalSyntheticLambda0."<init>":(Lio/element/android/x/MainActivity;)V
+     180: iconst_1
+     181: invokespecial #343                // Method androidx/compose/runtime/internal/ComposableLambdaImpl."<init>":(ILjava/lang/Object;Z)V
+     184: invokestatic  #349                // Method androidx/activity/compose/ComponentActivityKt.setContent$default:(Landroidx/activity/ComponentActivity;Landroidx/compose/runtime/internal/ComposableLambdaImpl;)V
+     187: aload_0
+     188: getfield      #292                // Field appBindings:Lio/element/android/x/di/AppGraph$Impl;
+     191: ifnull        195
+     194: return
+     195: ldc_w         #350                // String appBindings
+     198: invokestatic  #186                // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+     201: aconst_null
+     202: athrow
+     203: ldc_w         #350                // String appBindings
+     206: invokestatic  #186                // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+     209: aconst_null
+     210: athrow
+

@@ -1,0 +1,117 @@
+# Android-lite: StreetComplete
+
+android.jar: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+dex2jar: patched NewTransformer.java into dex-ir-2.4.39.jar
+dex2jar: 3 dex files -> 11447 classes
+ctorfix: 1233 interface-method calls fixed in 287 classes
+ctorfix: 359 super calls on indirect superinterfaces routed through a direct one in 83 classes
+ctorfix: 1376 pass-through constructors added where R8 builds an object with an ancestor's constructor (the class's own constructor stays unrun)
+ctorfix: 0 methods with mixed-up value kinds repaired, 374 with too small a max stack
+ctorfix: 1379 constructors put back in 1358 classes
+app classes: 11579 (dropped 4 that the runtime provides)
+native methods given Java bodies: 22; library loads routed: 6; native methods with no stand-in: 1128
+compat: 22 missing methods rewritten, 12 without helper, 8 classes absent from the rt
+java resources: 150 files from the APK added to app.jar
+coverage: 96.9% (14708 of 15185 framework uses), 61 missing classes, 166 missing members
+## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)
+- android.provider.DocumentsContract (22)
+- android.view.textclassifier.TextClassification (16)
+- android.media.ImageReader (14)
+- android.media.Image (12)
+- android.widget.Magnifier (10)
+- android.media.MediaDrm (9)
+- android.widget.Magnifier$Builder (7)
+- android.app.RemoteAction (6)
+- android.view.inputmethod.DeleteRangeGesture (6)
+- android.view.inputmethod.SelectRangeGesture (6)
+- android.media.Image$Plane (5)
+- android.text.PrecomputedText$Params$Builder (5)
+- android.view.inputmethod.InputConnectionWrapper (5)
+- android.app.ActivityOptions (4)
+- android.media.SoundPool$Builder (4)
+- android.text.Annotation (4)
+- android.text.PrecomputedText$Params (4)
+- android.view.KeyCharacterMap$KeyData (4)
+- android.view.inputmethod.BaseInputConnection (4)
+- android.view.inputmethod.DeleteGesture (4)
+- android.view.inputmethod.SelectGesture (4)
+- android.view.textclassifier.TextClassifier (4)
+autostub: 83 classes generated (70 overrides inherited from the runtime), 167 members added
+
+## Hung: where the main thread was stuck
+    droid-watch: step 'start' running 270 s, heap 37 of 2048 MB; main thread RUNNABLE
+    	at app//sh.calvin.reorderable.UtilKt.findActivityOrNull(Unknown Source)
+    	at app//org.maplibre.compose.location.AndroidLocationPermissionRequester.<init>(Unknown Source)
+    	at app//de.westnordost.streetcomplete.AndroidModuleKt.androidModule$lambda$0$9(Unknown Source)
+    	at app//de.westnordost.streetcomplete.AndroidModuleKt.$r8$lambda$aMT4LCZR9o5x89F9hSTycn0_BGI(Unknown Source)
+    	at app//com.charleskorn.kaml.YamlMap$$ExternalSyntheticLambda0.invoke(Unknown Source)
+    	at app//org.koin.core.instance.InstanceFactory.create(Unknown Source)
+    	at app//org.koin.core.instance.InstanceFactory.get(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolveFromContext(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolveInstance(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolve(Unknown Source)
+    	at app//de.westnordost.streetcomplete.CommonModuleKt.commonModule$lambda$0$9(Unknown Source)
+    	at app//de.westnordost.streetcomplete.CommonModuleKt.$r8$lambda$kbjpOFvGSSDUgFSr6eIPEIW9bIM(Unknown Source)
+    	at app//de.westnordost.streetcomplete.CommonModuleKt$$ExternalSyntheticLambda1.invoke(Unknown Source)
+    	at app//org.koin.core.instance.InstanceFactory.create(Unknown Source)
+    	at app//org.koin.core.instance.SingleInstanceFactory.create(Unknown Source)
+    	at app//org.koin.core.instance.SingleInstanceFactory.get(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolveFromContext(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolveInstance(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolve(Unknown Source)
+    	at app//de.westnordost.streetcomplete.CommonModuleKt.commonModule$lambda$0$2(Unknown Source)
+    	at app//de.westnordost.streetcomplete.CommonModuleKt.$r8$lambda$ADQoA8gBpkoGZpa_pV1SrAe4jz4(Unknown Source)
+    	at app//de.westnordost.streetcomplete.CommonModuleKt$$ExternalSyntheticLambda8.invoke(Unknown Source)
+    	at app//org.koin.core.instance.InstanceFactory.create(Unknown Source)
+    	at app//org.koin.core.instance.InstanceFactory.get(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolveFromContext(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolveInstance(Unknown Source)
+    	at app//org.koin.core.scope.Scope.resolve(Unknown Source)
+    	at app//org.koin.core.scope.Scope.get(Unknown Source)
+    	at app//de.westnordost.streetcomplete.StreetCompleteApplication$special$$inlined$inject$default$3.invoke(Unknown Source)
+
+## Linux test run (headless Android-lite)
+exit 137
+	at app//lab.droid.Droid.guard(Droid.java:270)
+	at app//lab.droid.Droid.start(Droid.java:66)
+	at app//lab.droid.headless.Main.main(Main.java:24)
+droid-watch: step 'start' running 270 s, heap 37 of 2048 MB; main thread RUNNABLE
+	at app//sh.calvin.reorderable.UtilKt.findActivityOrNull(Unknown Source)
+	at app//org.maplibre.compose.location.AndroidLocationPermissionRequester.<init>(Unknown Source)
+	at app//de.westnordost.streetcomplete.AndroidModuleKt.androidModule$lambda$0$9(Unknown Source)
+	at app//de.westnordost.streetcomplete.AndroidModuleKt.$r8$lambda$aMT4LCZR9o5x89F9hSTycn0_BGI(Unknown Source)
+	at app//com.charleskorn.kaml.YamlMap$$ExternalSyntheticLambda0.invoke(Unknown Source)
+	at app//org.koin.core.instance.InstanceFactory.create(Unknown Source)
+	at app//org.koin.core.instance.InstanceFactory.get(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolveFromContext(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolveInstance(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolve(Unknown Source)
+	at app//de.westnordost.streetcomplete.CommonModuleKt.commonModule$lambda$0$9(Unknown Source)
+	at app//de.westnordost.streetcomplete.CommonModuleKt.$r8$lambda$kbjpOFvGSSDUgFSr6eIPEIW9bIM(Unknown Source)
+	at app//de.westnordost.streetcomplete.CommonModuleKt$$ExternalSyntheticLambda1.invoke(Unknown Source)
+	at app//org.koin.core.instance.InstanceFactory.create(Unknown Source)
+	at app//org.koin.core.instance.SingleInstanceFactory.create(Unknown Source)
+	at app//org.koin.core.instance.SingleInstanceFactory.get(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolveFromContext(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolveInstance(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolve(Unknown Source)
+	at app//de.westnordost.streetcomplete.CommonModuleKt.commonModule$lambda$0$2(Unknown Source)
+	at app//de.westnordost.streetcomplete.CommonModuleKt.$r8$lambda$ADQoA8gBpkoGZpa_pV1SrAe4jz4(Unknown Source)
+	at app//de.westnordost.streetcomplete.CommonModuleKt$$ExternalSyntheticLambda8.invoke(Unknown Source)
+	at app//org.koin.core.instance.InstanceFactory.create(Unknown Source)
+	at app//org.koin.core.instance.InstanceFactory.get(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolveFromContext(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolveInstance(Unknown Source)
+	at app//org.koin.core.scope.Scope.resolve(Unknown Source)
+	at app//org.koin.core.scope.Scope.get(Unknown Source)
+	at app//de.westnordost.streetcomplete.StreetCompleteApplication$special$$inlined$inject$default$3.invoke(Unknown Source)
+	at app//kotlin.SynchronizedLazyImpl.getValue(Unknown Source)
+	at app//de.westnordost.streetcomplete.StreetCompleteApplication.getApplicationInitializer(Unknown Source)
+	at app//de.westnordost.streetcomplete.StreetCompleteApplication.onCreate(Unknown Source)
+	at app//lab.droid.Droid$5.run(Droid.java:66)
+	at app//lab.droid.Droid.guard(Droid.java:270)
+	at app//lab.droid.Droid.start(Droid.java:66)
+	at app//lab.droid.headless.Main.main(Main.java:24)
+
+## Not covered yet: Android parts the app called while running (calls)
+- none: everything it called on the test run is covered

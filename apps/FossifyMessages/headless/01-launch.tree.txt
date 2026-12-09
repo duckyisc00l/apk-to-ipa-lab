@@ -1,0 +1,43 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MySearchMenu #main_menu [0,0 1170x192] bg=#fffffbfe
+                view FrameLayout #search_bar_container [0,0 1170x192]
+                  view RelativeLayout #toolbar_container [48,24 1074x144] bg=#ff9a82db
+                    image AppCompatImageView #top_toolbar_search_icon [0,0 120x144] img=ic_search_vector.png tint=#ff333333
+                    edit eh #top_toolbar_search [120,0 822x144] hint="Search"
+                    view MaterialToolbar #top_toolbar [942,0 120x144]
+                      canvas ActionMenuView [48,0 72x144]
+                        image q3 [0,36 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view RelativeLayout #main_nested_scrollview [0,192 1170x2097]
+                canvas CoordinatorLayout #main_coordinator_wrapper [0,0 1170x2097]
+                  view RelativeLayout #main_holder [0,0 1170x2097]
+                    view RecyclerViewFastScroller #conversations_fastscroller [0,0 1170x2097]
+                      label gu1 #fastscrollPopupTV [996,0 96x129] bg=#ff9a82db
+                      view LinearLayout #trackView [1092,0 78x2097]
+                        image AppCompatImageView #thumbIV [0,0 78x120] bg=#ff9a82db
+                      canvas MyRecyclerView #conversations_list [0,0 1170x2097]
+              image MyFloatingActionButton #conversations_fab [954,2073 168x168] img=ic_plus_vector.png tint=#ffffffff
+  label TextView [0,0 1170x2289] "The app hit an error (Handler):\n\njava.lang.NullPointerException: Cannot invoke "Object.getClass()" because "<local5>" is null\n	at l80.a(Unknown Source)\n	at f.run(Unknown Source)\n	at android.os.Handler$Task.run(Handler.java:32)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:122)\n	at lab.droid.headless.Main.main(Main.java:32)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [96,60 72x72]
+text 'Search' [180,60 167x54]
+image [1038,60 72x72]
+image [1002,2121 72x72]
+text 'The app hit an error (Handler)' [48,142 437x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 949x33]
+text 'because "<local5>" is null' [48,258 369x33]
+text '	at l80.a(Unknown Source)' [48,296 375x33]
+text '	at f.run(Unknown Source)' [48,335 369x33]
+text '	at android.os.Handler$Task.ru' [48,374 716x33]
+text '	at lab.droid.headless.Headles' [48,412 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,451 678x33]
+text '' [48,490 0x33]
+text '' [48,528 0x33]
+text 'Tap to dismiss.' [48,567 227x33]

@@ -1,0 +1,2 @@
+- **Package format:** APK
+- **Merge:** plain APK

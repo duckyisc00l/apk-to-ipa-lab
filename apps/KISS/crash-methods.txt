@@ -1,0 +1,274 @@
+== fr.neamar.kiss.utils.PackageManagerUtils.getApplicationInfo
+  public static android.content.pm.ApplicationInfo getApplicationInfo(android.content.Context, fr.neamar.kiss.utils.UserHandle, java.lang.String);
+    Code:
+       0: getstatic     #94                 // Field android/os/Build$VERSION.SDK_INT:I
+       3: bipush        26
+       5: if_icmplt     27
+       8: aload_0
+       9: ldc           #64                 // class android/content/pm/LauncherApps
+      11: invokestatic  #100                // Method fr/neamar/kiss/db/DBHelper.getSystemService:(Landroid/content/Context;Ljava/lang/Class;)Ljava/lang/Object;
+      14: checkcast     #64                 // class android/content/pm/LauncherApps
+      17: aload_2
+      18: iconst_0
+      19: aload_1
+      20: invokevirtual #106                // Method fr/neamar/kiss/utils/UserHandle.getRealHandle:()Landroid/os/UserHandle;
+      23: invokevirtual #109                // Method android/content/pm/LauncherApps.getApplicationInfo:(Ljava/lang/String;ILandroid/os/UserHandle;)Landroid/content/pm/ApplicationInfo;
+      26: areturn
+      27: aload_0
+      28: invokevirtual #46                 // Method android/content/Context.getPackageManager:()Landroid/content/pm/PackageManager;
+      31: aload_2
+      32: iconst_0
+      33: invokevirtual #112                // Method android/content/pm/PackageManager.getApplicationInfo:(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
+      36: astore_0
+      37: aload_0
+      38: areturn
+      39: astore_0
+      40: aconst_null
+      41: areturn
+    Exception table:
+       from    to  target type
+           0    27    39   Class android/content/pm/PackageManager$NameNotFoundException
+          27    37    39   Class android/content/pm/PackageManager$NameNotFoundException
+
+== fr.neamar.kiss.IconsHandler.cacheClearIfStale
+  public final void cacheClearIfStale(boolean);
+    Code:
+       0: invokestatic  #257                // Method android/content/res/Resources.getSystem:()Landroid/content/res/Resources;
+       3: astore        9
+       5: aload         9
+       7: ldc_w         #259                // String config_icon_mask
+      10: ldc_w         #261                // String string
+      13: ldc_w         #263                // String android
+      16: invokevirtual #267                // Method android/content/res/Resources.getIdentifier:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+      19: istore_2
+      20: new           #269                // class java/lang/StringBuilder
+      23: dup
+      24: invokespecial #270                // Method java/lang/StringBuilder."<init>":()V
+      27: astore        11
+      29: aload_0
+      30: getfield      #45                 // Field baseContext:Lfr/neamar/kiss/KissApplication;
+      33: astore        10
+      35: aload         10
+      37: invokevirtual #273                // Method android/content/Context.getPackageName:()Ljava/lang/String;
+      40: astore        13
+      42: getstatic     #144                // Field fr/neamar/kiss/utils/UserHandle.OWNER:Lfr/neamar/kiss/utils/UserHandle;
+      45: astore        12
+      47: aload         10
+      49: aload         12
+      51: aload         13
+      53: invokestatic  #277                // Method fr/neamar/kiss/utils/PackageManagerUtils.getApplicationInfo:(Landroid/content/Context;Lfr/neamar/kiss/utils/UserHandle;Ljava/lang/String;)Landroid/content/pm/ApplicationInfo;
+      56: astore        13
+      58: aload         13
+      60: ifnull        90
+      63: aload         13
+      65: getfield      #282                // Field android/content/pm/ApplicationInfo.sourceDir:Ljava/lang/String;
+      68: ifnull        90
+      71: new           #61                 // class java/io/File
+      74: dup
+      75: aload         13
+      77: getfield      #282                // Field android/content/pm/ApplicationInfo.sourceDir:Ljava/lang/String;
+      80: invokespecial #283                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      83: invokevirtual #287                // Method java/io/File.lastModified:()J
+      86: lstore_3
+      87: goto          92
+      90: lconst_0
+      91: lstore_3
+      92: ldc2_w        #288                // long 9223372036854775807l
+      95: lstore        7
+      97: lload_3
+      98: lstore        5
+     100: lload_3
+     101: lconst_0
+     102: lcmp
+     103: ifne          111
+     106: ldc2_w        #288                // long 9223372036854775807l
+     109: lstore        5
+     111: aload         11
+     113: lload         5
+     115: invokevirtual #293                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+     118: pop
+     119: aload         11
+     121: ldc_w         #295                // String |
+     124: invokevirtual #298                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     127: pop
+     128: aload         11
+     130: getstatic     #303                // Field android/os/Build.FINGERPRINT:Ljava/lang/String;
+     133: invokevirtual #298                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     136: pop
+     137: aload         11
+     139: ldc_w         #295                // String |
+     142: invokevirtual #298                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     145: pop
+     146: aload         11
+     148: aload         9
+     150: invokevirtual #307                // Method android/content/res/Resources.getDisplayMetrics:()Landroid/util/DisplayMetrics;
+     153: getfield      #312                // Field android/util/DisplayMetrics.densityDpi:I
+     156: invokevirtual #315                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     159: pop
+     160: aload         11
+     162: ldc_w         #295                // String |
+     165: invokevirtual #298                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     168: pop
+     169: iload_2
+     170: ifeq          184
+     173: aload         9
+     175: iload_2
+     176: invokevirtual #317                // Method android/content/res/Resources.getString:(I)Ljava/lang/String;
+     179: astore        9
+     181: goto          189
+     184: ldc_w         #319                // String
+     187: astore        9
+     189: aload         11
+     191: aload         9
+     193: invokevirtual #298                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     196: pop
+     197: aload         11
+     199: ldc_w         #295                // String |
+     202: invokevirtual #298                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     205: pop
+     206: aload         10
+     208: aload         12
+     210: aload_0
+     211: invokevirtual #323                // Method getIconPack:()Lfr/neamar/kiss/icons/IconPack;
+     214: invokeinterface #326,  1          // InterfaceMethod fr/neamar/kiss/icons/IconPack.getPackPackageName:()Ljava/lang/String;
+     219: invokestatic  #277                // Method fr/neamar/kiss/utils/PackageManagerUtils.getApplicationInfo:(Landroid/content/Context;Lfr/neamar/kiss/utils/UserHandle;Ljava/lang/String;)Landroid/content/pm/ApplicationInfo;
+     222: astore        9
+     224: aload         9
+     226: ifnull        256
+     229: aload         9
+     231: getfield      #282                // Field android/content/pm/ApplicationInfo.sourceDir:Ljava/lang/String;
+     234: ifnull        256
+     237: new           #61                 // class java/io/File
+     240: dup
+     241: aload         9
+     243: getfield      #282                // Field android/content/pm/ApplicationInfo.sourceDir:Ljava/lang/String;
+     246: invokespecial #283                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     249: invokevirtual #287                // Method java/io/File.lastModified:()J
+     252: lstore_3
+     253: goto          258
+     256: lconst_0
+     257: lstore_3
+     258: lload         7
+     260: lstore        5
+     262: lload_3
+== fr.neamar.kiss.IconsHandler.<init>
+  public fr.neamar.kiss.IconsHandler(fr.neamar.kiss.KissApplication);
+    Code:
+       0: aload_0
+       1: invokespecial #26                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #28                 // class java/util/HashMap
+       8: dup
+       9: invokespecial #29                 // Method java/util/HashMap."<init>":()V
+      12: putfield      #31                 // Field iconsPacks:Ljava/util/HashMap;
+      15: aload_0
+      16: aconst_null
+      17: putfield      #33                 // Field mIconPack:Lfr/neamar/kiss/icons/IconPack;
+      20: aload_0
+      21: iconst_0
+      22: putfield      #35                 // Field mForceAdaptive:Z
+      25: aload_0
+      26: iconst_0
+      27: putfield      #37                 // Field mContactPackMask:Z
+      30: aload_0
+      31: iconst_1
+      32: putfield      #39                 // Field mContactsShape:I
+      35: aload_0
+      36: iconst_0
+      37: putfield      #41                 // Field mForceShape:Z
+      40: aload_0
+      41: aconst_null
+      42: putfield      #43                 // Field customComponents:Ljava/util/HashMap;
+      45: aload_0
+      46: aload_1
+      47: putfield      #45                 // Field baseContext:Lfr/neamar/kiss/KissApplication;
+      50: aload_0
+      51: aload_1
+      52: invokevirtual #51                 // Method android/content/Context.getPackageManager:()Landroid/content/pm/PackageManager;
+      55: putfield      #53                 // Field pm:Landroid/content/pm/PackageManager;
+      58: aload_0
+      59: new           #55                 // class fr/neamar/kiss/icons/SystemIconPack
+      62: dup
+      63: aload_1
+      64: invokespecial #57                 // Method fr/neamar/kiss/icons/SystemIconPack."<init>":(Lfr/neamar/kiss/KissApplication;)V
+      67: putfield      #59                 // Field mSystemPack:Lfr/neamar/kiss/icons/SystemIconPack;
+      70: new           #61                 // class java/io/File
+      73: dup
+      74: aload_1
+      75: invokevirtual #65                 // Method android/content/Context.getCacheDir:()Ljava/io/File;
+      78: ldc           #67                 // String icons
+      80: invokespecial #70                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      83: invokevirtual #74                 // Method java/io/File.isDirectory:()Z
+      86: ifne          146
+      89: aload_1
+      90: invokevirtual #65                 // Method android/content/Context.getCacheDir:()Ljava/io/File;
+      93: invokevirtual #78                 // Method java/io/File.listFiles:()[Ljava/io/File;
+      96: astore        5
+      98: aload         5
+     100: ifnull        146
+     103: aload         5
+     105: arraylength
+     106: istore_3
+     107: iconst_0
+     108: istore_2
+     109: iload_2
+     110: iload_3
+     111: if_icmpge     140
+     114: aload         5
+     116: iload_2
+     117: aaload
+     118: astore        4
+     120: aload         4
+     122: invokevirtual #81                 // Method java/io/File.isFile:()Z
+     125: ifeq          134
+     128: aload         4
+     130: invokevirtual #84                 // Method java/io/File.delete:()Z
+     133: pop
+     134: iinc          2, 1
+     137: goto          109
+     140: ldc           #86                 // String IconsHandler
+     142: invokestatic  #92                 // Method kotlin/ResultKt.sanitizeTag:(Ljava/lang/String;)Ljava/lang/String;
+     145: pop
+     146: aload_0
+     147: getfield      #53                 // Field pm:Landroid/content/pm/PackageManager;
+     150: astore        5
+     152: aload         5
+     154: new           #94                 // class android/content/Intent
+     157: dup
+     158: ldc           #96                 // String fr.neamar.kiss.THEMES
+     160: invokespecial #99                 // Method android/content/Intent."<init>":(Ljava/lang/String;)V
+     163: sipush        128
+     166: invokevirtual #105                // Method android/content/pm/PackageManager.queryIntentActivities:(Landroid/content/Intent;I)Ljava/util/List;
+     169: astore        4
+     171: aload         4
+     173: aload         5
+     175: new           #94                 // class android/content/Intent
+     178: dup
+     179: ldc           #107                // String org.adw.launcher.THEMES
+     181: invokespecial #99                 // Method android/content/Intent."<init>":(Ljava/lang/String;)V
+     184: sipush        128
+     187: invokevirtual #105                // Method android/content/pm/PackageManager.queryIntentActivities:(Landroid/content/Intent;I)Ljava/util/List;
+     190: invokeinterface #113,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+     195: pop
+     196: aload         4
+     198: invokeinterface #117,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     203: astore        5
+     205: aload         5
+     207: invokeinterface #122,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     212: ifeq          276
+     215: aload         5
+     217: invokeinterface #126,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     222: checkcast     #128                // class android/content/pm/ResolveInfo
+     225: getfield      #132                // Field android/content/pm/ResolveInfo.activityInfo:Landroid/content/pm/ActivityInfo;
+     228: getfield      #138                // Field android/content/pm/ActivityInfo.packageName:Ljava/lang/String;
+     231: astore        6
+     233: aload_0
+     234: getfield      #45                 // Field baseContext:Lfr/neamar/kiss/KissApplication;
+     237: getstatic     #144                // Field fr/neamar/kiss/utils/UserHandle.OWNER:Lfr/neamar/kiss/utils/UserHandle;
+     240: aload         6
+     242: invokestatic  #150                // Method fr/neamar/kiss/utils/PackageManagerUtils.getLabel:(Landroid/content/Context;Lfr/neamar/kiss/utils/UserHandle;Ljava/lang/String;)Ljava/lang/String;
+     245: astore        4
+     247: aload         4
+     249: ifnull        267
+     252: aload_0
+     253: getfield      #31                 // Field iconsPacks:Ljava/util/HashMap;

@@ -1,0 +1,51 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              canvas CoordinatorLayout [0,0 1170x2289]
+                view AppBarLayout #appbar [0,0 1170x168]
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ff366ce8
+                    label AppCompatTextView [216,59 240x50] "PassAndroid"
+                    image AppCompatImageButton [0,0 72x168]
+                    canvas ActionMenuView [1050,0 120x168]
+                      label ActionMenuItemView #menu_help [0,36 120x96]
+                        image [24,12 72x72] img=ic_action_help_outline.png
+                canvas ViewPager #view_pager [0,168 1170x2289]
+                label AppCompatTextView #emptyView [0,0 1170x2289] "No pass yet" \n\n\n You can search your phone for passes \n\n or create your own \n\n or try a demo pass \n\n just press + down below "" \n\n\n You can search your phone for passes \n\n or create your own \n\n or try a demo pass \n\n just press + down below ""
+                view FloatingActionsMenu #fam [481,1082 641x1159]
+                  image FloatingActionButton #fab_action_open_file [443,937 174x174] bg=#ff2c51a7 img=ic_file_folder_open.png alpha=0.0
+                  image FloatingActionButton #fab_action_demo_pass [443,937 174x174] bg=#ff2c51a7 img=ic_action_card_giftcard.png alpha=0.0
+                  image FloatingActionButton #fab_action_scan [443,937 174x174] bg=#ff2c51a7 img=ic_action_find_in_page.png alpha=0.0
+                  image FloatingActionButton #fab_action_create_pass [443,937 174x174] bg=#ff2c51a7 img=ic_editor_mode_edit.png alpha=0.0
+                  image  #fab_expand_menu_button [419,937 222x222] bg=#ffe91e63
+                  label TextView [220,990 175x50] "Open File" alpha=0.0
+                  label TextView [93,990 302x50] "Add Demo-Pass" alpha=0.0
+                  label TextView [0,990 395x50] "Scan for pkpass files" alpha=0.0
+                  label TextView [167,990 228x50] "Create Pass" alpha=0.0
+
+# drawn (screen position and size)
+text 'PassAndroid' [216,56 241x42]
+image [1074,48 72x72]
+text 'No pass yet" ' [462,674 245x42]
+text '' [585,723 0x42]
+text '' [585,772 0x42]
+text 'You can search your phone for ' [220,822 727x42]
+text '' [585,871 0x42]
+text 'or create your own ' [405,920 358x42]
+text '' [585,969 0x42]
+text 'or try a demo pass ' [405,1018 359x42]
+text '' [585,1068 0x42]
+text 'just press + down below "" ' [334,1117 501x42]
+text '' [585,1166 0x42]
+text '' [585,1215 0x42]
+text 'You can search your phone for ' [220,1265 727x42]
+text '' [585,1314 0x42]
+text 'or create your own ' [405,1363 358x42]
+text '' [585,1412 0x42]
+text 'or try a demo pass ' [405,1461 359x42]
+text '' [585,1511 0x42]
+text 'just press + down below "' [345,1560 478x42]
+image [900,2019 222x222]

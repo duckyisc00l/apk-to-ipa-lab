@@ -1,0 +1,48 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 103 calls, 11 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x86
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/List.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x6
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x1
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- NO HELPER  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- class not in rt  java/io/UncheckedIOException  x1
+- class not in rt  java/nio/file/Path  x2
+- class not in rt  java/nio/file/Paths  x1
+- class not in rt  java/security/cert/Extension  x3
+- class not in rt  java/security/cert/PKIXRevocationChecker  x6
+- class not in rt  java/time/Duration  x7
+- class not in rt  java/time/Instant  x3
+- class not in rt  java/time/ZoneId  x1
+- class not in rt  java/time/ZonedDateTime  x1
+- class not in rt  java/time/format/DateTimeFormatter  x3
+- class not in rt  java/util/Base64  x2
+- class not in rt  java/util/Base64$Decoder  x1
+- class not in rt  java/util/Base64$Encoder  x1
+- class not in rt  javax/mail/Authenticator  x1
+- class not in rt  javax/mail/Multipart  x1
+- class not in rt  javax/mail/PasswordAuthentication  x1
+- class not in rt  javax/mail/Session  x1
+- class not in rt  javax/mail/Transport  x1
+- class not in rt  javax/mail/internet/InternetAddress  x2
+- class not in rt  javax/mail/internet/MimeBodyPart  x3
+- class not in rt  javax/mail/internet/MimeMessage  x7
+- class not in rt  javax/mail/internet/MimeMultipart  x1
+- class not in rt  javax/naming/NamingEnumeration  x10
+- class not in rt  javax/naming/directory/Attribute  x3
+- class not in rt  javax/naming/directory/Attributes  x3
+- class not in rt  javax/naming/directory/DirContext  x7
+- class not in rt  javax/naming/directory/InitialDirContext  x3
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2

@@ -1,0 +1,42 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff9fd385
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,966 1002x356] bg=#ffffffff
+      view LinearLayout [0,0 1002x356]
+        view FrameLayout [0,0 1002x356]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x356]
+            view ContentFrameLayout [0,0 1002x356]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x356]
+                view LinearLayout #topPanel [0,0 1002x104]
+                  view LinearLayout #title_template [0,0 1002x104]
+                    label DialogTitle #alertTitle [72,54 858x50] "Please wait"
+                view FrameLayout #customPanel [0,104 1002x252]
+                  view FrameLayout #custom [0,0 1002x252]
+                    view RelativeLayout [0,0 1002x252]
+                      progress ProgressBar #progressBar [72,54 144x144]
+                      label TextView #progressMessage [216,101 558x50] "Building imagery database…"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,966 1002x356] bg=#ffffffff
+      view LinearLayout [0,0 1002x356]
+        view FrameLayout [0,0 1002x356]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x356]
+            view ContentFrameLayout [0,0 1002x356]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x356]
+                view LinearLayout #topPanel [0,0 1002x104]
+                  view LinearLayout #title_template [0,0 1002x104]
+                    label DialogTitle #alertTitle [72,54 858x50] "Please wait"
+                view FrameLayout #customPanel [0,104 1002x252]
+                  view FrameLayout #custom [0,0 1002x252]
+                    view RelativeLayout [0,0 1002x252]
+                      progress ProgressBar #progressBar [72,54 144x144]
+                      label TextView #progressMessage [216,101 340x50] "Loading preset…"
+
+# drawn (screen position and size)
+text 'Please wait' [156,1017 216x42]
+text 'Building imagery database…' [315,1168 529x42]
+text 'Please wait' [156,1017 216x42]
+text 'Loading preset…' [315,1168 309x42]

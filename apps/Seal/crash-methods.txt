@@ -1,0 +1,15 @@
+== com.junkfood.seal.Hilt_App$1.getApplicationScope
+  public static kotlinx.coroutines.CoroutineScope getApplicationScope();
+    Code:
+       0: getstatic     #12                 // Field com/junkfood/seal/App.applicationScope:Lkotlinx/coroutines/CoroutineScope;
+       3: astore_0
+       4: aload_0
+       5: ifnull        10
+       8: aload_0
+       9: areturn
+      10: ldc           #13                 // String applicationScope
+      12: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      15: aconst_null
+      16: athrow
+
+== com.junkfood.seal.util.DatabaseUtil.<clinit>

@@ -1,0 +1,78 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout [0,0 1170x2289]
+              view Toolbar #my_toolbar [0,0 1170x168]
+                label AppCompatTextView [48,59 327x50] "FTP Server (Free)"
+                canvas ActionMenuView [1170,0 0x168]
+                  image OverflowMenuButton [0,84 0x0]
+              view FragmentContainerView #main_activity_fragment [0,0 1170x2289]
+                view LinearLayout [0,168 1170x2121]
+                  view FrameLayout [0,0 1170x2121]
+                    canvas RecyclerView #recycler_view [0,0 1170x2121]
+                      view LinearLayout [0,0 1170x196]
+                        view RelativeLayout [48,0 822x196]
+                          label AppCompatTextView [0,48 204x50] "FTP Server"
+                          label AppCompatTextView [0,98 641x50] "Toggle the state of the FTP server"
+                        view LinearLayout [870,0 252x196]
+                          switch Switch [48,26 204x144] (off)
+                      view LinearLayout [0,196 1170x245]
+                        view RelativeLayout [48,0 882x245]
+                          label AppCompatTextView [0,48 458x50] "Show server notification"
+                          label AppCompatTextView [0,98 811x99] "Show the server address and a stop button while the server is running"
+                        view LinearLayout [930,0 192x245]
+                          check AppCompatCheckBox [48,50 144x144] (on)
+                      view LinearLayout [0,441 1170x294]
+                        view RelativeLayout [48,0 1074x294]
+                          label AppCompatTextView [0,48 280x50] "Market version"
+                          label AppCompatTextView [0,98 1059x148] "This is the FTP Server Demo version. Support development by getting the FTP Server from the android market. Click here to go to the market."
+                      view LinearLayout [0,783 1170x98]
+                        view RelativeLayout [48,0 1074x98]
+                          label AppCompatTextView [0,24 1074x50] "Settings"
+                      view LinearLayout [0,881 1170x196]
+                        view RelativeLayout [48,0 1026x196]
+                          label AppCompatTextView [0,48 296x50] "Manage users…"
+                          label AppCompatTextView [0,98 118x50] "ftp:ftp"
+                        view LinearLayout [1074,0 48x196]
+                      view LinearLayout [0,1077 1170x196]
+                        view RelativeLayout [48,0 1026x196]
+                          label AppCompatTextView [0,48 321x50] "Storage access…"
+                          label AppCompatTextView [0,98 262x50] "FULL ACCESS"
+                        view LinearLayout [1074,0 48x196]
+                      view LinearLayout [0,1273 1170x146]
+                        view RelativeLayout [48,0 1074x146]
+                          label AppCompatTextView [0,48 380x50] "Advanced settings…"
+                      view LinearLayout [0,1467 1170x98]
+                        view RelativeLayout [48,0 1074x98]
+                          label AppCompatTextView [0,24 1074x50] "Extra"
+                      view LinearLayout [0,1565 1170x146]
+                        view RelativeLayout [48,0 1074x146]
+                          label AppCompatTextView [0,48 115x50] "Help…"
+                      view LinearLayout [0,1711 1170x146]
+                        view RelativeLayout [48,0 1074x146]
+                          label AppCompatTextView [0,48 142x50] "About…"
+
+# drawn (screen position and size)
+text 'FTP Server (Free)' [48,56 322x42]
+text 'FTP Server' [48,213 201x42]
+text 'Toggle the state of the FTP se' [48,263 635x42]
+text 'Show server notification' [48,409 458x42]
+text 'Show the server address and a ' [48,459 806x42]
+text 'while the server is running' [48,508 492x42]
+path #ffffffff [1022,475 32x24]
+text 'Market version' [48,654 278x42]
+text 'This is the FTP Server Demo ve' [48,704 846x42]
+text 'development by getting the FTP' [48,753 1052x42]
+text 'market. Click here to go to th' [48,802 718x42]
+text 'Settings' [48,972 158x42]
+text 'Manage users…' [48,1094 294x42]
+text 'ftp:ftp' [48,1144 119x42]
+text 'Storage access…' [48,1290 318x42]
+text 'FULL ACCESS' [48,1340 260x42]
+text 'Advanced settings…' [48,1486 379x42]
+text 'Extra' [48,1656 97x42]
+text 'Help…' [48,1778 113x42]
+text 'About…' [48,1924 142x42]

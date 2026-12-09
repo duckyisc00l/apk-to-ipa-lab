@@ -1,0 +1,31 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 215 calls, 18 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x135
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x8
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x33
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x8
+- fixed  java/lang/Math.toIntExact(J)I  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x6
+- fixed  java/util/Collection.parallelStream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x11
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x2
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/nio/file/Files  x6
+- class not in rt  java/nio/file/Path  x3
+- class not in rt  java/time/Duration  x8
+- class not in rt  java/time/Instant  x15
+- class not in rt  java/time/LocalDateTime  x1
+- class not in rt  java/time/ZonedDateTime  x13
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x6
+- class not in rt  java/time/format/DateTimeFormatter  x4

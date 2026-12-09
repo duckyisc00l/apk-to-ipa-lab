@@ -1,0 +1,34 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #directories_coordinator [0,0 1170x2289]
+              view MySearchMenu #main_menu [0,0 1170x192] bg=#fffffbfe
+                view FrameLayout #search_bar_container [0,0 1170x192]
+                  view RelativeLayout #toolbar_container [48,24 1074x144] bg=#ff9a82db
+                    image AppCompatImageView #top_toolbar_search_icon [0,0 120x144] img=ic_search_vector.png tint=#ff333333
+                    edit ll #top_toolbar_search [120,0 582x144] hint="Search folders"
+                    view MaterialToolbar #top_toolbar [702,0 360x144]
+                      canvas ActionMenuView [48,0 312x144]
+                        label ActionMenuItemView #open_camera [0,24 120x96]
+                          image [24,12 72x72] img=ic_camera_vector.png tint=#ff333333
+                        label ActionMenuItemView #show_all [120,24 120x96]
+                          image [24,12 72x72] img=ic_files_vector.png tint=#ff333333
+                        image w4 [240,36 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view RelativeLayout #directories_holder [0,192 1170x2097]
+                label MyTextView #directories_empty_placeholder [0,0 1170x217] "No media files have been found. You can solve it by adding the folders containing media files manually." alpha=0.8
+                view SwipeRefreshLayout #directories_refresh_layout [0,0 1170x2097]
+                label MyTextView #directories_empty_placeholder_2 [428,217 314x153] "Add folder"
+
+# drawn (screen position and size)
+image [96,60 72x72]
+text 'Search folders' [180,60 349x54]
+image [822,60 72x72]
+image [942,60 72x72]
+image [1038,60 72x72]
+text 'No media files have been found' [73,237 1028x48]
+text 'by adding the folders containi' [125,293 927x48]
+text 'manually.' [482,349 207x48]
+text 'Add folder' [476,454 221x48]

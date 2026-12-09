@@ -1,0 +1,113 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 786 calls, 9 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x773
+- fixed  j$/util/PrimitiveIterator$OfDouble.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfInt.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfLong.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- NO HELPER  java/io/File.toPath()Ljava/nio/file/Path;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/reflect/Constructor.getParameterCount()I  x1
+- NO HELPER  java/lang/reflect/Field.getAnnotationsByType(Ljava/lang/Class;)[Ljava/lang/annotation/Annotation;  x1
+- NO HELPER  java/lang/reflect/Method.getAnnotationsByType(Ljava/lang/Class;)[Ljava/lang/annotation/Annotation;  x1
+- NO HELPER  java/lang/reflect/Method.isDefault()Z  x1
+- NO HELPER  java/nio/channels/DatagramChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/DatagramChannel;  x1
+- NO HELPER  java/nio/channels/DatagramChannel.getLocalAddress()Ljava/net/SocketAddress;  x1
+- NO HELPER  java/nio/channels/DatagramChannel.getRemoteAddress()Ljava/net/SocketAddress;  x1
+- NO HELPER  java/nio/channels/DatagramChannel.join(Ljava/net/InetAddress;Ljava/net/NetworkInterface;)Ljava/nio/channels/MembershipKey;  x1
+- NO HELPER  java/nio/channels/DatagramChannel.join(Ljava/net/InetAddress;Ljava/net/NetworkInterface;Ljava/net/InetAddress;)Ljava/nio/channels/MembershipKey;  x1
+- NO HELPER  java/nio/channels/DatagramChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/DatagramChannel;  x1
+- NO HELPER  java/nio/channels/ServerSocketChannel.bind(Ljava/net/SocketAddress;I)Ljava/nio/channels/ServerSocketChannel;  x1
+- NO HELPER  java/nio/channels/ServerSocketChannel.getLocalAddress()Ljava/net/SocketAddress;  x1
+- NO HELPER  java/nio/channels/ServerSocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/ServerSocketChannel;  x1
+- NO HELPER  java/nio/channels/SocketChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/SocketChannel;  x1
+- NO HELPER  java/nio/channels/SocketChannel.getLocalAddress()Ljava/net/SocketAddress;  x1
+- NO HELPER  java/nio/channels/SocketChannel.getRemoteAddress()Ljava/net/SocketAddress;  x1
+- NO HELPER  java/nio/channels/SocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/SocketChannel;  x1
+- NO HELPER  java/nio/channels/SocketChannel.shutdownInput()Ljava/nio/channels/SocketChannel;  x1
+- NO HELPER  java/nio/channels/SocketChannel.shutdownOutput()Ljava/nio/channels/SocketChannel;  x1
+- NO HELPER  java/nio/channels/spi/SelectorProvider.openDatagramChannel(Ljava/net/ProtocolFamily;)Ljava/nio/channels/DatagramChannel;  x1
+- NO HELPER  java/security/cert/CertPathValidatorException.getReason()Ljava/security/cert/CertPathValidatorException$Reason;  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/security/cert/X509Certificate.verify(Ljava/security/PublicKey;Ljava/security/Provider;)V  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x2
+- NO HELPER  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/jar/JarEntry.getLastModifiedTime()Ljava/nio/file/attribute/FileTime;  x1
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- NO HELPER  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getAlgorithmConstraints()Ljava/security/AlgorithmConstraints;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getSNIMatchers()Ljava/util/Collection;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getServerNames()Ljava/util/List;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getUseCipherSuitesOrder()Z  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setAlgorithmConstraints(Ljava/security/AlgorithmConstraints;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setSNIMatchers(Ljava/util/Collection;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setServerNames(Ljava/util/List;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setUseCipherSuitesOrder(Z)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/beans/BeanInfo  x2
+- class not in rt  java/beans/Introspector  x2
+- class not in rt  java/beans/PropertyDescriptor  x13
+- class not in rt  java/io/UncheckedIOException  x2
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/lang/management/ManagementFactory  x1
+- class not in rt  java/lang/management/RuntimeMXBean  x1
+- class not in rt  java/net/SocketOption  x1
+- class not in rt  java/net/StandardProtocolFamily  x1
+- class not in rt  java/nio/channels/MembershipKey  x4
+- class not in rt  java/nio/channels/NetworkChannel  x3
+- class not in rt  java/nio/file/DirectoryStream  x1
+- class not in rt  java/nio/file/FileSystem  x3
+- class not in rt  java/nio/file/FileSystemException  x5
+- class not in rt  java/nio/file/FileSystemLoopException  x5
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/Files  x48
+- class not in rt  java/nio/file/InvalidPathException  x2
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Path  x18
+- class not in rt  java/nio/file/Paths  x2
+- class not in rt  java/nio/file/SecureDirectoryStream  x5
+- class not in rt  java/nio/file/SimpleFileVisitor  x9
+- class not in rt  java/nio/file/WatchEvent  x1
+- class not in rt  java/nio/file/WatchKey  x2
+- class not in rt  java/nio/file/WatchService  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x2
+- class not in rt  java/nio/file/attribute/FileTime  x1
+- class not in rt  java/security/cert/Extension  x3
+- class not in rt  java/security/cert/PKIXRevocationChecker  x1
+- class not in rt  java/time/Duration  x3
+- class not in rt  java/util/concurrent/CompletableFuture  x13
+- class not in rt  java/util/concurrent/CompletionException  x1
+- class not in rt  java/util/concurrent/CompletionStage  x2
+- class not in rt  java/util/concurrent/atomic/LongAdder  x1
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/naming/Binding  x1
+- class not in rt  javax/naming/NamingEnumeration  x12
+- class not in rt  javax/naming/NamingException  x1
+- class not in rt  javax/naming/directory/Attribute  x6
+- class not in rt  javax/naming/directory/Attributes  x6
+- class not in rt  javax/naming/directory/DirContext  x15
+- class not in rt  javax/naming/directory/InitialDirContext  x5
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2
+- class not in rt  javax/net/ssl/ExtendedSSLSession  x1
+- class not in rt  javax/net/ssl/SNIHostName  x5
+- class not in rt  javax/net/ssl/SNIMatcher  x2
+- class not in rt  javax/net/ssl/X509ExtendedTrustManager  x9

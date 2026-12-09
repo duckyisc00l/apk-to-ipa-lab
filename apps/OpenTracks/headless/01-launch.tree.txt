@@ -1,0 +1,23 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              view ViewPager2 #introduction_view_pager [0,0 1170x2289]
+                canvas RecyclerViewImpl [0,0 1170x2289]
+                  view FrameLayout [0,0 1170x2289]
+                    view LinearLayout [0,0 1170x2289]
+                      image AppCompatImageView [0,225 1170x600] img=ic_logo_color_24dp.png
+                      label MaterialTextView [0,855 1170x1434] "OpenTracks is a sport tracking application that completely respects your privacy. is a sport tracking application that completely respects your privacy."
+              image FloatingActionButton #next_button [918,1827 192x192]
+
+# drawn (screen position and size)
+image [285,225 600x600]
+text 'OpenTracks is a sport' [151,849 869x90]
+text 'tracking application that' [101,954 969x90]
+text 'completely respects your' [86,1059 998x90]
+text 'privacy. is a sport tracking' [63,1165 1045x90]
+text 'application that completely' [43,1270 1084x90]
+text 'respects your privacy.' [151,1376 869x90]

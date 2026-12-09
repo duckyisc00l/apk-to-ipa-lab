@@ -1,0 +1,11 @@
+== org.quantumbadger.redreader.common.PrefsUtility.getString
+  public static java.lang.String getString(java.lang.String, int);
+    Code:
+       0: getstatic     #134                // Field sharedPrefs:Lorg/quantumbadger/redreader/common/SharedPrefsWrapper;
+       3: getstatic     #222                // Field mRes:Landroid/content/res/Resources;
+       6: iload_1
+       7: invokevirtual #227                // Method android/content/res/Resources.getString:(I)Ljava/lang/String;
+      10: aload_0
+      11: invokevirtual #321                // Method org/quantumbadger/redreader/common/SharedPrefsWrapper.getString:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      14: areturn
+

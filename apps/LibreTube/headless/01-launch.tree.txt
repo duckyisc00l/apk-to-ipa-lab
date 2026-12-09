@@ -1,0 +1,59 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view MotionLayout #mainMotionLayout [0,0 1170x2289] bg=#fffef7ff
+              view AppBarLayout #appBarLayout [0,0 1170x192]
+                view MaterialToolbar #toolbar [0,0 1158x192]
+                  label AppCompatTextView [48,57 297x78] "LibreTube"
+                  canvas ActionMenuView [1038,12 120x168]
+                    label ActionMenuItemView #action_search [0,36 120x96]
+                      image [24,12 72x72] img=ic_search.png tint=#de000000
+                    image ActionMenuPresenter$OverflowMenuButton [120,84 0x0]
+              view BottomNavigationView #bottomNav [0,2097 1170x192]
+                view BottomNavigationMenuView [0,0 1170x192]
+                  view BottomNavigationItemView #homeFragment [0,0 390x192]
+                    view LinearLayout #navigation_bar_item_content_container [111,18 168x174]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96]
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_home.png tint=#ff49454f
+                      view BaselineLayout #navigation_bar_item_labels_group [36,108 95x66]
+                        label MaterialTextView #navigation_bar_item_large_label_view [0,0 95x48] "Home"
+                  view BottomNavigationItemView #subscriptionsFragment [390,0 390x192]
+                    view LinearLayout #navigation_bar_item_content_container [111,48 168x96]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_subscriptions.png tint=#ff49454f
+                  view BottomNavigationItemView #libraryFragment [780,0 390x192]
+                    view LinearLayout #navigation_bar_item_content_container [111,48 168x96]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_library.png tint=#ff49454f
+              view FragmentContainerView #fragment [0,192 1170x1905]
+                view FragmentContainerView #fragment [0,0 1170x1905]
+                  view FrameLayout [0,0 1170x1905] bg=#fffef7ff
+                    view CustomSwipeToRefresh #refresh [0,0 1170x1905]
+                    view LinearLayout #nothing_here [360,555 450x794]
+                      image AppCompatImageView #listIV [75,0 300x300] img=ic_list.png tint=#de000000
+                      label MaterialTextView [41,348 368x71] "Nothing here."
+                      button MaterialButton #refresh_button [0,479 450x150] "RETRY"
+                      button MaterialButton #change_instance [0,644 450x150] "CHANGE INSTANCE"
+              view FrameLayout #container [0,-192 1170x2289]
+
+# drawn (screen position and size)
+text 'LibreTube' [48,52 296x66]
+image [1062,60 72x72]
+image [159,2127 72x72]
+text 'Home' [147,2223 95x36]
+image [549,2157 72x72]
+image [939,2157 72x72]
+image [435,747 300x300]
+text 'Nothing here.' [401,1091 370x60]
+text 'RETRY' [520,1273 130x42]
+text 'CHANGE' [501,1414 168x42]
+text 'INSTANCE' [484,1463 203x42]

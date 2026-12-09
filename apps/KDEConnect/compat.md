@@ -1,0 +1,91 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 634 calls, 10 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x615
+- fixed  j$/util/e0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/i0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/m0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- NO HELPER  java/lang/Process.isAlive()Z  x1
+- NO HELPER  java/net/HttpURLConnection.getContentLengthLong()J  x1
+- NO HELPER  java/net/HttpURLConnection.getHeaderFieldLong(Ljava/lang/String;J)J  x1
+- NO HELPER  java/nio/channels/FileChannel.open(Ljava/nio/file/Path;Ljava/util/Set;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/channels/FileChannel;  x1
+- NO HELPER  java/nio/channels/FileLock.acquiredBy()Ljava/nio/channels/Channel;  x1
+- NO HELPER  java/nio/channels/ServerSocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/ServerSocketChannel;  x2
+- NO HELPER  java/nio/channels/ServerSocketChannel.supportedOptions()Ljava/util/Set;  x2
+- NO HELPER  java/security/Principal.implies(Ljavax/security/auth/Subject;)Z  x4
+- NO HELPER  java/util/Collections.emptyNavigableSet()Ljava/util/NavigableSet;  x7
+- NO HELPER  java/util/Collections.emptySortedMap()Ljava/util/SortedMap;  x2
+- NO HELPER  java/util/Collections.unmodifiableNavigableMap(Ljava/util/NavigableMap;)Ljava/util/NavigableMap;  x1
+- NO HELPER  java/util/Collections.unmodifiableNavigableSet(Ljava/util/NavigableSet;)Ljava/util/NavigableSet;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- class not in rt  java/io/UncheckedIOException  x16
+- class not in rt  java/net/SocketOption  x1
+- class not in rt  java/nio/channels/AsynchronousChannel  x1
+- class not in rt  java/nio/channels/AsynchronousChannelGroup  x4
+- class not in rt  java/nio/channels/AsynchronousFileChannel  x11
+- class not in rt  java/nio/channels/AsynchronousServerSocketChannel  x11
+- class not in rt  java/nio/channels/AsynchronousSocketChannel  x26
+- class not in rt  java/nio/channels/CompletionHandler  x2
+- class not in rt  java/nio/channels/NetworkChannel  x3
+- class not in rt  java/nio/channels/SeekableByteChannel  x18
+- class not in rt  java/nio/file/AccessDeniedException  x30
+- class not in rt  java/nio/file/AtomicMoveNotSupportedException  x2
+- class not in rt  java/nio/file/DirectoryIteratorException  x5
+- class not in rt  java/nio/file/DirectoryNotEmptyException  x1
+- class not in rt  java/nio/file/DirectoryStream  x6
+- class not in rt  java/nio/file/DirectoryStream$Filter  x6
+- class not in rt  java/nio/file/FileAlreadyExistsException  x13
+- class not in rt  java/nio/file/FileStore  x12
+- class not in rt  java/nio/file/FileSystem  x14
+- class not in rt  java/nio/file/FileSystemAlreadyExistsException  x4
+- class not in rt  java/nio/file/FileSystemException  x23
+- class not in rt  java/nio/file/FileSystemLoopException  x2
+- class not in rt  java/nio/file/FileSystemNotFoundException  x4
+- class not in rt  java/nio/file/FileSystems  x1
+- class not in rt  java/nio/file/Files  x1
+- class not in rt  java/nio/file/InvalidPathException  x9
+- class not in rt  java/nio/file/NoSuchFileException  x34
+- class not in rt  java/nio/file/NotDirectoryException  x7
+- class not in rt  java/nio/file/NotLinkException  x1
+- class not in rt  java/nio/file/Path  x28
+- class not in rt  java/nio/file/PathMatcher  x1
+- class not in rt  java/nio/file/ProviderMismatchException  x5
+- class not in rt  java/nio/file/WatchEvent$Kind  x2
+- class not in rt  java/nio/file/WatchEvent$Modifier  x1
+- class not in rt  java/nio/file/WatchKey  x5
+- class not in rt  java/nio/file/WatchService  x4
+- class not in rt  java/nio/file/Watchable  x2
+- class not in rt  java/nio/file/attribute/AclFileAttributeView  x3
+- class not in rt  java/nio/file/attribute/AttributeView  x2
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x5
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x27
+- class not in rt  java/nio/file/attribute/DosFileAttributeView  x2
+- class not in rt  java/nio/file/attribute/FileAttribute  x4
+- class not in rt  java/nio/file/attribute/FileOwnerAttributeView  x7
+- class not in rt  java/nio/file/attribute/FileTime  x2
+- class not in rt  java/nio/file/attribute/PosixFileAttributeView  x5
+- class not in rt  java/nio/file/attribute/PosixFileAttributes  x3
+- class not in rt  java/nio/file/attribute/UserDefinedFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/UserPrincipalLookupService  x3
+- class not in rt  java/nio/file/spi/FileSystemProvider  x28
+- class not in rt  java/rmi/RemoteException  x4
+- class not in rt  java/rmi/ServerException  x3
+- class not in rt  java/time/Duration  x1
+- class not in rt  java/time/Instant  x1
+- class not in rt  java/time/LocalDate  x1
+- class not in rt  java/time/LocalTime  x1
+- class not in rt  java/util/concurrent/CompletableFuture  x10
+- class not in rt  java/util/concurrent/CompletionException  x1
+- class not in rt  java/util/concurrent/Flow$Subscriber  x4
+- class not in rt  javax/security/auth/callback/NameCallback  x1
+- class not in rt  javax/security/auth/login/AppConfigurationEntry  x1
+- class not in rt  javax/security/auth/login/Configuration  x1
+- class not in rt  javax/security/auth/login/CredentialException  x3
+- class not in rt  javax/security/auth/login/FailedLoginException  x2
+- class not in rt  javax/security/auth/login/LoginContext  x6

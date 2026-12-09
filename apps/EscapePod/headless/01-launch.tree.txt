@@ -1,0 +1,75 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff9f9ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout #root_view [0,0 1170x2289] bg=#fff9f9ff
+              view FragmentContainerView #main_host_container [0,0 1170x2289] bg=#fff9f9ff
+                view FragmentContainerView #main_host_container [0,0 1170x2289]
+                  view LinearLayout #player_fragment [0,0 1170x2289] bg=#fff9f9ff
+                    canvas CoordinatorLayout [0,0 1170x2289] bg=#fff9f9ff
+                      view SwipeRefreshLayout #swipe_refresh_collection_layout [0,0 1170x2289]
+                        canvas RecyclerView #podcast_list [0,0 1170x2289]
+                          view ConstraintLayout [0,0 1170x240]
+                            button MaterialButton #card_add_new_podcast [24,48 752x144] "ADD PODCAST"
+                              image [48,45 54x54] img=ic_add_18dp.png
+                            button MaterialButton #card_settings [800,48 346x144] "SETTINGS"
+                              image [48,45 54x54] img=ic_settings_24dp.png
+                      view ConstraintLayout #onboarding_layout [0,0 1170x1215]
+                        label MaterialTextView #onboarding_headline [403,288 365x85] "Get Started"
+                        image e7 #arrow_left [235,295 72x72] img=ic_arrow_upward_24dp.png tint=#ff191c20
+                        image e7 #arrow_right [864,295 72x72] img=ic_arrow_upward_24dp.png tint=#ff191c20
+                        image e7 #app_icon [478,517 216x216] drawn
+                        label MaterialTextView #app_name [377,781 419x99] "Escapepod"
+                        label MaterialTextView #app_description [484,880 205x43] "Podcast App"
+                        label MaterialTextView #hypercritical_quote_1 [389,1067 395x50] "Nothing is so perfect"
+                        label MaterialTextView #hypercritical_quote_2 [271,1117 632x50] "that it can't be complained about."
+              view LinearLayout #playback_controls_container [0,2265 1170x0]
+  label TextView [0,0 1170x2289] "The app hit an error (uncaught on DefaultDispatcher-worker-1):\n\njava.lang.NullPointerException: Cannot invoke "Object.getClass()" because "<local0>" is null\n	at f50.H(Unknown Source)\n	at pd.n(Unknown Source)\n	at bd.g(Unknown Source)\n	at e20.run(Unknown Source)\n	at fi0.run(Unknown Source)\n	at p32.run(Unknown Source)\n	at ht.run(Unknown Source)\n	Suppressed: t00: [mz1{Cancelling}@795c0413, Dispatchers.IO]\n\n\nTap to dismiss." bg=#e0300000
+  label TextView [0,0 1170x2289] "The app hit an error (uncaught on DefaultDispatcher-worker-3):\n\njava.lang.NullPointerException: Cannot invoke "Object.getClass()" because "<local0>" is null\n	at f50.H(Unknown Source)\n	at vd.n(Unknown Source)\n	at bd.g(Unknown Source)\n	at e20.run(Unknown Source)\n	at fi0.run(Unknown Source)\n	at p32.run(Unknown Source)\n	at ht.run(Unknown Source)\n	Suppressed: t00: [mz1{Cancelling}@44e0904d, Dispatchers.IO]\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'ADD PODCAST' [284,92 285x42]
+image [72,93 54x54]
+text 'SETTINGS' [902,92 196x42]
+image [848,93 54x54]
+text 'Get Started' [403,283 365x72]
+image [235,295 72x72]
+image [864,295 72x72]
+image [424,463 324x324]
+image [424,463 324x324]
+text 'Escapepod' [377,775 419x84]
+text 'Podcast App' [484,877 206x36]
+text 'Nothing is so perfect' [389,1064 395x42]
+text 'that it can't be complained ab' [271,1114 633x42]
+text 'The app hit an error (uncaught' [48,142 912x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 949x33]
+text 'because "<local0>" is null' [48,258 369x33]
+text '	at f50.H(Unknown Source)' [48,296 384x33]
+text '	at pd.n(Unknown Source)' [48,335 366x33]
+text '	at bd.g(Unknown Source)' [48,374 366x33]
+text '	at e20.run(Unknown Source)' [48,412 412x33]
+text '	at fi0.run(Unknown Source)' [48,451 395x33]
+text '	at p32.run(Unknown Source)' [48,490 414x33]
+text '	at ht.run(Unknown Source)' [48,528 386x33]
+text '	Suppressed: t00: [mz1{Cancell' [48,567 928x33]
+text '' [48,606 0x33]
+text '' [48,644 0x33]
+text 'Tap to dismiss.' [48,683 227x33]
+text 'The app hit an error (uncaught' [48,142 912x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 949x33]
+text 'because "<local0>" is null' [48,258 369x33]
+text '	at f50.H(Unknown Source)' [48,296 384x33]
+text '	at vd.n(Unknown Source)' [48,335 363x33]
+text '	at bd.g(Unknown Source)' [48,374 366x33]
+text '	at e20.run(Unknown Source)' [48,412 412x33]
+text '	at fi0.run(Unknown Source)' [48,451 395x33]
+text '	at p32.run(Unknown Source)' [48,490 414x33]
+text '	at ht.run(Unknown Source)' [48,528 386x33]
+text '	Suppressed: t00: [mz1{Cancell' [48,567 928x33]
+text '' [48,606 0x33]
+text '' [48,644 0x33]
+text 'Tap to dismiss.' [48,683 227x33]

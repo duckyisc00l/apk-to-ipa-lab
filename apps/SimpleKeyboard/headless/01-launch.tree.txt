@@ -1,0 +1,29 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,168 1170x2121]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        label TextView [12,48 1146x71] "Simple Keyboard"
+        view LinearLayout [1158,0 0x168]
+  label TextView [0,0 1170x2289] "The app hit an error (start rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity):\n\njava.lang.NullPointerException: Cannot invoke "android.view.View.getParent()" because the return value of "android.app.ListActivity.getListView()" is null\n	at rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'Simple Keyboard' [48,44 458x60]
+text 'The app hit an error (start' [48,142 371x33]
+text 'rkr.simplekeyboard.inputmethod' [48,180 928x33]
+text '' [48,219 0x33]
+text 'java.lang.NullPointerException' [48,258 666x33]
+text '"android.view.View.getParent()' [48,296 860x33]
+text '"android.app.ListActivity.getL' [48,335 662x33]
+text '	at' [48,374 29x33]
+text 'rkr.simplekeyboard.inputmethod' [48,412 1060x33]
+text 'Unknown Source)' [48,451 253x33]
+text '	at android.app.Activity.perfo' [48,490 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,528 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,567 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,606 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,644 542x33]
+text '	at lab.droid.headless.Main.ma' [48,683 678x33]
+text '' [48,722 0x33]
+text '' [48,760 0x33]
+text 'Tap to dismiss.' [48,799 227x33]

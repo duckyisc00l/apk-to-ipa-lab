@@ -1,0 +1,51 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,168 1170x2121]
+        scroll ScrollView [0,0 1170x2121]
+          view LinearLayout [0,0 1170x2675]
+            label TextView [72,24 1026x148] "This application is a virtual keyboard. Go to the system settings by clicking on the button below and enable Unexpected-Keyboard."
+            button Button [346,220 478x144] "ENABLE KEYBOARD" bg=#ffd6d7d7
+            button Button [349,412 472x144] "SELECT KEYBOARD" bg=#ffd6d7d7
+            button Button [308,604 554x144] "INSTALL DICTIONARIES" bg=#ffd6d7d7
+            view LinearLayout [329,820 511x360]
+              image ImageView #launcher_anim_swipe [0,0 360x360] img=doc_anim_swipe.png
+              label TextView [420,148 31x64] "7"
+            view LinearLayout [327,1276 516x360]
+              image ImageView #launcher_anim_circle [0,0 360x360] img=doc_anim_circle.png
+              label TextView [420,148 36x64] "G"
+            view LinearLayout [334,1732 501x360]
+              image ImageView #launcher_anim_round_trip [0,0 360x360] img=doc_anim_round_trip.png
+              label TextView [420,148 21x64] "-"
+            label TextView #launcher_tryhere_text [72,2164 1026x50] "After enabling, you can try the keyboard here:"
+            edit EditText #launcher_tryhere_area [72,2262 1026x144] hint="Try here"
+            label TextView [72,2454 1026x99] "This is a free and open source application. You can find the source code or report bugs on GitHub."
+            label TextView [72,2601 1026x50] "https://github.com/Julow/Unexpected-Keyboard"
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        label TextView [12,48 1002x71] "Unexpected Keyboard"
+        view LinearLayout [1014,0 144x168]
+          image ImageView [0,0 144x168] img=cog_outline.png
+
+# drawn (screen position and size)
+text 'This application is a virtual ' [72,189 881x42]
+text 'system settings by clicking on' [72,238 981x42]
+text 'enable Unexpected-Keyboard.' [72,287 559x42]
+text 'ENABLE KEYBOARD' [394,432 382x42]
+text 'SELECT KEYBOARD' [397,624 376x42]
+text 'INSTALL DICTIONARIES' [356,816 458x42]
+image [329,988 360x360]
+image [329,988 360x360]
+text '7' [749,1132 31x54]
+image [327,1444 360x360]
+image [327,1444 360x360]
+text 'G' [747,1588 36x54]
+image [334,1900 360x360]
+image [334,1900 360x360]
+text '-' [754,2044 21x54]
+text 'After enabling, you can try th' [72,2329 846x42]
+text 'Try here' [84,2462 195x54]
+text 'This is a free and open source' [72,2619 958x42]
+text 'find the source code or report' [72,2668 870x42]
+text 'https://github.com/Julow/Unexp' [72,2766 922x42]
+text 'Unexpected Keyboard' [48,44 594x60]
+image [1050,48 72x72]

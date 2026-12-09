@@ -1,0 +1,46 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              view FrameLayout #preview [585,1144 0x0]
+              image AppCompatImageButton #take_photo [0,0 300x300] bg=#ff2f9cf2
+              image AppCompatImageButton #switch_camera [0,0 180x180] bg=#ff000000 img=switch_camera.png
+              image AppCompatImageButton #switch_video [0,0 180x180] img=take_video.png alpha=0.61
+              seek AppCompatSeekBar #zoom_seekbar [0,0 450x150] bg=#30000000
+              image AppCompatImageButton #gallery [0,0 132x132] bg=#ff000000 img=baseline_photo_library_white_48.png
+              image AppCompatImageButton #settings [0,0 180x180] bg=#ff000000 img=settings.png
+              image AppCompatImageButton #popup [0,0 180x180] bg=#ff000000 img=popup.png
+              view FrameLayout #locker [0,0 1170x2289]
+              scroll ScrollView #popup_container [0,0 0x0]
+  label TextView [0,0 1170x2289] "The app hit an error (start net.sourceforge.opencamera.MainActivity):\n\njava.lang.NoSuchMethodError: 'void net.sourceforge.opencamera.MainActivity.setRecentsScreenshotEnabled(boolean)'\n	at net.sourceforge.opencamera.Preshots$$ExternalSyntheticApiModelOutline0.m(Unknown Source)\n	at net.sourceforge.opencamera.MainActivity.setWindowFlagsForCamera(Unknown Source)\n	at net.sourceforge.opencamera.MainActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [30,30 120x120]
+image [30,30 120x120]
+image [0,0 132x132]
+image [30,30 120x120]
+image [30,30 120x120]
+text 'The app hit an error (start ne' [48,142 1008x33]
+text '' [48,180 0x33]
+text 'java.lang.NoSuchMethodError: '' [48,219 519x33]
+text 'net.sourceforge.opencamera.Mai' [48,258 1066x33]
+text '(boolean)'' [48,296 144x33]
+text '	at' [48,335 29x33]
+text 'net.sourceforge.opencamera.Pre' [48,374 1062x33]
+text 'ne0.m(Unknown Source)' [48,412 356x33]
+text '	at' [48,451 29x33]
+text 'net.sourceforge.opencamera.Mai' [48,490 1056x33]
+text 'nknown Source)' [48,528 232x33]
+text '	at net.sourceforge.opencamera' [48,567 1051x33]
+text '	at android.app.Activity.perfo' [48,606 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,644 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,683 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,722 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,760 542x33]
+text '	at lab.droid.headless.Main.ma' [48,799 678x33]
+text '' [48,838 0x33]
+text '' [48,876 0x33]
+text 'Tap to dismiss.' [48,915 227x33]

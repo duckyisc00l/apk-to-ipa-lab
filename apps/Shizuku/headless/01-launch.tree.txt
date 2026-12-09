@@ -1,0 +1,26 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffbf8fd
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  label TextView [0,0 1170x2289] "The app hit an error (start moe.shizuku.manager.MainActivity):\n\njava.lang.NullPointerException: Cannot invoke "android.content.SharedPreferences.getBoolean(String, boolean)" because "<local2>" is null\n	at rikka.shizuku.Hn.f(Unknown Source)\n	at rikka.shizuku.b2.r(Unknown Source)\n	at rikka.shizuku.b2.onCreate(Unknown Source)\n	at rikka.shizuku.d2.onCreate(Unknown Source)\n	at moe.shizuku.manager.MainActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (start mo' [48,142 910x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 666x33]
+text '"android.content.SharedPrefere' [48,258 949x33]
+text 'because "<local2>" is null' [48,296 369x33]
+text '	at rikka.shizuku.Hn.f(Unknown' [48,335 562x33]
+text '	at rikka.shizuku.b2.r(Unknown' [48,374 556x33]
+text '	at rikka.shizuku.b2.onCreate(' [48,412 676x33]
+text '	at rikka.shizuku.d2.onCreate(' [48,451 677x33]
+text '	at moe.shizuku.manager.MainAc' [48,490 953x33]
+text '	at android.app.Activity.perfo' [48,528 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,567 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,606 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,644 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,683 542x33]
+text '	at lab.droid.headless.Main.ma' [48,722 678x33]
+text '' [48,760 0x33]
+text '' [48,799 0x33]
+text 'Tap to dismiss.' [48,838 227x33]

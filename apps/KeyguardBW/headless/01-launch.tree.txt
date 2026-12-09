@@ -1,0 +1,29 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  label TextView [0,0 1170x2289] "The app hit an error (start com.artemchep.keyguard.android.MainActivity):\n\njava.lang.ClassCastException: class android.app.Application cannot be cast to class ywc (android.app.Application and ywc are in unnamed module of loader 'app')\n	at tmi.z(Unknown Source)\n	at lm2.j(Unknown Source)\n	at hm2.a(Unknown Source)\n	at z1m.getValue(Unknown Source)\n	at lm2.onCreate(Unknown Source)\n	at com.artemchep.keyguard.android.MainActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$9.run(Droid.java:147)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.launch(Droid.java:134)\n	at lab.droid.Droid.start(Droid.java:70)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (start' [48,142 371x33]
+text 'com.artemchep.keyguard.android' [48,180 699x33]
+text '' [48,219 0x33]
+text 'java.lang.ClassCastException: ' [48,258 1039x33]
+text 'cast to class ywc (android.app' [48,296 984x33]
+text 'module of loader 'app')' [48,335 335x33]
+text '	at tmi.z(Unknown Source)' [48,374 374x33]
+text '	at lm2.j(Unknown Source)' [48,412 374x33]
+text '	at hm2.a(Unknown Source)' [48,451 394x33]
+text '	at z1m.getValue(Unknown Sourc' [48,490 505x33]
+text '	at lm2.onCreate(Unknown Sourc' [48,528 498x33]
+text '	at com.artemchep.keyguard.and' [48,567 1002x33]
+text 'Source)' [48,606 111x33]
+text '	at android.app.Activity.perfo' [48,644 792x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,683 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,722 577x33]
+text '	at lab.droid.Droid.launch(Dro' [48,760 590x33]
+text '	at lab.droid.Droid.start(Droi' [48,799 542x33]
+text '	at lab.droid.headless.Main.ma' [48,838 678x33]
+text '' [48,876 0x33]
+text '' [48,915 0x33]
+text 'Tap to dismiss.' [48,954 227x33]

@@ -1,0 +1,23 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 80 calls, 7 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x23
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x5
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x48
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/Locale.getScript()Ljava/lang/String;  x3
+- class not in rt  java/time/DayOfWeek  x5
+- class not in rt  java/time/Instant  x7
+- class not in rt  java/time/LocalDate  x22
+- class not in rt  java/time/LocalDateTime  x5
+- class not in rt  java/time/Month  x1
+- class not in rt  java/time/ZoneId  x1
+- class not in rt  java/time/ZonedDateTime  x6
+- class not in rt  java/time/chrono/Chronology  x1
+- class not in rt  java/time/format/DateTimeFormatter  x2
+- class not in rt  java/time/format/DateTimeFormatterBuilder  x1
+- class not in rt  java/time/format/DecimalStyle  x1
+- class not in rt  java/time/temporal/WeekFields  x2
+- class not in rt  java/util/Locale$Builder  x10

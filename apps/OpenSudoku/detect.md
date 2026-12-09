@@ -1,0 +1,5 @@
+# Detect
+
+| game | file | unpack | engine | backend | Unity | arches | game DLLs | variant | route | protection |
+|---|---|---|---|---|---|---|---|---|---|---|
+| OpenSudoku | OpenSudoku.apk | 1 APK(s) | native (Java/Kotlin only) |  |  | arm64-v8a |  | Kotlin + Jetpack Compose, helper libs: libandroidx.graphics.path.so libc++_shared.so libopencv_java5.so libtensorflowlite_jni.so | rewrite (step R) | none |

@@ -1,0 +1,250 @@
+== X.Orq.run
+  public void run();
+    Code:
+       0: aload_0
+       1: getfield      #14                 // Field $t:I
+       4: tableswitch   { // 0 to 49
+                     0: 5445
+                     1: 5425
+                     2: 5400
+                     3: 5389
+                     4: 3423
+                     5: 3276
+                     6: 3818
+                     7: 5377
+                     8: 5366
+                     9: 5377
+                    10: 5115
+                    11: 4873
+                    12: 1033
+                    13: 976
+                    14: 4862
+                    15: 4773
+                    16: 936
+                    17: 4761
+                    18: 4694
+                    19: 737
+                    20: 220
+                    21: 220
+                    22: 4585
+                    23: 8226
+                    24: 4560
+                    25: 4538
+                    26: 4527
+                    27: 4516
+                    28: 4505
+                    29: 4494
+                    30: 4483
+                    31: 4472
+                    32: 4349
+                    33: 4149
+                    34: 4131
+                    35: 692
+                    36: 638
+                    37: 533
+                    38: 4060
+                    39: 4049
+                    40: 378
+                    41: 323
+                    42: 4038
+                    43: 4027
+                    44: 3988
+                    45: 3973
+                    46: 3950
+                    47: 265
+                    48: 3939
+                    49: 3928
+               default: 220
+          }
+     220: aload_0
+     221: getfield      #16                 // Field A00:Ljava/lang/Object;
+     224: checkcast     #49                 // class "X/01m"
+     227: astore        19
+     229: aload         19
+     231: aload         19
+     233: invokestatic  #52                 // Method "X/01m".A00:(LX/01m;)LX/Msn;
+     236: invokestatic  #56                 // Method "X/01m".A02:(LX/01m;LX/NYq;)V
+     239: aload         19
+     241: getfield      #60                 // Field "X/01m".A09:Ljava/util/concurrent/Executor;
+     244: astore        18
+     246: aload         19
+     248: bipush        19
+     250: invokestatic  #62                 // Method A00:(Ljava/lang/Object;I)LX/Orq;
+     253: astore        19
+     255: aload         18
+     257: aload         19
+     259: invokeinterface #68,  2           // InterfaceMethod java/util/concurrent/Executor.execute:(Ljava/lang/Runnable;)V
+     264: return
+     265: aload_0
+     266: getfield      #16                 // Field A00:Ljava/lang/Object;
+     269: checkcast     #70                 // class com/whatsapp/caravan/ui/CaravanDestinationsFragment
+     272: astore        18
+     274: aload         18
+     276: getfield      #74                 // Field com/whatsapp/caravan/ui/CaravanDestinationsFragment.A03:Z
+     279: ifne          264
+     282: aload         18
+     284: invokevirtual #80                 // Method androidx/fragment/app/Fragment.A1d:()LX/1Lw;
+     287: astore        19
+     289: aload         19
+     291: invokevirtual #84                 // Method "X/1Lw".A00:()V
+     294: aload         19
+     296: getfield      #87                 // Field "X/1Lw".A00:LX/0Ho;
+     299: getfield      #93                 // Field "X/0Ho".A01:LX/0Hr;
+     302: getstatic     #98                 // Field "X/0Hr".A05:LX/0Hr;
+     305: invokevirtual #101                // Method "X/0Hr".A00:(LX/0Hr;)Z
+     308: ifeq          264
+     311: aload         18
+     313: invokestatic  #107                // Method X/MTQ.A0L:(Lcom/whatsapp/caravan/ui/CaravanDestinationsFragment;)LX/MeN;
+     316: getstatic     #112                // Field X/OXw.A00:LX/OXw;
+     319: invokevirtual #118                // Method X/MeN.A1a:(LX/P9R;)V
+     322: return
+     323: aload_0
+     324: getfield      #16                 // Field A00:Ljava/lang/Object;
+     327: checkcast     #120                // class X/Nic
+     330: astore        19
+     332: aload         19
+     334: getfield      #123                // Field X/Nic.A01:Ljava/util/concurrent/atomic/AtomicReference;
+     337: aconst_null
+     338: invokevirtual #129                // Method java/util/concurrent/atomic/AtomicReference.getAndSet:(Ljava/lang/Object;)Ljava/lang/Object;
+     341: checkcast     #131                // class X/Ng4
+     344: astore        18
+     346: aload         18
+     348: ifnull        264
+     351: aload         19
+     353: getfield      #134                // Field X/Nic.A02:LX/094;
+     356: aload         18
+     358: getfield      #135                // Field X/Ng4.A00:Ljava/lang/Object;
+     361: aload         18
+     363: getfield      #137                // Field X/Ng4.A01:Z
+     366: invokestatic  #143                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     369: invokeinterface #149,  3          // InterfaceMethod "X/094".invoke:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     374: pop
+== X.5YH.A1M
+  public static void A1M(java.lang.Object);
+    Code:
+       0: aload_0
+       1: checkcast     #618                // class java/lang/Runnable
+       4: invokeinterface #621,  1          // InterfaceMethod java/lang/Runnable.run:()V
+       9: return
+
+== X.RuO.run
+  public void run();
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field $t:I
+       4: tableswitch   { // 0 to 49
+                     0: 1033
+                     1: 994
+                     2: 3273
+                     3: 3048
+                     4: 958
+                     5: 958
+                     6: 3015
+                     7: 2314
+                     8: 871
+                     9: 772
+                    10: 2265
+                    11: 2234
+                    12: 717
+                    13: 618
+                    14: 1304
+                    15: 227
+                    16: 1072
+                    17: 2216
+                    18: 3384
+                    19: 2185
+                    20: 2132
+                    21: 2101
+                    22: 2078
+                    23: 2040
+                    24: 581
+                    25: 2018
+                    26: 220
+                    27: 1954
+                    28: 1874
+                    29: 1826
+                    30: 1746
+                    31: 1689
+                    32: 1639
+                    33: 220
+                    34: 468
+                    35: 427
+                    36: 1588
+                    37: 1570
+                    38: 1552
+                    39: 299
+                    40: 1534
+                    41: 1516
+                    42: 1363
+                    43: 1286
+                    44: 1265
+                    45: 1247
+                    46: 1209
+                    47: 1171
+                    48: 1105
+                    49: 228
+               default: 220
+          }
+     220: aload_0
+     221: getfield      #17                 // Field A01:Ljava/lang/Object;
+     224: invokestatic  #46                 // Method "X/5YH".A1M:(Ljava/lang/Object;)V
+     227: return
+     228: aload_0
+     229: getfield      #19                 // Field A00:Ljava/lang/Object;
+     232: checkcast     #48                 // class X/Rm9
+     235: astore        5
+     237: aload_0
+     238: getfield      #17                 // Field A01:Ljava/lang/Object;
+     241: checkcast     #50                 // class java/util/List
+     244: astore        4
+     246: aload         5
+     248: getfield      #53                 // Field X/Rm9.A01:LX/00w;
+     251: invokestatic  #59                 // Method "X/1yn".A0q:(LX/00v;)LX/00a;
+     254: ldc           #60                 // int 196626
+     256: invokestatic  #64                 // Method "X/1yn".A15:(LX/00Z;I)Ljava/lang/Object;
+     259: checkcast     #66                 // class X/R5k
+     262: astore        5
+     264: aload         4
+     266: invokeinterface #70,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     271: astore        4
+     273: aload         4
+     275: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     280: ifeq          227
+     283: aload         5
+     285: aload         4
+     287: invokestatic  #82                 // Method "X/1yp".A0p:(Ljava/util/Iterator;)Ljava/lang/Object;
+     290: checkcast     #84                 // class "X/1YI"
+     293: invokevirtual #88                 // Method X/R5k.A03:(LX/1YI;)V
+     296: goto          273
+     299: aload_0
+     300: getfield      #19                 // Field A00:Ljava/lang/Object;
+     303: checkcast     #90                 // class android/content/Context
+     306: astore        7
+     308: aload_0
+     309: getfield      #17                 // Field A01:Ljava/lang/Object;
+     312: checkcast     #92                 // class "X/13J"
+     315: astore        5
+     317: new           #94                 // class "X/7PU"
+     320: astore        4
+     322: aload         4
+     324: ldc           #96                 // String VoipUtilV2/getEndCallToneDurationFromMedia
+     326: invokespecial #99                 // Method "X/7PU"."<init>":(Ljava/lang/String;)V
+     329: ldc           #101                // String android.resource://
+     331: invokestatic  #107                // Method "X/1ym".A12:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     334: astore        6
+     336: aload         6
+     338: aload         7
+     340: invokevirtual #111                // Method android/content/Context.getPackageName:()Ljava/lang/String;
+     343: invokevirtual #116                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     346: pop
+     347: aload         4
+     349: aload         7
+     351: ldc           #118                // String /
+     353: aload         6
+     355: ldc           #119                // int 2132017181
+     357: invokestatic  #123                // Method "X/1yn".A18:(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+     360: invokestatic  #129                // Method android/net/Uri.parse:(Ljava/lang/String;)Landroid/net/Uri;
+     363: invokevirtual #135                // Method android/media/MediaMetadataRetriever.setDataSource:(Landroid/content/Context;Landroid/net/Uri;)V
+     366: aload         4
+     368: bipush        9
+     370: invokevirtual #139                // Method android/media/MediaMetadataRetriever.extractMetadata:(I)Ljava/lang/String;

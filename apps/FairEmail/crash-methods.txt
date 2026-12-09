@@ -1,0 +1,23 @@
+== eu.faircode.email.Helper.<clinit>
+== eu.faircode.email.FairEmailLoggingProvider.setup
+  public static void setup(android.content.Context);
+    Code:
+       0: ldc           #91                 // String tinylog.directory
+       2: aload_0
+       3: ldc           #23                 // String logs
+       5: invokestatic  #29                 // Method eu/faircode/email/Helper.ensureExists:(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
+       8: invokevirtual #95                 // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      11: invokestatic  #101                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      14: pop
+      15: aload_0
+      16: invokestatic  #103                // Method setLevel:(Landroid/content/Context;)V
+      19: return
+      20: astore_0
+      21: aload_0
+      22: invokestatic  #107                // Method eu/faircode/email/Log.e:(Ljava/lang/Throwable;)I
+      25: pop
+      26: return
+    Exception table:
+       from    to  target type
+           0    19    20   any
+

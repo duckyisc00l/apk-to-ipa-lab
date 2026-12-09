@@ -1,0 +1,55 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  label TextView [0,0 1170x2289] "The app hit an error (Application.onCreate):\n\njava.lang.NullPointerException: null cannot be cast to non-null type android.app.AppOpsManager\n	at org.openhab.habdroid.core.OpenHabApplication.registerDataAccessAudit(Unknown Source)\n	at org.openhab.habdroid.core.OpenHabApplication.onCreate(Unknown Source)\n	at lab.droid.Droid$5.run(Droid.java:66)\n	at lab.droid.Droid.guard(Droid.java:270)\n	at lab.droid.Droid.start(Droid.java:66)\n	at lab.droid.headless.Main.main(Main.java:24)\n\n\nTap to dismiss." bg=#e0300000
+  view  [0,0 1170x2289] bg=#fffffbff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #background [0,0 1170x2289]
+              canvas AppIntroViewPager #view_pager [0,0 1170x2289]
+                view ConstraintLayout #main [0,0 1170x2289] bg=#fffffbfe
+                  label MaterialTextView #title [0,72 1170x389] "Welcome to openHAB"
+                  image AppCompatImageView #image [0,461 1170x974] img=ic_openhab_appicon_340dp.png
+                  label MaterialTextView #description [0,1435 1170x584] "A vendor and technology agnostic open source automation software for your home"
+                view ConstraintLayout #main [1170,0 1170x2289] bg=#fffffbfe
+                  label MaterialTextView #title [0,72 1170x389] "Voice recognition"
+                  image AppCompatImageView #image [0,461 1170x974] img=ic_twotone_keyboard_voice_themed_340dp.png tint=#ff6750a4
+                  label MaterialTextView #description [0,1435 1170x584] "Control your home with your voice"
+              view View #bottom_separator [0,2078 1170x1] bg=#ffb02f00
+              view View #bottom [0,2079 1170x210] bg=#ff6750a4
+              button MaterialButton #skip [36,2109 192x144] "SKIP" bg=#1f201a18
+              view FrameLayout #indicator_container [465,2160 240x48]
+                view DotIndicatorController [0,0 240x48]
+                  image ImageView [0,0 48x48] drawn
+                  image ImageView [48,0 48x48] drawn
+                  image ImageView [96,0 48x48] drawn
+                  image ImageView [144,0 48x48] drawn
+                  image ImageView [192,0 48x48] drawn
+              image AppCompatImageButton #next [990,2112 144x144] img=ic_appintro_next.png
+
+# drawn (screen position and size)
+text 'The app hit an error (Applicat' [48,142 626x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 973x33]
+text 'android.app.AppOpsManager' [48,258 434x33]
+text '	at' [48,296 29x33]
+text 'org.openhab.habdroid.core.Open' [48,335 1067x33]
+text 't(Unknown Source)' [48,374 275x33]
+text '	at org.openhab.habdroid.core.' [48,412 1025x33]
+text 'Source)' [48,451 111x33]
+text '	at lab.droid.Droid$5.run(Droi' [48,490 558x33]
+text '	at lab.droid.Droid.guard(Droi' [48,528 577x33]
+text '	at lab.droid.Droid.start(Droi' [48,567 542x33]
+text '	at lab.droid.headless.Main.ma' [48,606 678x33]
+text '' [48,644 0x33]
+text '' [48,683 0x33]
+text 'Tap to dismiss.' [48,722 227x33]
+text 'Welcome to openHAB' [172,211 826x84]
+image [98,461 974x974]
+text 'A vendor and technology agnost' [91,1667 994x48]
+text 'automation software for your h' [207,1724 756x48]
+text 'Voice recognition' [1423,211 664x84]
+image [1268,461 974x974]
+text 'Control your home with your vo' [1395,1695 721x48]
+text 'SKIP' [87,2153 90x42]
+image [1008,2130 108x108]

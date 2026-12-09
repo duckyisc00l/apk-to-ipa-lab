@@ -1,0 +1,106 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 464 calls, 9 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x453
+- fixed  j$/util/H.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/L.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/P.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- NO HELPER  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/util/concurrent/Flow$Subscriber  x4
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1
+- class not in rt  javax/jmdns/JmDNS  x4
+- class not in rt  javax/jmdns/NetworkTopologyDiscovery  x1
+- class not in rt  javax/jmdns/NetworkTopologyDiscovery$Factory  x2
+- class not in rt  javax/jmdns/ServiceEvent  x37
+- class not in rt  javax/jmdns/ServiceInfo  x53
+- class not in rt  javax/jmdns/ServiceInfo$Fields  x6
+- class not in rt  javax/jmdns/ServiceListener  x5
+- class not in rt  javax/jmdns/impl/DNSCache  x32
+- class not in rt  javax/jmdns/impl/DNSCache$$ExternalSyntheticLambda0  x1
+- class not in rt  javax/jmdns/impl/DNSEntry  x164
+- class not in rt  javax/jmdns/impl/DNSIncoming  x31
+- class not in rt  javax/jmdns/impl/DNSIncoming$MessageInputStream  x45
+- class not in rt  javax/jmdns/impl/DNSIncoming$MessageInputStream$$ExternalSyntheticLambda0  x1
+- class not in rt  javax/jmdns/impl/DNSListener  x2
+- class not in rt  javax/jmdns/impl/DNSMessage  x80
+- class not in rt  javax/jmdns/impl/DNSOutgoing  x27
+- class not in rt  javax/jmdns/impl/DNSOutgoing$MessageOutputStream  x62
+- class not in rt  javax/jmdns/impl/DNSQuestion  x30
+- class not in rt  javax/jmdns/impl/DNSQuestion$AllRecords  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$DNS4Address  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$DNS6Address  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$HostInformation  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$Pointer  x3
+- class not in rt  javax/jmdns/impl/DNSQuestion$Service  x1
+- class not in rt  javax/jmdns/impl/DNSQuestion$Text  x1
+- class not in rt  javax/jmdns/impl/DNSRecord  x53
+- class not in rt  javax/jmdns/impl/DNSRecord$Address  x21
+- class not in rt  javax/jmdns/impl/DNSRecord$HostInformation  x2
+- class not in rt  javax/jmdns/impl/DNSRecord$IPv4Address  x2
+- class not in rt  javax/jmdns/impl/DNSRecord$IPv6Address  x2
+- class not in rt  javax/jmdns/impl/DNSRecord$Pointer  x15
+- class not in rt  javax/jmdns/impl/DNSRecord$Service  x14
+- class not in rt  javax/jmdns/impl/DNSRecord$Text  x4
+- class not in rt  javax/jmdns/impl/DNSStatefulObject  x1
+- class not in rt  javax/jmdns/impl/DNSStatefulObject$DNSStatefulObjectSemaphore  x7
+- class not in rt  javax/jmdns/impl/DNSStatefulObject$DefaultImplementation  x55
+- class not in rt  javax/jmdns/impl/DNSTaskStarter  x12
+- class not in rt  javax/jmdns/impl/DNSTaskStarter$DNSTaskStarterImpl  x1
+- class not in rt  javax/jmdns/impl/DNSTaskStarter$DNSTaskStarterImpl$StarterTimer  x2
+- class not in rt  javax/jmdns/impl/DNSTaskStarter$Factory  x28
+- class not in rt  javax/jmdns/impl/HostInfo  x96
+- class not in rt  javax/jmdns/impl/HostInfo$HostInfoState  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl  x286
+- class not in rt  javax/jmdns/impl/JmDNSImpl$1  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$2  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$3  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$4  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$5  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$6  x1
+- class not in rt  javax/jmdns/impl/JmDNSImpl$Operation  x6
+- class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceCollector  x2
+- class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceTypeEntry  x12
+- class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceTypeEntry$SubTypeEntry  x7
+- class not in rt  javax/jmdns/impl/ListenerStatus  x12
+- class not in rt  javax/jmdns/impl/ListenerStatus$ServiceListenerStatus  x9
+- class not in rt  javax/jmdns/impl/NameRegister  x5
+- class not in rt  javax/jmdns/impl/NameRegister$BaseRegister  x3
+- class not in rt  javax/jmdns/impl/NameRegister$Factory  x5
+- class not in rt  javax/jmdns/impl/NameRegister$NameType  x3
+- class not in rt  javax/jmdns/impl/NameRegister$UniqueNamePerInterface  x1
+- class not in rt  javax/jmdns/impl/NetworkTopologyDiscoveryImpl  x2
+- class not in rt  javax/jmdns/impl/ServiceEventImpl  x19
+- class not in rt  javax/jmdns/impl/ServiceInfoImpl  x197
+- class not in rt  javax/jmdns/impl/ServiceInfoImpl$ServiceInfoState  x4
+- class not in rt  javax/jmdns/impl/ServiceTypeDecoder  x17
+- class not in rt  javax/jmdns/impl/SocketListener  x2
+- class not in rt  javax/jmdns/impl/SocketListener$$ExternalSyntheticLambda0  x1
+- class not in rt  javax/jmdns/impl/constants/DNSLabel  x10
+- class not in rt  javax/jmdns/impl/constants/DNSOptionCode  x10
+- class not in rt  javax/jmdns/impl/constants/DNSRecordClass  x18
+- class not in rt  javax/jmdns/impl/constants/DNSRecordType  x72
+- class not in rt  javax/jmdns/impl/constants/DNSResultCode  x16
+- class not in rt  javax/jmdns/impl/constants/DNSState  x35
+- class not in rt  javax/jmdns/impl/constants/DNSState$StateClass  x8
+- class not in rt  javax/jmdns/impl/tasks/DNSTask  x132
+- class not in rt  javax/jmdns/impl/tasks/RecordReaper  x3
+- class not in rt  javax/jmdns/impl/tasks/Responder  x8
+- class not in rt  javax/jmdns/impl/tasks/resolver/DNSResolverTask  x7
+- class not in rt  javax/jmdns/impl/tasks/resolver/ServiceInfoResolver  x1
+- class not in rt  javax/jmdns/impl/tasks/resolver/ServiceResolver  x1
+- class not in rt  javax/jmdns/impl/tasks/state/Announcer  x3
+- class not in rt  javax/jmdns/impl/tasks/state/Canceler  x3
+- class not in rt  javax/jmdns/impl/tasks/state/DNSStateTask  x57
+- class not in rt  javax/jmdns/impl/tasks/state/Prober  x3
+- class not in rt  javax/jmdns/impl/tasks/state/Renewer  x3
+- class not in rt  javax/jmdns/impl/util/ByteWrangler  x12
+- class not in rt  javax/jmdns/impl/util/NamedThreadFactory  x1
+- class not in rt  javax/jmdns/impl/util/SimpleLockManager  x12
+- class not in rt  javax/jmdns/impl/util/SimpleLockManager$LockFailedException  x1
+- class not in rt  javax/jmdns/impl/util/SimpleLockManager$Locked  x23
+- class not in rt  javax/jmdns/impl/util/SimpleLockManager$LockedImpl  x2

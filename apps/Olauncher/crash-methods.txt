@@ -1,0 +1,363 @@
+== app.olauncher.ui.HomeFragment.G
+  public final void G(android.view.View);
+    Code:
+       0: aload_1
+       1: ldc           #195                // String view
+       3: invokestatic  #198                // Method H1/i.e:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: new           #26                 // class A0/b
+      10: dup
+      11: aload_0
+      12: invokevirtual #201                // Method X/t.K:()Landroid/content/Context;
+      15: invokespecial #204                // Method A0/b."<init>":(Landroid/content/Context;)V
+      18: putfield      #24                 // Field W:LA0/b;
+      21: aload_0
+      22: getfield      #208                // Field X/t.u:LX/x;
+      25: astore_1
+      26: aload_1
+      27: ifnonnull     35
+      30: aconst_null
+      31: astore_1
+      32: goto          40
+      35: aload_1
+      36: getfield      #213                // Field X/x.c:Lh/i;
+      39: astore_1
+      40: aload_1
+      41: ifnull        1268
+      44: aload_1
+      45: invokevirtual #218                // Method b/i.c:()Landroidx/lifecycle/c0;
+      48: astore_2
+      49: aload_1
+      50: invokevirtual #222                // Method b/i.i:()Landroidx/lifecycle/Z;
+      53: astore_3
+      54: aload_1
+      55: invokevirtual #226                // Method b/i.a:()Lb0/d;
+      58: astore_1
+      59: aload_2
+      60: ldc           #228                // String store
+      62: invokestatic  #198                // Method H1/i.e:(Ljava/lang/Object;Ljava/lang/String;)V
+      65: aload_3
+      66: ldc           #230                // String factory
+      68: invokestatic  #198                // Method H1/i.e:(Ljava/lang/Object;Ljava/lang/String;)V
+      71: new           #232                // class I0/i
+      74: dup
+      75: aload_2
+      76: aload_3
+      77: aload_1
+      78: invokespecial #235                // Method I0/i."<init>":(Landroidx/lifecycle/c0;Landroidx/lifecycle/Z;Lb0/b;)V
+      81: astore_1
+      82: ldc           #111                // class M0/q
+      84: invokestatic  #240                // Method H1/o.a:(Ljava/lang/Class;)LH1/e;
+      87: astore_2
+      88: aload_2
+      89: invokevirtual #245                // Method H1/e.b:()Ljava/lang/String;
+      92: astore_3
+      93: aload_3
+      94: ifnull        1257
+      97: aload_0
+      98: aload_1
+      99: aload_2
+     100: ldc           #247                // String androidx.lifecycle.ViewModelProvider.DefaultKey:
+     102: aload_3
+     103: invokevirtual #251                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+     106: invokevirtual #255                // Method I0/i.k:(LH1/e;Ljava/lang/String;)Landroidx/lifecycle/X;
+     109: checkcast     #111                // class M0/q
+     112: putfield      #109                // Field X:LM0/q;
+     115: aload_0
+     116: invokevirtual #257                // Method X/t.h:()Landroid/content/Context;
+     119: astore_1
+     120: aload_1
+     121: ifnull        135
+     124: aload_1
+     125: ldc_w         #259                // String device_policy
+     128: invokevirtual #265                // Method android/content/Context.getSystemService:(Ljava/lang/String;)Ljava/lang/Object;
+     131: astore_1
+     132: goto          137
+     135: aconst_null
+     136: astore_1
+     137: aload_1
+     138: ldc_w         #267                // String null cannot be cast to non-null type android.app.admin.DevicePolicyManager
+     141: invokestatic  #269                // Method H1/i.c:(Ljava/lang/Object;Ljava/lang/String;)V
+     144: aload_0
+     145: aload_1
+     146: checkcast     #271                // class android/app/admin/DevicePolicyManager
+     149: putfield      #273                // Field Y:Landroid/app/admin/DevicePolicyManager;
+     152: aload_0
+     153: getfield      #24                 // Field W:LA0/b;
+     156: astore_1
+     157: aload_1
+     158: ifnull        1250
+     161: aload_1
+     162: getfield      #30                 // Field A0/b.c:Ljava/lang/Object;
+     165: checkcast     #32                 // class android/content/SharedPreferences
+     168: ldc_w         #275                // String FIRST_SETTINGS_OPEN
+     171: iconst_1
+     172: invokeinterface #38,  3           // InterfaceMethod android/content/SharedPreferences.getBoolean:(Ljava/lang/String;Z)Z
+     177: ifeq          218
+     180: aload_0
+     181: getfield      #277                // Field Z:LO0/c;
+     184: astore_1
+     185: aload_1
+     186: invokestatic  #279                // Method H1/i.b:(Ljava/lang/Object;)V
+     189: aload_1
+     190: getfield      #284                // Field O0/c.d:Landroid/widget/TextView;
+     193: iconst_0
+     194: invokevirtual #287                // Method android/view/View.setVisibility:(I)V
+     197: aload_0
+     198: getfield      #277                // Field Z:LO0/c;
+     201: astore_1
+     202: aload_1
+     203: invokestatic  #279                // Method H1/i.b:(Ljava/lang/Object;)V
+     206: aload_1
+     207: getfield      #290                // Field O0/c.p:Landroid/widget/TextView;
+     210: bipush        8
+     212: invokevirtual #287                // Method android/view/View.setVisibility:(I)V
+     215: goto          236
+     218: aload_0
+     219: getfield      #277                // Field Z:LO0/c;
+     222: astore_1
+     223: aload_1
+     224: invokestatic  #279                // Method H1/i.b:(Ljava/lang/Object;)V
+     227: aload_1
+== X.T.f
+  public final void f();
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field c:LX/t;
+       4: astore        6
+       6: aload         6
+       8: getfield      #413                // Field X/t.o:Z
+      11: ifeq          15
+      14: return
+      15: iconst_3
+      16: invokestatic  #96                 // Method X/L.H:(I)Z
+      19: ifeq          50
+      22: new           #98                 // class java/lang/StringBuilder
+      25: dup
+      26: ldc_w         #497                // String moveto CREATE_VIEW:
+      29: invokespecial #103                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      32: astore_3
+      33: aload_3
+      34: aload         6
+      36: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      39: pop
+      40: ldc           #109                // String FragmentManager
+      42: aload_3
+      43: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      46: invokestatic  #123                // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      49: pop
+      50: aload         6
+      52: getfield      #59                 // Field X/t.c:Landroid/os/Bundle;
+      55: astore        4
+      57: aconst_null
+      58: astore_3
+      59: aload         4
+      61: ifnull        76
+      64: aload         4
+      66: ldc           #125                // String savedInstanceState
+      68: invokevirtual #67                 // Method android/os/Bundle.getBundle:(Ljava/lang/String;)Landroid/os/Bundle;
+      71: astore        4
+      73: goto          79
+      76: aconst_null
+      77: astore        4
+      79: aload         6
+      81: aload         4
+      83: invokevirtual #501                // Method X/t.A:(Landroid/os/Bundle;)Landroid/view/LayoutInflater;
+      86: astore        7
+      88: aload         6
+      90: aload         7
+      92: putfield      #505                // Field X/t.L:Landroid/view/LayoutInflater;
+      95: aload         6
+      97: getfield      #208                // Field X/t.F:Landroid/view/ViewGroup;
+     100: astore        5
+     102: aload         5
+     104: ifnull        113
+     107: aload         5
+     109: astore_3
+     110: goto          364
+     113: aload         6
+     115: getfield      #227                // Field X/t.y:I
+     118: istore_2
+     119: iload_2
+     120: ifeq          364
+     123: iload_2
+     124: iconst_m1
+     125: if_icmpeq     345
+     128: aload         6
+     130: getfield      #313                // Field X/t.t:LX/L;
+     133: getfield      #508                // Field X/L.v:La/a;
+     136: iload_2
+     137: invokevirtual #514                // Method a/a.g0:(I)Landroid/view/View;
+     140: checkcast     #277                // class android/view/ViewGroup
+     143: astore        5
+     145: aload         5
+     147: ifnonnull     258
+     150: aload         6
+     152: getfield      #516                // Field X/t.q:Z
+     155: ifeq          164
+     158: aload         5
+     160: astore_3
+     161: goto          364
+     164: aload         6
+     166: invokevirtual #519                // Method X/t.k:()Landroid/content/res/Resources;
+     169: aload         6
+     171: getfield      #227                // Field X/t.y:I
+     174: invokevirtual #525                // Method android/content/res/Resources.getResourceName:(I)Ljava/lang/String;
+     177: astore_3
+     178: goto          186
+     181: astore_3
+     182: ldc_w         #527                // String unknown
+     185: astore_3
+     186: new           #98                 // class java/lang/StringBuilder
+     189: dup
+     190: ldc_w         #529                // String No view found for id 0x
+     193: invokespecial #103                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     196: astore        4
+     198: aload         4
+     200: aload         6
+     202: getfield      #227                // Field X/t.y:I
+     205: invokestatic  #534                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+     208: invokevirtual #239                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     211: pop
+     212: aload         4
+     214: ldc_w         #536                // String  (
+     217: invokevirtual #239                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     220: pop
+     221: aload         4
+     223: aload_3
+     224: invokevirtual #239                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     227: pop
+     228: aload         4
+     230: ldc_w         #538                // String ) for fragment
+     233: invokevirtual #239                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     236: pop
+     237: aload         4
+     239: aload         6
+     241: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     244: pop
+     245: new           #540                // class java/lang/IllegalArgumentException
+     248: dup
+     249: aload         4
+     251: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     254: invokespecial #541                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+== X.T.k
+  public final void k();
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field d:Z
+       4: istore        5
+       6: aload_0
+       7: getfield      #29                 // Field c:LX/t;
+      10: astore        6
+      12: iload         5
+      14: ifeq          56
+      17: iconst_2
+      18: invokestatic  #96                 // Method X/L.H:(I)Z
+      21: ifeq          55
+      24: new           #98                 // class java/lang/StringBuilder
+      27: dup
+      28: ldc_w         #784                // String Ignoring re-entrant call to moveToExpectedState() for
+      31: invokespecial #103                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      34: astore        7
+      36: aload         7
+      38: aload         6
+      40: invokevirtual #107                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      43: pop
+      44: ldc           #109                // String FragmentManager
+      46: aload         7
+      48: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      51: invokestatic  #119                // Method android/util/Log.v:(Ljava/lang/String;Ljava/lang/String;)I
+      54: pop
+      55: return
+      56: aload_0
+      57: iconst_1
+      58: putfield      #21                 // Field d:Z
+      61: iconst_0
+      62: istore_1
+      63: aload_0
+      64: invokevirtual #786                // Method d:()I
+      67: istore_3
+      68: aload         6
+      70: getfield      #132                // Field X/t.b:I
+      73: istore        4
+      75: iconst_3
+      76: istore_2
+      77: aload_0
+      78: getfield      #27                 // Field b:LI0/i;
+      81: astore        7
+      83: iload_3
+      84: iload         4
+      86: if_icmpeq     736
+      89: iload_3
+      90: iload         4
+      92: if_icmple     383
+      95: iload         4
+      97: iconst_1
+      98: iadd
+      99: tableswitch   { // 0 to 7
+                     0: 376
+                     1: 369
+                     2: 358
+                     3: 351
+                     4: 176
+                     5: 169
+                     6: 159
+                     7: 147
+               default: 144
+          }
+     144: goto          731
+     147: aload_0
+     148: invokevirtual #788                // Method n:()V
+     151: goto          731
+     154: astore        6
+     156: goto          1096
+     159: aload         6
+     161: bipush        6
+     163: putfield      #132                // Field X/t.b:I
+     166: goto          731
+     169: aload_0
+     170: invokevirtual #790                // Method q:()V
+     173: goto          731
+     176: aload         6
+     178: getfield      #144                // Field X/t.G:Landroid/view/View;
+     181: ifnull        342
+     184: aload         6
+     186: getfield      #208                // Field X/t.F:Landroid/view/ViewGroup;
+     189: astore        7
+     191: aload         7
+     193: ifnull        342
+     196: aload         7
+     198: aload         6
+     200: invokevirtual #420                // Method X/t.j:()LX/L;
+     203: invokestatic  #425                // Method X/k.f:(Landroid/view/ViewGroup;LX/L;)LX/k;
+     206: astore        7
+     208: aload         6
+     210: getfield      #144                // Field X/t.G:Landroid/view/View;
+     213: invokevirtual #598                // Method android/view/View.getVisibility:()I
+     216: istore_1
+     217: iload_1
+     218: ifeq          280
+     221: iload_1
+     222: iconst_4
+     223: if_icmpeq     275
+     226: iload_1
+     227: bipush        8
+     229: if_icmpne     237
+     232: iload_2
+     233: istore_1
+     234: goto          282
+     237: new           #540                // class java/lang/IllegalArgumentException
+     240: astore        7
+     242: new           #98                 // class java/lang/StringBuilder
+     245: astore        6
+     247: aload         6
+     249: ldc_w         #792                // String Unknown visibility
+     252: invokespecial #103                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     255: aload         6
+     257: iload_1
+     258: invokevirtual #244                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     261: pop
+     262: aload         7
+     264: aload         6
+     266: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     269: invokespecial #541                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V

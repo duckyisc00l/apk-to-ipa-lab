@@ -1,0 +1,31 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 365 calls, 15 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x34
+- fixed  java/lang/Boolean.hashCode(Z)I  x31
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x98
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x14
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x159
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x5
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x3
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x7
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/Class.getAnnotationsByType(Ljava/lang/Class;)[Ljava/lang/annotation/Annotation;  x1
+- NO HELPER  java/util/Calendar.toInstant()Ljava/time/Instant;  x1
+- NO HELPER  java/util/Date.toInstant()Ljava/time/Instant;  x1
+- class not in rt  java/time/Duration  x17
+- class not in rt  java/time/Instant  x15
+- class not in rt  java/time/LocalDate  x4
+- class not in rt  java/time/LocalDateTime  x5
+- class not in rt  java/time/OffsetDateTime  x1
+- class not in rt  java/time/ZoneId  x2
+- class not in rt  java/time/ZonedDateTime  x2
+- class not in rt  java/time/chrono/ChronoZonedDateTime  x5
+- class not in rt  java/time/format/DateTimeFormatter  x4
+- class not in rt  java/time/temporal/TemporalAccessor  x3
+- class not in rt  java/time/temporal/TemporalQueries  x3

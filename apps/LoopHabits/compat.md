@@ -1,0 +1,50 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 219 calls, 16 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)  x21
+- fixed  java/lang/Boolean.hashCode(Z)I  x10
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x15
+- fixed  java/lang/Integer.compareUnsigned(II)I  x37
+- fixed  java/lang/Integer.divideUnsigned(II)I  x18
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x39
+- fixed  java/lang/Integer.remainderUnsigned(II)I  x19
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x44
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x9
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- NO HELPER  java/lang/Byte.hashCode(B)I  x1
+- NO HELPER  java/lang/Long.divideUnsigned(JJ)J  x14
+- NO HELPER  java/lang/Long.remainderUnsigned(JJ)J  x15
+- NO HELPER  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- NO HELPER  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- NO HELPER  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- class not in rt  java/awt/BasicStroke  x1
+- class not in rt  java/awt/Color  x3
+- class not in rt  java/awt/Font  x5
+- class not in rt  java/awt/FontMetrics  x1
+- class not in rt  java/awt/Graphics2D  x18
+- class not in rt  java/awt/font/FontRenderContext  x1
+- class not in rt  java/awt/geom/Rectangle2D  x4
+- class not in rt  java/awt/geom/RoundRectangle2D$Double  x1
+- class not in rt  java/awt/image/BufferedImage  x7
+- class not in rt  java/lang/ClassValue  x3
+- class not in rt  java/nio/file/DirectoryStream  x2
+- class not in rt  java/nio/file/FileSystem  x4
+- class not in rt  java/nio/file/FileSystemException  x4
+- class not in rt  java/nio/file/FileSystemLoopException  x5
+- class not in rt  java/nio/file/Files  x127
+- class not in rt  java/nio/file/NoSuchFileException  x1
+- class not in rt  java/nio/file/Path  x39
+- class not in rt  java/nio/file/Paths  x8
+- class not in rt  java/nio/file/SecureDirectoryStream  x4
+- class not in rt  java/nio/file/SimpleFileVisitor  x8
+- class not in rt  java/nio/file/attribute/BasicFileAttributeView  x1
+- class not in rt  java/nio/file/attribute/BasicFileAttributes  x3
+- class not in rt  java/time/Duration  x5
+- class not in rt  java/time/YearMonth  x2
+- class not in rt  javax/imageio/ImageIO  x2
+- class not in rt  javax/inject/Provider  x179
