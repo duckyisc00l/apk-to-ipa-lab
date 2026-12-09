@@ -65,3 +65,43 @@ _lxs_missing:
   mov x0, #0
   ldp x29, x30, [sp], #16
   ret
+
+// JNI variadic calls (named explicitly: these are table entries, not Android symbols)
+.macro LXVARN label, impl, ngr
+.globl _\label
+.p2align 2
+_\label:
+  stp x29, x30, [sp, #-16]!
+  mov x29, sp
+  sub sp, sp, #(64+128+32)
+  stp x0, x1, [sp, #0]
+  stp x2, x3, [sp, #16]
+  stp x4, x5, [sp, #32]
+  stp x6, x7, [sp, #48]
+  stp q0, q1, [sp, #64]
+  stp q2, q3, [sp, #96]
+  stp q4, q5, [sp, #128]
+  stp q6, q7, [sp, #160]
+  add x9, x29, #16
+  str x9, [sp, #192]
+  add x9, sp, #64
+  str x9, [sp, #200]
+  add x9, sp, #192
+  str x9, [sp, #208]
+  mov w9, #(-(8-\ngr)*8)
+  str w9, [sp, #216]
+  mov w9, #-128
+  str w9, [sp, #220]
+  mov x0, sp
+  add x1, sp, #192
+  bl _\impl
+  mov sp, x29
+  ldp x29, x30, [sp], #16
+  ret
+.endm
+.irp t, object, boolean, byte, char, short, int, long, float, double, void
+LXVARN lxjv_call_\t, lxv_call_\t, 3
+LXVARN lxjv_nv_\t, lxv_nv_\t, 4
+LXVARN lxjv_st_\t, lxv_st_\t, 3
+.endr
+LXVARN lxjv_newobject, lxv_newobject, 3

@@ -15,3 +15,6 @@ int lx_errno_to_darwin(int e);
 void lx_set_errno(void);   // copy iOS errno into the Android errno after a failed call
 FILE *lx_file(void *f);    // Android FILE* (incl. &__sF[0..2]) -> iOS FILE*
 void lx_log(int prio, const char *tag, const char *msg);
+void lx_start(void);
+void *lx_sym(const char *lib, const char *name);
+void *lxj_wrap_env(void *real);

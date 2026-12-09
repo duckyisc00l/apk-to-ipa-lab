@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <dlfcn.h>
+#include <stdio.h>
 
 struct lx_exp { const char *name; void *addr; };
 struct lx_lib { const char *name; long ninits; void (**inits)(int, char **, char **); long nexps; struct lx_exp *exps; char *text; char *data; };
@@ -81,7 +82,9 @@ LXS(int, dladdr, const void *a, struct lx_dl_info *o) {
 }
 struct lx_phdr_info { void *addr; const char *name; const void *phdr; uint16_t phnum; uint64_t adds, subs; size_t tls_modid; void *tls_data; };
 LXS(int, dl_iterate_phdr, int (*cb)(struct lx_phdr_info *, size_t, void *), void *arg) {
+  static int trace = -1; if (trace < 0) trace = getenv("LX_TRACE") != NULL;
   for (long i = 0; i < __lx_libs.n; i++) {
+    if (trace) fprintf(stderr, "lx: dl_iterate_phdr -> %s at %p, %u headers\n", __lx_libs.lib[i]->name, (void *)__lx_libs.lib[i]->text, *(uint16_t *)(__lx_libs.lib[i]->text + 56));
     struct lx_lib *L = __lx_libs.lib[i];
     struct lx_phdr_info in = { L->text, L->name, L->text + *(uint64_t *)(L->text + 32), *(uint16_t *)(L->text + 56), 1, 0, 0, 0 };
     int r = cb(&in, sizeof in, arg); if (r) return r;

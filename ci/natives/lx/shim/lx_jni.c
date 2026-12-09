@@ -1,0 +1,205 @@
+// lx shim, part 5: JNI between the iOS Java runtime (RoboVM) and translated Android libraries.
+// Translated code gets a wrapper JNIEnv {table, real env}: most table entries are two-instruction trampolines
+// (lx_jni.s) that swap in the real env; the variadic and va_list calls (Call*Method, NewObject...) are rebuilt here as
+// their jvalue-array ("A") versions, because Android and iOS pass variable arguments differently. The argument types
+// come from the method signature, remembered when the library asked for the method ID.
+#include "lx_shim.h"
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef void *JNIEnvR;   // the runtime's real JNIEnv* (pointer to its function table pointer)
+typedef union { uint8_t z; int8_t b; uint16_t c; int16_t s; int32_t i; int64_t j; float f; double d; void *l; } jvalue;
+struct wenv { void **table; JNIEnvR real; };
+struct wvm { void **table; void *real; };
+#define NJNI 235
+extern void *lxj_tramp[NJNI];                  // lx_jni.s: entry i swaps the env and jumps to real table entry i
+static void *wtable[NJNI];
+static void *vmtable[8];
+static struct wvm the_vm;
+static _Thread_local struct wenv tenv;
+static pthread_once_t once = PTHREAD_ONCE_INIT;
+static void **realtab(JNIEnvR e) { return *(void ***)e; }
+
+// ---- method ID -> argument signature (hash table, never shrinks: IDs live as long as their class)
+struct sig { const void *mid; char *s; struct sig *next; };
+static struct sig *sigs[4096];
+static pthread_mutex_t siglock = PTHREAD_MUTEX_INITIALIZER;
+static void remember(const void *mid, const char *s) {
+  if (!mid || !s) return;
+  size_t h = ((uintptr_t)mid >> 4) & 4095;
+  pthread_mutex_lock(&siglock);
+  for (struct sig *p = sigs[h]; p; p = p->next) if (p->mid == mid) { pthread_mutex_unlock(&siglock); return; }
+  struct sig *n = malloc(sizeof *n); n->mid = mid; n->s = strdup(s); n->next = sigs[h]; sigs[h] = n;
+  pthread_mutex_unlock(&siglock);
+}
+static const char *lookup(const void *mid) {
+  size_t h = ((uintptr_t)mid >> 4) & 4095;
+  for (struct sig *p = sigs[h]; p; p = p->next) if (p->mid == mid) return p->s;
+  return NULL;
+}
+// build jvalue[] from an Android va_list, following the signature's parameter list
+static int args_from_va(const char *s, struct lx_va *ap, jvalue *out, int max) {
+  int n = 0;
+  if (!s || *s != '(') return -1;
+  for (s++; *s && *s != ')' && n < max; s++) {
+    switch (*s) {
+      case 'Z': case 'B': case 'C': case 'S': case 'I': out[n++].j = (int64_t)(int32_t)lx_va_gp(ap); break;
+      case 'J': out[n++].j = (int64_t)lx_va_gp(ap); break;
+      case 'F': { float f = (float)lx_va_fp(ap); out[n].j = 0; out[n++].f = f; break; }
+      case 'D': out[n++].d = lx_va_fp(ap); break;
+      case 'L': out[n++].l = (void *)lx_va_gp(ap); while (*s && *s != ';') s++; break;
+      case '[': while (*s == '[') s++; if (*s == 'L') while (*s && *s != ';') s++; out[n++].l = (void *)lx_va_gp(ap); break;
+      default: return -1;
+    }
+  }
+  return n;
+}
+static void missing_sig(const void *mid) {
+  char b[96]; snprintf(b, sizeof b, "JNI call with a method ID %p this library did not look up itself; arguments dropped", mid);
+  lx_log(5, "lx-jni", b);
+}
+
+// ---- wrappers for the variadic calls. One C function per (kind, return type).
+#define REAL(w) (((struct wenv *)(w))->real)
+#define A_FN(idx) (realtab(REAL(env))[idx])
+#define DEFV(T, tname, base)                                                                                   \
+  T lxj_call_##tname##_v(void *env, void *obj, void *mid, struct lx_va *ap) {                                 \
+    jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
+    if (s) args_from_va(s, &c, a, 64);                                                                        \
+    return ((T (*)(JNIEnvR, void *, void *, const jvalue *))A_FN(base + 2))(REAL(env), obj, mid, a); }        \
+  T lxv_call_##tname(uint64_t *r, struct lx_va *ap) { return lxj_call_##tname##_v((void *)r[0], (void *)r[1], (void *)r[2], ap); } \
+  T lxj_nv_##tname##_v(void *env, void *obj, void *cls, void *mid, struct lx_va *ap) {                       \
+    jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
+    if (s) args_from_va(s, &c, a, 64);                                                                        \
+    return ((T (*)(JNIEnvR, void *, void *, void *, const jvalue *))A_FN(base + 32))(REAL(env), obj, cls, mid, a); } \
+  T lxv_nv_##tname(uint64_t *r, struct lx_va *ap) { return lxj_nv_##tname##_v((void *)r[0], (void *)r[1], (void *)r[2], (void *)r[3], ap); } \
+  T lxj_st_##tname##_v(void *env, void *cls, void *mid, struct lx_va *ap) {                                   \
+    jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
+    if (s) args_from_va(s, &c, a, 64);                                                                        \
+    return ((T (*)(JNIEnvR, void *, void *, const jvalue *))A_FN(base + 82))(REAL(env), cls, mid, a); }       \
+  T lxv_st_##tname(uint64_t *r, struct lx_va *ap) { return lxj_st_##tname##_v((void *)r[0], (void *)r[1], (void *)r[2], ap); }
+// base = index of Call<T>Method; CallNonvirtual<T>Method = base + 30, CallStatic<T>Method = base + 80
+DEFV(void *, object, 34)
+DEFV(uint8_t, boolean, 37)
+DEFV(int8_t, byte, 40)
+DEFV(uint16_t, char, 43)
+DEFV(int16_t, short, 46)
+DEFV(int32_t, int, 49)
+DEFV(int64_t, long, 52)
+DEFV(float, float, 55)
+DEFV(double, double, 58)
+DEFV(void, void, 61)
+void *lxj_newobject_v(void *env, void *cls, void *mid, struct lx_va *ap) {
+  jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);
+  if (s) args_from_va(s, &c, a, 64);
+  return ((void *(*)(JNIEnvR, void *, void *, const jvalue *))A_FN(30))(REAL(env), cls, mid, a);
+}
+void *lxv_newobject(uint64_t *r, struct lx_va *ap) { return lxj_newobject_v((void *)r[0], (void *)r[1], (void *)r[2], ap); }
+
+// ---- calls that hand out IDs, envs or VMs, or take small integer arguments iOS expects widened
+static void *w_GetMethodID(void *env, void *cls, const char *n, const char *s) {
+  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cls, n, s); remember(m, s); return m; }
+static void *w_GetStaticMethodID(void *env, void *cls, const char *n, const char *s) {
+  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), cls, n, s); remember(m, s); return m; }
+static void *w_FromReflectedMethod(void *env, void *meth) {
+  return ((void *(*)(JNIEnvR, void *))A_FN(7))(REAL(env), meth); }   // no signature known: calls through it log once
+static int32_t w_GetJavaVM(void *env, void **vm) { (void)env; *vm = &the_vm; return 0; }
+static void w_SetBooleanField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, uint8_t))A_FN(105))(REAL(env), o, f, (uint8_t)v); }
+static void w_SetByteField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, int8_t))A_FN(106))(REAL(env), o, f, (int8_t)v); }
+static void w_SetCharField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, uint16_t))A_FN(107))(REAL(env), o, f, (uint16_t)v); }
+static void w_SetShortField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, int16_t))A_FN(108))(REAL(env), o, f, (int16_t)v); }
+static void w_SetStaticBooleanField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, uint8_t))A_FN(155))(REAL(env), o, f, (uint8_t)v); }
+static void w_SetStaticByteField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, int8_t))A_FN(156))(REAL(env), o, f, (int8_t)v); }
+static void w_SetStaticCharField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, uint16_t))A_FN(157))(REAL(env), o, f, (uint16_t)v); }
+static void w_SetStaticShortField(void *env, void *o, void *f, uint32_t v) { ((void (*)(JNIEnvR, void *, void *, int16_t))A_FN(158))(REAL(env), o, f, (int16_t)v); }
+
+// RegisterNatives: each function the library registers is called by the runtime with the real env, so it is
+// registered through a thunk (lx_jni.s pool) that swaps in the wrapper env first.
+struct native { const char *name, *sig; void *fn; };
+extern void *lxj_pool_target[];                // lx_jni.s: thunk i jumps to lxj_pool_target[i] with x0 = wrapper env
+extern char lxj_pool[];                        // thunk i is at lxj_pool + 16 * i
+#define POOL 8192
+static atomic_int pool_next;
+static void *thunk_for(void *fn) {
+  int n = atomic_load(&pool_next);
+  for (int i = 0; i < n; i++) if (lxj_pool_target[i] == fn) return lxj_pool + 16 * i;
+  int i = atomic_fetch_add(&pool_next, 1);
+  if (i >= POOL) { lx_log(6, "lx-jni", "out of native-method thunks"); return fn; }
+  lxj_pool_target[i] = fn; return lxj_pool + 16 * i;
+}
+static int32_t w_RegisterNatives(void *env, void *cls, const struct native *m, int32_t n) {
+  struct native *c = malloc(sizeof *c * (n > 0 ? n : 1));
+  for (int i = 0; i < n; i++) { c[i] = m[i]; c[i].fn = thunk_for(m[i].fn); }
+  int32_t r = ((int32_t (*)(JNIEnvR, void *, const struct native *, int32_t))A_FN(215))(REAL(env), cls, c, n);
+  free(c); return r;
+}
+
+// ---- the JavaVM wrapper
+static int32_t vm_attach(struct wvm *vm, void **penv, void *args, int idx) {
+  void *e = NULL;
+  int32_t r = ((int32_t (*)(void *, void **, void *))(*(void ***)vm->real)[idx])(vm->real, &e, args);
+  *penv = r == 0 ? lxj_wrap_env(e) : NULL; return r;
+}
+static int32_t vm_AttachCurrentThread(struct wvm *vm, void **p, void *a) { return vm_attach(vm, p, a, 4); }
+static int32_t vm_AttachCurrentThreadAsDaemon(struct wvm *vm, void **p, void *a) { return vm_attach(vm, p, a, 7); }
+static int32_t vm_GetEnv(struct wvm *vm, void **p, int32_t ver) {
+  void *e = NULL;
+  int32_t r = ((int32_t (*)(void *, void **, int32_t))(*(void ***)vm->real)[6])(vm->real, &e, ver);
+  *p = r == 0 ? lxj_wrap_env(e) : NULL; return r;
+}
+static int32_t vm_DetachCurrentThread(struct wvm *vm) { return ((int32_t (*)(void *))(*(void ***)vm->real)[5])(vm->real); }
+static int32_t vm_DestroyJavaVM(struct wvm *vm) { (void)vm; return 0; }
+
+extern void lxjv_call_object(void), lxjv_call_boolean(void), lxjv_call_byte(void), lxjv_call_char(void), lxjv_call_short(void),
+  lxjv_call_int(void), lxjv_call_long(void), lxjv_call_float(void), lxjv_call_double(void), lxjv_call_void(void),
+  lxjv_nv_object(void), lxjv_nv_boolean(void), lxjv_nv_byte(void), lxjv_nv_char(void), lxjv_nv_short(void),
+  lxjv_nv_int(void), lxjv_nv_long(void), lxjv_nv_float(void), lxjv_nv_double(void), lxjv_nv_void(void),
+  lxjv_st_object(void), lxjv_st_boolean(void), lxjv_st_byte(void), lxjv_st_char(void), lxjv_st_short(void),
+  lxjv_st_int(void), lxjv_st_long(void), lxjv_st_float(void), lxjv_st_double(void), lxjv_st_void(void), lxjv_newobject(void);
+static void build(void) {
+  for (int i = 0; i < NJNI; i++) wtable[i] = lxj_tramp[i];
+  void *v[] = { lxjv_call_object, lxjv_call_boolean, lxjv_call_byte, lxjv_call_char, lxjv_call_short,
+                lxjv_call_int, lxjv_call_long, lxjv_call_float, lxjv_call_double, lxjv_call_void };
+  void *nv[] = { lxjv_nv_object, lxjv_nv_boolean, lxjv_nv_byte, lxjv_nv_char, lxjv_nv_short,
+                 lxjv_nv_int, lxjv_nv_long, lxjv_nv_float, lxjv_nv_double, lxjv_nv_void };
+  void *st[] = { lxjv_st_object, lxjv_st_boolean, lxjv_st_byte, lxjv_st_char, lxjv_st_short,
+                 lxjv_st_int, lxjv_st_long, lxjv_st_float, lxjv_st_double, lxjv_st_void };
+  void *vv[] = { lxj_call_object_v, lxj_call_boolean_v, lxj_call_byte_v, lxj_call_char_v, lxj_call_short_v,
+                 lxj_call_int_v, lxj_call_long_v, lxj_call_float_v, lxj_call_double_v, lxj_call_void_v };
+  void *nvv[] = { lxj_nv_object_v, lxj_nv_boolean_v, lxj_nv_byte_v, lxj_nv_char_v, lxj_nv_short_v,
+                  lxj_nv_int_v, lxj_nv_long_v, lxj_nv_float_v, lxj_nv_double_v, lxj_nv_void_v };
+  void *stv[] = { lxj_st_object_v, lxj_st_boolean_v, lxj_st_byte_v, lxj_st_char_v, lxj_st_short_v,
+                  lxj_st_int_v, lxj_st_long_v, lxj_st_float_v, lxj_st_double_v, lxj_st_void_v };
+  for (int t = 0; t < 10; t++) {
+    wtable[34 + 3 * t] = v[t];  wtable[35 + 3 * t] = vv[t];
+    wtable[64 + 3 * t] = nv[t]; wtable[65 + 3 * t] = nvv[t];
+    wtable[114 + 3 * t] = st[t]; wtable[115 + 3 * t] = stv[t];
+  }
+  wtable[28] = lxjv_newobject; wtable[29] = lxj_newobject_v;
+  wtable[7] = w_FromReflectedMethod; wtable[33] = w_GetMethodID; wtable[113] = w_GetStaticMethodID;
+  wtable[105] = w_SetBooleanField; wtable[106] = w_SetByteField; wtable[107] = w_SetCharField; wtable[108] = w_SetShortField;
+  wtable[155] = w_SetStaticBooleanField; wtable[156] = w_SetStaticByteField; wtable[157] = w_SetStaticCharField; wtable[158] = w_SetStaticShortField;
+  wtable[215] = w_RegisterNatives; wtable[219] = w_GetJavaVM;
+  vmtable[3] = vm_DestroyJavaVM; vmtable[4] = vm_AttachCurrentThread; vmtable[5] = vm_DetachCurrentThread;
+  vmtable[6] = vm_GetEnv; vmtable[7] = vm_AttachCurrentThreadAsDaemon;
+  the_vm.table = vmtable;
+}
+// called by the thunks (and by the runtime side before JNI_OnLoad): the wrapper for this thread's real env
+void *lxj_wrap_env(void *real) {
+  if (!real) return NULL;
+  if (tenv.real == real) return &tenv;
+  pthread_once(&once, build);
+  if (!the_vm.real) { void *vm = NULL; ((int32_t (*)(JNIEnvR, void **))realtab(real)[219])(real, &vm); the_vm.real = vm; }
+  tenv.table = wtable; tenv.real = real;
+  return &tenv;
+}
+void *lxj_wrap_vm(void *real_vm) { pthread_once(&once, build); the_vm.real = real_vm; return &the_vm; }
+// For the runtime: run a translated library's JNI_OnLoad with the wrapped VM. Returns its JNI version, or -1.
+int32_t lx_jni_onload(const char *lib, void *real_vm) {
+  lx_start();
+  int32_t (*f)(void *, void *) = (int32_t (*)(void *, void *))lx_sym(lib, "JNI_OnLoad");
+  if (!f) return -1;
+  return f(lxj_wrap_vm(real_vm), NULL);
+}

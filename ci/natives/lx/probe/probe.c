@@ -126,3 +126,40 @@ int lx_probe_run(char *o, int n) {
   say("probe: %d of %d passed\n", passed, total);
   return passed * 1000 + total;
 }
+
+// ---------- JNI: the library calls the Java runtime (here a fake one in host.c) through its JNIEnv ----------
+#define JF(env, i, T) ((T)((*(void ***)(env))[i]))
+static int native_add(void *env, void *thiz, int a, int b) {    // registered with RegisterNatives
+  (void)thiz; int v = JF(env, 4, int (*)(void *))(env);          // GetVersion through the env it was given
+  return a + b + (v == 0x10006 ? 1000 : 0);
+}
+int JNI_OnLoad(void *vm, void *reserved) {
+  (void)reserved; void *env = 0;
+  if (((int (*)(void *, void **, int))((*(void ***)vm)[6]))(vm, &env, 0x10006)) return -1;   // GetEnv
+  void *cls = JF(env, 6, void *(*)(void *, const char *))(env, "lab/Probe");                // FindClass
+  struct { const char *n, *s; void *f; } m[] = { { "add", "(II)I", (void *)native_add } };
+  if (JF(env, 215, int (*)(void *, void *, void *, int))(env, cls, m, 1)) return -1;        // RegisterNatives
+  return 0x10006;
+}
+static double call_double_v(void *env, void *obj, void *mid, ...) {   // the library's own varargs -> CallDoubleMethodV
+  va_list ap; va_start(ap, mid); double d = JF(env, 59, double (*)(void *, void *, void *, va_list))(env, obj, mid, ap); va_end(ap); return d;
+}
+int Java_lab_Probe_run(void *env, void *thiz, char *o, int n) {
+  out = o; outn = n; outpos = passed = total = 0;
+  void *cls = JF(env, 6, void *(*)(void *, const char *))(env, "lab/Probe");
+  void *mix = JF(env, 33, void *(*)(void *, void *, const char *, const char *))(env, cls, "mix", "(IFJDLjava/lang/String;ZB)I");
+  int r = JF(env, 49, int (*)(void *, void *, void *, ...))(env, thiz, mix, 7, 1.5f, 1LL << 40, 2.25, "s", 1, -3);   // CallIntMethod
+  CHECK("JNI CallIntMethod with mixed arguments", r == 77);
+  void *half = JF(env, 33, void *(*)(void *, void *, const char *, const char *))(env, cls, "half", "(D)D");
+  CHECK("JNI CallDoubleMethodV (va_list)", call_double_v(env, thiz, half, 5.0) == 2.5);
+  void *st = JF(env, 113, void *(*)(void *, void *, const char *, const char *))(env, cls, "note", "(Ljava/lang/String;I)V");
+  JF(env, 141, void (*)(void *, void *, void *, ...))(env, cls, st, "hi", 9);                                     // CallStaticVoidMethod
+  void *ctor = JF(env, 33, void *(*)(void *, void *, const char *, const char *))(env, cls, "<init>", "(J)V");
+  void *obj = JF(env, 28, void *(*)(void *, void *, void *, ...))(env, cls, ctor, 123456789012LL);                // NewObject
+  CHECK("JNI NewObject with a long", obj == (void *)(intptr_t)123456789012LL);
+  void *vm = 0; JF(env, 219, int (*)(void *, void **))(env, &vm);                                                // GetJavaVM
+  void *env2 = 0; ((int (*)(void *, void **, int))((*(void ***)vm)[6]))(vm, &env2, 0x10006);
+  CHECK("JNI GetJavaVM -> GetEnv gives the same env", env2 == env);
+  say("probe jni: %d of %d passed\n", passed, total);
+  return passed * 1000 + total;
+}
