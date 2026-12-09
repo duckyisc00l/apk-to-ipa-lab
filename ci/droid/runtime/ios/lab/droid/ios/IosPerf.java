@@ -22,16 +22,18 @@ final class IosPerf {
     private static int stalls, bigStalls, stallsAll, bigAll, seconds;
     private static long workNs, workMax, workMaxAll; private static int work;
     private static long tapAt, tapFrame;
+    // phase totals at the last beat: a stall is split into what ran inside it
+    private static long frameNs, pFrame, pPosted, pInflate, pLayout, pDraw; private static int pDraws, pInflates, bigLogged;
     private static final Runnable BEAT = new Runnable() { public void run() { beat(); } };
 
     static void start() {
         if (!ON || started) return;
-        started = true;
+        started = true; Droid.perf = true;
         DispatchQueue.getMainQueue().async(BEAT);
     }
 
     /** the runtime's work in one frame (called by the backend around Frames' pass) */
-    static void work(long ns) { workNs += ns; work++; if (ns > workMax) workMax = ns; }
+    static void work(long ns) { frameNs += ns; workNs += ns; work++; if (ns > workMax) workMax = ns; }
     /** a tap ended: time it to the next frame the runtime draws */
     static void tap() { tapAt = System.nanoTime(); tapFrame = Frames.count; }
 
@@ -55,6 +57,16 @@ final class IosPerf {
         }
         if (last == 0) { last = windowStart = t; framesSeen = Frames.count; return; }
         long gap = t - last; last = t;
+        if (gap > 50000000L && bigLogged < 60) {   // where a stall went: the runtime's own phases, the rest is UIKit and the system
+            bigLogged++;
+            long fr = frameNs - pFrame, po = Droid.perfPosted - pPosted, in = Droid.perfInflate - pInflate, la = Droid.perfLayout - pLayout, dr = Droid.perfDraw - pDraw;
+            long other = gap - fr - po - dr;
+            Droid.log("perf: stall " + gap / 1000000 + " ms = app code (taps, posts) " + po / 1000000 + " ms (inflating " + in / 1000000 + " ms, " + (Droid.perfInflates - pInflates)
+                + " layouts), frame pass " + fr / 1000000 + " ms (measure+layout " + la / 1000000 + " ms), drawing " + dr / 1000000 + " ms (" + (Droid.perfDraws - pDraws)
+                + " views), other " + Math.max(0, other) / 1000000 + " ms");
+        }
+        pFrame = frameNs; pPosted = Droid.perfPosted; pInflate = Droid.perfInflate; pLayout = Droid.perfLayout; pDraw = Droid.perfDraw;
+        pDraws = Droid.perfDraws; pInflates = Droid.perfInflates;
         if (gap > 16700000L) { stalls++; stallsAll++; }
         if (gap > 50000000L) { bigStalls++; bigAll++; }
         if (gap > longest) longest = gap;

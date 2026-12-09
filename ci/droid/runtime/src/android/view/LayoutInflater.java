@@ -67,6 +67,12 @@ public class LayoutInflater {
     public View inflate(org.xmlpull.v1.XmlPullParser parser, ViewGroup root) { return inflate(parser, root, root != null); }
     public View inflate(org.xmlpull.v1.XmlPullParser parser, ViewGroup root, boolean attachToRoot) { throw new InflateException("inflate(XmlPullParser) is not supported on this runtime"); }
     public View inflate(int resource, ViewGroup root, boolean attachToRoot) {
+        if (!Droid.perf || Droid.inflateDepth > 0) return inflate0(resource, root, attachToRoot);
+        long t = System.nanoTime(); Droid.inflateDepth++;
+        try { return inflate0(resource, root, attachToRoot); }
+        finally { Droid.inflateDepth--; Droid.perfInflate += System.nanoTime() - t; Droid.perfInflates++; }
+    }
+    private View inflate0(int resource, ViewGroup root, boolean attachToRoot) {
         Map<String, Object> tree = Droid.res.layout(resource);
         if (tree == null) {
             View fw = Framework.layout(resource, mContext);

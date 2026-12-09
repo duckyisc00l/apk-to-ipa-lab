@@ -153,7 +153,11 @@ final class INode extends Node {
         if (pressed && (p[0] < -8 * d() || p[1] < -8 * d() || p[0] > w + 8 * d() || p[1] > h + 8 * d())) { pressed = false; cancelLong(); onLook(); }
     }
     void ended(NSSet<UITouch> touches, boolean cancelled) {
-        if (IosPerf.ON && !cancelled) IosPerf.tap();
+        if (!Droid.perf) { ended0(touches, cancelled); return; }
+        if (!cancelled) IosPerf.tap();
+        long t = System.nanoTime(); ended0(touches, cancelled); Droid.perfPosted += System.nanoTime() - t;   // the tap's own app code
+    }
+    private void ended0(NSSet<UITouch> touches, boolean cancelled) {
         boolean wasPressed = pressed; pressed = false; cancelLong(); onLook();
         if (!enabled) return;
         float[] p = loc(touches);
@@ -176,6 +180,10 @@ final class INode extends Node {
         final INode n;
         Paint(INode n) { super(new CGRect(0, 0, 1, 1)); this.n = n; }
         @Override public void draw(CGRect rect) {
+            if (Droid.perf) { long t = System.nanoTime(); draw0(); Droid.perfDraw += System.nanoTime() - t; Droid.perfDraws++; }
+            else draw0();
+        }
+        private void draw0() {
             CGContext g = UIGraphics.getCurrentContext();
             if (g == null || !n.visible) return;
             CgCanvas c = new CgCanvas(g, n.d());

@@ -184,7 +184,14 @@ public final class Droid {
     public static int freshMeasures;
     /** layout passes so far */
     public static int layouts;
+    /** time spent per phase, for the iPhone perf probe (only counted while perf is on; off costs a boolean check) */
+    public static boolean perf;
+    public static long perfPosted, perfInflate, perfLayout, perfDraw; public static int perfDraws, perfInflates, inflateDepth;
     public static void layoutNow() {
+        if (perf) { long t = System.nanoTime(); layoutNow0(); perfLayout += System.nanoTime() - t; }
+        else layoutNow0();
+    }
+    private static void layoutNow0() {
         layoutPending = false; layouts++;
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();

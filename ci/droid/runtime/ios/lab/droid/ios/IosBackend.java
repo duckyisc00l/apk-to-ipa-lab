@@ -35,7 +35,9 @@ public final class IosBackend implements Backend {
     public int screenWidth() { return Math.round((float) vc.content.getBounds().getWidth() * density); }
     public int screenHeight() { return Math.round((float) vc.content.getBounds().getHeight() * density); }
     public void post(final Runnable r, long delayMs) {
-        Runnable safe = new Runnable() { public void run() { guard(r); } };
+        Runnable safe = new Runnable() { public void run() {
+            if (Droid.perf) { long t = System.nanoTime(); guard(r); Droid.perfPosted += System.nanoTime() - t; } else guard(r);
+        } };
         if (delayMs <= 0) DispatchQueue.getMainQueue().async(safe); else DispatchQueue.getMainQueue().after(delayMs, TimeUnit.MILLISECONDS, safe);
     }
     // ---- frames: Android's vsync on the display's refresh (120 Hz on ProMotion), paused while nothing waits ----
