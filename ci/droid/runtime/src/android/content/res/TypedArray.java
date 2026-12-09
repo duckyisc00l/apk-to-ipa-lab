@@ -12,16 +12,59 @@ public class TypedArray implements AutoCloseable {
     private final int[] mAttrs;
 
     TypedArray(Resources res, Attrs set, int[] attrs, String defStyle, String theme) {
-        mRes = res; mAttrs = attrs == null ? new int[0] : attrs; mValues = new String[mAttrs.length];
+        mRes = res; mAttrs = attrs == null ? new int[0] : attrs;
+        if (mAttrs.length <= 8) { mValues = new String[mAttrs.length]; fill(mValues, set, mAttrs, defStyle, theme); return; }
+        // big styleables (a widget's dozens of attributes, asked for every view inflated): the style and theme part
+        // is the same each time for the same array, style and theme, so it is worked out once; the view's own
+        // attributes, usually a handful, are laid over it by name
+        mValues = defaults(mAttrs, defStyle, theme).clone();
+        if (set != null && !set.map.isEmpty()) {
+            Plan p = plan(mAttrs);
+            for (Map.Entry<String, String> e : set.map.entrySet()) { Integer i = p.k3.get(e.getKey()); if (i != null && e.getValue() != null) mValues[i] = e.getValue(); }
+            for (Map.Entry<String, String> e : set.map.entrySet()) { Integer i = p.k2.get(e.getKey()); if (i != null && e.getValue() != null) mValues[i] = e.getValue(); }
+        }
+    }
+    private static void fill(String[] out, Attrs set, int[] attrs, String defStyle, String theme) {
         Map<String, Object> styleItems = defStyle != null ? Droid.res.styleItemsView(defStyle) : null;   // read only here
-        for (int i = 0; i < mAttrs.length; i++) {
-            String v = set == null ? null : set.byAttrId(mAttrs[i]);
-            if (v != null) { mValues[i] = v; continue; }
-            String[] an = Droid.res.attrKey(mAttrs[i]); String name = an == null ? null : an[1];
+        for (int i = 0; i < attrs.length; i++) {
+            String v = set == null ? null : set.byAttrId(attrs[i]);
+            if (v != null) { out[i] = v; continue; }
+            String[] an = Droid.res.attrKey(attrs[i]); String name = an == null ? null : an[1];
             if (styleItems != null && name != null) { Object o = styleItems.get(an[0]); if (o == null && an[0] != name) o = styleItems.get(name); if (o != null) v = o.toString(); }
             if (v == null && name != null) { Object o = theme != null ? Droid.res.styleItem(theme, name, 0) : null; if (o == null) o = Droid.res.themeAttr(name); if (o != null) v = o.toString(); }
-            mValues[i] = v;
+            out[i] = v;
         }
+    }
+    private static final class DefKey {
+        final int[] a; final String s, t, at; final int h;
+        DefKey(int[] a, String s, String t, String at) { this.a = a; this.s = s; this.t = t; this.at = at; h = ((System.identityHashCode(a) * 31 + (s == null ? 0 : s.hashCode())) * 31 + (t == null ? 0 : t.hashCode())) * 31 + (at == null ? 0 : at.hashCode()); }
+        @Override public int hashCode() { return h; }
+        @Override public boolean equals(Object o) { if (!(o instanceof DefKey)) return false; DefKey k = (DefKey) o; return k.a == a && eq(k.s, s) && eq(k.t, t) && eq(k.at, at); }
+        static boolean eq(String x, String y) { return x == null ? y == null : x.equals(y); }
+    }
+    private static final Map<DefKey, String[]> DEFAULTS = new HashMap<DefKey, String[]>();
+    private static String[] defaults(int[] attrs, String defStyle, String theme) {
+        DefKey k = new DefKey(attrs, defStyle, theme, Droid.res.activityTheme);
+        synchronized (DEFAULTS) { String[] d = DEFAULTS.get(k); if (d != null) return d; }
+        String[] d = new String[attrs.length];
+        fill(d, null, attrs, defStyle, theme);
+        synchronized (DEFAULTS) { if (DEFAULTS.size() >= 4096) DEFAULTS.clear(); DEFAULTS.put(k, d); }
+        return d;
+    }
+    /** for one styleable array: the index of each attribute under the names a layout's attribute set uses */
+    private static final class Plan { final Map<String, Integer> k2 = new HashMap<String, Integer>(), k3 = new HashMap<String, Integer>(); }
+    private static final Map<int[], Plan> PLANS = new IdentityHashMap<int[], Plan>();
+    private static Plan plan(int[] attrs) {
+        synchronized (PLANS) { Plan p = PLANS.get(attrs); if (p != null) return p; }
+        Plan p = new Plan();
+        for (int i = attrs.length - 1; i >= 0; i--) {   // backwards, so the first index wins for a repeated attribute
+            String[] an = Droid.res.attrKey(attrs[i]);
+            if (an == null) continue;
+            if (an[2] != null) p.k2.put(an[2], i);
+            if (an[3] != null) p.k3.put(an[3], i);
+        }
+        synchronized (PLANS) { if (PLANS.size() >= 2048) PLANS.clear(); PLANS.put(attrs, p); }
+        return p;
     }
     private TypedArray(Resources res, String[] values) { mRes = res; mValues = values; mAttrs = new int[values.length]; }
     static TypedArray lab$ofArray(Resources res, String[] items, int id) {
