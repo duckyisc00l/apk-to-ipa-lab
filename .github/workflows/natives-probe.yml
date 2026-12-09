@@ -18,9 +18,9 @@ jobs:
           "$B/clang" --version | head -1
           for api in 24 29; do
             mkdir -p probe/api$api
+            "$B/aarch64-linux-android$api-clang" -c -fPIC -O2 -fstack-protector-all ci/natives/lx/probe/probe.c -o /tmp/probe$api.o
             "$B/aarch64-linux-android$api-clang++" -shared -fPIC -O2 -fstack-protector-all -static-libstdc++ \
-              -Wl,-soname,libprobe.so ci/natives/lx/probe/probe.c -x c++ ci/natives/lx/probe/probe_cxx.cpp \
-              -o probe/api$api/libprobe.so -llog
+              -Wl,-soname,libprobe.so /tmp/probe$api.o ci/natives/lx/probe/probe_cxx.cpp -o probe/api$api/libprobe.so -llog
             "$B/llvm-readelf" -d probe/api$api/libprobe.so | grep NEEDED
           done
       - uses: actions/upload-artifact@v4
