@@ -216,6 +216,8 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     rm -rf /tmp/simframes; mkdir -p /tmp/simframes
     if WAITFOR frames.done 120 && [ -x "$PREP/frames" ]; then FR=("$PREP/frames"); else FR=(swift "$HERE/frames.swift"); fi   # compiled by prep.sh
     [ -s "$OUT/sim-steps.mov" ] && timeout 240 "${FR[@]}" "$OUT/sim-steps.mov" /tmp/simframes 24 >> "$OUT/record.log" 2>&1
+    # on-screen frame rate for any engine: frames per second in which the picture changed (fps.swift)
+    [ -s "$OUT/sim-steps.mov" ] && timeout 300 swift "$HERE/fps.swift" "$OUT/sim-steps.mov" > "$OUT/fps.txt" 2>&1 && grep "^fps:" "$OUT/fps.txt" | tee -a "$OUT/sim.md"
     [ -s "$OUT/sim-steps.mov" ] && timeout 240 avconvert --preset PresetLowQuality --source "$OUT/sim-steps.mov" --output "$OUT/sim-steps.mp4" >> "$OUT/record.log" 2>&1
     rm -f "$OUT/sim-steps.mov"
     if WAITFOR pil.done 120 && [ -x "$PREP/pil/bin/python" ]; then PY="$PREP/pil/bin/python"   # set up by prep.sh
