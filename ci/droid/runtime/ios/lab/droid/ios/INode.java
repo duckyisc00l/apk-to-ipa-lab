@@ -25,9 +25,7 @@ final class INode extends Node {
             s.setDelaysContentTouches(false); s.setCanCancelContentTouches(true);
             s.setContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentBehavior.Never);
         } else { view = new Paint(this); content = view; }
-        view.setOpaque(false);
-        view.setBackgroundColor(UIColor.clear());
-        view.setClipsToBounds(false);
+        view.setOpaque(false);   // a new UIView has no background colour and does not clip already: no calls for those
         view.setContentMode(UIViewContentMode.Redraw);
         view.setMultipleTouchEnabled(true);
         if (kind.equals("edit")) makeField();
@@ -36,22 +34,23 @@ final class INode extends Node {
     private float d() { return be.density(); }
     private CGRect pt(float x, float y, float w, float h) { float d = d(); return new CGRect(x / d, y / d, w / d, h / d); }
 
+    private boolean xf, shownHidden; private float shownAlpha = 1;   // what UIKit has now, so unchanged values cost no call
     @Override protected void onFrame() {
-        CGAffineTransform t = view.getTransform();
-        view.setTransform(CGAffineTransform.Identity());
-        view.setFrame(pt(x, y, w, h));
-        view.setTransform(t);
+        if (!xf) view.setFrame(pt(x, y, w, h));
+        else { CGAffineTransform t = view.getTransform(); view.setTransform(CGAffineTransform.Identity()); view.setFrame(pt(x, y, w, h)); view.setTransform(t); }
         if (field != null || area != null) layoutField();
     }
     @Override protected void onChildAdded(Node c) { content.addSubview(((INode) c).view); }
     @Override protected void onChildRemoved(Node c) { ((INode) c).view.removeFromSuperview(); }
     @Override protected void onLook() { if (!(view instanceof Scroll)) view.setNeedsDisplay(); else scrollLook(); }
     @Override protected void onGeometry() {
-        view.setHidden(!visible); view.setAlpha(alpha);
+        if (shownHidden == visible) { view.setHidden(!visible); shownHidden = !visible; }
+        if (shownAlpha != alpha) { view.setAlpha(alpha); shownAlpha = alpha; }
         CGRect f = pt(x, y, w, h);
-        view.setTransform(CGAffineTransform.Identity());
+        if (xf) view.setTransform(CGAffineTransform.Identity());
         view.setFrame(f);
-        if (scaleX != 1 || scaleY != 1 || rot != 0) view.setTransform(CGAffineTransform.createRotation(Math.toRadians(rot)).scale(scaleX, scaleY));
+        xf = scaleX != 1 || scaleY != 1 || rot != 0;
+        if (xf) view.setTransform(CGAffineTransform.createRotation(Math.toRadians(rot)).scale(scaleX, scaleY));
     }
     @Override protected void onScroll() {
         if (!(view instanceof Scroll)) return;

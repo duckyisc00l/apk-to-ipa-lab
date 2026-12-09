@@ -14,6 +14,8 @@ public class LayoutInflater {
 
     private static final WeakHashMap<Context, LayoutInflater> sByContext = new WeakHashMap<Context, LayoutInflater>();
     private static final HashMap<String, Constructor<? extends View>> sConstructors = new HashMap<String, Constructor<? extends View>>();
+    /** names already known not to be classes: each miss would otherwise throw (slow on iOS) on every inflate */
+    private static final java.util.Set<String> sMissing = new java.util.HashSet<String>();
     private static final String[] PREFIXES = { "android.widget.", "android.view.", "android.webkit.", "android.app." };
     protected final Context mContext;
     private Factory mFactory;
@@ -169,6 +171,7 @@ public class LayoutInflater {
     protected View onCreateView(View parent, String name, AttributeSet attrs) throws ClassNotFoundException { return onCreateView(name, attrs); }
     protected View onCreateView(String name, AttributeSet attrs) throws ClassNotFoundException {
         for (String p : PREFIXES) {
+            synchronized (sConstructors) { if (sMissing.contains(p == null ? name : p + name)) continue; }   // no exception for a known miss
             try { return createView(name, p, attrs); } catch (ClassNotFoundException e) { /* next prefix */ }
         }
         throw new ClassNotFoundException(name);
@@ -181,7 +184,10 @@ public class LayoutInflater {
         synchronized (sConstructors) { c = sConstructors.get(full); }
         try {
             if (c == null) {
-                Class<?> cls = Class.forName(full);
+                synchronized (sConstructors) { if (sMissing.contains(full)) throw new ClassNotFoundException(full); }
+                Class<?> cls;
+                try { cls = Class.forName(full); }
+                catch (ClassNotFoundException | NoClassDefFoundError e) { synchronized (sConstructors) { sMissing.add(full); } throw e; }
                 if (!View.class.isAssignableFrom(cls)) throw new InflateException(full + " is not a View");
                 if (mFilter != null && !mFilter.onLoadClass(cls)) throw new InflateException("Class not allowed to be inflated " + full);
                 c = ((Class<? extends View>) cls).getConstructor(Context.class, AttributeSet.class);
