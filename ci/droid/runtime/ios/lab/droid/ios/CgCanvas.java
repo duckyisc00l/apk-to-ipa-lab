@@ -106,7 +106,7 @@ final class CgCanvas implements NCanvas {
     }
     // ---- font cascade warming: the first time a glyph Roboto lacks is laid out (a CJK dot in a podcast title, an
     // emoji, Arabic), iOS loads the fallback font, and on the main thread that cost one first draw over half a second.
-    // A little after launch a low-priority thread lays out one line per common script in both weights, so the cascade
+    // A few seconds after launch a thread lays out one line per common script in both weights, so the cascade
     // fonts are loaded before any screen needs them. Text measuring is thread-safe; nothing here draws.
     private static final String[] WARM = {
         "\u30fb\u4e2d\u6587\u65e5\u672c\u8a9e\u3042\u30a2", "\ud55c\uad6d\uc5b4", "\u0e44\u0e17\u0e22",
@@ -119,7 +119,7 @@ final class CgCanvas implements NCanvas {
         if (sFontWarm) return;
         sFontWarm = true;
         Thread t = new Thread(new Runnable() { public void run() {
-            try { Thread.sleep(2000); } catch (InterruptedException e) { return; }
+            try { Thread.sleep(4000); } catch (InterruptedException e) { return; }
             long t0 = System.nanoTime();
             try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
                 StringBuilder each = IosPerf.ON ? new StringBuilder() : null;
@@ -132,7 +132,9 @@ final class CgCanvas implements NCanvas {
                 if (IosPerf.ON) Droid.be.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background), each ms:" + each);
             } catch (Throwable e) { return; }
         } }, "lab-font-warm");
-        t.setDaemon(true); t.setPriority(Thread.MIN_PRIORITY); t.start();
+        // normal priority: iOS runs the lowest priority as background work with throttled disk reads, and a font file
+        // read that way took minutes on the simulator, holding the font system while the app drew
+        t.setDaemon(true); t.start();
     }
     static NSAttributedString str(String s, float sizePx, boolean bold, int argb, float density) {
         return new NSAttributedString(s, attrs(sizePx, bold, argb, density));
