@@ -191,7 +191,10 @@ final class INode extends Node {
         final INode n;
         Paint(INode n) { super(new CGRect(0, 0, 1, 1)); this.n = n; }
         @Override public void draw(CGRect rect) {
-            if (Droid.perf) { long t = System.nanoTime(); draw0(); Droid.perfDraw += System.nanoTime() - t; Droid.perfDraws++; }
+            if (Droid.perf) {
+                long t = System.nanoTime(); draw0(); long dt = System.nanoTime() - t; Droid.perfDraw += dt; Droid.perfDraws++;
+                if (dt > 100000000L) Droid.be.log("perf: slow draw " + dt / 1000000 + " ms in " + (n.owner == null ? n.kind : n.owner.getClass().getName() + "#" + Integer.toHexString(n.owner.getId())) + " " + n.w + "x" + n.h);   // lab runs only
+            }
             else draw0();
         }
         private void draw0() {
