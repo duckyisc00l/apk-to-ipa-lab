@@ -188,22 +188,31 @@ public final class Droid {
     public static int layouts;
     /** time spent per phase, for the iPhone perf probe (only counted while perf is on; off costs a boolean check) */
     public static boolean perf;
-    /** lab runs only: time inside each view class's own onMeasure (0) and onLayout (1), children excluded */
+    /** lab runs only: time inside each view class's own onMeasure (0), onLayout (1), construction when inflated (2) and
+     *  layout params, finish-inflate and adding to its parent (3), nested views' time excluded */
     public static long perfChild;
     private static final java.util.HashMap<Class<?>, long[]> PERF_SELF = new java.util.HashMap<Class<?>, long[]>();
-    public static void perfSelf(Class<?> c, int kind, long ns) { long[] a = PERF_SELF.get(c); if (a == null) PERF_SELF.put(c, a = new long[4]); a[kind] += ns; a[kind + 2]++; }
+    public static void perfSelf(Class<?> c, int kind, long ns) { long[] a = PERF_SELF.get(c); if (a == null) PERF_SELF.put(c, a = new long[8]); a[kind] += ns; a[kind + 4]++; }
+    /** time a piece of work as one class's own time, nested pieces excluded */
+    public static long perfEnter() { long outer = perfChild; perfChild = 0; return outer; }
+    public static void perfExit(Class<?> c, int kind, long t0, long outer) { long dt = System.nanoTime() - t0; perfSelf(c, kind, dt - perfChild); perfChild = outer + dt; }
     /** the classes that took longest since the last call, then forget them */
     public static String perfSelfTop(int n) {
         java.util.List<java.util.Map.Entry<Class<?>, long[]>> l = new java.util.ArrayList<java.util.Map.Entry<Class<?>, long[]>>(PERF_SELF.entrySet());
-        java.util.Collections.sort(l, new java.util.Comparator<java.util.Map.Entry<Class<?>, long[]>>() { public int compare(java.util.Map.Entry<Class<?>, long[]> a, java.util.Map.Entry<Class<?>, long[]> b) { return Long.compare(b.getValue()[0] + b.getValue()[1], a.getValue()[0] + a.getValue()[1]); } });
+        java.util.Collections.sort(l, new java.util.Comparator<java.util.Map.Entry<Class<?>, long[]>>() { public int compare(java.util.Map.Entry<Class<?>, long[]> a, java.util.Map.Entry<Class<?>, long[]> b) { return Long.compare(sum(b.getValue()), sum(a.getValue())); } });
         StringBuilder sb = new StringBuilder();
+        String[] k = { "measure", "layout", "create", "attach" };
         for (int i = 0; i < Math.min(n, l.size()); i++) {
-            long[] a = l.get(i).getValue(); if (a[0] + a[1] < 1000000L) break;
-            sb.append(i == 0 ? "" : ", ").append(l.get(i).getKey().getSimpleName()).append(' ').append((a[0] + a[1]) / 1000000).append(" ms (").append(a[2]).append(" measures, ").append(a[3]).append(" layouts)");
+            long[] a = l.get(i).getValue(); if (sum(a) < 1000000L) break;
+            sb.append(i == 0 ? "" : "; ").append(l.get(i).getKey().getSimpleName()).append(' ').append(sum(a) / 1000000).append(" ms (");
+            boolean first = true;
+            for (int j = 0; j < 4; j++) if (a[j + 4] > 0) { sb.append(first ? "" : ", ").append(k[j]).append(' ').append(a[j] / 100000 / 10.0).append(" x").append(a[j + 4]); first = false; }
+            sb.append(')');
         }
         PERF_SELF.clear();
         return sb.toString();
     }
+    private static long sum(long[] a) { return a[0] + a[1] + a[2] + a[3]; }
     public static long perfPosted, perfInflate, perfLayout, perfDraw; public static int perfDraws, perfInflates, inflateDepth;
     public static void layoutNow() {
         if (perf) { long t = System.nanoTime(); layoutNow0(); perfLayout += System.nanoTime() - t; }

@@ -28,7 +28,11 @@ final class INode extends Node {
         view.setOpaque(false);   // a new UIView has no background colour and does not clip already: no calls for those
         view.setContentMode(UIViewContentMode.Redraw);
         view.setMultipleTouchEnabled(true);
-        if (kind.equals("edit")) makeField();
+        if (kind.equals("edit")) {
+            long t0 = Droid.perf ? System.nanoTime() : 0;
+            makeField();
+            if (Droid.perf && System.nanoTime() - t0 > 20000000L) Droid.be.log("perf: native text field made in " + (System.nanoTime() - t0) / 1000000 + " ms");
+        }
     }
 
     private float d() { return be.density(); }
@@ -119,7 +123,11 @@ final class INode extends Node {
         layoutField();
         view.setNeedsDisplay();
     }
-    void focus() { if (field != null) field.becomeFirstResponder(); else if (area != null) area.becomeFirstResponder(); }
+    void focus() {
+        long t0 = Droid.perf ? System.nanoTime() : 0;
+        if (field != null) field.becomeFirstResponder(); else if (area != null) area.becomeFirstResponder();
+        if (Droid.perf && System.nanoTime() - t0 > 20000000L) Droid.be.log("perf: keyboard focus took " + (System.nanoTime() - t0) / 1000000 + " ms");
+    }
 
     // ---- touches, the Android way ----
     boolean wantsTouches() { return sink != null || onTap != null || onLong != null || isToggle() || kind.equals("seek"); }

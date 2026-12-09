@@ -85,7 +85,7 @@ final class IosPerf {
             Droid.log("perf: stall " + gap / 1000000 + " ms = app code (taps, posts) " + po / 1000000 + " ms (inflating " + in / 1000000 + " ms, " + (Droid.perfInflates - pInflates)
                 + " layouts), frame pass " + fr / 1000000 + " ms (measure+layout " + la / 1000000 + " ms), drawing " + dr / 1000000 + " ms (" + (Droid.perfDraws - pDraws)
                 + " views), other " + Math.max(0, other) / 1000000 + " ms");
-            if (la > 30000000L) Droid.log("perf:   measure+layout by class (own time): " + Droid.perfSelfTop(6));
+            if (la > 30000000L || in > 30000000L) Droid.log("perf:   by view class (own ms x calls): " + Droid.perfSelfTop(8));
         }
         if (gap > 50000000L || t - selfReset > 2000000000L) { if (gap <= 50000000L) Droid.perfSelfTop(0); selfReset = t; }
         pFrame = frameNs; pPosted = Droid.perfPosted; pInflate = Droid.perfInflate; pLayout = Droid.perfLayout; pDraw = Droid.perfDraw;

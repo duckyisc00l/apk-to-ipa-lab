@@ -118,6 +118,7 @@ public class LayoutInflater {
             if ("tag".equals(tag)) { int id = Droid.res.refId(String.valueOf(a.get("android:id"))); Object val = Droid.res.resolve(a.get("android:value")); if (id != 0) parent.setTag(id, val); continue; }
             if ("include".equals(tag)) { lab$include(child, parent); continue; }
             Attrs attrs = new Attrs(tag, a);
+            if (Droid.perf) { lab$childTimed(child, parent, tag, attrs); continue; }
             View v = createViewFromTag(parent, tag, mContext, attrs);
             ViewGroup.LayoutParams params = parent.generateLayoutParams(attrs);
             if (v instanceof ViewGroup) lab$children(child, (ViewGroup) v);
@@ -125,6 +126,19 @@ public class LayoutInflater {
             v.lab$finishInflate();
             parent.addView(v, params);
         }
+    }
+    /** lab$children's step for one child, timed per class (lab runs only) */
+    private void lab$childTimed(Map<String, Object> child, ViewGroup parent, String tag, Attrs attrs) {
+        long outer = Droid.perfEnter(), t0 = System.nanoTime();
+        View v = createViewFromTag(parent, tag, mContext, attrs);
+        Droid.perfExit(v.getClass(), 2, t0, outer);
+        if (v instanceof ViewGroup) lab$children(child, (ViewGroup) v);
+        else lab$tags(child, v);
+        outer = Droid.perfEnter(); t0 = System.nanoTime();
+        ViewGroup.LayoutParams params = parent.generateLayoutParams(attrs);
+        v.lab$finishInflate();
+        parent.addView(v, params);
+        Droid.perfExit(v.getClass(), 3, t0, outer);
     }
     @SuppressWarnings("unchecked")
     void lab$tags(Map<String, Object> node, View v) {

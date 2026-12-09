@@ -445,7 +445,7 @@ public class View implements Drawable.Callback {
         lab$measureDirty = false;   // cleared first: a request made while measuring (by this view or a child) holds for the next pass
         lab$oldWSpec = widthMeasureSpec; lab$oldHSpec = heightMeasureSpec;
         lab$layoutRequired = true;
-        if (Droid.perf) { long t0 = System.nanoTime(), outer = Droid.perfChild; Droid.perfChild = 0; onMeasure(widthMeasureSpec, heightMeasureSpec); long dt = System.nanoTime() - t0; Droid.perfSelf(getClass(), 0, dt - Droid.perfChild); Droid.perfChild = outer + dt; }
+        if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onMeasure(widthMeasureSpec, heightMeasureSpec); Droid.perfExit(getClass(), 0, t0, outer); }
         else onMeasure(widthMeasureSpec, heightMeasureSpec);
         // a new view measures again in the pass's second round (see Droid.layoutNow), and so does the path above it
         if (fresh && Droid.measureTwice) for (View v = this; v != null && !(v.lab$measureDirty && v != this); v = v.mParent instanceof View ? (View) v.mParent : null) v.lab$measureDirty = true;
@@ -488,7 +488,7 @@ public class View implements Drawable.Callback {
         lab$pushFrame();
         if (changed && (r - l != or - ol || b - t != ob - ot)) onSizeChanged(r - l, b - t, or - ol, ob - ot);
         if (changed || lab$layoutRequired || lab$layoutNeeded) { lab$layoutRequired = false;
-            if (Droid.perf) { long t0 = System.nanoTime(), outer = Droid.perfChild; Droid.perfChild = 0; onLayout(changed, l, t, r, b); long dt = System.nanoTime() - t0; Droid.perfSelf(getClass(), 1, dt - Droid.perfChild); Droid.perfChild = outer + dt; }
+            if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onLayout(changed, l, t, r, b); Droid.perfExit(getClass(), 1, t0, outer); }
             else onLayout(changed, l, t, r, b); }
         lab$layoutNeeded = false; lab$laidOutOnce = true;
         if (changed && mLayoutListeners != null) for (OnLayoutChangeListener li : new ArrayList<OnLayoutChangeListener>(mLayoutListeners)) li.onLayoutChange(this, l, t, r, b, ol, ot, or, ob);
