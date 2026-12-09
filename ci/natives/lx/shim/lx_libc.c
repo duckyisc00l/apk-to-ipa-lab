@@ -46,7 +46,11 @@ int lx_errno_to_darwin(int e) {
 void lx_set_errno(void) { errno = lx_errno_from_darwin(errno); }
 LXS(int *, __errno, void) { return &errno; }
 #define FAILS(r) do { if ((r) == -1) lx_set_errno(); } while (0)
-#define W(ret, name, params, args) LXS(ret, name, params) { ret r = name args; FAILS(r); return r; }
+#define W(ret, name, params, args) ret lxs_##name params { ret r = name args; FAILS(r); return r; }
+#define pread64 pread
+#define pwrite64 pwrite
+#define lseek64 lseek
+#define ftruncate64 ftruncate
 LXS(char *, strerror, int e) { return strerror(lx_errno_to_darwin(e)); }
 LXS(int, strerror_r, int e, char *b, size_t n) { return strerror_r(lx_errno_to_darwin(e), b, n); }
 LXS(void, perror, const char *s) { int e = errno; errno = lx_errno_to_darwin(e); perror(s); errno = e; }
@@ -148,7 +152,7 @@ static void cvt_stat(const struct stat *s, struct lx_stat *o) {
   o->rdev = s->st_rdev; o->size = s->st_size; o->blksize = s->st_blksize; o->blocks = s->st_blocks;
   o->atim = s->st_atimespec; o->mtim = s->st_mtimespec; o->ctim = s->st_ctimespec;
 }
-#define STATW(name, params, call) LXS(int, name, params) { struct stat s; int r = call; if (r) { lx_set_errno(); return r; } cvt_stat(&s, o); return 0; }
+#define STATW(name, params, call) int lxs_##name params { struct stat s; int r = call; if (r) { lx_set_errno(); return r; } cvt_stat(&s, o); return 0; }
 STATW(stat, (const char *p, struct lx_stat *o), stat(p, &s))
 STATW(stat64, (const char *p, struct lx_stat *o), stat(p, &s))
 STATW(lstat, (const char *p, struct lx_stat *o), lstat(p, &s))

@@ -8,6 +8,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sched.h>
+#include <signal.h>
+#include <time.h>
 #include <unistd.h>
 
 static int err(int e) { return e ? lx_errno_from_darwin(e) : 0; }
