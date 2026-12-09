@@ -1,0 +1,319 @@
+// lx shim, part 1: the pieces of Android's C library (bionic) whose layout or numbers differ from iOS.
+// Functions with the same layout on both go straight to iOS (passthrough.txt); everything here is named lxs_<name>
+// and the translator binds the Android name to it. Data objects use LXD so mknames.sh finds them too.
+#include "lx_shim.h"
+#include <ctype.h>
+#include <errno.h>
+#include <malloc/malloc.h>
+#include <fcntl.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stdatomic.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <sys/sysctl.h>
+#include <sys/time.h>
+#include <sys/ioctl.h>
+#include <dirent.h>
+#include <time.h>
+#include <unistd.h>
+#include <dlfcn.h>
+#include <syslog.h>
+#include <os/log.h>
+#include <math.h>
+#define LXD(type, name) type lxs_##name
+
+// ---------- errno: Android code reads iOS's own errno slot; numbers are moved to Linux's after a failure ----------
+static const short d2l[] = {
+  [EAGAIN]=11, [EDEADLK]=35, [ENAMETOOLONG]=36, [ENOLCK]=37, [ENOSYS]=38, [ENOTEMPTY]=39, [ELOOP]=40,
+  [ENOMSG]=42, [EIDRM]=43, [ENOSTR]=60, [ENODATA]=61, [ETIME]=62, [ENOSR]=63, [ENOLINK]=67, [EPROTO]=71,
+  [EMULTIHOP]=72, [EBADMSG]=74, [EOVERFLOW]=75, [EILSEQ]=84, [EUSERS]=87, [ENOTSOCK]=88, [EDESTADDRREQ]=89,
+  [EMSGSIZE]=90, [EPROTOTYPE]=91, [ENOPROTOOPT]=92, [EPROTONOSUPPORT]=93, [ESOCKTNOSUPPORT]=94, [EOPNOTSUPP]=95,
+  [ENOTSUP]=95, [EPFNOSUPPORT]=96, [EAFNOSUPPORT]=97, [EADDRINUSE]=98, [EADDRNOTAVAIL]=99, [ENETDOWN]=100,
+  [ENETUNREACH]=101, [ENETRESET]=102, [ECONNABORTED]=103, [ECONNRESET]=104, [ENOBUFS]=105, [EISCONN]=106,
+  [ENOTCONN]=107, [ESHUTDOWN]=108, [ETOOMANYREFS]=109, [ETIMEDOUT]=110, [ECONNREFUSED]=111, [EHOSTDOWN]=112,
+  [EHOSTUNREACH]=113, [EALREADY]=114, [EINPROGRESS]=115, [ESTALE]=116, [EDQUOT]=122, [ECANCELED]=125,
+  [EOWNERDEAD]=130, [ENOTRECOVERABLE]=131,
+};
+int lx_errno_from_darwin(int e) { return (e > 0 && e < (int)(sizeof d2l / sizeof *d2l) && d2l[e]) ? d2l[e] : e; }
+int lx_errno_to_darwin(int e) {
+  if (e <= 34 && e != 11) return e;
+  for (int i = 1; i < (int)(sizeof d2l / sizeof *d2l); i++) if (d2l[i] == e) return i;
+  return e;
+}
+void lx_set_errno(void) { errno = lx_errno_from_darwin(errno); }
+LXS(int *, __errno, void) { return &errno; }
+#define FAILS(r) do { if ((r) == -1) lx_set_errno(); } while (0)
+#define W(ret, name, params, args) LXS(ret, name, params) { ret r = name args; FAILS(r); return r; }
+LXS(char *, strerror, int e) { return strerror(lx_errno_to_darwin(e)); }
+LXS(int, strerror_r, int e, char *b, size_t n) { return strerror_r(lx_errno_to_darwin(e), b, n); }
+LXS(void, perror, const char *s) { int e = errno; errno = lx_errno_to_darwin(e); perror(s); errno = e; }
+
+// ---------- stack protector, aborts ----------
+LXD(uintptr_t, __stack_chk_guard) = 0x5ADC0FFEE15CA7E5;
+LXS(void, __stack_chk_fail, void) { lx_log(7, "lx", "stack corruption detected in translated code"); abort(); }
+LXS(void, __assert2, const char *f, int l, const char *fn, const char *e) {
+  char b[512]; snprintf(b, sizeof b, "%s:%d: %s: assertion \"%s\" failed", f, l, fn, e); lx_log(7, "lx", b); abort(); }
+LXS(void, __assert, const char *f, int l, const char *e) { lxs___assert2(f, l, "?", e); }
+
+// ---------- open / file descriptors ----------
+static int oflags(int f) {
+  int d = f & 3;
+  if (f & 0x40) d |= O_CREAT;     if (f & 0x80) d |= O_EXCL;      if (f & 0x100) d |= O_NOCTTY;
+  if (f & 0x200) d |= O_TRUNC;    if (f & 0x400) d |= O_APPEND;   if (f & 0x800) d |= O_NONBLOCK;
+  if (f & 0x4000) d |= O_DIRECTORY; if (f & 0x8000) d |= O_NOFOLLOW; if (f & 0x80000) d |= O_CLOEXEC;
+  if (f & 0x101000) d |= O_SYNC;
+  return d;
+}
+static int oflags_back(int d) {
+  int f = d & 3;
+  if (d & O_NONBLOCK) f |= 0x800; if (d & O_APPEND) f |= 0x400; if (d & O_CREAT) f |= 0x40;
+  if (d & O_TRUNC) f |= 0x200;    if (d & O_EXCL) f |= 0x80;     return f;
+}
+int lxv_open(uint64_t *r, struct lx_va *ap) { (void)ap; int fd = open((const char *)r[0], oflags((int)r[1]), (int)r[2]); FAILS(fd); return fd; }
+int lxv_openat(uint64_t *r, struct lx_va *ap) {
+  (void)ap; int dfd = (int)r[0] == -100 ? AT_FDCWD : (int)r[0];
+  int fd = openat(dfd, (const char *)r[1], oflags((int)r[2]), (int)r[3]); FAILS(fd); return fd; }
+LXS(int, __open_2, const char *p, int f) { int fd = open(p, oflags(f)); FAILS(fd); return fd; }
+LXS(int, __openat_2, int dfd, const char *p, int f) { int fd = openat(dfd == -100 ? AT_FDCWD : dfd, p, oflags(f)); FAILS(fd); return fd; }
+LXS(int, creat, const char *p, mode_t m) { int fd = creat(p, m); FAILS(fd); return fd; }
+int lxv_fcntl(uint64_t *r, struct lx_va *ap) {
+  (void)ap; int fd = (int)r[0], cmd = (int)r[1]; long a = (long)r[2], res;
+  switch (cmd) {
+    case 0: res = fcntl(fd, F_DUPFD, (int)a); break;
+    case 1: res = fcntl(fd, F_GETFD); break;
+    case 2: res = fcntl(fd, F_SETFD, (int)a); break;
+    case 3: res = fcntl(fd, F_GETFL); if (res != -1) res = oflags_back((int)res); break;
+    case 4: res = fcntl(fd, F_SETFL, oflags((int)a)); break;
+    case 1030: res = fcntl(fd, F_DUPFD_CLOEXEC, (int)a); break;
+    default: errno = EINVAL; res = -1;
+  }
+  FAILS(res); return (int)res;
+}
+int lxv_ioctl(uint64_t *r, struct lx_va *ap) {
+  (void)ap; int fd = (int)r[0]; unsigned long req = r[1]; long res;
+  if (req == 0x541B) res = ioctl(fd, FIONREAD, (void *)r[2]);          // FIONREAD
+  else if (req == 0x5421) res = ioctl(fd, FIONBIO, (void *)r[2]);     // FIONBIO
+  else { errno = ENOTTY; res = -1; }
+  FAILS(res); return (int)res;
+}
+W(ssize_t, read, (int fd, void *b, size_t n), (fd, b, n))
+W(ssize_t, write, (int fd, const void *b, size_t n), (fd, b, n))
+W(ssize_t, pread64, (int fd, void *b, size_t n, off_t o), (fd, b, n, o))
+W(ssize_t, pwrite64, (int fd, const void *b, size_t n, off_t o), (fd, b, n, o))
+W(ssize_t, pread, (int fd, void *b, size_t n, off_t o), (fd, b, n, o))
+W(ssize_t, pwrite, (int fd, const void *b, size_t n, off_t o), (fd, b, n, o))
+W(int, close, (int fd), (fd))
+W(off_t, lseek, (int fd, off_t o, int w), (fd, o, w))
+W(off_t, lseek64, (int fd, off_t o, int w), (fd, o, w))
+W(int, dup, (int fd), (fd))
+W(int, dup2, (int a, int b), (a, b))
+W(int, pipe, (int *p), (p))
+LXS(int, pipe2, int *p, int fl) {
+  if (pipe(p)) { lx_set_errno(); return -1; }
+  for (int i = 0; i < 2; i++) { if (fl & 0x80000) fcntl(p[i], F_SETFD, FD_CLOEXEC); if (fl & 0x800) fcntl(p[i], F_SETFL, O_NONBLOCK); }
+  return 0;
+}
+W(int, fsync, (int fd), (fd))
+LXS(int, fdatasync, int fd) { return lxs_fsync(fd); }
+W(int, ftruncate, (int fd, off_t l), (fd, l))
+W(int, ftruncate64, (int fd, off_t l), (fd, l))
+W(int, truncate, (const char *p, off_t l), (p, l))
+W(int, unlink, (const char *p), (p))
+W(int, rmdir, (const char *p), (p))
+W(int, mkdir, (const char *p, mode_t m), (p, m))
+W(int, rename, (const char *a, const char *b), (a, b))
+W(int, link, (const char *a, const char *b), (a, b))
+W(int, symlink, (const char *a, const char *b), (a, b))
+W(ssize_t, readlink, (const char *p, char *b, size_t n), (p, b, n))
+W(int, chdir, (const char *p), (p))
+W(int, chmod, (const char *p, mode_t m), (p, m))
+W(int, fchmod, (int fd, mode_t m), (fd, m))
+W(int, access, (const char *p, int m), (p, m))
+LXS(int, faccessat, int d, const char *p, int m, int f) { int r = faccessat(d == -100 ? AT_FDCWD : d, p, m, f ? AT_EACCESS : 0); FAILS(r); return r; }
+LXS(int, unlinkat, int d, const char *p, int f) { int r = unlinkat(d == -100 ? AT_FDCWD : d, p, (f & 0x200) ? AT_REMOVEDIR : 0); FAILS(r); return r; }
+LXS(int, mkdirat, int d, const char *p, mode_t m) { int r = mkdirat(d == -100 ? AT_FDCWD : d, p, m); FAILS(r); return r; }
+LXS(int, renameat, int a, const char *p, int b, const char *q) { int r = renameat(a == -100 ? AT_FDCWD : a, p, b == -100 ? AT_FDCWD : b, q); FAILS(r); return r; }
+LXS(char *, getcwd, char *b, size_t n) { char *r = getcwd(b, n); if (!r) lx_set_errno(); return r; }
+LXS(char *, realpath, const char *p, char *b) { char *r = realpath(p, b); if (!r) lx_set_errno(); return r; }
+
+// ---------- struct stat (bionic arm64: 128 bytes) ----------
+struct lx_stat { uint64_t dev, ino; uint32_t mode, nlink, uid, gid; uint64_t rdev, pad1; int64_t size; int32_t blksize, pad2;
+                 int64_t blocks; struct timespec atim, mtim, ctim; uint32_t unused[2]; };
+static void cvt_stat(const struct stat *s, struct lx_stat *o) {
+  memset(o, 0, sizeof *o);
+  o->dev = s->st_dev; o->ino = s->st_ino; o->mode = s->st_mode; o->nlink = s->st_nlink; o->uid = s->st_uid; o->gid = s->st_gid;
+  o->rdev = s->st_rdev; o->size = s->st_size; o->blksize = s->st_blksize; o->blocks = s->st_blocks;
+  o->atim = s->st_atimespec; o->mtim = s->st_mtimespec; o->ctim = s->st_ctimespec;
+}
+#define STATW(name, params, call) LXS(int, name, params) { struct stat s; int r = call; if (r) { lx_set_errno(); return r; } cvt_stat(&s, o); return 0; }
+STATW(stat, (const char *p, struct lx_stat *o), stat(p, &s))
+STATW(stat64, (const char *p, struct lx_stat *o), stat(p, &s))
+STATW(lstat, (const char *p, struct lx_stat *o), lstat(p, &s))
+STATW(lstat64, (const char *p, struct lx_stat *o), lstat(p, &s))
+STATW(fstat, (int fd, struct lx_stat *o), fstat(fd, &s))
+STATW(fstat64, (int fd, struct lx_stat *o), fstat(fd, &s))
+STATW(fstatat, (int d, const char *p, struct lx_stat *o, int f), fstatat(d == -100 ? AT_FDCWD : d, p, &s, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0))
+STATW(fstatat64, (int d, const char *p, struct lx_stat *o, int f), fstatat(d == -100 ? AT_FDCWD : d, p, &s, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0))
+
+// ---------- directories (bionic struct dirent: ino, off, reclen, type, name[256]) ----------
+struct lx_dirent { uint64_t ino; int64_t off; uint16_t reclen; uint8_t type; char name[256]; };
+static _Thread_local struct lx_dirent dent;
+LXS(DIR *, opendir, const char *p) { DIR *d = opendir(p); if (!d) lx_set_errno(); return d; }
+LXS(struct lx_dirent *, readdir, DIR *d) {
+  struct dirent *e = readdir(d);
+  if (!e) return NULL;
+  dent.ino = e->d_ino; dent.off = 0; dent.reclen = sizeof dent; dent.type = e->d_type;
+  strlcpy(dent.name, e->d_name, sizeof dent.name);
+  return &dent;
+}
+LXS(struct lx_dirent *, readdir64, DIR *d) { return lxs_readdir(d); }
+
+// ---------- memory ----------
+static int mflags(int f) {
+  int d = f & 3;
+  if (f & 0x10) d |= MAP_FIXED; if (f & 0x20) d |= MAP_ANON; if (f & 0x4000) d |= MAP_NORESERVE;
+  return d;
+}
+LXS(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) {
+  void *r = mmap(a, n, p, mflags(f), (f & 0x20) ? -1 : fd, o); if (r == MAP_FAILED) lx_set_errno(); return r; }
+LXS(void *, mmap64, void *a, size_t n, int p, int f, int fd, off_t o) { return lxs_mmap(a, n, p, f, fd, o); }
+W(int, munmap, (void *a, size_t n), (a, n))
+W(int, mprotect, (void *a, size_t n, int p), (a, n, p))
+LXS(int, madvise, void *a, size_t n, int adv) { (void)a; (void)n; (void)adv; return 0; }
+W(int, msync, (void *a, size_t n, int f), (a, n, (f & 4) ? MS_SYNC : MS_ASYNC))
+LXS(void *, memalign, size_t al, size_t n) { void *p = NULL; if (al < sizeof(void *)) al = sizeof(void *); return posix_memalign(&p, al, n) ? NULL : p; }
+LXS(void *, pvalloc, size_t n) { return valloc((n + 16383) & ~(size_t)16383); }
+LXS(size_t, malloc_usable_size, const void *p) { return malloc_size(p); }
+
+// ---------- time ----------
+static clockid_t clk(int c) {
+  switch (c) { case 0: case 5: return CLOCK_REALTIME; case 2: return CLOCK_PROCESS_CPUTIME_ID; case 3: return CLOCK_THREAD_CPUTIME_ID;
+               case 4: return CLOCK_MONOTONIC_RAW; case 1: case 6: case 7: case 9: default: return CLOCK_MONOTONIC; }
+}
+LXS(int, clock_gettime, int c, struct timespec *t) { int r = clock_gettime(clk(c), t); FAILS(r); return r; }
+LXS(int, clock_getres, int c, struct timespec *t) { int r = clock_getres(clk(c), t); FAILS(r); return r; }
+LXS(int, clock_nanosleep, int c, int f, const struct timespec *t, struct timespec *rem) {
+  struct timespec now, d = *t;
+  if (f & 1) { clock_gettime(clk(c), &now); d.tv_sec -= now.tv_sec; d.tv_nsec -= now.tv_nsec;
+    if (d.tv_nsec < 0) { d.tv_nsec += 1000000000; d.tv_sec--; } if (d.tv_sec < 0) return 0; }
+  return nanosleep(&d, rem) ? lx_errno_from_darwin(errno) : 0;
+}
+W(int, nanosleep, (const struct timespec *a, struct timespec *b), (a, b))
+
+// ---------- system info ----------
+LXS(long, sysconf, int n) {
+  switch (n) {
+    case 30: case 39: return getpagesize();                      // _SC_PAGESIZE / _SC_PAGE_SIZE
+    case 83: return sysconf(_SC_NPROCESSORS_CONF);
+    case 84: return sysconf(_SC_NPROCESSORS_ONLN);
+    case 2: return 100;                                         // _SC_CLK_TCK
+    case 4: return sysconf(_SC_OPEN_MAX);
+    case 85: return sysconf(_SC_PHYS_PAGES);
+    case 86: return sysconf(_SC_PHYS_PAGES) / 2;                // _SC_AVPHYS_PAGES
+    case 0: return 4096;                                        // _SC_ARG_MAX (approx)
+    case 3: return 1024;                                        // _SC_CHILD_MAX
+    case 75: return 1024;                                       // _SC_THREAD_KEYS_MAX
+    case 77: return 16384;                                      // _SC_THREAD_STACK_MIN
+  }
+  errno = EINVAL; return -1;
+}
+LXS(int, get_nprocs, void) { return (int)sysconf(_SC_NPROCESSORS_ONLN); }
+LXS(int, get_nprocs_conf, void) { return (int)sysconf(_SC_NPROCESSORS_CONF); }
+LXS(unsigned long, getauxval, unsigned long t) {
+  if (t == 16) return (1<<0)|(1<<1)|(1<<3)|(1<<4)|(1<<5)|(1<<6)|(1<<7)|(1<<8)|(1<<9)|(1<<10)|(1<<12)|(1<<13)|(1<<14)|(1<<15)|(1<<16)|(1<<20);
+  if (t == 6) return getpagesize();
+  if (t == 26) return 0;   // AT_HWCAP2
+  errno = ENOENT; return 0;
+}
+LXS(int, android_get_device_api_level, void) { return 33; }
+LXS(int, android_get_application_target_sdk_version, void) { return 33; }
+LXS(int, __system_property_get, const char *k, char *v) {
+  static const char *kv[][2] = { {"ro.build.version.sdk", "33"}, {"ro.build.version.release", "13"}, {"ro.product.manufacturer", "Apple"},
+    {"ro.product.brand", "Apple"}, {"ro.product.model", "iPhone"}, {"ro.product.cpu.abi", "arm64-v8a"}, {"ro.hardware", "apple"},
+    {"ro.build.characteristics", "default"}, {"ro.kernel.qemu", "0"}, {"ro.debuggable", "0"} };
+  for (size_t i = 0; i < sizeof kv / sizeof *kv; i++) if (!strcmp(k, kv[i][0])) { strcpy(v, kv[i][1]); return (int)strlen(v); }
+  v[0] = 0; return 0;
+}
+LXS(const void *, __system_property_find, const char *k) { (void)k; return NULL; }
+LXS(pid_t, gettid, void) { uint64_t t; pthread_threadid_np(NULL, &t); return (pid_t)t; }
+LXS(int, sched_getcpu, void) { return 0; }
+LXS(long, syscall, long n, long a, long b, long c) {
+  if (n == 178) return lxs_gettid();                          // __NR_gettid
+  if (n == 278) { arc4random_buf((void *)a, (size_t)b); return b; }   // __NR_getrandom
+  if (n == 98) { errno = ENOSYS; return -1; }                 // futex: callers fall back
+  (void)c; errno = 38; return -1;
+}
+LXS(ssize_t, getrandom, void *b, size_t n, unsigned f) { (void)f; arc4random_buf(b, n); return (ssize_t)n; }
+LXS(int, prctl, int op, unsigned long a) { if (op == 15) pthread_setname_np((const char *)a); return 0; }   // PR_SET_NAME
+
+// ---------- ctype table (bionic's _ctype_: one byte of flags per char, offset by one for EOF) ----------
+LXD(char, _ctype_)[257];
+LXD(const char *, _tolower_tab_);
+LXD(const char *, _toupper_tab_);
+static short lotab[257], uptab[257];
+__attribute__((constructor)) static void init_ctype(void) {
+  for (int c = 0; c < 256; c++) {
+    char f = 0;
+    if (isupper(c)) f |= 01; if (islower(c)) f |= 02; if (isdigit(c)) f |= 04; if (isspace(c)) f |= 010;
+    if (ispunct(c)) f |= 020; if (iscntrl(c)) f |= 040; if (isxdigit(c)) f |= 0100; if (c == ' ') f |= 0200;
+    lxs__ctype_[c + 1] = c < 128 ? f : 0;
+    lotab[c + 1] = tolower(c); uptab[c + 1] = toupper(c);
+  }
+  lotab[0] = uptab[0] = -1;
+  lxs__tolower_tab_ = (const char *)lotab; lxs__toupper_tab_ = (const char *)uptab;
+}
+LXS(size_t, __ctype_get_mb_cur_max, void) { return MB_CUR_MAX; }
+
+// ---------- atexit ----------
+static struct { void (*f)(void *); void *a; } exits[512];
+static atomic_int nexit;
+LXS(int, __cxa_atexit, void (*f)(void *), void *a, void *dso) {
+  (void)dso; int i = atomic_fetch_add(&nexit, 1); if (i >= 512) return 0; exits[i].f = f; exits[i].a = a; return 0; }
+LXS(void, __cxa_finalize, void *dso) { (void)dso; }
+LXS(int, atexit, void (*f)(void)) { return atexit(f); }
+LXS(int, __register_atfork, void (*a)(void), void (*b)(void), void (*c)(void), void *d) { (void)d; return pthread_atfork(a, b, c); }
+
+// ---------- logging ----------
+void lx_log(int prio, const char *tag, const char *msg) {
+  static const char *p = "??VDIWEF";
+  fprintf(stderr, "%c/%s: %s\n", p[prio & 7], tag ? tag : "", msg);
+}
+LXS(int, __android_log_write, int prio, const char *tag, const char *msg) { lx_log(prio, tag, msg); return 1; }
+LXS(int, __android_log_buf_write, int buf, int prio, const char *tag, const char *msg) { (void)buf; lx_log(prio, tag, msg); return 1; }
+LXS(int, __android_log_vprint, int prio, const char *tag, const char *fmt, struct lx_va *ap) {
+  char b[1024]; lx_vformat(b, sizeof b, fmt, ap); lx_log(prio, tag, b); return 1; }
+int lxv_android_log_print(uint64_t *r, struct lx_va *ap) { return lxs___android_log_vprint((int)r[0], (const char *)r[1], (const char *)r[2], ap); }
+int lxv_android_log_assert(uint64_t *r, struct lx_va *ap) {
+  char b[1024]; if (r[2]) lx_vformat(b, sizeof b, (const char *)r[2], ap); else strcpy(b, (const char *)(r[0] ? r[0] : (uint64_t)"assert"));
+  lx_log(7, (const char *)r[1], b); abort(); }
+LXS(int, __android_log_is_loggable, int prio, const char *tag, int def) { (void)tag; (void)def; return prio >= 3; }
+LXS(void, __android_log_set_minimum_priority, int p) { (void)p; }
+int lxv_syslog(uint64_t *r, struct lx_va *ap) { char b[1024]; lx_vformat(b, sizeof b, (const char *)r[1], ap); lx_log(4, "syslog", b); return 0; }
+
+// ---------- missing imports ----------
+void lxs_missing_c(const char *name) {
+  static char seen[64][64]; static atomic_int n;
+  for (int i = 0; i < n && i < 64; i++) if (!strcmp(seen[i], name)) return;
+  int i = atomic_fetch_add(&n, 1); if (i < 64) strlcpy(seen[i], name, 64);
+  char b[160]; snprintf(b, sizeof b, "called %s, which the iOS stand-in for Android does not have yet (returned 0)", name);
+  lx_log(5, "lx", b);
+}
+
+// ---------- small functions iOS does not have ----------
+LXS(void *, memrchr, const void *s, int c, size_t n) { const unsigned char *p = (const unsigned char *)s + n; while (n--) if (*--p == (unsigned char)c) return (void *)p; return NULL; }
+LXS(void, sincos, double x, double *s, double *c) { *s = sin(x); *c = cos(x); }
+LXS(void, sincosf, float x, float *s, float *c) { *s = sinf(x); *c = cosf(x); }
+LXS(size_t, __strlen_chk, const char *s, size_t n) { (void)n; return strlen(s); }
+LXS(char *, __strchr_chk, const char *s, int c, size_t n) { (void)n; return strchr(s, c); }
+LXS(char *, __strrchr_chk, const char *s, int c, size_t n) { (void)n; return strrchr(s, c); }
+LXS(size_t, __strlcpy_chk, char *d, const char *s, size_t n, size_t dn) { (void)dn; return strlcpy(d, s, n); }
+LXS(size_t, __strlcat_chk, char *d, const char *s, size_t n, size_t dn) { (void)dn; return strlcat(d, s, n); }
+LXS(ssize_t, __read_chk, int fd, void *b, size_t n, size_t bn) { (void)bn; return lxs_read(fd, b, n); }
+LXS(char *, __fgets_chk, char *s, size_t bn, int n, FILE *f) { (void)bn; return fgets(s, n, lx_file(f)); }
+LXS(void *, __memchr_chk, const void *s, int c, size_t n, size_t bn) { (void)bn; return memchr(s, c, n); }
+LXS(void, __FD_SET_chk, int fd, void *set, size_t n) { (void)n; ((unsigned long *)set)[fd / 64] |= 1UL << (fd % 64); }
+LXS(void, __FD_CLR_chk, int fd, void *set, size_t n) { (void)n; ((unsigned long *)set)[fd / 64] &= ~(1UL << (fd % 64)); }
+LXS(int, __FD_ISSET_chk, int fd, const void *set, size_t n) { (void)n; return (((const unsigned long *)set)[fd / 64] >> (fd % 64)) & 1; }

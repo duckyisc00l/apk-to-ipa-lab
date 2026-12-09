@@ -1,0 +1,90 @@
+// lx shim, part 4: the dynamic linker. Translated libraries are already linked into the app, so dlopen finds one
+// by name in ___lx_libs, dlsym looks in its export table (then the shim's own names), and dl_iterate_phdr reports the
+// original ELF program headers (still at the start of each library's code image) so an unwinder can find .eh_frame.
+#include "lx_shim.h"
+#include <stdatomic.h>
+#include <string.h>
+#include <stdlib.h>
+#include <dlfcn.h>
+
+struct lx_exp { const char *name; void *addr; };
+struct lx_lib { const char *name; long ninits; void (**inits)(int, char **, char **); long nexps; struct lx_exp *exps; char *text; char *data; };
+extern struct { long n; struct lx_lib *lib[]; } __lx_libs __asm__("___lx_libs");
+struct lx_name { const char *name; void *addr; };
+extern const struct lx_name lx_names[];
+extern const long lx_nnames;
+static _Thread_local const char *dl_err;
+static atomic_int started;
+
+void lx_start(void) {   // runs every translated library's constructors, dependencies first
+  if (atomic_exchange(&started, 1)) return;
+  static char *argv[] = { "app", NULL }, *envp[] = { NULL };
+  for (long i = 0; i < __lx_libs.n; i++) {
+    struct lx_lib *L = __lx_libs.lib[i];
+    for (long j = 0; j < L->ninits; j++) L->inits[j](1, argv, envp);
+  }
+}
+static int cmp_name(const void *a, const void *b) { return strcmp(((const struct lx_name *)a)->name, ((const struct lx_name *)b)->name); }
+void *lx_shim_sym(const char *n) {
+  struct lx_name k = { n, 0 };
+  const struct lx_name *r = bsearch(&k, lx_names, lx_nnames, sizeof k, cmp_name);
+  return r ? r->addr : NULL;
+}
+static void *lib_sym(struct lx_lib *L, const char *n) {
+  for (long i = 0; i < L->nexps; i++) if (!strcmp(L->exps[i].name, n)) return L->exps[i].addr;
+  return NULL;
+}
+void *lx_sym(const char *lib, const char *n) {   // for the app side (RoboVM): find JNI_OnLoad / Java_* in one library
+  for (long i = 0; i < __lx_libs.n; i++) {
+    const char *b = strrchr(__lx_libs.lib[i]->name, '/'); b = b ? b + 1 : __lx_libs.lib[i]->name;
+    if (!lib || !strcmp(b, lib)) { void *p = lib_sym(__lx_libs.lib[i], n); if (p || lib) return p; }
+  }
+  return NULL;
+}
+LXS(void *, dlopen, const char *name, int flags) {
+  (void)flags; lx_start();
+  if (!name) return (void *)&__lx_libs;
+  const char *b = strrchr(name, '/'); b = b ? b + 1 : name;
+  for (long i = 0; i < __lx_libs.n; i++) {
+    const char *c = strrchr(__lx_libs.lib[i]->name, '/'); c = c ? c + 1 : __lx_libs.lib[i]->name;
+    if (!strcmp(b, c)) return __lx_libs.lib[i];
+  }
+  static const char *sys[] = { "libc.so", "libm.so", "libdl.so", "liblog.so", "libandroid.so", "libGLESv2.so", "libGLESv3.so",
+                               "libEGL.so", "libOpenSLES.so", "libaaudio.so", "libvulkan.so", "libz.so", "libjnigraphics.so", "libstdc++.so" };
+  for (size_t i = 0; i < sizeof sys / sizeof *sys; i++) if (!strcmp(b, sys[i])) return (void *)&__lx_libs;
+  dl_err = "library not translated into this app"; return NULL;
+}
+LXS(void *, android_dlopen_ext, const char *name, int flags, const void *info) { (void)info; return lxs_dlopen(name, flags); }
+LXS(void *, dlsym, void *h, const char *n) {
+  void *p = NULL;
+  if (h && h != (void *)&__lx_libs && h != (void *)-1L) p = lib_sym(h, n);
+  else { for (long i = 0; i < __lx_libs.n && !p; i++) p = lib_sym(__lx_libs.lib[i], n); }
+  if (!p) p = lx_shim_sym(n);
+  if (!p) dl_err = "symbol not found";
+  return p;
+}
+LXS(void *, dlvsym, void *h, const char *n, const char *v) { (void)v; return lxs_dlsym(h, n); }
+LXS(int, dlclose, void *h) { (void)h; return 0; }
+LXS(char *, dlerror, void) { const char *e = dl_err; dl_err = NULL; return (char *)e; }
+struct lx_dl_info { const char *fname; void *fbase; const char *sname; void *saddr; };
+LXS(int, dladdr, const void *a, struct lx_dl_info *o) {
+  for (long i = 0; i < __lx_libs.n; i++) {
+    struct lx_lib *L = __lx_libs.lib[i];
+    if ((char *)a >= L->text && (char *)a < L->data) {
+      o->fname = L->name; o->fbase = L->text; o->sname = NULL; o->saddr = NULL;
+      for (long j = 0; j < L->nexps; j++) if (L->exps[j].addr <= a && (!o->saddr || L->exps[j].addr > o->saddr)) { o->saddr = L->exps[j].addr; o->sname = L->exps[j].name; }
+      return 1;
+    }
+  }
+  Dl_info d; if (!dladdr(a, &d)) return 0;
+  o->fname = d.dli_fname; o->fbase = d.dli_fbase; o->sname = d.dli_sname; o->saddr = d.dli_saddr; return 1;
+}
+struct lx_phdr_info { void *addr; const char *name; const void *phdr; uint16_t phnum; uint64_t adds, subs; size_t tls_modid; void *tls_data; };
+LXS(int, dl_iterate_phdr, int (*cb)(struct lx_phdr_info *, size_t, void *), void *arg) {
+  for (long i = 0; i < __lx_libs.n; i++) {
+    struct lx_lib *L = __lx_libs.lib[i];
+    struct lx_phdr_info in = { L->text, L->name, L->text + *(uint64_t *)(L->text + 32), *(uint16_t *)(L->text + 56), 1, 0, 0, 0 };
+    int r = cb(&in, sizeof in, arg); if (r) return r;
+  }
+  return 0;
+}

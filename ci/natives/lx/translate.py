@@ -1,0 +1,346 @@
+"""lx: link an app's Android arm64 libraries (.so) into an iPhone app at build time, no JIT.
+
+The machine code is already arm64, so it is kept byte for byte. What changes is everything around it:
+  * Each library's read-only part (code + constants) goes into __TEXT, its writable part (GOT, data, bss) into
+    __DATA. Code that reaches its data with ADRP gets that ADRP re-aimed by the assembler (the low 12 bits stay
+    right because both parts keep their 4 KB page offsets).
+  * Every dynamic relocation becomes a pointer the iPhone's own loader (dyld) fills in: inside a library, to
+    another translated library (ELF symbol lookup order kept), or to the "shim" that stands in for Android's
+    libc/liblog/libandroid/... on iOS. Nothing is patched at run time.
+  * Thread pointer reads (mrs xN, tpidr_el0: stack protector and thread-locals) jump to a tiny stub that returns
+    an Android-style thread block kept in an iOS thread-local; the stack-guard pattern becomes two plain loads.
+  * Thread-local variables get one static layout for the whole app (TLSDESC answered without a call).
+Output: one assembly file (+ the raw images it includes) for clang, and a report of anything it could not keep.
+
+Usage: python3 -I translate.py OUTDIR --shim-names FILE [--passthrough FILE] lib1.so [lib2.so ...]
+"""
+import argparse, os, re, struct, sys, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from elf import Elf, R, RNAME, PF_W, PF_X  # noqa: E402
+
+GUARD = 0x5ADC0FFEE15CA7E5   # stack canary: any constant works, it only has to match itself
+PAGE = 4096
+
+
+def page(x):
+    return x & ~(PAGE - 1)
+
+
+class Lib:
+    def __init__(self, idx, path):
+        self.i, self.path = idx, path
+        self.e = Elf(path)
+        self.name = os.path.basename(path)
+        self.tag = f"lx{idx}"
+        loads = self.e.loads
+        ro = [p for p in loads if not p["flags"] & PF_W]
+        rw = [p for p in loads if p["flags"] & PF_W]
+        if not ro:
+            raise ValueError(f"{self.name}: no read-only segment")
+        self.text_end = max(p["vaddr"] + p["memsz"] for p in ro)
+        if rw:
+            if min(p["vaddr"] for p in rw) < self.text_end:
+                raise ValueError(f"{self.name}: writable segment before code (unusual layout)")
+            self.rw_floor = page(min(p["vaddr"] for p in rw))
+            if self.rw_floor < self.text_end:
+                raise ValueError(f"{self.name}: code and data share a 4 KB page")
+            self.rw_end = max(p["vaddr"] + p["memsz"] for p in rw)
+        else:
+            self.rw_floor = self.rw_end = (self.text_end + PAGE - 1) & ~(PAGE - 1)
+        self.exec_ranges = [(p["vaddr"], p["vaddr"] + p["filesz"]) for p in loads if p["flags"] & PF_X]
+        self.notes = []
+        self.tls_off = None
+
+    def addr(self, va):
+        """assembler expression for this library's ELF virtual address va"""
+        if va >= self.rw_floor:
+            return f"{self.tag}_d+{va - self.rw_floor}"
+        return f"{self.tag}_t+{va}"
+
+
+def mangle(lib, name):
+    return "_" + lib.tag + "_" + re.sub(r"[^A-Za-z0-9_]", lambda m: f"${ord(m.group()):02x}", name)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out")
+    ap.add_argument("--shim-names", required=True, help="names the shim implements (one per line)")
+    ap.add_argument("--passthrough", help="names safe to bind straight to iOS libc (one per line)")
+    ap.add_argument("libs", nargs="+")
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    shim = {l.strip() for l in open(a.shim_names) if l.strip() and not l.startswith("#")}
+    passthrough = {l.strip() for l in open(a.passthrough) if l.strip() and not l.startswith("#")} if a.passthrough else set()
+    libs = [Lib(i, p) for i, p in enumerate(a.libs)]
+    # constructors run dependencies first (Android's linker order): sort by DT_NEEDED, keep the given order otherwise
+    by_name, order, seen = {L.name: L for L in libs}, [], set()
+    def visit(L):
+        if L.name in seen:
+            return
+        seen.add(L.name)
+        for n in L.e.needed:
+            if n in by_name:
+                visit(by_name[n])
+        order.append(L)
+    for L in libs:
+        visit(L)
+    libs = order
+
+    # global symbol scope in load order (first definition wins, like the Android linker's global group)
+    scope = {}
+    for L in libs:
+        for s in L.e.exports():
+            if s.type == 6:   # STT_TLS
+                continue
+            if s.name not in scope or (scope[s.name][1].bind == 2 and s.bind == 1):
+                scope[s.name] = (L, s)
+    tls_scope = {s.name: (L, s) for L in libs for s in L.e.exports() if s.type == 6}
+
+    # one static thread-local layout for the whole app: [slot -1][slots 0..7] then each library's TLS block
+    tls_cursor, tls_image = 72, bytearray(72)
+    struct.pack_into("<Q", tls_image, 8 + 5 * 8, GUARD)
+    for L in libs:
+        t = L.e.tls
+        if t:
+            al = max(t["align"], 1)
+            start = (tls_cursor + al - 1) // al * al
+            L.tls_off = start - 8          # offsets are from tp, which is slot 0 (8 bytes into the block)
+            init = L.e.data[t["offset"]:t["offset"] + t["filesz"]]
+            tls_image += b"\0" * (start - len(tls_image)) + init + b"\0" * (t["memsz"] - t["filesz"])
+            tls_cursor = len(tls_image)
+
+    imports, missing, report = {}, set(), {"libs": []}
+    asm = ["// generated by ci/natives/lx/translate.py", ".text"]
+    stubs = []
+    for L in libs:
+        e = L.e
+        rel_at = {}
+        for (off, typ, si, add) in e.relocs:
+            if typ == R["NONE"]:
+                continue
+            if not (L.rw_floor <= off < L.rw_end):
+                L.notes.append(f"relocation {RNAME.get(typ, typ)} at {off:#x} outside the writable part (text relocation)")
+                continue
+            rel_at[off] = (typ, si, add)
+
+        def target(name, weak):
+            if name in scope:
+                M, s = scope[name]
+                return M.addr(s.value)
+            if name in shim:
+                imports[name] = "shim"
+                return "_lxs_" + name
+            if name in passthrough:
+                imports[name] = "libc"
+                return "_" + name
+            if weak:
+                return "0"
+            missing.add(name)
+            return "_lxm_" + name
+
+        def value_of(typ, si, add, off):
+            if typ == R["RELATIVE"]:
+                v = add if add is not None else e.u64(off)
+                return L.addr(v)
+            s = e.syms[si] if si else None
+            if typ in (R["ABS64"], R["GLOB_DAT"], R["JUMP_SLOT"]):
+                if s is None:
+                    return str(add or 0)
+                base = target(s.name, s.bind == 2) if not (s.defined and s.bind == 0) else L.addr(s.value)
+                return base if not add else f"{base}+{add}"
+            if typ == R["TLS_TPREL64"]:
+                M, ts = (L, s) if (s is None or s.defined) else tls_scope.get(s.name, (None, None))
+                if M is None or M.tls_off is None:
+                    L.notes.append(f"thread-local {s.name if s else '?'} not found")
+                    return "0"
+                return str(M.tls_off + (ts.value if ts else 0) + (add or 0))
+            if typ == R["IRELATIVE"]:
+                L.notes.append(f"IRELATIVE (ifunc) at {off:#x}: not supported")
+                return "0"
+            L.notes.append(f"relocation {RNAME.get(typ, typ)} at {off:#x}: not supported")
+            return "0"
+
+        # ---------- code + constants (__TEXT) ----------
+        bin_t = os.path.join(a.out, f"{L.tag}.text.bin")
+        img = bytearray(L.text_end)
+        for p in e.loads:
+            if not p["flags"] & PF_W:
+                img[p["vaddr"]:p["vaddr"] + p["filesz"]] = e.data[p["offset"]:p["offset"] + p["filesz"]]
+        open(bin_t, "wb").write(img)
+        patches = {}     # vaddr -> list of asm lines replacing the 4-byte word there
+        dpages = set()   # data page offsets that code reaches with ADRP (each gets a label)
+        rets = set()     # code offsets that thread pointer stubs branch back to (each gets a label)
+        counts = dict(adrp=0, guard=0, tp=0, adr_rw=0, svc=0, tp_write=0)
+        for lo, hi in L.exec_ranges:
+            words = struct.unpack_from(f"<{(hi - lo) // 4}I", img, lo)
+            k = 0
+            while k < len(words):
+                w, pc = words[k], lo + 4 * k
+                if w & 0x9F000000 == 0x90000000:   # ADRP
+                    imm = ((w >> 29) & 3) | (((w >> 5) & 0x7FFFF) << 2)
+                    if imm & (1 << 20):
+                        imm -= 1 << 21
+                    tgt = page(pc) + (imm << 12)
+                    if tgt >= L.rw_floor and tgt < L.rw_end + PAGE:
+                        dpages.add(tgt - L.rw_floor)
+                        patches[pc] = [f"adrp x{w & 31}, {L.tag}_dp{tgt - L.rw_floor:x}@PAGE"]
+                        counts["adrp"] += 1
+                elif w & 0x9F000000 == 0x10000000 or w & 0xBF000000 == 0x18000000:   # ADR / LDR (literal)
+                    imm = ((w >> 5) & 0x7FFFF)
+                    if w & 0x9F000000 == 0x10000000:
+                        imm = (imm << 2) | ((w >> 29) & 3)
+                        imm = imm - (1 << 21) if imm & (1 << 20) else imm
+                    else:
+                        imm = (imm - (1 << 19) if imm & (1 << 18) else imm) * 4
+                    if pc + imm >= L.rw_floor:
+                        counts["adr_rw"] += 1
+                elif w & 0xFFFFFFE0 == 0xD53BD040:   # mrs xN, tpidr_el0
+                    n = w & 31
+                    nxt = words[k + 1] if k + 1 < len(words) else 0
+                    if nxt == (0xF9401400 | (n << 5) | n):   # ldr xN, [xN, #40]: the stack protector's canary
+                        patches[pc] = [f"adrp x{n}, ___lx_stack_guard@PAGE"]
+                        patches[pc + 4] = [f"ldr x{n}, [x{n}, ___lx_stack_guard@PAGEOFF]"]
+                        counts["guard"] += 1
+                        k += 2
+                        continue
+                    lab = f"L{L.tag}_tp{len(stubs)}"
+                    stubs.append((lab, n, f"{L.tag}_r{pc + 4:x}"))
+                    rets.add(pc + 4)
+                    patches[pc] = [f"b {lab}"]
+                    counts["tp"] += 1
+                elif w & 0xFFFFFFE0 == 0xD51BD040:
+                    counts["tp_write"] += 1
+                elif w & 0xFFE0001F == 0xD4000001:
+                    counts["svc"] += 1
+                k += 1
+        if counts["adr_rw"]:
+            L.notes.append(f"{counts['adr_rw']} ADR/LDR-literal into data (left as is: wrong address if reached)")
+        if counts["svc"]:
+            L.notes.append(f"{counts['svc']} raw system calls (svc): Linux system calls do not exist on iOS")
+        if counts["tp_write"]:
+            L.notes.append(f"{counts['tp_write']} writes to the thread pointer")
+
+        asm += [f".section __TEXT,__{L.tag}_t,regular,pure_instructions", ".p2align 14", f".globl {L.tag}_t", f"{L.tag}_t:"]
+        cur = 0
+        for pc in sorted(set(patches) | rets):
+            if pc > cur:
+                asm.append(f'.incbin "{os.path.basename(bin_t)}", {cur}, {pc - cur}')
+                cur = pc
+            if pc in rets:
+                asm.append(f"{L.tag}_r{pc:x}:")
+            if pc in patches:
+                asm += patches[pc]
+                cur = pc + 4
+        if cur < len(img):
+            asm.append(f'.incbin "{os.path.basename(bin_t)}", {cur}, {len(img) - cur}')
+
+        # ---------- data (__DATA) ----------
+        dimg = bytearray(L.rw_end - L.rw_floor)
+        for p in e.loads:
+            if p["flags"] & PF_W:
+                o = p["vaddr"] - L.rw_floor
+                dimg[o:o + p["filesz"]] = e.data[p["offset"]:p["offset"] + p["filesz"]]
+        bin_d = os.path.join(a.out, f"{L.tag}.data.bin")
+        open(bin_d, "wb").write(dimg)
+        asm += [f".section __DATA,__{L.tag}_d", ".p2align 14", f".globl {L.tag}_d", f"{L.tag}_d:"]
+        cur, nrel = 0, 0
+        marks = sorted(set(off - L.rw_floor for off in rel_at) | {p for p in dpages if p < len(dimg)})
+        for o in marks:
+            if o < cur:
+                if o in dpages:   # page start falls inside a 16-byte TLSDESC pair: cannot happen (pairs are 16-aligned)
+                    L.notes.append(f"data page label {o:#x} inside a relocation")
+                continue
+            if o > cur:
+                asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {o - cur}')
+                cur = o
+            if o in dpages:
+                asm.append(f"{L.tag}_dp{o:x}:")
+            if o + L.rw_floor not in rel_at:
+                continue
+            off = o + L.rw_floor
+            typ, si, add = rel_at[off]
+            if typ == R["TLSDESC"]:
+                s = e.syms[si] if si else None
+                M, ts = (L, s) if (s is None or s.defined) else tls_scope.get(s.name, (None, None))
+                toff = (M.tls_off + (ts.value if ts else 0) + (add or 0)) if M and M.tls_off is not None else 0
+                if not M or M.tls_off is None:
+                    L.notes.append(f"TLSDESC {s.name if s else '?'} not found")
+                asm += ["  .quad ___lx_tlsdesc_static", f"  .quad {toff}"]
+                cur = o + 16
+            else:
+                asm.append(f"  .quad {value_of(typ, si, add, off)}")
+                cur = o + 8
+            nrel += 1
+        for p in sorted(x for x in dpages if x >= len(dimg)):   # ADRP to the page just past the end
+            if p > cur:
+                asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}') if cur < len(dimg) else None
+                asm.append(f".space {p - max(cur, len(dimg))}")
+                cur = p
+            asm.append(f"{L.tag}_dp{p:x}:")
+        if cur < len(dimg):
+            asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}')
+
+        # ---------- exports, constructors ----------
+        inits = []
+        for slot in e.init_array():
+            if slot in rel_at:
+                typ, si, add = rel_at[slot]
+                inits.append(value_of(typ, si, add, slot))
+            else:
+                v = e.u64(slot)
+                if v not in (0, 0xFFFFFFFFFFFFFFFF):
+                    inits.append(L.addr(v))
+        if 12 in e.dyn:  # DT_INIT runs before the init array
+            inits.insert(0, L.addr(e.dyn[12]))
+        exps = [s for s in e.exports() if s.type in (1, 2, 0) and s.name]
+        asm += [".section __DATA,__const", ".p2align 3", f".globl _{L.tag}_info", f"_{L.tag}_info:",
+                f"  .quad L{L.tag}_name, {len(inits)}, L{L.tag}_inits, {len(exps)}, L{L.tag}_exps, {L.tag}_t, {L.tag}_d",
+                f"L{L.tag}_inits:"] + [f"  .quad {x}" for x in inits] + [f"L{L.tag}_exps:"]
+        for j, s in enumerate(exps):
+            asm.append(f"  .quad L{L.tag}_s{j}, {L.addr(s.value)}")
+        asm += [".section __TEXT,__cstring,cstring_literals", f'L{L.tag}_name: .asciz "{L.name}"']
+        for j, s in enumerate(exps):
+            asm.append(f'L{L.tag}_s{j}: .asciz "{s.name}"')
+        report["libs"].append({"lib": L.name, "text": L.text_end, "data": L.rw_end - L.rw_floor, "relocs": nrel,
+                               "exports": len(exps), "needed": e.needed, "inits": len(inits), "patches": counts, "notes": L.notes})
+
+    # ---------- thread pointer stubs ----------
+    asm += [".section __TEXT,__lx_stubs,regular,pure_instructions", ".p2align 2"]
+    for lab, n, back in stubs:
+        asm += [f"{lab}:", "  sub sp, sp, #64", "  stp x0, x1, [sp]", "  stp x16, x17, [sp, #16]", "  stp x30, x2, [sp, #32]",
+                "  mrs x2, nzcv", "  str x2, [sp, #48]", "  bl ___lx_tp", "  str x0, [sp, #56]", "  ldr x2, [sp, #48]", "  msr nzcv, x2",
+                "  ldp x0, x1, [sp]", "  ldp x16, x17, [sp, #16]", "  ldp x30, x2, [sp, #32]", f"  ldr x{n}, [sp, #56]",
+                "  add sp, sp, #64", f"  b {back}"]
+    # ___lx_tp: x0 = this thread's tp (slot 0 of the Android-style block); keeps every register but x0 and x30 (x1 saved by caller)
+    asm += [".globl ___lx_tp", ".p2align 2", "___lx_tp:", "  stp x29, x30, [sp, #-16]!",
+            "  adrp x0, ___lx_tls@TLVPPAGE", "  ldr x0, [x0, ___lx_tls@TLVPPAGEOFF]", "  ldr x1, [x0]", "  blr x1",
+            "  add x0, x0, #8", "  ldp x29, x30, [sp], #16", "  ret",
+            ".globl ___lx_tlsdesc_static", ".p2align 2", "___lx_tlsdesc_static:", "  ldr x0, [x0, #8]", "  ret"]
+    # missing imports: log the name once, return 0
+    asm += [".section __TEXT,__lx_missing,regular,pure_instructions", ".p2align 2"]
+    for j, name in enumerate(sorted(missing)):
+        asm += [f".globl _lxm_{name}", f"_lxm_{name}:", f"  adrp x16, Lmiss{j}@PAGE", f"  add x16, x16, Lmiss{j}@PAGEOFF", "  b _lxs_missing"]
+    asm += [".section __TEXT,__cstring,cstring_literals"] + [f'Lmiss{j}: .asciz "{n}"' for j, n in enumerate(sorted(missing))]
+    # globals: stack guard, thread block template, library list
+    asm += [".section __DATA,__data", ".p2align 3", ".globl ___lx_stack_guard", f"___lx_stack_guard: .quad {GUARD:#x}",
+            ".section __DATA,__thread_data,thread_local_regular", ".p2align 4", "L_lx_tls_init:"]
+    asm += [f"  .byte {','.join(str(b) for b in tls_image[i:i + 64])}" for i in range(0, len(tls_image), 64)]
+    asm += [".section __DATA,__thread_vars,thread_local_variables", ".globl ___lx_tls", "___lx_tls:",
+            "  .quad __tlv_bootstrap", "  .quad 0", "  .quad L_lx_tls_init",
+            ".section __DATA,__const", ".p2align 3", ".globl ___lx_libs", "___lx_libs:", f"  .quad {len(libs)}"]
+    asm += [f"  .quad _{L.tag}_info" for L in libs]
+    open(os.path.join(a.out, "lx.s"), "w").write("\n".join(asm) + "\n")
+    report.update(missing=sorted(missing), imports=imports, tls_bytes=len(tls_image))
+    json.dump(report, open(os.path.join(a.out, "lx.json"), "w"), indent=1)
+    for r in report["libs"]:
+        print(f"{r['lib']}: code {r['text'] // 1024} KB, data {r['data'] // 1024} KB, {r['relocs']} pointers, {r['exports']} exports, "
+              f"ADRP re-aimed {r['patches']['adrp']}, canary loads {r['patches']['guard']}, thread pointer stubs {r['patches']['tp']}")
+        for n in r["notes"]:
+            print("  note:", n)
+    print(f"imports: {len(imports)} bound ({sum(1 for v in imports.values() if v == 'shim')} shim), {len(missing)} missing" +
+          (": " + " ".join(sorted(missing)[:40]) if missing else ""))
+
+
+if __name__ == "__main__":
+    main()
