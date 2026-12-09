@@ -436,6 +436,8 @@ public class View implements Drawable.Callback {
     // after one small change only re-measures the path from that view to the window (not the whole screen)
     private boolean lab$measureDirty = true, lab$layoutRequired = true, lab$laidOutOnce;
     private int lab$oldWSpec = Integer.MIN_VALUE, lab$oldHSpec = Integer.MIN_VALUE;
+    /** lab: measured at least once (a window root that hasn't been is new) */
+    public final boolean lab$wasMeasured() { return lab$measuredOnce; }
     public final void measure(int widthMeasureSpec, int heightMeasureSpec) {
         boolean fresh = !lab$measuredOnce;
         if (fresh) { lab$measuredOnce = true; Droid.freshMeasures++; }
@@ -445,7 +447,7 @@ public class View implements Drawable.Callback {
         lab$layoutRequired = true;
         onMeasure(widthMeasureSpec, heightMeasureSpec);
         // a new view measures again in the pass's second round (see Droid.layoutNow), and so does the path above it
-        if (fresh) for (View v = this; v != null && !(v.lab$measureDirty && v != this); v = v.mParent instanceof View ? (View) v.mParent : null) v.lab$measureDirty = true;
+        if (fresh && Droid.measureTwice) for (View v = this; v != null && !(v.lab$measureDirty && v != this); v = v.mParent instanceof View ? (View) v.mParent : null) v.lab$measureDirty = true;
     }
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec));

@@ -182,6 +182,8 @@ public final class Droid {
     public static boolean layoutPending() { return layoutPending; }
     /** views measured for the first time in this layout pass */
     public static int freshMeasures;
+    /** this pass measures twice (a new window): new views mark their path to be measured again */
+    public static boolean measureTwice;
     /** layout passes so far */
     public static int layouts;
     /** time spent per phase, for the iPhone perf probe (only counted while perf is on; off costs a boolean check) */
@@ -197,10 +199,16 @@ public final class Droid {
         int w = be.screenWidth(), h = be.screenHeight();
         try {
             freshMeasures = 0;
+            boolean newWindow = false;   // an activity's or dialog's root, shown for the first time
+            for (int i = 0, n = screen.getChildCount(); i < n; i++) if (!screen.getChildAt(i).lab$wasMeasured()) { newWindow = true; break; }
+            measureTwice = newWindow;
             screen.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
-            // new views get a second measure, as Android's first traversal of a window does: custom views that size
-            // themselves from their parent's measured size (from the pass before) then see real numbers
-            if (freshMeasures > 0) screen.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            measureTwice = false;
+            // a new window's first pass measures twice, as Android's first traversal does: custom views that size
+            // themselves from their parent's measured size (from the pass before) then see real numbers. Views added
+            // to a window already shown (a fragment, a tab) are measured once, as on Android: a second round there
+            // re-measured every new screen's whole tree.
+            if (newWindow && freshMeasures > 0) { screen.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)); }
             screen.layout(0, 0, w, h);
             android.view.ViewTreeObserver.lab$afterLayout();
         } catch (Throwable t) { report("layout", t); }
