@@ -75,6 +75,7 @@ public class LayoutInflater {
         finally { Droid.inflateDepth--; Droid.perfInflate += System.nanoTime() - t; Droid.perfInflates++; }
     }
     private View inflate0(int resource, ViewGroup root, boolean attachToRoot) {
+        if (!sWarmStarted) lab$startWarm();
         Map<String, Object> tree = Droid.res.layout(resource);
         if (tree == null) {
             View fw = Framework.layout(resource, mContext);
@@ -147,6 +148,52 @@ public class LayoutInflater {
         }
         Map<String, Object> t2 = new LinkedHashMap<String, Object>(tree); t2.put("attrs", merged);
         lab$children(Collections.<String, Object>singletonMap("children", Collections.<Object>singletonList(t2)), parent);
+    }
+
+    // ---- warming: the first opening of a screen pays for loading each view class and looking up its constructor.
+    // A little after launch a low-priority thread does that for every element name in the app's layouts, so later
+    // screens open at their second-time speed. Classes are loaded and linked, not initialised (no static code runs
+    // off the main thread), and nothing is inflated.
+    private static volatile boolean sWarmStarted;
+    private static synchronized void lab$startWarm() {
+        if (sWarmStarted) return;
+        sWarmStarted = true;
+        Thread t = new Thread(new Runnable() { public void run() {
+            try { Thread.sleep(1500); } catch (InterruptedException e) { return; }
+            long t0 = System.nanoTime(); int n = 0;
+            java.util.Set<String> names = new java.util.TreeSet<String>();
+            try { for (Object tree : Droid.res.layouts.values()) lab$tags(tree, names); } catch (Throwable e) { return; }
+            ClassLoader cl = LayoutInflater.class.getClassLoader();
+            for (String name : names) {
+                if (name.indexOf('.') >= 0) { if (lab$warmClass(cl, name)) n++; continue; }
+                for (String p : PREFIXES) if (lab$warmClass(cl, p + name)) { n++; break; }
+                lab$warmClass(cl, "androidx.appcompat.widget.AppCompat" + name);   // what AppCompat's factory swaps in
+            }
+            if (Droid.perf) Droid.log("perf: warmed " + n + " view classes in " + (System.nanoTime() - t0) / 1000000 + " ms (background)");
+        } }, "lab-view-warm");
+        t.setDaemon(true); t.setPriority(Thread.MIN_PRIORITY); t.start();
+    }
+    @SuppressWarnings("unchecked")
+    private static void lab$tags(Object node, java.util.Set<String> out) {
+        if (!(node instanceof Map)) return;
+        Map<String, Object> m = (Map<String, Object>) node;
+        Object tag = m.get("tag");
+        if (tag instanceof String) { String s = (String) tag; if ("view".equals(s)) { Object a = m.get("attrs"); if (a instanceof Map && ((Map<?, ?>) a).get("class") instanceof String) out.add((String) ((Map<?, ?>) a).get("class")); } else if (!s.equals("merge") && !s.equals("include") && !s.equals("fragment") && !s.equals("requestFocus") && !s.equals("tag")) out.add(s); }
+        Object kids = m.get("children");
+        if (kids instanceof List) for (Object k : (List<Object>) kids) lab$tags(k, out);
+    }
+    @SuppressWarnings("unchecked")
+    private static boolean lab$warmClass(ClassLoader cl, String full) {
+        synchronized (sConstructors) { if (sConstructors.containsKey(full)) return true; if (sMissing.contains(full)) return false; }
+        try {
+            Class<?> cls = Class.forName(full, false, cl);
+            if (!View.class.isAssignableFrom(cls)) return false;
+            Constructor<? extends View> c = ((Class<? extends View>) cls).getConstructor(Context.class, AttributeSet.class);
+            c.setAccessible(true);
+            synchronized (sConstructors) { sConstructors.put(full, c); }
+            return true;
+        } catch (ClassNotFoundException | NoClassDefFoundError e) { synchronized (sConstructors) { sMissing.add(full); } return false; }
+        catch (Throwable e) { return false; }
     }
 
     /** a view for an element name: the factories first, then android.widget/view classes, then a full class name */
