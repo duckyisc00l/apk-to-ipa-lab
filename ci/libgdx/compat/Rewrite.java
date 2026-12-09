@@ -62,14 +62,15 @@ public class Rewrite {
         try (ZipFile z = new ZipFile(a[1])) {
             for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements();) {
                 ZipEntry en = e.nextElement(); byte[] b = z.getInputStream(en).readAllBytes();
-                if (en.getName().endsWith(".class") && !en.getName().equals("lab/Compat.class")) b = process(b, done);
+                if (en.getName().endsWith(".class") && !en.getName().startsWith("lab/Compat")) b = process(b, done);
                 if (write) { out.putNextEntry(new ZipEntry(en.getName())); out.write(b); out.closeEntry(); }
             }
         }
         if (write) {
-            try (InputStream in = Rewrite.class.getResourceAsStream("/lab/Compat.class")) {
-                out.putNextEntry(new ZipEntry("lab/Compat.class")); out.write(in.readAllBytes()); out.closeEntry();
-            }
+            for (String c : new String[] { "lab/Compat", "lab/Compat$LocaleCategory" })
+                try (InputStream in = Rewrite.class.getResourceAsStream("/" + c + ".class")) {
+                    out.putNextEntry(new ZipEntry(c + ".class")); out.write(in.readAllBytes()); out.closeEntry();
+                }
             out.close();
         }
         try (PrintWriter w = new PrintWriter(new FileWriter(a[2]))) {
@@ -85,14 +86,53 @@ public class Rewrite {
 
     static String helperName(String owner, String name) { return owner.replace('/', '_') + "__" + name; }
 
+    // JDK classes MobiVM's runtime lacks, replaced by stand-ins in lab.Compat (every mention: types, descriptors, frames)
+    static final String[][] CLASS_MAP = { { "java/util/Locale$Category", "lab/Compat$LocaleCategory" } };
+    static String map(String s) {
+        if (s == null) return null;
+        for (String[] m : CLASS_MAP) if (s.contains(m[0])) s = s.replace(m[0], m[1]);
+        return s;
+    }
+    static Object mapObj(Object o) {
+        if (o instanceof String) return map((String) o);
+        if (o instanceof Type) return Type.getType(map(((Type) o).getDescriptor()));
+        if (o instanceof Handle) { Handle h = (Handle) o; return new Handle(h.getTag(), map(h.getOwner()), h.getName(), map(h.getDesc()), h.isInterface()); }
+        return o;
+    }
+    static Object[] mapAll(Object[] a) { if (a == null) return null; Object[] r = a.clone(); for (int i = 0; i < r.length; i++) r[i] = mapObj(r[i]); return r; }
+    static boolean mentionsMapped(byte[] b) {
+        String s = new String(b, java.nio.charset.StandardCharsets.ISO_8859_1);
+        for (String[] m : CLASS_MAP) if (s.contains(m[0])) return true;
+        return false;
+    }
+
     static byte[] process(byte[] b, Map<String, Integer> done) {
         ClassReader cr = new ClassReader(b);
         ClassWriter cw = new ClassWriter(0);
+        final boolean remap = mentionsMapped(b);
+        if (remap) done.merge("classes using java.util.Locale$Category (now lab.Compat$LocaleCategory)", 1, Integer::sum);
         cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public FieldVisitor visitField(int acc, String n, String d, String s, Object v) { return super.visitField(acc, n, remap ? map(d) : d, remap ? map(s) : s, v); }
+            public void visitInnerClass(String n, String o, String in, int acc) {
+                if (remap && map(n) != n && !map(n).equals(n)) return;   // the JDK's own nested class: no longer referenced
+                super.visitInnerClass(n, o, in, acc);
+            }
             public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] e) {
-                MethodVisitor mv = super.visitMethod(acc, n, d, s, e);
+                MethodVisitor mv = super.visitMethod(acc, n, remap ? map(d) : d, remap ? map(s) : s, e);
+                if (remap) mv = new MethodVisitor(Opcodes.ASM9, mv) {
+                    public void visitFieldInsn(int op, String o, String n2, String d2) { super.visitFieldInsn(op, map(o), n2, map(d2)); }
+                    public void visitTypeInsn(int op, String t) { super.visitTypeInsn(op, map(t)); }
+                    public void visitLdcInsn(Object v) { super.visitLdcInsn(mapObj(v)); }
+                    public void visitMultiANewArrayInsn(String d2, int dims) { super.visitMultiANewArrayInsn(map(d2), dims); }
+                    public void visitFrame(int t, int nl, Object[] l, int ns, Object[] st) { super.visitFrame(t, nl, mapAll(l), ns, mapAll(st)); }
+                    public void visitLocalVariable(String n2, String d2, String s2, Label a, Label z, int i) { super.visitLocalVariable(n2, map(d2), map(s2), a, z, i); }
+                    public void visitTryCatchBlock(Label a, Label z, Label h, String t) { super.visitTryCatchBlock(a, z, h, map(t)); }
+                    public void visitInvokeDynamicInsn(String n2, String d2, Handle h, Object... args) { super.visitInvokeDynamicInsn(n2, map(d2), (Handle) mapObj(h), mapAll(args)); }
+                    public void visitMethodInsn(int op, String o, String n2, String d2, boolean itf) { super.visitMethodInsn(op, map(o), n2, map(d2), itf); }
+                };
                 return new MethodVisitor(Opcodes.ASM9, mv) {
                     public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
+                        if (remap) { owner = map(owner); desc = map(desc); }
                         if (isJdk(owner)) {
                             refs.add(owner + " " + name + " " + desc);
                             String hn = helperName(owner, name);

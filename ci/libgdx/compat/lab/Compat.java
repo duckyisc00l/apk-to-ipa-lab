@@ -34,4 +34,10 @@ public final class Compat {
         return b.toString();
     }
 
+    // ---- java.util.Locale.Category (Java 7): MobiVM's runtime has no such class. Rewrite points the type here. ----
+    public enum LocaleCategory { DISPLAY, FORMAT }
+    private static final Locale[] byCategory = new Locale[2];
+    public static Locale java_util_Locale__getDefault(LocaleCategory c) { Locale l = byCategory[c.ordinal()]; return l != null ? l : Locale.getDefault(); }
+    public static void java_util_Locale__setDefault(LocaleCategory c, Locale l) { if (l == null) throw new NullPointerException(); byCategory[c.ordinal()] = l; }
+
 }

@@ -100,7 +100,12 @@ public final class Attrs implements android.util.AttributeSet {
         if (ns == null) { if (map.containsKey(name)) return name; if (map.containsKey("app:" + name)) return "app:" + name; return "android:" + name; }
         return "app:" + name;
     }
-    private List<String> keys() { return new ArrayList<String>(map.keySet()); }
+    // keys by index (apps walk an AttributeSet by index): the map only ever gains keys, so a same-size copy is current
+    private String[] keys;
+    private List<String> keys() {
+        if (keys == null || keys.length != map.size()) keys = map.keySet().toArray(new String[0]);
+        return Arrays.asList(keys);
+    }
 
     // ---- AttributeSet ----
     public int getAttributeCount() { return map.size(); }
@@ -114,7 +119,7 @@ public final class Attrs implements android.util.AttributeSet {
     public String getPositionDescription() { return "<" + tag + ">"; }
     public int getAttributeNameResource(int i) {
         String k = keys().get(i); String n = getAttributeName(i);
-        if (k.startsWith("android:")) for (Map.Entry<Integer, String> e : Droid.res.androidAttrs.entrySet()) if (e.getValue().equals(n)) return e.getKey();
+        if (k.startsWith("android:")) { Integer id = Droid.res.androidAttrId(n); if (id != null) return id; }
         return Droid.res.id("attr", n);
     }
     public int getAttributeListValue(String ns, String name, String[] options, int def) {
