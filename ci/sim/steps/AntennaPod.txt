@@ -1,5 +1,5 @@
 # AntennaPod (Android-lite) in the iPhone Simulator: tabs (first and second visits), subscribe to a local feed,
-# download and play an episode, then the More sheet and scrolling Settings.
+# download and play an episode, then the More menu, Downloads and Settings from it, and scrolling Settings.
 # The app's perf probe logs launch to first frame, frame rate, stalls (split into the runtime's phases) and tap-to-frame
 # times (sim.md, "smoothness").
 serve fixtures/podcast 8765
@@ -50,12 +50,22 @@ shot playing
 ui playing
 tapon Home
 wait 2
+# from Subscriptions, so the only "Downloads" on screen is the menu's
+tapon Subscriptions
+wait 2
 tapon More
 wait 2
 shot more
-trytap Settings
+ui more
+tapon Downloads
+wait 2
+shot downloads
+tapon More
+wait 2
+tapon Settings
 wait 3
 shot settings
+ui settings
 swipe 50% 80% 50% 25%
 wait 1
 swipe 50% 25% 50% 80%
