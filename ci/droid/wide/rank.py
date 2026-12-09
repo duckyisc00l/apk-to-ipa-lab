@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Rank a wide survey: where each app stops, then (for apps on the Android-lite route) the survey ranker's crash,
+missing-feature and smoothness tables.
+    rank.py <results dir (one sub-dir per app, from wide/bench.sh)> <resolve.md or -> <out .md>"""
+import os, re, shutil, subprocess, sys, tempfile
+from collections import Counter, defaultdict
+
+root, resolve_md, out = sys.argv[1:4]
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def read(p):
+    try:
+        with open(p, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def kv(text):
+    d = {}
+    for l in text.splitlines():
+        k, s, v = l.partition("=")
+        if s:
+            d[k.strip()] = v.strip()
+    return d
+
+
+ENGINE_NAMES = {"native": "Java/Kotlin views", "native-compose": "Jetpack Compose"}
+DROID = ("native", "native-compose")
+apps, droid_dirs = [], []
+for name in sorted(os.listdir(root)):
+    d = os.path.join(root, name)
+    if not os.path.isdir(d):
+        continue
+    s = kv(read(os.path.join(d, "source.txt")))
+    a = {"name": name, "engine": s.get("engine", "?"), "src": s.get("src", "").split(":")[0], "secs": int(s.get("seconds", "0") or 0)}
+    a["libs"] = [l for l in read(os.path.join(d, "native-libs.txt")).split() if l]
+    gms = read(os.path.join(d, "gms.md"))
+    a["gms"] = [m.group(1) for m in re.finditer(r"^\| ([^|]+?) \| (?:not available|not mapped)", gms, re.M)]
+    if s.get("download") != "success":
+        a["stage"] = "download failed"
+    elif s.get("bundle") != "success":
+        a["stage"] = "couldn't make one APK"
+    elif a["engine"] not in DROID:
+        a["stage"] = "other engine (not this runtime)"
+    else:
+        a["stage"] = "droid"
+        droid_dirs.append(d)
+    apps.append(a)
+
+# the survey ranker reads the same per-app files; give it the apps on this route
+tmp = tempfile.mkdtemp()
+for d in droid_dirs:
+    os.symlink(os.path.abspath(d), os.path.join(tmp, os.path.basename(d)))
+survey_md = os.path.join(tmp, "_survey.md")
+if droid_dirs:
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "..", "survey", "rank.py"), tmp, survey_md], stdout=subprocess.DEVNULL)
+survey = read(survey_md)
+stages = {}
+for l in survey.splitlines():
+    m = re.match(r"\| ([^|]+?) \| [^|]* \| [^|]* \| ([^|]+?) \| ([^|]+?) \|$", l)
+    if m and m.group(1) != "App":
+        stages[m.group(1)] = (m.group(2), m.group(3))
+for a in apps:
+    if a["stage"] == "droid":
+        a["stage"], a["smooth"] = stages.get(a["name"], ("?", "?"))
+
+
+def bucket(st):
+    if st.endswith("clean"): return "screen shown, clean"
+    if "errors logged" in st: return "screen shown, errors logged"
+    return re.sub(r" \(\d+ views\)", "", st)
+
+
+n = len(apps)
+by_stage = Counter(bucket(a["stage"]) for a in apps)
+droid_n = sum(1 for a in apps if a["engine"] in DROID and a["stage"] not in ("download failed", "couldn't make one APK"))
+clean = by_stage.get("screen shown, clean", 0)
+shown = clean + by_stage.get("screen shown, errors logged", 0)
+L = [f"# Wide survey: {n} apps", ""]
+L += [f"Of the {droid_n} apps built with Android's own Java/Kotlin (this runtime's route), **{shown}** show a screen on the "
+      f"Linux bench ({round(100 * shown / max(droid_n, 1))}%) and **{clean}** run with no error logged ({round(100 * clean / max(droid_n, 1))}%).", ""]
+L += ["## Where apps stop", "", "| Stage | Apps |", "|---|---|"]
+order = ["screen shown, clean", "screen shown, errors logged", "ran", "crashed, nothing on screen", "runtime failed to start",
+         "headless didn't run", "prep failed", "other engine (not this runtime)", "couldn't make one APK", "download failed"]
+for k in sorted(by_stage, key=lambda k: order.index(k) if k in order else 99):
+    L.append(f"| {k} | {by_stage[k]} |")
+L += ["", "## What the apps are built with", ""]
+for e, c in Counter(a["engine"] for a in apps if a["stage"] not in ("download failed", "couldn't make one APK")).most_common():
+    names = sorted(a["name"] for a in apps if a["engine"] == e and e not in DROID)
+    L.append(f"- **{c}** {ENGINE_NAMES.get(e, e)}" + (f"  _({', '.join(names)})_" if names else ""))
+libs = defaultdict(set)
+for a in apps:
+    for l in a["libs"]:
+        libs[l].add(a["name"])
+if libs:
+    L += ["", "## Native code libraries the apps ship (by apps; the native-code work covers these)", ""]
+    for l, ns in sorted(libs.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:40]:
+        L.append(f"- **{len(ns)}** {l}  _({', '.join(sorted(ns)[:12])}{', …' if len(ns) > 12 else ''})_")
+g = defaultdict(set)
+for a in apps:
+    for f in a["gms"]:
+        g[f].add(a["name"])
+if g:
+    L += ["", "## Google checks flagged, not faked (by apps)", ""]
+    for f, ns in sorted(g.items(), key=lambda kv: -len(kv[1])):
+        L.append(f"- **{len(ns)}** {f}  _({', '.join(sorted(ns))})_")
+L += ["", "## Every app", "", "| App | Source | Built with | Result | Smoothness | Bench time |", "|---|---|---|---|---|---|"]
+for a in apps:
+    L.append(f"| {a['name']} | {a['src']} | {ENGINE_NAMES.get(a['engine'], a['engine'])} | {a['stage']} | {a.get('smooth', '')} | {a['secs']} s |")
+if resolve_md != "-" and os.path.exists(resolve_md):
+    r = read(resolve_md)
+    if "## Could not find" in r:
+        L += ["", r[r.index("## Could not find"):].strip()]
+if survey:
+    L += ["", "---", "", "# The apps on this runtime's route, in detail", ""] + survey.splitlines()[1:]
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(L) + "\n")
+shutil.rmtree(tmp, ignore_errors=True)
+print("\n".join(L[:30]))

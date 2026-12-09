@@ -1,0 +1,123 @@
+name: droid-wide
+# Wide survey: a few hundred popular apps, free from their makers' own sites, F-Droid, IzzyOnDroid or GitHub
+# releases (ci/droid/wide/apps.txt), each made one APK, checked for what it is built with, and the Java/Kotlin ones
+# run through the Android-lite translator on the Linux bench. Ranked to branch r-droid-wide.
+# A round starts when ci/droid/wide/round.txt changes on branch droid-wide (or by hand).
+on:
+  workflow_dispatch:
+    inputs:
+      only: { default: "", description: "space-separated app names (empty = all of apps.txt)" }
+  push:
+    branches: [droid-wide]
+    paths: [ci/droid/wide/round.txt]
+permissions:
+  contents: write
+concurrency:
+  group: droid-wide
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+  CHUNK: 4
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.r.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        env: { ONLY: "${{ inputs.only }}" }
+        run: |
+          [ -n "$ONLY" ] || ONLY=$(sed -n 's/^only:[[:space:]]*//p' ci/droid/wide/round.txt)
+          python3 -I ci/droid/wide/resolve.py ci/droid/wide/apps.txt resolved.json resolve.md $ONLY
+          cat resolve.md >> "$GITHUB_STEP_SUMMARY"
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          ok = json.load(open("resolved.json"))["ok"]
+          n = int(os.environ["CHUNK"])
+          print("chunks=" + json.dumps([{"i": i // n, "apps": json.dumps(ok[i:i + n])} for i in range(0, len(ok), n)]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: wide-resolve, path: resolve.md, retention-days: 7 }
+      - name: Warm the tool cache
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/rvm
+            /tmp/asm-*.jar
+            /tmp/sqlite-jdbc-*.jar
+            /tmp/slf4j-api-*.jar
+            /tmp/apktool.jar
+            /tmp/d2j-lab
+            /tmp/bundle-tools
+          key: droid-wide-tools-v1
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          G=https://maven-central.storage-download.googleapis.com/maven2
+          mkdir -p /tmp/rvm && curl -sSfL --retry 3 -o /tmp/rvm/dist.tgz $G/com/mobidevelop/robovm/robovm-dist/2.3.24/robovm-dist-2.3.24.tar.gz && tar xzf /tmp/rvm/dist.tgz -C /tmp/rvm && rm /tmp/rvm/dist.tgz
+          for a in asm asm-tree asm-analysis; do curl -sSfL --retry 3 -o /tmp/$a-9.7.jar $G/org/ow2/asm/$a/9.7/$a-9.7.jar; done
+          curl -sSfL --retry 3 -o /tmp/sqlite-jdbc-3.47.1.0.jar $G/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar
+          curl -sSfL --retry 3 -o /tmp/slf4j-api-2.0.16.jar $G/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar
+          gh release download -R iBotPeaches/Apktool -p 'apktool_*.jar' -O /tmp/apktool.jar --clobber
+          mkdir -p /tmp/d2j-lab && gh release download -R ThexXTURBOXx/dex2jar -p '*.zip' -D /tmp/d2j-lab/zip --clobber
+          ci/bundle/tools.sh
+  bench:
+    needs: resolve
+    if: needs.resolve.outputs.chunks != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        chunk: ${{ fromJSON(needs.resolve.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /tmp/rvm
+            /tmp/asm-*.jar
+            /tmp/sqlite-jdbc-*.jar
+            /tmp/slf4j-api-*.jar
+            /tmp/apktool.jar
+            /tmp/d2j-lab
+            /tmp/bundle-tools
+          key: droid-wide-tools-v1
+      - run: pip install --quiet cairosvg pillow && ci/bundle/tools.sh > /dev/null
+      - name: Bench this share of the apps
+        env: { APPS: "${{ matrix.chunk.apps }}" }
+        run: |
+          echo "$APPS" > /tmp/chunk.json
+          ci/droid/wide/bench.sh /tmp/chunk.json results
+          du -sh results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "wide-${{ matrix.chunk.i }}", path: results, retention-days: 7 }
+  rank:
+    needs: [resolve, bench]
+    if: always() && needs.resolve.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "wide-*", path: /tmp/a }
+      - name: Rank
+        run: |
+          mkdir -p /tmp/s
+          for d in /tmp/a/wide-*/; do [ "$d" = /tmp/a/wide-resolve/ ] || cp -r "$d". /tmp/s/; done
+          python3 ci/droid/wide/rank.py /tmp/s /tmp/a/wide-resolve/resolve.md /tmp/wide.md
+          cat /tmp/wide.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to branch r-droid-wide
+        run: |
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-wide && git rm -rfq . && rm -rf ci .github
+          cp /tmp/wide.md README.md
+          # small per-app results (no screenshots) so later rounds can be compared
+          mkdir -p apps && (cd /tmp/s && find . \( -name "*.png" -o -name "*.log" \) -delete && cp -r . "$GITHUB_WORKSPACE/apps/")
+          git add -A && git commit -qm "droid wide ${{ github.run_number }}" && git push -f origin r-droid-wide
