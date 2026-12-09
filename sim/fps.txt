@@ -1,0 +1,15 @@
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:26:9: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+24 |     if let p = prev {
+25 |         var diff = 0
+26 |         for i in stride(from: 0, to: px.count, by: 4) where abs(Int(px[i]) - Int(p[i])) + abs(Int(px[i + 1]) - Int(p[i + 1])) > 6 { diff += 1 }
+   |         `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+27 |         if diff > 2 { perSecond[Int(t), default: 0] += 1 }
+28 |     }
