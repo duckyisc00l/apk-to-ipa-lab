@@ -65,11 +65,37 @@ final class CgCanvas implements NCanvas {
     }
 
     // ---- text: Roboto (bundled), like Android; missing glyphs fall back through iOS's font cascade ----
-    static UIFont font(float sizePx, boolean bold, float density) {
+    // fonts, attribute sets and line widths are asked for over and over while lists lay out and draw: each costs a
+    // trip into UIKit, so keep them (bounded; text sizes and colours in an app are few)
+    private static final Map<Long, UIFont> FONTS = new HashMap<Long, UIFont>();
+    private static final Map<Long, NSAttributedStringAttributes> ATTRS = new HashMap<Long, NSAttributedStringAttributes>();
+    private static long fkey(float sizePx, boolean bold, float density) { return ((long) Float.floatToIntBits(sizePx / density) << 1) | (bold ? 1 : 0); }
+    static synchronized UIFont font(float sizePx, boolean bold, float density) {
+        long k = fkey(sizePx, bold, density);
+        UIFont f = FONTS.get(k);
+        if (f != null) return f;
         float pt = sizePx / density;
-        UIFont f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Regular", pt);
-        return f != null ? f : bold ? UIFont.getBoldSystemFont(pt) : UIFont.getSystemFont(pt);
+        f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Regular", pt);
+        if (f == null) f = bold ? UIFont.getBoldSystemFont(pt) : UIFont.getSystemFont(pt);
+        if (FONTS.size() < 256) FONTS.put(k, f);
+        return f;
     }
+    private static synchronized NSAttributedStringAttributes attrs(float sizePx, boolean bold, int argb, float density) {
+        long k = fkey(sizePx, bold, density) * 31 + argb;
+        NSAttributedStringAttributes a = ATTRS.get(k);
+        if (a == null) {
+            a = new NSAttributedStringAttributes(); a.setFont(font(sizePx, bold, density)); a.setForegroundColor(ui(argb));
+            if (ATTRS.size() < 512) ATTRS.put(k, a);
+        }
+        return a;
+    }
+    private static final class WKey {
+        final String s; final int z; final boolean b; final int h;
+        WKey(String s, float z, boolean b) { this.s = s; this.z = Float.floatToIntBits(z); this.b = b; h = (s.hashCode() * 31 + this.z) * 2 + (b ? 1 : 0); }
+        @Override public int hashCode() { return h; }
+        @Override public boolean equals(Object o) { if (!(o instanceof WKey)) return false; WKey k = (WKey) o; return k.h == h && k.z == z && k.b == b && k.s.equals(s); }
+    }
+    private static final Map<WKey, Float> WIDTHS = new HashMap<WKey, Float>();
     private static final Map<Integer, UIColor> COLORS = new HashMap<Integer, UIColor>();
     static UIColor ui(int argb) {
         UIColor c = COLORS.get(argb);
@@ -77,14 +103,16 @@ final class CgCanvas implements NCanvas {
         return c;
     }
     static NSAttributedString str(String s, float sizePx, boolean bold, int argb, float density) {
-        NSAttributedStringAttributes a = new NSAttributedStringAttributes();
-        a.setFont(font(sizePx, bold, density)); a.setForegroundColor(ui(argb));
-        return new NSAttributedString(s, a);
+        return new NSAttributedString(s, attrs(sizePx, bold, argb, density));
     }
     /** width in px of one line */
     static float width(String s, float sizePx, boolean bold, float density) {
         if (s.isEmpty()) return 0;
-        return (float) str(s, sizePx, bold, 0xFF000000, density).getSize().getWidth() * density;
+        WKey k = new WKey(s, sizePx, bold);
+        synchronized (WIDTHS) { Float w = WIDTHS.get(k); if (w != null) return w; }
+        float w = (float) str(s, sizePx, bold, 0xFF000000, density).getSize().getWidth() * density;
+        synchronized (WIDTHS) { if (WIDTHS.size() >= 8192) WIDTHS.clear(); WIDTHS.put(k, w); }
+        return w;
     }
     public void text(String s, float x, float y, float size, boolean bold, int argb, int align) {
         if (s == null || s.isEmpty()) return;

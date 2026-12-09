@@ -138,8 +138,9 @@ public final class Painter {
                 if (m.width(cand, size, bold) <= maxW || line.isEmpty() && m.width(word, size, bold) <= maxW) { line = cand; continue; }
                 if (!line.isEmpty()) { out.add(line); line = ""; }
                 while (m.width(word, size, bold) > maxW && word.length() > 1) {   // a word longer than the line: break it
-                    int cut = word.length() - 1;
-                    while (cut > 1 && m.width(word.substring(0, cut), size, bold) > maxW) cut--;
+                    int lo = 1, hi = word.length() - 1;   // longest piece that fits, found by halving rather than one letter at a time
+                    while (lo < hi) { int mid = (lo + hi + 1) >>> 1; if (m.width(word.substring(0, mid), size, bold) <= maxW) lo = mid; else hi = mid - 1; }
+                    int cut = lo;
                     out.add(word.substring(0, cut)); word = word.substring(cut);
                 }
                 line = word;
@@ -149,7 +150,11 @@ public final class Painter {
         if (out.size() > maxLines && maxLines > 0) {
             List<String> cut = new ArrayList<String>(out.subList(0, maxLines));
             String last = cut.get(maxLines - 1);
-            while (!last.isEmpty() && m.width(last + "…", size, bold) > maxW) last = last.substring(0, last.length() - 1);
+            if (m.width(last + "…", size, bold) > maxW) {
+                int lo = 0, hi = last.length() - 1;
+                while (lo < hi) { int mid = (lo + hi + 1) >>> 1; if (m.width(last.substring(0, mid) + "…", size, bold) <= maxW) lo = mid; else hi = mid - 1; }
+                last = last.substring(0, lo);
+            }
             cut.set(maxLines - 1, last + "…");
             return cut;
         }
