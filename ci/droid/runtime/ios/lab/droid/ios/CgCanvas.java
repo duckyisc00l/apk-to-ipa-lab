@@ -122,10 +122,15 @@ final class CgCanvas implements NCanvas {
             try { Thread.sleep(2000); } catch (InterruptedException e) { return; }
             long t0 = System.nanoTime();
             try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
+                StringBuilder each = IosPerf.ON ? new StringBuilder() : null;
                 for (boolean bold : new boolean[] { false, true })
-                    for (String w : WARM) new NSAttributedString(w, attrs(14 * density, bold, 0xFF000000, density)).getSize();
+                    for (int i = 0; i < WARM.length; i++) {
+                        long t1 = System.nanoTime();
+                        new NSAttributedString(WARM[i], attrs(14 * density, bold, 0xFF000000, density)).getSize();
+                        if (each != null) each.append(' ').append((System.nanoTime() - t1) / 1000000);
+                    }
+                if (IosPerf.ON) Droid.be.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background), each ms:" + each);
             } catch (Throwable e) { return; }
-            if (IosPerf.ON) Droid.be.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background)");
         } }, "lab-font-warm");
         t.setDaemon(true); t.setPriority(Thread.MIN_PRIORITY); t.start();
     }

@@ -162,7 +162,30 @@ public final class Painter {
     }
 
     /** Backend.measureText for any backend: {width, height} in px */
+    // TextView measures each label several times (its own wrap and line checks, then again whenever ConstraintLayout or
+    // LinearLayout tries another width), and wrapping asks the width of every word prefix: keep the answers (bounded)
+    private static final class MKey {
+        final String t; final int z, w, l; final boolean b; final Width m; final int h;
+        MKey(String t, float z, boolean b, int w, int l, Width m) { this.t = t; this.z = Float.floatToIntBits(z); this.b = b; this.w = w; this.l = l; this.m = m; h = ((t.hashCode() * 31 + this.z) * 31 + w) * 31 + l * 2 + (b ? 1 : 0); }
+        @Override public int hashCode() { return h; }
+        @Override public boolean equals(Object o) { if (!(o instanceof MKey)) return false; MKey k = (MKey) o; return k.h == h && k.z == z && k.w == w && k.l == l && k.b == b && k.m == m && k.t.equals(t); }
+    }
+    private static final java.util.HashMap<MKey, float[]> MEASURED = new java.util.HashMap<MKey, float[]>();
     public static float[] measure(String text, float size, boolean bold, int maxW, int maxLines, Width m) {
+        MKey k = new MKey(text, size, bold, maxW, maxLines, m);
+        float[] r;
+        synchronized (MEASURED) { r = MEASURED.get(k); }
+        if (r == null) {
+            r = measure0(text, size, bold, maxW, maxLines, m);
+            synchronized (MEASURED) { if (MEASURED.size() >= 4096) MEASURED.clear(); MEASURED.put(k, r); }
+        }
+        return new float[] { r[0], r[1] };
+    }
+    private static float[] measure0(String text, float size, boolean bold, int maxW, int maxLines, Width m) {
+        if (text.indexOf('\n') < 0 && !text.startsWith(" ")) {   // one line that fits (most labels): one width instead of one per word
+            float w = m.width(text, size, bold);
+            if (w <= maxW) return new float[] { (float) Math.ceil(w), (float) Math.ceil(size * LINE) };
+        }
         List<String> lines = wrap(text, size, bold, maxW, maxLines, m);
         float w = 0; for (String l : lines) w = Math.max(w, m.width(l, size, bold));
         return new float[] { (float) Math.ceil(Math.min(w, maxW)), (float) Math.ceil(lines.size() * size * LINE) };
