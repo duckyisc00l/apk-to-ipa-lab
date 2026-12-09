@@ -48,7 +48,9 @@ public abstract class Context {
     /** activities (and contexts made from them) can show UI; the Application cannot */
     public boolean isUiContext() { Context c = this; while (c instanceof ContextWrapper) { if (c instanceof android.app.Activity) return true; Context b = ((ContextWrapper) c).getBaseContext(); if (b == c) break; c = b; } return c instanceof android.app.Activity; }
     public Context getApplicationContext() { return Droid.app; }
-    public ApplicationInfo getApplicationInfo() { return getPackageManager().lab$appInfo(); }
+    // one shared object, as on Android: views ask for it while measuring (right-to-left support, target SDK)
+    private static volatile ApplicationInfo sAppInfo;
+    public ApplicationInfo getApplicationInfo() { ApplicationInfo a = sAppInfo; if (a == null) sAppInfo = a = getPackageManager().lab$appInfo(); return a; }
     public PackageManager getPackageManager() { return PackageManager.lab$get(); }
     public ContentResolver getContentResolver() { return ContentResolver.lab$get(); }
     public Looper getMainLooper() { return Looper.getMainLooper(); }

@@ -123,7 +123,7 @@ public class Canvas {
     public void drawCircle(float cx, float cy, float r, Paint p) { mNc.oval(cx - r, cy - r, cx + r, cy + r, color(p), style(p), sw(p)); }
     public void drawOval(float l, float t, float r, float b, Paint p) { mNc.oval(l, t, r, b, color(p), style(p), sw(p)); }
     public void drawOval(RectF r, Paint p) { drawOval(r.left, r.top, r.right, r.bottom, p); }
-    public void drawArc(float l, float t, float r, float b, float start, float sweep, boolean useCenter, Paint p) { mNc.arc(l, t, r, b, start, sweep, useCenter, color(p), style(p), sw(p)); }
+    public void drawArc(float l, float t, float r, float b, float start, float sweep, boolean useCenter, Paint p) { if (sweep == 0) return; /* Android draws nothing for an empty arc, even with round caps */ mNc.arc(l, t, r, b, start, sweep, useCenter, color(p), style(p), sw(p)); }
     public void drawArc(RectF o, float start, float sweep, boolean useCenter, Paint p) { drawArc(o.left, o.top, o.right, o.bottom, start, sweep, useCenter, p); }
     public void drawLine(float x1, float y1, float x2, float y2, Paint p) { mNc.line(x1, y1, x2, y2, color(p), sw(p), p.mCap == Paint.Cap.ROUND); }
     public void drawLines(float[] pts, int off, int count, Paint p) { for (int i = off; i + 3 < off + count; i += 4) drawLine(pts[i], pts[i + 1], pts[i + 2], pts[i + 3], p); }

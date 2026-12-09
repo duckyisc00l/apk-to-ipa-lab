@@ -35,6 +35,8 @@ public interface Audio {
     }
     interface Failure { void failed(String why); }
     Player openPlayer(String pathOrUrl);
+    /** a local file's length in ms from the platform's media framework, or -1 when it can't tell (callers then read MP3 frames) */
+    int fileDuration(String path);
 
     /** a decoder for compressed audio packets (MP3, AAC...), for android.media.MediaCodec */
     interface Decoder {

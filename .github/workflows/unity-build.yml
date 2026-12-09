@@ -24,8 +24,10 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-      - name: Free disk space
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+      - name: Disk space
+        # no clean-up: ubuntu-24.04 runners now have a 145 GB disk with ~85 GB free (December 2026); deleting
+        # dotnet/android/ghc took 1.5-2.5 min for space Unity (~10 GB with the project) never needed
+        run: df -h / | tail -1
       - name: Get the project (branch)
         if: inputs.branch != ''
         uses: actions/checkout@v4
@@ -55,11 +57,13 @@ jobs:
             library-${{ inputs.name }}-${{ env.UNITY_VERSION }}-${{ hashFiles('proj/Packages/manifest.json') }}-
             library-${{ inputs.name }}-${{ env.UNITY_VERSION }}-
       - name: Install Unity (first try; Hub often crashes on its first start)
+        id: unity1
         continue-on-error: true
         timeout-minutes: 8
         uses: RageAgainstThePixel/unity-setup@v2
         with: { unity-version: "${{ env.UNITY_VERSION }}", build-targets: iOS, version-file: None, hub-version: 3.12.1, auto-update-hub: false, cache-installation: true }
       - name: Install Unity (retry)
+        if: steps.unity1.outcome == 'failure'   # it re-ran a working install every time (1.5-3.5 min)
         uses: RageAgainstThePixel/unity-setup@v2
         with: { unity-version: "${{ env.UNITY_VERSION }}", build-targets: iOS, version-file: None, hub-version: 3.12.1, auto-update-hub: false, cache-installation: true }
       - name: Activate Unity Personal license

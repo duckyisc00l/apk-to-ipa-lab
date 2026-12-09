@@ -1,5 +1,8 @@
-# AntennaPod (Android-lite) in the iPhone Simulator: tabs, the More sheet, and scrolling Settings.
-# The app's perf probe logs launch to first frame, frame rate, missed frames and tap-to-frame times (sim.md, "smoothness").
+# AntennaPod (Android-lite) in the iPhone Simulator: tabs (first and second visits), subscribe to a local feed,
+# download and play an episode, then the More menu, Downloads and Settings from it, and scrolling Settings.
+# The app's perf probe logs launch to first frame, frame rate, stalls (split into the runtime's phases) and tap-to-frame
+# times (sim.md, "smoothness").
+serve fixtures/podcast 8765
 wait 12
 trytap Allow
 shot home
@@ -13,24 +16,57 @@ wait 2
 shot subscriptions
 tapon Home
 wait 1
+# second visits: the screens already exist
+tapon Queue
+wait 1
+tapon Inbox
+wait 1
+tapon Subscriptions
+wait 2
+tapon Add podcast
+wait 3
+ui add
+tapon Add podcast by RSS address
+wait 2
+ui rss
+trytap RSS address
+type http://127.0.0.1:8765/feed.xml
+wait 1
+tapon Confirm
+wait 15
+shot feed
+ui feed
+tapon Subscribe
+wait 6
+shot subscribed
+ui subscribed
+trytap Download
+wait 8
+shot downloaded
+ui downloaded
+trytap Play
+wait 6
+shot playing
+ui playing
+tapon Home
+wait 2
+# from Subscriptions, so the only "Downloads" on screen is the menu's
+tapon Subscriptions
+wait 2
 tapon More
 wait 2
 shot more
-trytap Settings
+ui more
+tapon Downloads
+wait 2
+shot downloads
+tapon More
+wait 2
+tapon Settings
 wait 3
 shot settings
-swipe 50% 80% 50% 25%
-wait 1
+ui settings
 swipe 50% 80% 50% 25%
 wait 1
 swipe 50% 25% 50% 80%
 wait 1
-swipe 50% 25% 50% 80%
-wait 1
-trytap User interface
-wait 2
-swipe 50% 80% 50% 30%
-wait 1
-swipe 50% 30% 50% 80%
-wait 1
-shot ui-settings

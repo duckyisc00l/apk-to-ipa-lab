@@ -12,7 +12,8 @@ import java.util.zip.*;
 public class Rewrite {
     static class Info { String sup; String[] ifs; Set<String> methods = new HashSet<>(); boolean iface; }
     static Map<String, Info> rt = new HashMap<>();
-    static Map<String, String> helpers = new HashMap<>();   // "owner.name.desc" of the missing call -> helper desc
+    static Map<String, Info> app = new HashMap<>();   // the app's own classes, to follow a call through them to a JDK supertype
+    static Map<String, String> helpers = new HashMap<>();   // helper name + desc -> the class that holds it (lab/Compat, lab/j8/J8)
     static Map<String, Integer> missing = new TreeMap<>();   // missing call -> count
     static Map<String, Integer> missingClass = new TreeMap<>();
     static Set<String> refs = new TreeSet<>();
@@ -29,7 +30,7 @@ public class Rewrite {
     // 1 present, 0 missing, -1 unknown (hierarchy leaves the rt)
     static int has(String owner, String name, String desc, Set<String> seen) {
         if (!seen.add(owner)) return 0;
-        Info i = rt.get(owner);
+        Info i = rt.get(owner); if (i == null) i = app.get(owner);
         if (i == null) return -1;
         if (i.methods.contains(name + desc)) return 1;
         boolean unknown = false;
@@ -46,14 +47,24 @@ public class Rewrite {
                 if (en.getName().endsWith(".class")) rt.put(en.getName().replace(".class", ""), read(z.getInputStream(en).readAllBytes()));
             }
         }
-        // helpers in lab.Compat
-        try (InputStream in = Rewrite.class.getResourceAsStream("/lab/Compat.class")) {
-            new ClassReader(in).accept(new ClassVisitor(Opcodes.ASM9) {
-                public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] e) {
-                    if ((acc & Opcodes.ACC_STATIC) != 0 && n.contains("__")) helpers.put(n, d);
-                    return null;
-                }
-            }, ClassReader.SKIP_CODE);
+        // helpers in lab.Compat and lab.j8.J8
+        for (final String hc : new String[] { "lab/Compat", "lab/j8/J8" })
+            try (InputStream in = Rewrite.class.getResourceAsStream("/" + hc + ".class")) {
+                if (in == null) continue;
+                new ClassReader(in).accept(new ClassVisitor(Opcodes.ASM9) {
+                    public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] e) {
+                        if ((acc & Opcodes.ACC_STATIC) != 0 && n.contains("__")) helpers.put(n + d, hc);
+                        return null;
+                    }
+                }, ClassReader.SKIP_CODE);
+            }
+        // the app's own class tree (after the class map, so supertypes read as the stand-ins)
+        try (ZipFile z = new ZipFile(a[1])) {
+            for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements();) {
+                ZipEntry en = e.nextElement();
+                if (!en.getName().endsWith(".class")) continue;
+                try { Info i = read(z.getInputStream(en).readAllBytes()); i.sup = map(i.sup); for (int k = 0; k < i.ifs.length; k++) i.ifs[k] = map(i.ifs[k]); app.put(en.getName().replace(".class", ""), i); } catch (RuntimeException ignored) { }
+            }
         }
         write = a.length > 4;
         int rewritten = 0;
@@ -62,13 +73,24 @@ public class Rewrite {
         try (ZipFile z = new ZipFile(a[1])) {
             for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements();) {
                 ZipEntry en = e.nextElement(); byte[] b = z.getInputStream(en).readAllBytes();
-                if (en.getName().endsWith(".class") && !en.getName().equals("lab/Compat.class")) b = process(b, done);
+                if (en.getName().startsWith("lab/Compat") || en.getName().startsWith("lab/j8/")) continue;   // written below, current
+                if (en.getName().endsWith(".class")) b = process(b, done);
                 if (write) { out.putNextEntry(new ZipEntry(en.getName())); out.write(b); out.closeEntry(); }
             }
         }
         if (write) {
-            try (InputStream in = Rewrite.class.getResourceAsStream("/lab/Compat.class")) {
-                out.putNextEntry(new ZipEntry("lab/Compat.class")); out.write(in.readAllBytes()); out.closeEntry();
+            // every class under lab/ next to this tool (lab.Compat and the lab.j8 stand-ins), so apps carry what they now call
+            File base = new File(Rewrite.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            List<File> todo = new ArrayList<>(Collections.singletonList(new File(base, "lab")));
+            while (!todo.isEmpty()) {
+                File f = todo.remove(todo.size() - 1);
+                File[] kids = f.listFiles(); if (kids == null) continue;
+                for (File k : kids) {
+                    if (k.isDirectory()) { todo.add(k); continue; }
+                    if (!k.getName().endsWith(".class")) continue;
+                    String name = base.toURI().relativize(k.toURI()).getPath();
+                    out.putNextEntry(new ZipEntry(name)); out.write(java.nio.file.Files.readAllBytes(k.toPath())); out.closeEntry();
+                }
             }
             out.close();
         }
@@ -85,24 +107,87 @@ public class Rewrite {
 
     static String helperName(String owner, String name) { return owner.replace('/', '_') + "__" + name; }
 
+    // JDK classes MobiVM's runtime lacks, replaced by stand-ins in lab.Compat (every mention: types, descriptors, frames)
+    // (prefixes: java/util/Optional covers OptionalInt, java/util/Spliterator covers Spliterators and Spliterator$OfInt)
+    static final String[][] CLASS_MAP = {
+        { "java/util/Locale$Category", "lab/Compat$LocaleCategory" },
+        { "java/util/function/", "lab/j8/function/" }, { "java/util/stream/", "lab/j8/stream/" },
+        { "java/util/Optional", "lab/j8/Optional" }, { "java/util/StringJoiner", "lab/j8/StringJoiner" },
+        { "java/util/Spliterator", "lab/j8/Spliterator" }, { "java/util/PrimitiveIterator", "lab/j8/PrimitiveIterator" } };
+    static String map(String s) {
+        if (s == null) return null;
+        for (String[] m : CLASS_MAP) if (s.contains(m[0])) s = s.replace(m[0], m[1]);
+        return s;
+    }
+    static Object mapObj(Object o) {
+        if (o instanceof String) return map((String) o);
+        if (o instanceof Type) return Type.getType(map(((Type) o).getDescriptor()));
+        if (o instanceof Handle) { Handle h = (Handle) o; return new Handle(h.getTag(), map(h.getOwner()), h.getName(), map(h.getDesc()), h.isInterface()); }
+        return o;
+    }
+    static Object[] mapAll(Object[] a) { if (a == null) return null; Object[] r = a.clone(); for (int i = 0; i < r.length; i++) r[i] = mapObj(r[i]); return r; }
+    static boolean mentionsMapped(byte[] b) {
+        String s = new String(b, java.nio.charset.StandardCharsets.ISO_8859_1);
+        for (String[] m : CLASS_MAP) if (s.contains(m[0])) return true;
+        return false;
+    }
+
     static byte[] process(byte[] b, Map<String, Integer> done) {
         ClassReader cr = new ClassReader(b);
         ClassWriter cw = new ClassWriter(0);
+        final boolean remap = mentionsMapped(b);
+        if (remap) done.merge("classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; Locale$Category: lab.Compat)", 1, Integer::sum);
         cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public void visit(int v, int acc, String n, String sig, String sup, String[] ifs) {
+                if (remap) { sig = map(sig); sup = map(sup); if (ifs != null) { ifs = ifs.clone(); for (int i = 0; i < ifs.length; i++) ifs[i] = map(ifs[i]); } }
+                super.visit(v, acc, n, sig, sup, ifs);
+            }
+            public FieldVisitor visitField(int acc, String n, String d, String s, Object v) { return super.visitField(acc, n, remap ? map(d) : d, remap ? map(s) : s, v); }
+            public void visitInnerClass(String n, String o, String in, int acc) {
+                if (remap && map(n) != n && !map(n).equals(n)) return;   // the JDK's own nested class: no longer referenced
+                super.visitInnerClass(n, o, in, acc);
+            }
             public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] e) {
-                MethodVisitor mv = super.visitMethod(acc, n, d, s, e);
+                MethodVisitor mv = super.visitMethod(acc, n, remap ? map(d) : d, remap ? map(s) : s, e);
+                if (remap) mv = new MethodVisitor(Opcodes.ASM9, mv) {
+                    public void visitFieldInsn(int op, String o, String n2, String d2) { super.visitFieldInsn(op, map(o), n2, map(d2)); }
+                    public void visitTypeInsn(int op, String t) { super.visitTypeInsn(op, map(t)); }
+                    public void visitLdcInsn(Object v) { super.visitLdcInsn(mapObj(v)); }
+                    public void visitMultiANewArrayInsn(String d2, int dims) { super.visitMultiANewArrayInsn(map(d2), dims); }
+                    public void visitFrame(int t, int nl, Object[] l, int ns, Object[] st) { super.visitFrame(t, nl, mapAll(l), ns, mapAll(st)); }
+                    public void visitLocalVariable(String n2, String d2, String s2, Label a, Label z, int i) { super.visitLocalVariable(n2, map(d2), map(s2), a, z, i); }
+                    public void visitTryCatchBlock(Label a, Label z, Label h, String t) { super.visitTryCatchBlock(a, z, h, map(t)); }
+                    public void visitInvokeDynamicInsn(String n2, String d2, Handle h, Object... args) { super.visitInvokeDynamicInsn(n2, map(d2), (Handle) mapObj(h), mapAll(args)); }
+                    public void visitMethodInsn(int op, String o, String n2, String d2, boolean itf) { super.visitMethodInsn(op, map(o), n2, map(d2), itf); }
+                };
                 return new MethodVisitor(Opcodes.ASM9, mv) {
                     public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
-                        if (isJdk(owner)) {
-                            refs.add(owner + " " + name + " " + desc);
+                        if (remap) { owner = map(owner); desc = map(desc); }
+                        if (isJdk(owner) || op != Opcodes.INVOKESTATIC && app.containsKey(owner)) {
+                            boolean jdk = isJdk(owner);
+                            if (jdk) refs.add(owner + " " + name + " " + desc);
                             String hn = helperName(owner, name);
                             String hd = op == Opcodes.INVOKESTATIC ? desc : "(L" + owner + ";" + desc.substring(1);
                             String what = owner + "." + name + desc;
-                            boolean absent = rt.containsKey(owner) && has(owner, name, desc, new HashSet<>()) == 0;
+                            boolean absent = (rt.containsKey(owner) || app.containsKey(owner)) && has(owner, name, desc, new HashSet<>()) == 0;
+                            String hc = jdk ? helpers.get(hn + hd) : null;
+                            // a call through a subtype (ArrayList.forEach, an app's HashMap subclass .merge): the helper of the
+                            // JDK supertype that declares it, when the method is nowhere in the class tree
+                            if (hc == null && absent && op != Opcodes.INVOKESTATIC) {
+                                Deque<String> q = new ArrayDeque<>(); Set<String> seen = new HashSet<>(); q.add(owner);
+                                while (!q.isEmpty() && hc == null) {
+                                    String c = q.poll(); if (!seen.add(c)) continue;
+                                    if (isJdk(c) && !c.equals(owner)) { String d2 = "(L" + c + ";" + desc.substring(1); String h2 = helpers.get(helperName(c, name) + d2); if (h2 != null) { hc = h2; hn = helperName(c, name); hd = d2; break; } }
+                                    Info i = rt.containsKey(c) ? rt.get(c) : app.get(c); if (i == null) continue;
+                                    q.addAll(Arrays.asList(i.ifs)); if (i.sup != null) q.add(i.sup);
+                                }
+                            }
                             // a helper is used whenever there is one: MobiVM can lack a method its rt jar lists (Locale.forLanguageTag)
-                            if (hd.equals(helpers.get(hn))) {
+                            if (hc != null) {
                                 done.merge(what + (absent ? "" : " (in the rt jar, but missing at run time)"), 1, Integer::sum);
-                                if (write) { super.visitMethodInsn(Opcodes.INVOKESTATIC, "lab/Compat", hn, hd, false); return; }
+                                if (write) { super.visitMethodInsn(Opcodes.INVOKESTATIC, hc, hn, hd, false); return; }
+                            } else if (!jdk) {
+                                // an app class: nothing to say unless the call can't be found anywhere
                             } else if (!rt.containsKey(owner)) {
                                 if (!owner.startsWith("java/lang/invoke/")) missingClass.merge(owner, 1, Integer::sum);
                             } else if (absent) missing.merge(what, 1, Integer::sum);

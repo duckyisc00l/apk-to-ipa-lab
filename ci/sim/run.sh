@@ -4,7 +4,7 @@
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
 #   tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
-#   ui NAME (save the accessibility tree, list its texts) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
+#   ui NAME (save the accessibility tree, list its texts) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
 # sim-sheet.png). Exit 0 only if the app is still running at the end and every step and expect passed.
@@ -188,6 +188,9 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         type) RUN "type \"$arg\"" axe type "$arg" --udid "$UDID";;
         key) RUN "key $arg" axe key "$(KEY "$a")" --udid "$UDID";;
         wait) sleep "$a";;
+        serve)   # serve a folder of ci/sim (test fixtures, e.g. a podcast feed) on 127.0.0.1:PORT; the Simulator shares the Mac's network
+          python3 -m http.server "${b:-8765}" --bind 127.0.0.1 --directory "$HERE/$a" > "$OUT/serve.log" 2>&1 & SRV=$!
+          sleep 1; echo "serve $a on port ${b:-8765}" >> "$OUT/sim.md";;
         relaunch) timeout 60 xcrun simctl terminate "$UDID" "$BID" > /dev/null 2>&1; sleep 2   # quit and start again: do saves survive?
           RUN "relaunch" xcrun simctl launch "$UDID" "$BID";;
         shot) xcrun simctl io "$UDID" screenshot "$OUT/sim-$a.png" > /dev/null 2>&1 && echo "shot $a" >> "$OUT/sim.md";;
@@ -206,6 +209,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
       esac
     done 3< "$STEPS"
     sleep 1; kill -INT $REC 2>/dev/null; wait $REC 2>/dev/null; rm -f "$OUT/ui-now.json"
+    [ -n "${SRV:-}" ] && kill "$SRV" 2>/dev/null
     PH "steps done"
     # recording -> frames (AVFoundation, through a small Swift script: no ffmpeg on GitHub's Macs) -> GIF + contact sheet.
     # The full-size .mov is too big to keep (180 MB for a few minutes): a small .mp4 copy is kept instead.

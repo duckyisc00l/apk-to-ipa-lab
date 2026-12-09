@@ -219,6 +219,12 @@ public class View implements Drawable.Callback {
     protected View lab$findTag(Object tag) { return tag != null && tag.equals(mTag) ? this : null; }
 
     // ---- layout params, padding ----
+    /** Android resolves start/end in layout params (margins, ConstraintLayout's start/end constraints) when they are set
+     *  or the view is attached; this runtime is always left-to-right, so once, when they are set, is enough */
+    static void lab$resolveLp(ViewGroup.LayoutParams p) {
+        if (p == null || p.getClass() == ViewGroup.LayoutParams.class || p.getClass() == ViewGroup.MarginLayoutParams.class) return;
+        try { p.resolveLayoutDirection(LAYOUT_DIRECTION_LTR); } catch (Throwable t) { Droid.report("resolveLayoutDirection", t); }
+    }
     public ViewGroup.LayoutParams getLayoutParams() { return mLayoutParams; }
     public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; lab$resolvedParams = null; lab$resolveParams(); requestLayout(); }
     // as Android's resolveLayoutParams: layout params turn start/end into left/right for the view's direction
@@ -455,6 +461,8 @@ public class View implements Drawable.Callback {
     // after one small change only re-measures the path from that view to the window (not the whole screen)
     private boolean lab$measureDirty = true, lab$layoutRequired = true, lab$laidOutOnce;
     private int lab$oldWSpec = Integer.MIN_VALUE, lab$oldHSpec = Integer.MIN_VALUE;
+    /** lab: measured at least once (a window root that hasn't been is new) */
+    public final boolean lab$wasMeasured() { return lab$measuredOnce; }
     public final void measure(int widthMeasureSpec, int heightMeasureSpec) {
         boolean fresh = !lab$measuredOnce;
         if (fresh) { lab$measuredOnce = true; Droid.freshMeasures++; }
@@ -464,9 +472,10 @@ public class View implements Drawable.Callback {
         lab$measureDirty = false;   // cleared first: a request made while measuring (by this view or a child) holds for the next pass
         lab$oldWSpec = widthMeasureSpec; lab$oldHSpec = heightMeasureSpec;
         lab$layoutRequired = true;
-        onMeasure(widthMeasureSpec, heightMeasureSpec);
+        if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onMeasure(widthMeasureSpec, heightMeasureSpec); Droid.perfExit(getClass(), 0, t0, outer); }
+        else onMeasure(widthMeasureSpec, heightMeasureSpec);
         // a new view measures again in the pass's second round (see Droid.layoutNow), and so does the path above it
-        if (fresh) for (View v = this; v != null && !(v.lab$measureDirty && v != this); v = v.mParent instanceof View ? (View) v.mParent : null) v.lab$measureDirty = true;
+        if (fresh && Droid.measureTwice) for (View v = this; v != null && !(v.lab$measureDirty && v != this); v = v.mParent instanceof View ? (View) v.mParent : null) v.lab$measureDirty = true;
     }
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec));
@@ -505,7 +514,9 @@ public class View implements Drawable.Callback {
         mLeft = l; mTop = t; mRight = r; mBottom = b;
         lab$pushFrame();
         if (changed && (r - l != or - ol || b - t != ob - ot)) onSizeChanged(r - l, b - t, or - ol, ob - ot);
-        if (changed || lab$layoutRequired || lab$layoutNeeded) { lab$layoutRequired = false; onLayout(changed, l, t, r, b); }
+        if (changed || lab$layoutRequired || lab$layoutNeeded) { lab$layoutRequired = false;
+            if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onLayout(changed, l, t, r, b); Droid.perfExit(getClass(), 1, t0, outer); }
+            else onLayout(changed, l, t, r, b); }
         lab$layoutNeeded = false; lab$laidOutOnce = true;
         if (changed && mLayoutListeners != null) for (OnLayoutChangeListener li : new ArrayList<OnLayoutChangeListener>(mLayoutListeners)) li.onLayoutChange(this, l, t, r, b, ol, ot, or, ob);
         if (changed && lab$native != null && "canvas".equals(lab$kind())) lab$native.invalidate();

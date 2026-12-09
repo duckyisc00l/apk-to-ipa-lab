@@ -14,6 +14,8 @@ public class LayoutInflater {
 
     private static final WeakHashMap<Context, LayoutInflater> sByContext = new WeakHashMap<Context, LayoutInflater>();
     private static final HashMap<String, Constructor<? extends View>> sConstructors = new HashMap<String, Constructor<? extends View>>();
+    /** names already known not to be classes: each miss would otherwise throw (slow on iOS) on every inflate */
+    private static final java.util.Set<String> sMissing = new java.util.HashSet<String>();
     private static final String[] PREFIXES = { "android.widget.", "android.view.", "android.webkit.", "android.app." };
     protected final Context mContext;
     private Factory mFactory;
@@ -67,6 +69,13 @@ public class LayoutInflater {
     public View inflate(org.xmlpull.v1.XmlPullParser parser, ViewGroup root) { return inflate(parser, root, root != null); }
     public View inflate(org.xmlpull.v1.XmlPullParser parser, ViewGroup root, boolean attachToRoot) { throw new InflateException("inflate(XmlPullParser) is not supported on this runtime"); }
     public View inflate(int resource, ViewGroup root, boolean attachToRoot) {
+        if (!Droid.perf || Droid.inflateDepth > 0) return inflate0(resource, root, attachToRoot);
+        long t = System.nanoTime(); Droid.inflateDepth++;
+        try { return inflate0(resource, root, attachToRoot); }
+        finally { Droid.inflateDepth--; Droid.perfInflate += System.nanoTime() - t; Droid.perfInflates++; }
+    }
+    private View inflate0(int resource, ViewGroup root, boolean attachToRoot) {
+        if (!sWarmStarted) lab$startWarm();
         Map<String, Object> tree = Droid.res.layout(resource);
         if (tree == null) {
             View fw = Framework.layout(resource, mContext);
@@ -109,6 +118,7 @@ public class LayoutInflater {
             if ("tag".equals(tag)) { int id = Droid.res.refId(String.valueOf(a.get("android:id"))); Object val = Droid.res.resolve(a.get("android:value")); if (id != 0) parent.setTag(id, val); continue; }
             if ("include".equals(tag)) { lab$include(child, parent); continue; }
             Attrs attrs = new Attrs(tag, a);
+            if (Droid.perf) { lab$childTimed(child, parent, tag, attrs); continue; }
             View v = createViewFromTag(parent, tag, mContext, attrs);
             ViewGroup.LayoutParams params = parent.generateLayoutParams(attrs);
             if (v instanceof ViewGroup) lab$children(child, (ViewGroup) v);
@@ -116,6 +126,19 @@ public class LayoutInflater {
             v.lab$finishInflate();
             parent.addView(v, params);
         }
+    }
+    /** lab$children's step for one child, timed per class (lab runs only) */
+    private void lab$childTimed(Map<String, Object> child, ViewGroup parent, String tag, Attrs attrs) {
+        long outer = Droid.perfEnter(), t0 = System.nanoTime();
+        View v = createViewFromTag(parent, tag, mContext, attrs);
+        Droid.perfExit(v.getClass(), 2, t0, outer);
+        if (v instanceof ViewGroup) lab$children(child, (ViewGroup) v);
+        else lab$tags(child, v);
+        outer = Droid.perfEnter(); t0 = System.nanoTime();
+        ViewGroup.LayoutParams params = parent.generateLayoutParams(attrs);
+        v.lab$finishInflate();
+        parent.addView(v, params);
+        Droid.perfExit(v.getClass(), 3, t0, outer);
     }
     @SuppressWarnings("unchecked")
     void lab$tags(Map<String, Object> node, View v) {
@@ -141,6 +164,52 @@ public class LayoutInflater {
         lab$children(Collections.<String, Object>singletonMap("children", Collections.<Object>singletonList(t2)), parent);
     }
 
+    // ---- warming: the first opening of a screen pays for loading each view class and looking up its constructor.
+    // A little after launch a low-priority thread does that for every element name in the app's layouts, so later
+    // screens open at their second-time speed. Classes are loaded and linked, not initialised (no static code runs
+    // off the main thread), and nothing is inflated.
+    private static volatile boolean sWarmStarted;
+    private static synchronized void lab$startWarm() {
+        if (sWarmStarted) return;
+        sWarmStarted = true;
+        Thread t = new Thread(new Runnable() { public void run() {
+            try { Thread.sleep(1500); } catch (InterruptedException e) { return; }
+            long t0 = System.nanoTime(); int n = 0;
+            java.util.Set<String> names = new java.util.TreeSet<String>();
+            try { for (Object tree : Droid.res.layouts.values()) lab$tags(tree, names); } catch (Throwable e) { return; }
+            ClassLoader cl = LayoutInflater.class.getClassLoader();
+            for (String name : names) {
+                if (name.indexOf('.') >= 0) { if (lab$warmClass(cl, name)) n++; continue; }
+                for (String p : PREFIXES) if (lab$warmClass(cl, p + name)) { n++; break; }
+                lab$warmClass(cl, "androidx.appcompat.widget.AppCompat" + name);   // what AppCompat's factory swaps in
+            }
+            if (Droid.perf) Droid.log("perf: warmed " + n + " view classes in " + (System.nanoTime() - t0) / 1000000 + " ms (background)");
+        } }, "lab-view-warm");
+        t.setDaemon(true); t.setPriority(Thread.MIN_PRIORITY); t.start();
+    }
+    @SuppressWarnings("unchecked")
+    private static void lab$tags(Object node, java.util.Set<String> out) {
+        if (!(node instanceof Map)) return;
+        Map<String, Object> m = (Map<String, Object>) node;
+        Object tag = m.get("tag");
+        if (tag instanceof String) { String s = (String) tag; if ("view".equals(s)) { Object a = m.get("attrs"); if (a instanceof Map && ((Map<?, ?>) a).get("class") instanceof String) out.add((String) ((Map<?, ?>) a).get("class")); } else if (!s.equals("merge") && !s.equals("include") && !s.equals("fragment") && !s.equals("requestFocus") && !s.equals("tag")) out.add(s); }
+        Object kids = m.get("children");
+        if (kids instanceof List) for (Object k : (List<Object>) kids) lab$tags(k, out);
+    }
+    @SuppressWarnings("unchecked")
+    private static boolean lab$warmClass(ClassLoader cl, String full) {
+        synchronized (sConstructors) { if (sConstructors.containsKey(full)) return true; if (sMissing.contains(full)) return false; }
+        try {
+            Class<?> cls = Class.forName(full, false, cl);
+            if (!View.class.isAssignableFrom(cls)) return false;
+            Constructor<? extends View> c = ((Class<? extends View>) cls).getConstructor(Context.class, AttributeSet.class);
+            c.setAccessible(true);
+            synchronized (sConstructors) { sConstructors.put(full, c); }
+            return true;
+        } catch (ClassNotFoundException | NoClassDefFoundError e) { synchronized (sConstructors) { sMissing.add(full); } return false; }
+        catch (Throwable e) { return false; }
+    }
+
     /** a view for an element name: the factories first, then android.widget/view classes, then a full class name */
     public View createViewFromTag(View parent, String name, Context context, AttributeSet attrs) {
         if ("view".equals(name)) name = ((Attrs) attrs).map.get("class");
@@ -163,6 +232,7 @@ public class LayoutInflater {
     protected View onCreateView(View parent, String name, AttributeSet attrs) throws ClassNotFoundException { return onCreateView(name, attrs); }
     protected View onCreateView(String name, AttributeSet attrs) throws ClassNotFoundException {
         for (String p : PREFIXES) {
+            synchronized (sConstructors) { if (sMissing.contains(p == null ? name : p + name)) continue; }   // no exception for a known miss
             try { return createView(name, p, attrs); } catch (ClassNotFoundException e) { /* next prefix */ }
         }
         throw new ClassNotFoundException(name);
@@ -175,7 +245,10 @@ public class LayoutInflater {
         synchronized (sConstructors) { c = sConstructors.get(full); }
         try {
             if (c == null) {
-                Class<?> cls = Class.forName(full);
+                synchronized (sConstructors) { if (sMissing.contains(full)) throw new ClassNotFoundException(full); }
+                Class<?> cls;
+                try { cls = Class.forName(full); }
+                catch (ClassNotFoundException | NoClassDefFoundError e) { synchronized (sConstructors) { sMissing.add(full); } throw e; }
                 if (!View.class.isAssignableFrom(cls)) throw new InflateException(full + " is not a View");
                 if (mFilter != null && !mFilter.onLoadClass(cls)) throw new InflateException("Class not allowed to be inflated " + full);
                 c = ((Class<? extends View>) cls).getConstructor(Context.class, AttributeSet.class);

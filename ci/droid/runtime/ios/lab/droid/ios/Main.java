@@ -15,6 +15,7 @@ public final class Main extends UIApplicationDelegateAdapter {
         window.setRootViewController(vc);
         window.makeKeyAndVisible();
         Notifications.setup();
+        CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());
         return true;
     }
     @Override public void willResignActive(UIApplication app) { Droid.lifecycle("pause"); }
@@ -23,8 +24,51 @@ public final class Main extends UIApplicationDelegateAdapter {
     @Override public void willEnterForeground(UIApplication app) { Droid.lifecycle("start"); }
     @Override public void didReceiveMemoryWarning(UIApplication app) { Droid.lifecycle("lowmemory"); }
 
+    /** Lab runs only: says whether the pieces Java's TLS needs made it into the build, and why not. */
+    static void netCheck() {
+        String[][] checks = {{"CertPathValidator", "PKIX"}, {"CertificateFactory", "X509"}, {"KeyStore", "AndroidCAStore"}, {"KeyStore", "BKS"}};
+        for (String[] c : checks) {
+            try {
+                Object o;
+                if (c[0].equals("CertPathValidator")) o = java.security.cert.CertPathValidator.getInstance(c[1]);
+                else if (c[0].equals("CertificateFactory")) o = java.security.cert.CertificateFactory.getInstance(c[1]);
+                else {
+                    java.security.KeyStore ks = java.security.KeyStore.getInstance(c[1]);
+                    ks.load(null, null);
+                    o = ks.size() + " entries";
+                }
+                Foundation.log("netcheck: " + c[0] + " " + c[1] + " ok (" + o + ")");
+            } catch (Throwable e) {
+                Foundation.log("netcheck: " + c[0] + " " + c[1] + " FAILED " + e);
+                for (Throwable x = e.getCause(); x != null; x = x.getCause()) Foundation.log("netcheck:   cause " + x);
+            }
+        }
+        try {
+            javax.net.ssl.TrustManagerFactory f = javax.net.ssl.TrustManagerFactory.getInstance(javax.net.ssl.TrustManagerFactory.getDefaultAlgorithm());
+            f.init((java.security.KeyStore) null);
+            for (javax.net.ssl.TrustManager m : f.getTrustManagers()) {
+                String err = "";
+                try {
+                    java.lang.reflect.Field fe = m.getClass().getDeclaredField("err");
+                    fe.setAccessible(true);
+                    Object x = fe.get(m);
+                    if (x != null) { err = " err=" + x; for (Throwable y = ((Throwable) x).getCause(); y != null; y = y.getCause()) err += " / cause " + y; }
+                } catch (Throwable ignore) { }
+                int n = m instanceof javax.net.ssl.X509TrustManager ? ((javax.net.ssl.X509TrustManager) m).getAcceptedIssuers().length : -1;
+                Foundation.log("netcheck: trust manager " + m.getClass().getName() + " issuers=" + n + err);
+            }
+        } catch (Throwable e) {
+            Foundation.log("netcheck: trust manager FAILED " + e);
+        }
+    }
+
     public static void main(String[] args) {
-        if (IosPerf.ON) Foundation.log("perf: probe on");   // also starts its clock here, at main()
+        if (IosPerf.ON) {
+            Foundation.log("perf: probe on");   // also starts its clock here, at main()
+            Thread t = new Thread(Main::netCheck, "netcheck");
+            t.setDaemon(true);
+            t.start();
+        }
         try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
             UIApplication.main(args, null, Main.class);
         }

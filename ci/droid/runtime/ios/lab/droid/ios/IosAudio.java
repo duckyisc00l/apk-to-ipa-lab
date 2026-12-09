@@ -17,6 +17,12 @@ import org.robovm.rt.bro.ptr.MachineSizedSIntPtr;
 
 /** Android sound on iPhone: AudioTrack PCM through AVAudioEngine, MediaPlayer through AVPlayer. */
 final class IosAudio implements Audio {
+    public int fileDuration(String path) {
+        try {
+            AVURLAsset a = new AVURLAsset(path.startsWith("file:") ? new NSURL(path) : new NSURL(new File(path)), null);
+            return IPlayer.ms(a.getDuration());
+        } catch (Throwable t) { return -1; }
+    }
     private static boolean session;
     static void session() {
         if (session) return;

@@ -82,7 +82,7 @@ PY
   # 3b. JNI methods whose library the runtime stands in for (lab.natives): Java bodies; System.loadLibrary skips those libraries
   java -cp "$ASM:$W/tools" NativeFix "$W/app-own.jar" "$W/rt-plain" "$W/app-own.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 4. Java library methods MobiVM's runtime lacks: point them at lab.Compat stand-ins (shared with the libGDX route)
-  mkdir -p "$W/compat"; jc --release 8 -d "$W/compat" "$ROOT/ci/libgdx/compat/lab/Compat.java"
+  mkdir -p "$W/compat"; jc --release 8 -d "$W/compat" $(find "$ROOT/ci/libgdx/compat/lab" -name "*.java")
   jc -cp "$ASM:$W/compat" -d "$W/compat" "$ROOT/ci/libgdx/compat/Rewrite.java"
   java -cp "$ASM:$W/compat" Rewrite "$RL/robovm-rt.jar" "$W/app-own.jar" "$OUT/compat.md" "$W/jdkrefs.txt" "$W/app.jar" 2>&1 | grep -v "^Picked up" | tail -3 | tee -a "$MD"
   (cd "$W/compat" && zip -qr "$W/app.jar" lab)
@@ -268,6 +268,10 @@ P
     <pattern>android.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
     $PKGS
     <pattern>com.android.okhttp.HttpHandler</pattern><pattern>com.android.okhttp.HttpsHandler</pattern><pattern>com.android.org.conscrypt.**</pattern>
+    <!-- the default KeyStore type is BKS (an empty one backs every TLS context): its provider is found by name -->
+    <pattern>com.android.org.bouncycastle.jcajce.provider.keystore.**</pattern>
+    <!-- certificate checks (CertPathValidator/CertPathBuilder PKIX, CertStore Collection) are also found by name -->
+    <pattern>com.android.org.bouncycastle.jce.provider.*</pattern>
   </forceLinkClasses>
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>

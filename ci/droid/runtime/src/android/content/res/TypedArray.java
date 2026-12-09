@@ -13,16 +13,27 @@ public class TypedArray implements AutoCloseable {
     private String mTheme;   // the theme style these values were read in, for drawables tinted from the theme
 
     TypedArray(Resources res, Attrs set, int[] attrs, String defStyle, String theme) {
-        mRes = res; mTheme = theme; mAttrs = attrs == null ? new int[0] : attrs; mValues = new String[mAttrs.length];
-        Map<String, Object> styleItems = new HashMap<String, Object>();
-        if (defStyle != null) Droid.res.styleItems(defStyle, styleItems, 0);
-        for (int i = 0; i < mAttrs.length; i++) {
-            String v = set == null ? null : set.byAttrId(mAttrs[i]);
-            String name = Droid.res.androidAttrs.get(mAttrs[i]); boolean android = name != null;
-            if (name == null && Droid.res.name(mAttrs[i]) != null) name = Droid.res.name(mAttrs[i])[1];
-            if (v == null && name != null) { Object o = styleItems.get((android ? "android:" : "") + name); if (o == null) o = styleItems.get(name); if (o != null) v = o.toString(); }
+        mRes = res; mTheme = theme; mAttrs = attrs == null ? new int[0] : attrs;
+        if (mAttrs.length <= 8) { mValues = new String[mAttrs.length]; fill(mValues, set, mAttrs, defStyle, theme); return; }
+        // big styleables (a widget's dozens of attributes, asked for every view inflated): the style and theme part
+        // is the same each time for the same array, style and theme, so it is worked out once; the view's own
+        // attributes, usually a handful, are laid over it by name
+        mValues = defaults(mAttrs, defStyle, theme).clone();
+        if (set != null && !set.map.isEmpty()) {
+            Plan p = plan(mAttrs);
+            for (Map.Entry<String, String> e : set.map.entrySet()) { Integer i = p.k3.get(e.getKey()); if (i != null && e.getValue() != null) mValues[i] = e.getValue(); }
+            for (Map.Entry<String, String> e : set.map.entrySet()) { Integer i = p.k2.get(e.getKey()); if (i != null && e.getValue() != null) mValues[i] = e.getValue(); }
+        }
+    }
+    private static void fill(String[] out, Attrs set, int[] attrs, String defStyle, String theme) {
+        Map<String, Object> styleItems = defStyle != null ? Droid.res.styleItemsView(defStyle) : null;   // read only here
+        for (int i = 0; i < attrs.length; i++) {
+            String v = set == null ? null : set.byAttrId(attrs[i]);
+            if (v != null) { out[i] = v; continue; }
+            String[] an = Droid.res.attrKey(attrs[i]); String name = an == null ? null : an[1];
+            if (styleItems != null && name != null) { Object o = styleItems.get(an[0]); if (o == null && an[0] != name) o = styleItems.get(name); if (o != null) v = o.toString(); }
             if (v == null && name != null) { Object o = theme != null ? Droid.res.styleItem(theme, name, 0) : null; if (o == null) o = Droid.res.themeAttr(name); if (o != null) v = o.toString(); }
-            mValues[i] = v;
+            out[i] = v;
         }
     }
     /** Resources.obtainAttributes: only what the XML says, no style or theme (as on Android) */
@@ -30,6 +41,37 @@ public class TypedArray implements AutoCloseable {
         int[] a = attrs == null ? new int[0] : attrs; String[] v = new String[a.length];
         for (int i = 0; i < a.length; i++) v[i] = set == null ? null : set.byAttrId(a[i]);
         TypedArray t = new TypedArray(res, v); System.arraycopy(a, 0, t.mAttrs, 0, a.length); return t;
+    }
+    private static final class DefKey {
+        final int[] a; final String s, t, at; final int h;
+        DefKey(int[] a, String s, String t, String at) { this.a = a; this.s = s; this.t = t; this.at = at; h = ((System.identityHashCode(a) * 31 + (s == null ? 0 : s.hashCode())) * 31 + (t == null ? 0 : t.hashCode())) * 31 + (at == null ? 0 : at.hashCode()); }
+        @Override public int hashCode() { return h; }
+        @Override public boolean equals(Object o) { if (!(o instanceof DefKey)) return false; DefKey k = (DefKey) o; return k.a == a && eq(k.s, s) && eq(k.t, t) && eq(k.at, at); }
+        static boolean eq(String x, String y) { return x == null ? y == null : x.equals(y); }
+    }
+    private static final Map<DefKey, String[]> DEFAULTS = new HashMap<DefKey, String[]>();
+    private static String[] defaults(int[] attrs, String defStyle, String theme) {
+        DefKey k = new DefKey(attrs, defStyle, theme, Droid.res.activityTheme);
+        synchronized (DEFAULTS) { String[] d = DEFAULTS.get(k); if (d != null) return d; }
+        String[] d = new String[attrs.length];
+        fill(d, null, attrs, defStyle, theme);
+        synchronized (DEFAULTS) { if (DEFAULTS.size() >= 4096) DEFAULTS.clear(); DEFAULTS.put(k, d); }
+        return d;
+    }
+    /** for one styleable array: the index of each attribute under the names a layout's attribute set uses */
+    private static final class Plan { final Map<String, Integer> k2 = new HashMap<String, Integer>(), k3 = new HashMap<String, Integer>(); }
+    private static final Map<int[], Plan> PLANS = new IdentityHashMap<int[], Plan>();
+    private static Plan plan(int[] attrs) {
+        synchronized (PLANS) { Plan p = PLANS.get(attrs); if (p != null) return p; }
+        Plan p = new Plan();
+        for (int i = attrs.length - 1; i >= 0; i--) {   // backwards, so the first index wins for a repeated attribute
+            String[] an = Droid.res.attrKey(attrs[i]);
+            if (an == null) continue;
+            if (an[2] != null) p.k2.put(an[2], i);
+            if (an[3] != null) p.k3.put(an[3], i);
+        }
+        synchronized (PLANS) { if (PLANS.size() >= 2048) PLANS.clear(); PLANS.put(attrs, p); }
+        return p;
     }
     private TypedArray(Resources res, String[] values) { mRes = res; mValues = values; mAttrs = new int[values.length]; }
     static TypedArray lab$ofArray(Resources res, String[] items, int id) {
@@ -65,9 +107,16 @@ public class TypedArray implements AutoCloseable {
     public float getFloat(int i, float def) { Object v = res(i); try { return v == null ? def : Float.parseFloat(v.toString()); } catch (NumberFormatException e) { return def; } }
     public int getColor(int i, int def) { return hasValue(i) ? Droid.res.colorOf(mValues[i]) : def; }
     public ColorStateList getColorStateList(int i) { return hasValue(i) ? ColorStateList.lab$fromValue(mValues[i]) : null; }
-    public float getDimension(int i, float def) { return hasValue(i) && res(i) != null ? Droid.res.dimen(mValues[i]) : def; }
-    public int getDimensionPixelOffset(int i, int def) { return hasValue(i) && res(i) != null ? (int) Droid.res.dimen(mValues[i]) : def; }
-    public int getDimensionPixelSize(int i, int def) { if (!hasValue(i) || res(i) == null) return def; float f = Droid.res.dimen(mValues[i]); int r = Math.round(f); return r == 0 && f > 0 ? 1 : r; }
+    /** Android throws when a dimension is asked of an enum value ("wrap"); ConstraintLayout's max/min width relies on it */
+    private void lab$notEnum(int i, Object v) {
+        String s = v.toString();
+        if (s.isEmpty() || !Character.isLetter(s.charAt(0))) return;
+        if (Droid.res.attrSymbol(i < mAttrs.length ? mAttrs[i] : 0, s.trim()) != null)
+            throw new UnsupportedOperationException("Can't convert value at index " + i + " to dimension: type=0x10");
+    }
+    public float getDimension(int i, float def) { Object v = hasValue(i) ? res(i) : null; if (v == null) return def; lab$notEnum(i, v); return Droid.res.dimen(mValues[i]); }
+    public int getDimensionPixelOffset(int i, int def) { Object v = hasValue(i) ? res(i) : null; if (v == null) return def; lab$notEnum(i, v); return (int) Droid.res.dimen(mValues[i]); }
+    public int getDimensionPixelSize(int i, int def) { Object v = hasValue(i) ? res(i) : null; if (v == null) return def; lab$notEnum(i, v); float f = Droid.res.dimen(mValues[i]); int r = Math.round(f); return r == 0 && f > 0 ? 1 : r; }
     public int getLayoutDimension(int i, String name) { int d = getLayoutDimension(i, Integer.MIN_VALUE); if (d == Integer.MIN_VALUE) throw new UnsupportedOperationException("Missing " + name); return d; }
     public int getLayoutDimension(int i, int def) {
         Object v = res(i); if (v == null) return def; String s = v.toString();

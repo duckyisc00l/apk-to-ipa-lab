@@ -88,6 +88,28 @@ public class CtorFix {
         }
         System.out.println("ctorfix: " + TypeFix.fixed + " methods with mixed-up value kinds repaired, " + TypeFix.stackFixed + " with too small a max stack" + (TypeFix.failed > 0 ? ", " + TypeFix.failed + " still rejected" : ""));
         for (String r : TypeFix.report) System.out.println("ctorfix:   " + r);
+        // dex keeps no InnerClasses access, so a public nested class can come back package-private; ART lets other
+        // packages use it (catch types included), MobiVM links strictly and throws IllegalAccessError. Make a
+        // package-private app class public when another package refers to it: nothing else can tell the difference.
+        Map<String, Integer> access = new HashMap<String, Integer>();
+        for (Map.Entry<String, byte[]> f : files.entrySet()) if (f.getKey().endsWith(".class")) access.put(f.getKey().substring(0, f.getKey().length() - 6), new ClassReader(f.getValue()).getAccess());
+        Set<String> widen = new TreeSet<String>();
+        for (Map.Entry<String, byte[]> f : files.entrySet()) {
+            if (!f.getKey().endsWith(".class")) continue;
+            String me = f.getKey().substring(0, f.getKey().length() - 6), pkg = pkg(me);
+            ClassReader cr = new ClassReader(f.getValue()); char[] buf = new char[cr.getMaxStringLength()];
+            for (int i = 1; i < cr.getItemCount(); i++) {
+                int off = cr.getItem(i);
+                if (off == 0 || cr.b[off - 1] != 7) continue;   // CONSTANT_Class
+                String ref = cr.readUTF8(off, buf);
+                while (ref.startsWith("[")) ref = ref.substring(1);
+                if (ref.startsWith("L") && ref.endsWith(";")) ref = ref.substring(1, ref.length() - 1);
+                Integer acc = access.get(ref);
+                if (acc != null && (acc & Opcodes.ACC_PUBLIC) == 0 && !pkg(ref).equals(pkg)) widen.add(ref);
+            }
+        }
+        for (String c : widen) files.put(c + ".class", makePublic(files.get(c + ".class")));
+        if (!widen.isEmpty()) System.out.println("ctorfix: " + widen.size() + " package-private classes used from other packages made public");
         try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(a[1]))) {
             for (Map.Entry<String, byte[]> f : files.entrySet()) { out.putNextEntry(new ZipEntry(f.getKey())); out.write(f.getValue()); out.closeEntry(); }
         }
@@ -198,6 +220,15 @@ public class CtorFix {
                 }
                 super.visitEnd();
             }
+        }, 0);
+        return cw.toByteArray();
+    }
+    static String pkg(String c) { int i = c.lastIndexOf('/'); return i < 0 ? "" : c.substring(0, i); }
+    static byte[] makePublic(byte[] b) {
+        ClassReader cr = new ClassReader(b);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { super.visit(v, (acc & ~(Opcodes.ACC_PRIVATE | Opcodes.ACC_PROTECTED)) | Opcodes.ACC_PUBLIC, name, sig, s, ifs); }
         }, 0);
         return cw.toByteArray();
     }

@@ -52,6 +52,16 @@ public final class Res {
     }
 
     public String[] name(int id) { return ids.get(id); }
+    private HashMap<String, Integer> androidAttrIds;   // name -> id, built on first use
+    public Integer androidAttrId(String name) {
+        HashMap<String, Integer> m = androidAttrIds;
+        if (m == null) {
+            m = new HashMap<String, Integer>(androidAttrs.size() * 2);
+            for (Map.Entry<Integer, String> e : androidAttrs.entrySet()) if (!m.containsKey(e.getValue())) m.put(e.getValue(), e.getKey());
+            androidAttrIds = m;
+        }
+        return m.get(name);
+    }
     public int id(String type, String name) {
         Integer i = byName.get(type + "/" + name);
         if (i != null) return i;
@@ -116,11 +126,26 @@ public final class Res {
     /** Theme attribute values: the app's theme items first, then sensible defaults. */
     /** the theme the current activity set (setTheme or its manifest theme); app theme otherwise */
     public String activityTheme;
+    private String appTheme;   // the manifest's, read once
+    // answers for the current activity's theme (cleared when the theme changes); a screen asks the same few names many times
+    private final HashMap<String, Object> themeCache = new HashMap<String, Object>(); private String themeCacheFor;
     public Object themeAttr(String name) {
+        if (name == null) return null;
+        synchronized (themeCache) {
+            String at = activityTheme;
+            if (at != themeCacheFor) { themeCache.clear(); themeCacheFor = at; }
+            Object c = themeCache.get(name);
+            if (c != null) return c == NONE ? null : c;
+            Object v = themeAttr0(name);
+            themeCache.put(name, v == null ? NONE : v);
+            return v;
+        }
+    }
+    private Object themeAttr0(String name) {
         Object v = activityTheme == null ? null : styleItem(activityTheme, name, 0);
         if (v != null) return v;
-        String theme = str(manifest.get("theme"));
-        v = theme == null ? null : styleItem(theme.replace("@style/", ""), name, 0);
+        if (appTheme == null) { String t = str(manifest.get("theme")); appTheme = t == null ? "" : t.replace("@style/", ""); }
+        v = appTheme.isEmpty() ? null : styleItem(appTheme, name, 0);
         if (v != null) return v;
         if (name.equals("colorPrimary")) return "#FF6200EE";
         if (name.equals("colorPrimaryDark") || name.equals("colorPrimaryVariant")) return "#FF3700B3";
@@ -149,12 +174,28 @@ public final class Res {
     }
     @SuppressWarnings("unchecked")
     static boolean selfRef(Object v, String attr) { String s = String.valueOf(v); return s.equals("?android:" + attr) || s.equals("?android:attr/" + attr); }
+    // a theme attribute walks a style chain 20 or more deep (Material's themes); the styles never change after loading,
+    // so each (style, attribute) answer is kept: inflating a screen asks the same few hundred many times over
+    private final java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<String, Object>> itemCache = new java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<String, Object>>();
+    private static final Object NONE = new Object();
     public Object styleItem(String style, String attr, int depth) {
-        if (style == null || depth > 48) return null;
+        if (style == null || attr == null || depth > 48) return null;
+        if (depth == 0) {   // lock-free reads; a race only computes the same answer twice
+            java.util.concurrent.ConcurrentHashMap<String, Object> per = itemCache.get(style);
+            if (per == null) { per = new java.util.concurrent.ConcurrentHashMap<String, Object>(); java.util.concurrent.ConcurrentHashMap<String, Object> had = itemCache.putIfAbsent(style, per); if (had != null) per = had; }
+            Object c = per.get(attr);
+            if (c != null) return c == NONE ? null : c;
+            Object v = styleItem0(style, attr, 0);
+            per.put(attr, v == null ? NONE : v);
+            return v;
+        }
+        return styleItem0(style, attr, depth);
+    }
+    private Object styleItem0(String style, String attr, int depth) {
         Map<String, Object> st = (Map<String, Object>) styles.get(style);
         if (st == null) {
             int dot = style.lastIndexOf('.');
-            return dot > 0 ? styleItem(style.substring(0, dot), attr, depth + 1) : null;
+            return dot > 0 ? styleItem0(style.substring(0, dot), attr, depth + 1) : null;
         }
         Map<String, Object> items = map(st.get("items"));
         Object v = items.get("android:" + attr); if (v == null) v = items.get(attr);
@@ -165,7 +206,39 @@ public final class Res {
         String parent = str(st.get("parent"));
         if (parent == null || parent.isEmpty()) { int dot = style.lastIndexOf('.'); parent = dot > 0 ? style.substring(0, dot) : null; }
         else parent = parent.replace("@style/", "").replace("@android:style/", "");
-        return parent == null ? null : styleItem(parent, attr, depth + 1);
+        return parent == null ? null : styleItem0(parent, attr, depth + 1);
+    }
+    // attribute id -> {key as a style holds it ("android:x" or "x"), bare name, then the two layout keys in the order to try};
+    // ids never change once loaded
+    // indexed by the id's package+type (high 16 bits), then its entry (low 16): no boxing, no lock (a race only computes
+    // the same answer twice)
+    private volatile String[][][] attrNames = new String[0][][];
+    private final int[] attrHigh = new int[64];
+    private static final String[] NO_NAME = new String[0];
+    public String[] attrKey(int id) {
+        int hi = id >>> 16, lo = id & 0xFFFF;
+        String[][][] all = attrNames; int slot = -1;
+        for (int i = 0; i < all.length; i++) if (attrHigh[i] == hi) { slot = i; break; }
+        String[] r = slot >= 0 && lo < all[slot].length ? all[slot][lo] : null;
+        if (r == null) {
+            String n = androidAttrs.get(id);
+            if (n != null) r = new String[]{"android:" + n, n, "android:" + n, "app:" + n};
+            else { String[] tn = name(id); r = tn != null ? new String[]{tn[1], tn[1], "app:" + tn[1], "android:" + tn[1]} : NO_NAME; }
+            synchronized (attrHigh) {
+                all = attrNames;
+                if (slot < 0 || slot >= all.length) {
+                    slot = -1; for (int i = 0; i < all.length; i++) if (attrHigh[i] == hi) { slot = i; break; }
+                    if (slot < 0 && all.length < attrHigh.length) { all = Arrays.copyOf(all, all.length + 1); slot = all.length - 1; all[slot] = new String[0][]; attrHigh[slot] = hi; }
+                }
+                if (slot >= 0) {
+                    String[][] row = all[slot];
+                    if (lo >= row.length) { row = Arrays.copyOf(row, Math.max(lo + 1, row.length * 2)); all[slot] = row; }
+                    row[lo] = r;
+                    attrNames = all;
+                }
+            }
+        }
+        return r == NO_NAME ? null : r;
     }
     /** All items of a style, parents first (so children win). */
     @SuppressWarnings("unchecked")
@@ -178,14 +251,32 @@ public final class Res {
         }
         return s == null ? null : s.replace("@style/", "").replace("@android:style/", "");
     }
+    private final HashMap<String, LinkedHashMap<String, Object>> itemsCache = new HashMap<String, LinkedHashMap<String, Object>>();
     public void styleItems(String style, Map<String, Object> out, int depth) {
+        if (style == null || depth > 48) return;
+        if (depth == 0 && out.isEmpty()) {   // the usual call: all of one style's items, kept as Res keeps single items
+            out.putAll(styleItemsView(style));
+            return;
+        }
+        styleItems0(style, out, depth);
+    }
+    /** A style's items, parents first, shared and read-only: for lookups that only read them. */
+    public Map<String, Object> styleItemsView(String style) {
+        if (style == null) return java.util.Collections.emptyMap();
+        synchronized (itemsCache) {
+            LinkedHashMap<String, Object> c = itemsCache.get(style);
+            if (c == null) { c = new LinkedHashMap<String, Object>(); styleItems0(style, c, 0); itemsCache.put(style, c); }
+            return c;
+        }
+    }
+    private void styleItems0(String style, Map<String, Object> out, int depth) {
         if (style == null || depth > 48) return;
         Map<String, Object> st = (Map<String, Object>) styles.get(style);
         if (st == null) return;
         String parent = str(st.get("parent"));
         if (parent == null || parent.isEmpty()) { int dot = style.lastIndexOf('.'); parent = dot > 0 ? style.substring(0, dot) : null; }
         else parent = parent.replace("@style/", "");
-        styleItems(parent, out, depth + 1);
+        styleItems0(parent, out, depth + 1);
         for (Map.Entry<String, Object> e : map(st.get("items")).entrySet()) if (!(selfRef(e.getValue(), e.getKey()) && out.containsKey(e.getKey()))) out.put(e.getKey(), e.getValue());
     }
 

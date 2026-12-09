@@ -147,7 +147,8 @@ public final class HeadlessBackend implements Backend {
             if (!n.enabled || !n.visible) return false;
             if (n.isToggle()) { n.userToggle(); return true; }
             if (n.onTap != null) { n.onTap.run(); return true; }
-            if (n.sink != null) { n.sink.touch(0, n.w / 2f, n.h / 2f); n.sink.touch(1, n.w / 2f, n.h / 2f); return true; }
+            // a view that turns the press down passes it to its parent, as on Android
+            if (n.sink != null && n.sink.touch(0, n.w / 2f, n.h / 2f)) { n.sink.touch(1, n.w / 2f, n.h / 2f); return true; }
         }
         return false;
     }

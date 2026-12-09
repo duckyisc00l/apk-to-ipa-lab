@@ -26,12 +26,14 @@ final class INode extends Node {
             s.setDelaysContentTouches(false); s.setCanCancelContentTouches(true);
             s.setContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentBehavior.Never);
         } else { view = new Paint(this); content = view; }
-        view.setOpaque(false);
-        view.setBackgroundColor(UIColor.clear());
-        view.setClipsToBounds(false);
+        view.setOpaque(false);   // a new UIView has no background colour and does not clip already: no calls for those
         view.setContentMode(UIViewContentMode.Redraw);
         view.setMultipleTouchEnabled(true);
-        if (kind.equals("edit")) makeField();
+        if (kind.equals("edit")) {
+            long t0 = Droid.perf ? System.nanoTime() : 0;
+            makeField();
+            if (Droid.perf && System.nanoTime() - t0 > 20000000L) Droid.be.log("perf: native text field made in " + (System.nanoTime() - t0) / 1000000 + " ms");
+        }
         if (kind.equals("web")) web = new IWeb(be, view);
     }
     @Override public NWeb lab$web() { return web; }
@@ -39,22 +41,23 @@ final class INode extends Node {
     private float d() { return be.density(); }
     private CGRect pt(float x, float y, float w, float h) { float d = d(); return new CGRect(x / d, y / d, w / d, h / d); }
 
+    private boolean xf, shownHidden; private float shownAlpha = 1;   // what UIKit has now, so unchanged values cost no call
     @Override protected void onFrame() {
-        CGAffineTransform t = view.getTransform();
-        view.setTransform(CGAffineTransform.Identity());
-        view.setFrame(pt(x, y, w, h));
-        view.setTransform(t);
+        if (!xf) view.setFrame(pt(x, y, w, h));
+        else { CGAffineTransform t = view.getTransform(); view.setTransform(CGAffineTransform.Identity()); view.setFrame(pt(x, y, w, h)); view.setTransform(t); }
         if (field != null || area != null) layoutField();
     }
     @Override protected void onChildAdded(Node c) { content.addSubview(((INode) c).view); }
     @Override protected void onChildRemoved(Node c) { ((INode) c).view.removeFromSuperview(); }
     @Override protected void onLook() { if (!(view instanceof Scroll)) view.setNeedsDisplay(); else scrollLook(); }
     @Override protected void onGeometry() {
-        view.setHidden(!visible); view.setAlpha(alpha);
+        if (shownHidden == visible) { view.setHidden(!visible); shownHidden = !visible; }
+        if (shownAlpha != alpha) { view.setAlpha(alpha); shownAlpha = alpha; }
         CGRect f = pt(x, y, w, h);
-        view.setTransform(CGAffineTransform.Identity());
+        if (xf) view.setTransform(CGAffineTransform.Identity());
         view.setFrame(f);
-        if (scaleX != 1 || scaleY != 1 || rot != 0) view.setTransform(CGAffineTransform.createRotation(Math.toRadians(rot)).scale(scaleX, scaleY));
+        xf = scaleX != 1 || scaleY != 1 || rot != 0;
+        if (xf) view.setTransform(CGAffineTransform.createRotation(Math.toRadians(rot)).scale(scaleX, scaleY));
     }
     @Override protected void onScroll() {
         if (!(view instanceof Scroll)) return;
@@ -123,7 +126,11 @@ final class INode extends Node {
         layoutField();
         view.setNeedsDisplay();
     }
-    void focus() { if (field != null) field.becomeFirstResponder(); else if (area != null) area.becomeFirstResponder(); }
+    void focus() {
+        long t0 = Droid.perf ? System.nanoTime() : 0;
+        if (field != null) field.becomeFirstResponder(); else if (area != null) area.becomeFirstResponder();
+        if (Droid.perf && System.nanoTime() - t0 > 20000000L) Droid.be.log("perf: keyboard focus took " + (System.nanoTime() - t0) / 1000000 + " ms");
+    }
 
     // ---- touches, the Android way ----
     boolean wantsTouches() { return sink != null || onTap != null || onLong != null || isToggle() || kind.equals("seek"); }
@@ -135,10 +142,20 @@ final class INode extends Node {
     }
     private int pressGen; private boolean longFired;
 
+    private INode fwd;   // the ancestor that took a gesture this view turned down
+
     void began(NSSet<UITouch> touches) {
+        fwd = null;
         if (!enabled) return;
         float[] p = loc(touches);
-        if (sink != null) sink.touch(0, p[0], p[1]);
+        if (sink != null && !sink.touch(0, p[0], p[1]) && onTap == null && onLong == null && !isToggle() && !kind.equals("seek")) {
+            // Android: a view that doesn't take the press passes it to its parent (a progress ring over a button, say)
+            for (Node a = parent; a != null; a = a.parent) {
+                INode n = (INode) a;
+                if (n.wantsTouches() && n.enabled) { fwd = n; n.began(touches); return; }
+            }
+            return;
+        }
         if (kind.equals("seek")) seekTo(p[0]);
         pressed = true; longFired = false; onLook();
         if (onLong != null) {
@@ -149,6 +166,7 @@ final class INode extends Node {
         }
     }
     void moved(NSSet<UITouch> touches) {
+        if (fwd != null) { fwd.moved(touches); return; }
         if (!enabled) return;
         float[] p = loc(touches);
         if (sink != null) sink.touch(2, p[0], p[1]);
@@ -156,7 +174,12 @@ final class INode extends Node {
         if (pressed && (p[0] < -8 * d() || p[1] < -8 * d() || p[0] > w + 8 * d() || p[1] > h + 8 * d())) { pressed = false; cancelLong(); onLook(); }
     }
     void ended(NSSet<UITouch> touches, boolean cancelled) {
-        if (IosPerf.ON && !cancelled) IosPerf.tap();
+        if (fwd != null) { INode f = fwd; fwd = null; f.ended(touches, cancelled); return; }
+        if (!Droid.perf) { ended0(touches, cancelled); return; }
+        if (!cancelled) IosPerf.tap(IosPerf.label(owner));
+        long t = System.nanoTime(); ended0(touches, cancelled); Droid.perfPosted += System.nanoTime() - t;   // the tap's own app code
+    }
+    private void ended0(NSSet<UITouch> touches, boolean cancelled) {
         boolean wasPressed = pressed; pressed = false; cancelLong(); onLook();
         if (!enabled) return;
         float[] p = loc(touches);
@@ -179,6 +202,13 @@ final class INode extends Node {
         final INode n;
         Paint(INode n) { super(new CGRect(0, 0, 1, 1)); this.n = n; }
         @Override public void draw(CGRect rect) {
+            if (Droid.perf) {
+                long t = System.nanoTime(); draw0(); long dt = System.nanoTime() - t; Droid.perfDraw += dt; Droid.perfDraws++;
+                if (dt > 100000000L) Droid.be.log("perf: slow draw " + dt / 1000000 + " ms in " + (n.owner == null ? n.kind : n.owner.getClass().getName() + "#" + Integer.toHexString(n.owner.getId())) + " " + n.w + "x" + n.h);   // lab runs only
+            }
+            else draw0();
+        }
+        private void draw0() {
             CGContext g = UIGraphics.getCurrentContext();
             if (g == null || !n.visible) return;
             CgCanvas c = new CgCanvas(g, n.d());

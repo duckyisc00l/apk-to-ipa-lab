@@ -29,6 +29,8 @@ public interface NView {
     void setOnChange(Runnable r);
     /** accent colour for check boxes, radios, switches, sliders and progress (the app theme's colorAccent) */
     void setTint(int argb);
+    /** image views: draw the image as one colour (0 = as is) */
+    void setImageTint(int argb);
     /** canvas views: redraw by calling owner.draw(Canvas) */
     void invalidate();
     /** an image view whose picture is more than one image (a layered drawable): the owner draws it, as a canvas view */

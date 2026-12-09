@@ -4,7 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 import lab.droid.NCanvas;
 import org.robovm.apple.coregraphics.*;
+import lab.droid.Droid;
 import org.robovm.apple.foundation.NSAttributedString;
+import org.robovm.apple.foundation.NSAutoreleasePool;
 import org.robovm.apple.uikit.*;
 
 /** android.graphics.Canvas onto Core Graphics. The context is scaled so all coordinates are Android pixels. */
@@ -130,24 +132,84 @@ final class CgCanvas implements NCanvas {
         NAMES.put(file, name);
         return name;
     }
+    // attribute sets and line widths are asked for over and over while lists lay out and draw: each costs a trip into
+    // UIKit, so keep them (bounded; text sizes, faces and colours in an app are few)
+    private static final class AKey {
+        final int font, z, argb;
+        AKey(int font, float z, int argb) { this.font = font; this.z = Float.floatToIntBits(z); this.argb = argb; }
+        @Override public int hashCode() { return (font * 31 + z) * 31 + argb; }
+        @Override public boolean equals(Object o) { if (!(o instanceof AKey)) return false; AKey k = (AKey) o; return k.font == font && k.z == z && k.argb == argb; }
+    }
+    private static final Map<AKey, NSAttributedStringAttributes> ATTRS = new HashMap<AKey, NSAttributedStringAttributes>();
+    private static synchronized NSAttributedStringAttributes attrs(float sizePx, int font, int argb, float density) {
+        AKey k = new AKey(font, sizePx / density, argb);
+        NSAttributedStringAttributes a = ATTRS.get(k);
+        if (a == null) {
+            a = new NSAttributedStringAttributes();
+            Face f = face(sizePx, font, density);
+            a.setFont(f.f); a.setForegroundColor(ui(argb));
+            if (f.fakeBold) { a.setStrokeWidth(-3.5); a.setStrokeColor(ui(argb)); }   // as Android's fake bold: fill plus a thin stroke
+            if (f.fakeItalic) a.setObliqueness(0.25);
+            if (ATTRS.size() < 512) ATTRS.put(k, a);
+        }
+        return a;
+    }
+    private static final class WKey {
+        final String s; final int z, f, h;
+        WKey(String s, float z, int f) { this.s = s; this.z = Float.floatToIntBits(z); this.f = f; h = (s.hashCode() * 31 + this.z) * 31 + f; }
+        @Override public int hashCode() { return h; }
+        @Override public boolean equals(Object o) { if (!(o instanceof WKey)) return false; WKey k = (WKey) o; return k.h == h && k.z == z && k.f == f && k.s.equals(s); }
+    }
+    private static final Map<WKey, Float> WIDTHS = new HashMap<WKey, Float>();
     private static final Map<Integer, UIColor> COLORS = new HashMap<Integer, UIColor>();
     static UIColor ui(int argb) {
         UIColor c = COLORS.get(argb);
         if (c == null) { c = UIColor.fromRGBA(((argb >> 16) & 255) / 255.0, ((argb >> 8) & 255) / 255.0, (argb & 255) / 255.0, (argb >>> 24) / 255.0); if (COLORS.size() < 512) COLORS.put(argb, c); }
         return c;
     }
+    // ---- font cascade warming: the first time a glyph Roboto lacks is laid out (a CJK dot in a podcast title, an
+    // emoji, Arabic), iOS loads the fallback font, and on the main thread that cost one first draw over half a second.
+    // A few seconds after launch a thread lays out one line per common script in both weights, so the cascade
+    // fonts are loaded before any screen needs them. Text measuring is thread-safe; nothing here draws.
+    private static final String[] WARM = {
+        "\u30fb\u4e2d\u6587\u65e5\u672c\u8a9e\u3042\u30a2", "\ud55c\uad6d\uc5b4", "\u0e44\u0e17\u0e22",
+        "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", "\u05e2\u05d1\u05e8\u05d9\u05ea", "\u0939\u093f\u0928\u094d\u0926\u0940",
+        "\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        "\u2192\u2713\u2026\u2022\u266a\u2605\u20ac\u00a3", "\ud83d\ude00\ud83c\udf99\ufe0f\u2764\ufe0f"
+    };
+    private static volatile boolean sFontWarm;
+    static void warmFonts(final float density) {
+        if (sFontWarm) return;
+        sFontWarm = true;
+        Thread t = new Thread(new Runnable() { public void run() {
+            try { Thread.sleep(4000); } catch (InterruptedException e) { return; }
+            long t0 = System.nanoTime();
+            try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
+                StringBuilder each = IosPerf.ON ? new StringBuilder() : null;
+                for (boolean bold : new boolean[] { false, true })
+                    for (int i = 0; i < WARM.length; i++) {
+                        long t1 = System.nanoTime();
+                        new NSAttributedString(WARM[i], attrs(14 * density, bold ? lab.droid.Fonts.BOLD : 0, 0xFF000000, density)).getSize();
+                        if (each != null) each.append(' ').append((System.nanoTime() - t1) / 1000000);
+                    }
+                if (IosPerf.ON) Droid.be.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background), each ms:" + each);
+            } catch (Throwable e) { return; }
+        } }, "lab-font-warm");
+        // normal priority: iOS runs the lowest priority as background work with throttled disk reads, and a font file
+        // read that way took minutes on the simulator, holding the font system while the app drew
+        t.setDaemon(true); t.start();
+    }
     static NSAttributedString str(String s, float sizePx, int font, int argb, float density) {
-        NSAttributedStringAttributes a = new NSAttributedStringAttributes();
-        Face f = face(sizePx, font, density);
-        a.setFont(f.f); a.setForegroundColor(ui(argb));
-        if (f.fakeBold) { a.setStrokeWidth(-3.5); a.setStrokeColor(ui(argb)); }   // as Android's fake bold: fill plus a thin stroke
-        if (f.fakeItalic) a.setObliqueness(0.25);
-        return new NSAttributedString(s, a);
+        return new NSAttributedString(s, attrs(sizePx, font, argb, density));
     }
     /** width in px of one line */
     static float width(String s, float sizePx, int font, float density) {
         if (s.isEmpty()) return 0;
-        return (float) str(s, sizePx, font, 0xFF000000, density).getSize().getWidth() * density;
+        WKey k = new WKey(s, sizePx, font);
+        synchronized (WIDTHS) { Float w = WIDTHS.get(k); if (w != null) return w; }
+        float w = (float) str(s, sizePx, font, 0xFF000000, density).getSize().getWidth() * density;
+        synchronized (WIDTHS) { if (WIDTHS.size() >= 8192) WIDTHS.clear(); WIDTHS.put(k, w); }
+        return w;
     }
     public void text(String s, float x, float y, float size, int font, int argb, int align) {
         if (s == null || s.isEmpty()) return;

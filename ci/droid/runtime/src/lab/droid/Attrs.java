@@ -68,9 +68,19 @@ public final class Attrs implements android.util.AttributeSet {
 
     /** value by bare name: android:, then app:, then bare */
     public String get(String n) {
-        String v = map.get("android:" + n); if (v != null) return v;
-        v = map.get("app:" + n); if (v != null) return v;
+        if (map.isEmpty()) return null;
+        String[] k = keys(n);
+        String v = map.get(k[0]); if (v != null) return v;
+        v = map.get(k[1]); if (v != null) return v;
         return map.get(n);
+    }
+    // the prefixed keys for a bare name, made once: views ask for the same few dozen names for every view inflated,
+    // and a fresh "android:" + name string has to be built and hashed each time
+    private static final java.util.concurrent.ConcurrentHashMap<String, String[]> KEYS = new java.util.concurrent.ConcurrentHashMap<String, String[]>();
+    private static String[] keys(String n) {
+        String[] k = KEYS.get(n);
+        if (k == null) { k = new String[]{"android:" + n, "app:" + n}; if (KEYS.size() < 8192) KEYS.put(n, k); }
+        return k;
     }
     public boolean has(String n) { return get(n) != null; }
     public Object resolved(String n) { String v = get(n); return v == null ? null : Droid.res.resolve(v); }
@@ -100,7 +110,12 @@ public final class Attrs implements android.util.AttributeSet {
         if (ns == null) { if (map.containsKey(name)) return name; if (map.containsKey("app:" + name)) return "app:" + name; return "android:" + name; }
         return "app:" + name;
     }
-    private List<String> keys() { return new ArrayList<String>(map.keySet()); }
+    // keys by index (apps walk an AttributeSet by index): the map only ever gains keys, so a same-size copy is current
+    private String[] keys;
+    private List<String> keys() {
+        if (keys == null || keys.length != map.size()) keys = map.keySet().toArray(new String[0]);
+        return Arrays.asList(keys);
+    }
 
     // ---- AttributeSet ----
     public int getAttributeCount() { return map.size(); }
@@ -114,7 +129,7 @@ public final class Attrs implements android.util.AttributeSet {
     public String getPositionDescription() { return "<" + tag + ">"; }
     public int getAttributeNameResource(int i) {
         String k = keys().get(i); String n = getAttributeName(i);
-        if (k.startsWith("android:")) for (Map.Entry<Integer, String> e : Droid.res.androidAttrs.entrySet()) if (e.getValue().equals(n)) return e.getKey();
+        if (k.startsWith("android:")) { Integer id = Droid.res.androidAttrId(n); if (id != null) return id; }
         return Droid.res.id("attr", n);
     }
     public int getAttributeListValue(String ns, String name, String[] options, int def) {
@@ -139,10 +154,8 @@ public final class Attrs implements android.util.AttributeSet {
 
     /** the value for an attribute resource id (android or app), for TypedArray */
     public String byAttrId(int attrId) {
-        String n = Droid.res.androidAttrs.get(attrId);
-        if (n != null) { String v = map.get("android:" + n); return v != null ? v : map.get("app:" + n); }
-        String[] tn = Droid.res.name(attrId);
-        if (tn != null) { String v = map.get("app:" + tn[1]); return v != null ? v : map.get("android:" + tn[1]); }
-        return null;
+        String[] k = Droid.res.attrKey(attrId);
+        if (k == null) return null;
+        String v = map.get(k[2]); return v != null ? v : map.get(k[3]);
     }
 }
