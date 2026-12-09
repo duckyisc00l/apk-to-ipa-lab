@@ -91,3 +91,19 @@ LXS(int, dl_iterate_phdr, int (*cb)(struct lx_phdr_info *, size_t, void *), void
   }
   return 0;
 }
+// MobiVM side: lab.natives.Lx.start0() runs every library's constructors, then each JNI_OnLoad (dependencies first)
+// with the app's real JavaVM behind the wrapper, and says how many there were.
+void *lxj_wrap_vm(void *real);
+int32_t Java_lab_natives_Lx_start0(void *env, void *cls) {
+  (void)cls; void *vm = 0;
+  ((int32_t (*)(void *, void **))((*(void ***)env)[219]))(env, &vm);   // GetJavaVM
+  lx_start();
+  int32_t n = 0;
+  for (long i = 0; i < __lx_libs.n; i++) {
+    int32_t (*f)(void *, void *) = (int32_t (*)(void *, void *))lib_sym(__lx_libs.lib[i], "JNI_OnLoad");
+    if (!f) continue;
+    int32_t v = f(lxj_wrap_vm(vm), NULL); n++;
+    if (getenv("LX_TRACE")) fprintf(stderr, "lx: JNI_OnLoad %s -> 0x%x\n", __lx_libs.lib[i]->name, v);
+  }
+  return n;
+}
