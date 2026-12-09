@@ -5,6 +5,7 @@ import lab.droid.Droid;
 
 /** Sound on the Linux bench: nothing is heard, but streams keep real time (so blocking writes pace the app as on a phone) and log what they would play. */
 final class HeadlessAudio implements Audio {
+    public int fileDuration(String path) { return -1; }   // the retriever reads MP3 frames itself
     public Pcm openPcm(final int rate, final int channels, final int bufferFrames) {
         Droid.log("audio: pcm stream " + rate + " Hz, " + channels + " ch, buffer " + bufferFrames + " frames");
         return new Pcm() {
