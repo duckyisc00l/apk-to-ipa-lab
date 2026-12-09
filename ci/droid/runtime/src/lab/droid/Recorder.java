@@ -24,6 +24,7 @@ public final class Recorder implements NCanvas {
     public void arc(final float l, final float t, final float r, final float b, final float s, final float sw0, final boolean ctr, final int argb, final int style, final float sw) { ops.add(new Op() { public void run(NCanvas c) { c.arc(l, t, r, b, s, sw0, ctr, argb, style, sw); } }); }
     public void text(final String s, final float x, final float y, final float size, final boolean bold, final int argb, final int align) { ops.add(new Op() { public void run(NCanvas c) { c.text(s, x, y, size, bold, argb, align); } }); }
     public float textWidth(String s, float size, boolean bold) { return Droid.be.measureText(s, size, bold, 1000000, 1)[0]; }
+    public void tinted(final String p, final float l, final float t, final float r, final float b, final int argb) { ops.add(new Op() { public void run(NCanvas c) { c.tinted(p, l, t, r, b, argb); } }); }
     public void image(final String p, final float l, final float t, final float r, final float b, final int alpha) { ops.add(new Op() { public void run(NCanvas c) { c.image(p, l, t, r, b, alpha); } }); }
     public void fill(final int argb) { ops.add(new Op() { public void run(NCanvas c) { c.fill(argb); } }); }
 }

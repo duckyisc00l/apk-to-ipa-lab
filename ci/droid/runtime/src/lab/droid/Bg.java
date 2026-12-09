@@ -8,6 +8,7 @@ public final class Bg {
     public int strokeColor;
     public String image;         // file path under the bundle, or null
     public boolean oval;
+    public int tint;             // argb tint for the image, 0 = none
     public Bg() {}
     public Bg(int color) { this.color = color; }
 }

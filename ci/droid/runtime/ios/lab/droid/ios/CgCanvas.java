@@ -108,5 +108,19 @@ final class CgCanvas implements NCanvas {
         img.draw(new CGRect(l, t, r - l, b - t), CGBlendMode.Normal, alpha255 / 255.0);
         UIGraphics.popContext();
     }
+    public void tinted(String path, float l, float t, float r, float b, int argb) {
+        UIImage img = IosBackend.image(path);
+        if (img == null) return;
+        CGRect rc = new CGRect(l, t, r - l, b - t);
+        g.saveGState();
+        g.beginTransparencyLayer(rc, null);   // a layer the size of the icon only
+        UIGraphics.pushContext(g);
+        img.draw(rc);
+        UIGraphics.popContext();
+        g.setBlendMode(CGBlendMode.SourceIn);
+        color(argb, true); g.fillRect(rc);
+        g.endTransparencyLayer();
+        g.restoreGState();
+    }
     public void fill(int argb) { color(argb, true); g.fillRect(new CGRect(-100000, -100000, 200000, 200000)); }
 }

@@ -29,7 +29,12 @@ public abstract class Drawable {
     public ColorFilter getColorFilter() { return mColorFilter; }
     public void clearColorFilter() { lab$tint = 0; setColorFilter(null); }
     public void setTint(int tint) { lab$tint = tint; }
-    public void setTintList(ColorStateList t) { if (t != null) setTint(t.getColorForState(mState, t.getDefaultColor())); }
+    /** the tint the native side should paint this drawable's image with, 0 = none */
+    public int lab$tintColor() { return lab$tint; }
+    private ColorStateList mTintList;
+    private static final int[] LAB_ENABLED = { 16842910 };   // android.R.attr.state_enabled
+    /** keeps the list and re-picks on state changes, as Android does; before any state is set the drawable is taken to be on an enabled view */
+    public void setTintList(ColorStateList t) { mTintList = t; if (t != null) setTint(t.getColorForState(mState.length == 0 ? LAB_ENABLED : mState, t.getDefaultColor())); }
     public void setTintMode(PorterDuff.Mode m) {}
     public void setTintBlendMode(BlendMode m) {}
     public void setBounds(int l, int t, int r, int b) { if (mBounds.left != l || mBounds.top != t || mBounds.right != r || mBounds.bottom != b) { mBounds.set(l, t, r, b); onBoundsChange(mBounds); } }
@@ -47,7 +52,7 @@ public abstract class Drawable {
     public Insets getOpticalInsets() { return Insets.NONE; }
     public void getOutline(Outline o) { o.setRect(mBounds); }
     public boolean isStateful() { return false; }
-    public boolean setState(int[] stateSet) { if (java.util.Arrays.equals(mState, stateSet)) return false; mState = stateSet == null ? new int[0] : stateSet; return onStateChange(stateSet); }
+    public boolean setState(int[] stateSet) { if (java.util.Arrays.equals(mState, stateSet)) return false; mState = stateSet == null ? new int[0] : stateSet; boolean c = onStateChange(stateSet); if (mTintList != null && mTintList.isStateful()) { setTintList(mTintList); c = true; } return c; }
     public int[] getState() { return mState; }
     protected boolean onStateChange(int[] state) { return false; }
     public void jumpToCurrentState() {}

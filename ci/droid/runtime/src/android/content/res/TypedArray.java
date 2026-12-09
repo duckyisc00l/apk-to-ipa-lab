@@ -57,9 +57,16 @@ public class TypedArray implements AutoCloseable {
     public float getFloat(int i, float def) { Object v = res(i); try { return v == null ? def : Float.parseFloat(v.toString()); } catch (NumberFormatException e) { return def; } }
     public int getColor(int i, int def) { return hasValue(i) ? Droid.res.colorOf(mValues[i]) : def; }
     public ColorStateList getColorStateList(int i) { return hasValue(i) ? ColorStateList.lab$fromValue(mValues[i]) : null; }
-    public float getDimension(int i, float def) { return hasValue(i) && res(i) != null ? Droid.res.dimen(mValues[i]) : def; }
-    public int getDimensionPixelOffset(int i, int def) { return hasValue(i) && res(i) != null ? (int) Droid.res.dimen(mValues[i]) : def; }
-    public int getDimensionPixelSize(int i, int def) { if (!hasValue(i) || res(i) == null) return def; float f = Droid.res.dimen(mValues[i]); int r = Math.round(f); return r == 0 && f > 0 ? 1 : r; }
+    /** Android throws when a dimension is asked of an enum value ("wrap"); ConstraintLayout's max/min width relies on it */
+    private void lab$notEnum(int i, Object v) {
+        String s = v.toString();
+        if (s.isEmpty() || !Character.isLetter(s.charAt(0))) return;
+        if (Droid.res.attrSymbol(i < mAttrs.length ? mAttrs[i] : 0, s.trim()) != null)
+            throw new UnsupportedOperationException("Can't convert value at index " + i + " to dimension: type=0x10");
+    }
+    public float getDimension(int i, float def) { Object v = hasValue(i) ? res(i) : null; if (v == null) return def; lab$notEnum(i, v); return Droid.res.dimen(mValues[i]); }
+    public int getDimensionPixelOffset(int i, int def) { Object v = hasValue(i) ? res(i) : null; if (v == null) return def; lab$notEnum(i, v); return (int) Droid.res.dimen(mValues[i]); }
+    public int getDimensionPixelSize(int i, int def) { Object v = hasValue(i) ? res(i) : null; if (v == null) return def; lab$notEnum(i, v); float f = Droid.res.dimen(mValues[i]); int r = Math.round(f); return r == 0 && f > 0 ? 1 : r; }
     public int getLayoutDimension(int i, String name) { int d = getLayoutDimension(i, Integer.MIN_VALUE); if (d == Integer.MIN_VALUE) throw new UnsupportedOperationException("Missing " + name); return d; }
     public int getLayoutDimension(int i, int def) {
         Object v = res(i); if (v == null) return def; String s = v.toString();

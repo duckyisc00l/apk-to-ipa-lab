@@ -293,7 +293,7 @@ public class TextView extends View {
             else if (i == 1) { x = pl + (w - pl - pr - dw) / 2; y = pt; }
             else { x = pl + (w - pl - pr - dw) / 2; y = h - pb - dh; }
             if (lab$compoundViews[i] == null) { lab$compoundViews[i] = Droid.be.create("image", null); nv().add(lab$compoundViews[i]); }
-            lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */);
+            lab$compoundViews[i].setImageTint(bg.tint); lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */);
             lab$compoundViews[i].setFrame(x, y, dw, dh);
         }
     }

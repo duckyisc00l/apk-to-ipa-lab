@@ -39,6 +39,15 @@ final class AwtCanvas implements NCanvas {
         g.drawString(s, align == 1 ? x - w / 2 : align == 2 ? x - w : x, y);
     }
     public float textWidth(String s, float size, boolean bold) { return HeadlessBackend.AWT.width(s, size, bold); }
+    public void tinted(String path, float l, float t, float r, float b, int argb) {
+        int w = Math.round(r - l), h = Math.round(b - t);
+        if (w <= 0 || h <= 0) return;
+        java.awt.image.BufferedImage m = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        Graphics2D mg = m.createGraphics();
+        HNode.drawImage(mg, path, 0, 0, w, h);
+        mg.setComposite(AlphaComposite.SrcIn); mg.setColor(new Color(argb, true)); mg.fillRect(0, 0, w, h); mg.dispose();
+        g.drawImage(m, Math.round(l), Math.round(t), null);
+    }
     public void image(String path, float l, float t, float r, float b, int alpha) { HNode.drawImage(g, path, Math.round(l), Math.round(t), Math.round(r - l), Math.round(b - t)); }
     public void fill(int argb) { g.setColor(new Color(argb, true)); g.fill(g.getClipBounds() != null ? g.getClipBounds() : new Rectangle(0, 0, 10000, 10000)); }
 }

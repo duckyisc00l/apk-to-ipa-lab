@@ -82,7 +82,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     private void lab$addViewInner(View child, int index, LayoutParams p, boolean relayout) {
         if (child.mParent != null) throw new IllegalStateException("The specified child already has a parent. You must call removeView() on the child's parent first.");
         if (!checkLayoutParams(p)) p = generateLayoutParams(p);
-        child.mLayoutParams = p;
+        child.mLayoutParams = p; View.lab$resolveLp(p);
         if (index < 0 || index > mChildren.size()) index = mChildren.size();
         mChildren.add(index, child);
         child.mParent = this;
@@ -97,7 +97,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     // as Android: attach/detach move a child in and out of the list without the add/remove callbacks
     // (RecyclerView recycles this way; ViewPager2 attaches its RecyclerView so and refuses any other child)
     protected void attachViewToParent(View child, int index, LayoutParams p) {
-        child.mLayoutParams = p != null ? p : child.mLayoutParams;
+        child.mLayoutParams = p != null ? p : child.mLayoutParams; View.lab$resolveLp(child.mLayoutParams);
         if (index < 0 || index > mChildren.size()) index = mChildren.size();
         mChildren.add(index, child);
         child.mParent = this;

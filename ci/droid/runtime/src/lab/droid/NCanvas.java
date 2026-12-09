@@ -22,5 +22,7 @@ public interface NCanvas {
     void text(String s, float x, float y, float sizePx, boolean bold, int argb, int align);
     float textWidth(String s, float sizePx, boolean bold);
     void image(String path, float l, float t, float r, float b, int alpha);
+    /** the image's shape filled with one colour (Android's tint / SRC_IN colour filter); backends may cache the result */
+    void tinted(String path, float l, float t, float r, float b, int argb);
     void fill(int argb);
 }

@@ -8,7 +8,13 @@ import java.util.*;
 /** Drawables from the APK's resources: images, and XML drawables (shape, selector, layer-list, inset, ripple...). */
 public final class Drawables {
     private Drawables() {}
-    public static Bg toBg(Drawable d) { return d == null ? null : d.lab$bg(); }
+    public static Bg toBg(Drawable d) {
+        if (d == null) return null;
+        Bg g = d.lab$bg();
+        int t = g == null || g.image == null ? 0 : d.lab$tintColor();
+        if (t != 0 && g.tint != t) { Bg c = new Bg(g.color); c.radius = g.radius; c.strokeWidth = g.strokeWidth; c.strokeColor = g.strokeColor; c.image = g.image; c.oval = g.oval; c.tint = t; g = c; }
+        return g;
+    }
 
     /** "@drawable/x", "@mipmap/x", "@color/x", "#rrggbb", "?attr/x" -> a new Drawable (null for @null) */
     public static Drawable from(String ref) {

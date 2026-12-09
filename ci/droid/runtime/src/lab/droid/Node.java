@@ -51,7 +51,10 @@ public abstract class Node implements NView {
     public void setInputType(int t) { inputType = t; onInput(); }
     public void setChecked(boolean c) { if (checked != c) { checked = c; onLook(); } }
     public boolean isChecked() { return checked; }
-    public void setImage(String p, int s) { image = p; scaleType = s; onLook(); }
+    public void setImage(String p, int s) {
+        if (Droid.perf && p != null && !p.equals(image)) Droid.be.log("perf: image " + (owner == null ? kind : owner.getClass().getSimpleName() + "#" + Integer.toHexString(owner.getId())) + " -> " + p.substring(p.lastIndexOf('/') + 1));   // lab runs only
+        image = p; scaleType = s; onLook();
+    }
     public void setProgress(int v, int m) { if (v != progress || m != max) { progress = v; max = m; onLook(); } }
     public void setContentSize(int w, int h) { cw = w; ch = h; onScroll(); }
     public void scrollTo(int x, int y) { sx = x; sy = y; onScroll(); }
@@ -59,6 +62,8 @@ public abstract class Node implements NView {
     public void setOnLongPress(Runnable r) { onLong = r; onHandlers(); }
     public void setOnChange(Runnable r) { onChange = r; onHandlers(); }
     public void setTint(int argb) { tint = argb; onLook(); }
+    public int imageTint;   // argb, 0 = none
+    public void setImageTint(int argb) { if (imageTint != argb) { imageTint = argb; onLook(); } }
     public void invalidate() { onLook(); }
     public void setTouchSink(TouchSink s) { sink = s; onHandlers(); }
 

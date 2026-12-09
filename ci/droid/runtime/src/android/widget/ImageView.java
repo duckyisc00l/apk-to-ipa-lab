@@ -44,7 +44,7 @@ public class ImageView extends View {
     void lab$pushImage() {
         if (!lab$hasNative()) return;
         Bg bg = Drawables.toBg(mDrawable);
-        if (bg != null && bg.image != null) nv().setImage(bg.image, mScale.ordinal());
+        if (bg != null && bg.image != null) { nv().setImageTint(bg.tint); nv().setImage(bg.image, mScale.ordinal()); }
         else { nv().setImage(null, 0); if (bg != null && getBackground() == null) nv().setBackground(bg); }
         if (mAlpha != 255) nv().setAlpha(mAlpha / 255f);
     }

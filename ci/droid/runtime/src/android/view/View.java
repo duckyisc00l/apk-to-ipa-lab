@@ -219,8 +219,14 @@ public class View implements Drawable.Callback {
     protected View lab$findTag(Object tag) { return tag != null && tag.equals(mTag) ? this : null; }
 
     // ---- layout params, padding ----
+    /** Android resolves start/end in layout params (margins, ConstraintLayout's start/end constraints) when they are set
+     *  or the view is attached; this runtime is always left-to-right, so once, when they are set, is enough */
+    static void lab$resolveLp(ViewGroup.LayoutParams p) {
+        if (p == null || p.getClass() == ViewGroup.LayoutParams.class || p.getClass() == ViewGroup.MarginLayoutParams.class) return;
+        try { p.resolveLayoutDirection(LAYOUT_DIRECTION_LTR); } catch (Throwable t) { Droid.report("resolveLayoutDirection", t); }
+    }
     public ViewGroup.LayoutParams getLayoutParams() { return mLayoutParams; }
-    public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; requestLayout(); }
+    public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; lab$resolveLp(p); requestLayout(); }
     public void setPadding(int l, int t, int r, int b) { if (l == mPaddingLeft && t == mPaddingTop && r == mPaddingRight && b == mPaddingBottom) return; mPaddingLeft = l; mPaddingTop = t; mPaddingRight = r; mPaddingBottom = b; requestLayout(); }
     public void setPaddingRelative(int s, int t, int e, int b) { setPadding(s, t, e, b); }
     public int getPaddingLeft() { return mPaddingLeft; }

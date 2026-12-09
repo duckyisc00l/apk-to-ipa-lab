@@ -13,13 +13,15 @@ public final class Painter {
     private Painter() {}
     public static final float ASCENT = 0.928f, LINE = 1.172f;   // Roboto: ascent and line height per px of text size
 
+    private static void img(NCanvas c, Node n, float l, float t, float r, float b) { if (n.imageTint != 0) c.tinted(n.image, l, t, r, b, n.imageTint); else c.image(n.image, l, t, r, b, 255); }
+
     /** text field: the backend shows its own editable text, so skip painting the text itself */
     public static void paint(Node n, NCanvas c, float d, boolean nativeText) {
         int w = n.w, h = n.h;
         Bg bg = n.bg;
         if (bg != null) {
             if ((bg.color >>> 24) != 0) { if (bg.oval) c.oval(0, 0, w, h, bg.color, 0, 0); else c.rect(0, 0, w, h, bg.radius, bg.color, 0, 0); }
-            if (bg.image != null) c.image(bg.image, 0, 0, w, h, 255);
+            if (bg.image != null) { if (bg.tint != 0) c.tinted(bg.image, 0, 0, w, h, bg.tint); else c.image(bg.image, 0, 0, w, h, 255); }
             if (bg.strokeWidth > 0 && (bg.strokeColor >>> 24) != 0) {
                 float s = bg.strokeWidth / 2;
                 if (bg.oval) c.oval(s, s, w - s, h - s, bg.strokeColor, 1, bg.strokeWidth); else c.rect(s, s, w - s, h - s, Math.max(0, bg.radius - s), bg.strokeColor, 1, bg.strokeWidth);
@@ -81,7 +83,7 @@ public final class Painter {
         if (n.owner instanceof android.widget.ImageView && ((android.widget.ImageView) n.owner).getDrawable() != null) {
             android.graphics.drawable.Drawable dr = ((android.widget.ImageView) n.owner).getDrawable(); iw = dr.getIntrinsicWidth(); ih = dr.getIntrinsicHeight();
         }
-        if (iw <= 0 || ih <= 0 || n.scaleType == 1) { c.image(n.image, l, t, l + aw, t + ah, 255); return; }
+        if (iw <= 0 || ih <= 0 || n.scaleType == 1) { img(c, n, l, t, l + aw, t + ah); return; }
         switch (n.scaleType) {
             case 5: s = 1; break;
             case 6: s = Math.max(aw / iw, ah / ih); break;
@@ -92,7 +94,7 @@ public final class Painter {
         float dw = iw * s, dh = ih * s;
         float x = n.scaleType == 2 || n.scaleType == 0 ? l : n.scaleType == 4 ? l + aw - dw : l + (aw - dw) / 2;
         float y = n.scaleType == 2 || n.scaleType == 0 ? t : n.scaleType == 4 ? t + ah - dh : t + (ah - dh) / 2;
-        c.save(); c.clipRect(l, t, l + aw, t + ah); c.image(n.image, x, y, x + dw, y + dh, 255); c.restore();
+        c.save(); c.clipRect(l, t, l + aw, t + ah); img(c, n, x, y, x + dw, y + dh); c.restore();
     }
 
     static void text(Node n, NCanvas c, int inset, int dim) {
