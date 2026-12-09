@@ -132,10 +132,20 @@ final class INode extends Node {
     }
     private int pressGen; private boolean longFired;
 
+    private INode fwd;   // the ancestor that took a gesture this view turned down
+
     void began(NSSet<UITouch> touches) {
+        fwd = null;
         if (!enabled) return;
         float[] p = loc(touches);
-        if (sink != null) sink.touch(0, p[0], p[1]);
+        if (sink != null && !sink.touch(0, p[0], p[1]) && onTap == null && onLong == null && !isToggle() && !kind.equals("seek")) {
+            // Android: a view that doesn't take the press passes it to its parent (a progress ring over a button, say)
+            for (Node a = parent; a != null; a = a.parent) {
+                INode n = (INode) a;
+                if (n.wantsTouches() && n.enabled) { fwd = n; n.began(touches); return; }
+            }
+            return;
+        }
         if (kind.equals("seek")) seekTo(p[0]);
         pressed = true; longFired = false; onLook();
         if (onLong != null) {
@@ -146,6 +156,7 @@ final class INode extends Node {
         }
     }
     void moved(NSSet<UITouch> touches) {
+        if (fwd != null) { fwd.moved(touches); return; }
         if (!enabled) return;
         float[] p = loc(touches);
         if (sink != null) sink.touch(2, p[0], p[1]);
@@ -153,6 +164,7 @@ final class INode extends Node {
         if (pressed && (p[0] < -8 * d() || p[1] < -8 * d() || p[0] > w + 8 * d() || p[1] > h + 8 * d())) { pressed = false; cancelLong(); onLook(); }
     }
     void ended(NSSet<UITouch> touches, boolean cancelled) {
+        if (fwd != null) { INode f = fwd; fwd = null; f.ended(touches, cancelled); return; }
         if (!Droid.perf) { ended0(touches, cancelled); return; }
         if (!cancelled) IosPerf.tap();
         long t = System.nanoTime(); ended0(touches, cancelled); Droid.perfPosted += System.nanoTime() - t;   // the tap's own app code
