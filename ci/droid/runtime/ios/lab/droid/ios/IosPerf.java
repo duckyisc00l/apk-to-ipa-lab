@@ -12,7 +12,8 @@ import org.robovm.apple.dispatch.DispatchQueue;
  * as a dropped frame. Once a second while the app draws, it logs the frames the runtime drew, stalls past one 60 Hz
  * frame (16.7 ms) and past three, the longest, and the runtime's own work per frame (animations, scrolling, layout).
  * It also logs launch to first frame (DROID_LAUNCH_MS is the launch time the lab passes in) and each tap's time to the
- * next drawn frame.
+ * next drawn frame. A watchdog thread logs the main thread's Java stack while it has been busy for over 0.7 s (a few
+ * samples per stall), so a freeze names the code it sits in.
  */
 final class IosPerf {
     static final boolean ON = "1".equals(System.getenv("DROID_PERF"));
@@ -30,6 +31,37 @@ final class IosPerf {
         if (!ON || started) return;
         started = true; Droid.perf = true;
         DispatchQueue.getMainQueue().async(BEAT);
+        final Thread main = Thread.currentThread();
+        Thread w = new Thread(new Runnable() { public void run() { watch(main); } }, "droid-perf-watchdog");
+        w.setDaemon(true); w.start();
+    }
+
+    private static volatile long beatAt;
+    /** samples the main thread's stack while a stall runs past 0.7 s: at most 6 samples a stall and 60 in all */
+    private static void watch(Thread main) {
+        long stall = 0, lastSample = 0; int inStall = 0, all = 0;
+        while (all < 60) {
+            try { Thread.sleep(100); } catch (InterruptedException e) { return; }
+            long b = beatAt, t = System.nanoTime();
+            if (b == 0 || t - b < 700000000L) continue;
+            if (b != stall) { stall = b; inStall = 0; lastSample = 0; }
+            if (inStall >= 6 || t - lastSample < 700000000L) continue;
+            lastSample = t; inStall++; all++;
+            StringBuilder sb = new StringBuilder("perf: main thread busy ").append((t - b) / 1000000).append(" ms, at: ");
+            try {
+                StackTraceElement[] st = main.getStackTrace();
+                if (st == null || st.length == 0) sb.append("(no stack)");
+                int n = 0;
+                for (int i = 0; st != null && i < st.length && n < 28; i++) {
+                    String c = st[i].getClassName();
+                    if (c.startsWith("java.lang.Thread") || c.startsWith("dalvik.system.VMStack")) continue;
+                    if (n++ > 0) sb.append(" < ");
+                    sb.append(c.substring(c.lastIndexOf('.') + 1)).append('.').append(st[i].getMethodName());
+                    if (st[i].getLineNumber() > 0) sb.append(':').append(st[i].getLineNumber());
+                }
+            } catch (Throwable e) { sb.append("(stack unavailable: ").append(e).append(')'); }
+            Droid.log(sb.toString());
+        }
     }
 
     /** the runtime's work in one frame (called by the backend around Frames' pass) */
@@ -59,7 +91,7 @@ final class IosPerf {
     }
 
     private static void beat() {
-        long t = System.nanoTime();
+        long t = System.nanoTime(); beatAt = t;
         try { check(t); } catch (Throwable e) { Droid.log("perf: probe error " + e); }
         DispatchQueue.getMainQueue().after(4, TimeUnit.MILLISECONDS, BEAT);
     }
