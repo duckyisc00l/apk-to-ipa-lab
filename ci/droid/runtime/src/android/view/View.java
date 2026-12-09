@@ -1,0 +1,687 @@
+package android.view;
+
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.*;
+import android.os.Handler;
+import android.os.IBinder;
+import android.util.AttributeSet;
+import android.util.Property;
+import java.util.*;
+import lab.droid.*;
+
+/** android.view.View on the Android-lite runtime: Android's measure/layout, drawn by a native widget. */
+public class View implements Drawable.Callback {
+    public static final int VISIBLE = 0, INVISIBLE = 4, GONE = 8, NO_ID = -1;
+    public static final int MEASURED_STATE_MASK = 0xff000000, MEASURED_SIZE_MASK = 0x00ffffff, MEASURED_STATE_TOO_SMALL = 0x01000000, MEASURED_HEIGHT_STATE_SHIFT = 16;
+    public static final int LAYOUT_DIRECTION_LTR = 0, LAYOUT_DIRECTION_RTL = 1, LAYOUT_DIRECTION_INHERIT = 2, LAYOUT_DIRECTION_LOCALE = 3;
+    public static final int TEXT_ALIGNMENT_INHERIT = 0, TEXT_ALIGNMENT_GRAVITY = 1, TEXT_ALIGNMENT_TEXT_START = 2, TEXT_ALIGNMENT_TEXT_END = 3, TEXT_ALIGNMENT_CENTER = 4, TEXT_ALIGNMENT_VIEW_START = 5, TEXT_ALIGNMENT_VIEW_END = 6;
+    public static final int SYSTEM_UI_FLAG_VISIBLE = 0, SYSTEM_UI_FLAG_LOW_PROFILE = 1, SYSTEM_UI_FLAG_HIDE_NAVIGATION = 2, SYSTEM_UI_FLAG_FULLSCREEN = 4,
+            SYSTEM_UI_FLAG_LAYOUT_STABLE = 256, SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION = 512, SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN = 1024,
+            SYSTEM_UI_FLAG_IMMERSIVE = 2048, SYSTEM_UI_FLAG_IMMERSIVE_STICKY = 4096, SYSTEM_UI_FLAG_LIGHT_STATUS_BAR = 8192;
+    public static final int LAYER_TYPE_NONE = 0, LAYER_TYPE_SOFTWARE = 1, LAYER_TYPE_HARDWARE = 2;
+    public static final int FOCUS_BACKWARD = 1, FOCUS_FORWARD = 2, FOCUS_LEFT = 17, FOCUS_UP = 33, FOCUS_RIGHT = 66, FOCUS_DOWN = 130;
+    public static final int IMPORTANT_FOR_ACCESSIBILITY_AUTO = 0, IMPORTANT_FOR_ACCESSIBILITY_YES = 1, IMPORTANT_FOR_ACCESSIBILITY_NO = 2;
+    public static final int OVER_SCROLL_ALWAYS = 0, OVER_SCROLL_IF_CONTENT_SCROLLS = 1, OVER_SCROLL_NEVER = 2;
+    public static final int SCROLLBARS_INSIDE_OVERLAY = 0, SCROLLBARS_OUTSIDE_OVERLAY = 0x2000000;
+    public static final int DRAWING_CACHE_QUALITY_AUTO = 0;
+    public static final int HAPTIC_FEEDBACK_ENABLED = 1;
+    public static final int AUTOFILL_TYPE_NONE = 0;
+    protected static final int[] EMPTY_STATE_SET = new int[0];
+    protected static final int[] ENABLED_STATE_SET = { 16842910 };
+    protected static final int[] PRESSED_ENABLED_STATE_SET = { 16842919, 16842910 };
+
+    public static final Property<View, Float> ALPHA = null, TRANSLATION_X = null, TRANSLATION_Y = null, SCALE_X = null, SCALE_Y = null, ROTATION = null, X = null, Y = null;
+
+    // ---- listeners ----
+    public interface OnClickListener { void onClick(View v); }
+    public interface OnLongClickListener { boolean onLongClick(View v); }
+    public interface OnTouchListener { boolean onTouch(View v, MotionEvent event); }
+    public interface OnFocusChangeListener { void onFocusChange(View v, boolean hasFocus); }
+    public interface OnKeyListener { boolean onKey(View v, int keyCode, KeyEvent event); }
+    public interface OnLayoutChangeListener { void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob); }
+    public interface OnAttachStateChangeListener { void onViewAttachedToWindow(View v); void onViewDetachedFromWindow(View v); }
+    public interface OnSystemUiVisibilityChangeListener { void onSystemUiVisibilityChange(int visibility); }
+    public interface OnScrollChangeListener { void onScrollChange(View v, int x, int y, int ox, int oy); }
+    public interface OnCreateContextMenuListener { void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo info); }
+    public interface OnApplyWindowInsetsListener { WindowInsets onApplyWindowInsets(View v, WindowInsets insets); }
+    public interface OnGenericMotionListener { boolean onGenericMotion(View v, MotionEvent event); }
+    public interface OnDragListener { boolean onDrag(View v, DragEvent event); }
+    public interface OnHoverListener { boolean onHover(View v, MotionEvent event); }
+
+    public static class MeasureSpec {
+        public static final int UNSPECIFIED = 0, EXACTLY = 1 << 30, AT_MOST = 2 << 30;
+        private static final int MODE_MASK = 3 << 30;
+        public static int makeMeasureSpec(int size, int mode) { return (size & ~MODE_MASK) | (mode & MODE_MASK); }
+        public static int getMode(int spec) { return spec & MODE_MASK; }
+        public static int getSize(int spec) { return spec & ~MODE_MASK; }
+        public static String toString(int spec) { int m = getMode(spec); return (m == EXACTLY ? "EXACTLY " : m == AT_MOST ? "AT_MOST " : "UNSPECIFIED ") + getSize(spec); }
+    }
+
+    // ---- state ----
+    protected Context mContext;
+    ViewParent mParent;
+    ViewGroup.LayoutParams mLayoutParams;
+    private int mId = NO_ID;
+    private Object mTag;
+    private Map<Integer, Object> mKeyedTags;
+    int mVisibility = VISIBLE;
+    private boolean mEnabled = true, mClickable, mLongClickable, mSelected, mActivated, mFocusable, mPressed;
+    protected int mPaddingLeft, mPaddingTop, mPaddingRight, mPaddingBottom;
+    private int mMinWidth, mMinHeight;
+    private int mMeasuredWidth, mMeasuredHeight;
+    protected int mLeft, mTop, mRight, mBottom;
+    private float mAlpha = 1, mTx, mTy, mScaleX = 1, mScaleY = 1, mRotation, mElevation, mPivotX, mPivotY;
+    protected int mScrollX, mScrollY;
+    private Drawable mBackground;
+    private OnClickListener mOnClick;
+    private OnLongClickListener mOnLongClick;
+    private OnTouchListener mOnTouch;
+    private OnFocusChangeListener mOnFocus;
+    private List<OnLayoutChangeListener> mLayoutListeners;
+    private List<OnAttachStateChangeListener> mAttachListeners;
+    private CharSequence mContentDescription;
+    boolean lab$attached;
+    private boolean lab$layoutNeeded = true;
+    private NView lab$native;
+
+    public View(Context context) { mContext = context; }
+    public View(Context context, AttributeSet attrs) { this(context, attrs, 0); }
+    /** attributes from the widget's default style when it was made in code (no layout element) */
+    protected Attrs lab$defAttrs;
+    public View(Context context, AttributeSet attrs, int defStyleAttr) { this(context, attrs, defStyleAttr, 0); }
+    public View(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+        mContext = context;
+        Attrs at = Attrs.of(attrs);
+        if (defStyleAttr != 0 || defStyleRes != 0) {
+            String ds = Attrs.defStyle(context, defStyleAttr, defStyleRes);
+            if (ds != null) { if (at != null) at.addDefaults(ds); else at = lab$defAttrs = Attrs.ofStyle(ds); }
+        }
+        if (at != null) lab$apply(at);
+    }
+
+    /** standard attributes every view reads from its layout element */
+    protected void lab$apply(Attrs a) {
+        String id = a.get("android:id") != null ? a.map.get("android:id") : null;
+        if (id != null) mId = Droid.res.refId(id);
+        int p = a.has("padding") ? Math.round(a.dimen("padding", 0)) : -1;
+        int ph = a.has("paddingHorizontal") ? Math.round(a.dimen("paddingHorizontal", 0)) : p;
+        int pv = a.has("paddingVertical") ? Math.round(a.dimen("paddingVertical", 0)) : p;
+        mPaddingLeft = Math.round(a.dimen("paddingLeft", a.dimen("paddingStart", Math.max(ph, 0))));
+        mPaddingRight = Math.round(a.dimen("paddingRight", a.dimen("paddingEnd", Math.max(ph, 0))));
+        mPaddingTop = Math.round(a.dimen("paddingTop", Math.max(pv, 0)));
+        mPaddingBottom = Math.round(a.dimen("paddingBottom", Math.max(pv, 0)));
+        if (a.has("background")) setBackground(lab.droid.Drawables.from(a.get("background")));
+        if (a.has("backgroundTint") && mBackground != null) mBackground.setTint(a.color("backgroundTint", 0));
+        String vis = a.get("visibility");
+        if (vis != null) { Object r = Droid.res.resolve(vis); String v = r == null ? "" : r.toString();
+            mVisibility = v.equals("gone") || v.equals("2") ? GONE : v.equals("invisible") || v.equals("1") ? INVISIBLE : VISIBLE; }
+        if (a.has("alpha")) mAlpha = a.number("alpha", 1);
+        if (a.has("enabled")) mEnabled = a.bool("enabled", true);
+        if (a.has("clickable")) mClickable = a.bool("clickable", false);
+        if (a.has("minWidth")) mMinWidth = Math.round(a.dimen("minWidth", 0));
+        if (a.has("minHeight")) mMinHeight = Math.round(a.dimen("minHeight", 0));
+        if (a.has("elevation")) mElevation = a.dimen("elevation", 0);
+        if (a.has("translationX")) mTx = a.dimen("translationX", 0);
+        if (a.has("translationY")) mTy = a.dimen("translationY", 0);
+        if (a.has("rotation")) mRotation = a.number("rotation", 0);
+        if (a.has("contentDescription")) mContentDescription = a.text("contentDescription");
+        String tag = a.get("android:tag") != null ? a.text("tag") : null;
+        if (tag != null) mTag = tag;
+        final String onClick = a.map.get("android:onClick");
+        if (onClick != null) {
+            setOnClickListener(new OnClickListener() { public void onClick(View v) {
+                Object target = mContext;
+                while (target instanceof android.content.ContextWrapper && !(target instanceof android.app.Activity)) target = ((android.content.ContextWrapper) target).getBaseContext();
+                try { target.getClass().getMethod(onClick, View.class).invoke(target, v); }
+                catch (java.lang.reflect.InvocationTargetException e) { throw new RuntimeException(e.getCause()); }
+                catch (Exception e) { throw new IllegalStateException("android:onClick method " + onClick + " not found", e); }
+            }});
+        }
+    }
+
+    // ---- native widget ----
+    /** what kind of native widget draws this view (see Backend.create) */
+    protected String lab$kind() { return lab$drawsItself() ? "canvas" : "view"; }
+    private static final Map<Class<?>, Boolean> DRAWS = new HashMap<Class<?>, Boolean>(), TOUCHES = new HashMap<Class<?>, Boolean>();
+    private static boolean overrides(Map<Class<?>, Boolean> cache, Class<?> c, String name, Class<?> arg) {
+        Boolean b = cache.get(c);
+        if (b == null) {
+            b = false;
+            for (Class<?> k = c; k != null && !lab$isRuntime(k); k = k.getSuperclass())
+                try { if (arg == null) k.getDeclaredMethod(name); else k.getDeclaredMethod(name, arg); b = true; break; } catch (NoSuchMethodException e) { /* keep looking */ } catch (Throwable t) { break; }
+            cache.put(c, b);
+        }
+        return b;
+    }
+    /** classes of this runtime itself (android.* and the lab.droid package, not apps whose package merely starts with it) */
+    static boolean lab$isRuntime(Class<?> k) { String n = k.getName(); return n.startsWith("android.") || n.startsWith("java.") || (n.startsWith("lab.droid.") && n.indexOf('.', 10) < 0); }
+    protected boolean lab$drawsItself() { return overrides(DRAWS, getClass(), "onDraw", Canvas.class) || overrides(DRAWS, getClass(), "dispatchDraw", Canvas.class); }
+    private boolean lab$touches() { return mOnTouch != null || overrides(TOUCHES, getClass(), "onTouchEvent", MotionEvent.class); }
+
+    public NView nv() {
+        if (lab$native == null) {
+            lab$native = Droid.be.create(lab$kind(), this);
+            lab$initNative(lab$native);
+        }
+        return lab$native;
+    }
+    protected boolean lab$hasNative() { return lab$native != null; }
+    protected void lab$initNative(NView n) {
+        if (mVisibility != VISIBLE) n.setVisible(false);
+        if (mAlpha != 1) n.setAlpha(mAlpha);
+        if (mScaleX != 1 || mScaleY != 1 || mRotation != 0) n.setTransform(mScaleX, mScaleY, mRotation);
+        lab$pushBackground();
+        lab$wireTouch();
+    }
+    void lab$wireTouch() {
+        if (lab$native == null) return;
+        if (mOnClick != null || mClickable) lab$native.setOnTap(new Runnable() { public void run() { if (mEnabled) performClick(); } });
+        else lab$native.setOnTap(null);
+        if (mOnLongClick != null) lab$native.setOnLongPress(new Runnable() { public void run() { if (mEnabled) performLongClick(); } });
+        if (lab$touches() || "canvas".equals(lab$kind())) lab$native.setTouchSink(new NView.TouchSink() {
+            public boolean touch(int action, float x, float y) {
+                final MotionEvent e = MotionEvent.obtain(android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(), action, x, y, 0);
+                final boolean[] res = new boolean[1];
+                Droid.guard("touch", new Runnable() { public void run() { res[0] = dispatchTouchEvent(e); } });
+                return res[0];
+            }
+        });
+    }
+    void lab$pushBackground() {
+        if (lab$native == null) return;
+        lab$native.setBackground(Drawables.toBg(mBackground));
+    }
+
+    // ---- identity ----
+    public Context getContext() { return mContext; }
+    public Resources getResources() { return mContext.getResources(); }
+    public int getId() { return mId; }
+    public void setId(int id) { mId = id; }
+    public Object getTag() { return mTag; }
+    public void setTag(Object tag) { mTag = tag; }
+    public Object getTag(int key) { return mKeyedTags == null ? null : mKeyedTags.get(key); }
+    public void setTag(int key, Object tag) { if (mKeyedTags == null) mKeyedTags = new HashMap<Integer, Object>(); mKeyedTags.put(key, tag); }
+    public static int generateViewId() { return lab$ids++; }
+    private static int lab$ids = 0x00100000;
+    public final ViewParent getParent() { return mParent; }
+    public View getRootView() { View v = this; while (v.mParent instanceof View) v = (View) v.mParent; return v; }
+    public CharSequence getContentDescription() { return mContentDescription; }
+    public void setContentDescription(CharSequence d) { mContentDescription = d; }
+    public String toString() { return getClass().getName() + "{" + Integer.toHexString(System.identityHashCode(this)) + (mId != NO_ID ? " id " + Integer.toHexString(mId) : "") + "}"; }
+
+    public final <T extends View> T findViewById(int id) { return (T) lab$find(id); }
+    public final <T extends View> T requireViewById(int id) { View v = lab$find(id); if (v == null) throw new IllegalArgumentException("ID does not reference a View inside this View"); return (T) v; }
+    protected View lab$find(int id) { return id == mId && id != NO_ID ? this : null; }
+    public final <T extends View> T findViewWithTag(Object tag) { return (T) lab$findTag(tag); }
+    protected View lab$findTag(Object tag) { return tag != null && tag.equals(mTag) ? this : null; }
+
+    // ---- layout params, padding ----
+    /** Android resolves start/end in layout params (margins, ConstraintLayout's start/end constraints) when they are set
+     *  or the view is attached; this runtime is always left-to-right, so once, when they are set, is enough */
+    static void lab$resolveLp(ViewGroup.LayoutParams p) {
+        if (p == null || p.getClass() == ViewGroup.LayoutParams.class || p.getClass() == ViewGroup.MarginLayoutParams.class) return;
+        try { p.resolveLayoutDirection(LAYOUT_DIRECTION_LTR); } catch (Throwable t) { Droid.report("resolveLayoutDirection", t); }
+    }
+    public ViewGroup.LayoutParams getLayoutParams() { return mLayoutParams; }
+    public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; lab$resolveLp(p); requestLayout(); }
+    public void setPadding(int l, int t, int r, int b) { if (l == mPaddingLeft && t == mPaddingTop && r == mPaddingRight && b == mPaddingBottom) return; mPaddingLeft = l; mPaddingTop = t; mPaddingRight = r; mPaddingBottom = b; requestLayout(); }
+    public void setPaddingRelative(int s, int t, int e, int b) { setPadding(s, t, e, b); }
+    public int getPaddingLeft() { return mPaddingLeft; }
+    public int getPaddingTop() { return mPaddingTop; }
+    public int getPaddingRight() { return mPaddingRight; }
+    public int getPaddingBottom() { return mPaddingBottom; }
+    public int getPaddingStart() { return mPaddingLeft; }
+    public int getPaddingEnd() { return mPaddingRight; }
+    public boolean isPaddingRelative() { return false; }
+    public int getLayoutDirection() { return LAYOUT_DIRECTION_LTR; }
+    public void setLayoutDirection(int d) {}
+    private int lab$textAlign = 1; public void setTextAlignment(int a) { lab$textAlign = a; } public int getTextAlignment() { return lab$textAlign; }
+    public void setTextDirection(int d) {}
+
+    // ---- visibility, state ----
+    public int getVisibility() { return mVisibility; }
+    public void setVisibility(int v) {
+        if (v == mVisibility) return;
+        boolean wasGone = mVisibility == GONE; mVisibility = v;
+        if (lab$native != null) lab$native.setVisible(v == VISIBLE);
+        if (wasGone || v == GONE) requestLayout();
+        if (lab$attached) lab$dispatchVisibility(this, v);   // Android tells the whole subtree (Material's indicators start and stop on it)
+    }
+    void lab$dispatchVisibility(View changed, int v) { onVisibilityChanged(changed, v); }
+    protected void onVisibilityChanged(View changed, int v) {}
+    public boolean isShown() { View v = this; while (v != null) { if (v.mVisibility != VISIBLE) return false; v = v.mParent instanceof View ? (View) v.mParent : null; } return lab$attached; }
+    public boolean isEnabled() { return mEnabled; }
+    public void setEnabled(boolean e) { mEnabled = e; if (lab$native != null) lab$native.setEnabled(e); refreshDrawableState(); }
+    public boolean isClickable() { return mClickable; }
+    public void setClickable(boolean c) { mClickable = c; lab$wireTouch(); }
+    public boolean isLongClickable() { return mLongClickable; }
+    public void setLongClickable(boolean c) { mLongClickable = c; }
+    public boolean isSelected() { return mSelected; }
+    public void setSelected(boolean s) { mSelected = s; refreshDrawableState(); }
+    public boolean isActivated() { return mActivated; }
+    public void setActivated(boolean a) { mActivated = a; refreshDrawableState(); }
+    public boolean isPressed() { return mPressed; }
+    public void setPressed(boolean p) { mPressed = p; }
+    public boolean isFocusable() { return mFocusable; }
+    public void setFocusable(boolean f) { mFocusable = f; }
+    public void setFocusable(int f) { mFocusable = f != 0; }
+    public void setFocusableInTouchMode(boolean f) { mFocusable = f; }
+    public boolean isFocusableInTouchMode() { return mFocusable; }
+    public boolean requestFocus() { return requestFocus(FOCUS_DOWN); }
+    public final boolean requestFocus(int direction) { return lab$focus(); }
+    protected boolean lab$focus() { return false; }
+    public void clearFocus() { Droid.be.hideKeyboard(); }
+    public boolean hasFocus() { return false; }
+    public boolean isFocused() { return false; }
+    public View findFocus() { return null; }
+    public void setOnFocusChangeListener(OnFocusChangeListener l) { mOnFocus = l; }
+    public OnFocusChangeListener getOnFocusChangeListener() { return mOnFocus; }
+    protected void lab$focusChanged(boolean f) { if (mOnFocus != null) mOnFocus.onFocusChange(this, f); }
+    public int[] getDrawableState() { List<Integer> s = new ArrayList<Integer>(); if (mEnabled) s.add(16842910); if (mPressed) s.add(16842919); if (mSelected) s.add(16842913); int[] r = new int[s.size()]; for (int i = 0; i < r.length; i++) r[i] = s.get(i); return r; }
+    public void refreshDrawableState() { drawableStateChanged(); }
+    protected void drawableStateChanged() { if (mBackground != null && mBackground.setState(getDrawableState())) lab$pushBackground(); }
+    protected int[] onCreateDrawableState(int extra) { return getDrawableState(); }
+    protected static int[] mergeDrawableStates(int[] base, int[] add) { int[] r = Arrays.copyOf(base, base.length + add.length); System.arraycopy(add, 0, r, base.length, add.length); return r; }
+    public void jumpDrawablesToCurrentState() {}
+    public void setHapticFeedbackEnabled(boolean e) {}
+    public boolean performHapticFeedback(int c) { Droid.be.vibrate(10); return true; }
+    public boolean performHapticFeedback(int c, int flags) { return performHapticFeedback(c); }
+    public void setSoundEffectsEnabled(boolean e) {}
+    public void playSoundEffect(int s) {}
+    public void setKeepScreenOn(boolean k) {}
+    public void setSystemUiVisibility(int v) {}
+    public int getSystemUiVisibility() { return 0; }
+    public void setOnSystemUiVisibilityChangeListener(OnSystemUiVisibilityChangeListener l) {}
+    public void setLayerType(int t, android.graphics.Paint p) {}
+    public int getLayerType() { return LAYER_TYPE_NONE; }
+    public void setWillNotDraw(boolean w) {}
+    public void setDrawingCacheEnabled(boolean e) {}
+    private int lab$a11y; public void setImportantForAccessibility(int m) { lab$a11y = m; } public int getImportantForAccessibility() { return lab$a11y; }
+    private AccessibilityDelegate lab$a11yDelegate; public void setAccessibilityDelegate(AccessibilityDelegate d) { lab$a11yDelegate = d; } public AccessibilityDelegate getAccessibilityDelegate() { return lab$a11yDelegate; }
+    private int lab$overScroll = 1; public void setOverScrollMode(int m) { lab$overScroll = m; } public int getOverScrollMode() { return lab$overScroll; }
+    public void setVerticalScrollBarEnabled(boolean e) {}
+    public void setHorizontalScrollBarEnabled(boolean e) {}
+    public void setScrollBarStyle(int s) {}
+    public void setNestedScrollingEnabled(boolean e) {}
+    public void setFitsSystemWindows(boolean f) {}
+    public boolean getFitsSystemWindows() { return false; }
+    public void setSaveEnabled(boolean e) {}
+    public void setOnCreateContextMenuListener(OnCreateContextMenuListener l) {}
+    public void setOnKeyListener(OnKeyListener l) {}
+    private OnScrollChangeListener mScrollListener;
+    public void setOnScrollChangeListener(OnScrollChangeListener l) { mScrollListener = l; }
+    public void setOnApplyWindowInsetsListener(OnApplyWindowInsetsListener l) {}
+    public void setOnGenericMotionListener(OnGenericMotionListener l) {}
+    public void setOnDragListener(OnDragListener l) {}
+    public void setOnHoverListener(OnHoverListener l) {}
+    public WindowInsets onApplyWindowInsets(WindowInsets i) { return i; }
+    public WindowInsets dispatchApplyWindowInsets(WindowInsets i) { return i; }
+    public WindowInsets getRootWindowInsets() { return new WindowInsets(); }
+    public void requestApplyInsets() {}
+    private ViewOutlineProvider lab$outline = ViewOutlineProvider.BACKGROUND; public void setOutlineProvider(ViewOutlineProvider p) { lab$outline = p; } public ViewOutlineProvider getOutlineProvider() { return lab$outline; }
+    public void setClipToOutline(boolean c) {}
+    private android.animation.StateListAnimator lab$sla; public void setStateListAnimator(android.animation.StateListAnimator a) { lab$sla = a; } public android.animation.StateListAnimator getStateListAnimator() { return lab$sla; }
+    public void setForeground(Drawable d) {}
+    public Drawable getForeground() { return null; }
+    public void setTooltipText(CharSequence t) {}
+    public void setAutofillHints(String... h) {}
+    private int lab$autofill; public void setImportantForAutofill(int m) { lab$autofill = m; } public int getImportantForAutofill() { return lab$autofill; }
+    private android.view.autofill.AutofillId mAutofillId;
+    public android.view.autofill.AutofillId getAutofillId() { if (mAutofillId == null) mAutofillId = new android.view.autofill.AutofillId(); return mAutofillId; }
+    public void setAutofillId(android.view.autofill.AutofillId id) { mAutofillId = id; }
+    public void announceForAccessibility(CharSequence t) {}
+    public void sendAccessibilityEvent(int t) {}
+    public void setScrollContainer(boolean s) {}
+    public void setTransitionName(String n) {}
+    public void setDuplicateParentStateEnabled(boolean e) {}
+    public void setSaveFromParentEnabled(boolean e) {}
+    public void setFilterTouchesWhenObscured(boolean e) {}
+    public void setLabelFor(int id) {}
+    public void setNextFocusDownId(int id) {}
+    public void setNextFocusUpId(int id) {}
+    public void setNextFocusForwardId(int id) {}
+    public View focusSearch(int direction) { return null; }
+    public boolean onCheckIsTextEditor() { return false; }
+    public boolean isInEditMode() { return false; }
+    public boolean isHardwareAccelerated() { return true; }
+    public boolean isLaidOut() { return !lab$layoutNeeded; }
+    public boolean isInLayout() { return false; }
+    public boolean isLayoutRequested() { return lab$layoutNeeded; }
+    public boolean isAttachedToWindow() { return lab$attached; }
+    public boolean isOpaque() { return false; }
+    public boolean isDirty() { return false; }
+    public boolean hasOnClickListeners() { return mOnClick != null; }
+    public IBinder getWindowToken() { return lab$attached ? IBinder.TOKEN : null; }
+    public IBinder getApplicationWindowToken() { return getWindowToken(); }
+    public Display getDisplay() { return new Display(); }
+    public Handler getHandler() { return new Handler(android.os.Looper.getMainLooper()); }
+    public int getWindowVisibility() { return lab$attached ? VISIBLE : GONE; }
+    public void getWindowVisibleDisplayFrame(Rect r) { r.set(0, 0, Droid.be.screenWidth(), Droid.be.screenHeight()); }
+    public ViewTreeObserver getViewTreeObserver() { return ViewTreeObserver.lab$get(this); }
+
+    // ---- background ----
+    public void setBackgroundColor(int color) { if (mBackground instanceof ColorDrawable) ((ColorDrawable) mBackground).setColor(color); else mBackground = new ColorDrawable(color); lab$pushBackground(); }
+    public void setBackgroundResource(int resid) { setBackground(resid == 0 ? null : mContext.getResources().getDrawable(resid)); }
+    // as Android: setBackground goes through setBackgroundDrawable, which does the work (widgets override either)
+    public static View inflate(android.content.Context context, int resource, ViewGroup root) { return LayoutInflater.from(context).inflate(resource, root); }
+    public void setBackground(Drawable d) { setBackgroundDrawable(d); }
+    @Deprecated public void setBackgroundDrawable(Drawable d) {
+        if (mBackground != null && mBackground != d && mBackground.getCallback() == this) mBackground.setCallback(null);
+        mBackground = d; if (d != null) { d.setCallback(this); d.setState(getDrawableState()); }
+        lab$pushBackground(); requestLayout();
+    }
+    // ---- Drawable.Callback: drawables that change or animate (Material indicators, animated vectors) redraw their view ----
+    private boolean lab$repushing;
+    public void invalidateDrawable(Drawable who) {
+        if (!verifyDrawable(who)) return;
+        if (who == mBackground && !lab$repushing) { lab$repushing = true; try { lab$pushBackground(); } finally { lab$repushing = false; } }
+        lab$inval();
+    }
+    public void scheduleDrawable(Drawable who, Runnable what, long when) { if (what != null) Droid.be.post(lab$wrap(what), Math.max(0, when - android.os.SystemClock.uptimeMillis())); }
+    public void unscheduleDrawable(Drawable who, Runnable what) { if (what != null) lab$cancel(what); }
+    public void unscheduleDrawable(Drawable who) {}
+    protected boolean verifyDrawable(Drawable who) { return who != null && who == mBackground; }
+    public Drawable getBackground() { return mBackground; }
+    public void setBackgroundTintList(android.content.res.ColorStateList t) { if (mBackground != null && t != null) { mBackground.setTintList(t); lab$pushBackground(); } }
+    public void setBackgroundTintMode(android.graphics.PorterDuff.Mode m) {}
+    public android.content.res.ColorStateList getBackgroundTintList() { return null; }
+
+    // ---- clicks and touch ----
+    public void setOnClickListener(OnClickListener l) { if (l != null) mClickable = true; mOnClick = l; lab$wireTouch(); }
+    public void setOnLongClickListener(OnLongClickListener l) { if (l != null) mLongClickable = true; mOnLongClick = l; lab$wireTouch(); }
+    public void setOnTouchListener(OnTouchListener l) { mOnTouch = l; lab$wireTouch(); }
+    private static final WindowId sWindowId = new WindowId();
+    public WindowId getWindowId() { return isAttachedToWindow() ? sWindowId : null; }
+    public android.window.OnBackInvokedDispatcher findOnBackInvokedDispatcher() {
+        android.content.Context c = getContext();
+        for (int i = 0; i < 20 && c instanceof android.content.ContextWrapper && !(c instanceof android.app.Activity); i++) { android.content.Context b = ((android.content.ContextWrapper) c).getBaseContext(); if (b == c) break; c = b; }
+        return c instanceof android.app.Activity ? ((android.app.Activity) c).getOnBackInvokedDispatcher() : null;
+    }
+    public boolean performClick() {
+        if (mOnClick == null) return false;
+        final View self = this;
+        Droid.guard("onClick", new Runnable() { public void run() { mOnClick.onClick(self); } });
+        return true;
+    }
+    public boolean callOnClick() { return performClick(); }
+    public boolean performLongClick() {
+        if (mOnLongClick == null) return false;
+        final boolean[] r = new boolean[1]; final View self = this;
+        Droid.guard("onLongClick", new Runnable() { public void run() { r[0] = mOnLongClick.onLongClick(self); } });
+        return r[0];
+    }
+    public boolean performLongClick(float x, float y) { return performLongClick(); }
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        if (mOnTouch != null && mEnabled && mOnTouch.onTouch(this, e)) return true;
+        return onTouchEvent(e);
+    }
+    public boolean onTouchEvent(MotionEvent e) {
+        if (e.getAction() == MotionEvent.ACTION_DOWN) setPressed(true);
+        if (e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_CANCEL) setPressed(false);
+        return mClickable;
+    }
+    public boolean onInterceptTouchEvent(MotionEvent e) { return false; }
+    public boolean onKeyDown(int keyCode, KeyEvent e) { return false; }
+    public boolean onKeyUp(int keyCode, KeyEvent e) { return false; }
+    public boolean dispatchKeyEvent(KeyEvent e) { return false; }
+    public void cancelLongPress() {}
+    public void setTouchDelegate(TouchDelegate d) {}
+
+    // ---- measure ----
+    private boolean lab$measuredOnce;
+    // as Android: a view whose specs are unchanged and that asked for no layout keeps its last measurement, so a pass
+    // after one small change only re-measures the path from that view to the window (not the whole screen)
+    private boolean lab$measureDirty = true, lab$layoutRequired = true, lab$laidOutOnce;
+    private int lab$oldWSpec = Integer.MIN_VALUE, lab$oldHSpec = Integer.MIN_VALUE;
+    /** lab: measured at least once (a window root that hasn't been is new) */
+    public final boolean lab$wasMeasured() { return lab$measuredOnce; }
+    public final void measure(int widthMeasureSpec, int heightMeasureSpec) {
+        boolean fresh = !lab$measuredOnce;
+        if (fresh) { lab$measuredOnce = true; Droid.freshMeasures++; }
+        if (!lab$measureDirty && widthMeasureSpec == lab$oldWSpec && heightMeasureSpec == lab$oldHSpec) return;
+        lab$measureDirty = false;   // cleared first: a request made while measuring (by this view or a child) holds for the next pass
+        lab$oldWSpec = widthMeasureSpec; lab$oldHSpec = heightMeasureSpec;
+        lab$layoutRequired = true;
+        if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onMeasure(widthMeasureSpec, heightMeasureSpec); Droid.perfExit(getClass(), 0, t0, outer); }
+        else onMeasure(widthMeasureSpec, heightMeasureSpec);
+        // a new view measures again in the pass's second round (see Droid.layoutNow), and so does the path above it
+        if (fresh && Droid.measureTwice) for (View v = this; v != null && !(v.lab$measureDirty && v != this); v = v.mParent instanceof View ? (View) v.mParent : null) v.lab$measureDirty = true;
+    }
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec));
+    }
+    protected final void setMeasuredDimension(int w, int h) { mMeasuredWidth = w; mMeasuredHeight = h; }
+    public final int getMeasuredWidth() { return mMeasuredWidth & MEASURED_SIZE_MASK; }
+    public final int getMeasuredHeight() { return mMeasuredHeight & MEASURED_SIZE_MASK; }
+    public final int getMeasuredWidthAndState() { return mMeasuredWidth; }
+    public final int getMeasuredHeightAndState() { return mMeasuredHeight; }
+    public final int getMeasuredState() { return (mMeasuredWidth & MEASURED_STATE_MASK) | ((mMeasuredHeight >> MEASURED_HEIGHT_STATE_SHIFT) & (MEASURED_STATE_MASK >> MEASURED_HEIGHT_STATE_SHIFT)); }
+    public static int combineMeasuredStates(int a, int b) { return a | b; }
+    public static int getDefaultSize(int size, int spec) {
+        int mode = MeasureSpec.getMode(spec), s = MeasureSpec.getSize(spec);
+        return mode == MeasureSpec.UNSPECIFIED ? size : s;
+    }
+    public static int resolveSize(int size, int spec) { return resolveSizeAndState(size, spec, 0) & MEASURED_SIZE_MASK; }
+    public static int resolveSizeAndState(int size, int spec, int childState) {
+        int mode = MeasureSpec.getMode(spec), s = MeasureSpec.getSize(spec), r;
+        if (mode == MeasureSpec.AT_MOST) r = s < size ? s | MEASURED_STATE_TOO_SMALL : size;
+        else if (mode == MeasureSpec.EXACTLY) r = s;
+        else r = size;
+        return r | (childState & MEASURED_STATE_MASK);
+    }
+    protected int getSuggestedMinimumWidth() { return Math.max(mMinWidth, mBackground == null ? 0 : mBackground.getMinimumWidth()); }
+    protected int getSuggestedMinimumHeight() { return Math.max(mMinHeight, mBackground == null ? 0 : mBackground.getMinimumHeight()); }
+    public void setMinimumWidth(int w) { if (mMinWidth == w) return; mMinWidth = w; requestLayout(); }
+    public void setMinimumHeight(int h) { if (mMinHeight == h) return; mMinHeight = h; requestLayout(); }
+    public int getMinimumWidth() { return mMinWidth; }
+    public int getMinimumHeight() { return mMinHeight; }
+    public int getBaseline() { return -1; }
+
+    // ---- layout ----
+    public void layout(int l, int t, int r, int b) {
+        int ol = mLeft, ot = mTop, or = mRight, ob = mBottom;
+        boolean changed = l != ol || t != ot || r != or || b != ob;
+        mLeft = l; mTop = t; mRight = r; mBottom = b;
+        lab$pushFrame();
+        if (changed && (r - l != or - ol || b - t != ob - ot)) onSizeChanged(r - l, b - t, or - ol, ob - ot);
+        if (changed || lab$layoutRequired || lab$layoutNeeded) { lab$layoutRequired = false;
+            if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onLayout(changed, l, t, r, b); Droid.perfExit(getClass(), 1, t0, outer); }
+            else onLayout(changed, l, t, r, b); }
+        lab$layoutNeeded = false; lab$laidOutOnce = true;
+        if (changed && mLayoutListeners != null) for (OnLayoutChangeListener li : new ArrayList<OnLayoutChangeListener>(mLayoutListeners)) li.onLayoutChange(this, l, t, r, b, ol, ot, or, ob);
+        if (changed && lab$native != null && "canvas".equals(lab$kind())) lab$native.invalidate();
+    }
+    void lab$pushFrame() {
+        int px = 0, py = 0;
+        if (mParent instanceof ViewGroup) { ViewGroup p = (ViewGroup) mParent; px = -p.lab$childScrollX(); py = -p.lab$childScrollY(); }
+        nv().setFrame(mLeft + Math.round(mTx) + px, mTop + Math.round(mTy) + py, mRight - mLeft, mBottom - mTop);
+    }
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {}
+    protected void onSizeChanged(int w, int h, int ow, int oh) {}
+    public void requestLayout() { lab$layoutNeeded = true; lab$measureDirty = true; if (mParent != null) mParent.requestLayout(); else if (lab$attached || this == Droid.screen) Droid.requestLayout(); }
+    public void forceLayout() { lab$layoutNeeded = true; lab$measureDirty = true; }
+    public void addOnLayoutChangeListener(OnLayoutChangeListener l) { if (mLayoutListeners == null) mLayoutListeners = new ArrayList<OnLayoutChangeListener>(); mLayoutListeners.add(l); }
+    public void removeOnLayoutChangeListener(OnLayoutChangeListener l) { if (mLayoutListeners != null) mLayoutListeners.remove(l); }
+    public final int getLeft() { return mLeft; }
+    public final int getTop() { return mTop; }
+    public final int getRight() { return mRight; }
+    public final int getBottom() { return mBottom; }
+    public final int getWidth() { return mRight - mLeft; }
+    public final int getHeight() { return mBottom - mTop; }
+    public void setLeft(int l) { mLeft = l; lab$pushFrame(); }
+    public void setTop(int t) { mTop = t; lab$pushFrame(); }
+    public void setRight(int r) { mRight = r; lab$pushFrame(); }
+    public void setBottom(int b) { mBottom = b; lab$pushFrame(); }
+    public void offsetTopAndBottom(int o) { mTop += o; mBottom += o; lab$pushFrame(); }
+    public void offsetLeftAndRight(int o) { mLeft += o; mRight += o; lab$pushFrame(); }
+    public float getX() { return mLeft + mTx; }
+    public float getY() { return mTop + mTy; }
+    public void setX(float x) { setTranslationX(x - mLeft); }
+    public void setY(float y) { setTranslationY(y - mTop); }
+    public float getZ() { return mElevation; }
+    public void setZ(float z) {}
+    public float getTranslationX() { return mTx; }
+    public float getTranslationY() { return mTy; }
+    public float getTranslationZ() { return 0; }
+    public void setTranslationX(float x) { mTx = x; if (lab$native != null) lab$pushFrame(); }
+    public void setTranslationY(float y) { mTy = y; if (lab$native != null) lab$pushFrame(); }
+    public void setTranslationZ(float z) {}
+    public float getAlpha() { return mAlpha; }
+    public void setAlpha(float a) { mAlpha = a; if (lab$native != null) lab$native.setAlpha(a); }
+    public float getScaleX() { return mScaleX; }
+    public float getScaleY() { return mScaleY; }
+    public void setScaleX(float s) { mScaleX = s; lab$pushTransform(); }
+    public void setScaleY(float s) { mScaleY = s; lab$pushTransform(); }
+    public float getRotation() { return mRotation; }
+    public void setRotation(float r) { mRotation = r; lab$pushTransform(); }
+    void lab$pushTransform() { if (lab$native != null) lab$native.setTransform(mScaleX, mScaleY, mRotation); }
+    public void setRotationX(float r) {}
+    public void setRotationY(float r) {}
+    private final android.graphics.Matrix lab$matrix = new android.graphics.Matrix();
+    /** the view's own transform (translation, scale, rotation about the pivot; the centre when no pivot was set) */
+    public android.graphics.Matrix getMatrix() {
+        float px = mPivotX, py = mPivotY; if (px == 0 && py == 0) { px = getWidth() / 2f; py = getHeight() / 2f; }
+        lab$matrix.reset();
+        if (mScaleX != 1 || mScaleY != 1) lab$matrix.postScale(mScaleX, mScaleY, px, py);
+        if (mRotation != 0) { android.graphics.Matrix r = new android.graphics.Matrix(); r.setRotate(mRotation, px, py); lab$matrix.postConcat(r); }
+        if (mTx != 0 || mTy != 0) lab$matrix.postTranslate(mTx, mTy);
+        return lab$matrix;
+    }
+    public boolean hasIdentityMatrix() { return getMatrix().isIdentity(); }
+    public float getPivotX() { return mPivotX; }
+    public float getPivotY() { return mPivotY; }
+    public void setPivotX(float p) { mPivotX = p; }
+    public void setPivotY(float p) { mPivotY = p; }
+    public float getElevation() { return mElevation; }
+    public void setElevation(float e) { mElevation = e; }
+    public void setCameraDistance(float d) {}
+    public void getLocationOnScreen(int[] out) { getLocationInWindow(out); }
+    public void getLocationInWindow(int[] out) {
+        int x = 0, y = 0; View v = this;
+        while (v != null) { x += v.mLeft + v.mTx; y += v.mTop + v.mTy; ViewParent p = v.mParent; v = p instanceof View ? (View) p : null; if (v != null) { x -= v.mScrollX; y -= v.mScrollY; } }
+        out[0] = x; out[1] = y;
+    }
+    public boolean getGlobalVisibleRect(Rect r) { int[] l = new int[2]; getLocationInWindow(l); r.set(l[0], l[1], l[0] + getWidth(), l[1] + getHeight()); return isShown(); }
+    public final boolean getLocalVisibleRect(Rect r) { r.set(0, 0, getWidth(), getHeight()); return isShown(); }
+    public void getHitRect(Rect r) { r.set(mLeft, mTop, mRight, mBottom); }
+    public void getDrawingRect(Rect r) { r.set(mScrollX, mScrollY, mScrollX + getWidth(), mScrollY + getHeight()); }
+
+    // ---- scrolling (ScrollView overrides) ----
+    public void scrollTo(int x, int y) { int ox = mScrollX, oy = mScrollY; mScrollX = x; mScrollY = y; if (ox != x || oy != y) lab$scrolled(ox, oy); }
+    void lab$scrolled(final int ox, final int oy) {
+        final View self = this;
+        Droid.guard("onScrollChanged", new Runnable() { public void run() { onScrollChanged(mScrollX, mScrollY, ox, oy); if (mScrollListener != null) mScrollListener.onScrollChange(self, mScrollX, mScrollY, ox, oy); } });
+    }
+    /** the user scrolled the native scroll view: record it without pushing it back */
+    public void lab$nativeScrolled(int x, int y) { int ox = mScrollX, oy = mScrollY; if (ox == x && oy == y) return; mScrollX = x; mScrollY = y; lab$scrolled(ox, oy); }
+    public void scrollBy(int x, int y) { scrollTo(mScrollX + x, mScrollY + y); }
+    public final int getScrollX() { return mScrollX; }
+    public final int getScrollY() { return mScrollY; }
+    public void setScrollX(int x) { scrollTo(x, mScrollY); }
+    public void setScrollY(int y) { scrollTo(mScrollX, y); }
+    protected void onScrollChanged(int l, int t, int ol, int ot) {}
+    public boolean canScrollVertically(int d) { return false; }
+    public boolean canScrollHorizontally(int d) { return false; }
+    public void computeScroll() {}
+    protected int computeVerticalScrollRange() { return getHeight(); }
+    protected int computeVerticalScrollOffset() { return mScrollY; }
+    protected int computeVerticalScrollExtent() { return getHeight(); }
+    protected int computeHorizontalScrollRange() { return getWidth(); }
+    protected int computeHorizontalScrollOffset() { return mScrollX; }
+    protected int computeHorizontalScrollExtent() { return getWidth(); }
+    protected boolean awakenScrollBars() { return false; }
+
+    // ---- drawing ----
+    public void invalidate() { lab$inval(); }
+    /** the work of invalidate, without calling an app's override of it (Android's invalidate(Rect) and invalidateDrawable don't) */
+    final void lab$inval() {
+        if (lab$native != null) lab$native.invalidate();
+        if (lab$scrolls()) lab.droid.Frames.scroll(this);   // Android's next draw pass calls computeScroll: Scroller-driven views move on
+    }
+    private static final Map<Class<?>, Boolean> SCROLLS = new HashMap<Class<?>, Boolean>();
+    private Boolean lab$scrolls;
+    final boolean lab$scrolls() { Boolean b = lab$scrolls; if (b == null) lab$scrolls = b = overrides(SCROLLS, getClass(), "computeScroll", null); return b; }
+    public void invalidate(int l, int t, int r, int b) { lab$inval(); }
+    public void invalidate(Rect r) { lab$inval(); }
+    public void postInvalidate() { post(new Runnable() { public void run() { invalidate(); } }); }
+    public void postInvalidateDelayed(long d) { postDelayed(new Runnable() { public void run() { invalidate(); } }, d); }
+    public void postInvalidateOnAnimation() { lab.droid.Frames.post(lab$invalidate); }
+    private final Runnable lab$invalidate = new Runnable() { public void run() { invalidate(); } };
+    public void postOnAnimation(Runnable r) { lab.droid.Frames.post(lab$wrap(r)); }
+    public void postOnAnimationDelayed(Runnable r, long d) { if (d <= 0) { postOnAnimation(r); return; } final Runnable w = lab$wrap(r); Droid.be.post(new Runnable() { public void run() { lab.droid.Frames.post(w); } }, d); }
+    protected void onDraw(Canvas canvas) {}
+    protected void dispatchDraw(Canvas canvas) {}
+    public void draw(Canvas canvas) { onDraw(canvas); dispatchDraw(canvas); onDrawForeground(canvas); if (lab$overlay != null) lab$overlay.lab$draw(canvas); }
+    ViewOverlay lab$overlay;
+    public ViewOverlay getOverlay() { if (lab$overlay == null) lab$overlay = new ViewOverlay(this); return lab$overlay; }
+    public void onDrawForeground(Canvas canvas) {}
+    /** the native side calls this for "canvas" views */
+    public void lab$drawNative(NCanvas nc) {
+        if (!lab$laidOutOnce) return;   // as Android: no onDraw before the view's first layout (onSizeChanged sets up what it draws)
+        final Canvas c = new Canvas(nc, getWidth(), getHeight());
+        Droid.guard("onDraw", new Runnable() { public void run() { draw(c); } });
+    }
+    protected void onAttachedToWindow() {}
+    protected void onDetachedFromWindow() {}
+    protected void onFinishInflate() {}
+    public void onWindowFocusChanged(boolean f) {}
+    protected void onWindowVisibilityChanged(int v) {}
+    public void onScreenStateChanged(int s) {}
+    protected void onConfigurationChanged(android.content.res.Configuration c) {}
+    protected android.os.Parcelable onSaveInstanceState() { return null; }
+    protected void onRestoreInstanceState(android.os.Parcelable s) {}
+    public void addOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mAttachListeners == null) mAttachListeners = new ArrayList<OnAttachStateChangeListener>(); mAttachListeners.add(l); }
+    public void removeOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mAttachListeners != null) mAttachListeners.remove(l); }
+    void lab$attach(boolean a) {
+        if (a == lab$attached) return;
+        lab$attached = a;
+        if (a) { onAttachedToWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewAttachedToWindow(this);
+            onWindowVisibilityChanged(VISIBLE); onVisibilityChanged(this, mVisibility); }   // as Android's dispatchAttachedToWindow
+        else { onWindowVisibilityChanged(GONE); onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
+    }
+    public void lab$finishInflate() { onFinishInflate(); }
+
+    // ---- posting ----
+    public boolean post(final Runnable r) { Droid.be.post(lab$wrap(r), 0); return true; }
+    public boolean postDelayed(Runnable r, long delayMs) { Droid.be.post(lab$wrap(r), delayMs); return true; }
+    private static final Map<Runnable, Runnable> lab$posted = new WeakHashMap<Runnable, Runnable>();
+    static Runnable lab$wrap(final Runnable r) {
+        Runnable w = new Runnable() { public void run() { synchronized (lab$posted) { if (lab$posted.get(r) != this) return; lab$posted.remove(r); } Droid.guard("posted", r); } };
+        synchronized (lab$posted) { lab$posted.put(r, w); }
+        return w;
+    }
+    public boolean removeCallbacks(Runnable r) { synchronized (lab$posted) { lab$posted.remove(r); } return true; }
+    static void lab$cancel(Runnable r) { synchronized (lab$posted) { lab$posted.remove(r); } }
+
+    public ViewPropertyAnimator animate() { return new ViewPropertyAnimator(this); }
+    private android.view.animation.Animation lab$anim;
+    public void clearAnimation() { android.view.animation.Animation a = lab$anim; lab$anim = null; if (a != null) a.lab$cancel(this); }
+    public void startAnimation(android.view.animation.Animation a) { clearAnimation(); if (a == null) return; lab$anim = a; onAnimationStart(); a.lab$run(this); }
+    public void setAnimation(android.view.animation.Animation a) { lab$anim = a; }
+    public android.view.animation.Animation getAnimation() { return lab$anim; }
+    protected void onAnimationStart() {}
+    protected void onAnimationEnd() {}
+    /** a view animation finished by itself: Android then calls the view's onAnimationEnd (after the listener) */
+    public void lab$animationEnded(android.view.animation.Animation a) {
+        if (lab$anim != a) return;
+        if (!a.getFillAfter()) lab$anim = null;
+        Droid.guard("onAnimationEnd", new Runnable() { public void run() { onAnimationEnd(); } });
+    }
+    public boolean startDragAndDrop(android.content.ClipData d, DragShadowBuilder b, Object local, int flags) { return false; }
+    public static class DragShadowBuilder { public DragShadowBuilder(View v) {} public DragShadowBuilder() {} }
+    public static class AccessibilityDelegate { }
+    public static class BaseSavedState extends android.view.AbsSavedState {
+        public BaseSavedState(android.os.Parcelable superState) { super(superState); }
+        public BaseSavedState(android.os.Parcel source) { super(source); }
+    }
+    public CharSequence getAccessibilityClassName() { return getClass().getName(); }
+    // attribute-inspector bookkeeping (debug tooling only) and small helpers apps and AndroidX call
+    public void saveAttributeDataForStyleable(android.content.Context c, int[] styleable, android.util.AttributeSet attrs, android.content.res.TypedArray t, int defStyleAttr, int defStyleRes) {}
+    public boolean hasFocusable() { return getVisibility() == VISIBLE && isFocusable(); }
+    public void cancelPendingInputEvents() {}
+    public void bringToFront() { ViewParent p = getParent(); if (p instanceof ViewGroup) ((ViewGroup) p).bringChildToFront(this); }
+    public android.view.inputmethod.InputConnection onCreateInputConnection(android.view.inputmethod.EditorInfo info) { return null; }
+}

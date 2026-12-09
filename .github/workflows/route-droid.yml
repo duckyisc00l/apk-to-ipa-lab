@@ -1,0 +1,125 @@
+name: route-droid
+# Android-lite route: a native Android app (Java/Kotlin with Android views) runs on iPhone with its own code.
+# Linux: decode the APK, convert resources, recover the Java, coverage report, run it headless (screenshots).
+# Mac: compile the runtime + UIKit backend + the app with MobiVM, run it in the iPhone Simulator, release the IPA.
+on:
+  workflow_dispatch:
+    inputs:
+      apk: { default: "testapp", description: "APK URL, a release asset as tag/file, or 'testapp' (builds ci/droid/testapp)" }
+      name: { default: "LabCheck" }
+      ios: { default: "true", description: "also build the IPA on a Mac (false = Linux checks only)" }
+      wait: { default: "30", description: "seconds to watch the app in the Simulator" }
+      tag: { default: "", description: "release tag for the IPA (blank = NAME-droid-RUN)" }
+  workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
+    inputs:
+      apk: { type: string, default: "testapp" }
+      name: { type: string, default: "LabCheck" }
+      ios: { type: string, default: "true" }
+      wait: { type: string, default: "30" }
+      tag: { type: string, default: "" }
+  push:
+    branches: [main]
+    paths: [".github/workflows/route-droid.yml", "ci/droid/**"]
+permissions:
+  contents: write
+concurrency:
+  group: route-droid-${{ inputs.tag || inputs.name || 'LabCheck' }}   # apk-lab runs pass a unique tag, so tests never cancel them
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+  APK_IN: ${{ inputs.apk || 'testapp' }}
+  NAME: ${{ inputs.name || 'LabCheck' }}
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: Get the APK
+        run: |
+          mkdir -p in
+          case "$APK_IN" in
+            testapp) ci/droid/testapp/build-apk.sh in/app.apk ;;
+            http*) curl -sSfL -o in/app.apk "$APK_IN" ;;
+            */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
+            *) echo "apk input not understood: $APK_IN"; exit 1 ;;
+          esac
+          ls -la in
+      - name: Python helpers
+        run: pip install --quiet cairosvg pillow
+      - name: Decode, convert resources, recover the Java, coverage
+        run: ci/droid/build.sh in/app.apk "$NAME" out prep
+      - name: Run it on the Linux test bench (headless Android-lite)
+        run: |
+          S=""; [ "$APK_IN" = testapp ] && S=ci/droid/testapp/steps.txt
+          [ -f "ci/droid/steps/$NAME.txt" ] && S="ci/droid/steps/$NAME.txt"
+          ci/droid/build.sh in/app.apk "$NAME" out headless $S
+          cat out/droid.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Contact sheet of the screenshots
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          fs = sorted(glob.glob("out/headless/*.png"))
+          if fs:
+              ims = [Image.open(f).convert("RGB") for f in fs]; s = 0.3
+              w, h = ims[0].size; tw, th = int(w * s), int(h * s)
+              cols = min(4, len(ims)); rows = (len(ims) + cols - 1) // cols
+              sheet = Image.new("RGB", (cols * (tw + 8), rows * (th + 8)), "white")
+              for i, im in enumerate(ims): sheet.paste(im.resize((tw, th)), ((i % cols) * (tw + 8), (i // cols) * (th + 8)))
+              sheet.save("out/headless-sheet.png")
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: droid-work, path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/droid.md\nout/coverage.md", retention-days: 3 }
+      - name: Publish to branch r-droid-${{ env.NAME }}
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp out/*.md out/*.png out/*.log /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
+          cp out/work/res.json.txt /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-$NAME && git rm -rfq . && rm -rf ci in out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "droid linux $NAME ${{ github.run_number }}" && git push -f origin r-droid-$NAME
+
+  ios:
+    needs: linux
+    if: ${{ (inputs.ios || 'true') == 'true' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/download-artifact@v4
+        with: { name: droid-work, path: out }
+      - name: Compile for iPhone with MobiVM (Simulator app + unsigned IPA)
+        run: |
+          pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
+          ci/droid/build.sh "" "$NAME" out ios
+      - name: Run it in the iPhone Simulator
+        continue-on-error: true
+        run: |
+          S=ci/sim/steps/$NAME.txt; [ -f "$S" ] || S=""
+          ci/sim/run.sh "out/sim-app/$NAME.app" out/sim "${{ inputs.wait || 30 }}" $S
+          head -40 out/sim/sim.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Release the unsigned IPA
+        continue-on-error: true
+        run: |
+          ipa=$(ls out/ipa/*.ipa | head -1); ls -la "$ipa"
+          TAG="${{ inputs.tag }}"; [ -n "$TAG" ] || TAG="$NAME-droid-${{ github.run_number }}"
+          gh release create "$TAG" "$ipa" -R "${{ github.repository }}" --prerelease \
+            --notes "Unsigned IPA from the Android-lite route (the app's own Java on the lab's Android runtime for iPhone)."
+      - name: Publish to branch r-droid-${{ env.NAME }}-ios
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp out/*.md /tmp/r/ 2>/dev/null || true; cp -R out/sim /tmp/r/ 2>/dev/null || true
+          for l in out/robovm-*.log; do [ -f "$l" ] && { grep -vE "^\[DEBUG\]" "$l" | tail -300 > /tmp/r/$(basename "$l"); }; done
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-$NAME-ios && git rm -rfq . && rm -rf ci in out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "droid ios $NAME ${{ github.run_number }}" && git push -f origin r-droid-$NAME-ios

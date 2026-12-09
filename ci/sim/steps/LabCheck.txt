@@ -1,0 +1,50 @@
+# Lab Check (Android-lite test app) in the iPhone Simulator: the same checks as the Linux run, through AXe
+wait 4
+shot start
+expect Translated from Android
+expect Count: 0
+tapon +1
+tapon +1
+tapon +1
+wait 1
+expect Count: 3
+tapon Dark card
+wait 1
+shot dark
+tapon Reset
+wait 1
+expect Reset the counter?
+shot dialog
+tapon OK
+wait 1
+expect Count: 0
+tapon Open list
+wait 2
+expect Banana
+shot list
+tapon Banana
+wait 2
+expect Picked: Banana
+tapon Draw dots
+wait 2
+tap 50% 60%
+wait 1
+shot draw
+swipe 3 300 250 300
+wait 2
+expect Picked: Banana
+shot back
+swipe 50% 80% 50% 25%
+wait 2
+shot scrolled
+tapon Notes
+wait 2
+expect First note from SQLite
+expect 1 note, version 2
+tapon New note
+type Milk and bread
+tapon Add note
+wait 2
+expect Milk and bread
+expect 2 notes, version 2
+shot notes

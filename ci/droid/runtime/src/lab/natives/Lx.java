@@ -1,0 +1,19 @@
+package lab.natives;
+
+/**
+ * The app's own Android native libraries (lib/arm64-v8a/*.so), translated into the iPhone app by ci/natives/lx.
+ * {@link #start} runs their constructors and each library's JNI_OnLoad once, before the app's code, because MobiVM
+ * treats them as linked-in libraries and so System.loadLibrary does nothing for them. Returns how many libraries
+ * had a JNI_OnLoad, or -1 when the app has no translated libraries.
+ */
+public final class Lx {
+    private Lx() {}
+    private static native int start0();
+    private static int started = -2;
+    public static synchronized int start() {
+        if (started != -2) return started;
+        try { started = start0(); }
+        catch (UnsatisfiedLinkError e) { started = -1; }
+        return started;
+    }
+}

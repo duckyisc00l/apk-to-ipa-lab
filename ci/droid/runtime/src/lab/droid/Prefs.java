@@ -1,0 +1,91 @@
+package lab.droid;
+
+import android.content.SharedPreferences;
+import java.io.*;
+import java.util.*;
+
+/** SharedPreferences saved as JSON in the app's data folder (survives relaunches, like Android). */
+public final class Prefs implements SharedPreferences {
+    private static final Map<String, Prefs> open = new HashMap<String, Prefs>();
+    private final File file;
+    private final Map<String, Object> data = new LinkedHashMap<String, Object>();
+    private final List<OnSharedPreferenceChangeListener> listeners = new ArrayList<OnSharedPreferenceChangeListener>();
+
+    public static synchronized Prefs get(String name) {
+        Prefs p = open.get(name);
+        if (p == null) { p = new Prefs(new File(new File(Droid.be.dataDir(), "shared_prefs"), name.replace('/', '_') + ".json")); open.put(name, p); }
+        return p;
+    }
+    @SuppressWarnings("unchecked")
+    private Prefs(File f) {
+        file = f;
+        if (f.exists()) try {
+            BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), "UTF-8"));
+            StringBuilder b = new StringBuilder(); String l; while ((l = r.readLine()) != null) b.append(l); r.close();
+            Map<String, Object> m = (Map<String, Object>) Json.parse(b.toString());
+            for (Map.Entry<String, Object> e : m.entrySet()) {
+                Map<String, Object> tv = (Map<String, Object>) e.getValue(); String t = (String) tv.get("t"); Object v = tv.get("v");
+                if (t.equals("i")) v = ((Double) v).intValue(); else if (t.equals("l")) v = Long.parseLong(v.toString());
+                else if (t.equals("f")) v = ((Double) v).floatValue();
+                else if (t.equals("set")) v = new HashSet<String>((List<String>) (List<?>) v);
+                data.put(e.getKey(), v);
+            }
+        } catch (Exception e) { Droid.log("prefs: can't read " + f + ": " + e); }
+    }
+    private synchronized void save() {
+        StringBuilder b = new StringBuilder("{");
+        for (Map.Entry<String, Object> e : data.entrySet()) {
+            if (b.length() > 1) b.append(',');
+            Object v = e.getValue(); String t, js;
+            if (v instanceof Integer) { t = "i"; js = v.toString(); }
+            else if (v instanceof Long) { t = "l"; js = Json.quote(v.toString()); }
+            else if (v instanceof Float) { t = "f"; js = v.toString(); }
+            else if (v instanceof Boolean) { t = "b"; js = v.toString(); }
+            else if (v instanceof Set) { t = "set"; StringBuilder a = new StringBuilder("["); for (Object o : (Set<?>) v) { if (a.length() > 1) a.append(','); a.append(Json.quote(String.valueOf(o))); } js = a.append(']').toString(); }
+            else { t = "s"; js = Json.quote(String.valueOf(v)); }
+            b.append(Json.quote(e.getKey())).append(":{\"t\":\"").append(t).append("\",\"v\":").append(js).append('}');
+        }
+        b.append('}');
+        try {
+            file.getParentFile().mkdirs(); File tmp = new File(file.getPath() + ".tmp");
+            Writer w = new OutputStreamWriter(new FileOutputStream(tmp), "UTF-8"); w.write(b.toString()); w.close();
+            if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file); }
+        } catch (IOException e) { Droid.log("prefs: can't save " + file + ": " + e); }
+    }
+
+    public synchronized Map<String, ?> getAll() { return new HashMap<String, Object>(data); }
+    public synchronized String getString(String k, String d) { Object v = data.get(k); return v instanceof String ? (String) v : d; }
+    @SuppressWarnings("unchecked") public synchronized Set<String> getStringSet(String k, Set<String> d) { Object v = data.get(k); return v instanceof Set ? new HashSet<String>((Set<String>) v) : d; }
+    public synchronized int getInt(String k, int d) { Object v = data.get(k); return v instanceof Number ? ((Number) v).intValue() : d; }
+    public synchronized long getLong(String k, long d) { Object v = data.get(k); return v instanceof Number ? ((Number) v).longValue() : d; }
+    public synchronized float getFloat(String k, float d) { Object v = data.get(k); return v instanceof Number ? ((Number) v).floatValue() : d; }
+    public synchronized boolean getBoolean(String k, boolean d) { Object v = data.get(k); return v instanceof Boolean ? (Boolean) v : d; }
+    public synchronized boolean contains(String k) { return data.containsKey(k); }
+    public Editor edit() { return new Ed(); }
+    public void registerOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener l) { listeners.add(l); }
+    public void unregisterOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener l) { listeners.remove(l); }
+
+    final class Ed implements Editor {
+        final Map<String, Object> put = new LinkedHashMap<String, Object>(); final Set<String> del = new HashSet<String>(); boolean clear;
+        public Editor putString(String k, String v) { if (v == null) return remove(k); put.put(k, v); return this; }
+        public Editor putStringSet(String k, Set<String> v) { if (v == null) return remove(k); put.put(k, new HashSet<String>(v)); return this; }
+        public Editor putInt(String k, int v) { put.put(k, v); return this; }
+        public Editor putLong(String k, long v) { put.put(k, v); return this; }
+        public Editor putFloat(String k, float v) { put.put(k, v); return this; }
+        public Editor putBoolean(String k, boolean v) { put.put(k, v); return this; }
+        public Editor remove(String k) { del.add(k); put.remove(k); return this; }
+        public Editor clear() { clear = true; return this; }
+        public boolean commit() {
+            List<String> changed = new ArrayList<String>();
+            synchronized (Prefs.this) {
+                if (clear) { changed.addAll(data.keySet()); data.clear(); }
+                for (String k : del) if (data.remove(k) != null) changed.add(k);
+                for (Map.Entry<String, Object> e : put.entrySet()) { data.put(e.getKey(), e.getValue()); changed.add(e.getKey()); }
+                save();
+            }
+            for (final String k : changed) for (final OnSharedPreferenceChangeListener l : new ArrayList<OnSharedPreferenceChangeListener>(listeners)) l.onSharedPreferenceChanged(Prefs.this, k);
+            return true;
+        }
+        public void apply() { commit(); }
+    }
+}

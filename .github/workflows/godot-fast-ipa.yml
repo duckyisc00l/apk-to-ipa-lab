@@ -1,0 +1,187 @@
+name: godot-fast-ipa
+# Reusable: a Godot project (uploaded as an artifact by the calling workflow) -> unsigned IPA with no compile.
+# Linux exports only the .pck (same Godot version, iOS preset); the Godot shell for that version is built on a
+# Mac only the first time (engine-shells/godot-<version>.zip); Linux swaps the .pck in and zips the IPA.
+# Used by the Unreal rebuild routes (their levels are rebuilt as Godot 4 projects).
+on:
+  workflow_call:
+    inputs:
+      project_artifact: { type: string, required: true, description: "artifact holding the Godot project folder" }
+      godot_tag: { type: string, required: true, description: "e.g. 4.7-stable" }
+      name: { type: string, required: true }
+      bundle_id: { type: string, required: true }
+      sim: { type: boolean, default: true, description: "also run it in the iPhone Simulator (prebuilt Simulator shell)" }
+      sim_steps: { type: string, default: "" }
+      tag: { type: string, default: "", description: "release name for the IPA (blank = <name>-godotfast-<run id>)" }
+    outputs:
+      release: { value: "${{ jobs.pack.outputs.release }}" }
+permissions:
+  contents: write
+jobs:
+  pck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      v: ${{ steps.p.outputs.v }}
+      runner: ${{ steps.p.outputs.runner }}
+      have: ${{ steps.p.outputs.have }}
+      have_sim: ${{ steps.p.outputs.have_sim }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ inputs.project_artifact }}", path: proj }
+      - name: Export only the .pck on Linux (same Godot, iOS preset)
+        id: p
+        env: { TAG: "${{ inputs.godot_tag }}", NAME: "${{ inputs.name }}", BID: "${{ inputs.bundle_id }}" }
+        run: |
+          echo "START=$(date +%s)" > start.env; mkdir -p out
+          V=${TAG%-stable}; major=${V%%.*}; echo "v=$V" >> "$GITHUB_OUTPUT"
+          mm=$(echo "$V" | grep -oE '^[0-9]+\.[0-9]+'); r=macos-15-intel; case "$mm" in 4.6|4.7|4.8|4.9) r=macos-26;; esac
+          echo "runner=$r" >> "$GITHUB_OUTPUT"
+          base="https://github.com/godotengine/godot-builds/releases/download/$TAG"
+          if [ "$major" = 4 ]; then curl -sSLf -o g.zip "$base/Godot_v${TAG}_linux.x86_64.zip"; tdir="$HOME/.local/share/godot/export_templates/${V}.stable"
+          else curl -sSLf -o g.zip "$base/Godot_v${TAG}_x11.64.zip"; tdir="$HOME/.local/share/godot/templates/${V}.stable"; { sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq xvfb > /dev/null; }; fi
+          unzip -q g.zip; GB=$(ls -d "$PWD"/Godot_v* | grep -v '\.zip$' | head -1); chmod +x "$GB"
+          curl -sSLf -o tpz.zip "$base/Godot_v${TAG}_export_templates.tpz" && unzip -q tpz.zip -d /tmp/tpz && mkdir -p "$tdir" && cp -R /tmp/tpz/templates/. "$tdir/"
+          pip install -q --break-system-packages pillow 2>&1 | tail -1
+          python3 ci/godot/preset.py proj "$major" "$BID" "$NAME" | tee -a out/godot.md
+          cd proj; set +e
+          if [ "$major" = 4 ]; then "$GB" --headless --import > ../out/import.log 2>&1; "$GB" --headless --export-pack "iOS" "$GITHUB_WORKSPACE/game.pck" > ../out/export.log 2>&1
+          else xvfb-run -a "$GB" --export-pack "iOS" "$GITHUB_WORKSPACE/game.pck" > ../out/export.log 2>&1; fi
+          cd ..; [ -s game.pck ] || { tail -40 out/export.log; echo "::error::no .pck exported"; exit 1; }
+          echo "- Godot $V; game.pck $(du -h game.pck | cut -f1)" | tee -a out/godot.md
+          python3 ci/fast/godot_orient.py proj/project.godot > orient.json; cp proj/_ios_icon_1024.png icon.png 2>/dev/null || true
+          if ci/fast/shells.sh has "godot-$V.zip"; then h=true; else h=false; fi; echo "have=$h" >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "godot-$V-sim.zip"; then echo "have_sim=true" >> "$GITHUB_OUTPUT"; else echo "have_sim=false" >> "$GITHUB_OUTPUT"; fi
+          echo "- Godot $V shell: $([ $h = true ] && echo prebuilt || echo 'building it once now')" | tee -a out/godot.md
+      - uses: actions/upload-artifact@v4
+        with: { name: "fast-${{ inputs.project_artifact }}", path: "game.pck\norient.json\nicon.png\nstart.env\nout" }
+  shell:
+    needs: pck
+    if: needs.pck.outputs.have != 'true'
+    runs-on: ${{ needs.pck.outputs.runner }}
+    timeout-minutes: 60
+    env:
+      V: ${{ needs.pck.outputs.v }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot, templates, blank project -> Xcode project
+        run: |
+          tag="${V}-stable"; base="https://github.com/godotengine/godot-builds/releases/download/$tag"; major=${V%%.*}
+          curl -sSLf -o godot.zip "$base/Godot_v${tag}_macos.universal.zip" || curl -sSLf -o godot.zip "$base/Godot_v${tag}_osx.universal.zip"
+          unzip -q godot.zip; app=$(ls -d *.app | head -1); [ "$app" = Godot.app ] || mv "$app" Godot.app; G=$PWD/Godot.app/Contents/MacOS/Godot
+          curl -sSLf -o tpz.zip "$base/Godot_v${tag}_export_templates.tpz"
+          if [ "$major" = 4 ]; then tdir="$HOME/Library/Application Support/Godot/export_templates/${V}.stable"; else tdir="$HOME/Library/Application Support/Godot/templates/${V}.stable"; fi
+          mkdir -p "$tdir" && unzip -q tpz.zip -d /tmp/tpz && cp -R /tmp/tpz/templates/. "$tdir/"
+          mkdir -p blank export
+          if [ "$major" = 4 ]; then mm=$(echo "$V" | grep -oE '^[0-9]+\.[0-9]+')
+            printf 'config_version=5\n\n[application]\n\nconfig/name="Game"\nconfig/features=PackedStringArray("%s", "Mobile")\n\n[rendering]\n\nrenderer/rendering_method="mobile"\ntextures/vram_compression/import_etc2_astc=true\n' "$mm" > blank/project.godot
+          else printf 'config_version=4\n\n[application]\n\nconfig/name="Game"\n' > blank/project.godot; fi
+          python3 -m pip install -q --break-system-packages pillow 2>/dev/null || true
+          python3 ci/godot/preset.py blank "$major" com.duckyisc00l.godotshell Game
+          cd blank; [ "$major" = 4 ] && { "$G" --headless --import > /dev/null 2>&1 || true; }
+          if [ "$major" = 4 ]; then "$G" --headless --export-release "iOS" "$GITHUB_WORKSPACE/export/Game.ipa"; else "$G" --no-window --export "iOS" "$GITHUB_WORKSPACE/export/Game.ipa"; fi > ../export.log 2>&1 || true
+      - name: Build the shell once (arm64, unsigned, no debug symbols)
+        run: |
+          proj=$(find export -maxdepth 2 -name '*.xcodeproj' | head -1); [ -n "$proj" ] || { tail -40 export.log; exit 1; }
+          set -o pipefail
+          TERM=dumb xcodebuild -project "$proj" -scheme "$(basename "$proj" .xcodeproj)" -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES DEBUG_INFORMATION_FORMAT=dwarf \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 \
+            | grep -E "error:|\*\* BUILD" | tee b.txt; grep -q "BUILD SUCCEEDED" b.txt
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); ls "$app"/*.pck > /dev/null
+          (cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/godot-$V.zip" "$(basename "$app")")
+          ci/fast/shells.sh put "godot-$V.zip"
+  simshell:
+    needs: pck
+    if: inputs.sim && needs.pck.outputs.have_sim != 'true'
+    runs-on: ${{ needs.pck.outputs.runner }}
+    timeout-minutes: 60
+    env:
+      V: ${{ needs.pck.outputs.v }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot, templates, blank project -> Xcode project
+        run: |
+          tag="${V}-stable"; base="https://github.com/godotengine/godot-builds/releases/download/$tag"; major=${V%%.*}
+          curl -sSLf -o godot.zip "$base/Godot_v${tag}_macos.universal.zip" || curl -sSLf -o godot.zip "$base/Godot_v${tag}_osx.universal.zip"
+          unzip -q godot.zip; app=$(ls -d *.app | head -1); [ "$app" = Godot.app ] || mv "$app" Godot.app; G=$PWD/Godot.app/Contents/MacOS/Godot
+          curl -sSLf -o tpz.zip "$base/Godot_v${tag}_export_templates.tpz"
+          if [ "$major" = 4 ]; then tdir="$HOME/Library/Application Support/Godot/export_templates/${V}.stable"; else tdir="$HOME/Library/Application Support/Godot/templates/${V}.stable"; fi
+          mkdir -p "$tdir" && unzip -q tpz.zip -d /tmp/tpz && cp -R /tmp/tpz/templates/. "$tdir/"
+          mkdir -p blank export
+          if [ "$major" = 4 ]; then mm=$(echo "$V" | grep -oE '^[0-9]+\.[0-9]+')
+            printf 'config_version=5\n\n[application]\n\nconfig/name="Game"\nconfig/features=PackedStringArray("%s", "Mobile")\n\n[rendering]\n\nrenderer/rendering_method="mobile"\ntextures/vram_compression/import_etc2_astc=true\n' "$mm" > blank/project.godot
+          else printf 'config_version=4\n\n[application]\n\nconfig/name="Game"\n' > blank/project.godot; fi
+          python3 -m pip install -q --break-system-packages pillow 2>/dev/null || true
+          python3 ci/godot/preset.py blank "$major" com.duckyisc00l.godotshell Game
+          cd blank; [ "$major" = 4 ] && { "$G" --headless --import > /dev/null 2>&1 || true; }
+          if [ "$major" = 4 ]; then "$G" --headless --export-release "iOS" "$GITHUB_WORKSPACE/export/Game.ipa"; else "$G" --no-window --export "iOS" "$GITHUB_WORKSPACE/export/Game.ipa"; fi > ../export.log 2>&1 || true
+      - name: Build the Simulator shell once (the Simulator archs Godot's templates ship)
+        run: |
+          proj=$(find export -maxdepth 2 -name '*.xcodeproj' | head -1); [ -n "$proj" ] || { tail -40 export.log; exit 1; }
+          lib=$(find export -path '*simulator*' \( -name '*.a' -o -name '*.dylib' \) | head -1); archs=$(lipo -archs "$lib" 2>/dev/null)
+          echo "Simulator slice $lib: ${archs:-unknown}"
+          set -o pipefail
+          TERM=dumb xcodebuild -project "$proj" -scheme "$(basename "$proj" .xcodeproj)" -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS="${archs:-x86_64}" ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" \
+            DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 \
+            | grep -E "error:|\*\* BUILD" | tee b.txt; grep -q "BUILD SUCCEEDED" b.txt
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); ls "$app"/*.pck > /dev/null
+          (cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/godot-$V-sim.zip" "$(basename "$app")")
+          ci/fast/shells.sh put "godot-$V-sim.zip"
+  pack:
+    needs: [pck, shell, simshell]
+    if: always() && needs.pck.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      V: ${{ needs.pck.outputs.v }}
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ inputs.name }}
+      BID: ${{ inputs.bundle_id }}
+    outputs:
+      release: ${{ steps.r.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "fast-${{ inputs.project_artifact }}", path: g }
+      - name: Swap the .pck into the Godot shell (no Xcode)
+        id: r
+        run: |
+          pip install -q --break-system-packages pillow 2>&1 | tail -1
+          ci/fast/shells.sh get "godot-$V.zip" shell
+          O=$(cat g/orient.json); ICON=(); [ -f g/icon.png ] && ICON=(--icon g/icon.png)
+          F=$(echo "$NAME" | tr -cd 'A-Za-z0-9'); F=${F:-Game}
+          python3 ci/fast/pack.py --shell "shell/godot-$V.zip" --out "$F.ipa" --name "$NAME" --bundle-id "$BID" \
+            --replace '*.pck=g/game.pck' --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" \
+            "${ICON[@]}" | tee -a g/out/godot.md
+          if [ "${{ inputs.sim }}" = true ] && ci/fast/shells.sh has "godot-$V-sim.zip"; then   # same .pck in the Simulator shell
+            ci/fast/shells.sh get "godot-$V-sim.zip" shell
+            python3 ci/fast/pack.py --shell "shell/godot-$V-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "$BID" \
+              --replace '*.pck=g/game.pck' --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" > /dev/null
+          fi
+          . g/start.env; echo "- IPA step total: $(( $(date +%s) - START ))s" | tee -a g/out/godot.md
+          cat g/out/godot.md >> "$GITHUB_STEP_SUMMARY"
+          tag="${{ inputs.tag }}"; tag="${tag:-$F-godotfast-${{ github.run_id }}}"
+          gh release create "$tag" "$F.ipa" -R "${{ github.repository }}" --prerelease \
+            --notes "Unsigned IPA (Godot $V shell, .pck swapped in on Linux, no compile)."
+          echo "release=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "fast-ipa-logs-${{ inputs.project_artifact }}", path: g/out }
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('sim/app.zip') != ''
+        with: { name: "sim-app-${{ inputs.project_artifact }}", path: sim/app.zip }
+  sim:
+    needs: pack
+    if: always() && inputs.sim && needs.pack.result == 'success'
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: sim-app-${{ inputs.project_artifact }}
+      wait: 40
+      steps_file: ${{ inputs.sim_steps }}

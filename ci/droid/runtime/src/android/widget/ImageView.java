@@ -1,0 +1,104 @@
+package android.widget;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.*;
+import android.graphics.drawable.*;
+import android.net.Uri;
+import android.util.AttributeSet;
+import android.view.View;
+import lab.droid.*;
+
+public class ImageView extends View {
+    public enum ScaleType { MATRIX, FIT_XY, FIT_START, FIT_CENTER, FIT_END, CENTER, CENTER_CROP, CENTER_INSIDE }
+    private Drawable mDrawable;
+    private ScaleType mScale = ScaleType.FIT_CENTER;
+    private boolean mAdjust;
+    private int mMaxW = Integer.MAX_VALUE, mMaxH = Integer.MAX_VALUE, mAlpha = 255;
+
+    public ImageView(Context c) { this(c, null); }
+    public ImageView(Context c, AttributeSet a) { this(c, a, 0); }
+    public ImageView(Context c, AttributeSet a, int s) { this(c, a, s, 0); }
+    public ImageView(Context c, AttributeSet a, int s, int r) {
+        super(c, a, s, r);
+        if (a == null && lab$defAttrs != null) a = lab$defAttrs;
+        if (a instanceof Attrs) {
+            Attrs at = (Attrs) a;
+            String src = at.get("src"); if (src == null) src = at.get("srcCompat");
+            if (src != null) { mDrawable = Drawables.from(src); if (mDrawable != null) mDrawable.setState(getDrawableState()); }
+            Object st = at.resolved("scaleType");
+            if (st != null) mScale = lab$scale(st.toString());
+            mAdjust = at.bool("adjustViewBounds", false);
+            if (at.has("maxWidth")) mMaxW = Math.round(at.dimen("maxWidth", 0));
+            if (at.has("maxHeight")) mMaxH = Math.round(at.dimen("maxHeight", 0));
+            if (at.has("tint") && mDrawable != null) mDrawable.setTint(at.color("tint", 0));
+        }
+    }
+    static ScaleType lab$scale(String s) {
+        String[] names = { "matrix", "fitXY", "fitStart", "fitCenter", "fitEnd", "center", "centerCrop", "centerInside" };
+        for (int i = 0; i < names.length; i++) if (names[i].equals(s) || String.valueOf(i).equals(s)) return ScaleType.values()[i];
+        return ScaleType.FIT_CENTER;
+    }
+    @Override protected String lab$kind() { return "image"; }
+    @Override protected void lab$initNative(NView n) { super.lab$initNative(n); lab$pushImage(); }
+    void lab$pushImage() {
+        if (!lab$hasNative()) return;
+        Bg bg = Drawables.toBg(mDrawable);
+        if (bg != null && bg.image != null) { nv().setImageTint(bg.tint); nv().setImage(bg.image, mScale.ordinal()); }
+        else { nv().setImage(null, 0); if (bg != null && getBackground() == null) nv().setBackground(bg); }
+        if (mAlpha != 255) nv().setAlpha(mAlpha / 255f);
+    }
+
+    public void setImageResource(int resId) { setImageDrawable(resId == 0 ? null : getContext().getResources().getDrawable(resId)); }
+    public void setImageDrawable(Drawable d) { mDrawable = d; if (d != null && d.isStateful()) d.setState(getDrawableState()); lab$pushImage(); requestLayout(); }
+    // a selector src (state_enabled / state_pressed items) follows the view's state, as on Android
+    @Override protected void drawableStateChanged() { super.drawableStateChanged(); if (mDrawable != null && mDrawable.isStateful() && mDrawable.setState(getDrawableState())) { lab$pushImage(); requestLayout(); } }
+    public void setImageBitmap(Bitmap bm) { setImageDrawable(bm == null ? null : new BitmapDrawable(getResources(), bm)); }
+    public void setImageURI(Uri uri) { if (uri != null && "file".equals(uri.getScheme())) setImageDrawable(Drawable.createFromPath(uri.getPath())); else Droid.missing("ImageView.setImageURI " + uri); }
+    public void setImageIcon(Icon icon) { Droid.missing("ImageView.setImageIcon"); }
+    public Drawable getDrawable() { return mDrawable; }
+    public void setImageLevel(int level) {}
+    public void setImageState(int[] state, boolean merge) {}
+    public void setScaleType(ScaleType s) { mScale = s; lab$pushImage(); }
+    public ScaleType getScaleType() { return mScale; }
+    public void setAdjustViewBounds(boolean a) { mAdjust = a; requestLayout(); }
+    public boolean getAdjustViewBounds() { return mAdjust; }
+    public void setMaxWidth(int w) { mMaxW = w; requestLayout(); }
+    public void setMaxHeight(int h) { mMaxH = h; requestLayout(); }
+    public void setColorFilter(int color) { if (mDrawable != null) { mDrawable.setTint(color); lab$pushImage(); } }
+    public final void setColorFilter(int color, PorterDuff.Mode m) { setColorFilter(color); }
+    public void setColorFilter(ColorFilter cf) {}
+    public void clearColorFilter() {}
+    public void setImageTintList(ColorStateList t) { if (t != null) setColorFilter(t.getDefaultColor()); }
+    public void setImageTintMode(PorterDuff.Mode m) {}
+    public void setImageAlpha(int a) { mAlpha = a; lab$pushImage(); }
+    @Deprecated public void setAlpha(int a) { setImageAlpha(a); }
+    public void setImageMatrix(Matrix m) {}
+    public Matrix getImageMatrix() { return new Matrix(); }
+    public void setCropToPadding(boolean c) {}
+    public void setBaseline(int b) {}
+
+    @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        int dw = mDrawable == null ? 0 : Math.max(0, mDrawable.getIntrinsicWidth()), dh = mDrawable == null ? 0 : Math.max(0, mDrawable.getIntrinsicHeight());
+        int pw = getPaddingLeft() + getPaddingRight(), ph = getPaddingTop() + getPaddingBottom();
+        int w = dw + pw, h = dh + ph;
+        int wMode = MeasureSpec.getMode(widthSpec), hMode = MeasureSpec.getMode(heightSpec);
+        if (mAdjust && dw > 0 && dh > 0) {
+            float ratio = dw / (float) dh;
+            boolean resizeW = wMode != MeasureSpec.EXACTLY, resizeH = hMode != MeasureSpec.EXACTLY;
+            int ws = resolveAdj(w, mMaxW, widthSpec), hs = resolveAdj(h, mMaxH, heightSpec);
+            if (resizeW && !resizeH) { w = Math.round((hs - ph) * ratio) + pw; w = resolveAdj(w, mMaxW, widthSpec); h = hs; }
+            else if (resizeH && !resizeW) { h = Math.round((ws - pw) / ratio) + ph; h = resolveAdj(h, mMaxH, heightSpec); w = ws; }
+            else { w = ws; h = hs; if (resizeW && resizeH) { float sw = (w - pw) / (float) dw, sh = (h - ph) / (float) dh, sc = Math.min(sw, sh); w = Math.round(dw * sc) + pw; h = Math.round(dh * sc) + ph; } }
+            setMeasuredDimension(w, h); return;
+        }
+        w = Math.max(w, getSuggestedMinimumWidth()); h = Math.max(h, getSuggestedMinimumHeight());
+        setMeasuredDimension(resolveSizeAndState(Math.min(w, mMaxW), widthSpec, 0), resolveSizeAndState(Math.min(h, mMaxH), heightSpec, 0));
+    }
+    private static int resolveAdj(int desired, int max, int spec) {
+        int mode = MeasureSpec.getMode(spec), size = MeasureSpec.getSize(spec);
+        if (mode == MeasureSpec.AT_MOST) return Math.min(Math.min(desired, size), max);
+        if (mode == MeasureSpec.EXACTLY) return size;
+        return Math.min(desired, max);
+    }
+}

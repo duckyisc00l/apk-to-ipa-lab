@@ -1,0 +1,69 @@
+# Lab Check: the converted test app, step by step (headless on Linux, and the same taps in the iPhone Simulator)
+wait 1500
+shot 01-start
+dump 01-start
+expect text:Translated from Android
+expect text:Count: 0
+tap text:+1
+tap text:+1
+tap text:+1
+expect text:Count: 3
+tap text:Say hi
+expect text:Type a name first
+type class:EditText Jordan
+tap text:Say hi
+expect text:Hi Jordan!
+tap text:Dark card
+shot 02-dark
+tap text:L
+tap text:Reset
+expect text:Reset the counter?
+shot 03-dialog
+tap text:OK
+expect text:Count: 0
+tap text:Open list
+wait 500
+expect text:Banana
+shot 04-list
+tap text:Banana
+wait 500
+expect text:Picked: Banana
+tap text:Draw dots
+wait 500
+tap class:DotView
+shot 05-draw
+back
+wait 500
+expect text:Picked: Banana
+tap text:Small
+wait 300
+shot 06-spinner
+tap text:Large
+expect text:Large
+expectnot text:Small
+wait 300
+tap text:About
+expect text:Lab Check lab.droid.check
+tap text:OK
+shot 07-end
+tap text:Notes
+wait 500
+expect text:First note from SQLite
+expect text:Stars: 3
+expect text:1 note, version 2
+type class:EditText Milk and bread
+tap text:Add note
+wait 300
+expect text:Milk and bread
+expect text:2 notes, version 2
+shot 08-notes
+long text:First note from SQLite
+wait 300
+expectnot text:First note from SQLite
+expect text:1 note, version 2
+back
+wait 300
+tap text:Notes
+wait 300
+expect text:Milk and bread
+shot 09-notes-again

@@ -1,0 +1,136 @@
+package android.content;
+
+import android.content.pm.*;
+import android.content.res.*;
+import android.graphics.drawable.Drawable;
+import android.os.*;
+import android.util.AttributeSet;
+import java.io.*;
+import lab.droid.*;
+
+/** The app's view of the system. Every method works on the Android-lite runtime; ContextWrapper and Activity inherit them. */
+public abstract class Context {
+    public static final int MODE_PRIVATE = 0, MODE_WORLD_READABLE = 1, MODE_WORLD_WRITEABLE = 2, MODE_APPEND = 32768, MODE_MULTI_PROCESS = 4,
+            BIND_AUTO_CREATE = 1, CONTEXT_IGNORE_SECURITY = 2, CONTEXT_INCLUDE_CODE = 1, RECEIVER_EXPORTED = 2, RECEIVER_NOT_EXPORTED = 4;
+    public static final String LAYOUT_INFLATER_SERVICE = "layout_inflater", INPUT_METHOD_SERVICE = "input_method", VIBRATOR_SERVICE = "vibrator",
+            WINDOW_SERVICE = "window", CONNECTIVITY_SERVICE = "connectivity", AUDIO_SERVICE = "audio", CLIPBOARD_SERVICE = "clipboard",
+            NOTIFICATION_SERVICE = "notification", ALARM_SERVICE = "alarm", LOCATION_SERVICE = "location", SENSOR_SERVICE = "sensor",
+            POWER_SERVICE = "power", ACTIVITY_SERVICE = "activity", KEYGUARD_SERVICE = "keyguard", TELEPHONY_SERVICE = "phone",
+            WIFI_SERVICE = "wifi", DISPLAY_SERVICE = "display", STORAGE_SERVICE = "storage", DOWNLOAD_SERVICE = "download",
+            ACCESSIBILITY_SERVICE = "accessibility", UI_MODE_SERVICE = "uimode", VIBRATOR_MANAGER_SERVICE = "vibrator_manager",
+            JOB_SCHEDULER_SERVICE = "jobscheduler", CAMERA_SERVICE = "camera", USER_SERVICE = "user", APP_OPS_SERVICE = "appops",
+            SEARCH_SERVICE = "search", MEDIA_SESSION_SERVICE = "media_session", BATTERY_SERVICE = "batterymanager", SHORTCUT_SERVICE = "shortcut";
+
+    private static Resources sResources;
+    private Resources.Theme mTheme;
+
+    public Resources getResources() { if (sResources == null) sResources = new Resources(); return sResources; }
+    public final String getString(int resId) { return getResources().getString(resId); }
+    public final String getString(int resId, Object... args) { return getResources().getString(resId, args); }
+    public final CharSequence getText(int resId) { return getResources().getText(resId); }
+    public final int getColor(int id) { return getResources().getColor(id); }
+    public final ColorStateList getColorStateList(int id) { return getResources().getColorStateList(id); }
+    public final Drawable getDrawable(int id) { return getResources().getDrawable(id); }
+    public Resources.Theme getTheme() { if (mTheme == null) { mTheme = getResources().newTheme(); } return mTheme; }
+    public void setTheme(int resid) { getTheme().lab$style = Droid.res.name(resid) == null ? null : Droid.res.name(resid)[1]; }
+    public final TypedArray obtainStyledAttributes(int[] attrs) { return getTheme().obtainStyledAttributes(attrs); }
+    public final TypedArray obtainStyledAttributes(int resid, int[] attrs) { return getTheme().obtainStyledAttributes(resid, attrs); }
+    public final TypedArray obtainStyledAttributes(AttributeSet set, int[] attrs) { return getTheme().obtainStyledAttributes(set, attrs, 0, 0); }
+    public final TypedArray obtainStyledAttributes(AttributeSet set, int[] attrs, int defStyleAttr, int defStyleRes) { return getTheme().obtainStyledAttributes(set, attrs, defStyleAttr, defStyleRes); }
+    public AssetManager getAssets() { return getResources().getAssets(); }
+    public String getPackageName() { return Droid.res.pkg; }
+    public String getOpPackageName() { return getPackageName(); }
+    public String getPackageCodePath() { return Droid.be.bundleDir().getPath(); }
+    public String getPackageResourcePath() { return Droid.be.bundleDir().getPath(); }
+    public Context getApplicationContext() { return Droid.app; }
+    // one shared object, as on Android: views ask for it while measuring (right-to-left support, target SDK)
+    private static volatile ApplicationInfo sAppInfo;
+    public ApplicationInfo getApplicationInfo() { ApplicationInfo a = sAppInfo; if (a == null) sAppInfo = a = getPackageManager().lab$appInfo(); return a; }
+    public PackageManager getPackageManager() { return PackageManager.lab$get(); }
+    public ContentResolver getContentResolver() { return ContentResolver.lab$get(); }
+    public Looper getMainLooper() { return Looper.getMainLooper(); }
+    public ClassLoader getClassLoader() { return Context.class.getClassLoader(); }
+    public java.util.concurrent.Executor getMainExecutor() { return new java.util.concurrent.Executor() { public void execute(Runnable r) { Droid.be.post(r, 0); } }; }
+    public boolean isRestricted() { return false; }
+    public boolean isDeviceProtectedStorage() { return false; }
+    public Context createDeviceProtectedStorageContext() { return this; }
+    public Context createConfigurationContext(Configuration c) { return this; }
+    public Context createPackageContext(String pkg, int flags) { return this; }
+    public Context createAttributionContext(String tag) { return this; }
+    public android.view.Display getDisplay() { return new android.view.Display(); }
+
+    public SharedPreferences getSharedPreferences(String name, int mode) { return Prefs.get(name == null ? "null" : name); }
+    public boolean deleteSharedPreferences(String name) { new File(new File(Droid.be.dataDir(), "shared_prefs"), name + ".json").delete(); return true; }
+
+    // ---- files ----
+    private static File dir(String name) { File f = new File(Droid.be.dataDir(), name); f.mkdirs(); return f; }
+    public File getFilesDir() { return dir("files"); }
+    public File getNoBackupFilesDir() { return dir("no_backup"); }
+    public File getCacheDir() { return dir("cache"); }
+    public File getCodeCacheDir() { return dir("code_cache"); }
+    public File getDataDir() { return Droid.be.dataDir(); }
+    public File getExternalCacheDir() { return dir("external/cache"); }
+    public File[] getExternalCacheDirs() { return new File[] { getExternalCacheDir() }; }
+    public File getExternalFilesDir(String type) { return dir("external/files" + (type == null ? "" : "/" + type)); }
+    public File[] getExternalFilesDirs(String type) { return new File[] { getExternalFilesDir(type) }; }
+    /**
+     * An XAPK's game data (OBB) travels inside the app (the converter puts it in the app's obb folder, read-only);
+     * when it is there the app gets that folder, else a writable one where Android would keep it.
+     */
+    public File getObbDir() {
+        File b = Droid.be.bundleDir();
+        for (File c : new File[] { new File(b, "obb"), b.getParentFile() == null ? null : new File(b.getParentFile(), "obb") }) {
+            if (c == null) continue;
+            String[] l = c.list();
+            if (l != null) for (String n : l) if (n.toLowerCase().endsWith(".obb")) return c;
+        }
+        return dir("external/Android/obb/" + getPackageName());
+    }
+    public File[] getObbDirs() { return new File[] { getObbDir() }; }
+    public File getDir(String name, int mode) { return dir("app_" + name); }
+    public File getDatabasePath(String name) { if (name.startsWith("/")) return new File(name); return new File(dir("databases"), name); }
+    public String[] databaseList() { return dir("databases").list(); }
+    public android.database.sqlite.SQLiteDatabase openOrCreateDatabase(String name, int mode, android.database.sqlite.SQLiteDatabase.CursorFactory f) { return openOrCreateDatabase(name, mode, f, null); }
+    public android.database.sqlite.SQLiteDatabase openOrCreateDatabase(String name, int mode, android.database.sqlite.SQLiteDatabase.CursorFactory f, android.database.DatabaseErrorHandler h) {
+        return android.database.sqlite.SQLiteDatabase.openDatabase(getDatabasePath(name).getPath(), f, android.database.sqlite.SQLiteDatabase.CREATE_IF_NECESSARY | ((mode & 8) != 0 ? android.database.sqlite.SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING : 0), h);
+    }
+    public boolean moveDatabaseFrom(Context source, String name) { return false; }
+    public boolean deleteDatabase(String name) { return getDatabasePath(name).delete(); }
+    public File getFileStreamPath(String name) { return new File(getFilesDir(), name); }
+    public FileInputStream openFileInput(String name) throws FileNotFoundException { return new FileInputStream(new File(getFilesDir(), name)); }
+    public FileOutputStream openFileOutput(String name, int mode) throws FileNotFoundException { return new FileOutputStream(new File(getFilesDir(), name), (mode & MODE_APPEND) != 0); }
+    public boolean deleteFile(String name) { return new File(getFilesDir(), name).delete(); }
+    public String[] fileList() { String[] l = getFilesDir().list(); return l == null ? new String[0] : l; }
+
+    // ---- services ----
+    public Object getSystemService(String name) { return SystemServices.get(this, name); }
+    public final <T> T getSystemService(Class<T> c) { Object o = SystemServices.byClass(this, c); return c.isInstance(o) ? c.cast(o) : null; }
+    public String getSystemServiceName(Class<?> c) { return SystemServices.nameOf(c); }
+
+    // ---- activities, broadcasts, services ----
+    public void startActivity(Intent intent) { Droid.launch(intent, -1, null); }
+    public void startActivity(Intent intent, Bundle options) { startActivity(intent); }
+    public void startActivities(Intent[] intents) { for (Intent i : intents) startActivity(i); }
+    public void sendBroadcast(Intent intent) { Broadcasts.send(this, intent); }
+    public void sendBroadcast(Intent intent, String permission) { sendBroadcast(intent); }
+    public void sendOrderedBroadcast(Intent intent, String permission) { sendBroadcast(intent); }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f) { Broadcasts.register(r, f); return null; }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, int flags) { return registerReceiver(r, f); }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h) { return registerReceiver(r, f); }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h, int flags) { return registerReceiver(r, f); }
+    public void unregisterReceiver(BroadcastReceiver r) { Broadcasts.unregister(r); }
+    public ComponentName startService(Intent service) { return Services.start(this, service); }
+    public ComponentName startForegroundService(Intent service) { return startService(service); }
+    public boolean stopService(Intent service) { return Services.stop(service); }
+    public boolean bindService(Intent service, ServiceConnection conn, int flags) { return Services.bind(this, service, conn); }
+    public void unbindService(ServiceConnection conn) { Services.unbind(conn); }
+    public void grantUriPermission(String pkg, android.net.Uri uri, int flags) {}
+    public void revokeUriPermission(android.net.Uri uri, int flags) {}
+
+    // ---- permissions: granted unless the iPhone has no such feature ----
+    public int checkSelfPermission(String permission) { return Permissions.granted(permission) ? PackageManager.PERMISSION_GRANTED : PackageManager.PERMISSION_DENIED; }
+    public int checkCallingOrSelfPermission(String permission) { return checkSelfPermission(permission); }
+    public int checkPermission(String permission, int pid, int uid) { return checkSelfPermission(permission); }
+    public int checkCallingPermission(String permission) { return checkSelfPermission(permission); }
+    public void enforceCallingOrSelfPermission(String permission, String message) {}
+}

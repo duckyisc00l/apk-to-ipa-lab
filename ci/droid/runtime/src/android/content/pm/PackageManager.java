@@ -1,0 +1,177 @@
+package android.content.pm;
+
+import android.content.ComponentName;
+import android.content.Intent;
+import android.graphics.drawable.Drawable;
+import java.util.*;
+import lab.droid.*;
+
+public class PackageManager {
+    public static final int PERMISSION_GRANTED = 0, PERMISSION_DENIED = -1;
+    public static final int GET_ACTIVITIES = 1, GET_META_DATA = 128, GET_SIGNATURES = 64, GET_PERMISSIONS = 4096, MATCH_DEFAULT_ONLY = 65536, GET_SIGNING_CERTIFICATES = 0x08000000, MATCH_ALL = 0x20000;
+    public static final int COMPONENT_ENABLED_STATE_DEFAULT = 0, COMPONENT_ENABLED_STATE_ENABLED = 1, COMPONENT_ENABLED_STATE_DISABLED = 2, DONT_KILL_APP = 1;
+    public static final String FEATURE_CAMERA = "android.hardware.camera", FEATURE_CAMERA_ANY = "android.hardware.camera.any", FEATURE_CAMERA_FRONT = "android.hardware.camera.front",
+            FEATURE_TOUCHSCREEN = "android.hardware.touchscreen", FEATURE_TELEPHONY = "android.hardware.telephony", FEATURE_BLUETOOTH = "android.hardware.bluetooth",
+            FEATURE_LOCATION = "android.hardware.location", FEATURE_LOCATION_GPS = "android.hardware.location.gps", FEATURE_MICROPHONE = "android.hardware.microphone",
+            FEATURE_WIFI = "android.hardware.wifi", FEATURE_NFC = "android.hardware.nfc", FEATURE_SENSOR_ACCELEROMETER = "android.hardware.sensor.accelerometer",
+            FEATURE_SENSOR_GYROSCOPE = "android.hardware.sensor.gyroscope", FEATURE_LEANBACK = "android.software.leanback", FEATURE_FINGERPRINT = "android.hardware.fingerprint",
+            FEATURE_WATCH = "android.hardware.type.watch", FEATURE_AUTOMOTIVE = "android.hardware.type.automotive", FEATURE_PC = "android.hardware.type.pc";
+    public static class NameNotFoundException extends Exception { public NameNotFoundException() {} public NameNotFoundException(String n) { super(n); } }
+    private static PackageManager sInstance;
+    public static PackageManager lab$get() { if (sInstance == null) sInstance = new PackageManager(); return sInstance; }
+
+    public ApplicationInfo lab$appInfo() {
+        ApplicationInfo a = new ApplicationInfo();
+        a.packageName = Droid.res.pkg; a.name = Res.str(Droid.res.manifest.get("application")); a.dataDir = Droid.be.dataDir().getPath();
+        a.sourceDir = a.publicSourceDir = Droid.be.bundleDir().getPath(); a.nativeLibraryDir = a.sourceDir;
+        a.targetSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("targetSdk") == null ? "34" : Droid.res.manifest.get("targetSdk")));
+        a.minSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("minSdk") == null ? "21" : Droid.res.manifest.get("minSdk")));
+        a.labelRes = 0; a.nonLocalizedLabel = Res.str(Droid.res.manifest.get("label")); a.metaData = lab$metaData(); a.enabled = true;
+        return a;
+    }
+    static android.os.Bundle lab$metaData() { return lab$bundle(Res.map(Droid.res.manifest.get("metaData"))); }
+    /** a manifest meta-data map as Android hands it over: typed values, and resource ids for android:resource */
+    public static android.os.Bundle lab$bundle(Map<String, Object> m) {
+        android.os.Bundle b = new android.os.Bundle();
+        for (Map.Entry<String, Object> e : m.entrySet()) {
+            Object v = e.getValue(); String k = e.getKey();
+            if (v instanceof Map) { b.putInt(k, Droid.res.refId(Res.str(((Map<?, ?>) v).get("r")))); continue; }
+            if (v == null) { b.putString(k, null); continue; }
+            String s = String.valueOf(v);
+            if (s.startsWith("@") && !s.startsWith("@android:")) { Object r = Droid.res.resolve(s); if (r != null) s = String.valueOf(r); }
+            if (s.equals("true") || s.equals("false")) b.putBoolean(k, Boolean.parseBoolean(s));
+            else if (s.matches("-?[0-9]+")) { try { b.putInt(k, Integer.parseInt(s)); } catch (NumberFormatException x) { b.putString(k, s); } }
+            else if (s.matches("-?[0-9]*\\.[0-9]+")) b.putFloat(k, Float.parseFloat(s));
+            else b.putString(k, s);
+        }
+        return b;
+    }
+    /** the manifest's entry for a component of this app (activity, service, receiver, provider), or null */
+    public static Map<String, Object> lab$component(String cls) {
+        if (cls == null) return null;
+        Map<String, Object> all = Res.map(Droid.res.manifest.get("components"));
+        Object c = all.get(cls.startsWith(".") ? Droid.res.pkg + cls : cls);
+        return c == null ? null : Res.map(c);
+    }
+    private <T extends ComponentInfo> T lab$fill(T i, ComponentName cn, String kind, int flags) throws NameNotFoundException {
+        if (cn == null || !Droid.res.pkg.equals(cn.getPackageName())) throw new NameNotFoundException(cn == null ? "null" : cn.toString());
+        Map<String, Object> c = lab$component(cn.getClassName());
+        if (c == null || (kind != null && !kind.equals(Res.str(c.get("kind"))))) throw new NameNotFoundException(cn.flattenToString());
+        i.name = cn.getClassName(); i.packageName = cn.getPackageName(); i.applicationInfo = lab$appInfo(); i.processName = Droid.res.pkg;
+        i.exported = "true".equals(Res.str(c.get("exported"))); i.enabled = !"false".equals(Res.str(c.get("enabled")));
+        i.metaData = (flags & GET_META_DATA) != 0 ? lab$bundle(Res.map(c.get("metaData"))) : null;
+        return i;
+    }
+    public ServiceInfo getServiceInfo(ComponentName c, int flags) throws NameNotFoundException {
+        ServiceInfo i = lab$fill(new ServiceInfo(), c, "service", flags); i.permission = Res.str(lab$component(c.getClassName()).get("permission")); return i;
+    }
+    public ServiceInfo getServiceInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getServiceInfo(c, (int) flags.v); }
+    public ActivityInfo getReceiverInfo(ComponentName c, int flags) throws NameNotFoundException { return lab$fill(new ActivityInfo(), c, "receiver", flags); }
+    public ActivityInfo getReceiverInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getReceiverInfo(c, (int) flags.v); }
+    public ProviderInfo getProviderInfo(ComponentName c, int flags) throws NameNotFoundException {
+        ProviderInfo i = lab$fill(new ProviderInfo(), c, "provider", flags); Map<String, Object> m = lab$component(c.getClassName());
+        i.authority = lab$authorities(Res.str(m.get("authorities"))); i.readPermission = i.writePermission = Res.str(m.get("permission"));
+        i.grantUriPermissions = "true".equals(Res.str(m.get("grantUriPermissions"))); i.initOrder = Res.parseInt(String.valueOf(m.get("initOrder") == null ? "0" : m.get("initOrder")));
+        return i;
+    }
+    public ProviderInfo getProviderInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getProviderInfo(c, (int) flags.v); }
+    /** android:authorities with ${applicationId} and @string references filled in */
+    public static String lab$authorities(String a) {
+        if (a == null) return null;
+        if (a.startsWith("@")) { Object r = Droid.res.resolve(a); if (r != null) a = String.valueOf(r); }
+        return a.replace("${applicationId}", Droid.res.pkg);
+    }
+    public ProviderInfo resolveContentProvider(String authority, int flags) {
+        for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            if (!"provider".equals(Res.str(c.get("kind")))) continue;
+            String a = lab$authorities(Res.str(c.get("authorities")));
+            if (a != null) for (String x : a.split(";")) if (x.trim().equals(authority)) {
+                try { return getProviderInfo(new ComponentName(Droid.res.pkg, e.getKey()), flags); } catch (NameNotFoundException n) { return null; }
+            }
+        }
+        return null;
+    }
+    public static final class ResolveInfoFlags { final long v; private ResolveInfoFlags(long v) { this.v = v; } public static ResolveInfoFlags of(long v) { return new ResolveInfoFlags(v); } public long getValue() { return v; } }
+    public List<ResolveInfo> queryIntentActivities(Intent i, ResolveInfoFlags f) { return queryIntentActivities(i, (int) f.v); }
+    public List<ResolveInfo> queryIntentServices(Intent i, ResolveInfoFlags f) { return queryIntentServices(i, (int) f.v); }
+    public List<ResolveInfo> queryBroadcastReceivers(Intent i, ResolveInfoFlags f) { return queryBroadcastReceivers(i, (int) f.v); }
+    public ResolveInfo resolveActivity(Intent i, ResolveInfoFlags f) { return resolveActivity(i, (int) f.v); }
+    public ResolveInfo resolveService(Intent i, ResolveInfoFlags f) { return resolveService(i, (int) f.v); }
+    public static final class ComponentInfoFlags { final long v; private ComponentInfoFlags(long v) { this.v = v; } public static ComponentInfoFlags of(long v) { return new ComponentInfoFlags(v); } public long getValue() { return v; } }
+    public PackageInfo getPackageInfo(String packageName, int flags) throws NameNotFoundException {
+        if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName);
+        PackageInfo p = new PackageInfo();
+        p.packageName = packageName; p.versionName = Res.str(Droid.res.manifest.get("versionName"));
+        p.versionCode = Res.parseInt(String.valueOf(Droid.res.manifest.get("versionCode") == null ? "1" : Droid.res.manifest.get("versionCode")));
+        p.applicationInfo = lab$appInfo(); p.firstInstallTime = p.lastUpdateTime = System.currentTimeMillis();
+        p.signatures = new Signature[] { new Signature(new byte[] { 1 }) };
+        return p;
+    }
+    public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, 0); }
+    public ApplicationInfo getApplicationInfo(String packageName, int flags) throws NameNotFoundException { if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName); return lab$appInfo(); }
+    public ActivityInfo getActivityInfo(ComponentName c, int flags) throws NameNotFoundException {
+        if (lab$component(c.getClassName()) != null) return lab$fill(new ActivityInfo(), c, null, flags);
+        ActivityInfo a = new ActivityInfo(); a.name = c.getClassName(); a.packageName = c.getPackageName(); a.applicationInfo = lab$appInfo(); return a;
+    }
+    public ActivityInfo getActivityInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getActivityInfo(c, (int) flags.v); }
+    public CharSequence getApplicationLabel(ApplicationInfo info) { return info.nonLocalizedLabel != null ? info.nonLocalizedLabel : Droid.res.pkg; }
+    public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return new android.graphics.drawable.ColorDrawable(0); }
+    public Drawable getApplicationIcon(ApplicationInfo info) { return new android.graphics.drawable.ColorDrawable(0); }
+    public Intent getLaunchIntentForPackage(String pkg) { if (!Droid.res.pkg.equals(pkg)) return null; Intent i = new Intent(Intent.ACTION_MAIN); i.setClassName(pkg, Res.str(Droid.res.manifest.get("launcher"))); return i; }
+    /** this app's own components of a kind that take the intent: the one it names, or those whose intent-filter has its action */
+    List<ResolveInfo> lab$query(Intent intent, String kind, int flags) {
+        List<ResolveInfo> l = new ArrayList<ResolveInfo>();
+        String pkg = intent.getComponent() != null ? intent.getComponent().getPackageName() : intent.getPackage();
+        if (pkg != null && !pkg.equals(Droid.res.pkg)) return l;
+        String act = intent.getAction();
+        for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
+            Map<String, Object> c = Res.map(e.getValue());
+            if (!kind.equals(Res.str(c.get("kind")))) continue;
+            boolean hit = intent.getComponent() != null ? e.getKey().equals(intent.getComponent().getClassName())
+                    : act != null && c.get("actions") instanceof List && ((List<?>) c.get("actions")).contains(act);
+            if (!hit) continue;
+            // a disabled component isn't offered (the manifest's enabled="false", or turned off since), unless asked for
+            Integer st = mEnabled.get(e.getKey());
+            boolean on = st == null || st == COMPONENT_ENABLED_STATE_DEFAULT ? !"false".equals(Res.str(c.get("enabled"))) : st == COMPONENT_ENABLED_STATE_ENABLED;
+            if (!on && (flags & 0x200) == 0) continue;
+            try {
+                ResolveInfo r = new ResolveInfo();
+                ComponentName cn = new ComponentName(Droid.res.pkg, e.getKey());
+                if (kind.equals("service")) { r.serviceInfo = getServiceInfo(cn, flags); r.activityInfo = null; }
+                else if (kind.equals("receiver")) r.activityInfo = getReceiverInfo(cn, flags);
+                else r.activityInfo = getActivityInfo(cn, flags);
+                r.isDefault = true; r.match = 0x108000;
+                l.add(r);
+            } catch (NameNotFoundException x) { }
+        }
+        return l;
+    }
+    public List<ResolveInfo> queryIntentActivities(Intent intent, int flags) {
+        List<ResolveInfo> l = lab$query(intent, "activity", flags);
+        if (l.isEmpty() && intent.resolveActivity(this) != null) l.add(new ResolveInfo());
+        return l;
+    }
+    public ResolveInfo resolveActivity(Intent intent, int flags) { List<ResolveInfo> l = queryIntentActivities(intent, flags); return l.isEmpty() ? null : l.get(0); }
+    public List<ResolveInfo> queryIntentServices(Intent intent, int flags) { return lab$query(intent, "service", flags); }
+    public ResolveInfo resolveService(Intent intent, int flags) { List<ResolveInfo> l = queryIntentServices(intent, flags); return l.isEmpty() ? null : l.get(0); }
+    public List<ResolveInfo> queryBroadcastReceivers(Intent intent, int flags) { return lab$query(intent, "receiver", flags); }
+    public List<ResolveInfo> queryIntentContentProviders(Intent intent, int flags) { return new ArrayList<ResolveInfo>(); }
+    public List<PackageInfo> getInstalledPackages(int flags) { List<PackageInfo> l = new ArrayList<PackageInfo>(); try { l.add(getPackageInfo(Droid.res.pkg, flags)); } catch (NameNotFoundException e) {} return l; }
+    public List<ApplicationInfo> getInstalledApplications(int flags) { return Collections.singletonList(lab$appInfo()); }
+    public boolean hasSystemFeature(String name) {
+        return name.equals(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)
+                || name.equals(FEATURE_WIFI) || name.equals(FEATURE_BLUETOOTH) || name.startsWith("android.hardware.sensor.") || name.equals("android.hardware.faketouch") || name.equals("android.hardware.screen.portrait");
+    }
+    public boolean hasSystemFeature(String name, int version) { return hasSystemFeature(name); }
+    public int checkPermission(String permission, String pkg) { return Permissions.granted(permission) ? PERMISSION_GRANTED : PERMISSION_DENIED; }
+    public void setComponentEnabledSetting(ComponentName c, int state, int flags) { mEnabled.put(c.getClassName(), state); }
+    private final Map<String, Integer> mEnabled = new HashMap<String, Integer>();
+    public int getComponentEnabledSetting(ComponentName c) { Integer v = mEnabled.get(c.getClassName()); return v == null ? COMPONENT_ENABLED_STATE_DEFAULT : v; }
+    public String getInstallerPackageName(String pkg) { return null; }
+    public InstallSourceInfo getInstallSourceInfo(String pkg) { return new InstallSourceInfo(); }
+    public String[] getPackagesForUid(int uid) { return new String[] { Droid.res.pkg }; }
+    public String getNameForUid(int uid) { return Droid.res.pkg; }
+    public boolean isSafeMode() { return false; }
+    public static final class PackageInfoFlags { public static PackageInfoFlags of(long v) { return new PackageInfoFlags(); } }
+}

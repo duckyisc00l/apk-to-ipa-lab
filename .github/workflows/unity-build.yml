@@ -1,0 +1,240 @@
+name: unity-build
+# Build a recovered Unity project (from a `recover` run's artifact) into an unsigned IPA.
+# mode=compile only compiles the scripts (a few minutes) and lists every C# error.
+# Phone-only license: UNITY_EMAIL + UNITY_PASSWORD secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      branch: { description: "Branch holding the Unity project (e.g. project-Play)", default: "" }
+      recover_run: { description: "Or: run id of a recover run (artifact recovered-project)", default: "" }
+      mode: { description: "compile, ipa, sim, or both (IPA + Simulator run from ONE Unity export, two Macs at once)", default: "compile" }
+      name: { description: "Short name for the IPA", default: "Game" }
+      bundle_id: { default: "com.duckyisc00l.game" }
+      unity_version: { description: "Blank = the project's own. Use 2022.3.x when Xcode crashes in System.ConsolePal (IL2CPP) on 2021/2022.1-2022.2", default: "" }
+permissions:
+  contents: write
+  actions: write   # delete superseded caches
+concurrency:
+  group: unity-build-${{ inputs.name }}
+  cancel-in-progress: true
+jobs:
+  export:
+    # Unity 2022 needs libxml2.so.2, which ubuntu-latest (26.04) dropped.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Disk space
+        # no clean-up: ubuntu-24.04 runners now have a 145 GB disk with ~85 GB free (December 2026); deleting
+        # dotnet/android/ghc took 1.5-2.5 min for space Unity (~10 GB with the project) never needed
+        run: df -h / | tail -1
+      - name: Get the project (branch)
+        if: inputs.branch != ''
+        uses: actions/checkout@v4
+        with: { ref: "${{ inputs.branch }}", path: proj, lfs: true }
+      - name: Get the project (recover artifact)
+        if: inputs.branch == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: recovered-project
+          run-id: ${{ inputs.recover_run }}
+          github-token: ${{ github.token }}
+          path: proj
+      - name: Project's Unity version
+        run: |
+          v=$(grep m_EditorVersion: proj/ProjectSettings/ProjectVersion.txt | awk '{print $2}' | sed 's/c[0-9]*$//')
+          if [ -n "${{ inputs.unity_version }}" ]; then echo "upgrading $v -> ${{ inputs.unity_version }}"; v="${{ inputs.unity_version }}"; fi
+          echo "UNITY_VERSION=$v" >> $GITHUB_ENV; echo "Unity $v"
+          mkdir -p proj/Assets/Editor/CI out && cp ci/unity/Build.cs proj/Assets/Editor/CI/
+      - name: Cache Unity's import cache (Library)
+        uses: actions/cache@v4
+        with:
+          path: proj/Library
+          # a new key every run, so each run SAVES its Library (imports, IL2CPP and Bee caches) and the next run starts
+          # from the newest one; a fixed key was saved once and never updated, so every run re-imported and re-converted
+          key: library-${{ inputs.name }}-${{ env.UNITY_VERSION }}-${{ hashFiles('proj/Packages/manifest.json') }}-${{ github.run_id }}
+          restore-keys: |
+            library-${{ inputs.name }}-${{ env.UNITY_VERSION }}-${{ hashFiles('proj/Packages/manifest.json') }}-
+            library-${{ inputs.name }}-${{ env.UNITY_VERSION }}-
+      - name: Install Unity (first try; Hub often crashes on its first start)
+        id: unity1
+        continue-on-error: true
+        timeout-minutes: 8
+        uses: RageAgainstThePixel/unity-setup@v2
+        with: { unity-version: "${{ env.UNITY_VERSION }}", build-targets: iOS, version-file: None, hub-version: 3.12.1, auto-update-hub: false, cache-installation: true }
+      - name: Install Unity (retry)
+        if: steps.unity1.outcome == 'failure'   # it re-ran a working install every time (1.5-3.5 min)
+        uses: RageAgainstThePixel/unity-setup@v2
+        with: { unity-version: "${{ env.UNITY_VERSION }}", build-targets: iOS, version-file: None, hub-version: 3.12.1, auto-update-hub: false, cache-installation: true }
+      - name: Activate Unity Personal license
+        uses: RageAgainstThePixel/activate-unity-license@v2
+        with: { license: personal, username: "${{ secrets.UNITY_EMAIL }}", password: "${{ secrets.UNITY_PASSWORD }}" }
+      - name: Unity (${{ inputs.mode }})
+        env:
+          CI_BUNDLE_ID: ${{ inputs.bundle_id }}
+        run: |
+          set +e
+          method=CI.Build.Compile; [ "${{ inputs.mode }}" != compile ] && method=CI.Build.iOS
+          [ "${{ inputs.mode }}" = sim ] && export CI_SIMULATOR=1
+          [ "${{ inputs.mode }}" = both ] && method=CI.Build.iOSBoth   # phone + Simulator projects, one editor session
+          "$UNITY_EDITOR_PATH" -batchmode -nographics -projectPath "$PWD/proj" -buildTarget iOS \
+            -executeMethod $method -logFile out/unity.log
+          code=$?; echo "unity exit $code" | tee out/summary.txt
+          grep -E "error CS[0-9]+" out/unity.log | sed 's#.*/proj/##' | sort -u > out/cs-errors.txt
+          echo "C# errors: $(wc -l < out/cs-errors.txt)" | tee -a out/summary.txt
+          grep -oE "error CS[0-9]+" out/cs-errors.txt | sort | uniq -c | sort -rn | head -20 | tee -a out/summary.txt
+          grep -E "CI (BUILD|COMPILE) RESULT|Scripts have compiler errors|No valid Unity Editor license" out/unity.log | head -6 | tee -a out/summary.txt
+          grep -A25 "CI BUILD ERROR" out/unity.log | grep -vE "StackTraceUtility|DebugLogHandler|UnityEngine.Logger|UnityEngine.Debug:" | head -200 | tee -a out/summary.txt || true
+          # every error line with 3 lines after it (the log is too long to keep whole)
+          grep -nE -A3 "(^|[^a-z])(Error|error|Exception|BuildFailedException)([^a-z]|$)|Building .* failed" out/unity.log \
+            | grep -vE "Debug.LogError|UnityEngine.StackTraceUtility|^--$|Unloading|ALLOC_" | head -150 > out/build-errors.txt || true
+          # UI Toolkit import problems (layouts and style sheets that fail to load show no error at run time)
+          grep -inE "\.(uxml|uss|tss)\b|VisualTreeAsset|StyleSheet|Unknown (custom )?element" out/unity.log | grep -viE "^[0-9]+:Start importing|-> \(artifact id" \
+            | head -200 > out/uitk-import.txt || true
+          exit $code
+      - name: Keep the Xcode project
+        if: inputs.mode != 'compile'
+        uses: actions/upload-artifact@v4
+        with: { name: xcode-project, path: proj/build/iOS }
+      - name: Keep the Simulator Xcode project
+        if: inputs.mode == 'both'
+        uses: actions/upload-artifact@v4
+        with: { name: xcode-project-sim, path: proj/build/iOS-sim }
+      - name: Keep logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: export-logs, path: out }
+  ipa:
+    needs: export
+    if: inputs.mode == 'ipa' || inputs.mode == 'sim' || inputs.mode == 'both'
+    # Older Unity versions' IL2CPP crashes on macOS 26 (System.ConsolePal "Array dimensions exceeded"): use macOS 15.
+    runs-on: macos-15-intel   # Apple-chip Macs often queue for 15+ minutes; Intel ones build iPhone apps too
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4   # only ci/sim, so the Simulator can start booting before anything else
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+        with: { path: lab, sparse-checkout: ci/sim }
+      - uses: actions/download-artifact@v4
+        with: { name: xcode-project, path: ios }
+      - name: Build and run in the iPhone Simulator
+        if: inputs.mode == 'sim'
+        run: |
+          mkdir -p out; cd ios; set +e
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > ../out/xcodebuild.log 2>&1
+          xc=$?; echo "xcodebuild (simulator) exit $xc" | tee ../out/log.txt; grep -E "error:|\*\* BUILD" ../out/xcodebuild.log | head -30 | tee -a ../out/log.txt
+          [ "$xc" = 0 ] || exit 1
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); cd ..
+          lab/ci/sim/run.sh "ios/$app" out/sim 40
+      - name: Restore IL2CPP's C++ build cache (Bee artifacts, kept between runs)
+        uses: actions/cache/restore@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/artifacts
+          key: bee-${{ inputs.name }}-dev-${{ github.run_id }}
+          restore-keys: bee-${{ inputs.name }}-dev-
+      - name: Build unsigned IPA
+        if: inputs.mode == 'ipa' || inputs.mode == 'both'
+        run: |
+          mkdir -p out; xcodebuild -version | tee out/log.txt
+          cd ios
+          set +e
+          # TERM=dumb: Unity's IL2CPP tool (.NET) crashes in System.ConsolePal ("Array dimensions exceeded") with the runner's TERM.
+          TERM=dumb xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../out/xcodebuild.log 2>&1
+          xc=$?; echo "xcodebuild exit $xc" | tee -a ../out/log.txt
+          grep -E "error:|\*\* BUILD" ../out/xcodebuild.log | head -40 | tee -a ../out/log.txt
+          [ "$xc" = 0 ] || { grep -E "error:|Exception|failed" ../out/xcodebuild.log | head -20; exit 1; }
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); [ -n "$app" ] || exit 1
+          mkdir -p Payload && cp -R "$app" Payload/ && zip -qry "../${{ inputs.name }}.ipa" Payload
+          cd .. && ls -la *.ipa | tee -a out/log.txt
+      - name: Save IL2CPP's C++ build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/artifacts
+          key: bee-${{ inputs.name }}-dev-${{ github.run_id }}
+      - name: Delete older copies of that cache (repo cache space is 10 GB)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", PREFIX: "bee-${{ inputs.name }}-dev-" }
+        run: gh cache list -R "$GITHUB_REPOSITORY" --key "$PREFIX" --limit 50 --json key -q '.[].key' | grep -vx "$PREFIX$GITHUB_RUN_ID" | xargs -r -n1 gh cache delete -R "$GITHUB_REPOSITORY" || true
+      - name: Publish the IPA as a release
+        if: inputs.mode == 'ipa' || inputs.mode == 'both'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "${{ inputs.name }}-${{ github.run_number }}" "${{ inputs.name }}.ipa" -R "${{ github.repository }}" --notes "Unsigned IPA (lab test build)." --prerelease
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ipa-logs, path: out }
+  simbuild:
+    # mode both: the Simulator project builds on a second Mac while the ipa job builds the phone one
+    needs: export
+    if: inputs.mode == 'both'
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: lab, sparse-checkout: ci/sim }
+      - uses: actions/download-artifact@v4
+        with: { name: xcode-project-sim, path: ios }
+      - name: Restore IL2CPP's C++ build cache (Bee artifacts, kept between runs)
+        uses: actions/cache/restore@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphonesimulator/artifacts
+          key: bee-${{ inputs.name }}-sim-${{ github.run_id }}
+          restore-keys: bee-${{ inputs.name }}-sim-
+      - name: Build for the iPhone Simulator (x86_64; Apple-chip Macs run it through Rosetta)
+        run: |
+          mkdir -p out; cd ios; set +e
+          TERM=dumb xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" \
+            DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > ../out/xcodebuild-sim.log 2>&1
+          xc=$?; echo "xcodebuild (simulator) exit $xc" | tee ../out/sim-build.txt; grep -E "error:|\*\* BUILD" ../out/xcodebuild-sim.log | head -30 | tee -a ../out/sim-build.txt
+          [ "$xc" = 0 ] || exit 1
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          mkdir -p ../sim/Payload && cp -R "$app" ../sim/Payload/ && (cd ../sim && zip -qry app.zip Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: unity-sim-app, path: sim/app.zip }
+      - name: Save IL2CPP's C++ build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphonesimulator/artifacts
+          key: bee-${{ inputs.name }}-sim-${{ github.run_id }}
+      - name: Delete older copies of that cache (repo cache space is 10 GB)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", PREFIX: "bee-${{ inputs.name }}-sim-" }
+        run: gh cache list -R "$GITHUB_REPOSITORY" --key "$PREFIX" --limit 50 --json key -q '.[].key' | grep -vx "$PREFIX$GITHUB_RUN_ID" | xargs -r -n1 gh cache delete -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: simbuild-logs, path: out }
+  sim:
+    # starts alongside simbuild (not after it): the simulator boots on its own Mac while the app compiles
+    needs: export
+    if: inputs.mode == 'both'
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: unity-sim-app
+      wait_for_app: 90
+      race: false   # Intel only: its boot overlaps the Simulator compile anyway
+      wait: 60
+  publish:
+    needs: [export, ipa, simbuild, sim]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: art, pattern: "*logs*" }
+      - name: Publish logs to branch r-build-${{ inputs.name }}
+        run: |
+          mkdir -p /tmp/r
+          for f in $(find art -type f); do d=/tmp/r/$(echo "${f#art/}" | tr / -); case "$f" in *.log) tail -400 "$f" > "$d";; *) cp "$f" "$d";; esac; done
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan "r-build-${{ inputs.name }}" && git rm -rfq . && rm -rf art ci
+          cp -r /tmp/r/. . && git add -A && git commit -qm "build ${{ github.run_number }}" && git push -f origin "r-build-${{ inputs.name }}"
