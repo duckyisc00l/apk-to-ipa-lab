@@ -4,7 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 import lab.droid.NCanvas;
 import org.robovm.apple.coregraphics.*;
+import lab.droid.Droid;
 import org.robovm.apple.foundation.NSAttributedString;
+import org.robovm.apple.foundation.NSAutoreleasePool;
 import org.robovm.apple.uikit.*;
 
 /** android.graphics.Canvas onto Core Graphics. The context is scaled so all coordinates are Android pixels. */
@@ -101,6 +103,31 @@ final class CgCanvas implements NCanvas {
         UIColor c = COLORS.get(argb);
         if (c == null) { c = UIColor.fromRGBA(((argb >> 16) & 255) / 255.0, ((argb >> 8) & 255) / 255.0, (argb & 255) / 255.0, (argb >>> 24) / 255.0); if (COLORS.size() < 512) COLORS.put(argb, c); }
         return c;
+    }
+    // ---- font cascade warming: the first time a glyph Roboto lacks is laid out (a CJK dot in a podcast title, an
+    // emoji, Arabic), iOS loads the fallback font, and on the main thread that cost one first draw over half a second.
+    // A little after launch a low-priority thread lays out one line per common script in both weights, so the cascade
+    // fonts are loaded before any screen needs them. Text measuring is thread-safe; nothing here draws.
+    private static final String[] WARM = {
+        "\u30fb\u4e2d\u6587\u65e5\u672c\u8a9e\u3042\u30a2", "\ud55c\uad6d\uc5b4", "\u0e44\u0e17\u0e22",
+        "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", "\u05e2\u05d1\u05e8\u05d9\u05ea", "\u0939\u093f\u0928\u094d\u0926\u0940",
+        "\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        "\u2192\u2713\u2026\u2022\u266a\u2605\u20ac\u00a3", "\ud83d\ude00\ud83c\udf99\ufe0f\u2764\ufe0f"
+    };
+    private static volatile boolean sFontWarm;
+    static void warmFonts(final float density) {
+        if (sFontWarm) return;
+        sFontWarm = true;
+        Thread t = new Thread(new Runnable() { public void run() {
+            try { Thread.sleep(2000); } catch (InterruptedException e) { return; }
+            long t0 = System.nanoTime();
+            try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
+                for (boolean bold : new boolean[] { false, true })
+                    for (String w : WARM) new NSAttributedString(w, attrs(14 * density, bold, 0xFF000000, density)).getSize();
+            } catch (Throwable e) { return; }
+            if (IosPerf.ON) Droid.be.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background)");
+        } }, "lab-font-warm");
+        t.setDaemon(true); t.setPriority(Thread.MIN_PRIORITY); t.start();
     }
     static NSAttributedString str(String s, float sizePx, boolean bold, int argb, float density) {
         return new NSAttributedString(s, attrs(sizePx, bold, argb, density));
