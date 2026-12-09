@@ -162,15 +162,21 @@ def main():
         print(f"{repo}: {len(idx.get('packages', {}))} apps, {len(todo)} with native code", flush=True)
         jobs += [(repo,) + t for t in (todo[:cap] if cap else todo)]
     seen = set()
-    with cf.ThreadPoolExecutor(12) as ex:
-        futs = {ex.submit(scan, *j): j for j in jobs if j[1] not in seen and not seen.add(j[1])}
-        for k, fu in enumerate(cf.as_completed(futs)):
+    deadline = time.time() + 60 * float(os.environ.get("MINUTES", "40"))   # stop in time to publish what was read
+    ex = cf.ThreadPoolExecutor(int(os.environ.get("THREADS", "32")))
+    futs = {ex.submit(scan, *j): j for j in jobs if j[1] not in seen and not seen.add(j[1])}
+    try:
+        for k, fu in enumerate(cf.as_completed(futs, timeout=max(1, deadline - time.time()))):
             try:
                 apps.append(fu.result())
             except Exception as e:  # noqa: BLE001
                 fails.append(f"{futs[fu][1]}: {e}")
             if k % 200 == 0:
                 print(f"  {k}/{len(futs)}", flush=True)
+                json.dump({"apps": apps, "fails": fails}, open(os.path.join(out, "census.json"), "w"), indent=0)
+    except cf.TimeoutError:
+        print(f"time is up: {len(apps)} of {len(futs)} apps read", flush=True)
+    ex.shutdown(wait=False, cancel_futures=True)
     json.dump({"apps": apps, "fails": fails}, open(os.path.join(out, "census.json"), "w"), indent=0)
     report(apps, fails, out)
 
