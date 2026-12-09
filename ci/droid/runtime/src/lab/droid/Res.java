@@ -120,7 +120,7 @@ public final class Res {
         if (tn.equals("string/cancel")) return "Cancel";
         if (tn.equals("string/yes")) return "Yes";
         if (tn.equals("string/no")) return "No";
-        return null;
+        return SystemColors.color(tn);
     }
 
     /** Theme attribute values: the app's theme items first, then sensible defaults. */

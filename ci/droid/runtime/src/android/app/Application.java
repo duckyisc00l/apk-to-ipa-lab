@@ -34,7 +34,8 @@ public class Application extends ContextWrapper implements ComponentCallbacks2 {
     private final List<ComponentCallbacks> mComponentCallbacks = new ArrayList<ComponentCallbacks>();
 
     public Application() { super(null); }
-    public final void lab$attach() { }
+    /** as Android's attach(): the app's attachBaseContext runs first (locale wrappers, crash reporters, DI set-up) */
+    public final void lab$attach() { attachBaseContext(new Context() {}); }
     @Override public Context getBaseContext() { return this; }
     public void onCreate() {}
     public void onTerminate() {}

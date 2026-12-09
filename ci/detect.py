@@ -80,7 +80,7 @@ HELPER_LIBS = re.compile(r"^lib(c\+\+_shared|androidx|datastore_shared_counter|s
                          r"sentry|bugsnag|crashlytics|barhopper|imagepipeline|native-|gifimage|static-webp|zstd|sodium|sqlite|"
                          r"av(codec|format|util|filter|device)|sw(scale|resample)|ffmpeg|vlc|mpv|opencv|tesseract|lept|"
                          r"pl_droidsonroids|rive|lottie|yuv|jpeg|png|webp|crypto|ssl|curl|z\.so|icu|xamarin|onnx|mlkit|"
-                         r"face|ocr|graphics-core|surface_util|filament|gojni|rust|uniffi)", re.I)
+                         r"face|ocr|graphics-core|surface_util|filament|gojni|rust|uniffi|maplibre|mapbox|jnimaplibre)", re.I)
 
 
 def _read(path, n=None):
@@ -331,7 +331,9 @@ def classify(root):
                     break
             draws = any(s in data for s in (b"glDrawElements", b"glDrawArrays", b"vkQueuePresentKHR", b"eglSwapBuffers"))
             entry = any(s in data for s in (b"ANativeActivity_onCreate", b"android_main", b"SDL_main", b"GameActivity_onCreate"))
-            if draws and (entry or native_act or sizes[l] > 0.5 * total and sizes[l] > 2 * 1024 * 1024):
+            # a big drawing library alone is no engine when the app's own Java/Kotlin is large (maps, video, chat apps
+            # draw with GL from a Java UI); without an engine entry point it counts only beside a small dex
+            if draws and (entry or native_act or sizes[l] > 0.5 * total and sizes[l] > 2 * 1024 * 1024 and len(dex) < 3 * 1024 * 1024):
                 engine_lib = l
                 break
         compose = any(f.startswith("META-INF/androidx.compose.") for f in files) or b"Landroidx/compose/runtime/" in dex

@@ -43,7 +43,13 @@ def crash_key(block):
         if f:
             frame = f.group(1)
             break
-    return f"{exc}: {msg}" + (f" (in {frame})" if frame else "")
+    causes = re.findall(r"(?m)^Caused by: ([\w.$]+)(?::\s*(.*))?$", block)
+    root = ""
+    if causes:
+        ce, cm = causes[-1]
+        cm = re.sub(r"(?<![\w.$])(?!android\.|java\.|lab\.)[a-z]\w*(\.\w+){2,}[\w.$]*", "<app>", cm or "")[:120]
+        root = f" <- {ce.split('.')[-1]}: {cm}"
+    return f"{exc}: {msg}" + (f" (in {frame})" if frame else "") + root
 
 
 apps = []

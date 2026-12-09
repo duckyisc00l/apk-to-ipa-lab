@@ -132,6 +132,7 @@ public class TypedArray implements AutoCloseable {
     public android.graphics.Typeface getFont(int i) { if (!hasValue(i)) return null; return lab.droid.Fonts.typeface(mValues[i]); }
     public boolean getValue(int i, TypedValue out) {
         if (!hasValue(i)) return false;
+        if (mValues[i].startsWith("@null")) { out.type = TypedValue.TYPE_NULL; out.data = 0; out.string = null; out.resourceId = 0; return false; }   // as Android: @null reads as no value
         Object v = res(i); out.string = v == null ? mValues[i] : v.toString(); out.resourceId = Droid.res.refId(mValues[i]);
         String s = out.string.toString();
         if (s.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(s); }

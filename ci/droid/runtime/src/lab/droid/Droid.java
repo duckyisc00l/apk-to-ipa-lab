@@ -43,6 +43,7 @@ public final class Droid {
         if (b.isMainThread()) android.os.Looper.lab$main(Thread.currentThread());
         res = Res.load(new File(b.bundleDir(), "res.json"));
         res.density = b.density();
+        KeyStoreProvider.install();   // "AndroidKeyStore" for apps that keep their keys there
         log("droid: start " + res.pkg + " density " + res.density + " screen " + b.screenWidth() + "x" + b.screenHeight());
         guard("application", new Runnable() { public void run() {
             String an = Res.str(res.manifest.get("application"));
@@ -51,6 +52,11 @@ public final class Droid {
             app = a != null ? a : new Application();
         }});
         if (app == null) app = new Application();
+        guard("Application.attachBaseContext", new Runnable() { public void run() { app.lab$attach(); } });
+        // Android always has a default handler (it logs and ends the process); apps wrap it and fail on null
+        if (Thread.getDefaultUncaughtExceptionHandler() == null) Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            public void uncaughtException(Thread t, Throwable e) { report("uncaught on " + t.getName(), e); }
+        });
         startProviders();
         Extensions.startAll((java.util.List<Object>) res.xml.get("extensions"));
         screen = new FrameLayout(app);

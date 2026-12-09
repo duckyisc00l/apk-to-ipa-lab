@@ -7,12 +7,14 @@ import lab.droid.Bg;
 /**
  * A vector drawable. The build turns each &lt;vector&gt; into a picture, so this draws that picture
  * (tint, alpha and colour filter pass through). AppCompat looks for this class by name to check
- * that the app's vector support is set up.
+ * that the app's vector support is set up. It is a BitmapDrawable too, holding that picture: code that casts a
+ * drawable resource to BitmapDrawable (Compose's painterResource for any non-XML path, Glide, many apps' own
+ * helpers) gets the picture instead of a ClassCastException.
  */
-public class VectorDrawable extends Drawable {
+public class VectorDrawable extends BitmapDrawable {
     private final Drawable mImage;
     public VectorDrawable() { this(null); }
-    public VectorDrawable(Drawable image) { mImage = image; if (image != null) image.setCallback(null); }
+    public VectorDrawable(Drawable image) { super(null, image instanceof BitmapDrawable ? ((BitmapDrawable) image).getBitmap() : null); mImage = image; if (image != null) image.setCallback(null); }
     public Drawable lab$image() { return mImage; }
     public void draw(Canvas c) { if (mImage != null) { mImage.setBounds(getBounds()); mImage.draw(c); } }
     public void setAlpha(int a) { if (mImage != null) mImage.setAlpha(a); lab$alpha(a); }
