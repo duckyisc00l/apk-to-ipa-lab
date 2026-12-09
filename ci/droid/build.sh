@@ -193,6 +193,8 @@ P
     <pattern>com.android.okhttp.HttpHandler</pattern><pattern>com.android.okhttp.HttpsHandler</pattern><pattern>com.android.org.conscrypt.**</pattern>
     <!-- the default KeyStore type is BKS (an empty one backs every TLS context): its provider is found by name -->
     <pattern>com.android.org.bouncycastle.jcajce.provider.keystore.**</pattern>
+    <!-- certificate checks (CertPathValidator/CertPathBuilder PKIX, CertStore Collection) are also found by name -->
+    <pattern>com.android.org.bouncycastle.jce.provider.*</pattern>
   </forceLinkClasses>
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>

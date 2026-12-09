@@ -8,7 +8,7 @@ public final class Json {
     private Json(String s) { this.s = s; }
     public static Object parse(String s) { Json j = new Json(s); j.ws(); Object o = j.val(); return o; }
 
-    private void ws() { while (i < s.length() && Character.isWhitespace(s.charAt(i))) i++; }
+    private void ws() { int n = s.length(); while (i < n) { char c = s.charAt(i); if (c == ' ' || c == '\n' || c == '\r' || c == '\t') i++; else break; } }
     private Object val() {
         char c = s.charAt(i);
         if (c == '{') { i++; Map<String, Object> m = new LinkedHashMap<String, Object>(); ws();
@@ -25,7 +25,12 @@ public final class Json {
         return Double.valueOf(s.substring(st, i));
     }
     private String str() {
-        i++; StringBuilder b = new StringBuilder();
+        i++;
+        // most strings have no escapes: one substring, no per-character copying (res.json is megabytes, read at launch)
+        int q = i, n = s.length(); char c0 = 0;
+        while (q < n && (c0 = s.charAt(q)) != '"' && c0 != '\\') q++;
+        if (q < n && c0 == '"') { String r = s.substring(i, q); i = q + 1; return r; }
+        StringBuilder b = new StringBuilder();
         while (true) {
             char c = s.charAt(i++);
             if (c == '"') return b.toString();
