@@ -165,7 +165,7 @@ final class INode extends Node {
     void ended(NSSet<UITouch> touches, boolean cancelled) {
         if (fwd != null) { INode f = fwd; fwd = null; f.ended(touches, cancelled); return; }
         if (!Droid.perf) { ended0(touches, cancelled); return; }
-        if (!cancelled) IosPerf.tap();
+        if (!cancelled) IosPerf.tap(IosPerf.label(owner));
         long t = System.nanoTime(); ended0(touches, cancelled); Droid.perfPosted += System.nanoTime() - t;   // the tap's own app code
     }
     private void ended0(NSSet<UITouch> touches, boolean cancelled) {
