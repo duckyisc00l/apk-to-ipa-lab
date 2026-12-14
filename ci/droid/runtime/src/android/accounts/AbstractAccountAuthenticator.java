@@ -1,13 +1,16 @@
 package android.accounts;
 import android.content.Context;
 import android.os.Bundle;
-/** The base class an app extends for its own account type. iPhone has no system account list, so the app's own authenticator is
- *  only called when the app calls it through AccountManager with its own type. */
+/** The base class an app extends for its own account type. iPhone has no system account list; AccountManager calls the
+ *  app's own authenticator (its service for android.accounts.AccountAuthenticator) for its own account types, as Android
+ *  does, so the app's sign-in screen opens when it asks to add an account. */
 public abstract class AbstractAccountAuthenticator {
     public static final String KEY_CUSTOM_TOKEN_EXPIRY = "android.accounts.expiry";
     final Context mContext;
     public AbstractAccountAuthenticator(Context c) { mContext = c; }
-    public final android.os.IBinder getIBinder() { return new android.os.Binder(); }
+    public final android.os.IBinder getIBinder() { return new Transport(this); }
+    /** what the authenticator service returns from onBind; AccountManager reaches the authenticator through it */
+    static final class Transport extends android.os.Binder { final AbstractAccountAuthenticator auth; Transport(AbstractAccountAuthenticator a) { auth = a; } }
     public abstract Bundle editProperties(AccountAuthenticatorResponse r, String type);
     public abstract Bundle addAccount(AccountAuthenticatorResponse r, String type, String tokenType, String[] features, Bundle options) throws NetworkErrorException;
     public abstract Bundle confirmCredentials(AccountAuthenticatorResponse r, Account a, Bundle options) throws NetworkErrorException;

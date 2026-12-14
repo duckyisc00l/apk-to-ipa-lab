@@ -13,7 +13,8 @@ import lab.droid.Droid;
 /**
  * iPhone keeps no system-wide list of accounts, so this AccountManager holds only the accounts the app adds itself
  * (addAccountExplicitly), kept in the app's own data folder like Android's accounts.db. Google and other apps' accounts
- * never show. Calls that would ask another app's authenticator finish with an AuthenticatorException.
+ * never show. Adding an account, checking credentials and getting a token go to the app's own authenticator for its own
+ * account types, as on Android; other types (another app's) finish with an AuthenticatorException.
  */
 public class AccountManager {
     public static final String KEY_ACCOUNT_NAME = "authAccount", KEY_ACCOUNT_TYPE = "accountType", KEY_AUTHTOKEN = "authtoken",
@@ -106,18 +107,93 @@ public class AccountManager {
         if (v == null) { d.set(null, new AuthenticatorException(rec(a) == null ? "no such account" : "no saved token")); return d; }
         Bundle b = new Bundle(); b.putString(KEY_ACCOUNT_NAME, a.name); b.putString(KEY_ACCOUNT_TYPE, a.type); b.putString(KEY_AUTHTOKEN, v); d.set(b, null); return d;
     }
-    public AccountManagerFuture<Bundle> getAuthToken(Account a, String t, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) { return token(a, t, cb, h); }
-    public AccountManagerFuture<Bundle> getAuthToken(Account a, String t, boolean notify, AccountManagerCallback<Bundle> cb, Handler h) { return token(a, t, cb, h); }
-    public AccountManagerFuture<Bundle> getAuthToken(Account a, String t, Bundle o, boolean notify, AccountManagerCallback<Bundle> cb, Handler h) { return token(a, t, cb, h); }
+    public AccountManagerFuture<Bundle> getAuthToken(Account a, String t, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) { return askToken(a, t, o, act, cb, h); }
+    public AccountManagerFuture<Bundle> getAuthToken(Account a, String t, boolean notify, AccountManagerCallback<Bundle> cb, Handler h) { return askToken(a, t, null, null, cb, h); }
+    public AccountManagerFuture<Bundle> getAuthToken(Account a, String t, Bundle o, boolean notify, AccountManagerCallback<Bundle> cb, Handler h) { return askToken(a, t, o, null, cb, h); }
+
+    // ---- the app's own authenticator ----
+    /** the app's authenticator for an account type: a service of its own with the android.accounts.AccountAuthenticator
+     *  action whose authenticator XML names the type (or the only such service) */
+    @SuppressWarnings("unchecked")
+    static AbstractAccountAuthenticator authenticator(String type) {
+        Object cs = Droid.res.manifest.get("components");
+        if (!(cs instanceof Map) || type == null) return null;
+        String only = null, match = null; int n = 0;
+        for (Map.Entry<String, Object> e : ((Map<String, Object>) cs).entrySet()) {
+            if (!(e.getValue() instanceof Map)) continue;
+            Map<String, Object> c = (Map<String, Object>) e.getValue();
+            Object acts = c.get("actions");
+            if (!"service".equals(c.get("kind")) || !(acts instanceof List) || !((List<?>) acts).contains(AUTHENTICATOR_INTENT_ACTION)) continue;
+            n++; only = e.getKey();
+            Object md = c.get("metaData") instanceof Map ? ((Map<String, Object>) c.get("metaData")).get(AUTHENTICATOR_META_DATA_NAME) : null;
+            Object ref = md instanceof Map ? ((Map<String, Object>) md).get("r") : null;
+            if (ref != null) {
+                String nm = ref.toString(); nm = nm.substring(nm.indexOf('/') + 1);
+                String x = String.valueOf(Droid.res.xml.get(nm));
+                if (x.contains("\"" + type + "\"") || x.contains("=" + type + ",") || x.contains("=" + type + "}")) match = e.getKey();
+            }
+        }
+        String cls = match != null ? match : n == 1 ? only : null;
+        if (cls == null) return null;
+        final android.app.Service svc = lab.droid.Services.get(cls);
+        if (svc == null) return null;
+        final android.os.IBinder[] b = new android.os.IBinder[1];
+        Droid.guard("authenticator onBind", new Runnable() { public void run() { b[0] = svc.onBind(new Intent(AUTHENTICATOR_INTENT_ACTION)); } });
+        return b[0] instanceof AbstractAccountAuthenticator.Transport ? ((AbstractAccountAuthenticator.Transport) b[0]).auth : null;
+    }
+    interface Ask { Bundle run(AbstractAccountAuthenticator auth, AccountAuthenticatorResponse r) throws Exception; }
+    /** call the authenticator; a sign-in screen it hands back is opened when the app gave an activity (the result then
+     *  comes from that screen through the response), else returned for the app to open, as Android's AccountManager does */
+    private AccountManagerFuture<Bundle> ask(String what, String type, final Activity act, AccountManagerCallback<Bundle> cb, Handler h, Ask ask) {
+        final Done<Bundle> d = new Done<Bundle>(cb, h);
+        AbstractAccountAuthenticator auth = authenticator(type);
+        if (auth == null) { Droid.missing("AccountManager." + what + " for " + type + " (iPhone has no other apps' accounts)"); d.set(null, new AuthenticatorException("no authenticator for " + type + " on this phone")); return d; }
+        AccountAuthenticatorResponse resp = new AccountAuthenticatorResponse(d);
+        Bundle r;
+        try { r = ask.run(auth, resp); }
+        catch (NetworkErrorException e) { d.set(null, new IOException(e.getMessage())); return d; }
+        catch (Exception e) { d.set(null, new AuthenticatorException(e)); return d; }
+        if (r == null) return d;   // the authenticator answers later through the response
+        if (r.containsKey(KEY_ERROR_CODE)) { d.set(null, r.getInt(KEY_ERROR_CODE) == ERROR_CODE_CANCELED ? new OperationCanceledException(r.getString(KEY_ERROR_MESSAGE)) : new AuthenticatorException(r.getInt(KEY_ERROR_CODE) + ": " + r.getString(KEY_ERROR_MESSAGE))); return d; }
+        final Object in = r.get(KEY_INTENT);
+        if (in instanceof Intent && act != null) {
+            Runnable go = new Runnable() { public void run() { act.startActivity((Intent) in); } };
+            if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) go.run(); else act.runOnUiThread(go);
+            return d;
+        }
+        d.set(r, null); return d;
+    }
+    private AccountManagerFuture<Bundle> askToken(final Account a, final String t, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) {
+        String v = peekAuthToken(a, t);
+        if (v != null || a == null || authenticator(a.type) == null) return token(a, t, cb, h);
+        final Bundle opts = o == null ? new Bundle() : o;
+        final AccountManager self = this;
+        return ask("getAuthToken", a.type, act, cb, h, new Ask() { public Bundle run(AbstractAccountAuthenticator auth, AccountAuthenticatorResponse r) throws Exception {
+            Bundle b = auth.getAuthToken(r, a, t, opts);
+            if (b != null && b.getString(KEY_AUTHTOKEN) != null) self.setAuthToken(a, t, b.getString(KEY_AUTHTOKEN));
+            return b;
+        }});
+    }
     public AccountManagerFuture<Bundle> getAuthTokenByFeatures(String type, String t, String[] f, Activity act, Bundle ao, Bundle o, AccountManagerCallback<Bundle> cb, Handler h) {
         Account[] l = getAccountsByType(type); if (l.length > 0) return token(l[0], t, cb, h);
         Done<Bundle> d = new Done<Bundle>(cb, h); d.set(null, new AuthenticatorException("no " + type + " account on this phone")); return d;
     }
     private <V> AccountManagerFuture<V> unsupported(String what, AccountManagerCallback<V> cb, Handler h) { Droid.missing("AccountManager." + what + " (iPhone has no system accounts)"); Done<V> d = new Done<V>(cb, h); d.set(null, new AuthenticatorException(what + " is not available on iPhone")); return d; }
-    public AccountManagerFuture<Bundle> addAccount(String type, String t, String[] f, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) { return unsupported("addAccount", cb, h); }
-    public AccountManagerFuture<Bundle> confirmCredentials(Account a, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) { return unsupported("confirmCredentials", cb, h); }
-    public AccountManagerFuture<Bundle> updateCredentials(Account a, String t, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) { return unsupported("updateCredentials", cb, h); }
-    public AccountManagerFuture<Bundle> editProperties(String type, Activity act, AccountManagerCallback<Bundle> cb, Handler h) { return unsupported("editProperties", cb, h); }
+    public AccountManagerFuture<Bundle> addAccount(final String type, final String t, final String[] f, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) {
+        final Bundle opts = o == null ? new Bundle() : o;
+        return ask("addAccount", type, act, cb, h, new Ask() { public Bundle run(AbstractAccountAuthenticator auth, AccountAuthenticatorResponse r) throws Exception { return auth.addAccount(r, type, t, f, opts); } });
+    }
+    public AccountManagerFuture<Bundle> confirmCredentials(final Account a, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) {
+        final Bundle opts = o == null ? new Bundle() : o;
+        return ask("confirmCredentials", a == null ? null : a.type, act, cb, h, new Ask() { public Bundle run(AbstractAccountAuthenticator auth, AccountAuthenticatorResponse r) throws Exception { return auth.confirmCredentials(r, a, opts); } });
+    }
+    public AccountManagerFuture<Bundle> updateCredentials(final Account a, final String t, Bundle o, Activity act, AccountManagerCallback<Bundle> cb, Handler h) {
+        final Bundle opts = o == null ? new Bundle() : o;
+        return ask("updateCredentials", a == null ? null : a.type, act, cb, h, new Ask() { public Bundle run(AbstractAccountAuthenticator auth, AccountAuthenticatorResponse r) throws Exception { return auth.updateCredentials(r, a, t, opts); } });
+    }
+    public AccountManagerFuture<Bundle> editProperties(final String type, Activity act, AccountManagerCallback<Bundle> cb, Handler h) {
+        return ask("editProperties", type, act, cb, h, new Ask() { public Bundle run(AbstractAccountAuthenticator auth, AccountAuthenticatorResponse r) throws Exception { return auth.editProperties(r, type); } });
+    }
     public AccountManagerFuture<Boolean> hasFeatures(Account a, String[] f, AccountManagerCallback<Boolean> cb, Handler h) { Done<Boolean> d = new Done<Boolean>(cb, h); d.set(Boolean.FALSE, null); return d; }
     public AccountManagerFuture<Account[]> getAccountsByTypeAndFeatures(String type, String[] f, AccountManagerCallback<Account[]> cb, Handler h) { Done<Account[]> d = new Done<Account[]>(cb, h); d.set(f == null || f.length == 0 ? getAccountsByType(type) : new Account[0], null); return d; }
     public AccountManagerFuture<String> getAuthTokenLabel(String type, String t, AccountManagerCallback<String> cb, Handler h) { Done<String> d = new Done<String>(cb, h); d.set(t, null); return d; }
