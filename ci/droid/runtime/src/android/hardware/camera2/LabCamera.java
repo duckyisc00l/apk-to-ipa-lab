@@ -399,6 +399,10 @@ final class LabCamera {
             if (j.cb != null) j.post.run(new Runnable() { public void run() { if (!mClosed) j.cb.onCaptureStarted(Session.this, j.req, ts, fn); } });
             if (cam == null) { fail(j, fn); return; }
             start(j.req);
+            int ae = j.req.lab$value(CaptureRequest.CONTROL_AE_MODE.getName(), 1), fl = j.req.lab$value(CaptureRequest.FLASH_MODE.getName(), 0);
+            cam.setPhotoRotation(j.req.lab$value(CaptureRequest.JPEG_ORIENTATION.getName(), 0));
+            cam.setPhotoFlash(!mDev.mInfo.flash ? 0 : ae == CameraMetadata.CONTROL_AE_MODE_ON_ALWAYS_FLASH || fl == CameraMetadata.FLASH_MODE_SINGLE ? 2
+                : ae == CameraMetadata.CONTROL_AE_MODE_ON_AUTO_FLASH || ae == CameraMetadata.CONTROL_AE_MODE_ON_AUTO_FLASH_REDEYE ? 1 : 0);
             final long t0 = System.currentTimeMillis();
             cam.takePicture(new Av.Jpeg() { public void taken(byte[] jpeg, int w, int h) {
                 Droid.log("perf: camera2 photo " + w + "x" + h + " in " + (System.currentTimeMillis() - t0) + " ms");

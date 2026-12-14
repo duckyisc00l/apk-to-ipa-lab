@@ -63,6 +63,10 @@ public interface Av {
         /** the photo size the app wants (its JPEG reader or picture-size), so the platform picks a fitting mode; call before start */
         void setPhotoSize(int w, int h);
         void setTorch(boolean on);
+        /** the flash for the next photos: 0 off, 1 auto, 2 always */
+        void setPhotoFlash(int mode);
+        /** how the app wants the next photos turned (Android's JPEG rotation: 0, 90, 180 or 270 from the sensor), written into the photo */
+        void setPhotoRotation(int degrees);
         /** 1 = no zoom */
         void setZoom(float ratio);
         /** tap to focus, x and y 0..1 across the picture */

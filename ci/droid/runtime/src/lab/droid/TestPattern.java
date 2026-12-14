@@ -90,6 +90,8 @@ public final class TestPattern {
         protected int height() { return mH; }
         public synchronized void stop() { mRun = false; mFrames = null; if (mThread != null) mThread.interrupt(); mThread = null; }
         public void setTorch(boolean on) {}
+        public void setPhotoFlash(int mode) {}
+        public void setPhotoRotation(int degrees) {}
         protected volatile int photoW, photoH;
         public void setPhotoSize(int w, int h) { photoW = Math.min(w, 4032); photoH = Math.min(h, 3024); }
         /** {w, h} of a photo: the size asked for, else the frame size */
