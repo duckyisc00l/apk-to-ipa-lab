@@ -76,25 +76,30 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     /** Back from the system (left-edge swipe): Android 13+ callbacks first, else onBackPressed */
     public final void lab$back() { Dialog d = Dialog.lab$top(this); if (d != null) { d.lab$back(); return; } if (!mBackDispatcher.lab$dispatch()) onBackPressed(); }
     public final void performCreate() {
-        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, null);
-        onCreate(null);
+        Bundle saved = sRecreateState.remove(mIntent);
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, saved);
+        onCreate(saved);
         mCreated = true;
         lab$dispatchCreated();
-        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostCreated(this, null);
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostCreated(this, saved);
         if (mFinished) return;
-        onPostCreate(null);
+        if (saved != null) { lab$start(); if (mFinished) return; onRestoreInstanceState(saved); }
+        onPostCreate(saved);
         performResume();
         lab$buildMenu();
     }
+    private void lab$start() {
+        if (mFinished || mStarted) return;
+        if (mCreated && mWasStopped) onRestart();
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreStarted(this);
+        onStart(); mStarted = true;
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityStarted(this);
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostStarted(this);
+    }
     public final void performResume() {
         if (mFinished || mResumed) return;
-        if (!mStarted) {
-            if (mCreated && mStarted == false && mWasStopped) onRestart();
-            for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreStarted(this);
-            onStart(); mStarted = true;
-            for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityStarted(this);
-            for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostStarted(this);
-        }
+        lab$start();
+        if (mFinished) return;
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreResumed(this);
         onResume(); mResumed = true;
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityResumed(this);
@@ -237,7 +242,25 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void overrideActivityTransition(int type, int enter, int exit) { }
     public void postponeEnterTransition() { }
     public void startPostponedEnterTransition() { }
-    public void recreate() { Intent i = new Intent(mIntent); finish(); Droid.launch(i, -1, null); }
+    // as Android, recreate() hands the new copy the old one's saved state, so apps that only set things up when
+    // savedInstanceState is null (or that call recreate() after a theme change) don't loop; a screen that still
+    // rebuilds itself over and over is stopped, since on a phone that would freeze it
+    private static final java.util.Map<Intent, Bundle> sRecreateState = new java.util.IdentityHashMap<Intent, Bundle>();
+    private static final long[] sRecreateTimes = new long[8]; private static int sRecreateCount;
+    public void recreate() {
+        if (mFinished) return;
+        long now = System.currentTimeMillis();
+        sRecreateTimes[sRecreateCount++ % sRecreateTimes.length] = now;
+        if (sRecreateCount >= sRecreateTimes.length && now - sRecreateTimes[sRecreateCount % sRecreateTimes.length] < 10000) {
+            Droid.log("droid-crash: " + getClass().getName() + " rebuilt itself (recreate) " + sRecreateTimes.length + " times in 10 s; not rebuilding it again");
+            sRecreateCount = 0; return;
+        }
+        Intent i = new Intent(mIntent);
+        Bundle state = new Bundle();
+        try { onSaveInstanceState(state); } catch (Throwable t) { Droid.log("droid-missing: saving state for recreate: " + t); state = new Bundle(); }
+        sRecreateState.put(i, state);
+        finish(); Droid.launch(i, -1, null);
+    }
 
     // ---- starting and finishing ----
     // the same chain of calls as Android's Activity, so an app's override of any one of them sees what it would there
