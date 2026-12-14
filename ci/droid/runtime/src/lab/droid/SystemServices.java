@@ -25,6 +25,8 @@ public final class SystemServices {
         sByClass.put(android.app.job.JobScheduler.class, "jobscheduler");
         sByClass.put(android.media.AudioManager.class, Context.AUDIO_SERVICE);
         sByClass.put(android.os.UserManager.class, "user");
+        sByClass.put(android.os.storage.StorageManager.class, "storage");
+        sByClass.put(android.app.usage.StorageStatsManager.class, "storagestats");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -48,6 +50,8 @@ public final class SystemServices {
         else if ("jobscheduler".equals(name)) o = android.app.job.JobScheduler.lab$get();
         else if (Context.AUDIO_SERVICE.equals(name)) o = new android.media.AudioManager();
         else if ("user".equals(name)) o = new android.os.UserManager();
+        else if ("storage".equals(name)) o = new android.os.storage.StorageManager();
+        else if ("storagestats".equals(name)) o = new android.app.usage.StorageStatsManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;

@@ -4,7 +4,7 @@ import android.net.Uri;
 import java.io.*;
 import lab.droid.Droid;
 
-/** Content URIs: file://, and content:// of the app's own providers. Other apps' providers don't exist on iPhone. */
+/** Content URIs: file://, content:// of the app's own providers, and content://media (lab.droid.MediaProvider). Other apps' providers don't exist on iPhone. */
 public class ContentResolver {
     public static final String SCHEME_CONTENT = "content", SCHEME_FILE = "file", SCHEME_ANDROID_RESOURCE = "android.resource";
     public static final String QUERY_ARG_SQL_SELECTION = "android:query-arg-sql-selection", QUERY_ARG_SQL_SELECTION_ARGS = "android:query-arg-sql-selection-args",
@@ -13,9 +13,15 @@ public class ContentResolver {
     private static final java.util.Map<String, ContentProvider> sProviders = new java.util.HashMap<String, ContentProvider>();
     /** the runtime registers each provider of the app's manifest under its authorities (";"-separated) */
     public static void lab$register(String authorities, ContentProvider p) { if (authorities != null) for (String a : authorities.split(";")) if (!a.trim().isEmpty()) sProviders.put(a.trim(), p); }
-    private static ContentProvider provider(Uri uri) { return uri == null || !SCHEME_CONTENT.equals(uri.getScheme()) ? null : sProviders.get(uri.getAuthority()); }
+    private static ContentProvider provider(Uri uri) {
+        if (uri == null || !SCHEME_CONTENT.equals(uri.getScheme())) return null;
+        ContentProvider p = sProviders.get(uri.getAuthority());
+        // Android's media index (photos, videos, music, files): the runtime's own, over the app's storage
+        if (p == null && "media".equals(uri.getAuthority())) p = lab.droid.MediaProvider.get();
+        return p;
+    }
     public final ContentProviderClient acquireContentProviderClient(Uri uri) { ContentProvider p = provider(uri); return p == null ? null : new ContentProviderClient(p); }
-    public final ContentProviderClient acquireContentProviderClient(String authority) { ContentProvider p = sProviders.get(authority); return p == null ? null : new ContentProviderClient(p); }
+    public final ContentProviderClient acquireContentProviderClient(String authority) { ContentProvider p = provider(Uri.parse("content://" + authority)); return p == null ? null : new ContentProviderClient(p); }
     public final ContentProviderClient acquireUnstableContentProviderClient(Uri uri) { return acquireContentProviderClient(uri); }
     public final ContentProviderClient acquireUnstableContentProviderClient(String authority) { return acquireContentProviderClient(authority); }
     private static ContentResolver sInstance;
