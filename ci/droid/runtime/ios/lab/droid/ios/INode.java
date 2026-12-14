@@ -28,11 +28,33 @@ final class INode extends Node {
         view.setOpaque(false);   // a new UIView has no background colour and does not clip already: no calls for those
         view.setContentMode(UIViewContentMode.Redraw);
         view.setMultipleTouchEnabled(true);
-        if (kind.equals("edit")) {
-            long t0 = Droid.perf ? System.nanoTime() : 0;
-            makeField();
-            if (Droid.perf && System.nanoTime() - t0 > 20000000L) Droid.be.log("perf: native text field made in " + (System.nanoTime() - t0) / 1000000 + " ms");
-        }
+        // a text box is painted like a label until it is first tapped; only then does it get UIKit's text field.
+        // The first UITextField put on screen makes UIKit load its text input system, which took 2 to 9 s on the
+        // lab's Simulator while opening a screen with a search box (AntennaPod's Add podcast); on a tap the keyboard
+        // is on its way anyway
+    }
+    private boolean nativeField() { return field != null || area != null; }
+    private boolean lazyEdit() { return kind.equals("edit") && field == null && area == null; }
+    private void ensureField() {
+        if (!lazyEdit()) return;
+        long t0 = Droid.perf ? System.nanoTime() : 0;
+        makeField();
+        view.setNeedsDisplay();   // the painted text gives way to the field's own
+        if (Droid.perf && System.nanoTime() - t0 > 20000000L) Droid.be.log("perf: native text field made in " + (System.nanoTime() - t0) / 1000000 + " ms");
+    }
+
+    /** once, a few seconds after the first screen is drawn: let UIKit load its text input system while nothing waits */
+    static void warmTextInput(final UIWindow w) {
+        org.robovm.apple.dispatch.DispatchQueue.getMainQueue().after(3000, java.util.concurrent.TimeUnit.MILLISECONDS, new Runnable() { public void run() {
+            if (Droid.layouts == 0) { warmTextInput(w); return; }   // not drawn yet: try again later
+            long t0 = System.nanoTime();
+            try {
+                UITextField f = new UITextField(new CGRect(-100, -100, 10, 10));
+                f.setAlpha(0.01);
+                w.addSubview(f); f.layoutIfNeeded(); f.removeFromSuperview();
+            } catch (Throwable e) { Droid.log("text input warm-up: " + e); }
+            if (Droid.perf) Droid.log("perf: text input warmed in " + (System.nanoTime() - t0) / 1000000 + " ms");
+        } });
     }
 
     private float d() { return be.density(); }
@@ -42,7 +64,7 @@ final class INode extends Node {
     @Override protected void onFrame() {
         if (!xf) view.setFrame(pt(x, y, w, h));
         else { CGAffineTransform t = view.getTransform(); view.setTransform(CGAffineTransform.Identity()); view.setFrame(pt(x, y, w, h)); view.setTransform(t); }
-        if (field != null || area != null) layoutField();
+        if (nativeField()) layoutField();
     }
     @Override protected void onChildAdded(Node c) { content.addSubview(((INode) c).view); }
     @Override protected void onChildRemoved(Node c) { ((INode) c).view.removeFromSuperview(); }
@@ -130,7 +152,7 @@ final class INode extends Node {
     }
 
     // ---- touches, the Android way ----
-    boolean wantsTouches() { return sink != null || onTap != null || onLong != null || isToggle() || kind.equals("seek"); }
+    boolean wantsTouches() { return sink != null || onTap != null || onLong != null || isToggle() || kind.equals("seek") || lazyEdit(); }
 
     float[] loc(NSSet<UITouch> touches) {
         UITouch t = touches.getValues().iterator().next();
@@ -145,7 +167,7 @@ final class INode extends Node {
         fwd = null;
         if (!enabled) return;
         float[] p = loc(touches);
-        if (sink != null && !sink.touch(0, p[0], p[1]) && onTap == null && onLong == null && !isToggle() && !kind.equals("seek")) {
+        if (sink != null && !sink.touch(0, p[0], p[1]) && onTap == null && onLong == null && !isToggle() && !kind.equals("seek") && !lazyEdit()) {
             // Android: a view that doesn't take the press passes it to its parent (a progress ring over a button, say)
             for (Node a = parent; a != null; a = a.parent) {
                 INode n = (INode) a;
@@ -184,7 +206,8 @@ final class INode extends Node {
         if (cancelled || !wasPressed || longFired) return;
         be.hideKeyboardUnlessField(this);
         if (isToggle()) { userToggle(); return; }
-        if (field != null || area != null) { focus(); }
+        if (lazyEdit() && enabled) ensureField();
+        if (nativeField()) { focus(); }
         if (onTap != null) be.guard(onTap);
     }
     private void cancelLong() { pressGen++; }

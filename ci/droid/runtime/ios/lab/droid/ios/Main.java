@@ -16,6 +16,7 @@ public final class Main extends UIApplicationDelegateAdapter {
         window.makeKeyAndVisible();
         Notifications.setup();
         CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());
+        INode.warmTextInput(window);
         return true;
     }
     @Override public void willResignActive(UIApplication app) { Droid.lifecycle("pause"); }
