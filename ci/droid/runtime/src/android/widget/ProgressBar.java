@@ -32,7 +32,10 @@ public class ProgressBar extends View {
         // as Android's themes: a bar always has drawables to read and tint (the bar on screen is still the native one)
         if (mProgressDrawable == null) { mProgressDrawable = lab$defaultProgress(); mProgressDrawable.setCallback(this); }
         if (mIndeterminateDrawable == null) { mIndeterminateDrawable = new android.graphics.drawable.ColorDrawable(Droid.accent()); mIndeterminateDrawable.setCallback(this); }
-        lab$level();
+        // the level only: no invalidate() from the constructor, as on Android. A subclass's invalidate() runs before its
+        // own fields and drawables exist (Material's BaseProgressIndicator casts the current drawable to its own
+        // IndeterminateDrawable there, which threw ClassCastException in 13 apps in round 6)
+        lab$setLevel();
     }
     /** Android's progress_horizontal: background, secondary progress and progress layers, found by android.R.id */
     static Drawable lab$defaultProgress() {
@@ -48,14 +51,15 @@ public class ProgressBar extends View {
     @Override protected String lab$kind() { return lab$drawsItself() ? "canvas" : mHorizontal || !mIndeterminate ? "hprogress" : "progress"; }
     @Override protected void lab$initNative(NView n) { super.lab$initNative(n); if (lab$kind().equals("canvas")) return; n.setTint(Droid.accent()); n.setProgress(mIndeterminate ? -1 : mProgress - mMin, mMax - mMin); }
     /** Android's doRefreshProgress: the progress drawable's level is the fraction (0..10000); a self-drawn bar redraws */
-    void lab$level() {
+    void lab$level() { if (lab$setLevel()) invalidate(); }
+    private boolean lab$setLevel() {
         Drawable d = mProgressDrawable;
-        if (d == null) return;
+        if (d == null) return false;
         int range = mMax - mMin;
         int level = range > 0 ? Math.round((mProgress - mMin) * 10000f / range) : 0;
         Drawable p = d instanceof android.graphics.drawable.LayerDrawable ? ((android.graphics.drawable.LayerDrawable) d).findDrawableByLayerId(0x0102000d /* android.R.id.progress */) : null;
         (p != null ? p : d).setLevel(level);
-        invalidate();
+        return true;
     }
     void lab$push() { lab$level(); if (lab$hasNative() && !lab$kind().equals("canvas")) nv().setProgress(mIndeterminate ? -1 : mProgress - mMin, mMax - mMin); }
     public synchronized void setProgress(int p) { mProgress = Math.max(mMin, Math.min(mMax, p)); Droid.runOnMain(new Runnable() { public void run() { lab$push(); } }); }
