@@ -45,7 +45,9 @@ public abstract class Context {
         }
         return null;
     }
-    public final void lab$overrideConfiguration(android.content.res.Configuration c) { lab$ownRes = c == null ? null : (lab$ownResources() != null ? lab$ownResources() : getResources()).lab$withOverride(c); }
+    /** derives from the resources this context's chain holds, never from a virtual getResources: AppCompat's wrapper calls
+     *  createConfigurationContext from inside its own getResources */
+    public final void lab$overrideConfiguration(android.content.res.Configuration c) { Resources b = lab$ownResources(); if (b == null) { if (sResources == null) sResources = new Resources(); b = sResources; } lab$ownRes = c == null ? null : b.lab$withOverride(c); }
     public final String getString(int resId) { return getResources().getString(resId); }
     public final String getString(int resId, Object... args) { return getResources().getString(resId, args); }
     public final CharSequence getText(int resId) { return getResources().getText(resId); }

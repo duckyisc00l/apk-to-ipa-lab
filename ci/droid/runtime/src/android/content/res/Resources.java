@@ -98,7 +98,15 @@ public class Resources {
         return r;
     }
     private void lab$applyOver() {
-        mConfig.uiMode = lab$over.uiMode;
+        // as Configuration.updateFrom: the type and night parts each apply only when set (0 = undefined); -1 is
+        // AppCompat's probe for an uncached context and overrides nothing
+        int ui = lab$over.uiMode;
+        if (ui != -1 && ui != 0) {
+            int cur = mConfig.uiMode;
+            if ((ui & Configuration.UI_MODE_TYPE_MASK) != 0) cur = (cur & ~Configuration.UI_MODE_TYPE_MASK) | (ui & Configuration.UI_MODE_TYPE_MASK);
+            if ((ui & Configuration.UI_MODE_NIGHT_MASK) != 0) cur = (cur & ~Configuration.UI_MODE_NIGHT_MASK) | (ui & Configuration.UI_MODE_NIGHT_MASK);
+            mConfig.uiMode = cur;
+        }
         if (lab$over.fontScale > 0) mConfig.fontScale = lab$over.fontScale;
         if (lab$over.locale != null) mConfig.locale = lab$over.locale;
     }
