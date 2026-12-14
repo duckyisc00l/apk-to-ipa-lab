@@ -44,7 +44,10 @@ final class INode extends Node {
     boolean flat;            // painted by the parent, own UIView unused
     private boolean live;    // own UIView set up (and, for a child, in its parent's view)
     private boolean pinned;  // someone uses this node's UIView directly: never flat
-    private int moves;       // position changes at the same size while flat (a moving view is better off real)
+    private int moves;       // position changes at the same size, between paints, while flat (a moving view is better off real)
+    private boolean painted; // painted by the parent since its last move
+    // lab runs: how many nodes went flat, and why flat ones turned real (0 children, 1 touches, 2 fade or turn, 3 moving, 4 overlap, 5 used directly)
+    static int flats; static final int[] WHY = new int[6]; private static long whyLogged; private static int whySum;
     private float lx, ly, lw, lh;   // where the parent last painted it (px)
     private UIAccessibilityElement ax;
 
@@ -64,6 +67,7 @@ final class INode extends Node {
             if (w != 0 || h != 0 || x != 0 || y != 0) onGeometry();
             onScroll();
             onLook();
+            if (hasFlatKids()) queueOrder();
         }
     }
     /** this node's UIView, made real and on screen in its parent (for code that adds its own subviews to it) */
@@ -86,8 +90,10 @@ final class INode extends Node {
         if (w > 0 && h > 0) p.view.setNeedsDisplay(new CGRect(x / d, y / d, w / d, h / d));
     }
     /** give a flat node a UIView of its own, in its place among its parent's real children */
-    void unflatten() {
+    void unflatten() { unflatten(5); }
+    void unflatten(int why) {
         if (!flat) return;
+        WHY[why]++;
         flat = false;
         INode p = par();
         repaintFlat();
@@ -111,15 +117,21 @@ final class INode extends Node {
     }
     /** after a frame's layout: a flat child under an earlier real sibling it overlaps becomes real, so it draws on top */
     static void settle() {
+        if (Droid.perf) {
+            int sum = WHY[0] + WHY[1] + WHY[2] + WHY[3] + WHY[4] + WHY[5];
+            long t = System.nanoTime();
+            if (sum != whySum && t - whyLogged > 1000000000L) { whySum = sum; whyLogged = t; Droid.be.log("perf: flat views " + flats + ", turned real: children " + WHY[0] + ", touches " + WHY[1] + ", fade or turn " + WHY[2] + ", moving " + WHY[3] + ", overlap " + WHY[4] + ", used directly " + WHY[5]); }
+        }
         while (!ORDER.isEmpty()) {
             INode p = ORDER.remove(ORDER.size() - 1); p.orderQueued = false;
+            if (!p.live) continue;   // not on screen yet: checked when it is
             for (int i = 0; i < p.kids.size(); i++) {
                 INode k = (INode) p.kids.get(i);
                 if (!k.flat || !k.visible || k.w <= 0 || k.h <= 0) continue;
                 for (int j = 0; j < i; j++) {
                     INode r = (INode) p.kids.get(j);
                     if (r.flat || !r.visible || r.w <= 0 || r.h <= 0) continue;
-                    if (r.x < k.x + k.w && k.x < r.x + r.w && r.y < k.y + k.h && k.y < r.y + r.h) { k.unflatten(); break; }
+                    if (r.x < k.x + k.w && k.x < r.x + r.w && r.y < k.y + k.h && k.y < r.y + r.h) { k.unflatten(4); break; }
                 }
             }
         }
@@ -131,7 +143,7 @@ final class INode extends Node {
         for (int i = 0; i < kids.size(); i++) {
             INode k = (INode) kids.get(i);
             if (!k.flat) continue;
-            k.lx = k.x; k.ly = k.y; k.lw = k.w; k.lh = k.h;
+            k.lx = k.x; k.ly = k.y; k.lw = k.w; k.lh = k.h; k.painted = true;
             if (!k.visible || k.w <= 0 || k.h <= 0 || k.x >= dr || k.y >= db || k.x + k.w <= dl || k.y + k.h <= dt) continue;
             c.save(); c.translate(k.x, k.y); c.clipRect(0, 0, k.w, k.h);
             Painter.paint(k, c, d, false);
@@ -197,7 +209,7 @@ final class INode extends Node {
     private boolean xf, shownHidden; private float shownAlpha = 1;   // what UIKit has now, so unchanged values cost no call
     @Override protected void onFrame() {
         if (flat) {
-            if (lw > 0 && w == lw && h == lh && (x != lx || y != ly) && ++moves >= 2) { unflatten(); return; }
+            if (painted && lw > 0 && w == lw && h == lh && (x != lx || y != ly)) { painted = false; if (++moves >= 2) { unflatten(3); return; } }
             repaintFlat(); par().queueOrder(); return;
         }
         if (!live) return;
@@ -209,9 +221,9 @@ final class INode extends Node {
     @Override protected void onChildAdded(Node c) {
         INode k = (INode) c;
         if (!FLAT) { content.addSubview(k.view); return; }
-        if (flat) unflatten();   // a parent is never flat
+        if (flat) unflatten(0);   // a parent is never flat
         k.moves = 0;
-        if (k.canFlat()) { k.flat = true; k.lw = k.lh = 0; k.repaintFlat(); queueOrder(); return; }
+        if (k.canFlat()) { k.flat = true; flats++; k.lw = k.lh = 0; k.repaintFlat(); queueOrder(); return; }
         k.setupView();
         UIView next = null;   // in Android's order among the real children (a view put back by unflatten may sit later)
         for (int j = kids.indexOf(k) + 1; j < kids.size(); j++) { INode n = (INode) kids.get(j); if (!n.flat && n.live && n.view.getSuperview() == content) { next = n.view; break; } }
@@ -229,7 +241,7 @@ final class INode extends Node {
         if (!(view instanceof Scroll)) view.setNeedsDisplay(); else scrollLook();
     }
     @Override protected void onGeometry() {
-        if (flat) { if (alpha != 1 || scaleX != 1 || scaleY != 1 || rot != 0) unflatten(); else { repaintFlat(); par().queueOrder(); } return; }
+        if (flat) { if (alpha != 1 || scaleX != 1 || scaleY != 1 || rot != 0) unflatten(2); else { repaintFlat(); par().queueOrder(); } return; }
         if (!live) return;
         if (shownHidden == visible) { view.setHidden(!visible); shownHidden = !visible; }
         if (shownAlpha != alpha) { view.setAlpha(alpha); shownAlpha = alpha; }
@@ -246,7 +258,7 @@ final class INode extends Node {
         if (!s.userScrolling) s.setContentOffset(new CGPoint(sx / d, sy / d), false);
     }
     @Override protected void onInput() { if (field != null || area != null) styleField(); }
-    @Override protected void onHandlers() { if (flat && wantsTouches()) unflatten(); }
+    @Override protected void onHandlers() { if (flat && wantsTouches()) unflatten(1); }
 
     /** scroll views can't draw under their content with drawRect: use the layer for colour, corners and border */
     private void scrollLook() {
