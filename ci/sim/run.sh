@@ -184,7 +184,12 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           if [ -z "$bad" ]; then echo "softtype \"$arg\"" >> "$OUT/sim.md"; SN=$((SN+1))
           else echo "softtype \"$arg\" FAILED for: $bad (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
         trytap)   # tap the element with this label if it is there; no failure if not (e.g. iOS's one-time keyboard tip "Continue")
-          timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null && echo "trytap \"$arg\": tapped" >> "$OUT/sim.md" || echo "trytap \"$arg\": not there" >> "$OUT/sim.md";;
+          # when AXe refuses a label that is on screen (its press point lands on a parent that takes the tap), tap its centre
+          if timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "trytap \"$arg\": tapped" >> "$OUT/sim.md"
+          else UI "$OUT/ui-now.json"
+            if xy=$(python3 "$HERE/ui.py" find "$OUT/ui-now.json" "$arg"); then RUN "trytap \"$arg\" (at $xy)" axe tap -x "${xy% *}" -y "${xy#* }" --udid "$UDID"
+            else echo "trytap \"$arg\": not there" >> "$OUT/sim.md"; fi
+          fi;;
         type) RUN "type \"$arg\"" axe type "$arg" --udid "$UDID";;
         key) RUN "key $arg" axe key "$(KEY "$a")" --udid "$UDID";;
         wait) sleep "$a";;
