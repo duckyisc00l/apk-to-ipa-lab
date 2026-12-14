@@ -154,6 +154,8 @@ public class Rewrite {
         { "java/nio/file/", "lab/nio/file/" }, { "java/nio/channels/SeekableByteChannel", "lab/nio/channels/SeekableByteChannel" },
         { "java/lang/ClassValue!", "lab/j8/ClassValue" }, { "java/lang/ref/Cleaner", "lab/j8/Cleaner" },
         { "java/util/concurrent/Flow!", "lab/j8/Flow" }, { "java/util/concurrent/locks/StampedLock", "lab/j8/StampedLock" },
+        { "java/util/concurrent/atomic/LongAdder!", "lab/j8/LongAdder" }, { "java/util/concurrent/atomic/LongAccumulator!", "lab/j8/LongAccumulator" },
+        { "java/util/concurrent/atomic/DoubleAdder!", "lab/j8/DoubleAdder" }, { "java/util/concurrent/atomic/DoubleAccumulator!", "lab/j8/DoubleAccumulator" },
         { "java/lang/reflect/Parameter!", "lab/j8/Parameter" },
         // Method and Constructor's Java 8 superclass: MobiVM's Method and Constructor extend AccessibleObject, so a value
         // stays assignable; Executable's own methods go to java_lang_reflect_AccessibleObject__ helpers in lab.Compat
