@@ -83,9 +83,10 @@ public class Verify {
             }
             if (!small) continue;
             try {
-                ClassReader cr = new ClassReader(f.getValue());
-                ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);   // not (cr, ...): ASM would copy the methods unchanged
-                cr.accept(cw, 0);
+                ClassNode full = new ClassNode(); new ClassReader(f.getValue()).accept(full, 0);
+                for (MethodNode m : full.methods) if (m.instructions.size() > 0) resize(full.name, m);
+                ClassWriter cw = new ClassWriter(0);   // sizes set by resize(); ASM's own COMPUTE_MAXS undercounts some d2j code
+                full.accept(cw);
                 f.setValue(cw.toByteArray()); n++;
             } catch (Throwable t) { System.out.println("verify: could not resize " + f.getKey() + ": " + t); }
         }
@@ -96,5 +97,28 @@ public class Verify {
         }
         if (!tmp.renameTo(new File(jar))) throw new IOException("could not replace " + jar);
         return n;
+    }
+
+    /** Sets max locals from the variables the code uses and max stack from the deepest stack the analyzer sees. */
+    static void resize(String owner, MethodNode m) {
+        int locals = Type.getArgumentsAndReturnSizes(m.desc) >> 2; if ((m.access & Opcodes.ACC_STATIC) != 0) locals--;
+        for (AbstractInsnNode n : m.instructions) {
+            if (n instanceof VarInsnNode) { int op = n.getOpcode(); int w = op == Opcodes.LLOAD || op == Opcodes.DLOAD || op == Opcodes.LSTORE || op == Opcodes.DSTORE ? 2 : 1; locals = Math.max(locals, ((VarInsnNode) n).var + w); }
+            else if (n instanceof IincInsnNode) locals = Math.max(locals, ((IincInsnNode) n).var + 1);
+        }
+        int oldStack = m.maxStack, oldLocals = m.maxLocals;
+        m.maxLocals = Math.max(m.maxLocals, locals);
+        for (int room = 64; room <= 65535; room *= 4) {
+            m.maxStack = Math.min(65535, oldStack + room);
+            try {
+                Frame<BasicValue>[] fr = new Analyzer<BasicValue>(new BasicInterpreter()).analyze(owner, m);
+                int deep = 0;
+                for (Frame<BasicValue> f : fr) if (f != null) { int h = 0; for (int i = 0; i < f.getStackSize(); i++) h += f.getStack(i).getSize(); deep = Math.max(deep, h); }
+                m.maxStack = Math.max(deep, 1); return;
+            } catch (AnalyzerException x) {
+                if (!String.valueOf(x.getMessage()).contains("maximum stack size")) break;
+            }
+        }
+        m.maxStack = oldStack; m.maxLocals = oldLocals;   // not a size problem: leave it as it was
     }
 }
