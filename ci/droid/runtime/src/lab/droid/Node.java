@@ -29,6 +29,7 @@ public abstract class Node implements NView {
     // hooks for real views (all optional)
     protected void onFrame() {}
     protected void onChildAdded(Node c) {}
+    protected void onChildInserted(Node c, Node before) { onChildAdded(c); }
     protected void onChildRemoved(Node c) {}
     protected void onLook() {}          // anything that changes the painted pixels
     protected void onGeometry() {}      // visibility, alpha, transform
@@ -42,6 +43,12 @@ public abstract class Node implements NView {
         this.x = x; this.y = y; this.w = w; this.h = h; onFrame(); if (resized) onLook();
     }
     public void add(NView c) { Node n = (Node) c; if (n.parent != null) n.parent.remove(n); n.parent = this; kids.add(n); onChildAdded(n); }
+    public void addBefore(NView c, NView before) {
+        Node n = (Node) c; if (n.parent != null) n.parent.remove(n);
+        int i = before == null ? -1 : kids.indexOf(before);
+        if (i < 0) { add(n); return; }
+        n.parent = this; kids.add(i, n); onChildInserted(n, (Node) before);
+    }
     public void remove(NView c) { Node n = (Node) c; if (kids.remove(n)) { n.parent = null; onChildRemoved(n); } }
     public void setBackground(Bg b) { bg = b; onLook(); }
     public void setVisible(boolean v) { if (visible != v) { visible = v; onGeometry(); } }

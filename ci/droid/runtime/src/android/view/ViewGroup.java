@@ -94,7 +94,8 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         if (index < 0 || index > mChildren.size()) index = mChildren.size();
         mChildren.add(index, child);
         child.mParent = this;
-        lab$nativeParent().add(child.nv());
+        if (index == mChildren.size() - 1) lab$nativeParent().add(child.nv());
+        else lab$nativeParent().addBefore(child.nv(), mChildren.get(index + 1).nv());
         if (lab$attached) lab$attachTree(child, true);
         onViewAdded(child);
         if (mHierarchyListener != null) mHierarchyListener.onChildViewAdded(this, child);
@@ -109,7 +110,8 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         if (index < 0 || index > mChildren.size()) index = mChildren.size();
         mChildren.add(index, child);
         child.mParent = this;
-        lab$nativeParent().add(child.nv());
+        if (index == mChildren.size() - 1) lab$nativeParent().add(child.nv());
+        else lab$nativeParent().addBefore(child.nv(), mChildren.get(index + 1).nv());
         if (lab$attached && !child.lab$attached) lab$attachTree(child, true);
     }
     protected void detachViewFromParent(View child) { int i = mChildren.indexOf(child); if (i >= 0) detachViewFromParent(i); }

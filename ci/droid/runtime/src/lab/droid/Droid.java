@@ -71,6 +71,7 @@ public final class Droid {
         screen = new FrameLayout(app);
         screen.setBackgroundColor(0xFFFFFFFF);
         be.setRoot(screen.nv());
+        screen.lab$attachRoot(true);   // the display: a window is attached when it is added (an activity after onResume, a dialog at show) and detached when taken off
         be.setOnBack(new Runnable() { public void run() { back(); } });
         guard("Application.onCreate", new Runnable() { public void run() { app.onCreate(); } });
         Intent i = new Intent();
@@ -161,8 +162,11 @@ public final class Droid {
             }
             a.attach(app, intent, from, requestCode);
             stack.add(a);
-            show(a);
-            a.performCreate();
+            // as Android, the window goes on screen after onResume (handleResumeActivity adds it), so the views it holds
+            // are attached then, not while onCreate is still filling them in. A screen whose onCreate failed is still
+            // shown, with the error over it.
+            try { a.performCreate(); }
+            finally { if (!a.isFinishing() && top() == a && a.windowView().getParent() != screen) show(a); }
         }});
         // Android lays a new screen out in its first traversal, straight after onResume and before the work the screen
         // posted while starting (a barrier on the main queue holds that work back). Compose apps rely on it: an effect

@@ -4,6 +4,10 @@ package lab.droid;
 public interface NView {
     void setFrame(int x, int y, int w, int h);
     void add(NView child);
+    /** add child just under before (an existing child): Android draws a ViewGroup's children in index order, so a
+     *  view added at an index (a window under a dialog, a background behind a FrameLayout's content) sits below the
+     *  views after it */
+    void addBefore(NView child, NView before);
     void remove(NView child);
     void setBackground(Bg bg);
     void setVisible(boolean v);

@@ -70,6 +70,10 @@ final class INode extends Node {
         if (nativeField()) layoutField();
     }
     @Override protected void onChildAdded(Node c) { content.addSubview(((INode) c).view); }
+    @Override protected void onChildInserted(Node c, Node before) {
+        UIView b = ((INode) before).view;
+        if (b.getSuperview() == content) content.insertSubviewBelow(((INode) c).view, b); else content.addSubview(((INode) c).view);
+    }
     @Override protected void onChildRemoved(Node c) { ((INode) c).view.removeFromSuperview(); }
     @Override protected void onLook() { if (!(view instanceof Scroll)) view.setNeedsDisplay(); else scrollLook(); }
     @Override protected void onGeometry() {

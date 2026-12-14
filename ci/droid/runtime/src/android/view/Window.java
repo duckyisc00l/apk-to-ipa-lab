@@ -213,10 +213,13 @@ public class Window {
     public void setContentView(View view) { setContentView(view, new ViewGroup.LayoutParams(-1, -1)); }
     public void setContentView(View view, ViewGroup.LayoutParams params) { mContent.removeAllViews(); if (view.getParent() != null) ((ViewGroup) view.getParent()).removeView(view); mContent.addView(view, params); lab$changed(); }
     public void addContentView(View view, ViewGroup.LayoutParams params) { mContent.addView(view, params); lab$changed(); }
-    void lab$changed() { if (mDecor.isAttachedToWindow()) return; mDecor.lab$attachRoot(true); }
+    /** as Android, content set before the window is shown is not attached yet: its views get onAttachedToWindow when
+     *  the window goes on screen (after onResume for an activity, at show for a dialog). Lawnchair's Workspace reads a
+     *  field in onAttachedToWindow that its onCreate sets after setContentView. */
+    void lab$changed() {}
     public <T extends View> T findViewById(int id) { return mDecor.findViewById(id); }
     public final <T extends View> T requireViewById(int id) { T v = findViewById(id); if (v == null) throw new IllegalArgumentException("ID does not reference a View inside this Window"); return v; }
-    public View getDecorView() { if (!mDecor.isAttachedToWindow()) mDecor.lab$attachRoot(true); return mDecor; }
+    public View getDecorView() { return mDecor; }
     public View peekDecorView() { return mDecor; }
     public LayoutInflater getLayoutInflater() { if (mInflater == null) mInflater = LayoutInflater.from(mContext); return mInflater; }
     public final Context getContext() { return mContext; }
