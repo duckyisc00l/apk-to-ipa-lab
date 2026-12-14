@@ -90,8 +90,29 @@ public class Canvas {
     private static int color(Paint p) {
         int c = p.mColor;
         if (p.mShader != null) { int sc = p.mShader.lab$color(); if (sc != 0) c = (sc & 0xFFFFFF) | ((((sc >>> 24) * (c >>> 24)) / 255) << 24); }
-        if (p.mColorFilter instanceof PorterDuffColorFilter) { int f = ((PorterDuffColorFilter) p.mColorFilter).lab$color(); c = (f & 0xFFFFFF) | (c & 0xFF000000); }
+        if (p.mColorFilter instanceof PorterDuffColorFilter) { PorterDuffColorFilter pf = (PorterDuffColorFilter) p.mColorFilter; c = lab$filter(c, pf.lab$color(), pf.lab$mode()); }
         return c;
+    }
+    /** a PorterDuffColorFilter applied to one paint colour (a tint): SRC_IN, the usual tint, keeps the paint's coverage */
+    public static int lab$filter(int c, int f, PorterDuff.Mode m) {
+        int fa = f >>> 24, ca = c >>> 24;
+        if (m == null || m == PorterDuff.Mode.SRC_IN) return (f & 0xFFFFFF) | ((fa * ca / 255) << 24);
+        switch (m) {
+            case SRC: return f;
+            case DST: case DST_OVER: return c;
+            case CLEAR: return 0;
+            case SRC_ATOP: case SRC_OVER: {
+                int r = 0;
+                for (int sh = 0; sh <= 16; sh += 8) r |= ((((f >> sh) & 255) * fa + ((c >> sh) & 255) * (255 - fa)) / 255) << sh;
+                return r | ((m == PorterDuff.Mode.SRC_ATOP ? ca : Math.min(255, fa + ca * (255 - fa) / 255)) << 24);
+            }
+            case MULTIPLY: {
+                int r = 0;
+                for (int sh = 0; sh <= 16; sh += 8) r |= (((f >> sh) & 255) * ((c >> sh) & 255) / 255) << sh;
+                return r | ((fa * ca / 255) << 24);
+            }
+            default: return (f & 0xFFFFFF) | ((fa * ca / 255) << 24);
+        }
     }
     public void drawColor(int c) { mNc.fill(c); }
     public void drawColor(long c) { drawColor(Color.toArgb(c)); }

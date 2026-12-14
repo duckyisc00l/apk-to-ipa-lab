@@ -53,6 +53,10 @@ public final class Attrs implements android.util.AttributeSet {
         if (defStyleAttr != 0) {
             String an = Droid.res.androidAttrs.get(defStyleAttr); if (an == null && Droid.res.name(defStyleAttr) != null) an = Droid.res.name(defStyleAttr)[1];
             Object v = an == null ? null : (c != null ? c.getTheme().lab$attr(an) : Droid.res.themeAttr(an));
+            for (int hop = 0; hop < 8 && v != null && v.toString().startsWith("?"); hop++) {   // ?floatingActionButtonStyle -> ?floatingActionButtonPrimaryStyle -> @style/...
+                String a = v.toString(); a = a.substring(a.indexOf('/') + 1).replace("?", "");
+                v = c != null ? c.getTheme().lab$attr(a) : Droid.res.themeAttr(a);
+            }
             if (v != null) { String s = Droid.res.styleName(v.toString()); if (s != null && Droid.res.styles.containsKey(s)) return s; }
         }
         if (defStyleRes != 0) { String[] n = Droid.res.name(defStyleRes); if (n != null && Droid.res.styles.containsKey(n[1])) return n[1]; }

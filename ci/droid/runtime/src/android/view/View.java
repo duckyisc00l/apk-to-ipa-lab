@@ -127,6 +127,10 @@ public class View implements Drawable.Callback {
         if (a.has("translationX")) mTx = a.dimen("translationX", 0);
         if (a.has("translationY")) mTy = a.dimen("translationY", 0);
         if (a.has("rotation")) mRotation = a.number("rotation", 0);
+        if (a.has("scaleX")) mScaleX = a.number("scaleX", 1);
+        if (a.has("scaleY")) mScaleY = a.number("scaleY", 1);
+        if (a.has("transformPivotX")) mPivotX = a.dimen("transformPivotX", 0);
+        if (a.has("transformPivotY")) mPivotY = a.dimen("transformPivotY", 0);
         if (a.has("contentDescription")) mContentDescription = a.text("contentDescription");
         String tag = a.get("android:tag") != null ? a.text("tag") : null;
         if (tag != null) mTag = tag;
@@ -618,6 +622,15 @@ public class View implements Drawable.Callback {
     ViewOverlay lab$overlay;
     public ViewOverlay getOverlay() { if (lab$overlay == null) lab$overlay = new ViewOverlay(this); return lab$overlay; }
     public void onDrawForeground(Canvas canvas) {}
+    /** the native side calls this when the background is a drawable it can't show by itself (lab$bg() null): the drawable paints itself */
+    public void lab$drawBackground(NCanvas nc) {
+        final Drawable b = mBackground;
+        if (b == null || !lab$laidOutOnce || getWidth() <= 0 || getHeight() <= 0) return;
+        final Canvas c = new Canvas(nc, getWidth(), getHeight());
+        android.graphics.Rect r = b.getBounds();
+        if (r.left != 0 || r.top != 0 || r.right != getWidth() || r.bottom != getHeight()) b.setBounds(0, 0, getWidth(), getHeight());
+        Droid.guard("background", new Runnable() { public void run() { b.draw(c); } });
+    }
     /** the native side calls this for "canvas" views */
     public void lab$drawNative(NCanvas nc) {
         if (!lab$laidOutOnce) return;   // as Android: no onDraw before the view's first layout (onSizeChanged sets up what it draws)

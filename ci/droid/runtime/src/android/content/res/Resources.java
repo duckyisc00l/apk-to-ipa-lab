@@ -45,9 +45,19 @@ public class Resources {
     public int[] getIntArray(int id) { String[] s = getStringArray(id); int[] r = new int[s.length]; for (int i = 0; i < s.length; i++) r[i] = Res.parseInt(s[i]); return r; }
     public TypedArray obtainTypedArray(int id) { return TypedArray.lab$ofArray(this, getStringArray(id), id); }
     public int getColor(int id) { name(id); return Droid.res.color(id); }
-    public int getColor(int id, Theme t) { return getColor(id); }
+    public int getColor(int id, Theme t) { String ov = lab$overlayOf(t); if (ov == null) return getColor(id); Droid.res.overlay = ov; try { return getColor(id); } finally { Droid.res.overlay = null; } }
+    /** a theme's own style when it differs from the activity's (a ContextThemeWrapper's overlay), else null */
+    static String lab$overlayOf(Theme t) {
+        String ov = t == null ? null : t.lab$style;
+        return ov == null || ov.equals(Droid.res.activityTheme) || Droid.res.overlay != null ? null : ov;
+    }
     public ColorStateList getColorStateList(int id) { return ColorStateList.lab$of(id); }
-    public ColorStateList getColorStateList(int id, Theme t) { return getColorStateList(id); }
+    public ColorStateList getColorStateList(int id, Theme t) {
+        String ov = lab$overlayOf(t);
+        if (ov == null) return getColorStateList(id);
+        Droid.res.overlay = ov;   // "?colorContainer" in the selector means this theme's value (on the main thread, as inflation is)
+        try { return getColorStateList(id); } finally { Droid.res.overlay = null; }
+    }
     public float getDimension(int id) { name(id); return Droid.res.dimen(id); }
     public int getDimensionPixelSize(int id) { float f = getDimension(id); int r = Math.round(f); return r == 0 && f > 0 ? 1 : r; }
     public int getDimensionPixelOffset(int id) { return (int) getDimension(id); }
@@ -126,9 +136,12 @@ public class Resources {
         public TypedArray obtainStyledAttributes(int[] attrs) { return new TypedArray(Resources.this, null, attrs, null, lab$style); }
         public TypedArray obtainStyledAttributes(int resId, int[] attrs) { String[] n = Droid.res.name(resId); return new TypedArray(Resources.this, null, attrs, n == null ? null : n[1], lab$style); }
         public TypedArray obtainStyledAttributes(android.util.AttributeSet set, int[] attrs, int defStyleAttr, int defStyleRes) {
+            // as Android: the theme's style for defStyleAttr wins; defStyleRes is only the fallback when the theme names none
             String def = null;
-            if (defStyleRes != 0) { String[] n = Droid.res.name(defStyleRes); if (n != null) def = n[1]; }
-            if (def == null && defStyleAttr != 0) { String an = Droid.res.androidAttrs.get(defStyleAttr); if (an == null && Droid.res.name(defStyleAttr) != null) an = Droid.res.name(defStyleAttr)[1]; Object v = an == null ? null : lab$attr(an); if (v != null) def = v.toString().replace("@style/", "").replace("@android:style/", ""); }
+            if (defStyleAttr != 0) { String an = Droid.res.androidAttrs.get(defStyleAttr); if (an == null && Droid.res.name(defStyleAttr) != null) an = Droid.res.name(defStyleAttr)[1]; Object v = an == null ? null : lab$attr(an);
+                for (int hop = 0; hop < 8 && v != null && v.toString().startsWith("?"); hop++) { String s = v.toString(); v = lab$attr(s.substring(s.indexOf('/') + 1).replace("?", "")); }   // ?floatingActionButtonStyle -> ?floatingActionButtonPrimaryStyle -> @style/...
+                if (v != null) def = v.toString().replace("@style/", "").replace("@android:style/", ""); }
+            if (def == null && defStyleRes != 0) { String[] n = Droid.res.name(defStyleRes); if (n != null) def = n[1]; }
             return new TypedArray(Resources.this, Attrs.of(set), attrs, def, lab$style);
         }
         public boolean resolveAttribute(int resid, TypedValue out, boolean resolveRefs) {

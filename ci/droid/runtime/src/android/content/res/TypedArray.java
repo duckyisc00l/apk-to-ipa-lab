@@ -10,8 +10,12 @@ public class TypedArray implements AutoCloseable {
     private final Resources mRes;
     private final String[] mValues;
     private final int[] mAttrs;
+    /** the theme these values were read against (a ContextThemeWrapper's overlay): its "?attr" answers first */
+    private String mTheme;
+    private String ov() { String t = mTheme; return t == null || t.equals(Droid.res.activityTheme) || Droid.res.overlay != null ? null : t; }
 
     TypedArray(Resources res, Attrs set, int[] attrs, String defStyle, String theme) {
+        mTheme = theme;
         mRes = res; mAttrs = attrs == null ? new int[0] : attrs;
         if (mAttrs.length <= 8) { mValues = new String[mAttrs.length]; fill(mValues, set, mAttrs, defStyle, theme); return; }
         // big styleables (a widget's dozens of attributes, asked for every view inflated): the style and theme part
@@ -75,13 +79,18 @@ public class TypedArray implements AutoCloseable {
         return new TypedArray(res, items);
     }
 
-    private Object res(int i) { return i < 0 || i >= mValues.length || mValues[i] == null ? null : Droid.res.resolve(mValues[i]); }
+    private Object res(int i) {
+        if (i < 0 || i >= mValues.length || mValues[i] == null) return null;
+        String o = ov(); if (o == null) return Droid.res.resolve(mValues[i]);
+        Droid.res.overlay = o; try { return Droid.res.resolve(mValues[i]); } finally { Droid.res.overlay = null; }
+    }
     public int length() { return mValues.length; }
     public int getIndexCount() { int n = 0; for (String v : mValues) if (v != null) n++; return n; }
     public int getIndex(int at) { int n = 0; for (int i = 0; i < mValues.length; i++) if (mValues[i] != null) { if (n == at) return i; n++; } return -1; }
     public Resources getResources() { return mRes; }
-    public boolean hasValue(int i) { return i >= 0 && i < mValues.length && mValues[i] != null; }
-    public boolean hasValueOrEmpty(int i) { return hasValue(i); }
+    /** as Android: "@null" is no value (TYPE_NULL), so a style's "backgroundTint: @null" clears the tint instead of tinting with 0 */
+    public boolean hasValue(int i) { return i >= 0 && i < mValues.length && mValues[i] != null && !mValues[i].equals("@null"); }
+    public boolean hasValueOrEmpty(int i) { return i >= 0 && i < mValues.length && mValues[i] != null; }
     public CharSequence getText(int i) { Object v = res(i); if (v instanceof Map) { Object o = ((Map<?, ?>) v).get("other"); v = o == null ? null : Droid.res.resolve(o); } return v == null ? null : Res.unescape(v.toString()); }
     public String getString(int i) { CharSequence t = getText(i); return t == null ? null : t.toString(); }
     public String getNonResourceString(int i) { return hasValue(i) && !mValues[i].startsWith("@") ? mValues[i] : null; }
@@ -98,8 +107,16 @@ public class TypedArray implements AutoCloseable {
     }
     public int getInteger(int i, int def) { return getInt(i, def); }
     public float getFloat(int i, float def) { Object v = res(i); try { return v == null ? def : Float.parseFloat(v.toString()); } catch (NumberFormatException e) { return def; } }
-    public int getColor(int i, int def) { return hasValue(i) ? Droid.res.colorOf(mValues[i]) : def; }
-    public ColorStateList getColorStateList(int i) { return hasValue(i) ? ColorStateList.lab$fromValue(mValues[i]) : null; }
+    public int getColor(int i, int def) {
+        if (!hasValue(i)) return def;
+        String o = ov(); if (o == null) return Droid.res.colorOf(mValues[i]);
+        Droid.res.overlay = o; try { return Droid.res.colorOf(mValues[i]); } finally { Droid.res.overlay = null; }
+    }
+    public ColorStateList getColorStateList(int i) {
+        if (!hasValue(i)) return null;
+        String o = ov(); if (o == null) return ColorStateList.lab$fromValue(mValues[i]);
+        Droid.res.overlay = o; try { return ColorStateList.lab$fromValue(mValues[i]); } finally { Droid.res.overlay = null; }
+    }
     /** Android throws when a dimension is asked of an enum value ("wrap"); ConstraintLayout's max/min width relies on it */
     private void lab$notEnum(int i, Object v) {
         String s = v.toString();

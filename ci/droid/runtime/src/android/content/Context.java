@@ -28,8 +28,8 @@ public abstract class Context {
     public final String getString(int resId) { return getResources().getString(resId); }
     public final String getString(int resId, Object... args) { return getResources().getString(resId, args); }
     public final CharSequence getText(int resId) { return getResources().getText(resId); }
-    public final int getColor(int id) { return getResources().getColor(id); }
-    public final ColorStateList getColorStateList(int id) { return getResources().getColorStateList(id); }
+    public final int getColor(int id) { return getResources().getColor(id, getTheme()); }
+    public final ColorStateList getColorStateList(int id) { return getResources().getColorStateList(id, getTheme()); }
     public final Drawable getDrawable(int id) { return getResources().getDrawable(id); }
     public Resources.Theme getTheme() { if (mTheme == null) { mTheme = getResources().newTheme(); } return mTheme; }
     public void setTheme(int resid) { getTheme().lab$style = Droid.res.name(resid) == null ? null : Droid.res.name(resid)[1]; }
