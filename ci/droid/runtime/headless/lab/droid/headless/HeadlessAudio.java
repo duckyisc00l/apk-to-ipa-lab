@@ -64,6 +64,29 @@ final class HeadlessAudio implements Audio {
         };
     }
     /** the bench writes the tone as 16-bit WAV, whatever the name says, so players and extractors on the bench can read it back */
+    /** the bench speaks into the log, taking about 60 ms a character, one utterance after another */
+    private final Speech speech = new Speech() {
+        final java.util.concurrent.ExecutorService q = java.util.concurrent.Executors.newSingleThreadExecutor(new java.util.concurrent.ThreadFactory() {
+            public Thread newThread(Runnable r) { Thread t = new Thread(r, "lab-tts"); t.setDaemon(true); return t; } });
+        volatile int gen; volatile boolean busy;
+        public void speak(final String text, String lang, final float rate, float pitch, float volume, final String id, final Events ev) {
+            final int g = gen;
+            q.execute(new Runnable() { public void run() {
+                if (g != gen) { ev.stopped(id); return; }
+                busy = true; Droid.log("tts: says \"" + text + "\"");
+                ev.started(id);
+                long end = System.currentTimeMillis() + (long) (Math.min(text.length(), 200) * 60 / Math.max(0.25f, rate));
+                while (System.currentTimeMillis() < end && g == gen) try { Thread.sleep(10); } catch (InterruptedException e) { break; }
+                busy = false;
+                if (g == gen) ev.done(id); else ev.stopped(id);
+            } });
+        }
+        public void stop() { gen++; }
+        public boolean speaking() { return busy; }
+        public String[] languages() { return new String[] { "en-US", "en-GB", "fr-FR", "de-DE", "es-ES", "it-IT", "ja-JP" }; }
+    };
+    public Speech speech() { return speech; }
+
     public Recorder openRecorder(final String path, final int rate, final int channels, int bitRate) {
         Droid.log("audio: recorder " + path + " " + rate + " Hz, " + channels + " ch (bench tone, WAV)");
         return new Recorder() {

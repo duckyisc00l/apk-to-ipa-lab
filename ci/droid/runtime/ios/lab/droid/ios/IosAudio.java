@@ -41,6 +41,9 @@ final class IosAudio implements Audio {
         catch (Throwable t) { Droid.log("droid: record session: " + t); }
     }
     public Mic openMic(int rate, int channels) { return new IMic(rate, channels); }
+    private ISpeech speech;
+    public synchronized Speech speech() { if (speech == null) speech = new ISpeech(); return speech; }
+
     public Recorder openRecorder(String path, int rate, int channels, int bitRate) { return new IRecorder(path, rate, channels, bitRate); }
 
     public Pcm openPcm(int rate, int channels, int bufferFrames) { return new IPcm(rate, channels, bufferFrames); }
@@ -181,6 +184,38 @@ final class IosAudio implements Audio {
     }
 
     /** MediaRecorder's sound through AVAudioRecorder: AAC at the app's rate, channels and bit rate */
+    /** TextToSpeech through AVSpeechSynthesizer; Android's rate and pitch (1 = normal) map onto Apple's scales */
+    static final class ISpeech extends AVSpeechSynthesizerDelegateAdapter implements Speech {
+        final AVSpeechSynthesizer syn = new AVSpeechSynthesizer();
+        final java.util.Map<AVSpeechUtterance, Object[]> pending = new java.util.HashMap<AVSpeechUtterance, Object[]>();
+        ISpeech() { syn.setDelegate(this); }
+        public void speak(final String text, final String lang, final float rate, final float pitch, final float volume, final String id, final Events ev) {
+            IosAv.main(new Runnable() { public void run() {
+                session();
+                AVSpeechUtterance u = new AVSpeechUtterance(text == null ? "" : text);
+                if (lang != null) { AVSpeechSynthesisVoice v = new AVSpeechSynthesisVoice(lang); if (v.getLanguage() != null) u.setVoice(v); }
+                float def = AVSpeechUtterance.getDefaultSpeechRate(), lo = AVSpeechUtterance.getMinimumSpeechRate(), hi = AVSpeechUtterance.getMaximumSpeechRate();
+                float r = rate <= 0 ? def : rate >= 1 ? def + (hi - def) * Math.min(1f, (rate - 1) / 3f) : lo + (def - lo) * rate;
+                u.setRate(r);
+                u.setPitchMultiplier(Math.max(0.5f, Math.min(2f, pitch <= 0 ? 1 : pitch)));
+                u.setVolume(Math.max(0, Math.min(1, volume)));
+                synchronized (pending) { pending.put(u, new Object[] { id, ev }); }
+                syn.enqueueSpeakUtterance(u);
+            } });
+        }
+        private Object[] take(AVSpeechUtterance u, boolean keep) { synchronized (pending) { return keep ? pending.get(u) : pending.remove(u); } }
+        public void didStartSpeechUtterance(AVSpeechSynthesizer s, AVSpeechUtterance u) { Object[] o = take(u, true); if (o != null) ((Events) o[1]).started((String) o[0]); }
+        public void didFinishSpeechUtterance(AVSpeechSynthesizer s, AVSpeechUtterance u) { Object[] o = take(u, false); if (o != null) ((Events) o[1]).done((String) o[0]); }
+        public void didCancelSpeechUtterance(AVSpeechSynthesizer s, AVSpeechUtterance u) { Object[] o = take(u, false); if (o != null) ((Events) o[1]).stopped((String) o[0]); }
+        public void stop() { IosAv.main(new Runnable() { public void run() { syn.stopSpeaking(AVSpeechBoundary.Immediate); } }); }
+        public boolean speaking() { return syn.isSpeaking(); }
+        public String[] languages() {
+            java.util.Set<String> l = new java.util.TreeSet<String>();
+            try { for (AVSpeechSynthesisVoice v : AVSpeechSynthesisVoice.getSpeechVoices()) l.add(v.getLanguage()); } catch (Throwable t) {}
+            return l.toArray(new String[0]);
+        }
+    }
+
     static final class IRecorder implements Recorder {
         final AVAudioRecorder r;
         IRecorder(String path, int rate, int channels, int bitRate) {

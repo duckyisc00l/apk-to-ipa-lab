@@ -414,9 +414,28 @@ public class MainActivity extends Activity {
                     } catch (Throwable t) { say("videorecord: can't read the clip back: " + t); }
                 } catch (Throwable t) { say("videorecord crashed: " + t); }
                 runOnUiThread(new Runnable() { public void run() { cam.release(); } });
-                next(new Runnable() { public void run() { say("all checks done"); } }, 200);
+                next(new Runnable() { public void run() { speech(); } }, 200);
             }}, "video").start();
         } catch (Throwable t) { say("videorecord crashed: " + t); next(new Runnable() { public void run() { say("all checks done"); } }, 200); }
+    }
+    /** text to speech: one sentence, timed from speak() to its start and end */
+    private void speech() {
+        final long t0 = SystemClock.uptimeMillis();
+        final android.speech.tts.TextToSpeech[] tts = new android.speech.tts.TextToSpeech[1];
+        tts[0] = new android.speech.tts.TextToSpeech(this, new android.speech.tts.TextToSpeech.OnInitListener() { public void onInit(int status) {
+            say("tts: ready " + status + " in " + (SystemClock.uptimeMillis() - t0) + " ms, English " + tts[0].setLanguage(java.util.Locale.UK));
+            final long t1 = SystemClock.uptimeMillis();
+            tts[0].setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                public void onStart(String id) { say("tts: speaking after " + (SystemClock.uptimeMillis() - t1) + " ms"); }
+                public void onDone(String id) {
+                    say("tts: finished after " + (SystemClock.uptimeMillis() - t1) + " ms");
+                    tts[0].shutdown();
+                    next(new Runnable() { public void run() { say("all checks done"); } }, 200);
+                }
+                public void onError(String id) { say("tts: error"); }
+            });
+            tts[0].speak("Media check finished.", android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "end");
+        } });
     }
     private void decode(Surface out, long t0) {
         android.media.MediaExtractor x = new android.media.MediaExtractor();

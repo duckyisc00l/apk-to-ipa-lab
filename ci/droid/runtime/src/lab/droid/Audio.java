@@ -64,6 +64,19 @@ public interface Audio {
     }
     Recorder openRecorder(String path, int sampleRate, int channels, int bitRate);
 
+    /** text to speech, for android.speech.tts.TextToSpeech */
+    interface Speech {
+        interface Events { void started(String id); void done(String id); void stopped(String id); }
+        /** queue one utterance; lang is a BCP-47 tag ("en-GB") or null for the phone's own; rate and pitch 1 = normal, volume 0..1 */
+        void speak(String text, String lang, float rate, float pitch, float volume, String id, Events ev);
+        /** stop now and drop the queue; each dropped utterance is reported stopped */
+        void stop();
+        boolean speaking();
+        /** languages that have a voice, as BCP-47 tags */
+        String[] languages();
+    }
+    Speech speech();
+
     /** a decoder for compressed audio packets (MP3, AAC...), for android.media.MediaCodec */
     interface Decoder {
         /** decode one packet into interleaved 16-bit PCM; may return no frames while the decoder primes */
