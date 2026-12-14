@@ -262,8 +262,10 @@ X
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
   if [ $rc -ne 0 ] && grep -q "^Usage: robovm" "$OUT/robovm-sim.log"; then   # it stopped while setting up: the stack trace says where
-    "$RVM/bin/robovm" -verbose -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
+    # every exception the JVM throws is logged (an IllegalArgumentException prints no stack trace even with -verbose)
+    JVM_OPTS="-Xlog:exceptions=info:file=$OUT/robovm-sim-exceptions.log" "$RVM/bin/robovm" -verbose -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
     grep -vE "phantom|^\[DEBUG\]" "$OUT/robovm-sim-verbose.log" | grep -B2 -A14 -E "Exception|Error" | head -40 | tee -a "$MD"
+    grep -F -A12 -e ": $(sed -n 's/^robovm: //p' "$OUT/robovm-sim.log" | head -1)>" "$OUT/robovm-sim-exceptions.log" 2>/dev/null | head -40 | tee -a "$MD"
   fi
   t0=$(date +%s)
   "$RVM/bin/robovm" -properties robovm.properties -config robovm.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
