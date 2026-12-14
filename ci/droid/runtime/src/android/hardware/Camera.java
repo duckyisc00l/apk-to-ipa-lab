@@ -137,9 +137,20 @@ public class Camera {
     }
     public final void startPreview() {
         if (mReleased) throw new RuntimeException("Camera is being used after Camera.release() was called");
-        mPreviewing = true;
+        mPreviewing = true; mRecStream = false;
         restart();
     }
+    private boolean mRecStream;
+    /** a MediaRecorder starts with this camera: Android's recorder streams it even when the app stopped its preview
+     *  first (Open Camera does, before unlock()), so start it again for the recording, on the same display */
+    public final void lab$recordingStarted() {
+        if (mReleased || mPreviewing) return;
+        mRecStream = true; mPreviewing = true;
+        Droid.log("camera: streaming again for the recording (the app stopped its preview before recording)");
+        restart();
+    }
+    /** the recording ended: stop the stream the recorder started (the app starts its own preview again) */
+    public final void lab$recordingStopped() { if (mRecStream) { mRecStream = false; stopPreview(); } }
     private void restart() {
         whenOpen(new Runnable() { public void run() {
             Av.Camera c = mCam; if (c == null || !mPreviewing) return;
