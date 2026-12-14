@@ -79,6 +79,14 @@ public class WebView extends AbsoluteLayout {
     public void addJavascriptInterface(Object o, String name) { mJs.put(name, o); if (mWeb != null) mWeb.bridgeObject(name); }
     public void removeJavascriptInterface(String name) { mJs.remove(name); }
     public static void setWebContentsDebuggingEnabled(boolean e) {}
+    /** Pages are shown by the iPhone's WebKit, which keeps up with current web features; apps that check the WebView
+     *  version (to refuse an outdated one) are told a current one */
+    public static android.content.pm.PackageInfo getCurrentWebViewPackage() {
+        android.content.pm.PackageInfo p = new android.content.pm.PackageInfo();
+        p.packageName = "com.android.webview"; p.versionName = "130.0.6723.58"; p.versionCode = 672305800;
+        p.applicationInfo = new android.content.pm.ApplicationInfo(); p.applicationInfo.packageName = p.packageName;
+        return p;
+    }
     public static String getDefaultUserAgent(Context c) { return WebSettings.UA; }
 
     public void loadUrl(String url) { loadUrl(url, null); }

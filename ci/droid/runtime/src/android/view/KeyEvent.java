@@ -61,6 +61,17 @@ public class KeyEvent extends InputEvent {
     public char getMatch(char[] chars, int meta) { return getKeyCharacterMap().getMatch(mCode, chars, meta); }
     public final boolean hasNoModifiers() { return (mMeta & (META_SHIFT_ON | META_ALT_ON | META_CTRL_ON | META_META_ON)) == 0; }
     public final boolean hasModifiers(int m) { return (mMeta & (META_SHIFT_ON | META_ALT_ON | META_CTRL_ON | META_META_ON)) == m; }
+    private static final int MODS = META_SHIFT_ON | META_ALT_ON | META_CTRL_ON | META_META_ON | 0x100000 /* SYM */ | 0x8 /* FUNCTION */;
+    /** folds left/right modifier bits into the generic ones and drops lock and unknown bits, as Android does */
+    public static int normalizeMetaState(int m) {
+        if ((m & (0x40 | 0x80)) != 0) m |= META_SHIFT_ON;            // SHIFT_LEFT / RIGHT
+        if ((m & (0x10 | 0x20)) != 0) m |= META_ALT_ON;              // ALT_LEFT / RIGHT
+        if ((m & (0x2000 | 0x4000)) != 0) m |= META_CTRL_ON;         // CTRL_LEFT / RIGHT
+        if ((m & (0x20000 | 0x40000)) != 0) m |= META_META_ON;       // META_LEFT / RIGHT
+        return m & (MODS | 0x40 | 0x80 | 0x10 | 0x20 | 0x2000 | 0x4000 | 0x20000 | 0x40000 | 0x100000 | 0x200000 | 0x400000);
+    }
+    public static boolean metaStateHasNoModifiers(int m) { return (normalizeMetaState(m) & MODS) == 0; }
+    public static boolean metaStateHasModifiers(int m, int mods) { return (normalizeMetaState(m) & MODS) == mods; }
     public static boolean isModifierKey(int code) { return code == KEYCODE_SHIFT_LEFT || code == 60 || code == KEYCODE_ALT_LEFT || code == 58 || code == KEYCODE_CTRL_LEFT || code == 114 || code == 117 || code == 118 || code == 119 || code == 63 || code == 78; }
     public static boolean isGamepadButton(int code) { return code >= KEYCODE_BUTTON_A && code <= 110; }
     public static int getMaxKeyCode() { return 300; }
