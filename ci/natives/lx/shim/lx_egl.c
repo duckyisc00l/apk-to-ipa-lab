@@ -322,3 +322,16 @@ LXS(void, glGetIntegerv, unsigned what, int *v) {
   glGetIntegerv_get()(what, v);
   if ((what == FB_BINDING || what == 0x8CAA) && default_fbo && (unsigned)*v == default_fbo) *v = 0;   // (DRAW_/READ_)FRAMEBUFFER_BINDING
 }
+// EGL images and fences: images wrap Android hardware buffers, which iOS doesn't have, so creating one fails cleanly
+// (callers then upload with glTexImage2D). Fences are answered as already signalled, since glFinish-style waits suffice.
+LXS(void *, eglCreateImageKHR, void *d, void *c, unsigned target, void *buf, const int *a) { (void)d; (void)c; (void)target; (void)buf; (void)a; return ERR(0x300C, NULL); }   // BAD_PARAMETER
+LXS(unsigned, eglDestroyImageKHR, void *d, void *img) { (void)d; (void)img; return OK(1); }
+LXS(void, glEGLImageTargetTexture2DOES, unsigned target, void *img) { (void)target; (void)img; }
+LXS(void, glEGLImageTargetRenderbufferStorageOES, unsigned target, void *img) { (void)target; (void)img; }
+LXS(void *, eglGetNativeClientBufferANDROID, const void *b) { (void)b; return NULL; }
+static int fence_token;
+LXS(void *, eglCreateSyncKHR, void *d, unsigned type, const int *a) { (void)d; (void)type; (void)a; return OK((void *)&fence_token); }
+LXS(unsigned, eglDestroySyncKHR, void *d, void *s) { (void)d; (void)s; return OK(1); }
+LXS(int, eglClientWaitSyncKHR, void *d, void *s, int flags, uint64_t t) { (void)d; (void)s; (void)flags; (void)t; return OK(0x30F6); }   // CONDITION_SATISFIED
+LXS(int, eglDupNativeFenceFDANDROID, void *d, void *s) { (void)d; (void)s; return ERR(0x300C, -1); }
+LXS(unsigned, eglPresentationTimeANDROID, void *d, void *s, int64_t t) { (void)d; (void)s; (void)t; return OK(1); }
