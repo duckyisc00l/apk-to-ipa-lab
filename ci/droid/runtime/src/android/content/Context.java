@@ -66,6 +66,11 @@ public abstract class Context {
     public Context createConfigurationContext(Configuration c) { return new ContextWrapper(this); }
     public Context createPackageContext(String pkg, int flags) { return this; }
     public Context createAttributionContext(String tag) { return this; }
+    // one screen: a context for a window or display is this context's own, wrapped as Android does
+    public Context createWindowContext(int type, android.os.Bundle options) { return new ContextWrapper(this); }
+    public Context createWindowContext(android.view.Display display, int type, android.os.Bundle options) { if (display == null) throw new IllegalArgumentException("Display must not be null"); return new ContextWrapper(this); }
+    public Context createDisplayContext(android.view.Display display) { if (display == null) throw new IllegalArgumentException("display must not be null"); return new ContextWrapper(this); }
+    public Context createContextForSplit(String splitName) throws android.content.pm.PackageManager.NameNotFoundException { return this; }
     public android.view.Display getDisplay() { return new android.view.Display(); }
     public static final int DEVICE_ID_DEFAULT = 0, DEVICE_ID_INVALID = -1;
     /** The phone itself: iPhone has no virtual devices for apps to stream to. */

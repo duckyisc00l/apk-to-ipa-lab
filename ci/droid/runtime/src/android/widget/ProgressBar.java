@@ -25,7 +25,24 @@ public class ProgressBar extends View {
             if (mHorizontal) mIndeterminate = false;
             if (at.has("indeterminate")) mIndeterminate = at.bool("indeterminate", mIndeterminate);
             mMax = at.integer("max", 100); mProgress = at.integer("progress", 0); mMin = at.integer("min", 0);
+            String th = c == null || c.getTheme() == null ? null : c.getTheme().lab$style;
+            if (at.has("progressDrawable")) { Drawable d = Drawables.from(at.get("progressDrawable"), th); if (d != null) { d.setCallback(this); mProgressDrawable = d; } }
+            if (at.has("indeterminateDrawable")) { Drawable d = Drawables.from(at.get("indeterminateDrawable"), th); if (d != null) { d.setCallback(this); mIndeterminateDrawable = d; } }
         }
+        // as Android's themes: a bar always has drawables to read and tint (the bar on screen is still the native one)
+        if (mProgressDrawable == null) { mProgressDrawable = lab$defaultProgress(); mProgressDrawable.setCallback(this); }
+        if (mIndeterminateDrawable == null) { mIndeterminateDrawable = new android.graphics.drawable.ColorDrawable(Droid.accent()); mIndeterminateDrawable.setCallback(this); }
+        lab$level();
+    }
+    /** Android's progress_horizontal: background, secondary progress and progress layers, found by android.R.id */
+    static Drawable lab$defaultProgress() {
+        int accent = Droid.accent();
+        android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new Drawable[] {
+            new android.graphics.drawable.ColorDrawable((accent & 0x00ffffff) | 0x42000000),
+            new android.graphics.drawable.ClipDrawable(new android.graphics.drawable.ColorDrawable((accent & 0x00ffffff) | 0x80000000), android.view.Gravity.START, android.graphics.drawable.ClipDrawable.HORIZONTAL),
+            new android.graphics.drawable.ClipDrawable(new android.graphics.drawable.ColorDrawable(accent), android.view.Gravity.START, android.graphics.drawable.ClipDrawable.HORIZONTAL) });
+        l.setId(0, 0x01020000 /* android.R.id.background */); l.setId(1, 0x0102000f /* secondaryProgress */); l.setId(2, 0x0102000d /* progress */);
+        return l;
     }
     // a bar that draws itself (Material's LinearProgressIndicator, CircularProgressIndicator) draws through its own drawables, as on Android
     @Override protected String lab$kind() { return lab$drawsItself() ? "canvas" : mHorizontal || !mIndeterminate ? "hprogress" : "progress"; }
