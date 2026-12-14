@@ -172,6 +172,46 @@ static int loop_checks(void) {
   return passed - before;
 }
 
+// OpenSL ES (Android's C audio API, used by Godot, Unity and SDL): an engine, an output mix and a PCM player fed
+// through a buffer queue, as games set it up. Two 10 ms buffers of silence must come back through the callback.
+extern const void *SL_IID_ENGINE, *SL_IID_PLAY, *SL_IID_ANDROIDSIMPLEBUFFERQUEUE, *SL_IID_VOLUME;
+int slCreateEngine(void ***, unsigned, const void *, unsigned, const void *const *, const unsigned *);
+#define SLM(itf, i, T) ((T)(*(void *const **)(itf))[i])
+typedef int (*sl_realize)(void *, int); typedef int (*sl_getitf)(void *, const void *, void *); typedef void (*sl_destroy)(void *);
+int nanosleep(const struct timespec *, struct timespec *);
+static volatile int sl_done;
+static void sl_cb(void *bq, void *ctx) { (void)bq; (void)ctx; sl_done++; }
+static int sles_checks(void) {
+  int before = passed;
+  void **eng = 0, **eitf = 0, **mix = 0, **pl = 0, **play = 0, **bq = 0, **vol = 0;
+  int r = slCreateEngine(&eng, 0, 0, 0, 0, 0);
+  int ok = r == 0 && SLM(eng, 0, sl_realize)(eng, 0) == 0 && SLM(eng, 3, sl_getitf)(eng, SL_IID_ENGINE, &eitf) == 0;
+  ok = ok && SLM(eitf, 7, int (*)(void *, void ***, unsigned, const void *, const unsigned *))(eitf, &mix, 0, 0, 0) == 0 && SLM(mix, 0, sl_realize)(mix, 0) == 0;
+  CHECK("OpenSL ES engine and output mix", ok);
+  unsigned loc[2] = { 0x800007BD, 2 };                        // Android simple buffer queue, 2 buffers
+  unsigned pcm[7] = { 2, 2, 44100000, 16, 16, 3, 2 };          // PCM, stereo, 44.1 kHz, 16-bit, little-endian
+  const void *src[2] = { loc, pcm }; struct { unsigned type; void *mix; } outloc = { 4, mix }; const void *snk[2] = { &outloc, 0 };
+  const void *ids[2] = { SL_IID_ANDROIDSIMPLEBUFFERQUEUE, SL_IID_VOLUME }; const unsigned req[2] = { 1, 1 };
+  int pr = ok ? SLM(eitf, 2, int (*)(void *, void ***, const void *const *, const void *const *, unsigned, const void *const *, const unsigned *))(eitf, &pl, src, snk, 2, ids, req) : -1;
+  int rr = pr == 0 ? SLM(pl, 0, sl_realize)(pl, 0) : -1;
+  if (rr == 4) { say("SKIP OpenSL ES playback (no audio output on this machine)\n"); return passed - before; }
+  ok = pr == 0 && rr == 0 && SLM(pl, 3, sl_getitf)(pl, SL_IID_PLAY, &play) == 0 && SLM(pl, 3, sl_getitf)(pl, SL_IID_ANDROIDSIMPLEBUFFERQUEUE, &bq) == 0 &&
+       SLM(pl, 3, sl_getitf)(pl, SL_IID_VOLUME, &vol) == 0;
+  ok = ok && SLM(bq, 3, int (*)(void *, void (*)(void *, void *), void *))(bq, sl_cb, 0) == 0 && SLM(vol, 0, int (*)(void *, short))(vol, -600) == 0;
+  static short silence[2][882];
+  ok = ok && SLM(play, 0, int (*)(void *, unsigned))(play, 3) == 0;
+  for (int i = 0; ok && i < 2; i++) ok = SLM(bq, 0, int (*)(void *, const void *, unsigned))(bq, silence[i], sizeof silence[i]) == 0;
+  struct timespec a, b; clock_gettime(1, &a);
+  for (int i = 0; i < 200 && sl_done < 2; i++) { struct timespec t = { 0, 5000000 }; nanosleep(&t, 0); }
+  clock_gettime(1, &b);
+  long ms = (b.s - a.s) * 1000 + (b.ns - a.ns) / 1000000;
+  say("OpenSL ES: %d buffers played in %ld ms\n", sl_done, ms);
+  CHECK("OpenSL ES player plays queued PCM and calls back", ok && sl_done >= 2);
+  SLM(play, 0, int (*)(void *, unsigned))(play, 1);
+  SLM(pl, 6, sl_destroy)(pl); SLM(mix, 6, sl_destroy)(mix); SLM(eng, 6, sl_destroy)(eng);
+  return passed - before;
+}
+
 static const char *names[] = { "alpha", "beta", "gamma" };
 static int ctor_ran;
 __attribute__((constructor)) static void ctor(void) { ctor_ran = 41; ctor_ran++; }
@@ -250,6 +290,7 @@ int lx_probe_run(char *o, int n) {
   posix_checks();
   egl_checks();
   loop_checks();
+  sles_checks();
   __android_log_print(4, "probe", "log with args %d %s", 42, "ok");
   say("probe: %d of %d passed\n", passed, total);
   return passed * 1000 + total;
