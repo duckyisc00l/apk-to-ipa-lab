@@ -191,10 +191,21 @@ public class Rewrite {
         return b.append(s.substring(from)).toString();
     }
     static String key(String[] m) { return m[0].endsWith("!") ? m[0].substring(0, m[0].length() - 1) : m[0]; }
+    /** whether a stand-in class is an interface, when the runtime, a backport or the app has it */
+    static Boolean ifaceOf(String c) { Info i = rt.containsKey(c) ? rt.get(c) : app.get(c); return i == null ? null : i.iface; }
     static Object mapObj(Object o) {
         if (o instanceof String) return map((String) o);
         if (o instanceof Type) return Type.getType(map(((Type) o).getDescriptor()));
-        if (o instanceof Handle) { Handle h = (Handle) o; return new Handle(h.getTag(), map(h.getOwner()), h.getName(), map(h.getDesc()), h.isInterface()); }
+        if (o instanceof Handle) {
+            Handle h = (Handle) o; String m = map(h.getOwner()); int tag = h.getTag(); boolean itf = h.isInterface();
+            Boolean i = m.equals(h.getOwner()) ? null : ifaceOf(m);
+            if (i != null) {
+                if (tag == Opcodes.H_INVOKEINTERFACE && !i) tag = Opcodes.H_INVOKEVIRTUAL;
+                else if (tag == Opcodes.H_INVOKEVIRTUAL && i) tag = Opcodes.H_INVOKEINTERFACE;
+                if (tag != Opcodes.H_GETFIELD && tag != Opcodes.H_PUTFIELD && tag != Opcodes.H_GETSTATIC && tag != Opcodes.H_PUTSTATIC) itf = i;
+            }
+            return new Handle(tag, m, h.getName(), map(h.getDesc()), itf);
+        }
         return o;
     }
     static Object[] mapAll(Object[] a) { if (a == null) return null; Object[] r = a.clone(); for (int i = 0; i < r.length; i++) r[i] = mapObj(r[i]); return r; }
@@ -231,7 +242,17 @@ public class Rewrite {
                     public void visitLocalVariable(String n2, String d2, String s2, Label a, Label z, int i) { super.visitLocalVariable(n2, map(d2), map(s2), a, z, i); }
                     public void visitTryCatchBlock(Label a, Label z, Label h, String t) { super.visitTryCatchBlock(a, z, h, map(t)); }
                     public void visitInvokeDynamicInsn(String n2, String d2, Handle h, Object... args) { super.visitInvokeDynamicInsn(n2, map(d2), (Handle) mapObj(h), mapAll(args)); }
-                    public void visitMethodInsn(int op, String o, String n2, String d2, boolean itf) { super.visitMethodInsn(op, map(o), n2, map(d2), itf); }
+                    public void visitMethodInsn(int op, String o, String n2, String d2, boolean itf) {
+                        String m = map(o);
+                        // a JDK interface whose stand-in is a class (java.time.chrono.ChronoZonedDateTime is an abstract class in
+                        // the ThreeTen backport), or the other way round: the call has to say which, or the VM refuses it
+                        if (!m.equals(o) || backportClasses.contains(m)) { Boolean i = ifaceOf(m); if (i != null) {
+                            if (op == Opcodes.INVOKEINTERFACE && !i) { op = Opcodes.INVOKEVIRTUAL; itf = false; }
+                            else if (op == Opcodes.INVOKEVIRTUAL && i) { op = Opcodes.INVOKEINTERFACE; itf = true; }
+                            else if (op == Opcodes.INVOKESTATIC || op == Opcodes.INVOKESPECIAL) itf = i;
+                        } }
+                        super.visitMethodInsn(op, m, n2, map(d2), itf);
+                    }
                 };
                 return new MethodVisitor(Opcodes.ASM9, mv) {
                     public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
