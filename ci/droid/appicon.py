@@ -191,7 +191,7 @@ def make(b, man):
 
     def icon_refs():
         """the launcher's icon first (an activity or alias may have its own), then the app's, then round icons"""
-        out = []
+        out = []; own_less = False
         try: root = ET.parse(os.path.join(b.src, "AndroidManifest.xml")).getroot()
         except Exception: return [man.get("icon")]
         app = root.find("application")
@@ -204,8 +204,11 @@ def make(b, man):
             for f in el.findall("intent-filter"):
                 acts = [x.get(NS_A + "name") for x in f.findall("action")]; cats = [x.get(NS_A + "name") for x in f.findall("category")]
                 if "android.intent.action.MAIN" in acts and "android.intent.category.LAUNCHER" in cats:
-                    out += [el.get(NS_A + "icon"), el.get(NS_A + "roundIcon")]
-        out += [app.get(NS_A + "icon"), app.get(NS_A + "roundIcon")]
+                    if el.get(NS_A + "icon"): out += [el.get(NS_A + "icon"), el.get(NS_A + "roundIcon")]
+                    else: own_less = True   # a launcher entry with no icon of its own shows the app's
+        appi = [app.get(NS_A + "icon"), app.get(NS_A + "roundIcon")]
+        # two launcher entries (an app and its settings, say): the one that shows the app's own icon is the app
+        out = appi + out if own_less else out + appi
         seen = []
         for r in out:
             if r and r not in seen: seen.append(r)

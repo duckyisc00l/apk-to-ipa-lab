@@ -86,6 +86,9 @@ jobs:
             # the icon's own XML files, for looking into odd ones
             grep -oE "^ *file [^ ]+\.(xml|png|webp|jpg)" "$R/trace.txt" 2>/dev/null | awk '{print $2}' | sort -u | while read -r f; do mkdir -p "$R/xml/$(dirname "$f")"; cp "$T/dec/res/$f" "$R/xml/$f" 2>/dev/null; done
             grep -m1 -A3 "<application" $T/dec/AndroidManifest.xml > "$R/manifest-app.txt" 2>/dev/null || true
+            # colours that didn't resolve: where they are defined
+            grep -oE "colour @color/[^ ]+ -> None" "$R/trace.txt" 2>/dev/null | awk '{print $2}' | sort -u | while read -r c; do n=${c#@color/}; { echo "== $c"; grep -rn "name=\"$n\"" $T/dec/res/values* | head -8; ls $T/dec/res/color*/$n.xml 2>/dev/null | while read -r x; do echo "-- $x"; head -c 600 "$x"; echo; done; } >> "$R/colours.txt"; done
+            grep -n "LAUNCHER" -B6 $T/dec/AndroidManifest.xml | grep -oE '<activity[^>]*|<activity-alias[^>]*' | cut -c1-400 > "$R/launchers.txt" 2>/dev/null || true
             python3 - $T/bundle "$R" <<'PY'
           import json, os, sys
           from PIL import Image
