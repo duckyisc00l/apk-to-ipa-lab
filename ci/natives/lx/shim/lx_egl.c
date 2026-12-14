@@ -316,6 +316,8 @@ LXS(void *, eglGetProcAddress, const char *n) {
 
 // framebuffer 0 means the current surface's framebuffer; asking which is bound says 0 for it, as on Android
 LXS(void, glBindFramebuffer, unsigned target, unsigned fb) { glBindFramebuffer_get()(target, fb ? fb : default_fbo); }
+GLF(void, glBindFramebufferOES, unsigned, unsigned)
+LXS(void, glBindFramebufferOES, unsigned target, unsigned fb) { glBindFramebufferOES_get()(target, fb ? fb : default_fbo); }
 LXS(void, glGetIntegerv, unsigned what, int *v) {
   glGetIntegerv_get()(what, v);
   if ((what == FB_BINDING || what == 0x8CAA) && default_fbo && (unsigned)*v == default_fbo) *v = 0;   // (DRAW_/READ_)FRAMEBUFFER_BINDING

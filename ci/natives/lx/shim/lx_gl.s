@@ -17,6 +17,40 @@ Lp_glActiveTexture: .quad 0
 .section __TEXT,__cstring
 Ln_glActiveTexture: .asciz "glActiveTexture"
 .text
+.globl _lxs_glAlphaFunc
+.p2align 2
+_lxs_glAlphaFunc:
+  adrp x16, Lp_glAlphaFunc@PAGE
+  ldr x17, [x16, Lp_glAlphaFunc@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glAlphaFunc@PAGEOFF
+  adrp x17, Ln_glAlphaFunc@PAGE
+  add x17, x17, Ln_glAlphaFunc@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glAlphaFunc: .quad 0
+.section __TEXT,__cstring
+Ln_glAlphaFunc: .asciz "glAlphaFunc"
+.text
+.globl _lxs_glAlphaFuncx
+.p2align 2
+_lxs_glAlphaFuncx:
+  adrp x16, Lp_glAlphaFuncx@PAGE
+  ldr x17, [x16, Lp_glAlphaFuncx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glAlphaFuncx@PAGEOFF
+  adrp x17, Ln_glAlphaFuncx@PAGE
+  add x17, x17, Ln_glAlphaFuncx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glAlphaFuncx: .quad 0
+.section __TEXT,__cstring
+Ln_glAlphaFuncx: .asciz "glAlphaFuncx"
+.text
 .globl _lxs_glAttachShader
 .p2align 2
 _lxs_glAttachShader:
@@ -153,6 +187,23 @@ Lp_glBindRenderbuffer: .quad 0
 .section __TEXT,__cstring
 Ln_glBindRenderbuffer: .asciz "glBindRenderbuffer"
 .text
+.globl _lxs_glBindRenderbufferOES
+.p2align 2
+_lxs_glBindRenderbufferOES:
+  adrp x16, Lp_glBindRenderbufferOES@PAGE
+  ldr x17, [x16, Lp_glBindRenderbufferOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glBindRenderbufferOES@PAGEOFF
+  adrp x17, Ln_glBindRenderbufferOES@PAGE
+  add x17, x17, Ln_glBindRenderbufferOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glBindRenderbufferOES: .quad 0
+.section __TEXT,__cstring
+Ln_glBindRenderbufferOES: .asciz "glBindRenderbufferOES"
+.text
 .globl _lxs_glBindSampler
 .p2align 2
 _lxs_glBindSampler:
@@ -221,6 +272,23 @@ Lp_glBindVertexArray: .quad 0
 .section __TEXT,__cstring
 Ln_glBindVertexArray: .asciz "glBindVertexArray"
 .text
+.globl _lxs_glBindVertexArrayOES
+.p2align 2
+_lxs_glBindVertexArrayOES:
+  adrp x16, Lp_glBindVertexArrayOES@PAGE
+  ldr x17, [x16, Lp_glBindVertexArrayOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glBindVertexArrayOES@PAGEOFF
+  adrp x17, Ln_glBindVertexArrayOES@PAGE
+  add x17, x17, Ln_glBindVertexArrayOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glBindVertexArrayOES: .quad 0
+.section __TEXT,__cstring
+Ln_glBindVertexArrayOES: .asciz "glBindVertexArrayOES"
+.text
 .globl _lxs_glBlendColor
 .p2align 2
 _lxs_glBlendColor:
@@ -255,6 +323,23 @@ Lp_glBlendEquation: .quad 0
 .section __TEXT,__cstring
 Ln_glBlendEquation: .asciz "glBlendEquation"
 .text
+.globl _lxs_glBlendEquationOES
+.p2align 2
+_lxs_glBlendEquationOES:
+  adrp x16, Lp_glBlendEquationOES@PAGE
+  ldr x17, [x16, Lp_glBlendEquationOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glBlendEquationOES@PAGEOFF
+  adrp x17, Ln_glBlendEquationOES@PAGE
+  add x17, x17, Ln_glBlendEquationOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glBlendEquationOES: .quad 0
+.section __TEXT,__cstring
+Ln_glBlendEquationOES: .asciz "glBlendEquationOES"
+.text
 .globl _lxs_glBlendEquationSeparate
 .p2align 2
 _lxs_glBlendEquationSeparate:
@@ -271,6 +356,23 @@ _lxs_glBlendEquationSeparate:
 Lp_glBlendEquationSeparate: .quad 0
 .section __TEXT,__cstring
 Ln_glBlendEquationSeparate: .asciz "glBlendEquationSeparate"
+.text
+.globl _lxs_glBlendEquationSeparateOES
+.p2align 2
+_lxs_glBlendEquationSeparateOES:
+  adrp x16, Lp_glBlendEquationSeparateOES@PAGE
+  ldr x17, [x16, Lp_glBlendEquationSeparateOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glBlendEquationSeparateOES@PAGEOFF
+  adrp x17, Ln_glBlendEquationSeparateOES@PAGE
+  add x17, x17, Ln_glBlendEquationSeparateOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glBlendEquationSeparateOES: .quad 0
+.section __TEXT,__cstring
+Ln_glBlendEquationSeparateOES: .asciz "glBlendEquationSeparateOES"
 .text
 .globl _lxs_glBlendFunc
 .p2align 2
@@ -305,6 +407,23 @@ _lxs_glBlendFuncSeparate:
 Lp_glBlendFuncSeparate: .quad 0
 .section __TEXT,__cstring
 Ln_glBlendFuncSeparate: .asciz "glBlendFuncSeparate"
+.text
+.globl _lxs_glBlendFuncSeparateOES
+.p2align 2
+_lxs_glBlendFuncSeparateOES:
+  adrp x16, Lp_glBlendFuncSeparateOES@PAGE
+  ldr x17, [x16, Lp_glBlendFuncSeparateOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glBlendFuncSeparateOES@PAGEOFF
+  adrp x17, Ln_glBlendFuncSeparateOES@PAGE
+  add x17, x17, Ln_glBlendFuncSeparateOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glBlendFuncSeparateOES: .quad 0
+.section __TEXT,__cstring
+Ln_glBlendFuncSeparateOES: .asciz "glBlendFuncSeparateOES"
 .text
 .globl _lxs_glBlitFramebuffer
 .p2align 2
@@ -373,6 +492,23 @@ _lxs_glCheckFramebufferStatus:
 Lp_glCheckFramebufferStatus: .quad 0
 .section __TEXT,__cstring
 Ln_glCheckFramebufferStatus: .asciz "glCheckFramebufferStatus"
+.text
+.globl _lxs_glCheckFramebufferStatusOES
+.p2align 2
+_lxs_glCheckFramebufferStatusOES:
+  adrp x16, Lp_glCheckFramebufferStatusOES@PAGE
+  ldr x17, [x16, Lp_glCheckFramebufferStatusOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glCheckFramebufferStatusOES@PAGEOFF
+  adrp x17, Ln_glCheckFramebufferStatusOES@PAGE
+  add x17, x17, Ln_glCheckFramebufferStatusOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glCheckFramebufferStatusOES: .quad 0
+.section __TEXT,__cstring
+Ln_glCheckFramebufferStatusOES: .asciz "glCheckFramebufferStatusOES"
 .text
 .globl _lxs_glClear
 .p2align 2
@@ -476,6 +612,23 @@ Lp_glClearColor: .quad 0
 .section __TEXT,__cstring
 Ln_glClearColor: .asciz "glClearColor"
 .text
+.globl _lxs_glClearColorx
+.p2align 2
+_lxs_glClearColorx:
+  adrp x16, Lp_glClearColorx@PAGE
+  ldr x17, [x16, Lp_glClearColorx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glClearColorx@PAGEOFF
+  adrp x17, Ln_glClearColorx@PAGE
+  add x17, x17, Ln_glClearColorx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glClearColorx: .quad 0
+.section __TEXT,__cstring
+Ln_glClearColorx: .asciz "glClearColorx"
+.text
 .globl _lxs_glClearDepthf
 .p2align 2
 _lxs_glClearDepthf:
@@ -492,6 +645,23 @@ _lxs_glClearDepthf:
 Lp_glClearDepthf: .quad 0
 .section __TEXT,__cstring
 Ln_glClearDepthf: .asciz "glClearDepthf"
+.text
+.globl _lxs_glClearDepthx
+.p2align 2
+_lxs_glClearDepthx:
+  adrp x16, Lp_glClearDepthx@PAGE
+  ldr x17, [x16, Lp_glClearDepthx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glClearDepthx@PAGEOFF
+  adrp x17, Ln_glClearDepthx@PAGE
+  add x17, x17, Ln_glClearDepthx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glClearDepthx: .quad 0
+.section __TEXT,__cstring
+Ln_glClearDepthx: .asciz "glClearDepthx"
 .text
 .globl _lxs_glClearStencil
 .p2align 2
@@ -510,6 +680,23 @@ Lp_glClearStencil: .quad 0
 .section __TEXT,__cstring
 Ln_glClearStencil: .asciz "glClearStencil"
 .text
+.globl _lxs_glClientActiveTexture
+.p2align 2
+_lxs_glClientActiveTexture:
+  adrp x16, Lp_glClientActiveTexture@PAGE
+  ldr x17, [x16, Lp_glClientActiveTexture@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glClientActiveTexture@PAGEOFF
+  adrp x17, Ln_glClientActiveTexture@PAGE
+  add x17, x17, Ln_glClientActiveTexture@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glClientActiveTexture: .quad 0
+.section __TEXT,__cstring
+Ln_glClientActiveTexture: .asciz "glClientActiveTexture"
+.text
 .globl _lxs_glClientWaitSync
 .p2align 2
 _lxs_glClientWaitSync:
@@ -527,6 +714,74 @@ Lp_glClientWaitSync: .quad 0
 .section __TEXT,__cstring
 Ln_glClientWaitSync: .asciz "glClientWaitSync"
 .text
+.globl _lxs_glClipPlanef
+.p2align 2
+_lxs_glClipPlanef:
+  adrp x16, Lp_glClipPlanef@PAGE
+  ldr x17, [x16, Lp_glClipPlanef@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glClipPlanef@PAGEOFF
+  adrp x17, Ln_glClipPlanef@PAGE
+  add x17, x17, Ln_glClipPlanef@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glClipPlanef: .quad 0
+.section __TEXT,__cstring
+Ln_glClipPlanef: .asciz "glClipPlanef"
+.text
+.globl _lxs_glColor4f
+.p2align 2
+_lxs_glColor4f:
+  adrp x16, Lp_glColor4f@PAGE
+  ldr x17, [x16, Lp_glColor4f@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glColor4f@PAGEOFF
+  adrp x17, Ln_glColor4f@PAGE
+  add x17, x17, Ln_glColor4f@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glColor4f: .quad 0
+.section __TEXT,__cstring
+Ln_glColor4f: .asciz "glColor4f"
+.text
+.globl _lxs_glColor4ub
+.p2align 2
+_lxs_glColor4ub:
+  adrp x16, Lp_glColor4ub@PAGE
+  ldr x17, [x16, Lp_glColor4ub@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glColor4ub@PAGEOFF
+  adrp x17, Ln_glColor4ub@PAGE
+  add x17, x17, Ln_glColor4ub@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glColor4ub: .quad 0
+.section __TEXT,__cstring
+Ln_glColor4ub: .asciz "glColor4ub"
+.text
+.globl _lxs_glColor4x
+.p2align 2
+_lxs_glColor4x:
+  adrp x16, Lp_glColor4x@PAGE
+  ldr x17, [x16, Lp_glColor4x@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glColor4x@PAGEOFF
+  adrp x17, Ln_glColor4x@PAGE
+  add x17, x17, Ln_glColor4x@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glColor4x: .quad 0
+.section __TEXT,__cstring
+Ln_glColor4x: .asciz "glColor4x"
+.text
 .globl _lxs_glColorMask
 .p2align 2
 _lxs_glColorMask:
@@ -543,6 +798,23 @@ _lxs_glColorMask:
 Lp_glColorMask: .quad 0
 .section __TEXT,__cstring
 Ln_glColorMask: .asciz "glColorMask"
+.text
+.globl _lxs_glColorPointer
+.p2align 2
+_lxs_glColorPointer:
+  adrp x16, Lp_glColorPointer@PAGE
+  ldr x17, [x16, Lp_glColorPointer@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glColorPointer@PAGEOFF
+  adrp x17, Ln_glColorPointer@PAGE
+  add x17, x17, Ln_glColorPointer@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glColorPointer: .quad 0
+.section __TEXT,__cstring
+Ln_glColorPointer: .asciz "glColorPointer"
 .text
 .globl _lxs_glCompileShader
 .p2align 2
@@ -782,6 +1054,23 @@ Lp_glDeleteFramebuffers: .quad 0
 .section __TEXT,__cstring
 Ln_glDeleteFramebuffers: .asciz "glDeleteFramebuffers"
 .text
+.globl _lxs_glDeleteFramebuffersOES
+.p2align 2
+_lxs_glDeleteFramebuffersOES:
+  adrp x16, Lp_glDeleteFramebuffersOES@PAGE
+  ldr x17, [x16, Lp_glDeleteFramebuffersOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glDeleteFramebuffersOES@PAGEOFF
+  adrp x17, Ln_glDeleteFramebuffersOES@PAGE
+  add x17, x17, Ln_glDeleteFramebuffersOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glDeleteFramebuffersOES: .quad 0
+.section __TEXT,__cstring
+Ln_glDeleteFramebuffersOES: .asciz "glDeleteFramebuffersOES"
+.text
 .globl _lxs_glDeleteProgram
 .p2align 2
 _lxs_glDeleteProgram:
@@ -832,6 +1121,23 @@ _lxs_glDeleteRenderbuffers:
 Lp_glDeleteRenderbuffers: .quad 0
 .section __TEXT,__cstring
 Ln_glDeleteRenderbuffers: .asciz "glDeleteRenderbuffers"
+.text
+.globl _lxs_glDeleteRenderbuffersOES
+.p2align 2
+_lxs_glDeleteRenderbuffersOES:
+  adrp x16, Lp_glDeleteRenderbuffersOES@PAGE
+  ldr x17, [x16, Lp_glDeleteRenderbuffersOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glDeleteRenderbuffersOES@PAGEOFF
+  adrp x17, Ln_glDeleteRenderbuffersOES@PAGE
+  add x17, x17, Ln_glDeleteRenderbuffersOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glDeleteRenderbuffersOES: .quad 0
+.section __TEXT,__cstring
+Ln_glDeleteRenderbuffersOES: .asciz "glDeleteRenderbuffersOES"
 .text
 .globl _lxs_glDeleteSamplers
 .p2align 2
@@ -935,6 +1241,23 @@ Lp_glDeleteVertexArrays: .quad 0
 .section __TEXT,__cstring
 Ln_glDeleteVertexArrays: .asciz "glDeleteVertexArrays"
 .text
+.globl _lxs_glDeleteVertexArraysOES
+.p2align 2
+_lxs_glDeleteVertexArraysOES:
+  adrp x16, Lp_glDeleteVertexArraysOES@PAGE
+  ldr x17, [x16, Lp_glDeleteVertexArraysOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glDeleteVertexArraysOES@PAGEOFF
+  adrp x17, Ln_glDeleteVertexArraysOES@PAGE
+  add x17, x17, Ln_glDeleteVertexArraysOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glDeleteVertexArraysOES: .quad 0
+.section __TEXT,__cstring
+Ln_glDeleteVertexArraysOES: .asciz "glDeleteVertexArraysOES"
+.text
 .globl _lxs_glDepthFunc
 .p2align 2
 _lxs_glDepthFunc:
@@ -986,6 +1309,23 @@ Lp_glDepthRangef: .quad 0
 .section __TEXT,__cstring
 Ln_glDepthRangef: .asciz "glDepthRangef"
 .text
+.globl _lxs_glDepthRangex
+.p2align 2
+_lxs_glDepthRangex:
+  adrp x16, Lp_glDepthRangex@PAGE
+  ldr x17, [x16, Lp_glDepthRangex@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glDepthRangex@PAGEOFF
+  adrp x17, Ln_glDepthRangex@PAGE
+  add x17, x17, Ln_glDepthRangex@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glDepthRangex: .quad 0
+.section __TEXT,__cstring
+Ln_glDepthRangex: .asciz "glDepthRangex"
+.text
 .globl _lxs_glDetachShader
 .p2align 2
 _lxs_glDetachShader:
@@ -1019,6 +1359,23 @@ _lxs_glDisable:
 Lp_glDisable: .quad 0
 .section __TEXT,__cstring
 Ln_glDisable: .asciz "glDisable"
+.text
+.globl _lxs_glDisableClientState
+.p2align 2
+_lxs_glDisableClientState:
+  adrp x16, Lp_glDisableClientState@PAGE
+  ldr x17, [x16, Lp_glDisableClientState@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glDisableClientState@PAGEOFF
+  adrp x17, Ln_glDisableClientState@PAGE
+  add x17, x17, Ln_glDisableClientState@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glDisableClientState: .quad 0
+.section __TEXT,__cstring
+Ln_glDisableClientState: .asciz "glDisableClientState"
 .text
 .globl _lxs_glDisableVertexAttribArray
 .p2align 2
@@ -1139,6 +1496,40 @@ Lp_glDrawRangeElements: .quad 0
 .section __TEXT,__cstring
 Ln_glDrawRangeElements: .asciz "glDrawRangeElements"
 .text
+.globl _lxs_glDrawTexfOES
+.p2align 2
+_lxs_glDrawTexfOES:
+  adrp x16, Lp_glDrawTexfOES@PAGE
+  ldr x17, [x16, Lp_glDrawTexfOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glDrawTexfOES@PAGEOFF
+  adrp x17, Ln_glDrawTexfOES@PAGE
+  add x17, x17, Ln_glDrawTexfOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glDrawTexfOES: .quad 0
+.section __TEXT,__cstring
+Ln_glDrawTexfOES: .asciz "glDrawTexfOES"
+.text
+.globl _lxs_glDrawTexiOES
+.p2align 2
+_lxs_glDrawTexiOES:
+  adrp x16, Lp_glDrawTexiOES@PAGE
+  ldr x17, [x16, Lp_glDrawTexiOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glDrawTexiOES@PAGEOFF
+  adrp x17, Ln_glDrawTexiOES@PAGE
+  add x17, x17, Ln_glDrawTexiOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glDrawTexiOES: .quad 0
+.section __TEXT,__cstring
+Ln_glDrawTexiOES: .asciz "glDrawTexiOES"
+.text
 .globl _lxs_glEnable
 .p2align 2
 _lxs_glEnable:
@@ -1155,6 +1546,23 @@ _lxs_glEnable:
 Lp_glEnable: .quad 0
 .section __TEXT,__cstring
 Ln_glEnable: .asciz "glEnable"
+.text
+.globl _lxs_glEnableClientState
+.p2align 2
+_lxs_glEnableClientState:
+  adrp x16, Lp_glEnableClientState@PAGE
+  ldr x17, [x16, Lp_glEnableClientState@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glEnableClientState@PAGEOFF
+  adrp x17, Ln_glEnableClientState@PAGE
+  add x17, x17, Ln_glEnableClientState@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glEnableClientState: .quad 0
+.section __TEXT,__cstring
+Ln_glEnableClientState: .asciz "glEnableClientState"
 .text
 .globl _lxs_glEnableVertexAttribArray
 .p2align 2
@@ -1275,6 +1683,57 @@ Lp_glFlushMappedBufferRange: .quad 0
 .section __TEXT,__cstring
 Ln_glFlushMappedBufferRange: .asciz "glFlushMappedBufferRange"
 .text
+.globl _lxs_glFogf
+.p2align 2
+_lxs_glFogf:
+  adrp x16, Lp_glFogf@PAGE
+  ldr x17, [x16, Lp_glFogf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glFogf@PAGEOFF
+  adrp x17, Ln_glFogf@PAGE
+  add x17, x17, Ln_glFogf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glFogf: .quad 0
+.section __TEXT,__cstring
+Ln_glFogf: .asciz "glFogf"
+.text
+.globl _lxs_glFogfv
+.p2align 2
+_lxs_glFogfv:
+  adrp x16, Lp_glFogfv@PAGE
+  ldr x17, [x16, Lp_glFogfv@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glFogfv@PAGEOFF
+  adrp x17, Ln_glFogfv@PAGE
+  add x17, x17, Ln_glFogfv@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glFogfv: .quad 0
+.section __TEXT,__cstring
+Ln_glFogfv: .asciz "glFogfv"
+.text
+.globl _lxs_glFogx
+.p2align 2
+_lxs_glFogx:
+  adrp x16, Lp_glFogx@PAGE
+  ldr x17, [x16, Lp_glFogx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glFogx@PAGEOFF
+  adrp x17, Ln_glFogx@PAGE
+  add x17, x17, Ln_glFogx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glFogx: .quad 0
+.section __TEXT,__cstring
+Ln_glFogx: .asciz "glFogx"
+.text
 .globl _lxs_glFramebufferRenderbuffer
 .p2align 2
 _lxs_glFramebufferRenderbuffer:
@@ -1292,6 +1751,23 @@ Lp_glFramebufferRenderbuffer: .quad 0
 .section __TEXT,__cstring
 Ln_glFramebufferRenderbuffer: .asciz "glFramebufferRenderbuffer"
 .text
+.globl _lxs_glFramebufferRenderbufferOES
+.p2align 2
+_lxs_glFramebufferRenderbufferOES:
+  adrp x16, Lp_glFramebufferRenderbufferOES@PAGE
+  ldr x17, [x16, Lp_glFramebufferRenderbufferOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glFramebufferRenderbufferOES@PAGEOFF
+  adrp x17, Ln_glFramebufferRenderbufferOES@PAGE
+  add x17, x17, Ln_glFramebufferRenderbufferOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glFramebufferRenderbufferOES: .quad 0
+.section __TEXT,__cstring
+Ln_glFramebufferRenderbufferOES: .asciz "glFramebufferRenderbufferOES"
+.text
 .globl _lxs_glFramebufferTexture2D
 .p2align 2
 _lxs_glFramebufferTexture2D:
@@ -1308,6 +1784,23 @@ _lxs_glFramebufferTexture2D:
 Lp_glFramebufferTexture2D: .quad 0
 .section __TEXT,__cstring
 Ln_glFramebufferTexture2D: .asciz "glFramebufferTexture2D"
+.text
+.globl _lxs_glFramebufferTexture2DOES
+.p2align 2
+_lxs_glFramebufferTexture2DOES:
+  adrp x16, Lp_glFramebufferTexture2DOES@PAGE
+  ldr x17, [x16, Lp_glFramebufferTexture2DOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glFramebufferTexture2DOES@PAGEOFF
+  adrp x17, Ln_glFramebufferTexture2DOES@PAGE
+  add x17, x17, Ln_glFramebufferTexture2DOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glFramebufferTexture2DOES: .quad 0
+.section __TEXT,__cstring
+Ln_glFramebufferTexture2DOES: .asciz "glFramebufferTexture2DOES"
 .text
 .globl _lxs_glFramebufferTextureLayer
 .p2align 2
@@ -1343,6 +1836,40 @@ Lp_glFrontFace: .quad 0
 .section __TEXT,__cstring
 Ln_glFrontFace: .asciz "glFrontFace"
 .text
+.globl _lxs_glFrustumf
+.p2align 2
+_lxs_glFrustumf:
+  adrp x16, Lp_glFrustumf@PAGE
+  ldr x17, [x16, Lp_glFrustumf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glFrustumf@PAGEOFF
+  adrp x17, Ln_glFrustumf@PAGE
+  add x17, x17, Ln_glFrustumf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glFrustumf: .quad 0
+.section __TEXT,__cstring
+Ln_glFrustumf: .asciz "glFrustumf"
+.text
+.globl _lxs_glFrustumx
+.p2align 2
+_lxs_glFrustumx:
+  adrp x16, Lp_glFrustumx@PAGE
+  ldr x17, [x16, Lp_glFrustumx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glFrustumx@PAGEOFF
+  adrp x17, Ln_glFrustumx@PAGE
+  add x17, x17, Ln_glFrustumx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glFrustumx: .quad 0
+.section __TEXT,__cstring
+Ln_glFrustumx: .asciz "glFrustumx"
+.text
 .globl _lxs_glGenBuffers
 .p2align 2
 _lxs_glGenBuffers:
@@ -1377,6 +1904,23 @@ Lp_glGenFramebuffers: .quad 0
 .section __TEXT,__cstring
 Ln_glGenFramebuffers: .asciz "glGenFramebuffers"
 .text
+.globl _lxs_glGenFramebuffersOES
+.p2align 2
+_lxs_glGenFramebuffersOES:
+  adrp x16, Lp_glGenFramebuffersOES@PAGE
+  ldr x17, [x16, Lp_glGenFramebuffersOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glGenFramebuffersOES@PAGEOFF
+  adrp x17, Ln_glGenFramebuffersOES@PAGE
+  add x17, x17, Ln_glGenFramebuffersOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glGenFramebuffersOES: .quad 0
+.section __TEXT,__cstring
+Ln_glGenFramebuffersOES: .asciz "glGenFramebuffersOES"
+.text
 .globl _lxs_glGenQueries
 .p2align 2
 _lxs_glGenQueries:
@@ -1410,6 +1954,23 @@ _lxs_glGenRenderbuffers:
 Lp_glGenRenderbuffers: .quad 0
 .section __TEXT,__cstring
 Ln_glGenRenderbuffers: .asciz "glGenRenderbuffers"
+.text
+.globl _lxs_glGenRenderbuffersOES
+.p2align 2
+_lxs_glGenRenderbuffersOES:
+  adrp x16, Lp_glGenRenderbuffersOES@PAGE
+  ldr x17, [x16, Lp_glGenRenderbuffersOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glGenRenderbuffersOES@PAGEOFF
+  adrp x17, Ln_glGenRenderbuffersOES@PAGE
+  add x17, x17, Ln_glGenRenderbuffersOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glGenRenderbuffersOES: .quad 0
+.section __TEXT,__cstring
+Ln_glGenRenderbuffersOES: .asciz "glGenRenderbuffersOES"
 .text
 .globl _lxs_glGenSamplers
 .p2align 2
@@ -1479,6 +2040,23 @@ Lp_glGenVertexArrays: .quad 0
 .section __TEXT,__cstring
 Ln_glGenVertexArrays: .asciz "glGenVertexArrays"
 .text
+.globl _lxs_glGenVertexArraysOES
+.p2align 2
+_lxs_glGenVertexArraysOES:
+  adrp x16, Lp_glGenVertexArraysOES@PAGE
+  ldr x17, [x16, Lp_glGenVertexArraysOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glGenVertexArraysOES@PAGEOFF
+  adrp x17, Ln_glGenVertexArraysOES@PAGE
+  add x17, x17, Ln_glGenVertexArraysOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glGenVertexArraysOES: .quad 0
+.section __TEXT,__cstring
+Ln_glGenVertexArraysOES: .asciz "glGenVertexArraysOES"
+.text
 .globl _lxs_glGenerateMipmap
 .p2align 2
 _lxs_glGenerateMipmap:
@@ -1495,6 +2073,23 @@ _lxs_glGenerateMipmap:
 Lp_glGenerateMipmap: .quad 0
 .section __TEXT,__cstring
 Ln_glGenerateMipmap: .asciz "glGenerateMipmap"
+.text
+.globl _lxs_glGenerateMipmapOES
+.p2align 2
+_lxs_glGenerateMipmapOES:
+  adrp x16, Lp_glGenerateMipmapOES@PAGE
+  ldr x17, [x16, Lp_glGenerateMipmapOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glGenerateMipmapOES@PAGEOFF
+  adrp x17, Ln_glGenerateMipmapOES@PAGE
+  add x17, x17, Ln_glGenerateMipmapOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glGenerateMipmapOES: .quad 0
+.section __TEXT,__cstring
+Ln_glGenerateMipmapOES: .asciz "glGenerateMipmapOES"
 .text
 .globl _lxs_glGetActiveAttrib
 .p2align 2
@@ -1920,6 +2515,23 @@ _lxs_glGetRenderbufferParameteriv:
 Lp_glGetRenderbufferParameteriv: .quad 0
 .section __TEXT,__cstring
 Ln_glGetRenderbufferParameteriv: .asciz "glGetRenderbufferParameteriv"
+.text
+.globl _lxs_glGetRenderbufferParameterivOES
+.p2align 2
+_lxs_glGetRenderbufferParameterivOES:
+  adrp x16, Lp_glGetRenderbufferParameterivOES@PAGE
+  ldr x17, [x16, Lp_glGetRenderbufferParameterivOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glGetRenderbufferParameterivOES@PAGEOFF
+  adrp x17, Ln_glGetRenderbufferParameterivOES@PAGE
+  add x17, x17, Ln_glGetRenderbufferParameterivOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glGetRenderbufferParameterivOES: .quad 0
+.section __TEXT,__cstring
+Ln_glGetRenderbufferParameterivOES: .asciz "glGetRenderbufferParameterivOES"
 .text
 .globl _lxs_glGetSamplerParameterfv
 .p2align 2
@@ -2414,6 +3026,23 @@ Lp_glIsFramebuffer: .quad 0
 .section __TEXT,__cstring
 Ln_glIsFramebuffer: .asciz "glIsFramebuffer"
 .text
+.globl _lxs_glIsFramebufferOES
+.p2align 2
+_lxs_glIsFramebufferOES:
+  adrp x16, Lp_glIsFramebufferOES@PAGE
+  ldr x17, [x16, Lp_glIsFramebufferOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glIsFramebufferOES@PAGEOFF
+  adrp x17, Ln_glIsFramebufferOES@PAGE
+  add x17, x17, Ln_glIsFramebufferOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glIsFramebufferOES: .quad 0
+.section __TEXT,__cstring
+Ln_glIsFramebufferOES: .asciz "glIsFramebufferOES"
+.text
 .globl _lxs_glIsProgram
 .p2align 2
 _lxs_glIsProgram:
@@ -2567,6 +3196,74 @@ Lp_glIsVertexArray: .quad 0
 .section __TEXT,__cstring
 Ln_glIsVertexArray: .asciz "glIsVertexArray"
 .text
+.globl _lxs_glLightModelf
+.p2align 2
+_lxs_glLightModelf:
+  adrp x16, Lp_glLightModelf@PAGE
+  ldr x17, [x16, Lp_glLightModelf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLightModelf@PAGEOFF
+  adrp x17, Ln_glLightModelf@PAGE
+  add x17, x17, Ln_glLightModelf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLightModelf: .quad 0
+.section __TEXT,__cstring
+Ln_glLightModelf: .asciz "glLightModelf"
+.text
+.globl _lxs_glLightModelfv
+.p2align 2
+_lxs_glLightModelfv:
+  adrp x16, Lp_glLightModelfv@PAGE
+  ldr x17, [x16, Lp_glLightModelfv@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLightModelfv@PAGEOFF
+  adrp x17, Ln_glLightModelfv@PAGE
+  add x17, x17, Ln_glLightModelfv@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLightModelfv: .quad 0
+.section __TEXT,__cstring
+Ln_glLightModelfv: .asciz "glLightModelfv"
+.text
+.globl _lxs_glLightf
+.p2align 2
+_lxs_glLightf:
+  adrp x16, Lp_glLightf@PAGE
+  ldr x17, [x16, Lp_glLightf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLightf@PAGEOFF
+  adrp x17, Ln_glLightf@PAGE
+  add x17, x17, Ln_glLightf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLightf: .quad 0
+.section __TEXT,__cstring
+Ln_glLightf: .asciz "glLightf"
+.text
+.globl _lxs_glLightfv
+.p2align 2
+_lxs_glLightfv:
+  adrp x16, Lp_glLightfv@PAGE
+  ldr x17, [x16, Lp_glLightfv@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLightfv@PAGEOFF
+  adrp x17, Ln_glLightfv@PAGE
+  add x17, x17, Ln_glLightfv@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLightfv: .quad 0
+.section __TEXT,__cstring
+Ln_glLightfv: .asciz "glLightfv"
+.text
 .globl _lxs_glLineWidth
 .p2align 2
 _lxs_glLineWidth:
@@ -2583,6 +3280,23 @@ _lxs_glLineWidth:
 Lp_glLineWidth: .quad 0
 .section __TEXT,__cstring
 Ln_glLineWidth: .asciz "glLineWidth"
+.text
+.globl _lxs_glLineWidthx
+.p2align 2
+_lxs_glLineWidthx:
+  adrp x16, Lp_glLineWidthx@PAGE
+  ldr x17, [x16, Lp_glLineWidthx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLineWidthx@PAGEOFF
+  adrp x17, Ln_glLineWidthx@PAGE
+  add x17, x17, Ln_glLineWidthx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLineWidthx: .quad 0
+.section __TEXT,__cstring
+Ln_glLineWidthx: .asciz "glLineWidthx"
 .text
 .globl _lxs_glLinkProgram
 .p2align 2
@@ -2601,6 +3315,91 @@ Lp_glLinkProgram: .quad 0
 .section __TEXT,__cstring
 Ln_glLinkProgram: .asciz "glLinkProgram"
 .text
+.globl _lxs_glLoadIdentity
+.p2align 2
+_lxs_glLoadIdentity:
+  adrp x16, Lp_glLoadIdentity@PAGE
+  ldr x17, [x16, Lp_glLoadIdentity@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLoadIdentity@PAGEOFF
+  adrp x17, Ln_glLoadIdentity@PAGE
+  add x17, x17, Ln_glLoadIdentity@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLoadIdentity: .quad 0
+.section __TEXT,__cstring
+Ln_glLoadIdentity: .asciz "glLoadIdentity"
+.text
+.globl _lxs_glLoadMatrixf
+.p2align 2
+_lxs_glLoadMatrixf:
+  adrp x16, Lp_glLoadMatrixf@PAGE
+  ldr x17, [x16, Lp_glLoadMatrixf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLoadMatrixf@PAGEOFF
+  adrp x17, Ln_glLoadMatrixf@PAGE
+  add x17, x17, Ln_glLoadMatrixf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLoadMatrixf: .quad 0
+.section __TEXT,__cstring
+Ln_glLoadMatrixf: .asciz "glLoadMatrixf"
+.text
+.globl _lxs_glLoadMatrixx
+.p2align 2
+_lxs_glLoadMatrixx:
+  adrp x16, Lp_glLoadMatrixx@PAGE
+  ldr x17, [x16, Lp_glLoadMatrixx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLoadMatrixx@PAGEOFF
+  adrp x17, Ln_glLoadMatrixx@PAGE
+  add x17, x17, Ln_glLoadMatrixx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLoadMatrixx: .quad 0
+.section __TEXT,__cstring
+Ln_glLoadMatrixx: .asciz "glLoadMatrixx"
+.text
+.globl _lxs_glLogicOp
+.p2align 2
+_lxs_glLogicOp:
+  adrp x16, Lp_glLogicOp@PAGE
+  ldr x17, [x16, Lp_glLogicOp@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glLogicOp@PAGEOFF
+  adrp x17, Ln_glLogicOp@PAGE
+  add x17, x17, Ln_glLogicOp@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glLogicOp: .quad 0
+.section __TEXT,__cstring
+Ln_glLogicOp: .asciz "glLogicOp"
+.text
+.globl _lxs_glMapBufferOES
+.p2align 2
+_lxs_glMapBufferOES:
+  adrp x16, Lp_glMapBufferOES@PAGE
+  ldr x17, [x16, Lp_glMapBufferOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glMapBufferOES@PAGEOFF
+  adrp x17, Ln_glMapBufferOES@PAGE
+  add x17, x17, Ln_glMapBufferOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glMapBufferOES: .quad 0
+.section __TEXT,__cstring
+Ln_glMapBufferOES: .asciz "glMapBufferOES"
+.text
 .globl _lxs_glMapBufferRange
 .p2align 2
 _lxs_glMapBufferRange:
@@ -2617,6 +3416,159 @@ _lxs_glMapBufferRange:
 Lp_glMapBufferRange: .quad 0
 .section __TEXT,__cstring
 Ln_glMapBufferRange: .asciz "glMapBufferRange"
+.text
+.globl _lxs_glMaterialf
+.p2align 2
+_lxs_glMaterialf:
+  adrp x16, Lp_glMaterialf@PAGE
+  ldr x17, [x16, Lp_glMaterialf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glMaterialf@PAGEOFF
+  adrp x17, Ln_glMaterialf@PAGE
+  add x17, x17, Ln_glMaterialf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glMaterialf: .quad 0
+.section __TEXT,__cstring
+Ln_glMaterialf: .asciz "glMaterialf"
+.text
+.globl _lxs_glMaterialfv
+.p2align 2
+_lxs_glMaterialfv:
+  adrp x16, Lp_glMaterialfv@PAGE
+  ldr x17, [x16, Lp_glMaterialfv@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glMaterialfv@PAGEOFF
+  adrp x17, Ln_glMaterialfv@PAGE
+  add x17, x17, Ln_glMaterialfv@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glMaterialfv: .quad 0
+.section __TEXT,__cstring
+Ln_glMaterialfv: .asciz "glMaterialfv"
+.text
+.globl _lxs_glMatrixMode
+.p2align 2
+_lxs_glMatrixMode:
+  adrp x16, Lp_glMatrixMode@PAGE
+  ldr x17, [x16, Lp_glMatrixMode@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glMatrixMode@PAGEOFF
+  adrp x17, Ln_glMatrixMode@PAGE
+  add x17, x17, Ln_glMatrixMode@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glMatrixMode: .quad 0
+.section __TEXT,__cstring
+Ln_glMatrixMode: .asciz "glMatrixMode"
+.text
+.globl _lxs_glMultMatrixf
+.p2align 2
+_lxs_glMultMatrixf:
+  adrp x16, Lp_glMultMatrixf@PAGE
+  ldr x17, [x16, Lp_glMultMatrixf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glMultMatrixf@PAGEOFF
+  adrp x17, Ln_glMultMatrixf@PAGE
+  add x17, x17, Ln_glMultMatrixf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glMultMatrixf: .quad 0
+.section __TEXT,__cstring
+Ln_glMultMatrixf: .asciz "glMultMatrixf"
+.text
+.globl _lxs_glMultiTexCoord4f
+.p2align 2
+_lxs_glMultiTexCoord4f:
+  adrp x16, Lp_glMultiTexCoord4f@PAGE
+  ldr x17, [x16, Lp_glMultiTexCoord4f@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glMultiTexCoord4f@PAGEOFF
+  adrp x17, Ln_glMultiTexCoord4f@PAGE
+  add x17, x17, Ln_glMultiTexCoord4f@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glMultiTexCoord4f: .quad 0
+.section __TEXT,__cstring
+Ln_glMultiTexCoord4f: .asciz "glMultiTexCoord4f"
+.text
+.globl _lxs_glNormal3f
+.p2align 2
+_lxs_glNormal3f:
+  adrp x16, Lp_glNormal3f@PAGE
+  ldr x17, [x16, Lp_glNormal3f@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glNormal3f@PAGEOFF
+  adrp x17, Ln_glNormal3f@PAGE
+  add x17, x17, Ln_glNormal3f@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glNormal3f: .quad 0
+.section __TEXT,__cstring
+Ln_glNormal3f: .asciz "glNormal3f"
+.text
+.globl _lxs_glNormalPointer
+.p2align 2
+_lxs_glNormalPointer:
+  adrp x16, Lp_glNormalPointer@PAGE
+  ldr x17, [x16, Lp_glNormalPointer@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glNormalPointer@PAGEOFF
+  adrp x17, Ln_glNormalPointer@PAGE
+  add x17, x17, Ln_glNormalPointer@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glNormalPointer: .quad 0
+.section __TEXT,__cstring
+Ln_glNormalPointer: .asciz "glNormalPointer"
+.text
+.globl _lxs_glOrthof
+.p2align 2
+_lxs_glOrthof:
+  adrp x16, Lp_glOrthof@PAGE
+  ldr x17, [x16, Lp_glOrthof@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glOrthof@PAGEOFF
+  adrp x17, Ln_glOrthof@PAGE
+  add x17, x17, Ln_glOrthof@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glOrthof: .quad 0
+.section __TEXT,__cstring
+Ln_glOrthof: .asciz "glOrthof"
+.text
+.globl _lxs_glOrthox
+.p2align 2
+_lxs_glOrthox:
+  adrp x16, Lp_glOrthox@PAGE
+  ldr x17, [x16, Lp_glOrthox@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glOrthox@PAGEOFF
+  adrp x17, Ln_glOrthox@PAGE
+  add x17, x17, Ln_glOrthox@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glOrthox: .quad 0
+.section __TEXT,__cstring
+Ln_glOrthox: .asciz "glOrthox"
 .text
 .globl _lxs_glPauseTransformFeedback
 .p2align 2
@@ -2652,6 +3604,74 @@ Lp_glPixelStorei: .quad 0
 .section __TEXT,__cstring
 Ln_glPixelStorei: .asciz "glPixelStorei"
 .text
+.globl _lxs_glPointParameterf
+.p2align 2
+_lxs_glPointParameterf:
+  adrp x16, Lp_glPointParameterf@PAGE
+  ldr x17, [x16, Lp_glPointParameterf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glPointParameterf@PAGEOFF
+  adrp x17, Ln_glPointParameterf@PAGE
+  add x17, x17, Ln_glPointParameterf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glPointParameterf: .quad 0
+.section __TEXT,__cstring
+Ln_glPointParameterf: .asciz "glPointParameterf"
+.text
+.globl _lxs_glPointParameterfv
+.p2align 2
+_lxs_glPointParameterfv:
+  adrp x16, Lp_glPointParameterfv@PAGE
+  ldr x17, [x16, Lp_glPointParameterfv@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glPointParameterfv@PAGEOFF
+  adrp x17, Ln_glPointParameterfv@PAGE
+  add x17, x17, Ln_glPointParameterfv@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glPointParameterfv: .quad 0
+.section __TEXT,__cstring
+Ln_glPointParameterfv: .asciz "glPointParameterfv"
+.text
+.globl _lxs_glPointSize
+.p2align 2
+_lxs_glPointSize:
+  adrp x16, Lp_glPointSize@PAGE
+  ldr x17, [x16, Lp_glPointSize@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glPointSize@PAGEOFF
+  adrp x17, Ln_glPointSize@PAGE
+  add x17, x17, Ln_glPointSize@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glPointSize: .quad 0
+.section __TEXT,__cstring
+Ln_glPointSize: .asciz "glPointSize"
+.text
+.globl _lxs_glPointSizePointerOES
+.p2align 2
+_lxs_glPointSizePointerOES:
+  adrp x16, Lp_glPointSizePointerOES@PAGE
+  ldr x17, [x16, Lp_glPointSizePointerOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glPointSizePointerOES@PAGEOFF
+  adrp x17, Ln_glPointSizePointerOES@PAGE
+  add x17, x17, Ln_glPointSizePointerOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glPointSizePointerOES: .quad 0
+.section __TEXT,__cstring
+Ln_glPointSizePointerOES: .asciz "glPointSizePointerOES"
+.text
 .globl _lxs_glPolygonOffset
 .p2align 2
 _lxs_glPolygonOffset:
@@ -2668,6 +3688,23 @@ _lxs_glPolygonOffset:
 Lp_glPolygonOffset: .quad 0
 .section __TEXT,__cstring
 Ln_glPolygonOffset: .asciz "glPolygonOffset"
+.text
+.globl _lxs_glPopMatrix
+.p2align 2
+_lxs_glPopMatrix:
+  adrp x16, Lp_glPopMatrix@PAGE
+  ldr x17, [x16, Lp_glPopMatrix@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glPopMatrix@PAGEOFF
+  adrp x17, Ln_glPopMatrix@PAGE
+  add x17, x17, Ln_glPopMatrix@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glPopMatrix: .quad 0
+.section __TEXT,__cstring
+Ln_glPopMatrix: .asciz "glPopMatrix"
 .text
 .globl _lxs_glProgramBinary
 .p2align 2
@@ -2702,6 +3739,23 @@ _lxs_glProgramParameteri:
 Lp_glProgramParameteri: .quad 0
 .section __TEXT,__cstring
 Ln_glProgramParameteri: .asciz "glProgramParameteri"
+.text
+.globl _lxs_glPushMatrix
+.p2align 2
+_lxs_glPushMatrix:
+  adrp x16, Lp_glPushMatrix@PAGE
+  ldr x17, [x16, Lp_glPushMatrix@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glPushMatrix@PAGEOFF
+  adrp x17, Ln_glPushMatrix@PAGE
+  add x17, x17, Ln_glPushMatrix@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glPushMatrix: .quad 0
+.section __TEXT,__cstring
+Ln_glPushMatrix: .asciz "glPushMatrix"
 .text
 .globl _lxs_glReadBuffer
 .p2align 2
@@ -2788,6 +3842,23 @@ Lp_glRenderbufferStorageMultisample: .quad 0
 .section __TEXT,__cstring
 Ln_glRenderbufferStorageMultisample: .asciz "glRenderbufferStorageMultisample"
 .text
+.globl _lxs_glRenderbufferStorageOES
+.p2align 2
+_lxs_glRenderbufferStorageOES:
+  adrp x16, Lp_glRenderbufferStorageOES@PAGE
+  ldr x17, [x16, Lp_glRenderbufferStorageOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glRenderbufferStorageOES@PAGEOFF
+  adrp x17, Ln_glRenderbufferStorageOES@PAGE
+  add x17, x17, Ln_glRenderbufferStorageOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glRenderbufferStorageOES: .quad 0
+.section __TEXT,__cstring
+Ln_glRenderbufferStorageOES: .asciz "glRenderbufferStorageOES"
+.text
 .globl _lxs_glResumeTransformFeedback
 .p2align 2
 _lxs_glResumeTransformFeedback:
@@ -2804,6 +3875,40 @@ _lxs_glResumeTransformFeedback:
 Lp_glResumeTransformFeedback: .quad 0
 .section __TEXT,__cstring
 Ln_glResumeTransformFeedback: .asciz "glResumeTransformFeedback"
+.text
+.globl _lxs_glRotatef
+.p2align 2
+_lxs_glRotatef:
+  adrp x16, Lp_glRotatef@PAGE
+  ldr x17, [x16, Lp_glRotatef@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glRotatef@PAGEOFF
+  adrp x17, Ln_glRotatef@PAGE
+  add x17, x17, Ln_glRotatef@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glRotatef: .quad 0
+.section __TEXT,__cstring
+Ln_glRotatef: .asciz "glRotatef"
+.text
+.globl _lxs_glRotatex
+.p2align 2
+_lxs_glRotatex:
+  adrp x16, Lp_glRotatex@PAGE
+  ldr x17, [x16, Lp_glRotatex@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glRotatex@PAGEOFF
+  adrp x17, Ln_glRotatex@PAGE
+  add x17, x17, Ln_glRotatex@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glRotatex: .quad 0
+.section __TEXT,__cstring
+Ln_glRotatex: .asciz "glRotatex"
 .text
 .globl _lxs_glSampleCoverage
 .p2align 2
@@ -2890,6 +3995,40 @@ Lp_glSamplerParameteriv: .quad 0
 .section __TEXT,__cstring
 Ln_glSamplerParameteriv: .asciz "glSamplerParameteriv"
 .text
+.globl _lxs_glScalef
+.p2align 2
+_lxs_glScalef:
+  adrp x16, Lp_glScalef@PAGE
+  ldr x17, [x16, Lp_glScalef@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glScalef@PAGEOFF
+  adrp x17, Ln_glScalef@PAGE
+  add x17, x17, Ln_glScalef@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glScalef: .quad 0
+.section __TEXT,__cstring
+Ln_glScalef: .asciz "glScalef"
+.text
+.globl _lxs_glScalex
+.p2align 2
+_lxs_glScalex:
+  adrp x16, Lp_glScalex@PAGE
+  ldr x17, [x16, Lp_glScalex@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glScalex@PAGEOFF
+  adrp x17, Ln_glScalex@PAGE
+  add x17, x17, Ln_glScalex@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glScalex: .quad 0
+.section __TEXT,__cstring
+Ln_glScalex: .asciz "glScalex"
+.text
 .globl _lxs_glScissor
 .p2align 2
 _lxs_glScissor:
@@ -2906,6 +4045,23 @@ _lxs_glScissor:
 Lp_glScissor: .quad 0
 .section __TEXT,__cstring
 Ln_glScissor: .asciz "glScissor"
+.text
+.globl _lxs_glShadeModel
+.p2align 2
+_lxs_glShadeModel:
+  adrp x16, Lp_glShadeModel@PAGE
+  ldr x17, [x16, Lp_glShadeModel@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glShadeModel@PAGEOFF
+  adrp x17, Ln_glShadeModel@PAGE
+  add x17, x17, Ln_glShadeModel@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glShadeModel: .quad 0
+.section __TEXT,__cstring
+Ln_glShadeModel: .asciz "glShadeModel"
 .text
 .globl _lxs_glShaderBinary
 .p2align 2
@@ -3043,6 +4199,108 @@ Lp_glStencilOpSeparate: .quad 0
 .section __TEXT,__cstring
 Ln_glStencilOpSeparate: .asciz "glStencilOpSeparate"
 .text
+.globl _lxs_glTexCoordPointer
+.p2align 2
+_lxs_glTexCoordPointer:
+  adrp x16, Lp_glTexCoordPointer@PAGE
+  ldr x17, [x16, Lp_glTexCoordPointer@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTexCoordPointer@PAGEOFF
+  adrp x17, Ln_glTexCoordPointer@PAGE
+  add x17, x17, Ln_glTexCoordPointer@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTexCoordPointer: .quad 0
+.section __TEXT,__cstring
+Ln_glTexCoordPointer: .asciz "glTexCoordPointer"
+.text
+.globl _lxs_glTexEnvf
+.p2align 2
+_lxs_glTexEnvf:
+  adrp x16, Lp_glTexEnvf@PAGE
+  ldr x17, [x16, Lp_glTexEnvf@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTexEnvf@PAGEOFF
+  adrp x17, Ln_glTexEnvf@PAGE
+  add x17, x17, Ln_glTexEnvf@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTexEnvf: .quad 0
+.section __TEXT,__cstring
+Ln_glTexEnvf: .asciz "glTexEnvf"
+.text
+.globl _lxs_glTexEnvfv
+.p2align 2
+_lxs_glTexEnvfv:
+  adrp x16, Lp_glTexEnvfv@PAGE
+  ldr x17, [x16, Lp_glTexEnvfv@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTexEnvfv@PAGEOFF
+  adrp x17, Ln_glTexEnvfv@PAGE
+  add x17, x17, Ln_glTexEnvfv@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTexEnvfv: .quad 0
+.section __TEXT,__cstring
+Ln_glTexEnvfv: .asciz "glTexEnvfv"
+.text
+.globl _lxs_glTexEnvi
+.p2align 2
+_lxs_glTexEnvi:
+  adrp x16, Lp_glTexEnvi@PAGE
+  ldr x17, [x16, Lp_glTexEnvi@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTexEnvi@PAGEOFF
+  adrp x17, Ln_glTexEnvi@PAGE
+  add x17, x17, Ln_glTexEnvi@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTexEnvi: .quad 0
+.section __TEXT,__cstring
+Ln_glTexEnvi: .asciz "glTexEnvi"
+.text
+.globl _lxs_glTexEnviv
+.p2align 2
+_lxs_glTexEnviv:
+  adrp x16, Lp_glTexEnviv@PAGE
+  ldr x17, [x16, Lp_glTexEnviv@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTexEnviv@PAGEOFF
+  adrp x17, Ln_glTexEnviv@PAGE
+  add x17, x17, Ln_glTexEnviv@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTexEnviv: .quad 0
+.section __TEXT,__cstring
+Ln_glTexEnviv: .asciz "glTexEnviv"
+.text
+.globl _lxs_glTexEnvx
+.p2align 2
+_lxs_glTexEnvx:
+  adrp x16, Lp_glTexEnvx@PAGE
+  ldr x17, [x16, Lp_glTexEnvx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTexEnvx@PAGEOFF
+  adrp x17, Ln_glTexEnvx@PAGE
+  add x17, x17, Ln_glTexEnvx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTexEnvx: .quad 0
+.section __TEXT,__cstring
+Ln_glTexEnvx: .asciz "glTexEnvx"
+.text
 .globl _lxs_glTexImage2D
 .p2align 2
 _lxs_glTexImage2D:
@@ -3145,6 +4403,23 @@ Lp_glTexParameteriv: .quad 0
 .section __TEXT,__cstring
 Ln_glTexParameteriv: .asciz "glTexParameteriv"
 .text
+.globl _lxs_glTexParameterx
+.p2align 2
+_lxs_glTexParameterx:
+  adrp x16, Lp_glTexParameterx@PAGE
+  ldr x17, [x16, Lp_glTexParameterx@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTexParameterx@PAGEOFF
+  adrp x17, Ln_glTexParameterx@PAGE
+  add x17, x17, Ln_glTexParameterx@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTexParameterx: .quad 0
+.section __TEXT,__cstring
+Ln_glTexParameterx: .asciz "glTexParameterx"
+.text
 .globl _lxs_glTexStorage2D
 .p2align 2
 _lxs_glTexStorage2D:
@@ -3229,6 +4504,40 @@ _lxs_glTransformFeedbackVaryings:
 Lp_glTransformFeedbackVaryings: .quad 0
 .section __TEXT,__cstring
 Ln_glTransformFeedbackVaryings: .asciz "glTransformFeedbackVaryings"
+.text
+.globl _lxs_glTranslatef
+.p2align 2
+_lxs_glTranslatef:
+  adrp x16, Lp_glTranslatef@PAGE
+  ldr x17, [x16, Lp_glTranslatef@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTranslatef@PAGEOFF
+  adrp x17, Ln_glTranslatef@PAGE
+  add x17, x17, Ln_glTranslatef@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTranslatef: .quad 0
+.section __TEXT,__cstring
+Ln_glTranslatef: .asciz "glTranslatef"
+.text
+.globl _lxs_glTranslatex
+.p2align 2
+_lxs_glTranslatex:
+  adrp x16, Lp_glTranslatex@PAGE
+  ldr x17, [x16, Lp_glTranslatex@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glTranslatex@PAGEOFF
+  adrp x17, Ln_glTranslatex@PAGE
+  add x17, x17, Ln_glTranslatex@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glTranslatex: .quad 0
+.section __TEXT,__cstring
+Ln_glTranslatex: .asciz "glTranslatex"
 .text
 .globl _lxs_glUniform1f
 .p2align 2
@@ -3825,6 +5134,23 @@ Lp_glUnmapBuffer: .quad 0
 .section __TEXT,__cstring
 Ln_glUnmapBuffer: .asciz "glUnmapBuffer"
 .text
+.globl _lxs_glUnmapBufferOES
+.p2align 2
+_lxs_glUnmapBufferOES:
+  adrp x16, Lp_glUnmapBufferOES@PAGE
+  ldr x17, [x16, Lp_glUnmapBufferOES@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glUnmapBufferOES@PAGEOFF
+  adrp x17, Ln_glUnmapBufferOES@PAGE
+  add x17, x17, Ln_glUnmapBufferOES@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glUnmapBufferOES: .quad 0
+.section __TEXT,__cstring
+Ln_glUnmapBufferOES: .asciz "glUnmapBufferOES"
+.text
 .globl _lxs_glUseProgram
 .p2align 2
 _lxs_glUseProgram:
@@ -4113,6 +5439,23 @@ _lxs_glVertexAttribPointer:
 Lp_glVertexAttribPointer: .quad 0
 .section __TEXT,__cstring
 Ln_glVertexAttribPointer: .asciz "glVertexAttribPointer"
+.text
+.globl _lxs_glVertexPointer
+.p2align 2
+_lxs_glVertexPointer:
+  adrp x16, Lp_glVertexPointer@PAGE
+  ldr x17, [x16, Lp_glVertexPointer@PAGEOFF]
+  cbz x17, 1f
+  br x17
+1: add x16, x16, Lp_glVertexPointer@PAGEOFF
+  adrp x17, Ln_glVertexPointer@PAGE
+  add x17, x17, Ln_glVertexPointer@PAGEOFF
+  b _lxg_slow
+.data
+.p2align 3
+Lp_glVertexPointer: .quad 0
+.section __TEXT,__cstring
+Ln_glVertexPointer: .asciz "glVertexPointer"
 .text
 .globl _lxs_glViewport
 .p2align 2

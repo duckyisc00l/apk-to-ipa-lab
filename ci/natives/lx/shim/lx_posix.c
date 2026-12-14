@@ -624,3 +624,115 @@ LXS(int, mkfifoat, int dfd, const char *p, mode_t m) { return mkfifoat(dfd == -1
 LXS(int, mknodat, int dfd, const char *p, mode_t m, dev_t d) { return mknodat(dfd == -100 ? AT_FDCWD : dfd, p, m, d); }
 LXS(int, clock_settime, int c, const struct timespec *t) { (void)c; (void)t; errno = EPERM; return -1; }
 LXS(int, chroot, const char *p) { (void)p; errno = EPERM; return -1; }
+
+// ---- batch 3: what the scout still found missing in 2+ apps ----
+#include <fenv.h>
+#include <fnmatch.h>
+#include <ifaddrs.h>
+#include <langinfo.h>
+#include <sys/sysctl.h>
+#include <sys/xattr.h>
+#include <time.h>
+#include <utime.h>
+// floating-point environment: Linux arm64 keeps {fpcr, fpsr} as two 32-bit words, iOS keeps {fpsr, fpcr} as 64-bit
+struct lx_fenv { uint32_t fpcr, fpsr; };
+#if defined(__aarch64__)
+LXS(int, fegetenv, struct lx_fenv *l) { fenv_t d; int r = fegetenv(&d); l->fpcr = (uint32_t)d.__fpcr; l->fpsr = (uint32_t)d.__fpsr; return r; }
+LXS(int, fesetenv, const struct lx_fenv *l) {
+  if (l == (const void *)-1) return fesetenv(FE_DFL_ENV);   // Linux FE_DFL_ENV
+  fenv_t d; fegetenv(&d); d.__fpcr = l->fpcr; d.__fpsr = l->fpsr; return fesetenv(&d);
+}
+LXS(int, feholdexcept, struct lx_fenv *l) { lxs_fegetenv(l); fenv_t d; return feholdexcept(&d); }
+LXS(int, feupdateenv, const struct lx_fenv *l) { int ex = fetestexcept(FE_ALL_EXCEPT); lxs_fesetenv(l); return feraiseexcept(ex); }
+#endif
+// bionic's pthread_cleanup_push/pop (a per-thread list); run on pop(1). pthread_exit does not run them here.
+struct lx_cleanup { struct lx_cleanup *prev; void (*fn)(void *); void *arg; };
+static _Thread_local struct lx_cleanup *cleanups;
+LXS(void, __pthread_cleanup_push, struct lx_cleanup *c, void (*fn)(void *), void *arg) { c->prev = cleanups; c->fn = fn; c->arg = arg; cleanups = c; }
+LXS(void, __pthread_cleanup_pop, struct lx_cleanup *c, int run) { cleanups = c->prev; if (run && c->fn) c->fn(c->arg); }
+// recvmmsg/sendmmsg: one message at a time
+struct lx_mmsghdr { struct lx_msghdr hdr; unsigned len; };
+LXS(int, recvmmsg, int fd, struct lx_mmsghdr *v, unsigned n, int f, void *timeout) {
+  (void)timeout; unsigned i = 0;
+  for (; i < n; i++) {
+    ssize_t r = lxs_recvmsg(fd, &v[i].hdr, i ? (f | 0x40) : f);   // after the first, MSG_DONTWAIT
+    if (r < 0) { if (i) break; return -1; }
+    v[i].len = (unsigned)r;
+    if (f & 0x10000) f &= ~0x10000;   // MSG_WAITFORONE
+  }
+  return (int)i;
+}
+LXS(int, sendmmsg, int fd, struct lx_mmsghdr *v, unsigned n, int f) {
+  unsigned i = 0;
+  for (; i < n; i++) { ssize_t r = lxs_sendmsg(fd, &v[i].hdr, f); if (r < 0) { if (i) break; return -1; } v[i].len = (unsigned)r; }
+  return (int)i;
+}
+// network interfaces: the same list, with each address in the Linux layout
+struct lx_ifaddrs { struct lx_ifaddrs *next; char *name; unsigned flags; void *addr, *netmask, *dstaddr; void *data; };
+static void *ifa_sa(const struct sockaddr *s) {
+  if (!s || (s->sa_family != AF_INET && s->sa_family != AF_INET6)) return NULL;
+  void *l = calloc(1, 32); uint32_t n = 32; sa_out(s, s->sa_len, l, &n); return l;
+}
+LXS(int, getifaddrs, struct lx_ifaddrs **out) {
+  struct ifaddrs *d; if (getifaddrs(&d)) return -1;
+  struct lx_ifaddrs *head = NULL, **tail = &head;
+  for (struct ifaddrs *i = d; i; i = i->ifa_next) {
+    struct lx_ifaddrs *l = calloc(1, sizeof *l);
+    l->name = strdup(i->ifa_name); l->flags = i->ifa_flags;
+    l->addr = ifa_sa(i->ifa_addr); l->netmask = ifa_sa(i->ifa_netmask); l->dstaddr = ifa_sa(i->ifa_dstaddr);
+    *tail = l; tail = &l->next;
+  }
+  freeifaddrs(d); *out = head; return 0;
+}
+LXS(void, freeifaddrs, struct lx_ifaddrs *l) { while (l) { struct lx_ifaddrs *n = l->next; free(l->name); free(l->addr); free(l->netmask); free(l->dstaddr); free(l); l = n; } }
+// fnmatch: Linux and iOS number the flags differently
+LXS(int, fnmatch, const char *p, const char *s, int f) {
+  int d = 0; if (f & 1) d |= FNM_PATHNAME; if (f & 2) d |= FNM_NOESCAPE; if (f & 4) d |= FNM_PERIOD; if (f & 8) d |= FNM_LEADING_DIR; if (f & 16) d |= FNM_CASEFOLD;
+  return fnmatch(p, s, d) ? 1 : 0;   // FNM_NOMATCH is 1 on Linux
+}
+// nl_langinfo: bionic numbers the items 1..55 (CODESET 1, D_T_FMT 2 ... CRNCYSTR 55); map each to iOS's item
+LXS(char *, nl_langinfo, int item) {
+  static const int d[] = { 0, CODESET, D_T_FMT, D_FMT, T_FMT, T_FMT_AMPM, AM_STR, PM_STR,
+    DAY_1, DAY_2, DAY_3, DAY_4, DAY_5, DAY_6, DAY_7, ABDAY_1, ABDAY_2, ABDAY_3, ABDAY_4, ABDAY_5, ABDAY_6, ABDAY_7,
+    MON_1, MON_2, MON_3, MON_4, MON_5, MON_6, MON_7, MON_8, MON_9, MON_10, MON_11, MON_12,
+    ABMON_1, ABMON_2, ABMON_3, ABMON_4, ABMON_5, ABMON_6, ABMON_7, ABMON_8, ABMON_9, ABMON_10, ABMON_11, ABMON_12,
+    ERA, ERA_D_FMT, ERA_D_T_FMT, ERA_T_FMT, ALT_DIGITS, RADIXCHAR, THOUSEP, YESEXPR, NOEXPR, CRNCYSTR };
+  if (item == 1) return "UTF-8";
+  if (item > 0 && item < (int)(sizeof d / sizeof *d)) return nl_langinfo(d[item]);
+  return "";
+}
+// sysinfo: uptime, memory and process count from iOS
+struct lx_sysinfo { long uptime; unsigned long loads[3], totalram, freeram, sharedram, bufferram, totalswap, freeswap; unsigned short procs, pad;
+                    unsigned long totalhigh, freehigh; unsigned mem_unit; char f[0]; };
+LXS(int, sysinfo, struct lx_sysinfo *s) {
+  memset(s, 0, sizeof *s);
+  struct timeval bt; size_t n = sizeof bt; int mib[2] = { CTL_KERN, KERN_BOOTTIME };
+  if (!sysctl(mib, 2, &bt, &n, NULL, 0)) s->uptime = (long)(time(NULL) - bt.tv_sec);
+  uint64_t mem = 0; n = sizeof mem; sysctlbyname("hw.memsize", &mem, &n, NULL, 0);
+  s->totalram = mem; s->freeram = mem / 4; s->procs = 1; s->mem_unit = 1;
+  double l[3]; if (getloadavg(l, 3) == 3) for (int i = 0; i < 3; i++) s->loads[i] = (unsigned long)(l[i] * 65536);
+  return 0;
+}
+LXS(int, sigsuspend, const uint64_t *l) { sigset_t d = set_in(l); return sigsuspend(&d); }
+LXS(mode_t, __umask_chk, mode_t m) { return umask(m); }
+LXS(ssize_t, __readlink_chk, const char *p, char *b, size_t n, size_t bn) { (void)bn; return readlink(p, b, n); }
+LXS(ssize_t, __pread_chk, int fd, void *b, size_t n, off_t o, size_t bn) { (void)bn; return pread(fd, b, n, o); }
+LXS(size_t, __fwrite_chk, const void *p, size_t s, size_t n, FILE *f, size_t bn) { (void)bn; return fwrite(p, s, n, f); }
+LXS(int, __poll_chk, struct lx_pollfd *fds, unsigned long n, int t, size_t bn) { (void)bn; return lxs_poll(fds, n, t); }
+struct lx_dirent;
+struct lx_dirent *lxs_readdir(DIR *);
+LXS(int, readdir_r, DIR *d, struct lx_dirent *e, struct lx_dirent **res) {
+  int save = errno; errno = 0; struct lx_dirent *x = lxs_readdir(d);
+  if (!x) { *res = NULL; int r = errno; errno = save; return r ? lx_errno_from_darwin(r) : 0; }
+  memcpy(e, x, 19 + strlen((char *)x + 19) + 1); *res = e; return 0;
+}
+LXS(int, mkstemp64, char *t) { return mkstemp(t); }
+LXS(int, clearenv, void) { while (environ && environ[0]) { char n[256]; const char *eq = strchr(environ[0], '='); size_t k = eq ? (size_t)(eq - environ[0]) : strlen(environ[0]); if (k >= sizeof n) k = sizeof n - 1; memcpy(n, environ[0], k); n[k] = 0; if (unsetenv(n)) break; } lxs_environ = environ; return 0; }
+LXS(int, daemon, int nochdir, int noclose) { (void)nochdir; (void)noclose; errno = ENOSYS; return -1; }   // no background processes on iOS
+LXS(int, tgkill, int tgid, int tid, int sig) { (void)tgid; if (tid == (int)lxs_gettid() || tid == getpid()) return lxs_raise(sig); errno = ESRCH; return -1; }
+LXS(ssize_t, llistxattr, const char *p, char *l, size_t n) { return listxattr(p, l, n, XATTR_NOFOLLOW); }
+LXS(ssize_t, splice, int a, void *ao, int b, void *bo, size_t n, unsigned f) { (void)a; (void)ao; (void)b; (void)bo; (void)n; (void)f; errno = EINVAL; return -1; }
+LXS(ssize_t, vmsplice, int fd, const void *iov, unsigned long n, unsigned f) { (void)fd; (void)iov; (void)n; (void)f; errno = ENOSYS; return -1; }
+LXS(void *, setmntent, const char *p, const char *m) { (void)p; (void)m; errno = ENOENT; return NULL; }   // no mount table on iOS
+LXS(void *, getmntent_r, void *f, void *e, char *b, int n) { (void)f; (void)e; (void)b; (void)n; return NULL; }
+LXS(int, endmntent, void *f) { (void)f; return 1; }
