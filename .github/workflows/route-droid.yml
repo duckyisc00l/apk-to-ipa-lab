@@ -108,6 +108,9 @@ jobs:
           S=ci/sim/steps/$NAME.txt; [ -f "$S" ] || S=""
           ci/sim/run.sh "out/sim-app/$NAME.app" out/sim "${{ inputs.wait || 30 }}" $S
           head -40 out/sim/sim.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Picture of the home screen icon
+        continue-on-error: true
+        run: ci/sim/homeicon.sh "out/sim-app/$NAME.app" out/sim
       - name: Release the unsigned IPA
         continue-on-error: true
         run: |
