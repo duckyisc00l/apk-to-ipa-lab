@@ -242,12 +242,16 @@ class Builder:
                     sc, sa = grad(ka.get("android:strokeColor")) or col(ka.get("android:strokeColor"))
                     fa *= num(ka.get("android:fillAlpha"), 1); sa *= num(ka.get("android:strokeAlpha"), 1)
                     rule = "evenodd" if ka.get("android:fillType") in ("evenOdd", "1") else "nonzero"
-                    out.append(f'<path d="{ka.get("android:pathData", "")}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
+                    d = ka.get("android:pathData", "")
+                    if str(d).startswith("@string/"): d = self.values.get("string", {}).get(d[8:], "")
+                    out.append(f'<path d="{d}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
             return out
         body = "".join(paths(tr))
         if tint:
             tc, ta = col(tint)
-            if tc != "none": body = re.sub(r'fill="#[0-9a-fA-F]{6}"', f'fill="{tc}"', body)
+            if tc != "none":
+                body = re.sub(r'(fill|stroke)="(#[0-9a-fA-F]{6}|url\(#g\d+\))"', lambda m: f'{m.group(1)}="{tc}"', body)
+                body = f'<g opacity="{ta}">{body}</g>' if ta < 1 else body
         if defs: body = "<defs>" + "".join(defs) + "</defs>" + body
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * 3}" height="{h * 3}" viewBox="0 0 {vw} {vh}">{body}</svg>'
         rel = rel or f"res/{t}/{name}.png"; dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -257,6 +261,16 @@ class Builder:
             return rel
         except Exception as e:
             self.notes.append(f"vector {name}: {e}"); return None
+
+    def color_list(self, name):
+        """a colour state list from res/color*/name.xml (its last item is the default state)"""
+        resdir = os.path.join(self.src, "res")
+        for d in sorted(os.listdir(resdir)) if os.path.isdir(resdir) else []:
+            p = os.path.join(resdir, d, name + ".xml")
+            if d.split("-")[0] == "color" and "night" not in d and os.path.isfile(p):
+                try: return tree(ET.parse(p).getroot())
+                except ET.ParseError: return None
+        return None
 
     def drawable_tree(self, name):
         """a drawable's XML tree, also one whose folder hasn't been read yet"""
@@ -277,7 +291,7 @@ class Builder:
         if m:
             nv = self.values.get("color", {}).get(m.group(1))
             if nv is None:
-                tr = self.drawables.get(m.group(1))
+                tr = self.drawables.get(m.group(1)) or self.color_list(m.group(1))
                 if isinstance(tr, dict) and tr.get("children"):
                     return self.resolve_color(tr["children"][-1]["attrs"].get("android:color"), depth + 1)
             return self.resolve_color(nv, depth + 1)

@@ -84,7 +84,7 @@ jobs:
             java -jar /tmp/apktool.jar d -s --no-assets -f -o $T/dec $T/b/app.apk > /dev/null 2>&1
             APPICON_TRACE="$R/trace.txt" timeout 900 python3 ci/droid/res.py $T/dec $T/bundle > $T/res.txt 2> /dev/null || echo "res.py exit $?" >> "$R/trace.txt"
             # the icon's own XML files, for looking into odd ones
-            grep -oE "^ *file [^ ]+\.xml" "$R/trace.txt" 2>/dev/null | awk '{print $2}' | sort -u | while read -r f; do mkdir -p "$R/xml/$(dirname "$f")"; cp "$T/dec/res/$f" "$R/xml/$f" 2>/dev/null; done
+            grep -oE "^ *file [^ ]+\.(xml|png|webp|jpg)" "$R/trace.txt" 2>/dev/null | awk '{print $2}' | sort -u | while read -r f; do mkdir -p "$R/xml/$(dirname "$f")"; cp "$T/dec/res/$f" "$R/xml/$f" 2>/dev/null; done
             grep -m1 -A3 "<application" $T/dec/AndroidManifest.xml > "$R/manifest-app.txt" 2>/dev/null || true
             python3 - $T/bundle "$R" <<'PY'
           import json, os, sys

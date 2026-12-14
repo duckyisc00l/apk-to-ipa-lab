@@ -57,7 +57,8 @@ def make(b, man):
         return x * unit
 
     def solid(c, w, h):
-        c = b.resolve_color(c) if c else None
+        c0, c = c, (b.resolve_color(c) if c else None)
+        trace("    colour", c0, "->", c)
         if not c: return None
         c = c.lstrip("#")
         if len(c) in (3, 4): c = "".join(x * 2 for x in c)
@@ -95,7 +96,8 @@ def make(b, man):
             im = Image.open(p).convert("RGBA")
             if p.endswith(".9.png"): im = im.crop((1, 1, im.width - 1, im.height - 1))
             return im.resize((w, h), Image.LANCZOS)
-        except Exception: return None
+        except Exception as e:
+            trace("  " * depth + "  could not read:", e); return None
 
     def child(tr, w, h, unit, depth, attr="android:drawable"):
         a = tr["attrs"]
