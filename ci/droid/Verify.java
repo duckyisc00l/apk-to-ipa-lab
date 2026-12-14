@@ -10,10 +10,14 @@ import org.objectweb.asm.util.*;
  * Checks every method of the converted app the way the JVM's own map of live references does (stack heights, an int
  * where an object belongs, a local read before it is set). The bench runs without the JVM's verifier, so a method
  * dex2jar or a later pass got wrong only shows up as a crash in garbage collection; this names it before that.
+ * Classes whose methods declare too small a stack (dex2jar's count can fall short when it rebuilds "new X(...)") are
+ * rewritten with the sizes recomputed, in place in the jar.
  *   java -cp asm.jar:asm-tree.jar:asm-analysis.jar:asm-util.jar:. Verify <app.jar> <out.md>
  */
 public class Verify {
     public static void main(String[] a) throws Exception {
+        int fixed = fixSizes(a[0]);
+        if (fixed > 0) System.out.println("verify: stack sizes recomputed in " + fixed + " classes");
         Map<String, Integer> kinds = new TreeMap<String, Integer>();
         StringBuilder detail = new StringBuilder();
         int bad = 0, all = 0, shown = 0;
@@ -47,12 +51,49 @@ public class Verify {
                 }
             }
         }
-        String head = "verify: " + bad + " of " + all + " app methods have code the JVM cannot map" + (bad == 0 ? "" : " (see verify.md)");
+        String head = (fixed > 0 ? "stack sizes recomputed in " + fixed + " classes; " : "") + "verify: " + bad + " of " + all + " app methods have code the JVM cannot map" + (bad == 0 ? "" : " (see verify.md)");
         System.out.println(head);
         try (PrintWriter o = new PrintWriter(a[1], "UTF-8")) {
             o.println("# Bytecode check\n\n" + head + "\n");
             for (Map.Entry<String, Integer> k : kinds.entrySet()) o.println("- " + k.getValue() + " × " + k.getKey());
             o.print(detail);
         }
+    }
+
+    /** Recomputes max stack and locals for every class with a method whose declared sizes are too small. */
+    static int fixSizes(String jar) throws Exception {
+        Map<String, byte[]> files = new LinkedHashMap<String, byte[]>();
+        try (ZipFile z = new ZipFile(jar)) {
+            for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
+                ZipEntry en = e.nextElement(); if (en.isDirectory()) continue;
+                try (InputStream in = z.getInputStream(en)) { files.put(en.getName(), in.readAllBytes()); }
+            }
+        }
+        int n = 0;
+        for (Map.Entry<String, byte[]> f : files.entrySet()) {
+            if (!f.getKey().endsWith(".class")) continue;
+            ClassNode cn = new ClassNode();
+            try { new ClassReader(f.getValue()).accept(cn, ClassReader.SKIP_FRAMES); } catch (Throwable t) { continue; }
+            boolean small = false;
+            for (MethodNode m : cn.methods) {
+                if (m.instructions.size() == 0) continue;
+                try { new Analyzer<BasicValue>(new BasicInterpreter()).analyze(cn.name, m); }
+                catch (Throwable x) { String msg = String.valueOf(x.getMessage()) + " " + x.getCause(); if (msg.contains("maximum stack size") || msg.contains("maximum locals") || x instanceof IndexOutOfBoundsException) { small = true; break; } }
+            }
+            if (!small) continue;
+            try {
+                ClassReader cr = new ClassReader(f.getValue());
+                ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);   // not (cr, ...): ASM would copy the methods unchanged
+                cr.accept(cw, 0);
+                f.setValue(cw.toByteArray()); n++;
+            } catch (Throwable t) { System.out.println("verify: could not resize " + f.getKey() + ": " + t); }
+        }
+        if (n == 0) return 0;
+        File tmp = new File(jar + ".tmp");
+        try (ZipOutputStream o = new ZipOutputStream(new FileOutputStream(tmp))) {
+            for (Map.Entry<String, byte[]> f : files.entrySet()) { o.putNextEntry(new ZipEntry(f.getKey())); o.write(f.getValue()); o.closeEntry(); }
+        }
+        if (!tmp.renameTo(new File(jar))) throw new IOException("could not replace " + jar);
+        return n;
     }
 }
