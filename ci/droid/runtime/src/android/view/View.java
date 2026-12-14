@@ -538,6 +538,8 @@ public class View implements Drawable.Callback {
 
     // ---- measure ----
     private boolean lab$measuredOnce;
+    /** lab: inside this view's own onMeasure in the window's layout pass */
+    private boolean lab$inMeasure;
     // as Android: a view whose specs are unchanged and that asked for no layout keeps its last measurement, so a pass
     // after one small change only re-measures the path from that view to the window (not the whole screen)
     private boolean lab$measureDirty = true, lab$layoutRequired = true, lab$laidOutOnce;
@@ -553,8 +555,11 @@ public class View implements Drawable.Callback {
         lab$measureDirty = false;   // cleared first: a request made while measuring (by this view or a child) holds for the next pass
         lab$oldWSpec = widthMeasureSpec; lab$oldHSpec = heightMeasureSpec;
         lab$layoutRequired = true;
-        if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onMeasure(widthMeasureSpec, heightMeasureSpec); Droid.perfExit(getClass(), 0, t0, outer); }
-        else onMeasure(widthMeasureSpec, heightMeasureSpec);
+        boolean was = lab$inMeasure; lab$inMeasure = Droid.inLayoutPass > 0;
+        try {
+            if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onMeasure(widthMeasureSpec, heightMeasureSpec); Droid.perfExit(getClass(), 0, t0, outer); }
+            else onMeasure(widthMeasureSpec, heightMeasureSpec);
+        } finally { lab$inMeasure = was; }
         // a new view measures again in the pass's second round (see Droid.layoutNow), and so does the path above it
         if (fresh && Droid.measureTwice) for (View v = this; v != null && !(v.lab$measureDirty && v != this); v = v.mParent instanceof View ? (View) v.mParent : null) v.lab$measureDirty = true;
     }
@@ -609,7 +614,14 @@ public class View implements Drawable.Callback {
     }
     protected void onLayout(boolean changed, int l, int t, int r, int b) {}
     protected void onSizeChanged(int w, int h, int ow, int oh) {}
-    public void requestLayout() { lab$layoutNeeded = true; lab$measureDirty = true; if (mParent != null) mParent.requestLayout(); else if (lab$attached || this == Droid.screen) Droid.requestLayout(); }
+    public void requestLayout() {
+        // as Android: a request made by a view while the window's pass is measuring it, or made on its way up through
+        // such a view (a menu bar setting its items' padding in onMeasure), is absorbed by that pass. Without this a
+        // view that sets the same two paddings in turn each measure laid the window out again every frame while idle.
+        if (lab$inMeasure) { lab$layoutNeeded = true; return; }
+        lab$layoutNeeded = true; lab$measureDirty = true;
+        if (mParent != null) mParent.requestLayout(); else if (lab$attached || this == Droid.screen) Droid.requestLayout();
+    }
     public void forceLayout() { lab$layoutNeeded = true; lab$measureDirty = true; }
     public void addOnLayoutChangeListener(OnLayoutChangeListener l) { if (mLayoutListeners == null) mLayoutListeners = new ArrayList<OnLayoutChangeListener>(); mLayoutListeners.add(l); }
     public void removeOnLayoutChangeListener(OnLayoutChangeListener l) { if (mLayoutListeners != null) mLayoutListeners.remove(l); }

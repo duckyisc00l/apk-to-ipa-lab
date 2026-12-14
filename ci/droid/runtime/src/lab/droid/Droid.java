@@ -227,6 +227,8 @@ public final class Droid {
         String key = k.toString(); Integer v = layoutTrace.get(key); layoutTrace.put(key, v == null ? 1 : v + 1);
     }
     public static boolean layoutPending() { return layoutPending; }
+    /** inside layoutNow (views being measured in it absorb their own layout requests, as on Android) */
+    public static int inLayoutPass;
     /** views measured for the first time in this layout pass */
     public static int freshMeasures;
     /** this pass measures twice (a new window): new views mark their path to be measured again */
@@ -270,6 +272,7 @@ public final class Droid {
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();
         long t0 = System.nanoTime();
+        inLayoutPass++;
         try {
             freshMeasures = 0;
             boolean newWindow = false;   // an activity's or dialog's root, shown for the first time
@@ -285,6 +288,7 @@ public final class Droid {
             screen.layout(0, 0, w, h);
             android.view.ViewTreeObserver.lab$afterLayout();
         } catch (Throwable t) { report("layout", t); }
+        finally { inLayoutPass--; }
         long dt = System.nanoTime() - t0; layoutPasses++; layoutNs += dt; if (dt > layoutNsMax) layoutNsMax = dt;
     }
 
