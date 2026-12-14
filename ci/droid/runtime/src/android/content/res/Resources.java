@@ -31,7 +31,7 @@ public class Resources {
         mConfig.smallestScreenWidthDp = Math.min(mConfig.screenWidthDp, mConfig.screenHeightDp);
         mConfig.densityDpi = mMetrics.densityDpi;
     }
-    private String[] name(int id) { String[] n = Droid.res.name(id); if (n == null) n = Droid.res.androidName(id); if (n == null) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id)); return n; }
+    private String[] name(int id) { String[] n = Droid.res.name(id); if (n == null) n = Droid.res.androidName(id); if (n == null) { String f = lab.droid.Framework.name(id); int i = f == null ? -1 : f.indexOf('/'); if (i > 0) n = new String[] { f.substring(0, i), f.substring(i + 1) }; } if (n == null) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id)); return n; }
 
     public String getString(int id) { String s = Droid.res.string(id); if (s == null) { name(id); return ""; } return s; }
     public String getString(int id, Object... args) { return String.format(getString(id), args); }
@@ -65,13 +65,13 @@ public class Resources {
     public float getFloat(int id) { Object v = Droid.res.resolve(lab$ref(id)); return v == null ? 0 : Float.parseFloat(v.toString()); }
     public int getInteger(int id) { name(id); return Droid.res.integer(id); }
     public boolean getBoolean(int id) { name(id); return Droid.res.bool(id); }
-    public Drawable getDrawable(int id) {
-        String ref = lab$ref(id); Drawable d = Drawables.from(ref);
+    public Drawable getDrawable(int id) { return getDrawable(id, null); }
+    public Drawable getDrawable(int id, Theme t) {
+        String ref = lab$ref(id); Drawable d = Drawables.from(ref, t == null ? null : t.lab$style);
         // the platform's own drawables (selectors, dividers) aren't bundled: stand in a clear one rather than crash
         if (d == null && ref != null && ref.startsWith("@android:")) { Droid.missing("framework drawable " + ref); return new android.graphics.drawable.ColorDrawable(0); }
         if (d == null) throw new NotFoundException("Drawable " + ref); return d;
     }
-    public Drawable getDrawable(int id, Theme t) { return getDrawable(id); }
     public Drawable getDrawableForDensity(int id, int density) { return getDrawable(id); }
     public int getIdentifier(String name, String defType, String defPackage) {
         String n = name; int c = n.indexOf(':'); if (c >= 0) n = n.substring(c + 1);
@@ -86,8 +86,42 @@ public class Resources {
     public String getResourceTypeName(int id) { return name(id)[0]; }
     public String getResourcePackageName(int id) { name(id); return Droid.res.pkg; }
     public DisplayMetrics getDisplayMetrics() { lab$refresh(); return mMetrics; }
-    public Configuration getConfiguration() { lab$refresh(); return mConfig; }
-    @Deprecated public void updateConfiguration(Configuration c, DisplayMetrics m) {}
+    public Configuration getConfiguration() { lab$refresh(); if (lab$over != null) lab$applyOver(); return mConfig; }
+    private Configuration lab$over;
+    /** a Resources answering the same values with some of the configuration overridden (night mode, font scale,
+     *  language) as a context's override configuration asks */
+    public Resources lab$withOverride(Configuration over) {
+        Resources r = new Resources(); r.mAssets = mAssets;
+        Configuration o = new Configuration(over);
+        if (lab$over != null) { Configuration base = new Configuration(lab$over); if (over.fontScale <= 0) o.fontScale = base.fontScale; }
+        r.lab$over = o;
+        return r;
+    }
+    private void lab$applyOver() {
+        // as Configuration.updateFrom: the type and night parts each apply only when set (0 = undefined); -1 is
+        // AppCompat's probe for an uncached context and overrides nothing
+        int ui = lab$over.uiMode;
+        if (ui != -1 && ui != 0) {
+            int cur = mConfig.uiMode;
+            if ((ui & Configuration.UI_MODE_TYPE_MASK) != 0) cur = (cur & ~Configuration.UI_MODE_TYPE_MASK) | (ui & Configuration.UI_MODE_TYPE_MASK);
+            if ((ui & Configuration.UI_MODE_NIGHT_MASK) != 0) cur = (cur & ~Configuration.UI_MODE_NIGHT_MASK) | (ui & Configuration.UI_MODE_NIGHT_MASK);
+            mConfig.uiMode = cur;
+        }
+        if (lab$over.fontScale > 0) mConfig.fontScale = lab$over.fontScale;
+        if (lab$over.locale != null) mConfig.locale = lab$over.locale;
+    }
+    /** as Android, the configuration these resources answer changes (AppCompat's night mode for an activity that handles
+     *  uiMode itself; locale changers). Only the parts an app can choose are kept: night and type, font scale, language. */
+    @Deprecated public void updateConfiguration(Configuration c, DisplayMetrics m) {
+        if (c == null) return;
+        Configuration cur = new Configuration(getConfiguration());   // only what the caller changed sticks, so a copy-and-set-locale
+        Configuration o = lab$over != null ? new Configuration(lab$over) : new Configuration();
+        if (lab$over == null) { o.uiMode = 0; o.fontScale = 0; o.locale = null; }
+        if (c.uiMode != 0 && c.uiMode != -1 && c.uiMode != cur.uiMode) o.uiMode = c.uiMode;   // doesn't pin day/night or text size
+        if (c.fontScale > 0 && c.fontScale != cur.fontScale) o.fontScale = c.fontScale;
+        if (c.locale != null && !c.locale.equals(cur.locale)) o.locale = c.locale;
+        lab$over = o;
+    }
     public AssetManager getAssets() { if (mAssets == null) mAssets = new AssetManager(); return mAssets; }
     public InputStream openRawResource(int id) {
         String[] n = name(id);
@@ -104,19 +138,36 @@ public class Resources {
         String[] n = name(id); String ref = (Droid.res.name(id) == null ? "@android:" : "@") + n[0] + "/" + n[1];
         Object v = Droid.res.resolve(ref); String vs = v == null ? null : v.toString();
         out.string = vs; out.resourceId = id; out.type = TypedValue.TYPE_STRING; out.assetCookie = 1;
-        if (vs == null) return;
+        if (vs == null) { out.type = TypedValue.TYPE_NULL; out.data = 0; return; }
         if (vs.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(vs); return; }
         if (vs.equals("true") || vs.equals("false")) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = vs.equals("true") ? 1 : 0; return; }
         if (vs.matches("-?[0-9]+")) { try { out.data = Integer.parseInt(vs); out.type = TypedValue.TYPE_INT_DEC; } catch (NumberFormatException e) {} return; }
         if (vs.matches("-?[0-9.]+(dp|dip|sp|px)")) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(vs)); out.lab$px = Droid.res.dimen(vs); }
     }
-    public android.graphics.Typeface getFont(int id) { return android.graphics.Typeface.DEFAULT; }
+    public android.graphics.Typeface getFont(int id) { String[] n = name(id); if (n == null || !n[0].equals("font")) throw new NotFoundException("font #0x" + Integer.toHexString(id)); return android.graphics.Typeface.lab$fromRes(n[1]); }
     /** a pull parser over a bundled XML resource (layout, menu, xml, anim, animator, transition...) */
     private XmlResourceParser lab$parser(int id, String what) {
         String[] n = Droid.res.name(id);
         if (n == null) throw new NotFoundException(what + " #0x" + Integer.toHexString(id));
         Object t = n[0].equals("layout") ? Droid.res.layouts.get(n[1]) : Droid.res.xml.get(n[0] + "/" + n[1]);
         if (t == null && (n[0].equals("drawable") || n[0].equals("color") || n[0].equals("mipmap"))) t = Droid.res.drawable(n[1]);
+        // a vector drawn to a picture at build time: its own XML, for code that parses it (Compose vectorResource)
+        if (t instanceof java.util.Map && ((java.util.Map<?, ?>) t).get("tag") == null && ((java.util.Map<?, ?>) t).get("tree") != null) t = Droid.res.vectorTree(t);
+        if (t == null && n[0].equals("color")) {
+            // a plain colour value read as a colour list (ResourcesCompat on a theme-dependent colour): one item, as Android's own list for it
+            Object v = Droid.res.resolve("@color/" + n[1]);
+            // a colour kept as a theme attribute or another colour's alias: its value now, as Android resolves it
+            if (!(v instanceof String && ((String) v).startsWith("#"))) {
+                try { v = String.format("#%08x", Droid.res.colorOf(Droid.res.throughAttrs(v instanceof String ? (String) v : "@color/" + n[1]))); }
+                catch (RuntimeException e) { Droid.log("droid-missing: colour " + n[1] + " (" + v + ") read as a colour list"); }
+            }
+            if (v instanceof String && ((String) v).startsWith("#")) {
+                java.util.Map<String, Object> item = new java.util.HashMap<String, Object>(), attrs = new java.util.HashMap<String, Object>(), sel = new java.util.HashMap<String, Object>();
+                attrs.put("android:color", v); item.put("tag", "item"); item.put("attrs", attrs);
+                sel.put("tag", "selector"); sel.put("children", java.util.Collections.singletonList(item));
+                t = sel;
+            }
+        }
         if (!(t instanceof java.util.Map) || ((java.util.Map<?, ?>) t).get("tag") == null) throw new NotFoundException(what + " " + n[0] + "/" + n[1] + " is not a bundled XML file");
         @SuppressWarnings("unchecked") java.util.Map<String, Object> m = (java.util.Map<String, Object>) t;
         return new lab.droid.TreeParser(m, n[0] + "/" + n[1]);
@@ -126,6 +177,8 @@ public class Resources {
     public XmlResourceParser getAnimation(int id) { return lab$parser(id, "anim"); }
     public final Theme newTheme() { return new Theme(); }
     public final void flushLayoutCache() {}
+
+    public TypedArray obtainAttributes(android.util.AttributeSet set, int[] attrs) { return TypedArray.lab$plain(this, Attrs.of(set), attrs); }
 
     public final class Theme {
         public String lab$style;
@@ -149,11 +202,12 @@ public class Resources {
             if (an == null) return false;
             Object raw = lab$attr(an); if (raw == null) return false;
             String s = raw.toString();
+            if (s.startsWith("?")) { String t = Droid.res.throughAttrs(s); if (t == null) return false; s = t; }
             out.resourceId = Droid.res.refId(s);
             Object v = Droid.res.resolve(s);
             out.string = v == null ? s : v.toString();
-            if (v != null && v.toString().startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(v.toString()); }
-            else if (v != null && (v.toString().endsWith("dp") || v.toString().endsWith("sp") || v.toString().endsWith("px") || v.toString().endsWith("dip"))) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(v)); out.lab$px = Droid.res.dimen(v); }
+            if (v != null && v.toString().startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(v.toString()); if (out.resourceId == 0) out.resourceId = Droid.res.literalColorId(v.toString()); }   // a literal colour (a theme's, or a framework one this bundle has no id for) gets an id of its own
+            else if (v != null && (v.toString().endsWith("dp") || v.toString().endsWith("sp") || v.toString().endsWith("px") || v.toString().endsWith("dip"))) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(v)); out.lab$px = Droid.res.dimen(v); if (out.resourceId == 0) out.resourceId = Droid.res.literalId("dimen", v.toString()); }
             else if ("true".equals(String.valueOf(v)) || "false".equals(String.valueOf(v))) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = "true".equals(String.valueOf(v)) ? 1 : 0; }
             else if (resolveRefs && v != null && s.matches("^@(android:)?string/.+")) { out.type = TypedValue.TYPE_STRING; out.data = 0; }
             else if (resolveRefs && v != null && s.matches("^@(android:)?integer/.+") && v.toString().matches("-?\\d+")) { out.type = TypedValue.TYPE_INT_DEC; out.data = Integer.parseInt(v.toString()); }
@@ -166,7 +220,9 @@ public class Resources {
          *  path, e.g. Material's motion easing reads ?attr/motionEasing* that way. */
         private String lab$fileRef(String ref) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("^@(?:android:)?(interpolator|anim|animator|xml|layout|menu|transition|raw|font|navigation)/(.+)$").matcher(ref);
-            return m.find() ? "res/" + m.group(1) + "/" + m.group(2) + ".xml" : null;
+            if (!m.find()) return null;
+            String file = Res.str(Res.map(Droid.res.xml.get("files")).get(m.group(1) + "/" + m.group(2)));   // a font file keeps its own name (.ttf, .otf)
+            return file != null && !file.endsWith(".xml") ? file : "res/" + m.group(1) + "/" + m.group(2) + ".xml";
         }
         public Resources getResources() { return Resources.this; }
         public Drawable getDrawable(int id) { return Resources.this.getDrawable(id); }

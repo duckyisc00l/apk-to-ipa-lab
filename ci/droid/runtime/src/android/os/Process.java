@@ -10,6 +10,7 @@ public class Process {
     public static UserHandle myUserHandle() { return UserHandle.lab$me(); }
     public static boolean is64Bit() { return true; }
     public static boolean isIsolated() { return false; }
+    public static boolean isSdkSandbox() { return false; }
     public static long getElapsedCpuTime() { return SystemClock.elapsedRealtime(); }
     public static long getStartElapsedRealtime() { return 0; }
     public static long getStartUptimeMillis() { return 0; }

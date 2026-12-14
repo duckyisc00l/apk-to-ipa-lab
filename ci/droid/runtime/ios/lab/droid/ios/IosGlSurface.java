@@ -1,7 +1,7 @@
 package lab.droid.ios;
 
 import lab.droid.Droid;
-import lab.droid.gl.GlPlatform;
+import lab.droid.Extras;
 import org.robovm.apple.coreanimation.CAEAGLLayer;
 import org.robovm.apple.coregraphics.CGRect;
 import org.robovm.apple.opengles.EAGLContext;
@@ -11,15 +11,15 @@ import org.robovm.apple.opengles.EAGLRenderingAPI;
  * An EGL surface on iPhone: a framebuffer whose colour buffer is a CAEAGLLayer (window) or a plain renderbuffer
  * (pbuffer), with depth and stencil as asked. iOS has no default framebuffer, so this one stands in for framebuffer 0.
  */
-final class IosGlSurface implements GlPlatform.GlSurface {
+final class IosGlSurface implements Extras.GlSurface {
     private static final int FB = 0x8D40, RB = 0x8D41, COLOR0 = 0x8CE0, DEPTH = 0x8D00, STENCIL = 0x8D20;
     private static final int RB_W = 0x8D42, RB_H = 0x8D43, D24S8 = 0x88F0, D16 = 0x81A5, RGBA8 = 0x8058;
-    final IosGlPlatform ex; final IosGlPlatform.GlView view; final CAEAGLLayer layer; final int depth, stencil;
+    final IosExtras ex; final IosExtras.GlView view; final CAEAGLLayer layer; final int depth, stencil;
     private EAGLContext ctx; private boolean es1;
     private int fbo, color, ds, w, h, layerW, layerH;
     private volatile boolean released;
 
-    IosGlSurface(IosGlPlatform ex, IosGlPlatform.GlView view, CAEAGLLayer layer, int w, int h, int depth, int stencil) {
+    IosGlSurface(IosExtras ex, IosExtras.GlView view, CAEAGLLayer layer, int w, int h, int depth, int stencil) {
         this.ex = ex; this.view = view; this.layer = layer; this.w = w; this.h = h; this.depth = depth; this.stencil = stencil;
     }
     public int width() { return w; }

@@ -15,6 +15,7 @@ public final class ObjectAnimator extends ValueAnimator {
     public static <T> ObjectAnimator ofInt(T target, Property<T, Integer> prop, int... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofInt(prop, v)); return a; }
     public static ObjectAnimator ofArgb(Object target, String prop, int... v) { ObjectAnimator a = ofInt(target, prop, v); a.setEvaluator(ArgbEvaluator.getInstance()); return a; }
     public static <T> ObjectAnimator ofArgb(T target, Property<T, Integer> prop, int... v) { ObjectAnimator a = ofInt(target, prop, v); a.setEvaluator(ArgbEvaluator.getInstance()); return a; }
+    @SafeVarargs public static <T, V> ObjectAnimator ofObject(T target, Property<T, V> prop, TypeEvaluator<V> e, V... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofObject(prop, e, v)); return a; }
     public static ObjectAnimator ofObject(Object target, String prop, TypeEvaluator e, Object... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofObject(prop, e, v)); return a; }
     public static ObjectAnimator ofPropertyValuesHolder(Object target, PropertyValuesHolder... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(v); return a; }
     public void setPropertyName(String n) { if (mValues != null && mValues.length > 0) mValues[0].setPropertyName(n); }
@@ -47,15 +48,31 @@ public final class ObjectAnimator extends ValueAnimator {
             Object v = p.valueAt(f);
             try {
                 if (p.mProperty != null) { p.mProperty.set(mTarget, v); continue; }
-                String n = p.mName; String setter = "set" + Character.toUpperCase(n.charAt(0)) + n.substring(1);
-                Method m = null;
-                for (Method x : mTarget.getClass().getMethods()) if (x.getName().equals(setter) && x.getParameterTypes().length == 1) { m = x; break; }
+                String n = p.mName;
+                if (n == null || n.isEmpty()) continue;   // a holder with no name and no Property animates nothing (as Android)
+                Method m = lab$setter(mTarget.getClass(), n);
                 if (m == null) { Droid.missing("ObjectAnimator property " + n + " on " + mTarget.getClass().getName()); continue; }
                 Class<?> t = m.getParameterTypes()[0];
                 if (t == float.class) m.invoke(mTarget, ((Number) v).floatValue());
                 else if (t == int.class) m.invoke(mTarget, ((Number) v).intValue());
                 else m.invoke(mTarget, v);
             } catch (Throwable e) { Droid.missing("ObjectAnimator " + p.mName + ": " + e); }
+        }
+    }
+    // the setter per class and name, found once: looking through every method each frame cost far more than the frame
+    private static final java.util.Map<Class<?>, java.util.Map<String, Method>> SETTERS = new java.util.HashMap<Class<?>, java.util.Map<String, Method>>();
+    private static final Method NONE; static { Method x = null; try { x = Object.class.getMethod("hashCode"); } catch (NoSuchMethodException e) { } NONE = x; }
+    private static Method lab$setter(Class<?> c, String n) {
+        synchronized (SETTERS) {
+            java.util.Map<String, Method> byName = SETTERS.get(c);
+            if (byName == null) { byName = new java.util.HashMap<String, Method>(); SETTERS.put(c, byName); }
+            Method m = byName.get(n);
+            if (m == null) {
+                String setter = "set" + Character.toUpperCase(n.charAt(0)) + n.substring(1);
+                for (Method x : c.getMethods()) if (x.getName().equals(setter) && x.getParameterTypes().length == 1) { m = x; break; }
+                byName.put(n, m == null ? NONE : m);
+            }
+            return m == NONE ? null : m;
         }
     }
     @Override public ObjectAnimator clone() { return (ObjectAnimator) super.clone(); }

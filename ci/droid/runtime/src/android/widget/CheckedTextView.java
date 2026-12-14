@@ -23,5 +23,9 @@ public class CheckedTextView extends TextView implements Checkable {
     public void setCheckMarkDrawable(int r) {}
     public void setCheckMarkDrawable(Drawable d) {}
     public Drawable getCheckMarkDrawable() { return null; }
-    public void setCheckMarkTintList(android.content.res.ColorStateList t) {}
+    private android.content.res.ColorStateList mCheckTint; private android.graphics.PorterDuff.Mode mCheckTintMode;
+    public void setCheckMarkTintList(android.content.res.ColorStateList t) { mCheckTint = t; }
+    public android.content.res.ColorStateList getCheckMarkTintList() { return mCheckTint; }
+    public void setCheckMarkTintMode(android.graphics.PorterDuff.Mode m) { mCheckTintMode = m; }
+    public android.graphics.PorterDuff.Mode getCheckMarkTintMode() { return mCheckTintMode; }
 }

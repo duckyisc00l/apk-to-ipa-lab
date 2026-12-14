@@ -2,6 +2,7 @@ package android.view;
 
 /** A touch event. Up to 10 fingers; coordinates in the view's own pixels. */
 public final class MotionEvent extends InputEvent {
+    public static final android.os.Parcelable.Creator<MotionEvent> CREATOR = new android.os.Parcel.lab$Ref<MotionEvent>(MotionEvent.class);
     public static final int ACTION_MASK = 0xff, ACTION_DOWN = 0, ACTION_UP = 1, ACTION_MOVE = 2, ACTION_CANCEL = 3, ACTION_OUTSIDE = 4, ACTION_POINTER_DOWN = 5,
             ACTION_POINTER_UP = 6, ACTION_HOVER_MOVE = 7, ACTION_SCROLL = 8, ACTION_HOVER_ENTER = 9, ACTION_HOVER_EXIT = 10, ACTION_BUTTON_PRESS = 11, ACTION_BUTTON_RELEASE = 12,
             ACTION_POINTER_INDEX_MASK = 0xff00, ACTION_POINTER_INDEX_SHIFT = 8, ACTION_POINTER_ID_MASK = 0xff00, ACTION_POINTER_ID_SHIFT = 8,
@@ -38,6 +39,8 @@ public final class MotionEvent extends InputEvent {
     public static MotionEvent lab$multi(long down, long time, int action, float[] xs, float[] ys, int[] ids, int count) { MotionEvent e = new MotionEvent(); e.mDown = down; e.mTime = time; e.mAction = action; e.mCount = Math.min(10, count); for (int i = 0; i < e.mCount; i++) { e.mX[i] = xs[i]; e.mY[i] = ys[i]; e.mIds[i] = ids[i]; } return e; }
     public void recycle() {}
     public final int getAction() { return mAction; }
+    public static final int CLASSIFICATION_NONE = 0, CLASSIFICATION_AMBIGUOUS_GESTURE = 1, CLASSIFICATION_DEEP_PRESS = 2, CLASSIFICATION_TWO_FINGER_SWIPE = 3, CLASSIFICATION_MULTI_FINGER_SWIPE = 4, CLASSIFICATION_PINCH = 5;
+    public int getClassification() { return CLASSIFICATION_NONE; }
     public final int getActionMasked() { return mAction & ACTION_MASK; }
     public final int getActionIndex() { return (mAction & ACTION_POINTER_INDEX_MASK) >> ACTION_POINTER_INDEX_SHIFT; }
     public final void setAction(int a) { mAction = a; }
@@ -80,6 +83,14 @@ public final class MotionEvent extends InputEvent {
     public final float getXPrecision() { return 1; }
     public final float getYPrecision() { return 1; }
     public final int getHistorySize() { return 0; }
+    public final float getHistoricalPressure(int pos) { return getPressure(); }
+    public final float getHistoricalPressure(int i, int pos) { return getPressure(i); }
+    public final float getHistoricalSize(int pos) { return getSize(); }
+    public final float getHistoricalSize(int i, int pos) { return getSize(i); }
+    public final float getHistoricalTouchMajor(int pos) { return getTouchMajor(); }
+    public final float getHistoricalTouchMajor(int i, int pos) { return getTouchMajor(i); }
+    public final float getHistoricalOrientation(int pos) { return getOrientation(); }
+    public final void getHistoricalPointerCoords(int i, int pos, PointerCoords out) { getPointerCoords(i, out); }
     public final float getHistoricalX(int pos) { return getX(); }
     public final float getHistoricalY(int pos) { return getY(); }
     public final float getHistoricalX(int i, int pos) { return getX(i); }

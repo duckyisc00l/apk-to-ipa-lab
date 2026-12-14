@@ -25,10 +25,10 @@ public abstract class Drawable {
     public abstract int getOpacity();
     public int getAlpha() { return mAlpha; }
     protected void lab$alpha(int a) { mAlpha = a; }
-    public void setColorFilter(int color, PorterDuff.Mode mode) { lab$tint = color; setColorFilter(new PorterDuffColorFilter(color, mode)); }
+    public void setColorFilter(int color, PorterDuff.Mode mode) { boolean ch = lab$tint != color; lab$tint = color; setColorFilter(new PorterDuffColorFilter(color, mode)); if (ch) invalidateSelf(); }
     public ColorFilter getColorFilter() { return mColorFilter; }
-    public void clearColorFilter() { lab$tint = 0; setColorFilter(null); }
-    public void setTint(int tint) { lab$tint = tint; }
+    public void clearColorFilter() { boolean ch = lab$tint != 0; lab$tint = 0; setColorFilter(null); if (ch) invalidateSelf(); }
+    public void setTint(int tint) { if (lab$tint != tint) { lab$tint = tint; invalidateSelf(); } }
     /** the tint the native side should paint this drawable's image with, 0 = none */
     public int lab$tintColor() { return lab$tint; }
     private boolean lab$filterTinted;
@@ -76,7 +76,9 @@ public abstract class Drawable {
     public void setFilterBitmap(boolean f) {}
     public boolean isFilterBitmap() { return true; }
     public void setHotspot(float x, float y) {}
-    public void setHotspotBounds(int l, int t, int r, int b) {}
+    private android.graphics.Rect lab$hotspot;
+    public void setHotspotBounds(int l, int t, int r, int b) { if (lab$hotspot == null) lab$hotspot = new android.graphics.Rect(); lab$hotspot.set(l, t, r, b); }
+    public void getHotspotBounds(android.graphics.Rect out) { out.set(lab$hotspot != null ? lab$hotspot : getBounds()); }
     public boolean setLayoutDirection(int d) { return false; }
     public int getLayoutDirection() { return 0; }
     public int getChangingConfigurations() { return 0; }

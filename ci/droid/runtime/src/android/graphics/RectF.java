@@ -1,6 +1,7 @@
 package android.graphics;
 
 public class RectF implements android.os.Parcelable {
+    public static final android.os.Parcelable.Creator<RectF> CREATOR = new android.os.Parcel.lab$Ref<RectF>(RectF.class);
     public float left, top, right, bottom;
     public RectF() {}
     public RectF(float l, float t, float r, float b) { left = l; top = t; right = r; bottom = b; }
@@ -35,5 +36,5 @@ public class RectF implements android.os.Parcelable {
     public int hashCode() { return Float.floatToIntBits(left) * 31 + Float.floatToIntBits(top) * 17 + Float.floatToIntBits(right) * 7 + Float.floatToIntBits(bottom); }
     public String toString() { return "RectF(" + left + ", " + top + ", " + right + ", " + bottom + ")"; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

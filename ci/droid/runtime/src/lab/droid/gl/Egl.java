@@ -6,11 +6,11 @@ import java.util.*;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import lab.droid.Droid;
-
+import lab.droid.Extras;
 
 /**
  * EGL for the runtime: one display, a fixed set of configs (8888 / 888 / 565 colour, depth 0/16/24, stencil 0/8, 0 or 4x
- * multisampling) and contexts and surfaces made by the platform (GlPlatform). EGL10 (javax.microedition.khronos.egl),
+ * multisampling) and contexts and surfaces made by the platform (Extras). EGL10 (javax.microedition.khronos.egl),
  * EGL14 (android.opengl) and GLSurfaceView all sit on this, so an app's own EGL code and its GLSurfaceView behave alike.
  */
 public final class Egl {
@@ -45,8 +45,8 @@ public final class Egl {
     }
     public static final class Ctx { public final int version; final Object platform; final Config config; boolean destroyed; Ctx(int v, Object p, Config c) { version = v; platform = p; config = c; } }
     public static final class Surf {
-        public final Config config; final GlPlatform.GlSurface s; final boolean window; final int pw, ph; boolean destroyed;
-        Surf(Config c, GlPlatform.GlSurface s, boolean window, int w, int h) { config = c; this.s = s; this.window = window; pw = w; ph = h; }
+        public final Config config; final Extras.GlSurface s; final boolean window; final int pw, ph; boolean destroyed;
+        Surf(Config c, Extras.GlSurface s, boolean window, int w, int h) { config = c; this.s = s; this.window = window; pw = w; ph = h; }
         public int width() { return s != null ? s.width() : pw; }
         public int height() { return s != null ? s.height() : ph; }
     }
@@ -66,7 +66,7 @@ public final class Egl {
     static boolean fail(int code) { ERROR.set(code); return false; }
     static boolean ok() { ERROR.set(EGL14.EGL_SUCCESS); return true; }
     public static int error() { Integer e = ERROR.get(); ERROR.set(EGL14.EGL_SUCCESS); return e == null ? EGL14.EGL_SUCCESS : e; }
-    static GlPlatform ex() { return GlPlatform.Holder.platform; }
+    static Extras ex() { return Extras.Holder.extras; }
 
     public static String queryString(int name) {
         ok();
@@ -129,7 +129,7 @@ public final class Egl {
     public static Ctx createContext(Config c, Ctx share, int[] attribs, int off) {
         int version = attr(attribs, off, EGL14.EGL_CONTEXT_CLIENT_VERSION, 1);
         if (version < 1 || version > 3) { fail(EGL14.EGL_BAD_ATTRIBUTE); return null; }
-        GlPlatform e = ex();
+        Extras e = ex();
         Object p = e == null ? new Object() : e.glContext(version, share == null ? null : share.platform);
         if (p == null && version == 3) p = e.glContext(2, share == null ? null : share.platform);   // older GPUs: ES 2 is all there is
         if (p == null) { fail(EGL14.EGL_BAD_MATCH); return null; }
@@ -140,7 +140,7 @@ public final class Egl {
         if (c == null || c.destroyed) return fail(EGL14.EGL_BAD_CONTEXT);
         c.destroyed = true;
         Object[] cur = CURRENT.get();
-        if (cur == null || cur[0] != c) { GlPlatform e = ex(); if (e != null) e.glDestroyContext(c.platform); }
+        if (cur == null || cur[0] != c) { Extras e = ex(); if (e != null) e.glDestroyContext(c.platform); }
         return ok();
     }
 
@@ -154,9 +154,9 @@ public final class Egl {
     public static Surf createWindow(final Config c, Object nativeWindow) {
         final View v = viewOf(nativeWindow);
         if (v == null) { Droid.missing("EGL window surface on " + (nativeWindow == null ? "null" : nativeWindow.getClass().getName())); fail(EGL14.EGL_BAD_NATIVE_WINDOW); return null; }
-        final GlPlatform e = ex();
+        final Extras e = ex();
         if (e == null) { ok(); return new Surf(c, null, true, v.getWidth(), v.getHeight()); }
-        final GlPlatform.GlSurface[] s = new GlPlatform.GlSurface[1];
+        final Extras.GlSurface[] s = new Extras.GlSurface[1];
         onMain(new Runnable() { public void run() { s[0] = e.glWindow(v, c.depth, c.stencil, c.samples); } });
         if (s[0] == null) { fail(EGL14.EGL_BAD_ALLOC); return null; }
         ok();
@@ -164,8 +164,8 @@ public final class Egl {
     }
     public static Surf createPbuffer(Config c, int[] attribs, int off) {
         int w = Math.max(1, attr(attribs, off, EGL14.EGL_WIDTH, 1)), h = Math.max(1, attr(attribs, off, EGL14.EGL_HEIGHT, 1));
-        GlPlatform e = ex();
-        GlPlatform.GlSurface s = e == null ? null : e.glOffscreen(w, h, c.depth, c.stencil);
+        Extras e = ex();
+        Extras.GlSurface s = e == null ? null : e.glOffscreen(w, h, c.depth, c.stencil);
         if (e != null && s == null) { fail(EGL14.EGL_BAD_ALLOC); return null; }
         ok();
         return new Surf(c, s, false, w, h);
@@ -179,12 +179,12 @@ public final class Egl {
     public static boolean makeCurrent(Surf draw, Surf read, Ctx ctx) {
         if (ctx == null) {   // release
             CURRENT.remove();
-            GlPlatform e = ex(); if (e != null) e.glMakeCurrent(null, null);
+            Extras e = ex(); if (e != null) e.glMakeCurrent(null, null);
             return ok();
         }
         if (ctx.destroyed) return fail(EGL14.EGL_BAD_CONTEXT);
         if (draw != null && draw.destroyed) return fail(EGL14.EGL_BAD_SURFACE);
-        GlPlatform e = ex();
+        Extras e = ex();
         if (e != null && !e.glMakeCurrent(ctx.platform, draw == null ? null : draw.s)) return fail(EGL14.EGL_BAD_ALLOC);
         CURRENT.set(new Object[] { ctx, draw, read == null ? draw : read });
         return ok();

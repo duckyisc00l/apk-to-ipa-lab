@@ -68,6 +68,6 @@ public class Fragment implements ComponentCallbacks2, View.OnCreateContextMenuLi
     public void onLowMemory() {}
     public void onTrimMemory(int l) {}
     public void registerForContextMenu(View v) {}
-    public static class SavedState implements android.os.Parcelable { public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) {} }
+    public static class SavedState implements android.os.Parcelable { public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); } }
     public static class InstantiationException extends RuntimeException { public InstantiationException(String m, Exception e) { super(m, e); } }
 }

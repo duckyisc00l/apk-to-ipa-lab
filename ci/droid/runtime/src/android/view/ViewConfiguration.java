@@ -16,6 +16,8 @@ public class ViewConfiguration {
     public int getScaledWindowTouchSlop() { return px(16); }
     public int getScaledMinimumFlingVelocity() { return px(50); }
     public int getScaledMaximumFlingVelocity() { return px(8000); }
+    public int getScaledMinimumFlingVelocity(int inputDeviceId, int axis, int source) { return getScaledMinimumFlingVelocity(); }
+    public int getScaledMaximumFlingVelocity(int inputDeviceId, int axis, int source) { return getScaledMaximumFlingVelocity(); }
     public int getScaledMinimumScalingSpan() { return px(170); }
     public int getScaledEdgeSlop() { return px(12); }
     public int getScaledFadingEdgeLength() { return px(12); }

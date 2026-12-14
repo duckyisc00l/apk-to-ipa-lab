@@ -55,6 +55,22 @@ final class CgCanvas implements NCanvas {
         g.setLineCap(CGLineCap.Round); g.setLineJoin(CGLineJoin.Round);
         paint(argb, close ? style : 1, sw);
     }
+    public void clipPaths(float[] xy, int[] ends, int count, boolean evenOdd) {
+        g.beginPath();
+        for (int k = 0, i = 0; k < count; k++) {
+            int e = ends[k]; if (e <= i) continue;
+            g.moveToPoint(xy[i * 2], xy[i * 2 + 1]); for (int j = i + 1; j < e; j++) g.addLineToPoint(xy[j * 2], xy[j * 2 + 1]); g.closePath(); i = e;
+        }
+        if (evenOdd) g.evenOddClip(); else g.clip();
+    }
+    public void fillPaths(float[] xy, int[] ends, int count, boolean evenOdd, int argb) {
+        g.beginPath();
+        for (int k = 0, i = 0; k < count; k++) {
+            int e = ends[k]; if (e <= i) continue;
+            g.moveToPoint(xy[i * 2], xy[i * 2 + 1]); for (int j = i + 1; j < e; j++) g.addLineToPoint(xy[j * 2], xy[j * 2 + 1]); g.closePath(); i = e;
+        }
+        color(argb, true); if (evenOdd) g.evenOddFillPath(); else g.fillPath();
+    }
     public void arc(float l, float t, float r, float b, float start, float sweep, boolean center, int argb, int style, float sw) {
         float cx = (l + r) / 2, cy = (t + b) / 2, rx = (r - l) / 2, ry = (b - t) / 2;
         g.saveGState(); g.translateCTM(cx, cy); g.scaleCTM(1, ry / Math.max(rx, 0.001f));
@@ -66,36 +82,83 @@ final class CgCanvas implements NCanvas {
         g.restoreGState();
     }
 
-    // ---- text: Roboto (bundled), like Android; missing glyphs fall back through iOS's font cascade ----
-    // fonts, attribute sets and line widths are asked for over and over while lists lay out and draw: each costs a
-    // trip into UIKit, so keep them (bounded; text sizes and colours in an app are few)
-    private static final Map<Long, UIFont> FONTS = new HashMap<Long, UIFont>();
-    private static final Map<Long, NSAttributedStringAttributes> ATTRS = new HashMap<Long, NSAttributedStringAttributes>();
-    private static long fkey(float sizePx, boolean bold, float density) { return ((long) Float.floatToIntBits(sizePx / density) << 1) | (bold ? 1 : 0); }
-    static synchronized UIFont font(float sizePx, boolean bold, float density) {
-        long k = fkey(sizePx, bold, density);
-        UIFont f = FONTS.get(k);
-        if (f != null) return f;
+    // ---- text: Roboto (bundled), like Android, and the app's own font files; missing glyphs fall back through iOS's font cascade ----
+    /** a face at one size, with the style it still lacks (a regular-only app font asked for bold) made by drawing */
+    static final class Face { final UIFont f; final boolean fakeBold, fakeItalic; Face(UIFont f, boolean b, boolean i) { this.f = f; fakeBold = b; fakeItalic = i; } }
+    private static final Map<Long, Face> FACES = new HashMap<Long, Face>();
+    private static final Map<String, String> NAMES = new HashMap<String, String>();
+    static UIFont font(float sizePx, int font, float density) { return face(sizePx, font, density).f; }
+    static Face face(float sizePx, int font, float density) {
         float pt = sizePx / density;
-        f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Regular", pt);
-        if (f == null) f = bold ? UIFont.getBoldSystemFont(pt) : UIFont.getSystemFont(pt);
-        if (FONTS.size() < 256) FONTS.put(k, f);
-        return f;
+        long key = ((long) font << 32) | (Float.floatToIntBits(pt) & 0xffffffffL);
+        synchronized (FACES) {
+            Face f = FACES.get(key);
+            if (f == null) { f = make(pt, font); if (FACES.size() > 512) FACES.clear(); FACES.put(key, f); }
+            return f;
+        }
     }
-    private static synchronized NSAttributedStringAttributes attrs(float sizePx, boolean bold, int argb, float density) {
-        long k = fkey(sizePx, bold, density) * 31 + argb;
+    private static Face make(float pt, int font) {
+        boolean bold = lab.droid.Fonts.bold(font), italic = lab.droid.Fonts.italic(font);
+        String file = lab.droid.Fonts.file(font); UIFont f = null;
+        if (file != null) { String name = psName(file); if (name != null) f = UIFont.getFont(name, pt); }
+        if (f == null) {
+            int g = lab.droid.Fonts.generic(font);
+            // Android's serif and monospace are Noto Serif and Droid Sans Mono: Georgia and Menlo are iOS's nearest
+            if (g == 3) { f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Medium", pt); if (f != null) bold = false; }
+            else if (g == 2) { f = UIFont.getFont(bold ? "Menlo-Bold" : "Menlo-Regular", pt); if (f != null) bold = false; }
+            else if (g == 1) { f = UIFont.getFont(bold ? "Georgia-Bold" : "Georgia", pt); if (f != null) bold = false; }
+            if (f == null) { f = UIFont.getFont(bold ? "Roboto-Bold" : "Roboto-Regular", pt); if (f != null) bold = false; }
+            if (f == null) { f = bold ? UIFont.getBoldSystemFont(pt) : UIFont.getSystemFont(pt); bold = false; }
+        }
+        if (bold || italic) {   // the family's own bold or italic face where it has one
+            UIFontDescriptorSymbolicTraits t = bold && italic ? UIFontDescriptorSymbolicTraits.TraitBold.set(UIFontDescriptorSymbolicTraits.TraitItalic)
+                    : bold ? UIFontDescriptorSymbolicTraits.TraitBold : UIFontDescriptorSymbolicTraits.TraitItalic;
+            UIFontDescriptor d = f.getFontDescriptor().newWithSymbolicTraits(t);
+            if (d != null) { UIFont s = UIFont.getFont(d, pt); if (s != null) { f = s; bold = false; italic = false; } }
+        }
+        return new Face(f, bold, italic);
+    }
+    /** registers an app font file with iOS once, giving its PostScript name (null if iOS can't read it) */
+    private static String psName(String file) {
+        if (NAMES.containsKey(file)) return NAMES.get(file);
+        String name = null;
+        try {
+            CGFont cg = CGFont.create(CGDataProvider.create(new java.io.File(file)));
+            if (cg != null) {
+                name = cg.getPostScriptName();
+                try { org.robovm.apple.coretext.CTFontManager.registerGraphicsFont(cg); } catch (Throwable e) { /* already registered */ }
+            }
+        } catch (Throwable e) { lab.droid.Droid.be.log("font " + new java.io.File(file).getName() + ": " + e); }
+        NAMES.put(file, name);
+        return name;
+    }
+    // attribute sets and line widths are asked for over and over while lists lay out and draw: each costs a trip into
+    // UIKit, so keep them (bounded; text sizes, faces and colours in an app are few)
+    private static final class AKey {
+        final int font, z, argb;
+        AKey(int font, float z, int argb) { this.font = font; this.z = Float.floatToIntBits(z); this.argb = argb; }
+        @Override public int hashCode() { return (font * 31 + z) * 31 + argb; }
+        @Override public boolean equals(Object o) { if (!(o instanceof AKey)) return false; AKey k = (AKey) o; return k.font == font && k.z == z && k.argb == argb; }
+    }
+    private static final Map<AKey, NSAttributedStringAttributes> ATTRS = new HashMap<AKey, NSAttributedStringAttributes>();
+    private static synchronized NSAttributedStringAttributes attrs(float sizePx, int font, int argb, float density) {
+        AKey k = new AKey(font, sizePx / density, argb);
         NSAttributedStringAttributes a = ATTRS.get(k);
         if (a == null) {
-            a = new NSAttributedStringAttributes(); a.setFont(font(sizePx, bold, density)); a.setForegroundColor(ui(argb));
+            a = new NSAttributedStringAttributes();
+            Face f = face(sizePx, font, density);
+            a.setFont(f.f); a.setForegroundColor(ui(argb));
+            if (f.fakeBold) { a.setStrokeWidth(-3.5); a.setStrokeColor(ui(argb)); }   // as Android's fake bold: fill plus a thin stroke
+            if (f.fakeItalic) a.setObliqueness(0.25);
             if (ATTRS.size() < 512) ATTRS.put(k, a);
         }
         return a;
     }
     private static final class WKey {
-        final String s; final int z; final boolean b; final int h;
-        WKey(String s, float z, boolean b) { this.s = s; this.z = Float.floatToIntBits(z); this.b = b; h = (s.hashCode() * 31 + this.z) * 2 + (b ? 1 : 0); }
+        final String s; final int z, f, h;
+        WKey(String s, float z, int f) { this.s = s; this.z = Float.floatToIntBits(z); this.f = f; h = (s.hashCode() * 31 + this.z) * 31 + f; }
         @Override public int hashCode() { return h; }
-        @Override public boolean equals(Object o) { if (!(o instanceof WKey)) return false; WKey k = (WKey) o; return k.h == h && k.z == z && k.b == b && k.s.equals(s); }
+        @Override public boolean equals(Object o) { if (!(o instanceof WKey)) return false; WKey k = (WKey) o; return k.h == h && k.z == z && k.f == f && k.s.equals(s); }
     }
     private static final Map<WKey, Float> WIDTHS = new HashMap<WKey, Float>();
     private static final Map<Integer, UIColor> COLORS = new HashMap<Integer, UIColor>();
@@ -123,7 +186,7 @@ final class CgCanvas implements NCanvas {
             // system, and doing that here runs it alongside the app's start-up instead of inside its first frame
             long tb = System.nanoTime();
             try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
-                for (boolean bold : new boolean[] { false, true }) new NSAttributedString("Ag 0123", attrs(14 * density, bold, 0xFF000000, density)).getSize();
+                for (boolean bold : new boolean[] { false, true }) new NSAttributedString("Ag 0123", attrs(14 * density, bold ? lab.droid.Fonts.BOLD : 0, 0xFF000000, density)).getSize();
                 if (IosPerf.ON) Droid.be.log("perf: warmed the main font in " + (System.nanoTime() - tb) / 1000000 + " ms (background)");
             } catch (Throwable e) { return; }
             try { Thread.sleep(Math.max(0, 4000 - (System.nanoTime() - tb) / 1000000)); } catch (InterruptedException e) { return; }
@@ -133,7 +196,7 @@ final class CgCanvas implements NCanvas {
                 for (boolean bold : new boolean[] { false, true })
                     for (int i = 0; i < WARM.length; i++) {
                         long t1 = System.nanoTime();
-                        new NSAttributedString(WARM[i], attrs(14 * density, bold, 0xFF000000, density)).getSize();
+                        new NSAttributedString(WARM[i], attrs(14 * density, bold ? lab.droid.Fonts.BOLD : 0, 0xFF000000, density)).getSize();
                         if (each != null) each.append(' ').append((System.nanoTime() - t1) / 1000000);
                     }
                 if (IosPerf.ON) Droid.be.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background), each ms:" + each);
@@ -143,53 +206,39 @@ final class CgCanvas implements NCanvas {
         // read that way took minutes on the simulator, holding the font system while the app drew
         t.setDaemon(true); t.start();
     }
-    static NSAttributedString str(String s, float sizePx, boolean bold, int argb, float density) {
-        return new NSAttributedString(s, attrs(sizePx, bold, argb, density));
+    static NSAttributedString str(String s, float sizePx, int font, int argb, float density) {
+        return new NSAttributedString(s, attrs(sizePx, font, argb, density));
     }
     /** width in px of one line */
-    static float width(String s, float sizePx, boolean bold, float density) {
+    static float width(String s, float sizePx, int font, float density) {
         if (s.isEmpty()) return 0;
-        WKey k = new WKey(s, sizePx, bold);
+        WKey k = new WKey(s, sizePx, font);
         synchronized (WIDTHS) { Float w = WIDTHS.get(k); if (w != null) return w; }
-        float w = (float) str(s, sizePx, bold, 0xFF000000, density).getSize().getWidth() * density;
+        float w = (float) str(s, sizePx, font, 0xFF000000, density).getSize().getWidth() * density;
         synchronized (WIDTHS) { if (WIDTHS.size() >= 8192) WIDTHS.clear(); WIDTHS.put(k, w); }
         return w;
     }
-    public void text(String s, float x, float y, float size, boolean bold, int argb, int align) {
+    public void text(String s, float x, float y, float size, int font, int argb, int align) {
         if (s == null || s.isEmpty()) return;
-        float w = align == 0 ? 0 : textWidth(s, size, bold);
+        float w = align == 0 ? 0 : textWidth(s, size, font);
         float left = align == 1 ? x - w / 2 : align == 2 ? x - w : x;
-        UIFont f = font(size, bold, d);
+        UIFont f = font(size, font, d);
         // NSAttributedString draws from the top of the line box, in points: draw in a point-scaled frame
         g.saveGState();
         g.translateCTM(left, y); g.scaleCTM(d, d);
         UIGraphics.pushContext(g);
-        str(s, size, bold, argb, d).draw(new CGPoint(0, -f.getAscender()));
+        str(s, size, font, argb, d).draw(new CGPoint(0, -f.getAscender()));
         UIGraphics.popContext();
         g.restoreGState();
     }
-    public float textWidth(String s, float size, boolean bold) { return width(s, size, bold, d); }
+    public float textWidth(String s, float size, int font) { return width(s, size, font, d); }
 
-    public void image(String path, float l, float t, float r, float b, int alpha255) {
-        UIImage img = IosBackend.image(path);
+    public void image(String path, float l, float t, float r, float b, int alpha255, int tint) {
+        UIImage img = IosBackend.image(path, tint);
         if (img == null) return;
         UIGraphics.pushContext(g);
         img.draw(new CGRect(l, t, r - l, b - t), CGBlendMode.Normal, alpha255 / 255.0);
         UIGraphics.popContext();
-    }
-    public void tinted(String path, float l, float t, float r, float b, int argb) {
-        UIImage img = IosBackend.image(path);
-        if (img == null) return;
-        CGRect rc = new CGRect(l, t, r - l, b - t);
-        g.saveGState();
-        g.beginTransparencyLayer(rc, null);   // a layer the size of the icon only
-        UIGraphics.pushContext(g);
-        img.draw(rc);
-        UIGraphics.popContext();
-        g.setBlendMode(CGBlendMode.SourceIn);
-        color(argb, true); g.fillRect(rc);
-        g.endTransparencyLayer();
-        g.restoreGState();
     }
     public void fill(int argb) { color(argb, true); g.fillRect(new CGRect(-100000, -100000, 200000, 200000)); }
 }

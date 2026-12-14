@@ -6,6 +6,15 @@ import lab.droid.Droid;
 
 public final class Display {
     public static final int DEFAULT_DISPLAY = 0, STATE_ON = 2, STATE_OFF = 1, INVALID_DISPLAY = -1;
+    public static final int FLAG_SUPPORTS_PROTECTED_BUFFERS = 1, FLAG_SECURE = 2, FLAG_PRIVATE = 4, FLAG_PRESENTATION = 8, FLAG_ROUND = 16;
+    /** the phone's own screen: secure and protected-buffer capable, not round, not a presentation screen */
+    public int getFlags() { return FLAG_SUPPORTS_PROTECTED_BUFFERS | FLAG_SECURE; }
+    // the runtime draws in standard colour (sRGB) without HDR headroom, so apps are told that, and pick their sRGB paths
+    public boolean isWideColorGamut() { return false; }
+    public boolean isHdrSdrRatioAvailable() { return false; }
+    public float getHdrSdrRatio() { return 1f; }
+    /** the name and maker of a plugged-in screen; the built-in screen has none, as on Android */
+    public android.hardware.display.DeviceProductInfo getDeviceProductInfo() { return null; }
     public int getDisplayId() { return DEFAULT_DISPLAY; }
     public String getName() { return "iPhone"; }
     public int getWidth() { return Droid.be.screenWidth(); }

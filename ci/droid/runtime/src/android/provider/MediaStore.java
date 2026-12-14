@@ -18,6 +18,7 @@ import java.util.*;
  */
 public final class MediaStore {
     public static final String AUTHORITY = "media";
+    public static final String INTENT_ACTION_MEDIA_SEARCH = "android.intent.action.MEDIA_SEARCH", EXTRA_MEDIA_TITLE = "android.intent.extra.title";
     public static final Uri AUTHORITY_URI = Uri.parse("content://" + AUTHORITY);
     public static final String VOLUME_EXTERNAL = "external", VOLUME_EXTERNAL_PRIMARY = "external_primary", VOLUME_INTERNAL = "internal";
     public static final String UNKNOWN_STRING = "<unknown>", MEDIA_IGNORE_FILENAME = ".nomedia", MEDIA_SCANNER_VOLUME = "volume";
@@ -213,7 +214,7 @@ public final class MediaStore {
     public interface DownloadColumns extends MediaColumns { String DOWNLOAD_URI = "download_uri", REFERER_URI = "referer_uri"; }
     public static final class Downloads implements DownloadColumns {
         public static final Uri INTERNAL_CONTENT_URI = getContentUri(VOLUME_INTERNAL), EXTERNAL_CONTENT_URI = getContentUri(VOLUME_EXTERNAL);
-        public static final String CONTENT_TYPE = "vnd.android.cursor.dir/download";
+        public static final String CONTENT_TYPE = "vnd.android.cursor.dir/download", DOWNLOAD_URI = "download_uri";
         public static Uri getContentUri(String volume) { return Uri.parse("content://media/" + volume + "/downloads"); }
         public static Uri getContentUri(String volume, long id) { return Uri.parse("content://media/" + volume + "/downloads/" + id); }
     }

@@ -33,9 +33,6 @@ public class SeekBar extends AbsSeekBar {
         if (old != mProgress && mListener != null) mListener.onProgressChanged(this, mProgress, false);
     }
     public void setOnSeekBarChangeListener(OnSeekBarChangeListener l) { mListener = l; }
-    public void setThumb(Drawable d) {}
-    public void setThumbOffset(int o) {}
-    public void setKeyProgressIncrement(int i) {}
     @Override protected void onMeasure(int w, int h) {
         float d = Droid.res.density();
         setMeasuredDimension(resolveSize(Math.round(160 * d), w), resolveSize(Math.round(40 * d) + getPaddingTop() + getPaddingBottom(), h));

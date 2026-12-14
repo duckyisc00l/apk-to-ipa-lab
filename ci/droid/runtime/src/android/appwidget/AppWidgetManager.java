@@ -14,7 +14,9 @@ public class AppWidgetManager {
     public static final String ACTION_APPWIDGET_UPDATE = "android.appwidget.action.APPWIDGET_UPDATE", ACTION_APPWIDGET_DELETED = "android.appwidget.action.APPWIDGET_DELETED",
         ACTION_APPWIDGET_ENABLED = "android.appwidget.action.APPWIDGET_ENABLED", ACTION_APPWIDGET_DISABLED = "android.appwidget.action.APPWIDGET_DISABLED",
         ACTION_APPWIDGET_OPTIONS_CHANGED = "android.appwidget.action.APPWIDGET_UPDATE_OPTIONS", ACTION_APPWIDGET_CONFIGURE = "android.appwidget.action.APPWIDGET_CONFIGURE",
-        ACTION_APPWIDGET_PICK = "android.appwidget.action.APPWIDGET_PICK", ACTION_APPWIDGET_BIND = "android.appwidget.action.APPWIDGET_BIND";
+        ACTION_APPWIDGET_PICK = "android.appwidget.action.APPWIDGET_PICK", ACTION_APPWIDGET_BIND = "android.appwidget.action.APPWIDGET_BIND",
+        ACTION_APPWIDGET_RESTORED = "android.appwidget.action.APPWIDGET_RESTORED", ACTION_APPWIDGET_HOST_RESTORED = "android.appwidget.action.APPWIDGET_HOST_RESTORED";
+    public static final String EXTRA_APPWIDGET_OLD_IDS = "appWidgetOldIds";
     public static final String EXTRA_APPWIDGET_ID = "appWidgetId", EXTRA_APPWIDGET_IDS = "appWidgetIds", EXTRA_APPWIDGET_OPTIONS = "appWidgetOptions", EXTRA_APPWIDGET_PROVIDER = "appWidgetProvider";
     public static final String OPTION_APPWIDGET_MIN_WIDTH = "appWidgetMinWidth", OPTION_APPWIDGET_MIN_HEIGHT = "appWidgetMinHeight", OPTION_APPWIDGET_MAX_WIDTH = "appWidgetMaxWidth",
         OPTION_APPWIDGET_MAX_HEIGHT = "appWidgetMaxHeight", OPTION_APPWIDGET_HOST_CATEGORY = "appWidgetCategory", OPTION_APPWIDGET_SIZES = "appWidgetSizes";

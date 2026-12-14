@@ -25,18 +25,39 @@ public final class AnimatorSet extends Animator {
     public boolean isRunning() { return mRunning; }
     public long getTotalDuration() { long m = 0; for (Animator a : mChildren) m = Math.max(m, mOffsets.get(a) + Math.max(0, mDuration >= 0 ? mDuration : a.getTotalDuration())); return mStartDelay + m; }
     @Override public void setTarget(Object t) { for (Animator a : mChildren) a.setTarget(t); }
-    @Override public void start() {
-        mRunning = true;
+    @Override public void start() { lab$run(false); }
+    /** Android's reverse: the whole set plays backwards, each part mirrored in time */
+    public void reverse() { lab$run(true); }
+    public boolean canReverse() { for (Animator a : mChildren) if (!(a instanceof ValueAnimator) && !(a instanceof AnimatorSet)) return false; return true; }
+    private int mGen; private long mStartedAt = -1, mPlayed;
+    private long lab$dur(Animator a) { return Math.max(0, mDuration >= 0 ? mDuration : a.getTotalDuration()); }
+    private void lab$run(final boolean rev) {
+        if (mRunning) cancel();
+        final int gen = ++mGen;
+        mRunning = true; mStartedAt = android.os.SystemClock.uptimeMillis();
         for (AnimatorListener l : lab$listeners()) l.onAnimationStart(this);
+        final long body = getTotalDuration() - mStartDelay;
         for (final Animator a : mChildren) {
             if (mDuration >= 0) a.setDuration(mDuration);
             if (mInterp != null) a.setInterpolator(mInterp);
-            final long off = mStartDelay + mOffsets.get(a);
-            if (off == 0) a.start(); else Droid.be.post(new Runnable() { public void run() { if (mRunning) a.start(); } }, off);
+            long o = mOffsets.get(a); if (rev) o = Math.max(0, body - o - lab$dur(a));
+            final long off = mStartDelay + o;
+            Runnable go = new Runnable() { public void run() { if (!mRunning || mGen != gen) return; if (rev && a instanceof ValueAnimator) ((ValueAnimator) a).reverse(); else if (rev && a instanceof AnimatorSet) ((AnimatorSet) a).reverse(); else a.start(); } };
+            if (off == 0) go.run(); else Droid.be.post(go, off);
         }
-        Droid.be.post(new Runnable() { public void run() { if (mRunning) { mRunning = false; for (AnimatorListener l : lab$listeners()) l.onAnimationEnd(AnimatorSet.this); } } }, getTotalDuration() + 20);
+        Droid.be.post(new Runnable() { public void run() { if (mRunning && mGen == gen) { mRunning = false; mPlayed = getTotalDuration(); for (AnimatorListener l : lab$listeners()) l.onAnimationEnd(AnimatorSet.this); } } }, getTotalDuration() + 20);
     }
-    @Override public void cancel() { if (!mRunning) return; mRunning = false; for (Animator a : mChildren) a.cancel(); for (AnimatorListener l : lab$listeners()) l.onAnimationCancel(this); for (AnimatorListener l : lab$listeners()) l.onAnimationEnd(this); }
+    /** Android: moves every part to where it is at time t (not counting the start delay) */
+    public void setCurrentPlayTime(long t) {
+        mPlayed = Math.max(0, t);
+        for (Animator a : mChildren) {
+            long ct = Math.max(0, Math.min(lab$dur(a), t - mOffsets.get(a)));
+            if (a instanceof ValueAnimator) ((ValueAnimator) a).setCurrentPlayTime(ct);
+            else if (a instanceof AnimatorSet) ((AnimatorSet) a).setCurrentPlayTime(ct);
+        }
+    }
+    public long getCurrentPlayTime() { return mRunning ? Math.max(0, android.os.SystemClock.uptimeMillis() - mStartedAt - mStartDelay) : mPlayed; }
+    @Override public void cancel() { if (!mRunning) return; mRunning = false; mGen++; for (Animator a : mChildren) a.cancel(); for (AnimatorListener l : lab$listeners()) l.onAnimationCancel(this); for (AnimatorListener l : lab$listeners()) l.onAnimationEnd(this); }
     @Override public void end() { for (Animator a : mChildren) a.end(); if (mRunning) { mRunning = false; for (AnimatorListener l : lab$listeners()) l.onAnimationEnd(this); } }
     public class Builder {
         private final Animator mAnchor;

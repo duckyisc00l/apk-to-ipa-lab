@@ -1,0 +1,8 @@
+package android.hardware.usb;
+
+public final class UsbConstants {
+    public static final int USB_DIR_OUT = 0, USB_DIR_IN = 0x80, USB_ENDPOINT_XFER_CONTROL = 0, USB_ENDPOINT_XFER_ISOC = 1,
+            USB_ENDPOINT_XFER_BULK = 2, USB_ENDPOINT_XFER_INT = 3, USB_TYPE_STANDARD = 0, USB_TYPE_CLASS = 0x20, USB_TYPE_VENDOR = 0x40,
+            USB_CLASS_PER_INTERFACE = 0, USB_CLASS_AUDIO = 1, USB_CLASS_COMM = 2, USB_CLASS_HID = 3, USB_CLASS_MASS_STORAGE = 8,
+            USB_CLASS_CDC_DATA = 10, USB_CLASS_VENDOR_SPEC = 0xff;
+}

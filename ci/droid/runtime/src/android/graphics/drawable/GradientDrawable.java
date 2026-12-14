@@ -47,11 +47,12 @@ public class GradientDrawable extends Drawable {
     public int getIntrinsicHeight() { return mHeight; }
     @Override protected boolean onStateChange(int[] s) { if (mColorList != null) { int c = mColorList.getColorForState(s, mColor); if (c != mColor) { mColor = c; return true; } } return false; }
     @Override public boolean isStateful() { return mColorList != null && mColorList.isStateful(); }
+    private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG); private final RectF mRectF = new RectF();   // reused every frame
     public void draw(Canvas c) {
-        Rect b = getBounds(); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Rect b = getBounds(); Paint p = mPaint; RectF r = mRectF;
         int col = lab$tint != 0 ? lab$tint : mColor;
-        if ((col >>> 24) != 0) { p.setColor(col); if (mShape == OVAL) c.drawOval(new RectF(b), p); else c.drawRoundRect(new RectF(b), mRadius, mRadius, p); }
-        if (mStrokeWidth > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(mStrokeWidth); p.setColor(mStrokeColor); RectF r = new RectF(b); r.inset(mStrokeWidth / 2, mStrokeWidth / 2); if (mShape == OVAL) c.drawOval(r, p); else if (mShape == LINE) c.drawLine(b.left, b.centerY(), b.right, b.centerY(), p); else c.drawRoundRect(r, mRadius, mRadius, p); }
+        if ((col >>> 24) != 0) { p.setStyle(Paint.Style.FILL); p.setColor(col); r.set(b); if (mShape == OVAL) c.drawOval(r, p); else c.drawRoundRect(r, mRadius, mRadius, p); }
+        if (mStrokeWidth > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(mStrokeWidth); p.setColor(mStrokeColor); r.set(b); r.inset(mStrokeWidth / 2, mStrokeWidth / 2); if (mShape == OVAL) c.drawOval(r, p); else if (mShape == LINE) c.drawLine(b.left, b.centerY(), b.right, b.centerY(), p); else c.drawRoundRect(r, mRadius, mRadius, p); }
     }
     public void setAlpha(int a) { mColor = (mColor & 0xFFFFFF) | ((((mColor >>> 24) * a) / 255) << 24); lab$alpha(a); }
     public void setColorFilter(ColorFilter cf) {}

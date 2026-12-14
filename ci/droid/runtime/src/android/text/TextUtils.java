@@ -3,6 +3,13 @@ package android.text;
 import java.util.*;
 
 public class TextUtils {
+    /** writes and reads text in a Parcel (AppCompat and Material keep a TextView's text across a rotation with it) */
+    public static final android.os.Parcelable.Creator<CharSequence> CHAR_SEQUENCE_CREATOR = new android.os.Parcelable.Creator<CharSequence>() {
+        public CharSequence createFromParcel(android.os.Parcel p) { return p.readCharSequence(); }
+        public CharSequence[] newArray(int n) { return new CharSequence[n]; }
+    };
+    public static void writeToParcel(CharSequence cs, android.os.Parcel p, int flags) { p.writeCharSequence(cs); }
+    public interface EllipsizeCallback { void ellipsized(int start, int end); }
     public enum TruncateAt { START, MIDDLE, END, MARQUEE, END_SMALL }
     public interface StringSplitter extends Iterable<String> { void setString(String s); }
     public static class SimpleStringSplitter implements StringSplitter {
@@ -43,6 +50,8 @@ public class TextUtils {
     public static CharSequence commaEllipsize(CharSequence text, TextPaint p, float avail, String oneMore, String more) { return text; }
     public static int indexOf(CharSequence s, char ch) { return s.toString().indexOf(ch); }
     public static int indexOf(CharSequence s, char ch, int start) { return s.toString().indexOf(ch, start); }
+    public static int indexOf(CharSequence s, char ch, int start, int end) { int i = s.toString().indexOf(ch, start); return i >= end ? -1 : i; }
+    public static int lastIndexOf(CharSequence s, char ch, int start, int end) { for (int i = Math.min(end, s.length()) - 1; i >= start; i--) if (s.charAt(i) == ch) return i; return -1; }
     public static int indexOf(CharSequence s, CharSequence needle) { return s.toString().indexOf(needle.toString()); }
     public static int indexOf(CharSequence s, CharSequence needle, int start) { return s.toString().indexOf(needle.toString(), start); }
     public static int lastIndexOf(CharSequence s, char ch) { return s.toString().lastIndexOf(ch); }

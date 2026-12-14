@@ -30,8 +30,12 @@ public class ValueAnimator extends Animator {
     public static ValueAnimator ofFloat(float... v) { ValueAnimator a = new ValueAnimator(); a.setFloatValues(v); return a; }
     public static ValueAnimator ofPropertyValuesHolder(PropertyValuesHolder... v) { ValueAnimator a = new ValueAnimator(); a.setValues(v); return a; }
     public static ValueAnimator ofObject(TypeEvaluator e, Object... v) { ValueAnimator a = new ValueAnimator(); a.setObjectValues(v); a.setEvaluator(e); return a; }
-    public static void setDurationScale(float s) { sScale = s; }
+    public static void setDurationScale(float s) { sScale = s; for (DurationScaleChangeListener l : sScaleListeners) l.onChanged(s); }
     public static float getDurationScale() { return sScale; }
+    public interface DurationScaleChangeListener { void onChanged(float scale); }
+    private static final java.util.List<DurationScaleChangeListener> sScaleListeners = new java.util.concurrent.CopyOnWriteArrayList<DurationScaleChangeListener>();
+    public static boolean registerDurationScaleChangeListener(DurationScaleChangeListener l) { return l != null && sScaleListeners.add(l); }
+    public static boolean unregisterDurationScaleChangeListener(DurationScaleChangeListener l) { return sScaleListeners.remove(l); }
     public static boolean areAnimatorsEnabled() { return true; }
     public static long getFrameDelay() { return 16; }
     public static void setFrameDelay(long d) {}
@@ -66,7 +70,15 @@ public class ValueAnimator extends Animator {
     public boolean isPaused() { return mPaused; }
 
     @Override public void start() { lab$start(false); }
-    public void reverse() { lab$start(!mReversed); }
+    /** Android: not running, plays from the end back to the start; running, turns round where it is */
+    public void reverse() {
+        if (mRunning && !mPaused && mDuration > 0) {
+            long now = android.os.SystemClock.uptimeMillis(); float span = mDuration * sScale;
+            float f = Math.max(0, Math.min(1, (now - mStart) / span));
+            mReversed = !mReversed; mStart = now - (long) ((1 - f) * span); return;
+        }
+        lab$start(true);
+    }
     void lab$start(boolean reversed) {
         if (mStarted) cancel();
         mReversed = reversed; mStarted = true; mRepeated = 0;

@@ -7,7 +7,7 @@ public class AlarmManager {
     public static final int RTC_WAKEUP = 0, RTC = 1, ELAPSED_REALTIME_WAKEUP = 2, ELAPSED_REALTIME = 3;
     public static final long INTERVAL_FIFTEEN_MINUTES = 900000, INTERVAL_HALF_HOUR = 1800000, INTERVAL_HOUR = 3600000, INTERVAL_HALF_DAY = 43200000, INTERVAL_DAY = 86400000;
     public interface OnAlarmListener { void onAlarm(); }
-    public static class AlarmClockInfo implements android.os.Parcelable { private final long mTime; public AlarmClockInfo(long t, PendingIntent p) { mTime = t; } public long getTriggerTime() { return mTime; } public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) {} }
+    public static class AlarmClockInfo implements android.os.Parcelable { private final long mTime; public AlarmClockInfo(long t, PendingIntent p) { mTime = t; } public long getTriggerTime() { return mTime; } public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); } }
     private static long delay(int type, long at) { return Math.max(0, type == RTC || type == RTC_WAKEUP ? at - System.currentTimeMillis() : at - android.os.SystemClock.elapsedRealtime()); }
     private final java.util.Map<PendingIntent, Runnable> mPending = new java.util.HashMap<PendingIntent, Runnable>();
     public void set(int type, long at, final PendingIntent op) {

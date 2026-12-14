@@ -168,7 +168,7 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
                 mRenderer.onDrawFrame(gl);
                 egl.eglSwapBuffers(display, surface);
                 if (mRenderMode == RENDERMODE_CONTINUOUSLY) {   // paced by the screen's refresh (60 or 120 Hz), as Android's vsync does
-                    lab.droid.gl.GlPlatform x = lab.droid.gl.GlPlatform.Holder.platform;
+                    lab.droid.Extras x = lab.droid.Extras.Holder.extras;
                     if (x == null || x.waitVsync() < 0) {
                         long now = System.nanoTime(), wait = 16_666_667L - (now - last);
                         if (wait > 1_000_000L) Thread.sleep(wait / 1_000_000L);

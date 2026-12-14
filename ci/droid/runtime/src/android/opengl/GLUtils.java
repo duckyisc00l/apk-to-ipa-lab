@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import lab.droid.Droid;
-import lab.droid.gl.GlPlatform;
+import lab.droid.Extras;
 import lab.droid.gl.GlHolder;
 
 /** Bitmap uploads to GL textures. The platform turns the bitmap (image file or recorded drawing) into RGBA pixels. */
@@ -25,7 +25,7 @@ public final class GLUtils {
     static ByteBuffer bytes(Bitmap b, int format, int type) {
         if (b == null) throw new NullPointerException("texImage2D can't be used with a null Bitmap");
         if (b.isRecycled()) throw new IllegalArgumentException("bitmap is recycled");
-        GlPlatform e = GlPlatform.Holder.platform;
+        Extras e = Extras.Holder.extras;
         int[] px = e == null ? null : e.pixels(b);
         int n = b.getWidth() * b.getHeight();
         if (px == null || px.length < n) { Droid.missing("GLUtils: pixels of this bitmap"); px = new int[n]; }

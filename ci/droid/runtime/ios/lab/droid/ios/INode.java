@@ -14,6 +14,7 @@ import org.robovm.apple.uikit.*;
 final class INode extends Node {
     final IosBackend be; final UIView view; final UIView content;  // content: where children go (the scroll view itself for scrolls)
     UITextField field; UITextView area;
+    IWeb web;   // kind "web": a WKWebView filling the view
     boolean pressed;
 
     INode(IosBackend be, String kind, View owner) {
@@ -21,6 +22,7 @@ final class INode extends Node {
         this.be = be;
         if (isScroll()) { Scroll s = new Scroll(this); view = s; content = s; } else { view = new Paint(this); content = view; }
         if (!FLAT) setupView();   // flat views: set up only when the node first goes on screen as a view of its own
+        if (kind.equals("web")) web = new IWeb(be, real());   // a WKWebView fills the view: always a view of its own
         // a text box is painted like a label until it is first tapped; only then does it get UIKit's text field.
         // The first UITextField put on screen makes UIKit load its text input system, which took 2 to 9 s on the
         // lab's Simulator while opening a screen with a search box (AntennaPod's Add podcast); on a tap the keyboard
@@ -148,7 +150,7 @@ final class INode extends Node {
             k.lx = k.x; k.ly = k.y; k.lw = k.w; k.lh = k.h; k.painted = true;
             if (!k.visible || k.w <= 0 || k.h <= 0 || k.x >= dr || k.y >= db || k.x + k.w <= dl || k.y + k.h <= dt) continue;
             c.save(); c.translate(k.x, k.y); c.clipRect(0, 0, k.w, k.h);
-            Painter.paint(k, c, d, false);
+            Painter.paint(k, c, d, false); if ((k.kind.equals("canvas") || k.ownerDraws) && k.owner != null) k.owner.lab$drawNative(c);
             c.restore();
         }
     }
@@ -253,6 +255,7 @@ final class INode extends Node {
             if (Droid.perf) Droid.log("perf: text input warmed in " + (System.nanoTime() - t0) / 1000000 + " ms");
         } });
     }
+    @Override public NWeb lab$web() { return web; }
 
     private float d() { return be.density(); }
     private CGRect pt(float x, float y, float w, float h) { float d = d(); return new CGRect(x / d, y / d, w / d, h / d); }
@@ -281,6 +284,11 @@ final class INode extends Node {
         for (int j = kids.indexOf(k) + 1; j < kids.size(); j++) { INode n = (INode) kids.get(j); if (!n.flat && n.live && n.view.getSuperview() == content) { next = n.view; break; } }
         if (next != null) content.insertSubviewBelow(k.view, next); else content.addSubview(k.view);
         if (hasFlatKids()) queueOrder();
+    }
+    @Override protected void onChildInserted(Node c, Node before) {
+        if (FLAT) { onChildAdded(c); return; }   // flat: onChildAdded already places it by Android's order
+        UIView b = ((INode) before).view;
+        if (b.getSuperview() == content) content.insertSubviewBelow(((INode) c).view, b); else content.addSubview(((INode) c).view);
     }
     @Override protected void onChildRemoved(Node c) {
         AXGEN++;
@@ -325,6 +333,7 @@ final class INode extends Node {
             area = new UITextView(); area.setBackgroundColor(UIColor.clear()); area.setTextContainerInset(UIEdgeInsets.Zero()); area.getTextContainer().setLineFragmentPadding(0);
             area.setDelegate(new UITextViewDelegateAdapter() {
                 @Override public void didChange(UITextView tv) { text = tv.getText(); if (onChange != null) onChange.run(); }
+                @Override public void didBeginEditing(UITextView tv) { if (owner != null) owner.lab$nativeFocused(); }
             });
             view.addSubview(area);
         } else {
@@ -333,6 +342,7 @@ final class INode extends Node {
                 @Override public void onEditingChanged(UIControl c) { text = field.getText(); if (onChange != null) onChange.run(); }
             });
             field.setDelegate(new UITextFieldDelegateAdapter() {
+                @Override public void didBeginEditing(UITextField tf) { if (owner != null) owner.lab$nativeFocused(); }
                 @Override public boolean shouldReturn(UITextField tf) {
                     if (owner instanceof android.widget.TextView) ((android.widget.TextView) owner).lab$editorAction();
                     tf.resignFirstResponder(); return true;
@@ -348,7 +358,7 @@ final class INode extends Node {
         if (field != null) field.setFrame(r); else area.setFrame(r);
     }
     private void styleField() {
-        UIFont f = CgCanvas.font(size, bold, d());
+        UIFont f = CgCanvas.font(size, font, d());
         UIColor c = CgCanvas.ui(color);
         String t = text == null ? "" : text;
         int hg = gravity & 0x07;
@@ -356,7 +366,7 @@ final class INode extends Node {
         if (field != null) {
             field.setFont(f); field.setTextColor(c); field.setTextAlignment(al); field.setEnabled(enabled); field.setTintColor(CgCanvas.ui(tint));
             if (!t.equals(field.getText())) field.setText(t);
-            if (hint != null) field.setAttributedPlaceholder(CgCanvas.str(hint, size, bold, hintColor == 0 ? 0x61000000 : hintColor, d()));
+            if (hint != null) field.setAttributedPlaceholder(CgCanvas.str(hint, size, font, hintColor == 0 ? 0x61000000 : hintColor, d()));
             int cls = inputType & 0xF, var = inputType & 0xFF0;
             field.setKeyboardType(cls == 2 ? ((inputType & 0x2000) != 0 ? UIKeyboardType.DecimalPad : UIKeyboardType.NumberPad) : cls == 3 ? UIKeyboardType.PhonePad
                 : var == 0x20 ? UIKeyboardType.EmailAddress : var == 0x10 ? UIKeyboardType.URL : UIKeyboardType.Default);
@@ -370,6 +380,13 @@ final class INode extends Node {
         }
         layoutField();
         view.setNeedsDisplay();
+    }
+    /** the app asked for focus: the field may not exist or be on screen yet, so try again a few frames later */
+    @Override public void focusField() { focusTry(0); }
+    private void focusTry(final int n) {
+        if ((field != null || area != null) && view.getWindow() != null) { focus(); return; }
+        if (n >= 10) return;
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() { public void run() { focusTry(n + 1); } }, 50);
     }
     void focus() {
         long t0 = Droid.perf ? System.nanoTime() : 0;
@@ -461,7 +478,7 @@ final class INode extends Node {
             boolean nativeText = n.field != null || n.area != null;
             Painter.paint(n, c, n.d(), nativeText);
             if (n.pressed && n.onTap != null && !n.isToggle()) c.rect(0, 0, n.w, n.h, n.bg != null ? n.bg.radius : 0, 0x1F000000, 0, 0);  // Android's press ripple, simplified
-            if (n.kind.equals("canvas") && n.owner != null) n.owner.lab$drawNative(c);
+            if ((n.kind.equals("canvas") || n.ownerDraws) && n.owner != null) n.owner.lab$drawNative(c);
             if (FLAT) n.paintFlatKids(c, rect);
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text

@@ -3,6 +3,7 @@ package android.content;
 import java.util.*;
 
 public final class ContentValues {
+    public static final android.os.Parcelable.Creator<ContentValues> CREATOR = new android.os.Parcel.lab$Ref<ContentValues>(ContentValues.class);
     private final LinkedHashMap<String, Object> mValues = new LinkedHashMap<String, Object>();
     public ContentValues() {}
     public ContentValues(int size) {}

@@ -9,7 +9,7 @@ public final class Prefs implements SharedPreferences {
     private static final Map<String, Prefs> open = new HashMap<String, Prefs>();
     private final File file;
     private final Map<String, Object> data = new LinkedHashMap<String, Object>();
-    private final List<OnSharedPreferenceChangeListener> listeners = new ArrayList<OnSharedPreferenceChangeListener>();
+    private final Set<OnSharedPreferenceChangeListener> listeners = new java.util.concurrent.CopyOnWriteArraySet<OnSharedPreferenceChangeListener>();   // no repeats, as Android
 
     public static synchronized Prefs get(String name) {
         Prefs p = open.get(name);
@@ -75,15 +75,28 @@ public final class Prefs implements SharedPreferences {
         public Editor putBoolean(String k, boolean v) { put.put(k, v); return this; }
         public Editor remove(String k) { del.add(k); put.remove(k); return this; }
         public Editor clear() { clear = true; return this; }
+        /** as Android's SharedPreferencesImpl: a key counts as changed only if its value did; listeners hear the changed
+         *  keys newest first, on the main thread (at once when already on it), and a clear that removed anything is
+         *  reported as one null key (Android 11 and later). An app that writes from its own listener stops there. */
         public boolean commit() {
-            List<String> changed = new ArrayList<String>();
+            final List<String> changed = new ArrayList<String>(); boolean cleared = false;
             synchronized (Prefs.this) {
-                if (clear) { changed.addAll(data.keySet()); data.clear(); }
+                if (clear && !data.isEmpty()) { data.clear(); cleared = true; }
                 for (String k : del) if (data.remove(k) != null) changed.add(k);
-                for (Map.Entry<String, Object> e : put.entrySet()) { data.put(e.getKey(), e.getValue()); changed.add(e.getKey()); }
-                save();
+                for (Map.Entry<String, Object> e : put.entrySet()) {
+                    Object was = data.get(e.getKey());
+                    if (was != null && was.equals(e.getValue())) continue;
+                    data.put(e.getKey(), e.getValue()); changed.remove(e.getKey()); changed.add(e.getKey());
+                }
+                if (cleared || !changed.isEmpty()) save();
             }
-            for (final String k : changed) for (final OnSharedPreferenceChangeListener l : new ArrayList<OnSharedPreferenceChangeListener>(listeners)) l.onSharedPreferenceChanged(Prefs.this, k);
+            if (cleared) changed.add(0, null);
+            if (changed.isEmpty() || listeners.isEmpty()) return true;
+            Runnable tell = new Runnable() { public void run() {
+                for (int i = changed.size() - 1; i >= 0; i--) for (OnSharedPreferenceChangeListener l : new ArrayList<OnSharedPreferenceChangeListener>(listeners)) l.onSharedPreferenceChanged(Prefs.this, changed.get(i));
+            }};
+            android.os.Looper main = android.os.Looper.getMainLooper();
+            if (main == null || android.os.Looper.myLooper() == main) tell.run(); else new android.os.Handler(main).post(tell);
             return true;
         }
         public void apply() { commit(); }

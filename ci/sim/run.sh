@@ -134,9 +134,14 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     echo "screen: ${SW}x${SH} points (steps may give X and Y in points or as 50%)" >> "$OUT/sim.md"
     P() { case "$1" in *%) awk -v v="${1%\%}" -v t="$2" 'BEGIN{printf "%d", v*t/100}';; *) echo "$1";; esac; }
     # one line per step in sim.md; a failed step gets FAILED and its error
-    RUN() { local what="$1"; shift
-      if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what" >> "$OUT/sim.md"; SN=$((SN+1))
-      else echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); fi; }
+    # AXe sometimes answers "The input was refused" for a tap that goes through a moment later (seen on iOS 26 while a
+    # game draws every frame): try such an input up to 3 times, a second apart
+    RUN() { local what="$1" t; shift
+      for t in 1 2 3; do
+        if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what$([ $t -gt 1 ] && echo " (try $t)")" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
+        tail -1 "$OUT/input.log" | grep -q "refused" || break; sleep 1
+      done
+      echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); }
     KEY() { case "$(echo "$1" | tr A-Z a-z)" in
       return|enter) echo 40;; escape|esc) echo 41;; backspace|delete) echo 42;; tab) echo 43;; space) echo 44;;
       right) echo 79;; left) echo 80;; down) echo 81;; up) echo 82;;
@@ -198,6 +203,9 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           sleep 1; echo "serve $a on port ${b:-8765}" >> "$OUT/sim.md";;
         relaunch) timeout 60 xcrun simctl terminate "$UDID" "$BID" > /dev/null 2>&1; sleep 2   # quit and start again: do saves survive?
           RUN "relaunch" xcrun simctl launch "$UDID" "$BID";;
+        grant)   # answer an iOS permission ahead (location, photos, contacts, microphone...): its alert then never shows. Quits the app if running
+          RUN "grant $a" xcrun simctl privacy "$UDID" grant "$a" "$BID";;
+        simlocation) RUN "simlocation $a,$b" xcrun simctl location "$UDID" set "$a,$b";;   # where the Simulator says it is (it has no fix otherwise)
         shot) xcrun simctl io "$UDID" screenshot "$OUT/sim-$a.png" > /dev/null 2>&1 && echo "shot $a" >> "$OUT/sim.md";;
         uiat) timeout 60 axe describe-ui --point "$(P "$a" "$SW"),$(P "$b" "$SH")" --udid "$UDID" > "$OUT/ui-at.json" 2>> "$OUT/input.log" < /dev/null
           echo "uiat $a $b: $(python3 "$HERE/ui.py" labels "$OUT/ui-at.json")" >> "$OUT/sim.md";;

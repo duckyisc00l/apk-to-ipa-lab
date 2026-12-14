@@ -15,7 +15,7 @@ public class DrawableContainer extends Drawable implements Drawable.Callback {
     public void draw(Canvas c) { Drawable d = getCurrent(); if (d != null) { d.setBounds(getBounds()); d.draw(c); } }
     public void setAlpha(int a) { for (Drawable d : mChildren) if (d != null) d.setAlpha(a); lab$alpha(a); }
     public void setColorFilter(ColorFilter cf) { for (Drawable d : mChildren) if (d != null) d.setColorFilter(cf); }
-    @Override public void setTint(int t) { super.setTint(t); for (Drawable d : mChildren) if (d != null) d.setTint(t); }
+    @Override public void setTint(int t) { for (Drawable d : mChildren) if (d != null) d.setTint(t); super.setTint(t); }
     public int getOpacity() { Drawable d = getCurrent(); return d == null ? PixelFormat.TRANSPARENT : d.getOpacity(); }
     public int getIntrinsicWidth() { Drawable d = getCurrent(); return d == null ? -1 : d.getIntrinsicWidth(); }
     public int getIntrinsicHeight() { Drawable d = getCurrent(); return d == null ? -1 : d.getIntrinsicHeight(); }

@@ -12,6 +12,19 @@ import lab.droid.Droid;
  * Writes <out>/headless.md (SUMMARY line, log, notes), screenshots and view-tree dumps.
  */
 public final class Main {
+    /** Android and MobiVM have Bouncy Castle installed as the "BC" provider (PBE with AES, PKCS12 and others the JDK
+     *  lacks). The bench loads it in a class loader of its own, so an app that bundles its own Bouncy Castle keeps its
+     *  classes; an app that adds its own "BC" provider finds one there already, as on Android. */
+    static void bouncyCastle() {
+        String jar = System.getProperty("lab.bcprov");
+        if (jar == null || jar.isEmpty() || !new File(jar).isFile()) return;
+        try {
+            ClassLoader l = new java.net.URLClassLoader(new java.net.URL[] { new File(jar).toURI().toURL() }, ClassLoader.getSystemClassLoader().getParent());
+            java.security.Provider p = (java.security.Provider) l.loadClass("org.bouncycastle.jce.provider.BouncyCastleProvider").getConstructor().newInstance();
+            java.security.Security.addProvider(p);
+        } catch (Throwable t) { System.err.println("bench: Bouncy Castle not loaded: " + t); }
+    }
+
     /** LAB_PERF=1: time each tap and name the view classes that took longest (local profiling) */
     static final boolean PERF = System.getenv("LAB_PERF") != null;
     public static void main(String[] a) throws Exception {
@@ -21,6 +34,8 @@ public final class Main {
         List<String> steps = new ArrayList<String>();
         if (a.length > 2) { BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(a[2]), "UTF-8")); String l; while ((l = r.readLine()) != null) if (!l.trim().isEmpty() && !l.trim().startsWith("#")) steps.add(l.trim()); r.close(); }
         else { steps.add("wait 1500"); steps.add("shot start"); steps.add("dump start"); }
+        watch(Thread.currentThread());
+        bouncyCastle();
         HeadlessBackend be = new HeadlessBackend(bundle, new File(out, "data"), 390, 844 - 47 - 34, 3);
         StringBuilder md = new StringBuilder();
         boolean ok = true;
@@ -28,29 +43,49 @@ public final class Main {
         catch (Throwable t) { StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw)); md.append("## start failed\n```\n").append(sw).append("```\n"); ok = false; }
         for (String s : steps) {
             if (!ok && !s.startsWith("shot") && !s.startsWith("dump")) break;
+            step = s; stepAt = System.currentTimeMillis();
             String[] p = s.split(" ", 3); String cmd = p[0];
             String res;
             try {
                 if (cmd.equals("wait")) { be.run(Long.parseLong(p[1])); res = "ok"; }
                 else if (PERF && cmd.equals("tap")) { long b0 = be.busyNs, t0 = System.nanoTime(); Droid.perfSelfTop(0); HNode n = be.find(s.substring(4)); boolean done = n != null && be.tapAt(n); long tap = System.nanoTime() - t0; be.run(400); res = (done ? "ok" : "FAIL") + " (tap " + tap / 1000000 + " ms, then " + (be.busyNs - b0) / 1000000 + " ms of main-thread work; " + Droid.perfSelfTop(6) + ")"; if (!done) ok = false; }
                 else if (cmd.equals("tap") || cmd.equals("long")) { String sel = s.substring(cmd.length() + 1); HNode n = be.find(sel); if (n == null) { res = "FAIL (not found)"; ok = false; } else { HNode ln = n; while (ln != null && ln.onLong == null) ln = ln.up(); boolean done = cmd.equals("long") ? (ln != null && run(ln.onLong)) : be.tapAt(n); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; } be.run(400); }
+                else if (cmd.equals("tapxy")) { boolean done = be.tapXY(Float.parseFloat(p[1]), Float.parseFloat(p[2])); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; be.run(400); }
                 else if (cmd.equals("type")) { HNode n = be.find(p[1]); res = n != null && be.type(n, p.length > 2 ? p[2] : "") ? "ok" : "FAIL"; if (!res.equals("ok")) ok = false; be.run(200); }
+                else if (cmd.equals("push")) { res = HeadlessExtras.testPush(s.substring(5)) ? "ok" : "FAIL (the app never registered for push)"; if (!res.equals("ok")) ok = false; be.run(400); }
                 else if (cmd.equals("back")) { be.back(); be.run(400); res = "ok"; }
                 else if (cmd.equals("rotate")) { be.setOrientation(p[1]); Droid.requestLayout(); be.run(200); res = "ok"; }
                 else if (cmd.equals("shot")) { be.run(50); be.screenshot(new File(out, p[1] + ".png")); res = "saved " + p[1] + ".png"; }
-                else if (cmd.equals("dump")) { be.run(50); write(new File(out, p[1] + ".tree.txt"), be.dump()); res = "saved " + p[1] + ".tree.txt"; }
+                else if (cmd.equals("dump")) {
+                    be.run(50);
+                    AwtCanvas.trace = new StringBuilder(); AwtCanvas.traced = 0;
+                    try { File tmp = File.createTempFile("trace", ".png"); be.screenshot(tmp); tmp.delete(); } catch (Throwable t) { AwtCanvas.trace.append("trace failed: ").append(t).append('\n'); }
+                    String drawn = AwtCanvas.trace.toString(); AwtCanvas.trace = null;
+                    write(new File(out, p[1] + ".tree.txt"), be.dump() + (drawn.isEmpty() ? "" : "\n# drawn (screen position and size)\n" + drawn));
+                    res = "saved " + p[1] + ".tree.txt"; }
                 else if (cmd.equals("expect")) { String sel = s.substring(7); res = be.find(sel) != null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else if (cmd.equals("expectnot")) { String sel = s.substring(10); res = be.find(sel) == null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else res = "unknown step";
             } catch (Throwable t) { res = "FAIL " + t; ok = false; t.printStackTrace(); }
             md.append("- `").append(s).append("` -> ").append(res).append('\n');
         }
+        step = "smoothness probe"; stepAt = System.currentTimeMillis();
+        String smooth = ok || be.root != null ? smoothness(be) : "";
         boolean crashed = false;
-        for (String l : be.log) if (l.startsWith("droid-crash")) crashed = true;
+        // a crash the runtime caught, or one Compose caught in composition (the screen then stays empty)
+        for (String l : be.log) if (l.startsWith("droid-crash") || l.startsWith("E/ComposeInternal: Error was captured")) crashed = true;
         if (crashed) ok = false;
         StringBuilder head = new StringBuilder("SUMMARY: ").append(ok ? "PASS" : "FAIL").append(crashed ? " (app errors logged)" : "").append("\n\n## Steps\n").append(md);
         head.append("\n## Missing Android features hit\n");
         for (String l : be.log) if (l.startsWith("droid-missing")) head.append("- ").append(l.substring(15)).append('\n');
+        // every error's first line, even when it scrolled out of the log tail below (DuckDuckGo's did)
+        if (crashed) {
+            head.append("\n## App errors (first line of each)\n");
+            java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<String>();
+            for (String l : be.log) if (l.startsWith("droid-crash") || l.startsWith("E/ComposeInternal: Error was captured")) { String f = l.split("\n", 2)[0]; if (f.length() > 300) f = f.substring(0, 300); seen.add(f); }
+            int n = 0; for (String f : seen) { if (++n > 30) { head.append("- …and ").append(seen.size() - 30).append(" more\n"); break; } head.append("- ").append(f).append('\n'); }
+        }
+        head.append(smooth);
         head.append("\n## Notes (system actions)\n"); for (String n : be.notes) head.append("- ").append(n).append('\n');
         head.append("\n## Log (last 200 lines)\n```\n");
         for (String l : be.log.subList(Math.max(0, be.log.size() - 200), be.log.size())) head.append(l).append('\n');
@@ -58,6 +93,98 @@ public final class Main {
         write(new File(out, "headless.md"), head.toString());
         System.out.println(head.substring(0, Math.min(head.length(), 4000)));
         System.exit(0);
+    }
+    static volatile String step = "start";
+    static volatile long stepAt = System.currentTimeMillis();
+    /** a step stuck for 30 s or more: print where the main thread is and how full the heap is, every 30 s, so a hang
+     *  shows its cause in the console even if the JVM can't be made to dump its threads later */
+    static volatile boolean heapShown;
+    /** once, when the heap is three-quarters full during a stuck step: what fills it (the JDK's class histogram) and where
+     *  every other running thread is, since the allocating thread is often not the main one */
+    static void heapReport(StringBuilder b) {
+        try {
+            String pid = java.lang.management.ManagementFactory.getRuntimeMXBean().getName().split("@")[0];
+            Process p = new ProcessBuilder(System.getProperty("java.home") + "/bin/jcmd", pid, "GC.class_histogram").redirectErrorStream(true).start();
+            BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), "UTF-8")); String l; int n = 0;
+            b.append("droid-watch: heap by class (top 20)\n");
+            while ((l = r.readLine()) != null) { if (n++ < 23) b.append('\t').append(l).append('\n'); }
+            p.waitFor();
+        } catch (Throwable t) { b.append("droid-watch: no class histogram: ").append(t).append('\n'); }
+        for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) {
+            Thread t = e.getKey();
+            if (t.getState() != Thread.State.RUNNABLE || t.getName().equals("droid-watch") || e.getValue().length == 0) continue;
+            b.append("droid-watch: thread ").append(t.getName()).append('\n');
+            StackTraceElement[] st = e.getValue();
+            for (int i = 0; i < Math.min(st.length, 12); i++) b.append("\tat ").append(st[i]).append('\n');
+        }
+    }
+    private static void watch(final Thread main) {
+        Thread w = new Thread(new Runnable() { public void run() {
+            while (true) {
+                try { Thread.sleep(30000); } catch (InterruptedException e) { return; }
+                long stuck = System.currentTimeMillis() - stepAt;
+                if (stuck < 30000) continue;
+                Runtime rt = Runtime.getRuntime();
+                StringBuilder b = new StringBuilder("droid-watch: step '").append(step).append("' running ").append(stuck / 1000).append(" s, heap ")
+                    .append((rt.totalMemory() - rt.freeMemory()) >> 20).append(" of ").append(rt.maxMemory() >> 20).append(" MB; main thread ").append(main.getState()).append('\n');
+                StackTraceElement[] st = main.getStackTrace();
+                for (int i = 0; i < Math.min(st.length, 40); i++) b.append("\tat ").append(st[i]).append('\n');
+                long used = rt.totalMemory() - rt.freeMemory();
+                if (!heapShown && used > rt.maxMemory() / 4 * 3) { heapShown = true; heapReport(b); }
+                System.err.print(b); System.err.flush();
+            }
+        }}, "droid-watch");
+        w.setDaemon(true); w.start();
+    }
+    /**
+     * Smoothness probe, after the steps. Idle second: a still screen should need no layout and no slow main-thread work
+     * (a layout every frame means something requests layout from drawing or layout callbacks). Full relayout: the time
+     * to measure and lay out the whole screen once JIT-warm, the cost of any requestLayout in this runtime.
+     */
+    static String smoothness(HeadlessBackend be) {
+        StringBuilder r = new StringBuilder("\n## Smoothness\n");
+        try {
+            be.run(500);
+            Droid.layoutPasses = 0; Droid.measures = 0; be.maxTaskNs = 0; be.slowTasks = 0; be.tasks = 0;
+            Droid.layoutTrace = new java.util.HashMap<String, Integer>();
+            be.run(1000);
+            java.util.Map<String, Integer> trace = Droid.layoutTrace; Droid.layoutTrace = null;
+            int idleLayouts = Droid.layoutPasses, idleMeasures = Droid.measures, idleSlow = be.slowTasks; long idleMax = be.maxTaskNs;
+            // full relayout: every view asks for layout (a rotation, or a change at the root); one-view relayout: a leaf deep
+            // in the tree asks (a text or image change), which the measure cache keeps to the path from it to the root
+            long[] t = new long[9], u = new long[9]; int perPass = 0, perLeaf = 0;
+            android.view.View leaf = deepest(Droid.screen);
+            for (int i = 0; i < t.length; i++) {
+                forceAll(Droid.screen);
+                Droid.measures = 0; long t0 = System.nanoTime(); Droid.layoutNow(); t[i] = System.nanoTime() - t0; perPass = Droid.measures;
+                leaf.forceLayout(); for (android.view.ViewParent p = leaf.getParent(); p instanceof android.view.View; p = p.getParent()) ((android.view.View) p).forceLayout();
+                Droid.measures = 0; t0 = System.nanoTime(); Droid.layoutNow(); u[i] = System.nanoTime() - t0; perLeaf = Droid.measures;
+            }
+            long[] warm = java.util.Arrays.copyOfRange(t, 4, t.length); java.util.Arrays.sort(warm);
+            long[] warmLeaf = java.util.Arrays.copyOfRange(u, 4, u.length); java.util.Arrays.sort(warmLeaf);
+            r.append("- idle layouts: ").append(idleLayouts).append(" in 1 s (").append(idleMeasures).append(" views measured)\n");
+            r.append("- idle main thread: longest task ").append(idleMax / 1000000).append(" ms, ").append(idleSlow).append(" over 16 ms\n");
+            r.append(String.format(java.util.Locale.ROOT, "- full relayout: %.1f ms, %d views measured%n", warm[warm.length / 2] / 1e6, perPass));
+            r.append(String.format(java.util.Locale.ROOT, "- one-view relayout: %.2f ms, %d views measured%n", warmLeaf[warmLeaf.length / 2] / 1e6, perLeaf));
+            if (idleLayouts > 3) {
+                java.util.List<java.util.Map.Entry<String, Integer>> es = new java.util.ArrayList<java.util.Map.Entry<String, Integer>>(trace.entrySet());
+                java.util.Collections.sort(es, new java.util.Comparator<java.util.Map.Entry<String, Integer>>() { public int compare(java.util.Map.Entry<String, Integer> a, java.util.Map.Entry<String, Integer> b) { return b.getValue() - a.getValue(); } });
+                for (int i = 0; i < Math.min(3, es.size()); i++) r.append("- idle layout requested by (").append(es.get(i).getValue()).append("x): ").append(es.get(i).getKey()).append('\n');
+            }
+        } catch (Throwable e) { r.append("- probe failed: ").append(e).append('\n'); }
+        return r.toString();
+    }
+    static void forceAll(android.view.View v) {
+        v.forceLayout();
+        if (v instanceof android.view.ViewGroup) { android.view.ViewGroup g = (android.view.ViewGroup) v; for (int i = 0; i < g.getChildCount(); i++) forceAll(g.getChildAt(i)); }
+    }
+    static android.view.View deepest(android.view.View v) {
+        android.view.View best = v; int bestD = -1;
+        java.util.ArrayDeque<Object[]> q = new java.util.ArrayDeque<Object[]>(); q.add(new Object[]{v, 0});
+        while (!q.isEmpty()) { Object[] e = q.poll(); android.view.View x = (android.view.View) e[0]; int d = (Integer) e[1];
+            if (d > bestD && x.getVisibility() == android.view.View.VISIBLE) { best = x; bestD = d; }
+            if (x instanceof android.view.ViewGroup) { android.view.ViewGroup g = (android.view.ViewGroup) x; for (int i = 0; i < g.getChildCount(); i++) q.add(new Object[]{g.getChildAt(i), d + 1}); } }
+        return best;
     }
     static boolean run(Runnable r) { r.run(); return true; }
     static void write(File f, String s) throws IOException { Writer w = new OutputStreamWriter(new FileOutputStream(f), "UTF-8"); w.write(s); w.close(); }

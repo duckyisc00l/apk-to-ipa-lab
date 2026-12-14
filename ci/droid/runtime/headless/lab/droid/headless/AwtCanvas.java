@@ -9,6 +9,13 @@ import lab.droid.NCanvas;
 final class AwtCanvas implements NCanvas {
     private final Graphics2D base; private Graphics2D g; private final HeadlessBackend be;
     private final Deque<Graphics2D> stack = new ArrayDeque<Graphics2D>();
+    /** while a dump runs: where each text and shape actually lands on screen, to find misplaced drawing */
+    static StringBuilder trace; static int traced;
+    private void trace(String what, float l, float t, float r, float b) {
+        if (trace == null || traced++ > 400) return;
+        float[] q = { l, t, r, b }; g.getTransform().transform(q, 0, q, 0, 2);
+        trace.append(what).append(" [").append(Math.round(q[0])).append(',').append(Math.round(q[1])).append(' ').append(Math.round(q[2] - q[0])).append('x').append(Math.round(q[3] - q[1])).append("]\n");
+    }
     AwtCanvas(Graphics2D g, HeadlessBackend be) { this.base = g; this.g = (Graphics2D) g.create(); this.be = be; }
     public void save() { stack.push(g); g = (Graphics2D) g.create(); }
     public void restore() { if (!stack.isEmpty()) { g.dispose(); g = stack.pop(); } }
@@ -31,23 +38,34 @@ final class AwtCanvas implements NCanvas {
         for (int i = 1; i < n; i++) p.lineTo(xy[i * 2], xy[i * 2 + 1]);
         if (close) p.closePath();
         paint(p, argb, close ? style : 1, sw);
+        if (trace != null) { Rectangle2D r = p.getBounds2D(); trace("path #" + Integer.toHexString(argb), (float) r.getMinX(), (float) r.getMinY(), (float) r.getMaxX(), (float) r.getMaxY()); }
+    }
+    public void clipPaths(float[] xy, int[] ends, int count, boolean evenOdd) {
+        Path2D.Float p = new Path2D.Float(evenOdd ? Path2D.WIND_EVEN_ODD : Path2D.WIND_NON_ZERO);
+        for (int k = 0, i = 0; k < count; k++) {
+            int e = ends[k]; if (e <= i) continue;
+            p.moveTo(xy[i * 2], xy[i * 2 + 1]); for (int j = i + 1; j < e; j++) p.lineTo(xy[j * 2], xy[j * 2 + 1]); p.closePath(); i = e;
+        }
+        g.clip(p);
+    }
+    public void fillPaths(float[] xy, int[] ends, int count, boolean evenOdd, int argb) {
+        Path2D.Float p = new Path2D.Float(evenOdd ? Path2D.WIND_EVEN_ODD : Path2D.WIND_NON_ZERO);
+        for (int k = 0, i = 0; k < count; k++) {
+            int e = ends[k]; if (e <= i) continue;
+            p.moveTo(xy[i * 2], xy[i * 2 + 1]); for (int j = i + 1; j < e; j++) p.lineTo(xy[j * 2], xy[j * 2 + 1]); p.closePath(); i = e;
+        }
+        paint(p, argb, 0, 0);
+        if (trace != null) { Rectangle2D r = p.getBounds2D(); trace("path #" + Integer.toHexString(argb), (float) r.getMinX(), (float) r.getMinY(), (float) r.getMaxX(), (float) r.getMaxY()); }
     }
     public void arc(float l, float t, float r, float b, float start, float sweep, boolean center, int argb, int style, float sw) { paint(new Arc2D.Float(l, t, r - l, b - t, -start, -sweep, center ? Arc2D.PIE : Arc2D.OPEN), argb, style, sw); }
-    public void text(String s, float x, float y, float size, boolean bold, int argb, int align) {
-        g.setColor(new Color(argb, true)); g.setFont(HeadlessBackend.fontFor(s, size, bold));
+    public void text(String s, float x, float y, float size, int font, int argb, int align) {
+        g.setColor(new Color(argb, true)); g.setFont(HeadlessBackend.fontFor(s, size, font));
         float w = g.getFontMetrics().stringWidth(s);
-        g.drawString(s, align == 1 ? x - w / 2 : align == 2 ? x - w : x, y);
+        float x0 = align == 1 ? x - w / 2 : align == 2 ? x - w : x;
+        g.drawString(s, x0, y);
+        if (trace != null) trace("text '" + (s.length() > 30 ? s.substring(0, 30) : s) + "'", x0, y - size, x0 + w, y);
     }
-    public float textWidth(String s, float size, boolean bold) { return HeadlessBackend.AWT.width(s, size, bold); }
-    public void tinted(String path, float l, float t, float r, float b, int argb) {
-        int w = Math.round(r - l), h = Math.round(b - t);
-        if (w <= 0 || h <= 0) return;
-        java.awt.image.BufferedImage m = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_ARGB);
-        Graphics2D mg = m.createGraphics();
-        HNode.drawImage(mg, path, 0, 0, w, h);
-        mg.setComposite(AlphaComposite.SrcIn); mg.setColor(new Color(argb, true)); mg.fillRect(0, 0, w, h); mg.dispose();
-        g.drawImage(m, Math.round(l), Math.round(t), null);
-    }
-    public void image(String path, float l, float t, float r, float b, int alpha) { HNode.drawImage(g, path, Math.round(l), Math.round(t), Math.round(r - l), Math.round(b - t)); }
+    public float textWidth(String s, float size, int font) { return HeadlessBackend.AWT.width(s, size, font); }
+    public void image(String path, float l, float t, float r, float b, int alpha, int tint) { HNode.drawImage(g, path, Math.round(l), Math.round(t), Math.round(r - l), Math.round(b - t), alpha, tint); trace("image", l, t, r, b); }
     public void fill(int argb) { g.setColor(new Color(argb, true)); g.fill(g.getClipBounds() != null ? g.getClipBounds() : new Rectangle(0, 0, 10000, 10000)); }
 }

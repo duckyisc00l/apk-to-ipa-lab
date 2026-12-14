@@ -13,6 +13,10 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; W="$OUT/work"; MD="$OUT/droid.md"; mkdir -p "$W"
 [ -n "$APK" ] && APK="$(cd "$(dirname "$APK")" && pwd)/$(basename "$APK")"
 RVM_VERSION="${RVM_VERSION:-2.3.24}"; MAVEN=https://repo1.maven.org/maven2
+# Maven Central rate-limits busy CI (429); Google's mirror of it is the fallback. mget <path under maven2> <out|->
+mget() { local u; for u in "$MAVEN" https://maven-central.storage-download.googleapis.com/maven2; do
+    if [ "$2" = - ]; then curl -sSfL --retry 3 --retry-delay 10 --retry-all-errors "$u/$1" && return 0
+    else curl -sSfL --retry 3 --retry-delay 10 --retry-all-errors -o "$2" "$u/$1" && return 0; fi; done; return 1; }
 # Maven Central rate-limits busy CI (HTTP 429): every Maven download falls back to Google's mirror of it
 MIRROR=https://maven-central.storage-download.googleapis.com/maven2
 mvn_get() {   # mvn_get <path under maven2> [curl -o file]: stdout or the file
@@ -24,18 +28,22 @@ jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|war
 
 robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RVM=/tmp/rvm/robovm-$RVM_VERSION
-  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; mvn_get "com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm; }
+  [ -d "$RVM" ] || { mkdir -p /tmp/rvm; mget "com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" /tmp/rvm/dist.tgz && tar xzf /tmp/rvm/dist.tgz -C /tmp/rvm && rm -f /tmp/rvm/dist.tgz; }
   RL="$RVM/lib"
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
-  [ -f $SQLJ ] || mvn_get "org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar" -o $SQLJ
-  [ -f $SLF ] || mvn_get "org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar" -o $SLF
+  [ -f $SQLJ ] || mget org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar $SQLJ
+  [ -f $SLF ] || mget org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar $SLF
+  # Android and MobiVM both ship Bouncy Castle as the "BC" security provider; the JDK has none, so the bench adds one
+  BCP=/tmp/bcprov-jdk18on-1.79.jar; [ -f $BCP ] || mget org/bouncycastle/bcprov-jdk18on/1.79/bcprov-jdk18on-1.79.jar $BCP || BCP=""
 }
-asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || mvn_get "org/ow2/asm/asm/9.7/asm-9.7.jar" -o $ASM; }
+asm() {   # ASM core, tree and analysis (TypeFix)
+  local a; for a in asm asm-tree asm-analysis; do [ -f /tmp/$a-9.7.jar ] || mget org/ow2/asm/$a/9.7/$a-9.7.jar /tmp/$a-9.7.jar; done
+  ASM=/tmp/asm-9.7.jar:/tmp/asm-tree-9.7.jar:/tmp/asm-analysis-9.7.jar; }
 asmx() {   # ASM's tree, analysis and text modules, for the bytecode check
   asm; ASMX="$ASM"; local m
-  for m in asm-tree asm-analysis asm-util; do [ -f /tmp/$m-9.7.jar ] || mvn_get "org/ow2/asm/$m/9.7/$m-9.7.jar" -o /tmp/$m-9.7.jar; ASMX="$ASMX:/tmp/$m-9.7.jar"; done
+  [ -f /tmp/asm-util-9.7.jar ] || mget org/ow2/asm/asm-util/9.7/asm-util-9.7.jar /tmp/asm-util-9.7.jar; ASMX="$ASMX:/tmp/asm-util-9.7.jar"
 }
 android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
   local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
@@ -44,7 +52,7 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 }
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
-  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java"
+  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java"
 }
 autostub() {   # give a compiled runtime every Android member the app reaches (stand-ins that log "droid-missing")
   local AJ; AJ=$(android_jar); robovm; tools
@@ -105,8 +113,13 @@ for n in zi.namelist():
     zo.writestr(n, zi.read(n)); kept += n.endswith(".class")
 zo.close(); print(f"app classes: {kept} (dropped {dropped} that the runtime provides)")
 PY
+  # 3b. JNI methods whose library the runtime stands in for (lab.natives): Java bodies; System.loadLibrary skips those libraries
+  java -cp "$ASM:$W/tools" NativeFix "$W/app-own.jar" "$W/rt-plain" "$W/app-own.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 4. Java library methods MobiVM's runtime lacks: point them at lab.Compat stand-ins (shared with the libGDX route)
-  mkdir -p "$W/compat"; jc --release 8 -d "$W/compat" $(find "$ROOT/ci/libgdx/compat/lab" -name "*.java")
+  # java.time: the ThreeTen backport (same API, org.threeten.bp, BSD licence) goes in when the app uses java.time
+  TTBP=/tmp/threetenbp-1.7.5.jar; [ -f $TTBP ] || mget org/threeten/threetenbp/1.7.5/threetenbp-1.7.5.jar $TTBP
+  mkdir -p "$W/compat/backports"; cp "$TTBP" "$W/compat/backports/threetenbp.jar"
+  jc --release 8 -cp "$TTBP" -d "$W/compat" $(find "$ROOT/ci/libgdx/compat/lab" -name "*.java")
   jc -cp "$ASM:$W/compat" -d "$W/compat" "$ROOT/ci/libgdx/compat/Rewrite.java"
   java -cp "$ASM:$W/compat" Rewrite "$RL/robovm-rt.jar" "$W/app-own.jar" "$OUT/compat.md" "$W/jdkrefs.txt" "$W/app.jar" 2>&1 | grep -v "^Picked up" | tail -3 | tee -a "$MD"
   (cd "$W/compat" && zip -qr "$W/app.jar" lab)
@@ -125,7 +138,13 @@ print(f"java resources: {n} files from the APK added to app.jar")
 PY2
   # 5. coverage: which Android features the app uses that the runtime lacks
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
-  sed -n '3,25p' "$OUT/coverage.md" >> "$MD"
+  sed -n '3,25p' "$OUT/coverage.md" | sed "s/^## Missing Android classes (uses)/## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)/" >> "$MD"
+  python3 "$HERE/gmsreport.py" "$W/app.jar" "$W/bundle/res.json" > "$OUT/gms.md" 2>/dev/null && cat "$OUT/gms.md" >> "$MD" || true   # Play services -> Apple services
+  # Android key store: say plainly where the app's keys live on iPhone
+  if unzip -p "$W/app.jar" '*.class' 2>/dev/null | grep -aq 'AndroidKeyStore'; then
+    say ""; say "## Android key store"; say ""
+    say "The app keeps keys in Android's key store. On iPhone they are kept in the app's private files, not in the Secure Enclave, and fingerprint or lock-screen limits on a key are not enforced."
+  fi
   # 6. bytecode check: methods the JVM's reference map (garbage collection) would reject; the bench runs unverified
   asmx; { [ -f "$W/tools/Verify.class" ] && [ "$W/tools/Verify.class" -nt "$HERE/Verify.java" ]; } || jc -cp "$ASMX" -d "$W/tools" "$HERE/Verify.java"
   java -cp "$ASMX:$W/tools" Verify "$W/app.jar" "$OUT/verify.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD" || true
@@ -150,15 +169,99 @@ headless() {
       GCP="$GCP:$j"
     done
   fi
-  rm -f "$OUT/threads-stuck.txt"
+  # MobiVM has no modules, so reflection into java.* works there (Android libraries such as desugar rely on it); the
+  # bench JVM opens the same packages so it fails no more than the iPhone would
+  OPENS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.math=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/javax.crypto.spec=ALL-UNNAMED --add-opens java.base/java.security.spec=ALL-UNNAMED"
+  # the bench's SQLite driver and its logger first: apps that bundle a trimmed slf4j would otherwise break the driver
   # On a hang the JVM gets SIGQUIT at 290 s (it prints every thread's stack into the console log), then SIGKILL 10 s later.
-  timeout -s QUIT -k 10 290 java -Xmx2g -Xlog:gc:file="$OUT/jvm.log":uptime -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:ErrorFile="$OUT/hs_err_pid%p.log" -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF$GCP" \
+  # A watcher asks for thread stacks at 200 s, in case the run hangs (jcmd answers even where SIGQUIT output is lost).
+  rm -f "$OUT/threads-stuck.txt"
+  ( sleep 200; p=$(pgrep -f "lab.droid.headless.Main $W/bundle" | head -1); [ -n "$p" ] && timeout 30 jcmd "$p" Thread.print > "$OUT/threads-at-200s.txt" 2>&1; [ -n "$p" ] && timeout 20 jcmd "$p" GC.heap_info >> "$OUT/threads-at-200s.txt" 2>&1 ) &
+  WATCH=$!
+  timeout --signal=QUIT --kill-after=15 300 java $OPENS -Xmx2g -Xlog:gc,safepoint:file="$OUT/jvm.log":uptime -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -Dlab.bcprov="$BCP" -cp "$W/rt-headless:$W/app.jar$GCP" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
-  rc=$?; set -e
+  rc=$?; kill $WATCH 2>/dev/null; set -e
+  # the bench runs on a full JDK: list the Java classes the app's own code used that the iPhone's runtime lacks
+  if [ -f "$W/resolve.log" ]; then
+    python3 -I "$HERE/wide/jdkuse.py" "$W/resolve.log" "$W/app.jar" "$RL/robovm-rt.jar" "$OUT/headless/jdk-use.txt" 2>&1 | tee -a "$MD" || true
+    rm -f "$W/resolve.log"
+  fi
+  # still running after 5 minutes: SIGQUIT printed every thread's stack to the log; keep the main thread's for the report
+  if grep -q '^Full thread dump' "$OUT/headless-console.log" 2>/dev/null; then
+    awk '/^Full thread dump/ {d=1} d && /^"main"/ {p=1} p {print} p && /^$/ {exit}' "$OUT/headless-console.log" > "$OUT/hang-main.txt"
+    say ""; say "## Hung: the main thread after 5 minutes"; head -30 "$OUT/hang-main.txt" | sed 's/^/    /' | tee -a "$MD"
+  fi
+  # the bench's own watchdog: where the main thread sat while a step was stuck (the last report is the latest)
+  if [ ! -f "$OUT/hang-main.txt" ] && grep -q '^droid-watch: ' "$OUT/headless-console.log" 2>/dev/null; then
+    awk '/^droid-watch: / {buf=$0 "\n"; on=1; next} on && /^\tat / {buf=buf $0 "\n"; next} {on=0} END {printf "%s", buf}' "$OUT/headless-console.log" > "$OUT/hang-main.txt"
+    say ""; say "## Hung: where the main thread was stuck"; head -30 "$OUT/hang-main.txt" | sed 's/^/    /' | tee -a "$MD"
+  fi
+  # a hang: what filled the heap (the watchdog's class histogram and other busy threads) and the app's last log lines,
+  # since the console log itself isn't kept by the survey
+  if [ -f "$OUT/hang-main.txt" ]; then
+    { awk '/^droid-watch: (heap by class|thread |no class histogram)/ {on=1; print; next} on && /^\t/ {print; next} {on=0}' "$OUT/headless-console.log"
+      echo "--- the app's last log lines before the hang"
+      awk '/^Full thread dump/ || /^"/ {exit} /^droid-watch: / || /^\t/ || /^Picked up / {next} {print}' "$OUT/headless-console.log" | tail -120 | cut -c1-400
+    } > "$OUT/hang-log.txt" 2>/dev/null || true
+  fi
+  # the JVM died mapping a method's frame (bad bytecode): keep the bytecode of the app methods named in the report
+  if [ -f "$OUT/hs_err.log" ]; then
+    m=$(grep -o "in method [A-Za-z0-9_\$<>]*" "$OUT/hs_err.log" | head -1 | awk '{print $3}')
+    grep -oE "^j  [^ ]+\.$m\(" "$OUT/hs_err.log" | sed -E "s/^j  //; s/\.$m\($//" | grep -vE "^(java|jdk|sun|android|lab)\." | sort -u | head -5 | while read -r c; do
+      unzip -p "$W/app.jar" "$(echo "$c" | tr . /).class" 2>/dev/null | base64 -w0 > "$OUT/hs-class-$c.txt"
+      echo "== $c.$m"; javap -c -p -v -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p'
+    done > "$OUT/hs-methods.txt" 2>&1 || true
+  fi
+  # a bad cast or verify error inside app code can be a translation fault: keep the bytecode of the first app method it names
+  grep -A3 -E "^(java\.lang\.ClassCastException|java\.lang\.VerifyError|java\.lang\.IncompatibleClassChangeError)" "$OUT/headless-console.log" 2>/dev/null \
+    | grep -oE "^\s+at [A-Za-z0-9_.\$]+\(" | sed -E 's/^\s+at //; s/\($//' | grep -vE "^(java|jdk|sun|android|lab|kotlin)\." | sort -u | head -4 | while read -r cm; do
+      c="${cm%.*}"; m="${cm##*.}"
+      unzip -p "$W/app.jar" "$(echo "$c" | tr . /).class" 2>/dev/null | base64 -w0 > "$OUT/cast-class-$c.txt"
+      echo "== $c.$m"; javap -c -p -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p' | tee "$W/cast-m.txt"
+      # the classes whose fields that method reads: their whole class files, so who fills a field (constructors,
+      # merged classes) can be read too
+      grep -oE "// Field [A-Za-z0-9_/\$]+\." "$W/cast-m.txt" | sed -E 's|// Field ||; s|\.$||' | grep -vE "^(java|android|kotlin)/" | sort -u | head -8 | while read -r fo; do
+        unzip -p "$W/app.jar" "$fo.class" 2>/dev/null | base64 -w0 > "$OUT/cast-class-$(echo "$fo" | tr / .).txt"
+      done
+    done > "$OUT/cast-methods.txt" 2>&1 || true
+  # the root cause of the first crash ("Caused by" at the bottom of its chain): keep the bytecode of the first app
+  # methods it names, so a fault in the translation can be read without the APK
+  awk '/^Caused by: / {c=NR} {l[NR]=$0} END {if (c) for (i=c; i<=c+6 && i in l; i++) print l[i]}' "$OUT/headless-console.log" 2>/dev/null \
+    | grep -oE "^\s+at [A-Za-z0-9_.\$<>]+\(" | sed -E 's/^\s+at //; s/\($//' | grep -vE "^(java|jdk|sun|android|lab|kotlin)\." | head -3 | while read -r cm; do
+      c="${cm%.*}"; m="${cm##*.}"; [ "$m" = "<init>" ] && m="$c"
+      echo "== $cm"; javap -c -p -cp "$W/app.jar" "$c" 2>/dev/null | awk -v m=" $m(" 'index($0, m) && /\(/ {p=1} p && /^  [a-zA-Z].*\(/ && !index($0, m) {p=0} p' | head -120
+    done > "$OUT/crash-methods.txt" 2>&1 || true
+  # a native library the app loads that doesn't exist here: list the native methods its package declares, which is
+  # what a runtime stand-in has to provide
+  grep -A1 -h "System.loadLibrary" "$OUT/headless-console.log" 2>/dev/null | grep -oE "^\s+at [A-Za-z0-9_.\$]+" | sed -E 's/^\s+at //' \
+    | grep -vE "^(java|jdk|sun)\." | sed -E 's/\.[^.]+$//; s/\$.*$//; s/\.[^.]+$//' | sort -u | head -3 | while read -r pk; do
+      for c in $(unzip -Z1 "$W/app.jar" "$(echo "$pk" | tr . /)/*.class" 2>/dev/null | sed 's/\.class$//' | tr / .); do
+        javap -p -cp "$W/app.jar" "$c" 2>/dev/null | grep -q " native " && { echo "== $c"; javap -p -cp "$W/app.jar" "$c" | grep -E " native |^(public |final |abstract )*class "; }
+      done
+    done > "$OUT/native-methods.txt" 2>&1 || true
+  # when the app crashed, hung or is on the keep list: keep the translated jar itself, so any class can be read with
+  # javap later without fetching the APK again (one file, only for these apps)
+  if [ -s "$OUT/crash-methods.txt" ] || [ -s "$OUT/cast-methods.txt" ] || [ -f "$OUT/hang-main.txt" ] \
+     || grep -qx "$NAME" "$HERE/survey/keep-jar.txt" 2>/dev/null; then cp "$W/app.jar" "$OUT/app.jar"; fi
+  # on the keep list: the prepared bundle too (resources, manifest, assets), so the headless run can be repeated
+  # locally against a changed runtime without the APK
+  if grep -qx "$NAME" "$HERE/survey/keep-jar.txt" 2>/dev/null && [ -d "$W/bundle" ]; then
+    (cd "$W" && zip -qr "$OUT/bundle.zip" bundle) || true
+  fi
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
   if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then say "timed out: the main thread's stack at 150 s"; awk '/^"main"/{f=1} f&&/^$/{exit} f' "$OUT/threads-stuck.txt" 2>/dev/null | head -50 | tee -a "$MD" || true; tail -5 "$OUT/jvm.log" 2>/dev/null | tee -a "$MD" || true; fi
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
-  grep -h "droid-missing\|droid-crash" "$OUT/headless-console.log" | sort | uniq -c | sort -rn | head -40 | tee -a "$MD" || true
+  # what a developer most needs: the Android parts this app really called that the runtime doesn't cover yet
+  say ""; say "## Not covered yet: Android parts the app called while running (calls)"
+  if grep -q "droid-missing: " "$OUT/headless-console.log" 2>/dev/null; then
+    grep -h "droid-missing: " "$OUT/headless-console.log" | sed 's/^.*droid-missing: //' | sort | uniq -c | sort -rn | head -40 \
+      | awk '{c=$1; $1=""; sub(/^ /, ""); print "- " $0 " (" c ")"}' | tee -a "$MD"
+  else say "- none: everything it called on the test run is covered"; fi
+  if grep -q "droid-crash: " "$OUT/headless-console.log" 2>/dev/null; then
+    say ""; say "## Errors the runtime caught (the app kept going)"
+    grep -h "droid-crash: " "$OUT/headless-console.log" | sed 's/^.*droid-crash: //' | cut -c1-200 | sort | uniq -c | sort -rn | head -15 \
+      | awk '{c=$1; $1=""; sub(/^ /, ""); print "- " $0 " (" c ")"}' | tee -a "$MD"
+  fi
 }
 
 ios() {
@@ -215,11 +318,15 @@ PY
   else
     say "icon: none (the app has no launcher icon this could draw)"
   fi
+  EXTRA_PLIST=$(python3 "$HERE/plistextra.py" "$W/bundle/res.json" 2>/dev/null || true)   # privacy prompts, link schemes, file types
   case "$ORIENT" in
     portrait) OR='<string>UIInterfaceOrientationPortrait</string>';;
     landscape) OR='<string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
     *) OR='<string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
   esac
+  # a media player (foreground media playback, a media browser or session service) keeps playing with the screen off
+  BG=""; grep -qE 'FOREGROUND_SERVICE_MEDIA_PLAYBACK|mediaPlayback|android\.media\.browse\.MediaBrowserService|androidx\.media3\.session\.MediaSessionService|androidx\.media3\.session\.MediaLibraryService' "$W/dec/AndroidManifest.xml" 2>/dev/null \
+    && BG='<key>UIBackgroundModes</key><array><string>audio</string></array>'
   cat > "$B/Info.plist.xml" <<X
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -245,7 +352,9 @@ PY
 <key>UIAppFonts</key><array><string>Roboto-Regular.ttf</string><string>Roboto-Medium.ttf</string><string>Roboto-Bold.ttf</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
+$BG
 $ICONS
+$EXTRA_PLIST
 </dict></plist>
 X
   # everything the app might create by name (activities, views in layouts, reflection) must survive the tree shaker
@@ -278,16 +387,24 @@ P
   <forceLinkClasses>
     <pattern>android.**</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
     $PKGS
+    <!-- Android's XML pull parser and writer are found by name (android.util.Xml) -->
+    <pattern>org.kxml2.io.**</pattern>
     <pattern>com.android.okhttp.HttpHandler</pattern><pattern>com.android.okhttp.HttpsHandler</pattern><pattern>com.android.org.conscrypt.**</pattern>
     <!-- the default KeyStore type is BKS (an empty one backs every TLS context): its provider is found by name -->
     <pattern>com.android.org.bouncycastle.jcajce.provider.keystore.**</pattern>
+    <!-- Bouncy Castle's ciphers, digests, MACs and key factories (password-based AES, PKCS12, ...) are also found by name,
+         as Android's built-in "BC" provider has them -->
+    <pattern>com.android.org.bouncycastle.jcajce.provider.symmetric.**</pattern><pattern>com.android.org.bouncycastle.jcajce.provider.digest.**</pattern>
+    <pattern>com.android.org.bouncycastle.jcajce.provider.asymmetric.**</pattern>
     <!-- certificate checks (CertPathValidator/CertPathBuilder PKIX, CertStore Collection) are also found by name -->
     <pattern>com.android.org.bouncycastle.jce.provider.*</pattern>
   </forceLinkClasses>
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
-    <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>OpenGLES</framework>
+    <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>MediaPlayer</framework>
+    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>
   </frameworks>
+  <weakFrameworks><framework>PhotosUI</framework><framework>AuthenticationServices</framework></weakFrameworks>
   <libs><lib>sqlite3</lib><!--lx--></libs>
 </config>
 X

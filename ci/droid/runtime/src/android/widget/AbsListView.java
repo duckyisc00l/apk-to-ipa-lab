@@ -165,8 +165,29 @@ public abstract class AbsListView extends AdapterView<ListAdapter> implements Fi
     public void setOnScrollListener(OnScrollListener l) { mScrollListener = l; }
     public void setTranscriptMode(int m) { mTranscript = m; }
     public void setStackFromBottom(boolean s) { mStackFromBottom = s; }
-    public void setSelector(Drawable d) {}
-    public void setSelector(int resId) {}
+    private Drawable lab$selector;
+    public void setSelector(Drawable d) { lab$selector = d; }
+    public void setSelector(int resId) { lab$selector = resId == 0 ? null : getContext().getDrawable(resId); }
+    public Drawable getSelector() { if (lab$selector == null) lab$selector = new android.graphics.drawable.ColorDrawable(0); return lab$selector; }
+    public boolean isSelectedChildViewEnabled() { return true; }
+    public void setSelectedChildViewEnabled(boolean e) {}
+    public int getListPaddingTop() { return getPaddingTop(); }
+    public int getListPaddingBottom() { return getPaddingBottom(); }
+    public int getListPaddingLeft() { return getPaddingLeft(); }
+    public int getListPaddingRight() { return getPaddingRight(); }
+    /** the adapter position of the row under a point in the list's own coordinates, or INVALID_POSITION */
+    public int pointToPosition(int x, int y) {
+        int sx = x + getScrollX(), sy = y + getScrollY();
+        for (int i = 0, n = super.getChildCount(); i < n; i++) {
+            View c = super.getChildAt(i);
+            if (c.getVisibility() != VISIBLE || sx < c.getLeft() || sx >= c.getRight() || sy < c.getTop() || sy >= c.getBottom()) continue;
+            int p = getPositionForView(c);
+            if (p != INVALID_POSITION) return p;
+            View it = c; while (it instanceof ViewGroup && ((ViewGroup) it).getChildCount() > 0) { it = ((ViewGroup) it).getChildAt(0); p = getPositionForView(it); if (p != INVALID_POSITION) return p; }
+        }
+        return INVALID_POSITION;
+    }
+    public long pointToRowId(int x, int y) { int p = pointToPosition(x, y); return p >= 0 && mAdapter != null ? mAdapter.getItemId(p) : INVALID_ROW_ID; }
     public void setDrawSelectorOnTop(boolean b) {}
     public void setFastScrollEnabled(boolean e) {}
     public void setFastScrollAlwaysVisible(boolean e) {}

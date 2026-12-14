@@ -7,4 +7,10 @@ public abstract class ActionProvider {
     public boolean onPerformDefaultAction() { return false; }
     public boolean hasSubMenu() { return false; }
     public void onPrepareSubMenu(SubMenu s) {}
+    private VisibilityListener mVisibility;
+    public interface VisibilityListener { void onActionProviderVisibilityChanged(boolean isVisible); }
+    public boolean overridesItemVisibility() { return false; }
+    public boolean isVisible() { return true; }
+    public void refreshVisibility() { if (mVisibility != null && overridesItemVisibility()) mVisibility.onActionProviderVisibilityChanged(isVisible()); }
+    public void setVisibilityListener(VisibilityListener l) { mVisibility = l; }
 }

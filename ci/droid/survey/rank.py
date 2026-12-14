@@ -43,7 +43,13 @@ def crash_key(block):
         if f:
             frame = f.group(1)
             break
-    return f"{exc}: {msg}" + (f" (in {frame})" if frame else "")
+    causes = re.findall(r"(?m)^Caused by: ([\w.$]+)(?::\s*(.*))?$", block)
+    root = ""
+    if causes:
+        ce, cm = causes[-1]
+        cm = re.sub(r"(?<![\w.$])(?!android\.|java\.|lab\.)[a-z]\w*(\.\w+){2,}[\w.$]*", "<app>", cm or "")[:120]
+        root = f" <- {ce.split('.')[-1]}: {cm}"
+    return f"{exc}: {msg}" + (f" (in {frame})" if frame else "") + root
 
 
 apps = []
@@ -63,6 +69,8 @@ for name in sorted(os.listdir(root)):
     hl = read(os.path.join(d, "headless", "headless.md"))
     con = read(os.path.join(d, "headless-console.log"))
     a["missing"] = [k for k, _ in bullets(section(hl, "Missing Android features hit"))]
+    # Compose catches errors in composition itself and logs them; the screen stays empty, so count them as crashes
+    con = re.sub(r"(?m)^E/ComposeInternal: Error was captured in composition\.\n([\w.$]+(?:Exception|Error))", r"droid-crash: composition: \1", con)
     blocks = re.split(r"(?m)^(?=droid-crash: )", con)
     a["crashes"] = sorted({crash_key(b) for b in blocks if b.startswith("droid-crash: ")})
     started = re.search(r"^## start failed\n```\n(.*?)\n", hl, re.M | re.S)
@@ -77,6 +85,18 @@ for name in sorted(os.listdir(root)):
             if re.search(r"\[\d+,\d+ [1-9]\d*x[1-9]\d*\]", l):
                 shown += 1
     a["shown"] = shown
+    sm = section(hl, "Smoothness")
+    il = re.search(r"idle layouts: (\d+)", sm); sl = re.search(r"(\d+) over 16 ms", sm); fr = re.search(r"full relayout: ([\d.]+) ms, (\d+) views", sm)
+    ol = re.search(r"one-view relayout: ([\d.]+) ms, (\d+) views", sm)
+    if not il or not fr:
+        a["smooth"] = "?"
+    else:
+        n, slow, ms, views = int(il.group(1)), int(sl.group(1)) if sl else 0, float(fr.group(1)), int(fr.group(2))
+        if n >= 30: a["smooth"] = f"relayouts every frame while idle ({n}/s)"
+        elif n > 3: a["smooth"] = f"relayouts while idle ({n}/s)"
+        elif slow: a["smooth"] = f"main thread stalls while idle ({slow})"
+        elif ms > 16: a["smooth"] = f"slow relayout ({ms:g} ms, {views} views)"
+        else: a["smooth"] = f"smooth (full relayout {ms:g} ms, {views} views" + (f"; one change {float(ol.group(1)):g} ms, {ol.group(2)} views" if ol else "") + ")"
     if "prep=failure" in src or not droid:
         a["stage"] = "prep failed"
     elif not hl:
@@ -106,9 +126,12 @@ def rank(get, weight=None):
 
 
 L = [f"# Android-lite survey: {len(apps)} apps", ""]
-L += ["| App | F-Droid build | Coverage | Headless result |", "|---|---|---|---|"]
+L += ["| App | F-Droid build | Coverage | Headless result | Smoothness |", "|---|---|---|---|---|"]
 for a in apps:
-    L.append(f"| {a['name']} | {a['src']} | {a['cov']} | {a['stage']} |")
+    L.append(f"| {a['name']} | {a['src']} | {a['cov']} | {a['stage']} | {a.get('smooth', '?')} |")
+L += ["", "Smoothness is measured on the Linux bench after the steps: layouts and main-thread work during one idle second,",
+      "the time to measure and lay out the whole screen once warm, and the time when one deep view changes (the measure",
+      "cache keeps that to the views on its path). JVM time: a guide to relative cost, not iPhone ms.", ""]
 L += ["", "## What stops apps at launch (crashes, by apps hit)", ""]
 for k, ns in rank(lambda a: a["crashes"])[0]:
     L.append(f"- **{len(ns)}** {k}  _({', '.join(sorted(ns))})_")

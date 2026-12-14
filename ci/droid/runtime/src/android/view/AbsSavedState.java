@@ -11,5 +11,5 @@ public abstract class AbsSavedState implements Parcelable {
     protected AbsSavedState(Parcel source, ClassLoader loader) { mSuper = null; }
     public final Parcelable getSuperState() { return mSuper; }
     public int describeContents() { return 0; }
-    public void writeToParcel(Parcel p, int f) {}
+    public void writeToParcel(Parcel p, int f) { p.lab$put(this); }
 }
