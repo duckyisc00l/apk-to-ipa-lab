@@ -1,0 +1,28 @@
+name: natives-scout
+# Translates the native libraries of real apps (picked per library family from the census) with ci/natives/lx and
+# ranks what is missing. Report goes to branch r-natives-scout (no artifacts).
+on:
+  workflow_dispatch:
+    inputs:
+      per_family: { default: "3", description: "apps per library family" }
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/natives }
+      - name: Census
+        run: git fetch -q --depth 1 origin r-natives-census && git show origin/r-natives-census:census.json > /tmp/census.json
+      - name: Translate real apps' libraries
+        env: { MINUTES: "45" }
+        run: python3 -I ci/natives/scout.py /tmp/census.json out ${{ inputs.per_family }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish to branch r-natives-scout
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp out/scout.* /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-natives-scout && git rm -rfq . && rm -rf ci out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "natives scout ${{ github.run_number }}" && git push -f origin r-natives-scout
