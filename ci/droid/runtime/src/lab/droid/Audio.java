@@ -42,6 +42,28 @@ public interface Audio {
     /** a local file's length in ms from the platform's media framework, or -1 when it can't tell (callers then read MP3 frames) */
     int fileDuration(String path);
 
+    /** the microphone, for android.media.AudioRecord: float samples in [-1, 1], interleaved, at the asked rate */
+    interface Mic {
+        /** false when there is no microphone or the person said no (iPhone asks the first time) */
+        boolean start();
+        void stop();
+        /** up to frames frames into out; blocking waits for at least one; 0 when stopped */
+        int read(float[] out, int frames, boolean blocking);
+        void release();
+    }
+    Mic openMic(int sampleRate, int channels);
+    /** the microphone into a compressed file (AAC: .m4a, .mp4, .3gp, .aac), for android.media.MediaRecorder */
+    interface Recorder {
+        boolean start();
+        void pause();
+        void resume();
+        void stop();
+        /** loudest sample since the last call, 0..32767 */
+        int maxAmplitude();
+        void release();
+    }
+    Recorder openRecorder(String path, int sampleRate, int channels, int bitRate);
+
     /** a decoder for compressed audio packets (MP3, AAC...), for android.media.MediaCodec */
     interface Decoder {
         /** decode one packet into interleaved 16-bit PCM; may return no frames while the decoder primes */

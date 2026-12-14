@@ -80,8 +80,8 @@ public class MainActivity extends Activity {
         sv.addView(log);
         root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
         setContentView(root);
-        if (android.os.Build.VERSION.SDK_INT >= 23 && checkSelfPermission(android.Manifest.permission.CAMERA) != 0)
-            requestPermissions(new String[] { android.Manifest.permission.CAMERA }, 1);
+        if (android.os.Build.VERSION.SDK_INT >= 23 && (checkSelfPermission(android.Manifest.permission.CAMERA) != 0 || checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != 0))
+            requestPermissions(new String[] { android.Manifest.permission.CAMERA, android.Manifest.permission.RECORD_AUDIO }, 1);
         h.postDelayed(new Runnable() { public void run() { exo(); } }, 500);
     }
 
@@ -331,7 +331,92 @@ public class MainActivity extends Activity {
             }});
             sp.load(this, R.raw.clip, 1);
         } catch (Throwable t) { say("soundpool crashed: " + t); }
-        next(new Runnable() { public void run() { say("all checks done"); } }, 2500);
+        next(new Runnable() { public void run() { record(); } }, 2500);
+    }
+
+    /** the microphone: raw samples for a second (AudioRecord), then a short AAC file (MediaRecorder) played back */
+    private void record() {
+        new Thread(new Runnable() { public void run() {
+            try {
+                int rate = 16000, min = android.media.AudioRecord.getMinBufferSize(rate, android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT);
+                android.media.AudioRecord ar = new android.media.AudioRecord(android.media.MediaRecorder.AudioSource.MIC, rate, android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT, min * 4);
+                long t0 = SystemClock.uptimeMillis();
+                ar.startRecording();
+                say("audiorecord: state " + ar.getState() + ", recording " + (ar.getRecordingState() == android.media.AudioRecord.RECORDSTATE_RECORDING) + ", buffer " + min + " bytes");
+                short[] b = new short[rate / 10]; int total = 0, peak = 0; long first = -1;
+                while (SystemClock.uptimeMillis() - t0 < 1000 && ar.getRecordingState() == android.media.AudioRecord.RECORDSTATE_RECORDING) {
+                    int n = ar.read(b, 0, b.length);
+                    if (n <= 0) break;
+                    if (first < 0) first = SystemClock.uptimeMillis() - t0;
+                    total += n; for (int i = 0; i < n; i++) peak = Math.max(peak, Math.abs(b[i]));
+                }
+                ar.stop(); ar.release();
+                say("audiorecord: " + total + " samples in 1 s (first after " + first + " ms), peak " + peak);
+            } catch (Throwable t) { say("audiorecord crashed: " + t); }
+            try {
+                final java.io.File f = new java.io.File(getCacheDir(), "voice.m4a");
+                final android.media.MediaRecorder mr = new android.media.MediaRecorder();
+                mr.setAudioSource(android.media.MediaRecorder.AudioSource.MIC);
+                mr.setOutputFormat(android.media.MediaRecorder.OutputFormat.MPEG_4);
+                mr.setAudioEncoder(android.media.MediaRecorder.AudioEncoder.AAC);
+                mr.setAudioSamplingRate(44100); mr.setAudioEncodingBitRate(96000);
+                mr.setOutputFile(f.getAbsolutePath());
+                mr.prepare();
+                mr.start();
+                Thread.sleep(1500);
+                int amp = mr.getMaxAmplitude();
+                mr.stop(); mr.release();
+                say("mediarecorder: file " + f.length() + " bytes, amplitude " + amp);
+                android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
+                r.setDataSource(f.getAbsolutePath());
+                say("mediarecorder: recording is " + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION) + " ms");
+                r.release();
+            } catch (Throwable t) { say("mediarecorder crashed: " + t); }
+            next(new Runnable() { public void run() { video(); } }, 200);
+        }}, "record").start();
+    }
+
+    /** video recording: the old camera API's preview into MediaRecorder (camera source) for 2 s, then the file is read back */
+    private void video() {
+        try {
+            final long t0 = SystemClock.uptimeMillis();
+            final android.hardware.Camera cam = android.hardware.Camera.open();
+            cam.setPreviewTexture(new android.graphics.SurfaceTexture(0));
+            cam.startPreview();
+            new Thread(new Runnable() { public void run() {
+                try {
+                    Thread.sleep(500);
+                    cam.unlock();
+                    final java.io.File f = new java.io.File(getCacheDir(), "clip.mp4");
+                    android.media.MediaRecorder mr = new android.media.MediaRecorder();
+                    mr.setCamera(cam);
+                    mr.setAudioSource(android.media.MediaRecorder.AudioSource.CAMCORDER);
+                    mr.setVideoSource(android.media.MediaRecorder.VideoSource.CAMERA);
+                    boolean hd = android.media.CamcorderProfile.hasProfile(0, android.media.CamcorderProfile.QUALITY_720P);
+                    say("videorecord: 720p profile " + hd);
+                    mr.setProfile(android.media.CamcorderProfile.get(hd ? android.media.CamcorderProfile.QUALITY_720P : android.media.CamcorderProfile.QUALITY_HIGH));
+                    mr.setOutputFile(f.getAbsolutePath());
+                    mr.prepare();
+                    long t1 = SystemClock.uptimeMillis();
+                    mr.start();
+                    say("videorecord: started in " + (SystemClock.uptimeMillis() - t1) + " ms");
+                    Thread.sleep(2000);
+                    long t2 = SystemClock.uptimeMillis();
+                    mr.stop(); mr.release();
+                    say("videorecord: file " + f.length() + " bytes, stop took " + (SystemClock.uptimeMillis() - t2) + " ms");
+                    try {
+                        android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
+                        r.setDataSource(f.getAbsolutePath());
+                        say("videorecord: clip " + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) + "x"
+                            + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT) + ", "
+                            + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION) + " ms");
+                        r.release();
+                    } catch (Throwable t) { say("videorecord: can't read the clip back: " + t); }
+                } catch (Throwable t) { say("videorecord crashed: " + t); }
+                runOnUiThread(new Runnable() { public void run() { cam.release(); } });
+                next(new Runnable() { public void run() { say("all checks done"); } }, 200);
+            }}, "video").start();
+        } catch (Throwable t) { say("videorecord crashed: " + t); next(new Runnable() { public void run() { say("all checks done"); } }, 200); }
     }
     private void decode(Surface out, long t0) {
         android.media.MediaExtractor x = new android.media.MediaExtractor();

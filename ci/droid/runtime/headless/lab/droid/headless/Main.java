@@ -12,7 +12,10 @@ import lab.droid.Droid;
  * Writes <out>/headless.md (SUMMARY line, log, notes), screenshots and view-tree dumps.
  */
 public final class Main {
+    /** LAB_PERF=1: time each tap and name the view classes that took longest (local profiling) */
+    static final boolean PERF = System.getenv("LAB_PERF") != null;
     public static void main(String[] a) throws Exception {
+        if (PERF) Droid.perf = true;
         File bundle = new File(a[0]), out = new File(a[1]); out.mkdirs();
         watchdog(new File(out.getParentFile(), "threads-stuck.txt"));
         List<String> steps = new ArrayList<String>();
@@ -29,6 +32,7 @@ public final class Main {
             String res;
             try {
                 if (cmd.equals("wait")) { be.run(Long.parseLong(p[1])); res = "ok"; }
+                else if (PERF && cmd.equals("tap")) { long b0 = be.busyNs, t0 = System.nanoTime(); Droid.perfSelfTop(0); HNode n = be.find(s.substring(4)); boolean done = n != null && be.tapAt(n); long tap = System.nanoTime() - t0; be.run(400); res = (done ? "ok" : "FAIL") + " (tap " + tap / 1000000 + " ms, then " + (be.busyNs - b0) / 1000000 + " ms of main-thread work; " + Droid.perfSelfTop(6) + ")"; if (!done) ok = false; }
                 else if (cmd.equals("tap") || cmd.equals("long")) { String sel = s.substring(cmd.length() + 1); HNode n = be.find(sel); if (n == null) { res = "FAIL (not found)"; ok = false; } else { HNode ln = n; while (ln != null && ln.onLong == null) ln = ln.up(); boolean done = cmd.equals("long") ? (ln != null && run(ln.onLong)) : be.tapAt(n); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; } be.run(400); }
                 else if (cmd.equals("type")) { HNode n = be.find(p[1]); res = n != null && be.type(n, p.length > 2 ? p[2] : "") ? "ok" : "FAIL"; if (!res.equals("ok")) ok = false; be.run(200); }
                 else if (cmd.equals("back")) { be.back(); be.run(400); res = "ok"; }

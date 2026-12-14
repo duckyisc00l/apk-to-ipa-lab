@@ -10,12 +10,12 @@ public final class Main extends UIApplicationDelegateAdapter {
     UIWindow window;
 
     @Override public boolean didFinishLaunching(UIApplication app, UIApplicationLaunchOptions opts) {
+        CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());   // first: its font load runs beside the app's start
         window = new UIWindow(UIScreen.getMainScreen().getBounds());
         Controller vc = new Controller();
         window.setRootViewController(vc);
         window.makeKeyAndVisible();
         Notifications.setup();
-        CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());
         INode.warmTextInput(window);
         quickActions(app);
         if (opts != null && opts.getShortcutItem() != null) { lab.droid.Shortcuts.chosen(opts.getShortcutItem().getType()); return false; }

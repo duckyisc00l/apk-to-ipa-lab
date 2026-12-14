@@ -187,6 +187,7 @@ final class LabCamera {
                 if (b.length() > 0) b.append(", ");
                 Object r = s.lab$reader();
                 if (r instanceof ImageReader) { ImageReader ir = (ImageReader) r; b.append("reader ").append(ir.getWidth()).append('x').append(ir.getHeight()).append(" format 0x").append(Integer.toHexString(ir.getImageFormat())); }
+                else if (r instanceof lab.droid.FrameTarget) b.append("recorder ").append(((lab.droid.FrameTarget) r).width()).append('x').append(((lab.droid.FrameTarget) r).height());
                 else if (s.lab$sink() != null) b.append("preview");
                 else b.append("surface");
             }
@@ -204,6 +205,7 @@ final class LabCamera {
             for (Surface s : surfaces()) {
                 Object r = s.lab$reader();
                 if (r instanceof ImageReader) { ImageReader ir = (ImageReader) r; if (ir.lab$wantsFrames() && ir.getWidth() * ir.getHeight() > w * h) { w = ir.getWidth(); h = ir.getHeight(); } continue; }
+                if (r instanceof lab.droid.FrameTarget) { lab.droid.FrameTarget t = (lab.droid.FrameTarget) r; if (t.width() * t.height() > w * h) { w = t.width(); h = t.height(); } continue; }
                 int[] b = s.lab$bufferSize();
                 if (b != null && b[0] * b[1] > pw * ph) { pw = b[0]; ph = b[1]; }
             }
@@ -346,6 +348,7 @@ final class LabCamera {
             for (Surface s : r.lab$targets) {
                 Object o = s.lab$reader();
                 if (o instanceof ImageReader && ((ImageReader) o).lab$wantsFrames()) ((ImageReader) o).lab$offer(f, ts);
+                else if (o instanceof lab.droid.FrameTarget) ((lab.droid.FrameTarget) o).frame(f);
                 else s.lab$frameShown();
             }
         }

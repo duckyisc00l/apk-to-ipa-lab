@@ -161,6 +161,7 @@ public class Camera {
     public final void setPreviewCallbackWithBuffer(PreviewCallback cb) { mPreviewCb = cb; mOneShot = false; mWithBuffer = true; }
     public final void addCallbackBuffer(byte[] buffer) { if (buffer != null) synchronized (mBuffers) { mBuffers.add(buffer); } }
     private void onFrame(Av.Frame f) {
+        lab.droid.CameraFrames.offer(this, f);   // a MediaRecorder recording this camera
         if (mTexture != null) mTexture.lab$frameAvailable();
         final PreviewCallback cb = mPreviewCb;
         if (cb == null || mReleased) return;
