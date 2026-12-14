@@ -23,7 +23,11 @@ while let sb = out.copyNextSampleBuffer() {
     total += 1
     if let p = prev {
         var diff = 0
-        for i in stride(from: 0, to: px.count, by: 4) where abs(Int(px[i]) - Int(p[i])) + abs(Int(px[i + 1]) - Int(p[i + 1])) > 6 { diff += 1 }
+        for i in stride(from: 0, to: px.count, by: 4) {
+            let a: Int = Int(px[i]) - Int(p[i])
+            let b: Int = Int(px[i + 1]) - Int(p[i + 1])
+            if abs(a) + abs(b) > 6 { diff += 1 }
+        }
         if diff > 2 { perSecond[Int(t), default: 0] += 1 }
     }
     prev = px
