@@ -147,6 +147,8 @@ public class TypedArray implements AutoCloseable {
         if (s.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(s); }
         else if (s.matches("-?[0-9.]+(dp|dip|sp|px|pt|in|mm)")) { out.type = TypedValue.TYPE_DIMENSION; out.lab$px = Droid.res.dimen(s); out.data = Math.round(out.lab$px); }
         else if (s.matches("-?[0-9]+")) { out.type = TypedValue.TYPE_INT_DEC; out.data = Integer.parseInt(s); }
+        else if (s.matches("-?[0-9.]+%p?")) { out.type = TypedValue.TYPE_FRACTION; out.lab$parentFraction = s.endsWith("p"); out.lab$px = Float.parseFloat(s.replace("%p", "").replace("%", "")) / 100f; }   // Material's "50%" corners
+        else if (s.matches("-?[0-9]*\\.[0-9]+")) { out.type = TypedValue.TYPE_FLOAT; out.data = Float.floatToIntBits(Float.parseFloat(s)); }
         else if (s.equals("true") || s.equals("false")) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = s.equals("true") ? -1 : 0; }
         else out.type = out.resourceId != 0 ? TypedValue.TYPE_REFERENCE : TypedValue.TYPE_STRING;
         return true;
