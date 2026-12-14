@@ -243,4 +243,22 @@ public final class Compat {
     public static void java_lang_System__exit(int code) { if (!appExit(code)) System.exit(code); }
     public static void java_lang_Runtime__exit(Runtime r, int code) { if (!appExit(code)) r.exit(code); }
     public static void java_lang_Runtime__halt(Runtime r, int code) { if (!appExit(code)) r.halt(code); }
+
+    // ---- sun.misc.Unsafe ----
+    // Android hands Unsafe to any caller that reaches getUnsafe through reflection (the reflection code is its caller
+    // there), and libraries rely on that (Aurora Store); Java and MobiVM check the real caller and refuse. A reflective
+    // getUnsafe from app code gets the one instance, as on Android (a direct call is refused on Android too).
+    private static Object sUnsafe;
+    private static synchronized Object unsafe() {
+        if (sUnsafe == null) {
+            try { java.lang.reflect.Field f = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe"); f.setAccessible(true); sUnsafe = f.get(null); }
+            catch (Throwable t) { throw new SecurityException("Unsafe: " + t); }
+        }
+        return sUnsafe;
+    }
+    public static Object java_lang_reflect_Method__invoke(java.lang.reflect.Method m, Object receiver, Object[] args)
+            throws IllegalAccessException, java.lang.reflect.InvocationTargetException {
+        if ("getUnsafe".equals(m.getName()) && "sun.misc.Unsafe".equals(m.getDeclaringClass().getName())) return unsafe();
+        return m.invoke(receiver, args);
+    }
 }
