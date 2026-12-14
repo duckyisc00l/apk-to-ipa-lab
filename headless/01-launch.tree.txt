@@ -1,0 +1,25 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,750 1002x789] bg=#ffffffff
+      view LinearLayout [0,0 1002x789]
+        view FrameLayout [0,0 1002x789]
+          view LinearLayout [0,0 1002x789]
+            label TextView [0,60 1002x107] "SDL Error"
+            scroll ScrollView [0,167 1002x430]
+              label TextView [0,0 1002x430] "An error occurred while trying to start the application. Please try again and/or reinstall.\n\nError: no SDL3 in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"
+            view LinearLayout [0,597 1002x168]
+              button Button [786,24 192x144] "EXIT"
+
+# drawn (screen position and size)
+text 'SDL Error' [156,806 258x60]
+text 'An error occurred while trying' [156,914 791x48]
+text 'the application. Please try ag' [156,970 837x48]
+text 'reinstall.' [156,1026 182x48]
+text '' [156,1082 0x48]
+text 'Error: no SDL3 in java.library' [156,1139 715x48]
+text '/usr/java/packages/lib:/usr/li' [156,1195 857x48]
+text '/lib:/usr/lib' [156,1251 237x48]
+text 'EXIT' [922,1415 89x42]
