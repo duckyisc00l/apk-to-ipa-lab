@@ -75,6 +75,7 @@ prep() {
   fi
   # constructors R8 removed (subclass ctors that only called super): put back
   tools; java -cp "$ASM:$W/tools" CtorFix "$W/app-d2j.jar" "$W/app-raw.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
+  jc -cp "$ASM" -d "$W/tools" "$HERE/AnnTry.java" && java -cp "$ASM:$W/tools" AnnTry "$W/app-raw.jar" "$W/app-ann.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD" && mv "$W/app-ann.jar" "$W/app-raw.jar"   # TEST ONLY
   # 3. drop classes the runtime itself provides (some apps bundle copies of framework classes)
   robovm; asm
   rm -rf "$W/rt-plain"; mkdir -p "$W/rt-plain"
