@@ -114,6 +114,7 @@ public class CtorFix {
             files.put(file, addCtors(files.get(file), e.getKey(), sup.get(e.getKey()), e.getValue()));
             n += e.getValue().size();
         }
+        if (toObject > 0) System.out.println("ctorfix: " + toObject + " added constructors call Object() (their superclass is Object, which takes no arguments)");
         // locals and stack values whose kind dex2jar got wrong (int 0 vs null, one register for two kinds): see TypeFix
         for (Map.Entry<String, byte[]> f : files.entrySet()) {
             if (!f.getKey().endsWith(".class")) continue;
@@ -265,6 +266,9 @@ public class CtorFix {
                     mv.visitCode(); mv.visitVarInsn(Opcodes.ALOAD, 0);
                     String target = markerTarget(d), call = d;
                     if (target != null && (target.equals(s) || !ctors.containsKey(s))) call = unmarked(d);   // the ancestor R8 meant
+                    // Object has only Object(): a call that would reach it with arguments (an R8-merged class whose
+                    // superclass is Object) runs Object() instead, rather than a call no VM accepts
+                    if (s.equals("java/lang/Object") && !call.startsWith("()")) { call = "()V"; toObject++; }
                     Type[] args = Type.getArgumentTypes(call);
                     int slot = 1; for (Type t : args) { mv.visitVarInsn(t.getOpcode(Opcodes.ILOAD), slot); slot += t.getSize(); }
                     mv.visitMethodInsn(Opcodes.INVOKESPECIAL, s, "<init>", call, false);
@@ -275,6 +279,7 @@ public class CtorFix {
         }, 0);
         return cw.toByteArray();
     }
+    static int toObject;
     static String pkg(String c) { int i = c.lastIndexOf('/'); return i < 0 ? "" : c.substring(0, i); }
     static byte[] makePublic(byte[] b) {
         ClassReader cr = new ClassReader(b);
