@@ -108,6 +108,38 @@ static int posix_checks(void) {
   return passed - before;
 }
 
+
+// EGL and OpenGL ES (Android's libEGL/libGLESv2): a GPU context and a drawn pixel where the device has OpenGL ES
+void *eglGetDisplay(void *); unsigned eglInitialize(void *, int *, int *); unsigned eglChooseConfig(void *, const int *, void **, int, int *);
+unsigned eglGetConfigAttrib(void *, void *, int, int *); void *eglCreateContext(void *, void *, void *, const int *);
+void *eglCreatePbufferSurface(void *, void *, const int *); unsigned eglMakeCurrent(void *, void *, void *, void *);
+void *eglGetProcAddress(const char *); unsigned eglDestroySurface(void *, void *); unsigned eglDestroyContext(void *, void *);
+void glClearColor(float, float, float, float); void glClear(unsigned); void glReadPixels(int, int, int, int, unsigned, unsigned, void *);
+void glBindFramebuffer(unsigned, unsigned); void glGetIntegerv(unsigned, int *); const unsigned char *glGetString(unsigned);
+static int egl_checks(void) {
+  int before = passed;
+  void *d = eglGetDisplay(0); int maj = 0, min = 0;
+  CHECK("EGL display and version", d && eglInitialize(d, &maj, &min) && maj == 1 && min >= 4);
+  static const int want[] = { 0x3040, 4, 0x3025, 24, 0x3026, 8, 0x3038 };   // ES2, depth 24, stencil 8
+  void *cfg = 0; int n = 0, depth = 0; eglChooseConfig(d, want, &cfg, 1, &n); eglGetConfigAttrib(d, cfg, 0x3025, &depth);
+  CHECK("EGL config with depth and stencil", n == 1 && depth >= 24);
+  CHECK("eglGetProcAddress finds GL functions", eglGetProcAddress("glClear") != 0 && eglGetProcAddress("eglSwapBuffers") != 0);
+  static const int es2[] = { 0x3098, 2, 0x3038 }, pb[] = { 0x3057, 4, 0x3056, 4, 0x3038 };
+  void *ctx = eglCreateContext(d, cfg, 0, es2);
+  if (!ctx) { say("SKIP GL drawing (no OpenGL ES on this machine)\n"); return passed - before; }
+  void *s = eglCreatePbufferSurface(d, cfg, pb);
+  int cur = eglMakeCurrent(d, s, s, ctx);
+  glBindFramebuffer(0x8D40, 0);
+  glClearColor(1.0f, 0.0f, 0.0f, 1.0f); glClear(0x4000);
+  unsigned char px[4] = {0}; glReadPixels(1, 1, 1, 1, 0x1908, 0x1401, px);
+  int fb = -1; glGetIntegerv(0x8CA6, &fb);
+  const unsigned char *ver = glGetString(0x1F02);
+  if (ver) say("GL: %s\n", (const char *)ver);
+  CHECK("OpenGL ES draws into an EGL surface", cur && px[0] == 255 && px[1] == 0 && px[3] == 255 && fb == 0);
+  eglMakeCurrent(d, 0, 0, 0); eglDestroySurface(d, s); eglDestroyContext(d, ctx);
+  return passed - before;
+}
+
 static const char *names[] = { "alpha", "beta", "gamma" };
 static int ctor_ran;
 __attribute__((constructor)) static void ctor(void) { ctor_ran = 41; ctor_ran++; }
@@ -184,6 +216,7 @@ int lx_probe_run(char *o, int n) {
   int (*fn)(char *, int) = (int (*)(char *, int))dlsym(self, "lx_probe_run");
   CHECK("dlopen + dlsym of own export", fn == lx_probe_run);
   posix_checks();
+  egl_checks();
   __android_log_print(4, "probe", "log with args %d %s", 42, "ok");
   say("probe: %d of %d passed\n", passed, total);
   return passed * 1000 + total;

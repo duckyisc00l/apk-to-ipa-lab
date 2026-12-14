@@ -20,7 +20,7 @@ jobs:
             mkdir -p probe/api$api
             "$B/aarch64-linux-android$api-clang" -c -fPIC -O2 -fstack-protector-all ci/natives/lx/probe/probe.c -o /tmp/probe$api.o
             "$B/aarch64-linux-android$api-clang++" -shared -fPIC -O2 -fstack-protector-all -static-libstdc++ \
-              -Wl,-soname,libprobe.so /tmp/probe$api.o ci/natives/lx/probe/probe_cxx.cpp -o probe/api$api/libprobe.so -llog
+              -Wl,-soname,libprobe.so /tmp/probe$api.o ci/natives/lx/probe/probe_cxx.cpp -o probe/api$api/libprobe.so -llog -lEGL -lGLESv2
             "$B/llvm-readelf" -d probe/api$api/libprobe.so | grep NEEDED
           done
           "$B/aarch64-linux-android29-clang" -shared -fPIC -O2 -fstack-protector-strong -Wl,-soname,libjniprobe.so \
@@ -47,7 +47,7 @@ jobs:
           S=ci/natives/lx/shim
           (cd out && clang -c lx.s -o lx.o)
           clang -O2 -Wall -Wno-unused-parameter -c $S/*.c $S/*.s names/lx_names.c ci/natives/lx/probe/host.c
-          clang -o probe_mac *.o out/lx.o -framework CoreFoundation
+          clang -o probe_mac *.o out/lx.o -framework CoreFoundation -framework CoreGraphics -lobjc
           set -o pipefail; LX_TRACE=1 ./probe_mac 2>&1 | tee mac.txt
       - name: Build for the iPhone simulator and run
         if: always()
@@ -56,7 +56,7 @@ jobs:
           mkdir -p sim && cd sim
           (cd ../out && clang $T -c lx.s -o ../sim/lx.o)
           clang $T -O2 -c ../$S/*.c ../$S/*.s ../names/lx_names.c ../ci/natives/lx/probe/host.c
-          clang $T -o probe_sim *.o -framework CoreFoundation
+          clang $T -o probe_sim *.o -framework CoreFoundation -framework CoreGraphics -lobjc
           dev=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$dev" || true
           set -o pipefail; xcrun simctl spawn "$dev" "$PWD/probe_sim" 2>&1 | tee ../sim.txt
@@ -99,7 +99,7 @@ jobs:
           </dict></plist>
           X
           { echo "<config><executableName>\${app.executable}</executableName><mainClass>lab.Probe</mainClass><os>ios</os><target>ios</target>"
-            echo "<iosInfoPList>Info.plist.xml</iosInfoPList><frameworks><framework>CoreFoundation</framework></frameworks><libs>"; cat $PWD/lx/libs.xml; echo "</libs></config>"; } > $B/robovm.xml
+            echo "<iosInfoPList>Info.plist.xml</iosInfoPList><frameworks><framework>CoreFoundation</framework><framework>CoreGraphics</framework></frameworks><libs>"; cat $PWD/lx/libs.xml; echo "</libs></config>"; } > $B/robovm.xml
           printf 'app.version=1.0\napp.id=lab.jniprobe\napp.mainclass=lab.Probe\napp.executable=JniProbe\napp.build=1\napp.name=JniProbe\n' > $B/robovm.properties
           cd $B
           ln -sfn arm64-simulator ../lx/current
