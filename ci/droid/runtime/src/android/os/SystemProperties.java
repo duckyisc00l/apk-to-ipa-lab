@@ -28,7 +28,7 @@ public class SystemProperties {
         sProps.put("ro.hardware", Build.HARDWARE);
         sProps.put("ro.debuggable", "0");
         sProps.put("ro.secure", "1");
-        sProps.put("persist.sys.locale", java.util.Locale.getDefault().toLanguageTag());
+        sProps.put("persist.sys.locale", java.util.Locale.getDefault().toString().replace("_", "-"));
     }
     private SystemProperties() {}
     public static synchronized String get(String key) { String v = sProps.get(key); return v == null ? "" : v; }
