@@ -81,6 +81,8 @@ public class WebView extends AbsoluteLayout {
     public static void setWebContentsDebuggingEnabled(boolean e) {}
     /** Pages are shown by the iPhone's WebKit, which keeps up with current web features; apps that check the WebView
      *  version (to refuse an outdated one) are told a current one */
+    /** the class loader of the web view's code: here that is the runtime's own */
+    public static ClassLoader getWebViewClassLoader() { return WebView.class.getClassLoader(); }
     public static android.content.pm.PackageInfo getCurrentWebViewPackage() {
         android.content.pm.PackageInfo p = new android.content.pm.PackageInfo();
         p.packageName = "com.android.webview"; p.versionName = "130.0.6723.58"; p.versionCode = 672305800;

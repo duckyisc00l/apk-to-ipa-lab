@@ -42,6 +42,7 @@ public class ActivityManager {
     public int getLargeMemoryClass() { return 512; }
     public boolean isLowRamDevice() { return false; }
     public static boolean isRunningInTestHarness() { return false; }
+    public static boolean isRunningInUserTestHarness() { return false; }
     public static boolean isUserAMonkey() { return false; }
     public List<RunningAppProcessInfo> getRunningAppProcesses() { RunningAppProcessInfo i = new RunningAppProcessInfo(); i.processName = lab.droid.Droid.res.pkg; i.pid = android.os.Process.myPid(); return Collections.singletonList(i); }
     public List<RunningServiceInfo> getRunningServices(int max) { return new ArrayList<RunningServiceInfo>(); }

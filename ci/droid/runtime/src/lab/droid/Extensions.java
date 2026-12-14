@@ -15,7 +15,7 @@ import java.util.*;
 public final class Extensions {
     /** the platform part first (it sets Extras), then the features that use it */
     static final String[] BUILT_IN = {
-        "lab.droid.ios.IosExtras", "lab.droid.headless.HeadlessExtras",
+        "lab.droid.ios.IosExtras", "lab.droid.headless.HeadlessExtras", "lab.droid.ios.IosSensors", "lab.droid.headless.HeadlessSensors",
         "lab.droid.links.Links", "lab.droid.gms.Gms",
     };
 

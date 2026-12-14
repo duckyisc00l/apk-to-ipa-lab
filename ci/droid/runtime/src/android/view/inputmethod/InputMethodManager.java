@@ -24,6 +24,7 @@ public final class InputMethodManager {
     public void showInputMethodPicker() {}
     public void viewClicked(View v) {}
     public java.util.List<InputMethodInfo> getEnabledInputMethodList() { return new java.util.ArrayList<InputMethodInfo>(); }
+    public java.util.List<InputMethodInfo> getInputMethodList() { return new java.util.ArrayList<InputMethodInfo>(); }
     public InputMethodSubtype getCurrentInputMethodSubtype() { return null; }
     public static final class InputMethodInfo {}
 }

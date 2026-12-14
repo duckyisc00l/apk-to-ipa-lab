@@ -252,7 +252,11 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         long now = System.currentTimeMillis();
         sRecreateTimes[sRecreateCount++ % sRecreateTimes.length] = now;
         if (sRecreateCount >= sRecreateTimes.length && now - sRecreateTimes[sRecreateCount % sRecreateTimes.length] < 10000) {
-            Droid.log("droid-crash: " + getClass().getName() + " rebuilt itself (recreate) " + sRecreateTimes.length + " times in 10 s; not rebuilding it again");
+            // name who asked for the rebuild (the first callers outside this method), so the cause can be found from the log
+            StringBuilder by = new StringBuilder();
+            StackTraceElement[] st = new Throwable().getStackTrace();
+            for (int k = 1, n = 0; k < st.length && n < 4; k++, n++) by.append(n == 0 ? "" : " < ").append(st[k].getClassName()).append('.').append(st[k].getMethodName());
+            Droid.log("droid-crash: " + getClass().getName() + " rebuilt itself (recreate) " + sRecreateTimes.length + " times in 10 s; not rebuilding it again (asked by " + by + ")");
             sRecreateCount = 0; return;
         }
         Intent i = new Intent(mIntent);

@@ -350,7 +350,7 @@ P
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
     <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>MediaPlayer</framework>
-    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>
+    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>
   </frameworks>
   <weakFrameworks><framework>PhotosUI</framework><framework>AuthenticationServices</framework></weakFrameworks>
   <libs><lib>sqlite3</lib></libs>
