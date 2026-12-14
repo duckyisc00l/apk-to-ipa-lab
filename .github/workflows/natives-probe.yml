@@ -1,0 +1,120 @@
+name: natives-probe
+# Builds a test library with Android's NDK, translates it with ci/natives/lx (no emulation: the Android arm64 code is
+# linked into an Apple binary), then runs it on an Apple-silicon Mac and in the iPhone simulator.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ci/natives/lx/**", ".github/workflows/natives-probe.yml"]
+concurrency: { group: natives-probe, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the probe with the NDK (API 24 = emulated TLS, API 29 = ELF TLS)
+        run: |
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"; B="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          "$B/clang" --version | head -1
+          for api in 24 29; do
+            mkdir -p probe/api$api
+            "$B/aarch64-linux-android$api-clang" -c -fPIC -O2 -fstack-protector-all ci/natives/lx/probe/probe.c -o /tmp/probe$api.o
+            "$B/aarch64-linux-android$api-clang++" -shared -fPIC -O2 -fstack-protector-all -static-libstdc++ \
+              -Wl,-soname,libprobe.so /tmp/probe$api.o ci/natives/lx/probe/probe_cxx.cpp -o probe/api$api/libprobe.so -llog
+            "$B/llvm-readelf" -d probe/api$api/libprobe.so | grep NEEDED
+          done
+          "$B/aarch64-linux-android29-clang" -shared -fPIC -O2 -fstack-protector-strong -Wl,-soname,libjniprobe.so \
+            ci/natives/lx/probe/jniprobe.c -o probe/api29/libjniprobe.so
+      - uses: actions/upload-artifact@v4
+        with: { name: probe-so, path: probe }
+  run:
+    needs: build
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix: { api: [24, 29] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: probe-so, path: probe }
+      - name: Translate
+        run: |
+          sh ci/natives/lx/shim/mknames.sh names
+          mkdir -p out
+          python3 -I ci/natives/lx/translate.py out --shim-names names/names.txt --passthrough names/passthrough.txt probe/api${{ matrix.api }}/libprobe.so | tee translate.txt
+      - name: Build for macOS and run
+        run: |
+          S=ci/natives/lx/shim
+          (cd out && clang -c lx.s -o lx.o)
+          clang -O2 -Wall -Wno-unused-parameter -c $S/*.c $S/*.s names/lx_names.c ci/natives/lx/probe/host.c
+          clang -o probe_mac *.o out/lx.o
+          set -o pipefail; LX_TRACE=1 ./probe_mac 2>&1 | tee mac.txt
+      - name: Build for the iPhone simulator and run
+        if: always()
+        run: |
+          S=ci/natives/lx/shim; T="-target arm64-apple-ios16.0-simulator -isysroot $(xcrun --sdk iphonesimulator --show-sdk-path)"
+          mkdir -p sim && cd sim
+          (cd ../out && clang $T -c lx.s -o ../sim/lx.o)
+          clang $T -O2 -c ../$S/*.c ../$S/*.s ../names/lx_names.c ../ci/natives/lx/probe/host.c
+          clang $T -o probe_sim *.o
+          dev=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$dev" || true
+          set -o pipefail; xcrun simctl spawn "$dev" "$PWD/probe_sim" 2>&1 | tee ../sim.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-result-api${{ matrix.api }}
+          path: |
+            *.txt
+            out/lx.json
+            out/lx.s
+  robovm:
+    # The real thing: a MobiVM app (Java compiled ahead of time) calls the translated library through MobiVM's JNI
+    needs: build
+    runs-on: macos-15
+    env: { RVM_VERSION: "2.3.24" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: probe-so, path: probe }
+      - name: Translate for MobiVM
+        run: ci/natives/lx/robovm.sh lx probe/api29/libjniprobe.so && cat lx/translate.txt lx/libs.xml
+      - name: MobiVM
+        run: |
+          R=/tmp/rvm/robovm-$RVM_VERSION; mkdir -p /tmp/rvm
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors "https://repo1.maven.org/maven2/com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" | tar xz -C /tmp/rvm
+          ls $R/lib/vm/ios || true
+      - name: Build the app (simulator and iPhone)
+        run: |
+          R=/tmp/rvm/robovm-$RVM_VERSION; B=$PWD/app; mkdir -p $B/classes
+          javac -nowarn -source 8 -target 8 -bootclasspath $R/lib/robovm-rt.jar -d $B/classes \
+            ci/natives/lx/probe/robovm/lab/Probe.java ci/droid/runtime/src/lab/natives/Lx.java
+          cat > $B/Info.plist.xml <<X
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>CFBundleExecutable</key><string>\${app.executable}</string><key>CFBundleIdentifier</key><string>\${app.id}</string>
+          <key>CFBundleName</key><string>JniProbe</string><key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string>
+          <key>MinimumOSVersion</key><string>14.0</string><key>LSRequiresIPhoneOS</key><true/>
+          </dict></plist>
+          X
+          { echo "<config><executableName>\${app.executable}</executableName><mainClass>lab.Probe</mainClass><os>ios</os><target>ios</target>"
+            echo "<iosInfoPList>Info.plist.xml</iosInfoPList><libs>"; cat $PWD/lx/libs.xml; echo "</libs></config>"; } > $B/robovm.xml
+          printf 'app.version=1.0\napp.id=lab.jniprobe\napp.mainclass=lab.Probe\napp.executable=JniProbe\napp.build=1\napp.name=JniProbe\n' > $B/robovm.properties
+          cd $B
+          ln -sfn arm64-simulator ../lx/current
+          $R/bin/robovm -properties robovm.properties -config robovm.xml -os ios -arch arm64-simulator -cp classes -d sim > ../robovm-sim.txt 2>&1 || { tail -40 ../robovm-sim.txt; exit 1; }
+          ln -sfn arm64 ../lx/current
+          $R/bin/robovm -properties robovm.properties -config robovm.xml -os ios -arch arm64 -skipsign -createipa -cp classes -d ipa > ../robovm-ipa.txt 2>&1 || { tail -40 ../robovm-ipa.txt; exit 1; }
+          ls -la sim ipa
+      - name: Run in the iPhone simulator
+        run: |
+          dev=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$dev" || true; xcrun simctl bootstatus "$dev" -b > /dev/null
+          xcrun simctl install "$dev" app/sim/JniProbe.app
+          ( sleep 180; xcrun simctl terminate "$dev" lab.jniprobe ) &
+          SIMCTL_CHILD_LX_TRACE=1 xcrun simctl launch --console-pty "$dev" lab.jniprobe 2>&1 | tee jni-sim.txt
+          grep -q "jniprobe: \([0-9]*\) of \1 passed" jni-sim.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: jniprobe-result, path: "*.txt" }

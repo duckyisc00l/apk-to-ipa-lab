@@ -12,6 +12,7 @@ on:
       bundle_id: { type: string, required: true }
       sim: { type: boolean, default: true, description: "also run it in the iPhone Simulator (prebuilt Simulator shell)" }
       sim_steps: { type: string, default: "" }
+      tag: { type: string, default: "", description: "release name for the IPA (blank = <name>-godotfast-<run id>)" }
     outputs:
       release: { value: "${{ jobs.pack.outputs.release }}" }
 permissions:
@@ -166,7 +167,7 @@ jobs:
           fi
           . g/start.env; echo "- IPA step total: $(( $(date +%s) - START ))s" | tee -a g/out/godot.md
           cat g/out/godot.md >> "$GITHUB_STEP_SUMMARY"
-          tag="$F-godotfast-${{ github.run_id }}"
+          tag="${{ inputs.tag }}"; tag="${tag:-$F-godotfast-${{ github.run_id }}}"
           gh release create "$tag" "$F.ipa" -R "${{ github.repository }}" --prerelease \
             --notes "Unsigned IPA (Godot $V shell, .pck swapped in on Linux, no compile)."
           echo "release=$tag" >> "$GITHUB_OUTPUT"

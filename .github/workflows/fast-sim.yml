@@ -39,7 +39,7 @@ jobs:
       - name: Simulator run
         if: steps.go.outputs.run == 'yes'
         env: { STEPS: "${{ inputs.steps_file }}", WAIT: "${{ inputs.wait }}" }
-        run: ci/sim/run-zip.sh simapp/app.zip out/sim "$WAIT" "$STEPS"
+        run: ci/sim/run-zip.sh simapp/app.zip out/sim "$WAIT" "$STEPS"; rc=$?; cat out/sim/sim.md out/sim/fps.txt 2>/dev/null; exit $rc
       - uses: actions/upload-artifact@v4
         if: always() && steps.go.outputs.run == 'yes'
         with: { name: "sim-logs-${{ inputs.app_artifact }}", path: out/sim }
@@ -65,7 +65,7 @@ jobs:
       - name: Simulator run
         if: steps.go.outputs.run == 'yes'
         env: { STEPS: "${{ inputs.steps_file }}", WAIT: "${{ inputs.wait }}" }
-        run: ci/sim/run-zip.sh simapp/app.zip out/sim "$WAIT" "$STEPS"
+        run: ci/sim/run-zip.sh simapp/app.zip out/sim "$WAIT" "$STEPS"; rc=$?; cat out/sim/sim.md out/sim/fps.txt 2>/dev/null; exit $rc
       - uses: actions/upload-artifact@v4
         if: always() && steps.go.outputs.run == 'yes'
         with: { name: "sim-logs-${{ inputs.app_artifact }}", path: out/sim }

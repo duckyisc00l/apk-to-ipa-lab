@@ -5,6 +5,14 @@ name: route-godot-fast
 # Linux again: swap the .pck into the shell, set name/icon/orientation, zip the IPA. (All of that is godot-fast-ipa.yml.)
 # Games with C# or GDExtension native code need their own compile: use route-godot for those.
 on:
+  workflow_call:   # the one-tap converter (apk-lab) calls this with an APK it already holds
+    inputs:
+      apk: { type: string, default: "", description: "tag/file of the APK in this repository's releases" }
+      obb: { type: string, default: "" }
+      name: { type: string, default: "" }
+      tag: { type: string, default: "", description: "release to publish the IPA as" }
+      sim: { type: boolean, default: true }
+      sim_steps: { type: string, default: "" }
   workflow_dispatch:
     inputs:
       repo: { default: "HarmonyHoney/ROTA" }
@@ -19,6 +27,9 @@ concurrency:
 env:
   REPO: ${{ inputs.repo || 'HarmonyHoney/ROTA' }}
   NAME: ${{ inputs.name || 'ROTA' }}
+  APK: ${{ inputs.apk || '' }}
+  OBB: ${{ inputs.obb || '' }}
+  TAG_OUT: ${{ inputs.tag || '' }}
   GH_TOKEN: ${{ github.token }}
 jobs:
   prep:
@@ -33,7 +44,7 @@ jobs:
         id: ver
         run: |
           echo "START=$(date +%s)" > start.env; mkdir -p out
-          echo "$REPO" > /tmp/one.txt; CANDIDATES=/tmp/one.txt MAX_GAMES=1 python3 ci/scout.py > /dev/null
+          ci/fast/get_apk.sh
           python3 ci/detect.py dl work > /dev/null; cp $(find dl -name '*.apk' | head -1) game.apk
           so=$(find work -name libgodot_android.so | head -1)
           g=$(strings -n 5 "$so" | grep -oE '^[234]\.[0-9]+(\.[0-9]+)?\.(stable|rc[0-9]*|beta[0-9]*)' | head -1)
@@ -68,3 +79,4 @@ jobs:
       bundle_id: ${{ needs.prep.outputs.bid }}
       sim: ${{ inputs.sim != false }}
       sim_steps: ${{ inputs.sim_steps }}
+      tag: ${{ inputs.tag || '' }}

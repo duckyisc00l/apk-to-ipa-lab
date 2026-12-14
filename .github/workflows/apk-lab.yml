@@ -118,6 +118,9 @@ jobs:
           case "$ENGINE" in
             native) ROUTE=droid ;;
             web-cordova|web-capacitor|web-html5) ROUTE=web ;;
+            godot) ROUTE=godot ;;          # Godot: recover the project, export the .pck, swap it into a prebuilt Godot shell
+            gamemaker) ROUTE=gamemaker ;;  # GameMaker: the data file on the open-source Butterscotch runner
+            love) ROUTE=love ;;            # LOVE: game.love on LOVE's own iPhone build
             *) ROUTE=none ;;
           esac
           [ "${{ inputs.go }}" = true ] || ROUTE=none
@@ -150,8 +153,44 @@ jobs:
       sim: true
       tag: ${{ needs.detect.outputs.tag }}
 
+  godot:
+    needs: detect
+    if: needs.detect.outputs.route == 'godot'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/route-godot-fast.yml
+    with:
+      apk: ${{ needs.detect.outputs.droid_apk }}
+      name: ${{ needs.detect.outputs.n }}
+      tag: ${{ needs.detect.outputs.tag }}
+      sim: true
+
+  gamemaker:
+    needs: detect
+    if: needs.detect.outputs.route == 'gamemaker'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/route-gamemaker-fast.yml
+    with:
+      apk: ${{ needs.detect.outputs.droid_apk }}
+      name: ${{ needs.detect.outputs.n }}
+      tag: ${{ needs.detect.outputs.tag }}
+      sim: true
+
+  love:
+    needs: detect
+    if: needs.detect.outputs.route == 'love'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/route-love-fast.yml
+    with:
+      apk: ${{ needs.detect.outputs.droid_apk }}
+      name: ${{ needs.detect.outputs.n }}
+      tag: ${{ needs.detect.outputs.tag }}
+      sim: true
+
   deliver:
-    needs: [detect, droid, web]
+    needs: [detect, droid, web, godot, gamemaker, love]
     if: always() && needs.detect.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -162,11 +201,12 @@ jobs:
       ENGINE: ${{ needs.detect.outputs.engine }}
       OBB: ${{ needs.detect.outputs.obb }}
       FMT: ${{ needs.detect.outputs.fmt }}
-      ROUTE_RESULT: ${{ needs.detect.outputs.route == 'droid' && needs.droid.result || needs.web.result }}
+      NEEDS: ${{ toJSON(needs) }}
       REPO: ${{ github.repository }}
     steps:
       - name: Hand back the IPA
         run: |
+          ROUTE_RESULT=$(python3 -c "import json,os; print(json.loads(os.environ['NEEDS']).get(os.environ['ROUTE'], {}).get('result', ''))"); export ROUTE_RESULT
           URL=""
           if gh release view "$TAG" -R "$REPO" > /dev/null 2>&1; then
             URL=$(gh api "repos/$REPO/releases/tags/$TAG" --jq '[.assets[] | select(.name | endswith(".ipa"))][0].browser_download_url // empty')
@@ -203,8 +243,8 @@ jobs:
               if [ "$ROUTE" = none ]; then
                 echo "# No IPA for $N yet"
                 echo
-                echo "It is built with **$ENGINE**. The one-tap converter builds native Java/Kotlin apps and web apps"
-                echo "(Cordova, Capacitor, HTML5) so far; the route for this engine is named above."
+                echo "It is built with **$ENGINE**. The one-tap converter builds native Java/Kotlin apps, web apps"
+                echo "(Cordova, Capacitor, HTML5), Godot, GameMaker and LOVE games so far; the route for this engine is named above."
               else
                 echo "# ❌ $N: the IPA was not made"
                 echo

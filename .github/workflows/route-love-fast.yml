@@ -2,6 +2,15 @@ name: route-love-fast
 # LÖVE without a compile per game: the LÖVE iOS app is built ONCE per LÖVE version (job "shell", only when
 # engine-shells has no love-<version>.zip yet), then each game's game.love is dropped in on Linux.
 on:
+  workflow_call:   # the one-tap converter (apk-lab) calls this with an APK it already holds
+    inputs:
+      apk: { type: string, default: "", description: "tag/file of the APK in this repository's releases" }
+      obb: { type: string, default: "" }
+      name: { type: string, default: "" }
+      tag: { type: string, default: "", description: "release to publish the IPA as" }
+      runner: { type: string, default: "macos-15-intel" }
+      sim: { type: boolean, default: true }
+      sim_steps: { type: string, default: "" }
   workflow_dispatch:
     inputs:
       repo: { default: "LIKO-12/LIKO-12" }
@@ -17,6 +26,9 @@ concurrency:
 env:
   REPO: ${{ inputs.repo || 'LIKO-12/LIKO-12' }}
   NAME: ${{ inputs.name || 'LIKO12' }}
+  APK: ${{ inputs.apk || '' }}
+  OBB: ${{ inputs.obb || '' }}
+  TAG_OUT: ${{ inputs.tag || '' }}
   GH_TOKEN: ${{ github.token }}
 jobs:
   prep:
@@ -32,7 +44,7 @@ jobs:
       - name: Download the APK, find game.love and the LÖVE version
         run: |
           echo "START=$(date +%s)" > out-start.env
-          echo "$REPO" > /tmp/one.txt; CANDIDATES=/tmp/one.txt MAX_GAMES=1 python3 ci/scout.py > /dev/null
+          ci/fast/get_apk.sh
           python3 ci/detect.py dl work > /dev/null; mkdir -p out
           love=$(find work -name '*.love' | head -1)
           if [ -z "$love" ]; then
@@ -143,7 +155,7 @@ jobs:
           fi
           . g/out-start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/love.md
           cat g/out/love.md >> "$GITHUB_STEP_SUMMARY"
-          gh release create "$NAME-lovefast-${{ github.run_number }}" "$NAME.ipa" -R "${{ github.repository }}" --prerelease \
+          gh release create "${TAG_OUT:-$NAME-lovefast-${{ github.run_number }}}" "$NAME.ipa" -R "${{ github.repository }}" --prerelease \
             --notes "Unsigned IPA from the fast LÖVE route (LÖVE $TAG shell, no compile)."
       - uses: actions/upload-artifact@v4
         if: hashFiles('sim/app.zip') != ''

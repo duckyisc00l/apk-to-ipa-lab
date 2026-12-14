@@ -1,0 +1,27 @@
+name: natives-census
+# Which native (.so) libraries do Android apps ship? Reads F-Droid and IzzyOnDroid indexes, then only the zip
+# directory of each app's APK (HTTP ranges). Report goes to branch r-natives-census (no artifacts).
+on:
+  workflow_dispatch:
+    inputs:
+      repos: { default: "https://f-droid.org/repo https://apt.izzysoft.de/fdroid/repo", description: "F-Droid style repos" }
+      max_apps: { default: "0", description: "apps per repo, 0 = all" }
+permissions:
+  contents: write
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/natives }
+      - name: Scan
+        env: { MAX_APPS: "${{ inputs.max_apps }}" }
+        run: python3 -I ci/natives/census.py out ${{ inputs.repos }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish to branch r-natives-census
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp out/* /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-natives-census && git rm -rfq . && rm -rf ci out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "natives census ${{ github.run_number }}" && git push -f origin r-natives-census
