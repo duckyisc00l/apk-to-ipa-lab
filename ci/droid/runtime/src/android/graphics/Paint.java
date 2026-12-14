@@ -1,0 +1,116 @@
+package android.graphics;
+
+/** Paint: colour, stroke, text size and style. Measuring text uses the backend's real font metrics. */
+public class Paint {
+    public static final int ANTI_ALIAS_FLAG = 1, FILTER_BITMAP_FLAG = 2, DITHER_FLAG = 4, UNDERLINE_TEXT_FLAG = 8, STRIKE_THRU_TEXT_FLAG = 16,
+            FAKE_BOLD_TEXT_FLAG = 32, LINEAR_TEXT_FLAG = 64, SUBPIXEL_TEXT_FLAG = 128, EMBEDDED_BITMAP_TEXT_FLAG = 1024;
+    public enum Style { FILL, STROKE, FILL_AND_STROKE }
+    public enum Cap { BUTT, ROUND, SQUARE }
+    public enum Join { MITER, ROUND, BEVEL }
+    public enum Align { LEFT, CENTER, RIGHT }
+    public static class FontMetrics { public float top, ascent, descent, bottom, leading; }
+    public static class FontMetricsInt { public int top, ascent, descent, bottom, leading; }
+
+    int mColor = 0xFF000000, mFlags;
+    float mStrokeWidth, mTextSize = 12, mTextScaleX = 1, mLetterSpacing, mStrokeMiter = 4;
+    Style mStyle = Style.FILL;
+    Cap mCap = Cap.BUTT;
+    Join mJoin = Join.MITER;
+    Align mAlign = Align.LEFT;
+    Typeface mTypeface;
+    Shader mShader;
+    ColorFilter mColorFilter;
+    Xfermode mXfermode;
+    PathEffect mPathEffect;
+    MaskFilter mMaskFilter;
+
+    public Paint() {}
+    public Paint(int flags) { mFlags = flags; }
+    public Paint(Paint p) { set(p); }
+    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; }
+    public void reset() { set(new Paint()); }
+    public int getFlags() { return mFlags; }
+    public void setFlags(int f) { mFlags = f; }
+    public final boolean isAntiAlias() { return (mFlags & ANTI_ALIAS_FLAG) != 0; }
+    public void setAntiAlias(boolean a) { mFlags = a ? mFlags | ANTI_ALIAS_FLAG : mFlags & ~ANTI_ALIAS_FLAG; }
+    public final boolean isDither() { return false; }
+    public void setDither(boolean d) {}
+    public final boolean isFilterBitmap() { return true; }
+    public void setFilterBitmap(boolean f) {}
+    public void setFakeBoldText(boolean b) { mFlags = b ? mFlags | FAKE_BOLD_TEXT_FLAG : mFlags & ~FAKE_BOLD_TEXT_FLAG; }
+    public void setUnderlineText(boolean u) {}
+    public void setStrikeThruText(boolean s) {}
+    public void setLinearText(boolean l) {}
+    public void setSubpixelText(boolean s) {}
+    public int getColor() { return mColor; }
+    public void setColor(int c) { mColor = c; }
+    public void setColor(long c) { mColor = Color.toArgb(c); }
+    public void setARGB(int a, int r, int g, int b) { mColor = Color.argb(a, r, g, b); }
+    public int getAlpha() { return mColor >>> 24; }
+    public void setAlpha(int a) { mColor = (mColor & 0xFFFFFF) | (Math.max(0, Math.min(255, a)) << 24); }
+    public Style getStyle() { return mStyle; }
+    public void setStyle(Style s) { mStyle = s; }
+    public float getStrokeWidth() { return mStrokeWidth; }
+    public void setStrokeWidth(float w) { mStrokeWidth = w; }
+    public float getStrokeMiter() { return mStrokeMiter; }
+    public void setStrokeMiter(float m) { mStrokeMiter = m; }
+    public Cap getStrokeCap() { return mCap; }
+    public void setStrokeCap(Cap c) { mCap = c; }
+    public Join getStrokeJoin() { return mJoin; }
+    public void setStrokeJoin(Join j) { mJoin = j; }
+    public Shader getShader() { return mShader; }
+    public Shader setShader(Shader s) { mShader = s; return s; }
+    public ColorFilter getColorFilter() { return mColorFilter; }
+    public ColorFilter setColorFilter(ColorFilter f) { mColorFilter = f; return f; }
+    public Xfermode getXfermode() { return mXfermode; }
+    public Xfermode setXfermode(Xfermode x) { mXfermode = x; return x; }
+    public PathEffect getPathEffect() { return mPathEffect; }
+    public PathEffect setPathEffect(PathEffect e) { mPathEffect = e; return e; }
+    public MaskFilter getMaskFilter() { return mMaskFilter; }
+    public MaskFilter setMaskFilter(MaskFilter m) { mMaskFilter = m; return m; }
+    public void setShadowLayer(float r, float dx, float dy, int c) {}
+    public void clearShadowLayer() {}
+    public void setBlendMode(BlendMode m) {}
+    public Typeface getTypeface() { return mTypeface; }
+    public Typeface setTypeface(Typeface t) { mTypeface = t; return t; }
+    public Align getTextAlign() { return mAlign; }
+    public void setTextAlign(Align a) { mAlign = a; }
+    public float getTextSize() { return mTextSize; }
+    public void setTextSize(float s) { if (s > 0) mTextSize = s; }
+    public float getTextScaleX() { return mTextScaleX; }
+    public void setTextScaleX(float s) { mTextScaleX = s; }
+    public float getTextSkewX() { return 0; }
+    public void setTextSkewX(float s) {}
+    public float getLetterSpacing() { return mLetterSpacing; }
+    public void setLetterSpacing(float s) { mLetterSpacing = s; }
+    public void setTextLocale(java.util.Locale l) {}
+    public void setElegantTextHeight(boolean e) {}
+    public void setHinting(int m) {}
+    boolean lab$bold() { return (mFlags & FAKE_BOLD_TEXT_FLAG) != 0 || (mTypeface != null && mTypeface.isBold()); }
+    public float measureText(String text) { return text == null || text.isEmpty() ? 0 : lab.droid.Droid.be.measureText(text, mTextSize, lab$bold(), 1000000, 1)[0]; }
+    public float measureText(String text, int start, int end) { return measureText(text.substring(start, end)); }
+    public float measureText(CharSequence text, int start, int end) { return measureText(text.subSequence(start, end).toString()); }
+    public float measureText(char[] text, int index, int count) { return measureText(new String(text, index, count)); }
+    public int breakText(String text, boolean forward, float maxWidth, float[] measured) {
+        int n = 0; float w = 0;
+        while (n < text.length()) { float nw = measureText(forward ? text.substring(0, n + 1) : text.substring(text.length() - n - 1)); if (nw > maxWidth) break; w = nw; n++; }
+        if (measured != null && measured.length > 0) measured[0] = w; return n;
+    }
+    public int breakText(CharSequence text, int start, int end, boolean forward, float maxWidth, float[] measured) { return breakText(text.subSequence(start, end).toString(), forward, maxWidth, measured); }
+    public int breakText(char[] text, int index, int count, float maxWidth, float[] measured) { return breakText(new String(text, index, count), true, maxWidth, measured); }
+    public void getTextBounds(String text, int start, int end, Rect bounds) { float w = measureText(text.substring(start, end)); bounds.set(0, Math.round(-mTextSize * 0.74f), Math.round(w), Math.round(mTextSize * 0.21f)); }
+    public void getTextBounds(CharSequence text, int start, int end, Rect bounds) { getTextBounds(text.toString(), start, end, bounds); }
+    public void getTextBounds(char[] text, int index, int count, Rect bounds) { getTextBounds(new String(text, index, count), 0, count, bounds); }
+    public int getTextWidths(String text, float[] widths) { for (int i = 0; i < text.length(); i++) widths[i] = measureText(text.substring(i, i + 1)); return text.length(); }
+    public int getTextWidths(String text, int start, int end, float[] widths) { return getTextWidths(text.substring(start, end), widths); }
+    public float ascent() { return -mTextSize * 0.928f; }
+    public float descent() { return mTextSize * 0.244f; }
+    public FontMetrics getFontMetrics() { FontMetrics m = new FontMetrics(); getFontMetrics(m); return m; }
+    public float getFontMetrics(FontMetrics m) { if (m != null) { m.ascent = ascent(); m.descent = descent(); m.top = -mTextSize * 1.056f; m.bottom = mTextSize * 0.271f; m.leading = 0; } return descent() - ascent(); }
+    public FontMetricsInt getFontMetricsInt() { FontMetricsInt m = new FontMetricsInt(); getFontMetricsInt(m); return m; }
+    public int getFontMetricsInt(FontMetricsInt m) { if (m != null) { m.ascent = Math.round(ascent()); m.descent = Math.round(descent()); m.top = Math.round(-mTextSize * 1.056f); m.bottom = Math.round(mTextSize * 0.271f); } return Math.round(descent() - ascent()); }
+    public float getFontSpacing() { return descent() - ascent(); }
+    public void getTextPath(String text, int start, int end, float x, float y, Path path) {}
+    public boolean hasGlyph(String s) { return true; }
+    public float getRunAdvance(CharSequence text, int start, int end, int cs, int ce, boolean rtl, int offset) { return measureText(text.subSequence(start, offset).toString()); }
+}

@@ -1,0 +1,205 @@
+name: route-renpy-fast
+# Ren'Py without a compile per game. The iPhone app keeps the engine in base/renpy + base/lib and the game in
+# base/game, so the app is built ONCE per Ren'Py version from a blank project (job "shell", same recipe as
+# route-renpy) and each game's game/ folder is swapped in on Linux.
+on:
+  workflow_dispatch:
+    inputs:
+      pick:
+        description: "owner/repo tag asset (blank = smallest Ren'Py APK found)"
+        required: false
+        default: ""
+      sim: { description: "run it in the iPhone Simulator (prebuilt Simulator shell, no compile)", type: boolean, default: true }
+      sim_steps: { description: "optional ci/sim steps file (ci/renpy/steps.txt taps through the lab's test game)", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: route-renpy-fast
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      version: ${{ steps.prep.outputs.version }}
+      major: ${{ steps.prep.outputs.major }}
+      key: ${{ steps.k.outputs.key }}
+      have: ${{ steps.k.outputs.have }}
+      have_sim: ${{ steps.k.outputs.have_sim }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the smallest Ren'Py APK under 200 MB
+        run: |
+          mkdir -p out dl; echo "START=$(date +%s)" > start.env
+          if [ -n "${{ inputs.pick }}" ]; then echo "${{ inputs.pick }}" > out/candidates.txt; else
+          while read r; do
+            gh api "repos/$r/releases?per_page=5" --jq ".[] | .tag_name as \$t | .assets[] | select(.name|test(\"\\\\.apk$\")) | select(.size < 200000000) | \"\(.size) $r \(\$t) \(.name)\"" 2>/dev/null | head -1
+          done < ci/renpy/candidates.txt | sort -n | awk '{print $2, $3, $4}' > out/candidates.txt; fi
+          cat out/candidates.txt | head -20
+      - name: Download, unpack, keep the first that is really Ren'Py
+        id: prep
+        run: |
+          while read repo tag asset; do
+            rm -rf dl/* work proj; gh release download "$tag" -R "$repo" -p "$asset" -D dl || continue
+            python3 -I ci/unpack.py "dl/$asset" work > /dev/null || continue
+            ls work/all/lib/*/ 2>/dev/null | grep -qiE 'renpy|libpy|python' || continue
+            python3 -I ci/renpy/prep.py work/all proj | tee out/prep.txt
+            grep -q '^files=0' out/prep.txt && continue
+            echo "$repo $tag $asset" | tee out/picked.txt; break
+          done < out/candidates.txt
+          test -s out/picked.txt
+          cat out/prep.txt >> "$GITHUB_OUTPUT"
+          ls work/all/lib/*/ | tee out/libs.txt; find proj -maxdepth 2 | head -30 | tee out/tree.txt
+      - name: Is this Ren'Py's shell already built?
+        id: k
+        env: { V: "${{ steps.prep.outputs.version }}", M: "${{ steps.prep.outputs.major }}" }
+        run: |
+          key="renpy-${V:-latest$M}"; echo "key=$key" >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "$key.zip"; then h=true; else h=false; fi; echo "have=$h" >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "$key-sim.zip"; then echo "have_sim=true" >> "$GITHUB_OUTPUT"; else echo "have_sim=false" >> "$GITHUB_OUTPUT"; fi
+          echo "- Ren'Py ${V:-?} (major $M); shell $key: $([ $h = true ] && echo prebuilt || echo 'building it once now')" | tee -a out/renpy.md
+      - uses: actions/upload-artifact@v4
+        with: { name: proj, path: "proj\nstart.env\nout" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: find-logs, path: out }
+  shell:
+    needs: find
+    if: needs.find.outputs.have != 'true'
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      KEY: ${{ needs.find.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ren'Py SDK + renios (same version, else newest of the same major)
+        run: |
+          V="${{ needs.find.outputs.version }}"; M="${{ needs.find.outputs.major }}"
+          newest() { curl -sSL https://www.renpy.org/dl/ | grep -oE "href=\"$M\.[0-9]+\.[0-9]+/\"" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -1; }
+          [ -n "$V" ] || V=$(newest)
+          curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/$V/renpy-$V-sdk.tar.bz2"
+          tar xjf sdk.tar.bz2; SDK=$(ls -d renpy-*-sdk | head -1)
+          if ! grep -q 'register_command("ios_create"' "$SDK/launcher/game/ios.rpy" 2>/dev/null; then
+            V=$(newest); echo "no command-line iOS: using Ren'Py $V"
+            rm -rf "$SDK" sdk.tar.bz2; curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/$V/renpy-$V-sdk.tar.bz2"
+            tar xjf sdk.tar.bz2; SDK=$(ls -d renpy-*-sdk | head -1)
+          fi
+          curl -fsSL -o renios.zip "https://www.renpy.org/dl/$V/renpy-$V-renios.zip" && unzip -q renios.zip -d "$SDK" || echo "no renios zip for $V"
+          echo "SDK=$PWD/$SDK" >> $GITHUB_ENV
+      - name: Blank project -> ios_create
+        run: |
+          mkdir -p blank/game && printf 'label start:\n    return\n' > blank/game/script.rpy
+          # the iOS project builder reads these (every real game has them)
+          printf 'define config.name = "Game"\ndefine config.version = "1.0"\ndefine build.name = "Game"\ndefine config.save_directory = "Game-shell"\n' > blank/game/options.rpy
+          cd "$SDK" && ./renpy.sh launcher ios_create "$GITHUB_WORKSPACE/blank" "$GITHUB_WORKSPACE/xcode" 2>&1 | tail -10
+      - name: Link the Python library renios actually ships
+        run: |
+          have=$(ls xcode/prebuilt/release/ | grep -oE 'libpython[0-9.]+\.a' | head -1 | sed -E 's/^lib(.*)\.a$/\1/')
+          for f in $(grep -rlE --include='*.pbxproj' --include='*.xcconfig' 'python[0-9]\.[0-9]+' xcode | grep -v '/base/'); do
+            grep -oE 'python[0-9]\.[0-9]+' "$f" | sort -u | grep -vx "$have" | while read want; do sed -i '' "s/$want/$have/g" "$f"; done
+          done
+      - name: Build the shell once (arm64, unsigned, no debug symbols)
+        run: |
+          cd xcode; P=$(ls -d *.xcodeproj | head -1); S=$(xcodebuild -list -project "$P" | awk '/Schemes:/{getline; print; exit}' | xargs)
+          set -o pipefail
+          xcodebuild -project "$P" -scheme "$S" -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | grep -E "error:|\*\* BUILD|Undefined" | tee /tmp/b.txt
+          grep -q "BUILD SUCCEEDED" /tmp/b.txt
+          APP=$(find build/Build/Products -name '*.app' -maxdepth 2 | head -1); ls "$APP/base"
+          (cd "$(dirname "$APP")" && zip -qry "$GITHUB_WORKSPACE/$KEY.zip" "$(basename "$APP")")
+          cd "$GITHUB_WORKSPACE" && ci/fast/shells.sh put "$KEY.zip"
+  simshell:
+    needs: find
+    if: inputs.sim && needs.find.outputs.have_sim != 'true'
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      KEY: ${{ needs.find.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ren'Py SDK + renios (same version, else newest of the same major)
+        run: |
+          V="${{ needs.find.outputs.version }}"; M="${{ needs.find.outputs.major }}"
+          newest() { curl -sSL https://www.renpy.org/dl/ | grep -oE "href=\"$M\.[0-9]+\.[0-9]+/\"" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -1; }
+          [ -n "$V" ] || V=$(newest)
+          curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/$V/renpy-$V-sdk.tar.bz2"
+          tar xjf sdk.tar.bz2; SDK=$(ls -d renpy-*-sdk | head -1)
+          if ! grep -q 'register_command("ios_create"' "$SDK/launcher/game/ios.rpy" 2>/dev/null; then
+            V=$(newest); echo "no command-line iOS: using Ren'Py $V"
+            rm -rf "$SDK" sdk.tar.bz2; curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/$V/renpy-$V-sdk.tar.bz2"
+            tar xjf sdk.tar.bz2; SDK=$(ls -d renpy-*-sdk | head -1)
+          fi
+          curl -fsSL -o renios.zip "https://www.renpy.org/dl/$V/renpy-$V-renios.zip" && unzip -q renios.zip -d "$SDK" || echo "no renios zip for $V"
+          echo "SDK=$PWD/$SDK" >> $GITHUB_ENV
+      - name: Blank project -> ios_create
+        run: |
+          mkdir -p blank/game && printf 'label start:\n    return\n' > blank/game/script.rpy
+          # the iOS project builder reads these (every real game has them)
+          printf 'define config.name = "Game"\ndefine config.version = "1.0"\ndefine build.name = "Game"\ndefine config.save_directory = "Game-shell"\n' > blank/game/options.rpy
+          cd "$SDK" && ./renpy.sh launcher ios_create "$GITHUB_WORKSPACE/blank" "$GITHUB_WORKSPACE/xcode" 2>&1 | tail -10
+      - name: Link the Python library renios actually ships
+        run: |
+          have=$(ls xcode/prebuilt/release/ | grep -oE 'libpython[0-9.]+\.a' | head -1 | sed -E 's/^lib(.*)\.a$/\1/')
+          for f in $(grep -rlE --include='*.pbxproj' --include='*.xcconfig' 'python[0-9]\.[0-9]+' xcode | grep -v '/base/'); do
+            grep -oE 'python[0-9]\.[0-9]+' "$f" | sort -u | grep -vx "$have" | while read want; do sed -i '' "s/$want/$have/g" "$f"; done
+          done
+      - name: Build the Simulator shell once (renios's debug library set holds the Simulator libraries)
+        run: |
+          # Release builds search prebuilt/release whatever the SDK: give the Simulator build the debug (Simulator) set
+          mv xcode/prebuilt/release xcode/prebuilt/release-phone && cp -R xcode/prebuilt/debug xcode/prebuilt/release
+          archs=$(lipo -archs xcode/prebuilt/debug/libSDL2.a 2>/dev/null); echo "Simulator libraries: ${archs:-none}"
+          [ -n "$archs" ] || { echo "::error::renios has no Simulator libraries"; exit 1; }
+          cd xcode; P=$(ls -d *.xcodeproj | head -1); S=$(xcodebuild -list -project "$P" | awk '/Schemes:/{getline; print; exit}' | xargs)
+          set -o pipefail
+          xcodebuild -project "$P" -scheme "$S" -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
+            ARCHS="$archs" ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | grep -E "error:|\*\* BUILD|Undefined" | tee /tmp/b.txt
+          grep -q "BUILD SUCCEEDED" /tmp/b.txt
+          APP=$(find simbuild/Build/Products -name '*.app' -maxdepth 2 | head -1); ls "$APP/base"
+          (cd "$(dirname "$APP")" && zip -qry "$GITHUB_WORKSPACE/$KEY-sim.zip" "$(basename "$APP")")
+          cd "$GITHUB_WORKSPACE" && ci/fast/shells.sh put "$KEY-sim.zip"
+  pack:
+    needs: [find, shell, simshell]
+    if: always() && needs.find.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KEY: ${{ needs.find.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: proj, path: g }
+      - name: Swap the game's game/ folder into the Ren'Py shell (no Xcode)
+        run: |
+          pip install -q --break-system-packages pillow 2>&1 | tail -1
+          ci/fast/shells.sh get "$KEY.zip" shell
+          read repo tag asset < g/out/picked.txt; NAME=$(echo "$repo" | cut -d/ -f2 | tr -cd 'A-Za-z0-9-' | cut -c1-30)
+          ID=$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)
+          ICON=(); for i in g/proj/game/gui/window_icon.png g/proj/icon.png g/proj/android-icon_foreground.png; do [ -f "$i" ] && { ICON=(--icon "$i"); break; }; done
+          python3 ci/fast/pack.py --shell "shell/$KEY.zip" --out RenPy.ipa --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+            --rmtree base/game --put g/proj/game=base/game "${ICON[@]}" | tee -a g/out/renpy.md
+          if [ "${{ inputs.sim }}" != false ] && ci/fast/shells.sh has "$KEY-sim.zip"; then   # same game/ in the Simulator shell
+            ci/fast/shells.sh get "$KEY-sim.zip" shell
+            python3 ci/fast/pack.py --shell "shell/$KEY-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+              --rmtree base/game --put g/proj/game=base/game > /dev/null
+          fi
+          . g/start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/renpy.md
+          cat g/out/renpy.md >> "$GITHUB_STEP_SUMMARY"
+          gh release create "renpyfast-${{ github.run_number }}" RenPy.ipa -R "${{ github.repository }}" --prerelease \
+            --notes "Unsigned IPA from the fast Ren'Py route ($KEY shell, game/ swapped in, no compile)."
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('sim/app.zip') != ''
+        with: { name: renpy-sim-app, path: sim/app.zip }
+  sim:
+    needs: pack
+    if: always() && inputs.sim != false && needs.pack.result == 'success'
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: renpy-sim-app
+      wait: 60
+      steps_file: ${{ inputs.sim_steps }}

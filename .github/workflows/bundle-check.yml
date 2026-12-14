@@ -1,0 +1,36 @@
+name: bundle-check
+# Proves the converter's package handling (ci/bundle) on real split packages built from the Lab Check app:
+# AAB, APKS, XAPK (with OBB), APKM and an XAPK under a wrong .apk name all become one working APK.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ci/bundle/**", ".github/workflows/bundle-check.yml"]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - run: pip install --quiet cairosvg pillow
+      - name: Split packages in, one APK out
+        run: ci/bundle/check.sh work
+      - name: Keep the test packages as samples (release bundle-samples), for apk-lab runs
+        if: success()
+        run: |
+          R="${{ github.repository }}"
+          gh release view bundle-samples -R "$R" > /dev/null 2>&1 || gh release create bundle-samples -R "$R" --prerelease --title bundle-samples \
+            --notes "Split packages of the Lab Check app made by bundle-check.yml, to test apk-lab with: apk = bundle-samples/LabCheck.xapk"
+          gh release upload bundle-samples work/pkgs/LabCheck.xapk work/pkgs/LabCheck.apkm work/pkgs/LabCheck.apks work/pkgs/LabCheck.aab --clobber -R "$R"
+      - name: Report
+        if: always()
+        run: cat work/check.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bundle-check, path: "work/*.md\nwork/*.log\nwork/out-*.res\nwork/out-*.man\nwork/out-*.err\nwork/droid/headless", retention-days: 3 }

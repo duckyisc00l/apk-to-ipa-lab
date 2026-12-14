@@ -1,0 +1,122 @@
+name: route-web-fast
+# The web route with NO Xcode compile: Linux only. ci/web/make.py makes the project as before,
+# then ci/fast/inject.py drops it into the prebuilt shell from fast-shell.yml and zips the IPA.
+# Give apk_url to convert one app; leave it empty to run the same two test apps as route-web.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Direct link to an APK / APKM / XAPK (empty = the two lab test apps)"
+        required: false
+        default: ""
+      name:
+        description: "Short name for the IPA file and bundle ID (letters only)"
+        required: false
+        default: "WebApp"
+      sim:
+        description: "run each app in the iPhone Simulator (prebuilt Simulator shell, no compile)"
+        type: boolean
+        default: true
+      tag:
+        description: "release tag for the IPA (blank = NAME-webfast-RUN)"
+        required: false
+        default: ""
+  workflow_call:   # apk-lab.yml calls this for web apps (Cordova, Capacitor, HTML5)
+    inputs:
+      apk_url: { type: string, default: "" }
+      name: { type: string, default: "WebApp" }
+      sim: { type: boolean, default: true }
+      tag: { type: string, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: route-web-fast-${{ inputs.name || 'lab' }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          URL: ${{ inputs.apk_url }}
+          NAME: ${{ inputs.name }}
+        run: |
+          if [ -n "$URL" ]; then
+            N=$(printf '%s' "${NAME:-WebApp}" | tr -cd 'A-Za-z0-9'); N=${N:-WebApp}
+            jq -cn --arg u "$URL" --arg n "$N" '[{url:$u,name:$n}]'
+          else
+            echo '[{"repo":"VarunS2002/Ionic-Tic-Tac-Toe","name":"TicTacToe"},{"repo":"jupiutrera/open-chess","name":"OpenChess"}]'
+          fi | sed 's/^/matrix=/' >> "$GITHUB_OUTPUT"
+  ipa:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APP_URL: ${{ matrix.app.url }}
+      APP_REPO: ${{ matrix.app.repo }}
+      APP_NAME: ${{ matrix.app.name }}
+      SHELLS_FROM: duckyisc00l/apk-to-ipa-lab   # prebuilt shells, used when this copy has not built its own
+      OWNER_ID: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the prebuilt shell
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          # this repo's own shell (fast-shell.yml), else the original lab's public one, so forks work out of the box
+          gh release download web-shell -p web-shell.zip -D shell 2>/dev/null \
+            || gh release download web-shell -p web-shell.zip -D shell -R "$SHELLS_FROM" \
+            || { echo "::error::No web-shell release here or in $SHELLS_FROM: run fast-shell.yml once"; exit 1; }
+      - name: Download and unpack
+        run: |
+          mkdir -p dl out
+          if [ -n "$APP_URL" ]; then
+            case "$APP_URL" in *.xapk*) EXT=xapk;; *.apkm*) EXT=apkm;; *) EXT=apk;; esac
+            mkdir -p dl/app; curl -fL --retry 3 -o "dl/app/app.$EXT" "$APP_URL"   # detect.py reads dl/<app>/<files>
+          else
+            echo "$APP_REPO" > /tmp/one.txt; CANDIDATES=/tmp/one.txt MAX_GAMES=1 python3 ci/scout.py
+          fi
+          python3 ci/detect.py dl work
+          BASE=$(find work -maxdepth 1 -name '*.base.apk' | head -1)
+          cp "${BASE:-$(find dl -name '*.apk' -o -name '*.xapk' -o -name '*.apkm' | head -1)}" app.apk
+      - name: Make the project (skill steps 2-3, same as route-web)
+        run: |
+          pip install -q --break-system-packages androguard pillow 2>&1 | tail -1
+          ID=$(printf '%s' "$APP_NAME" | tr 'A-Z' 'a-z'); OWN=$(printf '%s' "$OWNER_ID" | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9-')
+          python3 ci/web/make.py app.apk "$(find work -mindepth 1 -maxdepth 1 -type d ! -name '*_unpack' | head -1)" proj "com.$OWN.$ID" | tee out/make.md
+      - name: Make the IPA without Xcode
+        run: |
+          python3 ci/fast/inject.py shell/web-shell.zip proj "$APP_NAME.ipa" | tee -a out/make.md
+          if [ "${{ inputs.sim }}" != false ] && { gh release download web-shell -p web-shell-sim.zip -D shell 2>/dev/null || gh release download web-shell -p web-shell-sim.zip -D shell -R "$SHELLS_FROM" 2>/dev/null; }; then
+            mkdir -p sim && python3 ci/fast/inject.py shell/web-shell-sim.zip proj sim/app.zip > /dev/null   # same app, Simulator shell
+          fi
+          SECS=$(( $(date +%s) - START ))
+          { echo "### $APP_NAME"; cat out/make.md; echo; echo "Shell to IPA: **${SECS}s** (no Xcode)"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish IPA
+        run: |
+          TAG="${{ inputs.tag }}"; [ -n "$TAG" ] || TAG="$APP_NAME-webfast-${{ github.run_number }}"
+          gh release create "$TAG" "$APP_NAME.ipa" -R "${{ github.repository }}" \
+            --prerelease --notes "Unsigned IPA from the fast web route (prebuilt shell, no Xcode compile)."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "fast-logs-${{ matrix.app.name }}", path: out }
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('sim/app.zip') != ''
+        with: { name: "web-sim-app-${{ matrix.app.name }}", path: sim/app.zip }
+  sim:
+    needs: [plan, ipa]
+    if: always() && inputs.sim != false && needs.ipa.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: web-sim-app-${{ matrix.app.name }}
+      wait: 30

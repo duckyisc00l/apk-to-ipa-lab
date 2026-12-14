@@ -1,0 +1,18 @@
+#!/bin/bash
+# xcodebuild wrapper for the lab (put ci/fast/bin first on PATH): phone builds get the fast settings
+# (arm64 only, no dSYM, no index store, whole-module Swift). Simulator builds, -list, -version etc. pass through.
+self_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+real=""
+IFS=: read -ra dirs <<< "$PATH"
+for d in "${dirs[@]}"; do
+  [ "$(cd "$d" 2>/dev/null && pwd)" = "$self_dir" ] && continue
+  [ -x "$d/xcodebuild" ] && { real="$d/xcodebuild"; break; }
+done
+[ -n "$real" ] || real=/usr/bin/xcodebuild
+args=" $* "
+if [[ "$args" == *" iphoneos"* || "$args" == *"platform=iOS'"* || "$args" == *"platform=iOS "* ]] \
+   && [[ "$args" != *"simulator"* ]] && [[ "$args" =~ \ (build|archive)\  ]]; then
+  exec "$real" "$@" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO \
+    SWIFT_COMPILATION_MODE=wholemodule
+fi
+exec "$real" "$@"

@@ -1,0 +1,62 @@
+package android.animation;
+
+import android.util.Property;
+import java.lang.reflect.Method;
+import lab.droid.Droid;
+
+/** Animates a property by its setter (setAlpha, setTranslationX ...) or a Property object. */
+public final class ObjectAnimator extends ValueAnimator {
+    private Object mTarget;
+    public ObjectAnimator() {}
+    public static ObjectAnimator ofFloat(Object target, String prop, float... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofFloat(prop, v)); return a; }
+    public static <T> ObjectAnimator ofFloat(T target, Property<T, Float> prop, float... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofFloat(prop, v)); return a; }
+    public static ObjectAnimator ofFloat(Object target, String xProp, String yProp, android.graphics.Path path) { Droid.missing("ObjectAnimator along a path"); return ofFloat(target, xProp, 0f); }
+    public static ObjectAnimator ofInt(Object target, String prop, int... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofInt(prop, v)); return a; }
+    public static <T> ObjectAnimator ofInt(T target, Property<T, Integer> prop, int... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofInt(prop, v)); return a; }
+    public static ObjectAnimator ofArgb(Object target, String prop, int... v) { ObjectAnimator a = ofInt(target, prop, v); a.setEvaluator(ArgbEvaluator.getInstance()); return a; }
+    public static <T> ObjectAnimator ofArgb(T target, Property<T, Integer> prop, int... v) { ObjectAnimator a = ofInt(target, prop, v); a.setEvaluator(ArgbEvaluator.getInstance()); return a; }
+    public static ObjectAnimator ofObject(Object target, String prop, TypeEvaluator e, Object... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofObject(prop, e, v)); return a; }
+    public static ObjectAnimator ofPropertyValuesHolder(Object target, PropertyValuesHolder... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(v); return a; }
+    public void setPropertyName(String n) { if (mValues != null && mValues.length > 0) mValues[0].setPropertyName(n); }
+    public void setProperty(Property p) { if (mValues != null && mValues.length > 0) mValues[0].setProperty(p); }
+    public String getPropertyName() { return mValues == null || mValues.length == 0 ? null : mValues[0].getPropertyName(); }
+    public Object getTarget() { return mTarget; }
+    @Override public void setTarget(Object t) { mTarget = t; }
+    public void setAutoCancel(boolean c) {}
+    @Override public ObjectAnimator setDuration(long d) { super.setDuration(d); return this; }
+    @Override void lab$setupStart() {
+        // a single value means "from the current value to this one"
+        if (mValues == null) return;
+        for (PropertyValuesHolder p : mValues) if (p.mValues != null && p.mValues.length == 1) {
+            Object cur = get(p); if (cur != null) p.mValues = new Object[] { cur, p.mValues[0] };
+        }
+    }
+    @SuppressWarnings("unchecked")
+    private Object get(PropertyValuesHolder p) {
+        try {
+            if (p.mProperty != null) return p.mProperty.get(mTarget);
+            String n = p.mName; if (n == null || n.isEmpty()) return null;
+            Method m = mTarget.getClass().getMethod("get" + Character.toUpperCase(n.charAt(0)) + n.substring(1));
+            return m.invoke(mTarget);
+        } catch (Throwable t) { return null; }
+    }
+    @SuppressWarnings("unchecked")
+    @Override void animateValue(float f) {
+        if (mTarget == null || mValues == null) return;
+        for (PropertyValuesHolder p : mValues) {
+            Object v = p.valueAt(f);
+            try {
+                if (p.mProperty != null) { p.mProperty.set(mTarget, v); continue; }
+                String n = p.mName; String setter = "set" + Character.toUpperCase(n.charAt(0)) + n.substring(1);
+                Method m = null;
+                for (Method x : mTarget.getClass().getMethods()) if (x.getName().equals(setter) && x.getParameterTypes().length == 1) { m = x; break; }
+                if (m == null) { Droid.missing("ObjectAnimator property " + n + " on " + mTarget.getClass().getName()); continue; }
+                Class<?> t = m.getParameterTypes()[0];
+                if (t == float.class) m.invoke(mTarget, ((Number) v).floatValue());
+                else if (t == int.class) m.invoke(mTarget, ((Number) v).intValue());
+                else m.invoke(mTarget, v);
+            } catch (Throwable e) { Droid.missing("ObjectAnimator " + p.mName + ": " + e); }
+        }
+    }
+    @Override public ObjectAnimator clone() { return (ObjectAnimator) super.clone(); }
+}

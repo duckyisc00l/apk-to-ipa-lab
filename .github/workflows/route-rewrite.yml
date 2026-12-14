@@ -1,0 +1,95 @@
+name: route-rewrite
+# Skill step R on a native Java game, treated as closed source: APK -> jadx (decompiled Java as the spec)
+# + its own texts, colours, sizes and images -> r-rewrite. The SwiftUI rewrite is then built by
+# build-rewrite in the same workflow when ios/ exists in ci/rewrite/<name>/.
+on:
+  workflow_dispatch:
+    inputs:
+      repo: { default: "tpcstld/2048" }
+      name: { default: "2048" }
+permissions:
+  contents: write
+concurrency:
+  group: route-rewrite
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the APK (repo release, else F-Droid) and decompile it
+        run: |
+          mkdir -p out dl
+          gh api "repos/${{ inputs.repo }}" --jq '"license: \(.license.spdx_id)"' | tee out/spec.md
+          a=$(gh api "repos/${{ inputs.repo }}/releases?per_page=10" --jq '[.[].assets[]|select(.name|test("\\.apk$"))][0]|"\(.browser_download_url)"' 2>/dev/null)
+          if [ -n "$a" ] && [ "$a" != "null" ]; then curl -sSLf -o dl/app.apk "$a"; echo "APK: $a" | tee -a out/spec.md; fi
+          if [ ! -s dl/app.apk ]; then
+            pkg=com.tpcstld.twozerogame
+            f=$(curl -sSL "https://f-droid.org/api/v1/packages/$pkg" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['suggestedVersionCode'])")
+            curl -sSLf -o dl/app.apk "https://f-droid.org/repo/${pkg}_$f.apk" && echo "APK: F-Droid $pkg $f" | tee -a out/spec.md
+          fi
+          ls -la dl | tee -a out/spec.md
+          j=$(gh api repos/skylot/jadx/releases/latest --jq '[.assets[]|select(.name|test("^jadx-[0-9.]+\\.zip$"))][0].browser_download_url')
+          curl -sSLf -o jadx.zip "$j" && unzip -q jadx.zip -d jadx
+          jadx/bin/jadx -d dec --no-debug-info dl/app.apk > out/jadx.log 2>&1 || true
+          pkgdir=$(find dec/sources -type d -path '*twozerogame*' | head -1); echo "code: $pkgdir" | tee -a out/spec.md
+          mkdir -p out/code out/res; cp $pkgdir/*.java out/code/ 2>/dev/null || true
+          wc -l out/code/*.java | tail -1 | tee -a out/spec.md
+          for f in strings colors dimens styles; do [ -f dec/resources/res/values/$f.xml ] && cp dec/resources/res/values/$f.xml out/res/; done
+          find dec/resources/res -name '*.png' -o -name '*.xml' -path '*drawable*' | sed 's#dec/resources/##' | sort | head -60 > out/res/drawables.txt
+          ls dec/resources/res/ | tee out/res/folders.txt
+          ls dec/resources/assets 2>/dev/null | head | tee -a out/spec.md
+      - name: Publish spec to branch r-rewrite
+        run: |
+          cd out && git init -q -b r-rewrite && git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git add -A && git commit -qm "rewrite spec ${{ github.run_number }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r-rewrite
+  build:
+    needs: spec
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4   # only ci/sim, so the Simulator can start booting before anything else
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+      - name: APK -> decoded resources (jadx) -> the app's own colours, texts, font, icons
+        run: |
+          mkdir -p out dl; R=ci/rewrite/${{ inputs.name }}
+          a=$(gh api "repos/${{ inputs.repo }}/releases?per_page=10" --jq '[.[].assets[]|select(.name|test("\\.apk$"))][0].browser_download_url')
+          curl -sSLf -o dl/app.apk "$a"
+          j=$(gh api repos/skylot/jadx/releases/latest --jq '[.assets[]|select(.name|test("^jadx-[0-9.]+\\.zip$"))][0].browser_download_url')
+          curl -sSLf -o jadx.zip "$j" && unzip -q jadx.zip -d jadx
+          jadx/bin/jadx -d dec --no-src dl/app.apk > out/jadx.log 2>&1 || true
+          python3 -m pip install -q --break-system-packages pillow 2>/dev/null || python3 -m pip install -q pillow
+          set -o pipefail
+          python3 -I $R/extract.py dec $R/App/AppAssets $R/App/Assets.xcassets | tee out/extract.json
+      - name: Build the SwiftUI rewrite (unsigned) -> IPA
+        run: |
+          cd ci/rewrite/${{ inputs.name }}; brew install xcodegen > /dev/null 2>&1 || true; xcodegen generate > /dev/null
+          set +e
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../../../out/xcodebuild.log 2>&1; xc=$?
+          grep -E "error:|\*\* BUILD" ../../../out/xcodebuild.log | head -30 | tee ../../../out/build.md; [ "$xc" = 0 ] || exit 1
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/ && zip -qry ../../../${{ inputs.name }}.ipa Payload
+          cd ../../..; ls -la ${{ inputs.name }}.ipa | tee -a out/build.md; unzip -l ${{ inputs.name }}.ipa | grep -E "AppAssets/|App$" | head -20 | tee -a out/build.md
+          gh release create "rewrite-${{ inputs.name }}-${{ github.run_number }}" ${{ inputs.name }}.ipa -R ${{ github.repository }} --prerelease \
+            --notes "Step R test: SwiftUI rewrite of ${{ inputs.repo }} (MIT) from its decompiled APK, using the APK's own colours, texts, font and icons. Unsigned." || true
+      - name: Run it in the iPhone Simulator (launch, screenshots, crash check)
+        run: |
+          cd ci/rewrite/${{ inputs.name }}
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build > ../../../out/sim-build.log 2>&1 || { grep -E "error:" ../../../out/sim-build.log | head; exit 1; }
+          cd ../../..; ci/sim/run.sh "ci/rewrite/${{ inputs.name }}/simbuild/Build/Products/Release-iphonesimulator/App.app" out/sim 25 "ci/rewrite/${{ inputs.name }}/sim-steps.txt"
+      - name: Publish build log
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp out/*.md out/*.json /tmp/r/ 2>/dev/null; cp -R out/sim /tmp/r/ 2>/dev/null || true; tail -100 out/xcodebuild.log > /tmp/r/xcodebuild-tail.log 2>/dev/null
+          cd /tmp/r && git init -q -b r-rewrite-build && git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git add -A && git commit -qm "rewrite build ${{ github.run_number }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r-rewrite-build

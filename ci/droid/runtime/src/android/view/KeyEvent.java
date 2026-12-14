@@ -1,0 +1,63 @@
+package android.view;
+
+public class KeyEvent extends InputEvent {
+    public static final int ACTION_DOWN = 0, ACTION_UP = 1, ACTION_MULTIPLE = 2;
+    public static final int KEYCODE_UNKNOWN = 0, KEYCODE_HOME = 3, KEYCODE_BACK = 4, KEYCODE_0 = 7, KEYCODE_1 = 8, KEYCODE_2 = 9, KEYCODE_3 = 10, KEYCODE_4 = 11, KEYCODE_5 = 12,
+            KEYCODE_6 = 13, KEYCODE_7 = 14, KEYCODE_8 = 15, KEYCODE_9 = 16, KEYCODE_STAR = 17, KEYCODE_POUND = 18, KEYCODE_DPAD_UP = 19, KEYCODE_DPAD_DOWN = 20, KEYCODE_DPAD_LEFT = 21,
+            KEYCODE_DPAD_RIGHT = 22, KEYCODE_DPAD_CENTER = 23, KEYCODE_VOLUME_UP = 24, KEYCODE_VOLUME_DOWN = 25, KEYCODE_POWER = 26, KEYCODE_CAMERA = 27, KEYCODE_A = 29, KEYCODE_B = 30,
+            KEYCODE_C = 31, KEYCODE_D = 32, KEYCODE_E = 33, KEYCODE_F = 34, KEYCODE_G = 35, KEYCODE_H = 36, KEYCODE_I = 37, KEYCODE_J = 38, KEYCODE_K = 39, KEYCODE_L = 40, KEYCODE_M = 41,
+            KEYCODE_N = 42, KEYCODE_O = 43, KEYCODE_P = 44, KEYCODE_Q = 45, KEYCODE_R = 46, KEYCODE_S = 47, KEYCODE_T = 48, KEYCODE_U = 49, KEYCODE_V = 50, KEYCODE_W = 51, KEYCODE_X = 52,
+            KEYCODE_Y = 53, KEYCODE_Z = 54, KEYCODE_COMMA = 55, KEYCODE_PERIOD = 56, KEYCODE_ALT_LEFT = 57, KEYCODE_SHIFT_LEFT = 59, KEYCODE_TAB = 61, KEYCODE_SPACE = 62,
+            KEYCODE_ENTER = 66, KEYCODE_DEL = 67, KEYCODE_MINUS = 69, KEYCODE_EQUALS = 70, KEYCODE_MENU = 82, KEYCODE_SEARCH = 84, KEYCODE_MEDIA_PLAY_PAUSE = 85, KEYCODE_PAGE_UP = 92,
+            KEYCODE_PAGE_DOWN = 93, KEYCODE_BUTTON_A = 96, KEYCODE_BUTTON_B = 97, KEYCODE_BUTTON_X = 99, KEYCODE_BUTTON_Y = 100, KEYCODE_BUTTON_L1 = 102, KEYCODE_BUTTON_R1 = 103,
+            KEYCODE_BUTTON_START = 108, KEYCODE_BUTTON_SELECT = 109, KEYCODE_ESCAPE = 111, KEYCODE_FORWARD_DEL = 112, KEYCODE_CTRL_LEFT = 113, KEYCODE_MOVE_HOME = 122, KEYCODE_MOVE_END = 123,
+            KEYCODE_F1 = 131, KEYCODE_NUMPAD_ENTER = 160, KEYCODE_VOLUME_MUTE = 164, KEYCODE_APP_SWITCH = 187;
+    public static final int META_SHIFT_ON = 1, META_ALT_ON = 2, META_CTRL_ON = 4096, META_META_ON = 65536, FLAG_SOFT_KEYBOARD = 2, FLAG_LONG_PRESS = 128, FLAG_CANCELED = 32, FLAG_EDITOR_ACTION = 16;
+    public interface Callback { boolean onKeyDown(int keyCode, KeyEvent e); boolean onKeyLongPress(int keyCode, KeyEvent e); boolean onKeyUp(int keyCode, KeyEvent e); boolean onKeyMultiple(int keyCode, int count, KeyEvent e); }
+    public static class DispatcherState {}
+    private final int mAction, mCode, mRepeat, mMeta;
+    private final long mDown, mTime;
+    public KeyEvent(int action, int code) { this(0, 0, action, code, 0, 0); }
+    public KeyEvent(long down, long time, int action, int code, int repeat) { this(down, time, action, code, repeat, 0); }
+    public KeyEvent(long down, long time, int action, int code, int repeat, int meta) { mDown = down; mTime = time; mAction = action; mCode = code; mRepeat = repeat; mMeta = meta; }
+    public KeyEvent(long down, long time, int action, int code, int repeat, int meta, int dev, int scan) { this(down, time, action, code, repeat, meta); }
+    public KeyEvent(long down, long time, int action, int code, int repeat, int meta, int dev, int scan, int flags) { this(down, time, action, code, repeat, meta); }
+    public KeyEvent(long down, long time, int action, int code, int repeat, int meta, int dev, int scan, int flags, int src) { this(down, time, action, code, repeat, meta); }
+    public KeyEvent(KeyEvent o) { this(o.mDown, o.mTime, o.mAction, o.mCode, o.mRepeat, o.mMeta); }
+    public final int getAction() { return mAction; }
+    public final int getKeyCode() { return mCode; }
+    public final int getRepeatCount() { return mRepeat; }
+    public final int getMetaState() { return mMeta; }
+    public final int getModifiers() { return mMeta; }
+    public final int getFlags() { return 0; }
+    public final long getDownTime() { return mDown; }
+    public final long getEventTime() { return mTime; }
+    public final int getDeviceId() { return 0; }
+    public final int getSource() { return InputDevice.SOURCE_KEYBOARD; }
+    public final int getScanCode() { return 0; }
+    public final boolean isShiftPressed() { return (mMeta & META_SHIFT_ON) != 0; }
+    public final boolean isAltPressed() { return (mMeta & META_ALT_ON) != 0; }
+    public final boolean isCtrlPressed() { return (mMeta & META_CTRL_ON) != 0; }
+    public final boolean isMetaPressed() { return false; }
+    public final boolean isLongPress() { return false; }
+    public final boolean isCanceled() { return false; }
+    public final boolean isSystem() { return mCode == KEYCODE_BACK || mCode == KEYCODE_HOME || mCode == KEYCODE_MENU; }
+    public final boolean isPrintingKey() { return getUnicodeChar() != 0; }
+    public final void startTracking() {}
+    public final boolean isTracking() { return false; }
+    public int getUnicodeChar() { return getUnicodeChar(mMeta); }
+    public int getUnicodeChar(int meta) {
+        if (mCode >= KEYCODE_A && mCode <= KEYCODE_Z) return ((meta & META_SHIFT_ON) != 0 ? 'A' : 'a') + mCode - KEYCODE_A;
+        if (mCode >= KEYCODE_0 && mCode <= KEYCODE_9) return '0' + mCode - KEYCODE_0;
+        if (mCode == KEYCODE_SPACE) return ' '; if (mCode == KEYCODE_ENTER) return '\n'; if (mCode == KEYCODE_PERIOD) return '.'; if (mCode == KEYCODE_COMMA) return ',';
+        return 0;
+    }
+    public char getDisplayLabel() { return (char) getUnicodeChar(META_SHIFT_ON); }
+    public char getNumber() { return mCode >= KEYCODE_0 && mCode <= KEYCODE_9 ? (char) ('0' + mCode - KEYCODE_0) : 0; }
+    public String getCharacters() { return null; }
+    public static boolean isGamepadButton(int code) { return code >= KEYCODE_BUTTON_A && code <= 110; }
+    public static int getMaxKeyCode() { return 300; }
+    public static String keyCodeToString(int code) { return "KEYCODE_" + code; }
+    public final boolean dispatch(Callback r, DispatcherState s, Object target) { return mAction == ACTION_DOWN ? r.onKeyDown(mCode, this) : r.onKeyUp(mCode, this); }
+    public static KeyEvent changeAction(KeyEvent e, int action) { return new KeyEvent(e.mDown, e.mTime, action, e.mCode, e.mRepeat, e.mMeta); }
+}

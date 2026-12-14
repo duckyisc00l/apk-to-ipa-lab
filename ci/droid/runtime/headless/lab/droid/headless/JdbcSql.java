@@ -1,0 +1,91 @@
+package lab.droid.headless;
+
+import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
+import lab.droid.Sql;
+
+/** SQLite for the Linux test bench through the SQLite JDBC driver (org.xerial:sqlite-jdbc on the classpath). */
+final class JdbcSql implements Sql {
+    private static final class Db { Connection c; int changes; long lastId; }
+    private static final class St { Db db; PreparedStatement ps; String sql; ResultSet rs; boolean ran; Object[] row; ResultSetMetaData meta; }
+    private final Map<Long, Db> dbs = new HashMap<Long, Db>(); private final Map<Long, St> sts = new HashMap<Long, St>();
+    private long next = 1;
+
+    private static SqlError err(SQLException e) {
+        int code = e.getErrorCode(); String m = e.getMessage();
+        if (code == 0 && m != null && m.contains("SQLITE_CONSTRAINT")) code = 19;
+        return new SqlError(code == 0 ? 1 : code, m);
+    }
+    private Db db(long h) { return dbs.get(h); }
+    private St st(long h) { return sts.get(h); }
+
+    public synchronized long open(String path, boolean readOnly, boolean create) throws SqlError {
+        try {
+            Class.forName("org.sqlite.JDBC");
+            if (!create && !path.equals(":memory:") && !new java.io.File(path).exists()) throw new SqlError(14, "unable to open database file");
+            Db d = new Db(); d.c = DriverManager.getConnection("jdbc:sqlite:" + path);
+            if (readOnly) d.c.setReadOnly(true);
+            long h = next++; dbs.put(h, d); return h;
+        } catch (ClassNotFoundException e) { throw new SqlError(1, "sqlite-jdbc is not on the classpath"); }
+        catch (SQLException e) { throw err(e); }
+    }
+    public synchronized void close(long h) { Db d = dbs.remove(h); if (d != null) try { d.c.close(); } catch (SQLException e) { /* closing */ } }
+    public synchronized long prepare(long h, String sql) throws SqlError {
+        try { St s = new St(); s.db = db(h); s.sql = sql.trim(); s.ps = s.db.c.prepareStatement(s.sql); long k = next++; sts.put(k, s); return k; }
+        catch (SQLException e) { throw err(e); }
+    }
+    public synchronized void bind(long h, int idx, Object v) throws SqlError {
+        try {
+            PreparedStatement p = st(h).ps;
+            if (v == null) p.setNull(idx, Types.NULL);
+            else if (v instanceof Long) p.setLong(idx, (Long) v);
+            else if (v instanceof Double) p.setDouble(idx, (Double) v);
+            else if (v instanceof byte[]) p.setBytes(idx, (byte[]) v);
+            else p.setString(idx, v.toString());
+        } catch (SQLException e) { throw err(e); }
+    }
+    public synchronized void clearBindings(long h) { try { st(h).ps.clearParameters(); } catch (SQLException e) { /* ignore */ } }
+    public synchronized int bindCount(long h) { try { return st(h).ps.getParameterMetaData().getParameterCount(); } catch (SQLException e) { return 0; } }
+    public synchronized int step(long h) throws SqlError {
+        St s = st(h);
+        try {
+            if (!s.ran) {
+                s.ran = true;
+                boolean rows = s.ps.execute();
+                if (rows) { s.rs = s.ps.getResultSet(); s.meta = s.rs.getMetaData(); }
+                else {
+                    int n = s.ps.getUpdateCount(); s.db.changes = Math.max(0, n);
+                    if (n > 0 && (s.sql.regionMatches(true, 0, "INSERT", 0, 6) || s.sql.regionMatches(true, 0, "REPLACE", 0, 7))) {
+                        try (Statement q = s.db.c.createStatement(); ResultSet r = q.executeQuery("select last_insert_rowid()")) { if (r.next()) s.db.lastId = r.getLong(1); }
+                    }
+                }
+            }
+            if (s.rs == null) return DONE;
+            if (!s.rs.next()) { s.row = null; return DONE; }
+            int n = s.meta.getColumnCount(); s.row = new Object[n];
+            for (int i = 0; i < n; i++) s.row[i] = s.rs.getObject(i + 1);
+            return ROW;
+        } catch (SQLException e) { throw err(e); }
+    }
+    public synchronized void reset(long h) { St s = st(h); s.ran = false; s.row = null; if (s.rs != null) try { s.rs.close(); } catch (SQLException e) { /* ignore */ } s.rs = null; }
+    public synchronized void finish(long h) { St s = sts.remove(h); if (s != null) try { if (s.rs != null) s.rs.close(); s.ps.close(); } catch (SQLException e) { /* ignore */ } }
+    private ResultSetMetaData meta(St s) throws SQLException { return s.meta != null ? s.meta : s.ps.getMetaData(); }
+    public synchronized int columnCount(long h) { St s = st(h); try { ResultSetMetaData m = meta(s); return m == null ? 0 : m.getColumnCount(); } catch (SQLException e) { return 0; } }
+    public synchronized String columnName(long h, int c) { try { return meta(st(h)).getColumnLabel(c + 1); } catch (SQLException e) { return "?"; } }
+    public synchronized int columnType(long h, int c) {
+        Object v = st(h).row[c];
+        return v == null ? NULL : v instanceof Integer || v instanceof Long || v instanceof Short || v instanceof Byte || v instanceof Boolean ? INTEGER
+            : v instanceof Number ? FLOAT : v instanceof byte[] ? BLOB : TEXT;
+    }
+    public synchronized long columnLong(long h, int c) { Object v = st(h).row[c]; return v instanceof Number ? ((Number) v).longValue() : v == null ? 0 : (long) Double.parseDouble(v.toString()); }
+    public synchronized double columnDouble(long h, int c) { Object v = st(h).row[c]; return v instanceof Number ? ((Number) v).doubleValue() : v == null ? 0 : Double.parseDouble(v.toString()); }
+    public synchronized String columnText(long h, int c) { Object v = st(h).row[c]; return v == null ? null : v instanceof byte[] ? new String((byte[]) v) : v.toString(); }
+    public synchronized byte[] columnBlob(long h, int c) { Object v = st(h).row[c]; return v == null ? null : v instanceof byte[] ? (byte[]) v : v.toString().getBytes(); }
+    public synchronized int changes(long h) { return db(h).changes; }
+    public synchronized long lastInsertRowid(long h) { return db(h).lastId; }
+    public synchronized boolean readOnly(long h) {
+        String s = st(h).sql.toUpperCase(java.util.Locale.ROOT);
+        return s.startsWith("SELECT") || s.startsWith("WITH") || s.startsWith("EXPLAIN") || s.startsWith("PRAGMA") && !s.contains("=");
+    }
+}

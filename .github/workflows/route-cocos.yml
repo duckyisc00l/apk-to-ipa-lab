@@ -1,0 +1,161 @@
+name: route-cocos
+# Skill step E (Cocos2d-x) lab: scout open-source Cocos games with APKs, then build the engine's own
+# iOS app at the game's version, drop the APK's scripts and resources in, package an unsigned IPA,
+# and run it in the iPhone Simulator. What to do comes from ci/cocos/job (or the mode input).
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { default: "" }
+      native: { default: "" }
+  push:
+    branches: [main]
+    paths: [".github/workflows/route-cocos.yml", "ci/cocos/**"]
+permissions:
+  contents: write
+concurrency:
+  group: route-cocos
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  scout:
+    if: ${{ inputs.mode == 'scout' || (inputs.mode == '' && contains(github.event.head_commit.message, '[cocos-scout]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ci/cocos/scout.py 8
+      - name: Publish to branch r-cocos-scout
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp out/* /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-cocos-scout && git rm -rfq . && rm -rf ci dl out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "cocos scout ${{ github.run_number }}" && git push -f origin r-cocos-scout
+
+  build:
+    if: ${{ inputs.mode == 'build' || (inputs.mode == '' && !contains(github.event.head_commit.message, '[cocos-scout]')) }}
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    env:
+      APK_URL: https://github.com/re-esper/dream-avg/releases/download/0.1/Sakumai-release-signed.apk
+      GAME_SRC: https://github.com/re-esper/dream-avg
+      NAME: Sakumai
+      # game = add the game's own open-source C++ (its bindings) to the engine; stock = the APK's scripts on a stock engine
+      NATIVE: ${{ inputs.native || 'game' }}
+      CCC_OVERRIDE_OPTIONS: "^-Wno-error=implicit-function-declaration ^-Wno-error=incompatible-function-pointer-types ^-Wno-error=int-conversion ^-Wno-deprecated-declarations ^-DGLES_SILENCE_DEPRECATION"
+    steps:
+      - uses: actions/checkout@v4   # only ci/sim, so the Simulator can start booting before anything else
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+      - name: Download the APK and detect engine, version and script format
+        run: |
+          mkdir -p out apk && curl -sSL --fail -o game.apk "$APK_URL" && python3 -I ci/cocos/unzip.py game.apk apk
+          so=$(ls apk/lib/arm64-v8a/libcocos2d*.so apk/lib/armeabi-v7a/libcocos2d*.so 2>/dev/null | head -1); echo "SO=$so" >> $GITHUB_ENV
+          v=$(strings "$so" | grep -oE 'cocos2d-x-[0-9]+\.[0-9]+(\.[0-9]+)?' | sort | uniq -c | sort -rn | head -1 | awk '{print $2}')
+          echo "COCOS_VERSION=$v" >> $GITHUB_ENV
+          { echo "# Detect"; echo "- engine library: $so ($(du -h "$so" | cut -f1))"; echo "- version: $v"
+            echo "- scripts: $(find apk/assets -name '*.lua' | wc -l) .lua, $(find apk/assets -name '*.luac' | wc -l) .luac, $(find apk/assets -name '*.js' | wc -l) .js, $(find apk/assets -name '*.jsc' | wc -l) .jsc"
+            echo "- first bytes of main.lua: $(head -c 16 apk/assets/src/main.lua 2>/dev/null | xxd -p)"
+            echo "- XXTEA key/sign near the setXXTEAKeyAndSign strings (default is 2dxLua/XXTEA):"; strings "$so" | grep -n -B2 -A2 -E '^XXTEA$' | head -8
+            echo "- assets/: $(ls apk/assets | tr '\n' ' ')"; } | tee out/cocos.md
+      - name: Get the engine at the game's version and its prebuilt third-party libraries
+        run: |
+          git clone -q --depth 1 --branch "$COCOS_VERSION" https://github.com/cocos2d/cocos2d-x engine 2>&1 | tail -1
+          dep=$(python3 -c "import json;print(json.load(open('engine/external/config.json'))['version'])")
+          curl -sSL --fail -o deps.zip "https://github.com/cocos2d/cocos2d-x-3rd-party-libs-bin/archive/$dep.zip" && unzip -qo deps.zip -d deps
+          cp -R deps/*/. engine/external/ && rm -rf deps deps.zip; echo "- third-party libs: $dep" | tee -a out/cocos.md
+          lipo -info engine/external/lua/luajit/prebuilt/ios/libluajit.a | tee -a out/cocos.md
+          ci/cocos/retag-sim.sh engine | tee -a out/cocos.md
+          python3 -I ci/cocos/bindings.py "$SO" engine apk/assets/src | tee -a out/cocos.md
+      - name: Make the iOS project from the engine's Lua template with the APK's scripts and resources
+        run: |
+          export LC_ALL=C   # BSD sed stops on engine files that aren't UTF-8 ("illegal byte sequence")
+          cp -R engine/templates/lua-template-default proj && mv engine proj/frameworks/cocos2d-x
+          rm -rf proj/src proj/res && cp -R apk/assets/src apk/assets/res proj/ && { [ -f apk/assets/config.json ] && cp apk/assets/config.json proj/ || true; }
+          if [ "$NATIVE" = game ]; then
+            git clone -q --depth 1 "$GAME_SRC" gamesrc
+            cp -R gamesrc/cocos2d-x-patch/cocos2d-x/. proj/frameworks/cocos2d-x/
+            C=proj/frameworks/runtime-src/Classes
+            for f in gamesrc/cocos2d-x-patch/runtime-src/Classes/*; do case "$f" in *LuaConsole*) ;; *) cp "$f" $C/;; esac; done
+            # Live2D's Cubism SDK isn't open source and isn't in the repo: build without it
+            sed -i '' 's/#define USE_LIVE2D_SPRITE 1/#define USE_LIVE2D_SPRITE 0/' $C/AppDelegate.cpp
+            # the template's Xcode project only compiles AppDelegate.cpp: pull the game's other .cpp files in through it
+            # ActionShake.h defines macros B and BM, which break rapidjson's templates in the next file: undefine them after each one
+            for f in $C/*.cpp; do b=$(basename $f); [ $b = AppDelegate.cpp ] || printf '#include "%s"\n#undef B\n#undef BM\n' "$b" >> $C/AppDelegate.cpp; done
+            echo "- native: the game's own C++ added ($(ls $C | tr '\n' ' ')); Live2D left out" | tee -a out/cocos.md
+          else echo "- native: stock engine" | tee -a out/cocos.md; fi
+          # Xcode 16 clang: bullet's SSE shuffle masks must fit in 8 bits (bt_splat_ps(y, 0x80) gives 10880); older clang cut them down silently
+          find proj/frameworks/cocos2d-x/external/bullet -name '*.h' -exec sed -i '' -E 's/^#define BT_SHUFFLE\(x,y,z,w\) \(\(w\)<<6 \| \(z\)<<4 \| \(y\)<<2 \| \(x\)\)/#define BT_SHUFFLE(x,y,z,w) (((w)<<6 | (z)<<4 | (y)<<2 | (x)) \& 0xff)/' {} +
+          grep -rh '^#define BT_SHUFFLE' proj/frameworks/cocos2d-x/external/bullet | sort -u | tee -a out/cocos.md
+          # the game's patched UIRichText.cpp calls bind() unqualified; Xcode 16's libc++ needs std::bind
+          sed -i '' -E 's/([^:a-z_])bind\(&RichText/\1std::bind(\&RichText/' proj/frameworks/cocos2d-x/cocos/ui/UIRichText.cpp
+          # Xcode 16's SDK makes iconv_t a typed pointer: CCFontAtlas keeps it as void*, so cast it back
+          sed -i '' -E 's/iconv_close\(_iconv\)/iconv_close((iconv_t)_iconv)/; s/iconv\(_iconv,/iconv((iconv_t)_iconv,/' proj/frameworks/cocos2d-x/cocos/2d/CCFontAtlas.cpp
+          grep -n 'iconv_t)_iconv' proj/frameworks/cocos2d-x/cocos/2d/CCFontAtlas.cpp | tee -a out/cocos.md
+          # the template and libsimulator set VALID_ARCHS to arm64/armv7: a simulator build then compiles nothing and "succeeds" with no executable
+          find proj -name project.pbxproj -exec sed -i '' -E '/VALID_ARCHS = /d' {} +
+          # Release builds drop CCLOG, so Lua load errors are silent: print them with cocos2d::log (stdout) instead
+          M=proj/frameworks/cocos2d-x/cocos/scripting/lua-bindings/manual
+          sed -i '' 's/CCLOG(/cocos2d::log(/g' $M/CCLuaStack.cpp $M/Cocos2dxLuaLoader.cpp
+          sed -i '' 's/    if (engine->executeScriptFile("main.lua"))/    cocos2d::log("lab: running main.lua"); if (engine->executeScriptFile("main.lua"))/' proj/frameworks/runtime-src/Classes/AppDelegate.cpp
+          grep -c 'lab: running main.lua' proj/frameworks/runtime-src/Classes/AppDelegate.cpp | sed 's/^/- main.lua log line added: /' | tee -a out/cocos.md
+          # lab probes (black screen, timer never fires): trace requires, and log the main loop, the app's active state and the GL context
+          { printf '%s\n' 'print = release_print' 'local _req = require' 'require = function(m) release_print("lab: require " .. tostring(m)); local r = _req(m); release_print("lab: required " .. tostring(m)); return r end'; cat proj/src/main.lua; } > /tmp/main.lua && mv /tmp/main.lua proj/src/main.lua
+          python3 -I - proj/frameworks/cocos2d-x/cocos proj/frameworks/runtime-src/Classes/AppDelegate.cpp <<'PY' | tee -a out/cocos.md
+          import sys
+          c, ad = sys.argv[1], sys.argv[2]
+          def sub(f, a, b):
+              t = open(f, encoding='latin-1').read(); n = t.count(a); open(f, 'w', encoding='latin-1').write(t.replace(a, b, 1)); print('- probe', f.split('/')[-1], n)
+          sub(c + '/base/CCDirector.cpp', 'void Director::mainLoop()\n{', 'void Director::mainLoop()\n{\n    static int labN = 0; if (labN++ % 300 == 0) cocos2d::log("lab: Director::mainLoop call %d", labN);')
+          sub(c + '/platform/ios/CCDirectorCaller-ios.mm', '-(void) doCaller: (id) sender\n{', '-(void) doCaller: (id) sender\n{\n    static int labN = 0; if (labN++ % 120 == 0) printf("lab: doCaller %d isAppActive %d appState %d\\n", labN, (int)isAppActive, (int)[UIApplication sharedApplication].applicationState); fflush(stdout);')
+          sub(c + '/platform/ios/CCDirectorCaller-ios.mm', '    isAppActive = YES;\n}', '    isAppActive = YES;\n    printf("lab: appDidBecomeActive\\n"); fflush(stdout);\n}')
+          sub(c + '/platform/ios/CCDirectorCaller-ios.mm', '-(void) startMainLoop\n{', '-(void) startMainLoop\n{\n    printf("lab: startMainLoop\\n"); fflush(stdout);')
+          sub(c + '/platform/ios/CCES2Renderer-ios.m', '        if (!context_ || ![EAGLContext setCurrentContext:context_] )', '        printf("lab: EAGLContext %p\\n", context_); fflush(stdout);\n        if (!context_ || ![EAGLContext setCurrentContext:context_] )')
+          sub(ad, 'if (engine->executeScriptFile("main.lua"))', 'int labRet = engine->executeScriptFile("main.lua"); cocos2d::log("lab: main.lua returned %d", labRet);\n    if (labRet)')
+          PY
+          # Xcode 16 refuses iOS 6-8 deployment targets
+          find proj -name project.pbxproj -exec sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 12.0;/' {} +
+          xcodebuild -list -project proj/frameworks/runtime-src/proj.ios_mac/HelloLua.xcodeproj | tee -a out/cocos.md
+      - name: Build for the iPhone Simulator and run it
+        continue-on-error: true
+        run: |
+          # LuaJIT's x86_64 build keeps its objects in the low 2 GB of memory: on 64-bit Intel it needs the same link flags as
+          # cocos's Mac target, or the first script hangs or quits the app (black screen). The iPhone (arm64) build needs none.
+          SIM_XCODE_ARGS='OTHER_LDFLAGS="\$(inherited) -pagezero_size 10000 -image_base 100000000"' SIM_ARCHS=x86_64 SIM_PRE_RUN='/usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.duckyisc00l.sakumai" "$APP/Info.plist"; du -sh "$APP"' \
+            ci/sim/build-and-run.sh "$PWD/proj/frameworks/runtime-src/proj.ios_mac/HelloLua.xcodeproj" HelloLua-mobile out/sim 60 || true
+          grep -q 'build exit 0' out/sim/sim-build.md || { echo "- simulator build failed with the LuaJIT link flags: built without them" | tee -a out/cocos.md
+            SIM_ARCHS=x86_64 SIM_PRE_RUN='/usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.duckyisc00l.sakumai" "$APP/Info.plist"' \
+              ci/sim/build-and-run.sh "$PWD/proj/frameworks/runtime-src/proj.ios_mac/HelloLua.xcodeproj" HelloLua-mobile out/sim2 60 || true; }
+          # lab: where is the main thread, and did the app become active?
+          pid=$(pgrep -f 'HelloLua-mobile.app/HelloLua-mobile' | head -1); echo "pid $pid" > out/sim/sample.txt
+          [ -n "$pid" ] && sample "$pid" 2 -mayDie -file /tmp/sample.txt > /dev/null 2>&1; head -200 /tmp/sample.txt >> out/sim/sample.txt || true
+          timeout 120 xcrun simctl spawn booted log show --last 3m --style compact --predicate 'process == "HelloLua-mobile" AND (eventMessage CONTAINS[c] "activ" OR eventMessage CONTAINS[c] "EAGL" OR eventMessage CONTAINS[c] "GL")' 2>/dev/null | tail -60 > out/sim/activation.log
+      - name: Build for iPhone (unsigned) and package the IPA
+        run: |
+          set +e
+          xcodebuild -project proj/frameworks/runtime-src/proj.ios_mac/HelloLua.xcodeproj -scheme HelloLua-mobile -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO ENABLE_BITCODE=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -IDEBuildingContinueBuildingAfterErrors=YES build > out/xcodebuild.log 2>&1
+          xc=$?; echo "- iPhone build exit $xc" | tee -a out/cocos.md; grep -E "error:|\*\* BUILD" out/xcodebuild.log | sort -u | head -40 | tee -a out/cocos.md
+          [ $xc = 0 ] || exit 1
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.duckyisc00l.sakumai" "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $NAME" "$app/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string $NAME" "$app/Info.plist"
+          mkdir -p Payload && cp -R "$app" Payload/ && zip -qry "$NAME.ipa" Payload && ls -la "$NAME.ipa" | tee -a out/cocos.md
+          gh release create "$NAME-cocos-${{ github.run_number }}" "$NAME.ipa" -R "${{ github.repository }}" --prerelease --notes "Unsigned IPA (lab test of the Cocos2d-x Lua route)."
+      - name: Publish to branch r-cocos
+        if: always()
+        shell: bash {0}
+        run: |
+          mkdir -p /tmp/r; cp out/*.md /tmp/r/ 2>/dev/null; cp -R out/sim /tmp/r/ 2>/dev/null; cp -R out/sim2 /tmp/r/ 2>/dev/null; grep -E 'error:' out/sim/sim-build.log | sort -u | head -20 > /tmp/r/sim-link-errors.log; tail -300 out/xcodebuild.log > /tmp/r/xcodebuild-tail.log 2>/dev/null
+          grep -E "error:|warning: .*(deprecated|unavailable)" out/sim/sim-build.log 2>/dev/null | sort -u | head -80 > /tmp/r/sim-build-errors.log; tail -100 out/sim/sim-build.log > /tmp/r/sim-build-tail.log 2>/dev/null
+          rm -f /tmp/r/sim/sim-build.log
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout -q --orphan r-cocos && git rm -rfq . && rm -rf ci apk proj gamesrc dd Payload out *.apk *.ipa
+          cp -r /tmp/r/. . && git add -A && git commit -qm "cocos ${{ github.run_number }}" && git push -qf origin r-cocos || exit 1

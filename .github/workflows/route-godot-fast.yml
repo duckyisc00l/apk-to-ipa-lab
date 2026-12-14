@@ -1,0 +1,82 @@
+name: route-godot-fast
+# Godot without a compile per game. Linux: recover the project (GDRE), export ONLY the game's .pck with the
+# same Godot version and the same iOS preset as route-godot. Mac (job "shell", only the first time a Godot
+# version is seen): export and build a blank project once -> engine-shells/godot-<version>.zip.
+# Linux again: swap the .pck into the shell, set name/icon/orientation, zip the IPA. (All of that is godot-fast-ipa.yml.)
+# Games with C# or GDExtension native code need their own compile: use route-godot for those.
+on:
+  workflow_call:   # the one-tap converter (apk-lab) calls this with an APK it already holds
+    inputs:
+      apk: { type: string, default: "", description: "tag/file of the APK in this repository's releases" }
+      obb: { type: string, default: "" }
+      name: { type: string, default: "" }
+      tag: { type: string, default: "", description: "release to publish the IPA as" }
+      sim: { type: boolean, default: true }
+      sim_steps: { type: string, default: "" }
+  workflow_dispatch:
+    inputs:
+      repo: { default: "HarmonyHoney/ROTA" }
+      name: { default: "ROTA" }
+      sim: { description: "run it in the iPhone Simulator (prebuilt Simulator shell, no compile)", type: boolean, default: true }
+      sim_steps: { description: "optional ci/sim steps file", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: route-godot-fast-${{ inputs.name || 'ROTA' }}
+  cancel-in-progress: true
+env:
+  REPO: ${{ inputs.repo || 'HarmonyHoney/ROTA' }}
+  NAME: ${{ inputs.name || 'ROTA' }}
+  APK: ${{ inputs.apk || '' }}
+  OBB: ${{ inputs.obb || '' }}
+  TAG_OUT: ${{ inputs.tag || '' }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      v: ${{ steps.ver.outputs.v }}
+      bid: ${{ steps.ver.outputs.bid }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the APK, Godot version
+        id: ver
+        run: |
+          echo "START=$(date +%s)" > start.env; mkdir -p out
+          ci/fast/get_apk.sh
+          python3 ci/detect.py dl work > /dev/null; cp $(find dl -name '*.apk' | head -1) game.apk
+          so=$(find work -name libgodot_android.so | head -1)
+          g=$(strings -n 5 "$so" | grep -oE '^[234]\.[0-9]+(\.[0-9]+)?\.(stable|rc[0-9]*|beta[0-9]*)' | head -1)
+          [ -n "$g" ] || g=$(strings -n 5 "$so" | grep -oE '[234]\.[0-9]+(\.[0-9]+)?\.stable' | head -1)
+          v="${g%.stable}"; echo "v=$v" >> $GITHUB_OUTPUT; echo "V=$v" >> $GITHUB_ENV; echo "bid=com.duckyisc00l.$(echo "$NAME" | tr -cd 'a-zA-Z0-9' | tr A-Z a-z)" >> $GITHUB_OUTPUT; echo "- Godot $v" | tee out/godot.md
+      - name: Recover the project with GDRE Tools
+        run: |
+          url=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/GDRETools/gdsdecomp/releases/latest \
+            | python3 -c "import json,sys;r=json.load(sys.stdin);print([a['browser_download_url'] for a in r['assets'] if 'linux' in a['name'].lower() and a['name'].endswith('.zip')][0])")
+          curl -sSL -o gdre.zip "$url" && unzip -qo gdre.zip -d gdre
+          bin=$(find gdre -type f \( -name 'gdre_tools*x86_64' -o -name 'gdre_tools.x86_64' \) | head -1); chmod +x "$bin"
+          "$bin" --headless --recover=game.apk --output="$PWD/proj" > out/gdre.log 2>&1 || true
+          cs=$(find proj -name '*.cs' | wc -l)
+          # native plugins only matter when they have an iPhone library (desktop-only ones, e.g. Steam, are left out of iOS exports)
+          gx=$(find proj \( -name '*.gdextension' -o -name '*.gdnlib' \) -exec grep -liE '^\s*"?ios' {} + 2>/dev/null | wc -l)
+          echo "- recovered: $(find proj -type f | wc -l) files, C# $cs, native extensions with iOS code $gx" | tee -a out/godot.md
+          if [ "$cs" != 0 ] || [ "$gx" != 0 ]; then
+            echo "::error::This game has C# or native extensions: they must be compiled. Use route-godot."; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: godot-project, path: proj, retention-days: 3 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: recover-logs, path: out }
+  ipa:
+    needs: prep
+    uses: ./.github/workflows/godot-fast-ipa.yml
+    with:
+      project_artifact: godot-project
+      godot_tag: ${{ needs.prep.outputs.v }}-stable
+      name: ${{ inputs.name || 'ROTA' }}
+      bundle_id: ${{ needs.prep.outputs.bid }}
+      sim: ${{ inputs.sim != false }}
+      sim_steps: ${{ inputs.sim_steps }}
+      tag: ${{ inputs.tag || '' }}

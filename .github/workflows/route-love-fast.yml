@@ -1,0 +1,170 @@
+name: route-love-fast
+# LÖVE without a compile per game: the LÖVE iOS app is built ONCE per LÖVE version (job "shell", only when
+# engine-shells has no love-<version>.zip yet), then each game's game.love is dropped in on Linux.
+on:
+  workflow_call:   # the one-tap converter (apk-lab) calls this with an APK it already holds
+    inputs:
+      apk: { type: string, default: "", description: "tag/file of the APK in this repository's releases" }
+      obb: { type: string, default: "" }
+      name: { type: string, default: "" }
+      tag: { type: string, default: "", description: "release to publish the IPA as" }
+      runner: { type: string, default: "macos-15-intel" }
+      sim: { type: boolean, default: true }
+      sim_steps: { type: string, default: "" }
+  workflow_dispatch:
+    inputs:
+      repo: { default: "LIKO-12/LIKO-12" }
+      name: { default: "LIKO12" }
+      runner: { description: "Mac for a first-time shell build", default: "macos-15-intel" }
+      sim: { description: "run it in the iPhone Simulator (prebuilt Simulator shell, no compile)", type: boolean, default: true }
+      sim_steps: { description: "optional ci/sim steps file", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: route-love-fast-${{ inputs.name || 'LIKO12' }}
+  cancel-in-progress: true
+env:
+  REPO: ${{ inputs.repo || 'LIKO-12/LIKO-12' }}
+  NAME: ${{ inputs.name || 'LIKO12' }}
+  APK: ${{ inputs.apk || '' }}
+  OBB: ${{ inputs.obb || '' }}
+  TAG_OUT: ${{ inputs.tag || '' }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      libs: ${{ steps.v.outputs.libs }}
+      have: ${{ steps.v.outputs.have }}
+      have_sim: ${{ steps.v.outputs.have_sim }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the APK, find game.love and the LÖVE version
+        run: |
+          echo "START=$(date +%s)" > out-start.env
+          ci/fast/get_apk.sh
+          python3 ci/detect.py dl work > /dev/null; mkdir -p out
+          love=$(find work -name '*.love' | head -1)
+          if [ -z "$love" ]; then
+            root=$(dirname "$(find work -path '*assets*' -name main.lua | head -1)")
+            [ -n "$root" ] && (cd "$root" && zip -qr "$OLDPWD/game.love" .) && love=game.love
+          fi
+          [ "$love" = game.love ] || cp "$love" game.love
+          so=$(find work -name liblove.so | head -1)
+          v=$(strings "$so" | grep -oE '^(0\.10\.[0-9]|11\.[0-9])$' | head -1)
+          [ -n "$v" ] || v=$(strings "$so" | grep -oE 'LOVE (0\.10\.[0-9]|11\.[0-9])' | head -1 | awk '{print $2}')
+          echo "LOVE_VERSION=$v" >> $GITHUB_ENV; echo "- game made with LÖVE $v" | tee out/love.md
+          ci/love/shim.sh game.love game-shim.love
+          icon=$(find work -path '*res*' -name '*launcher*.png' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
+          [ -n "$icon" ] && cp "$icon" icon.png || true
+      - name: LÖVE release to use, and is its shell already built?
+        id: v
+        run: |
+          major=${LOVE_VERSION%%.*}
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/love2d/love/releases?per_page=50" > rels.json
+          read tag libs < <(python3 - "$LOVE_VERSION" "$major" <<'P'
+          import json, sys
+          want, major = sys.argv[1], sys.argv[2]
+          rels = json.load(open("rels.json"))
+          def libs(r): return [a["browser_download_url"] for a in r["assets"] if "apple-libraries" in a["name"]]
+          exact = [r for r in rels if r["tag_name"] == want and libs(r)]
+          same = [r for r in rels if r["tag_name"].split(".")[0] == major and libs(r) and not r["prerelease"]]
+          r = (exact or same)[0]
+          print(r["tag_name"], libs(r)[0])
+          P
+          )
+          echo "tag=$tag" >> $GITHUB_OUTPUT; echo "libs=$libs" >> $GITHUB_OUTPUT
+          if ci/fast/shells.sh has "love-$tag.zip"; then h=true; else h=false; fi
+          if ci/fast/shells.sh has "love-$tag-sim.zip"; then echo "have_sim=true" >> $GITHUB_OUTPUT; else echo "have_sim=false" >> $GITHUB_OUTPUT; fi
+          echo "have=$h" >> $GITHUB_OUTPUT; echo "- LÖVE shell $tag: $([ $h = true ] && echo 'prebuilt, no Mac needed' || echo 'building it once now')" | tee -a out/love.md
+      - uses: actions/upload-artifact@v4
+        with: { name: love-game, path: "game-shim.love\nicon.png\nout-start.env\nout", include-hidden-files: false }
+  shell:
+    needs: prep
+    if: needs.prep.outputs.have != 'true'
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 60
+    env:
+      TAG: ${{ needs.prep.outputs.tag }}
+      LIBS: ${{ needs.prep.outputs.libs }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build LÖVE for iOS once (arm64, unsigned, no debug symbols)
+        run: |
+          git clone -q --depth 1 --branch "$TAG" https://github.com/love2d/love love
+          curl -sSL -o apple.zip "$LIBS" && unzip -qo apple.zip -d applelibs
+          src=$(find applelibs -maxdepth 3 -type d -path '*iOS/libraries' | head -1)
+          mkdir -p love/platform/xcode/ios && cp -R "$src" love/platform/xcode/ios/
+          cd love/platform/xcode; set -o pipefail
+          TERM=dumb xcodebuild -project love.xcodeproj -scheme love-ios -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" GCC_TREAT_WARNINGS_AS_ERRORS=NO build 2>&1 \
+            | grep -E "error:|\*\* BUILD" | tee /tmp/b.txt; grep -q "BUILD SUCCEEDED" /tmp/b.txt
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); cd "$(dirname "$app")"
+          zip -qry "$GITHUB_WORKSPACE/love-$TAG.zip" "$(basename "$app")"
+      - run: ci/fast/shells.sh put "love-$TAG.zip"
+  simshell:
+    needs: prep
+    if: inputs.sim && needs.prep.outputs.have_sim != 'true'
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      TAG: ${{ needs.prep.outputs.tag }}
+      LIBS: ${{ needs.prep.outputs.libs }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build LÖVE for the iPhone Simulator once (every Simulator arch the libraries have)
+        run: |
+          git clone -q --depth 1 --branch "$TAG" https://github.com/love2d/love love
+          curl -sSL -o apple.zip "$LIBS" && unzip -qo apple.zip -d applelibs
+          src=$(find applelibs -maxdepth 3 -type d -path '*iOS/libraries' | head -1)
+          mkdir -p love/platform/xcode/ios && cp -R "$src" love/platform/xcode/ios/
+          cd love/platform/xcode; set -o pipefail
+          TERM=dumb xcodebuild -project love.xcodeproj -scheme love-ios -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ONLY_ACTIVE_ARCH=NO DEBUG_INFORMATION_FORMAT=dwarf \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" GCC_TREAT_WARNINGS_AS_ERRORS=NO build 2>&1 \
+            | grep -E "error:|\*\* BUILD" | tee /tmp/b.txt; grep -q "BUILD SUCCEEDED" /tmp/b.txt
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); lipo -archs "$app/love"
+          cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/love-$TAG-sim.zip" "$(basename "$app")"
+      - run: ci/fast/shells.sh put "love-$TAG-sim.zip"
+  pack:
+    needs: [prep, shell, simshell]
+    if: always() && needs.prep.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: love-game, path: g }
+      - name: Drop game.love into the LÖVE shell (no Xcode)
+        env:
+          TAG: ${{ needs.prep.outputs.tag }}
+        run: |
+          pip install -q --break-system-packages pillow 2>&1 | tail -1
+          ci/fast/shells.sh get "love-$TAG.zip" shell
+          ID=$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)
+          ICON=(); [ -f g/icon.png ] && ICON=(--icon g/icon.png)
+          python3 ci/fast/pack.py --shell "shell/love-$TAG.zip" --out "$NAME.ipa" --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+            --put g/game-shim.love=game.love "${ICON[@]}" | tee -a g/out/love.md
+          if [ "${{ inputs.sim }}" != false ] && ci/fast/shells.sh has "love-$TAG-sim.zip"; then   # same game in the Simulator shell
+            ci/fast/shells.sh get "love-$TAG-sim.zip" shell
+            python3 ci/fast/pack.py --shell "shell/love-$TAG-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+              --put g/game-shim.love=game.love > /dev/null
+          fi
+          . g/out-start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/love.md
+          cat g/out/love.md >> "$GITHUB_STEP_SUMMARY"
+          gh release create "${TAG_OUT:-$NAME-lovefast-${{ github.run_number }}}" "$NAME.ipa" -R "${{ github.repository }}" --prerelease \
+            --notes "Unsigned IPA from the fast LÖVE route (LÖVE $TAG shell, no compile)."
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('sim/app.zip') != ''
+        with: { name: love-sim-app, path: sim/app.zip }
+  sim:
+    needs: pack
+    if: always() && inputs.sim != false && needs.pack.result == 'success'   # always(): skipped shell jobs upstream must not skip this
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: love-sim-app
+      wait: 30
+      steps_file: ${{ inputs.sim_steps }}

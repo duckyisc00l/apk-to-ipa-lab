@@ -1,0 +1,175 @@
+name: route-godot
+# Skill step E (Godot) end to end on an open-source Godot APK:
+# recover the project with GDRE Tools, export it for iOS with the same Godot version,
+# build an unsigned IPA. Reports to branch r-godot; IPA as a prerelease.
+on:
+  workflow_dispatch:
+    inputs:
+      repo: { default: "HarmonyHoney/ROTA" }
+      name: { default: "ROTA" }
+      renderer: { description: "Godot 4: blank = the game's own, or gl_compatibility", default: "" }
+      inputlog: { description: "yes = add ci/godot/inputlog.gd (prints each touch and action to the console)", default: "" }
+  push:
+    branches: [main]
+    paths: ["ci/godot/**", ".github/workflows/route-godot.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: route-godot-${{ inputs.name || 'ROTA' }}
+  cancel-in-progress: true
+env:
+  REPO: ${{ inputs.repo || 'HarmonyHoney/ROTA' }}
+  NAME: ${{ inputs.name || 'ROTA' }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      godot: ${{ steps.ver.outputs.godot }}
+      runner: ${{ steps.ver.outputs.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the APK and detect
+        run: |
+          echo "$REPO" > /tmp/one.txt; CANDIDATES=/tmp/one.txt MAX_GAMES=1 python3 ci/scout.py
+          python3 ci/detect.py dl work; cp $(find dl -name '*.apk' | head -1) game.apk
+      - name: Godot version (from the engine library)
+        id: ver
+        run: |
+          so=$(find work -name libgodot_android.so | head -1)
+          v=$(strings -n 5 "$so" | grep -oE '^[234]\.[0-9]+(\.[0-9]+)?\.(stable|rc[0-9]*|beta[0-9]*)' | head -1)
+          [ -n "$v" ] || v=$(strings -n 5 "$so" | grep -oE '[234]\.[0-9]+(\.[0-9]+)?\.stable' | head -1)
+          echo "godot=$v" >> $GITHUB_OUTPUT; echo "Godot version: $v" | tee -a out/godot.md
+          # Godot 4.6+ iOS templates use iOS 26 functions: they need Xcode 26 (macos-26); older ones build on Intel
+          mm=$(echo "$v" | grep -oE '^[0-9]+\.[0-9]+'); r=macos-15-intel
+          case "$mm" in 4.6|4.7|4.8|4.9) r=macos-26;; esac
+          echo "runner=$r" >> $GITHUB_OUTPUT; echo "Mac runner: $r" | tee -a out/godot.md
+      - name: Recover the project with GDRE Tools
+        run: |
+          url=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/GDRETools/gdsdecomp/releases/latest \
+            | python3 -c "import json,sys;r=json.load(sys.stdin);print(r['tag_name'],file=sys.stderr);print([a['browser_download_url'] for a in r['assets'] if 'linux' in a['name'].lower() and a['name'].endswith('.zip')][0])")
+          echo "GDRE: $url" | tee -a out/godot.md
+          curl -sSL -o gdre.zip "$url" && unzip -qo gdre.zip -d gdre
+          bin=$(find gdre -type f \( -name 'gdre_tools*x86_64' -o -name 'gdre_tools.x86_64' \) | head -1); chmod +x "$bin"
+          set +e
+          "$bin" --headless --recover=game.apk --output="$PWD/proj" > out/gdre.log 2>&1
+          echo "gdre exit $?" | tee -a out/godot.md
+          tail -40 out/gdre.log >> out/godot.md
+          echo "files: $(find proj -type f | wc -l); scripts: $(find proj -name '*.gd' | wc -l); scenes: $(find proj -name '*.tscn' | wc -l)" | tee -a out/godot.md
+          ls proj | head -30 | tee -a out/godot.md
+          grep -E 'config/features|config/name|run/main_scene|renderer|rendering_method|orientation' proj/project.godot | tee -a out/godot.md
+          echo "C# scripts: $(find proj -name '*.cs' | wc -l); GDExtensions: $(find proj -name '*.gdextension' | wc -l)" | tee -a out/godot.md
+      - uses: actions/upload-artifact@v4
+        with: { name: godot-project, path: proj, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: recover-logs, path: out }
+  ipa:
+    needs: recover
+    runs-on: ${{ needs.recover.outputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 60
+    env:
+      GODOT: ${{ needs.recover.outputs.godot }}
+    steps:
+      - uses: actions/checkout@v4   # only ci/sim, so the Simulator can start booting before anything else
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: godot-project, path: proj }
+      - name: Get the same Godot version and its export templates
+        run: |
+          mkdir -p out; v="${GODOT%.stable}"; tag="${v}-stable"; echo "Godot $tag" | tee out/ipa.md
+          base="https://github.com/godotengine/godot-builds/releases/download/$tag"
+          # Godot 4 names the Mac build _macos, Godot 3 _osx
+          curl -sSLf -o godot.zip "$base/Godot_v${tag}_macos.universal.zip" || curl -sSLf -o godot.zip "$base/Godot_v${tag}_osx.universal.zip"
+          unzip -q godot.zip; ls -d *.app | tee -a out/ipa.md
+          app=$(ls -d *.app | head -1); [ "$app" = Godot.app ] || mv "$app" Godot.app
+          curl -sSLf -o tpz.zip "$base/Godot_v${tag}_export_templates.tpz" || { echo "no export templates for $tag" | tee -a out/ipa.md; exit 1; }
+          major=${v%%.*}
+          if [ "$major" = 4 ]; then tdir="$HOME/Library/Application Support/Godot/export_templates/${v}.stable"; else tdir="$HOME/Library/Application Support/Godot/templates/${v}.stable"; fi
+          mkdir -p "$tdir" && unzip -q tpz.zip -d /tmp/tpz && cp -R /tmp/tpz/templates/. "$tdir/"
+          ls "$tdir" | grep -i ios | tee -a out/ipa.md
+          echo "GODOT_BIN=$PWD/Godot.app/Contents/MacOS/Godot" >> $GITHUB_ENV; echo "MAJOR=$major" >> $GITHUB_ENV
+      - name: Add an iOS export preset (Xcode project only, unsigned)
+        run: |
+          python3 -m pip install -q --break-system-packages pillow 2>/dev/null || python3 -m pip install -q pillow || true
+          python3 ci/godot/preset.py proj "$MAJOR" "com.duckyisc00l.$(echo $NAME | tr -cd 'a-zA-Z0-9' | tr A-Z a-z)" "$NAME" | tee -a out/ipa.md
+          if [ -n "${{ inputs.renderer }}" ] && [ "$MAJOR" = 4 ]; then   # renderer used on phones (and in the simulator)
+            python3 - proj/project.godot "${{ inputs.renderer }}" <<'P'
+          import re,sys
+          p,r=sys.argv[1:3]; t=open(p).read()
+          t=re.sub(r'(?m)^rendering/renderer/rendering_method\.mobile=.*\n','',t)
+          if '[rendering]' not in t: t+='\n[rendering]\n'
+          t=t.replace('[rendering]\n','[rendering]\n\nrendering/renderer/rendering_method.mobile="%s"\n'%r,1)
+          open(p,'w').write(t); print('mobile renderer set to',r)
+          P
+          fi
+      - name: Lab-only input log (prints where the game sees each touch)
+        if: ${{ inputs.inputlog != '' }}
+        run: |
+          cp ci/godot/inputlog.gd proj/lab_inputlog.gd
+          python3 - proj/project.godot <<'P'
+          import sys
+          p=sys.argv[1]; t=open(p).read(); line='LabInputLog="*res://lab_inputlog.gd"\n'
+          t=t.replace('[autoload]\n','[autoload]\n\n'+line,1) if '[autoload]' in t else t+'\n[autoload]\n\n'+line
+          open(p,'w').write(t)
+          P
+          grep -n LabInputLog proj/project.godot | tee -a out/ipa.md
+      - name: Export the Xcode project
+        run: |
+          set +e
+          mkdir -p export   # Godot 3 doesn't create the output folder and fails without saying why
+          cd proj
+          [ "$MAJOR" = 4 ] && { "$GODOT_BIN" --headless --import > ../out/import.log 2>&1 || true; }   # Godot 3 has no --headless/--import; its --export imports first
+          if [ "$MAJOR" = 4 ]; then "$GODOT_BIN" --headless --export-release "iOS" "$GITHUB_WORKSPACE/export/$NAME.ipa" > ../out/export.log 2>&1
+          else "$GODOT_BIN" --no-window --export "iOS" "$GITHUB_WORKSPACE/export/$NAME.ipa" > ../out/export.log 2>&1; fi
+          echo "export exit $?" | tee -a ../out/ipa.md; cd ..
+          grep -viE 'reimport: step' out/export.log | tail -40 >> out/ipa.md; ls -la export | tee -a out/ipa.md
+      - name: Build unsigned IPA
+        run: |
+          proj=$(find export -maxdepth 2 -name '*.xcodeproj' | head -1); echo "xcodeproj: $proj" | tee -a out/ipa.md
+          [ -n "$proj" ] || exit 1
+          scheme=$(basename "$proj" .xcodeproj)
+          set +e
+          TERM=dumb xcodebuild -project "$proj" -scheme "$scheme" -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > out/xcodebuild.log 2>&1
+          xc=$?; echo "xcodebuild exit $xc" | tee -a out/ipa.md
+          grep -E "error:|\*\* BUILD" out/xcodebuild.log | head -30 | tee -a out/ipa.md
+          [ "$xc" = 0 ] || exit 1
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          mkdir -p Payload && cp -R "$app" Payload/ && zip -qry "$NAME.ipa" Payload && ls -la "$NAME.ipa" | tee -a out/ipa.md
+          gh release create "$NAME-godot-${{ github.run_number }}" "$NAME.ipa" -R "${{ github.repository }}" --prerelease --notes "Unsigned IPA (lab test of the Godot route)."
+      - name: Run it in the iPhone Simulator (launch, screenshots, crash check)
+        continue-on-error: true
+        run: |
+          proj=$(find export -maxdepth 2 -name '*.xcodeproj' | head -1)
+          # the templates' simulator slice: Godot 3 is x86_64 only; use this Mac's own arch when the slice has it
+          sim=$(find export -path '*simulator*' \( -name '*.a' -o -name '*.dylib' \) | head -1)
+          archs=$(lipo -archs "$sim" 2>/dev/null); host=$(uname -m)
+          case " $archs " in *" $host "*) a=$host;; *) a=x86_64;; esac
+          echo "simulator slice $sim: $archs; building $a on $host" | tee -a out/ipa.md
+          steps=ci/godot/steps-$(echo $NAME | tr -cd 'a-zA-Z0-9' | tr A-Z a-z).txt; [ -f "$steps" ] || steps=""
+          # a steps file can ask for a fixed AXe ("# axe: v1.6.0", for landscape games: see ci/sim/run.sh)
+          [ -n "$steps" ] && export SIM_AXE_VERSION=$(grep -m1 -oE '^# axe: v[0-9.]+' "$steps" | cut -d' ' -f3)
+          SIM_ARCHS=$a ci/sim/build-and-run.sh "$proj" "$(basename "$proj" .xcodeproj)" out/sim 60 "$steps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ipa-logs, path: out }
+  publish:
+    needs: [recover, ipa]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: art, pattern: "*-logs" }
+      - run: |
+          mkdir -p /tmp/r; for f in $(find art -type f); do d=/tmp/r/$(echo "${f#art/}" | tr / -); case "$f" in *.png|*.jpg|*.ips) cp "$f" "$d";; *) tail -300 "$f" > "$d";; esac; done
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          b=r-godot-$(echo $NAME | tr -cd 'a-zA-Z0-9' | tr A-Z a-z)
+          git checkout --orphan $b && git rm -rfq . && rm -rf art ci
+          cp -r /tmp/r/. . && git add -A && git commit -qm "godot ${{ github.run_number }}" && git push -f origin $b

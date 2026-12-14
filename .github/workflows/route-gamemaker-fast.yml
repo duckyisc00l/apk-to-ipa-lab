@@ -1,0 +1,187 @@
+name: route-gamemaker-fast
+# GameMaker without a compile per game. The iPhone app is the Butterscotch runner (pinned commit + ci/gamemaker
+# patches) linked with ci/gamemaker/ios/main.m, and the game's data file + files beside it sit in App.app/game.
+# So the runner app is built ONCE per runner version (job "shell") and each game's data goes in on Linux.
+on:
+  workflow_call:   # the one-tap converter (apk-lab) calls this with an APK it already holds
+    inputs:
+      apk: { type: string, default: "", description: "tag/file of the APK in this repository's releases" }
+      obb: { type: string, default: "" }
+      orientation: { type: string, default: "auto" }
+      name: { type: string, default: "" }
+      tag: { type: string, default: "", description: "release to publish the IPA as" }
+      sim: { type: boolean, default: true }
+      sim_steps: { type: string, default: "" }
+  workflow_dispatch:
+    inputs:
+      repo: { default: "Ahmadrezadl/legendary-chess" }
+      orientation: { default: "auto", description: "auto (from AndroidManifest.xml), portrait or landscape" }
+      sim: { description: "run it in the iPhone Simulator (no compile: a prebuilt Simulator shell)", type: boolean, default: true }
+      sim_steps: { description: "optional steps file for ci/sim/run.sh (taps, shots...)", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: route-gamemaker-fast-${{ inputs.name || inputs.repo || 'chess' }}
+  cancel-in-progress: true
+env:
+  REPO: ${{ inputs.repo || 'Ahmadrezadl/legendary-chess' }}
+  APK: ${{ inputs.apk || '' }}
+  OBB: ${{ inputs.obb || '' }}
+  TAG_OUT: ${{ inputs.tag || '' }}
+  NAME_IN: ${{ inputs.name || '' }}
+  GH_TOKEN: ${{ github.token }}
+  BS_COMMIT: ad34ff419de41bed2fa91b1d2ebd3ecfa586ff89
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      key: ${{ steps.k.outputs.key }}
+      have: ${{ steps.k.outputs.have }}
+      have_sim: ${{ steps.k.outputs.have_sim }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the APK, data file, orientation
+        env: { ORIENT: "${{ inputs.orientation || 'auto' }}" }
+        run: |
+          echo "START=$(date +%s)" > start.env; mkdir -p out
+          NAME="${NAME_IN:-game}" ci/fast/get_apk.sh
+          python3 ci/detect.py dl work > /dev/null
+          data=$(find work -name game.droid -o -name data.win | head -1); [ -n "$data" ] || { echo "::error::no GameMaker data file"; exit 1; }
+          cp -R "$(dirname "$data")" game; echo "- data file: $(basename "$data") ($(du -sh game | cut -f1) with its files)" | tee out/gm.md
+          read GW GH < <(python3 - "$data" <<'E'
+          import struct, sys
+          d = open(sys.argv[1], "rb").read(); i = 8
+          while i < len(d):
+              n, s = d[i:i+4], struct.unpack("<I", d[i+4:i+8])[0]
+              if n == b"GEN8":
+                  g = d[i+8:i+8+s]; print(*struct.unpack("<2I", g[60:68])); break
+              i += 8 + s
+          E
+          )
+          man=$(find work -maxdepth 3 -name AndroidManifest.xml | head -1)
+          if [ "$ORIENT" = auto ] && [ -n "$man" ]; then ORIENT=$(python3 -I ci/gamemaker/orientation.py "$man" "$data" 2>/dev/null); fi
+          if [ "$ORIENT" != portrait ] && [ "$ORIENT" != landscape ]; then ORIENT=$([ "${GH:-0}" -gt "${GW:-1}" ] && echo portrait || echo landscape); fi
+          echo "$ORIENT" > orient.txt; echo "- orientation: $ORIENT" | tee -a out/gm.md
+          icon=$(find work -path '*res*' -name '*launcher*.png' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
+          [ -n "$icon" ] && cp "$icon" icon.png || true
+      - name: Is the runner shell already built?
+        id: k
+        run: |
+          # the shell depends only on the runner commit and ci/gamemaker (not on this file, which also holds the Simulator job)
+          h=$(cat ci/gamemaker/fix_vm.py $(find ci/gamemaker/ios -type f | sort) | sha1sum | cut -c1-8)
+          key="gamemaker-${BS_COMMIT:0:8}-$h"; echo "key=$key" >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "$key.zip"; then x=true; else x=false; fi; echo "have=$x" >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "$key-sim.zip"; then y=true; else y=false; fi; echo "have_sim=$y" >> "$GITHUB_OUTPUT"
+          echo "- runner shell $key: $([ $x = true ] && echo prebuilt || echo 'building it once now')" | tee -a out/gm.md
+      - uses: actions/upload-artifact@v4
+        with: { name: gm-game, path: "game\norient.txt\nicon.png\nstart.env\nout" }
+  shell:
+    needs: prep
+    if: needs.prep.outputs.have != 'true'
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      KEY: ${{ needs.prep.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Butterscotch for iPhone once (static library, arm64)
+        run: |
+          mkdir engine && cd engine && git init -q && git fetch -q --depth 1 https://github.com/ButterscotchRunner/Butterscotch $BS_COMMIT && git checkout -q FETCH_HEAD && cd ..
+          python3 -I ci/gamemaker/fix_vm.py engine; python3 -I ci/gamemaker/ios/patch_engine.py engine
+          cmake -S engine -B build -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
+            -DCMAKE_BUILD_TYPE=Release -DPLATFORM=ios -DENABLE_MODERN_GL=ON -DENABLE_LEGACY_GL=OFF -DAUDIO_BACKEND=miniaudio -DVIDEO_BACKEND=none \
+            -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64 > cmake.log 2>&1 || { tail -30 cmake.log; exit 1; }
+          cmake --build build -j4 > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -20; exit 1; }
+      - name: Link the app and package the shell
+        run: |
+          APP=Payload/App.app; mkdir -p "$APP/game"
+          xcrun -sdk iphoneos clang -target arm64-apple-ios15.0 -isysroot "$(xcrun --sdk iphoneos --show-sdk-path)" -fobjc-arc -O2 \
+            -Ici/gamemaker/ios ci/gamemaker/ios/main.m -Wl,-all_load $(find build -name '*.a') -lc++ \
+            -framework UIKit -framework Foundation -framework QuartzCore -framework OpenGLES -framework CoreGraphics \
+            -framework AVFoundation -framework AudioToolbox -framework CoreAudio -o "$APP/App"
+          python3 - "$APP/Info.plist" <<'E'
+          import plistlib, sys
+          L = ["UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]
+          plistlib.dump({"CFBundleDisplayName": "App", "CFBundleName": "App", "CFBundleExecutable": "App", "CFBundleIdentifier": "lab.gamemaker.shell",
+              "CFBundlePackageType": "APPL", "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1", "CFBundleSupportedPlatforms": ["iPhoneOS"],
+              "LSRequiresIPhoneOS": True, "MinimumOSVersion": "15.0", "UIDeviceFamily": [1, 2], "UILaunchScreen": {}, "UIRequiresFullScreen": True,
+              "UIStatusBarHidden": True, "UISupportedInterfaceOrientations": L, "UISupportedInterfaceOrientations~ipad": L,
+              "UIFileSharingEnabled": True, "LSSupportsOpeningDocumentsInPlace": True}, open(sys.argv[1], "wb"))
+          E
+          file "$APP/App"; (cd Payload && zip -qry "$GITHUB_WORKSPACE/$KEY.zip" App.app)
+          ci/fast/shells.sh put "$KEY.zip"
+  simshell:
+    needs: prep
+    if: inputs.sim && needs.prep.outputs.have_sim != 'true'
+    runs-on: macos-15-intel   # building a universal Simulator app works on Intel too, and Intel Macs are free more often
+    timeout-minutes: 45
+    env:
+      KEY: ${{ needs.prep.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Butterscotch for the Simulator once (arm64 + x86_64, so it runs natively on either kind of Mac)
+        run: |
+          mkdir engine && cd engine && git init -q && git fetch -q --depth 1 https://github.com/ButterscotchRunner/Butterscotch $BS_COMMIT && git checkout -q FETCH_HEAD && cd ..
+          python3 -I ci/gamemaker/fix_vm.py engine; python3 -I ci/gamemaker/ios/patch_engine.py engine
+          cmake -S engine -B build -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
+            -DCMAKE_BUILD_TYPE=Release -DPLATFORM=ios -DENABLE_MODERN_GL=ON -DENABLE_LEGACY_GL=OFF -DAUDIO_BACKEND=miniaudio -DVIDEO_BACKEND=none \
+            -DCMAKE_OSX_SYSROOT=iphonesimulator "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" > cmake.log 2>&1 || { tail -30 cmake.log; exit 1; }
+          cmake --build build -j4 > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -20; exit 1; }
+          APP=Payload/App.app; mkdir -p "$APP/game"
+          xcrun -sdk iphonesimulator clang -arch arm64 -arch x86_64 -mios-simulator-version-min=15.0 -isysroot "$(xcrun --sdk iphonesimulator --show-sdk-path)" -fobjc-arc -O2 \
+            -Ici/gamemaker/ios ci/gamemaker/ios/main.m -Wl,-all_load $(find build -name '*.a') -lc++ \
+            -framework UIKit -framework Foundation -framework QuartzCore -framework OpenGLES -framework CoreGraphics \
+            -framework AVFoundation -framework AudioToolbox -framework CoreAudio -o "$APP/App"
+          python3 - "$APP/Info.plist" <<'E2'
+          import plistlib, sys
+          L = ["UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]
+          plistlib.dump({"CFBundleDisplayName": "App", "CFBundleName": "App", "CFBundleExecutable": "App", "CFBundleIdentifier": "lab.gamemaker.shell",
+              "CFBundlePackageType": "APPL", "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1", "CFBundleSupportedPlatforms": ["iPhoneSimulator"],
+              "LSRequiresIPhoneOS": True, "MinimumOSVersion": "15.0", "UIDeviceFamily": [1, 2], "UILaunchScreen": {}, "UIRequiresFullScreen": True,
+              "UIStatusBarHidden": True, "UISupportedInterfaceOrientations": L, "UISupportedInterfaceOrientations~ipad": L,
+              "UIFileSharingEnabled": True, "LSSupportsOpeningDocumentsInPlace": True}, open(sys.argv[1], "wb"))
+          E2
+          file "$APP/App"; (cd Payload && zip -qry "$GITHUB_WORKSPACE/$KEY-sim.zip" App.app)
+          ci/fast/shells.sh put "$KEY-sim.zip"
+  pack:
+    needs: [prep, shell, simshell]
+    if: always() && needs.prep.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KEY: ${{ needs.prep.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: gm-game, path: g }
+      - name: Put the game's data into the runner shell (no Xcode)
+        run: |
+          pip install -q --break-system-packages pillow 2>&1 | tail -1
+          ci/fast/shells.sh get "$KEY.zip" shell
+          NAME=${NAME_IN:-$(basename "$REPO")}; ID=$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)
+          if [ "$(cat g/orient.txt)" = portrait ]; then O='["UIInterfaceOrientationPortrait"]'
+          else O='["UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]'; fi
+          ICON=(); [ -f g/icon.png ] && ICON=(--icon g/icon.png)
+          python3 ci/fast/pack.py --shell "shell/$KEY.zip" --out "$NAME.ipa" --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+            --put g/game=game --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" "${ICON[@]}" | tee -a g/out/gm.md
+          if [ "${{ inputs.sim }}" = true ]; then   # the same data in the Simulator shell: nothing to compile on the Mac
+            ci/fast/shells.sh get "$KEY-sim.zip" shell
+            python3 ci/fast/pack.py --shell "shell/$KEY-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
+              --put g/game=game --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" > /dev/null
+          fi
+          . g/start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/gm.md
+          cat g/out/gm.md >> "$GITHUB_STEP_SUMMARY"
+          gh release create "${TAG_OUT:-$NAME-gmfast-${{ github.run_number }}}" "$NAME.ipa" -R "${{ github.repository }}" --prerelease \
+            --notes "Unsigned IPA from the fast GameMaker route (Butterscotch runner shell, data swapped in, no compile)."
+      - uses: actions/upload-artifact@v4
+        if: inputs.sim
+        with: { name: gm-sim-app, path: sim/app.zip }
+  sim:
+    needs: pack
+    if: always() && inputs.sim && needs.pack.result == 'success'   # always(): shell jobs skipped upstream must not skip this
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: gm-sim-app
+      wait: 20
+      steps_file: ${{ inputs.sim_steps }}
