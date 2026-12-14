@@ -32,6 +32,8 @@ def make(b, man):
             p = os.path.join(resdir, d, f)
             if os.path.isfile(p): files.setdefault((t, f.split(".")[0]), []).append((api, dens if dens is not None else 1, p))
     tmp = os.path.join(b.out, "lab-icon-tmp"); n = [0]
+    import time
+    stack, deadline = [], time.time() + 90   # never hold up a build: give up on drawing after 90 s
     tp = os.environ.get("APPICON_TRACE")   # a file to log every step to (the icon survey keeps it per app)
     def trace(*a):
         if tp: open(tp, "a").write(" ".join(str(x) for x in a) + "\n")
@@ -74,9 +76,14 @@ def make(b, man):
             if im is not None or not v.startswith("@color/"): return im
         m = re.match(r"^@(?:\+)?(drawable|mipmap|color)/(.+)$", v)
         if not m: return None
-        for api, dens, p in candidates(m.group(1), m.group(2)):
-            im = file(p, dens, w, h, unit, depth)
-            if im is not None: return im
+        key = m.group(2); cyc = key in stack   # a name that leads back to itself: only its bitmaps
+        stack.append(key)
+        try:
+            for api, dens, p in candidates(m.group(1), key):
+                if cyc and p.endswith(".xml"): continue
+                im = file(p, dens, w, h, unit, depth)
+                if im is not None: return im
+        finally: stack.pop()
         return None
 
     def file(p, dens, w, h, unit, depth):
@@ -99,7 +106,7 @@ def make(b, man):
         return None
 
     def node(tr, w, h, unit, depth):
-        if depth > 12 or w < 1 or h < 1: return None
+        if depth > 12 or w < 1 or h < 1 or time.time() > deadline: return None
         tag, a = tr["tag"], tr["attrs"]
         trace("  " * depth + "node", tag, {k: v for k, v in a.items() if not k.endswith("pathData")})
         if tag == "adaptive-icon":
