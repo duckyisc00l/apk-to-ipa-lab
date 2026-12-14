@@ -1,0 +1,29 @@
+2026-12-14 23:24:56.293 CacheCheck[14070:44330] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-14 23:24:56.334 CacheCheck[14070:44384] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@995e8d0)
+2026-12-14 23:24:56.334 CacheCheck[14070:44384] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@995e4b0)
+2026-12-14 23:24:56.411 CacheCheck[14070:44384] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-14 23:24:56.411 CacheCheck[14070:44384] netcheck: KeyStore BKS ok (0 entries)
+2026-12-14 23:24:56.517 CacheCheck[14070:44330] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-14 23:24:56.834 CacheCheck[14070:44407] perf: warmed the main font in 293 ms (background)
+2026-12-14 23:24:56.842 CacheCheck[14070:44330] droid: start lab.droid.check density 2.0 screen 750x1294
+2026-12-14 23:24:56.847 CacheCheck[14070:44330] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-14 23:24:57.055 CacheCheck[14070:44384] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-14 23:24:57.083 CacheCheck[14070:44330] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-14 23:24:57.123 CacheCheck[14070:44330] I/LabCheck: obb dir /Users/runner/Library/Developer/CoreSimulator/Devices/D4A45A9C-542C-41D1-95B4-4C3985FCF877/data/Containers/Data/Application/6446F0E6-90E7-452A-ABCC-E3B6CE71EA9E/Documents/droid-data/external/Android/obb/lab.droid.check: []
+2026-12-14 23:24:57.393 CacheCheck[14070:44330] perf: first frame 11801 ms after launch, 1105 ms after main()
+2026-12-14 23:24:57.394 CacheCheck[14070:44330] perf: stall 316 ms = app code (taps, posts) 103 ms (inflating 41 ms, 1 layouts), frame pass 0 ms (measure+layout 22 ms), drawing 106 ms (40 views), other 107 ms
+2026-12-14 23:24:57.394 CacheCheck[14070:44330] perf:   by view class (own ms x calls): LinearLayout 31 ms (measure 0.1 x14, layout 0.4 x7, create 1.5 x4, attach 29.3 x4); TextView 22 ms (measure 20.3 x20, layout 0.0 x9, create 1.0 x5, attach 0.8 x5); Button 2 ms (measure 0.4 x18, layout 0.0 x7, create 0.6 x7, attach 0.9 x7); ImageView 1 ms (measure 0.0 x2, layout 0.0 x1, create 0.4 x1, attach 0.5 x1)
+2026-12-14 23:24:58.079 CacheCheck[14070:44330] perf: 2 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 316.6 ms, runtime work 2 us avg, 2 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 316.6 ms, work max 2 us
+2026-12-14 23:24:58.959 CacheCheck[14070:44416] I/LabCheck: audiotrack played 11025 of 11025 frames
+2026-12-14 23:24:59.018 CacheCheck[14070:44416] droid: decoding audio/mpeg 44100 Hz x1 on iOS
+2026-12-14 23:24:59.018 CacheCheck[14070:44416] I/LabCheck: mediacodec output {sample-rate=44100, channel-count=1, pcm-encoding=2, mime=audio/raw}
+2026-12-14 23:24:59.023 CacheCheck[14070:44416] I/LabCheck: mediacodec decoded 21 mp3 frames to 23663 samples, peak 3899
+2026-12-14 23:24:59.046 CacheCheck[14070:44330] perf: stall 70 ms = app code (taps, posts) 68 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 2 ms
+2026-12-14 23:24:59.432 CacheCheck[14070:44415] perf: warmed 13 view classes in 1 ms (background)
+2026-12-14 23:24:59.602 CacheCheck[14070:44330] I/LabCheck: mediaplayer ready, duration 250 ms
+2026-12-14 23:24:59.915 CacheCheck[14070:44330] perf: text input warmed in 42 ms
+2026-12-14 23:24:59.922 CacheCheck[14070:44330] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-14 23:24:59.965 CacheCheck[14070:44330] I/LabCheck: mediaplayer finished
+2026-12-14 23:25:01.226 CacheCheck[14070:44407] perf: warmed fallback fonts in 684 ms (background), each ms: 201 158 31 133 6 21 0 2 0 65 3 3 4 2 6 0 41 0
