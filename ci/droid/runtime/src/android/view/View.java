@@ -222,12 +222,14 @@ public class View implements Drawable.Callback {
         lab$pushBackground();
         lab$wireTouch();
     }
-    void lab$wireTouch() {
+    /** lab: a runtime view that needs raw touches though the app didn't override onTouchEvent (a TextView with links) */
+    protected boolean lab$wantsTouch() { return false; }
+    protected final void lab$wireTouch() {
         if (lab$native == null) return;
         if (mOnClick != null || mClickable) lab$native.setOnTap(new Runnable() { public void run() { if (mEnabled) performClick(); } });
         else lab$native.setOnTap(null);
         if (mOnLongClick != null) lab$native.setOnLongPress(new Runnable() { public void run() { if (mEnabled) performLongClick(); } });
-        if (lab$touches() || "canvas".equals(lab$kind())) lab$native.setTouchSink(new NView.TouchSink() {
+        if (lab$touches() || lab$wantsTouch() || "canvas".equals(lab$kind())) lab$native.setTouchSink(new NView.TouchSink() {
             public boolean touch(int action, float x, float y) {
                 final MotionEvent e = MotionEvent.obtain(android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(), action, x, y, 0);
                 final boolean[] res = new boolean[1];

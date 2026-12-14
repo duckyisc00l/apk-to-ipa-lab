@@ -72,8 +72,10 @@ public class TextView extends View {
             if (at.has("maxLength")) mFilters = new InputFilter[] { new InputFilter.LengthFilter(at.integer("maxLength", Integer.MAX_VALUE)) };
             if (at.has("maxWidth")) mMaxWidth = Math.round(at.dimen("maxWidth", 0));
             if (at.has("hint")) mHint = at.text("hint");
+            if (at.has("autoLink")) mAutoLink = lab$autoLinkMask(at.resolved("autoLink").toString());
+            if (at.has("linksClickable")) mLinksClickable = at.bool("linksClickable", true);
             String t = at.text("text");
-            if (t != null) mText = lab$wrap(t);
+            if (t != null) mText = lab$wrap(lab$autoLink(t));
         }
         mText = lab$wrap(mText);
         mPaint.setTextSize(mTextSizePx);
@@ -82,6 +84,15 @@ public class TextView extends View {
     /** subclass hook for widget defaults applied before the layout's own attributes */
     protected void lab$defaults() {}
     protected CharSequence lab$wrap(CharSequence t) { return t == null ? "" : t; }
+    static int lab$autoLinkMask(String s) {
+        if (s.length() > 0 && (Character.isDigit(s.charAt(0)) || s.startsWith("0x"))) return Res.parseInt(s);
+        int m = 0;
+        for (String p : s.split("\\|")) {
+            p = p.trim();
+            if (p.equals("web")) m |= 1; else if (p.equals("email")) m |= 2; else if (p.equals("phone")) m |= 4; else if (p.equals("map")) m |= 8; else if (p.equals("all")) m |= 15;
+        }
+        return m;
+    }
     static int lab$inputType(String s) {
         if (Character.isDigit(s.charAt(0)) || s.startsWith("0x")) return Res.parseInt(s);
         int t = 0;
@@ -125,8 +136,9 @@ public class TextView extends View {
         CharSequence old = mText;
         boolean same = old != null && old.toString().equals(text.toString());
         for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.beforeTextChanged(old, 0, old.length(), text.length());
-        mText = lab$wrap(text);
+        mText = lab$wrap(lab$autoLink(text));
         lab$pushText();
+        lab$wireTouch();
         for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.onTextChanged(mText, 0, old.length(), mText.length());
         if (!mWatchers.isEmpty() && mText instanceof Editable) for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.afterTextChanged((Editable) mText);
         if (!same) requestLayout();
@@ -232,7 +244,7 @@ public class TextView extends View {
     public void setHorizontallyScrolling(boolean h) {}
     public void setCursorVisible(boolean v) {}
     private MovementMethod lab$movement;
-    public void setMovementMethod(MovementMethod m) { lab$movement = m; }
+    public void setMovementMethod(MovementMethod m) { lab$movement = m; lab$wireTouch(); }
     public final MovementMethod getMovementMethod() { return lab$movement; }
     private android.text.Editable.Factory lab$editableFactory = android.text.Editable.Factory.getInstance();
     private android.text.Spannable.Factory lab$spannableFactory = android.text.Spannable.Factory.getInstance();
@@ -243,8 +255,29 @@ public class TextView extends View {
     private TransformationMethod mTransformation;
     public final TransformationMethod getTransformationMethod() { return mTransformation; }
     public void setTransformationMethod(TransformationMethod m) { mTransformation = m; if (m instanceof PasswordTransformationMethod) setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD); else if (m == null && (mInputType & InputType.TYPE_TEXT_VARIATION_PASSWORD) != 0) setInputType(InputType.TYPE_CLASS_TEXT); }
-    public void setAutoLinkMask(int m) {}
-    public void setLinksClickable(boolean c) {}
+    private int mAutoLink; private boolean mLinksClickable = true;
+    public void setAutoLinkMask(int m) { mAutoLink = m; }
+    public final int getAutoLinkMask() { return mAutoLink; }
+    public final void setLinksClickable(boolean c) { mLinksClickable = c; }
+    public final boolean getLinksClickable() { return mLinksClickable; }
+    /** lab: autoLink text gets its links found as it is set, as Android does in setText */
+    private CharSequence lab$autoLink(CharSequence text) {
+        if (mAutoLink == 0 || text == null || text.length() == 0) return text;
+        android.text.Spannable s = text instanceof android.text.Spannable ? (android.text.Spannable) text : new android.text.SpannableString(text);
+        if (android.text.util.Linkify.addLinks(s, mAutoLink)) {
+            if (mLinksClickable && !(lab$movement instanceof android.text.method.LinkMovementMethod)) setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
+            return s;
+        }
+        return text;
+    }
+    /** lab: a tap on a link reaches its span (Android's TextView hands touches to its movement method) */
+    @Override protected boolean lab$wantsTouch() { return lab$movement instanceof android.text.method.BaseMovementMethod && mText instanceof android.text.Spanned && ((android.text.Spanned) mText).getSpans(0, mText.length(), android.text.style.ClickableSpan.class).length > 0; }
+    @Override public boolean onTouchEvent(MotionEvent e) {
+        boolean handled = super.onTouchEvent(e);
+        if (lab$movement instanceof android.text.method.BaseMovementMethod && mText instanceof android.text.Spannable && isEnabled())
+            handled |= ((android.text.method.BaseMovementMethod) lab$movement).onTouchEvent(this, (android.text.Spannable) mText, e);
+        return handled;
+    }
     public void setFreezesText(boolean f) {}
     public void setBreakStrategy(int s) {}
     private int lab$lbStyle, lab$lbWordStyle;
