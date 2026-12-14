@@ -33,6 +33,10 @@ sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the s
   [ -f $SLF ] || mvn_get "org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar" -o $SLF
 }
 asm() { ASM=/tmp/asm-9.7.jar; [ -f $ASM ] || mvn_get "org/ow2/asm/asm/9.7/asm-9.7.jar" -o $ASM; }
+asmx() {   # ASM's tree, analysis and text modules, for the bytecode check
+  asm; ASMX="$ASM"; local m
+  for m in asm-tree asm-analysis asm-util; do [ -f /tmp/$m-9.7.jar ] || mvn_get "org/ow2/asm/$m/9.7/$m-9.7.jar" -o /tmp/$m-9.7.jar; ASMX="$ASMX:/tmp/$m-9.7.jar"; done
+}
 android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
   local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
   if [ -z "$j" ]; then j=/tmp/android-34.jar; [ -f $j ] || curl -sSfL --retry 3 -o $j https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar || j=""; fi
@@ -110,6 +114,9 @@ PY2
   # 5. coverage: which Android features the app uses that the runtime lacks
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   sed -n '3,25p' "$OUT/coverage.md" >> "$MD"
+  # 6. bytecode check: methods the JVM's reference map (garbage collection) would reject; the bench runs unverified
+  asmx; { [ -f "$W/tools/Verify.class" ] && [ "$W/tools/Verify.class" -nt "$HERE/Verify.java" ]; } || jc -cp "$ASMX" -d "$W/tools" "$HERE/Verify.java"
+  java -cp "$ASMX:$W/tools" Verify "$W/app.jar" "$OUT/verify.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD" || true
 }
 
 headless() {
