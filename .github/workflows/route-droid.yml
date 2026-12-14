@@ -5,7 +5,7 @@ name: route-droid
 on:
   workflow_dispatch:
     inputs:
-      apk: { default: "testapp", description: "APK URL, a release asset as tag/file, or 'testapp' (builds ci/droid/testapp)" }
+      apk: { default: "testapp", description: "APK URL, a release asset as tag/file, 'testapp' or 'mediacheck' (built from ci/droid)" }
       name: { default: "LabCheck" }
       ios: { default: "true", description: "also build the IPA on a Mac (false = Linux checks only)" }
       wait: { default: "30", description: "seconds to watch the app in the Simulator" }
@@ -42,6 +42,7 @@ jobs:
           mkdir -p in
           case "$APK_IN" in
             testapp) ci/droid/testapp/build-apk.sh in/app.apk ;;
+            mediacheck) ci/droid/mediacheck/build-apk.sh in/app.apk ;;
             http*) curl -sSfL -o in/app.apk "$APK_IN" ;;
             */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
             *) echo "apk input not understood: $APK_IN"; exit 1 ;;
