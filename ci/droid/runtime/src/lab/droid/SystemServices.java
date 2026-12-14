@@ -25,6 +25,7 @@ public final class SystemServices {
         sByClass.put(android.app.job.JobScheduler.class, "jobscheduler");
         sByClass.put(android.media.AudioManager.class, Context.AUDIO_SERVICE);
         sByClass.put(android.hardware.camera2.CameraManager.class, Context.CAMERA_SERVICE);
+        sByClass.put(android.hardware.display.DisplayManager.class, Context.DISPLAY_SERVICE);
         sByClass.put(android.os.UserManager.class, "user");
         sByClass.put(android.os.storage.StorageManager.class, "storage");
         sByClass.put(android.app.usage.StorageStatsManager.class, "storagestats");
@@ -60,6 +61,7 @@ public final class SystemServices {
         else if ("locale".equals(name)) o = new android.app.LocaleManager();
         else if ("usb".equals(name)) o = new android.hardware.usb.UsbManager();
         else if (Context.CAMERA_SERVICE.equals(name)) o = android.hardware.camera2.CameraManager.lab$create();
+        else if (Context.DISPLAY_SERVICE.equals(name)) o = new android.hardware.display.DisplayManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;
