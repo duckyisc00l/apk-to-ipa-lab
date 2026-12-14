@@ -6,6 +6,14 @@ import java.util.*;
 import lab.droid.*;
 
 public abstract class ViewGroup extends View implements ViewParent, ViewManager {
+    /** as Android: this group's own state only, its children's left to them (RecyclerView, ViewPager keep theirs) */
+    protected void dispatchFreezeSelfOnly(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID && isSaveEnabled()) { android.os.Parcelable st = onSaveInstanceState(); if (st != null) c.put(getId(), st); }
+    }
+    protected void dispatchThawSelfOnly(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID) { android.os.Parcelable st = c.get(getId()); if (st != null) onRestoreInstanceState(st); }
+    }
+
     @Override public ViewGroupOverlay getOverlay() { if (lab$overlay == null) lab$overlay = new ViewGroupOverlay(this); return (ViewGroupOverlay) lab$overlay; }
     public static final int FOCUS_BEFORE_DESCENDANTS = 0x20000, FOCUS_AFTER_DESCENDANTS = 0x40000, FOCUS_BLOCK_DESCENDANTS = 0x60000;
     public static final int LAYOUT_MODE_CLIP_BOUNDS = 0, LAYOUT_MODE_OPTICAL_BOUNDS = 1;

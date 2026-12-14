@@ -48,6 +48,40 @@ def attr_key(k):
     return k
 
 
+PATH_ARGS = {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "s": 4, "q": 4, "t": 2, "a": 7, "z": 0}
+PATH_NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+
+
+def clean_path(d):
+    """an Android pathData in a form any SVG reader takes, read as Android's PathParser reads it: numbers after a
+    close (z) are dropped (CairoSVG loops on them forever, growing until the machine runs out of memory), arc flags
+    may be written together ("a1,1 0 011,1"), a run that stops short of a whole set of numbers is left out"""
+    out, i, n = [], 0, len(d)
+    cmd, args = None, []
+    def flush():
+        if cmd is None: return
+        k = PATH_ARGS[cmd.lower()]
+        if k == 0: out.append(cmd); return
+        whole = len(args) - len(args) % k
+        if whole: out.append(cmd + " " + " ".join(args[:whole]))
+    while i < n:
+        c = d[i]
+        if c.isalpha():
+            flush()
+            if c.lower() in PATH_ARGS: cmd, args = c, []
+            else: cmd, args = None, []   # not a path command: skip it and its numbers
+            i += 1; continue
+        if c in " \t\r\n,": i += 1; continue
+        if cmd is not None and cmd.lower() == "a" and len(args) % 7 in (3, 4) and c in "01":
+            args.append(c); i += 1; continue
+        m = PATH_NUM.match(d, i)
+        if not m: i += 1; continue
+        if cmd is not None and cmd.lower() != "z": args.append(m.group(0))
+        i = m.end()
+    flush()
+    return " ".join(out)
+
+
 def tree(el):
     t = {"tag": el.tag.split("}")[-1] if el.tag.startswith("{") else el.tag, "attrs": {attr_key(k): v for k, v in el.attrib.items()}}
     kids = [tree(c) for c in el if isinstance(c.tag, str)]
@@ -245,7 +279,7 @@ class Builder:
                     sc, sa = col(ka.get("android:strokeColor"))
                     fa *= num(ka.get("android:fillAlpha"), 1); sa *= num(ka.get("android:strokeAlpha"), 1)
                     rule = "evenodd" if ka.get("android:fillType") in ("evenOdd", "1") else "nonzero"
-                    out.append(f'<path d="{ka.get("android:pathData", "")}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
+                    out.append(f'<path d="{clean_path(str(ka.get("android:pathData", "")))}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
             return out
         body = "".join(paths(tr))
         if self._vector_tint:   # white, keeping each path's alpha; the runtime gives the colour
@@ -255,11 +289,17 @@ class Builder:
             if tc != "none": body = re.sub(r'fill="#[0-9a-fA-F]{6}"', f'fill="{tc}"', body)
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * 3}" height="{h * 3}" viewBox="0 0 {vw} {vh}">{body}</svg>'
         rel = f"res/{t}/{name}.png"; dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        import signal
+        def too_long(*a): raise TimeoutError("took over 10 s")
+        alarm = hasattr(signal, "SIGALRM")
+        if alarm: old_h = signal.signal(signal.SIGALRM, too_long); signal.setitimer(signal.ITIMER_REAL, 10)
         try:
             cairosvg.svg2png(bytestring=svg.encode(), write_to=dst, output_width=max(1, int(w * 3)), output_height=max(1, int(h * 3)))
             return rel
         except Exception as e:
             self.notes.append(f"vector {name}: {e}"); return None
+        finally:
+            if alarm: signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, old_h)
 
     def resolve_color(self, v, depth=0):
         if v is None or depth > 10: return None
