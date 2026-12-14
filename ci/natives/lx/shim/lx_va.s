@@ -43,6 +43,8 @@ LXVAR fprintf, lxv_fprintf, 2, 0
 LXVAR dprintf, lxv_dprintf, 2, 0
 LXVAR asprintf, lxv_asprintf, 2, 0
 LXVAR sscanf, lxv_sscanf, 2, 0
+LXVAR fscanf, lxv_fscanf, 2, 0
+LXVAR swprintf, lxv_swprintf, 3, 0
 LXVAR __android_log_print, lxv_android_log_print, 3, 0
 LXVAR __android_log_assert, lxv_android_log_assert, 3, 0
 LXVAR open, lxv_open, 2, 0

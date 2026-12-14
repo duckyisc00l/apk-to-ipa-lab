@@ -184,7 +184,12 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           if [ -z "$bad" ]; then echo "softtype \"$arg\"" >> "$OUT/sim.md"; SN=$((SN+1))
           else echo "softtype \"$arg\" FAILED for: $bad (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
         trytap)   # tap the element with this label if it is there; no failure if not (e.g. iOS's one-time keyboard tip "Continue")
-          timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null && echo "trytap \"$arg\": tapped" >> "$OUT/sim.md" || echo "trytap \"$arg\": not there" >> "$OUT/sim.md";;
+          # when AXe refuses a label that is on screen (its press point lands on a parent that takes the tap), tap its centre
+          if timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "trytap \"$arg\": tapped" >> "$OUT/sim.md"
+          else UI "$OUT/ui-now.json"
+            if xy=$(python3 "$HERE/ui.py" find "$OUT/ui-now.json" "$arg"); then RUN "trytap \"$arg\" (at $xy)" axe tap -x "${xy% *}" -y "${xy#* }" --udid "$UDID"
+            else echo "trytap \"$arg\": not there" >> "$OUT/sim.md"; fi
+          fi;;
         type) RUN "type \"$arg\"" axe type "$arg" --udid "$UDID";;
         key) RUN "key $arg" axe key "$(KEY "$a")" --udid "$UDID";;
         wait) sleep "$a";;
@@ -220,7 +225,8 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     if WAITFOR frames.done 120 && [ -x "$PREP/frames" ]; then FR=("$PREP/frames"); else FR=(swift "$HERE/frames.swift"); fi   # compiled by prep.sh
     [ -s "$OUT/sim-steps.mov" ] && timeout 240 "${FR[@]}" "$OUT/sim-steps.mov" /tmp/simframes 24 >> "$OUT/record.log" 2>&1
     # on-screen frame rate for any engine: frames per second in which the picture changed (fps.swift)
-    [ -s "$OUT/sim-steps.mov" ] && timeout 300 swift "$HERE/fps.swift" "$OUT/sim-steps.mov" > "$OUT/fps.txt" 2>&1 && grep "^fps:" "$OUT/fps.txt" | tee -a "$OUT/sim.md"
+    { ls -l "$OUT/sim-steps.mov"; [ -s "$OUT/sim-steps.mov" ] && timeout 300 swift "$HERE/fps.swift" "$OUT/sim-steps.mov"; echo "fps.swift exit $?"; } > "$OUT/fps.txt" 2>&1
+    grep "^fps:" "$OUT/fps.txt" | tee -a "$OUT/sim.md"
     [ -s "$OUT/sim-steps.mov" ] && timeout 240 avconvert --preset PresetLowQuality --source "$OUT/sim-steps.mov" --output "$OUT/sim-steps.mp4" >> "$OUT/record.log" 2>&1
     rm -f "$OUT/sim-steps.mov"
     if WAITFOR pil.done 120 && [ -x "$PREP/pil/bin/python" ]; then PY="$PREP/pil/bin/python"   # set up by prep.sh

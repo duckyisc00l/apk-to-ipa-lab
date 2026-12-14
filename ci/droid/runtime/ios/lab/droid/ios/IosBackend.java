@@ -124,7 +124,7 @@ public final class IosBackend implements Backend {
     final Painter.Width WIDTH = new Painter.Width() { public float width(String s, float z, int b) { return CgCanvas.width(s, z, b, density); } };
 
     public void hideKeyboard() { vc.getView().endEditing(true); }
-    void hideKeyboardUnlessField(INode n) { if (n.field == null && n.area == null) hideKeyboard(); }
+    void hideKeyboardUnlessField(INode n) { if (n.field == null && n.area == null && !n.kind.equals("edit")) hideKeyboard(); }
     public void openUrl(String url) {
         NSURL u = new NSURL(url);
         UIApplication.getSharedApplication().openURL(u, new UIApplicationOpenURLOptions(), null);

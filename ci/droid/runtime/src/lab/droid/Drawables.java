@@ -63,7 +63,8 @@ public final class Drawables {
         Object file = m.get("file");
         if (file != null) {
             String path = new File(Droid.be.bundleDir(), file.toString()).getPath();
-            int[] wh = Droid.be.imageSize(path);
+            // the build records each picture's size; asking the platform decodes the whole image (slow on the main thread)
+            int[] wh = m.get("w") instanceof Number && m.get("h") instanceof Number ? new int[] { ((Number) m.get("w")).intValue(), ((Number) m.get("h")).intValue() } : Droid.be.imageSize(path);
             if (wh == null) { Droid.missing("image " + file); return new ColorDrawable(0); }
             float bucket = m.get("d") == null ? Droid.res.density() : ((Number) m.get("d")).floatValue();
             float scale = bucket <= 0 ? 1 : Droid.res.density() / bucket;

@@ -17,6 +17,12 @@ RVM_VERSION="${RVM_VERSION:-2.3.24}"; MAVEN=https://repo1.maven.org/maven2
 mget() { local u; for u in "$MAVEN" https://maven-central.storage-download.googleapis.com/maven2; do
     if [ "$2" = - ]; then curl -sSfL --retry 3 --retry-delay 10 --retry-all-errors "$u/$1" && return 0
     else curl -sSfL --retry 3 --retry-delay 10 --retry-all-errors -o "$2" "$u/$1" && return 0; fi; done; return 1; }
+# Maven Central rate-limits busy CI (HTTP 429): every Maven download falls back to Google's mirror of it
+MIRROR=https://maven-central.storage-download.googleapis.com/maven2
+mvn_get() {   # mvn_get <path under maven2> [curl -o file]: stdout or the file
+  local p="$1"; shift
+  curl -sSfL --retry 3 --retry-delay 5 --retry-all-errors "$@" "$MAVEN/$p" || { echo "maven: Central refused $p, using the mirror" >&2; curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors "$@" "$MIRROR/$p"; }
+}
 say() { echo "$*" | tee -a "$MD"; }
 jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|warning" || true; }
 
@@ -35,6 +41,10 @@ sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the s
 asm() {   # ASM core, tree and analysis (TypeFix)
   local a; for a in asm asm-tree asm-analysis; do [ -f /tmp/$a-9.7.jar ] || mget org/ow2/asm/$a/9.7/$a-9.7.jar /tmp/$a-9.7.jar; done
   ASM=/tmp/asm-9.7.jar:/tmp/asm-tree-9.7.jar:/tmp/asm-analysis-9.7.jar; }
+asmx() {   # ASM's tree, analysis and text modules, for the bytecode check
+  asm; ASMX="$ASM"; local m
+  [ -f /tmp/asm-util-9.7.jar ] || mget org/ow2/asm/asm-util/9.7/asm-util-9.7.jar /tmp/asm-util-9.7.jar; ASMX="$ASMX:/tmp/asm-util-9.7.jar"
+}
 android_jar() {   # the newest android.jar of the machine's Android SDK; else API 34's from Sable/android-platforms
   local j; j=$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)
   if [ -z "$j" ]; then j=/tmp/android-34.jar; [ -f $j ] || curl -sSfL --retry 3 -o $j https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar || j=""; fi
@@ -61,6 +71,16 @@ prep() {
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
   # 2. the app's own Java, back from classes*.dex
   D2J_PATCH="$HERE/d2j/NewTransformer.java" "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-d2j.jar" | tee -a "$MD"
+  # libGDX inside an ordinary Android app (a game board, effects): on iPhone its native code comes from libGDX's own
+  # iOS libraries, linked in at the same version (ios stage); the note says which
+  rm -f "$W/gdx.txt"
+  GLIBS=$(find "$W/dec/lib" -name 'libgdx*.so' -exec basename {} \; 2>/dev/null | sort -u | tr '\n' ' ' || true)   # no lib/ folder is the usual case
+  if [ -n "$GLIBS" ]; then
+    python3 "$ROOT/ci/libgdx/split.py" report "$W/app-d2j.jar" "$W/gdx-split.md" > /dev/null 2>&1 || true
+    GV=$(sed -n 's/.*com.badlogic.gdx.Version): //p' "$W/gdx-split.md" 2>/dev/null | head -1 || true)
+    case "$GV" in [0-9]*) ;; *) GV=1.12.1;; esac
+    echo "$GV $GLIBS" > "$W/gdx.txt"; say "libGDX natives: $GLIBS(iOS libraries $GV linked in the iPhone build)"
+  fi
   # constructors R8 removed (subclass ctors that only called super): put back
   tools; java -cp "$ASM:$W/tools" CtorFix "$W/app-d2j.jar" "$W/app-raw.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 3. drop classes the runtime itself provides (some apps bundle copies of framework classes)
@@ -113,6 +133,9 @@ PY2
     say ""; say "## Android key store"; say ""
     say "The app keeps keys in Android's key store. On iPhone they are kept in the app's private files, not in the Secure Enclave, and fingerprint or lock-screen limits on a key are not enforced."
   fi
+  # 6. bytecode check: methods the JVM's reference map (garbage collection) would reject; the bench runs unverified
+  asmx; { [ -f "$W/tools/Verify.class" ] && [ "$W/tools/Verify.class" -nt "$HERE/Verify.java" ]; } || jc -cp "$ASMX" -d "$W/tools" "$HERE/Verify.java"
+  java -cp "$ASMX:$W/tools" Verify "$W/app.jar" "$OUT/verify.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD" || true
 }
 
 headless() {
@@ -124,13 +147,27 @@ headless() {
   robovm; (cd "$W/rt-headless" && unzip -qo "$RL/robovm-rt.jar" 'org/json/*' 2>/dev/null) || true
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
+  GCP=""   # libGDX's desktop native libraries for the bench (libGDX unpacks them from the class path)
+  if [ -f "$W/gdx.txt" ]; then
+    read -r GV GLIBS < "$W/gdx.txt"; mkdir -p "$W/gdx"
+    for lib in $GLIBS; do
+      case "$lib" in libgdx.so) a=gdx-platform;; libgdx-*.so) e=${lib#libgdx-}; a=gdx-${e%.so}-platform;; *) continue;; esac
+      j="$W/gdx/$a-$GV-natives-desktop.jar"
+      [ -f "$j" ] || mvn_get "com/badlogicgames/gdx/$a/$GV/$a-$GV-natives-desktop.jar" -o "$j" || { rm -f "$j"; continue; }
+      GCP="$GCP:$j"
+    done
+  fi
   # MobiVM has no modules, so reflection into java.* works there (Android libraries such as desugar rely on it); the
   # bench JVM opens the same packages so it fails no more than the iPhone would
   OPENS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.math=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED"
   # the bench's SQLite driver and its logger first: apps that bundle a trimmed slf4j would otherwise break the driver
-  timeout --signal=QUIT --kill-after=15 300 java $OPENS -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -Dlab.bcprov="$BCP" -cp "$W/rt-headless:$W/app.jar" \
+  # On a hang the JVM gets SIGQUIT at 290 s (it prints every thread's stack into the console log), then SIGKILL 10 s later.
+  # A watcher asks for thread stacks at 200 s, in case the run hangs (jcmd answers even where SIGQUIT output is lost).
+  ( sleep 200; p=$(pgrep -f "lab.droid.headless.Main $W/bundle" | head -1); [ -n "$p" ] && timeout 30 jcmd "$p" Thread.print > "$OUT/threads-at-200s.txt" 2>&1; [ -n "$p" ] && timeout 20 jcmd "$p" GC.heap_info >> "$OUT/threads-at-200s.txt" 2>&1 ) &
+  WATCH=$!
+  timeout --signal=QUIT --kill-after=15 300 java $OPENS -Xmx2g -Xlog:gc,safepoint:file="$OUT/jvm.log":uptime -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -Dlab.bcprov="$BCP" -cp "$W/rt-headless:$W/app.jar$GCP" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
-  rc=$?; set -e
+  rc=$?; kill $WATCH 2>/dev/null; set -e
   # the bench runs on a full JDK: list the Java classes the app's own code used that the iPhone's runtime lacks
   if [ -f "$W/resolve.log" ]; then
     python3 -I "$HERE/wide/jdkuse.py" "$W/resolve.log" "$W/app.jar" "$RL/robovm-rt.jar" "$OUT/headless/jdk-use.txt" 2>&1 | tee -a "$MD" || true
@@ -191,6 +228,7 @@ headless() {
     (cd "$W" && zip -qr "$OUT/bundle.zip" bundle) || true
   fi
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
+  if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then say "timed out: the main thread's stack at 200 s"; awk '/^"main"/{f=1} f&&/^$/{exit} f' "$OUT/threads-at-200s.txt" 2>/dev/null | head -50 | tee -a "$MD" || true; tail -5 "$OUT/jvm.log" 2>/dev/null | tee -a "$MD" || true; fi
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
   # what a developer most needs: the Android parts this app really called that the runtime doesn't cover yet
   say ""; say "## Not covered yet: Android parts the app called while running (calls)"
@@ -286,7 +324,7 @@ P
   <treeShaker>${TREESHAKER:-conservative}</treeShaker>
   <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
   <forceLinkClasses>
-    <pattern>android.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
+    <pattern>android.**</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
     $PKGS
     <pattern>com.android.okhttp.HttpHandler</pattern><pattern>com.android.okhttp.HttpsHandler</pattern><pattern>com.android.org.conscrypt.**</pattern>
     <!-- the default KeyStore type is BKS (an empty one backs every TLS context): its provider is found by name -->
@@ -311,6 +349,15 @@ X
   printf 'app.version=%s\napp.id=%s\napp.mainclass=lab.droid.ios.Main\napp.executable=%s\napp.build=%s\napp.name=%s\n' "$VNAME" "$BID" "$NAME" "$VCODE" "$NAME" > "$B/robovm.properties"
   cd "$B"
   RCP="classes:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
+  if [ -f "$W/gdx.txt" ]; then   # libGDX's iOS native libraries (their jars carry the .a files and link settings)
+    read -r GV GLIBS < "$W/gdx.txt"; mkdir -p "$W/gdx"
+    for lib in $GLIBS; do
+      case "$lib" in libgdx.so) a=gdx-platform;; libgdx-*.so) e=${lib#libgdx-}; a=gdx-${e%.so}-platform;; *) continue;; esac
+      j="$W/gdx/$a-$GV-natives-ios.jar"
+      [ -f "$j" ] || mvn_get "com/badlogicgames/gdx/$a/$GV/$a-$GV-natives-ios.jar" -o "$j" || { say "libGDX: no iOS library $a $GV"; rm -f "$j"; continue; }
+      RCP="$RCP:$j"; say "libGDX: linked $a $GV (iOS)"
+    done
+  fi
   set +e
   t0=$(date +%s)
   "$RVM/bin/robovm" -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1

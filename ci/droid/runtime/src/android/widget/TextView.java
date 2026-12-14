@@ -49,8 +49,13 @@ public class TextView extends View {
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             if (at.has("textSize")) mTextSizePx = at.dimen("textSize", mTextSizePx);
-            if (at.has("textColor")) { String tv = at.get("textColor"); mTextColor = tv != null && tv.startsWith("?") ? lab.droid.Drawables.themeColor(tv, th) : at.color("textColor", mTextColor); }
-            if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
+            // colours whose selectors name theme attributes ("?colorOnContainer") answer from this view's theme overlay
+            String ov = c == null ? null : android.content.res.Resources.lab$overlayOf(c.getTheme());
+            if (ov != null) Droid.res.overlay = ov;
+            try {
+                if (at.has("textColor")) { String tv = at.get("textColor"); mTextColor = tv != null && tv.startsWith("?") ? lab.droid.Drawables.themeColor(tv, th) : at.color("textColor", mTextColor); }
+                if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
+            } finally { if (ov != null) Droid.res.overlay = null; }
             Object st = at.resolved("textStyle");
             lab$applyFont(at.get("fontFamily"), st == null ? null : st.toString(), at.resolved("textFontWeight"));
             if (at.has("gravity")) mGravity = Gravity.lab$parse(at.get("gravity"), mGravity);
@@ -226,6 +231,10 @@ public class TextView extends View {
     private MovementMethod lab$movement;
     public void setMovementMethod(MovementMethod m) { lab$movement = m; }
     public final MovementMethod getMovementMethod() { return lab$movement; }
+    private android.text.Editable.Factory lab$editableFactory = android.text.Editable.Factory.getInstance();
+    private android.text.Spannable.Factory lab$spannableFactory = android.text.Spannable.Factory.getInstance();
+    public final void setEditableFactory(android.text.Editable.Factory f) { if (f != null) lab$editableFactory = f; }
+    public final void setSpannableFactory(android.text.Spannable.Factory f) { if (f != null) lab$spannableFactory = f; }
     public void setKeyListener(KeyListener k) { if (k == null) setInputType(InputType.TYPE_NULL); }
     public KeyListener getKeyListener() { return null; }
     private TransformationMethod mTransformation;
@@ -251,8 +260,6 @@ public class TextView extends View {
     public int[] getAutoSizeTextAvailableSizes() { return new int[0]; }
     public void setAutoSizeTextTypeUniformWithPresetSizes(int[] sizes, int unit) {}
     /** text is kept in a SpannableStringBuilder here whatever the factory would build */
-    public final void setEditableFactory(android.text.Editable.Factory f) {}
-    public final void setSpannableFactory(android.text.Spannable.Factory f) {}
     public void setAutoSizeTextTypeUniformWithConfiguration(int a, int b, int c, int u) {}
     public void setTextAppearance(int resId) { setTextAppearance(getContext(), resId); }
     public void setTextAppearance(Context c, int resId) {

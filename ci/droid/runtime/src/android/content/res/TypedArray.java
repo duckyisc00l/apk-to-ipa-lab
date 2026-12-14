@@ -10,10 +10,13 @@ public class TypedArray implements AutoCloseable {
     private final Resources mRes;
     private final String[] mValues;
     private final int[] mAttrs;
-    private String mTheme;   // the theme style these values were read in, for drawables tinted from the theme
+    /** the theme these values were read against (a ContextThemeWrapper's overlay): its "?attr" answers first */
+    private String mTheme;
+    private String ov() { String t = mTheme; return t == null || t.equals(Droid.res.activityTheme) || Droid.res.overlay != null ? null : t; }
 
     TypedArray(Resources res, Attrs set, int[] attrs, String defStyle, String theme) {
-        mRes = res; mTheme = theme; mAttrs = attrs == null ? new int[0] : attrs;
+        mTheme = theme;
+        mRes = res; mAttrs = attrs == null ? new int[0] : attrs;
         if (mAttrs.length <= 8) { mValues = new String[mAttrs.length]; fill(mValues, set, mAttrs, defStyle, theme); return; }
         // big styleables (a widget's dozens of attributes, asked for every view inflated): the style and theme part
         // is the same each time for the same array, style and theme, so it is worked out once; the view's own
@@ -82,7 +85,11 @@ public class TypedArray implements AutoCloseable {
         return new TypedArray(res, items);
     }
 
-    private Object res(int i) { return set(i) ? Droid.res.resolve(mValues[i]) : null; }
+    private Object res(int i) {
+        if (!set(i)) return null;
+        String o = ov(); if (o == null) return Droid.res.resolve(mValues[i]);
+        Droid.res.overlay = o; try { return Droid.res.resolve(mValues[i]); } finally { Droid.res.overlay = null; }
+    }
     /** as Android's attribute resolution: "@null" and "@empty" are kept (they stop the search at a style lower down) but
      *  read as no value; only hasValueOrEmpty sees "@empty". MaterialButton, for one, takes a background value here to
      *  mean the app replaced its background. */
@@ -109,8 +116,16 @@ public class TypedArray implements AutoCloseable {
     }
     public int getInteger(int i, int def) { return getInt(i, def); }
     public float getFloat(int i, float def) { Object v = res(i); try { return v == null ? def : Float.parseFloat(v.toString()); } catch (NumberFormatException e) { return def; } }
-    public int getColor(int i, int def) { return hasValue(i) ? Droid.res.colorOf(mValues[i]) : def; }
-    public ColorStateList getColorStateList(int i) { return hasValue(i) ? ColorStateList.lab$fromValue(mValues[i]) : null; }
+    public int getColor(int i, int def) {
+        if (!hasValue(i)) return def;
+        String o = ov(); if (o == null) return Droid.res.colorOf(mValues[i]);
+        Droid.res.overlay = o; try { return Droid.res.colorOf(mValues[i]); } finally { Droid.res.overlay = null; }
+    }
+    public ColorStateList getColorStateList(int i) {
+        if (!hasValue(i)) return null;
+        String o = ov(); if (o == null) return ColorStateList.lab$fromValue(mValues[i]);
+        Droid.res.overlay = o; try { return ColorStateList.lab$fromValue(mValues[i]); } finally { Droid.res.overlay = null; }
+    }
     /** Android throws when a dimension is asked of an enum value ("wrap"); ConstraintLayout's max/min width relies on it */
     private void lab$notEnum(int i, Object v) {
         String s = v.toString();
@@ -142,6 +157,8 @@ public class TypedArray implements AutoCloseable {
         if (s.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(s); }
         else if (s.matches("-?[0-9.]+(dp|dip|sp|px|pt|in|mm)")) { out.type = TypedValue.TYPE_DIMENSION; out.lab$px = Droid.res.dimen(s); out.data = Math.round(out.lab$px); }
         else if (s.matches("-?[0-9]+")) { out.type = TypedValue.TYPE_INT_DEC; out.data = Integer.parseInt(s); }
+        else if (s.matches("-?[0-9.]+%p?")) { out.type = TypedValue.TYPE_FRACTION; out.lab$parentFraction = s.endsWith("p"); out.lab$px = Float.parseFloat(s.replace("%p", "").replace("%", "")) / 100f; }   // Material's "50%" corners
+        else if (s.matches("-?[0-9]*\\.[0-9]+")) { out.type = TypedValue.TYPE_FLOAT; out.data = Float.floatToIntBits(Float.parseFloat(s)); }
         else if (s.equals("true") || s.equals("false")) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = s.equals("true") ? -1 : 0; }
         else out.type = out.resourceId != 0 ? TypedValue.TYPE_REFERENCE : TypedValue.TYPE_STRING;
         return true;

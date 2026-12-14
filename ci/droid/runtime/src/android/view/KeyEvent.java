@@ -34,6 +34,7 @@ public class KeyEvent extends InputEvent {
     public final long getDownTime() { return mDown; }
     public final long getEventTime() { return mTime; }
     public final int getDeviceId() { return 0; }
+    public final KeyCharacterMap getKeyCharacterMap() { return KeyCharacterMap.load(0); }
     public final int getSource() { return InputDevice.SOURCE_KEYBOARD; }
     public final int getScanCode() { return 0; }
     public final boolean isShiftPressed() { return (mMeta & META_SHIFT_ON) != 0; }
@@ -56,7 +57,6 @@ public class KeyEvent extends InputEvent {
     public char getDisplayLabel() { return (char) getUnicodeChar(META_SHIFT_ON); }
     public char getNumber() { return mCode >= KEYCODE_0 && mCode <= KEYCODE_9 ? (char) ('0' + mCode - KEYCODE_0) : 0; }
     public String getCharacters() { return null; }
-    public final KeyCharacterMap getKeyCharacterMap() { return KeyCharacterMap.load(0); }
     public char getMatch(char[] chars) { return getKeyCharacterMap().getMatch(mCode, chars, 0); }
     public char getMatch(char[] chars, int meta) { return getKeyCharacterMap().getMatch(mCode, chars, meta); }
     public final boolean hasNoModifiers() { return (mMeta & (META_SHIFT_ON | META_ALT_ON | META_CTRL_ON | META_META_ON)) == 0; }

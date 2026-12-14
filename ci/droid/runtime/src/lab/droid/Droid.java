@@ -48,10 +48,11 @@ public final class Droid {
         guard("application", new Runnable() { public void run() {
             String an = Res.str(res.manifest.get("application"));
             Application a = null;
-            if (an != null) try { a = (Application) Class.forName(an).newInstance(); } catch (Throwable t) { log("droid: application class " + an + " failed: " + t); }
+            if (an != null) try { a = (Application) Class.forName(an).newInstance(); } catch (Throwable t) { StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw)); log("droid: application class " + an + " failed: " + sw); }
             app = a != null ? a : new Application();
         }});
         if (app == null) app = new Application();
+        try { android.content.Context.lab$linkObbs(res.pkg); } catch (Throwable t) { log("droid: OBB links: " + t); }
         android.app.ActivityThread.lab$app(app);
         guard("Application.attachBaseContext", new Runnable() { public void run() { app.lab$attach(); } });
         // Android always has a default handler (it logs and ends the process); apps wrap it and fail on null
@@ -69,6 +70,7 @@ public final class Droid {
         i.setComponent(new ComponentName(res.pkg, Res.str(res.manifest.get("launcher"))));
         i.setAction(Intent.ACTION_MAIN);
         launch(i, -1, null);
+        Shortcuts.ready();
     }
 
     /** the manifest's content providers, created and attached before Application.onCreate as Android does (AndroidX App Startup runs from one) */

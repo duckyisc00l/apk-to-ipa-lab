@@ -463,6 +463,15 @@ def main():
     andr = android_ids(jar)
     for k, v in FALLBACK_ANDROID.items(): andr.setdefault(k, v)
     attrs = {str(k): v.split("/", 1)[1] for k, v in andr.items() if v.startswith("attr/")}
+    # image sizes in pixels, so the app needn't decode a picture just to learn its size while a screen inflates
+    try:
+        from PIL import Image
+        for e in b.drawables.values():
+            if isinstance(e, dict) and e.get("file"):
+                try:
+                    with Image.open(os.path.join(out, e["file"])) as im: e["w"], e["h"] = im.size
+                except Exception: pass
+    except ImportError: pass
     data = {"package": man["package"], "ids": {str(v): list(k) for k, v in b.ids.items()}, "values": b.values, "layouts": b.layouts,
             "drawables": b.drawables, "styles": b.styles, "xml": b.xml, "files": b.files, "manifest": man, "attrs": attrs,
             "android": {str(k): v for k, v in andr.items() if not v.startswith("attr/")}, "extensions": []}

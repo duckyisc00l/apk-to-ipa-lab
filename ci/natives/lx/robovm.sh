@@ -19,7 +19,7 @@ for arch in arm64 arm64-simulator; do
     *)     T=(-target arm64-apple-ios14.0-simulator -isysroot "$(xcrun --sdk iphonesimulator --show-sdk-path)");;
   esac
   D="$OUT/$arch"; mkdir -p "$D/o" "$D/stub"
-  clang "${T[@]}" -c "$OUT/tr/lx.s" -o "$D/o/lx.o"
+  (cd "$OUT/tr" && clang "${T[@]}" -c lx.s -o "$D/o/lx.o")   # .incbin finds lx*.bin beside lx.s
   (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE"/shim/*.c "$HERE"/shim/*.s "$OUT/names/lx_names.c")
   libtool -static -o "$D/liblxapp.a" "$D"/o/*.o 2>/dev/null
   for n in $NAMES; do

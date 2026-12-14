@@ -1,8 +1,6 @@
 package lab.droid.ios;
 
 import org.robovm.apple.coreanimation.CADisplayLink;
-import org.robovm.apple.foundation.NSRunLoop;
-import org.robovm.apple.foundation.NSRunLoopMode;
 import org.robovm.apple.uikit.UIScreen;
 
 /**
@@ -13,7 +11,7 @@ import org.robovm.apple.uikit.UIScreen;
 final class IosVsync {
     private final IosBackend be;
     private final Object lock = new Object();
-    private CADisplayLink link; private boolean starting;
+    private Vsync link; private boolean starting;   // Vsync: a display link whose callback RoboVM's tree shaker can't drop
     private long frame, frameNanos; private int idleFrames, waiters, rate;
     IosVsync(IosBackend be) { this.be = be; }
 
@@ -27,7 +25,7 @@ final class IosVsync {
         if (be.isMainThread()) return -1;
         synchronized (lock) {
             idleFrames = 0; waiters++;
-            if (link == null || link.isPaused()) wake();
+            if (link == null || link.link.isPaused()) wake();
             long f = frame;
             try { while (frame == f) lock.wait(50); }
             catch (InterruptedException e) { Thread.currentThread().interrupt(); }
@@ -41,12 +39,8 @@ final class IosVsync {
         be.post(new Runnable() { public void run() {
             synchronized (lock) {
                 starting = false;
-                if (link == null) {
-                    link = new CADisplayLink(new CADisplayLink.OnUpdateListener() { public void onUpdate(CADisplayLink l) { tick(); } });
-                    link.setPreferredFramesPerSecond(0);   // the screen's own maximum
-                    link.addToRunLoop(NSRunLoop.getMain(), NSRunLoopMode.Common);
-                }
-                link.setPaused(false);
+                if (link == null) link = new Vsync(new Vsync.Tick() { public void tick(CADisplayLink l) { IosVsync.this.tick(); } });
+                link.link.setPaused(false);
             }
         }}, 0);
     }
@@ -54,7 +48,7 @@ final class IosVsync {
         synchronized (lock) {
             frame++; frameNanos = System.nanoTime();
             lock.notifyAll();
-            if (waiters == 0 && ++idleFrames > rate()) { link.setPaused(true); idleFrames = 0; }
+            if (waiters == 0 && ++idleFrames > rate()) { link.link.setPaused(true); idleFrames = 0; }
         }
     }
 }

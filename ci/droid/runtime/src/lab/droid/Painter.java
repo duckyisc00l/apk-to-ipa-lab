@@ -26,6 +26,7 @@ public final class Painter {
                 if (bg.oval) c.oval(s, s, w - s, h - s, bg.strokeColor, 1, bg.strokeWidth); else c.rect(s, s, w - s, h - s, Math.max(0, bg.radius - s), bg.strokeColor, 1, bg.strokeWidth);
             }
         }
+        else if (n.owner != null) n.owner.lab$drawBackground(c);   // a drawable only its own draw() knows (Material's shapes, an app's own)
         String k = n.kind;
         int dim = n.enabled ? 0 : 1;
         if (k.equals("edit") && bg == null) c.rect(0, h - 7 * d - Math.max(1, Math.round(d)), w, h - 7 * d, 0, n.enabled ? 0x61000000 : 0x1F000000, 0, 0);

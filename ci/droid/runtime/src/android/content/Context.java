@@ -19,7 +19,7 @@ public abstract class Context {
             WIFI_SERVICE = "wifi", DISPLAY_SERVICE = "display", STORAGE_SERVICE = "storage", DOWNLOAD_SERVICE = "download",
             ACCESSIBILITY_SERVICE = "accessibility", UI_MODE_SERVICE = "uimode", VIBRATOR_MANAGER_SERVICE = "vibrator_manager",
             JOB_SCHEDULER_SERVICE = "jobscheduler", CAMERA_SERVICE = "camera", USER_SERVICE = "user", APP_OPS_SERVICE = "appops",
-            SEARCH_SERVICE = "search", MEDIA_SESSION_SERVICE = "media_session", BATTERY_SERVICE = "batterymanager", SHORTCUT_SERVICE = "shortcut", USB_SERVICE = "usb", ACCOUNT_SERVICE = "account";
+            SEARCH_SERVICE = "search", MEDIA_SESSION_SERVICE = "media_session", BATTERY_SERVICE = "batterymanager", SHORTCUT_SERVICE = "shortcut", USB_SERVICE = "usb", ACCOUNT_SERVICE = "account", LOCALE_SERVICE = "locale";
 
     private static Resources sResources;
     private Resources.Theme mTheme;
@@ -28,8 +28,8 @@ public abstract class Context {
     public final String getString(int resId) { return getResources().getString(resId); }
     public final String getString(int resId, Object... args) { return getResources().getString(resId, args); }
     public final CharSequence getText(int resId) { return getResources().getText(resId); }
-    public final int getColor(int id) { return getResources().getColor(id); }
-    public final ColorStateList getColorStateList(int id) { return getResources().getColorStateList(id); }
+    public final int getColor(int id) { return getResources().getColor(id, getTheme()); }
+    public final ColorStateList getColorStateList(int id) { return getResources().getColorStateList(id, getTheme()); }
     public final Drawable getDrawable(int id) { return getResources().getDrawable(id, getTheme()); }
     public Resources.Theme getTheme() { if (mTheme == null) { mTheme = getResources().newTheme(); } return mTheme; }
     public void setTheme(int resid) { getTheme().lab$style = Droid.res.name(resid) == null ? null : Droid.res.name(resid)[1]; }
@@ -92,13 +92,54 @@ public abstract class Context {
      * when it is there the app gets that folder, else a writable one where Android would keep it.
      */
     public File getObbDir() {
+        File c = bundledObb();
+        return c != null ? c : dir("external/Android/obb/" + getPackageName());
+    }
+    /** the app's own folder of OBB files, inside the app bundle, or null */
+    public static File bundledObb() {
         File b = Droid.be.bundleDir();
         for (File c : new File[] { new File(b, "obb"), b.getParentFile() == null ? null : new File(b.getParentFile(), "obb") }) {
             if (c == null) continue;
             String[] l = c.list();
             if (l != null) for (String n : l) if (n.toLowerCase().endsWith(".obb")) return c;
         }
-        return dir("external/Android/obb/" + getPackageName());
+        return null;
+    }
+    /**
+     * Games often build the OBB path themselves (Environment.getExternalStorageDirectory() + "/Android/obb/<pkg>/main.N.pkg.obb",
+     * Google's expansion-file helpers, Unity). Each bundled OBB gets a link there, so those paths find the files too.
+     */
+    public static void lab$linkObbs(String pkg) {
+        File src = bundledObb(); if (src == null) return;
+        File dst = new File(Droid.be.dataDir(), "external/Android/obb/" + pkg); dst.mkdirs();
+        String[] l = src.list(); if (l == null) return;
+        int made = 0;
+        for (String n : l) {
+            if (!n.toLowerCase().endsWith(".obb")) continue;
+            File to = new File(dst, n), from = new File(src, n);
+            if (to.exists() && to.length() == from.length()) continue;
+            to.delete();
+            if (symlink(from.getAbsolutePath(), to.getAbsolutePath())) made++;
+            else Droid.log("droid: OBB link failed for " + n);
+        }
+        if (made > 0) Droid.log("droid: " + made + " OBB file(s) linked into " + dst);
+    }
+    private static boolean symlink(String target, String link) {
+        try {   // iOS (MobiVM's libcore)
+            Class<?> lc = Class.forName("libcore.io.Libcore");
+            Object os = lc.getField("os").get(null);
+            os.getClass().getMethod("symlink", String.class, String.class).invoke(os, target, link);
+            return true;
+        } catch (Throwable ignored) {}
+        try {   // desktop Java (the headless bench)
+            Class<?> paths = Class.forName("java.nio.file.Paths"), files = Class.forName("java.nio.file.Files"), path = Class.forName("java.nio.file.Path");
+            java.lang.reflect.Method get = paths.getMethod("get", String.class, String[].class);
+            Object to = get.invoke(null, link, new String[0]), from = get.invoke(null, target, new String[0]);
+            Object attrs = java.lang.reflect.Array.newInstance(Class.forName("java.nio.file.attribute.FileAttribute"), 0);
+            files.getMethod("createSymbolicLink", path, path, attrs.getClass()).invoke(null, to, from, attrs);
+            return true;
+        } catch (Throwable ignored) {}
+        return false;
     }
     public File[] getObbDirs() { return new File[] { getObbDir() }; }
     public File getDir(String name, int mode) { return dir("app_" + name); }

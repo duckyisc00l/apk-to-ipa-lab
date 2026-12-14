@@ -144,6 +144,7 @@ public final class Res {
         if (tn.equals("color/background_light")) return "#FFFFFFFF";
         if (tn.equals("color/background_dark")) return "#FF000000";
         if (tn.equals("color/holo_purple")) return "#FFAA66CC";
+        if (tn.startsWith("color/system_")) return SystemColors.get(tn.substring(6));
         if (tn.equals("string/ok")) return "OK";
         if (tn.equals("string/cancel")) return "Cancel";
         if (tn.equals("string/yes")) return "Yes";
@@ -157,8 +158,13 @@ public final class Res {
     private String appTheme;   // the manifest's, read once
     // answers for the current activity's theme (cleared when the theme changes); a screen asks the same few names many times
     private final HashMap<String, Object> themeCache = new HashMap<String, Object>(); private String themeCacheFor;
+    /** a theme overlay (a ContextThemeWrapper's style, such as Material's materialThemeOverlay) that answers first while
+     *  a resource is inflated against that theme: Resources.getColorStateList(id, theme), getDrawable(id, theme) */
+    public String overlay;
     public Object themeAttr(String name) {
         if (name == null) return null;
+        String ov = overlay;
+        if (ov != null) { Object v = styleItem(ov, name, 0); if (v != null) return v; }
         synchronized (themeCache) {
             String at = activityTheme;
             if (at != themeCacheFor) { themeCache.clear(); themeCacheFor = at; }
@@ -220,7 +226,7 @@ public final class Res {
         return b.toString();
     }
     @SuppressWarnings("unchecked")
-    static boolean selfRef(Object v, String attr) { String s = String.valueOf(v); return s.equals("?android:" + attr) || s.equals("?android:attr/" + attr); }
+    static boolean selfRef(Object v, String attr) { String s = String.valueOf(v); return s.equals("?android:" + attr) || s.equals("?android:attr/" + attr) || s.equals("?" + attr) || s.equals("?attr/" + attr); }
     // a theme attribute walks a style chain 20 or more deep (Material's themes); the styles never change after loading,
     // so each (style, attribute) answer is kept: inflating a screen asks the same few hundred many times over
     private final java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<String, Object>> itemCache = new java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<String, Object>>();
@@ -245,7 +251,9 @@ public final class Res {
             return dot > 0 ? styleItem0(style.substring(0, dot), attr, depth + 1) : null;
         }
         Map<String, Object> items = map(st.get("items"));
-        Object v = items.get("android:" + attr); if (v == null) v = items.get(attr);
+        // the framework's attribute and the app's of the same name are two attributes; one pointing at the other
+        // (AppCompat overlays' "android:colorPrimary: ?colorPrimary") is no answer for either
+        Object v = items.get("android:" + attr); if (v == null || selfRef(v, attr)) v = items.get(attr);
         // AppCompat's newer base themes point their own attribute at the framework's one of the same name
         // ("?android:homeAsUpIndicator"); the framework's theme isn't here, so the older base theme further up
         // the chain, which names AppCompat's own resource, stands in for it
@@ -432,7 +440,7 @@ public final class Res {
         // framework gravity attributes (android:layout_gravity, android:gravity) carry no symbol table in the app's
         // resources; DrawerLayout and others read them with getInt, so name them here
         if (!(m instanceof Map) && attr.endsWith("ravity")) { int g = android.view.Gravity.lab$parse(s, -1); return g == -1 || g == 0 ? null : g; }
-        if (!(m instanceof Map)) return null;
+        if (!(m instanceof Map)) return FrameworkSymbols.get(attr, s);
         int r = 0; boolean any = false;
         for (String part : s.split("\\|")) { Object v = ((Map<String, Object>) m).get(part.trim()); if (v instanceof Number) { r |= ((Number) v).intValue(); any = true; } }
         return any ? r : null;

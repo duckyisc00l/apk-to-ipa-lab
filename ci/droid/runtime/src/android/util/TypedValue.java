@@ -32,9 +32,11 @@ public class TypedValue {
     public final float getFloat() { return Float.intBitsToFloat(data); }
     public float getDimension(DisplayMetrics m) { return lab$px != 0 ? lab$px : data; }
     public int getComplexUnit() { return COMPLEX_UNIT_PX; }
-    public float getFraction(float base, float pbase) { return 0; }
+    /** fractions ("50%", "25%p"): lab$px holds the fraction (0.5), lab$parentFraction says %p */
+    public boolean lab$parentFraction;
+    public float getFraction(float base, float pbase) { return type == TYPE_FRACTION ? lab$px * (lab$parentFraction ? pbase : base) : 0; }
     public final CharSequence coerceToString() { return string != null ? string : String.valueOf(data); }
     public boolean isColorType() { return type >= TYPE_FIRST_COLOR_INT && type <= TYPE_LAST_COLOR_INT; }
-    public void setTo(TypedValue o) { type = o.type; data = o.data; string = o.string; resourceId = o.resourceId; lab$px = o.lab$px; }
+    public void setTo(TypedValue o) { type = o.type; data = o.data; string = o.string; resourceId = o.resourceId; lab$px = o.lab$px; lab$parentFraction = o.lab$parentFraction; }
     public String toString() { return "TypedValue{t=0x" + Integer.toHexString(type) + "/d=0x" + Integer.toHexString(data) + (string != null ? " \"" + string + "\"" : "") + "}"; }
 }

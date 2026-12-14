@@ -74,6 +74,8 @@ public interface Extras {
     int refreshRate();
     /** the GL functions (android.opengl.GLES10..32 and GL10 call these) */
     lab.droid.gl.Gl gl();
+    /** a GPU layer laid over owner for translated native code (ANativeWindow_fromSurface): its handle, or 0 where there is none; any thread */
+    long nativeLayer(android.view.View owner);
     /** a bitmap's pixels as ARGB, width x height (for GLUtils.texImage2D), or null */
     int[] pixels(android.graphics.Bitmap bitmap);
 
