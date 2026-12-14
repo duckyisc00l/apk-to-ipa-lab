@@ -15,6 +15,7 @@ public final class ObjectAnimator extends ValueAnimator {
     public static <T> ObjectAnimator ofInt(T target, Property<T, Integer> prop, int... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofInt(prop, v)); return a; }
     public static ObjectAnimator ofArgb(Object target, String prop, int... v) { ObjectAnimator a = ofInt(target, prop, v); a.setEvaluator(ArgbEvaluator.getInstance()); return a; }
     public static <T> ObjectAnimator ofArgb(T target, Property<T, Integer> prop, int... v) { ObjectAnimator a = ofInt(target, prop, v); a.setEvaluator(ArgbEvaluator.getInstance()); return a; }
+    @SafeVarargs public static <T, V> ObjectAnimator ofObject(T target, Property<T, V> prop, TypeEvaluator<V> e, V... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofObject(prop, e, v)); return a; }
     public static ObjectAnimator ofObject(Object target, String prop, TypeEvaluator e, Object... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofObject(prop, e, v)); return a; }
     public static ObjectAnimator ofPropertyValuesHolder(Object target, PropertyValuesHolder... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(v); return a; }
     public void setPropertyName(String n) { if (mValues != null && mValues.length > 0) mValues[0].setPropertyName(n); }

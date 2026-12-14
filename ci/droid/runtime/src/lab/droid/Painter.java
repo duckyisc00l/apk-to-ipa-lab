@@ -113,7 +113,7 @@ public final class Painter {
             n.wrapT = t; n.wrapW = avail; n.wrapSize = n.size; n.wrapFont = n.font; n.wrapMax = n.maxLines; n.wrapLines = ls; n.wrapWidths = ws;
         }
         List<String> lines = n.wrapLines; float[] widths = n.wrapWidths;
-        float lineH = n.size * LINE, total = lines.size() * lineH;
+        float lineH = n.size * LINE, step = Math.max(1f, lineH + n.lineExtra), total = lines.size() * lineH + (lines.size() - 1) * (step - lineH);
         int vg = n.gravity & 0x70, hg = n.gravity & 0x07;
         if (hg == 0 && (n.gravity & 0x00800003) == 0x00800003) hg = 3;
         float ty = vg == 0x10 ? pt + (n.h - pt - pb - total) / 2 : vg == 0x50 ? n.h - pb - total : pt;
@@ -122,7 +122,7 @@ public final class Painter {
             String ln = lines.get(li); float lw = widths[li];
             float tx = hg == 1 ? pl + (avail - lw) / 2 : hg == 5 ? n.w - pr - lw : pl;
             c.text(ln, tx, ty + n.size * ASCENT + (lineH - n.size * (ASCENT + 0.244f)) / 2, n.size, n.font, col, 0);
-            ty += lineH;
+            ty += step;
         }
         c.restore();
     }

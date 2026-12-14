@@ -50,6 +50,8 @@ public class TextUtils {
     public static CharSequence commaEllipsize(CharSequence text, TextPaint p, float avail, String oneMore, String more) { return text; }
     public static int indexOf(CharSequence s, char ch) { return s.toString().indexOf(ch); }
     public static int indexOf(CharSequence s, char ch, int start) { return s.toString().indexOf(ch, start); }
+    public static int indexOf(CharSequence s, char ch, int start, int end) { int i = s.toString().indexOf(ch, start); return i >= end ? -1 : i; }
+    public static int lastIndexOf(CharSequence s, char ch, int start, int end) { for (int i = Math.min(end, s.length()) - 1; i >= start; i--) if (s.charAt(i) == ch) return i; return -1; }
     public static int indexOf(CharSequence s, CharSequence needle) { return s.toString().indexOf(needle.toString()); }
     public static int indexOf(CharSequence s, CharSequence needle, int start) { return s.toString().indexOf(needle.toString(), start); }
     public static int lastIndexOf(CharSequence s, char ch) { return s.toString().lastIndexOf(ch); }

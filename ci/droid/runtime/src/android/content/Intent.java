@@ -250,6 +250,7 @@ public class Intent implements Parcelable, Cloneable {
     public <T> T getParcelableExtra(String n, Class<T> c) { return mExtras == null ? null : mExtras.getParcelable(n, c); }
     public Parcelable[] getParcelableArrayExtra(String n) { return mExtras == null ? null : mExtras.getParcelableArray(n); }
     public <T extends Parcelable> ArrayList<T> getParcelableArrayListExtra(String n) { return mExtras == null ? null : mExtras.<T>getParcelableArrayList(n); }
+    public <T> ArrayList<T> getParcelableArrayListExtra(String n, Class<? extends T> c) { return mExtras == null ? null : mExtras.<T>getParcelableArrayList(n, c); }
     public Serializable getSerializableExtra(String n) { return mExtras == null ? null : mExtras.getSerializable(n); }
     public <T extends Serializable> T getSerializableExtra(String n, Class<T> c) { return mExtras == null ? null : mExtras.getSerializable(n, c); }
     public ArrayList<Integer> getIntegerArrayListExtra(String n) { return mExtras == null ? null : mExtras.getIntegerArrayList(n); }

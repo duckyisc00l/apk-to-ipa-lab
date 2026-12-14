@@ -14,6 +14,7 @@ public final class PendingIntent implements Parcelable {
     public static PendingIntent getActivity(Context c, int req, Intent i, int flags) { return new PendingIntent(c, i, 0); }
     public static PendingIntent getActivity(Context c, int req, Intent i, int flags, Bundle o) { return new PendingIntent(c, i, 0); }
     public static PendingIntent getActivities(Context c, int req, Intent[] i, int flags) { return new PendingIntent(c, i[i.length - 1], 0); }
+    public static PendingIntent getActivities(Context c, int req, Intent[] i, int flags, android.os.Bundle options) { return getActivities(c, req, i, flags); }
     public static PendingIntent getBroadcast(Context c, int req, Intent i, int flags) { return new PendingIntent(c, i, 1); }
     public static PendingIntent getService(Context c, int req, Intent i, int flags) { return new PendingIntent(c, i, 2); }
     public static PendingIntent getForegroundService(Context c, int req, Intent i, int flags) { return new PendingIntent(c, i, 2); }

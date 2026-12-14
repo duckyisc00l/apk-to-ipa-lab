@@ -82,6 +82,16 @@ public class ContentResolver {
     public final int update(Uri uri, ContentValues values, String where, String[] args) { ContentProvider p = provider(uri); return p == null ? 0 : p.update(uri, values, where, args); }
     public final int delete(Uri uri, String where, String[] args) { ContentProvider p = provider(uri); return p == null ? 0 : p.delete(uri, where, args); }
     public final android.os.Bundle call(Uri uri, String method, String arg, android.os.Bundle extras) { ContentProvider p = provider(uri); return p == null ? null : p.call(method, arg, extras); }
+    /** as Android. Android's own stores (contacts and the others above) take the batch and keep nothing on iPhone:
+     *  an insert gives no row, an update or delete touches none. An authority nobody provides is an error, as there. */
+    public ContentProviderResult[] applyBatch(String authority, java.util.ArrayList<ContentProviderOperation> operations) throws android.os.RemoteException, OperationApplicationException {
+        ContentProvider p = sProviders.get(authority);
+        if (p != null) return p.applyBatch(authority, operations);
+        if (!SYSTEM.contains(authority)) throw new IllegalArgumentException("Unknown authority " + authority);
+        ContentProviderResult[] r = new ContentProviderResult[operations.size()];
+        for (int i = 0; i < r.length; i++) { ContentProviderOperation o = operations.get(i); r[i] = o.isInsert() ? new ContentProviderResult((Uri) null) : o.isCall() ? new ContentProviderResult(new android.os.Bundle()) : new ContentProviderResult(0); }
+        return r;
+    }
     public final android.os.Bundle call(String authority, String method, String arg, android.os.Bundle extras) { ContentProvider p = sProviders.get(authority); return p == null ? null : p.call(method, arg, extras); }
     public void notifyChange(Uri uri, android.database.ContentObserver observer) { android.app.job.JobScheduler.lab$contentChanged(uri); }
     public void notifyChange(Uri uri, android.database.ContentObserver observer, boolean syncToNetwork) { notifyChange(uri, observer); }

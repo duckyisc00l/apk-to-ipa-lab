@@ -50,6 +50,9 @@ public abstract class Node implements NView {
     public void setEnabled(boolean e) { if (enabled != e) { enabled = e; onLook(); onInput(); } }
     public void setText(String t) { if (t == null ? text != null : !t.equals(text)) { text = t; onLook(); onInput(); } }
     public String getText() { return kind.equals("seek") ? String.valueOf(progress) : text; }
+    /** px added after each text line but the last (TextView's line spacing) */
+    public float lineExtra;
+    public void setLineExtra(float x) { if (x == lineExtra) return; lineExtra = x; onLook(); }
     public void setTextStyle(int argb, float s, int f, int g, int ml) { color = argb; size = s; font = f; gravity = g; maxLines = ml; onLook(); onInput(); }
     public void setHint(String h, int c) { hint = h; hintColor = c; onLook(); onInput(); }
     public void setInputType(int t) { inputType = t; onInput(); }

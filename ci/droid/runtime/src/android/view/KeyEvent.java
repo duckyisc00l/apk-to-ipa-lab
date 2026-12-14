@@ -15,7 +15,16 @@ public class KeyEvent extends InputEvent {
             KEYCODE_MEDIA_PLAY = 126, KEYCODE_MEDIA_PAUSE = 127, KEYCODE_F1 = 131, KEYCODE_NUMPAD_ENTER = 160, KEYCODE_VOLUME_MUTE = 164, KEYCODE_APP_SWITCH = 187;
     public static final int META_SHIFT_ON = 1, META_ALT_ON = 2, META_CTRL_ON = 4096, META_META_ON = 65536, FLAG_SOFT_KEYBOARD = 2, FLAG_LONG_PRESS = 128, FLAG_CANCELED = 32, FLAG_EDITOR_ACTION = 16;
     public interface Callback { boolean onKeyDown(int keyCode, KeyEvent e); boolean onKeyLongPress(int keyCode, KeyEvent e); boolean onKeyUp(int keyCode, KeyEvent e); boolean onKeyMultiple(int keyCode, int count, KeyEvent e); }
-    public static class DispatcherState {}
+    /** tracks a key from its press to its release (what makes a back press a "long press" or a plain one) */
+    public static class DispatcherState {
+        private KeyEvent mDown; private Object mTarget; private boolean mLong;
+        public void reset() { mDown = null; mTarget = null; mLong = false; }
+        public void reset(Object target) { if (mTarget == target) reset(); }
+        public void startTracking(KeyEvent e, Object target) { if (e.getAction() != ACTION_DOWN) return; mDown = e; mTarget = target; mLong = false; }
+        public boolean isTracking(KeyEvent e) { return mDown != null && mDown.getKeyCode() == e.getKeyCode(); }
+        public void performedLongPress(KeyEvent e) { if (isTracking(e)) mLong = true; }
+        public void handleUpEvent(KeyEvent e) { if (isTracking(e)) reset(); }
+    }
     private final int mAction, mCode, mRepeat, mMeta;
     private final long mDown, mTime;
     public KeyEvent(int action, int code) { this(0, 0, action, code, 0, 0); }

@@ -110,7 +110,7 @@ public final class Drawables {
             return s;
         }
         if (tag.equals("layer-list") || tag.equals("transition")) {
-            List<Drawable> ls = new ArrayList<Drawable>(); List<int[]> ins = new ArrayList<int[]>(); List<Integer> ids = new ArrayList<Integer>();
+            List<Drawable> ls = new ArrayList<Drawable>(); List<int[]> ins = new ArrayList<int[]>(); List<Integer> ids = new ArrayList<Integer>(); List<int[]> geo = new ArrayList<int[]>();
             for (Map<String, Object> item : kids(t)) {
                 if (!"item".equals(item.get("tag"))) continue;
                 Map<String, Object> ia = attrs(item);
@@ -118,9 +118,10 @@ public final class Drawables {
                 ls.add(d);
                 ins.add(new int[]{ Math.round(Droid.res.dimen(nz(a(ia, "left"), a(ia, "start")))), Math.round(Droid.res.dimen(a(ia, "top"))), Math.round(Droid.res.dimen(nz(a(ia, "right"), a(ia, "end")))), Math.round(Droid.res.dimen(a(ia, "bottom"))) });
                 ids.add(Droid.res.refId(a(ia, "id")));
+                geo.add(new int[] { a(ia, "gravity") == null ? 0 : android.view.Gravity.lab$parse(a(ia, "gravity"), 0), a(ia, "width") == null ? -1 : Math.round(Droid.res.dimen(a(ia, "width"))), a(ia, "height") == null ? -1 : Math.round(Droid.res.dimen(a(ia, "height"))) });
             }
             LayerDrawable l = tag.equals("transition") ? new TransitionDrawable(ls.toArray(new Drawable[0])) : new LayerDrawable(ls.toArray(new Drawable[0]));
-            for (int i = 0; i < ins.size(); i++) { int[] x = ins.get(i); l.setLayerInset(i, x[0], x[1], x[2], x[3]); if (ids.get(i) != 0) l.setId(i, ids.get(i)); }
+            for (int i = 0; i < ins.size(); i++) { int[] x = ins.get(i); l.setLayerInset(i, x[0], x[1], x[2], x[3]); if (ids.get(i) != 0) l.setId(i, ids.get(i)); int[] g = geo.get(i); if (g[0] != 0) l.setLayerGravity(i, g[0]); if (g[1] >= 0 || g[2] >= 0) l.setLayerSize(i, g[1], g[2]); }
             return l;
         }
         if (tag.equals("inset")) {

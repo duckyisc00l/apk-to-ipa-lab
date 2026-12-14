@@ -326,7 +326,20 @@ public class View implements Drawable.Callback {
     public void setFocusableInTouchMode(boolean f) { mFocusable = f; }
     public boolean isFocusableInTouchMode() { return mFocusable; }
     public boolean requestFocus() { return requestFocus(FOCUS_DOWN); }
-    public final boolean requestFocus(int direction) { return lab$focus(); }
+    public final boolean requestFocus(int direction) { return requestFocus(direction, null); }
+    public boolean requestFocus(int direction, Rect previouslyFocusedRect) { return lab$focus(); }
+    public final boolean requestFocusFromTouch() { return requestFocus(FOCUS_DOWN); }
+    public boolean hasOverlappingRendering() { return true; }
+    /** the time this frame is drawn at, as Android's drawing pass gives it */
+    public long getDrawingTime() { return android.view.animation.AnimationUtils.currentAnimationTimeMillis(); }
+    private Rect lab$clipBounds; private float lab$transitionAlpha = 1f, lab$cameraDistance = 1280f;
+    public void setClipBounds(Rect r) { lab$clipBounds = r == null ? null : new Rect(r); invalidate(); }
+    public Rect getClipBounds() { return lab$clipBounds == null ? null : new Rect(lab$clipBounds); }
+    public boolean getClipBounds(Rect out) { if (lab$clipBounds == null || out == null) return false; out.set(lab$clipBounds); return true; }
+    public void setTransitionAlpha(float a) { lab$transitionAlpha = a; }
+    public float getTransitionAlpha() { return lab$transitionAlpha; }
+    public float getCameraDistance() { return lab$cameraDistance; }
+    public boolean getGlobalVisibleRect(Rect r, android.graphics.Point offset) { boolean v = getGlobalVisibleRect(r); if (offset != null) { int[] l = new int[2]; getLocationInWindow(l); offset.set(l[0], l[1]); } return v; }
     protected boolean lab$focus() { return false; }
     public void clearFocus() { Droid.be.hideKeyboard(); }
     public boolean hasFocus() { return false; }
@@ -419,7 +432,9 @@ public class View implements Drawable.Callback {
     public void announceForAccessibility(CharSequence t) {}
     public void sendAccessibilityEvent(int t) { if (lab$a11yDelegate != null) lab$a11yDelegate.sendAccessibilityEvent(this, t); else lab$sendA11y(t); }
     public void setScrollContainer(boolean s) {}
-    public void setTransitionName(String n) {}
+    private String lab$transitionName;
+    public void setTransitionName(String n) { lab$transitionName = n; }
+    public String getTransitionName() { return lab$transitionName; }
     public void setDuplicateParentStateEnabled(boolean e) { lab$dupParentState = e; }
     public void setSaveFromParentEnabled(boolean e) {}
     public void setFilterTouchesWhenObscured(boolean e) {}
@@ -680,7 +695,7 @@ public class View implements Drawable.Callback {
     public void setPivotY(float p) { mPivotY = p; }
     public float getElevation() { return mElevation; }
     public void setElevation(float e) { mElevation = e; }
-    public void setCameraDistance(float d) {}
+    public void setCameraDistance(float d) { lab$cameraDistance = d; }
     public void getLocationOnScreen(int[] out) { getLocationInWindow(out); }
     public void getLocationInWindow(int[] out) {
         int x = 0, y = 0; View v = this;

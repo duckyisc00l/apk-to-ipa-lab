@@ -15,6 +15,7 @@ public class Region {
     public Rect getBounds() { return new Rect(mBounds); }
     public boolean getBounds(Rect r) { r.set(mBounds); return !mBounds.isEmpty(); }
     public boolean contains(int x, int y) { return mBounds.contains(x, y); }
+    public boolean op(Region r, Op op) { return op(r == null ? new Rect() : r.getBounds(), op); }
     public boolean op(Rect r, Op op) { if (op == Op.UNION) mBounds.union(r); else if (op == Op.INTERSECT) return mBounds.intersect(r); else if (op == Op.REPLACE) mBounds.set(r); return !mBounds.isEmpty(); }
     public boolean op(int l, int t, int r, int b, Op op) { return op(new Rect(l, t, r, b), op); }
     public boolean union(Rect r) { return op(r, Op.UNION); }

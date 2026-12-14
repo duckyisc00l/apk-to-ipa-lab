@@ -61,6 +61,7 @@ public final class Bundle extends BaseBundle implements Cloneable, Parcelable {
     @SuppressWarnings("unchecked") public <T extends Parcelable> ArrayList<T> getParcelableArrayList(String k) { return (ArrayList<T>) as(k, ArrayList.class); }
     @SuppressWarnings("unchecked") public <T> ArrayList<T> getParcelableArrayList(String k, Class<? extends T> c) { return (ArrayList<T>) as(k, ArrayList.class); }
     @SuppressWarnings("unchecked") public <T extends Parcelable> SparseArray<T> getSparseParcelableArray(String k) { return (SparseArray<T>) as(k, SparseArray.class); }
+    @SuppressWarnings("unchecked") public <T> SparseArray<T> getSparseParcelableArray(String k, Class<? extends T> c) { return (SparseArray<T>) as(k, SparseArray.class); }
     public Serializable getSerializable(String k) { return as(k, Serializable.class); }
     public <T extends Serializable> T getSerializable(String k, Class<T> c) { return as(k, c); }
     @SuppressWarnings("unchecked") public ArrayList<Integer> getIntegerArrayList(String k) { return as(k, ArrayList.class); }

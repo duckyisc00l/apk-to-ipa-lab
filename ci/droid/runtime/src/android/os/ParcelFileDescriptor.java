@@ -8,6 +8,9 @@ public class ParcelFileDescriptor implements Parcelable, Closeable {
     private final File mFile;
     public ParcelFileDescriptor(File f) { mFile = f; }
     public ParcelFileDescriptor(ParcelFileDescriptor w) { mFile = w.mFile; }
+    public ParcelFileDescriptor dup() { return new ParcelFileDescriptor(this); }
+    /** a descriptor the app opened itself: back to the file it was opened on, where the runtime noted it */
+    public static ParcelFileDescriptor dup(FileDescriptor fd) throws IOException { File f = lab.droid.FdFiles.of(fd); if (f == null) throw new IOException("dup: unknown descriptor"); return new ParcelFileDescriptor(f); }
     public static ParcelFileDescriptor open(File f, int mode) throws FileNotFoundException {
         if ((mode & MODE_CREATE) == 0 && !f.exists()) throw new FileNotFoundException(f.getPath());
         if ((mode & (MODE_CREATE | MODE_TRUNCATE)) != 0 && (!f.exists() || (mode & MODE_TRUNCATE) != 0)) {   // as Android does: the file exists (empty) once opened for writing
