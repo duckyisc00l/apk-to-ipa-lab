@@ -61,6 +61,18 @@ prep() {
   AJ=$(android_jar); say "android.jar: ${AJ:-none}"
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
+  # apps with native code often read their own APK as a zip (SDL, game engines: assets by path inside it), so keep a
+  # copy as droid/base.apk, without its libraries and Java (both are already in the app another way)
+  if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
+    python3 - "$APK" "$W/bundle/base.apk" <<'PYAPK' && say "own APK kept for native code: $(du -h "$W/bundle/base.apk" | cut -f1)"
+import sys, zipfile
+src, dst = sys.argv[1:3]
+with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, "w") as b:
+    for i in a.infolist():
+        if i.filename.startswith(("lib/", "META-INF/")) or (i.filename.endswith(".dex") and "/" not in i.filename): continue
+        b.writestr(i, a.read(i), compress_type=i.compress_type)
+PYAPK
+  fi
   # 2. the app's own Java, back from classes*.dex
   D2J_PATCH="$HERE/d2j/NewTransformer.java" "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-d2j.jar" | tee -a "$MD"
   # libGDX inside an ordinary Android app (a game board, effects): on iPhone its native code comes from libGDX's own

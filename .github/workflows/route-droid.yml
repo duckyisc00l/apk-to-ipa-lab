@@ -88,7 +88,9 @@ jobs:
 
   ios:
     needs: linux
-    if: ${{ (inputs.ios || 'true') == 'true' }}
+    # A push to main runs the Linux checks only: GitHub gives this account 5 Macs at once for every thread's runs,
+    # and a Mac build on each push kept them queued (lab, Dec 14: median 20 min, 1 in 10 over 95 min). Send it by hand for a Mac.
+    if: ${{ github.event_name != 'push' && (inputs.ios || 'true') == 'true' }}
     runs-on: ${{ inputs.mac == 'arm' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 90
     steps:
@@ -101,10 +103,39 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: actions/download-artifact@v4
         with: { name: droid-work, path: out }
+      # MobiVM compiles every Java library class it uses to machine code (8 to 19 min a build). Its own Java library
+      # (robovm-rt, objc, cocoatouch) never changes, so those compiled classes are kept between runs. A class is reused
+      # only while its .o is newer than the class (MobiVM's own check), so a changed class is always compiled afresh.
+      - name: Restore MobiVM's compiled Java library
+        id: aot
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
       - name: Compile for iPhone with MobiVM (Simulator app + unsigned IPA)
         run: |
           pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
-          ci/droid/build.sh "" "$NAME" out ios
+          T0=$(date +%s); ci/droid/build.sh "" "$NAME" out ios
+          echo "MobiVM build: $(( $(date +%s) - T0 )) s (compiled library cache: ${{ steps.aot.outputs.cache-hit == 'true' && 'reused' || 'none yet' }})" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep only MobiVM's own library in the cache (this app's classes change every run)
+        if: steps.aot.outputs.cache-hit != 'true'
+        run: |
+          C=~/.robovm/cache; [ -d "$C" ] || exit 0
+          mv "$C" "$C.full" && mkdir -p "$C"
+          (cd "$C.full" && find . -type d -path '*/rvm/robovm-*/lib/*.jar' -prune -print) | while read -r d; do
+            mkdir -p "$C/$(dirname "$d")" && mv "$C.full/$d" "$C/$d"; done
+          rm -rf "$C.full"; du -sh "$C" /tmp/rvm 2>/dev/null || true
+      - name: Save MobiVM's compiled Java library
+        if: steps.aot.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
       - name: Run it in the iPhone Simulator
         continue-on-error: true
         run: |
