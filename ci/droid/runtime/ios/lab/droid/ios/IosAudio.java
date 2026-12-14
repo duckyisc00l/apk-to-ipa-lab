@@ -289,6 +289,7 @@ final class IosAudio implements Audio {
             }
             return frames;
         }
+        public int space() { synchronized (lock) { return (int) Math.max(0, buf - queued); } }
         /** where playback is, from the player's own clock (smooth, to the sample), so video kept in step with it isn't
          *  judged late; counting finished buffers instead moved in jumps of a whole buffer */
         public long framesPlayed() {

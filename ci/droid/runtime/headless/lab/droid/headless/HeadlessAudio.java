@@ -32,6 +32,7 @@ final class HeadlessAudio implements Audio {
                 return frames;
             }
             public synchronized long framesPlayed() { return played(); }
+            public synchronized int space() { return (int) Math.max(0, bufferFrames - (written - played())); }
             public void setVolume(float v) {}
             public void release() { released = true; }
         };

@@ -115,11 +115,11 @@ public class AudioTrack {
         if (mState == STATE_UNINITIALIZED) return ERROR_INVALID_OPERATION;
         if (d == null || off < 0 || size < 0 || off + size > d.length) return ERROR_BAD_VALUE;
         if (mMode == MODE_STATIC) return keepStatic(d, off, size);
-        int bps = AudioFormat.bytes(mEncoding), frames = size / frameBytes();
+        int bps = AudioFormat.bytes(mEncoding), frames = allow(size / frameBytes(), mode);
         float[] f = new float[frames * mChannels];
         ByteBuffer b = ByteBuffer.wrap(d, off, size).order(ByteOrder.LITTLE_ENDIAN);
         for (int i = 0; i < f.length; i++) f[i] = sample(b, bps);
-        pcm().write(f, frames);
+        if (frames > 0) pcm().write(f, frames);
         return frames * frameBytes();
     }
     public int write(short[] d, int off, int size) { return write(d, off, size, WRITE_BLOCKING); }
@@ -127,27 +127,31 @@ public class AudioTrack {
         if (mState == STATE_UNINITIALIZED) return ERROR_INVALID_OPERATION;
         if (d == null || off < 0 || size < 0 || off + size > d.length) return ERROR_BAD_VALUE;
         if (mMode == MODE_STATIC) { byte[] b = new byte[size * 2]; for (int i = 0; i < size; i++) { b[2 * i] = (byte) d[off + i]; b[2 * i + 1] = (byte) (d[off + i] >> 8); } keepStatic(b, 0, b.length); return size; }
-        int frames = size / mChannels;
+        int frames = allow(size / mChannels, mode);
         float[] f = new float[frames * mChannels];
         for (int i = 0; i < f.length; i++) f[i] = d[off + i] / 32768f;
-        pcm().write(f, frames);
+        if (frames > 0) pcm().write(f, frames);
         return frames * mChannels;
     }
     public int write(float[] d, int off, int size, int mode) {
         if (mState == STATE_UNINITIALIZED) return ERROR_INVALID_OPERATION;
         if (d == null || off < 0 || size < 0 || off + size > d.length) return ERROR_BAD_VALUE;
         if (mMode == MODE_STATIC) { byte[] b = new byte[size * 2]; for (int i = 0; i < size; i++) { short s = (short) Math.max(-32768, Math.min(32767, Math.round(d[off + i] * 32767f))); b[2 * i] = (byte) s; b[2 * i + 1] = (byte) (s >> 8); } keepStatic(b, 0, b.length); return size; }
-        int frames = size / mChannels;
+        int frames = allow(size / mChannels, mode);
         float[] f = new float[frames * mChannels];
         System.arraycopy(d, off, f, 0, f.length);
-        pcm().write(f, frames);
+        if (frames > 0) pcm().write(f, frames);
         return frames * mChannels;
     }
     public int write(ByteBuffer buf, int size, int mode) {
         if (buf == null || size < 0 || size > buf.remaining()) return ERROR_BAD_VALUE;
-        byte[] b = new byte[size]; buf.get(b);
-        return write(b, 0, size, mode);
+        byte[] b = new byte[size]; buf.duplicate().get(b);
+        int n = write(b, 0, size, mode);
+        if (n > 0) buf.position(buf.position() + n);   // only what was taken, as Android: a non-blocking write may take part
+        return n;
     }
+    /** how many of these frames a write takes now: all for a blocking write, only what fits for a non-blocking one */
+    private int allow(int frames, int mode) { return mode == WRITE_NON_BLOCKING ? Math.min(frames, Math.max(0, pcm().space())) : frames; }
     public int write(ByteBuffer buf, int size, int mode, long timestamp) { return write(buf, size, mode); }
 
     private float sample(ByteBuffer b, int bps) {
