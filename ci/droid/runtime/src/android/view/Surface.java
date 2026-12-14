@@ -59,6 +59,22 @@ public class Surface implements android.os.Parcelable {
     public SurfaceTexture lab$texture() { return mTexture; }
     /** a frame went to this surface (a TextureView's listener hears of it) */
     public void lab$frameShown() { if (mTexture != null) mTexture.lab$frameAvailable(); }
+    private int mTickGen; private boolean mTicking;
+    /** a player whose pictures the platform draws itself (AVPlayer): announce frames at 30 a second while it plays, so a
+     *  TextureView's onSurfaceTextureUpdated and a SurfaceTexture's onFrameAvailable keep coming as on Android */
+    public void lab$tick(boolean on) {
+        if (mTexture == null) return;
+        final int gen;
+        synchronized (this) { if (mTicking == on) return; mTicking = on; gen = ++mTickGen; }
+        if (!on) return;
+        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        h.post(new Runnable() { public void run() {
+            synchronized (Surface.this) { if (gen != mTickGen) return; }
+            if (mReleased || mTexture.isReleased()) { synchronized (Surface.this) { if (gen == mTickGen) mTicking = false; } return; }
+            lab$frameShown();
+            h.postDelayed(this, 33);
+        } });
+    }
 
     public boolean isValid() {
         if (mReleased) return false;
@@ -66,7 +82,7 @@ public class Surface implements android.os.Parcelable {
         if (lab$view instanceof SurfaceView) return ((SurfaceView) lab$view).lab$created();
         return true;
     }
-    public void release() { mReleased = true; }
+    public void release() { mReleased = true; lab$tick(false); }
 
     public Canvas lockCanvas(Rect dirty) {
         if (mLocked != null) throw new IllegalArgumentException("Surface was already locked");

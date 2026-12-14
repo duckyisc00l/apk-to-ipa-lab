@@ -82,7 +82,7 @@ public class MediaPlayer {
             mP = Droid.be.audio().openPlayer(mSrc);
             mP.setVolume(mVol); mP.setLooping(mLooping); mP.setSpeed(mSpeed);
             if (mSink != null) mP.setVideo(mSink);
-            mP.onEnd(new Runnable() { public void run() { if (mOnCompletion != null) mOnCompletion.onCompletion(MediaPlayer.this); } });
+            mP.onEnd(new Runnable() { public void run() { tick(false); if (mOnCompletion != null) mOnCompletion.onCompletion(MediaPlayer.this); } });
         }
         return mP;
     }
@@ -116,11 +116,12 @@ public class MediaPlayer {
     private boolean mRendered;
     public void start() {
         open().play();
+        tick(true);
         if (!mRendered && mVw > 0 && mSink != null) { mRendered = true; final OnInfoListener l = mOnInfo; if (l != null) Droid.be.post(new Runnable() { public void run() { l.onInfo(MediaPlayer.this, MEDIA_INFO_VIDEO_RENDERING_START, 0); } }, 50); }
     }
-    public void pause() { if (mP != null) mP.pause(); }
-    public void stop() { if (mP != null) { mP.pause(); mP.seek(0); } mPrepared = false; }
-    public void reset() { if (mP != null) mP.release(); mP = null; mSrc = null; mPrepared = false; mVw = mVh = 0; mRendered = false; }
+    public void pause() { if (mP != null) mP.pause(); tick(false); }
+    public void stop() { if (mP != null) { mP.pause(); mP.seek(0); } mPrepared = false; tick(false); }
+    public void reset() { tick(false); if (mP != null) mP.release(); mP = null; mSrc = null; mPrepared = false; mVw = mVh = 0; mRendered = false; }
     public void release() { reset(); mOnPrepared = null; mOnCompletion = null; mOnError = null; }
     public void seekTo(int ms) { if (mP != null) mP.seek(ms); if (mOnSeek != null) { final OnSeekCompleteListener l = mOnSeek; Droid.be.post(new Runnable() { public void run() { l.onSeekComplete(MediaPlayer.this); } }, 0); } }
     public void seekTo(long ms, int mode) { seekTo((int) ms); }
@@ -140,7 +141,10 @@ public class MediaPlayer {
     public void setWakeMode(Context c, int mode) {}
     public void setScreenOnWhilePlaying(boolean on) {}
     public void setDisplay(android.view.SurfaceHolder h) { setSurface(h == null ? null : h.getSurface()); }
-    public void setSurface(android.view.Surface s) { mSink = s == null ? null : s.lab$sink(); if (mP != null) mP.setVideo(mSink); if (mSink != null && mVw > 0) mSink.setContentSize(mVw, mVh); }
+    private android.view.Surface mSurface; private boolean mTicking;
+    /** frames for a TextureView (onSurfaceTextureUpdated) while the video plays: the platform draws them itself */
+    private void tick(boolean on) { mTicking = on; if (mSurface != null) mSurface.lab$tick(on); }
+    public void setSurface(android.view.Surface s) { if (mSurface != null && mSurface != s) mSurface.lab$tick(false); mSurface = s; if (s != null && mTicking) s.lab$tick(true); mSink = s == null ? null : s.lab$sink(); if (mP != null) mP.setVideo(mSink); if (mSink != null && mVw > 0) mSink.setContentSize(mVw, mVh); }
     public void setNextMediaPlayer(MediaPlayer next) {}
     public void setAuxEffectSendLevel(float l) {}
     public void attachAuxEffect(int id) {}
