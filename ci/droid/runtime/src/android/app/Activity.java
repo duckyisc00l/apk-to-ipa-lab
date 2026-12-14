@@ -233,10 +233,11 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void recreate() { Intent i = new Intent(mIntent); finish(); Droid.launch(i, -1, null); }
 
     // ---- starting and finishing ----
-    @Override public void startActivity(Intent intent) { startActivityForResult(intent, -1); }
-    @Override public void startActivity(Intent intent, Bundle options) { startActivity(intent); }
-    public void startActivityForResult(Intent intent, int requestCode) { Droid.launch(intent, requestCode, this); }
-    public void startActivityForResult(Intent intent, int requestCode, Bundle options) { startActivityForResult(intent, requestCode); }
+    // the same chain of calls as Android's Activity, so an app's override of any one of them sees what it would there
+    @Override public void startActivity(Intent intent) { startActivity(intent, null); }
+    @Override public void startActivity(Intent intent, Bundle options) { startActivityForResult(intent, -1, options); }
+    public void startActivityForResult(Intent intent, int requestCode) { startActivityForResult(intent, requestCode, null); }
+    public void startActivityForResult(Intent intent, int requestCode, Bundle options) { Droid.launch(intent, requestCode, this); }
     public boolean startActivityIfNeeded(Intent intent, int requestCode) { startActivityForResult(intent, requestCode); return true; }
     public void startActivityFromChild(Activity child, Intent intent, int requestCode) { startActivityForResult(intent, requestCode); }
     public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra) {

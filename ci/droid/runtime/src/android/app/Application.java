@@ -36,7 +36,9 @@ public class Application extends ContextWrapper implements ComponentCallbacks2 {
     public Application() { super(null); }
     /** as Android's attach(): the app's attachBaseContext runs first (locale wrappers, crash reporters, DI set-up) */
     public final void lab$attach() { attachBaseContext(new Context() {}); }
-    @Override public Context getBaseContext() { return this; }
+    /** the context the app passed to attachBaseContext (Android: its ContextImpl or the app's wrapper of it); an app
+     *  that answers getResources from getBaseContext() (Chromium) would loop if this were the app itself */
+    @Override public Context getBaseContext() { Context b = super.getBaseContext(); return b != null ? b : this; }
     public void onCreate() {}
     public void onTerminate() {}
     public void onConfigurationChanged(Configuration c) { for (ComponentCallbacks cb : new ArrayList<ComponentCallbacks>(mComponentCallbacks)) cb.onConfigurationChanged(c); }

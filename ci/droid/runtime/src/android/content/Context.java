@@ -123,21 +123,23 @@ public abstract class Context {
 
     // ---- activities, broadcasts, services ----
     public void startActivity(Intent intent) { Droid.launch(intent, -1, null); }
-    public void startActivity(Intent intent, Bundle options) { startActivity(intent); }
-    public void startActivities(Intent[] intents) { for (Intent i : intents) startActivity(i); }
+    // as ContextWrapper on Android, no overload calls another through this: apps override one to call the other
+    public void startActivity(Intent intent, Bundle options) { Droid.launch(intent, -1, null); }
+    public void startActivities(Intent[] intents) { for (Intent i : intents) Droid.launch(i, -1, null); }
+    public void startActivities(Intent[] intents, Bundle options) { for (Intent i : intents) Droid.launch(i, -1, null); }
     public void sendBroadcast(Intent intent) { Broadcasts.send(this, intent); }
-    public void sendBroadcast(Intent intent, String permission) { sendBroadcast(intent); }
+    public void sendBroadcast(Intent intent, String permission) { Broadcasts.send(this, intent); }
     public void sendOrderedBroadcast(Intent intent, String permission) { Broadcasts.send(this, intent, true, null, null, 0, null, null); }
     public void sendOrderedBroadcast(Intent intent, String permission, BroadcastReceiver resultReceiver, Handler scheduler, int initialCode, String initialData, android.os.Bundle initialExtras) {
         Broadcasts.send(this, intent, true, resultReceiver, scheduler, initialCode, initialData, initialExtras);
     }
     public Intent registerReceiver(BroadcastReceiver r, IntentFilter f) { Broadcasts.register(r, f); return null; }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, int flags) { return registerReceiver(r, f); }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h) { return registerReceiver(r, f); }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h, int flags) { return registerReceiver(r, f); }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, int flags) { Broadcasts.register(r, f); return null; }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h) { Broadcasts.register(r, f); return null; }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h, int flags) { Broadcasts.register(r, f); return null; }
     public void unregisterReceiver(BroadcastReceiver r) { Broadcasts.unregister(r); }
     public ComponentName startService(Intent service) { return Services.start(this, service); }
-    public ComponentName startForegroundService(Intent service) { return startService(service); }
+    public ComponentName startForegroundService(Intent service) { return Services.start(this, service); }
     public boolean stopService(Intent service) { return Services.stop(service); }
     public boolean bindService(Intent service, ServiceConnection conn, int flags) { return Services.bind(this, service, conn); }
     public void unbindService(ServiceConnection conn) { Services.unbind(conn); }
