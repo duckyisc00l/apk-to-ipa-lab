@@ -212,6 +212,7 @@ final class IosAudio implements Audio {
         final AVAudioFormat fmt; final int ch, buf;
         final Object lock = new Object();
         long queued, done; int gen; boolean playing, released;
+        long written, base, last;   // frames written in all; frames played before the player was last stopped; last position given
         IPcm(int rate, int channels, int bufferFrames) {
             session();
             ch = Math.max(1, channels); buf = Math.max(1024, bufferFrames);
@@ -227,8 +228,11 @@ final class IosAudio implements Audio {
         }
         public void pause() { node.pause(); synchronized (lock) { playing = false; lock.notifyAll(); } }
         public void flush() {
-            boolean was; synchronized (lock) { was = playing; gen++; queued = 0; lock.notifyAll(); }
-            node.stop(); if (was) node.play();
+            boolean was; long at = framesPlayed();
+            synchronized (lock) { was = playing; gen++; queued = 0; lock.notifyAll(); }
+            node.stop();   // the player's own clock starts again from 0
+            synchronized (lock) { base = at; written = at; last = at; }
+            if (was) node.play();
         }
         public int write(float[] d, int frames) {
             if (released || frames <= 0) return 0;
@@ -241,7 +245,7 @@ final class IosAudio implements Audio {
             }
             b.setFrameLength(frames);
             final int n = frames; final int g;
-            synchronized (lock) { queued += n; g = gen; }
+            synchronized (lock) { queued += n; written += n; g = gen; }
             node.scheduleBuffer(b, new Runnable() { public void run() {
                 synchronized (lock) { if (g == gen) queued -= n; done += n; lock.notifyAll(); }
             }});
@@ -250,7 +254,22 @@ final class IosAudio implements Audio {
             }
             return frames;
         }
-        public long framesPlayed() { synchronized (lock) { return done; } }
+        /** where playback is, from the player's own clock (smooth, to the sample), so video kept in step with it isn't
+         *  judged late; counting finished buffers instead moved in jumps of a whole buffer */
+        public long framesPlayed() {
+            long p = -1;
+            try {
+                AVAudioTime nt = node.getLastRenderTime();
+                AVAudioTime pt = nt == null ? null : node.convertNodeTimeToPlayerTime(nt);
+                if (pt != null && pt.isSampleTimeValid() && pt.getSampleTime() >= 0) p = pt.getSampleTime();
+            } catch (Throwable t) {}
+            synchronized (lock) {
+                if (p < 0) return last;
+                p = Math.min(base + p, written);
+                if (p > last) last = p;
+                return last;
+            }
+        }
         public void setVolume(float v) { node.setVolume(v); }
         public void release() {
             synchronized (lock) { released = true; playing = false; lock.notifyAll(); }
