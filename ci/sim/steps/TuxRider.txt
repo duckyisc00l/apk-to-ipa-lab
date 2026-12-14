@@ -1,18 +1,18 @@
 # Tux Rider (C, OpenGL ES 1, landscape): menu -> Training -> start a run; frame rate from the step recording
-# (taps are in portrait screen points, where the screenshot shows the words: Training is at 55% 25%)
+# (the input tool sees the screen in landscape here, 667x375: Training is at 25% 44%)
 wait 4
 shot 0-menu
-tap 55% 25%
+tap 25% 44%
 wait 4
 shot 1-training
-key return
+tap 85% 88%
 wait 4
-shot 2-after-enter
-tap 50% 50%
+shot 2-next
+tap 85% 88%
 wait 6
 shot 3-racing
-key left
-wait 3
+tap 15% 60%
+wait 4
 shot 4-turn
 wait 8
 shot 5-later
