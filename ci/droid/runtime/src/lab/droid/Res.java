@@ -179,7 +179,7 @@ public final class Res {
         return b.toString();
     }
     @SuppressWarnings("unchecked")
-    static boolean selfRef(Object v, String attr) { String s = String.valueOf(v); return s.equals("?android:" + attr) || s.equals("?android:attr/" + attr); }
+    static boolean selfRef(Object v, String attr) { String s = String.valueOf(v); return s.equals("?android:" + attr) || s.equals("?android:attr/" + attr) || s.equals("?" + attr) || s.equals("?attr/" + attr); }
     // a theme attribute walks a style chain 20 or more deep (Material's themes); the styles never change after loading,
     // so each (style, attribute) answer is kept: inflating a screen asks the same few hundred many times over
     private final java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<String, Object>> itemCache = new java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<String, Object>>();
@@ -204,7 +204,9 @@ public final class Res {
             return dot > 0 ? styleItem0(style.substring(0, dot), attr, depth + 1) : null;
         }
         Map<String, Object> items = map(st.get("items"));
-        Object v = items.get("android:" + attr); if (v == null) v = items.get(attr);
+        // the framework's attribute and the app's of the same name are two attributes; one pointing at the other
+        // (AppCompat overlays' "android:colorPrimary: ?colorPrimary") is no answer for either
+        Object v = items.get("android:" + attr); if (v == null || selfRef(v, attr)) v = items.get(attr);
         // AppCompat's newer base themes point their own attribute at the framework's one of the same name
         // ("?android:homeAsUpIndicator"); the framework's theme isn't here, so the older base theme further up
         // the chain, which names AppCompat's own resource, stands in for it

@@ -47,7 +47,7 @@ public class Resources {
     public int getColor(int id) { name(id); return Droid.res.color(id); }
     public int getColor(int id, Theme t) { String ov = lab$overlayOf(t); if (ov == null) return getColor(id); Droid.res.overlay = ov; try { return getColor(id); } finally { Droid.res.overlay = null; } }
     /** a theme's own style when it differs from the activity's (a ContextThemeWrapper's overlay), else null */
-    static String lab$overlayOf(Theme t) {
+    public static String lab$overlayOf(Theme t) {
         String ov = t == null ? null : t.lab$style;
         return ov == null || ov.equals(Droid.res.activityTheme) || Droid.res.overlay != null ? null : ov;
     }

@@ -47,8 +47,13 @@ public class TextView extends View {
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
             if (at.has("textSize")) mTextSizePx = at.dimen("textSize", mTextSizePx);
-            if (at.has("textColor")) { mTextColor = at.color("textColor", mTextColor); }
-            if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
+            // colours whose selectors name theme attributes ("?colorOnContainer") answer from this view's theme overlay
+            String ov = c == null ? null : android.content.res.Resources.lab$overlayOf(c.getTheme());
+            if (ov != null) Droid.res.overlay = ov;
+            try {
+                if (at.has("textColor")) { mTextColor = at.color("textColor", mTextColor); }
+                if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
+            } finally { if (ov != null) Droid.res.overlay = null; }
             Object st = at.resolved("textStyle");
             if (st != null) { String s1 = st.toString(); mBold = s1.contains("bold") || s1.equals("1") || s1.equals("3"); }
             Object ff = at.resolved("fontFamily");

@@ -88,8 +88,9 @@ public class TypedArray implements AutoCloseable {
     public int getIndexCount() { int n = 0; for (String v : mValues) if (v != null) n++; return n; }
     public int getIndex(int at) { int n = 0; for (int i = 0; i < mValues.length; i++) if (mValues[i] != null) { if (n == at) return i; n++; } return -1; }
     public Resources getResources() { return mRes; }
-    /** as Android: "@null" is no value (TYPE_NULL), so a style's "backgroundTint: @null" clears the tint instead of tinting with 0 */
-    public boolean hasValue(int i) { return i >= 0 && i < mValues.length && mValues[i] != null && !mValues[i].equals("@null"); }
+    /** as Android: "@null" and "@empty" are no value (TYPE_NULL), so a style's "backgroundTint: @null" clears the tint
+     *  instead of tinting with 0, and Material buttons' "android:background: @empty" leaves them their own shaped background */
+    public boolean hasValue(int i) { return i >= 0 && i < mValues.length && mValues[i] != null && !mValues[i].equals("@null") && !mValues[i].equals("@empty"); }
     public boolean hasValueOrEmpty(int i) { return i >= 0 && i < mValues.length && mValues[i] != null; }
     public CharSequence getText(int i) { Object v = res(i); if (v instanceof Map) { Object o = ((Map<?, ?>) v).get("other"); v = o == null ? null : Droid.res.resolve(o); } return v == null ? null : Res.unescape(v.toString()); }
     public String getString(int i) { CharSequence t = getText(i); return t == null ? null : t.toString(); }
