@@ -1,0 +1,4 @@
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="false" android:extractNativeLibs="true" android:fullBackupOnly="false" android:icon="@mipmap/icon" android:label="@string/app_name" android:largeHeap="true" android:name="chat.simplex.app.SimplexApp" android:supportsRtl="true" android:theme="@style/Theme.SimpleX">
+        <activity android:colorMode="wideColorGamut" android:configChanges="uiMode" android:exported="true" android:label="@string/app_name" android:launchMode="singleTask" android:name="chat.simplex.app.MainActivity" android:theme="@style/Theme.SimpleX" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>

@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appCategory="productivity" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:icon="@mipmap/ic_launcher" android:label="@string/app_launcher_name" android:localeConfig="@xml/_generated_res_locale_config" android:name="org.fossify.keyboard.App" android:roundIcon="@mipmap/ic_launcher" android:supportsRtl="true" android:theme="@style/AppTheme">
+        <activity android:exported="false" android:name="org.fossify.keyboard.activities.SplashActivity" android:theme="@style/SplashTheme"/>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_grey_black" android:name="org.fossify.keyboard.activities.SplashActivity.Grey_black" android:roundIcon="@mipmap/ic_launcher_grey_black" android:targetActivity="org.fossify.keyboard.activities.SplashActivity">
+            <intent-filter>

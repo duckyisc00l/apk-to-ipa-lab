@@ -1,0 +1,4 @@
+    <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:icon="@drawable/ic_mupdf" android:label="MuPDF viewer">
+        <activity android:exported="true" android:name="com.artifex.mupdf.viewer.app.LibraryActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>

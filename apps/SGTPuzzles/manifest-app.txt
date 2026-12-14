@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appCategory="game" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:backupAgent="name.boyle.chris.sgtpuzzles.BackupAgent" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:logo="@drawable/ic_ab_logo" android:roundIcon="@mipmap/ic_launcher_round">
+        <activity android:exported="true" android:name="name.boyle.chris.sgtpuzzles.SGTPuzzles" android:stateNotNeeded="true" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>

@@ -1,0 +1,4 @@
+    <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:hardwareAccelerated="@bool/useHardwareAcceleration" android:icon="@mipmap/audio_recorder_logo" android:label="@string/app_name" android:localeConfig="@xml/locales_config" android:name="com.dimowner.audiorecorder.ARApplication" android:roundIcon="@mipmap/audio_recorder_logo" android:supportsRtl="true" android:theme="@style/AppTheme">
+        <receiver android:exported="true" android:name="com.dimowner.audiorecorder.RecordingWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>

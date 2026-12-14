@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:defaultToDeviceProtectedStorage="true" android:directBootAware="true" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="@string/english_ime_name" android:localeConfig="@xml/locales_config" android:name="helium314.keyboard.latin.App" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true">
+        <service android:directBootAware="true" android:exported="true" android:label="@string/english_ime_name" android:name="helium314.keyboard.latin.LatinIME" android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>

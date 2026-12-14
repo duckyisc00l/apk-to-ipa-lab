@@ -1,0 +1,7 @@
+file mipmap-anydpi-v26/icon_default.xml 1536x1536
+  node adaptive-icon {}
+  ref @color/ic_launcher_background 1536x1536
+    colour @color/ic_launcher_background -> #a75cff
+    node inset {'android:drawable': '@drawable/ic_launcher_foreground', 'android:inset': '0.0%'}
+    ref @drawable/ic_launcher_foreground 1536x1536
+    file drawable-xxxhdpi/ic_launcher_foreground.png 1536x1536

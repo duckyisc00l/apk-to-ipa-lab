@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:localeConfig="@xml/_generated_res_locale_config" android:name="com.ammar.wallflow.WallFlowApplication" android:requestLegacyExternalStorage="true" android:supportsRtl="true" android:theme="@style/Theme.WallFlow">
+        <profileable android:shell="true"/>
+        <activity android:exported="true" android:launchMode="singleTop" android:name="com.ammar.wallflow.activities.main.MainActivity" android:theme="@style/Theme.WallFlow">
+            <intent-filter>

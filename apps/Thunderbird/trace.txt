@@ -1,0 +1,8 @@
+file mipmap-anydpi-v26/ic_launcher.xml 1536x1536
+  node adaptive-icon {}
+  ref @color/launcher_icon_background 1536x1536
+    colour @color/launcher_icon_background -> #f0f8ff
+    node inset {'android:drawable': '@drawable/ic_app_logo', 'android:inset': '22.000004%'}
+    ref @drawable/ic_app_logo 860x860
+    file drawable/ic_app_logo.xml 860x860
+      node vector {'android:height': '72.0dp', 'android:width': '72.0dp', 'android:viewportWidth': '1024.0', 'android:viewportHeight': '1024.0'}

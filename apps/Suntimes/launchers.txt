@@ -1,0 +1,4 @@
+<activity android:exported="false" android:name="com.forrestguice.suntimeswidget.ExceptionActivity" android:process=":crashreport" android:theme="@style/AppTheme.Dark"/
+<activity android:exported="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:name="com.forrestguice.suntimeswidget.SuntimesLaunchActivity"
+<activity android:banner="@mipmap/ic_banner" android:configChanges="keyboard|keyboardHidden|navigation" android:exported="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:name="com.forrestguice.suntimeswidget.SuntimesTvActivity" android:screenOrientation="landscape"
+<activity-alias android:enabled="@bool/def_app_alarms_showlauncher" android:exported="true" android:name="com.forrestguice.suntimeswidget.alarmclock.ui.AlarmClockActivityLauncher" android:targetActivity="com.forrestguice.suntimeswidget.alarmclock.ui.AlarmClockActivity"

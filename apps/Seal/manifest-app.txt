@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:localeConfig="@xml/_generated_res_locale_config" android:name="com.junkfood.seal.App" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true">
+        <activity android:exported="false" android:label="CrashReportActivity" android:name="com.junkfood.seal.CrashReportActivity" android:theme="@style/Theme.Seal"/>
+        <activity android:excludeFromRecents="true" android:exported="true" android:label="@string/title_activity_share" android:launchMode="singleInstance" android:name="com.junkfood.seal.QuickDownloadActivity" android:theme="@style/Theme.Seal.Dialog">
+            <intent-filter>

@@ -1,0 +1,4 @@
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:fullBackupContent="false" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:name="org.sufficientlysecure.keychain.KeychainApplication" android:theme="@style/Theme.Keychain.Light">
+        <receiver android:exported="true" android:name="org.sufficientlysecure.keychain.network.orbot.OrbotStatusReceiver">
+            <intent-filter>
+                <action android:name="org.torproject.android.intent.action.STATUS"/>

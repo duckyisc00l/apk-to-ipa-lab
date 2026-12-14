@@ -1,0 +1,4 @@
+    <application android:allowAudioPlaybackCapture="true" android:allowBackup="true" android:banner="@drawable/banner" android:extractNativeLibs="true" android:hasCode="true" android:icon="@mipmap/ic_launcher" android:isGame="true" android:label="@string/app_name" android:name="com.retroarch.playcore.RetroArchApplication" android:requestLegacyExternalStorage="true">
+        <activity android:exported="true" android:launchMode="singleInstance" android:name="com.retroarch.browser.mainmenu.MainMenuActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>

@@ -1,0 +1,9 @@
+file drawable-anydpi-v26/ic_launcher.xml 1536x1536
+  node adaptive-icon {}
+  ref @drawable/ic_launcher_background 1536x1536
+  file drawable/ic_launcher_background.xml 1536x1536
+    node shape {}
+    colour #ffffff -> #ffffff
+    node inset {'android:drawable': '@drawable/ic_coin', 'android:inset': '25.0%'}
+    ref @drawable/ic_coin 768x768
+    file drawable-xxxhdpi/ic_coin.png 768x768

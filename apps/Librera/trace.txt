@@ -1,0 +1,10 @@
+file mipmap-anydpi-v26/icon_pdf_pro.xml 1536x1536
+  node adaptive-icon {}
+  ref @drawable/bg_pdf_reader_pro 1536x1536
+  file drawable/bg_pdf_reader_pro.xml 1536x1536
+    node shape {'android:shape': 'rectangle'}
+    colour #2b549a -> #2b549a
+    colour #337ef7 -> #337ef7
+    node inset {'android:drawable': '@mipmap/adaptive_pdf_reader', 'android:inset': '23.000002%'}
+    ref @mipmap/adaptive_pdf_reader 829x829
+    file mipmap-xxxhdpi/adaptive_pdf_reader.png 829x829

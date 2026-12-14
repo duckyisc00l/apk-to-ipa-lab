@@ -1,0 +1,10 @@
+file mipmap-anydpi-v26/launcher.xml 1536x1536
+  node adaptive-icon {}
+  ref @drawable/launcher_background 1536x1536
+  file drawable/launcher_background.xml 1536x1536
+    node shape {'android:shape': 'rectangle'}
+    colour @color/launcher_background_color -> #f3f4f5
+    colour @color/splash_background_color -> #f8f9fa
+  ref @drawable/launcher_foreground 1536x1536
+  file drawable/launcher_foreground.xml 1536x1536
+    node vector {'android:height': '108.0dp', 'android:width': '108.0dp', 'android:viewportWidth': '28.575', 'android:viewportHeight': '28.575'}

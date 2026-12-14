@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:hasFragileUserData="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+        <activity android:exported="false" android:label="@string/title_activity_import_data" android:name="org.tuxpaint.ImportData" android:theme="@style/Theme.AppCompat"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name="org.tuxpaint.tuxpaintActivity">
+            <intent-filter>

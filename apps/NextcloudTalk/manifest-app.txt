@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:fullBackupContent="@xml/backup_config" android:icon="@mipmap/ic_launcher" android:label="@string/nc_app_name" android:largeHeap="true" android:name="com.nextcloud.talk.application.NextcloudTalkApplication" android:networkSecurityConfig="@xml/network_security_config" android:requestLegacyExternalStorage="true" android:supportsRtl="true" android:taskAffinity="" android:theme="@style/AppTheme.Launcher">
+        <meta-data android:name="android.max_aspect" android:value="10"/>
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc"/>
+        <activity android:exported="true" android:launchMode="singleTask" android:name="com.nextcloud.talk.activities.MainActivity" android:windowSoftInputMode="adjustResize">

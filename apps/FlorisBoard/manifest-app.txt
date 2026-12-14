@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/backup_rules" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/floris_app_icon" android:label="@string/floris_app_name" android:name="dev.patrickgold.florisboard.FlorisApplication" android:roundIcon="@mipmap/floris_app_icon_round" android:supportsRtl="true" android:theme="@style/FlorisAppTheme">
+        <profileable android:shell="true"/>
+        <service android:directBootAware="true" android:exported="true" android:label="@string/floris_app_name" android:name="dev.patrickgold.florisboard.FlorisImeService" android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>

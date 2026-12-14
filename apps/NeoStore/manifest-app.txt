@@ -1,0 +1,4 @@
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:icon="@mipmap/ic_launcher" android:label="@string/application_name" android:name="com.machiav3lli.fdroid.NeoApp" android:networkSecurityConfig="@xml/network_security_policy" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.Main.Amoled">
+        <activity android:alwaysRetainTaskState="true" android:exported="true" android:launchMode="singleTask" android:name="com.machiav3lli.fdroid.NeoActivity" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>

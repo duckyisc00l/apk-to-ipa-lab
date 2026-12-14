@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/backup_rules_31_higher" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:fullBackupContent="@xml/backup_rules_30_lower" android:hardwareAccelerated="true" android:hasFragileUserData="false" android:icon="@drawable/ic_launcher" android:label="@string/launcher_name" android:localeConfig="@xml/_generated_res_locale_config" android:name="de.dennisguse.opentracks.Startup" android:supportsRtl="true" android:theme="@style/DayNightDynamicTheme">
+        <activity android:exported="true" android:name="de.dennisguse.opentracks.publicapi.StartRecording" android:theme="@style/SplashTheme">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>

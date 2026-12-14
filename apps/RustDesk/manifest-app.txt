@@ -1,0 +1,4 @@
+    <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="RustDesk" android:name="com.carriez.flutter_hbb.MainApplication" android:roundIcon="@mipmap/ic_launcher" android:supportsRtl="true">
+        <receiver android:enabled="true" android:exported="true" android:name="com.carriez.flutter_hbb.BootReceiver">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>

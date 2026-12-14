@@ -1,0 +1,4 @@
+    <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="Lichess" android:name="android.app.Application" android:roundIcon="@mipmap/ic_launcher_round">
+        <meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_lichess_notification"/>
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false"/>

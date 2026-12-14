@@ -1,0 +1,4 @@
+    <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="@string/standalone_app_label" android:localeConfig="@xml/_generated_res_locale_config" android:name="com.android.calendar.CalendarApplication" android:requiredAccountType="*" android:taskAffinity="ws.xsoh.etar.task" android:theme="@style/Theme.Etar" android:usesCleartextTraffic="false">
+        <activity android:exported="true" android:launchMode="singleTask" android:name="com.android.calendar.AllInOneActivity" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>

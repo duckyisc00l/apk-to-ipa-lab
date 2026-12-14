@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:backupAgent="org.thoughtcrime.securesms.absbackup.SignalBackupAgent" android:enableOnBackInvokedCallback="false" android:extractNativeLibs="true" android:fullBackupOnly="false" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:name="org.thoughtcrime.securesms.ApplicationContext" android:resizeableActivity="true" android:supportsRtl="true" android:theme="@style/TextSecure.LightTheme">
+        <receiver android:exported="false" android:name="org.thoughtcrime.securesms.apkupdate.ApkUpdateRefreshListener">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>

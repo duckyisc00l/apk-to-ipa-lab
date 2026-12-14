@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appCategory="game" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:banner="@drawable/ic_banner" android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:isGame="true" android:label="@string/app_name" android:preserveLegacyExternalStorage="true" android:requestLegacyExternalStorage="true">
+        <meta-data android:name="android.max_aspect" android:value="2.4"/>
+        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|uiMode" android:exported="true" android:launchMode="singleTop" android:name="org.ppsspp.ppsspp.PpssppActivity" android:theme="@style/ppsspp_style">
+            <intent-filter>

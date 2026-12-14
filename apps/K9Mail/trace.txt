@@ -1,0 +1,8 @@
+file drawable-v26/ic_launcher.xml 1536x1536
+  node adaptive-icon {}
+  ref @color/launcher_icon_background 1536x1536
+    colour @color/launcher_icon_background -> #ffdae1
+    node inset {'android:drawable': '@drawable/ic_app_logo', 'android:inset': '23.000002%'}
+    ref @drawable/ic_app_logo 829x829
+    file drawable/ic_app_logo.xml 829x829
+      node vector {'android:height': '72.0dp', 'android:width': '72.0dp', 'android:viewportWidth': '192.0', 'android:viewportHeight': '192.0'}

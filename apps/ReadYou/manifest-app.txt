@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="false" android:extractNativeLibs="false" android:icon="@mipmap/ic_launcher" android:label="@string/read_you" android:localeConfig="@xml/_generated_res_locale_config" android:name="me.ash.reader.infrastructure.android.AndroidApp" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.Reader" android:usesCleartextTraffic="true">
+        <activity android:exported="false" android:name="me.ash.reader.ui.widget.WidgetConfigActivity" android:theme="@style/Theme.Reader">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>

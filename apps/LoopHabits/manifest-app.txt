@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:backupAgent="org.isoron.uhabits.HabitsBackupAgent" android:extractNativeLibs="false" android:icon="@mipmap/ic_launcher" android:label="@string/main_activity_title" android:localeConfig="@xml/locales_config" android:name="org.isoron.uhabits.HabitsApplication" android:supportsRtl="true" android:theme="@style/AppBaseTheme">
+        <activity android:exported="true" android:name="org.isoron.uhabits.activities.habits.edit.EditHabitActivity">
+            <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".activities.habits.list.ListHabitsActivity"/>
+        </activity>

@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:backupAgent="org.adaway.model.backup.AppBackupAgent" android:extractNativeLibs="true" android:fullBackupOnly="false" android:icon="@mipmap/icon" android:label="@string/app_name" android:name="org.adaway.AdAwayApplication" android:networkSecurityConfig="@xml/network_security_config" android:supportsRtl="true" android:theme="@style/Theme.AdAway">
+        <activity android:exported="true" android:launchMode="singleTop" android:name="org.adaway.ui.home.HomeActivity" android:theme="@style/Theme.AdAway.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>

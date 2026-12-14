@@ -1,0 +1,4 @@
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:extractNativeLibs="true" android:fullBackupContent="@xml/backup_descriptor" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:name="org.gateshipone.malp.application.MalpApplication" android:supportsRtl="true" android:theme="@style/AppTheme.orange" android:usesCleartextTraffic="true">
+        <activity android:exported="true" android:name="org.gateshipone.malp.application.activities.MainActivity" android:theme="@style/Theme.App.Starting" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
