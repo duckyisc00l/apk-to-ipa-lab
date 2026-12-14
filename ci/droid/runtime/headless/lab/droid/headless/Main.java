@@ -78,6 +78,13 @@ public final class Main {
         StringBuilder head = new StringBuilder("SUMMARY: ").append(ok ? "PASS" : "FAIL").append(crashed ? " (app errors logged)" : "").append("\n\n## Steps\n").append(md);
         head.append("\n## Missing Android features hit\n");
         for (String l : be.log) if (l.startsWith("droid-missing")) head.append("- ").append(l.substring(15)).append('\n');
+        // every error's first line, even when it scrolled out of the log tail below (DuckDuckGo's did)
+        if (crashed) {
+            head.append("\n## App errors (first line of each)\n");
+            java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<String>();
+            for (String l : be.log) if (l.startsWith("droid-crash") || l.startsWith("E/ComposeInternal: Error was captured")) { String f = l.split("\n", 2)[0]; if (f.length() > 300) f = f.substring(0, 300); seen.add(f); }
+            int n = 0; for (String f : seen) { if (++n > 30) { head.append("- …and ").append(seen.size() - 30).append(" more\n"); break; } head.append("- ").append(f).append('\n'); }
+        }
         head.append(smooth);
         head.append("\n## Notes (system actions)\n"); for (String n : be.notes) head.append("- ").append(n).append('\n');
         head.append("\n## Log (last 200 lines)\n```\n");
