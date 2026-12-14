@@ -240,6 +240,8 @@ public class Camera {
         Av.Camera c = mCam; if (c == null) return;
         String flash = mParams.getFlashMode();
         if (mInfo.flash) c.setTorch(Parameters.FLASH_MODE_TORCH.equals(flash));
+        c.setPhotoRotation(mParams.getInt("rotation"));
+        c.setPhotoFlash(!mInfo.flash || flash == null ? 0 : flash.equals(Parameters.FLASH_MODE_ON) ? 2 : flash.equals(Parameters.FLASH_MODE_AUTO) || flash.equals(Parameters.FLASH_MODE_RED_EYE) ? 1 : 0);
         List<Integer> r = mParams.getZoomRatios();
         int z = mParams.getZoom();
         if (r != null && z >= 0 && z < r.size()) c.setZoom(r.get(z) / 100f);

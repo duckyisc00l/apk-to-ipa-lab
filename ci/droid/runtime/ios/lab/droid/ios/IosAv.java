@@ -475,7 +475,16 @@ final class IosAv implements Av {
                     }
                 };
                 keep = del;
-                try { pout.capturePhotoWithSettings(new AVCapturePhotoSettings(fmt), del); }
+                try {
+                    AVCapturePhotoSettings ps = new AVCapturePhotoSettings(fmt);
+                    AVCaptureFlashMode fm = flashMode == 2 ? AVCaptureFlashMode.On : flashMode == 1 ? AVCaptureFlashMode.Auto : AVCaptureFlashMode.Off;
+                    NSArray<NSNumber> ok = pout.getSupportedFlashModes();
+                    boolean can = false; if (ok != null) for (NSNumber n : ok) if (n.longValue() == fm.value()) can = true;
+                    if (can) ps.setFlashMode(fm);
+                    int rot = rotation; AVCaptureConnection pc = pout.getConnection(AVMediaType.Video);
+                    if (rot >= 0 && pc != null && pc.supportsVideoOrientation()) pc.setVideoOrientation(orientation(rot));   // the photo's EXIF says which way is up, as the app asked
+                    pout.capturePhotoWithSettings(ps, del);
+                }
                 catch (Throwable t) { failed.failed(String.valueOf(t)); }
             } });
         }
@@ -483,6 +492,15 @@ final class IosAv implements Av {
             if (dev == null) return;
             try { if (dev.lockForConfiguration()) { try { r.run(); } finally { dev.unlockForConfiguration(); } } } catch (Throwable t) { Droid.log("av: camera setting: " + t); }
         } }); }
+        volatile int flashMode, rotation = -1;
+        public void setPhotoFlash(int mode) { flashMode = mode; }
+        public void setPhotoRotation(int degrees) { rotation = degrees; }
+        /** Android's photo rotation (from the sensor: back 90, front 270 in portrait) as the way the phone is held */
+        private AVCaptureVideoOrientation orientation(int rot) {
+            int held = ci.front ? (rot - 270 + 360) % 360 : (90 - rot + 360) % 360;
+            return held == 90 ? AVCaptureVideoOrientation.LandscapeRight : held == 180 ? AVCaptureVideoOrientation.PortraitUpsideDown
+                : held == 270 ? AVCaptureVideoOrientation.LandscapeLeft : AVCaptureVideoOrientation.Portrait;
+        }
         public void setTorch(final boolean on) { configure(new Runnable() { public void run() { if (dev.hasTorch()) dev.setTorchMode(on ? AVCaptureTorchMode.On : AVCaptureTorchMode.Off); } }); }
         public void setZoom(final float r) { configure(new Runnable() { public void run() { dev.setVideoZoomFactor(Math.max(1, Math.min(r, dev.getMaxAvailableVideoZoomFactor()))); } }); }
         public void focus(final float x, final float y) { configure(new Runnable() { public void run() {
