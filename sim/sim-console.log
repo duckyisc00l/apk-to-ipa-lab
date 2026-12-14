@@ -1,0 +1,423 @@
+2026-12-14 22:17:55.829 AnarchRE[20220:57769] perf: probe on
+2026-12-14 22:17:55.967 AnarchRE[20220:57769] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: JNI_OnLoad libSDL3.so -> 0x10004
+lx: 2 translated libraries started
+2026-12-14 22:17:56.111 AnarchRE[20220:57805] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-14 22:17:56.111 AnarchRE[20220:57805] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-14 22:17:56.114 AnarchRE[20220:57805] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@aea5f90)
+2026-12-14 22:17:56.116 AnarchRE[20220:57805] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@aea5b70)
+2026-12-14 22:17:56.121 AnarchRE[20220:57769] droid: start dev.serwin.AnarchRE density 2.0 screen 750x1294
+2026-12-14 22:17:56.126 AnarchRE[20220:57769] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-14 22:17:56.183 AnarchRE[20220:57805] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-14 22:17:56.184 AnarchRE[20220:57805] netcheck: KeyStore BKS ok (0 entries)
+2026-12-14 22:17:56.232 AnarchRE[20220:57769] V/SDL: Manufacturer: Apple
+2026-12-14 22:17:56.232 AnarchRE[20220:57769] V/SDL: Device: iphone
+2026-12-14 22:17:56.232 AnarchRE[20220:57769] V/SDL: Model: iPhone
+2026-12-14 22:17:56.232 AnarchRE[20220:57769] V/SDL: onCreate()
+V/SDL: nativeSetupJNI()
+V/SDL: AUDIO nativeSetupJNI()
+V/SDL: CONTROLLER nativeSetupJNI()
+2026-12-14 22:17:56.243 AnarchRE[20220:57769] V/SDL: onStart()
+2026-12-14 22:17:56.243 AnarchRE[20220:57769] V/SDL: onResume()
+2026-12-14 22:17:56.243 AnarchRE[20220:57769] V/SDL: onWindowFocusChanged(): true
+2026-12-14 22:17:56.266 AnarchRE[20220:57769] V/SDL: surfaceCreated()
+2026-12-14 22:17:56.266 AnarchRE[20220:57769] V/SDL: surfaceChanged()
+2026-12-14 22:17:56.266 AnarchRE[20220:57769] V/SDL: Window size: 750x1294
+2026-12-14 22:17:56.266 AnarchRE[20220:57769] V/SDL: Device size: 750x1294
+2026-12-14 22:17:56.267 AnarchRE[20220:57769] perf: first frame 7033 ms after launch, 440 ms after main()
+V/SDL: nativeInitSDLThread() 1 time
+2026-12-14 22:17:56.301 AnarchRE[20220:57818] V/SDL: Running main function SDL_main from library /Users/runner/Library/Developer/CoreSimulator/Devices/9D39DA08-3FFF-4766-BBDA-E978A907991C/data/Containers/Bundle/Application/42254B07-94E9-4688-84AE-07F6F315A9C6/AnarchRE.app/droid/libmain.so
+2026-12-14 22:17:56.309 AnarchRE[20220:57818] V/hidapi: initialize(true, false)
+2026-12-14 22:17:56.311 AnarchRE[20220:57818] V/SDL: setOrientation() requestedOrientation=13 width=750 height=1294 resizable=true hint=
+2026-12-14 22:17:56.418 AnarchRE[20220:57805] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-14 22:17:56.489 AnarchRE[20220:57814] perf: warmed the main font in 493 ms (background)
+W/lx: GL function eglQueryDevicesEXT isn't on this device
+W/lx: GL function eglGetPlatformDisplayEXT isn't on this device
+W/lx: GL function eglWaitSyncKHR isn't on this device
+2026-12-14 22:17:56.833 AnarchRE[20220:57818] V/SDL: setOrientation() requestedOrientation=13 width=800 height=600 resizable=true hint=
+I/SDL/APP: pixel format wanted SDL_PIXELFORMAT_RGBA8888 (1), got SDL_PIXELFORMAT_RGBA8888 (1)
+pixel format wanted SDL_PIXELFORMAT_RGBA8888 (1), got SDL_PIXELFORMAT_RGBA8888 (1)
+I/SDL/APP: Low latency audio enabled
+Low latency audio enabled
+2026-12-14 22:17:57.220 AnarchRE[20220:57769] perf: 1 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 33.1 ms, runtime work 1590 us avg, 1590 us max | so far 1 s drawing, 3 stalls, 0 over 50 ms, longest 33.1 ms, work max 1590 us
+I/SDL/APP: initializing game
+initializing game
+I/SDL/APP: computing average texture colors
+computing average texture colors
+I/SDL/APP: loading game data
+loading game data
+I/SDL/APP: ANDROID: Parsing APK file '/Users/runner/Library/Developer/CoreSimulator/Devices/9D39DA08-3FFF-4766-BBDA-E978A907991C/data/Containers/Bundle/Application/42254B07-94E9-4688-84AE-07F6F315A9C6/AnarchRE.app/droid/base.apk' ...
+ANDROID: Parsing APK file '/Users/runner/Library/Developer/CoreSimulator/Devices/9D39DA08-3FFF-4766-BBDA-E978A907991C/data/Containers/Bundle/Application/42254B07-94E9-4688-84AE-07F6F315A9C6/AnarchRE.app/droid/base.apk' ...
+I/SDL/APP: settings loaded
+settings loaded
+I/SDL/APP: changing game state
+changing game state
+I/SDL/APP: changing game state
+changing game state
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+2026-12-14 22:17:59.235 AnarchRE[20220:57769] perf: text input warmed in 92 ms
+2026-12-14 22:17:59.241 AnarchRE[20220:57769] perf: stall 102 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 102 ms
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+2026-12-14 22:18:01.338 AnarchRE[20220:57814] perf: warmed fallback fonts in 1336 ms (background), each ms: 1002 120 53 35 8 45 0 7 23 19 1 10 2 1 0 1 0 0
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
+I/SDL/APP: failed to reach target FPS! consider setting a lower value
+failed to reach target FPS! consider setting a lower value
