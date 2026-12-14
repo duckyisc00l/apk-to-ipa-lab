@@ -70,6 +70,21 @@ public interface Av {
         void close();
     }
     interface Failure { void failed(String why); }
+
+    // ---- video recording ----
+    /** camera frames into a video file (H.264 in MP4), with the microphone's sound when asked */
+    interface VideoWriter {
+        /** copy one frame in (the frame is only valid during the call); the first frame sets the video's size */
+        void frame(Frame f);
+        void pause();
+        void resume();
+        /** finish the file; done runs (any thread) once it is complete, with null or what went wrong */
+        void finish(Failure done);
+        void release();
+    }
+    /** null when the platform can't write video; rotation is the player's turn in degrees (MediaRecorder.setOrientationHint) */
+    VideoWriter openVideoWriter(String path, int fps, int bitRate, boolean sound, int rotation);
+
     CameraInfo[] cameras();
     /** opened tells the camera is ready (main thread); failed when it can't open (no permission, busy) */
     Camera openCamera(String id, Runnable opened, Failure failed);

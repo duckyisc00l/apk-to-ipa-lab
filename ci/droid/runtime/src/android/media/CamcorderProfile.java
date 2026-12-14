@@ -1,7 +1,7 @@
 package android.media;
 
 /**
- * Video recording presets. Profiles exist only where the runtime can record video (MediaRecorder.lab$videoFactory);
+ * Video recording presets. Profiles exist only where the runtime can record video (Av.openVideoWriter);
  * sizes are the ones iPhone cameras record (480p, 720p, 1080p, 4K), H.264 with AAC sound in MPEG-4.
  */
 public class CamcorderProfile {
@@ -22,12 +22,14 @@ public class CamcorderProfile {
             default: return null;   // CIF, QCIF, QVGA, 4K and high-speed modes aren't offered
         }
     }
+    private static Boolean sCan;
+    private static synchronized boolean can() { if (sCan == null) sCan = MediaRecorder.lab$canRecordVideo(); return sCan; }
     public static boolean hasProfile(int quality) { return hasProfile(0, quality); }
-    public static boolean hasProfile(int cameraId, int quality) { return MediaRecorder.lab$videoFactory != null && size(quality) != null; }
+    public static boolean hasProfile(int cameraId, int quality) { return can() && size(quality) != null; }
     public static CamcorderProfile get(int quality) { return get(0, quality); }
     public static CamcorderProfile get(int cameraId, int quality) {
         int[] s = size(quality);
-        if (s == null || MediaRecorder.lab$videoFactory == null) throw new RuntimeException("no camcorder profile for quality " + quality);
+        if (s == null || !can()) throw new RuntimeException("no camcorder profile for quality " + quality);
         CamcorderProfile p = new CamcorderProfile();
         p.quality = quality; p.videoFrameWidth = s[0]; p.videoFrameHeight = s[1];
         p.videoBitRate = s[0] * s[1] * 6;   // about 12 Mbit/s at 1080p, like the iPhone camera

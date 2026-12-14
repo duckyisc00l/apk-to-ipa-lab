@@ -372,8 +372,51 @@ public class MainActivity extends Activity {
                 say("mediarecorder: recording is " + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION) + " ms");
                 r.release();
             } catch (Throwable t) { say("mediarecorder crashed: " + t); }
-            next(new Runnable() { public void run() { say("all checks done"); } }, 200);
+            next(new Runnable() { public void run() { video(); } }, 200);
         }}, "record").start();
+    }
+
+    /** video recording: the old camera API's preview into MediaRecorder (camera source) for 2 s, then the file is read back */
+    private void video() {
+        try {
+            final long t0 = SystemClock.uptimeMillis();
+            final android.hardware.Camera cam = android.hardware.Camera.open();
+            cam.setPreviewTexture(new android.graphics.SurfaceTexture(0));
+            cam.startPreview();
+            new Thread(new Runnable() { public void run() {
+                try {
+                    Thread.sleep(500);
+                    cam.unlock();
+                    final java.io.File f = new java.io.File(getCacheDir(), "clip.mp4");
+                    android.media.MediaRecorder mr = new android.media.MediaRecorder();
+                    mr.setCamera(cam);
+                    mr.setAudioSource(android.media.MediaRecorder.AudioSource.CAMCORDER);
+                    mr.setVideoSource(android.media.MediaRecorder.VideoSource.CAMERA);
+                    boolean hd = android.media.CamcorderProfile.hasProfile(0, android.media.CamcorderProfile.QUALITY_720P);
+                    say("videorecord: 720p profile " + hd);
+                    mr.setProfile(android.media.CamcorderProfile.get(hd ? android.media.CamcorderProfile.QUALITY_720P : android.media.CamcorderProfile.QUALITY_HIGH));
+                    mr.setOutputFile(f.getAbsolutePath());
+                    mr.prepare();
+                    long t1 = SystemClock.uptimeMillis();
+                    mr.start();
+                    say("videorecord: started in " + (SystemClock.uptimeMillis() - t1) + " ms");
+                    Thread.sleep(2000);
+                    long t2 = SystemClock.uptimeMillis();
+                    mr.stop(); mr.release();
+                    say("videorecord: file " + f.length() + " bytes, stop took " + (SystemClock.uptimeMillis() - t2) + " ms");
+                    try {
+                        android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
+                        r.setDataSource(f.getAbsolutePath());
+                        say("videorecord: clip " + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) + "x"
+                            + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT) + ", "
+                            + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION) + " ms");
+                        r.release();
+                    } catch (Throwable t) { say("videorecord: can't read the clip back: " + t); }
+                } catch (Throwable t) { say("videorecord crashed: " + t); }
+                runOnUiThread(new Runnable() { public void run() { cam.release(); } });
+                next(new Runnable() { public void run() { say("all checks done"); } }, 200);
+            }}, "video").start();
+        } catch (Throwable t) { say("videorecord crashed: " + t); next(new Runnable() { public void run() { say("all checks done"); } }, 200); }
     }
     private void decode(Surface out, long t0) {
         android.media.MediaExtractor x = new android.media.MediaExtractor();

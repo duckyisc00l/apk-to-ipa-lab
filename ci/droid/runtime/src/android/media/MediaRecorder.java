@@ -5,14 +5,15 @@ import java.io.File;
 import java.io.FileDescriptor;
 import java.io.IOException;
 import lab.droid.Audio;
+import lab.droid.Av;
 import lab.droid.Droid;
 import lab.droid.FdFiles;
 
 /**
  * Recording sound to a file (voice notes, dictaphones, messaging apps). The platform records AAC: on iPhone through
  * AVAudioRecorder, which asks the person for the microphone the first time. AMR and other old voice formats are
- * written as AAC too (every player on iPhone and Android reads it). Video sources are recorded by lab$video when the
- * platform has a video writer; otherwise prepare says so with an IOException, as Android does for an unsupported setup.
+ * written as AAC too (every player on iPhone and Android reads it). Video comes from the camera (camera2 sends frames
+ * to getSurface(); the old camera API is recorded while it streams) into the platform's video writer, H.264 in MP4.
  */
 public class MediaRecorder {
     public static final class AudioSource {
@@ -40,25 +41,28 @@ public class MediaRecorder {
     private long mMaxBytes;
     private String mPath;
     private Audio.Recorder mAudio;
-    private Video mVideo;
     private boolean mPrepared, mStarted, mPaused;
     private int mGen;
     private OnInfoListener mOnInfo; private OnErrorListener mOnError;
     Object lab$camera;   // android.hardware.Camera given with setCamera, for the camera's own video source
 
-    /** a video recording in progress (made by the camera code: camera2 surfaces or the old camera's frames) */
-    public interface Video {
-        Surface surface();
-        void start();
-        void pause();
-        void resume();
-        /** done runs once the file is complete */
-        void stop();
-        void release();
+    /** camera frames for the video writer: camera2 sends them to getSurface(), the old camera API while recording */
+    private final class Frames implements lab.droid.Av.Frames, lab.droid.FrameTarget {
+        public void frame(lab.droid.Av.Frame f) { Av.VideoWriter w = mWriter; if (w != null && mStarted && !mPaused) w.frame(f); }
+        public int width() { return mVw; }
+        public int height() { return mVh; }
     }
-    /** the platform's way to record video: null when it has none (the runtime installs one where it can) */
-    public interface VideoFactory { Video open(MediaRecorder r, String path, int width, int height, int fps, int bitRate, boolean withSound, int orientationHint) throws IOException; }
-    public static VideoFactory lab$videoFactory;
+    private Av.VideoWriter mWriter;
+    private final Frames mFrames = new Frames();
+    private Surface mSurface;
+
+    /** whether this device can record video at all (CamcorderProfile asks) */
+    static boolean lab$canRecordVideo() {
+        Av.VideoWriter w = Droid.be.av().openVideoWriter(new File(System.getProperty("java.io.tmpdir", "/tmp"), "probe.mp4").getAbsolutePath(), 30, 0, false, 0);
+        if (w == null) return false;
+        w.release();
+        return true;
+    }
 
     public MediaRecorder() {}
     public MediaRecorder(android.content.Context c) {}
@@ -113,8 +117,10 @@ public class MediaRecorder {
         if (mPath == null) throw new IOException("No valid output file");
         if (mAudioSource < 0 && mVideoSource < 0) throw new IllegalStateException("no audio or video source set");
         if (mVideoSource >= 0) {
-            if (lab$videoFactory == null) throw new IOException("video recording is not available on this device yet");
-            mVideo = lab$videoFactory.open(this, mPath, mVw, mVh, mFps, mVideoBitRate > 0 ? mVideoBitRate : mVw * mVh * 4, mAudioSource >= 0, mOrientation);
+            mWriter = Droid.be.av().openVideoWriter(mPath, mFps, mVideoBitRate, mAudioSource >= 0, mOrientation);
+            if (mWriter == null) throw new IOException("video recording is not available on this device");
+            if (mVideoSource == VideoSource.SURFACE) mSurface = Surface.lab$forReader(mFrames);
+            else if (!(lab$camera instanceof android.hardware.Camera)) Droid.log("MediaRecorder: camera video source without setCamera: the next camera that streams is recorded");
         } else {
             int rate = mRate > 0 ? mRate : mAudioEncoder == AudioEncoder.AMR_NB || mFormat == OutputFormat.AMR_NB ? 8000 : mAudioEncoder == AudioEncoder.AMR_WB || mFormat == OutputFormat.AMR_WB ? 16000 : 44100;
             if (mAudioEncoder == AudioEncoder.AMR_NB || mAudioEncoder == AudioEncoder.AMR_WB || mAudioEncoder == AudioEncoder.OPUS || mAudioEncoder == AudioEncoder.VORBIS)
@@ -126,14 +132,14 @@ public class MediaRecorder {
     }
     public Surface getSurface() {
         if (!mPrepared) throw new IllegalStateException("getSurface called before prepare");
-        if (mVideoSource != VideoSource.SURFACE || mVideo == null) throw new IllegalStateException("getSurface needs the surface video source");
-        return mVideo.surface();
+        if (mVideoSource != VideoSource.SURFACE || mSurface == null) throw new IllegalStateException("getSurface needs the surface video source");
+        return mSurface;
     }
     public void start() {
         if (!mPrepared || mStarted) throw new IllegalStateException("start called in an invalid state");
-        if (mVideo != null) mVideo.start();
-        else if (!mAudio.start()) throw new RuntimeException("start failed.");
+        if (mWriter == null && !mAudio.start()) throw new RuntimeException("start failed.");
         mStarted = true; mPaused = false;
+        if (mWriter != null && mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.listen(lab$camera, mFrames);
         final int gen = ++mGen;
         if (mMaxMs > 0) Droid.be.post(new Runnable() { public void run() {
             if (gen != mGen || !mStarted) return;
@@ -147,25 +153,39 @@ public class MediaRecorder {
         if (!mStarted) throw new IllegalStateException("pause called before start");
         if (mPaused) return;
         mPaused = true;
-        if (mVideo != null) mVideo.pause(); else mAudio.pause();
+        if (mWriter != null) mWriter.pause(); else mAudio.pause();
     }
     public void resume() {
         if (!mStarted) throw new IllegalStateException("resume called before start");
         if (!mPaused) return;
         mPaused = false;
-        if (mVideo != null) mVideo.resume(); else mAudio.resume();
+        if (mWriter != null) mWriter.resume(); else mAudio.resume();
     }
     public void stop() {
         if (!mStarted) throw new IllegalStateException("stop called before start");
         mStarted = false; mGen++;
-        if (mVideo != null) mVideo.stop(); else mAudio.stop();
+        if (mWriter != null) {
+            if (mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.listen(lab$camera, null);
+            // Android's stop returns with the file complete: wait for the writer (it finishes off the main thread)
+            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+            final String[] why = { null };
+            mWriter.finish(new Av.Failure() { public void failed(String w) { why[0] = w; done.countDown(); } });
+            try { done.await(10, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) {}
+            mWriter = null;
+            mPrepared = false;
+            if (why[0] != null) { Droid.log("MediaRecorder: " + why[0]); throw new RuntimeException("stop failed."); }
+            return;
+        }
+        mAudio.stop();
         mPrepared = false;
     }
     public void reset() {
         if (mStarted) try { stop(); } catch (RuntimeException e) {}
         if (mAudio != null) mAudio.release();
-        if (mVideo != null) mVideo.release();
-        mAudio = null; mVideo = null; mPrepared = mStarted = mPaused = false;
+        if (mWriter != null) mWriter.release();
+        if (mVideoSource >= 0 && mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.listen(lab$camera, null);
+        if (mSurface != null) mSurface.release();
+        mAudio = null; mWriter = null; mSurface = null; mPrepared = mStarted = mPaused = false;
         mAudioSource = mVideoSource = -1; mFormat = OutputFormat.DEFAULT; mAudioEncoder = AudioEncoder.DEFAULT; mVideoEncoder = VideoEncoder.DEFAULT;
         mRate = 0; mChannels = 1; mAudioBitRate = mVideoBitRate = 0; mFps = 30; mVw = 1280; mVh = 720; mOrientation = 0; mMaxMs = 0; mMaxBytes = 0; mPath = null; lab$camera = null;
     }
@@ -181,5 +201,5 @@ public class MediaRecorder {
         final OnErrorListener l = mOnError;
         if (l != null) Droid.be.post(new Runnable() { public void run() { l.onError(MediaRecorder.this, MEDIA_RECORDER_ERROR_UNKNOWN, 0); } }, 0);
     }
-    @Override protected void finalize() throws Throwable { try { if (mAudio != null) mAudio.release(); if (mVideo != null) mVideo.release(); } finally { super.finalize(); } }
+    @Override protected void finalize() throws Throwable { try { if (mAudio != null) mAudio.release(); if (mWriter != null) mWriter.release(); } finally { super.finalize(); } }
 }

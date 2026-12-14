@@ -1,5 +1,6 @@
 package lab.droid.ios;
 
+import java.io.File;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -195,6 +196,123 @@ final class IosAv implements Av {
     }
 
     /** the test pattern shown in a layer, as images about 30 times a second */
+    public VideoWriter openVideoWriter(String path, int fps, int bitRate, boolean sound, int rotation) { return new IWriter(path, fps, bitRate, sound, rotation); }
+
+    /**
+     * Video recording: frames go through AVAssetWriter (H.264 in MP4, the size of the first frame) while AVAudioRecorder
+     * records the microphone beside it; on finish the two are put together without re-encoding (passthrough export).
+     */
+    static final class IWriter implements VideoWriter {
+        final File out, video, sound; final int fps, bitRate, rotation;
+        IosAudio.IRecorder mic;
+        AVAssetWriter w; AVAssetWriterInput in; AVAssetWriterInputPixelBufferAdaptor ad;
+        long t0 = -1, pausedAt = -1, pausedTotal, lastPts = -1; int frames, dropped; boolean paused, failed, finished;
+        IWriter(String path, int fps, int bitRate, boolean withSound, int rotation) {
+            out = new File(path); this.fps = fps > 0 ? fps : 30; this.bitRate = bitRate; this.rotation = rotation;
+            video = withSound ? new File(out.getParentFile(), out.getName() + ".video.mp4") : out;
+            sound = withSound ? new File(out.getParentFile(), out.getName() + ".sound.m4a") : null;
+            if (withSound) {
+                try { sound.delete(); mic = new IosAudio.IRecorder(sound.getAbsolutePath(), 44100, 1, 128000); }
+                catch (Throwable t) { Droid.log("av: video sound: " + t); mic = null; }
+            }
+        }
+        private boolean setup(int width, int height) {
+            video.delete(); out.delete();
+            try { w = new AVAssetWriter(new NSURL(video), AVFileType.MPEG4.value().toString()); }
+            catch (NSErrorException e) { Droid.log("av: video writer: " + e.getError()); return false; }
+            AVVideoSettings vs = new AVVideoSettings().setCodec(AVVideoCodecType.AVVideoCodecTypeH264).setWidth(width).setHeight(height);
+            AVVideoCompressionSettings cs = new AVVideoCompressionSettings().setAverageBitRate(bitRate > 0 ? bitRate : width * height * 6).setMaxKeyFrameInterval(fps);
+            vs.set(new NSString("AVVideoCompressionPropertiesKey"), cs.getDictionary());
+            in = new AVAssetWriterInput(AVMediaType.Video, vs);
+            in.setExpectsMediaDataInRealTime(true);
+            if (rotation % 360 != 0) in.setTransform(CGAffineTransform.createRotation(rotation * Math.PI / 180));
+            ad = new AVAssetWriterInputPixelBufferAdaptor(in, new org.robovm.apple.corevideo.CVPixelBufferAttributes()
+                .setPixelFormatType(CVPixelFormatType._420YpCbCr8BiPlanarFullRange).setWidth(width).setHeight(height));
+            if (!w.canAddInput(in)) { Droid.log("av: video writer refused " + width + "x" + height); return false; }
+            w.addInput(in);
+            if (!w.startWriting()) { Droid.log("av: video writer: " + w.getError()); return false; }
+            w.startSession(CMTime.Zero());
+            Droid.log("av: recording " + width + "x" + height + " at " + fps + " fps" + (mic != null ? " with sound" : ""));
+            return true;
+        }
+        public synchronized void frame(Frame f) {
+            if (failed || finished || paused) return;
+            int width = f.width & ~1, height = f.height & ~1;
+            if (w == null && !(failed = !setup(width, height))) { t0 = System.nanoTime(); if (mic != null && !mic.start()) Droid.log("av: microphone did not start; video without sound"); }
+            if (failed) return;
+            long pts = System.nanoTime() - t0 - pausedTotal;
+            if (pts <= lastPts) return;
+            if (!in.isReadyForMoreMediaData()) { dropped++; return; }
+            org.robovm.apple.corevideo.CVPixelBufferPool pool = ad.getPixelBufferPool();
+            CVPixelBuffer pb = pool != null ? pool.createPixelBuffer() : CVPixelBuffer.create(width, height, CVPixelFormatType._420YpCbCr8BiPlanarFullRange, null);
+            if (pb == null) { dropped++; return; }
+            pb.lockBaseAddress(new CVPixelBufferLockFlags(0));
+            try {
+                int yr = (int) pb.getBytesPerRowOfPlane(0), uvr = (int) pb.getBytesPerRowOfPlane(1);
+                ByteBuffer dy = VM.newDirectByteBuffer(pb.getBaseAddressOfPlane(0).getHandle(), (long) yr * height);
+                ByteBuffer duv = VM.newDirectByteBuffer(pb.getBaseAddressOfPlane(1).getHandle(), (long) uvr * (height / 2));
+                ByteBuffer sy = f.y.duplicate();
+                for (int r = 0; r < height; r++) {
+                    sy.limit(Math.min(sy.capacity(), r * f.yRow + width)); sy.position(r * f.yRow);
+                    dy.position(r * yr); dy.put(sy);
+                }
+                ByteBuffer su = f.u, sv = f.v;
+                byte[] row = new byte[width];
+                for (int r = 0; r < height / 2; r++) {
+                    int base = r * f.uvRow;
+                    for (int x = 0, o = 0; x < width / 2; x++, o += 2) { int k = base + x * f.uvPixel; row[o] = su.get(k); row[o + 1] = sv.get(k); }
+                    duv.position(r * uvr); duv.put(row, 0, width);
+                }
+            } catch (Throwable t) { Droid.log("av: video frame: " + t); }
+            finally { pb.unlockBaseAddress(new CVPixelBufferLockFlags(0)); }
+            if (ad.appendPixelBuffer(pb, CMTime.create(pts / 1e9, 600))) { frames++; lastPts = pts; }
+            else { Droid.log("av: video writer: " + w.getError()); failed = true; }
+        }
+        public synchronized void pause() { if (!paused) { paused = true; pausedAt = System.nanoTime(); if (mic != null) mic.pause(); } }
+        public synchronized void resume() { if (paused) { paused = false; if (t0 >= 0) pausedTotal += System.nanoTime() - pausedAt; if (mic != null) mic.resume(); } }
+        public void finish(final Failure done) {
+            synchronized (this) {
+                if (finished) return;
+                finished = true;
+                if (mic != null) mic.stop();
+                if (w == null) { done.failed("no camera frames were recorded"); return; }
+                in.markAsFinished();
+            }
+            final long secs = (lastPts < 0 ? 0 : lastPts) / 1000000;
+            w.finishWriting(new Runnable() { public void run() {
+                if (w.getStatus() != AVAssetWriterStatus.Completed) { done.failed("video writer: " + w.getError()); return; }
+                Droid.log("av: recorded " + frames + " frames in " + secs + " ms" + (dropped > 0 ? ", " + dropped + " dropped while the encoder was busy" : ""));
+                if (sound == null || mic == null || !sound.isFile()) { if (sound != null) { video.renameTo(out); } done.failed(null); return; }
+                merge(done);
+            }});
+        }
+        private void merge(final Failure done) {
+            try {
+                AVURLAsset va = new AVURLAsset(new NSURL(video), null), aa = new AVURLAsset(new NSURL(sound), null);
+                AVMutableComposition comp = new AVMutableComposition();
+                AVAssetTrack vt = va.getTracksWithType(AVMediaType.Video).first();
+                CMTime len = va.getDuration();
+                AVMutableCompositionTrack cv = comp.addMutableTrack(AVMediaType.Video, 0);
+                cv.insertTimeRange(new CMTimeRange(CMTime.Zero(), len), vt, CMTime.Zero());
+                cv.setPreferredTransform(vt.getPreferredTransform());
+                NSArray<AVAssetTrack> at = aa.getTracksWithType(AVMediaType.Audio);
+                if (at.size() > 0) {
+                    CMTime alen = aa.getDuration();
+                    AVMutableCompositionTrack ca = comp.addMutableTrack(AVMediaType.Audio, 0);
+                    ca.insertTimeRange(new CMTimeRange(CMTime.Zero(), alen.getSeconds() < len.getSeconds() ? alen : len), at.first(), CMTime.Zero());
+                }
+                final AVAssetExportSession ex = new AVAssetExportSession(comp, AVAssetExportPreset.Passthrough);
+                ex.setOutputURL(new NSURL(out));
+                ex.setOutputFileType(AVFileType.MPEG4.value().toString());
+                ex.exportAsynchronously(new Runnable() { public void run() {
+                    if (ex.getStatus() == AVAssetExportSessionStatus.Completed) { video.delete(); sound.delete(); done.failed(null); }
+                    else { Droid.log("av: putting sound with the video failed (" + ex.getError() + "); keeping the picture alone"); out.delete(); video.renameTo(out); sound.delete(); done.failed(null); }
+                }});
+            } catch (Throwable t) { Droid.log("av: video sound: " + t); out.delete(); video.renameTo(out); done.failed(null); }
+        }
+        public synchronized void release() { if (!finished) { finished = true; if (mic != null) mic.release(); if (w != null) w.cancelWriting(); video.delete(); if (sound != null) sound.delete(); } }
+    }
+
     static final class PatternCamera extends TestPattern.Camera {
         final Map<Sink, UIImageView> shown = new WeakHashMap<Sink, UIImageView>();
         protected void preview(final Sink s, long tNs) {

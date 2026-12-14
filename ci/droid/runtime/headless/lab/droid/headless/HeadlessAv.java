@@ -44,6 +44,23 @@ final class HeadlessAv implements Av {
         CameraInfo front = new CameraInfo(); front.id = "1"; front.front = true; front.orientation = 270; front.testPattern = true;
         cams = new CameraInfo[] { back, front };
     }
+    /** the bench can't encode H.264: it counts the frames it would write and leaves a note in the file */
+    public VideoWriter openVideoWriter(final String path, final int fps, final int bitRate, final boolean sound, final int rotation) {
+        Droid.log("av: video writer " + path + " " + fps + " fps" + (sound ? " with sound" : "") + ", turned " + rotation);
+        return new VideoWriter() {
+            int n, w, h; long first = -1, last; boolean paused;
+            public synchronized void frame(Frame f) { if (paused) return; if (n++ == 0) { w = f.width; h = f.height; first = System.nanoTime(); Droid.log("av: recording " + w + "x" + h); } last = System.nanoTime(); }
+            public synchronized void pause() { paused = true; }
+            public synchronized void resume() { paused = false; }
+            public void finish(Failure done) {
+                String note; synchronized (this) { note = "bench video: " + n + " frames " + w + "x" + h + " over " + (first < 0 ? 0 : (last - first) / 1000000) + " ms\n"; }
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(path)) { o.write(note.getBytes("UTF-8")); } catch (java.io.IOException e) { done.failed(e.toString()); return; }
+                Droid.log("av: " + note.trim());
+                done.failed(null);
+            }
+            public void release() {}
+        };
+    }
     public CameraInfo[] cameras() { return cams; }
     public Camera openCamera(final String id, Runnable opened, Failure failed) {
         if (!"0".equals(id) && !"1".equals(id)) { failed.failed("no camera " + id); return null; }
