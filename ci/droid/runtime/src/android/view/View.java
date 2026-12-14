@@ -294,7 +294,74 @@ public class View implements Drawable.Callback {
     public boolean isTextAlignmentResolved() { return true; }
     public void setLayoutDirection(int d) {}
     private int lab$textAlign = 1; public void setTextAlignment(int a) { lab$textAlign = a; } public int getTextAlignment() { return lab$textAlign; }
-    public void setTextDirection(int d) {}
+    private int lab$textDir;
+    public void setTextDirection(int d) { lab$textDir = d; }
+    /** resolved as Android: inherit (0) means first-strong (1) */
+    public int getTextDirection() { return lab$textDir == 0 ? 1 : lab$textDir; }
+    public int getRawTextDirection() { return lab$textDir; }
+    public void onRtlPropertiesChanged(int layoutDirection) {}
+    public void onWindowSystemUiVisibilityChanged(int visible) {}
+    public void drawableHotspotChanged(float x, float y) {}
+    public boolean onHoverEvent(MotionEvent e) { return false; }
+    public boolean dispatchHoverEvent(MotionEvent e) { return onHoverEvent(e); }
+    protected boolean fitSystemWindows(android.graphics.Rect insets) { return false; }
+    public ViewParent getParentForAccessibility() { return getParent(); }
+    private java.util.List<android.graphics.Rect> lab$gestureExcl = java.util.Collections.emptyList();
+    public void setSystemGestureExclusionRects(java.util.List<android.graphics.Rect> rects) { lab$gestureExcl = rects == null ? java.util.Collections.<android.graphics.Rect>emptyList() : new java.util.ArrayList<android.graphics.Rect>(rects); }
+    public java.util.List<android.graphics.Rect> getSystemGestureExclusionRects() { return lab$gestureExcl; }
+    public void setFrameContentVelocity(float v) {}
+    public void setTransitionVisibility(int v) { setVisibility(v); }
+    // ---- nested scrolling, the child side (Android's View): a scrolling view offers its scroll to the
+    // nearest parent that accepts it, which is how a list shrinks a collapsing toolbar
+    private ViewParent lab$nestedParent;
+    public boolean startNestedScroll(int axes) {
+        if (lab$nestedParent != null) return true;
+        if (!isNestedScrollingEnabled()) return false;
+        View child = this;
+        for (ViewParent p = getParent(); p != null; p = p.getParent()) {
+            if (p.onStartNestedScroll(child, this, axes)) { lab$nestedParent = p; p.onNestedScrollAccepted(child, this, axes); return true; }
+            if (p instanceof View) child = (View) p; else break;
+        }
+        return false;
+    }
+    public void stopNestedScroll() { ViewParent p = lab$nestedParent; if (p != null) { lab$nestedParent = null; p.onStopNestedScroll(this); } }
+    public boolean hasNestedScrollingParent() { return lab$nestedParent != null; }
+    public boolean dispatchNestedScroll(int dxC, int dyC, int dxU, int dyU, int[] offset) {
+        if (!isNestedScrollingEnabled() || lab$nestedParent == null) return false;
+        if (dxC == 0 && dyC == 0 && dxU == 0 && dyU == 0) { if (offset != null) { offset[0] = 0; offset[1] = 0; } return false; }
+        int[] a = new int[2]; if (offset != null) getLocationInWindow(a);
+        lab$nestedParent.onNestedScroll(this, dxC, dyC, dxU, dyU);
+        if (offset != null) { int[] b = new int[2]; getLocationInWindow(b); offset[0] = b[0] - a[0]; offset[1] = b[1] - a[1]; }
+        return true;
+    }
+    public boolean dispatchNestedPreScroll(int dx, int dy, int[] consumed, int[] offset) {
+        if (!isNestedScrollingEnabled() || lab$nestedParent == null) return false;
+        if (dx == 0 && dy == 0) { if (offset != null) { offset[0] = 0; offset[1] = 0; } return false; }
+        int[] a = new int[2]; if (offset != null) getLocationInWindow(a);
+        if (consumed == null) consumed = new int[2];
+        consumed[0] = 0; consumed[1] = 0;
+        lab$nestedParent.onNestedPreScroll(this, dx, dy, consumed);
+        if (offset != null) { int[] b = new int[2]; getLocationInWindow(b); offset[0] = b[0] - a[0]; offset[1] = b[1] - a[1]; }
+        return consumed[0] != 0 || consumed[1] != 0;
+    }
+    public boolean dispatchNestedFling(float vx, float vy, boolean consumed) { return isNestedScrollingEnabled() && lab$nestedParent != null && lab$nestedParent.onNestedFling(this, vx, vy, consumed); }
+    public boolean dispatchNestedPreFling(float vx, float vy) { return isNestedScrollingEnabled() && lab$nestedParent != null && lab$nestedParent.onNestedPreFling(this, vx, vy); }
+    /** as Android: asks each scrolling parent in turn to bring this rectangle (in this view's coordinates) into view */
+    public boolean requestRectangleOnScreen(android.graphics.Rect r) { return requestRectangleOnScreen(r, false); }
+    public boolean requestRectangleOnScreen(android.graphics.Rect r, boolean immediate) {
+        if (r == null) return false;
+        View child = this; android.graphics.Rect pos = new android.graphics.Rect(r); boolean scrolled = false;
+        for (ViewParent p = mParent; p != null; ) {
+            scrolled |= p.requestChildRectangleOnScreen(child, new android.graphics.Rect(pos), immediate);
+            if (!(p instanceof View)) break;
+            pos.offset(child.getLeft() - child.getScrollX(), child.getTop() - child.getScrollY());
+            child = (View) p; p = child.getParent();
+        }
+        return scrolled;
+    }
+    public boolean getRevealOnFocusHint() { return lab$revealOnFocus; }
+    public void setRevealOnFocusHint(boolean b) { lab$revealOnFocus = b; }
+    private boolean lab$revealOnFocus = true;
 
     // ---- visibility, state ----
     public int getVisibility() { return mVisibility; }

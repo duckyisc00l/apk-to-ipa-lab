@@ -41,6 +41,29 @@ public class ScrollView extends FrameLayout {
     }
     @Override public void scrollTo(int x, int y) { super.scrollTo(x, Math.max(0, y)); nv().scrollTo(x, Math.max(0, y)); }
     public final void smoothScrollTo(int x, int y) { scrollTo(x, y); }
+    /** Android's computeScrollDeltaToGetChildRectOnScreen (no fading edge): how far to scroll so rect, in content coordinates, shows */
+    protected int computeScrollDeltaToGetChildRectOnScreen(android.graphics.Rect rect) {
+        if (getChildCount() == 0) return 0;
+        int height = getHeight() - getPaddingTop() - getPaddingBottom(), top = getScrollY(), bottom = top + height;
+        int max = Math.max(0, getChildAt(0).getBottom() + getPaddingBottom() - getHeight());
+        int delta = 0;
+        if (rect.bottom > bottom && rect.top > top) delta = rect.height() > height ? rect.top - top : rect.bottom - bottom;
+        else if (rect.top < top && rect.bottom < bottom) delta = rect.height() > height ? -(bottom - rect.bottom) : -(top - rect.top);
+        return Math.max(-top, Math.min(delta, max - top));
+    }
+    @Override public boolean requestChildRectangleOnScreen(View child, android.graphics.Rect r, boolean immediate) {
+        r.offset(child.getLeft() - child.getScrollX(), child.getTop() - child.getScrollY());
+        int d = computeScrollDeltaToGetChildRectOnScreen(r);
+        if (d != 0) scrollTo(getScrollX(), getScrollY() + d);
+        return d != 0;
+    }
+    @Override public void requestChildFocus(View child, View focused) {
+        if (focused != null && focused.getRevealOnFocusHint() && focused != this) {
+            android.graphics.Rect r = new android.graphics.Rect(); focused.getDrawingRect(r); offsetDescendantRectToMyCoords(focused, r);
+            int d = computeScrollDeltaToGetChildRectOnScreen(r); if (d != 0) scrollTo(getScrollX(), getScrollY() + d);
+        }
+        super.requestChildFocus(child, focused);
+    }
     public final void smoothScrollBy(int dx, int dy) { scrollTo(getScrollX() + dx, getScrollY() + dy); }
     public boolean fullScroll(int direction) {
         if (direction == View.FOCUS_DOWN && getChildCount() > 0) scrollTo(0, Math.max(0, getChildAt(0).getHeight() - getHeight()));

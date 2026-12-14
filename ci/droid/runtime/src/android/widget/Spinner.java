@@ -39,12 +39,16 @@ public class Spinner extends AbsSpinner {
     public void setPrompt(CharSequence p) { mPrompt = p; }
     public void setPromptId(int id) { mPrompt = getContext().getText(id); }
     public CharSequence getPrompt() { return mPrompt; }
-    public void setPopupBackgroundDrawable(Drawable d) {}
-    public void setPopupBackgroundResource(int r) {}
-    public void setDropDownWidth(int w) {}
-    public void setDropDownVerticalOffset(int o) {}
-    public void setDropDownHorizontalOffset(int o) {}
-    public int getDropDownWidth() { return -2; }
+    private Drawable mPopupBg; private int mDropW = -2, mDropV, mDropH;
+    public void setPopupBackgroundDrawable(Drawable d) { mPopupBg = d; }
+    public void setPopupBackgroundResource(int r) { mPopupBg = r == 0 ? null : getContext().getDrawable(r); }
+    public Drawable getPopupBackground() { return mPopupBg; }
+    public void setDropDownWidth(int w) { mDropW = w; }
+    public void setDropDownVerticalOffset(int o) { mDropV = o; }
+    public void setDropDownHorizontalOffset(int o) { mDropH = o; }
+    public int getDropDownVerticalOffset() { return mDropV; }
+    public int getDropDownHorizontalOffset() { return mDropH; }
+    public int getDropDownWidth() { return mDropW; }
     public void setGravity(int g) {}
     @Override public void setOnItemClickListener(OnItemClickListener l) { throw new RuntimeException("setOnItemClickListener cannot be used with a spinner."); }
 }

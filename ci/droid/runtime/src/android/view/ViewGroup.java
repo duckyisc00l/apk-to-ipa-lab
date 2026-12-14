@@ -202,13 +202,15 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public ViewParent invalidateChildInParent(int[] location, android.graphics.Rect dirty) { return null; }
     public void invalidateChild(View child, android.graphics.Rect r) {}
     public boolean onStartNestedScroll(View child, View target, int axes) { return false; }
-    public void onNestedScrollAccepted(View child, View target, int axes) {}
-    public void onStopNestedScroll(View target) {}
-    public void onNestedScroll(View t, int dx, int dy, int ux, int uy) {}
-    public void onNestedPreScroll(View t, int dx, int dy, int[] consumed) {}
-    public boolean onNestedFling(View t, float vx, float vy, boolean c) { return false; }
-    public boolean onNestedPreFling(View t, float vx, float vy) { return false; }
-    public int getNestedScrollAxes() { return 0; }
+    private int lab$nestedAxes;
+    // as Android's ViewGroup: a parent that accepted a nested scroll passes what it doesn't use further up
+    public void onNestedScrollAccepted(View child, View target, int axes) { lab$nestedAxes = axes; }
+    public void onStopNestedScroll(View target) { stopNestedScroll(); lab$nestedAxes = 0; }
+    public void onNestedScroll(View t, int dx, int dy, int ux, int uy) { dispatchNestedScroll(dx, dy, ux, uy, null); }
+    public void onNestedPreScroll(View t, int dx, int dy, int[] consumed) { dispatchNestedPreScroll(dx, dy, consumed, null); }
+    public boolean onNestedFling(View t, float vx, float vy, boolean c) { return dispatchNestedFling(vx, vy, c); }
+    public boolean onNestedPreFling(View t, float vx, float vy) { return dispatchNestedPreFling(vx, vy); }
+    public int getNestedScrollAxes() { return lab$nestedAxes; }
     public ViewParent getParentForAccessibility() { return null; }
     public void notifySubtreeAccessibilityStateChanged(View c, View s, int t) {}
     public boolean canResolveLayoutDirection() { return true; }
@@ -242,7 +244,14 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void setMotionEventSplittingEnabled(boolean s) {}
     private android.animation.LayoutTransition lab$lt; public void setLayoutTransition(android.animation.LayoutTransition t) { lab$lt = t; } public android.animation.LayoutTransition getLayoutTransition() { return lab$lt; }
     public void setAddStatesFromChildren(boolean a) {}
-    public void setChildrenDrawingOrderEnabled(boolean e) {}
+    private boolean lab$drawOrder;
+    public void setChildrenDrawingOrderEnabled(boolean e) { lab$drawOrder = e; }
+    protected boolean isChildrenDrawingOrderEnabled() { return lab$drawOrder; }
+    protected int getChildDrawingOrder(int childCount, int drawingPosition) { return drawingPosition; }
+    public final int getChildDrawingOrder(int drawingPosition) { return getChildDrawingOrder(getChildCount(), drawingPosition); }
+    public void setChildrenDrawingCacheEnabled(boolean e) {}
+    public boolean isTransitionGroup() { return lab$transitionGroup; }
+    private boolean lab$transitionGroup;
     public void setTouchscreenBlocksFocus(boolean b) {}
     public void setLayoutMode(int m) {}
     public void setPersistentDrawingCache(int c) {}
@@ -253,7 +262,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void startViewTransition(View v) {}
     public void endViewTransition(View v) {}
     public boolean shouldDelayChildPressedState() { return true; }
-    public void setTransitionGroup(boolean g) {}
+    public void setTransitionGroup(boolean g) { lab$transitionGroup = g; }
     public boolean onInterceptTouchEvent(MotionEvent e) { return false; }
     public boolean dispatchTouchEvent(MotionEvent e) { return super.dispatchTouchEvent(e); }
     protected void dispatchDraw(android.graphics.Canvas c) {}

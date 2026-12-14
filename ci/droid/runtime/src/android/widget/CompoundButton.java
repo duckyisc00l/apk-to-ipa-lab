@@ -66,6 +66,12 @@ public abstract class CompoundButton extends Button implements Checkable {
     public void setButtonDrawable(int resId) {}
     public void setButtonDrawable(Drawable d) {}
     public Drawable getButtonDrawable() { return null; }
-    public void setButtonTintList(ColorStateList t) {}
+    private ColorStateList mButtonTint; private android.graphics.PorterDuff.Mode mButtonTintMode;
+    /** the native check box / switch takes one accent colour: the tint's colour for the checked state */
+    public void setButtonTintList(ColorStateList t) { mButtonTint = t; if (t != null) nv().setTint(t.getColorForState(new int[] { 16842910, 16842912 }, t.getDefaultColor())); }
+    public ColorStateList getButtonTintList() { return mButtonTint; }
+    public void setButtonTintMode(android.graphics.PorterDuff.Mode m) { mButtonTintMode = m; }
+    public android.graphics.PorterDuff.Mode getButtonTintMode() { return mButtonTintMode; }
+    public void setButtonTintBlendMode(android.graphics.BlendMode m) {}
     @Override public int[] getDrawableState() { int[] s = super.getDrawableState(); if (!mChecked) return s; int[] r = java.util.Arrays.copyOf(s, s.length + 1); r[s.length] = 16842912; return r; }
 }
