@@ -120,7 +120,7 @@ headless() {
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
   # the bench's SQLite driver and its logger first: apps that bundle a trimmed slf4j would otherwise break the driver
-  timeout --signal=QUIT --kill-after=15 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$SQLJ:$SLF:$W/app.jar" \
+  timeout --signal=QUIT --kill-after=15 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -cp "$W/rt-headless:$W/app.jar" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
   # still running after 5 minutes: SIGQUIT printed every thread's stack to the log; keep the main thread's for the report

@@ -58,6 +58,8 @@ PY
     if [ -d "$T/out/headless" ]; then
       mkdir -p "$R/headless"; cp "$T/out/headless/"*.md "$T/out/headless/"*.txt "$R/headless/" 2>/dev/null || true
       p=$(ls "$T/out/headless/"*.png 2>/dev/null | head -1); [ -n "$p" ] && cp "$p" "$R/headless/"
+      [ -f "$T/out/headless/headless.md" ] && [ -f "$T/out/work/app.jar" ] && \
+        python3 -I "$ROOT/ci/droid/wide/crashcode.py" "$T/out/headless/headless.md" "$T/out/work/app.jar" "$R/crash-code.txt" || true
     fi
     tail -c 200000 "$R/prep.log" > "$R/prep.tail" && mv "$R/prep.tail" "$R/prep.log"
     for f in "$R/headless.log" "$R/headless-console.log"; do [ -f "$f" ] && { tail -c 300000 "$f" > "$f.t"; mv "$f.t" "$f"; }; done

@@ -20,11 +20,28 @@ final class JdbcSql implements Sql {
     private Db db(long h) { return dbs.get(h); }
     private St st(long h) { return sts.get(h); }
 
+    private static java.sql.Driver sDriver;
+    /**
+     * sqlite-jdbc (and the slf4j it logs through) in a class loader of their own, given by -Dlab.sqljdbc: an app that
+     * ships its own, minified copy of slf4j then keeps it, and the driver keeps the real one.
+     */
+    private static java.sql.Driver driver() throws ClassNotFoundException {
+        if (sDriver != null) return sDriver;
+        String cp = System.getProperty("lab.sqljdbc");
+        if (cp == null || cp.isEmpty()) { Class.forName("org.sqlite.JDBC"); return null; }
+        try {
+            String[] parts = cp.split(java.io.File.pathSeparator); java.net.URL[] urls = new java.net.URL[parts.length];
+            for (int i = 0; i < parts.length; i++) urls[i] = new java.io.File(parts[i]).toURI().toURL();
+            ClassLoader l = new java.net.URLClassLoader(urls, ClassLoader.getSystemClassLoader().getParent());
+            return sDriver = (java.sql.Driver) l.loadClass("org.sqlite.JDBC").getDeclaredConstructor().newInstance();
+        } catch (ClassNotFoundException e) { throw e; }
+        catch (Exception e) { throw new ClassNotFoundException("org.sqlite.JDBC", e); }
+    }
     public synchronized long open(String path, boolean readOnly, boolean create) throws SqlError {
         try {
-            Class.forName("org.sqlite.JDBC");
+            java.sql.Driver drv = driver();
             if (!create && !path.equals(":memory:") && !new java.io.File(path).exists()) throw new SqlError(14, "unable to open database file");
-            Db d = new Db(); d.c = DriverManager.getConnection("jdbc:sqlite:" + path);
+            Db d = new Db(); d.c = drv != null ? drv.connect("jdbc:sqlite:" + path, new java.util.Properties()) : DriverManager.getConnection("jdbc:sqlite:" + path);
             if (readOnly) d.c.setReadOnly(true);
             long h = next++; dbs.put(h, d); return h;
         } catch (ClassNotFoundException e) { throw new SqlError(1, "sqlite-jdbc is not on the classpath"); }
