@@ -19,7 +19,16 @@ public abstract class Context {
             WIFI_SERVICE = "wifi", DISPLAY_SERVICE = "display", STORAGE_SERVICE = "storage", DOWNLOAD_SERVICE = "download",
             ACCESSIBILITY_SERVICE = "accessibility", UI_MODE_SERVICE = "uimode", VIBRATOR_MANAGER_SERVICE = "vibrator_manager",
             JOB_SCHEDULER_SERVICE = "jobscheduler", CAMERA_SERVICE = "camera", USER_SERVICE = "user", APP_OPS_SERVICE = "appops",
-            SEARCH_SERVICE = "search", MEDIA_SESSION_SERVICE = "media_session", BATTERY_SERVICE = "batterymanager", SHORTCUT_SERVICE = "shortcut", USB_SERVICE = "usb", ACCOUNT_SERVICE = "account", LOCALE_SERVICE = "locale";
+            SEARCH_SERVICE = "search", MEDIA_SESSION_SERVICE = "media_session", BATTERY_SERVICE = "batterymanager", SHORTCUT_SERVICE = "shortcut", USB_SERVICE = "usb", ACCOUNT_SERVICE = "account", LOCALE_SERVICE = "locale",
+            WALLPAPER_SERVICE = "wallpaper", NSD_SERVICE = "servicediscovery", BLUETOOTH_SERVICE = "bluetooth", INPUT_SERVICE = "input",
+            NFC_SERVICE = "nfc", CAPTIONING_SERVICE = "captioning", MEDIA_ROUTER_SERVICE = "media_router", TEXT_SERVICES_MANAGER_SERVICE = "textservices",
+            TELECOM_SERVICE = "telecom", APPWIDGET_SERVICE = "appwidget", LAUNCHER_APPS_SERVICE = "launcherapps", USAGE_STATS_SERVICE = "usagestats",
+            BIOMETRIC_SERVICE = "biometric", FINGERPRINT_SERVICE = "fingerprint", DEVICE_POLICY_SERVICE = "device_policy", ROLE_SERVICE = "role",
+            RESTRICTIONS_SERVICE = "restrictions", STORAGE_STATS_SERVICE = "storagestats", AUTOFILL_MANAGER_SERVICE = "autofill", PRINT_SERVICE = "print",
+            MEDIA_PROJECTION_SERVICE = "media_projection", CONSUMER_IR_SERVICE = "consumer_ir", TELEPHONY_SUBSCRIPTION_SERVICE = "telephony_subscription_service", CREDENTIAL_SERVICE = "credential",
+            COMPANION_DEVICE_SERVICE = "companiondevice", MIDI_SERVICE = "midi", HARDWARE_PROPERTIES_SERVICE = "hardware_properties", GAME_SERVICE = "game",
+            DROPBOX_SERVICE = "dropbox", NETWORK_STATS_SERVICE = "netstats", MEDIA_METRICS_SERVICE = "media_metrics", CARRIER_CONFIG_SERVICE = "carrier_config",
+            EUICC_SERVICE = "euicc";
 
     private static Resources sResources;
     private Resources.Theme mTheme;
