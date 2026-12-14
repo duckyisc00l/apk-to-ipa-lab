@@ -76,7 +76,9 @@ public abstract class Drawable {
     public void setFilterBitmap(boolean f) {}
     public boolean isFilterBitmap() { return true; }
     public void setHotspot(float x, float y) {}
-    public void setHotspotBounds(int l, int t, int r, int b) {}
+    private android.graphics.Rect lab$hotspot;
+    public void setHotspotBounds(int l, int t, int r, int b) { if (lab$hotspot == null) lab$hotspot = new android.graphics.Rect(); lab$hotspot.set(l, t, r, b); }
+    public void getHotspotBounds(android.graphics.Rect out) { out.set(lab$hotspot != null ? lab$hotspot : getBounds()); }
     public boolean setLayoutDirection(int d) { return false; }
     public int getLayoutDirection() { return 0; }
     public int getChangingConfigurations() { return 0; }

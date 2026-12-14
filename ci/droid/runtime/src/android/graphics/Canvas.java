@@ -73,6 +73,7 @@ public class Canvas {
     public boolean clipOutRect(RectF r) { return true; }
     public boolean clipOutRect(Rect r) { return true; }
     public boolean clipOutRect(float l, float t, float r, float b) { return true; }
+    public boolean clipOutRect(int l, int t, int r, int b) { return true; }
     public boolean clipPath(Path p) {
         int subs = p.subs.size(), total = 0, k = 0;
         for (int i = 0; i < subs; i++) if (p.subs.get(i).n > 2) total += p.subs.get(i).n;

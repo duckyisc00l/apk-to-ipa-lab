@@ -145,6 +145,11 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void onViewAdded(View child) {}
     public void onViewRemoved(View child) {}
     public void setOnHierarchyChangeListener(OnHierarchyChangeListener l) { mHierarchyListener = l; }
+    private boolean lab$suppressed, lab$requestedWhileSuppressed;
+    /** as Android: while suppressed, layout requests wait and come through once it ends (transitions use this) */
+    public void suppressLayout(boolean s) { lab$suppressed = s; if (!s && lab$requestedWhileSuppressed) { lab$requestedWhileSuppressed = false; requestLayout(); } }
+    public boolean isLayoutSuppressed() { return lab$suppressed; }
+    @Override public void requestLayout() { if (lab$suppressed) { lab$requestedWhileSuppressed = true; return; } super.requestLayout(); }
     public void bringChildToFront(View child) { int i = mChildren.indexOf(child); if (i < 0) return; mChildren.remove(i); mChildren.add(child); NView n = lab$nativeParent(); n.remove(child.nv()); n.add(child.nv()); requestLayout(); }
 
     static void lab$attachTree(View v, boolean a) {

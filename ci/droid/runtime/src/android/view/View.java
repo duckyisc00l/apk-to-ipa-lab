@@ -611,10 +611,8 @@ public class View implements Drawable.Callback {
     // ---- layout ----
     public void layout(int l, int t, int r, int b) {
         int ol = mLeft, ot = mTop, or = mRight, ob = mBottom;
-        boolean changed = l != ol || t != ot || r != or || b != ob;
-        mLeft = l; mTop = t; mRight = r; mBottom = b;
-        lab$pushFrame();
-        if (changed && (r - l != or - ol || b - t != ob - ot)) onSizeChanged(r - l, b - t, or - ol, ob - ot);
+        // through setFrame, as Android: views that override it (a zoomable image refitting its picture) see each new frame
+        boolean changed = setFrame(l, t, r, b);
         if (changed || lab$layoutRequired || lab$layoutNeeded) { lab$layoutRequired = false;
             if (Droid.perf) { long outer = Droid.perfEnter(), t0 = System.nanoTime(); onLayout(changed, l, t, r, b); Droid.perfExit(getClass(), 1, t0, outer); }
             else onLayout(changed, l, t, r, b); }
@@ -622,6 +620,17 @@ public class View implements Drawable.Callback {
         if (changed && mLayoutListeners != null) for (OnLayoutChangeListener li : new ArrayList<OnLayoutChangeListener>(mLayoutListeners)) li.onLayoutChange(this, l, t, r, b, ol, ot, or, ob);
         if (changed && lab$native != null && "canvas".equals(lab$kind())) lab$native.invalidate();
     }
+    /** as Android: set the view's frame, tell it its new size; true when the frame moved or changed size */
+    protected boolean setFrame(int l, int t, int r, int b) {
+        int ol = mLeft, ot = mTop, or = mRight, ob = mBottom;
+        boolean changed = l != ol || t != ot || r != or || b != ob;
+        mLeft = l; mTop = t; mRight = r; mBottom = b;
+        lab$pushFrame();
+        if (changed && (r - l != or - ol || b - t != ob - ot)) onSizeChanged(r - l, b - t, or - ol, ob - ot);
+        return changed;
+    }
+    public void setLeftTopRightBottom(int l, int t, int r, int b) { setFrame(l, t, r, b); }
+    public void getFocusedRect(Rect r) { getDrawingRect(r); }
     void lab$pushFrame() {
         int px = 0, py = 0;
         if (mParent instanceof ViewGroup) { ViewGroup p = (ViewGroup) mParent; px = -p.lab$childScrollX(); py = -p.lab$childScrollY(); }

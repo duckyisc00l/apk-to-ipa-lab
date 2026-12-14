@@ -229,6 +229,10 @@ public class TextView extends View {
     public void setMaxWidth(int w) { mMaxWidth = w; requestLayout(); }
     public void setMinWidth(int w) { setMinimumWidth(w); }
     public int getMinWidth() { return getMinimumWidth(); }
+    public int getMaxWidth() { return mMaxWidth; }
+    /** as Android: exactly this wide (and setHeight: exactly this tall), whatever the text */
+    public void setWidth(int px) { mMaxWidth = px; setMinimumWidth(px); requestLayout(); }
+    public void setHeight(int px) { mMaxHeight = px; setMinimumHeight(px); requestLayout(); }
     private int mMarquee = 3;
     public void setMarqueeRepeatLimit(int n) { mMarquee = n; }
     public int getMarqueeRepeatLimit() { return mMarquee; }

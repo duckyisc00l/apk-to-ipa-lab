@@ -21,6 +21,7 @@ public final class PendingIntent implements Parcelable {
     public void send() throws CanceledException { lab$send(mIntent); }
     private void lab$send(Intent i) { if (mKind == 0) mContext.startActivity(i); else if (mKind == 1) mContext.sendBroadcast(i); else mContext.startService(i); }
     public void send(int code) throws CanceledException { send(); }
+    public void send(android.os.Bundle options) throws CanceledException { send(); }
     public void send(Context c, int code, Intent i) throws CanceledException { send(lab$filled(i)); }
     public void send(Context c, int code, Intent i, OnFinished f, Handler h) throws CanceledException { send(lab$filled(i)); }
     public void send(Context c, int code, Intent i, OnFinished f, Handler h, String perm) throws CanceledException { send(lab$filled(i)); }
