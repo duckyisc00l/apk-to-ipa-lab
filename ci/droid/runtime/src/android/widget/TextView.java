@@ -78,6 +78,9 @@ public class TextView extends View {
             if (at.has("inputType")) mInputType = lab$inputType(at.resolved("inputType").toString());
             if (at.has("maxLength")) mFilters = new InputFilter[] { new InputFilter.LengthFilter(at.integer("maxLength", Integer.MAX_VALUE)) };
             if (at.has("maxWidth")) mMaxWidth = Math.round(at.dimen("maxWidth", 0));
+            if (at.has("ems")) mMinEms = mMaxEms = at.integer("ems", -1);
+            if (at.has("minEms")) mMinEms = at.integer("minEms", -1);
+            if (at.has("maxEms")) mMaxEms = at.integer("maxEms", -1);
             if (at.has("hint")) mHint = at.text("hint");
             if (at.has("autoLink")) mAutoLink = lab$autoLinkMask(at.resolved("autoLink").toString());
             if (at.has("linksClickable")) mLinksClickable = at.bool("linksClickable", true);
@@ -240,9 +243,13 @@ public class TextView extends View {
     public int getMaxHeight() { return mMaxHeight; }
     public int getMinHeight() { return getMinimumHeight(); }
     public void setMinHeight(int h) { setMinimumHeight(h); }
-    public void setEms(int e) {}
-    public void setMaxEms(int e) {}
-    public void setMinEms(int e) {}
+    private int mMinEms = -1, mMaxEms = -1;   // widths in ems, as Android: one em is one line's height
+    public void setEms(int e) { mMinEms = mMaxEms = e; requestLayout(); }
+    public void setMaxEms(int e) { mMaxEms = e; requestLayout(); }
+    public void setMinEms(int e) { mMinEms = e; requestLayout(); }
+    public int getMinEms() { return mMinEms; }
+    public int getMaxEms() { return mMaxEms; }
+    private float lab$em() { return mTextSizePx * lab.droid.Painter.LINE + Math.max(0, lab$lineExtra()); }
     public void setEllipsize(TextUtils.TruncateAt w) {}
     public void setAllCaps(boolean c) { if (c == mAllCaps) return; mAllCaps = c; lab$pushText(); requestLayout(); }
     public boolean isAllCaps() { return mAllCaps; }
@@ -552,6 +559,7 @@ public class TextView extends View {
         int padH = getPaddingLeft() + getPaddingRight(), padV = getPaddingTop() + getPaddingBottom();
         int avail = wMode == MeasureSpec.UNSPECIFIED ? 100000 : Math.max(0, MeasureSpec.getSize(widthSpec) - padH);
         avail = Math.min(avail, mMaxWidth == Integer.MAX_VALUE ? avail : mMaxWidth - padH);
+        if (mMaxEms > 0) avail = Math.min(avail, (int) Math.ceil(mMaxEms * lab$em()));
         String s = lab$display();
         if (s.length() == 0 && mHint != null) s = mHint.toString();
         if (s.length() == 0) s = " ";
@@ -569,6 +577,8 @@ public class TextView extends View {
             if (cw[1] > 0 || cw[3] > 0) w = Math.max(w, padH + Math.max(cw[1], cw[3]));
             h = Math.max(h + vert, padV + Math.max(ch[0], ch[2]));
         }
+        if (mMinEms > 0) w = Math.max(w, (int) Math.ceil(mMinEms * lab$em()) + padH);
+        if (mMaxEms > 0) w = Math.min(w, (int) Math.ceil(mMaxEms * lab$em()) + padH);
         if (wMode == MeasureSpec.EXACTLY) w = MeasureSpec.getSize(widthSpec);
         else { w = Math.max(w, getSuggestedMinimumWidth()); if (wMode == MeasureSpec.AT_MOST) w = Math.min(w, MeasureSpec.getSize(widthSpec)); }
         if (wMode != MeasureSpec.EXACTLY || true) {

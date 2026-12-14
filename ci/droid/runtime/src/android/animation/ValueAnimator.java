@@ -70,7 +70,15 @@ public class ValueAnimator extends Animator {
     public boolean isPaused() { return mPaused; }
 
     @Override public void start() { lab$start(false); }
-    public void reverse() { lab$start(!mReversed); }
+    /** Android: not running, plays from the end back to the start; running, turns round where it is */
+    public void reverse() {
+        if (mRunning && !mPaused && mDuration > 0) {
+            long now = android.os.SystemClock.uptimeMillis(); float span = mDuration * sScale;
+            float f = Math.max(0, Math.min(1, (now - mStart) / span));
+            mReversed = !mReversed; mStart = now - (long) ((1 - f) * span); return;
+        }
+        lab$start(true);
+    }
     void lab$start(boolean reversed) {
         if (mStarted) cancel();
         mReversed = reversed; mStarted = true; mRepeated = 0;
