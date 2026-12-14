@@ -152,7 +152,7 @@ final class INode extends Node {
     }
     private boolean hasFlatKids() { for (int i = 0; i < kids.size(); i++) if (((INode) kids.get(i)).flat) return true; return false; }
     /** VoiceOver and the lab's Simulator checks see flat children's text as elements of this view */
-    NSArray<NSObject> axElements() {
+    NSArray<NSObject> axElements(UIAccessibilityContainer self) {
         boolean any = false;
         for (int i = 0; i < kids.size(); i++) { INode k = (INode) kids.get(i); if (k.flat && k.axText() != null) { any = true; break; } }
         if (!any) return null;
@@ -164,9 +164,9 @@ final class INode extends Node {
             if (k.flat) {
                 String t = k.axText();
                 if (t == null) continue;
-                if (k.ax == null) { k.ax = new UIAccessibilityElement((UIAccessibilityContainer) null); k.ax.setAccessibilityTraits(UIAccessibilityTraits.StaticText); }
+                if (k.ax == null) { k.ax = new UIAccessibilityElement(self); k.ax.setAccessibilityTraits(UIAccessibilityTraits.StaticText); }
                 k.ax.setAccessibilityLabel(t);
-                k.ax.setAccessibilityFrame(view.convertRectToView(new CGRect(k.x / d, k.y / d, k.w / d, k.h / d), null));
+                k.ax.setAccessibilityFrameInContainerSpace(new CGRect(k.x / d, k.y / d, k.w / d, k.h / d));
                 a.add(k.ax);
             } else if (k.live && k.view.getSuperview() == content) { a.add(k.view); seen.add(k.view); }
         }
@@ -391,7 +391,7 @@ final class INode extends Node {
     }
 
     /** the painted view */
-    static final class Paint extends UIView {
+    static final class Paint extends UIView implements UIAccessibilityContainer {
         final INode n;
         Paint(INode n) { super(new CGRect(0, 0, 1, 1)); this.n = n; }
         @Override public void draw(CGRect rect) {
@@ -414,8 +414,22 @@ final class INode extends Node {
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text
         @org.robovm.objc.annotation.Method(selector = "isAccessibilityElement")
         public boolean lab$isAxElement() { return n.visible && ((n.text != null && !n.text.isEmpty()) || (n.hint != null && n.field == null && n.area == null) || n.isToggle() || n.onTap != null && n.kids.isEmpty()) && n.field == null && n.area == null; }
-        @org.robovm.objc.annotation.Method(selector = "accessibilityElements")
-        public NSArray<NSObject> lab$axElements() { return FLAT ? n.axElements() : null; }
+        // a container for its flat children's text (UIAccessibilityElement needs a real container, never nil);
+        // with no flat children it answers as UIKit's default does (no elements: VoiceOver walks the subviews)
+        @SuppressWarnings({ "unchecked", "rawtypes" })
+        @Override public NSArray<UIAccessibilityElement> getAccessibilityElements() { return FLAT ? (NSArray) n.axElements(this) : null; }
+        @Override public void setAccessibilityElements(NSArray<UIAccessibilityElement> v) {}
+        @Override public UIAccessibilityContainerType getAccessibilityContainerType() { return UIAccessibilityContainerType.None; }
+        @Override public void setAccessibilityContainerType(UIAccessibilityContainerType v) {}
+        @Override public NSArray<?> getAutomationElements() { return null; }
+        @Override public void setAutomationElements(NSArray<?> v) {}
+        @Override public long getAccessibilityElementCount() { NSArray<?> a = FLAT ? n.axElements(this) : null; return a == null ? 0 : a.size(); }
+        @Override public UIAccessibilityElement getAccessibilityElement(long i) {
+            NSArray<?> a = FLAT ? n.axElements(this) : null;
+            Object o = a == null || i < 0 || i >= a.size() ? null : a.get((int) i);
+            return o instanceof UIAccessibilityElement ? (UIAccessibilityElement) o : null;   // a UIView is still found through the array
+        }
+        @Override public long indexOfAccessibilityElement(UIAccessibilityElement e) { NSArray<?> a = FLAT ? n.axElements(this) : null; int i = a == null ? -1 : a.indexOf(e); return i < 0 ? Long.MAX_VALUE : i; }
         @org.robovm.objc.annotation.Method(selector = "accessibilityLabel")
         public String lab$axLabel() {
             String t = n.text != null && !n.text.isEmpty() ? n.text : n.hint;
