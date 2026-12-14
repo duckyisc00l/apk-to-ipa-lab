@@ -1,7 +1,7 @@
 package android.content.pm;
 
 public final class SigningInfo {
-    private Signature[] mSigners = { new Signature(new byte[] { 1 }) };
+    private Signature[] mSigners = { Signature.lab$app() };
     public SigningInfo() {}
     /** (lab) the signer certificates a stand-in package reports */
     public SigningInfo(Signature[] signers) { mSigners = signers; }

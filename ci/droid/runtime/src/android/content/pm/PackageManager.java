@@ -114,14 +114,14 @@ public class PackageManager {
         if ("android".equals(packageName)) {   // the framework itself: apps read its version (OkHttp's user agent, WebView checks)
             PackageInfo f = new PackageInfo(); f.packageName = "android"; f.versionName = android.os.Build.VERSION.RELEASE; f.versionCode = android.os.Build.VERSION.SDK_INT;
             f.applicationInfo = new ApplicationInfo(); f.applicationInfo.packageName = "android";
-            f.signatures = new Signature[] { new Signature(new byte[] { 2 }) }; f.signingInfo = new SigningInfo(f.signatures); return f;
+            f.signatures = new Signature[] { Signature.lab$framework() }; f.signingInfo = new SigningInfo(f.signatures); return f;
         }
         if (!Droid.res.pkg.equals(packageName)) { PackageInfo o = Extensions.packageInfo(packageName, flags); if (o != null) return o; throw new NameNotFoundException(packageName); }
         PackageInfo p = new PackageInfo();
         p.packageName = packageName; p.versionName = Res.str(Droid.res.manifest.get("versionName"));
         p.versionCode = Res.parseInt(String.valueOf(Droid.res.manifest.get("versionCode") == null ? "1" : Droid.res.manifest.get("versionCode")));
         p.applicationInfo = lab$appInfo(); p.firstInstallTime = p.lastUpdateTime = System.currentTimeMillis();
-        p.signatures = new Signature[] { new Signature(new byte[] { 1 }) }; p.signingInfo = new SigningInfo(p.signatures);
+        p.signatures = new Signature[] { Signature.lab$app() }; p.signingInfo = new SigningInfo(p.signatures);
         return p;
     }
     public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, 0); }
