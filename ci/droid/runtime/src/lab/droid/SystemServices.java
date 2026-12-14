@@ -29,6 +29,7 @@ public final class SystemServices {
         sByClass.put(android.app.usage.StorageStatsManager.class, "storagestats");
         sByClass.put(android.content.pm.ShortcutManager.class, "shortcut");
         sByClass.put(android.app.LocaleManager.class, "locale");
+        sByClass.put(android.hardware.usb.UsbManager.class, "usb");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -56,6 +57,7 @@ public final class SystemServices {
         else if ("storagestats".equals(name)) o = new android.app.usage.StorageStatsManager();
         else if ("shortcut".equals(name)) o = new android.content.pm.ShortcutManager();
         else if ("locale".equals(name)) o = new android.app.LocaleManager();
+        else if ("usb".equals(name)) o = new android.hardware.usb.UsbManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;

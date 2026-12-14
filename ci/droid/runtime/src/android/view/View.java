@@ -301,7 +301,11 @@ public class View implements Drawable.Callback {
     public void setOnSystemUiVisibilityChangeListener(OnSystemUiVisibilityChangeListener l) {}
     public void setLayerType(int t, android.graphics.Paint p) {}
     public int getLayerType() { return LAYER_TYPE_NONE; }
-    public void setWillNotDraw(boolean w) {}
+    private boolean lab$willNotDraw, lab$navCluster;
+    public void setWillNotDraw(boolean w) { lab$willNotDraw = w; }
+    public boolean willNotDraw() { return lab$willNotDraw; }
+    public void setKeyboardNavigationCluster(boolean c) { lab$navCluster = c; }
+    public final boolean isKeyboardNavigationCluster() { return lab$navCluster; }
     public void setDrawingCacheEnabled(boolean e) {}
     private int lab$a11y; public void setImportantForAccessibility(int m) { lab$a11y = m; } public int getImportantForAccessibility() { return lab$a11y; }
     private AccessibilityDelegate lab$a11yDelegate; public void setAccessibilityDelegate(AccessibilityDelegate d) { lab$a11yDelegate = d; } public AccessibilityDelegate getAccessibilityDelegate() { return lab$a11yDelegate; }

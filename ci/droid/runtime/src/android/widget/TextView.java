@@ -206,6 +206,10 @@ public class TextView extends View {
     public void setHorizontallyScrolling(boolean h) {}
     public void setCursorVisible(boolean v) {}
     public void setMovementMethod(MovementMethod m) {}
+    private android.text.Editable.Factory lab$editableFactory = android.text.Editable.Factory.getInstance();
+    private android.text.Spannable.Factory lab$spannableFactory = android.text.Spannable.Factory.getInstance();
+    public final void setEditableFactory(android.text.Editable.Factory f) { if (f != null) lab$editableFactory = f; }
+    public final void setSpannableFactory(android.text.Spannable.Factory f) { if (f != null) lab$spannableFactory = f; }
     public void setKeyListener(KeyListener k) { if (k == null) setInputType(InputType.TYPE_NULL); }
     public KeyListener getKeyListener() { return null; }
     private TransformationMethod mTransformation;
