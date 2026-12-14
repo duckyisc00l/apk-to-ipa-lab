@@ -32,7 +32,7 @@ public class BitmapDrawable extends Drawable {
     public void draw(Canvas c) { if (mBitmap != null) c.drawBitmap(mBitmap, null, getBounds(), mPaint); }
     public void setAlpha(int a) { mPaint.setAlpha(a); lab$alpha(a); }
     public int getAlpha() { return mPaint.getAlpha(); }
-    public void setColorFilter(ColorFilter cf) { mPaint.setColorFilter(cf); }
+    public void setColorFilter(ColorFilter cf) { mPaint.setColorFilter(cf); lab$filterTint(cf); }
     public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     @Override public Bg lab$bg() {
         if (mBitmap == null || mBitmap.lab$path() == null) return null;

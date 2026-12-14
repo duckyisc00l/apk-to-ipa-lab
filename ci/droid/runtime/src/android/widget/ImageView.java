@@ -43,6 +43,7 @@ public class ImageView extends View {
     @Override protected void lab$initNative(NView n) { super.lab$initNative(n); lab$pushImage(); }
     void lab$pushImage() {
         if (!lab$hasNative()) return;
+        lab$pushedTint = mDrawable == null ? 0 : mDrawable.lab$tintColor();
         Bg bg = Drawables.toBg(mDrawable);
         if (bg != null && bg.image != null) { nv().setImageTint(bg.tint); nv().setImage(bg.image, mScale.ordinal()); }
         else { nv().setImage(null, 0); if (bg != null && getBackground() == null) nv().setBackground(bg); }
@@ -50,9 +51,13 @@ public class ImageView extends View {
     }
 
     public void setImageResource(int resId) { setImageDrawable(resId == 0 ? null : getContext().getResources().getDrawable(resId)); }
-    public void setImageDrawable(Drawable d) { mDrawable = d; if (d != null && d.isStateful()) d.setState(getDrawableState()); lab$pushImage(); requestLayout(); }
+    public void setImageDrawable(Drawable d) { if (mDrawable != null && mDrawable != d && mDrawable.getCallback() == this) mDrawable.setCallback(null); mDrawable = d; if (d != null) d.setCallback(this); if (d != null && lab$tintList != null) d.setTint(lab$tintList.getColorForState(getDrawableState(), lab$tintList.getDefaultColor())); if (d != null && d.isStateful()) d.setState(getDrawableState()); lab$pushImage(); requestLayout(); }
     // a selector src (state_enabled / state_pressed items) follows the view's state, as on Android
-    @Override protected void drawableStateChanged() { super.drawableStateChanged(); if (mDrawable != null && mDrawable.isStateful() && mDrawable.setState(getDrawableState())) { lab$pushImage(); requestLayout(); } }
+    @Override protected void drawableStateChanged() {
+        super.drawableStateChanged();
+        if (mDrawable != null && mDrawable.isStateful() && mDrawable.setState(getDrawableState())) { lab$pushImage(); requestLayout(); }
+        if (lab$tintList != null && lab$tintList.isStateful() && mDrawable != null && lab$tintList.getColorForState(getDrawableState(), lab$tintList.getDefaultColor()) != mDrawable.lab$tintColor()) setImageTintList(lab$tintList);
+    }
     public void setImageBitmap(Bitmap bm) { setImageDrawable(bm == null ? null : new BitmapDrawable(getResources(), bm)); }
     public void setImageURI(Uri uri) { if (uri != null && "file".equals(uri.getScheme())) setImageDrawable(Drawable.createFromPath(uri.getPath())); else Droid.missing("ImageView.setImageURI " + uri); }
     public void setImageIcon(Icon icon) { Droid.missing("ImageView.setImageIcon"); }
@@ -67,9 +72,15 @@ public class ImageView extends View {
     public void setMaxHeight(int h) { mMaxH = h; requestLayout(); }
     public void setColorFilter(int color) { if (mDrawable != null) { mDrawable.setTint(color); lab$pushImage(); } }
     public final void setColorFilter(int color, PorterDuff.Mode m) { setColorFilter(color); }
-    public void setColorFilter(ColorFilter cf) {}
-    public void clearColorFilter() {}
-    public void setImageTintList(ColorStateList t) { if (t != null) setColorFilter(t.getDefaultColor()); }
+    public void setColorFilter(ColorFilter cf) { if (cf instanceof PorterDuffColorFilter) setColorFilter(((PorterDuffColorFilter) cf).lab$color()); else if (cf == null) clearColorFilter(); }
+    public void clearColorFilter() { if (mDrawable != null && mDrawable.lab$tintColor() != 0) { mDrawable.setTint(0); lab$pushImage(); } }
+    @Override protected boolean verifyDrawable(Drawable who) { return who == mDrawable || super.verifyDrawable(who); }
+    @Override public void invalidateDrawable(Drawable who) { if (who == mDrawable && who != null && who.lab$tintColor() != lab$pushedTint) lab$pushImage(); super.invalidateDrawable(who); }
+    private int lab$pushedTint;
+    private ColorStateList lab$tintList;
+    /** the tint for the view's current state (a selector's default colour is its disabled one, as on Android) */
+    public void setImageTintList(ColorStateList t) { lab$tintList = t; if (t != null) setColorFilter(t.getColorForState(getDrawableState(), t.getDefaultColor())); else clearColorFilter(); }
+    public ColorStateList getImageTintList() { return lab$tintList; }
     public void setImageTintMode(PorterDuff.Mode m) {}
     public void setImageAlpha(int a) { mAlpha = a; lab$pushImage(); }
     @Deprecated public void setAlpha(int a) { setImageAlpha(a); }

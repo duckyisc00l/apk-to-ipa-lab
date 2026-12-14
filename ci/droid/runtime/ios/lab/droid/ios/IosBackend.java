@@ -31,6 +31,11 @@ public final class IosBackend implements Backend {
         if (root != null) root.view.removeFromSuperview();
         root = (INode) r; vc.content.addSubview(root.view);
     }
+    private float refresh;
+    public float refreshRate() {
+        if (refresh <= 0) { try { refresh = (float) org.robovm.apple.uikit.UIScreen.getMainScreen().getMaximumFramesPerSecond(); } catch (Throwable t) { refresh = 60; } if (refresh <= 0) refresh = 60; }
+        return refresh;
+    }
     public float density() { return density; }
     public int screenWidth() { return Math.round((float) vc.content.getBounds().getWidth() * density); }
     public int screenHeight() { return Math.round((float) vc.content.getBounds().getHeight() * density); }

@@ -18,8 +18,8 @@ public final class Display {
     public void getRealMetrics(DisplayMetrics m) { getMetrics(m); }
     public int getRotation() { return Droid.be.isLandscape() ? Surface.ROTATION_90 : Surface.ROTATION_0; }
     @Deprecated public int getOrientation() { return getRotation(); }
-    public float getRefreshRate() { return 60; }
-    public float[] getSupportedRefreshRates() { return new float[] { 60 }; }
+    public float getRefreshRate() { return Droid.be.refreshRate(); }
+    public float[] getSupportedRefreshRates() { float r = Droid.be.refreshRate(); return r > 60 ? new float[] { 60, r } : new float[] { r }; }
     public Mode getMode() { return new Mode(); }
     public Mode[] getSupportedModes() { return new Mode[] { new Mode() }; }
     public int getState() { return STATE_ON; }
@@ -27,5 +27,5 @@ public final class Display {
     public int getPixelFormat() { return PixelFormat.RGBA_8888; }
     public DisplayCutout getCutout() { return null; }
     public boolean isHdr() { return false; }
-    public static final class Mode { public int getModeId() { return 1; } public int getPhysicalWidth() { return Droid.be.screenWidth(); } public int getPhysicalHeight() { return Droid.be.screenHeight(); } public float getRefreshRate() { return 60; } }
+    public static final class Mode { public int getModeId() { return 1; } public int getPhysicalWidth() { return Droid.be.screenWidth(); } public int getPhysicalHeight() { return Droid.be.screenHeight(); } public float getRefreshRate() { return Droid.be.refreshRate(); } }
 }

@@ -1,4 +1,4 @@
-# Media Check: the app runs every check by itself (ExoPlayer, VideoView, MediaPlayer, camera2, old camera API)
+# Media Check: the app runs every check by itself (ExoPlayer, VideoView, MediaPlayer, camera2, old camera API, extractor, SoundPool)
 wait 3000
 shot 01-exo
 wait 8000
@@ -11,7 +11,7 @@ wait 4000
 shot 05-oldcamera
 wait 4000
 shot 06-extractor
-wait 6500
+wait 9000
 shot 07-done
 dump 07-done
 expect text:exo: first frame
@@ -22,3 +22,5 @@ expect text:camera2: photo 1920x1080
 expect text:old camera: photo
 expect text:all checks done
 expect text:extractor: decoded
+expect text:soundpool: loaded
+expect text:streams true true

@@ -17,7 +17,7 @@ public class VectorDrawable extends Drawable {
     public void draw(Canvas c) { if (mImage != null) { mImage.setBounds(getBounds()); mImage.draw(c); } }
     public void setAlpha(int a) { if (mImage != null) mImage.setAlpha(a); lab$alpha(a); }
     public int getAlpha() { return mImage == null ? 255 : mImage.getAlpha(); }
-    public void setColorFilter(ColorFilter cf) { if (mImage != null) mImage.setColorFilter(cf); }
+    public void setColorFilter(ColorFilter cf) { if (mImage != null) mImage.setColorFilter(cf); lab$filterTint(cf); }
     @Override public void setTint(int t) { super.setTint(t); if (mImage != null) mImage.setTint(t); }
     @Override public void setTintList(ColorStateList t) { super.setTintList(t); if (mImage != null) mImage.setTintList(t); }
     public int getOpacity() { return PixelFormat.TRANSLUCENT; }

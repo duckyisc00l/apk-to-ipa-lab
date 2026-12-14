@@ -311,7 +311,27 @@ public class MainActivity extends Activity {
         });
         stage.addView(sv, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         cleanup.add(new Runnable() { public void run() { decoding = false; } });
-        next(new Runnable() { public void run() { say("all checks done"); } }, 7500);
+        next(new Runnable() { public void run() { soundPool(); } }, 7500);
+    }
+
+    /** short sounds: load, how soon the first play starts, and a second play while the first still sounds */
+    private void soundPool() {
+        try {
+            final long t0 = SystemClock.uptimeMillis();
+            final android.media.SoundPool sp = new android.media.SoundPool.Builder().setMaxStreams(2)
+                .setAudioAttributes(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_GAME).build()).build();
+            cleanup.add(new Runnable() { public void run() { sp.release(); } });
+            sp.setOnLoadCompleteListener(new android.media.SoundPool.OnLoadCompleteListener() { public void onLoadComplete(android.media.SoundPool p, int id, int status) {
+                say("soundpool: loaded in " + (SystemClock.uptimeMillis() - t0) + " ms, status " + status);
+                if (status != 0) return;
+                long t1 = SystemClock.uptimeMillis();
+                int a = p.play(id, 1f, 1f, 1, 0, 1f);
+                int b = p.play(id, 0.5f, 0.5f, 1, 0, 1.5f);
+                say("soundpool: two plays started in " + (SystemClock.uptimeMillis() - t1) + " ms, streams " + (a != 0) + " " + (b != 0));
+            }});
+            sp.load(this, R.raw.clip, 1);
+        } catch (Throwable t) { say("soundpool crashed: " + t); }
+        next(new Runnable() { public void run() { say("all checks done"); } }, 2500);
     }
     private void decode(Surface out, long t0) {
         android.media.MediaExtractor x = new android.media.MediaExtractor();
