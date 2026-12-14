@@ -342,6 +342,11 @@ public class View implements Drawable.Callback {
     public void requestApplyInsets() {}
     private ViewOutlineProvider lab$outline = ViewOutlineProvider.BACKGROUND; public void setOutlineProvider(ViewOutlineProvider p) { lab$outline = p; } public ViewOutlineProvider getOutlineProvider() { return lab$outline; }
     public void setClipToOutline(boolean c) {}
+    public void invalidateOutline() { invalidate(); }
+    private int lab$fadeLen = 0;
+    public void setFadingEdgeLength(int len) { lab$fadeLen = len; }
+    public int getVerticalFadingEdgeLength() { return lab$fadeLen; }
+    public int getHorizontalFadingEdgeLength() { return lab$fadeLen; }
     private android.animation.StateListAnimator lab$sla; public void setStateListAnimator(android.animation.StateListAnimator a) { lab$sla = a; } public android.animation.StateListAnimator getStateListAnimator() { return lab$sla; }
     public void setForeground(Drawable d) {}
     public Drawable getForeground() { return null; }

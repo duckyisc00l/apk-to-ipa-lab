@@ -40,6 +40,10 @@ public final class SystemServices {
         sByClass.put(android.telephony.TelephonyManager.class, "phone");
         sByClass.put(android.location.LocationManager.class, Context.LOCATION_SERVICE);
         sByClass.put(android.hardware.display.DisplayManager.class, "display");
+        sByClass.put(android.app.admin.DevicePolicyManager.class, "device_policy");
+        sByClass.put(android.app.role.RoleManager.class, "role");
+        sByClass.put(android.content.RestrictionsManager.class, "restrictions");
+        sByClass.put(android.app.DownloadManager.class, "download");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -77,6 +81,12 @@ public final class SystemServices {
         else if ("phone".equals(name)) o = new android.telephony.TelephonyManager();
         else if (Context.LOCATION_SERVICE.equals(name)) o = new android.location.LocationManager();
         else if ("display".equals(name)) o = new android.hardware.display.DisplayManager();
+        else if ("device_policy".equals(name)) o = new android.app.admin.DevicePolicyManager();
+        else if ("role".equals(name)) o = new android.app.role.RoleManager();
+        else if ("restrictions".equals(name)) o = new android.content.RestrictionsManager();
+        else if ("download".equals(name)) o = new android.app.DownloadManager();
+        // Media3 and others treat a missing media_metrics service as "older Android" and carry on
+        else if ("media_metrics".equals(name)) return null;
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;

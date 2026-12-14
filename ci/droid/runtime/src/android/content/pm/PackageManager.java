@@ -7,6 +7,8 @@ import java.util.*;
 import lab.droid.*;
 
 public class PackageManager {
+    public boolean isInstantApp() { return false; }
+    public boolean isInstantApp(String packageName) { return false; }
     public static final int PERMISSION_GRANTED = 0, PERMISSION_DENIED = -1;
     public static final int GET_ACTIVITIES = 1, GET_META_DATA = 128, GET_SIGNATURES = 64, GET_PERMISSIONS = 4096, MATCH_DEFAULT_ONLY = 65536, GET_SIGNING_CERTIFICATES = 0x08000000, MATCH_ALL = 0x20000;
     public static final int COMPONENT_ENABLED_STATE_DEFAULT = 0, COMPONENT_ENABLED_STATE_ENABLED = 1, COMPONENT_ENABLED_STATE_DISABLED = 2, DONT_KILL_APP = 1;

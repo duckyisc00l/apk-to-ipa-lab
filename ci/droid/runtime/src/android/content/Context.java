@@ -54,6 +54,7 @@ public abstract class Context {
     public ApplicationInfo getApplicationInfo() { ApplicationInfo a = sAppInfo; if (a == null) sAppInfo = a = getPackageManager().lab$appInfo(); return a; }
     public PackageManager getPackageManager() { return PackageManager.lab$get(); }
     public ContentResolver getContentResolver() { return ContentResolver.lab$get(); }
+    public AttributionSource getAttributionSource() { return new AttributionSource(android.os.Process.myUid(), getPackageName(), getAttributionTag()); }
     public Looper getMainLooper() { return Looper.getMainLooper(); }
     public ClassLoader getClassLoader() { return Context.class.getClassLoader(); }
     public java.util.concurrent.Executor getMainExecutor() { return new java.util.concurrent.Executor() { public void execute(Runnable r) { Droid.be.post(r, 0); } }; }

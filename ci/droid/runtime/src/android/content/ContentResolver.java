@@ -60,4 +60,7 @@ public class ContentResolver {
     public final void registerContentObserver(Uri uri, boolean descendants, android.database.ContentObserver observer) {}
     public final void unregisterContentObserver(android.database.ContentObserver observer) {}
     public void takePersistableUriPermission(Uri uri, int flags) {}
+    public void releasePersistableUriPermission(Uri uri, int flags) {}
+    public java.util.List<UriPermission> getPersistedUriPermissions() { return new java.util.ArrayList<UriPermission>(); }
+    public java.util.List<UriPermission> getOutgoingPersistedUriPermissions() { return new java.util.ArrayList<UriPermission>(); }
 }

@@ -58,7 +58,7 @@ public abstract class Uri implements Comparable<Uri>, android.os.Parcelable {
     public static String decode(String s) { if (s == null) return null; try { return java.net.URLDecoder.decode(s.replace("+", "%2B"), "UTF-8"); } catch (Exception e) { return s; } }
 
     static final class Str extends Uri {
-        private final String s; private String scheme, ssp, authority, path, query, fragment; private boolean parsed;
+        private final String s; private String scheme, ssp, authority, path, epath, query, fragment; private boolean parsed;
         Str(String s) { this.s = s; }
         private void parse() {
             if (parsed) return; parsed = true;
@@ -69,7 +69,7 @@ public abstract class Uri implements Comparable<Uri>, android.os.Parcelable {
             if (rest.startsWith("//")) { rest = rest.substring(2); int end = rest.length(); for (char c : "/?".toCharArray()) { int i = rest.indexOf(c); if (i >= 0 && i < end) end = i; } authority = rest.substring(0, end); rest = rest.substring(end); }
             else if (scheme != null && !rest.startsWith("/")) { path = null; int q = rest.indexOf('?'); if (q >= 0) query = rest.substring(q + 1); return; }
             int q = rest.indexOf('?'); if (q >= 0) { query = rest.substring(q + 1); rest = rest.substring(0, q); }
-            path = decode(rest);
+            epath = rest; path = decode(rest);
         }
         public String getScheme() { parse(); return scheme; }
         public String getSchemeSpecificPart() { parse(); return decode(ssp); }
@@ -80,7 +80,9 @@ public abstract class Uri implements Comparable<Uri>, android.os.Parcelable {
         public String getPath() { parse(); return path; }
         public String getQuery() { parse(); return query == null ? null : query; }
         public String getFragment() { parse(); return fragment; }
-        public List<String> getPathSegments() { parse(); List<String> l = new ArrayList<String>(); if (path != null) for (String p : path.split("/")) if (!p.isEmpty()) l.add(p); return l; }
+        // split before decoding, as Android does: an encoded slash (%2F, document ids) stays inside its segment
+        public List<String> getPathSegments() { parse(); List<String> l = new ArrayList<String>(); if (epath != null) for (String p : epath.split("/")) if (!p.isEmpty()) l.add(decode(p)); return l; }
+        public String getEncodedPath() { parse(); return epath; }
         public String toString() { return s; }
     }
     public static final class Builder {

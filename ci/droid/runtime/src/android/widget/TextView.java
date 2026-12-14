@@ -219,7 +219,9 @@ public class TextView extends View {
     public void setTextIsSelectable(boolean s) {}
     public void setHorizontallyScrolling(boolean h) {}
     public void setCursorVisible(boolean v) {}
-    public void setMovementMethod(MovementMethod m) {}
+    private MovementMethod lab$movement;
+    public void setMovementMethod(MovementMethod m) { lab$movement = m; }
+    public final MovementMethod getMovementMethod() { return lab$movement; }
     public void setKeyListener(KeyListener k) { if (k == null) setInputType(InputType.TYPE_NULL); }
     public KeyListener getKeyListener() { return null; }
     private TransformationMethod mTransformation;

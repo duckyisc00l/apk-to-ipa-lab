@@ -250,6 +250,24 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     // as Android, the destroy is queued: a finish() inside onCreate (splash screens) lands after create has completed,
     // so AndroidX's lifecycle has reached CREATED before it is taken down
     public void finish() { if (mFinished) return; mFinished = true; Droid.be.post(new Runnable() { public void run() { Droid.finished(Activity.this); } }, 0); }
+    private android.window.SplashScreen mSplash;
+    /** Android 12's splash screen: iOS shows its own launch screen, so a listener hears the exit once the first screen is up */
+    public final android.window.SplashScreen getSplashScreen() {
+        if (mSplash == null) mSplash = new android.window.SplashScreen() {
+            android.window.SplashScreen.OnExitAnimationListener l;
+            public void setOnExitAnimationListener(final android.window.SplashScreen.OnExitAnimationListener listener) {
+                l = listener;
+                Droid.be.post(new Runnable() { public void run() {
+                    if (l != listener || mFinished) return;
+                    final android.window.SplashScreenView v = new android.window.SplashScreenView(Activity.this);
+                    Droid.guard("splash screen exit", new Runnable() { public void run() { listener.onSplashScreenExit(v); } });
+                } }, 100);
+            }
+            public void clearOnExitAnimationListener() { l = null; }
+            public void setSplashScreenTheme(int themeId) {}
+        };
+        return mSplash;
+    }
     public void finishAffinity() { for (Activity a : new ArrayList<Activity>(Droid.stack)) a.finish(); }
     public void finishAndRemoveTask() { finishAffinity(); }
     public void finishAfterTransition() { finish(); }
