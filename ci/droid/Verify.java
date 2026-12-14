@@ -19,7 +19,7 @@ public class Verify {
         int fixed = fixSizes(a[0]);
         if (fixed > 0) System.out.println("verify: stack sizes recomputed in " + fixed + " classes");
         Map<String, Integer> kinds = new TreeMap<String, Integer>();
-        StringBuilder detail = new StringBuilder();
+        StringBuilder detail = new StringBuilder(), classes = new StringBuilder();
         int bad = 0, all = 0, shown = 0;
         try (ZipFile z = new ZipFile(a[0])) {
             for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
@@ -37,7 +37,8 @@ public class Verify {
                         if (shown++ < 6) {
                             int at = x.node == null ? -1 : m.instructions.indexOf(x.node);
                             detail.append("\n### ").append(cn.name).append('.').append(m.name).append(m.desc).append("\n\n")
-                                  .append(x.getMessage()).append(" (instruction ").append(at).append(")\n\n```\n");
+                                  .append(x.getMessage()).append(" (instruction ").append(at).append("; declared stack ").append(m.maxStack).append(", locals ").append(m.maxLocals).append(")\n\n```\n");
+                            if (shown <= 2 && b.length < 60000) classes.append("\n<!-- class ").append(cn.name).append(" base64\n").append(Base64.getMimeEncoder().encodeToString(b)).append("\n-->\n");
                             Textifier t = new Textifier(); TraceMethodVisitor tv = new TraceMethodVisitor(t);
                             int i = 0; StringWriter sw = new StringWriter(); PrintWriter pw = new PrintWriter(sw);
                             for (AbstractInsnNode n : m.instructions) {
@@ -56,7 +57,7 @@ public class Verify {
         try (PrintWriter o = new PrintWriter(a[1], "UTF-8")) {
             o.println("# Bytecode check\n\n" + head + "\n");
             for (Map.Entry<String, Integer> k : kinds.entrySet()) o.println("- " + k.getValue() + " × " + k.getKey());
-            o.print(detail);
+            o.print(detail); o.print(classes);
         }
     }
 
