@@ -1,0 +1,19 @@
+# Open Camera (F-Droid, Android-lite) in the iPhone Simulator: close the welcome note, take a photo, switch to
+# video, record about 4 s and stop. The Simulator has no camera, so the preview is the runtime's test pattern;
+# the console shows "perf: camera photo" and "av: recorded N frames" lines.
+wait 4
+trytap OK
+wait 2
+shot 1-preview
+tap 50% 92%
+wait 5
+shot 2-after-photo
+tap 28% 95%
+wait 3
+shot 3-video-mode
+tap 50% 92%
+wait 4
+shot 4-recording
+tap 50% 92%
+wait 5
+shot 5-stopped
