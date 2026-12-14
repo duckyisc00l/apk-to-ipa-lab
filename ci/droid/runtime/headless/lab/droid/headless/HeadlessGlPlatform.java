@@ -40,6 +40,7 @@ public final class HeadlessGlPlatform implements GlPlatform {
     public Gl gl() { return gl; }
     public long waitVsync() { return -1; }   // the bench has no display: render threads pace themselves
     public int refreshRate() { return 60; }
+    public long nativeLayer(View owner) { return 0; }   // no translated native code runs on the bench
     public int[] pixels(android.graphics.Bitmap b) {
         int w = b.getWidth(), h = b.getHeight();
         if (w <= 0 || h <= 0) return null;

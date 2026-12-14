@@ -1,6 +1,9 @@
 package lab.droid.ios;
 
 import android.view.View;
+import java.util.*;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import lab.droid.Droid;
 import lab.droid.gl.Gl;
 import lab.droid.gl.GlHolder;
@@ -40,7 +43,7 @@ public final class IosGlPlatform implements GlPlatform {
         GlView(CGRect r) { super(r); }
         @Method(selector = "layerClass") public static Class<? extends CALayer> getLayerClass() { return CAEAGLLayer.class; }
     }
-    public GlSurface glWindow(View owner, int depth, int stencil, int samples) {
+    private GlView overlay(View owner) {   // main thread
         INode n = (INode) owner.nv();
         GlView v = new GlView(n.view.getBounds());
         v.setAutoresizingMask(UIViewAutoresizing.with(UIViewAutoresizing.FlexibleWidth, UIViewAutoresizing.FlexibleHeight));
@@ -50,8 +53,31 @@ public final class IosGlPlatform implements GlPlatform {
         layer.setOpaque(true);
         layer.setDrawableProperties(new EAGLDrawableProperties().setRetainedBacking(false).setColorFormat(EAGLColorFormat.RGBA8));
         n.view.addSubview(v);
+        return v;
+    }
+    public GlSurface glWindow(View owner, int depth, int stencil, int samples) {
+        GlView v = overlay(owner);
         if (samples > 0) Droid.missing("GL multisampling (drawn without it)");
-        return new IosGlSurface(this, v, layer, 0, 0, depth, stencil);
+        return new IosGlSurface(this, v, (CAEAGLLayer) v.getLayer(), 0, 0, depth, stencil);
+    }
+    /** one layer per view for translated native code, kept for the view's life (its ANativeWindow holds the layer) */
+    private final Map<View, GlView> nativeLayers = Collections.synchronizedMap(new WeakHashMap<View, GlView>());
+    public long nativeLayer(final View owner) {
+        GlView v = nativeLayers.get(owner);
+        if (v == null) {
+            final GlView[] made = new GlView[1];
+            final CountDownLatch done = new CountDownLatch(1);
+            Runnable make = new Runnable() { public void run() {
+                try { if (owner.nv() != null) made[0] = overlay(owner); } catch (Throwable t) { Droid.log("droid-gl: no layer for native code: " + t); }
+                finally { done.countDown(); }
+            }};
+            if (be.isMainThread()) make.run(); else be.post(make, 0);
+            try { done.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            v = made[0];
+            if (v == null) return 0;
+            nativeLayers.put(owner, v);
+        }
+        return v.getLayer().getHandle();
     }
     public GlSurface glOffscreen(int w, int h, int depth, int stencil) { return new IosGlSurface(this, null, null, w, h, depth, stencil); }
     public boolean glMakeCurrent(Object context, GlSurface surface) {
