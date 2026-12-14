@@ -174,10 +174,27 @@ public abstract class Context {
     public void sendOrderedBroadcast(Intent intent, String permission, BroadcastReceiver resultReceiver, Handler scheduler, int initialCode, String initialData, android.os.Bundle initialExtras) {
         Broadcasts.send(this, intent, true, resultReceiver, scheduler, initialCode, initialData, initialExtras);
     }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f) { Broadcasts.register(r, f); return null; }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, int flags) { Broadcasts.register(r, f); return null; }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h) { Broadcasts.register(r, f); return null; }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h, int flags) { Broadcasts.register(r, f); return null; }
+    /** Android hands back the last "sticky" broadcast a filter matches; apps read the battery this way
+     *  (registerReceiver(null, new IntentFilter(ACTION_BATTERY_CHANGED))) and expect an intent, never null */
+    static Intent lab$sticky(IntentFilter f) {
+        if (f == null || !f.hasAction(Intent.ACTION_BATTERY_CHANGED)) return null;
+        android.os.BatteryManager bm = new android.os.BatteryManager();
+        Intent i = new Intent(Intent.ACTION_BATTERY_CHANGED);
+        i.putExtra(android.os.BatteryManager.EXTRA_LEVEL, bm.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY));
+        i.putExtra(android.os.BatteryManager.EXTRA_SCALE, 100);
+        i.putExtra(android.os.BatteryManager.EXTRA_STATUS, bm.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_STATUS));
+        i.putExtra(android.os.BatteryManager.EXTRA_PLUGGED, bm.isCharging() ? android.os.BatteryManager.BATTERY_PLUGGED_AC : 0);
+        i.putExtra(android.os.BatteryManager.EXTRA_PRESENT, true);
+        i.putExtra(android.os.BatteryManager.EXTRA_HEALTH, 2);   // BATTERY_HEALTH_GOOD
+        i.putExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 250);
+        i.putExtra(android.os.BatteryManager.EXTRA_VOLTAGE, 3900);
+        i.putExtra(android.os.BatteryManager.EXTRA_TECHNOLOGY, "Li-ion");
+        return i;
+    }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f) { if (r != null) Broadcasts.register(r, f); return lab$sticky(f); }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, int flags) { if (r != null) Broadcasts.register(r, f); return lab$sticky(f); }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h) { if (r != null) Broadcasts.register(r, f); return lab$sticky(f); }
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h, int flags) { if (r != null) Broadcasts.register(r, f); return lab$sticky(f); }
     public void unregisterReceiver(BroadcastReceiver r) { Broadcasts.unregister(r); }
     public ComponentName startService(Intent service) { return Services.start(this, service); }
     public ComponentName startForegroundService(Intent service) { return Services.start(this, service); }

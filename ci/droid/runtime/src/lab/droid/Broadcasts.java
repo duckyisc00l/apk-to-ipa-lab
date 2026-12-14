@@ -28,7 +28,7 @@ public final class Broadcasts {
         Set<String> classes = new HashSet<String>();
         if (intent.getComponent() != null) add(targets, classes, intent.getComponent().getClassName());
         else {
-            synchronized (Broadcasts.class) { for (Map.Entry<BroadcastReceiver, IntentFilter> e : sReceivers.entrySet()) if (intent.getAction() != null && e.getValue().hasAction(intent.getAction())) targets.add(e.getKey()); }
+            synchronized (Broadcasts.class) { for (Map.Entry<BroadcastReceiver, IntentFilter> e : sReceivers.entrySet()) if (intent.getAction() != null && e.getValue().match(null, intent, false, "Broadcasts") >= 0) targets.add(e.getKey()); }
             // receivers declared in the manifest for this action
             for (Object o : Res.map(Droid.res.manifest.get("receivers")).entrySet()) {
                 Map.Entry<?, ?> e = (Map.Entry<?, ?>) o;
