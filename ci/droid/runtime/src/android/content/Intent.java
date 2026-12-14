@@ -104,6 +104,29 @@ public class Intent implements Parcelable, Cloneable {
         return i;
     }
     @Deprecated public static Intent getIntent(String uri) throws java.net.URISyntaxException { return parseUri(uri, 0); }
+    /** an &lt;intent&gt; element in a resource XML (preference screens, shortcuts): action, data, type, target class, its
+     *  &lt;category&gt; and &lt;extra&gt; children */
+    public static Intent parseIntent(android.content.res.Resources res, org.xmlpull.v1.XmlPullParser parser, android.util.AttributeSet attrs) throws org.xmlpull.v1.XmlPullParserException, java.io.IOException {
+        final String A = "http://schemas.android.com/apk/res/android";
+        Intent i = new Intent();
+        String v = attrs.getAttributeValue(A, "action"); if (v != null) i.setAction(v);
+        String data = attrs.getAttributeValue(A, "data"), type = attrs.getAttributeValue(A, "mimeType");
+        if (data != null && type != null) i.setDataAndType(android.net.Uri.parse(data), type); else if (data != null) i.setData(android.net.Uri.parse(data)); else if (type != null) i.setType(type);
+        String pkg = attrs.getAttributeValue(A, "targetPackage"), cls = attrs.getAttributeValue(A, "targetClass");
+        if (pkg != null && cls != null) i.setClassName(pkg, cls);
+        v = attrs.getAttributeValue(A, "identifier"); if (v != null) i.setIdentifier(v);
+        int depth = parser.getDepth(), t;
+        while ((t = parser.next()) != org.xmlpull.v1.XmlPullParser.END_DOCUMENT && (t != org.xmlpull.v1.XmlPullParser.END_TAG || parser.getDepth() > depth)) {
+            if (t != org.xmlpull.v1.XmlPullParser.START_TAG) continue;
+            String name = parser.getName();
+            if ("category".equals(name)) { String c = attrs.getAttributeValue(A, "name"); if (c != null) i.addCategory(c); }
+            else if ("extra".equals(name)) {
+                String k = attrs.getAttributeValue(A, "name"), val = attrs.getAttributeValue(A, "value");
+                if (k != null) i.putExtra(k, val);
+            }
+        }
+        return i;
+    }
     public static Intent getIntentOld(String uri) throws java.net.URISyntaxException { return parseUri(uri, 0); }
 
     public String getAction() { return mAction; }

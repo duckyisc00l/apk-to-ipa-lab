@@ -11,6 +11,8 @@ public class ClipData {
         public CharSequence getText() { return mText; }
         public Uri getUri() { return mUri; }
         public Intent getIntent() { return null; }
+        public CharSequence coerceToStyledText(Context c) { return coerceToText(c); }
+        public String coerceToHtmlText(Context c) { CharSequence t = coerceToText(c); return t == null ? null : android.text.TextUtils.htmlEncode(t.toString()); }
         public CharSequence coerceToText(Context c) { return mText != null ? mText : mUri != null ? mUri.toString() : ""; }
     }
     final CharSequence mLabel; final java.util.List<Item> mItems = new java.util.ArrayList<Item>(); final String[] mTypes;

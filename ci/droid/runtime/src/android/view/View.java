@@ -63,7 +63,19 @@ public class View implements Drawable.Callback {
     protected static final int[] ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842908, 16842913, 16842909 };
     protected static final int[] PRESSED_ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842908, 16842913, 16842909 };
 
-    public static final Property<View, Float> ALPHA = null, TRANSLATION_X = null, TRANSLATION_Y = null, SCALE_X = null, SCALE_Y = null, ROTATION = null, X = null, Y = null;
+    // the properties animators take (ObjectAnimator.ofFloat(view, View.ALPHA, 1f), ViewPropertyAnimator-like code)
+    public static final Property<View, Float> ALPHA = new android.util.FloatProperty<View>("alpha") { public void setValue(View v, float x) { v.setAlpha(x); } public Float get(View v) { return v.getAlpha(); } };
+    public static final Property<View, Float> TRANSLATION_X = new android.util.FloatProperty<View>("translationX") { public void setValue(View v, float x) { v.setTranslationX(x); } public Float get(View v) { return v.getTranslationX(); } };
+    public static final Property<View, Float> TRANSLATION_Y = new android.util.FloatProperty<View>("translationY") { public void setValue(View v, float x) { v.setTranslationY(x); } public Float get(View v) { return v.getTranslationY(); } };
+    public static final Property<View, Float> TRANSLATION_Z = new android.util.FloatProperty<View>("translationZ") { public void setValue(View v, float x) { v.setTranslationZ(x); } public Float get(View v) { return v.getTranslationZ(); } };
+    public static final Property<View, Float> SCALE_X = new android.util.FloatProperty<View>("scaleX") { public void setValue(View v, float x) { v.setScaleX(x); } public Float get(View v) { return v.getScaleX(); } };
+    public static final Property<View, Float> SCALE_Y = new android.util.FloatProperty<View>("scaleY") { public void setValue(View v, float x) { v.setScaleY(x); } public Float get(View v) { return v.getScaleY(); } };
+    public static final Property<View, Float> ROTATION = new android.util.FloatProperty<View>("rotation") { public void setValue(View v, float x) { v.setRotation(x); } public Float get(View v) { return v.getRotation(); } };
+    public static final Property<View, Float> ROTATION_X = new android.util.FloatProperty<View>("rotationX") { public void setValue(View v, float x) { v.setRotationX(x); } public Float get(View v) { return v.getRotationX(); } };
+    public static final Property<View, Float> ROTATION_Y = new android.util.FloatProperty<View>("rotationY") { public void setValue(View v, float x) { v.setRotationY(x); } public Float get(View v) { return v.getRotationY(); } };
+    public static final Property<View, Float> X = new android.util.FloatProperty<View>("x") { public void setValue(View v, float x) { v.setX(x); } public Float get(View v) { return v.getX(); } };
+    public static final Property<View, Float> Y = new android.util.FloatProperty<View>("y") { public void setValue(View v, float x) { v.setY(x); } public Float get(View v) { return v.getY(); } };
+    public static final Property<View, Float> Z = new android.util.FloatProperty<View>("z") { public void setValue(View v, float x) { v.setZ(x); } public Float get(View v) { return v.getZ(); } };
 
     // ---- listeners ----
     public interface OnClickListener { void onClick(View v); }
@@ -421,6 +433,9 @@ public class View implements Drawable.Callback {
     public boolean isInLayout() { return false; }
     public boolean isLayoutRequested() { return lab$layoutNeeded; }
     public boolean isAttachedToWindow() { return lab$attached; }
+    private static final KeyEvent.DispatcherState lab$keyState = new KeyEvent.DispatcherState();
+    /** the window's key tracker (long presses, Back from dialogs and search views) */
+    public KeyEvent.DispatcherState getKeyDispatcherState() { return lab$keyState; }
     public boolean isOpaque() { return false; }
     public boolean isDirty() { return false; }
     public boolean hasOnClickListeners() { return mOnClick != null; }
@@ -629,8 +644,11 @@ public class View implements Drawable.Callback {
     public float getRotation() { return mRotation; }
     public void setRotation(float r) { mRotation = r; lab$pushTransform(); }
     void lab$pushTransform() { if (lab$native != null) lab$native.setTransform(mScaleX, mScaleY, mRotation); }
-    public void setRotationX(float r) {}
-    public void setRotationY(float r) {}
+    private float lab$rotX, lab$rotY;   // kept for code that reads them back; the screen shows no 3D tilt
+    public void setRotationX(float r) { lab$rotX = r; }
+    public void setRotationY(float r) { lab$rotY = r; }
+    public float getRotationX() { return lab$rotX; }
+    public float getRotationY() { return lab$rotY; }
     private final android.graphics.Matrix lab$matrix = new android.graphics.Matrix();
     /** the view's own transform (translation, scale, rotation about the pivot; the centre when no pivot was set) */
     public android.graphics.Matrix getMatrix() {

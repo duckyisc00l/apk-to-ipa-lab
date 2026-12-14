@@ -135,6 +135,9 @@ public class TextView extends View {
     public final void setText(int resid, BufferType type) { setText(getContext().getResources().getText(resid), type); }
     public final void setText(char[] text, int start, int len) { setText(new String(text, start, len)); }
     public CharSequence getText() { return mText; }
+    /** the text as Editable when it is (EditText, or setText with BufferType.EDITABLE), otherwise null as on Android */
+    public android.text.Editable getEditableText() { return mText instanceof android.text.Editable ? (android.text.Editable) mText : null; }
+    public android.text.TextDirectionHeuristic getTextDirectionHeuristic() { return getLayoutDirection() == LAYOUT_DIRECTION_RTL ? android.text.TextDirectionHeuristics.FIRSTSTRONG_RTL : android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR; }
     public int length() { return mText.length(); }
     public final void append(CharSequence t) { setText(mText.toString() + t); }
     public void append(CharSequence t, int s, int e) { append(t.subSequence(s, e)); }

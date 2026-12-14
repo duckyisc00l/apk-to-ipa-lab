@@ -3,6 +3,12 @@ package android.text;
 import java.util.*;
 
 public class TextUtils {
+    /** writes and reads text in a Parcel (AppCompat and Material keep a TextView's text across a rotation with it) */
+    public static final android.os.Parcelable.Creator<CharSequence> CHAR_SEQUENCE_CREATOR = new android.os.Parcelable.Creator<CharSequence>() {
+        public CharSequence createFromParcel(android.os.Parcel p) { return p.readCharSequence(); }
+        public CharSequence[] newArray(int n) { return new CharSequence[n]; }
+    };
+    public static void writeToParcel(CharSequence cs, android.os.Parcel p, int flags) { p.writeCharSequence(cs); }
     public interface EllipsizeCallback { void ellipsized(int start, int end); }
     public enum TruncateAt { START, MIDDLE, END, MARQUEE, END_SMALL }
     public interface StringSplitter extends Iterable<String> { void setString(String s); }

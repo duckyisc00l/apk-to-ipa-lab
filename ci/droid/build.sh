@@ -335,6 +335,8 @@ P
   <forceLinkClasses>
     <pattern>android.**</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
     $PKGS
+    <!-- Android's XML pull parser and writer are found by name (android.util.Xml) -->
+    <pattern>org.kxml2.io.**</pattern>
     <pattern>com.android.okhttp.HttpHandler</pattern><pattern>com.android.okhttp.HttpsHandler</pattern><pattern>com.android.org.conscrypt.**</pattern>
     <!-- the default KeyStore type is BKS (an empty one backs every TLS context): its provider is found by name -->
     <pattern>com.android.org.bouncycastle.jcajce.provider.keystore.**</pattern>
