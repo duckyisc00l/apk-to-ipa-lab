@@ -62,10 +62,10 @@ prep() {
   # libGDX inside an ordinary Android app (a game board, effects): on iPhone its native code comes from libGDX's own
   # iOS libraries, linked in at the same version (ios stage); the note says which
   rm -f "$W/gdx.txt"
-  GLIBS=$(find "$W/dec/lib" -name 'libgdx*.so' -exec basename {} \; 2>/dev/null | sort -u | tr '\n' ' ')
+  GLIBS=$(find "$W/dec/lib" -name 'libgdx*.so' -exec basename {} \; 2>/dev/null | sort -u | tr '\n' ' ' || true)   # no lib/ folder is the usual case
   if [ -n "$GLIBS" ]; then
     python3 "$ROOT/ci/libgdx/split.py" report "$W/app-d2j.jar" "$W/gdx-split.md" > /dev/null 2>&1 || true
-    GV=$(sed -n 's/.*com.badlogic.gdx.Version): //p' "$W/gdx-split.md" 2>/dev/null | head -1)
+    GV=$(sed -n 's/.*com.badlogic.gdx.Version): //p' "$W/gdx-split.md" 2>/dev/null | head -1 || true)
     case "$GV" in [0-9]*) ;; *) GV=1.12.1;; esac
     echo "$GV $GLIBS" > "$W/gdx.txt"; say "libGDX natives: $GLIBS(iOS libraries $GV linked in the iPhone build)"
   fi
