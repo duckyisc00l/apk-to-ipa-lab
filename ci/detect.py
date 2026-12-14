@@ -73,7 +73,7 @@ ROUTES = {  # engine id -> (route kind, skill step, what to do); kinds follow th
     "haxe": ("re-export", "E", "OpenFL/Lime: build from source for iOS if open source; else rewrite"),
     "gomobile": ("rewrite", "R", "Go code compiled in; rewrite"),
     "native-cpp": ("rewrite", "R", "own C/C++ engine compiled in; rewrite with its assets (open source: build its iOS port)"),
-    "native-compose": ("rewrite", "R", "Kotlin + Jetpack Compose: rewrite in SwiftUI"),
+    "native-compose": ("run unchanged", "D", "Kotlin + Jetpack Compose: the app's own code, Compose included, on the lab's Android-lite runtime (ci/droid, route-droid); rewrite in SwiftUI (R) only if coverage is too low"),
     "native": ("run unchanged", "D", "the app's own Java/Kotlin on the lab's Android-lite runtime (ci/droid, route-droid); rewrite (R) only if coverage is too low"),
 }
 HELPER_LIBS = re.compile(r"^lib(c\+\+_shared|androidx|datastore_shared_counter|sqlcipher|realm|conscrypt|mmkv|tensorflowlite|jnidispatch|"
