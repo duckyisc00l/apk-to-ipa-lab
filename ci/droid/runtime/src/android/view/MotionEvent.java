@@ -82,6 +82,14 @@ public final class MotionEvent extends InputEvent {
     public final float getXPrecision() { return 1; }
     public final float getYPrecision() { return 1; }
     public final int getHistorySize() { return 0; }
+    public final float getHistoricalPressure(int pos) { return getPressure(); }
+    public final float getHistoricalPressure(int i, int pos) { return getPressure(i); }
+    public final float getHistoricalSize(int pos) { return getSize(); }
+    public final float getHistoricalSize(int i, int pos) { return getSize(i); }
+    public final float getHistoricalTouchMajor(int pos) { return getTouchMajor(); }
+    public final float getHistoricalTouchMajor(int i, int pos) { return getTouchMajor(i); }
+    public final float getHistoricalOrientation(int pos) { return getOrientation(); }
+    public final void getHistoricalPointerCoords(int i, int pos, PointerCoords out) { getPointerCoords(i, out); }
     public final float getHistoricalX(int pos) { return getX(); }
     public final float getHistoricalY(int pos) { return getY(); }
     public final float getHistoricalX(int i, int pos) { return getX(i); }

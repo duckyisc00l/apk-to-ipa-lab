@@ -33,7 +33,19 @@ public abstract class Context {
     private static Resources sResources;
     private Resources.Theme mTheme;
 
-    public Resources getResources() { if (sResources == null) sResources = new Resources(); return sResources; }
+    public Resources getResources() { Resources own = lab$ownResources(); if (own != null) return own; if (sResources == null) sResources = new Resources(); return sResources; }
+    /** lab: resources with a configuration of this context's own (applyOverrideConfiguration, createConfigurationContext),
+     *  which wrappers around it see too, as Android's wrappers answer from their base */
+    Resources lab$ownRes;
+    final Resources lab$ownResources() {
+        Context c = this;
+        for (int i = 0; c != null && i < 32; i++) {
+            if (c.lab$ownRes != null) return c.lab$ownRes;
+            c = c instanceof ContextWrapper ? ((ContextWrapper) c).mBase : null;
+        }
+        return null;
+    }
+    public final void lab$overrideConfiguration(android.content.res.Configuration c) { lab$ownRes = c == null ? null : (lab$ownResources() != null ? lab$ownResources() : getResources()).lab$withOverride(c); }
     public final String getString(int resId) { return getResources().getString(resId); }
     public final String getString(int resId, Object... args) { return getResources().getString(resId, args); }
     public final CharSequence getText(int resId) { return getResources().getText(resId); }
@@ -72,7 +84,7 @@ public abstract class Context {
     public Context createDeviceProtectedStorageContext() { return this; }
     /** a context over the same resources (configurations aren't swapped here). Not `this`: AppCompat asks the returned
      *  context for its resources from inside its own getResources(), which looped until the stack overflowed. */
-    public Context createConfigurationContext(Configuration c) { return new ContextWrapper(this); }
+    public Context createConfigurationContext(Configuration c) { ContextWrapper w = new ContextWrapper(this); w.lab$overrideConfiguration(c); return w; }
     public Context createPackageContext(String pkg, int flags) { return this; }
     public Context createAttributionContext(String tag) { return this; }
     // one screen: a context for a window or display is this context's own, wrapped as Android does

@@ -6,6 +6,9 @@ import lab.droid.Droid;
 public abstract class Filter {
     public interface FilterListener { void onFilterComplete(int count); }
     public interface Delayer { long getPostingDelay(CharSequence constraint); }
+    private Delayer mDelayer;
+    /** hidden on Android, set by apps for typing delays (EVMap's place search); results come as soon as they're ready */
+    public void setDelayer(Delayer delayer) { mDelayer = delayer; }
     protected static class FilterResults { public Object values; public int count; public FilterResults() {} }
     private static java.util.concurrent.ExecutorService sWorker;
     private static synchronized java.util.concurrent.ExecutorService worker() {

@@ -86,7 +86,22 @@ public class Resources {
     public String getResourceTypeName(int id) { return name(id)[0]; }
     public String getResourcePackageName(int id) { name(id); return Droid.res.pkg; }
     public DisplayMetrics getDisplayMetrics() { lab$refresh(); return mMetrics; }
-    public Configuration getConfiguration() { lab$refresh(); return mConfig; }
+    public Configuration getConfiguration() { lab$refresh(); if (lab$over != null) lab$applyOver(); return mConfig; }
+    private Configuration lab$over;
+    /** a Resources answering the same values with some of the configuration overridden (night mode, font scale,
+     *  language) as a context's override configuration asks */
+    public Resources lab$withOverride(Configuration over) {
+        Resources r = new Resources(); r.mAssets = mAssets;
+        Configuration o = new Configuration(over);
+        if (lab$over != null) { Configuration base = new Configuration(lab$over); if (over.fontScale <= 0) o.fontScale = base.fontScale; }
+        r.lab$over = o;
+        return r;
+    }
+    private void lab$applyOver() {
+        mConfig.uiMode = lab$over.uiMode;
+        if (lab$over.fontScale > 0) mConfig.fontScale = lab$over.fontScale;
+        if (lab$over.locale != null) mConfig.locale = lab$over.locale;
+    }
     @Deprecated public void updateConfiguration(Configuration c, DisplayMetrics m) {}
     public AssetManager getAssets() { if (mAssets == null) mAssets = new AssetManager(); return mAssets; }
     public InputStream openRawResource(int id) {
