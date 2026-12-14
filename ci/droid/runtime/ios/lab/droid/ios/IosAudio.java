@@ -1,6 +1,7 @@
 package lab.droid.ios;
 
 import java.io.File;
+import org.robovm.apple.coregraphics.CGSize;
 import lab.droid.Audio;
 import lab.droid.Droid;
 import org.robovm.apple.avfoundation.*;
@@ -193,7 +194,28 @@ final class IosAudio implements Audio {
         public void setLooping(boolean on) { loop = on; }
         public void setSpeed(float s) { speed = s <= 0 ? 1f : s; if (playing) p.setRate(speed); }
         public void onEnd(Runnable r) { end = r; }
+        private AVPlayerLayer layer; private IosAv.ISink sink;
+        public void setVideo(final lab.droid.Av.Sink s) {
+            IosAv.main(new Runnable() { public void run() {
+                if (sink == s) return;
+                if (sink != null && layer != null) sink.remove(layer);
+                sink = (IosAv.ISink) s;
+                if (sink == null) return;
+                if (layer == null) { layer = new AVPlayerLayer(p); layer.setVideoGravity(AVLayerVideoGravity.ResizeAspect); }
+                sink.put(layer);
+                int[] z = videoSize(); if (z != null) sink.setContentSize(z[0], z[1]);
+            } });
+        }
+        public int[] videoSize() {
+            try {
+                CGSize z = item.getPresentationSize();
+                int w = (int) Math.round(z.getWidth()), h = (int) Math.round(z.getHeight());
+                return w > 0 && h > 0 ? new int[] { w, h } : null;
+            } catch (Throwable t) { return null; }
+        }
         public void release() {
+            if (sink != null && layer != null) { final IosAv.ISink s = sink; final AVPlayerLayer l = layer; IosAv.main(new Runnable() { public void run() { l.setPlayer(null); s.remove(l); } }); }
+            sink = null;
             released = true; playing = false; p.pause();
             if (obs != null) { NSNotificationCenter.getDefaultCenter().removeObserver(obs); obs = null; }
         }

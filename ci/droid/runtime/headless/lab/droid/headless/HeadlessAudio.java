@@ -47,6 +47,8 @@ final class HeadlessAudio implements Audio {
             public void setLooping(boolean on) { loop = on; }
             public void setSpeed(float s) {}
             public void onEnd(Runnable r) { end = r; }
+            public void setVideo(lab.droid.Av.Sink s) { if (s != null) Droid.log("audio: player shows video in a surface"); }
+            public int[] videoSize() { return null; }
             public void release() { since = -1; }
         };
     }

@@ -149,6 +149,8 @@ public final class IosBackend implements Backend {
     public Sql sql() { if (sql == null) sql = new NativeSql(); return sql; }
     private final IosAudio audio = new IosAudio();
     public lab.droid.Audio audio() { return audio; }
+    private lab.droid.Av av;
+    public synchronized lab.droid.Av av() { if (av == null) av = new IosAv(); return av; }
     public void keepAwake(boolean on) { UIApplication.getSharedApplication().setIdleTimerDisabled(on); }
 
     private static final Map<String, UIImage> IMAGES = new LinkedHashMap<String, UIImage>(64, 0.75f, true) {

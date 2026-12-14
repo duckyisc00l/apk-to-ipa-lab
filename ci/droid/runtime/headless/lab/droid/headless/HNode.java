@@ -42,7 +42,7 @@ final class HNode extends Node {
         if (alpha < 1) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
         if (scaleX != 1 || scaleY != 1 || rot != 0) { g.translate(w / 2.0, h / 2.0); g.rotate(Math.toRadians(rot)); g.scale(scaleX, scaleY); g.translate(-w / 2.0, -h / 2.0); }
         Painter.paint(this, new AwtCanvas(g, be), be.density(), false);
-        if (kind.equals("canvas") && owner != null) owner.lab$drawNative(new AwtCanvas(g, be));
+        if ((kind.equals("canvas") || kind.equals("surface")) && owner != null) owner.lab$drawNative(new AwtCanvas(g, be));
         Shape clip = g.getClip();
         if (kind.equals("scroll") || kind.equals("hscroll")) g.clipRect(0, 0, w, h);
         g.translate(-sx, -sy);

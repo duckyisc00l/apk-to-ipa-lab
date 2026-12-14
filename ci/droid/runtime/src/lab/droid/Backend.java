@@ -48,4 +48,6 @@ public interface Backend {
     Sql sql();
     /** sound: PCM streams and media playback */
     Audio audio();
+    /** video and cameras */
+    Av av();
 }

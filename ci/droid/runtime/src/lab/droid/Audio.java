@@ -31,6 +31,10 @@ public interface Audio {
         void setLooping(boolean on);
         void setSpeed(float s);
         void onEnd(Runnable r);
+        /** show the picture of a video in this sink (null: sound only) */
+        void setVideo(Av.Sink s);
+        /** {width, height} of the video once known, else null (sound only, or not loaded yet) */
+        int[] videoSize();
         void release();
     }
     interface Failure { void failed(String why); }

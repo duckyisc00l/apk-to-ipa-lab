@@ -1,0 +1,69 @@
+package lab.droid.headless;
+
+import java.util.Map;
+import java.util.WeakHashMap;
+
+import lab.droid.Av;
+import lab.droid.Droid;
+import lab.droid.NView;
+import lab.droid.TestPattern;
+import lab.droid.VideoStream;
+
+/** Video and camera on the Linux bench: nothing is seen, but frames are counted and logged, decoders parse the real stream, and two test-pattern cameras give moving frames. */
+final class HeadlessAv implements Av {
+    static final class HSink implements Sink {
+        volatile int w, h; volatile long frames; final String name;
+        HSink(String name) { this.name = name; }
+        public void setContentSize(int w, int h) { if (w != this.w || h != this.h) Droid.log("av: " + name + " shows " + w + "x" + h); this.w = w; this.h = h; }
+        public void clear() { w = h = 0; }
+        public long frames() { return frames; }
+        void shown() { long n = ++frames; if (n == 1 || n == 30 || n == 300 || n == 3000) Droid.log("av: " + name + " showed " + n + " frames"); }
+    }
+    private final Map<NView, HSink> sinks = new WeakHashMap<NView, HSink>();
+    public synchronized Sink sink(NView v) { HSink s = sinks.get(v); if (s == null) sinks.put(v, s = new HSink("surface " + sinks.size())); return s; }
+
+    public boolean canDecodeVideo(String mime) { return "video/avc".equals(mime) || "video/hevc".equals(mime); }
+    public VideoDecoder openVideoDecoder(final String mime, byte[][] csd, Sink sink) {
+        if (!canDecodeVideo(mime)) return null;
+        Droid.log("av: video decoder " + mime);
+        final HSink[] to = { (HSink) sink };
+        return new VideoStream(mime, csd) {
+            int n;
+            protected void onFormat() { int[] s = size(); Droid.log("av: " + mime + " stream " + (s == null ? "?" : s[0] + "x" + s[1])); if (s != null && to[0] != null) to[0].setContentSize(s[0], s[1]); }
+            protected void onSample(byte[] sample, long ptsUs, boolean key) { if (++n == 1 || n == 100) Droid.log("av: decoded " + n + " samples" + (key ? " (key)" : "")); }
+            public void show(long ptsUs) { if (to[0] != null) to[0].shown(); }
+            public void flush() {}
+            public void setSink(Sink s) { to[0] = (HSink) s; int[] z = size(); if (s != null && z != null) s.setContentSize(z[0], z[1]); }
+            public void release() {}
+        };
+    }
+
+    private final CameraInfo[] cams;
+    HeadlessAv() {
+        CameraInfo back = new CameraInfo(); back.id = "0"; back.testPattern = true; back.flash = true; back.maxZoom = 4;
+        CameraInfo front = new CameraInfo(); front.id = "1"; front.front = true; front.orientation = 270; front.testPattern = true;
+        cams = new CameraInfo[] { back, front };
+    }
+    public CameraInfo[] cameras() { return cams; }
+    public Camera openCamera(final String id, Runnable opened, Failure failed) {
+        if (!"0".equals(id) && !"1".equals(id)) { failed.failed("no camera " + id); return null; }
+        Droid.log("av: camera " + id + " opened (test pattern)");
+        Droid.be.post(opened, 0);
+        return new TestPattern.Camera() {
+            protected void preview(Sink s, long tNs) { if (s instanceof HSink) ((HSink) s).shown(); }
+            public void takePicture(final Jpeg done, final Failure failed) {
+                final int w = width(), h = height();
+                new Thread(new Runnable() { public void run() {
+                    try {
+                        java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);
+                        img.setRGB(0, 0, w, h, TestPattern.argb(w, h, System.nanoTime()), 0, w);
+                        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                        javax.imageio.ImageIO.write(img, "jpg", o);
+                        Droid.log("av: camera " + id + " photo " + w + "x" + h + ", " + o.size() + " bytes");
+                        done.taken(o.toByteArray(), w, h);
+                    } catch (Throwable t) { failed.failed(String.valueOf(t)); }
+                } }, "lab-photo").start();
+            }
+        };
+    }
+}
