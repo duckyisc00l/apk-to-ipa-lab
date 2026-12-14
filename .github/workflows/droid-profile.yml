@@ -1,0 +1,74 @@
+name: droid-profile
+# Where one app's resource step spends its time and memory: apktool decode and res.py, each timed with its peak memory,
+# res.py sampled by py-spy, and the decoded res/ folder counted by kind. For apps whose prep is slow or fills a runner.
+# Starts when ci/droid/wide/profile.txt changes on branch droid-wide (one app name per line, from apps.txt).
+# Results go to branch r-droid-profile.
+on:
+  workflow_dispatch:
+  push:
+    branches: [droid-wide]
+    paths: [ci/droid/wide/profile.txt]
+permissions:
+  contents: write
+concurrency:
+  group: droid-profile
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - run: pip install --quiet cairosvg pillow py-spy
+      - name: Profile
+        run: |
+          set -u
+          gh release download -R iBotPeaches/Apktool -p 'apktool_*.jar' -O /tmp/apktool.jar --clobber
+          APPS=$(grep -v '^\s*#' ci/droid/wide/profile.txt | tr '\n' ' ')
+          python3 -I ci/droid/wide/resolve.py ci/droid/wide/apps.txt /tmp/resolved.json /tmp/resolve.md $APPS
+          mkdir -p out
+          python3 -c 'import json; [print(a["name"], a["url"]) for a in json.load(open("/tmp/resolved.json"))["ok"]]' > /tmp/list.txt
+          while read -r NAME URL; do
+            R="out/$NAME"; T="/tmp/p/$NAME"; mkdir -p "$R" "$T"
+            curl -sSfL --retry 3 --max-time 900 -A "Mozilla/5.0 apk-to-ipa-lab-survey" -o "$T/input" "$URL" || { echo "download failed" > "$R/error.txt"; continue; }
+            python3 -I ci/bundle/bundle.py "$T/input" "$T/bundle" > /dev/null 2>&1 || true
+            APK="$T/bundle/app.apk"; [ -f "$APK" ] || APK="$T/input"
+            ls -l "$T/input" "$APK" > "$R/sizes.txt"
+            unzip -Z1 "$APK" | awk -F/ '{print $1 "/" $2}' | sed 's#/[^/]*\.[^/]*$##' | sort | uniq -c | sort -rn | head -40 > "$R/apk-entries.txt"
+            /usr/bin/time -v -o "$R/apktool-time.txt" timeout 1200 java -jar /tmp/apktool.jar d -s -f -o "$T/dec" "$APK" > "$R/apktool.log" 2>&1
+            (cd "$T/dec/res" 2>/dev/null && for d in */; do printf '%6d %8s %s\n' "$(ls "$d" | wc -l)" "$(du -sh "$d" | cut -f1)" "$d"; done | sort -rn | head -60) > "$R/res-folders.txt"
+            find "$T/dec/res" -name '*.xml' -size +200k -exec ls -l {} \; 2>/dev/null | head -30 > "$R/big-xml.txt"
+            du -sh "$T/dec"/* > "$R/dec-du.txt" 2>/dev/null
+            # res.py, sampled: the raw stacks (folded) and the top functions, stopped after 20 minutes
+            timeout 1260 py-spy record --subprocesses -r 20 -d 1200 -f raw -o "$R/res-stacks.txt" -- /usr/bin/time -v -o "$R/res-time.txt" python3 ci/droid/res.py "$T/dec" "$T/res-out" > "$R/res.log" 2>&1 || echo "res.py exit $?" >> "$R/res.log"
+            python3 - "$R/res-stacks.txt" > "$R/res-top.txt" <<'PY' || true
+          import collections, sys
+          own, incl = collections.Counter(), collections.Counter(); total = 0
+          for line in open(sys.argv[1]):
+              stack, _, n = line.rstrip().rpartition(" ")
+              try: n = int(n)
+              except ValueError: continue
+              frames = stack.split(";"); total += n
+              own[frames[-1]] += n
+              for f in set(frames): incl[f] += n
+          print("samples", total)
+          print("\n## most time inside (own)")
+          for f, n in own.most_common(25): print(f"{100.0 * n / total:5.1f}%  {f}")
+          print("\n## most time under (including callees)")
+          for f, n in incl.most_common(40): print(f"{100.0 * n / total:5.1f}%  {f}")
+          PY
+            rm -rf "$T"
+          done < /tmp/list.txt
+      - name: Publish to branch r-droid-profile
+        if: always()
+        run: |
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          cp -r out /tmp/out
+          git checkout --orphan r-droid-profile && git rm -rfq . && rm -rf ci .github
+          cp -r /tmp/out/. . && find . -name 'res-stacks.txt' -size +5M -delete
+          git add -A && git commit -qm "droid profile ${{ github.run_number }}" && git push -f origin r-droid-profile
