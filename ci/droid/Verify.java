@@ -73,18 +73,12 @@ public class Verify {
         int n = 0;
         for (Map.Entry<String, byte[]> f : files.entrySet()) {
             if (!f.getKey().endsWith(".class")) continue;
-            ClassNode cn = new ClassNode();
-            try { new ClassReader(f.getValue()).accept(cn, ClassReader.SKIP_FRAMES); } catch (Throwable t) { continue; }
-            boolean small = false;
-            for (MethodNode m : cn.methods) {
-                if (m.instructions.size() == 0) continue;
-                try { new Analyzer<BasicValue>(new BasicInterpreter()).analyze(cn.name, m); }
-                catch (Throwable x) { String msg = String.valueOf(x.getMessage()) + " " + x.getCause(); if (msg.contains("maximum stack size") || msg.contains("maximum locals") || x instanceof IndexOutOfBoundsException) { small = true; break; } }
-            }
-            if (!small) continue;
             try {
+                // The analyzer counts a long or double as one stack value, the JVM as two words, so measure in words for every method.
                 ClassNode full = new ClassNode(); new ClassReader(f.getValue()).accept(full, 0);
-                for (MethodNode m : full.methods) if (m.instructions.size() > 0) resize(full.name, m);
+                boolean grew = false;
+                for (MethodNode m : full.methods) if (m.instructions.size() > 0 && resize(full.name, m)) grew = true;
+                if (!grew) continue;
                 ClassWriter cw = new ClassWriter(0);   // sizes set by resize(); ASM's own COMPUTE_MAXS undercounts some d2j code
                 full.accept(cw);
                 f.setValue(cw.toByteArray()); n++;
@@ -100,13 +94,14 @@ public class Verify {
     }
 
     /** Sets max locals from the variables the code uses and max stack from the deepest stack the analyzer sees. */
-    static void resize(String owner, MethodNode m) {
+    static boolean resize(String owner, MethodNode m) {
         int locals = Type.getArgumentsAndReturnSizes(m.desc) >> 2; if ((m.access & Opcodes.ACC_STATIC) != 0) locals--;
         for (AbstractInsnNode n : m.instructions) {
             if (n instanceof VarInsnNode) { int op = n.getOpcode(); int w = op == Opcodes.LLOAD || op == Opcodes.DLOAD || op == Opcodes.LSTORE || op == Opcodes.DSTORE ? 2 : 1; locals = Math.max(locals, ((VarInsnNode) n).var + w); }
             else if (n instanceof IincInsnNode) locals = Math.max(locals, ((IincInsnNode) n).var + 1);
         }
         int oldStack = m.maxStack, oldLocals = m.maxLocals;
+        if (m.instructions.size() == 0) return false;
         m.maxLocals = Math.max(m.maxLocals, locals);
         for (int room = 64; room <= 65535; room *= 4) {
             m.maxStack = Math.min(65535, oldStack + room);
@@ -114,11 +109,13 @@ public class Verify {
                 Frame<BasicValue>[] fr = new Analyzer<BasicValue>(new BasicInterpreter()).analyze(owner, m);
                 int deep = 0;
                 for (Frame<BasicValue> f : fr) if (f != null) { int h = 0; for (int i = 0; i < f.getStackSize(); i++) h += f.getStack(i).getSize(); deep = Math.max(deep, h); }
-                m.maxStack = Math.max(deep, 1); return;
+                m.maxStack = Math.max(oldStack, deep);
+                return m.maxStack > oldStack || m.maxLocals > oldLocals;
             } catch (AnalyzerException x) {
                 if (!String.valueOf(x.getMessage()).contains("maximum stack size")) break;
             }
         }
         m.maxStack = oldStack; m.maxLocals = oldLocals;   // not a size problem: leave it as it was
+        return false;
     }
 }
