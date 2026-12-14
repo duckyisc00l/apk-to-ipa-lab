@@ -129,9 +129,16 @@ public final class Drawables {
             return new InsetDrawable(d, nzi(a(at, "insetLeft"), all), nzi(a(at, "insetTop"), all), nzi(a(at, "insetRight"), all), nzi(a(at, "insetBottom"), all));
         }
         if (tag.equals("ripple")) {
-            Drawable content = null;
-            for (Map<String, Object> item : kids(t)) { if (!"item".equals(item.get("tag"))) continue; String id = a(attrs(item), "id"); if (id != null && id.contains("mask")) continue; content = itemDrawable(item); break; }
-            return new RippleDrawable(null, content, null);
+            // every item is a layer with its id, as Android's (apps find theirs by id); the mask item only shapes the ripple
+            RippleDrawable r = new RippleDrawable(null, null, null);
+            for (Map<String, Object> item : kids(t)) {
+                if (!"item".equals(item.get("tag"))) continue;
+                String id = a(attrs(item), "id"); int rid = Droid.res.refId(id);
+                Drawable d = itemDrawable(item); if (d == null) d = new ColorDrawable(0);
+                if (rid == 0x0102002e || id != null && id.endsWith("id/mask")) { r.lab$setMask(d); continue; }
+                int i = r.addLayer(d); if (rid != 0) r.setId(i, rid);
+            }
+            return r;
         }
         if (tag.equals("bitmap") || tag.equals("nine-patch")) return from(a(at, "src"));
         if (tag.equals("color")) return new ColorDrawable(Droid.res.colorOf(a(at, "color")));
