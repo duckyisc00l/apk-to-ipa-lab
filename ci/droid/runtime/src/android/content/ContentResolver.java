@@ -46,6 +46,16 @@ public class ContentResolver {
         ContentProvider p = provider(uri); if (p != null) return p.openFile(uri, mode);
         throw new FileNotFoundException("No content provider: " + uri);
     }
+    public final android.content.res.AssetFileDescriptor openAssetFileDescriptor(Uri uri, String mode) throws FileNotFoundException {
+        if (SCHEME_ANDROID_RESOURCE.equals(uri.getScheme())) { Droid.missing("ContentResolver.openAssetFileDescriptor android.resource"); throw new FileNotFoundException(uri.toString()); }
+        return new android.content.res.AssetFileDescriptor(openFileDescriptor(uri, mode), 0, -1);
+    }
+    public final android.content.res.AssetFileDescriptor openAssetFileDescriptor(Uri uri, String mode, android.os.CancellationSignal c) throws FileNotFoundException { return openAssetFileDescriptor(uri, mode); }
+    public final android.content.res.AssetFileDescriptor openAssetFile(Uri uri, String mode, android.os.CancellationSignal c) throws FileNotFoundException { return openAssetFileDescriptor(uri, mode); }
+    public final android.content.res.AssetFileDescriptor openTypedAssetFileDescriptor(Uri uri, String mimeType, android.os.Bundle opts) throws FileNotFoundException { return openAssetFileDescriptor(uri, "r"); }
+    public final android.content.res.AssetFileDescriptor openTypedAssetFileDescriptor(Uri uri, String mimeType, android.os.Bundle opts, android.os.CancellationSignal c) throws FileNotFoundException { return openAssetFileDescriptor(uri, "r"); }
+    public final android.os.ParcelFileDescriptor openFileDescriptor(Uri uri, String mode, android.os.CancellationSignal c) throws FileNotFoundException { return openFileDescriptor(uri, mode); }
+    public final InputStream openTypedInputStream(Uri uri, String mimeType) throws FileNotFoundException { return openInputStream(uri); }
     public final String getType(Uri uri) { ContentProvider p = provider(uri); return p == null ? null : p.getType(uri); }
     public final android.database.Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {
         ContentProvider p = provider(uri); if (p != null) return p.query(uri, projection, selection, args, sort);
