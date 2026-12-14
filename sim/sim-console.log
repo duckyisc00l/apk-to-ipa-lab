@@ -1,0 +1,36 @@
+2026-12-14 23:45:25.694 CacheCheckArm[10046:34274] perf: probe on
+2026-12-14 23:45:25.926 CacheCheckArm[10046:34274] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-14 23:45:26.257 CacheCheckArm[10046:34274] droid: start lab.droid.check density 3.0 screen 1206x2334
+2026-12-14 23:45:26.267 CacheCheckArm[10046:34274] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-14 23:45:26.455 CacheCheckArm[10046:34274] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-14 23:45:26.478 CacheCheckArm[10046:34274] I/LabCheck: obb dir /Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Data/Application/5A090620-37BE-47D6-98F3-0A7FA9B8E3FE/Documents/droid-data/external/Android/obb/lab.droid.check: []
+2026-12-14 23:45:27.580 CacheCheckArm[10046:34331] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-14 23:45:27.581 CacheCheckArm[10046:34341] perf: main thread busy 762 ms, at: CgCanvas.str:210 < CgCanvas.width:217 < IosBackend$7.width:124 < Painter.measure0:193 < Painter.measure:186 < IosBackend.measureText:123 < TextView.lab$measure:414 < TextView.onMeasure:580 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < LinearLayout.measureHorizontal:149 < LinearLayout.onMeasure:75 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < LinearLayout.measureHorizontal:149 < LinearLayout.onMeasure:75 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < LinearLayout.measureVertical:91 < LinearLayout.onMeasure:75 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < FrameLayout.onMeasure:50 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < FrameLayout.onMeasure:50 < View.measure:675 < Droid.layoutNow0:302
+2026-12-14 23:45:27.674 CacheCheckArm[10046:34331] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-14 23:45:27.763 CacheCheckArm[10046:34331] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@895a300)
+2026-12-14 23:45:27.764 CacheCheckArm[10046:34331] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@895dcf0)
+2026-12-14 23:45:27.927 CacheCheckArm[10046:34341] perf: main thread busy 1478 ms, at: CgCanvas.str:210 < CgCanvas.width:217 < IosBackend$7.width:124 < Painter.measure0:193 < Painter.measure:186 < IosBackend.measureText:123 < TextView.lab$measure:414 < TextView.onMeasure:580 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < LinearLayout.measureHorizontal:149 < LinearLayout.onMeasure:75 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < LinearLayout.measureHorizontal:149 < LinearLayout.onMeasure:75 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < LinearLayout.measureVertical:91 < LinearLayout.onMeasure:75 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < FrameLayout.onMeasure:50 < View.measure:675 < ViewGroup.measureChildWithMargins:288 < FrameLayout.onMeasure:50 < View.measure:675 < Droid.layoutNow0:302
+2026-12-14 23:45:28.741 CacheCheckArm[10046:34274] perf: first frame 61861 ms after launch, 3055 ms after main()
+2026-12-14 23:45:28.742 CacheCheckArm[10046:34274] perf: stall 2296 ms = app code (taps, posts) 2093 ms (inflating 24 ms, 1 layouts), frame pass 0 ms (measure+layout 1969 ms), drawing 183 ms (40 views), other 19 ms
+2026-12-14 23:45:28.744 CacheCheckArm[10046:34274] perf:   by view class (own ms x calls): TextView 1967 ms (measure 1966.4 x20, layout 0.0 x9, create 0.5 x5, attach 0.3 x5); LinearLayout 17 ms (measure 0.2 x14, layout 0.6 x7, create 0.2 x4, attach 16.0 x4); ImageView 1 ms (measure 0.0 x2, layout 0.0 x1, create 0.3 x1, attach 0.7 x1); Spinner 1 ms (measure 0.0 x2, layout 0.0 x1, create 0.9 x1, attach 0.0 x1)
+2026-12-14 23:45:28.745 CacheCheckArm[10046:34274] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 2296.7 ms, runtime work 0 us avg, 0 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 2296.7 ms, work max 0 us
+2026-12-14 23:45:28.745 CacheCheckArm[10046:34274] frames: display link silent, using timers at 60 Hz
+2026-12-14 23:45:28.804 CacheCheckArm[10046:34274] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-14 23:45:28.953 CacheCheckArm[10046:34337] perf: warmed the main font in 2410 ms (background)
+2026-12-14 23:45:29.416 CacheCheckArm[10046:34274] perf: text input warmed in 108 ms
+2026-12-14 23:45:29.416 CacheCheckArm[10046:34274] perf: stall 113 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 113 ms
+2026-12-14 23:45:29.460 CacheCheckArm[10046:34331] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-14 23:45:29.461 CacheCheckArm[10046:34331] netcheck: KeyStore BKS ok (0 entries)
+2026-12-14 23:45:30.107 CacheCheckArm[10046:34274] perf: stall 570 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 570 ms
+2026-12-14 23:45:30.107 CacheCheckArm[10046:34274] perf: 1 frames, main thread stalls 3 over 16.7 ms, 3 over 50 ms, longest 570.7 ms, runtime work 3 us avg, 3 us max | so far 2 s drawing, 4 stalls, 4 over 50 ms, longest 2296.7 ms, work max 3 us
+2026-12-14 23:45:32.044 CacheCheckArm[10046:34331] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-14 23:45:33.552 CacheCheckArm[10046:34274] perf: stall 69 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 69 ms
+2026-12-14 23:45:34.237 CacheCheckArm[10046:34364] I/LabCheck: audiotrack played 11025 of 11025 frames
+2026-12-14 23:45:34.341 CacheCheckArm[10046:34274] perf: stall 90 ms = app code (taps, posts) 87 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 2 ms
+2026-12-14 23:45:34.426 CacheCheckArm[10046:34364] droid: decoding audio/mpeg 44100 Hz x1 on iOS
+2026-12-14 23:45:34.427 CacheCheckArm[10046:34364] I/LabCheck: mediacodec output {sample-rate=44100, channel-count=1, pcm-encoding=2, mime=audio/raw}
+2026-12-14 23:45:34.429 CacheCheckArm[10046:34364] I/LabCheck: mediacodec decoded 21 mp3 frames to 23663 samples, peak 3899
+2026-12-14 23:45:35.110 CacheCheckArm[10046:34274] I/LabCheck: mediaplayer ready, duration 250 ms
+2026-12-14 23:45:35.468 CacheCheckArm[10046:34274] I/LabCheck: mediaplayer finished
+2026-12-14 23:45:36.687 CacheCheckArm[10046:34337] perf: warmed fallback fonts in 6138 ms (background), each ms: 3701 258 110 659 927 396 0 24 16 11 3 5 4 5 8 0 0 0
+2026-12-14 23:47:33.253 CacheCheckArm[10046:34356] perf: warmed 13 view classes in 250 ms (background)
