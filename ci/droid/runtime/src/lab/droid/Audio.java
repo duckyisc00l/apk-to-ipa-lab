@@ -9,6 +9,8 @@ public interface Audio {
         void flush();
         /** queue frames; blocks while more than the buffer is waiting (as AudioTrack's blocking write does) */
         int write(float[] interleaved, int frames);
+        /** frames that can be queued now without blocking (AudioTrack's non-blocking writes take only this many) */
+        int space();
         /** frames played since the stream was made */
         long framesPlayed();
         void setVolume(float v);
