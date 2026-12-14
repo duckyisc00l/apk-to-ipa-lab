@@ -122,7 +122,10 @@ class Builder:
             if tag == "id": self.id_for("id", name); continue
             val = text_of(e) if tag == "string" else (e.text or "").strip()
             if tag == "string": val = val.strip() if not (val.startswith(" ") or val.endswith(" ")) or '"' not in val else val
-            self.values.setdefault(tag, {})[name] = val
+            prev = self.values.setdefault(tag, {}).get(name)
+            if tag == "color" and prev is not None and prev != val:   # kept: a newer API's colour may be a system one we can't know
+                self.__dict__.setdefault("_older_colors", {}).setdefault(name, []).append(prev)
+            self.values[tag][name] = val
             self.id_for(tag, name)
 
     def attr_symbols(self, a):
@@ -310,7 +313,11 @@ class Builder:
                 tr = self.drawables.get(m.group(1)) or self.color_list(m.group(1))
                 if isinstance(tr, dict) and tr.get("children"):
                     return self.resolve_color(tr["children"][-1]["attrs"].get("android:color"), depth + 1)
-            return self.resolve_color(nv, depth + 1)
+            r = self.resolve_color(nv, depth + 1)
+            for older in reversed(self.__dict__.get("_older_colors", {}).get(m.group(1), [])) if not r else []:
+                r = self.resolve_color(older, depth + 1)   # e.g. values-v31 says @android:color/system_accent1_400: use the plain one
+                if r: break
+            return r
         if v.startswith("?"):
             # a theme attribute: look it up in the app's light themes (the picture is drawn once, at build time)
             attr = v[1:].replace("attr/", "").replace("android:", "")
