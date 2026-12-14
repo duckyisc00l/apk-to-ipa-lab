@@ -131,6 +131,14 @@ public final class Droid {
         }
         if (cls.startsWith(".")) cls = res.pkg + cls;
         final String name = cls;
+        // as Android, startActivity only queues the start: the caller's onCreate/onResume finish first, so a splash
+        // screen that starts the next screen and finishes is fully created before it is taken down
+        pendingLaunches++;
+        be.post(new Runnable() { public void run() { pendingLaunches--; create(name, intent, requestCode, from); } }, 0);
+    }
+    static int pendingLaunches;
+    private static long[] relaunchTimes = new long[8]; private static int relaunchCount; private static boolean gaveUp;
+    static void create(final String name, final Intent intent, final int requestCode, final Activity from) {
         guard("start " + name, new Runnable() { public void run() {
             Activity a;
             try { a = (Activity) Class.forName(name).newInstance(); }
@@ -138,7 +146,7 @@ public final class Droid {
             Activity prev = top();
             if (prev != null && (intent.getFlags() & Intent.FLAG_ACTIVITY_CLEAR_TOP) == 0) prev.performPause();
             if ((intent.getFlags() & (Intent.FLAG_ACTIVITY_CLEAR_TASK)) != 0) {
-                for (Activity old : new ArrayList<Activity>(stack)) old.performDestroy();
+                for (final Activity old : new ArrayList<Activity>(stack)) guard("destroy " + old.getClass().getName(), new Runnable() { public void run() { old.performDestroy(); } });
                 stack.clear();
             }
             a.attach(app, intent, from, requestCode);
@@ -146,6 +154,9 @@ public final class Droid {
             show(a);
             a.performCreate();
         }});
+        // if the new screen failed to start, the one under it stays usable
+        final Activity t = top();
+        if (pendingLaunches == 0 && t != null && t.windowView().getParent() != screen) { show(t); guard("resume", new Runnable() { public void run() { t.performResume(); } }); }
     }
 
     /** remove a finished activity and go back to the one under it */
@@ -157,13 +168,19 @@ public final class Droid {
         if (!wasTop) return;
         final Activity under = top();
         if (under == null) {   // iPhone apps don't quit: start again from the launcher
+            if (pendingLaunches > 0 || gaveUp) return;   // the next screen is already on its way
+            long now = System.currentTimeMillis();
+            relaunchTimes[relaunchCount++ % relaunchTimes.length] = now;
+            if (relaunchCount >= relaunchTimes.length && now - relaunchTimes[relaunchCount % relaunchTimes.length] < 10000) {
+                gaveUp = true; log("droid-crash: the app closed its first screen " + relaunchTimes.length + " times in a row at launch; not restarting it again"); return;
+            }
             Intent i = new Intent(); i.setComponent(new ComponentName(res.pkg, Res.str(res.manifest.get("launcher"))));
             launch(i, -1, null); return;
         }
-        show(under);
+        if (pendingLaunches == 0) show(under);
         if (a.requestCode() >= 0 && a.caller() == under)
             guard("onActivityResult", new Runnable() { public void run() { under.deliverResult(a.requestCode(), a.resultCode(), a.resultData()); } });
-        guard("resume", new Runnable() { public void run() { under.performResume(); } });
+        if (pendingLaunches == 0) guard("resume", new Runnable() { public void run() { under.performResume(); } });
     }
 
     static void show(Activity a) {

@@ -197,7 +197,8 @@ public class Rewrite {
                 };
             }
         }, 0);
-        return cw.toByteArray();
+        // a method the rewrite makes too long for the class file format (huge icon tables): keep the class as it was
+        try { return cw.toByteArray(); } catch (org.objectweb.asm.MethodTooLargeException | org.objectweb.asm.ClassTooLargeException e) { System.out.println("compat: " + e.getMessage() + ", class kept as it was"); return b; }
     }
     static boolean write = false;
 
