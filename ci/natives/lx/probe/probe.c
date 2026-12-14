@@ -148,6 +148,8 @@ int timerfd_create(int, int); struct lits { struct timespec iv, v; }; int timerf
 int eventfd(unsigned, int); int eventfd_write(int, uint64_t); int eventfd_read(int, uint64_t *);
 unsigned long crc32(unsigned long, const unsigned char *, unsigned);
 void *mmap(void *, size_t, int, int, int, long); void *mremap(void *, size_t, size_t, int, ...);
+void *AConfiguration_new(void); void AConfiguration_fromAssetManager(void *, void *); int AConfiguration_getDensity(void *);
+void AConfiguration_getLanguage(void *, char *); int AConfiguration_getScreenWidthDp(void *); void AConfiguration_delete(void *);
 static int cb_hits, cb_fd;
 static int on_ready(int fd, int ev, void *data) { (void)ev; cb_hits += (int)(long)data; cb_fd = fd; uint64_t v; long n = read(fd, &v, 8); (void)n; return 1; }
 static int loop_checks(void) {
