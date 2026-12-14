@@ -1,0 +1,35 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#fffafafa
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,168 2289x1002]
+        view RelativeLayout #layout [24,24 2241x954]
+          canvas Scale #scale [0,0 1116x190]
+          canvas Knob #knob [0,214 1116x740]
+          image ImageButton #previous [0,214 72x72] img=ic_chevron_left_black_24dp.png
+          image ImageButton #next [1044,214 72x72] img=ic_chevron_right_black_24dp.png
+          image ImageButton #back [0,954 0x0]
+          image ImageButton #forward [1116,954 0x0]
+          canvas Display #display [1140,0 1101x190]
+          view LinearLayout #waveform [1140,214 1101x144]
+            button Button #sine [0,0 354x144] "SIN" bg=#ffd6d7d7
+              image [48,36 72x72] img=ic_radio_button_checked_black_24dp.png
+            button Button #square [354,0 369x144] "SQU" bg=#ffd6d7d7
+              image [48,36 72x72] img=ic_radio_button_unchecked_black_24dp.png
+            button Button #sawtooth [723,0 378x144] "SAW" bg=#ffd6d7d7
+              image [48,36 72x72] img=ic_radio_button_unchecked_black_24dp.png
+          image ImageButton #lower [1140,358 72x72] img=ic_chevron_left_black_24dp.png
+          image ImageButton #less [1212,358 72x72] img=ic_expand_more_black_24dp.png
+          image ImageButton #more [2097,358 72x72] img=ic_expand_less_black_24dp.png
+          image ImageButton #higher [2169,358 72x72] img=ic_chevron_right_black_24dp.png
+          button Button #mute [1284,358 813x72] "MUTE" bg=#ffd6d7d7
+            image [48,0 72x72] img=ic_check_box_outline_blank_black_24dp.png
+          seek SeekBar #duty [1140,450 1101x120]
+          seek SeekBar #fine [1140,618 1101x120]
+          seek SeekBar #level [1140,786 1101x120]
+      view LinearLayout [0,0 2289x168] bg=#ff6200ee
+        image ImageView [12,0 168x168] img=ic_menu_white_24dp.png
+        view LinearLayout [1839,0 438x168]
+          image ImageView [0,0 144x168] img=ic_crop_landscape_white_24dp.png
+          image ImageView [144,0 144x168] img=ic_add_white_24dp.png
+          label TextView [288,0 150x168] "⋮"
+        label TextView #custom [180,0 1659x168] "50%"
