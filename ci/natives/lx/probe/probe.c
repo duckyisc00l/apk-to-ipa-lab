@@ -242,6 +242,28 @@ static int aaudio_checks(void) {
   return passed - before;
 }
 
+// Sensors (android/sensor.h) on CoreMotion: the list, a queue on an ALooper and turning the accelerometer on.
+// Macs and the simulator have no motion hardware, so this checks the plumbing, not readings.
+int ASensorManager_getSensorList(void *, const void *const **); void *ASensorManager_getInstance(void);
+const void *ASensorManager_getDefaultSensor(void *, int); const char *ASensor_getName(const void *); int ASensor_getType(const void *);
+void *ASensorManager_createEventQueue(void *, void *, int, void *, void *); int ASensorEventQueue_enableSensor(void *, const void *);
+int ASensorEventQueue_setEventRate(void *, const void *, int); int ASensorEventQueue_disableSensor(void *, const void *);
+long ASensorEventQueue_getEvents(void *, void *, unsigned long); int ASensorManager_destroyEventQueue(void *, void *);
+static int sensor_checks(void) {
+  int before = passed;
+  void *m = ASensorManager_getInstance(); const void *const *l = 0; int n = ASensorManager_getSensorList(m, &l);
+  const void *acc = ASensorManager_getDefaultSensor(m, 1);
+  CHECK("sensor list has accelerometer, gyroscope, rotation vector", n >= 3 && acc && ASensor_getType(acc) == 1 && ASensorManager_getDefaultSensor(m, 4) && ASensorManager_getDefaultSensor(m, 11));
+  void *q = ASensorManager_createEventQueue(m, ALooper_prepare(0), 3, 0, 0);
+  int en = q ? ASensorEventQueue_enableSensor(q, acc) : -1, rt = q ? ASensorEventQueue_setEventRate(q, acc, 20000) : -1;
+  struct timespec t = { 0, 100000000 }; nanosleep(&t, 0);
+  char ev[104 * 8]; long got = q ? ASensorEventQueue_getEvents(q, ev, 8) : -1;
+  say("sensors: %d listed, %ld accelerometer events in 100 ms (none expected without motion hardware)\n", n, got);
+  CHECK("sensor event queue on an ALooper, accelerometer on at 50 Hz", q && en == 0 && rt == 0 && got >= 0);
+  if (q) { ASensorEventQueue_disableSensor(q, acc); ASensorManager_destroyEventQueue(m, q); }
+  return passed - before;
+}
+
 static const char *names[] = { "alpha", "beta", "gamma" };
 static int ctor_ran;
 __attribute__((constructor)) static void ctor(void) { ctor_ran = 41; ctor_ran++; }
@@ -322,6 +344,7 @@ int lx_probe_run(char *o, int n) {
   loop_checks();
   sles_checks();
   aaudio_checks();
+  sensor_checks();
   __android_log_print(4, "probe", "log with args %d %s", 42, "ok");
   say("probe: %d of %d passed\n", passed, total);
   return passed * 1000 + total;
