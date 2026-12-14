@@ -378,6 +378,18 @@ public class MainActivity extends Activity {
 
     /** video recording: the old camera API's preview into MediaRecorder (camera source) for 2 s, then the file is read back */
     private void video() {
+        try {   // a thumbnail of the bundled clip, as gallery and video apps show them
+            long tt = SystemClock.uptimeMillis();
+            android.content.res.AssetFileDescriptor afd = getResources().openRawResourceFd(R.raw.clip);
+            android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
+            r.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+            android.graphics.Bitmap th = r.getScaledFrameAtTime(2000000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 320, 320);
+            say("thumbnail: " + (th == null ? "none" : th.getWidth() + "x" + th.getHeight()) + " in " + (SystemClock.uptimeMillis() - tt) + " ms, video "
+                + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) + "x" + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
+                + ", " + r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT) + " frames");
+            r.release();
+            if (th != null) { android.widget.ImageView iv = new android.widget.ImageView(this); iv.setImageBitmap(th); stage.addView(iv); }
+        } catch (Throwable t) { say("thumbnail crashed: " + t); }
         try {
             final long t0 = SystemClock.uptimeMillis();
             final android.hardware.Camera cam = android.hardware.Camera.open();

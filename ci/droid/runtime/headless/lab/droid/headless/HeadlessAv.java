@@ -45,6 +45,23 @@ final class HeadlessAv implements Av {
         cams = new CameraInfo[] { back, front };
     }
     /** the bench can't encode H.264: it counts the frames it would write and leaves a note in the file */
+    /** the bench has no video decoder: a test-pattern picture the video's size stands in for the frame */
+    public byte[] videoFrame(String path, long timeUs, int maxW, int maxH) {
+        int w = 320, h = 240;
+        try {
+            for (lab.droid.Demux.Track t : lab.droid.Demux.open(lab.droid.Demux.file(new java.io.File(path), 0, -1)))
+                if (t.format.containsKey(android.media.MediaFormat.KEY_WIDTH)) { w = t.format.getInteger(android.media.MediaFormat.KEY_WIDTH); h = t.format.getInteger(android.media.MediaFormat.KEY_HEIGHT); break; }
+        } catch (Throwable e) { return null; }
+        if (maxW > 0 && maxH > 0 && (w > maxW || h > maxH)) { float k = Math.min(maxW / (float) w, maxH / (float) h); w = Math.max(2, Math.round(w * k)); h = Math.max(2, Math.round(h * k)); }
+        try {
+            java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);
+            img.setRGB(0, 0, w, h, lab.droid.TestPattern.argb(w, h, timeUs * 1000), 0, w);
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            javax.imageio.ImageIO.write(img, "jpg", o);
+            Droid.log("av: video frame " + w + "x" + h + " at " + timeUs / 1000 + " ms (bench test pattern)");
+            return o.toByteArray();
+        } catch (Throwable e) { return null; }
+    }
     public VideoWriter openVideoWriter(final String path, final int fps, final int bitRate, final boolean sound, final int rotation) {
         Droid.log("av: video writer " + path + " " + fps + " fps" + (sound ? " with sound" : "") + ", turned " + rotation);
         return new VideoWriter() {

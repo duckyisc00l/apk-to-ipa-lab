@@ -85,6 +85,9 @@ public interface Av {
     /** null when the platform can't write video; rotation is the player's turn in degrees (MediaRecorder.setOrientationHint) */
     VideoWriter openVideoWriter(String path, int fps, int bitRate, boolean sound, int rotation);
 
+    /** one picture from a video file as JPEG (turned upright), near timeUs, at most maxW x maxH (0 = full size); null if it can't */
+    byte[] videoFrame(String path, long timeUs, int maxW, int maxH);
+
     CameraInfo[] cameras();
     /** opened tells the camera is ready (main thread); failed when it can't open (no permission, busy) */
     Camera openCamera(String id, Runnable opened, Failure failed);

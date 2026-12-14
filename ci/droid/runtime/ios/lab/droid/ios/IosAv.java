@@ -197,6 +197,21 @@ final class IosAv implements Av {
     }
 
     /** the test pattern shown in a layer, as images about 30 times a second */
+    /** a still from a video through AVAssetImageGenerator, upright as the video's track says */
+    public byte[] videoFrame(String path, long timeUs, int maxW, int maxH) {
+        try {
+            NSURL u = path.startsWith("http:") || path.startsWith("https:") ? new NSURL(path) : new NSURL(new File(path));
+            AVAssetImageGenerator g = new AVAssetImageGenerator(new AVURLAsset(u, null));
+            g.setAppliesPreferredTrackTransform(true);
+            if (maxW > 0 && maxH > 0) g.setMaximumSize(new CGSize(maxW, maxH));
+            CMTime tol = CMTime.create(0.5, 600);
+            g.setRequestedTimeToleranceBefore(tol); g.setRequestedTimeToleranceAfter(tol);
+            org.robovm.apple.coregraphics.CGImage img = g.getCGImageAtTime(CMTime.create(Math.max(0, timeUs) / 1e6, 600), null);
+            if (img == null) return null;
+            NSData d = new UIImage(img).toJPEGData(0.9);
+            return d == null ? null : d.getBytes();
+        } catch (Throwable t) { Droid.log("av: video frame: " + t); return null; }
+    }
     public VideoWriter openVideoWriter(String path, int fps, int bitRate, boolean sound, int rotation) { return new IWriter(path, fps, bitRate, sound, rotation); }
 
     /**
@@ -250,6 +265,12 @@ final class IosAv implements Av {
             pb.lockBaseAddress(new CVPixelBufferLockFlags(0));
             try {
                 int yr = (int) pb.getBytesPerRowOfPlane(0), uvr = (int) pb.getBytesPerRowOfPlane(1);
+                long ya = addr(f.y), ua = addr(f.u), va = addr(f.v);
+                if (ya != 0 && ua != 0 && f.uvPixel == 2 && va == ua + 1) {   // NV12 in, NV12 out: copy whole rows natively
+                    long dya = pb.getBaseAddressOfPlane(0).getHandle(), duva = pb.getBaseAddressOfPlane(1).getHandle();
+                    if (yr == f.yRow) VM.memcpy(dya, ya, (long) yr * height); else for (int r = 0; r < height; r++) VM.memcpy(dya + (long) r * yr, ya + (long) r * f.yRow, width);
+                    if (uvr == f.uvRow) VM.memcpy(duva, ua, (long) uvr * (height / 2)); else for (int r = 0; r < height / 2; r++) VM.memcpy(duva + (long) r * uvr, ua + (long) r * f.uvRow, width);
+                } else {
                 ByteBuffer dy = VM.newDirectByteBuffer(pb.getBaseAddressOfPlane(0).getHandle(), (long) yr * height);
                 ByteBuffer duv = VM.newDirectByteBuffer(pb.getBaseAddressOfPlane(1).getHandle(), (long) uvr * (height / 2));
                 ByteBuffer sy = f.y.duplicate();
@@ -264,10 +285,16 @@ final class IosAv implements Av {
                     for (int x = 0, o = 0; x < width / 2; x++, o += 2) { int k = base + x * f.uvPixel; row[o] = su.get(k); row[o + 1] = sv.get(k); }
                     duv.position(r * uvr); duv.put(row, 0, width);
                 }
+                }
             } catch (Throwable t) { Droid.log("av: video frame: " + t); }
             finally { pb.unlockBaseAddress(new CVPixelBufferLockFlags(0)); }
             if (ad.appendPixelBuffer(pb, CMTime.create(pts / 1e9, 600))) { frames++; lastPts = pts; }
             else { Droid.log("av: video writer: " + w.getError()); failed = true; }
+        }
+        /** where a direct buffer's first byte is, or 0 */
+        private static long addr(ByteBuffer b) {
+            if (b == null || !b.isDirect()) return 0;
+            try { ByteBuffer d = b.duplicate(); d.clear(); return org.robovm.rt.bro.BufferMarshalers.BufferMarshaler.getBufferAddress(d); } catch (Throwable t) { return 0; }
         }
         public synchronized void pause() { if (!paused) { paused = true; pausedAt = System.nanoTime(); if (mic != null) mic.pause(); } }
         public synchronized void resume() { if (paused) { paused = false; if (t0 >= 0) pausedTotal += System.nanoTime() - pausedAt; if (mic != null) mic.resume(); } }

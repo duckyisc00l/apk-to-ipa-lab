@@ -20,7 +20,7 @@ public class MediaMetadataRetriever implements AutoCloseable {
         METADATA_KEY_ALBUMARTIST = 13, METADATA_KEY_DISC_NUMBER = 14, METADATA_KEY_COMPILATION = 15, METADATA_KEY_HAS_AUDIO = 16,
         METADATA_KEY_HAS_VIDEO = 17, METADATA_KEY_VIDEO_WIDTH = 18, METADATA_KEY_VIDEO_HEIGHT = 19, METADATA_KEY_BITRATE = 20,
         METADATA_KEY_LOCATION = 23, METADATA_KEY_VIDEO_ROTATION = 24, METADATA_KEY_CAPTURE_FRAMERATE = 25,
-        METADATA_KEY_HAS_IMAGE = 26, METADATA_KEY_IMAGE_COUNT = 27, METADATA_KEY_SAMPLERATE = 38, METADATA_KEY_BITS_PER_SAMPLE = 39;
+        METADATA_KEY_HAS_IMAGE = 26, METADATA_KEY_IMAGE_COUNT = 27, METADATA_KEY_VIDEO_FRAME_COUNT = 32, METADATA_KEY_SAMPLERATE = 38, METADATA_KEY_BITS_PER_SAMPLE = 39;
 
     private String path;
     private Map<String, Object> tags;   // ID3 frames read once per source
@@ -32,7 +32,7 @@ public class MediaMetadataRetriever implements AutoCloseable {
         if (path == null) throw new IllegalArgumentException("null path");
         if (path.startsWith("file://")) path = Uri.parse(path).getPath();
         if (!path.startsWith("http:") && !path.startsWith("https:") && !new File(path).isFile()) throw new IllegalArgumentException("not a file: " + path);
-        this.path = path; tags = null; picture = null;
+        this.path = path; tags = null; picture = null; mTracks = null; mTracksRead = false;
     }
     public void setDataSource(String uri, Map<String, String> headers) { setDataSource(uri); }
     public void setDataSource(Context c, Uri uri) {
@@ -50,7 +50,19 @@ public class MediaMetadataRetriever implements AutoCloseable {
             setDataSource(f.getPath());
         } catch (IOException e) { throw new IllegalArgumentException(e); }
     }
-    public void setDataSource(FileDescriptor fd, long offset, long length) { throw new IllegalArgumentException("file descriptors are not supported"); }
+    public void setDataSource(FileDescriptor fd, long offset, long length) {
+        File f = FdFiles.of(fd);
+        if (f == null) throw new IllegalArgumentException("file descriptor of unknown file");
+        if (offset <= 0 && (length == Long.MAX_VALUE || length < 0 || length >= f.length())) { setDataSource(f.getPath()); return; }
+        try {   // a piece of a bigger file (a raw resource): copy that piece out
+            File out = File.createTempFile("mmr", ".mp4"); out.deleteOnExit();
+            try (RandomAccessFile in = new RandomAccessFile(f, "r"); OutputStream o = new FileOutputStream(out)) {
+                in.seek(offset); byte[] b = new byte[65536]; long left = length; int n;
+                while (left > 0 && (n = in.read(b, 0, (int) Math.min(b.length, left))) > 0) { o.write(b, 0, n); left -= n; }
+            }
+            setDataSource(out.getPath());
+        } catch (IOException e) { throw new IllegalArgumentException(e); }
+    }
     public void setDataSource(FileDescriptor fd) { setDataSource(fd, 0, Long.MAX_VALUE); }
     public void setDataSource(MediaDataSource ds) { throw new IllegalArgumentException("MediaDataSource is not supported"); }
 
@@ -58,8 +70,17 @@ public class MediaMetadataRetriever implements AutoCloseable {
         if (path == null) throw new IllegalStateException("no data source");
         switch (key) {
             case METADATA_KEY_DURATION: { int ms = duration(); return ms < 0 ? null : Integer.toString(ms); }
-            case METADATA_KEY_HAS_AUDIO: return "yes";
-            case METADATA_KEY_MIMETYPE: return mime();
+            case METADATA_KEY_HAS_AUDIO: { MediaFormat a = track("audio/"); return a != null || video() == null ? "yes" : null; }
+            case METADATA_KEY_HAS_VIDEO: return video() != null ? "yes" : null;
+            case METADATA_KEY_VIDEO_WIDTH: { MediaFormat v = video(); return v == null ? null : Integer.toString(v.getInteger(MediaFormat.KEY_WIDTH)); }
+            case METADATA_KEY_VIDEO_HEIGHT: { MediaFormat v = video(); return v == null ? null : Integer.toString(v.getInteger(MediaFormat.KEY_HEIGHT)); }
+            case METADATA_KEY_VIDEO_ROTATION: { MediaFormat v = video(); return v == null ? null : Integer.toString(v.containsKey(MediaFormat.KEY_ROTATION) ? v.getInteger(MediaFormat.KEY_ROTATION) : 0); }
+            case METADATA_KEY_NUM_TRACKS: { java.util.List<Demux.Track> t = tracks(); return t == null ? null : Integer.toString(t.size()); }
+            case METADATA_KEY_VIDEO_FRAME_COUNT: { java.util.List<Demux.Track> ts = tracks(); if (ts != null) for (Demux.Track t : ts) if (t.format.getString(MediaFormat.KEY_MIME).startsWith("video/")) return Integer.toString(t.count); return null; }
+            case METADATA_KEY_CAPTURE_FRAMERATE: { MediaFormat v = video(); return v == null || !v.containsKey(MediaFormat.KEY_FRAME_RATE) ? null : Integer.toString(v.getInteger(MediaFormat.KEY_FRAME_RATE)); }
+            case METADATA_KEY_SAMPLERATE: { MediaFormat a = track("audio/"); return a == null || !a.containsKey(MediaFormat.KEY_SAMPLE_RATE) ? null : Integer.toString(a.getInteger(MediaFormat.KEY_SAMPLE_RATE)); }
+            case METADATA_KEY_BITRATE: { long len = new File(path).length(); int ms = duration(); return len <= 0 || ms <= 0 ? null : Long.toString(len * 8000L / ms); }
+            case METADATA_KEY_MIMETYPE: return video() != null ? "video/mp4" : mime();
             case METADATA_KEY_HAS_IMAGE: return null;
             default: {
                 String id = ID3.get(key);
@@ -70,13 +91,51 @@ public class MediaMetadataRetriever implements AutoCloseable {
         }
     }
     public byte[] getEmbeddedPicture() { if (path == null) throw new IllegalStateException("no data source"); tags(); return picture; }
-    public Bitmap getFrameAtTime(long timeUs, int option) { return null; }
-    public Bitmap getFrameAtTime(long timeUs) { return null; }
-    public Bitmap getFrameAtTime() { return null; }
-    public Bitmap getScaledFrameAtTime(long timeUs, int option, int w, int h) { return null; }
-    public Bitmap getFrameAtIndex(int i) { return null; }
+    /** a picture from the video (thumbnails, previews): the platform's decoder makes it, upright */
+    public Bitmap getFrameAtTime(long timeUs, int option) { return getScaledFrameAtTime(timeUs, option, 0, 0); }
+    public Bitmap getFrameAtTime(long timeUs) { return getFrameAtTime(timeUs, OPTION_CLOSEST_SYNC); }
+    public Bitmap getFrameAtTime() { return getFrameAtTime(-1); }
+    public Bitmap getFrameAtTime(long timeUs, int option, BitmapParams p) { return getFrameAtTime(timeUs, option); }
+    public Bitmap getScaledFrameAtTime(long timeUs, int option, int w, int h) {
+        if (path == null) throw new IllegalStateException("no data source");
+        if (video() == null && !path.startsWith("http")) return null;
+        long t = timeUs;
+        if (t < 0) { MediaFormat v = video(); long d = v != null && v.containsKey(MediaFormat.KEY_DURATION) ? v.getLong(MediaFormat.KEY_DURATION) : 0; t = Math.min(1000000L, d / 3); }   // Android picks a representative frame
+        byte[] jpeg = null;
+        try { jpeg = Droid.be.av().videoFrame(path, t, w, h); } catch (Throwable e) { Droid.report("MediaMetadataRetriever frame", e); }
+        return jpeg == null ? null : android.graphics.BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
+    }
+    public Bitmap getScaledFrameAtTime(long timeUs, int option, int w, int h, BitmapParams p) { return getScaledFrameAtTime(timeUs, option, w, h); }
+    public Bitmap getFrameAtIndex(int i) {
+        java.util.List<Demux.Track> ts = tracks();
+        if (ts != null) for (Demux.Track t : ts) if (t.format.getString(MediaFormat.KEY_MIME).startsWith("video/")) return i >= 0 && i < t.count ? getFrameAtTime(t.timeUs[i], OPTION_CLOSEST) : null;
+        return null;
+    }
+    public Bitmap getFrameAtIndex(int i, BitmapParams p) { return getFrameAtIndex(i); }
+    public java.util.List<Bitmap> getFramesAtIndex(int first, int n) { java.util.List<Bitmap> l = new java.util.ArrayList<Bitmap>(); for (int k = 0; k < n; k++) l.add(getFrameAtIndex(first + k)); return l; }
+    public static final class BitmapParams {
+        private Bitmap.Config mPref = Bitmap.Config.ARGB_8888, mActual = Bitmap.Config.ARGB_8888;
+        public void setPreferredConfig(Bitmap.Config c) { if (c != null) mPref = c; }
+        public Bitmap.Config getPreferredConfig() { return mPref; }
+        public Bitmap.Config getActualConfig() { return mActual; }
+    }
+
+    // ---- the container's tracks (MP4/MOV through Demux), read once per source ----
+    private java.util.List<Demux.Track> mTracks; private boolean mTracksRead;
+    private java.util.List<Demux.Track> tracks() {
+        if (!mTracksRead) {
+            mTracksRead = true;
+            if (path != null && !path.startsWith("http")) {
+                try { Demux.Source src = Demux.file(new File(path), 0, -1); try { mTracks = Demux.open(src); } finally { try { src.close(); } catch (IOException e) {} } }
+                catch (Throwable t) { mTracks = null; }
+            }
+        }
+        return mTracks;
+    }
+    private MediaFormat track(String prefix) { java.util.List<Demux.Track> ts = tracks(); if (ts != null) for (Demux.Track t : ts) { String m = t.format.getString(MediaFormat.KEY_MIME); if (m != null && m.startsWith(prefix)) return t.format; } return null; }
+    private MediaFormat video() { return track("video/"); }
     public Bitmap getPrimaryImage() { return null; }
-    public void release() { path = null; tags = null; picture = null; }
+    public void release() { path = null; tags = null; picture = null; mTracks = null; mTracksRead = false; }
     public void close() { release(); }
 
     private String mime() {
