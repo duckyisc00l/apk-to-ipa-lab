@@ -63,6 +63,7 @@ public final class Droid {
         i.setComponent(new ComponentName(res.pkg, Res.str(res.manifest.get("launcher"))));
         i.setAction(Intent.ACTION_MAIN);
         launch(i, -1, null);
+        Shortcuts.ready();
     }
 
     /** the manifest's content providers, created and attached before Application.onCreate as Android does (AndroidX App Startup runs from one) */

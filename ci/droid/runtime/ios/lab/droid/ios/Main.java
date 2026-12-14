@@ -17,7 +17,24 @@ public final class Main extends UIApplicationDelegateAdapter {
         Notifications.setup();
         CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());
         INode.warmTextInput(window);
+        quickActions(app);
+        if (opts != null && opts.getShortcutItem() != null) { lab.droid.Shortcuts.chosen(opts.getShortcutItem().getType()); return false; }
         return true;
+    }
+    /** The app's Android shortcuts as the icon's quick actions (press and hold the app icon). */
+    static void quickActions(final UIApplication app) {
+        lab.droid.Shortcuts.publisher = new lab.droid.Shortcuts.Publisher() { public void publish(final java.util.List<String[]> items) {
+            Runnable r = new Runnable() { public void run() {
+                NSMutableArray<UIApplicationShortcutItem> a = new NSMutableArray<UIApplicationShortcutItem>();
+                for (String[] it : items) { UIMutableApplicationShortcutItem s = new UIMutableApplicationShortcutItem(it[0], it[1]); if (it[2] != null) s.setLocalizedSubtitle(it[2]); a.add(s); }
+                app.setShortcutItems(a);
+            } };
+            if (NSThread.isCurrentThreadMainThread()) r.run(); else NSOperationQueue.getMainQueue().addOperation(r);
+        } };
+    }
+    @Override public void performAction(UIApplication app, UIApplicationShortcutItem item, org.robovm.objc.block.VoidBooleanBlock done) {
+        lab.droid.Shortcuts.chosen(item.getType());
+        if (done != null) done.invoke(true);
     }
     @Override public void willResignActive(UIApplication app) { Droid.lifecycle("pause"); }
     @Override public void didBecomeActive(UIApplication app) { Droid.lifecycle("resume"); }
