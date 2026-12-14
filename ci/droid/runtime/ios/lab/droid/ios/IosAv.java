@@ -117,6 +117,7 @@ final class IosAv implements Av {
             if (fmt == null || released) return;
             try {
                 int len = data.length;
+                if (len == 0) return;   // an empty buffer (end of stream): nothing to show
                 CMBlockBuffer bb = CMBlockBuffer.create((VoidPtr) null, len, null, null, 0, len, CMBlockBufferFlags.AssureMemoryNow);
                 BytePtr p = bb.accessDataBytes(0, len, null);
                 VM.newDirectByteBuffer(p.getHandle(), len).put(data, 0, len);
