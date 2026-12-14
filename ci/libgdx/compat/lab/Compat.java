@@ -146,4 +146,72 @@ public final class Compat {
     public static String java_util_regex_Matcher__group(java.util.regex.Matcher m, String name) { return m.group(groupIndex(m, name)); }
     public static int java_util_regex_Matcher__start(java.util.regex.Matcher m, String name) { return m.start(groupIndex(m, name)); }
     public static int java_util_regex_Matcher__end(java.util.regex.Matcher m, String name) { return m.end(groupIndex(m, name)); }
+
+    // java.lang.reflect.Parameter and Executable (Java 8). Rewrite turns Executable into AccessibleObject, the superclass
+    // MobiVM's Method and Constructor share, so Executable's own methods arrive here with a Method or a Constructor.
+    public static lab.j8.Parameter[] java_lang_reflect_Method__getParameters(java.lang.reflect.Method m) { return lab.j8.Parameter.of(m); }
+    public static lab.j8.Parameter[] java_lang_reflect_Constructor__getParameters(java.lang.reflect.Constructor<?> c) { return lab.j8.Parameter.of(c); }
+    public static int java_lang_reflect_Method__getParameterCount(java.lang.reflect.Method m) { return m.getParameterTypes().length; }
+    public static int java_lang_reflect_Constructor__getParameterCount(java.lang.reflect.Constructor<?> c) { return c.getParameterTypes().length; }
+    private static java.lang.reflect.Method asMethod(java.lang.reflect.AccessibleObject e) { return e instanceof java.lang.reflect.Method ? (java.lang.reflect.Method) e : null; }
+    private static java.lang.reflect.Constructor<?> asCtor(java.lang.reflect.AccessibleObject e) {
+        if (e instanceof java.lang.reflect.Constructor) return (java.lang.reflect.Constructor<?>) e;
+        throw new ClassCastException(e == null ? "null" : e.getClass().getName() + " is not a Method or Constructor");
+    }
+    public static lab.j8.Parameter[] java_lang_reflect_AccessibleObject__getParameters(java.lang.reflect.AccessibleObject e) { return lab.j8.Parameter.of(e); }
+    public static int java_lang_reflect_AccessibleObject__getParameterCount(java.lang.reflect.AccessibleObject e) { return java_lang_reflect_AccessibleObject__getParameterTypes(e).length; }
+    public static Class<?>[] java_lang_reflect_AccessibleObject__getParameterTypes(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getParameterTypes() : asCtor(e).getParameterTypes(); }
+    public static java.lang.reflect.Type[] java_lang_reflect_AccessibleObject__getGenericParameterTypes(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getGenericParameterTypes() : asCtor(e).getGenericParameterTypes(); }
+    public static Class<?>[] java_lang_reflect_AccessibleObject__getExceptionTypes(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getExceptionTypes() : asCtor(e).getExceptionTypes(); }
+    public static java.lang.reflect.Type[] java_lang_reflect_AccessibleObject__getGenericExceptionTypes(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getGenericExceptionTypes() : asCtor(e).getGenericExceptionTypes(); }
+    public static java.lang.annotation.Annotation[][] java_lang_reflect_AccessibleObject__getParameterAnnotations(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getParameterAnnotations() : asCtor(e).getParameterAnnotations(); }
+    public static java.lang.reflect.TypeVariable<?>[] java_lang_reflect_AccessibleObject__getTypeParameters(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getTypeParameters() : asCtor(e).getTypeParameters(); }
+    public static String java_lang_reflect_AccessibleObject__getName(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getName() : asCtor(e).getName(); }
+    public static int java_lang_reflect_AccessibleObject__getModifiers(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getModifiers() : asCtor(e).getModifiers(); }
+    public static Class<?> java_lang_reflect_AccessibleObject__getDeclaringClass(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.getDeclaringClass() : asCtor(e).getDeclaringClass(); }
+    public static boolean java_lang_reflect_AccessibleObject__isVarArgs(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.isVarArgs() : asCtor(e).isVarArgs(); }
+    public static boolean java_lang_reflect_AccessibleObject__isSynthetic(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.isSynthetic() : asCtor(e).isSynthetic(); }
+    public static String java_lang_reflect_AccessibleObject__toGenericString(java.lang.reflect.AccessibleObject e) { java.lang.reflect.Method m = asMethod(e); return m != null ? m.toGenericString() : asCtor(e).toGenericString(); }
+
+    // TLS server names (Java 8): MobiVM's TLS sends the host name it connects to by itself; a list an app sets is kept
+    // with nothing else done, and a handshake still in progress is not visible (null, as when none is under way)
+    private static final java.util.Map<javax.net.ssl.SSLParameters, java.util.List<lab.j8.ssl.SNIServerName>> SNI =
+        java.util.Collections.synchronizedMap(new java.util.WeakHashMap<javax.net.ssl.SSLParameters, java.util.List<lab.j8.ssl.SNIServerName>>());
+    public static void javax_net_ssl_SSLParameters__setServerNames(javax.net.ssl.SSLParameters p, java.util.List<lab.j8.ssl.SNIServerName> l) {
+        if (l == null) SNI.remove(p); else SNI.put(p, java.util.Collections.unmodifiableList(new java.util.ArrayList<lab.j8.ssl.SNIServerName>(l)));
+    }
+    public static java.util.List<lab.j8.ssl.SNIServerName> javax_net_ssl_SSLParameters__getServerNames(javax.net.ssl.SSLParameters p) { return SNI.get(p); }
+    public static javax.net.ssl.SSLSession javax_net_ssl_SSLSocket__getHandshakeSession(javax.net.ssl.SSLSocket s) { return null; }
+    public static javax.net.ssl.SSLSession javax_net_ssl_SSLEngine__getHandshakeSession(javax.net.ssl.SSLEngine e) { return null; }
+    public static javax.net.ssl.SSLParameters javax_net_ssl_SSLServerSocket__getSSLParameters(javax.net.ssl.SSLServerSocket s) {
+        javax.net.ssl.SSLParameters p = new javax.net.ssl.SSLParameters(s.getEnabledCipherSuites(), s.getEnabledProtocols());
+        if (s.getNeedClientAuth()) p.setNeedClientAuth(true); else if (s.getWantClientAuth()) p.setWantClientAuth(true);
+        return p;
+    }
+    public static void javax_net_ssl_SSLServerSocket__setSSLParameters(javax.net.ssl.SSLServerSocket s, javax.net.ssl.SSLParameters p) {
+        if (p.getCipherSuites() != null) s.setEnabledCipherSuites(p.getCipherSuites());
+        if (p.getProtocols() != null) s.setEnabledProtocols(p.getProtocols());
+        if (p.getNeedClientAuth()) s.setNeedClientAuth(true); else if (p.getWantClientAuth()) s.setWantClientAuth(true); else s.setNeedClientAuth(false);
+    }
+    public static java.security.spec.AlgorithmParameterSpec javax_crypto_spec_PBEParameterSpec__getParameterSpec(javax.crypto.spec.PBEParameterSpec p) { return null; }
+
+    // SocketChannel (Java 7): what its socket already knows
+    public static java.net.SocketAddress java_nio_channels_SocketChannel__getRemoteAddress(java.nio.channels.SocketChannel c) throws java.io.IOException {
+        if (!c.isOpen()) throw new java.nio.channels.ClosedChannelException();
+        return c.socket().getRemoteSocketAddress();
+    }
+    public static java.net.SocketAddress java_nio_channels_SocketChannel__getLocalAddress(java.nio.channels.SocketChannel c) throws java.io.IOException {
+        if (!c.isOpen()) throw new java.nio.channels.ClosedChannelException();
+        return c.socket().getLocalSocketAddress();
+    }
+    public static java.nio.channels.SocketChannel java_nio_channels_SocketChannel__shutdownInput(java.nio.channels.SocketChannel c) throws java.io.IOException {
+        if (!c.isOpen()) throw new java.nio.channels.ClosedChannelException();
+        if (!c.isConnected()) throw new java.nio.channels.NotYetConnectedException();
+        c.socket().shutdownInput(); return c;
+    }
+    public static java.nio.channels.SocketChannel java_nio_channels_SocketChannel__shutdownOutput(java.nio.channels.SocketChannel c) throws java.io.IOException {
+        if (!c.isOpen()) throw new java.nio.channels.ClosedChannelException();
+        if (!c.isConnected()) throw new java.nio.channels.NotYetConnectedException();
+        c.socket().shutdownOutput(); return c;
+    }
 }

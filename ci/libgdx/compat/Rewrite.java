@@ -152,6 +152,16 @@ public class Rewrite {
         { "java/io/UncheckedIOException", "lab/j8/UncheckedIOException" }, { "java/util/Base64", "lab/j8/Base64" },
         { "java/util/Locale$Builder", "lab/j8/LocaleBuilder" },
         { "java/nio/file/", "lab/nio/file/" }, { "java/nio/channels/SeekableByteChannel", "lab/nio/channels/SeekableByteChannel" },
+        { "java/lang/ClassValue!", "lab/j8/ClassValue" }, { "java/lang/ref/Cleaner", "lab/j8/Cleaner" },
+        { "java/util/concurrent/Flow!", "lab/j8/Flow" }, { "java/util/concurrent/locks/StampedLock", "lab/j8/StampedLock" },
+        { "java/lang/reflect/Parameter!", "lab/j8/Parameter" },
+        // Method and Constructor's Java 8 superclass: MobiVM's Method and Constructor extend AccessibleObject, so a value
+        // stays assignable; Executable's own methods go to java_lang_reflect_AccessibleObject__ helpers in lab.Compat
+        { "java/lang/reflect/Executable!", "java/lang/reflect/AccessibleObject" },
+        { "javax/net/ssl/SNIHostName!", "lab/j8/ssl/SNIHostName" }, { "javax/net/ssl/SNIServerName!", "lab/j8/ssl/SNIServerName" },
+        { "javax/net/ssl/SNIMatcher!", "lab/j8/ssl/SNIMatcher" }, { "javax/net/ssl/StandardConstants!", "lab/j8/ssl/StandardConstants" },
+        { "javax/net/ssl/X509ExtendedTrustManager!", "lab/j8/ssl/X509ExtendedTrustManager" },
+        { "javax/net/ssl/ExtendedSSLSession!", "lab/j8/ssl/ExtendedSSLSession" },
         { "java/time/", "org/threeten/bp/" } };
     // libraries that stand in for whole JDK packages: { prefix the class map points at, jar next to this tool, a class the app
     // may already carry (then its own copy is used), the stand-in helpers that go with it }
@@ -159,11 +169,26 @@ public class Rewrite {
     static Set<String> backportClasses = new HashSet<>();
     static Set<String> backportsUsed = new TreeSet<>();
     static String backportOf(String o) { for (String[] b : BACKPORTS) if (o != null && o.startsWith(b[0])) return b[0]; return null; }
+    // an entry ending in ! names one class only (java/lang/reflect/Parameter, not ParameterizedType); nested classes
+    // ($) still follow it. The others are prefixes.
     static String map(String s) {
         if (s == null) return null;
-        for (String[] m : CLASS_MAP) if (s.contains(m[0])) s = s.replace(m[0], m[1]);
+        for (String[] m : CLASS_MAP) {
+            if (m[0].endsWith("!")) { String k = m[0].substring(0, m[0].length() - 1); if (s.contains(k)) s = replaceWhole(s, k, m[1]); }
+            else if (s.contains(m[0])) s = s.replace(m[0], m[1]);
+        }
         return s;
     }
+    static String replaceWhole(String s, String k, String v) {
+        StringBuilder b = new StringBuilder(); int from = 0, i;
+        while ((i = s.indexOf(k, from)) >= 0) {
+            int e = i + k.length();
+            boolean whole = e == s.length() || !Character.isJavaIdentifierPart(s.charAt(e)) || s.charAt(e) == '$';
+            b.append(s, from, i).append(whole ? v : k); from = e;
+        }
+        return b.append(s.substring(from)).toString();
+    }
+    static String key(String[] m) { return m[0].endsWith("!") ? m[0].substring(0, m[0].length() - 1) : m[0]; }
     static Object mapObj(Object o) {
         if (o instanceof String) return map((String) o);
         if (o instanceof Type) return Type.getType(map(((Type) o).getDescriptor()));
@@ -173,7 +198,7 @@ public class Rewrite {
     static Object[] mapAll(Object[] a) { if (a == null) return null; Object[] r = a.clone(); for (int i = 0; i < r.length; i++) r[i] = mapObj(r[i]); return r; }
     static boolean mentionsMapped(byte[] b) {
         String s = new String(b, java.nio.charset.StandardCharsets.ISO_8859_1);
-        for (String[] m : CLASS_MAP) if (s.contains(m[0])) return true;
+        for (String[] m : CLASS_MAP) if (s.contains(key(m))) return true;
         return false;
     }
 
@@ -181,7 +206,7 @@ public class Rewrite {
         ClassReader cr = new ClassReader(b);
         ClassWriter cw = new ClassWriter(0);
         final boolean remap = mentionsMapped(b);
-        if (remap) { String bs = new String(b, java.nio.charset.StandardCharsets.ISO_8859_1); for (String[] m : CLASS_MAP) { String bp = backportOf(m[1]); if (bp != null && bs.contains(m[0])) backportsUsed.add(bp); } }
+        if (remap) { String bs = new String(b, java.nio.charset.StandardCharsets.ISO_8859_1); for (String[] m : CLASS_MAP) { String bp = backportOf(m[1]); if (bp != null && bs.contains(key(m))) backportsUsed.add(bp); } }
         if (remap) done.merge("classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)", 1, Integer::sum);
         cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
             public void visit(int v, int acc, String n, String sig, String sup, String[] ifs) {
