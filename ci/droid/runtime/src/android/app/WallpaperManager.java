@@ -43,7 +43,13 @@ public class WallpaperManager {
     public boolean isSetWallpaperAllowed() { return false; }
     public boolean isWallpaperBackupEligible(int which) { return false; }
 
-    private static Drawable picture() { return new ColorDrawable(0xFF202124); }
+    /** a BitmapDrawable, as Android's is (launchers cast it to read the picture's colours: Lawnchair). The picture is the
+     *  plain colour the app's screens sit on, small, since it is stretched to whatever bounds it gets. */
+    private static Drawable picture() {
+        android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(16, 16, android.graphics.Bitmap.Config.ARGB_8888);
+        b.eraseColor(0xFF202124);
+        return new android.graphics.drawable.BitmapDrawable(null, b);
+    }
     public Drawable getDrawable() { return picture(); }
     public Drawable getDrawable(int which) { return picture(); }
     public Drawable peekDrawable() { return picture(); }

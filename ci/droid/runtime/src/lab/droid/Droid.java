@@ -147,6 +147,7 @@ public final class Droid {
         pendingLaunches++;
         be.post(new Runnable() { public void run() { pendingLaunches--; create(name, intent, requestCode, from); } }, 0);
     }
+    static RuntimeException rethrow(Throwable t) { if (t instanceof Error) throw (Error) t; return t instanceof RuntimeException ? (RuntimeException) t : new RuntimeException(t); }
     static int pendingLaunches;
     private static long[] relaunchTimes = new long[8]; private static int relaunchCount; private static boolean gaveUp;
     static void create(final String name, final Intent intent, final int requestCode, final Activity from) {
@@ -165,8 +166,12 @@ public final class Droid {
             // as Android, the window goes on screen after onResume (handleResumeActivity adds it), so the views it holds
             // are attached then, not while onCreate is still filling them in. A screen whose onCreate failed is still
             // shown, with the error over it.
-            try { a.performCreate(); }
-            finally { if (!a.isFinishing() && top() == a && a.windowView().getParent() != screen) show(a); }
+            Throwable failed = null;
+            try { a.performCreate(); } catch (Throwable t) { failed = t; }
+            // the report names onCreate's own error, not one that showing the half-made screen then ran into
+            try { if (!a.isFinishing() && top() == a && a.windowView().getParent() != screen) show(a); }
+            catch (Throwable t) { if (failed == null) throw rethrow(t); failed.addSuppressed(t); }
+            if (failed != null) throw rethrow(failed);
         }});
         // Android lays a new screen out in its first traversal, straight after onResume and before the work the screen
         // posted while starting (a barrier on the main queue holds that work back). Compose apps rely on it: an effect
