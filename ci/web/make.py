@@ -99,7 +99,16 @@ for f, subs in [("project.yml", {"__BUNDLE__": bundle, "__VERSION__": safe_ver, 
 try:
     from PIL import Image
     data = None
-    if icon_path and icon_path.endswith(".png"):
+    try:   # the launcher icon drawn the way the translator does (adaptive layers, vectors, bitmaps), else the old guess
+        import subprocess, tempfile
+        tp = os.path.join(tempfile.mkdtemp(), "icon.png")
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "droid", "appicon.py"), apk, tp],
+                           capture_output=True, text=True, timeout=600)
+        if r.returncode == 0 and os.path.exists(tp):
+            data = open(tp, "rb").read(); icon_path = (r.stdout.strip().splitlines() or ["appicon.py"])[-1]
+    except Exception as e:  # noqa: BLE001
+        report.append(f"appicon.py: {e}")
+    if data is None and icon_path and icon_path.endswith(".png"):
         data = zipfile.ZipFile(apk).read(icon_path)
     if data is None:  # adaptive icon (xml): take the biggest launcher png in res/
         z = zipfile.ZipFile(apk)

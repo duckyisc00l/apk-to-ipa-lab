@@ -63,8 +63,13 @@ jobs:
           if [ "$ORIENT" = auto ] && [ -n "$man" ]; then ORIENT=$(python3 -I ci/gamemaker/orientation.py "$man" "$data" 2>/dev/null); fi
           if [ "$ORIENT" != portrait ] && [ "$ORIENT" != landscape ]; then ORIENT=$([ "${GH:-0}" -gt "${GW:-1}" ] && echo portrait || echo landscape); fi
           echo "$ORIENT" > orient.txt; echo "- orientation: $ORIENT" | tee -a out/gm.md
-          icon=$(find work -path '*res*' -name '*launcher*.png' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
-          [ -n "$icon" ] && cp "$icon" icon.png || true
+          # home screen icon: the launcher icon drawn the way the translator does (adaptive, vector or bitmap)
+          apk=$(find dl -name '*.apk' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
+          pip install --quiet cairosvg pillow > /dev/null 2>&1 || true
+          if [ -z "$apk" ] || ! python3 ci/droid/appicon.py "$apk" icon.png; then
+            icon=$(find work -path '*res*' -name '*launcher*.png' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
+            [ -n "$icon" ] && cp "$icon" icon.png || true
+          fi
       - name: Is the runner shell already built?
         id: k
         run: |

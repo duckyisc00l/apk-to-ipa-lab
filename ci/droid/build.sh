@@ -166,15 +166,46 @@ ios() {
   case ",$USES," in *,camera,*) PRIV="$PRIV<key>NSCameraUsageDescription</key><string>$LABEL uses the camera.</string>";; esac
   case ",$USES," in *,mic,*) PRIV="$PRIV<key>NSMicrophoneUsageDescription</key><string>$LABEL records sound.</string>";; esac
   say "app: $LABEL $VNAME ($VCODE), orientation $ORIENT"
-  # icon: the launcher icon scaled for iPhone home screens (on a white square: iOS has no transparent icons)
+  # home screen icon: every iPhone and iPad size, plus an asset catalog (Assets.car) where Xcode's actool is here.
+  # iOS icons can't be see-through, so the picture is flattened on white (res.py already did for lab-appicon.png).
   ICONS=""
   if [ "$ICON" != "-" ] && [ -f "$W/bundle/$ICON" ]; then
-    python3 - "$W/bundle/$ICON" "$B/res" <<'PY' && ICONS='<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array></dict></dict>'
-import sys
+    rm -rf "$W/icon"; mkdir -p "$W/icon/Assets.xcassets/AppIcon.appiconset"
+    if python3 - "$W/bundle/$ICON" "$B/res" "$W/icon/Assets.xcassets" <<'PY'
+import json, sys
 from PIL import Image
-im = Image.open(sys.argv[1]).convert("RGBA"); bg = Image.new("RGBA", im.size, "white"); bg.alpha_composite(im); im = bg.convert("RGB")
-for n, s in (("AppIcon60x60@2x.png", 120), ("AppIcon60x60@3x.png", 180)): im.resize((s, s), Image.LANCZOS).save(f"{sys.argv[2]}/{n}")
+src, res, cat = sys.argv[1:4]
+im = Image.open(src).convert("RGBA"); bg = Image.new("RGBA", im.size, "white"); bg.alpha_composite(im); im = bg.convert("RGB")
+def png(px, path): im.resize((px, px), Image.LANCZOS).save(path)
+# loose files (what older iOS and some installers read), named the way Xcode names them
+for base, pt, scales in (("AppIcon60x60", 60, (2, 3)), ("AppIcon76x76", 76, (1, 2)), ("AppIcon83.5x83.5", 83.5, (2,))):
+    for s in scales: png(round(pt * s), f"{res}/{base}{'' if s == 1 else f'@{s}x'}.png")
+# the asset catalog, every slot filled
+slots = [("iphone", 20, (2, 3)), ("iphone", 29, (2, 3)), ("iphone", 40, (2, 3)), ("iphone", 60, (2, 3)),
+         ("ipad", 20, (1, 2)), ("ipad", 29, (1, 2)), ("ipad", 40, (1, 2)), ("ipad", 76, (1, 2)), ("ipad", 83.5, (2,)), ("ios-marketing", 1024, (1,))]
+images = []
+for idiom, pt, scales in slots:
+    for s in scales:
+        f = f"icon-{idiom}-{pt}@{s}x.png"; png(round(pt * s), f"{cat}/AppIcon.appiconset/{f}")
+        images.append({"idiom": idiom, "size": f"{pt:g}x{pt:g}", "scale": f"{s}x", "filename": f})
+json.dump({"images": images, "info": {"version": 1, "author": "xcode"}}, open(f"{cat}/AppIcon.appiconset/Contents.json", "w"))
+json.dump({"info": {"version": 1, "author": "xcode"}}, open(f"{cat}/Contents.json", "w"))
 PY
+    then
+      NAMEKEY=""
+      if command -v xcrun > /dev/null && xcrun --find actool > /dev/null 2>&1 && \
+         xcrun actool "$W/icon/Assets.xcassets" --compile "$B/res" --platform iphoneos --minimum-deployment-target 14.0 \
+           --app-icon AppIcon --output-partial-info-plist "$W/icon/partial.plist" --target-device iphone --target-device ipad \
+           --output-format human-readable-text > "$W/icon/actool.log" 2>&1 && [ -f "$B/res/Assets.car" ]; then
+        NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog"
+      else
+        say "icon: $ICON (loose files; no asset catalog: $(tail -2 "$W/icon/actool.log" 2>/dev/null | tr '\n' ' '))"
+      fi
+      ICONS="<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array>$NAMEKEY</dict></dict>"
+      ICONS="$ICONS<key>CFBundleIcons~ipad</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string><string>AppIcon76x76</string><string>AppIcon83.5x83.5</string></array>$NAMEKEY</dict></dict>"
+    fi
+  else
+    say "icon: none (the app has no launcher icon this could draw)"
   fi
   case "$ORIENT" in
     portrait) OR='<string>UIInterfaceOrientationPortrait</string>';;

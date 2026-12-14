@@ -57,8 +57,13 @@ jobs:
           [ -n "$v" ] || v=$(strings "$so" | grep -oE 'LOVE (0\.10\.[0-9]|11\.[0-9])' | head -1 | awk '{print $2}')
           echo "LOVE_VERSION=$v" >> $GITHUB_ENV; echo "- game made with LÖVE $v" | tee out/love.md
           ci/love/shim.sh game.love game-shim.love
-          icon=$(find work -path '*res*' -name '*launcher*.png' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
-          [ -n "$icon" ] && cp "$icon" icon.png || true
+          # home screen icon: the launcher icon drawn the way the translator does (adaptive, vector or bitmap)
+          apk=$(find dl -name '*.apk' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
+          pip install --quiet cairosvg pillow > /dev/null 2>&1 || true
+          if [ -z "$apk" ] || ! python3 ci/droid/appicon.py "$apk" icon.png; then
+            icon=$(find work -path '*res*' -name '*launcher*.png' -printf '%s %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
+            [ -n "$icon" ] && cp "$icon" icon.png || true
+          fi
       - name: LÖVE release to use, and is its shell already built?
         id: v
         run: |
