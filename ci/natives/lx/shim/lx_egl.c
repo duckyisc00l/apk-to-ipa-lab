@@ -237,7 +237,13 @@ LXS(unsigned, eglDestroySurface, void *d, struct surf *s) {
 static int storage(struct surf *s) {   // colour from the layer (or a plain renderbuffer), then depth/stencil to match
   glBindFramebuffer_get()(FB, s->fbo); glBindRenderbuffer_get()(RB, s->color);
   if (s->win) {
-    if (!MSG(char, id_, SEL, unsigned long, id_)(cur_ctx->eagl, SEL_("renderbufferStorage:fromDrawable:"), RB, s->win->layer)) return 0;
+    // on the game's own thread this sets the layer's contents, which UIKit only allows on the main thread unless
+    // implicit animations are off: so turn them off for this one change (no hop to the main thread, which may be waiting)
+    id_ cat = (id_)objc_getClass("CATransaction");
+    MSG(void, id_, SEL)(cat, SEL_("begin")); MSG(void, id_, SEL, char)(cat, SEL_("setDisableActions:"), 1);
+    char ok = MSG(char, id_, SEL, unsigned long, id_)(cur_ctx->eagl, SEL_("renderbufferStorage:fromDrawable:"), RB, s->win->layer);
+    MSG(void, id_, SEL)(cat, SEL_("commit"));
+    if (!ok) return 0;
     glGetRenderbufferParameteriv_get()(RB, RB_W, &s->w); glGetRenderbufferParameteriv_get()(RB, RB_H, &s->h);
   } else { s->w = s->pw; s->h = s->ph; glRenderbufferStorage_get()(RB, RGBA8, s->w, s->h); }
   glFramebufferRenderbuffer_get()(FB, COLOR0, RB, s->color);
