@@ -97,6 +97,16 @@ int lxv_fprintf(uint64_t *r, struct lx_va *ap) { return lxs_vfprintf((void *)r[0
 int lxv_dprintf(uint64_t *r, struct lx_va *ap) { return lxs_vdprintf((int)r[0], (const char *)r[1], ap); }
 int lxv_asprintf(uint64_t *r, struct lx_va *ap) { return lxs_vasprintf((char **)r[0], (const char *)r[1], ap); }
 int lxv_sscanf(uint64_t *r, struct lx_va *ap) { return lxs_vsscanf((const char *)r[0], (const char *)r[1], ap); }
+int lxv_fscanf(uint64_t *r, struct lx_va *ap) { return lxs_vfscanf((void *)r[0], (const char *)r[1], ap); }
+// wide printf: Android's wchar_t is 4 bytes like iOS's; format through the narrow path, then widen
+LXS(int, vswprintf, wchar_t *out, size_t n, const wchar_t *fmt, struct lx_va *ap) {
+  char f[1024], b[4096]; if (wcstombs(f, fmt, sizeof f) == (size_t)-1) return -1;
+  lx_vformat(b, sizeof b, f, ap);
+  size_t k = mbstowcs(out, b, n); if (k == (size_t)-1) return -1;
+  if (k >= n) { if (n) out[n - 1] = 0; return -1; }
+  return (int)k;
+}
+int lxv_swprintf(uint64_t *r, struct lx_va *ap) { return lxs_vswprintf((wchar_t *)r[0], r[1], (const wchar_t *)r[2], ap); }
 int lxv_sprintf_chk(uint64_t *r, struct lx_va *ap) { return lxs_vsnprintf((char *)r[0], r[2], (const char *)r[3], ap); }
 int lxv_snprintf_chk(uint64_t *r, struct lx_va *ap) { return lxs_vsnprintf((char *)r[0], r[1], (const char *)r[4], ap); }
 
@@ -107,6 +117,11 @@ LXS(int, putc, int c, void *f) { return putc(c, F(f)); }
 LXS(int, fgetc, void *f) { return fgetc(F(f)); }
 LXS(int, getc, void *f) { return getc(F(f)); }
 LXS(int, ungetc, int c, void *f) { return ungetc(c, F(f)); }
+LXS(wint_t, getwc, void *f) { return getwc(F(f)); }
+LXS(wint_t, fgetwc, void *f) { return fgetwc(F(f)); }
+LXS(wint_t, ungetwc, wint_t c, void *f) { return ungetwc(c, F(f)); }
+LXS(wint_t, putwc, wchar_t c, void *f) { return putwc(c, F(f)); }
+LXS(wint_t, fputwc, wchar_t c, void *f) { return fputwc(c, F(f)); }
 LXS(char *, fgets, char *s, int n, void *f) { return fgets(s, n, F(f)); }
 LXS(size_t, fwrite, const void *p, size_t a, size_t b, void *f) { return fwrite(p, a, b, F(f)); }
 LXS(size_t, fread, void *p, size_t a, size_t b, void *f) { return fread(p, a, b, F(f)); }
@@ -138,4 +153,4 @@ LXS(FILE *, fopen64, const char *p, const char *m) { return lxs_fopen(p, m); }
 LXS(FILE *, fdopen, int fd, const char *m) { FILE *f = fdopen(fd, m); if (!f) lx_set_errno(); return f; }
 LXS(FILE *, freopen, const char *p, const char *m, void *f) { return freopen(p, m, F(f)); }
 LXS(FILE *, tmpfile, void) { return tmpfile(); }
-LXS(FILE *, popen, const char *c, const char *m) { (void)c; (void)m; errno = 38; return NULL; }
+LXS(FILE *, popen, const char *c, const char *m) { (void)c; (void)m; errno = ENOSYS; return NULL; }

@@ -1,0 +1,489 @@
+// lx shim, POSIX parts whose numbers or structures differ between Android (Linux, bionic) and iOS: sockets and name
+// lookup, poll, epoll (on kqueue), signals, unnamed semaphores, uname, statvfs/statfs, locales, long double, process
+// calls iOS doesn't allow, and small file calls. iOS's errno keeps iOS numbers; __errno converts (lx_libc.c).
+#include "lx_shim.h"
+#include <errno.h>
+#include <fcntl.h>
+#include <locale.h>
+#include <netdb.h>
+#include <netinet/in.h>
+#include <netinet/tcp.h>
+#include <arpa/inet.h>
+#include <poll.h>
+#include <pthread.h>
+#include <signal.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/event.h>
+#include <sys/mount.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/statvfs.h>
+#include <sys/time.h>
+#include <sys/uio.h>
+#include <sys/un.h>
+#include <sys/utsname.h>
+#include <unistd.h>
+#include <wchar.h>
+#include <xlocale.h>
+
+// ---------- socket addresses: Linux {u16 family, ...}; iOS {u8 len, u8 family, ...}; AF_INET6 is 10 on Linux, 30 on iOS
+static int af_in(int f) { return f == 10 ? AF_INET6 : f; }
+static int af_out(int f) { return f == AF_INET6 ? 10 : f; }
+static int sa_in(const void *l, socklen_t ln, struct sockaddr_storage *d, socklen_t *dn) {   // Linux -> iOS
+  if (!l) { *dn = 0; return 0; }
+  if (ln < 2 || ln > sizeof *d) { errno = EINVAL; return -1; }
+  memset(d, 0, sizeof *d);
+  int fam = af_in(*(const uint16_t *)l);
+  if (fam == AF_UNIX) {
+    struct sockaddr_un *u = (struct sockaddr_un *)d; const char *path = (const char *)l + 2; size_t n = ln - 2;
+    if (n && path[0] == 0) { errno = EAFNOSUPPORT; return -1; }   // Linux abstract socket names: none on iOS
+    if (n > sizeof u->sun_path - 1) n = sizeof u->sun_path - 1;
+    memcpy(u->sun_path, path, n); u->sun_family = AF_UNIX; u->sun_len = (uint8_t)(2 + strnlen(u->sun_path, n)); *dn = u->sun_len; return 0;
+  }
+  memcpy((char *)d + 2, (const char *)l + 2, ln - 2);
+  d->ss_family = (sa_family_t)fam; d->ss_len = (uint8_t)ln; *dn = ln; return 0;
+}
+static void sa_out(const struct sockaddr *d, socklen_t dn, void *l, uint32_t *ln) {   // iOS -> Linux
+  if (!l || !ln) return;
+  unsigned char b[sizeof(struct sockaddr_storage) + 8] = {0};
+  size_t n = dn;
+  if (d->sa_family == AF_UNIX) n = 2 + strnlen(((const struct sockaddr_un *)d)->sun_path, sizeof ((struct sockaddr_un *)0)->sun_path) + 1;
+  if (n > sizeof b) n = sizeof b;
+  if (n > 2) memcpy(b + 2, (const char *)d + 2, n - 2);
+  *(uint16_t *)b = (uint16_t)af_out(d->sa_family);
+  memcpy(l, b, n < *ln ? n : *ln); *ln = (uint32_t)n;
+}
+static int msg_in(int f) {
+  int d = f & (MSG_OOB | MSG_PEEK | MSG_DONTROUTE);
+  if (f & 0x40) d |= MSG_DONTWAIT; if (f & 0x80) d |= MSG_EOR; if (f & 0x100) d |= MSG_WAITALL; if (f & 0x20) d |= MSG_TRUNC;
+  return d;   // MSG_NOSIGNAL (0x4000): sockets are made with SO_NOSIGPIPE
+}
+static int msg_out(int d) {
+  int f = d & (MSG_OOB | MSG_PEEK | MSG_DONTROUTE);
+  if (d & MSG_TRUNC) f |= 0x20; if (d & MSG_CTRUNC) f |= 0x8; if (d & MSG_EOR) f |= 0x80;
+  return f;
+}
+static void nosigpipe(int fd) { int one = 1; setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &one, sizeof one); }
+static int type_in(int fd_type, int *nb, int *cx) { *nb = fd_type & 0x800; *cx = fd_type & 0x80000; return fd_type & ~(0x800 | 0x80000); }
+static void type_apply(int fd, int nb, int cx) {
+  if (nb) fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) | O_NONBLOCK);
+  if (cx) fcntl(fd, F_SETFD, FD_CLOEXEC);
+}
+LXS(int, socket, int dom, int type, int proto) {
+  int nb, cx; int fd = socket(af_in(dom), type_in(type, &nb, &cx), proto);
+  if (fd >= 0) { type_apply(fd, nb, cx); nosigpipe(fd); }
+  return fd;
+}
+LXS(int, socketpair, int dom, int type, int proto, int sv[2]) {
+  int nb, cx; int r = socketpair(af_in(dom), type_in(type, &nb, &cx), proto, sv);
+  if (!r) for (int i = 0; i < 2; i++) { type_apply(sv[i], nb, cx); nosigpipe(sv[i]); }
+  return r;
+}
+LXS(int, bind, int fd, const void *a, uint32_t n) { struct sockaddr_storage s; socklen_t sn; if (sa_in(a, n, &s, &sn)) return -1; return bind(fd, (struct sockaddr *)&s, sn); }
+LXS(int, connect, int fd, const void *a, uint32_t n) { struct sockaddr_storage s; socklen_t sn; if (sa_in(a, n, &s, &sn)) return -1; return connect(fd, (struct sockaddr *)&s, sn); }
+LXS(int, accept4, int fd, void *a, uint32_t *n, int flags) {
+  struct sockaddr_storage s; socklen_t sn = sizeof s; int r = accept(fd, (struct sockaddr *)&s, &sn);
+  if (r >= 0) { sa_out((struct sockaddr *)&s, sn, a, n); type_apply(r, flags & 0x800, flags & 0x80000); nosigpipe(r); }
+  return r;
+}
+LXS(int, accept, int fd, void *a, uint32_t *n) { return lxs_accept4(fd, a, n, 0); }
+LXS(int, getsockname, int fd, void *a, uint32_t *n) { struct sockaddr_storage s; socklen_t sn = sizeof s; int r = getsockname(fd, (struct sockaddr *)&s, &sn); if (!r) sa_out((struct sockaddr *)&s, sn, a, n); return r; }
+LXS(int, getpeername, int fd, void *a, uint32_t *n) { struct sockaddr_storage s; socklen_t sn = sizeof s; int r = getpeername(fd, (struct sockaddr *)&s, &sn); if (!r) sa_out((struct sockaddr *)&s, sn, a, n); return r; }
+LXS(ssize_t, send, int fd, const void *b, size_t n, int f) { return send(fd, b, n, msg_in(f)); }
+LXS(ssize_t, recv, int fd, void *b, size_t n, int f) { return recv(fd, b, n, msg_in(f)); }
+LXS(ssize_t, sendto, int fd, const void *b, size_t n, int f, const void *a, uint32_t an) {
+  struct sockaddr_storage s; socklen_t sn; if (sa_in(a, an, &s, &sn)) return -1;
+  return sendto(fd, b, n, msg_in(f), a ? (struct sockaddr *)&s : NULL, sn);
+}
+LXS(ssize_t, recvfrom, int fd, void *b, size_t n, int f, void *a, uint32_t *an) {
+  struct sockaddr_storage s; socklen_t sn = sizeof s; ssize_t r = recvfrom(fd, b, n, msg_in(f), (struct sockaddr *)&s, &sn);
+  if (r >= 0 && a && an) { if (sn) sa_out((struct sockaddr *)&s, sn, a, an); else *an = 0; }
+  return r;
+}
+struct lx_msghdr { void *name; uint32_t namelen; struct iovec *iov; size_t iovlen; void *control; size_t controllen; int flags; };
+LXS(ssize_t, sendmsg, int fd, const struct lx_msghdr *m, int f) {
+  struct sockaddr_storage s; socklen_t sn; if (sa_in(m->name, m->namelen, &s, &sn)) return -1;
+  struct msghdr d = { m->name ? &s : NULL, sn, m->iov, (int)m->iovlen, NULL, 0, 0 };   // ancillary data (fd passing) not carried
+  return sendmsg(fd, &d, msg_in(f));
+}
+LXS(ssize_t, recvmsg, int fd, struct lx_msghdr *m, int f) {
+  struct sockaddr_storage s; struct msghdr d = { m->name ? &s : NULL, sizeof s, m->iov, (int)m->iovlen, NULL, 0, 0 };
+  ssize_t r = recvmsg(fd, &d, msg_in(f));
+  if (r >= 0) { if (m->name) sa_out((struct sockaddr *)&s, d.msg_namelen, m->name, &m->namelen); m->controllen = 0; m->flags = msg_out(d.msg_flags); }
+  return r;
+}
+// socket options: (Linux level, name) -> (iOS level, name)
+static int opt_in(int *lv, int *nm) {
+  static const int so[][2] = { {2, SO_REUSEADDR}, {3, SO_TYPE}, {4, SO_ERROR}, {5, SO_DONTROUTE}, {6, SO_BROADCAST}, {7, SO_SNDBUF},
+    {8, SO_RCVBUF}, {9, SO_KEEPALIVE}, {10, SO_OOBINLINE}, {13, SO_LINGER}, {15, SO_REUSEPORT}, {18, SO_RCVLOWAT}, {19, SO_SNDLOWAT},
+    {20, SO_RCVTIMEO}, {21, SO_SNDTIMEO}, {30, SO_ACCEPTCONN} };
+  static const int ip[][2] = { {1, IP_TOS}, {2, IP_TTL}, {3, IP_HDRINCL}, {4, IP_OPTIONS}, {32, IP_MULTICAST_IF}, {33, IP_MULTICAST_TTL},
+    {34, IP_MULTICAST_LOOP}, {35, IP_ADD_MEMBERSHIP}, {36, IP_DROP_MEMBERSHIP} };
+  static const int ip6[][2] = { {16, IPV6_UNICAST_HOPS}, {17, IPV6_MULTICAST_IF}, {18, IPV6_MULTICAST_HOPS}, {19, IPV6_MULTICAST_LOOP},
+    {20, IPV6_JOIN_GROUP}, {21, IPV6_LEAVE_GROUP}, {26, IPV6_V6ONLY}, {67, IPV6_TCLASS} };
+  static const int tcp[][2] = { {1, TCP_NODELAY}, {2, TCP_MAXSEG}, {4, TCP_KEEPALIVE}, {5, TCP_KEEPINTVL}, {6, TCP_KEEPCNT} };
+  const int (*t)[2] = NULL; size_t n = 0;
+  if (*lv == 1) { *lv = SOL_SOCKET; t = so; n = sizeof so / sizeof *so; }
+  else if (*lv == IPPROTO_IP) { t = ip; n = sizeof ip / sizeof *ip; }
+  else if (*lv == IPPROTO_IPV6) { t = ip6; n = sizeof ip6 / sizeof *ip6; }
+  else if (*lv == IPPROTO_TCP) { t = tcp; n = sizeof tcp / sizeof *tcp; }
+  else return 0;
+  for (size_t i = 0; i < n; i++) if (t[i][0] == *nm) { *nm = t[i][1]; return 0; }
+  return -1;
+}
+LXS(int, setsockopt, int fd, int lv, int nm, const void *v, uint32_t n) {
+  if (lv == 1 && (nm == 25 || nm == 16 || nm == 1)) return 0;   // SO_BINDTODEVICE, SO_PASSCRED, SO_DEBUG: nothing to do
+  if (opt_in(&lv, &nm)) { errno = ENOPROTOOPT; return -1; }
+  return setsockopt(fd, lv, nm, v, n);
+}
+LXS(int, getsockopt, int fd, int lv, int nm, void *v, uint32_t *n) {
+  int L = lv, N = nm;
+  if (opt_in(&lv, &nm)) { errno = ENOPROTOOPT; return -1; }
+  socklen_t sn = *n; int r = getsockopt(fd, lv, nm, v, &sn); *n = sn;
+  if (!r && L == 1 && N == 4 && sn >= 4) *(int *)v = lx_errno_from_darwin(*(int *)v);   // SO_ERROR
+  if (!r && L == 1 && N == 3 && sn >= 4) {}   // SO_TYPE: same numbers
+  return r;
+}
+LXS(const char *, inet_ntop, int af, const void *s, char *d, uint32_t n) { return inet_ntop(af_in(af), s, d, n); }
+LXS(int, inet_pton, int af, const char *s, void *d) { return inet_pton(af_in(af), s, d); }
+
+// ---------- getaddrinfo: Linux struct addrinfo has ai_addr before ai_canonname; iOS the other way round ----------
+struct lx_addrinfo { int flags, family, socktype, protocol; uint32_t addrlen; void *addr; char *canonname; struct lx_addrinfo *next; };
+LXS(int, getaddrinfo, const char *node, const char *serv, const struct lx_addrinfo *h, struct lx_addrinfo **res) {
+  struct addrinfo hd, *r = NULL;
+  if (h) {
+    memset(&hd, 0, sizeof hd); hd.ai_flags = (h->flags & ~0x8) | ((h->flags & 0x8) ? AI_NUMERICSERV : 0);
+    hd.ai_family = af_in(h->family); hd.ai_socktype = h->socktype; hd.ai_protocol = h->protocol;
+  }
+  int e = getaddrinfo(node, serv, h ? &hd : NULL, &r);
+  if (e) return e;
+  struct lx_addrinfo *head = NULL, **tail = &head;
+  for (struct addrinfo *p = r; p; p = p->ai_next) {
+    struct lx_addrinfo *a = calloc(1, sizeof *a + sizeof(struct sockaddr_storage));
+    a->flags = p->ai_flags; a->family = af_out(p->ai_family); a->socktype = p->ai_socktype; a->protocol = p->ai_protocol;
+    a->addr = a + 1; a->addrlen = sizeof(struct sockaddr_storage);
+    sa_out(p->ai_addr, p->ai_addrlen, a->addr, &a->addrlen);
+    a->canonname = p->ai_canonname ? strdup(p->ai_canonname) : NULL;
+    *tail = a; tail = &a->next;
+  }
+  freeaddrinfo(r); *res = head; return 0;
+}
+LXS(void, freeaddrinfo, struct lx_addrinfo *a) { while (a) { struct lx_addrinfo *n = a->next; free(a->canonname); free(a); a = n; } }
+LXS(int, getnameinfo, const void *sa, uint32_t sl, char *h, uint32_t hl, char *s, uint32_t svl, int f) {
+  struct sockaddr_storage d; socklen_t dn; if (sa_in(sa, sl, &d, &dn)) return EAI_FAMILY;
+  return getnameinfo((struct sockaddr *)&d, dn, h, hl, s, svl, f);
+}
+struct lx_hostent { char *name; char **aliases; int addrtype; int length; char **addr_list; };
+static _Thread_local struct lx_hostent he;
+static struct lx_hostent *he_out(struct hostent *h) {
+  if (!h) return NULL;
+  he.name = h->h_name; he.aliases = h->h_aliases; he.addrtype = af_out(h->h_addrtype); he.length = h->h_length; he.addr_list = h->h_addr_list;
+  return &he;
+}
+LXS(struct lx_hostent *, gethostbyname, const char *n) { return he_out(gethostbyname(n)); }
+LXS(struct lx_hostent *, gethostbyname2, const char *n, int af) { return he_out(gethostbyname2(n, af_in(af))); }
+
+// ---------- poll: POLLWRNORM/POLLWRBAND/POLLRDHUP differ ----------
+struct lx_pollfd { int fd; short events, revents; };
+static short pev_in(short e) { short d = e & (POLLIN | POLLPRI | POLLOUT | POLLRDNORM | POLLRDBAND); if (e & 0x100) d |= POLLWRNORM; if (e & 0x200) d |= POLLWRBAND; return d; }
+static short pev_out(short d, short asked) {
+  short e = d & (POLLIN | POLLPRI | POLLOUT | POLLERR | POLLHUP | POLLNVAL | POLLRDNORM | POLLRDBAND);
+  if ((asked & 0x100) && (d & POLLWRNORM)) e |= 0x100;
+  if (d & POLLWRBAND) e |= 0x200;
+  if ((asked & 0x2000) && (d & POLLHUP)) e |= 0x2000;
+  return e;
+}
+LXS(int, poll, struct lx_pollfd *p, unsigned long n, int ms) {
+  short asked[64], *a = n <= 64 ? asked : malloc(n * sizeof(short));
+  for (unsigned long i = 0; i < n; i++) { a[i] = p[i].events; p[i].events = pev_in(p[i].events); }
+  int r = poll((struct pollfd *)p, (nfds_t)n, ms);
+  for (unsigned long i = 0; i < n; i++) { p[i].revents = r > 0 ? pev_out(p[i].revents, a[i]) : 0; p[i].events = a[i]; }
+  if (a != asked) free(a);
+  return r;
+}
+LXS(int, ppoll, struct lx_pollfd *p, unsigned long n, const struct timespec *t, const void *mask) {
+  (void)mask; return lxs_poll(p, n, t ? (int)(t->tv_sec * 1000 + t->tv_nsec / 1000000) : -1);
+}
+
+// ---------- epoll on kqueue. Linux arm64 struct epoll_event is {u32 events; u64 data} (16 bytes, not packed) ----------
+struct lx_epoll_event { uint32_t events; uint64_t data; };
+struct ep_reg { uint32_t events; uint64_t data; int used; };
+struct ep { int kq; int n; struct ep_reg *r; };
+static pthread_mutex_t ep_mu = PTHREAD_MUTEX_INITIALIZER;
+static struct ep **eps; static int neps;
+static struct ep *ep_get(int kq) { return kq >= 0 && kq < neps ? eps[kq] : NULL; }
+LXS(int, epoll_create1, int flags) {
+  int kq = kqueue(); if (kq < 0) return -1;
+  if (flags & 0x80000) fcntl(kq, F_SETFD, FD_CLOEXEC);
+  struct ep *e = calloc(1, sizeof *e); e->kq = kq;
+  pthread_mutex_lock(&ep_mu);
+  if (kq >= neps) { int nn = kq + 64; eps = realloc(eps, nn * sizeof *eps); memset(eps + neps, 0, (nn - neps) * sizeof *eps); neps = nn; }
+  free(eps[kq]); eps[kq] = e;
+  pthread_mutex_unlock(&ep_mu);
+  return kq;
+}
+LXS(int, epoll_create, int size) { (void)size; return lxs_epoll_create1(0); }
+LXS(int, epoll_ctl, int epfd, int op, int fd, struct lx_epoll_event *ev) {
+  pthread_mutex_lock(&ep_mu);
+  struct ep *e = ep_get(epfd);
+  if (!e || fd < 0) { pthread_mutex_unlock(&ep_mu); errno = EBADF; return -1; }
+  if (fd >= e->n) { int nn = fd + 64; e->r = realloc(e->r, nn * sizeof *e->r); memset(e->r + e->n, 0, (nn - e->n) * sizeof *e->r); e->n = nn; }
+  struct ep_reg *g = &e->r[fd];
+  if (op == 1 && g->used) { pthread_mutex_unlock(&ep_mu); errno = EEXIST; return -1; }
+  if (op != 1 && !g->used) { pthread_mutex_unlock(&ep_mu); errno = ENOENT; return -1; }
+  struct kevent k[2]; int nk = 0;
+  uint32_t want = op == 2 ? 0 : ev->events;
+  unsigned short fl = (want & (1u << 31)) ? EV_CLEAR : 0;   // EPOLLET
+  if (want & (1u << 30)) fl |= EV_ONESHOT;                  // EPOLLONESHOT
+  EV_SET(&k[nk++], fd, EVFILT_READ, (want & 0x1) ? EV_ADD | EV_ENABLE | fl : EV_DELETE, 0, 0, (void *)(intptr_t)fd);
+  EV_SET(&k[nk++], fd, EVFILT_WRITE, (want & 0x4) ? EV_ADD | EV_ENABLE | fl : EV_DELETE, 0, 0, (void *)(intptr_t)fd);
+  if (op == 2) g->used = 0; else { g->used = 1; g->events = want; g->data = ev->data; }
+  pthread_mutex_unlock(&ep_mu);
+  for (int i = 0; i < nk; i++) {   // one at a time: deleting a filter that isn't there must not stop the other
+    int r = kevent(epfd, &k[i], 1, NULL, 0, NULL);
+    if (r < 0 && !(k[i].flags & EV_DELETE)) return -1;
+  }
+  return 0;
+}
+LXS(int, epoll_wait, int epfd, struct lx_epoll_event *out, int max, int ms) {
+  if (max <= 0) { errno = EINVAL; return -1; }
+  struct kevent kv[128]; int want = max * 2 < 128 ? max * 2 : 128;
+  struct timespec ts = { ms / 1000, (long)(ms % 1000) * 1000000 };
+  int r = kevent(epfd, NULL, 0, kv, want, ms < 0 ? NULL : &ts);
+  if (r <= 0) return r;
+  int n = 0;
+  pthread_mutex_lock(&ep_mu);
+  struct ep *e = ep_get(epfd);
+  for (int i = 0; i < r; i++) {
+    int fd = (int)(intptr_t)kv[i].udata;
+    if (!e || fd >= e->n || !e->r[fd].used) continue;
+    uint32_t ev = 0;
+    if (kv[i].filter == EVFILT_READ) ev |= 0x1; else if (kv[i].filter == EVFILT_WRITE) ev |= 0x4;
+    if (kv[i].flags & EV_EOF) ev |= 0x10 | (kv[i].filter == EVFILT_READ ? 0x2000 : 0);   // EPOLLHUP, EPOLLRDHUP
+    if (kv[i].flags & EV_ERROR) ev |= 0x8;
+    ev &= e->r[fd].events | 0x18;
+    int j; for (j = 0; j < n; j++) if (out[j].data == e->r[fd].data && (int)out[j].events >= 0) break;
+    if (j < n) { out[j].events |= ev; continue; }
+    if (n == max) continue;
+    out[n].events = ev; out[n].data = e->r[fd].data; n++;
+  }
+  pthread_mutex_unlock(&ep_mu);
+  return n;
+}
+LXS(int, epoll_pwait, int epfd, struct lx_epoll_event *out, int max, int ms, const void *mask) { (void)mask; return lxs_epoll_wait(epfd, out, max, ms); }
+
+// ---------- signals. Numbers: Linux -> iOS; Linux sigset_t is 64 bits (bit sig-1); bionic LP64 struct sigaction is
+// {int flags; handler; sigset_t mask; restorer}. Fatal signals are recorded but not installed: the Java runtime
+// (MobiVM) owns SIGSEGV/SIGBUS for its null-pointer checks, and a crash reporter's handler would take that over. ----------
+static const signed char l2d[65] = { 0, SIGHUP, SIGINT, SIGQUIT, SIGILL, SIGTRAP, SIGABRT, SIGBUS, SIGFPE, SIGKILL, SIGUSR1, SIGSEGV,
+  SIGUSR2, SIGPIPE, SIGALRM, SIGTERM, 0, SIGCHLD, SIGCONT, SIGSTOP, SIGTSTP, SIGTTIN, SIGTTOU, SIGURG, SIGXCPU, SIGXFSZ, SIGVTALRM,
+  SIGPROF, SIGWINCH, SIGIO, 0, SIGSYS };
+static int sig_in(int s) { return s > 0 && s < 32 ? l2d[s] : 0; }
+static int sig_out(int d) { for (int s = 1; s < 32; s++) if (l2d[s] == d) return s; return d; }
+static sigset_t set_in(const uint64_t *l) { sigset_t d; sigemptyset(&d); if (l) for (int s = 1; s < 32; s++) if ((*l >> (s - 1)) & 1) { int x = sig_in(s); if (x) sigaddset(&d, x); } return d; }
+static uint64_t set_out(const sigset_t *d) { uint64_t l = 0; for (int s = 1; s < 32; s++) { int x = sig_in(s); if (x && sigismember(d, x)) l |= 1ull << (s - 1); } return l; }
+LXS(int, sigemptyset, uint64_t *s) { *s = 0; return 0; }
+LXS(int, sigfillset, uint64_t *s) { *s = ~0ull; return 0; }
+LXS(int, sigaddset, uint64_t *s, int n) { if (n < 1 || n > 64) { errno = EINVAL; return -1; } *s |= 1ull << (n - 1); return 0; }
+LXS(int, sigdelset, uint64_t *s, int n) { if (n < 1 || n > 64) { errno = EINVAL; return -1; } *s &= ~(1ull << (n - 1)); return 0; }
+LXS(int, sigismember, const uint64_t *s, int n) { if (n < 1 || n > 64) { errno = EINVAL; return -1; } return (int)((*s >> (n - 1)) & 1); }
+static int how_in(int h) { return h == 0 ? SIG_BLOCK : h == 1 ? SIG_UNBLOCK : SIG_SETMASK; }
+LXS(int, pthread_sigmask, int how, const uint64_t *set, uint64_t *old) {
+  sigset_t d = set_in(set), o; int r = pthread_sigmask(how_in(how), set ? &d : NULL, &o);
+  if (!r && old) *old = set_out(&o);
+  return r ? lx_errno_from_darwin(r) : 0;
+}
+LXS(int, sigprocmask, int how, const uint64_t *set, uint64_t *old) { int r = lxs_pthread_sigmask(how, set, old); if (r) { errno = lx_errno_to_darwin(r); return -1; } return 0; }
+struct lx_sigaction { int flags; void *handler; uint64_t mask; void *restorer; };
+static struct lx_sigaction acts[65];
+static pthread_mutex_t sig_mu = PTHREAD_MUTEX_INITIALIZER;
+static void trampoline(int d, siginfo_t *si, void *uc) {
+  int s = sig_out(d); struct lx_sigaction a = acts[s];
+  if (a.flags & 4) {   // Linux siginfo_t: signo, errno, code, then a union (pid, uid at 16/20; fault address at 16)
+    union { int i[32]; void *p[16]; } l; memset(&l, 0, sizeof l);
+    l.i[0] = s; l.i[1] = si ? si->si_errno : 0; l.i[2] = si ? si->si_code : 0;
+    if (si) { if (s == 4 || s == 7 || s == 8 || s == 11) l.p[2] = si->si_addr; else { l.i[4] = si->si_pid; l.i[5] = (int)si->si_uid; } }
+    ((void (*)(int, void *, void *))a.handler)(s, &l, uc);
+  }
+  else if ((uintptr_t)a.handler > 1) ((void (*)(int))a.handler)(s);
+}
+static int fatal(int s) { return s == 4 || s == 5 || s == 6 || s == 7 || s == 8 || s == 11 || s == 31; }
+LXS(int, sigaction, int s, const struct lx_sigaction *a, struct lx_sigaction *old) {
+  if (s < 1 || s > 64 || s == 9 || s == 19) { errno = EINVAL; return -1; }
+  pthread_mutex_lock(&sig_mu);
+  if (old) *old = acts[s];
+  if (a) acts[s] = *a;
+  pthread_mutex_unlock(&sig_mu);
+  int d = sig_in(s);
+  if (!a || !d || fatal(s)) return 0;
+  struct sigaction da; memset(&da, 0, sizeof da);
+  da.sa_mask = set_in(&a->mask);
+  if ((uintptr_t)a->handler <= 1) da.sa_handler = (void (*)(int))a->handler;   // SIG_DFL, SIG_IGN
+  else { da.sa_sigaction = trampoline; da.sa_flags |= SA_SIGINFO; }
+  if (a->flags & 0x10000000) da.sa_flags |= SA_RESTART;
+  if (a->flags & 0x08000000) da.sa_flags |= SA_ONSTACK;
+  if (a->flags & 0x40000000) da.sa_flags |= SA_NODEFER;
+  if (a->flags & 0x80000000) da.sa_flags |= SA_RESETHAND;
+  if (a->flags & 1) da.sa_flags |= SA_NOCLDSTOP;
+  return sigaction(d, &da, NULL);
+}
+LXS(void *, signal, int s, void *h) {
+  struct lx_sigaction a = { 0x10000000, h, 0, NULL }, o;
+  return lxs_sigaction(s, &a, &o) ? (void *)-1 : o.handler;
+}
+LXS(void *, bsd_signal, int s, void *h) { return lxs_signal(s, h); }
+LXS(int, raise, int s) { int d = sig_in(s); if (!d) { errno = EINVAL; return -1; } return raise(d); }
+LXS(int, kill, int pid, int s) { int d = s ? sig_in(s) : 0; if (s && !d) { errno = EINVAL; return -1; } return kill(pid, d); }
+struct lx_stack { void *sp; int flags; size_t size; };
+LXS(int, sigaltstack, const struct lx_stack *n, struct lx_stack *o) {
+  stack_t dn, dold;
+  if (n) { dn.ss_sp = n->sp; dn.ss_size = n->size; dn.ss_flags = (n->flags & 2) ? SS_DISABLE : 0; }
+  int r = sigaltstack(n ? &dn : NULL, &dold);
+  if (!r && o) { o->sp = dold.ss_sp; o->size = dold.ss_size; o->flags = ((dold.ss_flags & SS_ONSTACK) ? 1 : 0) | ((dold.ss_flags & SS_DISABLE) ? 2 : 0); }
+  return r;
+}
+
+// ---------- unnamed semaphores: iOS has none (sem_init fails). bionic sem_t is 16 bytes; it holds a pointer here ----------
+struct lx_sem { pthread_mutex_t m; pthread_cond_t c; unsigned v; };
+static struct lx_sem *semp(void *s) { return *(struct lx_sem **)s; }
+LXS(int, sem_init, void *s, int pshared, unsigned v) {
+  (void)pshared; struct lx_sem *x = calloc(1, sizeof *x); pthread_mutex_init(&x->m, NULL); pthread_cond_init(&x->c, NULL); x->v = v;
+  *(struct lx_sem **)s = x; return 0;
+}
+LXS(int, sem_destroy, void *s) { struct lx_sem *x = semp(s); if (x) { pthread_mutex_destroy(&x->m); pthread_cond_destroy(&x->c); free(x); *(void **)s = NULL; } return 0; }
+LXS(int, sem_post, void *s) { struct lx_sem *x = semp(s); pthread_mutex_lock(&x->m); x->v++; pthread_cond_signal(&x->c); pthread_mutex_unlock(&x->m); return 0; }
+LXS(int, sem_wait, void *s) { struct lx_sem *x = semp(s); pthread_mutex_lock(&x->m); while (!x->v) pthread_cond_wait(&x->c, &x->m); x->v--; pthread_mutex_unlock(&x->m); return 0; }
+LXS(int, sem_trywait, void *s) { struct lx_sem *x = semp(s); int r = 0; pthread_mutex_lock(&x->m); if (x->v) x->v--; else { r = -1; errno = EAGAIN; } pthread_mutex_unlock(&x->m); return r; }
+LXS(int, sem_timedwait, void *s, const struct timespec *t) {
+  struct lx_sem *x = semp(s); int r = 0; pthread_mutex_lock(&x->m);
+  while (!x->v && r == 0) r = pthread_cond_timedwait(&x->c, &x->m, t);
+  if (x->v) { x->v--; r = 0; } else { errno = ETIMEDOUT; r = -1; }
+  pthread_mutex_unlock(&x->m); return r;
+}
+LXS(int, sem_getvalue, void *s, int *v) { struct lx_sem *x = semp(s); pthread_mutex_lock(&x->m); *v = (int)x->v; pthread_mutex_unlock(&x->m); return 0; }
+
+// ---------- uname, statvfs, statfs ----------
+struct lx_utsname { char sysname[65], nodename[65], release[65], version[65], machine[65], domainname[65]; };
+LXS(int, uname, struct lx_utsname *u) {
+  struct utsname d; uname(&d); memset(u, 0, sizeof *u);
+  strcpy(u->sysname, "Linux"); strlcpy(u->nodename, d.nodename, 65); strcpy(u->release, "6.1.0-android14");
+  strcpy(u->version, "#1 SMP PREEMPT"); strcpy(u->machine, "aarch64"); strcpy(u->domainname, "localdomain");
+  return 0;
+}
+struct lx_statvfs { unsigned long bsize, frsize; uint64_t blocks, bfree, bavail, files, ffree, favail; unsigned long fsid, flag, namemax; uint32_t res[6]; };
+static void svfs_out(const struct statfs *d, struct lx_statvfs *l) {
+  memset(l, 0, sizeof *l); l->bsize = d->f_iosize; l->frsize = d->f_bsize; l->blocks = d->f_blocks; l->bfree = d->f_bfree; l->bavail = d->f_bavail;
+  l->files = d->f_files; l->ffree = d->f_ffree; l->favail = d->f_ffree; l->fsid = (unsigned long)d->f_fsid.val[0]; l->namemax = 255;
+  if (d->f_flags & MNT_RDONLY) l->flag |= 1; if (d->f_flags & MNT_NOSUID) l->flag |= 2;
+}
+LXS(int, statvfs, const char *p, struct lx_statvfs *l) { struct statfs d; if (statfs(p, &d)) return -1; svfs_out(&d, l); return 0; }
+LXS(int, fstatvfs, int fd, struct lx_statvfs *l) { struct statfs d; if (fstatfs(fd, &d)) return -1; svfs_out(&d, l); return 0; }
+struct lx_statfs { uint64_t type, bsize, blocks, bfree, bavail, files, ffree; int fsid[2]; uint64_t namelen, frsize, flags, spare[4]; };
+static void sfs_out(const struct statfs *d, struct lx_statfs *l) {
+  memset(l, 0, sizeof *l); l->type = 0xEF53; l->bsize = d->f_bsize; l->blocks = d->f_blocks; l->bfree = d->f_bfree; l->bavail = d->f_bavail;
+  l->files = d->f_files; l->ffree = d->f_ffree; l->fsid[0] = d->f_fsid.val[0]; l->fsid[1] = d->f_fsid.val[1]; l->namelen = 255; l->frsize = d->f_bsize;
+}
+LXS(int, statfs, const char *p, struct lx_statfs *l) { struct statfs d; if (statfs(p, &d)) return -1; sfs_out(&d, l); return 0; }
+LXS(int, fstatfs, int fd, struct lx_statfs *l) { struct statfs d; if (fstatfs(fd, &d)) return -1; sfs_out(&d, l); return 0; }
+LXS(int, statfs64, const char *p, struct lx_statfs *l) { return lxs_statfs(p, l); }
+LXS(int, fstatfs64, int fd, struct lx_statfs *l) { return lxs_fstatfs(fd, l); }
+LXS(long, pathconf, const char *p, int n) { return pathconf(p, n >= 0 && n <= 8 ? n + 1 : n); }
+LXS(long, fpathconf, int fd, int n) { return fpathconf(fd, n >= 0 && n <= 8 ? n + 1 : n); }
+
+// ---------- locales: category numbers and masks differ; Android's "C.UTF-8" is iOS's "UTF-8" for character types ----------
+static const int cat_l2d[] = { LC_CTYPE, LC_NUMERIC, LC_TIME, LC_COLLATE, LC_MONETARY, LC_MESSAGES, LC_ALL };
+static const char *loc_name(const char *n) {
+  if (!n) return NULL;
+  if (!*n || !strcmp(n, "C.UTF-8") || !strcmp(n, "en_US.UTF-8") || !strcmp(n, "C.utf8")) return "en_US.UTF-8";
+  return n;
+}
+LXS(char *, setlocale, int c, const char *n) {
+  if (c < 0 || c > 6) { errno = EINVAL; return NULL; }
+  char *r = setlocale(cat_l2d[c], loc_name(n));
+  if (!r && n) r = setlocale(cat_l2d[c], "C");
+  return r;
+}
+LXS(locale_t, newlocale, int mask, const char *n, locale_t base) {
+  int d = 0;
+  if (mask & 1) d |= LC_CTYPE_MASK; if (mask & 2) d |= LC_NUMERIC_MASK; if (mask & 4) d |= LC_TIME_MASK;
+  if (mask & 8) d |= LC_COLLATE_MASK; if (mask & 0x10) d |= LC_MONETARY_MASK; if (mask & 0x20) d |= LC_MESSAGES_MASK;
+  locale_t r = newlocale(d, loc_name(n), base);
+  if (!r) r = newlocale(d, "C", base);
+  return r;
+}
+
+// ---------- long double: Android's is IEEE binary128 (returned in q0), iOS's is double ----------
+typedef unsigned char lx_q __attribute__((vector_size(16)));
+static lx_q q_from_d(double d) {
+  uint64_t b; memcpy(&b, &d, 8);
+  uint64_t sign = b >> 63, ex = (b >> 52) & 0x7ff, man = b & ((1ull << 52) - 1), hi, lo;
+  if (ex == 0 && man == 0) { hi = sign << 63; lo = 0; }
+  else if (ex == 0x7ff) { hi = (sign << 63) | (0x7fffull << 48) | (man >> 4); lo = man << 60; }
+  else {
+    int e = (int)ex - 1023;
+    if (ex == 0) { while (!(man & (1ull << 52))) { man <<= 1; e--; } e++; man &= (1ull << 52) - 1; e -= 1; }
+    hi = (sign << 63) | ((uint64_t)(e + 16383) << 48) | (man >> 4); lo = man << 60;
+  }
+  lx_q q; memcpy(&q, &lo, 8); memcpy((char *)&q + 8, &hi, 8); return q;
+}
+LXS(lx_q, strtold, const char *s, char **e) { return q_from_d(strtod(s, e)); }
+LXS(lx_q, strtold_l, const char *s, char **e, locale_t l) { return q_from_d(strtod_l(s, e, l)); }
+LXS(lx_q, wcstold, const wchar_t *s, wchar_t **e) { return q_from_d(wcstod(s, e)); }
+
+// ---------- processes: iOS apps can't start programs ----------
+LXS(int, fork, void) { errno = ENOSYS; return -1; }
+LXS(int, vfork, void) { errno = ENOSYS; return -1; }
+LXS(int, execv, const char *p, char *const a[]) { (void)p; (void)a; errno = ENOSYS; return -1; }
+LXS(int, execvp, const char *p, char *const a[]) { (void)p; (void)a; errno = ENOSYS; return -1; }
+LXS(int, execve, const char *p, char *const a[], char *const e[]) { (void)p; (void)a; (void)e; errno = ENOSYS; return -1; }
+LXS(int, execl, const char *p, ...) { (void)p; errno = ENOSYS; return -1; }
+LXS(int, execlp, const char *p, ...) { (void)p; errno = ENOSYS; return -1; }
+LXS(int, system, const char *c) { return c ? -1 : 0; }
+LXS(int, waitpid, int pid, int *st, int o) { (void)pid; (void)st; (void)o; errno = ECHILD; return -1; }
+LXS(int, wait, int *st) { (void)st; errno = ECHILD; return -1; }
+LXS(int, posix_spawn, int *pid, const char *p, const void *fa, const void *at, char *const a[], char *const e[]) { (void)pid; (void)p; (void)fa; (void)at; (void)a; (void)e; return 38; }
+LXS(int, posix_spawnp, int *pid, const char *p, const void *fa, const void *at, char *const a[], char *const e[]) { (void)pid; (void)p; (void)fa; (void)at; (void)a; (void)e; return 38; }
+
+// ---------- small file calls ----------
+LXS(ssize_t, sendfile, int out, int in, off_t *off, size_t n) {
+  char b[65536]; size_t done = 0;
+  while (done < n) {
+    size_t c = n - done < sizeof b ? n - done : sizeof b;
+    ssize_t r = off ? pread(in, b, c, *off + (off_t)done) : read(in, b, c);
+    if (r <= 0) { if (r < 0 && !done) return -1; break; }
+    ssize_t w = write(out, b, (size_t)r);
+    if (w < 0) { if (!done) return -1; break; }
+    done += (size_t)w; if (w < r) break;
+  }
+  if (off) *off += (off_t)done;
+  return (ssize_t)done;
+}
+LXS(ssize_t, sendfile64, int out, int in, off_t *off, size_t n) { return lxs_sendfile(out, in, off, n); }
+static void ts_in(const struct timespec *l, struct timespec *d) {
+  for (int i = 0; i < 2; i++) {
+    d[i] = l[i];
+    if (l[i].tv_nsec == (1l << 30) - 1) d[i].tv_nsec = UTIME_NOW; else if (l[i].tv_nsec == (1l << 30) - 2) d[i].tv_nsec = UTIME_OMIT;
+  }
+}
+LXS(int, utimensat, int dfd, const char *p, const struct timespec *t, int f) {
+  struct timespec d[2]; if (t) ts_in(t, d);
+  return utimensat(dfd == -100 ? AT_FDCWD : dfd, p, t ? d : NULL, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0);
+}
+LXS(int, futimens, int fd, const struct timespec *t) { struct timespec d[2]; if (t) ts_in(t, d); return futimens(fd, t ? d : NULL); }
+LXS(int, fchownat, int dfd, const char *p, uid_t u, gid_t g, int f) { return fchownat(dfd == -100 ? AT_FDCWD : dfd, p, u, g, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0); }
+LXS(int, fchmodat, int dfd, const char *p, mode_t m, int f) { return fchmodat(dfd == -100 ? AT_FDCWD : dfd, p, m, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0); }
+LXS(ssize_t, readlinkat, int dfd, const char *p, char *b, size_t n) { return readlinkat(dfd == -100 ? AT_FDCWD : dfd, p, b, n); }
+LXS(int, symlinkat, const char *t, int dfd, const char *p) { return symlinkat(t, dfd == -100 ? AT_FDCWD : dfd, p); }
+LXS(int, linkat, int a, const char *p, int b, const char *q, int f) { return linkat(a == -100 ? AT_FDCWD : a, p, b == -100 ? AT_FDCWD : b, q, (f & 0x400) ? AT_SYMLINK_FOLLOW : 0); }
+LXS(int, renameat2, int a, const char *p, int b, const char *q, unsigned f) { (void)f; return renameat(a == -100 ? AT_FDCWD : a, p, b == -100 ? AT_FDCWD : b, q); }
+LXS(int, dup3, int a, int b, int f) { int r = dup2(a, b); if (r >= 0 && (f & 0x80000)) fcntl(r, F_SETFD, FD_CLOEXEC); return r; }
+LXS(void, android_set_abort_message, const char *m) { if (m) lx_log(6, "abort", m); }
+LXS(int, posix_fadvise, int fd, off_t o, off_t n, int a) { (void)fd; (void)o; (void)n; (void)a; return 0; }
+LXS(int, posix_fallocate, int fd, off_t o, off_t n) { fstore_t s = { F_ALLOCATEALL, F_PEOFPOSMODE, 0, o + n, 0 }; fcntl(fd, F_PREALLOCATE, &s); return ftruncate(fd, o + n) ? errno : 0; }
+LXS(int, fallocate, int fd, int mode, off_t o, off_t n) { (void)mode; return lxs_posix_fallocate(fd, o, n) ? -1 : 0; }
+LXS(int, prlimit, int pid, int r, const void *n, void *o) { (void)pid; (void)r; (void)n; (void)o; errno = ENOSYS; return -1; }
+LXS(int, eventfd, unsigned v, int f) { (void)v; (void)f; errno = ENOSYS; return -1; }
+LXS(int, timerfd_create, int c, int f) { (void)c; (void)f; errno = ENOSYS; return -1; }
+LXS(int, inotify_init, void) { errno = ENOSYS; return -1; }
+LXS(int, inotify_init1, int f) { (void)f; errno = ENOSYS; return -1; }

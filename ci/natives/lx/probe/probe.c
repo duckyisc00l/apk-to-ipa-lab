@@ -47,6 +47,67 @@ static void say(const char *fmt, ...) {
 #define CHECK(name, cond) do { total++; int ok_ = (cond); passed += ok_; say("%s %s\n", ok_ ? "PASS" : "FAIL", name); } while (0)
 
 // globals with pointers (relocations), constructors
+
+// POSIX calls whose numbers or structures differ between Android and iOS (Linux values and layouts below)
+struct lsa_in { uint16_t family, port; uint32_t addr; char zero[8]; };
+int socket(int, int, int); int bind(int, const void *, uint32_t); int listen(int, int); int connect(int, const void *, uint32_t);
+int accept4(int, void *, uint32_t *, int); int getsockname(int, void *, uint32_t *); int setsockopt(int, int, int, const void *, uint32_t);
+int getsockopt(int, int, int, void *, uint32_t *); long send(int, const void *, size_t, int); long recv(int, void *, size_t, int);
+struct lpollfd { int fd; short events, revents; }; int poll(struct lpollfd *, unsigned long, int);
+struct lepev { uint32_t events; uint64_t data; }; int epoll_create1(int); int epoll_ctl(int, int, int, struct lepev *); int epoll_wait(int, struct lepev *, int, int);
+struct laddrinfo { int flags, family, socktype, protocol; uint32_t addrlen; void *addr; char *canonname; struct laddrinfo *next; };
+int getaddrinfo(const char *, const char *, const struct laddrinfo *, struct laddrinfo **); void freeaddrinfo(struct laddrinfo *);
+struct lsigaction { int flags; void *handler; uint64_t mask; void *restorer; };
+int sigaction(int, const struct lsigaction *, struct lsigaction *); int raise(int); int sigprocmask(int, const uint64_t *, uint64_t *);
+int sem_init(void *, int, unsigned); int sem_post(void *); int sem_wait(void *); int sem_getvalue(void *, int *); int sem_destroy(void *);
+char *setlocale(int, const char *); void *newlocale(int, const char *, void *); void freelocale(void *);
+long double strtold(const char *, char **);
+struct lutsname { char sysname[65], nodename[65], release[65], version[65], machine[65], domainname[65]; }; int uname(struct lutsname *);
+int fork(void);
+static volatile int got_sig;
+static void on_sig(int s) { got_sig = s; }
+static int posix_checks(void) {
+  int before = passed;
+  int ls = socket(2, 1 | 0x80000, 0), one = 1;
+  setsockopt(ls, 1, 2, &one, 4);
+  struct lsa_in a = { 2, 0, 0x0100007f, {0} };   // 127.0.0.1, any port
+  int okb = bind(ls, &a, sizeof a) == 0 && listen(ls, 4) == 0;
+  struct lsa_in got = {0}; uint32_t gl = sizeof got; getsockname(ls, &got, &gl);
+  CHECK("socket bind/listen/getsockname (Linux address layout)", okb && got.family == 2 && got.port != 0 && gl == 16);
+  int c = socket(2, 1, 0); int okc = connect(c, &got, sizeof got) == 0;
+  struct lsa_in peer; uint32_t pl = sizeof peer; int s = accept4(ls, &peer, &pl, 0x800);
+  int ty = 0; uint32_t tl = 4; getsockopt(c, 1, 3, &ty, &tl);
+  long sn = send(c, "hi", 2, 0x4000);
+  struct lpollfd pf = { s, 1, 0 }; int pr = poll(&pf, 1, 2000);
+  char rb[8] = {0}; long rn = recv(s, rb, sizeof rb, 0);
+  CHECK("connect, accept, send, poll, recv over loopback", okc && s >= 0 && peer.family == 2 && ty == 1 && sn == 2 && pr == 1 && (pf.revents & 1) && rn == 2 && rb[0] == 'h');
+  int ep = epoll_create1(0x80000);
+  struct lepev ev = { 1, 0x1122334455667788ull }; int eok = epoll_ctl(ep, 1, s, &ev) == 0;
+  send(c, "x", 1, 0);
+  struct lepev out[4] = {{0}}; int en = epoll_wait(ep, out, 4, 2000);
+  CHECK("epoll (on kqueue)", eok && en == 1 && out[0].events == 1 && out[0].data == 0x1122334455667788ull);
+  close(ep); close(c); close(s); close(ls);
+  struct laddrinfo h = { 4, 2, 1, 0, 0, 0, 0, 0 }, *res = 0;   // AI_NUMERICHOST, AF_INET, SOCK_STREAM
+  int ge = getaddrinfo("127.0.0.1", "80", &h, &res);
+  CHECK("getaddrinfo (Linux addrinfo layout)", ge == 0 && res && res->family == 2 && res->addrlen == 16 &&
+        ((struct lsa_in *)res->addr)->family == 2 && ((struct lsa_in *)res->addr)->port == 0x5000);
+  if (res) freeaddrinfo(res);
+  struct lsigaction sa = { 0, (void *)on_sig, 0, 0 }; int sok = sigaction(10, &sa, 0) == 0;
+  raise(10);
+  CHECK("sigaction + raise SIGUSR1 (Linux number 10)", sok && got_sig == 10);
+  uint64_t blk = 1ull << 11, old = 0, cur = 0; sigprocmask(0, &blk, &old); sigprocmask(0, 0, &cur); sigprocmask(2, &old, 0);
+  CHECK("sigprocmask (Linux signal set)", cur & (1ull << 11));
+  uint64_t sem[2]; int sv = -1; sem_init(sem, 0, 1); sem_post(sem); sem_wait(sem); sem_getvalue(sem, &sv); sem_destroy(sem);
+  CHECK("unnamed semaphore", sv == 1);
+  void *lc = newlocale(1, "C.UTF-8", 0);
+  CHECK("setlocale and newlocale C.UTF-8", setlocale(6, "C.UTF-8") != 0 && lc != 0); if (lc) freelocale(lc);
+  CHECK("strtold (128-bit long double)", (double)strtold("2.75", 0) == 2.75);
+  struct lutsname u; uname(&u);
+  CHECK("uname says Linux aarch64", !strcmp(u.sysname, "Linux") && !strcmp(u.machine, "aarch64"));
+  CHECK("fork refused with ENOSYS (38)", fork() == -1 && *__errno() == 38);
+  return passed - before;
+}
+
 static const char *names[] = { "alpha", "beta", "gamma" };
 static int ctor_ran;
 __attribute__((constructor)) static void ctor(void) { ctor_ran = 41; ctor_ran++; }
@@ -122,6 +183,7 @@ int lx_probe_run(char *o, int n) {
   void *self = dlopen("libprobe.so", 0);
   int (*fn)(char *, int) = (int (*)(char *, int))dlsym(self, "lx_probe_run");
   CHECK("dlopen + dlsym of own export", fn == lx_probe_run);
+  posix_checks();
   __android_log_print(4, "probe", "log with args %d %s", 42, "ok");
   say("probe: %d of %d passed\n", passed, total);
   return passed * 1000 + total;

@@ -25,7 +25,9 @@
 #include <math.h>
 #define LXD(type, name) type lxs_##name
 
-// ---------- errno: Android code reads iOS's own errno slot; numbers are moved to Linux's after a failure ----------
+// ---------- errno: iOS's own errno slot always holds iOS numbers (shims and passthrough functions alike). __errno hands
+// Android code a per-thread slot holding the Linux number; a value Android code wrote there is copied back to iOS's
+// slot the next time __errno is called, unless an iOS call has set errno since (then that newer value wins). ----------
 static const short d2l[] = {
   [EAGAIN]=11, [EDEADLK]=35, [ENAMETOOLONG]=36, [ENOLCK]=37, [ENOSYS]=38, [ENOTEMPTY]=39, [ELOOP]=40,
   [ENOMSG]=42, [EIDRM]=43, [ENOSTR]=60, [ENODATA]=61, [ETIME]=62, [ENOSR]=63, [ENOLINK]=67, [EPROTO]=71,
@@ -43,8 +45,14 @@ int lx_errno_to_darwin(int e) {
   for (int i = 1; i < (int)(sizeof d2l / sizeof *d2l); i++) if (d2l[i] == e) return i;
   return e;
 }
-void lx_set_errno(void) { errno = lx_errno_from_darwin(errno); }
-LXS(int *, __errno, void) { return &errno; }
+void lx_set_errno(void) {}
+static _Thread_local int e_slot, e_given, e_given_darwin;
+LXS(int *, __errno, void) {
+  int d = errno;
+  if (e_slot != e_given && d == e_given_darwin) d = errno = lx_errno_to_darwin(e_slot);   // Android code wrote it last
+  e_slot = e_given = lx_errno_from_darwin(d); e_given_darwin = d;
+  return &e_slot;
+}
 #define FAILS(r) do { if ((r) == -1) lx_set_errno(); } while (0)
 #define W(ret, name, params, args) ret lxs_##name params { ret r = name args; FAILS(r); return r; }
 #define pread64 pread
@@ -53,7 +61,7 @@ LXS(int *, __errno, void) { return &errno; }
 #define ftruncate64 ftruncate
 LXS(char *, strerror, int e) { return strerror(lx_errno_to_darwin(e)); }
 LXS(int, strerror_r, int e, char *b, size_t n) { return strerror_r(lx_errno_to_darwin(e), b, n); }
-LXS(void, perror, const char *s) { int e = errno; errno = lx_errno_to_darwin(e); perror(s); errno = e; }
+LXS(void, perror, const char *s) { perror(s); }
 
 // ---------- stack protector, aborts ----------
 LXD(uintptr_t, __stack_chk_guard) = 0x5ADC0FFEE15CA7E5;
@@ -248,7 +256,7 @@ LXS(long, syscall, long n, long a, long b, long c) {
   if (n == 178) return lxs_gettid();                          // __NR_gettid
   if (n == 278) { arc4random_buf((void *)a, (size_t)b); return b; }   // __NR_getrandom
   if (n == 98) { errno = ENOSYS; return -1; }                 // futex: callers fall back
-  (void)c; errno = 38; return -1;
+  (void)c; errno = ENOSYS; return -1;
 }
 LXS(ssize_t, getrandom, void *b, size_t n, unsigned f) { (void)f; arc4random_buf(b, n); return (ssize_t)n; }
 LXS(int, prctl, int op, unsigned long a) { if (op == 15) pthread_setname_np((const char *)a); return 0; }   // PR_SET_NAME
