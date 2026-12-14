@@ -38,7 +38,7 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
     protected Dialog(Context context, boolean cancelable, OnCancelListener cancelListener) { this(context); mCancelable = cancelable; mOnCancel = cancelListener; }
 
     public final Context getContext() { return mContext; }
-    public final Window getWindow() { return mWindow; }
+    public Window getWindow() { return mWindow; }
     public final Activity getOwnerActivity() { return mOwner; }
     public final void setOwnerActivity(Activity a) { mOwner = a; }
     public LayoutInflater getLayoutInflater() { return mWindow.getLayoutInflater(); }

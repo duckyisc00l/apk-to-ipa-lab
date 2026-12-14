@@ -83,7 +83,7 @@ public class ContentResolver {
     public final int delete(Uri uri, String where, String[] args) { ContentProvider p = provider(uri); return p == null ? 0 : p.delete(uri, where, args); }
     public final android.os.Bundle call(Uri uri, String method, String arg, android.os.Bundle extras) { ContentProvider p = provider(uri); return p == null ? null : p.call(method, arg, extras); }
     public final android.os.Bundle call(String authority, String method, String arg, android.os.Bundle extras) { ContentProvider p = sProviders.get(authority); return p == null ? null : p.call(method, arg, extras); }
-    public final void notifyChange(Uri uri, android.database.ContentObserver observer) {}
+    public void notifyChange(Uri uri, android.database.ContentObserver observer) {}
     public final void registerContentObserver(Uri uri, boolean descendants, android.database.ContentObserver observer) {}
     public final void unregisterContentObserver(android.database.ContentObserver observer) {}
     public void takePersistableUriPermission(Uri uri, int flags) {}

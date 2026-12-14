@@ -62,7 +62,7 @@ public abstract class ContentProvider implements ComponentCallbacks2 {
     public Uri canonicalize(Uri url) { return null; }
     public Uri uncanonicalize(Uri url) { return url; }
     public boolean refresh(Uri uri, Bundle extras, CancellationSignal c) { return false; }
-    public final boolean isTemporary() { return false; }
+    public boolean isTemporary() { return false; }
     public final ParcelFileDescriptor openFileHelper(Uri uri, String mode) throws FileNotFoundException {
         Cursor c = query(uri, new String[] { "_data" }, null, null, null);
         String path = null;
