@@ -149,6 +149,8 @@ public class Rewrite {
         { "java/util/concurrent/CompletableFuture", "lab/j8/CompletableFuture" }, { "java/util/concurrent/CompletionStage", "lab/j8/CompletionStage" },
         { "java/util/concurrent/CompletionException", "lab/j8/CompletionException" },
         { "java/util/concurrent/ConcurrentHashMap$KeySetView", "lab/j8/KeySetView" },
+        { "java/io/UncheckedIOException", "lab/j8/UncheckedIOException" }, { "java/util/Base64", "lab/j8/Base64" },
+        { "java/util/Locale$Builder", "lab/j8/LocaleBuilder" },
         { "java/time/", "org/threeten/bp/" } };
     // libraries that stand in for whole JDK packages: { prefix the class map points at, jar next to this tool, a class the app
     // may already carry (then its own copy is used), the stand-in helpers that go with it }

@@ -40,4 +40,103 @@ public final class Compat {
     public static Locale java_util_Locale__getDefault(LocaleCategory c) { Locale l = byCategory[c.ordinal()]; return l != null ? l : Locale.getDefault(); }
     public static void java_util_Locale__setDefault(LocaleCategory c, Locale l) { if (l == null) throw new NullPointerException(); byCategory[c.ordinal()] = l; }
 
+
+    // ---- Java 8 to 11 methods of classes MobiVM has (counts are how many of ~170 surveyed apps call them) ----
+    public static String java_util_Locale__getScript(Locale l) { return ""; }
+    public static String java_util_Locale__getUnicodeLocaleType(Locale l, String key) { if (key == null) throw new NullPointerException(); return null; }
+    public static int java_lang_Byte__hashCode(byte b) { return b; }
+    public static int java_lang_Byte__toUnsignedInt(byte b) { return b & 0xff; }
+    public static long java_lang_Byte__toUnsignedLong(byte b) { return b & 0xffL; }
+    public static int java_lang_Short__toUnsignedInt(short s) { return s & 0xffff; }
+    public static long java_lang_Short__toUnsignedLong(short s) { return s & 0xffffL; }
+    public static int java_lang_Short__hashCode(short s) { return s; }
+    public static int java_lang_Character__hashCode(char c) { return c; }
+    public static boolean java_lang_Float__isFinite(float f) { return Math.abs(f) <= Float.MAX_VALUE; }
+    public static boolean java_lang_Double__isFinite(double d) { return Math.abs(d) <= Double.MAX_VALUE; }
+    public static long java_lang_Long__divideUnsigned(long a, long b) {
+        if (b < 0) return compareUnsigned(a, b) < 0 ? 0 : 1;
+        if (a >= 0) return a / b;
+        long q = ((a >>> 1) / b) << 1, r = a - q * b;
+        return q + (compareUnsigned(r, b) >= 0 ? 1 : 0);
+    }
+    public static long java_lang_Long__remainderUnsigned(long a, long b) { return a - java_lang_Long__divideUnsigned(a, b) * b; }
+    static int compareUnsigned(long a, long b) { a += Long.MIN_VALUE; b += Long.MIN_VALUE; return a < b ? -1 : a == b ? 0 : 1; }
+    public static boolean java_lang_reflect_Method__isDefault(java.lang.reflect.Method m) {
+        return (m.getModifiers() & (java.lang.reflect.Modifier.ABSTRACT | java.lang.reflect.Modifier.PUBLIC | java.lang.reflect.Modifier.STATIC)) == java.lang.reflect.Modifier.PUBLIC
+            && m.getDeclaringClass().isInterface();
+    }
+    public static String java_lang_reflect_Type__getTypeName(java.lang.reflect.Type t) {
+        if (t instanceof Class) {
+            Class<?> c = (Class<?>) t; int dims = 0;
+            while (c.isArray()) { dims++; c = c.getComponentType(); }
+            StringBuilder b = new StringBuilder(c.getName()); for (int i = 0; i < dims; i++) b.append("[]");
+            return b.toString();
+        }
+        return t.toString();
+    }
+    public static java.security.SecureRandom java_security_SecureRandom__getInstanceStrong() { return new java.security.SecureRandom(); }
+    public static boolean java_util_TimeZone__observesDaylightTime(java.util.TimeZone z) { return z.useDaylightTime() || z.inDaylightTime(new java.util.Date()); }
+    public static long java_net_URLConnection__getContentLengthLong(java.net.URLConnection c) { return java_net_URLConnection__getHeaderFieldLong(c, "content-length", -1); }
+    public static long java_net_URLConnection__getHeaderFieldLong(java.net.URLConnection c, String name, long def) {
+        String v = c.getHeaderField(name);
+        try { return v == null ? def : Long.parseLong(v.trim()); } catch (NumberFormatException e) { return def; }
+    }
+    public static boolean java_lang_Process__isAlive(Process p) { try { p.exitValue(); return false; } catch (IllegalThreadStateException e) { return true; } }
+    // ALPN (Java 9): MobiVM's TLS has none. OkHttp then talks HTTP/1.1, which every server takes.
+    public static String javax_net_ssl_SSLSocket__getApplicationProtocol(javax.net.ssl.SSLSocket s) { return null; }
+    public static String javax_net_ssl_SSLEngine__getApplicationProtocol(javax.net.ssl.SSLEngine s) { return null; }
+    public static void javax_net_ssl_SSLParameters__setApplicationProtocols(javax.net.ssl.SSLParameters p, String[] protocols) { if (protocols == null) throw new IllegalArgumentException(); }
+    public static String[] javax_net_ssl_SSLParameters__getApplicationProtocols(javax.net.ssl.SSLParameters p) { return new String[0]; }
+    // InputStream (Java 9 and 11)
+    public static byte[] java_io_InputStream__readAllBytes(java.io.InputStream in) throws java.io.IOException {
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); byte[] b = new byte[8192]; int n;
+        while ((n = in.read(b)) > 0) o.write(b, 0, n);
+        return o.toByteArray();
+    }
+    public static byte[] java_io_InputStream__readNBytes(java.io.InputStream in, int len) throws java.io.IOException {
+        if (len < 0) throw new IllegalArgumentException("len < 0");
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(Math.min(len, 8192)); byte[] b = new byte[8192]; int n;
+        while (len > 0 && (n = in.read(b, 0, Math.min(b.length, len))) > 0) { o.write(b, 0, n); len -= n; }
+        return o.toByteArray();
+    }
+    public static int java_io_InputStream__readNBytes(java.io.InputStream in, byte[] b, int off, int len) throws java.io.IOException {
+        if (off < 0 || len < 0 || len > b.length - off) throw new IndexOutOfBoundsException();
+        int n = 0;
+        while (n < len) { int c = in.read(b, off + n, len - n); if (c < 0) break; n += c; }
+        return n;
+    }
+    public static long java_io_InputStream__transferTo(java.io.InputStream in, java.io.OutputStream out) throws java.io.IOException {
+        if (out == null) throw new NullPointerException();
+        long t = 0; byte[] b = new byte[8192]; int n;
+        while ((n = in.read(b)) >= 0) { out.write(b, 0, n); t += n; }
+        return t;
+    }
+    public static void java_io_InputStream__skipNBytes(java.io.InputStream in, long n) throws java.io.IOException {
+        while (n > 0) { long s = in.skip(n); if (s > 0) n -= s; else if (s == 0) { if (in.read() < 0) throw new java.io.EOFException(); n--; } else throw new java.io.IOException("Unable to skip exactly"); }
+    }
+    // named groups (Java 7) in a Matcher: MobiVM's Matcher only numbers them; count the groups of its pattern to find the number
+    static int groupIndex(java.util.regex.Matcher m, String name) {
+        if (name == null) throw new NullPointerException("Group name");
+        String p = m.pattern().pattern(); int group = 0; boolean inClass = false;
+        for (int i = 0; i < p.length(); i++) {
+            char c = p.charAt(i);
+            if (c == '\\') { if (i + 1 < p.length() && p.charAt(i + 1) == 'Q') { int e = p.indexOf("\\E", i + 2); i = e < 0 ? p.length() : e + 1; } else i++; continue; }
+            if (inClass) { if (c == ']') inClass = false; continue; }
+            if (c == '[') { inClass = true; if (i + 1 < p.length() && p.charAt(i + 1) == '^') i++; if (i + 1 < p.length() && p.charAt(i + 1) == ']') i++; continue; }
+            if (c != '(') continue;
+            if (i + 1 < p.length() && p.charAt(i + 1) == '?') {
+                if (i + 2 < p.length() && p.charAt(i + 2) == '<' && i + 3 < p.length() && p.charAt(i + 3) != '=' && p.charAt(i + 3) != '!') {
+                    group++;
+                    int e = p.indexOf('>', i + 3);
+                    if (e > 0 && p.substring(i + 3, e).equals(name)) return group;
+                }
+                continue;
+            }
+            group++;
+        }
+        throw new IllegalArgumentException("No group with name <" + name + ">");
+    }
+    public static String java_util_regex_Matcher__group(java.util.regex.Matcher m, String name) { return m.group(groupIndex(m, name)); }
+    public static int java_util_regex_Matcher__start(java.util.regex.Matcher m, String name) { return m.start(groupIndex(m, name)); }
+    public static int java_util_regex_Matcher__end(java.util.regex.Matcher m, String name) { return m.end(groupIndex(m, name)); }
 }
