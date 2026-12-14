@@ -27,7 +27,8 @@ final class VideoCodec {
     private final long[] outPts = new long[OUTPUTS]; private final boolean[] outBusy = new boolean[OUTPUTS];
     private final PriorityQueue<Long> waiting = new PriorityQueue<Long>();   // decoded-to-be pictures not yet handed out, by time
     private final ArrayDeque<Object[]> pending = new ArrayDeque<Object[]>();   // sync mode: {index, info} or {format}
-    private boolean started, released, eosIn; private long eosPts; private int fw, fh; private MediaFormat outFormat, inFormat;
+    private boolean started, released, eosIn, fmtSent; private long eosPts;   // fmtSent: the output format went out since the last start or flush
+    private int fw, fh; private MediaFormat outFormat, inFormat;
     private MediaCodec.Callback cb; private Handler cbH; private MediaCodec.OnFrameRenderedListener onRendered; private Handler onRenderedH;
     private ByteBuffer grey; private long shown, t0 = System.nanoTime();
 
@@ -61,7 +62,7 @@ final class VideoCodec {
     synchronized void flush() { clear(); if (dec != null) dec.flush(); if (cb != null) started = false; }
     synchronized void release() { stop(); released = true; if (dec != null) dec.release(); dec = null; }
     private void clear() {
-        pending.clear(); waiting.clear(); parked.clear(); eosIn = false;
+        pending.clear(); waiting.clear(); parked.clear(); eosIn = false; fmtSent = false;
         for (int i = 0; i < INPUTS; i++) inFree[i] = true;
         Arrays.fill(outBusy, false);
         notifyAll();
@@ -123,7 +124,9 @@ final class VideoCodec {
     private void formatIfChanged() {
         int[] z = dec == null ? null : dec.size();
         int w = z != null ? z[0] : fw, h = z != null ? z[1] : fh;
-        if (outFormat != null && w == fw && h == fh) return;
+        // again after a flush too: a player that dropped the format with the flushed buffers must see it before the next picture
+        if (outFormat != null && w == fw && h == fh && fmtSent) return;
+        fmtSent = true;
         fw = w; fh = h;
         MediaFormat f = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_RAW, w, h);
         f.setInteger(MediaFormat.KEY_COLOR_FORMAT, sink != null ? MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface : MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar);
@@ -131,7 +134,7 @@ final class VideoCodec {
         f.setInteger("crop-left", 0); f.setInteger("crop-top", 0); f.setInteger("crop-right", w - 1); f.setInteger("crop-bottom", h - 1);
         if (inFormat != null && inFormat.containsKey(MediaFormat.KEY_ROTATION)) f.setInteger(MediaFormat.KEY_ROTATION, inFormat.getInteger(MediaFormat.KEY_ROTATION));
         outFormat = f;
-        if (cb != null) { final MediaCodec.Callback c = cb; cbH.post(new Runnable() { public void run() { if (!released) c.onOutputFormatChanged(mc, f); } }); }
+        if (cb != null) { final MediaCodec.Callback c = cb; cbH.post(new Runnable() { public void run() { if (!released && c == cb) c.onOutputFormatChanged(mc, f); } }); }
         else pending.add(new Object[] { f });
     }
     private void output(final int slot, final MediaCodec.BufferInfo bi) {
