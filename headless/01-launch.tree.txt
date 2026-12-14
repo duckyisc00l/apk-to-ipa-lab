@@ -1,0 +1,18 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              view FrameLayout #preview [585,1144 0x0]
+              image AppCompatImageButton #take_photo [0,0 300x300] bg=#ff2f9cf2
+              image AppCompatImageButton #switch_camera [0,0 180x180] bg=#ff000000 img=switch_camera.png
+              image AppCompatImageButton #switch_video [0,0 180x180] img=take_video.png alpha=0.61
+              seek AppCompatSeekBar #zoom_seekbar [0,0 450x150] bg=#40000000
+              image AppCompatImageButton #gallery [0,0 132x132] bg=#ff000000 img=baseline_photo_library_white_48.png
+              image AppCompatImageButton #settings [0,0 180x180] bg=#ff000000 img=settings.png
+              image AppCompatImageButton #popup [0,0 180x180] bg=#ff000000 img=popup.png
+              view FrameLayout #locker [0,0 1170x2289]
+              scroll ScrollView #popup_container [0,0 0x0]
+  label TextView [0,0 1170x2289] "The app hit an error (start net.sourceforge.opencamera.MainActivity):\n\njava.lang.NullPointerException: Cannot invoke "android.hardware.SensorManager.getDefaultSensor(int)" because "<local1>" is null\n	at net.sourceforge.opencamera.GyroSensor.<init>(Unknown Source)\n	at net.sourceforge.opencamera.MyApplicationInterface.<init>(Unknown Source)\n	at net.sourceforge.opencamera.MainActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:80)\n	at lab.droid.Droid$7.run(Droid.java:141)\n	at lab.droid.Droid.guard(Droid.java:247)\n	at lab.droid.Droid.launch(Droid.java:128)\n	at lab.droid.Droid.start(Droid.java:65)\n	at lab.droid.headless.Main.main(Main.java:23)\n\n\nTap to dismiss." bg=#e0300000
