@@ -79,7 +79,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, null);
         onCreate(null);
         mCreated = true;
-        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityCreated(this, null);
+        lab$dispatchCreated();
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostCreated(this, null);
         if (mFinished) return;
         onPostCreate(null);
@@ -140,7 +140,14 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void unregisterActivityLifecycleCallbacks(Application.ActivityLifecycleCallbacks c) { mCallbacks.remove(c); }
 
     // ---- lifecycle methods apps override ----
-    protected void onCreate(Bundle savedInstanceState) { }
+    /** Android tells the Application's callbacks from inside Activity.onCreate, so when an app's onCreate calls super
+     *  the callbacks have run (Nextcloud injects the activity's fields there, then uses them in the rest of onCreate) */
+    protected void onCreate(Bundle savedInstanceState) { lab$dispatchCreated(); }
+    private boolean mCreatedDispatched;
+    private void lab$dispatchCreated() {
+        if (mCreatedDispatched) return; mCreatedDispatched = true;
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityCreated(this, null);
+    }
     public void onCreate(Bundle savedInstanceState, PersistableBundle persistentState) { onCreate(savedInstanceState); }
     protected void onPostCreate(Bundle savedInstanceState) { }
     protected void onStart() { }

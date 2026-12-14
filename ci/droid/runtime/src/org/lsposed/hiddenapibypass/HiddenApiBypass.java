@@ -15,6 +15,13 @@ import java.util.List;
 public final class HiddenApiBypass {
     private HiddenApiBypass() {}
 
+    /** the real one's handle on ART memory; apps whose shrinker inlined addHiddenApiExemptions read it (NeoStore). Never used here. */
+    public static sun.misc.Unsafe unsafe;
+
+    /** the shape a shrinker leaves after inlining invoke(VMRuntime.class, ...) into the app: getRuntime, then
+     *  setHiddenApiExemptions on what it returned. There are no hidden-API rules here, so both answer without doing anything. */
+    public static Object invoke(Object thiz, String name, Object[] args) { return "getRuntime".equals(name) ? new Object() : null; }
+
     /** every method and constructor of the class (the real one returns List&lt;Executable&gt;) */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static List getDeclaredMethods(Class<?> clazz) {
