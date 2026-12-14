@@ -78,6 +78,25 @@ public final class Res {
         return id(r.substring(0, s), r.substring(s + 1));
     }
 
+    /** ?attr/x chains followed to the reference or value they end at (Theme.resolveAttribute reports that one's id) */
+    public String throughAttrs(String s) {
+        for (int g = 0; g < 12 && s != null && s.startsWith("?"); g++) {
+            Object v = themeAttr(s.substring(s.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", ""));
+            s = v == null ? null : v.toString();
+        }
+        return s;
+    }
+    private final Map<String, Integer> literalIds = new HashMap<String, Integer>();
+    /** an id for a colour a theme gives as a literal (#AARRGGBB): Android apps read such colours by resource id */
+    public synchronized int literalColorId(String literal) {
+        Integer i = literalIds.get(literal);
+        if (i != null) return i;
+        int n = nextId++; String name = "lab_literal_" + Integer.toHexString(n);
+        ids.put(n, new String[]{"color", name}); byName.put("color/" + name, n);
+        Map<String, Object> c = values.get("color"); if (c == null) values.put("color", c = new HashMap<String, Object>());
+        c.put(name, literal); literalIds.put(literal, n);
+        return n;
+    }
     /** Follow @type/name and ?attr/name references until a plain value (or null). */
     public Object resolve(Object v) {
         for (int guard = 0; guard < 12 && v instanceof String; guard++) {

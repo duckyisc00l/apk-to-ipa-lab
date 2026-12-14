@@ -32,6 +32,36 @@ public class View implements Drawable.Callback {
     protected static final int[] EMPTY_STATE_SET = new int[0];
     protected static final int[] ENABLED_STATE_SET = { 16842910 };
     protected static final int[] PRESSED_ENABLED_STATE_SET = { 16842919, 16842910 };
+    // the rest of AOSP's combinations of window focused, selected, focused, enabled and pressed
+    protected static final int[] PRESSED_STATE_SET = { 16842919 };
+    protected static final int[] FOCUSED_STATE_SET = { 16842908 };
+    protected static final int[] SELECTED_STATE_SET = { 16842913 };
+    protected static final int[] WINDOW_FOCUSED_STATE_SET = { 16842909 };
+    protected static final int[] PRESSED_FOCUSED_STATE_SET = { 16842919, 16842908 };
+    protected static final int[] PRESSED_SELECTED_STATE_SET = { 16842919, 16842913 };
+    protected static final int[] PRESSED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842909 };
+    protected static final int[] ENABLED_FOCUSED_STATE_SET = { 16842910, 16842908 };
+    protected static final int[] ENABLED_SELECTED_STATE_SET = { 16842910, 16842913 };
+    protected static final int[] ENABLED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842909 };
+    protected static final int[] FOCUSED_SELECTED_STATE_SET = { 16842908, 16842913 };
+    protected static final int[] FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842908, 16842909 };
+    protected static final int[] SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842913, 16842909 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_STATE_SET = { 16842919, 16842910, 16842908 };
+    protected static final int[] PRESSED_ENABLED_SELECTED_STATE_SET = { 16842919, 16842910, 16842913 };
+    protected static final int[] PRESSED_ENABLED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842909 };
+    protected static final int[] PRESSED_FOCUSED_SELECTED_STATE_SET = { 16842919, 16842908, 16842913 };
+    protected static final int[] PRESSED_FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842908, 16842909 };
+    protected static final int[] PRESSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842913, 16842909 };
+    protected static final int[] ENABLED_FOCUSED_SELECTED_STATE_SET = { 16842910, 16842908, 16842913 };
+    protected static final int[] ENABLED_FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842908, 16842909 };
+    protected static final int[] ENABLED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842913, 16842909 };
+    protected static final int[] FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842908, 16842913, 16842909 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_SELECTED_STATE_SET = { 16842919, 16842910, 16842908, 16842913 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842908, 16842909 };
+    protected static final int[] PRESSED_ENABLED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842913, 16842909 };
+    protected static final int[] PRESSED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842908, 16842913, 16842909 };
+    protected static final int[] ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842908, 16842913, 16842909 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842908, 16842913, 16842909 };
 
     public static final Property<View, Float> ALPHA = null, TRANSLATION_X = null, TRANSLATION_Y = null, SCALE_X = null, SCALE_Y = null, ROTATION = null, X = null, Y = null;
 
@@ -330,6 +360,9 @@ public class View implements Drawable.Callback {
     private boolean mSaveEnabled = true;
     public void setSaveEnabled(boolean e) { mSaveEnabled = e; }
     public boolean isSaveEnabled() { return mSaveEnabled; }
+    private int mTransientState;
+    public void setHasTransientState(boolean has) { mTransientState = has ? mTransientState + 1 : Math.max(0, mTransientState - 1); }
+    public boolean hasTransientState() { return mTransientState > 0; }
     public void setOnCreateContextMenuListener(OnCreateContextMenuListener l) {}
     public void setOnKeyListener(OnKeyListener l) {}
     private OnScrollChangeListener mScrollListener;
