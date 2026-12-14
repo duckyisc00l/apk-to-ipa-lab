@@ -5,7 +5,14 @@ import lab.droid.Droid;
 
 /** Sound on the Linux bench: nothing is heard, but streams keep real time (so blocking writes pace the app as on a phone) and log what they would play. */
 final class HeadlessAudio implements Audio {
-    public int fileDuration(String path) { return -1; }   // the retriever reads MP3 frames itself
+    /** from the file's own container (MP4, WAV...); MP3 is left to the retriever, which counts its frames */
+    public int fileDuration(String path) {
+        if (path == null || path.startsWith("http") || path.toLowerCase().endsWith(".mp3")) return -1;
+        try { lab.droid.Demux.Source s = lab.droid.Demux.file(new java.io.File(path), 0, -1);
+            try { int ms = -1; for (lab.droid.Demux.Track t : lab.droid.Demux.open(s)) ms = Math.max(ms, (int) (t.format.getLong("durationUs", -1000) / 1000)); return ms; }
+            finally { s.close(); }
+        } catch (Throwable e) { return -1; }
+    }
     public Pcm openPcm(final int rate, final int channels, final int bufferFrames) {
         Droid.log("audio: pcm stream " + rate + " Hz, " + channels + " ch, buffer " + bufferFrames + " frames");
         return new Pcm() {
@@ -27,6 +34,58 @@ final class HeadlessAudio implements Audio {
             public synchronized long framesPlayed() { return played(); }
             public void setVolume(float v) {}
             public void release() { released = true; }
+        };
+    }
+    /** no microphone on the bench: a quiet 440 Hz tone arrives in real time, so recording apps see sound and keep pace */
+    public Mic openMic(final int rate, final int channels) {
+        Droid.log("audio: microphone " + rate + " Hz, " + channels + " ch (bench tone)");
+        return new Mic() {
+            long since = -1, given; boolean released;
+            public synchronized boolean start() { if (since < 0) { since = System.nanoTime(); given = 0; } return true; }
+            public synchronized void stop() { since = -1; notifyAll(); }
+            public int read(float[] out, int frames, boolean blocking) {
+                long from, n;
+                synchronized (this) {
+                    while (true) {
+                        if (since < 0 || released) return 0;
+                        long have = (System.nanoTime() - since) * rate / 1000000000L - given;
+                        if (have > 0 || !blocking) { n = Math.min(Math.max(0, have), frames); break; }
+                        try { wait(5); } catch (InterruptedException e) { return 0; }
+                    }
+                    from = given; given += n;
+                }
+                for (int i = 0; i < n; i++) {
+                    float v = (float) (0.3 * Math.sin(2 * Math.PI * 440 * (from + i) / rate));
+                    for (int c = 0; c < channels; c++) out[i * channels + c] = v;
+                }
+                return (int) n;
+            }
+            public synchronized void release() { released = true; since = -1; notifyAll(); }
+        };
+    }
+    /** the bench writes the tone as 16-bit WAV, whatever the name says, so players and extractors on the bench can read it back */
+    public Recorder openRecorder(final String path, final int rate, final int channels, int bitRate) {
+        Droid.log("audio: recorder " + path + " " + rate + " Hz, " + channels + " ch (bench tone, WAV)");
+        return new Recorder() {
+            long since = -1, done; boolean taken;
+            public synchronized boolean start() { since = System.nanoTime(); return true; }
+            public synchronized void pause() { if (since >= 0) { done += System.nanoTime() - since; since = -1; } }
+            public synchronized void resume() { if (since < 0) since = System.nanoTime(); }
+            public synchronized int maxAmplitude() { if (since < 0) return 0; boolean first = !taken; taken = true; return first ? 0 : 9830; }
+            public void stop() {
+                long ns; synchronized (this) { pause(); ns = done; }
+                int frames = (int) Math.min(Integer.MAX_VALUE / 4, ns * rate / 1000000000L), ch = Math.max(1, channels);
+                try (java.io.DataOutputStream o = new java.io.DataOutputStream(new java.io.BufferedOutputStream(new java.io.FileOutputStream(path)))) {
+                    int data = frames * ch * 2;
+                    o.writeBytes("RIFF"); o.writeInt(Integer.reverseBytes(36 + data)); o.writeBytes("WAVEfmt ");
+                    o.writeInt(Integer.reverseBytes(16)); o.writeShort(Short.reverseBytes((short) 1)); o.writeShort(Short.reverseBytes((short) ch));
+                    o.writeInt(Integer.reverseBytes(rate)); o.writeInt(Integer.reverseBytes(rate * ch * 2)); o.writeShort(Short.reverseBytes((short) (ch * 2))); o.writeShort(Short.reverseBytes((short) 16));
+                    o.writeBytes("data"); o.writeInt(Integer.reverseBytes(data));
+                    for (int i = 0; i < frames; i++) { short v = (short) (9830 * Math.sin(2 * Math.PI * 440 * i / rate)); for (int c = 0; c < ch; c++) o.writeShort(Short.reverseBytes(v)); }
+                } catch (java.io.IOException e) { Droid.log("audio: recorder: " + e); }
+                Droid.log("audio: recorded " + (ns / 1000000) + " ms to " + path);
+            }
+            public void release() {}
         };
     }
     public Player openPlayer(final String src) {
