@@ -116,6 +116,7 @@ public final class Res {
         if (tn.equals("color/background_light")) return "#FFFFFFFF";
         if (tn.equals("color/background_dark")) return "#FF000000";
         if (tn.equals("color/holo_purple")) return "#FFAA66CC";
+        if (tn.startsWith("color/system_")) return SystemColors.get(tn.substring(6));
         if (tn.equals("string/ok")) return "OK";
         if (tn.equals("string/cancel")) return "Cancel";
         if (tn.equals("string/yes")) return "Yes";
@@ -129,8 +130,13 @@ public final class Res {
     private String appTheme;   // the manifest's, read once
     // answers for the current activity's theme (cleared when the theme changes); a screen asks the same few names many times
     private final HashMap<String, Object> themeCache = new HashMap<String, Object>(); private String themeCacheFor;
+    /** a theme overlay (a ContextThemeWrapper's style, such as Material's materialThemeOverlay) that answers first while
+     *  a resource is inflated against that theme: Resources.getColorStateList(id, theme), getDrawable(id, theme) */
+    public String overlay;
     public Object themeAttr(String name) {
         if (name == null) return null;
+        String ov = overlay;
+        if (ov != null) { Object v = styleItem(ov, name, 0); if (v != null) return v; }
         synchronized (themeCache) {
             String at = activityTheme;
             if (at != themeCacheFor) { themeCache.clear(); themeCacheFor = at; }
@@ -382,7 +388,7 @@ public final class Res {
         String attr = androidAttrs.get(attrId);
         if (attr == null) { String[] n = name(attrId); if (n == null) return null; attr = n[1]; }
         Object m = map(values.get("attrsym")).get(attr);
-        if (!(m instanceof Map)) return null;
+        if (!(m instanceof Map)) return FrameworkSymbols.get(attr, s);
         int r = 0; boolean any = false;
         for (String part : s.split("\\|")) { Object v = ((Map<String, Object>) m).get(part.trim()); if (v instanceof Number) { r |= ((Number) v).intValue(); any = true; } }
         return any ? r : null;
