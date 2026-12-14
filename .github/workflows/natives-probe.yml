@@ -103,7 +103,7 @@ jobs:
           printf 'app.version=1.0\napp.id=lab.jniprobe\napp.mainclass=lab.Probe\napp.executable=JniProbe\napp.build=1\napp.name=JniProbe\n' > $B/robovm.properties
           cd $B
           ln -sfn arm64-simulator ../lx/current
-          $R/bin/robovm -properties robovm.properties -config robovm.xml -os ios -arch arm64-simulator -cp classes -d sim > ../robovm-sim.txt 2>&1 || { tail -40 ../robovm-sim.txt; exit 1; }
+          $R/bin/robovm -properties robovm.properties -config robovm.xml -os ios -arch arm64-simulator -cp classes -d sim/JniProbe.app > ../robovm-sim.txt 2>&1 || { tail -40 ../robovm-sim.txt; exit 1; }
           ln -sfn arm64 ../lx/current
           $R/bin/robovm -properties robovm.properties -config robovm.xml -os ios -arch arm64 -skipsign -createipa -cp classes -d ipa > ../robovm-ipa.txt 2>&1 || { tail -40 ../robovm-ipa.txt; exit 1; }
           ls -la sim ipa
