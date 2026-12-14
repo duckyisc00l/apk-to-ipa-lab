@@ -119,7 +119,14 @@ final class CgCanvas implements NCanvas {
         if (sFontWarm) return;
         sFontWarm = true;
         Thread t = new Thread(new Runnable() { public void run() {
-            try { Thread.sleep(4000); } catch (InterruptedException e) { return; }
+            // the app's own font first, at once: the first line of text laid out loads the font and starts the text
+            // system, and doing that here runs it alongside the app's start-up instead of inside its first frame
+            long tb = System.nanoTime();
+            try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
+                for (boolean bold : new boolean[] { false, true }) new NSAttributedString("Ag 0123", attrs(14 * density, bold, 0xFF000000, density)).getSize();
+                if (IosPerf.ON) Droid.be.log("perf: warmed the main font in " + (System.nanoTime() - tb) / 1000000 + " ms (background)");
+            } catch (Throwable e) { return; }
+            try { Thread.sleep(Math.max(0, 4000 - (System.nanoTime() - tb) / 1000000)); } catch (InterruptedException e) { return; }
             long t0 = System.nanoTime();
             try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
                 StringBuilder each = IosPerf.ON ? new StringBuilder() : null;
