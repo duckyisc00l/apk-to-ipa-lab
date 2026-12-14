@@ -59,6 +59,16 @@ prep() {
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
   # 2. the app's own Java, back from classes*.dex
   D2J_PATCH="$HERE/d2j/NewTransformer.java" "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-d2j.jar" | tee -a "$MD"
+  # libGDX inside an ordinary Android app (a game board, effects): on iPhone its native code comes from libGDX's own
+  # iOS libraries, linked in at the same version (ios stage); the note says which
+  rm -f "$W/gdx.txt"
+  GLIBS=$(find "$W/dec/lib" -name 'libgdx*.so' -exec basename {} \; 2>/dev/null | sort -u | tr '\n' ' ')
+  if [ -n "$GLIBS" ]; then
+    python3 "$ROOT/ci/libgdx/split.py" report "$W/app-d2j.jar" "$W/gdx-split.md" > /dev/null 2>&1 || true
+    GV=$(sed -n 's/.*com.badlogic.gdx.Version): //p' "$W/gdx-split.md" 2>/dev/null | head -1)
+    case "$GV" in [0-9]*) ;; *) GV=1.12.1;; esac
+    echo "$GV $GLIBS" > "$W/gdx.txt"; say "libGDX natives: $GLIBS(iOS libraries $GV linked in the iPhone build)"
+  fi
   # constructors R8 removed (subclass ctors that only called super): put back
   tools; java -cp "$ASM:$W/tools" CtorFix "$W/app-d2j.jar" "$W/app-raw.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 3. drop classes the runtime itself provides (some apps bundle copies of framework classes)
@@ -111,7 +121,17 @@ headless() {
   robovm; (cd "$W/rt-headless" && unzip -qo "$RL/robovm-rt.jar" 'org/json/*' 2>/dev/null) || true
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
-  timeout 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF" \
+  GCP=""   # libGDX's desktop native libraries for the bench (libGDX unpacks them from the class path)
+  if [ -f "$W/gdx.txt" ]; then
+    read -r GV GLIBS < "$W/gdx.txt"; mkdir -p "$W/gdx"
+    for lib in $GLIBS; do
+      case "$lib" in libgdx.so) a=gdx-platform;; libgdx-*.so) e=${lib#libgdx-}; a=gdx-${e%.so}-platform;; *) continue;; esac
+      j="$W/gdx/$a-$GV-natives-desktop.jar"
+      [ -f "$j" ] || mvn_get "com/badlogicgames/gdx/$a/$GV/$a-$GV-natives-desktop.jar" -o "$j" || { rm -f "$j"; continue; }
+      GCP="$GCP:$j"
+    done
+  fi
+  timeout 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF$GCP" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
@@ -213,6 +233,15 @@ X
   printf 'app.version=%s\napp.id=%s\napp.mainclass=lab.droid.ios.Main\napp.executable=%s\napp.build=%s\napp.name=%s\n' "$VNAME" "$BID" "$NAME" "$VCODE" "$NAME" > "$B/robovm.properties"
   cd "$B"
   RCP="classes:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
+  if [ -f "$W/gdx.txt" ]; then   # libGDX's iOS native libraries (their jars carry the .a files and link settings)
+    read -r GV GLIBS < "$W/gdx.txt"; mkdir -p "$W/gdx"
+    for lib in $GLIBS; do
+      case "$lib" in libgdx.so) a=gdx-platform;; libgdx-*.so) e=${lib#libgdx-}; a=gdx-${e%.so}-platform;; *) continue;; esac
+      j="$W/gdx/$a-$GV-natives-ios.jar"
+      [ -f "$j" ] || mvn_get "com/badlogicgames/gdx/$a/$GV/$a-$GV-natives-ios.jar" -o "$j" || { say "libGDX: no iOS library $a $GV"; rm -f "$j"; continue; }
+      RCP="$RCP:$j"; say "libGDX: linked $a $GV (iOS)"
+    done
+  fi
   set +e
   t0=$(date +%s)
   "$RVM/bin/robovm" -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
