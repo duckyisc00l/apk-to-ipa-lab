@@ -98,7 +98,8 @@ public class TypedArray implements AutoCloseable {
     public int getIndexCount() { int n = 0; for (int i = 0; i < mValues.length; i++) if (set(i)) n++; return n; }
     public int getIndex(int at) { int n = 0; for (int i = 0; i < mValues.length; i++) if (set(i)) { if (n == at) return i; n++; } return -1; }
     public Resources getResources() { return mRes; }
-    public boolean hasValue(int i) { return set(i); }
+    /** Android resolves references first: app:tint="@color/x" where x is @null (EVMap's day colours) has no value */
+    public boolean hasValue(int i) { return set(i) && !(mValues[i].startsWith("@color/") && res(i) == null); }
     public boolean hasValueOrEmpty(int i) { return set(i) || (i >= 0 && i < mValues.length && "@empty".equals(mValues[i])); }
     public CharSequence getText(int i) { Object v = res(i); if (v instanceof Map) { Object o = ((Map<?, ?>) v).get("other"); v = o == null ? null : Droid.res.resolve(o); } return v == null ? null : Res.unescape(v.toString()); }
     public String getString(int i) { CharSequence t = getText(i); return t == null ? null : t.toString(); }

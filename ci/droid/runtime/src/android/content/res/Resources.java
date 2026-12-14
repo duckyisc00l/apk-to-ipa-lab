@@ -104,7 +104,7 @@ public class Resources {
         String[] n = name(id); String ref = (Droid.res.name(id) == null ? "@android:" : "@") + n[0] + "/" + n[1];
         Object v = Droid.res.resolve(ref); String vs = v == null ? null : v.toString();
         out.string = vs; out.resourceId = id; out.type = TypedValue.TYPE_STRING; out.assetCookie = 1;
-        if (vs == null) return;
+        if (vs == null) { out.type = TypedValue.TYPE_NULL; out.data = 0; return; }
         if (vs.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(vs); return; }
         if (vs.equals("true") || vs.equals("false")) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = vs.equals("true") ? 1 : 0; return; }
         if (vs.matches("-?[0-9]+")) { try { out.data = Integer.parseInt(vs); out.type = TypedValue.TYPE_INT_DEC; } catch (NumberFormatException e) {} return; }
@@ -117,6 +117,16 @@ public class Resources {
         if (n == null) throw new NotFoundException(what + " #0x" + Integer.toHexString(id));
         Object t = n[0].equals("layout") ? Droid.res.layouts.get(n[1]) : Droid.res.xml.get(n[0] + "/" + n[1]);
         if (t == null && (n[0].equals("drawable") || n[0].equals("color") || n[0].equals("mipmap"))) t = Droid.res.drawable(n[1]);
+        if (t == null && n[0].equals("color")) {
+            // a plain colour value read as a colour list (ResourcesCompat on a theme-dependent colour): one item, as Android's own list for it
+            Object v = Droid.res.resolve("@color/" + n[1]);
+            if (v instanceof String && ((String) v).startsWith("#")) {
+                java.util.Map<String, Object> item = new java.util.HashMap<String, Object>(), attrs = new java.util.HashMap<String, Object>(), sel = new java.util.HashMap<String, Object>();
+                attrs.put("android:color", v); item.put("tag", "item"); item.put("attrs", attrs);
+                sel.put("tag", "selector"); sel.put("children", java.util.Collections.singletonList(item));
+                t = sel;
+            }
+        }
         if (!(t instanceof java.util.Map) || ((java.util.Map<?, ?>) t).get("tag") == null) throw new NotFoundException(what + " " + n[0] + "/" + n[1] + " is not a bundled XML file");
         @SuppressWarnings("unchecked") java.util.Map<String, Object> m = (java.util.Map<String, Object>) t;
         return new lab.droid.TreeParser(m, n[0] + "/" + n[1]);
