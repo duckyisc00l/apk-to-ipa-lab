@@ -33,6 +33,12 @@ public final class Droid {
     static boolean layoutPending;
     private static final Set<String> loggedOnce = new HashSet<String>();
 
+    /** The app's own APK as Android apps see it: droid/base.apk when the converter kept one (apps with native code read
+     *  their assets from it as a zip), otherwise the bundle folder. */
+    public static String apkPath() {
+        java.io.File f = new java.io.File(be.bundleDir(), "base.apk");
+        return f.isFile() ? f.getPath() : be.bundleDir().getPath();
+    }
     /** the app's System.exit (lab.Compat sends it here): an iPhone app can't quit itself, so it keeps running. A non-zero
      *  code is an app that gives up after an error (ACRA exits with 10 once it has caught one), so it counts as a crash. */
     public static void appExit(int code) {

@@ -50,8 +50,8 @@ public abstract class Context {
     public String getPackageName() { return Droid.res.pkg; }
     public String getOpPackageName() { return getPackageName(); }
     public String getAttributionTag() { return null; }
-    public String getPackageCodePath() { return Droid.be.bundleDir().getPath(); }
-    public String getPackageResourcePath() { return Droid.be.bundleDir().getPath(); }
+    public String getPackageCodePath() { return Droid.apkPath(); }
+    public String getPackageResourcePath() { return Droid.apkPath(); }
     /** callbacks live on the Application, as on Android */
     public void registerComponentCallbacks(ComponentCallbacks cb) { android.app.Application a = Droid.app; if (a != null && a != this) a.registerComponentCallbacks(cb); }
     public void unregisterComponentCallbacks(ComponentCallbacks cb) { android.app.Application a = Droid.app; if (a != null && a != this) a.unregisterComponentCallbacks(cb); }
