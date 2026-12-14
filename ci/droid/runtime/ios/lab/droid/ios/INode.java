@@ -76,6 +76,7 @@ final class INode extends Node {
     private boolean canFlat() {
         if (!FLAT || pinned || !kids.isEmpty() || wantsTouches() || alpha != 1 || scaleX != 1 || scaleY != 1 || rot != 0 || moves >= 2) return false;
         if (!(kind.equals("label") || kind.equals("image") || kind.equals("view"))) return false;
+        if (AXOFF && (text != null && !text.isEmpty() || hint != null)) return false;   // painted text can't be read out: keep it a view
         if (!(parent instanceof INode)) return false;
         INode p = (INode) parent;
         return !p.isScroll() && !(p.view instanceof Scroll);
@@ -155,6 +156,38 @@ final class INode extends Node {
     /** the view's accessibility children, kept for one frame (VoiceOver and the Simulator checks ask element by element):
      *  flat children's text in Android's order, else what UIKit itself would list, the visible subviews */
     static int AXGEN;
+    /** painted text couldn't be given to accessibility: text stays in real views from then on */
+    static boolean AXOFF, axAsked; private static INode ROOT;
+    static void axFailed(Throwable t) {
+        if (AXOFF) return;
+        AXOFF = true;
+        Droid.be.log("ax: painted text can't be read out (" + t + "); text goes back into its own views");
+        StackTraceElement[] st = t.getStackTrace();
+        for (int i = 0; i < st.length && i < 8; i++) Droid.be.log("ax:   at " + st[i]);
+        if (ROOT != null) ROOT.unflatText();
+    }
+    private void unflatText() {
+        for (int i = 0; i < kids.size(); i++) {
+            INode k = (INode) kids.get(i);
+            if (k.flat) { if (k.text != null && !k.text.isEmpty() || k.hint != null) k.unflatten(5); }
+            else k.unflatText();
+        }
+    }
+    /** a few seconds after the first screen: build every view's accessibility list once, so a problem shows in the log
+     *  (and turns painted text back into views) before anyone needs to read the screen */
+    static void axCheckLater(INode root) {
+        ROOT = root;
+        if (!FLAT) return;
+        org.robovm.apple.dispatch.DispatchQueue.getMainQueue().after(2500, java.util.concurrent.TimeUnit.MILLISECONDS, new Runnable() { public void run() {
+            int[] c = new int[2];
+            try { ROOT.axWalk(c); Droid.be.log("ax: check ok, " + c[0] + " views hold painted text, " + c[1] + " elements"); }
+            catch (Throwable t) { axFailed(t); }
+        } });
+    }
+    private void axWalk(int[] c) {
+        if (!flat && live && view instanceof Paint) { NSArray<NSObject> a = axList(view); if (a != null) { c[0]++; c[1] += a.size(); } }
+        for (int i = 0; i < kids.size(); i++) ((INode) kids.get(i)).axWalk(c);
+    }
     private NSArray<NSObject> axCache; private int axGen = -1;
     NSArray<NSObject> axList(UIView self) {
         if (axGen == AXGEN) return axCache;
@@ -436,7 +469,14 @@ final class INode extends Node {
         public boolean lab$isAxElement() { return n.visible && ((n.text != null && !n.text.isEmpty()) || (n.hint != null && n.field == null && n.area == null) || n.isToggle() || n.onTap != null && n.kids.isEmpty()) && n.field == null && n.area == null; }
         // flat children's text as elements of this view; null keeps UIKit's own answer (its subviews)
         @org.robovm.objc.annotation.Method(selector = "accessibilityElements")
-        public NSArray<NSObject> lab$axElements() { return FLAT ? n.axList(this) : null; }
+        public NSArray<NSObject> lab$axElements() {
+            if (!FLAT || AXOFF) return null;
+            try {
+                NSArray<NSObject> a = n.axList(this);
+                if (!axAsked && a != null) { axAsked = true; Droid.be.log("ax: first ask from accessibility, " + a.size() + " elements"); }
+                return a;
+            } catch (Throwable t) { axFailed(t); return null; }
+        }
         @org.robovm.objc.annotation.Method(selector = "accessibilityLabel")
         public String lab$axLabel() {
             String t = n.text != null && !n.text.isEmpty() ? n.text : n.hint;
