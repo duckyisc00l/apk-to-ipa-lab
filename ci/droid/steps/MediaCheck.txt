@@ -11,7 +11,7 @@ wait 4000
 shot 05-oldcamera
 wait 4000
 shot 06-extractor
-wait 17000
+waitfor 30000 text:all checks done
 shot 07-done
 dump 07-done
 expect text:exo: first frame
