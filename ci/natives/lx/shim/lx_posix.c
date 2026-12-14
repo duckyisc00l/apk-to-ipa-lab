@@ -736,3 +736,20 @@ LXS(ssize_t, vmsplice, int fd, const void *iov, unsigned long n, unsigned f) { (
 LXS(void *, setmntent, const char *p, const char *m) { (void)p; (void)m; errno = ENOENT; return NULL; }   // no mount table on iOS
 LXS(void *, getmntent_r, void *f, void *e, char *b, int n) { (void)f; (void)e; (void)b; (void)n; return NULL; }
 LXS(int, endmntent, void *f) { (void)f; return 1; }
+// batch 4: the scout's last cheap gaps
+#include <termios.h>
+struct lx_tnode { void *key; struct lx_tnode *left, *right; };   // iOS's tsearch node: key, left, right
+static void tfree(struct lx_tnode *n, void (*f)(void *)) { if (!n) return; tfree(n->left, f); tfree(n->right, f); if (f) f(n->key); free(n); }
+LXS(void, tdestroy, void *root, void (*f)(void *)) { tfree(root, f); }
+LXS(int, posix_openpt, int f) { int d = O_RDWR & f ? O_RDWR : O_RDONLY; if (f & 0x100) d |= O_NOCTTY; if (f & 0x80000) d |= O_CLOEXEC; return posix_openpt(d); }
+LXS(int, tcflush, int fd, int q) { return tcflush(fd, q == 0 ? TCIFLUSH : q == 1 ? TCOFLUSH : TCIOFLUSH); }
+LXS(char *, __getcwd_chk, char *b, size_t n, size_t bn) { (void)bn; return getcwd(b, n); }
+LXS(ssize_t, __pwrite_chk, int fd, const void *b, size_t n, off_t o, size_t bn) { (void)bn; return pwrite(fd, b, n, o); }
+LXS(int, sem_close, void *s) { (void)s; return 0; }
+LXS(int, fstatvfs64, int fd, struct lx_statvfs *l) { return lxs_fstatvfs(fd, l); }
+LXS(ssize_t, lsetxattr, const char *p, const char *n, const void *v, size_t s, int f) { return setxattr(p, n, v, s, 0, (f & 3) | XATTR_NOFOLLOW); }
+LXS(int, lremovexattr, const char *p, const char *n) { return removexattr(p, n, XATTR_NOFOLLOW); }
+LXS(int, setns, int fd, int t) { (void)fd; (void)t; errno = EPERM; return -1; }
+LXS(int, unshare, int f) { (void)f; errno = EPERM; return -1; }
+LXS(int, sigwaitinfo, const uint64_t *set, void *info) { sigset_t d = set_in(set); int s; if (sigwait(&d, &s)) return -1; if (info) memset(info, 0, 128), ((int *)info)[0] = sig_out(s); return sig_out(s); }
+LXS(int, sigtimedwait, const uint64_t *set, void *info, const struct timespec *t) { (void)t; return lxs_sigwaitinfo(set, info); }   // waits without the timeout

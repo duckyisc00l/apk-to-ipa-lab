@@ -334,4 +334,3 @@ LXS(void *, eglCreateSyncKHR, void *d, unsigned type, const int *a) { (void)d; (
 LXS(unsigned, eglDestroySyncKHR, void *d, void *s) { (void)d; (void)s; return OK(1); }
 LXS(int, eglClientWaitSyncKHR, void *d, void *s, int flags, uint64_t t) { (void)d; (void)s; (void)flags; (void)t; return OK(0x30F6); }   // CONDITION_SATISFIED
 LXS(int, eglDupNativeFenceFDANDROID, void *d, void *s) { (void)d; (void)s; return ERR(0x300C, -1); }
-LXS(unsigned, eglPresentationTimeANDROID, void *d, void *s, int64_t t) { (void)d; (void)s; (void)t; return OK(1); }
