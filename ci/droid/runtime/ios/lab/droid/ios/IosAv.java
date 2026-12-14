@@ -330,12 +330,20 @@ final class IosAv implements Av {
                 if (w.getStatus() != AVAssetWriterStatus.Completed) { done.failed("video writer: " + w.getError()); return; }
                 Droid.log("av: recorded " + frames + " frames in " + secs + " ms" + (dropped > 0 ? ", " + dropped + " dropped while the encoder was busy" : ""));
                 if (sound == null || !micStarted || !sound.isFile()) { if (sound != null) { sound.delete(); video.renameTo(out); } done.failed(null); return; }
-                merge(done);
+                // The picture is complete now, so stop() can return at once with a playable file; the sound is put in
+                // afterwards and swapped in only if the app has left the file where it was.
+                out.delete(); video.renameTo(out);
+                final long len = out.length(), mod = out.lastModified();
+                done.failed(null);
+                merge(len, mod);
             }});
         }
-        private void merge(final Failure done) {
+        private void merge(final long len0, final long mod0) {
+            final File tmp = new File(out.getPath() + ".lab-sound.mp4");
+            final long m0 = System.nanoTime();
             try {
-                AVURLAsset va = new AVURLAsset(new NSURL(video), null), aa = new AVURLAsset(new NSURL(sound), null);
+                tmp.delete();
+                AVURLAsset va = new AVURLAsset(new NSURL(out), null), aa = new AVURLAsset(new NSURL(sound), null);
                 AVMutableComposition comp = new AVMutableComposition();
                 AVAssetTrack vt = va.getTracksWithType(AVMediaType.Video).first();
                 CMTime len = va.getDuration();
@@ -351,13 +359,17 @@ final class IosAv implements Av {
                     if (take > 0) ca.insertTimeRange(new CMTimeRange(CMTime.Zero(), CMTime.create(take, 600)), at.first(), CMTime.create(lag, 600));
                 }
                 final AVAssetExportSession ex = new AVAssetExportSession(comp, AVAssetExportPreset.Passthrough);
-                ex.setOutputURL(new NSURL(out));
+                ex.setOutputURL(new NSURL(tmp));
                 ex.setOutputFileType(AVFileType.MPEG4.value().toString());
                 ex.exportAsynchronously(new Runnable() { public void run() {
-                    if (ex.getStatus() == AVAssetExportSessionStatus.Completed) { video.delete(); sound.delete(); done.failed(null); }
-                    else { Droid.log("av: putting sound with the video failed (" + ex.getError() + "); keeping the picture alone"); out.delete(); video.renameTo(out); sound.delete(); done.failed(null); }
+                    sound.delete();
+                    long ms = (System.nanoTime() - m0) / 1000000;
+                    if (ex.getStatus() != AVAssetExportSessionStatus.Completed) { Droid.log("av: putting sound with the video failed (" + ex.getError() + "); keeping the picture alone"); tmp.delete(); return; }
+                    if (out.length() != len0 || out.lastModified() != mod0) { Droid.log("av: the app moved or changed the video before its sound was in; keeping the picture alone"); tmp.delete(); return; }
+                    if (!tmp.renameTo(out)) { tmp.delete(); return; }
+                    Droid.log("av: sound put with the video in " + ms + " ms after stop");
                 }});
-            } catch (Throwable t) { Droid.log("av: video sound: " + t); out.delete(); video.renameTo(out); done.failed(null); }
+            } catch (Throwable t) { Droid.log("av: video sound: " + t); tmp.delete(); sound.delete(); }
         }
         public synchronized void release() { if (!finished) { finished = true; if (mic != null) mic.release(); if (w != null) w.cancelWriting(); video.delete(); if (sound != null) sound.delete(); } }
     }
