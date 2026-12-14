@@ -139,7 +139,7 @@ public class MediaRecorder {
         if (!mPrepared || mStarted) throw new IllegalStateException("start called in an invalid state");
         if (mWriter == null && !mAudio.start()) throw new RuntimeException("start failed.");
         mStarted = true; mPaused = false;
-        if (mWriter != null && mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.listen(lab$camera, mFrames);
+        if (mWriter != null && mVideoSource != VideoSource.SURFACE) { lab.droid.CameraFrames.listen(lab$camera, mFrames); Droid.log("MediaRecorder: recording " + (lab$camera != null ? "its camera" : "the next camera that streams") + " to " + mPath); }
         final int gen = ++mGen;
         if (mMaxMs > 0) Droid.be.post(new Runnable() { public void run() {
             if (gen != mGen || !mStarted) return;
@@ -165,7 +165,7 @@ public class MediaRecorder {
         if (!mStarted) throw new IllegalStateException("stop called before start");
         mStarted = false; mGen++;
         if (mWriter != null) {
-            if (mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.listen(lab$camera, null);
+            if (mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.stop(mFrames);
             // Android's stop returns with the file complete: wait for the writer (it finishes off the main thread)
             final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
             final String[] why = { null };
@@ -183,7 +183,7 @@ public class MediaRecorder {
         if (mStarted) try { stop(); } catch (RuntimeException e) {}
         if (mAudio != null) mAudio.release();
         if (mWriter != null) mWriter.release();
-        if (mVideoSource >= 0 && mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.listen(lab$camera, null);
+        if (mVideoSource >= 0 && mVideoSource != VideoSource.SURFACE) lab.droid.CameraFrames.stop(mFrames);
         if (mSurface != null) mSurface.release();
         mAudio = null; mWriter = null; mSurface = null; mPrepared = mStarted = mPaused = false;
         mAudioSource = mVideoSource = -1; mFormat = OutputFormat.DEFAULT; mAudioEncoder = AudioEncoder.DEFAULT; mVideoEncoder = VideoEncoder.DEFAULT;
