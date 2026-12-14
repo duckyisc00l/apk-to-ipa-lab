@@ -132,6 +132,7 @@ public final class MediaCodec {
         if (mV != null) { mV.flush(); return; }
         clear();
         if (mDec != null) mDec.reset();
+        mFormatSent = false;   // the format goes out again before the next output, as a flushed player expects
         if (mCb != null) mStarted = false;   // async: start() resumes, as on Android
     }
     public synchronized void reset() { if (mV != null) { mV.release(); mV = null; } stop(); if (mDec != null) mDec.release(); mDec = null; mFormatSent = false; mCb = null; }

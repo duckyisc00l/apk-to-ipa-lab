@@ -151,7 +151,13 @@ public class AudioTrack {
         return n;
     }
     /** how many of these frames a write takes now: all for a blocking write, only what fits for a non-blocking one */
-    private int allow(int frames, int mode) { return mode == WRITE_NON_BLOCKING ? Math.min(frames, Math.max(0, pcm().space())) : frames; }
+    /** a non-blocking write takes what fits, but not crumbs: under 10 ms of room it takes nothing, so the sound system isn't fed thousands of tiny buffers */
+    private int allow(int frames, int mode) {
+        if (mode != WRITE_NON_BLOCKING) return frames;
+        int room = Math.max(0, pcm().space()), least = Math.max(1, mRate / 100);
+        if (room < frames && room < least) return 0;
+        return Math.min(frames, room);
+    }
     public int write(ByteBuffer buf, int size, int mode, long timestamp) { return write(buf, size, mode); }
 
     private float sample(ByteBuffer b, int bps) {
