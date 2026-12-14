@@ -231,4 +231,16 @@ public final class Compat {
     public static Process java_lang_Runtime__exec(Runtime r, String c, String[] env, java.io.File dir) throws java.io.IOException { return java_lang_Runtime__exec(r, c); }
     public static Process java_lang_Runtime__exec(Runtime r, String[] c, String[] env, java.io.File dir) throws java.io.IOException { return java_lang_Runtime__exec(r, c); }
     public static Process java_lang_ProcessBuilder__start(ProcessBuilder b) throws java.io.IOException { java.util.List<String> c = b.command(); throw noProcess(c.isEmpty() ? "" : c.get(0)); }
+
+    // An Android app that quits itself (System.exit, often ACRA after an error it caught) goes to the Android runtime when
+    // there is one: an iPhone app can't quit itself, so it logs the call and keeps running. Other routes quit as before.
+    static boolean appExit(int code) {
+        try { Class.forName("lab.droid.Droid").getMethod("appExit", int.class).invoke(null, code); return true; }
+        catch (ClassNotFoundException e) { return false; } catch (NoSuchMethodException e) { return false; }
+        catch (IllegalAccessException e) { return false; }
+        catch (java.lang.reflect.InvocationTargetException e) { return false; }
+    }
+    public static void java_lang_System__exit(int code) { if (!appExit(code)) System.exit(code); }
+    public static void java_lang_Runtime__exit(Runtime r, int code) { if (!appExit(code)) r.exit(code); }
+    public static void java_lang_Runtime__halt(Runtime r, int code) { if (!appExit(code)) r.halt(code); }
 }

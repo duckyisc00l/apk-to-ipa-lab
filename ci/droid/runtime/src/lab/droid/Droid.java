@@ -33,6 +33,11 @@ public final class Droid {
     static boolean layoutPending;
     private static final Set<String> loggedOnce = new HashSet<String>();
 
+    /** the app's System.exit (lab.Compat sends it here): an iPhone app can't quit itself, so it keeps running. A non-zero
+     *  code is an app that gives up after an error (ACRA exits with 10 once it has caught one), so it counts as a crash. */
+    public static void appExit(int code) {
+        log((code != 0 ? "droid-crash: " : "droid: ") + "the app asked to quit (System.exit(" + code + ")); an iPhone app can't quit itself, so it keeps running");
+    }
     public static void log(String s) { if (be != null) be.log(s); else System.err.println(s); }
     /** log a missing feature once per name (the lab collects these lines: "droid-missing: ...") */
     public static void missing(String what) { if (loggedOnce.add(what)) log("droid-missing: " + what); }
