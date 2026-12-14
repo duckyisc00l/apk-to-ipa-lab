@@ -51,6 +51,24 @@ public final class Res {
         } catch (IOException e) { throw new RuntimeException("can't read " + f, e); }
     }
 
+    /** a vector drawable's own XML, which the build keeps in a file of its own beside its picture (read on first use) */
+    private final HashMap<String, Object> vectorTrees = new HashMap<String, Object>();
+    public synchronized Object vectorTree(Object entry) {
+        if (!(entry instanceof Map)) return null;
+        Object rel = ((Map<?, ?>) entry).get("tree");
+        if (rel == null || Droid.be == null) return null;
+        String k = rel.toString();
+        if (vectorTrees.containsKey(k)) return vectorTrees.get(k);
+        Object t = null;
+        try {
+            InputStream in = new FileInputStream(new File(Droid.be.bundleDir(), k)); ByteArrayOutputStream b = new ByteArrayOutputStream();
+            byte[] buf = new byte[16384]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); in.close();
+            t = Json.parse(new String(b.toByteArray(), "UTF-8"));
+        } catch (IOException e) { Droid.log("droid-missing: vector XML " + k + ": " + e); }
+        vectorTrees.put(k, t);
+        return t;
+    }
+
     public String[] name(int id) { return ids.get(id); }
     private HashMap<String, Integer> androidAttrIds;   // name -> id, built on first use
     public Integer androidAttrId(String name) {

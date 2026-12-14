@@ -150,7 +150,7 @@ class Builder:
             if tr["tag"] in ("vector", "animated-vector"):
                 png = self.vector_png(t, name, path, tr)
                 ttint = getattr(self, "_vector_tint", None)
-                self.drawables[name] = ({"file": png, "d": 3, "vector": True, **({"animated": True} if tr["tag"] == "animated-vector" else {}), **({"tint": ttint, "tintDefault": self.resolve_color(ttint) or "#de000000"} if ttint else {})}) if png else tr
+                self.drawables[name] = ({"file": png, "d": 3, "vector": True, "tree": self.vector_tree(t, name, tr), **({"animated": True} if tr["tag"] == "animated-vector" else {}), **({"tint": ttint, "tintDefault": self.resolve_color(ttint) or "#de000000"} if ttint else {})}) if png else tr
             else:
                 self.drawables[name] = tr
         elif t in ("drawable", "mipmap") and ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
@@ -165,6 +165,13 @@ class Builder:
     def walk_ids(self, t):
         for v in t.get("attrs", {}).values(): self.scan_refs(v)
         for k in t.get("children", []): self.walk_ids(k)
+
+    def vector_tree(self, t, name, tr):
+        """the vector's own XML, kept beside its picture for code that reads it (Compose's ImageVector.vectorResource,
+        getXml): a file of its own, read only when asked for, so start-up doesn't parse every icon"""
+        rel = f"res/vtree/{t}/{name}.json"; dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, "w", encoding="utf-8") as f: json.dump(tr, f, ensure_ascii=False, separators=(",", ":"))
+        return rel
 
     def copy(self, path, rel, ninepatch=False):
         dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
