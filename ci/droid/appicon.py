@@ -32,6 +32,9 @@ def make(b, man):
             p = os.path.join(resdir, d, f)
             if os.path.isfile(p): files.setdefault((t, f.split(".")[0]), []).append((api, dens if dens is not None else 1, p))
     tmp = os.path.join(b.out, "lab-icon-tmp"); n = [0]
+    tp = os.environ.get("APPICON_TRACE")   # a file to log every step to (the icon survey keeps it per app)
+    def trace(*a):
+        if tp: open(tp, "a").write(" ".join(str(x) for x in a) + "\n")
 
     def candidates(t, name):
         c = files.get((t, name)) or files.get(("drawable" if t == "mipmap" else "mipmap", name)) or []
@@ -64,6 +67,7 @@ def make(b, man):
     def ref(v, w, h, unit, depth):
         """draw a reference (@drawable/x, @mipmap/x, @color/x, #rrggbb) into w x h"""
         v = str(v or "").strip()
+        trace("  " * depth + "ref", v, f"{w}x{h}")
         if not v or v == "@null" or depth > 12: return None
         if v.startswith("#") or v.startswith("@color/") or v.startswith("@android:color/") or v.startswith("?"):
             im = solid(v, w, h)
@@ -76,6 +80,7 @@ def make(b, man):
         return None
 
     def file(p, dens, w, h, unit, depth):
+        trace("  " * depth + "file", os.path.relpath(p, resdir), f"{w}x{h}")
         if p.endswith(".xml"):
             try: return node(tree(ET.parse(p).getroot()), w, h, unit, depth + 1)
             except ET.ParseError: return None
@@ -96,6 +101,7 @@ def make(b, man):
     def node(tr, w, h, unit, depth):
         if depth > 12 or w < 1 or h < 1: return None
         tag, a = tr["tag"], tr["attrs"]
+        trace("  " * depth + "node", tag, {k: v for k, v in a.items() if not k.endswith("pathData")})
         if tag == "adaptive-icon":
             out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
             for k in tr.get("children", []):
@@ -183,6 +189,9 @@ def make(b, man):
         if app is None: return []
         for el in app:
             if el.tag not in ("activity", "activity-alias"): continue
+            en = el.get(NS_A + "enabled") or "true"   # icon-choice aliases start disabled; a debug tool's may be off by a @bool
+            if en.startswith("@bool/"): en = b.values.get("bool", {}).get(en[6:], "true")
+            if en.strip() == "false" or "leakcanary" in (el.get(NS_A + "name") or "").lower(): continue
             for f in el.findall("intent-filter"):
                 acts = [x.get(NS_A + "name") for x in f.findall("action")]; cats = [x.get(NS_A + "name") for x in f.findall("category")]
                 if "android.intent.action.MAIN" in acts and "android.intent.category.LAUNCHER" in cats:
