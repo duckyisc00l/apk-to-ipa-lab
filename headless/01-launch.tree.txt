@@ -1,0 +1,47 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              scroll ScrollView [48,113 1074x2063]
+                view LinearLayout [0,0 1074x2063]
+                  label MaterialTextView [60,96 368x71] "ANTIMINE"
+                    image [12,5 60x60] img=mine.png
+                  view MaterialCardView #new_game_card [48,215 978x300]
+                    view LinearLayout [0,0 978x300]
+                      button MaterialButton #continueGame [12,12 954x144] "TACA"
+                        image [60,42 60x60] img=play.png
+                      button MaterialButton #newGameShow [0,156 978x144] "NOVA PARTÌA"
+                        image [60,42 60x60] img=more.png
+                  view Space [48,515 978x36]
+                  view MaterialCardView #settings_card [48,551 978x432]
+                    view LinearLayout [0,0 978x432]
+                      view FrameLayout [0,0 978x144]
+                        button MaterialButton #themes [0,0 978x144] "TEMI"
+                          image [60,42 60x60] img=themes.png
+                        image AppCompatImageView #newThemesIcon [810,36 168x72] img=new_icon.png
+                      button MaterialButton #controls [0,144 978x144] "COMANDI"
+                        image [60,42 60x60] img=controls.png
+                      button MaterialButton #settings [0,288 978x144] "INPOSTASION"
+                        image [60,42 60x60] img=settings.png
+                  view Space [48,983 978x36]
+                  view MaterialCardView #history_card [48,1019 978x288]
+                    view LinearLayout [0,0 978x288]
+                      button MaterialButton #stats [0,0 978x144] "STATÌSTEGHE"
+                        image [60,42 60x60] img=stats.png
+                      button MaterialButton #previousGames [0,144 978x144] "PARTÌE PASÀE"
+                        image [60,42 60x60] img=old_games.png
+                  view Space [48,1307 978x36]
+                  view MaterialCardView #other_card [48,1343 978x576]
+                    view LinearLayout [0,0 978x576]
+                      view FrameLayout #removeAdsRoot [0,0 978x144]
+                        button MaterialButton #removeAds [0,0 978x144] "DONASION"
+                          image [60,42 60x60] img=remove_ads.png
+                      button MaterialButton #tutorial [0,144 978x144] "TUTORIAL"
+                        image [60,42 60x60] img=tutorial.png
+                      button MaterialButton #language [0,288 978x144] "LANGUAGE"
+                        image [60,42 60x60] img=translate.png
+                      button MaterialButton #about [0,432 978x144] "INFORMASION"
+                        image [60,42 60x60] img=info.png
