@@ -34,10 +34,12 @@ public final class MediaMetadata implements android.os.Parcelable {
         return new MediaDescription(getString(METADATA_KEY_MEDIA_ID), t, s, d, i, iu == null ? null : android.net.Uri.parse(iu), null, mu == null ? null : android.net.Uri.parse(mu));
     }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel d, int f) { d.writeValue(this); }
+    /** parcelled as Android does, as one Bundle of its keys: androidx's MediaMetadataCompat turns itself into this class
+     *  (and back) by writing its own Bundle to a Parcel and reading it with the other's CREATOR */
+    public void writeToParcel(android.os.Parcel d, int f) { android.os.Bundle b = new android.os.Bundle(); for (Map.Entry<String, Object> e : m.entrySet()) b.lab$putAny(e.getKey(), e.getValue()); d.writeBundle(b); }
     @Override public boolean equals(Object o) { return o instanceof MediaMetadata && ((MediaMetadata) o).m.equals(m); }
     @Override public int hashCode() { return m.hashCode(); }
-    public static final Creator<MediaMetadata> CREATOR = new Creator<MediaMetadata>() { public MediaMetadata createFromParcel(android.os.Parcel p) { return (MediaMetadata) p.readValue(null); } public MediaMetadata[] newArray(int n) { return new MediaMetadata[n]; } };
+    public static final Creator<MediaMetadata> CREATOR = new Creator<MediaMetadata>() { public MediaMetadata createFromParcel(android.os.Parcel p) { android.os.Bundle b = p.readBundle(); Map<String, Object> m = new LinkedHashMap<String, Object>(); if (b != null) for (String k : b.keySet()) m.put(k, b.get(k)); return new MediaMetadata(m); } public MediaMetadata[] newArray(int n) { return new MediaMetadata[n]; } };
     public static final class Builder {
         private final Map<String, Object> m = new LinkedHashMap<String, Object>();
         public Builder() {}
