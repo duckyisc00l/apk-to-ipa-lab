@@ -69,6 +69,18 @@ prep() {
   AJ=$(android_jar); say "android.jar: ${AJ:-none}"
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
+  # apps with native code often read their own APK as a zip (SDL, game engines: assets by path inside it), so keep a
+  # copy as droid/base.apk, without its libraries and Java (both are already in the app another way)
+  if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
+    python3 - "$APK" "$W/bundle/base.apk" <<'PYAPK' && say "own APK kept for native code: $(du -h "$W/bundle/base.apk" | cut -f1)"
+import sys, zipfile
+src, dst = sys.argv[1:3]
+with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, "w") as b:
+    for i in a.infolist():
+        if i.filename.startswith(("lib/", "META-INF/")) or (i.filename.endswith(".dex") and "/" not in i.filename): continue
+        b.writestr(i, a.read(i), compress_type=i.compress_type)
+PYAPK
+  fi
   # 2. the app's own Java, back from classes*.dex
   D2J_PATCH="$HERE/d2j/NewTransformer.java" "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-d2j.jar" | tee -a "$MD"
   # libGDX inside an ordinary Android app (a game board, effects): on iPhone its native code comes from libGDX's own
@@ -265,15 +277,46 @@ ios() {
   python3 "$HERE/appinfo.py" "$W/bundle/res.json" > "$W/appinfo.txt"
   IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON < "$W/appinfo.txt"
   say "app: $LABEL $VNAME ($VCODE), orientation $ORIENT"
-  # icon: the launcher icon scaled for iPhone home screens (on a white square: iOS has no transparent icons)
+  # home screen icon: every iPhone and iPad size, plus an asset catalog (Assets.car) where Xcode's actool is here.
+  # iOS icons can't be see-through, so the picture is flattened on white (res.py already did for lab-appicon.png).
   ICONS=""
   if [ "$ICON" != "-" ] && [ -f "$W/bundle/$ICON" ]; then
-    python3 - "$W/bundle/$ICON" "$B/res" <<'PY' && ICONS='<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array></dict></dict>'
-import sys
+    rm -rf "$W/icon"; mkdir -p "$W/icon/Assets.xcassets/AppIcon.appiconset"
+    if python3 - "$W/bundle/$ICON" "$B/res" "$W/icon/Assets.xcassets" <<'PY'
+import json, sys
 from PIL import Image
-im = Image.open(sys.argv[1]).convert("RGBA"); bg = Image.new("RGBA", im.size, "white"); bg.alpha_composite(im); im = bg.convert("RGB")
-for n, s in (("AppIcon60x60@2x.png", 120), ("AppIcon60x60@3x.png", 180)): im.resize((s, s), Image.LANCZOS).save(f"{sys.argv[2]}/{n}")
+src, res, cat = sys.argv[1:4]
+im = Image.open(src).convert("RGBA"); bg = Image.new("RGBA", im.size, "white"); bg.alpha_composite(im); im = bg.convert("RGB")
+def png(px, path): im.resize((px, px), Image.LANCZOS).save(path)
+# loose files (what older iOS and some installers read), named the way Xcode names them
+for base, pt, scales in (("AppIcon60x60", 60, (2, 3)), ("AppIcon76x76", 76, (1, 2)), ("AppIcon83.5x83.5", 83.5, (2,))):
+    for s in scales: png(round(pt * s), f"{res}/{base}{'' if s == 1 else f'@{s}x'}.png")
+# the asset catalog, every slot filled
+slots = [("iphone", 20, (2, 3)), ("iphone", 29, (2, 3)), ("iphone", 40, (2, 3)), ("iphone", 60, (2, 3)),
+         ("ipad", 20, (1, 2)), ("ipad", 29, (1, 2)), ("ipad", 40, (1, 2)), ("ipad", 76, (1, 2)), ("ipad", 83.5, (2,)), ("ios-marketing", 1024, (1,))]
+images = []
+for idiom, pt, scales in slots:
+    for s in scales:
+        f = f"icon-{idiom}-{pt}@{s}x.png"; png(round(pt * s), f"{cat}/AppIcon.appiconset/{f}")
+        images.append({"idiom": idiom, "size": f"{pt:g}x{pt:g}", "scale": f"{s}x", "filename": f})
+json.dump({"images": images, "info": {"version": 1, "author": "xcode"}}, open(f"{cat}/AppIcon.appiconset/Contents.json", "w"))
+json.dump({"info": {"version": 1, "author": "xcode"}}, open(f"{cat}/Contents.json", "w"))
 PY
+    then
+      NAMEKEY=""
+      if command -v xcrun > /dev/null && xcrun --find actool > /dev/null 2>&1 && \
+         xcrun actool "$W/icon/Assets.xcassets" --compile "$B/res" --platform iphoneos --minimum-deployment-target 14.0 \
+           --app-icon AppIcon --output-partial-info-plist "$W/icon/partial.plist" --target-device iphone --target-device ipad \
+           --output-format human-readable-text > "$W/icon/actool.log" 2>&1 && [ -f "$B/res/Assets.car" ]; then
+        NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog"
+      else
+        say "icon: $ICON (loose files; no asset catalog: $(tail -2 "$W/icon/actool.log" 2>/dev/null | tr '\n' ' '))"
+      fi
+      ICONS="<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array>$NAMEKEY</dict></dict>"
+      ICONS="$ICONS<key>CFBundleIcons~ipad</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string><string>AppIcon76x76</string><string>AppIcon83.5x83.5</string></array>$NAMEKEY</dict></dict>"
+    fi
+  else
+    say "icon: none (the app has no launcher icon this could draw)"
   fi
   EXTRA_PLIST=$(python3 "$HERE/plistextra.py" "$W/bundle/res.json" 2>/dev/null || true)   # privacy prompts, link schemes, file types
   case "$ORIENT" in
@@ -324,6 +367,15 @@ for n in zipfile.ZipFile(sys.argv[1]).namelist():
 print("".join(f"<pattern>{p}.**</pattern>" for p in sorted(s)))
 P
 )
+  # the app's own native code (lib/arm64-v8a/*.so): translated by ci/natives/lx and linked in, for the iPhone build
+  # and, on an Apple-silicon Mac, the Simulator build. lab.natives.Lx runs their JNI_OnLoad before the app starts.
+  LXLIBS=""; SIMARCH=x86_64-simulator; SIMLX=""; [ "$(uname -m)" = arm64 ] && SIMARCH=arm64-simulator
+  if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
+    if "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so 2>&1 | tail -3 | tee -a "$MD"; then
+      LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
+      if [ "$SIMARCH" = arm64-simulator ]; then SIMLX=1; else say "native libraries: in the iPhone build only (this Mac's Simulator is Intel)"; fi
+    else say "native libraries: translation failed, the app is built without them"; fi
+  fi
   cat > "$B/robovm.xml" <<X
 <config>
   <executableName>\${app.executable}</executableName>
@@ -353,7 +405,7 @@ P
     <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>
   </frameworks>
   <weakFrameworks><framework>PhotosUI</framework><framework>AuthenticationServices</framework></weakFrameworks>
-  <libs><lib>sqlite3</lib></libs>
+  <libs><lib>sqlite3</lib><!--lx--></libs>
 </config>
 X
   BID="com.duckyisc00l.$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)"
@@ -371,11 +423,14 @@ X
   fi
   set +e
   t0=$(date +%s)
-  "$RVM/bin/robovm" -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
+  sed "s|<!--lx-->|${SIMLX:+$LXLIBS}|" robovm.xml > robovm-sim.xml; sed "s|<!--lx-->|$LXLIBS|" robovm.xml > robovm-ipa.xml
+  [ -n "$LXLIBS" ] && ln -sfn arm64-simulator "$W/lx/current"
+  "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
   t0=$(date +%s)
-  "$RVM/bin/robovm" -properties robovm.properties -config robovm.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
+  [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
+  "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -E "ERROR|error:" "$OUT/robovm-ipa.log" | head -20 | tee -a "$MD"
   set -e

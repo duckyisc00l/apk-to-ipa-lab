@@ -40,6 +40,12 @@ public final class Droid {
     public static void appExit(int code) {
         log((code != 0 ? "droid-crash: " : "droid: ") + "the app asked to quit (System.exit(" + code + ")); an iPhone app can't quit itself, so it keeps running");
     }
+    /** The app's own APK as Android apps see it: droid/base.apk when the converter kept one (apps with native code read
+     *  their assets from it as a zip), otherwise the bundle folder. */
+    public static String apkPath() {
+        java.io.File f = new java.io.File(be.bundleDir(), "base.apk");
+        return f.isFile() ? f.getPath() : be.bundleDir().getPath();
+    }
     public static void log(String s) { if (be != null) be.log(s); else System.err.println(s); }
     /** log a missing feature once per name (the lab collects these lines: "droid-missing: ...") */
     public static void missing(String what) { if (loggedOnce.add(what)) log("droid-missing: " + what); }

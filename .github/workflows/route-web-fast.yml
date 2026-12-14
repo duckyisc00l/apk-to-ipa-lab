@@ -87,7 +87,7 @@ jobs:
           cp "${BASE:-$(find dl -name '*.apk' -o -name '*.xapk' -o -name '*.apkm' | head -1)}" app.apk
       - name: Make the project (skill steps 2-3, same as route-web)
         run: |
-          pip install -q --break-system-packages androguard pillow 2>&1 | tail -1
+          pip install -q --break-system-packages androguard pillow cairosvg 2>&1 | tail -1
           ID=$(printf '%s' "$APP_NAME" | tr 'A-Z' 'a-z'); OWN=$(printf '%s' "$OWNER_ID" | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9-')
           python3 ci/web/make.py app.apk "$(find work -mindepth 1 -maxdepth 1 -type d ! -name '*_unpack' | head -1)" proj "com.$OWN.$ID" | tee out/make.md
       - name: Make the IPA without Xcode
