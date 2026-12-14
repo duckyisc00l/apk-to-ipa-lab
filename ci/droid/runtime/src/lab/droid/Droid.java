@@ -48,7 +48,7 @@ public final class Droid {
         guard("application", new Runnable() { public void run() {
             String an = Res.str(res.manifest.get("application"));
             Application a = null;
-            if (an != null) try { a = (Application) Class.forName(an).newInstance(); } catch (Throwable t) { StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw)); log("droid: application class " + an + " failed: " + sw); }
+            if (an != null) try { a = (Application) Class.forName(an).newInstance(); } catch (Throwable t) { report("Application " + an, t); }
             app = a != null ? a : new Application();
         }});
         if (app == null) app = new Application();
