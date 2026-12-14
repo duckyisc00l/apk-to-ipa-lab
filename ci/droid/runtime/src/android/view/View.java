@@ -304,6 +304,10 @@ public class View implements Drawable.Callback {
     private boolean lab$willNotDraw, lab$navCluster;
     public void setWillNotDraw(boolean w) { lab$willNotDraw = w; }
     public boolean willNotDraw() { return lab$willNotDraw; }
+    private PointerIcon lab$pointerIcon;
+    public void setPointerIcon(PointerIcon icon) { lab$pointerIcon = icon; }
+    public PointerIcon getPointerIcon() { return lab$pointerIcon; }
+    public PointerIcon onResolvePointerIcon(MotionEvent event, int pointerIndex) { return lab$pointerIcon; }
     public void setKeyboardNavigationCluster(boolean c) { lab$navCluster = c; }
     public final boolean isKeyboardNavigationCluster() { return lab$navCluster; }
     public void setDrawingCacheEnabled(boolean e) {}

@@ -14,6 +14,7 @@ import lab.droid.Droid;
 public final class Main {
     public static void main(String[] a) throws Exception {
         File bundle = new File(a[0]), out = new File(a[1]); out.mkdirs();
+        watchdog(new File(out.getParentFile(), "threads-stuck.txt"));
         List<String> steps = new ArrayList<String>();
         if (a.length > 2) { BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(a[2]), "UTF-8")); String l; while ((l = r.readLine()) != null) if (!l.trim().isEmpty() && !l.trim().startsWith("#")) steps.add(l.trim()); r.close(); }
         else { steps.add("wait 1500"); steps.add("shot start"); steps.add("dump start"); }
@@ -56,4 +57,23 @@ public final class Main {
     }
     static boolean run(Runnable r) { r.run(); return true; }
     static void write(File f, String s) throws IOException { Writer w = new OutputStreamWriter(new FileOutputStream(f), "UTF-8"); w.write(s); w.close(); }
+
+    /** If the run is still going at 150 s and 240 s, write every thread's stack (a hang report that needs no signals). */
+    static void watchdog(final File f) {
+        Thread w = new Thread(new Runnable() { public void run() {
+            long[] at = { 150000, 240000 }; long t0 = System.currentTimeMillis();
+            for (long t : at) {
+                try { Thread.sleep(Math.max(0, t0 + t - System.currentTimeMillis())); } catch (InterruptedException e) { return; }
+                StringBuilder b = new StringBuilder("== threads at " + (t / 1000) + " s\n");
+                for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) {
+                    Thread th = e.getKey(); if (th == Thread.currentThread()) continue;
+                    b.append('"').append(th.getName()).append("\" ").append(th.getState()).append('\n');
+                    for (StackTraceElement el : e.getValue()) b.append("\tat ").append(el).append('\n');
+                    b.append('\n');
+                }
+                try (Writer o = new OutputStreamWriter(new FileOutputStream(f, true), "UTF-8")) { o.write(b.toString()); } catch (IOException e) { }
+            }
+        } }, "lab-watchdog");
+        w.setDaemon(true); w.start();
+    }
 }

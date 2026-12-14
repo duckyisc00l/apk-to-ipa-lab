@@ -138,12 +138,13 @@ headless() {
       GCP="$GCP:$j"
     done
   fi
+  rm -f "$OUT/threads-stuck.txt"
   # On a hang the JVM gets SIGQUIT at 290 s (it prints every thread's stack into the console log), then SIGKILL 10 s later.
-  timeout -s QUIT -k 10 290 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:ErrorFile="$OUT/hs_err_pid%p.log" -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF$GCP" \
+  timeout -s QUIT -k 10 290 java -Xmx2g -Xlog:gc:file="$OUT/jvm.log":uptime -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:ErrorFile="$OUT/hs_err_pid%p.log" -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF$GCP" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
-  if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then say "timed out: the main thread's stack at the time"; awk '/^"main"/{f=1} f&&/^$/{exit} f' "$OUT/headless-console.log" | head -40 | tee -a "$MD" || true; fi
+  if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then say "timed out: the main thread's stack at 150 s"; awk '/^"main"/{f=1} f&&/^$/{exit} f' "$OUT/threads-stuck.txt" 2>/dev/null | head -50 | tee -a "$MD" || true; tail -5 "$OUT/jvm.log" 2>/dev/null | tee -a "$MD" || true; fi
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
   grep -h "droid-missing\|droid-crash" "$OUT/headless-console.log" | sort | uniq -c | sort -rn | head -40 | tee -a "$MD" || true
 }
