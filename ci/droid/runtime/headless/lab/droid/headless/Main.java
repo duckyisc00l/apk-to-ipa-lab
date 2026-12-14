@@ -86,6 +86,26 @@ public final class Main {
     static volatile long stepAt = System.currentTimeMillis();
     /** a step stuck for 30 s or more: print where the main thread is and how full the heap is, every 30 s, so a hang
      *  shows its cause in the console even if the JVM can't be made to dump its threads later */
+    static volatile boolean heapShown;
+    /** once, when the heap is three-quarters full during a stuck step: what fills it (the JDK's class histogram) and where
+     *  every other running thread is, since the allocating thread is often not the main one */
+    static void heapReport(StringBuilder b) {
+        try {
+            String pid = java.lang.management.ManagementFactory.getRuntimeMXBean().getName().split("@")[0];
+            Process p = new ProcessBuilder(System.getProperty("java.home") + "/bin/jcmd", pid, "GC.class_histogram").redirectErrorStream(true).start();
+            BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), "UTF-8")); String l; int n = 0;
+            b.append("droid-watch: heap by class (top 20)\n");
+            while ((l = r.readLine()) != null) { if (n++ < 23) b.append('\t').append(l).append('\n'); }
+            p.waitFor();
+        } catch (Throwable t) { b.append("droid-watch: no class histogram: ").append(t).append('\n'); }
+        for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) {
+            Thread t = e.getKey();
+            if (t.getState() != Thread.State.RUNNABLE || t.getName().equals("droid-watch") || e.getValue().length == 0) continue;
+            b.append("droid-watch: thread ").append(t.getName()).append('\n');
+            StackTraceElement[] st = e.getValue();
+            for (int i = 0; i < Math.min(st.length, 12); i++) b.append("\tat ").append(st[i]).append('\n');
+        }
+    }
     private static void watch(final Thread main) {
         Thread w = new Thread(new Runnable() { public void run() {
             while (true) {
@@ -97,6 +117,8 @@ public final class Main {
                     .append((rt.totalMemory() - rt.freeMemory()) >> 20).append(" of ").append(rt.maxMemory() >> 20).append(" MB; main thread ").append(main.getState()).append('\n');
                 StackTraceElement[] st = main.getStackTrace();
                 for (int i = 0; i < Math.min(st.length, 40); i++) b.append("\tat ").append(st[i]).append('\n');
+                long used = rt.totalMemory() - rt.freeMemory();
+                if (!heapShown && used > rt.maxMemory() / 4 * 3) { heapShown = true; heapReport(b); }
                 System.err.print(b); System.err.flush();
             }
         }}, "droid-watch");
