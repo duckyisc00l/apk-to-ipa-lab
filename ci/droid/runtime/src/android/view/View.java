@@ -691,7 +691,28 @@ public class View implements Drawable.Callback {
     final void lab$inval() {
         if (lab$native != null) lab$native.invalidate();
         if (lab$scrolls()) lab.droid.Frames.scroll(this);   // Android's next draw pass calls computeScroll: Scroller-driven views move on
+        if (lab$drawLays()) lab.droid.Frames.predraw(this);
     }
+    /** Compose's root view measures and places its content when it draws (dispatchDraw), and its content asks for that
+     *  with invalidate(), not requestLayout(). Android draws in the same frame as the invalidate, before the next posted
+     *  message, so code posted from a composition (a LaunchedEffect) finds content inside a Scaffold or a lazy list,
+     *  laid out lazily, already composed (a NavHost's graph). Here drawing comes later, so that step runs at the frame. */
+    private static final Map<Class<?>, Boolean> DRAW_LAYS = new HashMap<Class<?>, Boolean>();
+    private Boolean lab$drawLays;
+    final boolean lab$drawLays() {
+        Boolean b = lab$drawLays;
+        if (b == null) {
+            Class<?> c = getClass();
+            synchronized (DRAW_LAYS) {
+                b = DRAW_LAYS.get(c);
+                if (b == null) { b = Boolean.FALSE; for (Class<?> k = c; k != null && k != View.class; k = k.getSuperclass()) if (k.getName().endsWith("AndroidComposeView")) { b = Boolean.TRUE; break; } DRAW_LAYS.put(c, b); }
+            }
+            lab$drawLays = b;
+        }
+        return b;
+    }
+    /** the measure-and-place part of this view's draw (see lab$drawLays) */
+    public final void lab$predraw() { if (lab$attached && getWidth() > 0) onLayout(false, getLeft(), getTop(), getRight(), getBottom()); }
     private static final Map<Class<?>, Boolean> SCROLLS = new HashMap<Class<?>, Boolean>();
     private Boolean lab$scrolls;
     final boolean lab$scrolls() { Boolean b = lab$scrolls; if (b == null) lab$scrolls = b = overrides(SCROLLS, getClass(), "computeScroll", null); return b; }
