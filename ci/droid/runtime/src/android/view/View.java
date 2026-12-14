@@ -413,6 +413,13 @@ public class View implements Drawable.Callback {
     public boolean isOpaque() { return false; }
     public boolean isDirty() { return false; }
     public boolean hasOnClickListeners() { return mOnClick != null; }
+    /** as Android: the window's controller, found through the activity behind the view's context */
+    public WindowInsetsController getWindowInsetsController() {
+        android.content.Context c = getContext();
+        for (int i = 0; i < 10 && c instanceof android.content.ContextWrapper && !(c instanceof android.app.Activity); i++) c = ((android.content.ContextWrapper) c).getBaseContext();
+        if (c instanceof android.app.Activity && ((android.app.Activity) c).getWindow() != null) return ((android.app.Activity) c).getWindow().getInsetsController();
+        return lab$attached ? new WindowInsetsController.Lab() : null;
+    }
     public IBinder getWindowToken() { return lab$attached ? IBinder.TOKEN : null; }
     public IBinder getApplicationWindowToken() { return getWindowToken(); }
     public Display getDisplay() { return new Display(); }
