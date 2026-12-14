@@ -117,8 +117,12 @@ jobs:
       - name: Compile for iPhone with MobiVM (Simulator app + unsigned IPA)
         run: |
           pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
-          T0=$(date +%s); ci/droid/build.sh "" "$NAME" out ios
-          echo "MobiVM build: $(( $(date +%s) - T0 )) s (compiled library cache: ${{ steps.aot.outputs.cache-hit == 'true' && 'reused' || 'none yet' }})" | tee -a "$GITHUB_STEP_SUMMARY"
+          C=~/.robovm/cache; touch /tmp/aot.mark; T0=$(date +%s)
+          ci/droid/build.sh "" "$NAME" out ios
+          n() { find "$C" "$@" -name '*.class.o' 2>/dev/null | wc -l | tr -d ' '; }
+          { echo "MobiVM build: $(( $(date +%s) - T0 )) s; saved library ${{ steps.aot.outputs.cache-hit == 'true' && 'restored' || 'not there yet' }}"
+            echo "compiled classes: $(n -newer /tmp/aot.mark) of $(n) built this run; MobiVM's own library: $(n -path '*/rvm/robovm-*' -newer /tmp/aot.mark) of $(n -path '*/rvm/robovm-*')"
+          } | tee out/aot.md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep only MobiVM's own library in the cache (this app's classes change every run)
         if: steps.aot.outputs.cache-hit != 'true'
         run: |

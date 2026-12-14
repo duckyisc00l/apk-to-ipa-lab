@@ -10,6 +10,6 @@ public abstract class VibrationEffect implements Parcelable {
     public static VibrationEffect createPredefined(int id) { return of(id == EFFECT_HEAVY_CLICK ? 40 : 15); }
     public static Composition startComposition() { return new Composition(); }
     public int describeContents() { return 0; }
-    public void writeToParcel(Parcel p, int f) {}
+    public void writeToParcel(Parcel p, int f) { p.lab$put(this); }
     public static final class Composition { public Composition addPrimitive(int id) { return this; } public Composition addPrimitive(int id, float s) { return this; } public VibrationEffect compose() { return of(20); } }
 }

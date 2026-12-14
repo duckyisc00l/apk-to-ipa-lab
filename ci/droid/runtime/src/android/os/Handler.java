@@ -9,7 +9,8 @@ public class Handler {
     public interface Callback { boolean handleMessage(Message msg); }
     private final Looper mLooper;
     private final Callback mCallback;
-    private final List<Task> mPending = Collections.synchronizedList(new ArrayList<Task>());
+    /** waiting tasks; a cancelled one leaves at once, so apps that post and remove in a loop don't pile them up */
+    private final Set<Task> mPending = Collections.synchronizedSet(new LinkedHashSet<Task>());
 
     public Handler() { this(Looper.myLooper(), null); }
     public Handler(Callback cb) { this(Looper.myLooper(), cb); }
@@ -29,6 +30,7 @@ public class Handler {
         public void run() {
             if (cancelled) return;
             h.mPending.remove(this);
+            if (cancelled) return;
             try { if (r != null) r.run(); else h.dispatchMessage(m); }
             catch (Throwable t) { Droid.report("Handler", t); }
         }
@@ -50,11 +52,11 @@ public class Handler {
     public final boolean postAtTime(Runnable r, Object token, long uptime) { return enqueue(r, null, token, uptime); }
     public final boolean postAtFrontOfQueue(Runnable r) { return post(r); }
     public final boolean runWithScissors(Runnable r, long timeout) { if (Looper.myLooper() == mLooper) { r.run(); return true; } final CountDownLatch l = new CountDownLatch(1); final Runnable rr = r; post(new Runnable() { public void run() { try { rr.run(); } finally { l.countDown(); } } }); try { return l.await(timeout <= 0 ? Long.MAX_VALUE : timeout, TimeUnit.MILLISECONDS); } catch (InterruptedException e) { return false; } }
-    public final void removeCallbacks(Runnable r) { synchronized (mPending) { for (Task t : mPending) if (t.r == r) t.cancelled = true; } }
-    public final void removeCallbacks(Runnable r, Object token) { synchronized (mPending) { for (Task t : mPending) if (t.r == r && (token == null || token == t.token)) t.cancelled = true; } }
-    public final void removeCallbacksAndMessages(Object token) { synchronized (mPending) { for (Task t : mPending) if (token == null || t.token == token || (t.m != null && t.m.obj == token)) t.cancelled = true; } }
-    public final void removeMessages(int what) { synchronized (mPending) { for (Task t : mPending) if (t.m != null && t.m.what == what) t.cancelled = true; } }
-    public final void removeMessages(int what, Object obj) { synchronized (mPending) { for (Task t : mPending) if (t.m != null && t.m.what == what && (obj == null || t.m.obj == obj)) t.cancelled = true; } }
+    public final void removeCallbacks(Runnable r) { synchronized (mPending) { for (Iterator<Task> it = mPending.iterator(); it.hasNext();) { Task t = it.next(); if (t.r == r) { t.cancelled = true; it.remove(); } } } }
+    public final void removeCallbacks(Runnable r, Object token) { synchronized (mPending) { for (Iterator<Task> it = mPending.iterator(); it.hasNext();) { Task t = it.next(); if (t.r == r && (token == null || token == t.token)) { t.cancelled = true; it.remove(); } } } }
+    public final void removeCallbacksAndMessages(Object token) { synchronized (mPending) { for (Iterator<Task> it = mPending.iterator(); it.hasNext();) { Task t = it.next(); if (token == null || t.token == token || (t.m != null && t.m.obj == token)) { t.cancelled = true; it.remove(); } } } }
+    public final void removeMessages(int what) { synchronized (mPending) { for (Iterator<Task> it = mPending.iterator(); it.hasNext();) { Task t = it.next(); if (t.m != null && t.m.what == what) { t.cancelled = true; it.remove(); } } } }
+    public final void removeMessages(int what, Object obj) { synchronized (mPending) { for (Iterator<Task> it = mPending.iterator(); it.hasNext();) { Task t = it.next(); if (t.m != null && t.m.what == what && (obj == null || t.m.obj == obj)) { t.cancelled = true; it.remove(); } } } }
     public final boolean hasMessages(int what) { synchronized (mPending) { for (Task t : mPending) if (!t.cancelled && t.m != null && t.m.what == what) return true; } return false; }
     public final boolean hasMessages(int what, Object obj) { synchronized (mPending) { for (Task t : mPending) if (!t.cancelled && t.m != null && t.m.what == what && (obj == null || t.m.obj == obj)) return true; } return false; }
     public final boolean hasCallbacks(Runnable r) { synchronized (mPending) { for (Task t : mPending) if (!t.cancelled && t.r == r) return true; } return false; }

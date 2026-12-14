@@ -27,11 +27,13 @@ final class HNode extends Node {
         if (hint != null && (text == null || text.isEmpty())) b.append(" hint=\"").append(hint).append('"');
         if (kind.equals("check") || kind.equals("switch") || kind.equals("radio")) b.append(checked ? " (on)" : " (off)");
         if (bg != null && (bg.color >>> 24) != 0) b.append(" bg=#").append(Integer.toHexString(bg.color));
-        if (image != null) b.append(" img=").append(new File(image).getName());
+        if (image != null) b.append(" img=").append(new File(image).getName()).append(imageTint == 0 ? "" : " tint=#" + Integer.toHexString(imageTint));
+        if (ownerDraws) b.append(" drawn");
         if (alpha < 1) b.append(" alpha=").append(alpha);
         if (sx != 0 || sy != 0) b.append(" scrolled=").append(sx).append(',').append(sy);
         if (scaleX != 1 || scaleY != 1 || rot != 0) b.append(" transform=").append(scaleX).append('/').append(scaleY).append('/').append(rot);
         b.append('\n');
+        if (kind.equals("canvas") && owner != null && owner.getClass().getName().endsWith("AndroidComposeView")) ComposeDump.dump(owner, b, depth + 1);
         for (HNode k : children()) k.dump(b, depth + 1);
     }
     static Color c(int argb) { return new Color(argb, true); }
@@ -42,15 +44,40 @@ final class HNode extends Node {
         if (alpha < 1) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
         if (scaleX != 1 || scaleY != 1 || rot != 0) { g.translate(w / 2.0, h / 2.0); g.rotate(Math.toRadians(rot)); g.scale(scaleX, scaleY); g.translate(-w / 2.0, -h / 2.0); }
         Painter.paint(this, new AwtCanvas(g, be), be.density(), false);
-        if ((kind.equals("canvas") || kind.equals("surface")) && owner != null) owner.lab$drawNative(new AwtCanvas(g, be));
+        if ((kind.equals("canvas") || kind.equals("surface") || ownerDraws) && owner != null) owner.lab$drawNative(new AwtCanvas(g, be));
         Shape clip = g.getClip();
         if (kind.equals("scroll") || kind.equals("hscroll")) g.clipRect(0, 0, w, h);
         g.translate(-sx, -sy);
         for (HNode k : children()) k.paint(g, be);
         g.dispose();
     }
-    static void drawImage(Graphics2D g, String path, int x, int y, int w, int h) {
-        try { BufferedImage i = javax.imageio.ImageIO.read(new File(path)); if (i != null) g.drawImage(i, x, y, w, h, null); }
-        catch (Exception e) { }
+    /** decoded images, and their tinted copies, kept like UIKit's image cache (a file is read once, a tint made once) */
+    private static final Map<String, BufferedImage> IMAGES = new LinkedHashMap<String, BufferedImage>(64, 0.75f, true) {
+        protected boolean removeEldestEntry(Map.Entry<String, BufferedImage> e) { return size() > 256; }
+    };
+    static BufferedImage image(String path, int tint) {
+        String key = tint == 0 ? path : path + "#" + Integer.toHexString(tint);
+        if (IMAGES.containsKey(key)) return IMAGES.get(key);
+        BufferedImage i = null;
+        if (tint == 0) { try { i = javax.imageio.ImageIO.read(new File(path)); } catch (Exception e) { } }
+        else {
+            BufferedImage src = image(path, 0);
+            if (src != null) {   // SRC_IN: the tint's colour, the image's alpha times the tint's
+                i = new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_ARGB);
+                int rgb = tint & 0xFFFFFF, ta = tint >>> 24;
+                for (int yy = 0; yy < src.getHeight(); yy++) for (int xx = 0; xx < src.getWidth(); xx++)
+                    i.setRGB(xx, yy, (((src.getRGB(xx, yy) >>> 24) * ta / 255) << 24) | rgb);
+            }
+        }
+        IMAGES.put(key, i);
+        return i;
+    }
+    static void drawImage(Graphics2D g, String path, int x, int y, int w, int h, int alpha, int tint) {
+        BufferedImage i = image(path, tint); if (i == null) return;
+        if (alpha >= 255) { g.drawImage(i, x, y, w, h, null); return; }
+        Composite was = g.getComposite();
+        float base = was instanceof AlphaComposite ? ((AlphaComposite) was).getAlpha() : 1f;
+        g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, base * alpha / 255f));
+        g.drawImage(i, x, y, w, h, null); g.setComposite(was);
     }
 }

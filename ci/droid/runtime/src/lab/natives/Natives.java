@@ -1,0 +1,23 @@
+package lab.natives;
+
+/**
+ * Native code an app's own Java calls through JNI, done in Java over what iPhone has. At prep, NativeFix gives every
+ * native method of an app class C a body that calls lab.natives.C_with_underscores (same name; an instance method
+ * passes the object first), when that class is here. Calls to System.loadLibrary and System.load go through
+ * {@link #loadLibrary} and {@link #load}, which skip the libraries those classes stand in for.
+ */
+public final class Natives {
+    private Natives() {}
+    /** library names (as passed to System.loadLibrary) whose native methods are all stood in for here */
+    private static final String[] BRIDGED = { "sqliteJni" };
+    public static boolean bridged(String lib) {
+        if (lib == null) return false;
+        String n = lib; int s = n.lastIndexOf('/'); if (s >= 0) n = n.substring(s + 1);
+        if (n.startsWith("lib")) n = n.substring(3);
+        int d = n.indexOf('.'); if (d >= 0) n = n.substring(0, d);
+        for (String b : BRIDGED) if (b.equals(n)) return true;
+        return false;
+    }
+    public static void loadLibrary(String lib) { if (!bridged(lib)) System.loadLibrary(lib); }
+    public static void load(String path) { if (!bridged(path)) System.load(path); }
+}

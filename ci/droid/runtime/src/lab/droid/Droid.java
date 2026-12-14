@@ -30,9 +30,16 @@ public final class Droid {
     public static final List<Activity> stack = new ArrayList<Activity>();
     /** the whole screen: the top activity's window, then overlays (dialogs, toasts) */
     public static FrameLayout screen;
+    /** the one view that has focus, as Android's focused view in the top window */
+    public static android.view.View focused;
     static boolean layoutPending;
     private static final Set<String> loggedOnce = new HashSet<String>();
 
+    /** the app's System.exit (lab.Compat sends it here): an iPhone app can't quit itself, so it keeps running. A non-zero
+     *  code is an app that gives up after an error (ACRA exits with 10 once it has caught one), so it counts as a crash. */
+    public static void appExit(int code) {
+        log((code != 0 ? "droid-crash: " : "droid: ") + "the app asked to quit (System.exit(" + code + ")); an iPhone app can't quit itself, so it keeps running");
+    }
     /** The app's own APK as Android apps see it: droid/base.apk when the converter kept one (apps with native code read
      *  their assets from it as a zip), otherwise the bundle folder. */
     public static String apkPath() {
@@ -49,20 +56,28 @@ public final class Droid {
         if (b.isMainThread()) android.os.Looper.lab$main(Thread.currentThread());
         res = Res.load(new File(b.bundleDir(), "res.json"));
         res.density = b.density();
+        KeyStoreProvider.install();   // "AndroidKeyStore" for apps that keep their keys there
         log("droid: start " + res.pkg + " density " + res.density + " screen " + b.screenWidth() + "x" + b.screenHeight());
         guard("application", new Runnable() { public void run() {
             String an = Res.str(res.manifest.get("application"));
             Application a = null;
-            if (an != null) try { a = (Application) Class.forName(an).newInstance(); } catch (Throwable t) { StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw)); log("droid: application class " + an + " failed: " + sw); }
+            if (an != null) try { a = (Application) Class.forName(an).newInstance(); } catch (Throwable t) { report("Application " + an, t); }
             app = a != null ? a : new Application();
         }});
         if (app == null) app = new Application();
         try { android.content.Context.lab$linkObbs(res.pkg); } catch (Throwable t) { log("droid: OBB links: " + t); }
+        android.app.ActivityThread.lab$app(app);
+        guard("Application.attachBaseContext", new Runnable() { public void run() { app.lab$attach(); } });
+        // Android always has a default handler (it logs and ends the process); apps wrap it and fail on null
+        if (Thread.getDefaultUncaughtExceptionHandler() == null) Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            public void uncaughtException(Thread t, Throwable e) { report("uncaught on " + t.getName(), e); }
+        });
         startProviders();
         Extensions.startAll((java.util.List<Object>) res.xml.get("extensions"));
         screen = new FrameLayout(app);
         screen.setBackgroundColor(0xFFFFFFFF);
         be.setRoot(screen.nv());
+        screen.lab$attachRoot(true);   // the display: a window is attached when it is added (an activity after onResume, a dialog at show) and detached when taken off
         be.setOnBack(new Runnable() { public void run() { back(); } });
         guard("Application.onCreate", new Runnable() { public void run() { app.onCreate(); } });
         Intent i = new Intent();
@@ -119,6 +134,7 @@ public final class Droid {
     public static void launch(final Intent intent, final int requestCode, final Activity from) {
         String cls = intent.getComponent() == null ? null : intent.getComponent().getClassName();
         if (cls == null) {
+            if (Extensions.intent(intent, requestCode, from)) return;   // links to other apps, pickers, camera (lab.droid.links)
             String act = intent.getAction();
             // the app's own activity whose intent-filter names this action (apps often start their screens this way)
             String own = ownActivity(intent);
@@ -132,6 +148,15 @@ public final class Droid {
         }
         if (cls.startsWith(".")) cls = res.pkg + cls;
         final String name = cls;
+        // as Android, startActivity only queues the start: the caller's onCreate/onResume finish first, so a splash
+        // screen that starts the next screen and finishes is fully created before it is taken down
+        pendingLaunches++;
+        be.post(new Runnable() { public void run() { pendingLaunches--; create(name, intent, requestCode, from); } }, 0);
+    }
+    static RuntimeException rethrow(Throwable t) { if (t instanceof Error) throw (Error) t; return t instanceof RuntimeException ? (RuntimeException) t : new RuntimeException(t); }
+    static int pendingLaunches;
+    private static long[] relaunchTimes = new long[8]; private static int relaunchCount; private static boolean gaveUp;
+    static void create(final String name, final Intent intent, final int requestCode, final Activity from) {
         guard("start " + name, new Runnable() { public void run() {
             Activity a;
             try { a = (Activity) Class.forName(name).newInstance(); }
@@ -139,14 +164,28 @@ public final class Droid {
             Activity prev = top();
             if (prev != null && (intent.getFlags() & Intent.FLAG_ACTIVITY_CLEAR_TOP) == 0) prev.performPause();
             if ((intent.getFlags() & (Intent.FLAG_ACTIVITY_CLEAR_TASK)) != 0) {
-                for (Activity old : new ArrayList<Activity>(stack)) old.performDestroy();
+                for (final Activity old : new ArrayList<Activity>(stack)) guard("destroy " + old.getClass().getName(), new Runnable() { public void run() { old.performDestroy(); } });
                 stack.clear();
             }
             a.attach(app, intent, from, requestCode);
             stack.add(a);
-            show(a);
-            a.performCreate();
+            // as Android, the window goes on screen after onResume (handleResumeActivity adds it), so the views it holds
+            // are attached then, not while onCreate is still filling them in. A screen whose onCreate failed is still
+            // shown, with the error over it.
+            Throwable failed = null;
+            try { a.performCreate(); } catch (Throwable t) { failed = t; }
+            // the report names onCreate's own error, not one that showing the half-made screen then ran into
+            try { if (!a.isFinishing() && top() == a && a.windowView().getParent() != screen) show(a); }
+            catch (Throwable t) { if (failed == null) throw rethrow(t); failed.addSuppressed(t); }
+            if (failed != null) throw rethrow(failed);
         }});
+        // Android lays a new screen out in its first traversal, straight after onResume and before the work the screen
+        // posted while starting (a barrier on the main queue holds that work back). Compose apps rely on it: an effect
+        // started from setContent (Wallflow handing its intent to NavController) finds the NavHost's graph already set.
+        if (pendingLaunches == 0 && layoutPending()) { Activity n = top(); if (n != null && n.windowView().getParent() == screen) Frames.frame(); }
+        // if the new screen failed to start, the one under it stays usable
+        final Activity t = top();
+        if (pendingLaunches == 0 && t != null && t.windowView().getParent() != screen) { show(t); guard("resume", new Runnable() { public void run() { t.performResume(); } }); }
     }
 
     /** remove a finished activity and go back to the one under it */
@@ -158,13 +197,19 @@ public final class Droid {
         if (!wasTop) return;
         final Activity under = top();
         if (under == null) {   // iPhone apps don't quit: start again from the launcher
+            if (pendingLaunches > 0 || gaveUp) return;   // the next screen is already on its way
+            long now = System.currentTimeMillis();
+            relaunchTimes[relaunchCount++ % relaunchTimes.length] = now;
+            if (relaunchCount >= relaunchTimes.length && now - relaunchTimes[relaunchCount % relaunchTimes.length] < 10000) {
+                gaveUp = true; log("droid-crash: the app closed its first screen " + relaunchTimes.length + " times in a row at launch; not restarting it again"); return;
+            }
             Intent i = new Intent(); i.setComponent(new ComponentName(res.pkg, Res.str(res.manifest.get("launcher"))));
             launch(i, -1, null); return;
         }
-        show(under);
+        if (pendingLaunches == 0) show(under);
         if (a.requestCode() >= 0 && a.caller() == under)
             guard("onActivityResult", new Runnable() { public void run() { under.deliverResult(a.requestCode(), a.resultCode(), a.resultData()); } });
-        guard("resume", new Runnable() { public void run() { under.performResume(); } });
+        if (pendingLaunches == 0) guard("resume", new Runnable() { public void run() { under.performResume(); } });
     }
 
     static void show(Activity a) {
@@ -180,14 +225,31 @@ public final class Droid {
     public static void addOverlay(View v, FrameLayout.LayoutParams lp) { v.setTag("overlay"); screen.addView(v, lp); requestLayout(); }
     public static void removeOverlay(View v) { if (v.getParent() == screen) screen.removeView(v); requestLayout(); }
 
+    /** smoothness counters (read by the headless bench): layout passes, their time, and views measured */
+    public static int layoutPasses, measures; public static long layoutNs, layoutNsMax;
+    /** set by the headless bench only: counts where layout requests come from (null in apps, so it costs nothing) */
+    public static java.util.Map<String, Integer> layoutTrace;
     /** layout at most once per frame, at the display's refresh like Android's traversal (apps that request layout from
      *  layout callbacks can't spin) */
     public static void requestLayout() {
         if (layoutPending || be == null) return;
         layoutPending = true;
+        if (layoutTrace != null) traceLayout();
         Frames.layout();
     }
+    private static void traceLayout() {
+        StringBuilder k = new StringBuilder(); int n = 0;
+        for (StackTraceElement e : new Throwable().getStackTrace()) {
+            String c = e.getClassName();
+            if (c.equals("lab.droid.Droid") || (e.getMethodName().equals("requestLayout") && n == 0)) continue;
+            if (k.length() > 0) k.append(" < "); k.append(c.substring(c.lastIndexOf('.') + 1)).append('.').append(e.getMethodName());
+            if (++n == 5) break;
+        }
+        String key = k.toString(); Integer v = layoutTrace.get(key); layoutTrace.put(key, v == null ? 1 : v + 1);
+    }
     public static boolean layoutPending() { return layoutPending; }
+    /** inside layoutNow (views being measured in it absorb their own layout requests, as on Android) */
+    public static int inLayoutPass;
     /** views measured for the first time in this layout pass */
     public static int freshMeasures;
     /** this pass measures twice (a new window): new views mark their path to be measured again */
@@ -230,6 +292,8 @@ public final class Droid {
         layoutPending = false; layouts++;
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();
+        long t0 = System.nanoTime();
+        inLayoutPass++;
         try {
             freshMeasures = 0;
             boolean newWindow = false;   // an activity's or dialog's root, shown for the first time
@@ -245,6 +309,8 @@ public final class Droid {
             screen.layout(0, 0, w, h);
             android.view.ViewTreeObserver.lab$afterLayout();
         } catch (Throwable t) { report("layout", t); }
+        finally { inLayoutPass--; }
+        long dt = System.nanoTime() - t0; layoutPasses++; layoutNs += dt; if (dt > layoutNsMax) layoutNsMax = dt;
     }
 
     public static void runOnMain(Runnable r) { if (be.isMainThread()) r.run(); else be.post(r, 0); }

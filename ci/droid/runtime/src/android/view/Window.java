@@ -69,16 +69,30 @@ public class Window {
             @Override public boolean dispatchTouchEvent(MotionEvent e) { return mCallback != null ? mCallback.dispatchTouchEvent(e) : super.dispatchTouchEvent(e); }
         };
         mDecor.setId(0x01020002 + 0x10);
-        int bg = Droid.res.colorOf(Droid.res.themeAttr("windowBackground"));
-        Object wb = Droid.res.resolve(Droid.res.themeAttr("windowBackground"));
-        if (wb instanceof String && (((String) wb).startsWith("@drawable/") || ((String) wb).startsWith("@mipmap/"))) mDecor.setBackground(Drawables.from((String) wb));
-        else mDecor.setBackgroundColor(bg == 0 ? 0xFFFAFAFA : bg);
+        lab$themeBackground();
         mFrame = new LinearLayout(context); mFrame.setOrientation(LinearLayout.VERTICAL);
         mContent = new FrameLayout(context); mContent.setId(ID_ANDROID_CONTENT);
         mFrame.addView(mContent, new LinearLayout.LayoutParams(-1, 0, 1));
         mDecor.addView(mFrame, new FrameLayout.LayoutParams(-1, -1));
+        lab$themeBars();
+    }
+    private boolean mBgByApp, mStatusByApp;
+    /** the decor's background from the theme's windowBackground */
+    private void lab$themeBackground() {
+        int bg = Droid.res.colorOf(Droid.res.themeAttr("windowBackground"));
+        Object wb = Droid.res.resolve(Droid.res.themeAttr("windowBackground"));
+        if (wb instanceof String && (((String) wb).startsWith("@drawable/") || ((String) wb).startsWith("@mipmap/"))) mDecor.setBackground(Drawables.from((String) wb));
+        else mDecor.setBackgroundColor(bg == 0 ? 0xFFFAFAFA : bg);
+    }
+    private void lab$themeBars() {
         mStatusColor = Droid.res.colorOf(Droid.res.themeAttr("statusBarColor"));
         if (mStatusColor == 0) mStatusColor = Droid.res.colorOf(Droid.res.themeAttr("colorPrimaryDark"));
+    }
+    /** the activity switched theme before its content (a splash theme swapped for the app's): the window follows, as
+     *  Android's window takes its background and bar colours from the theme when the decor is made */
+    public void lab$themeChanged() {
+        if (!mBgByApp) lab$themeBackground();
+        if (!mStatusByApp) { lab$themeBars(); Droid.be.post(new Runnable() { public void run() { lab$systemBars(); } }, 0); }
     }
 
     // ---- action bar ----
@@ -199,10 +213,13 @@ public class Window {
     public void setContentView(View view) { setContentView(view, new ViewGroup.LayoutParams(-1, -1)); }
     public void setContentView(View view, ViewGroup.LayoutParams params) { mContent.removeAllViews(); if (view.getParent() != null) ((ViewGroup) view.getParent()).removeView(view); mContent.addView(view, params); lab$changed(); }
     public void addContentView(View view, ViewGroup.LayoutParams params) { mContent.addView(view, params); lab$changed(); }
-    void lab$changed() { if (mDecor.isAttachedToWindow()) return; mDecor.lab$attachRoot(true); }
+    /** as Android, content set before the window is shown is not attached yet: its views get onAttachedToWindow when
+     *  the window goes on screen (after onResume for an activity, at show for a dialog). Lawnchair's Workspace reads a
+     *  field in onAttachedToWindow that its onCreate sets after setContentView. */
+    void lab$changed() {}
     public <T extends View> T findViewById(int id) { return mDecor.findViewById(id); }
     public final <T extends View> T requireViewById(int id) { T v = findViewById(id); if (v == null) throw new IllegalArgumentException("ID does not reference a View inside this Window"); return v; }
-    public View getDecorView() { if (!mDecor.isAttachedToWindow()) mDecor.lab$attachRoot(true); return mDecor; }
+    public View getDecorView() { return mDecor; }
     public View peekDecorView() { return mDecor; }
     public LayoutInflater getLayoutInflater() { if (mInflater == null) mInflater = LayoutInflater.from(mContext); return mInflater; }
     public final Context getContext() { return mContext; }
@@ -210,7 +227,7 @@ public class Window {
     public final Callback getCallback() { return mCallback; }
     public void setTitle(CharSequence title) { if (mTitleView != null) mTitleView.setText(title); }
     public void setTitleColor(int c) { if (mTitleView != null) mTitleView.setTextColor(c); }
-    public View getCurrentFocus() { return null; }
+    public View getCurrentFocus() { return lab.droid.Droid.focused; }
     public boolean requestFeature(int featureId) {
         mFeatures.add(featureId);
         if (featureId == FEATURE_NO_TITLE) lab$setActionBarVisible(false);
@@ -247,7 +264,7 @@ public class Window {
     public void setSoftInputMode(int mode) { mAttrs.softInputMode = mode; }
     public void setElevation(float e) {}
     public void setClipToOutline(boolean c) {}
-    public void setStatusBarColor(int c) { mStatusColor = c; Droid.be.post(new Runnable() { public void run() { lab$systemBars(); } }, 0); }
+    public void setStatusBarColor(int c) { mStatusByApp = true; mStatusColor = c; Droid.be.post(new Runnable() { public void run() { lab$systemBars(); } }, 0); }
     public int getStatusBarColor() { return mStatusColor; }
     public void setNavigationBarColor(int c) { mNavColor = c; }
     public int getNavigationBarColor() { return mNavColor; }
@@ -255,8 +272,8 @@ public class Window {
     public void setStatusBarContrastEnforced(boolean e) {}
     public void setNavigationBarContrastEnforced(boolean e) {}
     public void setDecorFitsSystemWindows(boolean f) {}
-    public void setBackgroundDrawable(Drawable d) { mDecor.setBackground(d); }
-    public void setBackgroundDrawableResource(int resId) { mDecor.setBackground(resId == 0 ? null : mContext.getResources().getDrawable(resId)); }
+    public void setBackgroundDrawable(Drawable d) { mBgByApp = true; mDecor.setBackground(d); }
+    public void setBackgroundDrawableResource(int resId) { mBgByApp = true; mDecor.setBackground(resId == 0 ? null : mContext.getResources().getDrawable(resId)); }
     public void setLocalFocus(boolean has, boolean inTouch) {}
     public void takeKeyEvents(boolean get) {}
     public void setAllowEnterTransitionOverlap(boolean a) {}

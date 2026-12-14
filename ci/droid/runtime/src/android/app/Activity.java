@@ -52,7 +52,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         super.setTheme(resid);
         { String[] tn = Droid.res.name(resid); if (tn != null) Droid.res.activityTheme = tn[1]; }
         String[] n = Droid.res.name(resid);
-        if (mWindow != null && n != null && !lab$contentSet) mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1]));
+        if (mWindow != null && n != null && !lab$contentSet) { mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1])); mWindow.lab$themeChanged(); }
     }
     Map<String, Object> lab$info() { return Res.map(Res.map(Droid.res.manifest.get("activities")).get(getClass().getName())); }
     boolean lab$wantsActionBar(String theme) {
@@ -76,25 +76,30 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     /** Back from the system (left-edge swipe): Android 13+ callbacks first, else onBackPressed */
     public final void lab$back() { Dialog d = Dialog.lab$top(this); if (d != null) { d.lab$back(); return; } if (!mBackDispatcher.lab$dispatch()) onBackPressed(); }
     public final void performCreate() {
-        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, null);
-        onCreate(null);
+        Bundle saved = sRecreateState.remove(mIntent);
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, saved);
+        onCreate(saved);
         mCreated = true;
-        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityCreated(this, null);
-        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostCreated(this, null);
+        lab$dispatchCreated();
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostCreated(this, saved);
         if (mFinished) return;
-        onPostCreate(null);
+        if (saved != null) { lab$start(); if (mFinished) return; onRestoreInstanceState(saved); }
+        onPostCreate(saved);
         performResume();
         lab$buildMenu();
     }
+    private void lab$start() {
+        if (mFinished || mStarted) return;
+        if (mCreated && mWasStopped) onRestart();
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreStarted(this);
+        onStart(); mStarted = true;
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityStarted(this);
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostStarted(this);
+    }
     public final void performResume() {
         if (mFinished || mResumed) return;
-        if (!mStarted) {
-            if (mCreated && mStarted == false && mWasStopped) onRestart();
-            for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreStarted(this);
-            onStart(); mStarted = true;
-            for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityStarted(this);
-            for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostStarted(this);
-        }
+        lab$start();
+        if (mFinished) return;
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreResumed(this);
         onResume(); mResumed = true;
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityResumed(this);
@@ -140,7 +145,14 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void unregisterActivityLifecycleCallbacks(Application.ActivityLifecycleCallbacks c) { mCallbacks.remove(c); }
 
     // ---- lifecycle methods apps override ----
-    protected void onCreate(Bundle savedInstanceState) { }
+    /** Android tells the Application's callbacks from inside Activity.onCreate, so when an app's onCreate calls super
+     *  the callbacks have run (Nextcloud injects the activity's fields there, then uses them in the rest of onCreate) */
+    protected void onCreate(Bundle savedInstanceState) { lab$dispatchCreated(); }
+    private boolean mCreatedDispatched;
+    private void lab$dispatchCreated() {
+        if (mCreatedDispatched) return; mCreatedDispatched = true;
+        for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityCreated(this, null);
+    }
     public void onCreate(Bundle savedInstanceState, PersistableBundle persistentState) { onCreate(savedInstanceState); }
     protected void onPostCreate(Bundle savedInstanceState) { }
     protected void onStart() { }
@@ -153,6 +165,8 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     protected void onSaveInstanceState(Bundle outState) { }
     protected void onRestoreInstanceState(Bundle savedInstanceState) { }
     protected void onNewIntent(Intent intent) { }
+    /** (lab) deliver a new intent to this running activity, as a singleTop launch does */
+    public final void lab$newIntent(final Intent intent) { lab.droid.Droid.guard("onNewIntent", new Runnable() { public void run() { onNewIntent(intent); } }); }
     protected void onActivityResult(int requestCode, int resultCode, Intent data) { }
     public void onActivityReenter(int resultCode, Intent data) { }
     public void onConfigurationChanged(Configuration c) { }
@@ -182,7 +196,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public WindowManager getWindowManager() { return (WindowManager) getSystemService(WINDOW_SERVICE); }
     public LayoutInflater getLayoutInflater() { return mWindow.getLayoutInflater(); }
     public MenuInflater getMenuInflater() { return new MenuInflater(this); }
-    public View getCurrentFocus() { return null; }
+    public View getCurrentFocus() { return lab.droid.Droid.focused; }
     public final boolean requestWindowFeature(int featureId) { return mWindow.requestFeature(featureId); }
     public ActionBar getActionBar() { if (mActionBar == null && mWindow.lab$actionBarVisible()) mActionBar = new ActionBar(this, mWindow); return mActionBar; }
     public void setActionBar(Toolbar toolbar) { Droid.missing("Activity.setActionBar(Toolbar)"); }
@@ -212,6 +226,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void setDefaultKeyMode(int m) { }
     public void setFinishOnTouchOutside(boolean f) { }
     public void setShowWhenLocked(boolean s) { }
+    public void setRecentsScreenshotEnabled(boolean e) {}
     public void setTurnScreenOn(boolean t) { }
     public void setTaskDescription(ActivityManager.TaskDescription d) { }
     public void reportFullyDrawn() { }
@@ -227,21 +242,70 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void overrideActivityTransition(int type, int enter, int exit) { }
     public void postponeEnterTransition() { }
     public void startPostponedEnterTransition() { }
-    public void recreate() { Intent i = new Intent(mIntent); finish(); Droid.launch(i, -1, null); }
+    // as Android, recreate() hands the new copy the old one's saved state, so apps that only set things up when
+    // savedInstanceState is null (or that call recreate() after a theme change) don't loop; a screen that still
+    // rebuilds itself over and over is stopped, since on a phone that would freeze it
+    private static final java.util.Map<Intent, Bundle> sRecreateState = new java.util.IdentityHashMap<Intent, Bundle>();
+    private static final long[] sRecreateTimes = new long[8]; private static int sRecreateCount;
+    public void recreate() {
+        if (mFinished) return;
+        long now = System.currentTimeMillis();
+        sRecreateTimes[sRecreateCount++ % sRecreateTimes.length] = now;
+        if (sRecreateCount >= sRecreateTimes.length && now - sRecreateTimes[sRecreateCount % sRecreateTimes.length] < 10000) {
+            // name who asked for the rebuild (the first callers outside this method), so the cause can be found from the log
+            StringBuilder by = new StringBuilder();
+            StackTraceElement[] st = new Throwable().getStackTrace();
+            for (int k = 1, n = 0; k < st.length && n < 4; k++, n++) by.append(n == 0 ? "" : " < ").append(st[k].getClassName()).append('.').append(st[k].getMethodName());
+            Droid.log("droid-crash: " + getClass().getName() + " rebuilt itself (recreate) " + sRecreateTimes.length + " times in 10 s; not rebuilding it again (asked by " + by + ")");
+            sRecreateCount = 0; return;
+        }
+        Intent i = new Intent(mIntent);
+        Bundle state = new Bundle();
+        try { onSaveInstanceState(state); } catch (Throwable t) { Droid.log("droid-missing: saving state for recreate: " + t); state = new Bundle(); }
+        sRecreateState.put(i, state);
+        // the new copy is queued before this one finishes, so the stack never looks empty (which started the app's
+        // first screen again, on top of the rebuilt one)
+        Droid.launch(i, -1, null); finish();
+    }
 
     // ---- starting and finishing ----
-    @Override public void startActivity(Intent intent) { startActivityForResult(intent, -1); }
-    @Override public void startActivity(Intent intent, Bundle options) { startActivity(intent); }
-    public void startActivityForResult(Intent intent, int requestCode) { Droid.launch(intent, requestCode, this); }
-    public void startActivityForResult(Intent intent, int requestCode, Bundle options) { startActivityForResult(intent, requestCode); }
+    // the same chain of calls as Android's Activity, so an app's override of any one of them sees what it would there
+    @Override public void startActivity(Intent intent) { startActivity(intent, null); }
+    @Override public void startActivity(Intent intent, Bundle options) { startActivityForResult(intent, -1, options); }
+    public void startActivityForResult(Intent intent, int requestCode) { startActivityForResult(intent, requestCode, null); }
+    public void startActivityForResult(Intent intent, int requestCode, Bundle options) { Droid.launch(intent, requestCode, this); }
     public boolean startActivityIfNeeded(Intent intent, int requestCode) { startActivityForResult(intent, requestCode); return true; }
     public void startActivityFromChild(Activity child, Intent intent, int requestCode) { startActivityForResult(intent, requestCode); }
-    public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra) { Droid.missing("startIntentSenderForResult"); }
+    public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra) {
+        PendingIntent p = s == null ? null : s.lab$pending;
+        if (p == null) { Droid.missing("startIntentSenderForResult (no target)"); return; }
+        if (p.isActivity()) startActivityForResult(p.lab$filled(fill), requestCode);
+        else try { p.send(this, 0, fill); } catch (PendingIntent.CanceledException e) {}
+    }
+    public void startIntentSenderForResult(IntentSender s, int requestCode, Intent fill, int mask, int values, int extra, Bundle options) { startIntentSenderForResult(s, requestCode, fill, mask, values, extra); }
     public final void setResult(int resultCode) { mResultCode = resultCode; mResultData = null; }
     public final void setResult(int resultCode, Intent data) { mResultCode = resultCode; mResultData = data; }
     // as Android, the destroy is queued: a finish() inside onCreate (splash screens) lands after create has completed,
     // so AndroidX's lifecycle has reached CREATED before it is taken down
     public void finish() { if (mFinished) return; mFinished = true; Droid.be.post(new Runnable() { public void run() { Droid.finished(Activity.this); } }, 0); }
+    private android.window.SplashScreen mSplash;
+    /** Android 12's splash screen: iOS shows its own launch screen, so a listener hears the exit once the first screen is up */
+    public final android.window.SplashScreen getSplashScreen() {
+        if (mSplash == null) mSplash = new android.window.SplashScreen() {
+            android.window.SplashScreen.OnExitAnimationListener l;
+            public void setOnExitAnimationListener(final android.window.SplashScreen.OnExitAnimationListener listener) {
+                l = listener;
+                Droid.be.post(new Runnable() { public void run() {
+                    if (l != listener || mFinished) return;
+                    final android.window.SplashScreenView v = new android.window.SplashScreenView(Activity.this);
+                    Droid.guard("splash screen exit", new Runnable() { public void run() { listener.onSplashScreenExit(v); } });
+                } }, 100);
+            }
+            public void clearOnExitAnimationListener() { l = null; }
+            public void setSplashScreenTheme(int themeId) {}
+        };
+        return mSplash;
+    }
     public void finishAffinity() { for (Activity a : new ArrayList<Activity>(Droid.stack)) a.finish(); }
     public void finishAndRemoveTask() { finishAffinity(); }
     public void finishAfterTransition() { finish(); }
@@ -258,11 +322,9 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
 
     // ---- permissions ----
     public final void requestPermissions(final String[] permissions, final int requestCode) {
-        Droid.be.post(new Runnable() { public void run() {
-            final int[] res = new int[permissions.length];
-            for (int i = 0; i < permissions.length; i++) res[i] = Permissions.granted(permissions[i]) ? 0 : -1;
+        Permissions.request(permissions, new Permissions.Result() { public void done(final int[] res) {
             Droid.guard("onRequestPermissionsResult", new Runnable() { public void run() { onRequestPermissionsResult(requestCode, permissions, res); } });
-        }}, 0);
+        }});
     }
     public boolean shouldShowRequestPermissionRationale(String permission) { return false; }
 

@@ -6,6 +6,8 @@ import java.util.*;
 public class BaseBundle {
     final LinkedHashMap<String, Object> mMap = new LinkedHashMap<String, Object>();
     BaseBundle() {}
+    /** any value, as it is (the runtime's own framework classes that are parcelled as a Bundle on Android) */
+    public void lab$putAny(String k, Object v) { mMap.put(k, v); }
     public int size() { return mMap.size(); }
     public boolean isEmpty() { return mMap.isEmpty(); }
     public void clear() { mMap.clear(); }

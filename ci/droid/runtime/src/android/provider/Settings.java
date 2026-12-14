@@ -97,6 +97,7 @@ public final class Settings {
 
     public static final class Secure extends NameValueTable {
         public static final Uri CONTENT_URI = Uri.parse("content://settings/secure");
+        public static final String TTS_DEFAULT_RATE = "tts_default_rate", TTS_DEFAULT_PITCH = "tts_default_pitch";
         public static final String ANDROID_ID = "android_id", ACCESSIBILITY_ENABLED = "accessibility_enabled", ENABLED_ACCESSIBILITY_SERVICES = "enabled_accessibility_services",
             DEFAULT_INPUT_METHOD = "default_input_method", ENABLED_INPUT_METHODS = "enabled_input_methods", LOCATION_MODE = "location_mode", SKIP_FIRST_USE_HINTS = "skip_first_use_hints",
             TOUCH_EXPLORATION_ENABLED = "touch_exploration_enabled", ALLOW_MOCK_LOCATION = "mock_location", INSTALL_NON_MARKET_APPS = "install_non_market_apps",

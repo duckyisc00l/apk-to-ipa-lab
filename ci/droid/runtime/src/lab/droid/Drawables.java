@@ -16,11 +16,37 @@ public final class Drawables {
         return g;
     }
 
+    /** the theme (style name) a drawable is being loaded for: icons whose colour is a theme attribute take it from here */
+    private static final ThreadLocal<String> THEME = new ThreadLocal<String>();
+    /** like from(ref), for a context with this theme style (null: the app's theme) */
+    public static Drawable from(String ref, String themeStyle) {
+        if (themeStyle == null) return from(ref);
+        String was = THEME.get(); THEME.set(themeStyle);
+        try { return from(ref); } finally { THEME.set(was); }
+    }
+    /** a colour reference resolved in a theme: ?attr chains look in the theme's style first, then the app's theme */
+    public static int themeColor(String ref, String themeStyle) {
+        Object v = ref;
+        for (int i = 0; i < 12 && v instanceof String && ((String) v).startsWith("?"); i++) {
+            String s = (String) v, an = s.substring(s.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", "");
+            Object n = themeStyle == null ? null : Droid.res.styleItem(themeStyle, an, 0);
+            if (n == null) n = Droid.res.themeAttr(an);
+            if (n == null) return 0;
+            v = n;
+        }
+        return Droid.res.colorOf(v);
+    }
+
     /** "@drawable/x", "@mipmap/x", "@color/x", "#rrggbb", "?attr/x" -> a new Drawable (null for @null) */
     public static Drawable from(String ref) {
         if (ref == null) return null;
         Object r = Droid.res.resolve(ref);
-        if (r == null) return null;
+        if (r == null) {
+            // a platform drawable the app's resources don't carry, named directly or through a theme attribute
+            String t = ref;
+            for (int i = 0; i < 8 && t != null && t.startsWith("?"); i++) { Object o = Droid.res.themeAttr(t.substring(t.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", "")); t = o == null ? null : o.toString(); }
+            return t != null && t.startsWith("@android:drawable/") ? platform(t) : null;
+        }
         String s = r.toString();
         if (s.startsWith("#")) return new ColorDrawable(Res.parseColor(s));
         if (s.startsWith("@") && s.contains("/")) {
@@ -29,11 +55,20 @@ public final class Drawables {
             Object e = Droid.res.drawable(name);
             if (e != null) return fromEntry(e);
             if (type.equals("color")) return new ColorDrawable(Droid.res.colorOf(s));
-            if (s.startsWith("@android:")) return null;
-            Droid.missing("drawable " + s);
+            if (s.startsWith("@android:")) return platform(s);
+            // say what the build knew of the name (an alias in values, or nothing), so the next round shows why
+            java.util.Map<String, Object> vals = Droid.res.values.get(type); Object alias = vals == null ? null : vals.get(name);
+            Droid.missing("drawable " + s + (s.equals(ref) ? "" : " (from " + ref + ")") + (alias != null ? " = " + alias : " (not in the build)"));
             return null;
         }
         return null;
+    }
+    /** the platform's own drawables always exist on Android, and apps read their size (a list divider's height):
+     *  dividers are a thin line in the light theme's divider colour */
+    static Drawable platform(String s) {
+        String name = s.substring(s.indexOf('/') + 1);
+        if (name.contains("divider")) { android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setColor(0x1F000000); int px = Math.max(1, Math.round(Droid.res.density() * 0.5f)); g.setSize(px, px); return g; }
+        return null;   // others as before: callers put their own default in (a progress bar's track, a selector)
     }
     @SuppressWarnings("unchecked")
     static Drawable fromEntry(Object e) {
@@ -48,6 +83,9 @@ public final class Drawables {
             float bucket = m.get("d") == null ? Droid.res.density() : ((Number) m.get("d")).floatValue();
             float scale = bucket <= 0 ? 1 : Droid.res.density() / bucket;
             Drawable img = new BitmapDrawable(null, Bitmap.lab$file(path, Math.max(1, Math.round(wh[0] * scale)), Math.max(1, Math.round(wh[1] * scale))));
+            // an icon drawn in a theme colour (?attr/colorControlNormal): drawn white at build time, tinted here
+            Object tn = m.get("tint");
+            if (tn != null) { int c = themeColor(tn.toString(), THEME.get()); if (c == 0 && m.get("tintDefault") != null) c = Res.parseColor(m.get("tintDefault").toString()); img.setTint(c == 0 ? 0xDE000000 : c); }
             if (Boolean.TRUE.equals(m.get("animated"))) return new android.graphics.drawable.AnimatedVectorDrawable(img);
             return Boolean.TRUE.equals(m.get("vector")) ? new VectorDrawable(img) : img;
         }
@@ -84,7 +122,7 @@ public final class Drawables {
             return s;
         }
         if (tag.equals("layer-list") || tag.equals("transition")) {
-            List<Drawable> ls = new ArrayList<Drawable>(); List<int[]> ins = new ArrayList<int[]>(); List<Integer> ids = new ArrayList<Integer>();
+            List<Drawable> ls = new ArrayList<Drawable>(); List<int[]> ins = new ArrayList<int[]>(); List<Integer> ids = new ArrayList<Integer>(); List<int[]> geo = new ArrayList<int[]>();
             for (Map<String, Object> item : kids(t)) {
                 if (!"item".equals(item.get("tag"))) continue;
                 Map<String, Object> ia = attrs(item);
@@ -92,9 +130,10 @@ public final class Drawables {
                 ls.add(d);
                 ins.add(new int[]{ Math.round(Droid.res.dimen(nz(a(ia, "left"), a(ia, "start")))), Math.round(Droid.res.dimen(a(ia, "top"))), Math.round(Droid.res.dimen(nz(a(ia, "right"), a(ia, "end")))), Math.round(Droid.res.dimen(a(ia, "bottom"))) });
                 ids.add(Droid.res.refId(a(ia, "id")));
+                geo.add(new int[] { a(ia, "gravity") == null ? 0 : android.view.Gravity.lab$parse(a(ia, "gravity"), 0), a(ia, "width") == null ? -1 : Math.round(Droid.res.dimen(a(ia, "width"))), a(ia, "height") == null ? -1 : Math.round(Droid.res.dimen(a(ia, "height"))) });
             }
             LayerDrawable l = tag.equals("transition") ? new TransitionDrawable(ls.toArray(new Drawable[0])) : new LayerDrawable(ls.toArray(new Drawable[0]));
-            for (int i = 0; i < ins.size(); i++) { int[] x = ins.get(i); l.setLayerInset(i, x[0], x[1], x[2], x[3]); if (ids.get(i) != 0) l.setId(i, ids.get(i)); }
+            for (int i = 0; i < ins.size(); i++) { int[] x = ins.get(i); l.setLayerInset(i, x[0], x[1], x[2], x[3]); if (ids.get(i) != 0) l.setId(i, ids.get(i)); int[] g = geo.get(i); if (g[0] != 0) l.setLayerGravity(i, g[0]); if (g[1] >= 0 || g[2] >= 0) l.setLayerSize(i, g[1], g[2]); }
             return l;
         }
         if (tag.equals("inset")) {
@@ -103,9 +142,16 @@ public final class Drawables {
             return new InsetDrawable(d, nzi(a(at, "insetLeft"), all), nzi(a(at, "insetTop"), all), nzi(a(at, "insetRight"), all), nzi(a(at, "insetBottom"), all));
         }
         if (tag.equals("ripple")) {
-            Drawable content = null;
-            for (Map<String, Object> item : kids(t)) { if (!"item".equals(item.get("tag"))) continue; String id = a(attrs(item), "id"); if (id != null && id.contains("mask")) continue; content = itemDrawable(item); break; }
-            return new RippleDrawable(null, content, null);
+            // every item is a layer with its id, as Android's (apps find theirs by id); the mask item only shapes the ripple
+            RippleDrawable r = new RippleDrawable(null, null, null);
+            for (Map<String, Object> item : kids(t)) {
+                if (!"item".equals(item.get("tag"))) continue;
+                String id = a(attrs(item), "id"); int rid = Droid.res.refId(id);
+                Drawable d = itemDrawable(item); if (d == null) d = new ColorDrawable(0);
+                if (rid == 0x0102002e || id != null && id.endsWith("id/mask")) { r.lab$setMask(d); continue; }
+                int i = r.addLayer(d); if (rid != 0) r.setId(i, rid);
+            }
+            return r;
         }
         if (tag.equals("bitmap") || tag.equals("nine-patch")) return from(a(at, "src"));
         if (tag.equals("color")) return new ColorDrawable(Droid.res.colorOf(a(at, "color")));
@@ -121,9 +167,10 @@ public final class Drawables {
             return null;
         }
         if (tag.equals("adaptive-icon")) {
-            List<Drawable> ls = new ArrayList<Drawable>();
-            for (Map<String, Object> k : kids(t)) { Drawable d = itemDrawable(k); if (d != null) ls.add(d); }
-            return new LayerDrawable(ls.toArray(new Drawable[0]));
+            // background and foreground only: the monochrome layer is for themed icons, never drawn on top
+            Drawable bgd = null, fgd = null;
+            for (Map<String, Object> k : kids(t)) { Object kt = k.get("tag"); if ("background".equals(kt)) bgd = itemDrawable(k); else if ("foreground".equals(kt)) fgd = itemDrawable(k); }
+            return new android.graphics.drawable.AdaptiveIconDrawable(bgd, fgd);
         }
         if (tag.equals("vector") || tag.equals("animated-vector")) {
             Droid.missing("vector drawable that wasn't turned into an image at build time");

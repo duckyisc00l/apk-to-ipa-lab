@@ -8,6 +8,10 @@ import org.objectweb.asm.*;
  * the same arguments, and calls the superclass constructor on the subclass instance instead: fine for Android, not for
  * the JVM / MobiVM. With dex2jar keeping the NEW's class (ci/droid/d2j), the recovered code calls X.<init>(args) on a
  * class X that has no such constructor; this adds it back exactly as the source had it: X(args) { super(args); }.
+ * Also takes the static initialiser out of annotation types (Kotlin puts a Companion object there, as androidx.annotation
+ * does): MobiVM's annotation plugin treats every method of an annotation as a member and fails on <clinit>
+ * ("robovm: -1"). Reads of a field the initialiser copied from another class (Companion = Companion.$$INSTANCE) are
+ * pointed at that field instead, so the field keeps its value.
  *   java -cp asm.jar:. CtorFix <in.jar> <out.jar>
  */
 public class CtorFix {
@@ -16,6 +20,11 @@ public class CtorFix {
     static final Map<String, Set<String>> want = new TreeMap<String, Set<String>>();
     static final Set<String> ifaces = new HashSet<String>();
     static final Set<String> badRef = new HashSet<String>();   // app classes holding a call whose interface flag is wrong
+    static final Map<String, String[]> direct = new HashMap<String, String[]>();   // app class -> its direct interfaces
+    static final Set<String> superCalls = new HashSet<String>();   // "class owner" of invokespecial calls on interface methods
+    static final Set<String> annoInit = new TreeSet<String>();  // annotation types with a static initialiser
+    static final Map<String, String> alias = new HashMap<String, String>();   // "Anno.f desc" -> "Other f" it was set from
+    static final Set<String> annoReaders = new HashSet<String>();
 
     public static void main(String[] a) throws Exception {
         Map<String, byte[]> files = new LinkedHashMap<String, byte[]>();
@@ -29,13 +38,30 @@ public class CtorFix {
             if (!f.getKey().endsWith(".class")) continue;
             new ClassReader(f.getValue()).accept(new ClassVisitor(Opcodes.ASM9) {
                 String me;
-                public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { me = name; sup.put(name, s); ctors.put(name, new HashSet<String>()); if ((acc & Opcodes.ACC_INTERFACE) != 0) ifaces.add(name); }
+                boolean anno;
+                public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { me = name; sup.put(name, s); direct.put(name, ifs == null ? new String[0] : ifs); ctors.put(name, new HashSet<String>()); if ((acc & Opcodes.ACC_INTERFACE) != 0) ifaces.add(name); anno = (acc & Opcodes.ACC_ANNOTATION) != 0; }
                 public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
                     if (name.equals("<init>")) ctors.get(me).add(desc);
+                    final boolean clinit = anno && name.equals("<clinit>");
+                    if (clinit) annoInit.add(me);
                     return new MethodVisitor(Opcodes.ASM9) {
+                        String[] last;
+                        public void visitInsn(int op) { last = null; }
+                        public void visitIntInsn(int op, int v) { last = null; }
+                        public void visitVarInsn(int op, int v) { last = null; }
+                        public void visitTypeInsn(int op, String t) { last = null; }
+                        public void visitLdcInsn(Object v) { last = null; }
+                        public void visitJumpInsn(int op, Label l) { last = null; }
+                        public void visitFieldInsn(int op, String owner, String n, String d) {
+                            if (clinit && op == Opcodes.GETSTATIC) { last = new String[] { owner, n }; return; }
+                            if (clinit && op == Opcodes.PUTSTATIC && owner.equals(me) && last != null) alias.put(me + "." + n + " " + d, last[0] + " " + last[1]);
+                            last = null;
+                        }
                         public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
                             if (op == Opcodes.INVOKESPECIAL && n.equals("<init>")) want.computeIfAbsent(owner, k -> new TreeSet<String>()).add(d);
                             calls.add(me + " " + owner + " " + itf);
+                            if (op == Opcodes.INVOKESPECIAL && !n.equals("<init>") && !owner.equals(me)) superCalls.add(me + " " + owner);   // dex2jar may not mark itf yet
+                            last = null;
                         }
                     };
                 }
@@ -48,16 +74,54 @@ public class CtorFix {
         int fixedRefs = 0;
         for (String c : badRef) { int[] k = {0}; files.put(c + ".class", fixItf(files.get(c + ".class"), k)); fixedRefs += k[0]; }
         if (fixedRefs > 0) System.out.println("ctorfix: " + fixedRefs + " interface-method calls fixed in " + badRef.size() + " classes");
+        // dex allows invoke-super on a default method of any superinterface; the JVM only on a direct one
+        // ("IncompatibleClassChangeError: Interface method reference ... is in an indirect superinterface"). Such a
+        // call is sent through the direct superinterface that inherits it, or the superclass when that is the route.
+        Map<String, Map<String, String[]>> via = new HashMap<String, Map<String, String[]>>();
+        for (String c : superCalls) {
+            String[] p = c.split(" "); String me = p[0], owner = p[1];
+            String[] ds = direct.get(me); if (ds == null || !ifaces.contains(owner) || Arrays.asList(ds).contains(owner)) continue;
+            String[] to = null;
+            for (String d : ds) if (inherits(d, owner, new HashSet<String>())) { to = new String[] { d, "true" }; break; }
+            if (to == null) for (String k = sup.get(me); k != null && direct.containsKey(k); k = sup.get(k))
+                if (inherits(k, owner, new HashSet<String>())) { to = new String[] { sup.get(me), "false" }; break; }
+            if (to != null) via.computeIfAbsent(me, k -> new HashMap<String, String[]>()).put(owner, to);
+        }
+        int sc = 0;
+        for (Map.Entry<String, Map<String, String[]>> e : via.entrySet()) { int[] k = {0}; files.put(e.getKey() + ".class", fixSuper(files.get(e.getKey() + ".class"), e.getValue(), k)); sc += k[0]; }
+        if (sc > 0) System.out.println("ctorfix: " + sc + " super calls on indirect superinterfaces routed through a direct one in " + via.size() + " classes");
+        if (!annoInit.isEmpty()) {
+            int reads = 0;
+            for (Map.Entry<String, byte[]> f : files.entrySet()) {
+                if (!f.getKey().endsWith(".class")) continue;
+                String c = f.getKey().substring(0, f.getKey().length() - 6);
+                int[] k = {0}; byte[] b = fixAnno(f.getValue(), annoInit.contains(c), k);
+                if (b != null) { f.setValue(b); reads += k[0]; }
+            }
+            System.out.println("ctorfix: static initialiser taken out of " + annoInit.size() + " annotation types (" + reads + " reads of their fields redirected)");
+        }
         // which app classes lack a constructor someone calls (and their app superclasses down the chain)
         Map<String, Set<String>> add = new TreeMap<String, Set<String>>();
         for (Map.Entry<String, Set<String>> w : want.entrySet())
             for (String d : w.getValue()) need(w.getKey(), d, add);
-        int n = 0;
+        int n = 0, marked = 0;
+        Set<String> markers = new TreeSet<String>();
+        for (Set<String> ds : add.values()) for (String d : ds) if (markerTarget(d) != null) { marked++; markers.add(d.substring(d.lastIndexOf(MARK) + 1, d.length() - 3)); }
+        for (String m : markers) files.put(m + ".class", markerClass(m));
+        if (marked > 0) System.out.println("ctorfix: " + marked + " pass-through constructors added where R8 builds an object with an ancestor's constructor (the class's own constructor stays unrun)");
         for (Map.Entry<String, Set<String>> e : add.entrySet()) {
             String file = e.getKey() + ".class";
             files.put(file, addCtors(files.get(file), e.getKey(), sup.get(e.getKey()), e.getValue()));
             n += e.getValue().size();
         }
+        if (toObject > 0) System.out.println("ctorfix: " + toObject + " added constructors call Object() (their superclass is Object, which takes no arguments)");
+        // locals and stack values whose kind dex2jar got wrong (int 0 vs null, one register for two kinds): see TypeFix
+        for (Map.Entry<String, byte[]> f : files.entrySet()) {
+            if (!f.getKey().endsWith(".class")) continue;
+            try { f.setValue(TypeFix.fix(f.getValue())); } catch (Throwable t) { TypeFix.report.add(f.getKey() + ": " + t); }
+        }
+        System.out.println("ctorfix: " + TypeFix.fixed + " methods with mixed-up value kinds repaired, " + TypeFix.stackFixed + " with too small a max stack" + (TypeFix.failed > 0 ? ", " + TypeFix.failed + " still rejected" : ""));
+        for (String r : TypeFix.report) System.out.println("ctorfix:   " + r);
         // dex keeps no InnerClasses access, so a public nested class can come back package-private; ART lets other
         // packages use it (catch types included), MobiVM links strictly and throws IllegalAccessError. Make a
         // package-private app class public when another package refers to it: nothing else can tell the difference.
@@ -85,11 +149,54 @@ public class CtorFix {
         }
         System.out.println("ctorfix: " + n + " constructors put back in " + add.size() + " classes");
     }
+    /** drops <clinit> from an annotation type; points reads of an aliased annotation field at its source; null = unchanged */
+    static byte[] fixAnno(byte[] b, final boolean strip, final int[] k) {
+        final boolean[] touched = { strip };
+        ClassReader cr = new ClassReader(b);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                if (strip && name.equals("<clinit>")) return null;
+                return new MethodVisitor(Opcodes.ASM9, super.visitMethod(acc, name, desc, sig, ex)) {
+                    public void visitFieldInsn(int op, String owner, String n, String d) {
+                        String to = op == Opcodes.GETSTATIC ? alias.get(owner + "." + n + " " + d) : null;
+                        if (to != null) { String[] p = to.split(" "); owner = p[0]; n = p[1]; k[0]++; touched[0] = true; }
+                        super.visitFieldInsn(op, owner, n, d);
+                    }
+                };
+            }
+        }, 0);
+        return touched[0] ? cw.toByteArray() : null;
+    }
     /** class c (if it is the app's) must have <init>desc; if it is added, its superclass must have it too */
     static void need(String c, String d, Map<String, Set<String>> add) {
         Set<String> have = ctors.get(c);
         if (have == null || have.contains(d)) return;                         // not the app's (framework/JDK), or present
-        if (add.computeIfAbsent(c, k -> new TreeSet<String>()).add(d)) need(sup.get(c), d, add);
+        if (!add.computeIfAbsent(c, k -> new TreeSet<String>()).add(d)) return;
+        String target = markerTarget(d), s = sup.get(c);
+        if (target != null && (target.equals(s) || !ctors.containsKey(s))) return;   // this one calls the real target
+        need(s, d, add);
+    }
+    // R8 can skip a class's constructor and run only an ancestor's on the new object (then fill the fields itself);
+    // the patched dex2jar (ci/droid/d2j) writes that as X.<init>(args, lab.r8.<ancestor> marker) so X's own
+    // constructor body, which may do something else entirely (R8 merges unrelated classes), is never run.
+    // Each class up to that ancestor gets a constructor that only passes the call on.
+    static final String MARK = "Llab/r8/";
+    static String markerTarget(String d) {
+        int i = d.lastIndexOf(MARK); if (i < 0 || !d.endsWith(";)V") || d.indexOf(';', i) != d.length() - 3) return null;
+        String e = d.substring(i + MARK.length(), d.length() - 3);
+        StringBuilder b = new StringBuilder();
+        for (int k = 0; k < e.length(); k++) {
+            char ch = e.charAt(k);
+            if (ch == '_' && k + 1 < e.length()) { char n = e.charAt(++k); b.append(n == 's' ? '/' : n == 'd' ? '$' : '_'); } else b.append(ch);
+        }
+        return b.toString();
+    }
+    static String unmarked(String d) { return d.substring(0, d.lastIndexOf(MARK)) + ")V"; }
+    static byte[] markerClass(String name) {
+        ClassWriter cw = new ClassWriter(0);
+        cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL | Opcodes.ACC_SUPER, name, null, "java/lang/Object", null);
+        cw.visitEnd(); return cw.toByteArray();
     }
     static final Set<String> calls = new HashSet<String>();
     static final Map<String, Boolean> jdk = new HashMap<String, Boolean>();
@@ -125,6 +232,30 @@ public class CtorFix {
         }, 0);
         return cw.toByteArray();
     }
+    /** whether app type t is, or extends/implements, interface target (app types only; unknown types end the walk) */
+    static boolean inherits(String t, String target, Set<String> seen) {
+        if (t == null || !seen.add(t)) return false;
+        if (t.equals(target)) return true;
+        String[] ds = direct.get(t); if (ds == null) return false;
+        for (String d : ds) if (inherits(d, target, seen)) return true;
+        return !ifaces.contains(t) && inherits(sup.get(t), target, seen);
+    }
+    static byte[] fixSuper(byte[] b, final Map<String, String[]> to, final int[] k) {
+        ClassReader cr = new ClassReader(b);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                return new MethodVisitor(Opcodes.ASM9, super.visitMethod(acc, name, desc, sig, ex)) {
+                    public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
+                        String[] r = op == Opcodes.INVOKESPECIAL && !n.equals("<init>") ? to.get(owner) : null;
+                        if (r != null) { k[0]++; owner = r[0]; itf = Boolean.parseBoolean(r[1]); }
+                        super.visitMethodInsn(op, owner, n, d, itf);
+                    }
+                };
+            }
+        }, 0);
+        return cw.toByteArray();
+    }
     static byte[] addCtors(byte[] b, final String owner, final String s, final Set<String> descs) {
         ClassReader cr = new ClassReader(b);
         ClassWriter cw = new ClassWriter(cr, ClassWriter.COMPUTE_MAXS);
@@ -133,8 +264,14 @@ public class CtorFix {
                 for (String d : descs) {
                     MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC, "<init>", d, null, null);
                     mv.visitCode(); mv.visitVarInsn(Opcodes.ALOAD, 0);
-                    int slot = 1; for (Type t : Type.getArgumentTypes(d)) { mv.visitVarInsn(t.getOpcode(Opcodes.ILOAD), slot); slot += t.getSize(); }
-                    mv.visitMethodInsn(Opcodes.INVOKESPECIAL, s, "<init>", d, false);
+                    String target = markerTarget(d), call = d;
+                    if (target != null && (target.equals(s) || !ctors.containsKey(s))) call = unmarked(d);   // the ancestor R8 meant
+                    // Object has only Object(): a call that would reach it with arguments (an R8-merged class whose
+                    // superclass is Object) runs Object() instead, rather than a call no VM accepts
+                    if (s.equals("java/lang/Object") && !call.startsWith("()")) { call = "()V"; toObject++; }
+                    Type[] args = Type.getArgumentTypes(call);
+                    int slot = 1; for (Type t : args) { mv.visitVarInsn(t.getOpcode(Opcodes.ILOAD), slot); slot += t.getSize(); }
+                    mv.visitMethodInsn(Opcodes.INVOKESPECIAL, s, "<init>", call, false);
                     mv.visitInsn(Opcodes.RETURN); mv.visitMaxs(0, 0); mv.visitEnd();
                 }
                 super.visitEnd();
@@ -142,6 +279,7 @@ public class CtorFix {
         }, 0);
         return cw.toByteArray();
     }
+    static int toObject;
     static String pkg(String c) { int i = c.lastIndexOf('/'); return i < 0 ? "" : c.substring(0, i); }
     static byte[] makePublic(byte[] b) {
         ClassReader cr = new ClassReader(b);

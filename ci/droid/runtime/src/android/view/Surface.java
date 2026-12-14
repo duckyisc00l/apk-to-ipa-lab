@@ -28,7 +28,7 @@ public class Surface implements android.os.Parcelable {
     public View lab$view;
     /** for translated native code (ANativeWindow_fromSurface): the handle of a GPU layer over the view, or 0 */
     public long lab$nativeLayer() {
-        lab.droid.gl.GlPlatform p = lab.droid.gl.GlPlatform.Holder.platform;
+        lab.droid.Extras p = lab.droid.Extras.Holder.extras;
         return p == null || lab$view == null ? 0 : p.nativeLayer(lab$view);
     }
     private SurfaceTexture mTexture;

@@ -90,4 +90,6 @@ public final class SystemColors {
         Integer c = map().get(name);
         return c == null ? null : String.format("#%08X", c);
     }
+    /** "color/system_accent1_500" etc. (without "@android:") */
+    public static String color(String tn) { return tn.startsWith("color/system_") ? get(tn.substring(6)) : null; }
 }

@@ -11,6 +11,10 @@ import java.util.*;
 
 /** An app shortcut. On iPhone, dynamic and pinned shortcuts become the app icon's quick actions (press and hold). */
 public final class ShortcutInfo implements Parcelable {
+    public static final int RANK_NOT_SET = Integer.MAX_VALUE, SURFACE_LAUNCHER = 1;
+    int mExcluded;
+    public int getExcludedFromSurfaces() { return mExcluded; }
+    public boolean isExcludedFromSurfaces(int s) { return (mExcluded & s) != 0; }
     public static final String SHORTCUT_CATEGORY_CONVERSATION = "android.shortcut.conversation";
     public static final int DISABLED_REASON_NOT_DISABLED = 0, DISABLED_REASON_BY_APP = 1, DISABLED_REASON_APP_CHANGED = 2, DISABLED_REASON_UNKNOWN = 3;
     String mId, mShort, mLong, mDisabledMsg; Icon mIcon; Intent[] mIntents; ComponentName mActivity; Set<String> mCategories;
@@ -68,14 +72,14 @@ public final class ShortcutInfo implements Parcelable {
         public Builder setPerson(android.app.Person p) { return this; }
         public Builder setPersons(android.app.Person[] p) { return this; }
         public Builder setStartingTheme(int t) { return this; }
-        public Builder setExcludedFromSurfaces(int s) { return this; }
+        public Builder setExcludedFromSurfaces(int surfaces) { s.mExcluded = surfaces; return this; }
         public Builder setCapabilityBinding(String c) { return this; }
         public Builder setCapabilityBinding(String c, String p, List<String> v) { return this; }
         public ShortcutInfo build() {
             if (s.mId == null || s.mId.isEmpty()) throw new IllegalArgumentException("Shortcut ID must be provided");
             ShortcutInfo r = new ShortcutInfo();
             r.mContext = s.mContext; r.mId = s.mId; r.mShort = s.mShort; r.mLong = s.mLong; r.mDisabledMsg = s.mDisabledMsg; r.mIcon = s.mIcon;
-            r.mIntents = s.mIntents; r.mActivity = s.mActivity; r.mCategories = s.mCategories; r.mRank = s.mRank; r.mExtras = s.mExtras; r.mLongLived = s.mLongLived;
+            r.mIntents = s.mIntents; r.mActivity = s.mActivity; r.mCategories = s.mCategories; r.mRank = s.mRank; r.mExcluded = s.mExcluded; r.mExtras = s.mExtras; r.mLongLived = s.mLongLived;
             return r;
         }
     }

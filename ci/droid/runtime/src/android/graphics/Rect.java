@@ -1,6 +1,7 @@
 package android.graphics;
 
 public final class Rect implements android.os.Parcelable {
+    public static final android.os.Parcelable.Creator<Rect> CREATOR = new android.os.Parcel.lab$Ref<Rect>(Rect.class);
     public int left, top, right, bottom;
     public Rect() {}
     public Rect(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
@@ -39,5 +40,5 @@ public final class Rect implements android.os.Parcelable {
     public int hashCode() { return 31 * (31 * (31 * left + top) + right) + bottom; }
     public String toString() { return "Rect(" + left + ", " + top + " - " + right + ", " + bottom + ")"; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

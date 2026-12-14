@@ -1,0 +1,84 @@
+name: droid-ext
+# Play services on Apple's services, links to other apps and OpenGL ES in the Android-lite runtime, tested with
+# ci/droid/extcheck: an ordinary app built by Gradle with Google's real libraries. Builds the APK, then runs it through
+# route-droid (Linux test bench with ci/droid/steps/ExtCheck.txt, then the iPhone Simulator and an unsigned IPA).
+on:
+  workflow_dispatch:
+  push:
+    branches: [droid-ext]
+    paths: [".github/workflows/droid-ext.yml", "ci/droid/**", "ci/sim/steps/ExtCheck.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: droid-ext
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      asset: ${{ steps.rel.outputs.asset }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Build Ext Check with Gradle (real Google libraries)
+        run: |
+          gradle -p ci/droid/extcheck --no-daemon -q assembleDebug
+          ls -la ci/droid/extcheck/app/build/outputs/apk/debug/
+      - name: Release the APK for route-droid
+        id: rel
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG=extcheck-apk-${{ github.run_number }}
+          cp ci/droid/extcheck/app/build/outputs/apk/debug/app-debug.apk ExtCheck.apk
+          gh release create "$TAG" ExtCheck.apk -R "${{ github.repository }}" --prerelease --notes "Ext Check test APK (Play services, Firebase, Billing, GL, links)"
+          echo "asset=$TAG/ExtCheck.apk" >> "$GITHUB_OUTPUT"
+  route:
+    needs: apk
+    uses: ./.github/workflows/route-droid.yml
+    with:
+      apk: ${{ needs.apk.outputs.asset }}
+      name: ExtCheck
+      ios: "true"
+      wait: "40"
+      tag: ExtCheck-droid-ext-${{ github.run_number }}
+    secrets: inherit
+  work:
+    # the converted app (bundle + app.jar) on a branch, so the test bench can be rerun by hand against runtime changes
+    needs: route
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: droid-work, path: /tmp/w }
+      - name: Publish to branch r-droid-ExtCheck-work
+        run: |
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-ExtCheck-work && git rm -rfq . && rm -rf ci
+          cp -R /tmp/w/. . && git add -A && git commit -qm "ExtCheck work ${{ github.run_number }}" && git push -f origin r-droid-ExtCheck-work
+  ios-trace:
+    # when the iPhone compile stops early, rerun it verbosely and keep the stack trace (MobiVM prints only the message)
+    needs: route
+    if: ${{ always() && needs.route.result == 'failure' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/download-artifact@v4
+        with: { name: droid-work, path: out }
+      - name: Compile, then rerun MobiVM with -verbose on failure
+        run: |
+          ci/droid/build.sh "" ExtCheck out ios > /tmp/build.txt 2>&1 || true
+          grep "build: exit" /tmp/build.txt || true
+          if grep -q "Simulator build: exit 0" /tmp/build.txt; then echo "compiled fine"; exit 0; fi
+          cd out/ios
+          /tmp/rvm/robovm-*/bin/robovm -verbose -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator \
+            -cp "classes:../app.jar:$(echo /tmp/rvm/robovm-*/lib)/robovm-objc.jar:$(echo /tmp/rvm/robovm-*/lib)/robovm-cocoatouch.jar" -d /tmp/simapp/ExtCheck.app > /tmp/v.log 2>&1 || true
+          grep -vE "^\[DEBUG\]|phantom class" /tmp/v.log | grep -nE "Exception|Error|^\s+at |Caused by|robovm: " | head -80
+          grep -vE "phantom class" /tmp/v.log | grep -B40 "robovm: " | grep -v "^\[DEBUG\] .*\(Compiling\|Linking\)" | head -60

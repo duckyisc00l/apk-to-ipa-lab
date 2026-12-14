@@ -41,7 +41,7 @@ public class Intent implements Parcelable, Cloneable {
     private Set<String> mCategories;
 
     public Intent() {}
-    public Intent(Intent o) { mAction = o.mAction; mType = o.mType; mData = o.mData; mComponent = o.mComponent; mFlags = o.mFlags; mPackage = o.mPackage;
+    public Intent(Intent o) { mAction = o.mAction; mType = o.mType; mData = o.mData; mComponent = o.mComponent; mFlags = o.mFlags; mPackage = o.mPackage; if (o.mSelector != null) mSelector = new Intent(o.mSelector);
         if (o.mExtras != null) mExtras = new Bundle(o.mExtras); if (o.mCategories != null) mCategories = new HashSet<String>(o.mCategories); }
     public Intent(String action) { mAction = action; }
     public Intent(String action, Uri uri) { mAction = action; mData = uri; }
@@ -52,7 +52,82 @@ public class Intent implements Parcelable, Cloneable {
     public static Intent createChooser(Intent target, CharSequence title) { Intent i = new Intent(ACTION_CHOOSER); i.putExtra(EXTRA_INTENT, target); if (title != null) i.putExtra(EXTRA_TITLE, title); return i; }
     public static Intent makeMainActivity(ComponentName main) { Intent i = new Intent(ACTION_MAIN); i.setComponent(main); i.addCategory(CATEGORY_LAUNCHER); return i; }
     public static Intent makeRestartActivityTask(ComponentName main) { Intent i = makeMainActivity(main); i.addFlags(FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK); return i; }
-    public static Intent parseUri(String uri, int flags) { return new Intent(ACTION_VIEW, Uri.parse(uri)); }
+    public static final int URI_ANDROID_APP_SCHEME = 2, URI_ALLOW_UNSAFE = 4;
+    /** Reads Android's "intent:" form (and "#Intent;...;end" after any URI), the "android-app:" form, or a plain URI as ACTION_VIEW. */
+    public static Intent parseUri(String uri, int flags) throws java.net.URISyntaxException {
+        if (uri == null) throw new NullPointerException("uri");
+        if ((flags & URI_ANDROID_APP_SCHEME) != 0 && uri.startsWith("android-app:")) {
+            String rest = uri.substring(12); if (rest.startsWith("//")) rest = rest.substring(2);
+            int hash = rest.indexOf('#'); String frag = hash < 0 ? null : rest.substring(hash); if (hash >= 0) rest = rest.substring(0, hash);
+            String[] parts = rest.split("/", 3);
+            Intent i = frag != null && frag.startsWith("#Intent;") ? parseUri("intent:" + frag, URI_INTENT_SCHEME) : new Intent(ACTION_MAIN);
+            i.mPackage = parts[0];
+            if (parts.length > 2 && i.mData == null) { i.mData = Uri.parse(parts[1] + "://" + parts[2]); if (frag == null) i.mAction = ACTION_VIEW; }
+            else if (parts.length == 2 && i.mData == null) { i.mData = Uri.parse(parts[1] + ":"); if (frag == null) i.mAction = ACTION_VIEW; }
+            return i;
+        }
+        int hash = uri.indexOf("#Intent;");
+        if (hash < 0) {
+            if (uri.startsWith("intent:")) throw new java.net.URISyntaxException(uri, "no #Intent; part");
+            return new Intent(ACTION_VIEW, Uri.parse(uri));
+        }
+        Intent i = new Intent(ACTION_VIEW);
+        String data = uri.substring(uri.startsWith("intent:") ? 7 : 0, hash), scheme = null;
+        boolean explicitAction = false;
+        for (String part : uri.substring(hash + 8).split(";")) {
+            if (part.equals("end")) break;
+            int eq = part.indexOf('='); if (eq < 0) continue;
+            String k = part.substring(0, eq), v = Uri.decode(part.substring(eq + 1));
+            if (k.equals("action")) { i.mAction = v; explicitAction = true; }
+            else if (k.equals("category")) i.addCategory(v);
+            else if (k.equals("type")) i.mType = v;
+            else if (k.equals("launchFlags")) i.mFlags = v.startsWith("0x") ? (int) Long.parseLong(v.substring(2), 16) : Integer.decode(v);
+            else if (k.equals("package")) i.mPackage = v;
+            else if (k.equals("component")) i.mComponent = ComponentName.unflattenFromString(v);
+            else if (k.equals("scheme")) scheme = v;
+            else if (k.length() > 2 && k.charAt(1) == '.') {
+                String n = k.substring(2); char t = k.charAt(0);
+                try {
+                    if (t == 'S') i.putExtra(n, v); else if (t == 'B') i.putExtra(n, Boolean.parseBoolean(v));
+                    else if (t == 'b') i.putExtra(n, Byte.parseByte(v)); else if (t == 'c') i.putExtra(n, v.length() > 0 ? v.charAt(0) : (char) 0);
+                    else if (t == 'd') i.putExtra(n, Double.parseDouble(v)); else if (t == 'f') i.putExtra(n, Float.parseFloat(v));
+                    else if (t == 'i') i.putExtra(n, Integer.parseInt(v)); else if (t == 'l') i.putExtra(n, Long.parseLong(v));
+                    else if (t == 's') i.putExtra(n, Short.parseShort(v));
+                } catch (NumberFormatException e) { throw new java.net.URISyntaxException(uri, "bad extra " + k); }
+            }
+        }
+        if (data.length() > 0) {
+            if (scheme != null && !data.contains(":")) data = scheme + ":" + data;
+            i.mData = Uri.parse(data);
+        } else if (scheme != null) i.mData = Uri.parse(scheme + ":");
+        if (!explicitAction && i.mData == null && hash == 7 && uri.startsWith("intent:")) i.mAction = ACTION_VIEW;
+        return i;
+    }
+    @Deprecated public static Intent getIntent(String uri) throws java.net.URISyntaxException { return parseUri(uri, 0); }
+    /** an &lt;intent&gt; element in a resource XML (preference screens, shortcuts): action, data, type, target class, its
+     *  &lt;category&gt; and &lt;extra&gt; children */
+    public static Intent parseIntent(android.content.res.Resources res, org.xmlpull.v1.XmlPullParser parser, android.util.AttributeSet attrs) throws org.xmlpull.v1.XmlPullParserException, java.io.IOException {
+        final String A = "http://schemas.android.com/apk/res/android";
+        Intent i = new Intent();
+        String v = attrs.getAttributeValue(A, "action"); if (v != null) i.setAction(v);
+        String data = attrs.getAttributeValue(A, "data"), type = attrs.getAttributeValue(A, "mimeType");
+        if (data != null && type != null) i.setDataAndType(android.net.Uri.parse(data), type); else if (data != null) i.setData(android.net.Uri.parse(data)); else if (type != null) i.setType(type);
+        String pkg = attrs.getAttributeValue(A, "targetPackage"), cls = attrs.getAttributeValue(A, "targetClass");
+        if (pkg != null && cls != null) i.setClassName(pkg, cls);
+        v = attrs.getAttributeValue(A, "identifier"); if (v != null) i.setIdentifier(v);
+        int depth = parser.getDepth(), t;
+        while ((t = parser.next()) != org.xmlpull.v1.XmlPullParser.END_DOCUMENT && (t != org.xmlpull.v1.XmlPullParser.END_TAG || parser.getDepth() > depth)) {
+            if (t != org.xmlpull.v1.XmlPullParser.START_TAG) continue;
+            String name = parser.getName();
+            if ("category".equals(name)) { String c = attrs.getAttributeValue(A, "name"); if (c != null) i.addCategory(c); }
+            else if ("extra".equals(name)) {
+                String k = attrs.getAttributeValue(A, "name"), val = attrs.getAttributeValue(A, "value");
+                if (k != null) i.putExtra(k, val);
+            }
+        }
+        return i;
+    }
+    public static Intent getIntentOld(String uri) throws java.net.URISyntaxException { return parseUri(uri, 0); }
 
     public String getAction() { return mAction; }
     public Intent setAction(String a) { mAction = a; return this; }
@@ -66,8 +141,11 @@ public class Intent implements Parcelable, Cloneable {
     public Intent setTypeAndNormalize(String t) { return setType(t); }
     public Intent setDataAndType(Uri d, String t) { mData = d; mType = t; return this; }
     public String resolveType(Context c) { return mType; }
+    public String resolveType(ContentResolver r) { return mType; }
+    public String resolveTypeIfNeeded(ContentResolver r) { return mType; }
     public String getPackage() { return mPackage; }
     public Intent setPackage(String p) { mPackage = p; return this; }
+    public void setExtrasClassLoader(ClassLoader l) {}
     public ComponentName getComponent() { return mComponent; }
     public Intent setComponent(ComponentName c) { mComponent = c; return this; }
     public Intent setClass(Context c, Class<?> cls) { mComponent = new ComponentName(c, cls); return this; }
@@ -82,13 +160,44 @@ public class Intent implements Parcelable, Cloneable {
     public void removeCategory(String c) { if (mCategories != null) mCategories.remove(c); }
     public boolean hasCategory(String c) { return mCategories != null && mCategories.contains(c); }
     public Set<String> getCategories() { return mCategories; }
-    public Intent setSelector(Intent s) { return this; }
-    public void setClipData(ClipData c) {}
-    public ClipData getClipData() { return null; }
+    private Intent mSelector;
+    // as Android: void, and the selector can't be this intent or carry a selector of its own
+    public void setSelector(Intent s) {
+        if (s == this) throw new IllegalArgumentException("Intent being set as a selector of itself");
+        if (s != null && s.mPackage != null) throw new IllegalArgumentException("Can't set selector when package name is already set");
+        mSelector = s;
+    }
+    public Intent getSelector() { return mSelector; }
+    private ClipData mClip;
+    public void setClipData(ClipData c) { mClip = c; }
+    public ClipData getClipData() { return mClip; }
     public void setSourceBounds(android.graphics.Rect r) {}
     public Intent setIdentifier(String id) { return this; }
     public boolean filterEquals(Intent o) { return o != null && String.valueOf(mAction).equals(String.valueOf(o.mAction)) && String.valueOf(mData).equals(String.valueOf(o.mData)) && String.valueOf(mComponent).equals(String.valueOf(o.mComponent)); }
-    public String toUri(int flags) { return "intent:" + (mData == null ? "" : mData) + "#Intent;action=" + mAction + ";end"; }
+    /** Android's "intent:" form, which parseUri reads back. */
+    public String toUri(int flags) {
+        StringBuilder b = new StringBuilder();
+        String data = mData == null ? null : mData.toString(), scheme = null;
+        if ((flags & URI_INTENT_SCHEME) != 0) {
+            b.append("intent:");
+            if (data != null) { int c = data.indexOf(':'); if (c > 0) { scheme = data.substring(0, c); data = data.substring(c + 1); } b.append(data); }
+        } else if (data != null) b.append(data);
+        b.append("#Intent;");
+        if (scheme != null) b.append("scheme=").append(Uri.encode(scheme)).append(';');
+        if (mAction != null) b.append("action=").append(Uri.encode(mAction)).append(';');
+        if (mCategories != null) for (String c : mCategories) b.append("category=").append(Uri.encode(c)).append(';');
+        if (mType != null) b.append("type=").append(Uri.encode(mType, "/")).append(';');
+        if (mFlags != 0) b.append("launchFlags=0x").append(Integer.toHexString(mFlags)).append(';');
+        if (mPackage != null) b.append("package=").append(Uri.encode(mPackage)).append(';');
+        if (mComponent != null) b.append("component=").append(Uri.encode(mComponent.flattenToShortString(), "/")).append(';');
+        if (mExtras != null) for (String k : mExtras.keySet()) {
+            Object v = mExtras.get(k);
+            char t = v instanceof String ? 'S' : v instanceof Boolean ? 'B' : v instanceof Byte ? 'b' : v instanceof Character ? 'c' : v instanceof Double ? 'd'
+                    : v instanceof Float ? 'f' : v instanceof Integer ? 'i' : v instanceof Long ? 'l' : v instanceof Short ? 's' : 0;
+            if (t != 0) b.append(t).append('.').append(Uri.encode(k)).append('=').append(Uri.encode(v.toString())).append(';');
+        }
+        return b.append("end").toString();
+    }
     public String toString() { return "Intent { act=" + mAction + (mData != null ? " dat=" + mData : "") + (mComponent != null ? " cmp=" + mComponent.flattenToShortString() : "") + (mExtras != null ? " (has extras)" : "") + " }"; }
 
     // ---- extras ----
@@ -141,6 +250,7 @@ public class Intent implements Parcelable, Cloneable {
     public <T> T getParcelableExtra(String n, Class<T> c) { return mExtras == null ? null : mExtras.getParcelable(n, c); }
     public Parcelable[] getParcelableArrayExtra(String n) { return mExtras == null ? null : mExtras.getParcelableArray(n); }
     public <T extends Parcelable> ArrayList<T> getParcelableArrayListExtra(String n) { return mExtras == null ? null : mExtras.<T>getParcelableArrayList(n); }
+    public <T> ArrayList<T> getParcelableArrayListExtra(String n, Class<? extends T> c) { return mExtras == null ? null : mExtras.<T>getParcelableArrayList(n, c); }
     public Serializable getSerializableExtra(String n) { return mExtras == null ? null : mExtras.getSerializable(n); }
     public <T extends Serializable> T getSerializableExtra(String n, Class<T> c) { return mExtras == null ? null : mExtras.getSerializable(n, c); }
     public ArrayList<Integer> getIntegerArrayListExtra(String n) { return mExtras == null ? null : mExtras.getIntegerArrayList(n); }
@@ -156,6 +266,6 @@ public class Intent implements Parcelable, Cloneable {
     public CharSequence[] getCharSequenceArrayExtra(String n) { return mExtras == null ? null : mExtras.getCharSequenceArray(n); }
     public Bundle getBundleExtra(String n) { return mExtras == null ? null : mExtras.getBundle(n); }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
-    public static final Creator<Intent> CREATOR = new Creator<Intent>() { public Intent createFromParcel(android.os.Parcel p) { return new Intent(); } public Intent[] newArray(int n) { return new Intent[n]; } };
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
+    public static final Creator<Intent> CREATOR = new android.os.Parcel.lab$Ref<Intent>(Intent.class);
 }

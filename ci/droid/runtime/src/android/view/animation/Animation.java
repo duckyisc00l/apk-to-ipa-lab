@@ -52,6 +52,7 @@ public abstract class Animation implements Cloneable {
     protected float resolveSize(int type, float value, int size, int parentSize) { return type == ABSOLUTE ? value : type == RELATIVE_TO_SELF ? size * value : parentSize * value; }
     protected void applyTransformation(float t, Transformation tr) {}
     public boolean getTransformation(long now, Transformation out) { return false; }
+    public boolean getTransformation(long now, Transformation out, float scale) { return getTransformation(now, out); }
     @Override protected Animation clone() throws CloneNotSupportedException { return (Animation) super.clone(); }
 
     // An app's own Animation subclass (it overrides applyTransformation, as SwipeRefreshLayout's do) is run here:

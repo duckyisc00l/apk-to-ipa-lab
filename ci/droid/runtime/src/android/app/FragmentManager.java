@@ -7,6 +7,27 @@ import lab.droid.Droid;
 
 public class FragmentManager {
     public interface OnBackStackChangedListener { void onBackStackChanged(); }
+    /** the framework Fragment's lifecycle callbacks (androidx has its own); kept for the app, which on Android mostly
+     *  uses them for logging and leak checks */
+    public abstract static class FragmentLifecycleCallbacks {
+        public void onFragmentPreAttached(FragmentManager fm, Fragment f, android.content.Context c) {}
+        public void onFragmentAttached(FragmentManager fm, Fragment f, android.content.Context c) {}
+        public void onFragmentPreCreated(FragmentManager fm, Fragment f, android.os.Bundle b) {}
+        public void onFragmentCreated(FragmentManager fm, Fragment f, android.os.Bundle b) {}
+        public void onFragmentActivityCreated(FragmentManager fm, Fragment f, android.os.Bundle b) {}
+        public void onFragmentViewCreated(FragmentManager fm, Fragment f, android.view.View v, android.os.Bundle b) {}
+        public void onFragmentStarted(FragmentManager fm, Fragment f) {}
+        public void onFragmentResumed(FragmentManager fm, Fragment f) {}
+        public void onFragmentPaused(FragmentManager fm, Fragment f) {}
+        public void onFragmentStopped(FragmentManager fm, Fragment f) {}
+        public void onFragmentSaveInstanceState(FragmentManager fm, Fragment f, android.os.Bundle b) {}
+        public void onFragmentViewDestroyed(FragmentManager fm, Fragment f) {}
+        public void onFragmentDestroyed(FragmentManager fm, Fragment f) {}
+        public void onFragmentDetached(FragmentManager fm, Fragment f) {}
+    }
+    private final java.util.List<FragmentLifecycleCallbacks> mLifecycleCallbacks = new java.util.concurrent.CopyOnWriteArrayList<FragmentLifecycleCallbacks>();
+    public void registerFragmentLifecycleCallbacks(FragmentLifecycleCallbacks cb, boolean recursive) { mLifecycleCallbacks.add(cb); }
+    public void unregisterFragmentLifecycleCallbacks(FragmentLifecycleCallbacks cb) { mLifecycleCallbacks.remove(cb); }
     public interface BackStackEntry { int getId(); String getName(); }
     final Activity mActivity;
     final List<Fragment> mAdded = new ArrayList<Fragment>();

@@ -1,0 +1,273 @@
+# Wide Android-lite survey: popular apps from legitimate free sources, one per line: <Name> <source>
+# source: fdroid:<package> (f-droid.org) | izzy:<package> (IzzyOnDroid repo) | gh:<owner>/<repo>[:<file glob>] (newest
+# GitHub release with an APK) | url:<direct link on the maker's own site> | page:<maker's download page>|<regex of the
+# APK link> (highest version wins) | special:<firefox|focus|torbrowser|signal> (version looked up on the maker's site).
+# Only free apps from the maker or an open app store; nothing paid, nothing from mirror sites.
+
+# --- the first survey's 31 apps (F-Droid) ---
+Notes fdroid:org.billthefarmer.notes
+Editor fdroid:org.billthefarmer.editor
+Currency fdroid:org.billthefarmer.currency
+Diary fdroid:org.billthefarmer.diary
+Markor fdroid:net.gsantner.markor
+Catima fdroid:me.hackerchick.catima
+LoopHabits fdroid:org.isoron.uhabits
+FossifyCalc fdroid:org.fossify.math
+PFDicer fdroid:org.secuso.privacyfriendlydicer
+PFNotes fdroid:org.secuso.privacyfriendlynotes
+BinaryEye fdroid:de.markusfisch.android.binaryeye
+ConnectBot fdroid:org.connectbot
+SwiFTP fdroid:be.ppareit.swiftp_free
+FDroid fdroid:org.fdroid.fdroid
+FossifyNotes fdroid:org.fossify.notes
+FossifyCalendar fdroid:org.fossify.calendar
+FossifyFiles fdroid:org.fossify.filemanager
+FossifyGallery fdroid:org.fossify.gallery
+FossifyContacts fdroid:org.fossify.contacts
+Aegis fdroid:com.beemdevelopment.aegis
+KeePassDX fdroid:com.kunzisoft.keepass.libre
+OpenTracks fdroid:de.dennisguse.opentracks
+Etar fdroid:ws.xsoh.etar
+Tusky fdroid:com.keylesspalace.tusky
+MaterialFiles fdroid:me.zhanghai.android.files
+Transistor fdroid:org.y20k.transistor
+Notally fdroid:com.omgodse.notally
+Antimine fdroid:dev.lucanlm.antimine
+NewPipe fdroid:org.schabi.newpipe
+Feeder fdroid:com.nononsenseapps.feeder
+Mastodon fdroid:org.joinmastodon.android
+
+# --- browsers ---
+Firefox special:firefox
+FirefoxFocus special:focus
+Fennec fdroid:org.mozilla.fennec_fdroid
+TorBrowser special:torbrowser
+Brave gh:brave/brave-browser:*arm64*.apk
+DuckDuckGo fdroid:com.duckduckgo.mobile.android
+Vivaldi page:https://vivaldi.com/download/|https://downloads\.vivaldi\.com/stable/Vivaldi\.[0-9.]+_arm64-v8a\.apk
+Cromite gh:uazo/cromite:arm64_ChromePublic.apk
+PrivacyBrowser fdroid:com.stoutner.privacybrowser.standard
+Lightning fdroid:acr.browser.lightning
+Orbot fdroid:org.torproject.android
+
+# --- messaging and calls ---
+Telegram url:https://telegram.org/dl/android/apk
+TelegramFOSS fdroid:org.telegram.messenger
+TelegramX fdroid:org.thunderdog.challegram
+WhatsApp url:https://www.whatsapp.com/android/current/WhatsApp.apk
+Signal special:signal
+Element fdroid:im.vector.app
+ElementX fdroid:io.element.android.x
+Session gh:session-foundation/session-android:*arm64*.apk
+SimpleX gh:simplex-chat/simplex-chat:simplex-aarch64.apk
+Briar fdroid:org.briarproject.briar.android
+Conversations fdroid:eu.siacs.conversations
+DeltaChat fdroid:com.b44t.messenger
+Jami fdroid:cx.ring
+JitsiMeet fdroid:org.jitsi.meet
+NextcloudTalk fdroid:com.nextcloud.talk2
+Linphone fdroid:org.linphone
+Wire gh:wireapp/wire-android:*.apk
+FluffyChat fdroid:chat.fluffy.fluffychat
+Molly page:https://github.com/mollyim/mollyim-android/releases/latest|/mollyim/mollyim-android/releases/download/[^"]+/Molly-[0-9.]+-?[0-9]*\.apk
+
+# --- mail, calendar, office, notes ---
+ProtonMail url:https://proton.me/download/MailAndroid/ProtonMail-Android.apk
+Thunderbird fdroid:net.thunderbird.android
+K9Mail fdroid:com.fsck.k9
+FairEmail fdroid:eu.faircode.email
+Tuta fdroid:de.tutao.tutanota
+DAVx5 fdroid:at.bitfire.davdroid
+Tasks fdroid:org.tasks
+Orgzly fdroid:com.orgzly
+OmniNotes fdroid:it.feio.android.omninotes
+NextcloudNotes fdroid:it.niedermann.owncloud.notes
+Quillpad fdroid:io.github.quillpad
+Joplin gh:laurent22/joplin-android:*.apk
+AnkiDroid fdroid:com.ichi2.anki
+LibreOfficeViewer fdroid:org.documentfoundation.libreoffice
+MuPDF fdroid:com.artifex.mupdf.viewer.app
+Librera fdroid:com.foobnix.pro.pdf.reader
+KOReader fdroid:org.koreader.launcher.fdroid
+Legado gh:gedoor/legado:*.apk
+AppFlowy gh:AppFlowy-IO/AppFlowy:*arm64*.apk
+Saber gh:saber-notes/saber:*arm64*.apk
+Wallabag fdroid:fr.gaulupeau.apps.InThePoche
+MyExpenses fdroid:org.totschnig.myexpenses
+MoneyManagerEx fdroid:com.money.manager.ex
+Kiwix fdroid:org.kiwix.kiwixmobile
+Wikipedia fdroid:org.wikipedia
+AnyMemo fdroid:org.liberty.android.fantastischmemo
+
+# --- files, cloud, sync, backup ---
+Nextcloud fdroid:com.nextcloud.client
+ownCloud fdroid:com.owncloud.android
+MEGA url:https://mega.nz/MEGAAndroid.apk
+Syncthing fdroid:com.github.catfriend1.syncthingandroid
+KDEConnect fdroid:org.kde.kdeconnect_tp
+LocalSend fdroid:org.localsend.localsend_app
+AmazeFiles fdroid:com.amaze.filemanager
+Immich gh:immich-app/immich:app-release.apk
+EnteAuth fdroid:io.ente.auth
+NeoBackup fdroid:com.machiav3lli.backup
+Seafile fdroid:com.seafile.seadroid2
+
+# --- security, VPN, passwords ---
+Bitwarden gh:bitwarden/android:com.x8bit.bitwarden.apk
+KeyguardBW gh:AChep/keyguard-app:*.apk
+ProtonVPN fdroid:ch.protonvpn.android
+Mullvad fdroid:net.mullvad.mullvadvpn
+WireGuard fdroid:com.wireguard.android
+OpenVPN fdroid:de.blinkt.openvpn
+Tailscale fdroid:com.tailscale.ipn
+NetGuard fdroid:eu.faircode.netguard
+TrackerControl fdroid:net.kollnig.missioncontrol
+RethinkDNS fdroid:com.celzero.bravedns
+PCAPdroid fdroid:com.emanuelef.remote_capture
+AdAway fdroid:org.adaway
+OpenKeychain fdroid:org.sufficientlysecure.keychain
+PasswordStore fdroid:dev.msfjarvis.aps
+v2rayNG gh:2dust/v2rayNG:*arm64-v8a.apk
+Shadowsocks gh:shadowsocks/shadowsocks-android:*arm64-v8a*.apk
+andOTP fdroid:org.shadowice.flocke.andotp
+
+# --- media: video, music, podcasts, radio ---
+VLC fdroid:org.videolan.vlc
+LibreTube fdroid:com.github.libretube
+Seal fdroid:com.junkfood.seal
+NextPlayer fdroid:dev.anilbeesetti.nextplayer
+Jellyfin fdroid:org.jellyfin.mobile
+Kodi page:https://mirrors.kodi.tv/releases/android/arm64-v8a/|kodi-[0-9.]+-[A-Za-z]+-arm64-v8a\.apk
+Auxio fdroid:org.oxycblt.auxio
+Phonograph fdroid:com.kabouzeid.gramophone
+Gramophone izzy:org.akanework.gramophone
+InnerTune izzy:com.zionhuang.music
+OuterTune izzy:com.dd3boh.outertune
+Spotube gh:KRTirtho/spotube:*arm64*.apk
+Xtra izzy:com.github.andreyasadchy.xtra
+RadioDroid fdroid:net.programmierecke.radiodroid2
+Noice fdroid:com.github.ashutoshgngwr.noice
+Ultrasonic fdroid:org.moire.ultrasonic
+Odyssey fdroid:org.gateshipone.odyssey
+MALP fdroid:org.gateshipone.malp
+EscapePod fdroid:org.y20k.escapepod
+Moonlight fdroid:com.limelight
+OpenCamera fdroid:net.sourceforge.opencamera
+AudioRecorder fdroid:com.dimowner.audiorecorder
+Mihon gh:mihonapp/mihon:*arm64-v8a.apk
+Aniyomi gh:aniyomiorg/aniyomi:*arm64-v8a.apk
+Kotatsu fdroid:org.koitharu.kotatsu
+
+# --- social and news ---
+Fedilab fdroid:fr.gouv.etalab.mastodon
+Pachli fdroid:app.pachli
+PixelDroid fdroid:org.pixeldroid.app
+Jerboa fdroid:com.jerboa
+Infinity fdroid:ml.docilealligator.infinityforreddit
+RedReader fdroid:org.quantumbadger.redreader
+ReadYou fdroid:me.ash.reader
+Flym fdroid:net.frju.flym
+GitNex fdroid:org.mian.gitnex
+
+# --- maps, travel, outdoors, health ---
+OrganicMaps fdroid:app.organicmaps
+OsmAnd fdroid:net.osmand.plus
+StreetComplete fdroid:de.westnordost.streetcomplete
+EVMap fdroid:net.vonforst.evmap
+Oeffi fdroid:de.schildbach.oeffi
+Transportr fdroid:de.grobox.liberario
+GPSTest fdroid:com.android.gpstest
+GPSLogger fdroid:com.mendhak.gpslogger
+TrailSense fdroid:com.kylecorry.trail_sense
+Suntimes fdroid:com.forrestguice.suntimeswidget
+BreezyWeather fdroid:org.breezyweather
+openScale fdroid:com.health.openscale
+Gadgetbridge fdroid:nodomain.freeyourgadget.gadgetbridge
+
+# --- tools, launchers, keyboards, system ---
+Termux fdroid:com.termux
+AuroraStore fdroid:com.aurora.store
+NeoStore fdroid:com.machiav3lli.fdroid
+Droidify fdroid:com.looker.droidify
+Obtainium fdroid:dev.imranr.obtainium.fdroid
+AppManager fdroid:io.github.muntashirakon.AppManager
+Shizuku gh:RikkaApps/Shizuku:*.apk
+SDMaidSE izzy:eu.darken.sdmse
+WiFiAnalyzer fdroid:com.vrem.wifianalyzer
+HomeAssistant fdroid:io.homeassistant.companion.android.minimal
+Olauncher fdroid:app.olauncher
+KISS fdroid:fr.neamar.kiss
+Lawnchair gh:LawnchairLauncher/lawnchair:*.apk
+FlorisBoard fdroid:dev.patrickgold.florisboard
+HeliBoard fdroid:helium314.keyboard
+LoyaltyCards fdroid:protect.card_locker
+PassAndroid fdroid:org.ligi.passandroid
+StocksWidget fdroid:com.github.premnirmal.tickerwidget
+ShaderEditor fdroid:de.markusfisch.android.shadereditor
+Gotify fdroid:com.github.gotify
+ntfy fdroid:io.heckel.ntfy
+
+# --- Fossify suite and other everyday apps ---
+FossifyClock fdroid:org.fossify.clock
+FossifyRecorder fdroid:org.fossify.voicerecorder
+FossifyMessages fdroid:org.fossify.messages
+FossifyPhone fdroid:org.fossify.phone
+FossifyMusic fdroid:org.fossify.musicplayer
+FossifyPaint fdroid:org.fossify.paint
+FossifyFlashlight fdroid:org.fossify.flashlight
+FossifyCamera fdroid:org.fossify.camera
+FossifyKeyboard fdroid:org.fossify.keyboard
+PFWeather fdroid:org.secuso.privacyfriendlyweather
+PFTodo fdroid:org.secuso.privacyfriendlytodolist
+PFSudoku fdroid:org.secuso.privacyfriendlysudoku
+Solitaire fdroid:de.tobiasbielefeld.solitaire
+
+# --- games ---
+ShatteredPD fdroid:com.shatteredpixel.shatteredpixeldungeon
+Unciv fdroid:com.unciv.app
+Mindustry fdroid:io.anuke.mindustry
+Luanti fdroid:net.minetest.minetest
+SuperTuxKart fdroid:org.supertuxkart.stk
+PPSSPP fdroid:org.ppsspp.ppsspp
+RetroArch fdroid:com.retroarch
+ScummVM fdroid:org.scummvm.scummvm
+SGTPuzzles fdroid:name.boyle.chris.sgtpuzzles
+Lichess fdroid:org.lichess.mobileV2
+FrozenBubble fdroid:org.jfedor.frozenbubble
+2048 fdroid:com.uberspot.a2048
+Tuxpaint fdroid:org.tuxpaint
+AndBible fdroid:net.bible.android.activity
+J2MELoader fdroid:ru.playsoftware.j2meloader
+Lemuroid fdroid:com.swordfish.lemuroid
+Dolphin page:https://dolphin-emu.org/download/|https://dl\.dolphin-emu\.org/releases/[0-9]+/dolphin-[0-9]+\.apk
+VectorPinball fdroid:com.dozingcatsoftware.bouncy
+OpenSudoku fdroid:org.moire.opensudoku
+
+# --- more everyday apps (F-Droid) ---
+AntennaPod fdroid:de.danoeh.antennapod
+Voice fdroid:de.ph1b.audiobook
+CoolReader fdroid:org.coolreader
+Trackbook fdroid:org.y20k.trackbook
+Vespucci fdroid:de.blau.android
+openHAB fdroid:org.openhab.habdroid
+Amethyst fdroid:com.vitorpamplona.amethyst
+KeyMapper fdroid:io.github.sds100.keymapper
+CPUInfo fdroid:com.kgurgul.cpuinfo
+QuickDic fdroid:de.reimardoeffinger.quickdic
+Cythara fdroid:com.github.cythara
+Wallflow fdroid:com.ammar.wallflow
+LibreTorrent fdroid:org.proninyaroslav.libretorrent
+SimpleKeyboard fdroid:rkr.simplekeyboard.inputmethod
+UnexpectedKeyboard fdroid:juloo.keyboard2
+OpenBoard fdroid:org.dslul.openboard.inputmethod.latin
+LastLauncher fdroid:io.github.subhamtyagi.lastlauncher
+
+# --- more apps straight from their makers ---
+Zoom url:https://zoom.us/client/latest/zoom.apk
+NordVPN url:https://downloads.nordcdn.com/apps/android/nordvpn-latest.apk
+AnyDesk url:https://download.anydesk.com/anydesk.apk
+ProtonPass url:https://proton.me/download/PassAndroid/ProtonPass.apk
+ProtonDrive url:https://proton.me/download/DriveAndroid/ProtonDrive.apk
+ProtonCalendar url:https://proton.me/download/CalendarAndroid/ProtonCalendar.apk
+BitwardenAuth gh:bitwarden/android:com.bitwarden.authenticator.apk
+RustDesk gh:rustdesk/rustdesk:*aarch64*.apk

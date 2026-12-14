@@ -17,6 +17,7 @@ public class UserManager {
     public boolean isUserAGoat() { return false; }
     public boolean isQuietModeEnabled(UserHandle user) { return false; }
     public boolean isUserRunning(UserHandle user) { return true; }
+    public boolean isUserForeground() { return true; }
     public String getUserName() { return "Owner"; }
     public int getUserCount() { return 1; }
     public long getSerialNumberForUser(UserHandle user) { return 0; }

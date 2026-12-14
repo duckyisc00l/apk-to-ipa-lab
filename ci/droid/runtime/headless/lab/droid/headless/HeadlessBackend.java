@@ -25,15 +25,38 @@ public final class HeadlessBackend implements Backend {
     final List<String> log = new ArrayList<String>();
     final List<String> notes = new ArrayList<String>();
     /** Roboto (Android's font) from ci/droid/runtime/fonts, found through -Dlab.fonts=<dir>; a plain sans-serif otherwise */
-    static final Font FONT = load("Roboto-Regular.ttf", Font.PLAIN), FONT_BOLD = load("Roboto-Bold.ttf", Font.BOLD);
+    static final Font FONT = load("Roboto-Regular.ttf", Font.PLAIN), FONT_BOLD = load("Roboto-Bold.ttf", Font.BOLD), FONT_MEDIUM = load("Roboto-Medium.ttf", Font.PLAIN);
     static Font load(String file, int style) {
         String dir = System.getProperty("lab.fonts");
         if (dir != null) try { return Font.createFont(Font.TRUETYPE_FONT, new File(dir, file)).deriveFont(10f); } catch (Exception e) { System.out.println("headless: no font " + file + ": " + e); }
         return new Font(Font.SANS_SERIF, style, 10);
     }
-    /** like Android's font fallback: glyphs Roboto lacks (symbols, emoji, CJK) come from a system font */
-    static Font fontFor(String s, float size, boolean bold) { Font f = font(size, bold); return f.canDisplayUpTo(s) < 0 ? f : new Font(Font.SANS_SERIF, bold ? Font.BOLD : Font.PLAIN, 10).deriveFont(size); }
-    static Font font(float size, boolean bold) { return (bold ? FONT_BOLD : FONT).deriveFont(size); }
+    /** like Android's font fallback: glyphs the face lacks (symbols, emoji, CJK) come from a system font */
+    static Font fontFor(String s, float size, int font) {
+        Font f = font(size, font); if (f.canDisplayUpTo(s) < 0) return f;
+        return new Font(Font.SANS_SERIF, (lab.droid.Fonts.bold(font) ? Font.BOLD : 0) | (lab.droid.Fonts.italic(font) ? Font.ITALIC : 0), 10).deriveFont(size);
+    }
+    private static final java.util.Map<Integer, Font> FACES = new java.util.HashMap<Integer, Font>();
+    /** the face for a font int: an app font file, Roboto, or the platform's serif and monospace; a style the face
+     *  lacks is made by Java2D (as Android fakes it) */
+    static synchronized Font font(float size, int font) {
+        Font f = FACES.get(font);
+        if (f == null) {
+            boolean bold = lab.droid.Fonts.bold(font), italic = lab.droid.Fonts.italic(font);
+            String file = lab.droid.Fonts.file(font); Font base = null;
+            if (file != null) try { base = Font.createFont(Font.TRUETYPE_FONT, new File(file)); } catch (Exception e) { System.out.println("headless: font " + new File(file).getName() + ": " + e); }
+            if (base == null) {
+                int g = lab.droid.Fonts.generic(font);
+                if (g == 3 && !bold) base = FONT_MEDIUM;
+                else if (g == 1) base = new Font(Font.SERIF, Font.PLAIN, 10); else if (g == 2) base = new Font(Font.MONOSPACED, Font.PLAIN, 10);
+                else { base = bold ? FONT_BOLD : FONT; bold = false; }
+            }
+            int st = (bold ? Font.BOLD : 0) | (italic ? Font.ITALIC : 0);
+            f = st == 0 ? base.deriveFont(10f) : base.deriveFont(st, 10f);
+            FACES.put(font, f);
+        }
+        return f.deriveFont(size);
+    }
     static final BufferedImage SCRATCH = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
 
     public HeadlessBackend(File bundle, File data, int wPt, int hPt, float density) {
@@ -57,12 +80,12 @@ public final class HeadlessBackend implements Backend {
     public void setOnBack(Runnable r) { back = r; }
     public void log(String line) { log.add(line); System.out.println(line); }
     static final Painter.Width AWT = new Painter.Width() {
-        public float width(String t, float sizePx, boolean bold) {
-            Graphics2D g = SCRATCH.createGraphics(); FontMetrics fm = g.getFontMetrics(fontFor(t, sizePx, bold)); g.dispose();
+        public float width(String t, float sizePx, int font) {
+            Graphics2D g = SCRATCH.createGraphics(); FontMetrics fm = g.getFontMetrics(fontFor(t, sizePx, font)); g.dispose();
             return (float) fm.getStringBounds(t, g).getWidth();
         }
     };
-    public float[] measureText(String text, float sizePx, boolean bold, int maxW, int maxLines) { return Painter.measure(text, sizePx, bold, maxW, maxLines, AWT); }
+    public float[] measureText(String text, float sizePx, int font, int maxW, int maxLines) { return Painter.measure(text, sizePx, font, maxW, maxLines, AWT); }
     public void hideKeyboard() {}
     public void openUrl(String url) { notes.add("openUrl " + url); log("headless: open " + url); }
     public void share(String text) { notes.add("share " + text); log("headless: share " + text); }
@@ -85,6 +108,8 @@ public final class HeadlessBackend implements Backend {
         catch (IOException e) { return null; }
     }
 
+    /** main-thread work: tasks run, the longest (real time), and how many took longer than a 60 Hz frame */
+    public long maxTaskNs; public int tasks, slowTasks;
     /** run queued work for the given (virtual) milliseconds */
     /** main-thread time spent running posted work, for timing taps (LAB_PERF=1) */
     public long busyNs;
@@ -98,9 +123,9 @@ public final class HeadlessBackend implements Backend {
             while (true) {
                 Object[] t;
                 synchronized (this) { t = queue.peek(); if (t == null || (Long) t[0] > slice) break; queue.poll(); now = Math.max(now, (Long) t[0]); }
-                long b0 = System.nanoTime();
+                long t0 = System.nanoTime();
                 try { ((Runnable) t[2]).run(); } catch (Throwable e) { log("headless: uncaught " + e); e.printStackTrace(); }
-                busyNs += System.nanoTime() - b0;
+                long dt = System.nanoTime() - t0; busyNs += dt; tasks++; if (dt > maxTaskNs) maxTaskNs = dt; if (dt > 16000000L) slowTasks++;
             }
             now = slice;
             try { Thread.sleep(slice >= end ? 1 : 12); } catch (InterruptedException e) {}
@@ -131,6 +156,22 @@ public final class HeadlessBackend implements Backend {
             if (n.sink != null && n.sink.touch(0, n.w / 2f, n.h / 2f)) { n.sink.touch(1, n.w / 2f, n.h / 2f); return true; }
         }
         return false;
+    }
+    /** a tap at a screen point (pixels), for screens drawn on a canvas (Compose) that have no widgets to name:
+     *  it reaches the topmost touch-handling view under the point, at the point's own place in that view */
+    public boolean tapXY(float X, float Y) {
+        if (root == null) return false;
+        Object[] hit = new Object[3]; hitAt(root, 0, 0, X, Y, hit);
+        if (hit[0] == null) return false;
+        HNode n = (HNode) hit[0]; float lx = (Float) hit[1], ly = (Float) hit[2];
+        n.sink.touch(0, lx, ly); run(60); n.sink.touch(1, lx, ly); return true;
+    }
+    private static void hitAt(HNode n, float ox, float oy, float X, float Y, Object[] hit) {
+        if (!n.visible) return;
+        float ax = ox + n.x, ay = oy + n.y;
+        if (X < ax || Y < ay || X >= ax + n.w || Y >= ay + n.h) return;
+        if (n.sink != null && n.enabled) { hit[0] = n; hit[1] = X - ax; hit[2] = Y - ay; }
+        for (HNode k : n.children()) hitAt(k, ax - n.sx, ay - n.sy, X, Y, hit);
     }
     public boolean type(HNode n, String s) { if (!n.kind.equals("edit")) return false; n.text = s; if (n.onChange != null) n.onChange.run(); return true; }
     public void back() { if (back != null) back.run(); }

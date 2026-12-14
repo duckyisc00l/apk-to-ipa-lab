@@ -28,6 +28,19 @@ public final class SQLiteDatabase extends SQLiteClosable {
     private boolean mWal;
     // transactions: Android nests them; the outermost commits only if every level was marked successful
     private int mTxDepth; private boolean mTxAllOk, mTxMarked;
+    /** the thread whose transaction is open: as on Android, a transaction belongs to one thread and the others wait for it */
+    private Thread mTxOwner;
+    /** call holding lock: waits while another thread's transaction is open (at most 10 s, then goes on rather than freeze the app) */
+    private void awaitTx() {
+        Thread me = Thread.currentThread();
+        if (mTxDepth == 0 || mTxOwner == me) return;
+        long end = System.currentTimeMillis() + 10000;
+        while (mTxDepth > 0 && mTxOwner != me) {
+            long left = end - System.currentTimeMillis();
+            if (left <= 0) { lab.droid.Droid.log("droid: database: waited 10 s for another thread's transaction; going on"); return; }
+            try { lock.wait(left); } catch (InterruptedException e) { Thread.currentThread().interrupt(); return; }
+        }
+    }
     private final ArrayDeque<SQLiteTransactionListener> mTxListeners = new ArrayDeque<SQLiteTransactionListener>();
     boolean lastHadRow;
 
@@ -59,9 +72,19 @@ public final class SQLiteDatabase extends SQLiteClosable {
     public static int releaseMemory() { return 0; }
 
     // ---- the engine, serialised ----
+    private static final java.util.regex.Pattern ANDROID_COLLATIONS = java.util.regex.Pattern.compile("(?i)\\bCOLLATE\\s+[\"'`\\[]?(UNICODE|LOCALIZED|PHONEBOOK)[\"'`\\]]?(?![A-Za-z0-9_])");
+    /** Android's SQLite has the collations UNICODE and LOCALIZED (language-aware, case-blind); plain SQLite has neither,
+     *  so they become SQLite's own case-blind NOCASE, which sorts the same way for everyday text */
+    public static String lab$collations(String s) {
+        if (s == null || s.length() < 8) return s;
+        String u = s.toUpperCase(java.util.Locale.ROOT);
+        if (u.indexOf("COLLATE") < 0) return s;
+        return ANDROID_COLLATIONS.matcher(s).replaceAll("COLLATE NOCASE");
+    }
     long prepare(String s) {
         synchronized (lock) {
             checkOpen();
+            s = lab$collations(s);
             try { return sql().prepare(mDb, s); }
             catch (Sql.SqlError e) { throw error(e, s); }
         }
@@ -73,6 +96,7 @@ public final class SQLiteDatabase extends SQLiteClosable {
     /** run a statement to the end. mode 0: nothing, 1: rows changed, 2: last insert id (-1 if nothing inserted) */
     long run(String s, Object[] args, int mode) {
         synchronized (lock) {
+            awaitTx();
             long st = prepare(s); Sql q = sql();
             try {
                 bindAll(st, args);
@@ -87,6 +111,7 @@ public final class SQLiteDatabase extends SQLiteClosable {
     }
     ArrayList<Object[]> rows(String s, Object[] args, int columns) {
         synchronized (lock) {
+            awaitTx();
             long st = prepare(s); Sql q = sql(); ArrayList<Object[]> out = new ArrayList<Object[]>();
             try {
                 bindAll(st, args);
@@ -103,6 +128,7 @@ public final class SQLiteDatabase extends SQLiteClosable {
     }
     Object first(String s, Object[] args) {
         synchronized (lock) {
+            awaitTx();
             long st = prepare(s); Sql q = sql();
             try { bindAll(st, args); lastHadRow = q.step(st) == Sql.ROW; return lastHadRow ? value(q, st, 0) : null; }
             catch (Sql.SqlError e) { throw error(e, s); }
@@ -223,7 +249,8 @@ public final class SQLiteDatabase extends SQLiteClosable {
     public void beginTransactionReadOnly() { begin(null, "BEGIN DEFERRED"); }
     private void begin(SQLiteTransactionListener l, String how) {
         synchronized (lock) {
-            if (mTxDepth == 0) { run(how, null, 0); mTxAllOk = true; }
+            awaitTx();
+            if (mTxDepth == 0) { run(how, null, 0); mTxAllOk = true; mTxOwner = Thread.currentThread(); }
             else if (mTxMarked) throw new IllegalStateException("Cannot perform this operation because the transaction has already been marked successful.");
             mTxDepth++; mTxMarked = false; mTxListeners.push(l == null ? NO_LISTENER : l);
             if (l != null) try { l.onBegin(); } catch (RuntimeException e) { endTransaction(); throw e; }
@@ -232,25 +259,25 @@ public final class SQLiteDatabase extends SQLiteClosable {
     private static final SQLiteTransactionListener NO_LISTENER = new SQLiteTransactionListener() { public void onBegin() {} public void onCommit() {} public void onRollback() {} };
     public void setTransactionSuccessful() {
         synchronized (lock) {
-            if (mTxDepth == 0) throw new IllegalStateException("Cannot perform this operation because there is no current transaction.");
+            if (mTxDepth == 0 || mTxOwner != Thread.currentThread()) throw new IllegalStateException("Cannot perform this operation because there is no current transaction.");
             if (mTxMarked) throw new IllegalStateException("Cannot perform this operation because the transaction has already been marked successful.");
             mTxMarked = true;
         }
     }
     public void endTransaction() {
         synchronized (lock) {
-            if (mTxDepth == 0) throw new IllegalStateException("Cannot perform this operation because there is no current transaction.");
+            if (mTxDepth == 0 || mTxOwner != Thread.currentThread()) throw new IllegalStateException("Cannot perform this operation because there is no current transaction.");
             boolean ok = mTxMarked; mTxDepth--; mTxMarked = false;
             SQLiteTransactionListener l = mTxListeners.pop();
             if (!ok) mTxAllOk = false;
             try { if (ok) l.onCommit(); else l.onRollback(); } catch (RuntimeException e) { mTxAllOk = false; }
-            if (mTxDepth == 0) run(mTxAllOk ? "COMMIT" : "ROLLBACK", null, 0);
+            if (mTxDepth == 0) { try { run(mTxAllOk ? "COMMIT" : "ROLLBACK", null, 0); } finally { mTxOwner = null; lock.notifyAll(); } }
             else mTxMarked = false;
         }
     }
-    public boolean inTransaction() { return mTxDepth > 0; }
-    @Deprecated public boolean isDbLockedByOtherThreads() { return false; }
-    public boolean isDbLockedByCurrentThread() { return mTxDepth > 0; }
+    public boolean inTransaction() { synchronized (lock) { return mTxDepth > 0 && mTxOwner == Thread.currentThread(); } }
+    @Deprecated public boolean isDbLockedByOtherThreads() { synchronized (lock) { return mTxDepth > 0 && mTxOwner != Thread.currentThread(); } }
+    public boolean isDbLockedByCurrentThread() { return inTransaction(); }
     @Deprecated public boolean yieldIfContended() { return false; }
     public boolean yieldIfContendedSafely() { return false; }
     public boolean yieldIfContendedSafely(long sleepAfterYieldDelay) { return false; }
