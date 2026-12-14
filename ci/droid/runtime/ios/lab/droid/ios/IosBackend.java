@@ -144,6 +144,11 @@ public final class IosBackend implements Backend {
     public void setClipboard(String t) { UIPasteboard.getGeneralPasteboard().setString(t == null ? "" : t); }
     public void setOrientation(String o) {
         orientation = o == null ? "any" : o;
+        if (!isMainThread()) { DispatchQueue.getMainQueue().async(new Runnable() { public void run() { rotate(); } }); return; }
+        rotate();
+    }
+    /** UIKit only takes this from the main thread; games (SDL, NativeActivity) ask from their own */
+    private void rotate() {
         if (Foundation.getMajorSystemVersion() >= 16) vc.setNeedsUpdateOfSupportedInterfaceOrientations();
         else UIViewController.attemptRotationToDeviceOrientation();
     }

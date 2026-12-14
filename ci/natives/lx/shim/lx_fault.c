@@ -1,0 +1,73 @@
+// lx shim: crash and exit reports for translated code. MobiVM owns SIGSEGV/SIGBUS (its null-pointer checks), so this
+// handler sits in front of it and passes every fault on, except one whose program counter is inside a translated
+// library: that one is written to the log as library + offset, with the return addresses found by following the frame
+// pointers, before the default action makes the usual crash report. An exit() from the app is logged too, so a game
+// that quits on purpose is told apart from one that dies.
+#include "lx_shim.h"
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <unistd.h>
+
+struct lx_lib { const char *name; long ninits; void (**inits)(int, char **, char **); long nexps; void *exps; char *text; char *data; };
+extern struct { long n; struct lx_lib *lib[]; } __lx_libs __asm__("___lx_libs");
+
+static const char *base(const char *p) { const char *b = strrchr(p, '/'); return b ? b + 1 : p; }
+static struct lx_lib *lib_at(uintptr_t a) {
+  for (long i = 0; i < __lx_libs.n; i++) { struct lx_lib *L = __lx_libs.lib[i]; if (a >= (uintptr_t)L->text && a < (uintptr_t)L->data) return L; }
+  return NULL;
+}
+static void say(const char *s) { write(2, s, strlen(s)); }
+static void where(const char *what, uintptr_t a) {
+  char b[256]; struct lx_lib *L = lib_at(a);
+  if (L) snprintf(b, sizeof b, "lx:   %s %s+0x%lx\n", what, base(L->name), (unsigned long)(a - (uintptr_t)L->text));
+  else snprintf(b, sizeof b, "lx:   %s 0x%lx (not translated code)\n", what, (unsigned long)a);
+  say(b);
+}
+
+static struct sigaction prev[32];
+static const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP };
+
+static void fault(int sig, siginfo_t *si, void *ucv) {
+#if defined(__arm64__) || defined(__aarch64__)
+  ucontext_t *uc = (ucontext_t *)ucv;
+#ifdef __darwin_arm_thread_state64_get_pc
+  uintptr_t pc = (uintptr_t)__darwin_arm_thread_state64_get_pc(uc->uc_mcontext->__ss), lr = (uintptr_t)__darwin_arm_thread_state64_get_lr(uc->uc_mcontext->__ss),
+            fp = (uintptr_t)__darwin_arm_thread_state64_get_fp(uc->uc_mcontext->__ss);
+#else
+  uintptr_t pc = (uintptr_t)uc->uc_mcontext->__ss.__pc, lr = (uintptr_t)uc->uc_mcontext->__ss.__lr, fp = (uintptr_t)uc->uc_mcontext->__ss.__fp;
+#endif
+  if (lib_at(pc)) {
+    char b[160]; snprintf(b, sizeof b, "lx: signal %d in translated code, address %p\n", sig, si ? si->si_addr : NULL); say(b);
+    where("at", pc); where("called from", lr);
+    for (int i = 0; i < 24 && fp && !(fp & 7); i++) {
+      uintptr_t next = ((uintptr_t *)fp)[0], ret = ((uintptr_t *)fp)[1];
+      if (ret) where("from", ret);
+      if (next <= fp) break; fp = next;
+    }
+    sigaction(sig, &(struct sigaction){ .sa_handler = SIG_DFL }, NULL);   // returning re-runs the faulting instruction
+    return;
+  }
+#endif
+  struct sigaction *p = &prev[sig];
+  if (p->sa_flags & SA_SIGINFO) { if (p->sa_sigaction) { p->sa_sigaction(sig, si, ucv); return; } }
+  else if (p->sa_handler == SIG_IGN) return;
+  else if (p->sa_handler != SIG_DFL && p->sa_handler) { p->sa_handler(sig); return; }
+  sigaction(sig, &(struct sigaction){ .sa_handler = SIG_DFL }, NULL);
+}
+
+static void at_exit(void) { say("lx: the app is exiting (exit() was called)\n"); }
+
+void lx_fault_install(void) {
+  static int done; if (done) return; done = 1;
+  atexit(at_exit);
+  for (size_t i = 0; i < sizeof sigs / sizeof *sigs; i++) {
+    struct sigaction a; memset(&a, 0, sizeof a);
+    sigaction(sigs[i], NULL, &prev[sigs[i]]);
+    a.sa_sigaction = fault; a.sa_flags = SA_SIGINFO | SA_ONSTACK | (prev[sigs[i]].sa_flags & SA_NODEFER);
+    a.sa_mask = prev[sigs[i]].sa_mask;
+    sigaction(sigs[i], &a, NULL);
+  }
+}
