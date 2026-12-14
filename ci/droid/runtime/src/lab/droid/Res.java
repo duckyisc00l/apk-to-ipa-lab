@@ -167,6 +167,7 @@ public final class Res {
         if (tn.equals("string/cancel")) return "Cancel";
         if (tn.equals("string/yes")) return "Yes";
         if (tn.equals("string/no")) return "No";
+        String fv = Framework.VALUES.get(tn); if (fv != null) return fv;   // @android:integer/config_mediumAnimTime in an animation
         return SystemColors.color(tn);
     }
 
@@ -446,9 +447,9 @@ public final class Res {
         } catch (NumberFormatException e) { return 0; }
         return f;
     }
-    public float dimen(int id) { String[] n = ids.get(id); return n == null ? 0 : dimen("@" + n[0] + "/" + n[1]); }
-    public int integer(int id) { String[] n = ids.get(id); if (n == null) return 0; Object v = resolve("@" + n[0] + "/" + n[1]); return v == null ? 0 : parseInt(v.toString()); }
-    public boolean bool(int id) { String[] n = ids.get(id); if (n == null) return false; Object v = resolve("@" + n[0] + "/" + n[1]); return v != null && "true".equals(v.toString()); }
+    public float dimen(int id) { String[] n = ids.get(id); if (n == null) { String f = Framework.value(id); return f == null ? 0 : dimen(f); } return dimen("@" + n[0] + "/" + n[1]); }
+    public int integer(int id) { String[] n = ids.get(id); if (n == null) { String f = Framework.value(id); return f == null ? 0 : parseInt(f); } Object v = resolve("@" + n[0] + "/" + n[1]); return v == null ? 0 : parseInt(v.toString()); }
+    public boolean bool(int id) { String[] n = ids.get(id); if (n == null) return "true".equals(Framework.value(id)); Object v = resolve("@" + n[0] + "/" + n[1]); return v != null && "true".equals(v.toString()); }
     /** an enum or flag attribute's value by name ("disjoint", "start|top"); null if the attr has no such names */
     @SuppressWarnings("unchecked")
     public Integer attrSymbol(int attrId, String s) {

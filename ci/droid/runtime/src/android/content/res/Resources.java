@@ -31,7 +31,7 @@ public class Resources {
         mConfig.smallestScreenWidthDp = Math.min(mConfig.screenWidthDp, mConfig.screenHeightDp);
         mConfig.densityDpi = mMetrics.densityDpi;
     }
-    private String[] name(int id) { String[] n = Droid.res.name(id); if (n == null) n = Droid.res.androidName(id); if (n == null) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id)); return n; }
+    private String[] name(int id) { String[] n = Droid.res.name(id); if (n == null) n = Droid.res.androidName(id); if (n == null) { String f = lab.droid.Framework.name(id); int i = f == null ? -1 : f.indexOf('/'); if (i > 0) n = new String[] { f.substring(0, i), f.substring(i + 1) }; } if (n == null) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id)); return n; }
 
     public String getString(int id) { String s = Droid.res.string(id); if (s == null) { name(id); return ""; } return s; }
     public String getString(int id, Object... args) { return String.format(getString(id), args); }
