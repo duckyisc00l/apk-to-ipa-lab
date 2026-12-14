@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 
 NS_A = "{http://schemas.android.com/apk/res/android}"
 DENS = {"ldpi": 0.75, "mdpi": 1, "tvdpi": 1.33, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4, "nodpi": 0, "anydpi": 0}
-SKIP_QUAL = re.compile(r"^(land|port|night|notnight|sw\d+dp|w\d+dp|h\d+dp|small|large|xlarge|long|notlong|round|notround|car|television|watch|desk|appliance|vrheadset|ldrtl|ldltr|keyshidden|keysexposed|nokeys|qwerty|nonav|dpad|finger|notouch|stylus|mcc\d+|mnc\d+|b\+.*|[a-z]{2}|[a-z]{2}-r[A-Z]{2}|watch|television|highdr|lowdr|widecg|nowidecg)$")
+SKIP_QUAL = re.compile(r"^(land|port|night|notnight|sw\d+dp|w\d+dp|h\d+dp|small|large|xlarge|long|notlong|round|notround|car|television|watch|desk|appliance|vrheadset|ldrtl|ldltr|keyshidden|keysexposed|nokeys|qwerty|nonav|dpad|finger|notouch|stylus|mcc\d+|mnc\d+|b\+.*|[a-z]{2,3}|r[A-Z]{2}|watch|television|highdr|lowdr|widecg|nowidecg)$")
 FALLBACK_ANDROID = {  # android.R ids apps use by number, if android.jar isn't available
     0x01090003: "layout/simple_list_item_1", 0x01090004: "layout/simple_list_item_2", 0x01090005: "layout/simple_list_item_checked",
     0x01090008: "layout/simple_spinner_item", 0x01090009: "layout/simple_spinner_dropdown_item", 0x0109000a: "layout/simple_dropdown_item_1line",
