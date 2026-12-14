@@ -78,9 +78,23 @@ public class ProgressBar extends View {
     // kept as set (custom indicators such as Material's draw through them); the bar itself is the native one
     private Drawable mProgressDrawable, mIndeterminateDrawable;
     private ColorStateList mProgressTint, mIndeterminateTint;
-    public void setIndeterminateDrawable(Drawable d) { if (d != null) d.setCallback(this); mIndeterminateDrawable = d; invalidate(); }
+    /** as Android: the redraw is posted, not done now; Material's bars set this drawable in their constructor before the
+     *  progress one, and an immediate redraw read the other drawable before it was theirs (ClassCastException, AntennaPod) */
+    public void setIndeterminateDrawable(Drawable d) {
+        if (d == mIndeterminateDrawable) return;
+        if (mIndeterminateDrawable != null) mIndeterminateDrawable.setCallback(null);
+        if (d != null) d.setCallback(this);
+        mIndeterminateDrawable = d;
+        if (mIndeterminate) postInvalidate();
+    }
     public void setIndeterminateDrawableTiled(Drawable d) { setIndeterminateDrawable(d); }
-    public void setProgressDrawable(Drawable d) { if (d != null) d.setCallback(this); mProgressDrawable = d; lab$level(); }
+    public void setProgressDrawable(Drawable d) {
+        if (d == mProgressDrawable) return;
+        if (mProgressDrawable != null) mProgressDrawable.setCallback(null);
+        if (d != null) d.setCallback(this);
+        mProgressDrawable = d;
+        if (lab$setLevel() && !mIndeterminate) postInvalidate();
+    }
     @Override protected boolean verifyDrawable(Drawable who) { return who == mProgressDrawable || who == mIndeterminateDrawable || super.verifyDrawable(who); }
     public void setProgressDrawableTiled(Drawable d) { setProgressDrawable(d); }
     public Drawable getProgressDrawable() { return mProgressDrawable; }

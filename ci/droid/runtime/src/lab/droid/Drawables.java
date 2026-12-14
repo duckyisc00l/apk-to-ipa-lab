@@ -41,7 +41,12 @@ public final class Drawables {
     public static Drawable from(String ref) {
         if (ref == null) return null;
         Object r = Droid.res.resolve(ref);
-        if (r == null) return null;
+        if (r == null) {
+            // a platform drawable the app's resources don't carry, named directly or through a theme attribute
+            String t = ref;
+            for (int i = 0; i < 8 && t != null && t.startsWith("?"); i++) { Object o = Droid.res.themeAttr(t.substring(t.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", "")); t = o == null ? null : o.toString(); }
+            return t != null && t.startsWith("@android:drawable/") ? platform(t) : null;
+        }
         String s = r.toString();
         if (s.startsWith("#")) return new ColorDrawable(Res.parseColor(s));
         if (s.startsWith("@") && s.contains("/")) {
@@ -50,13 +55,20 @@ public final class Drawables {
             Object e = Droid.res.drawable(name);
             if (e != null) return fromEntry(e);
             if (type.equals("color")) return new ColorDrawable(Droid.res.colorOf(s));
-            if (s.startsWith("@android:")) return null;
+            if (s.startsWith("@android:")) return platform(s);
             // say what the build knew of the name (an alias in values, or nothing), so the next round shows why
             java.util.Map<String, Object> vals = Droid.res.values.get(type); Object alias = vals == null ? null : vals.get(name);
             Droid.missing("drawable " + s + (s.equals(ref) ? "" : " (from " + ref + ")") + (alias != null ? " = " + alias : " (not in the build)"));
             return null;
         }
         return null;
+    }
+    /** the platform's own drawables always exist on Android, and apps read their size (a list divider's height):
+     *  dividers are a thin line in the light theme's divider colour */
+    static Drawable platform(String s) {
+        String name = s.substring(s.indexOf('/') + 1);
+        if (name.contains("divider")) { android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setColor(0x1F000000); int px = Math.max(1, Math.round(Droid.res.density() * 0.5f)); g.setSize(px, px); return g; }
+        return null;   // others as before: callers put their own default in (a progress bar's track, a selector)
     }
     @SuppressWarnings("unchecked")
     static Drawable fromEntry(Object e) {
