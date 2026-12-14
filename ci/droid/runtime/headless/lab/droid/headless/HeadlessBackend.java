@@ -43,6 +43,7 @@ public final class HeadlessBackend implements Backend {
     }
     public NView create(String kind, View owner) { return new HNode(this, kind, owner); }
     public void setRoot(NView r) { root = (HNode) r; }
+    public float refreshRate() { return 60; }
     public float density() { return density; }
     public int screenWidth() { return orientation.equals("landscape") ? Math.max(width, height) : width; }
     public int screenHeight() { return orientation.equals("landscape") ? Math.min(width, height) : height; }
