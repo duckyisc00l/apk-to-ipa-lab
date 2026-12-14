@@ -88,6 +88,13 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: actions/download-artifact@v4
         with: { pattern: "droid-work-*", path: dl }
+      - name: Restore MobiVM's compiled Java library (route-droid keeps it; apps after the first reuse this job's own)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
       - name: Build and run each app
         env: { APPS: "${{ needs.plan.outputs.apps }}", WAIT: "${{ inputs.wait || 45 }}" }
         run: |
