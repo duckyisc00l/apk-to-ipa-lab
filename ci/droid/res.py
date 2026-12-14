@@ -283,13 +283,21 @@ class Builder:
     def drawable_tree(self, name):
         """a drawable's XML tree, also one whose folder hasn't been read yet"""
         if name in self.drawables: return self.drawables[name]
-        resdir = os.path.join(self.src, "res")
-        for d in sorted(os.listdir(resdir)) if os.path.isdir(resdir) else []:
-            p = os.path.join(resdir, d, name + ".xml")
-            if d.split("-")[0] in ("drawable", "mipmap", "color") and os.path.isfile(p):
-                try: return tree(ET.parse(p).getroot())
-                except ET.ParseError: return None
-        return None
+        cache = self.__dict__.setdefault("_trees", {})
+        if name in cache: return cache[name]
+        if "_tree_dirs" not in self.__dict__:
+            resdir = os.path.join(self.src, "res")
+            self._tree_dirs = [os.path.join(resdir, d) for d in (sorted(os.listdir(resdir)) if os.path.isdir(resdir) else [])
+                               if d.split("-")[0] in ("drawable", "mipmap", "color")]
+        r = None
+        for d in self._tree_dirs:
+            p = os.path.join(d, name + ".xml")
+            if os.path.isfile(p):
+                try: r = tree(ET.parse(p).getroot())
+                except ET.ParseError: pass
+                break
+        cache[name] = r
+        return r
 
     def resolve_color(self, v, depth=0):
         if v is None or depth > 10: return None
