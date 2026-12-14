@@ -8,6 +8,7 @@ public final class SystemServices {
     private static final Map<String, Object> sCache = new HashMap<String, Object>();
     private static final Map<Class<?>, String> sByClass = new HashMap<Class<?>, String>();
     static {
+        sByClass.put(android.hardware.SensorManager.class, "sensor");
         sByClass.put(android.view.LayoutInflater.class, Context.LAYOUT_INFLATER_SERVICE);
         sByClass.put(android.view.inputmethod.InputMethodManager.class, Context.INPUT_METHOD_SERVICE);
         sByClass.put(android.os.Vibrator.class, Context.VIBRATOR_SERVICE);
@@ -60,6 +61,7 @@ public final class SystemServices {
         else if ("shortcut".equals(name)) o = new android.content.pm.ShortcutManager();
         else if ("locale".equals(name)) o = new android.app.LocaleManager();
         else if ("usb".equals(name)) o = new android.hardware.usb.UsbManager();
+        else if ("sensor".equals(name)) o = new android.hardware.SensorManager();
         else if (Context.CAMERA_SERVICE.equals(name)) o = android.hardware.camera2.CameraManager.lab$create();
         else if (Context.DISPLAY_SERVICE.equals(name)) o = new android.hardware.display.DisplayManager();
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
