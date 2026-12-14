@@ -263,14 +263,22 @@ class Builder:
             self.notes.append(f"vector {name}: {e}"); return None
 
     def color_list(self, name):
-        """a colour state list from res/color*/name.xml (its last item is the default state)"""
-        resdir = os.path.join(self.src, "res")
-        for d in sorted(os.listdir(resdir)) if os.path.isdir(resdir) else []:
-            p = os.path.join(resdir, d, name + ".xml")
-            if d.split("-")[0] == "color" and "night" not in d and os.path.isfile(p):
-                try: return tree(ET.parse(p).getroot())
-                except ET.ParseError: return None
-        return None
+        """a colour state list from res/color*/name.xml (its last item is the default state); read once, kept"""
+        cache = self.__dict__.setdefault("_color_lists", {})
+        if name in cache: return cache[name]
+        if "_color_dirs" not in self.__dict__:
+            resdir = os.path.join(self.src, "res")
+            self._color_dirs = [os.path.join(resdir, d) for d in (sorted(os.listdir(resdir)) if os.path.isdir(resdir) else [])
+                                if d.split("-")[0] == "color" and "night" not in d]
+        r = None
+        for d in self._color_dirs:
+            p = os.path.join(d, name + ".xml")
+            if os.path.isfile(p):
+                try: r = tree(ET.parse(p).getroot())
+                except ET.ParseError: pass
+                break
+        cache[name] = r
+        return r
 
     def drawable_tree(self, name):
         """a drawable's XML tree, also one whose folder hasn't been read yet"""
