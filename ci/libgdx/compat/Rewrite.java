@@ -151,6 +151,7 @@ public class Rewrite {
         { "java/util/concurrent/ConcurrentHashMap$KeySetView", "lab/j8/KeySetView" },
         { "java/io/UncheckedIOException", "lab/j8/UncheckedIOException" }, { "java/util/Base64", "lab/j8/Base64" },
         { "java/util/Locale$Builder", "lab/j8/LocaleBuilder" },
+        { "java/nio/file/", "lab/nio/file/" }, { "java/nio/channels/SeekableByteChannel", "lab/nio/channels/SeekableByteChannel" },
         { "java/time/", "org/threeten/bp/" } };
     // libraries that stand in for whole JDK packages: { prefix the class map points at, jar next to this tool, a class the app
     // may already carry (then its own copy is used), the stand-in helpers that go with it }
@@ -181,7 +182,7 @@ public class Rewrite {
         ClassWriter cw = new ClassWriter(0);
         final boolean remap = mentionsMapped(b);
         if (remap) { String bs = new String(b, java.nio.charset.StandardCharsets.ISO_8859_1); for (String[] m : CLASS_MAP) { String bp = backportOf(m[1]); if (bp != null && bs.contains(m[0])) backportsUsed.add(bp); } }
-        if (remap) done.merge("classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; Locale$Category: lab.Compat)", 1, Integer::sum);
+        if (remap) done.merge("classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)", 1, Integer::sum);
         cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
             public void visit(int v, int acc, String n, String sig, String sup, String[] ifs) {
                 if (remap) { sig = map(sig); sup = map(sup); if (ifs != null) { ifs = ifs.clone(); for (int i = 0; i < ifs.length; i++) ifs[i] = map(ifs[i]); } }

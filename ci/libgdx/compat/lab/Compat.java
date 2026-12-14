@@ -42,6 +42,13 @@ public final class Compat {
 
 
     // ---- Java 8 to 11 methods of classes MobiVM has (counts are how many of ~170 surveyed apps call them) ----
+    // java.nio.file lives in lab.nio.file on the iPhone (Rewrite's class map); these are the JDK methods that lead into it
+    public static lab.nio.file.Path java_io_File__toPath(java.io.File f) { return lab.nio.file.Paths.get(f.getPath()); }
+    public static java.nio.channels.FileChannel java_nio_channels_FileChannel__open(lab.nio.file.Path p, lab.nio.file.OpenOption... o) throws java.io.IOException { return lab.nio.file.Files.openChannel(p, o); }
+    public static java.nio.channels.FileChannel java_nio_channels_FileChannel__open(lab.nio.file.Path p, java.util.Set<? extends lab.nio.file.OpenOption> o, lab.nio.file.attribute.FileAttribute<?>... a) throws java.io.IOException {
+        if (o.isEmpty()) return lab.nio.file.Files.openChannel(p);
+        return lab.nio.file.Files.openChannel(p, o);
+    }
     public static String java_util_Locale__getScript(Locale l) { return ""; }
     public static String java_util_Locale__getUnicodeLocaleType(Locale l, String key) { if (key == null) throw new NullPointerException(); return null; }
     public static int java_lang_Byte__hashCode(byte b) { return b; }
