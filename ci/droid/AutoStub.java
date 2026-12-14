@@ -91,6 +91,17 @@ public class AutoStub {
         return null;
     }
 
+    // an app class reaches a framework member through itself (d8's API outlines call this.setRecentsScreenshotEnabled
+    // on the app's Activity): true when the app's own classes up to the framework ancestor declare it
+    static boolean appHas(String owner, String member) {
+        for (int i = 0; owner != null && i < 40 && !framework(owner); i++) {
+            Cls c = app.get(owner); if (c == null) return false;
+            if ((member.indexOf(':') > 0 ? c.fields : c.methods).containsKey(member)) return true;
+            owner = c.sup;
+        }
+        return false;
+    }
+
     static final Set<String> genClasses = new TreeSet<String>();
     static final Map<String, Map<String, M>> addMembers = new TreeMap<String, Map<String, M>>();
 
@@ -138,8 +149,8 @@ public class AutoStub {
                         return new MethodVisitor(Opcodes.ASM9) {
                             public void visitTryCatchBlock(Label a, Label b, Label h, String t) { if (t != null) needClass(t); }
                             String fw(String owner) { for (int i = 0; owner != null && i < 40; i++) { if (framework(owner)) return owner; Cls c = app.get(owner); if (c == null) return null; owner = c.sup; } return null; }
-                            public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) { if (owner.startsWith("[")) return; if (fw(owner) != null) { needClass(owner); needMember(owner, n + d); } }
-                            public void visitFieldInsn(int op, String owner, String n, String d) { if (fw(owner) != null) { needClass(owner); needMember(owner, n + ":" + d); } }
+                            public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) { if (owner.startsWith("[")) return; String f = fw(owner); if (f != null) { needClass(owner); needMember(owner, n + d); if (!f.equals(owner) && !appHas(owner, n + d)) needMember(f, n + d); } }
+                            public void visitFieldInsn(int op, String owner, String n, String d) { String f = fw(owner); if (f != null) { needClass(owner); needMember(owner, n + ":" + d); if (!f.equals(owner) && !appHas(owner, n + ":" + d)) needMember(f, n + ":" + d); } }
                             public void visitTypeInsn(int op, String t) { if (!t.startsWith("[")) needClass(t); }
                             public void visitLdcInsn(Object v) { if (v instanceof Type && ((Type) v).getSort() == Type.OBJECT) needClass(((Type) v).getInternalName()); }
                         };
