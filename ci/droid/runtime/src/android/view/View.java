@@ -327,7 +327,9 @@ public class View implements Drawable.Callback {
     public void setNestedScrollingEnabled(boolean e) { lab$nestedScrolling = e; }
     public void setFitsSystemWindows(boolean f) {}
     public boolean getFitsSystemWindows() { return false; }
-    public void setSaveEnabled(boolean e) {}
+    private boolean mSaveEnabled = true;
+    public void setSaveEnabled(boolean e) { mSaveEnabled = e; }
+    public boolean isSaveEnabled() { return mSaveEnabled; }
     public void setOnCreateContextMenuListener(OnCreateContextMenuListener l) {}
     public void setOnKeyListener(OnKeyListener l) {}
     private OnScrollChangeListener mScrollListener;
@@ -419,6 +421,11 @@ public class View implements Drawable.Callback {
     public void setBackgroundTintList(android.content.res.ColorStateList t) { if (mBackground != null && t != null) { mBackground.setTintList(t); lab$pushBackground(); } }
     public void setBackgroundTintMode(android.graphics.PorterDuff.Mode m) {}
     public android.content.res.ColorStateList getBackgroundTintList() { return null; }
+    public android.graphics.PorterDuff.Mode getBackgroundTintMode() { return null; }
+    private int mScrollIndicators;
+    public void setScrollIndicators(int i) { mScrollIndicators = i; }
+    public void setScrollIndicators(int i, int mask) { mScrollIndicators = (mScrollIndicators & ~mask) | (i & mask); }
+    public int getScrollIndicators() { return mScrollIndicators; }
 
     // ---- clicks and touch ----
     public void setOnClickListener(OnClickListener l) { if (l != null) mClickable = true; mOnClick = l; lab$wireTouch(); }
@@ -666,6 +673,17 @@ public class View implements Drawable.Callback {
     protected void onConfigurationChanged(android.content.res.Configuration c) {}
     protected android.os.Parcelable onSaveInstanceState() { return null; }
     protected void onRestoreInstanceState(android.os.Parcelable s) {}
+    /** each view with an id saves its state under that id, as Android's dispatchSaveInstanceState does */
+    public void saveHierarchyState(android.util.SparseArray<android.os.Parcelable> c) { dispatchSaveInstanceState(c); }
+    public void restoreHierarchyState(android.util.SparseArray<android.os.Parcelable> c) { dispatchRestoreInstanceState(c); }
+    protected void dispatchSaveInstanceState(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID && isSaveEnabled()) { android.os.Parcelable st = onSaveInstanceState(); if (st != null) c.put(getId(), st); }
+        if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) g.getChildAt(i).dispatchSaveInstanceState(c); }
+    }
+    protected void dispatchRestoreInstanceState(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID) { android.os.Parcelable st = c.get(getId()); if (st != null) onRestoreInstanceState(st); }
+        if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) g.getChildAt(i).dispatchRestoreInstanceState(c); }
+    }
     public void addOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mAttachListeners == null) mAttachListeners = new ArrayList<OnAttachStateChangeListener>(); mAttachListeners.add(l); }
     public void removeOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mAttachListeners != null) mAttachListeners.remove(l); }
     void lab$attach(boolean a) {

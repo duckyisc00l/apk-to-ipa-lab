@@ -56,6 +56,12 @@ public class KeyEvent extends InputEvent {
     public char getDisplayLabel() { return (char) getUnicodeChar(META_SHIFT_ON); }
     public char getNumber() { return mCode >= KEYCODE_0 && mCode <= KEYCODE_9 ? (char) ('0' + mCode - KEYCODE_0) : 0; }
     public String getCharacters() { return null; }
+    public final KeyCharacterMap getKeyCharacterMap() { return KeyCharacterMap.load(0); }
+    public char getMatch(char[] chars) { return getKeyCharacterMap().getMatch(mCode, chars, 0); }
+    public char getMatch(char[] chars, int meta) { return getKeyCharacterMap().getMatch(mCode, chars, meta); }
+    public final boolean hasNoModifiers() { return (mMeta & (META_SHIFT_ON | META_ALT_ON | META_CTRL_ON | META_META_ON)) == 0; }
+    public final boolean hasModifiers(int m) { return (mMeta & (META_SHIFT_ON | META_ALT_ON | META_CTRL_ON | META_META_ON)) == m; }
+    public static boolean isModifierKey(int code) { return code == KEYCODE_SHIFT_LEFT || code == 60 || code == KEYCODE_ALT_LEFT || code == 58 || code == KEYCODE_CTRL_LEFT || code == 114 || code == 117 || code == 118 || code == 119 || code == 63 || code == 78; }
     public static boolean isGamepadButton(int code) { return code >= KEYCODE_BUTTON_A && code <= 110; }
     public static int getMaxKeyCode() { return 300; }
     public static String keyCodeToString(int code) { return "KEYCODE_" + code; }

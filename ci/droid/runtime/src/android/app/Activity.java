@@ -214,6 +214,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public void setDefaultKeyMode(int m) { }
     public void setFinishOnTouchOutside(boolean f) { }
     public void setShowWhenLocked(boolean s) { }
+    public void setRecentsScreenshotEnabled(boolean e) {}
     public void setTurnScreenOn(boolean t) { }
     public void setTaskDescription(ActivityManager.TaskDescription d) { }
     public void reportFullyDrawn() { }

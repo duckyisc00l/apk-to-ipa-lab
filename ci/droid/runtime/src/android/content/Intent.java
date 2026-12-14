@@ -122,6 +122,7 @@ public class Intent implements Parcelable, Cloneable {
     public String resolveTypeIfNeeded(ContentResolver r) { return mType; }
     public String getPackage() { return mPackage; }
     public Intent setPackage(String p) { mPackage = p; return this; }
+    public void setExtrasClassLoader(ClassLoader l) {}
     public ComponentName getComponent() { return mComponent; }
     public Intent setComponent(ComponentName c) { mComponent = c; return this; }
     public Intent setClass(Context c, Class<?> cls) { mComponent = new ComponentName(c, cls); return this; }

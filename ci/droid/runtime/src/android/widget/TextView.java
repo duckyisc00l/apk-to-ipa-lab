@@ -197,6 +197,10 @@ public class TextView extends View {
     public void setSingleLine(boolean s) { mSingleLine = s; setMaxLines(s ? 1 : Integer.MAX_VALUE); }
     public void setMaxWidth(int w) { mMaxWidth = w; requestLayout(); }
     public void setMinWidth(int w) { setMinimumWidth(w); }
+    public int getMinWidth() { return getMinimumWidth(); }
+    private int mMarquee = 3;
+    public void setMarqueeRepeatLimit(int n) { mMarquee = n; }
+    public int getMarqueeRepeatLimit() { return mMarquee; }
     public void setMaxHeight(int h) {}
     public void setMinHeight(int h) { setMinimumHeight(h); }
     public void setEms(int e) {}

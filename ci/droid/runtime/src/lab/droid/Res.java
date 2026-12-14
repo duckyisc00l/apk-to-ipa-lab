@@ -400,6 +400,16 @@ public final class Res {
     @SuppressWarnings("unchecked")
     public Map<String, Object> layout(int id) {
         String[] n = ids.get(id);
-        return n == null ? null : (Map<String, Object>) layouts.get(n[1]);
+        if (n == null) return null;
+        Object t = layouts.get(n[1]);
+        // <item type="layout" name="a">@layout/b</item>: an alias, followed a few steps
+        for (int i = 0; t == null && i < 4; i++) {
+            Object al = values.containsKey("layout") ? values.get("layout").get(n[1]) : null;
+            if (al == null) break;
+            int to = refId(al.toString()); n = to == 0 ? null : ids.get(to);
+            if (n == null) break;
+            t = layouts.get(n[1]);
+        }
+        return (Map<String, Object>) t;
     }
 }

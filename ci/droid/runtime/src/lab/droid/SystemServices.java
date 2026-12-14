@@ -44,6 +44,14 @@ public final class SystemServices {
         sByClass.put(android.app.role.RoleManager.class, "role");
         sByClass.put(android.content.RestrictionsManager.class, "restrictions");
         sByClass.put(android.app.DownloadManager.class, "download");
+        sByClass.put(android.hardware.biometrics.BiometricManager.class, "biometric");
+        sByClass.put(android.hardware.fingerprint.FingerprintManager.class, "fingerprint");
+        sByClass.put(android.app.AppOpsManager.class, "appops");
+        sByClass.put(android.app.SearchManager.class, "search");
+        sByClass.put(android.app.usage.UsageStatsManager.class, "usagestats");
+        sByClass.put(android.app.usage.StorageStatsManager.class, "storagestats");
+        sByClass.put(android.content.pm.LauncherApps.class, "launcherapps");
+        sByClass.put(android.nfc.NfcManager.class, "nfc");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -85,8 +93,16 @@ public final class SystemServices {
         else if ("role".equals(name)) o = new android.app.role.RoleManager();
         else if ("restrictions".equals(name)) o = new android.content.RestrictionsManager();
         else if ("download".equals(name)) o = new android.app.DownloadManager();
-        // Media3 and others treat a missing media_metrics service as "older Android" and carry on
-        else if ("media_metrics".equals(name)) return null;
+        else if ("biometric".equals(name)) o = new android.hardware.biometrics.BiometricManager();
+        else if ("fingerprint".equals(name)) o = new android.hardware.fingerprint.FingerprintManager();
+        else if ("appops".equals(name)) o = new android.app.AppOpsManager();
+        else if ("search".equals(name)) o = new android.app.SearchManager();
+        else if ("usagestats".equals(name)) o = new android.app.usage.UsageStatsManager();
+        else if ("storagestats".equals(name)) o = new android.app.usage.StorageStatsManager();
+        else if ("launcherapps".equals(name)) o = new android.content.pm.LauncherApps();
+        else if ("nfc".equals(name)) o = new android.nfc.NfcManager();
+        // services apps already treat as optional ("older Android" or "not on this device") and carry on without
+        else if ("media_metrics".equals(name) || "permission_controller".equals(name) || "companiondevice".equals(name)) return null;
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }
         sCache.put(name, o);
         return o;
