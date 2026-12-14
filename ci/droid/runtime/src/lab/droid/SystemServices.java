@@ -59,7 +59,7 @@ public final class SystemServices {
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
     public static synchronized Object get(Context ctx, String name) {
-        if (Context.LAYOUT_INFLATER_SERVICE.equals(name)) return android.view.LayoutInflater.from(ctx);
+        if (Context.LAYOUT_INFLATER_SERVICE.equals(name)) return android.view.LayoutInflater.lab$of(ctx);
         Object o = sCache.get(name);
         if (o != null) return o;
         if (Context.INPUT_METHOD_SERVICE.equals(name)) o = new android.view.inputmethod.InputMethodManager();
