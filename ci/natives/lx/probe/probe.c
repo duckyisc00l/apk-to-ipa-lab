@@ -41,10 +41,13 @@ void *dlopen(const char *, int); void *dlsym(void *, const char *);
 static char *out; static int outn, outpos, passed, total;
 static void say(const char *fmt, ...) {
   va_list ap; va_start(ap, fmt);
+  int at = outpos;
   if (outpos < outn) outpos += vsnprintf(out + outpos, outn - outpos, fmt, ap);
   va_end(ap);
+  if (outpos > outn) outpos = outn;
+  if (outpos > at) write(2, out + at, outpos - at);   // also as it happens, so a crash shows where it stopped
 }
-#define CHECK(name, cond) do { total++; int ok_ = (cond); passed += ok_; say("%s %s\n", ok_ ? "PASS" : "FAIL", name); } while (0)
+#define CHECK(name, cond) do { total++; int ok_ = !!(cond); passed += ok_; say("%s %s\n", ok_ ? "PASS" : "FAIL", name); } while (0)
 
 // globals with pointers (relocations), constructors
 
