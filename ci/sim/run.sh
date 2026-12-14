@@ -134,9 +134,14 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     echo "screen: ${SW}x${SH} points (steps may give X and Y in points or as 50%)" >> "$OUT/sim.md"
     P() { case "$1" in *%) awk -v v="${1%\%}" -v t="$2" 'BEGIN{printf "%d", v*t/100}';; *) echo "$1";; esac; }
     # one line per step in sim.md; a failed step gets FAILED and its error
-    RUN() { local what="$1"; shift
-      if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what" >> "$OUT/sim.md"; SN=$((SN+1))
-      else echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); fi; }
+    # AXe sometimes answers "The input was refused" for a tap that goes through a moment later (seen on iOS 26 while a
+    # game draws every frame): try such an input up to 3 times, a second apart
+    RUN() { local what="$1" t; shift
+      for t in 1 2 3; do
+        if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what$([ $t -gt 1 ] && echo " (try $t)")" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
+        tail -1 "$OUT/input.log" | grep -q "refused" || break; sleep 1
+      done
+      echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); }
     KEY() { case "$(echo "$1" | tr A-Z a-z)" in
       return|enter) echo 40;; escape|esc) echo 41;; backspace|delete) echo 42;; tab) echo 43;; space) echo 44;;
       right) echo 79;; left) echo 80;; down) echo 81;; up) echo 82;;
