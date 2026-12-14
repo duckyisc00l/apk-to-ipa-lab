@@ -29,7 +29,7 @@ public final class IosBackend implements Backend {
     public NView create(String kind, View owner) { return new INode(this, kind, owner); }
     public void setRoot(NView r) {
         if (root != null) root.view.removeFromSuperview();
-        root = (INode) r; vc.content.addSubview(root.view);
+        root = (INode) r; vc.content.addSubview(root.real());
     }
     public float density() { return density; }
     public int screenWidth() { return Math.round((float) vc.content.getBounds().getWidth() * density); }
@@ -106,8 +106,8 @@ public final class IosBackend implements Backend {
         runFrame(r);
     }
     private void runFrame(Runnable r) {
-        if (IosPerf.ON) { long t = System.nanoTime(); guard(r); IosPerf.work(System.nanoTime() - t); }
-        else guard(r);
+        if (IosPerf.ON) { long t = System.nanoTime(); guard(r); INode.settle(); IosPerf.work(System.nanoTime() - t); }
+        else { guard(r); INode.settle(); }
     }
 
     void guard(Runnable r) {

@@ -45,7 +45,7 @@ public final class IosGlPlatform implements GlPlatform {
     }
     private GlView overlay(View owner) {   // main thread
         INode n = (INode) owner.nv();
-        GlView v = new GlView(n.view.getBounds());
+        GlView v = new GlView(n.real().getBounds());
         v.setAutoresizingMask(UIViewAutoresizing.with(UIViewAutoresizing.FlexibleWidth, UIViewAutoresizing.FlexibleHeight));
         v.setUserInteractionEnabled(false);   // touches go to the Android view underneath
         v.setContentScaleFactor(be.density);

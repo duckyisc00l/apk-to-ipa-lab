@@ -19,20 +19,154 @@ final class INode extends Node {
     INode(IosBackend be, String kind, View owner) {
         super(kind, owner);
         this.be = be;
-        if (isScroll()) {
-            Scroll s = new Scroll(this); view = s; content = s;
-            s.setShowsHorizontalScrollIndicator(kind.equals("hscroll")); s.setShowsVerticalScrollIndicator(kind.equals("scroll"));
-            s.setDelaysContentTouches(false); s.setCanCancelContentTouches(true);
-            s.setContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentBehavior.Never);
-        } else { view = new Paint(this); content = view; }
-        view.setOpaque(false);   // a new UIView has no background colour and does not clip already: no calls for those
-        view.setContentMode(UIViewContentMode.Redraw);
-        view.setMultipleTouchEnabled(true);
+        if (isScroll()) { Scroll s = new Scroll(this); view = s; content = s; } else { view = new Paint(this); content = view; }
+        if (!FLAT) setupView();   // flat views: set up only when the node first goes on screen as a view of its own
         // a text box is painted like a label until it is first tapped; only then does it get UIKit's text field.
         // The first UITextField put on screen makes UIKit load its text input system, which took 2 to 9 s on the
         // lab's Simulator while opening a screen with a search box (AntennaPod's Add podcast); on a tap the keyboard
         // is on its way anyway
     }
+    // ---- flat views (LabFlatViews): a leaf label, image or plain view with no touches of its own is painted into its
+    // parent's view instead of getting a UIView of its own. Fewer UIViews means less for UIKit to add, lay out, keep a
+    // backing store for and draw when a screen opens. A flat node turns into a real view as soon as it needs one: it
+    // gets children or touch handlers, fades or turns, keeps moving inside its parent, or would be hidden under an
+    // earlier real sibling it overlaps (UIKit draws the parent's own layer under all its subviews).
+    static final boolean FLAT = flatSwitch();
+    private static boolean flatSwitch() {
+        boolean on = true;   // the default; Info.plist LabFlatViews (YES/NO) overrides it
+        try {
+            NSObject v = NSBundle.getMainBundle().getInfoDictionary().get(new NSString("LabFlatViews"));
+            if (v instanceof NSNumber) on = ((NSNumber) v).booleanValue();
+            else if (v instanceof NSString) on = !v.toString().matches("(?i)no|false|0");
+        } catch (Throwable e) {}
+        return on;
+    }
+    boolean flat;            // painted by the parent, own UIView unused
+    private boolean live;    // own UIView set up (and, for a child, in its parent's view)
+    private boolean pinned;  // someone uses this node's UIView directly: never flat
+    private int moves;       // position changes at the same size while flat (a moving view is better off real)
+    private float lx, ly, lw, lh;   // where the parent last painted it (px)
+    private UIAccessibilityElement ax;
+
+    private void setupView() {
+        if (live) return;
+        live = true;
+        if (view instanceof Scroll) {
+            Scroll s = (Scroll) view;
+            s.setShowsHorizontalScrollIndicator(kind.equals("hscroll")); s.setShowsVerticalScrollIndicator(kind.equals("scroll"));
+            s.setDelaysContentTouches(false); s.setCanCancelContentTouches(true);
+            s.setContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentBehavior.Never);
+        }
+        view.setOpaque(false);   // a new UIView has no background colour and does not clip already: no calls for those
+        view.setContentMode(UIViewContentMode.Redraw);
+        view.setMultipleTouchEnabled(true);
+        if (FLAT) {   // state set while it waited
+            if (w != 0 || h != 0 || x != 0 || y != 0) onGeometry();
+            onScroll();
+            onLook();
+        }
+    }
+    /** this node's UIView, made real and on screen in its parent (for code that adds its own subviews to it) */
+    UIView real() { pinned = true; if (flat) unflatten(); else setupView(); return view; }
+
+    private boolean canFlat() {
+        if (!FLAT || pinned || !kids.isEmpty() || wantsTouches() || alpha != 1 || scaleX != 1 || scaleY != 1 || rot != 0 || moves >= 2) return false;
+        if (!(kind.equals("label") || kind.equals("image") || kind.equals("view"))) return false;
+        if (!(parent instanceof INode)) return false;
+        INode p = (INode) parent;
+        return !p.isScroll() && !(p.view instanceof Scroll);
+    }
+    private INode par() { return (INode) parent; }
+    /** the parent repaints where this flat node was and where it is now */
+    private void repaintFlat() {
+        INode p = par(); if (p == null || !p.live) return;
+        float d = d();
+        if (lw > 0 && lh > 0) p.view.setNeedsDisplay(new CGRect(lx / d, ly / d, lw / d, lh / d));
+        lx = x; ly = y; lw = w; lh = h;
+        if (w > 0 && h > 0) p.view.setNeedsDisplay(new CGRect(x / d, y / d, w / d, h / d));
+    }
+    /** give a flat node a UIView of its own, in its place among its parent's real children */
+    void unflatten() {
+        if (!flat) return;
+        flat = false;
+        INode p = par();
+        repaintFlat();
+        lw = lh = 0;
+        setupView();
+        if (p == null) return;
+        if (!p.live) p.setupView();
+        UIView next = null;
+        int i = p.kids.indexOf(this);
+        for (int j = i + 1; j < p.kids.size(); j++) { INode k = (INode) p.kids.get(j); if (!k.flat && k.live && k.view.getSuperview() == p.content) { next = k.view; break; } }
+        if (next != null) p.content.insertSubviewBelow(view, next); else p.content.addSubview(view);
+        onGeometry(); view.setNeedsDisplay();
+    }
+    // parents whose flat children may now overlap an earlier real sibling; checked once a frame is laid out
+    private static final java.util.ArrayList<INode> ORDER = new java.util.ArrayList<INode>();
+    private boolean orderQueued;
+    private void queueOrder() {
+        if (orderQueued) return;
+        orderQueued = true; ORDER.add(this);
+        if (ORDER.size() == 1) org.robovm.apple.dispatch.DispatchQueue.getMainQueue().async(new Runnable() { public void run() { settle(); } });
+    }
+    /** after a frame's layout: a flat child under an earlier real sibling it overlaps becomes real, so it draws on top */
+    static void settle() {
+        while (!ORDER.isEmpty()) {
+            INode p = ORDER.remove(ORDER.size() - 1); p.orderQueued = false;
+            for (int i = 0; i < p.kids.size(); i++) {
+                INode k = (INode) p.kids.get(i);
+                if (!k.flat || !k.visible || k.w <= 0 || k.h <= 0) continue;
+                for (int j = 0; j < i; j++) {
+                    INode r = (INode) p.kids.get(j);
+                    if (r.flat || !r.visible || r.w <= 0 || r.h <= 0) continue;
+                    if (r.x < k.x + k.w && k.x < r.x + r.w && r.y < k.y + k.h && k.y < r.y + r.h) { k.unflatten(); break; }
+                }
+            }
+        }
+    }
+    /** paint this node's flat children into its own view (Android draws children after the parent's own content) */
+    void paintFlatKids(CgCanvas c, CGRect dirty) {
+        float d = d();
+        float dl = (float) dirty.getMinX() * d, dt = (float) dirty.getMinY() * d, dr = (float) dirty.getMaxX() * d, db = (float) dirty.getMaxY() * d;
+        for (int i = 0; i < kids.size(); i++) {
+            INode k = (INode) kids.get(i);
+            if (!k.flat) continue;
+            k.lx = k.x; k.ly = k.y; k.lw = k.w; k.lh = k.h;
+            if (!k.visible || k.w <= 0 || k.h <= 0 || k.x >= dr || k.y >= db || k.x + k.w <= dl || k.y + k.h <= dt) continue;
+            c.save(); c.translate(k.x, k.y); c.clipRect(0, 0, k.w, k.h);
+            Painter.paint(k, c, d, false);
+            c.restore();
+        }
+    }
+    private boolean hasFlatKids() { for (int i = 0; i < kids.size(); i++) if (((INode) kids.get(i)).flat) return true; return false; }
+    /** VoiceOver and the lab's Simulator checks see flat children's text as elements of this view */
+    NSArray<NSObject> axElements() {
+        boolean any = false;
+        for (int i = 0; i < kids.size(); i++) { INode k = (INode) kids.get(i); if (k.flat && k.axText() != null) { any = true; break; } }
+        if (!any) return null;
+        NSMutableArray<NSObject> a = new NSMutableArray<NSObject>();
+        float d = d();
+        java.util.HashSet<UIView> seen = new java.util.HashSet<UIView>();
+        for (int i = 0; i < kids.size(); i++) {
+            INode k = (INode) kids.get(i);
+            if (k.flat) {
+                String t = k.axText();
+                if (t == null) continue;
+                if (k.ax == null) { k.ax = new UIAccessibilityElement((UIAccessibilityContainer) null); k.ax.setAccessibilityTraits(UIAccessibilityTraits.StaticText); }
+                k.ax.setAccessibilityLabel(t);
+                k.ax.setAccessibilityFrame(view.convertRectToView(new CGRect(k.x / d, k.y / d, k.w / d, k.h / d), null));
+                a.add(k.ax);
+            } else if (k.live && k.view.getSuperview() == content) { a.add(k.view); seen.add(k.view); }
+        }
+        for (UIView v : content.getSubviews()) if (!seen.contains(v)) a.add(v);   // text fields, GL layers and the like
+        return a;
+    }
+    private String axText() {
+        if (!visible || w <= 0 || h <= 0) return null;
+        if (text != null && !text.isEmpty()) return text;
+        return hint;
+    }
+
     private boolean nativeField() { return field != null || area != null; }
     private boolean lazyEdit() { return kind.equals("edit") && field == null && area == null; }
     private void ensureField() {
@@ -62,14 +196,41 @@ final class INode extends Node {
 
     private boolean xf, shownHidden; private float shownAlpha = 1;   // what UIKit has now, so unchanged values cost no call
     @Override protected void onFrame() {
+        if (flat) {
+            if (lw > 0 && w == lw && h == lh && (x != lx || y != ly) && ++moves >= 2) { unflatten(); return; }
+            repaintFlat(); par().queueOrder(); return;
+        }
+        if (!live) return;
+        if (FLAT && parent instanceof INode && ((INode) parent).hasFlatKids()) ((INode) parent).queueOrder();
         if (!xf) view.setFrame(pt(x, y, w, h));
         else { CGAffineTransform t = view.getTransform(); view.setTransform(CGAffineTransform.Identity()); view.setFrame(pt(x, y, w, h)); view.setTransform(t); }
         if (nativeField()) layoutField();
     }
-    @Override protected void onChildAdded(Node c) { content.addSubview(((INode) c).view); }
-    @Override protected void onChildRemoved(Node c) { ((INode) c).view.removeFromSuperview(); }
-    @Override protected void onLook() { if (!(view instanceof Scroll)) view.setNeedsDisplay(); else scrollLook(); }
+    @Override protected void onChildAdded(Node c) {
+        INode k = (INode) c;
+        if (!FLAT) { content.addSubview(k.view); return; }
+        if (flat) unflatten();   // a parent is never flat
+        k.moves = 0;
+        if (k.canFlat()) { k.flat = true; k.lw = k.lh = 0; k.repaintFlat(); queueOrder(); return; }
+        k.setupView();
+        UIView next = null;   // in Android's order among the real children (a view put back by unflatten may sit later)
+        for (int j = kids.indexOf(k) + 1; j < kids.size(); j++) { INode n = (INode) kids.get(j); if (!n.flat && n.live && n.view.getSuperview() == content) { next = n.view; break; } }
+        if (next != null) content.insertSubviewBelow(k.view, next); else content.addSubview(k.view);
+        if (hasFlatKids()) queueOrder();
+    }
+    @Override protected void onChildRemoved(Node c) {
+        INode k = (INode) c;
+        if (k.flat) { k.flat = false; if (live && k.lw > 0 && k.lh > 0) { float d = d(); view.setNeedsDisplay(new CGRect(k.lx / d, k.ly / d, k.lw / d, k.lh / d)); } k.lw = k.lh = 0; return; }
+        k.view.removeFromSuperview();
+    }
+    @Override protected void onLook() {
+        if (flat) { INode p = par(); if (p != null && p.live && w > 0 && h > 0) { float d = d(); p.view.setNeedsDisplay(new CGRect(x / d, y / d, w / d, h / d)); } return; }
+        if (!live) return;
+        if (!(view instanceof Scroll)) view.setNeedsDisplay(); else scrollLook();
+    }
     @Override protected void onGeometry() {
+        if (flat) { if (alpha != 1 || scaleX != 1 || scaleY != 1 || rot != 0) unflatten(); else { repaintFlat(); par().queueOrder(); } return; }
+        if (!live) return;
         if (shownHidden == visible) { view.setHidden(!visible); shownHidden = !visible; }
         if (shownAlpha != alpha) { view.setAlpha(alpha); shownAlpha = alpha; }
         CGRect f = pt(x, y, w, h);
@@ -79,13 +240,13 @@ final class INode extends Node {
         if (xf) view.setTransform(CGAffineTransform.createRotation(Math.toRadians(rot)).scale(scaleX, scaleY));
     }
     @Override protected void onScroll() {
-        if (!(view instanceof Scroll)) return;
+        if (!(view instanceof Scroll) || !live) return;
         Scroll s = (Scroll) view; float d = d();
         s.setContentSize(new CGSize(Math.max(cw, w) / d, Math.max(ch, h) / d));
         if (!s.userScrolling) s.setContentOffset(new CGPoint(sx / d, sy / d), false);
     }
     @Override protected void onInput() { if (field != null || area != null) styleField(); }
-    @Override protected void onHandlers() {}
+    @Override protected void onHandlers() { if (flat && wantsTouches()) unflatten(); }
 
     /** scroll views can't draw under their content with drawRect: use the layer for colour, corners and border */
     private void scrollLook() {
@@ -223,12 +384,12 @@ final class INode extends Node {
         Paint(INode n) { super(new CGRect(0, 0, 1, 1)); this.n = n; }
         @Override public void draw(CGRect rect) {
             if (Droid.perf) {
-                long t = System.nanoTime(); draw0(); long dt = System.nanoTime() - t; Droid.perfDraw += dt; Droid.perfDraws++;
+                long t = System.nanoTime(); draw0(rect); long dt = System.nanoTime() - t; Droid.perfDraw += dt; Droid.perfDraws++;
                 if (dt > 100000000L) Droid.be.log("perf: slow draw " + dt / 1000000 + " ms in " + (n.owner == null ? n.kind : n.owner.getClass().getName() + "#" + Integer.toHexString(n.owner.getId())) + " " + n.w + "x" + n.h);   // lab runs only
             }
-            else draw0();
+            else draw0(rect);
         }
-        private void draw0() {
+        private void draw0(CGRect rect) {
             CGContext g = UIGraphics.getCurrentContext();
             if (g == null || !n.visible) return;
             CgCanvas c = new CgCanvas(g, n.d());
@@ -236,10 +397,13 @@ final class INode extends Node {
             Painter.paint(n, c, n.d(), nativeText);
             if (n.pressed && n.onTap != null && !n.isToggle()) c.rect(0, 0, n.w, n.h, n.bg != null ? n.bg.radius : 0, 0x1F000000, 0, 0);  // Android's press ripple, simplified
             if (n.kind.equals("canvas") && n.owner != null) n.owner.lab$drawNative(c);
+            if (FLAT) n.paintFlatKids(c, rect);
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text
         @org.robovm.objc.annotation.Method(selector = "isAccessibilityElement")
         public boolean lab$isAxElement() { return n.visible && ((n.text != null && !n.text.isEmpty()) || (n.hint != null && n.field == null && n.area == null) || n.isToggle() || n.onTap != null && n.kids.isEmpty()) && n.field == null && n.area == null; }
+        @org.robovm.objc.annotation.Method(selector = "accessibilityElements")
+        public NSArray<NSObject> lab$axElements() { return FLAT ? n.axElements() : null; }
         @org.robovm.objc.annotation.Method(selector = "accessibilityLabel")
         public String lab$axLabel() {
             String t = n.text != null && !n.text.isEmpty() ? n.text : n.hint;
