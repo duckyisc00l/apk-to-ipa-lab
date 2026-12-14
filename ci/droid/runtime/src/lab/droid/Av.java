@@ -42,7 +42,7 @@ public interface Av {
     final class CameraInfo {
         public String id; public boolean front; public int orientation = 90;
         /** sizes the camera can give, {w, h} pairs, largest first (landscape, as Android reports them) */
-        public int[] sizes = { 1920, 1080, 1280, 720, 640, 480 };
+        public int[] sizes = { 1920, 1080, 1440, 1080, 1280, 720, 640, 480 };
         public int[] photoSizes = { 4032, 3024, 1920, 1080 };
         public boolean flash; public float maxZoom = 1; public float focalLength = 4.25f;
         /** a moving test picture stands in (Simulator, Linux bench): no real camera here */
@@ -60,6 +60,8 @@ public interface Av {
         void start(Sink[] previews, int frameW, int frameH, Frames frames);
         void stop();
         void takePicture(Jpeg done, Failure failed);
+        /** the photo size the app wants (its JPEG reader or picture-size), so the platform picks a fitting mode; call before start */
+        void setPhotoSize(int w, int h);
         void setTorch(boolean on);
         /** 1 = no zoom */
         void setZoom(float ratio);

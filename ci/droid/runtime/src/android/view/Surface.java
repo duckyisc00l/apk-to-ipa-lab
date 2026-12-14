@@ -50,6 +50,12 @@ public class Surface implements android.os.Parcelable {
         return null;
     }
     public Object lab$reader() { return mReleased ? null : mReader; }
+    /** the picture size the app asked this surface for (SurfaceHolder.setFixedSize, SurfaceTexture.setDefaultBufferSize), or null */
+    public int[] lab$bufferSize() {
+        if (mTexture != null && mTexture.lab$bufferSize() != null) return mTexture.lab$bufferSize();
+        if (lab$view instanceof SurfaceView) return ((SurfaceView) lab$view).lab$fixedSize();
+        return null;
+    }
     public SurfaceTexture lab$texture() { return mTexture; }
     /** a frame went to this surface (a TextureView's listener hears of it) */
     public void lab$frameShown() { if (mTexture != null) mTexture.lab$frameAvailable(); }

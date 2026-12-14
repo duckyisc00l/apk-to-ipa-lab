@@ -52,7 +52,7 @@ final class HeadlessAv implements Av {
         return new TestPattern.Camera() {
             protected void preview(Sink s, long tNs) { if (s instanceof HSink) ((HSink) s).shown(); }
             public void takePicture(final Jpeg done, final Failure failed) {
-                final int w = width(), h = height();
+                final int[] ps = photoSize(); final int w = ps[0], h = ps[1];
                 new Thread(new Runnable() { public void run() {
                     try {
                         java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);

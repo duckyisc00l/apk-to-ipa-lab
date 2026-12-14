@@ -90,6 +90,10 @@ public final class TestPattern {
         protected int height() { return mH; }
         public synchronized void stop() { mRun = false; mFrames = null; if (mThread != null) mThread.interrupt(); mThread = null; }
         public void setTorch(boolean on) {}
+        protected volatile int photoW, photoH;
+        public void setPhotoSize(int w, int h) { photoW = Math.min(w, 4032); photoH = Math.min(h, 3024); }
+        /** {w, h} of a photo: the size asked for, else the frame size */
+        protected int[] photoSize() { return photoW > 0 && photoH > 0 ? new int[] { photoW, photoH } : new int[] { width(), height() }; }
         public void setZoom(float r) { zoom = r; }
         public void focus(float x, float y) {}
         public void close() { stop(); for (Av.Sink s : mPreviews) s.clear(); mPreviews = new Av.Sink[0]; }

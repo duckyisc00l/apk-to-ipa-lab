@@ -210,7 +210,7 @@ final class IosAv implements Av {
         }
         @Override public void close() { super.close(); }
         public void takePicture(final Jpeg done, final Failure failed) {
-            final int w = width(), h = height();
+            final int[] ps = photoSize(); final int w = ps[0], h = ps[1];
             DispatchQueue.getGlobalQueue(DispatchQueue.PRIORITY_DEFAULT, 0).async(new Runnable() { public void run() {
                 try {
                     NSData d = new UIImage(image(TestPattern.argb(w, h, System.nanoTime()), w, h)).toJPEGData(0.9);
@@ -230,7 +230,8 @@ final class IosAv implements Av {
         final CameraInfo ci; final DispatchQueue q = DispatchQueue.create("lab.camera", null);
         AVCaptureSession session; AVCaptureDevice dev; AVCaptureVideoDataOutput vout; AVCapturePhotoOutput pout;
         final List<ISink> previews = new ArrayList<ISink>(); final List<CALayer> layers = new ArrayList<CALayer>();
-        volatile Frames frames; final Frame frame = new Frame(); Object keep;
+        volatile Frames frames; final Frame frame = new Frame(); Object keep; volatile int photoW, photoH;
+        public void setPhotoSize(int w, int h) { photoW = w; photoH = h; }
         RealCamera(CameraInfo ci) { this.ci = ci; }
         void open(final Runnable opened, final Failure failed) {
             q.async(new Runnable() { public void run() {
@@ -251,7 +252,14 @@ final class IosAv implements Av {
             q.async(new Runnable() { public void run() {
                 if (session == null) return;
                 session.beginConfiguration();
-                session.setSessionPreset(fw >= 1920 || fh >= 1080 ? AVCaptureSessionPreset.Size1920x1080 : fw >= 1280 || fh >= 720 ? AVCaptureSessionPreset.Size1280x720 : AVCaptureSessionPreset.Size640x480);
+                // photos bigger than the frames (an app's 12 MP JPEG beside a small analysis stream): Apple's photo mode
+                // gives full-size photos and its own stream size, which the frame copy scales to what the app asked
+                // a 4:3 picture on screen likewise (Apple's video modes are 16:9 above 640x480); a preview on screen is
+                // never shown below 1280x720, whatever small frames the app analyses
+                boolean shown = pv.length > 0, fourThree = (long) fw * 3 == (long) fh * 4;
+                boolean photo = (long) photoW * photoH > Math.max((long) fw * fh, 1920L * 1080) || (shown && fourThree && fw > 640);
+                session.setSessionPreset(photo ? AVCaptureSessionPreset.Photo : fw >= 1920 || fh >= 1080 ? AVCaptureSessionPreset.Size1920x1080
+                        : fw >= 1280 || fh >= 720 || shown ? AVCaptureSessionPreset.Size1280x720 : AVCaptureSessionPreset.Size640x480);
                 if (fr != null && vout == null) {
                     vout = new AVCaptureVideoDataOutput();
                     AVPixelBufferAttributes a = new AVPixelBufferAttributes(); a.setPixelFormatType(CVPixelFormatType._420YpCbCr8BiPlanarFullRange);
