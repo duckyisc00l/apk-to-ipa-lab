@@ -1,0 +1,106 @@
+2026-12-14 18:28:24.003 MediaCheckU[18150:54597] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-14 18:28:24.055 MediaCheckU[18150:54650] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@14ee85a0)
+2026-12-14 18:28:24.056 MediaCheckU[18150:54650] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@14ee8180)
+2026-12-14 18:28:24.161 MediaCheckU[18150:54650] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-14 18:28:24.162 MediaCheckU[18150:54650] netcheck: KeyStore BKS ok (0 entries)
+2026-12-14 18:28:24.504 MediaCheckU[18150:54597] droid: start lab.droid.media density 2.0 screen 750x1294
+2026-12-14 18:28:24.843 MediaCheckU[18150:54597] frames: display link silent, using timers at 60 Hz
+2026-12-14 18:28:24.853 MediaCheckU[18150:54597] perf: first frame 10010 ms after launch, 854 ms after main()
+2026-12-14 18:28:24.874 MediaCheckU[18150:54650] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-14 18:28:25.077 MediaCheckU[18150:54597] I/ExoPlayerImpl: Init 18b767e0 [AndroidXMedia3/1.4.1] [iphone, iPhone, Apple, 34]
+2026-12-14 18:28:25.088 MediaCheckU[18150:54597] droid-missing: android.media.AudioAttributes$Builder.setAllowedCapturePolicy()
+2026-12-14 18:28:25.088 MediaCheckU[18150:54597] droid-missing: android.media.AudioAttributes$Builder.setSpatializationBehavior()
+2026-12-14 18:28:25.089 MediaCheckU[18150:54597] droid-missing: android.media.AudioManager.getAudioDevicesForAttributes()
+2026-12-14 18:28:25.094 MediaCheckU[18150:54597] droid-missing: system service captioning
+2026-12-14 18:28:25.096 MediaCheckU[18150:54597] droid-missing: system service phone
+2026-12-14 18:28:25.099 MediaCheckU[18150:54597] droid-missing: system service media_metrics
+2026-12-14 18:28:25.100 MediaCheckU[18150:54597] W/ExoPlayerImpl: MediaMetricsService unavailable.
+2026-12-14 18:28:25.232 MediaCheckU[18150:54689] droid-missing: android.media.AudioManager.getPlaybackOffloadSupport()
+2026-12-14 18:28:25.237 MediaCheckU[18150:54689] I/DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type video
+2026-12-14 18:28:25.357 MediaCheckU[18150:54689] av: H.264 video 1280x720
+2026-12-14 18:28:25.357 MediaCheckU[18150:54689] MediaCodec: video/avc decoder 1280x720 to the screen
+2026-12-14 18:28:25.364 MediaCheckU[18150:54689] av: H.264 video 1280x720
+2026-12-14 18:28:25.368 MediaCheckU[18150:54689] av: video sample: org.robovm.apple.corefoundation.OSStatusException: -12705
+2026-12-14 18:28:25.391 MediaCheckU[18150:54689] I/DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+2026-12-14 18:28:25.844 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 47.5 ms, runtime work 1215 us avg, 2151 us max | so far 1 s drawing, 2 stalls, 0 over 50 ms, longest 47.5 ms, work max 2151 us
+2026-12-14 18:28:25.912 MediaCheckU[18150:54689] av: first video frame 589 ms after the decoder opened
+2026-12-14 18:28:25.913 MediaCheckU[18150:54689] av: surface showed 1 frames
+2026-12-14 18:28:25.913 MediaCheckU[18150:54689] perf: first video frame shown 673 ms after the codec was made
+2026-12-14 18:28:25.914 MediaCheckU[18150:54597] I/mediacheck: exo: video 1280x720
+2026-12-14 18:28:25.914 MediaCheckU[18150:54597] I/mediacheck: exo: first frame in 846 ms
+2026-12-14 18:28:25.918 MediaCheckU[18150:54597] I/mediacheck: exo: ready in 850 ms, 6000 ms long
+2026-12-14 18:28:25.928 MediaCheckU[18150:54702] droid: decoding audio/mp4a-latm 44100 Hz x1 on iOS
+2026-12-14 18:28:25.936 MediaCheckU[18150:54689] droid-missing: android.media.AudioTrack.addOnRoutingChangedListener()
+2026-12-14 18:28:26.847 MediaCheckU[18150:54597] perf: 3 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 697 us avg, 1330 us max | so far 2 s drawing, 2 stalls, 0 over 50 ms, longest 47.5 ms, work max 2151 us
+2026-12-14 18:28:27.644 MediaCheckU[18150:54597] perf: text input warmed in 54 ms
+2026-12-14 18:28:27.651 MediaCheckU[18150:54597] perf: stall 65 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 65 ms
+2026-12-14 18:28:27.850 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 65.9 ms, runtime work 39 us avg, 46 us max | so far 3 s drawing, 3 stalls, 1 over 50 ms, longest 65.9 ms, work max 2151 us
+2026-12-14 18:28:28.852 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 44 us avg, 55 us max | so far 4 s drawing, 3 stalls, 1 over 50 ms, longest 65.9 ms, work max 2151 us
+2026-12-14 18:28:29.856 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 61 us avg, 90 us max | so far 5 s drawing, 3 stalls, 1 over 50 ms, longest 65.9 ms, work max 2151 us
+2026-12-14 18:28:30.148 MediaCheckU[18150:54597] perf: stall 100 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 100 ms
+2026-12-14 18:28:30.462 MediaCheckU[18150:54662] perf: warmed fallback fonts in 1871 ms (background), each ms: 843 652 47 27 7 43 0 4 1 43 5 34 2 0 0 23 132 0
+2026-12-14 18:28:30.859 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 100.2 ms, runtime work 37 us avg, 40 us max | so far 6 s drawing, 4 stalls, 2 over 50 ms, longest 100.2 ms, work max 2151 us
+2026-12-14 18:28:31.859 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 31 us avg, 35 us max | so far 7 s drawing, 4 stalls, 2 over 50 ms, longest 100.2 ms, work max 2151 us
+2026-12-14 18:28:32.747 MediaCheckU[18150:54597] I/mediacheck: exo: rendered 107 frames, dropped 73, skipped 0
+2026-12-14 18:28:32.747 MediaCheckU[18150:54597] I/mediacheck: exo: ended after 7676 ms
+2026-12-14 18:28:32.861 MediaCheckU[18150:54597] perf: 3 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.3 ms, runtime work 122 us avg, 286 us max | so far 8 s drawing, 5 stalls, 2 over 50 ms, longest 100.2 ms, work max 2151 us
+2026-12-14 18:28:33.615 MediaCheckU[18150:54597] I/ExoPlayerImpl: Release 18b767e0 [AndroidXMedia3/1.4.1] [iphone, iPhone, Apple, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+2026-12-14 18:28:33.617 MediaCheckU[18150:54689] droid-missing: android.media.AudioTrack.removeOnRoutingChangedListener()
+2026-12-14 18:28:33.699 MediaCheckU[18150:54597] perf: stall 88 ms = app code (taps, posts) 84 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4 ms
+2026-12-14 18:28:33.865 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 88.9 ms, runtime work 106 us avg, 208 us max | so far 9 s drawing, 6 stalls, 3 over 50 ms, longest 100.2 ms, work max 2151 us
+2026-12-14 18:28:34.357 MediaCheckU[18150:54597] I/mediacheck: videoview: prepared 1280x720 in 737 ms
+2026-12-14 18:28:34.419 MediaCheckU[18150:54597] I/mediacheck: videoview: first frame in 799 ms
+2026-12-14 18:28:34.866 MediaCheckU[18150:54597] perf: 3 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 34.0 ms, runtime work 581 us avg, 736 us max | so far 10 s drawing, 8 stalls, 3 over 50 ms, longest 100.2 ms, work max 2151 us
+2026-12-14 18:28:36.701 MediaCheckU[18150:54597] I/mediacheck: videoview: playing true at 2228 ms
+2026-12-14 18:28:36.872 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 326 us avg, 424 us max | so far 11 s drawing, 8 stalls, 3 over 50 ms, longest 100.2 ms, work max 2151 us
+2026-12-14 18:28:37.875 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 82 us avg, 132 us max | so far 12 s drawing, 8 stalls, 3 over 50 ms, longest 100.2 ms, work max 2151 us
+2026-12-14 18:28:38.366 MediaCheckU[18150:54597] I/mediacheck: mediaplayer: video 1280x720, ready in 162 ms
+2026-12-14 18:28:38.878 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.0 ms, runtime work 5113 us avg, 9709 us max | so far 13 s drawing, 8 stalls, 3 over 50 ms, longest 100.2 ms, work max 9709 us
+2026-12-14 18:28:42.207 MediaCheckU[18150:54597] I/mediacheck: mediaplayer: texture updated 114 times in 3 s
+2026-12-14 18:28:42.907 MediaCheckU[18150:54597] I/mediacheck: camera2: cameras [0, 1]
+2026-12-14 18:28:42.909 MediaCheckU[18150:54597] I/mediacheck: camera2: facing 1, 5 photo sizes
+2026-12-14 18:28:42.910 MediaCheckU[18150:54597] perf: stall 107 ms = app code (taps, posts) 102 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4 ms
+2026-12-14 18:28:42.911 MediaCheckU[18150:54597] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 107.5 ms, runtime work 900 us avg, 900 us max | so far 14 s drawing, 9 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:28:42.912 MediaCheckU[18150:54597] av: camera 0 opened (test pattern, no camera here)
+2026-12-14 18:28:42.944 MediaCheckU[18150:54597] camera2: camera 0 (test pattern) opened
+2026-12-14 18:28:42.948 MediaCheckU[18150:54597] I/mediacheck: camera2: opened in 139 ms
+2026-12-14 18:28:42.949 MediaCheckU[18150:54597] camera2: session with preview, reader 640x480 format 0x23, reader 1920x1080 format 0x100
+2026-12-14 18:28:42.950 MediaCheckU[18150:54597] camera2: camera 0 streaming 1280x720 to 1 preview(s)
+2026-12-14 18:28:42.999 MediaCheckU[18150:54597] I/mediacheck: camera2: first frame 640x480 in 190 ms, 3 planes
+2026-12-14 18:28:43.050 MediaCheckU[18150:54597] av: surface showed 1 frames
+2026-12-14 18:28:43.914 MediaCheckU[18150:54597] perf: 4 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 34.3 ms, runtime work 868 us avg, 1462 us max | so far 15 s drawing, 11 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:28:44.499 MediaCheckU[18150:54651] perf: camera2 photo 1920x1080 in 47 ms
+2026-12-14 18:28:44.500 MediaCheckU[18150:54597] I/mediacheck: camera2: photo 1920x1080, 40789 bytes
+2026-12-14 18:28:44.918 MediaCheckU[18150:54597] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 649 us avg, 649 us max | so far 16 s drawing, 11 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:28:47.414 MediaCheckU[18150:54597] I/mediacheck: camera2: preview frames in 4 s: 53
+2026-12-14 18:28:47.415 MediaCheckU[18150:54597] I/mediacheck: old camera: 2 cameras
+2026-12-14 18:28:47.416 MediaCheckU[18150:54597] av: camera 0 opened (test pattern, no camera here)
+2026-12-14 18:28:47.419 MediaCheckU[18150:54597] camera: camera 0 (test pattern) opened (old camera API)
+2026-12-14 18:28:47.420 MediaCheckU[18150:54597] camera: preview 1280x720 on screen
+2026-12-14 18:28:47.448 MediaCheckU[18150:54597] I/mediacheck: old camera: first frame 1382400 bytes in 34 ms
+2026-12-14 18:28:47.450 MediaCheckU[18150:54597] av: surface showed 1 frames
+2026-12-14 18:28:47.926 MediaCheckU[18150:54597] perf: 3 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 1060 us avg, 1370 us max | so far 17 s drawing, 11 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:28:49.423 MediaCheckU[18150:54597] I/mediacheck: old camera: preview frames in 2 s: 29
+2026-12-14 18:28:49.797 MediaCheckU[18150:55354] perf: camera photo 4032x3024 in 374 ms
+2026-12-14 18:28:49.798 MediaCheckU[18150:54597] I/mediacheck: old camera: photo 228648 bytes
+2026-12-14 18:28:49.931 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 49.0 ms, runtime work 681 us avg, 684 us max | so far 18 s drawing, 13 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:28:52.424 MediaCheckU[18150:56498] extractor: 2 track(s): video/avc x180 audio/mp4a-latm x260
+2026-12-14 18:28:52.424 MediaCheckU[18150:56498] I/mediacheck: extractor: track 0 video/avc
+2026-12-14 18:28:52.425 MediaCheckU[18150:56498] I/mediacheck: extractor: track 1 audio/mp4a-latm
+2026-12-14 18:28:52.435 MediaCheckU[18150:56498] av: H.264 video 1280x720
+2026-12-14 18:28:52.436 MediaCheckU[18150:56498] MediaCodec: video/avc decoder 1280x720 to the screen
+2026-12-14 18:28:52.437 MediaCheckU[18150:56498] av: H.264 video 1280x720
+2026-12-14 18:28:52.439 MediaCheckU[18150:56498] av: video sample: org.robovm.apple.corefoundation.OSStatusException: -12705
+2026-12-14 18:28:52.471 MediaCheckU[18150:56498] I/mediacheck: extractor: first frame in 51 ms
+2026-12-14 18:28:52.472 MediaCheckU[18150:56498] av: first video frame 37 ms after the decoder opened
+2026-12-14 18:28:52.473 MediaCheckU[18150:56498] av: surface showed 1 frames
+2026-12-14 18:28:52.474 MediaCheckU[18150:56498] perf: first video frame shown 48 ms after the codec was made
+2026-12-14 18:28:52.938 MediaCheckU[18150:54597] perf: 3 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 1306 us avg, 2261 us max | so far 19 s drawing, 13 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:28:58.441 MediaCheckU[18150:56498] I/mediacheck: extractor: decoded 180 frames in 5967 ms, 30.2 fps
+2026-12-14 18:28:58.952 MediaCheckU[18150:54597] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 861 us avg, 861 us max | so far 20 s drawing, 13 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:28:59.926 MediaCheckU[18150:54597] I/mediacheck: all checks done
+2026-12-14 18:28:59.955 MediaCheckU[18150:54597] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 746 us avg, 1314 us max | so far 21 s drawing, 13 stalls, 4 over 50 ms, longest 107.5 ms, work max 9709 us
+2026-12-14 18:29:26.589 MediaCheckU[18150:54597] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 60 ms
+2026-12-14 18:29:26.714 MediaCheckU[18150:54597] perf: stall 91 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 91 ms
