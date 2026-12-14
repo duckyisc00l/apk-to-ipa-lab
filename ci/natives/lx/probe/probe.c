@@ -214,6 +214,34 @@ static int sles_checks(void) {
   return passed - before;
 }
 
+// AAudio (Android 8+ audio, and Oboe's first choice): an output stream whose data callback the system calls for frames
+#define W_ __attribute__((weak))   // libaaudio exists from Android 8 (API 26); the API 24 build leaves these unbound
+W_ int AAudio_createStreamBuilder(void **); W_ void AAudioStreamBuilder_setFormat(void *, int); W_ void AAudioStreamBuilder_setChannelCount(void *, int);
+W_ void AAudioStreamBuilder_setSampleRate(void *, int); W_ void AAudioStreamBuilder_setPerformanceMode(void *, int);
+W_ void AAudioStreamBuilder_setDataCallback(void *, int (*)(void *, void *, void *, int), void *); W_ int AAudioStreamBuilder_openStream(void *, void **);
+W_ int AAudioStreamBuilder_delete(void *); W_ int AAudioStream_requestStart(void *); W_ int AAudioStream_requestStop(void *); W_ int AAudioStream_close(void *);
+W_ int AAudioStream_getFramesPerBurst(void *); W_ long long AAudioStream_getFramesRead(void *);
+static volatile int aa_calls, aa_frames;
+static int aa_cb(void *st, void *u, void *data, int n) { (void)st; (void)u; float *f = data; for (int i = 0; i < n * 2; i++) f[i] = 0; aa_calls++; aa_frames += n; return 0; }
+static int aaudio_checks(void) {
+  int before = passed;
+  void *b = 0, *st = 0;
+  if (!AAudio_createStreamBuilder) { say("SKIP AAudio (not in this Android version)\n"); return 0; }
+  int ok = AAudio_createStreamBuilder(&b) == 0;
+  AAudioStreamBuilder_setFormat(b, 2); AAudioStreamBuilder_setChannelCount(b, 2); AAudioStreamBuilder_setSampleRate(b, 48000);
+  AAudioStreamBuilder_setPerformanceMode(b, 12); AAudioStreamBuilder_setDataCallback(b, aa_cb, 0);
+  int r = ok ? AAudioStreamBuilder_openStream(b, &st) : -1; AAudioStreamBuilder_delete(b);
+  if (r == -889) { say("SKIP AAudio playback (no audio output on this machine)\n"); return passed - before; }
+  CHECK("AAudio low-latency output stream opens", r == 0 && st && AAudioStream_getFramesPerBurst(st) > 0);
+  if (r) return passed - before;
+  int sr = AAudioStream_requestStart(st);
+  for (int i = 0; i < 200 && aa_calls < 6; i++) { struct timespec t = { 0, 5000000 }; nanosleep(&t, 0); }
+  say("AAudio: %d callbacks, %d frames, burst %d frames\n", aa_calls, aa_frames, AAudioStream_getFramesPerBurst(st));
+  CHECK("AAudio data callback keeps asking for frames", sr == 0 && aa_calls >= 6);
+  AAudioStream_requestStop(st); AAudioStream_close(st);
+  return passed - before;
+}
+
 static const char *names[] = { "alpha", "beta", "gamma" };
 static int ctor_ran;
 __attribute__((constructor)) static void ctor(void) { ctor_ran = 41; ctor_ran++; }
@@ -293,6 +321,7 @@ int lx_probe_run(char *o, int n) {
   egl_checks();
   loop_checks();
   sles_checks();
+  aaudio_checks();
   __android_log_print(4, "probe", "log with args %d %s", 42, "ok");
   say("probe: %d of %d passed\n", passed, total);
   return passed * 1000 + total;
