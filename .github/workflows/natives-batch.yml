@@ -1,0 +1,121 @@
+name: natives-batch
+# Several apps with native code (games, engines, Flutter) through the Android-lite route, sharing ONE Mac.
+# Linux (one job per app, side by side): decode, convert resources, recover the Java, headless run.
+# Mac (one job for the whole batch): MobiVM build + iPhone Simulator run for each app whose Linux part passed,
+# one after another on the same booted simulator (MobiVM's cache makes every app after the first quicker).
+# Results go to the same branches as route-droid (r-droid-NAME and r-droid-NAME-ios), so nothing else changes.
+# Only one batch runs at a time: sending a new one cancels the older one, so it never queues a second Mac.
+on:
+  workflow_dispatch:
+    inputs:
+      apps: { description: "one app per line, or separated by ';': NAME URL (URL = APK address or release tag/file)", required: true }
+      wait: { default: "45", description: "seconds to watch each app in the Simulator" }
+      mac: { default: "arm", description: "arm (Apple chip: translated native code also runs in the Simulator) or intel" }
+permissions:
+  contents: write
+concurrency: { group: natives-batch, cancel-in-progress: true }
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { apps: "${{ steps.p.outputs.apps }}" }
+    steps:
+      - id: p
+        env: { APPS: "${{ inputs.apps }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          out = []
+          for line in re.split(r"[;\n]", os.environ["APPS"]):
+              f = line.split()
+              if len(f) >= 2 and re.fullmatch(r"[A-Za-z0-9_-]+", f[0]): out.append({"name": f[0], "apk": f[1]})
+          print("apps=" + json.dumps(out))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  linux:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { app: "${{ fromJSON(needs.plan.outputs.apps) }}" }
+    env: { NAME: "${{ matrix.app.name }}", APK_IN: "${{ matrix.app.apk }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: Get the APK
+        run: |
+          mkdir -p in
+          case "$APK_IN" in
+            http*) curl -sSfL -o in/app.apk "$APK_IN" ;;
+            */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
+            *) echo "apk input not understood: $APK_IN"; exit 1 ;;
+          esac
+          ls -la in
+      - run: pip install --quiet cairosvg pillow
+      - name: Decode, convert resources, recover the Java, coverage
+        run: ci/droid/build.sh in/app.apk "$NAME" out prep
+      - name: Headless run
+        run: |
+          S=""; [ -f "ci/droid/steps/$NAME.txt" ] && S="ci/droid/steps/$NAME.txt"
+          ci/droid/build.sh in/app.apk "$NAME" out headless $S
+          cat out/droid.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: "droid-work-${{ matrix.app.name }}", path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/work/gdx.txt\nout/work/dec/lib/arm64-v8a\nout/droid.md\nout/coverage.md", retention-days: 3 }
+      - name: Publish to branch r-droid-${{ matrix.app.name }}
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp out/*.md out/*.png out/*.log /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-$NAME && git rm -rfq . && rm -rf ci in out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "droid linux $NAME (batch ${{ github.run_number }})" && git push -f origin r-droid-$NAME
+
+  mac:
+    needs: [plan, linux]
+    if: ${{ !cancelled() && needs.plan.outputs.apps != '[]' }}   # runs if at least one app's Linux part passed
+    runs-on: ${{ inputs.mac == 'intel' && 'macos-15-intel' || 'macos-15' }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: simprep-src, sparse-checkout: ci/sim }
+      - name: Get the iPhone Simulator ready in the background
+        run: cp -R simprep-src/ci/sim /tmp/simsrc && rm -rf simprep-src && (nohup /tmp/simsrc/prep.sh > /dev/null 2>&1 &)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "droid-work-*", path: dl }
+      - name: Build and run each app
+        env: { APPS: "${{ needs.plan.outputs.apps }}", WAIT: "${{ inputs.wait || 45 }}" }
+        run: |
+          pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          echo "| app | build | simulator |" >> "$GITHUB_STEP_SUMMARY"; echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for NAME in $(echo "$APPS" | python3 -c "import json,sys; print(' '.join(a['name'] for a in json.load(sys.stdin)))"); do
+            echo "::group::$NAME"
+            O="$PWD/out-$NAME"; B=built; S=skipped
+            if [ -d "dl/droid-work-$NAME" ]; then
+              mv "dl/droid-work-$NAME" "$O"
+              t0=$(date +%s)
+              ci/droid/build.sh "" "$NAME" "$O" ios || B=failed
+              B="$B $(( $(date +%s) - t0 ))s"
+              if [ -d "$O/sim-app/$NAME.app" ]; then
+                ST=ci/sim/steps/$NAME.txt; [ -f "$ST" ] || ST=""
+                ci/sim/run.sh "$O/sim-app/$NAME.app" "$O/sim" "$WAIT" $ST || true
+                S=$(head -1 "$O/sim/sim.md" 2>/dev/null | cut -c1-90)
+                xcrun simctl terminate booted "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$O/sim-app/$NAME.app/Info.plist")" 2>/dev/null || true
+              fi
+            else B="no Linux result"; fi
+            echo "| $NAME | $B | $S |" >> "$GITHUB_STEP_SUMMARY"
+            # publish this app's results now, so a later app timing out doesn't lose them
+            R=$(mktemp -d); cp "$O"/*.md "$R"/ 2>/dev/null || true; cp -R "$O/sim" "$R"/ 2>/dev/null || true
+            for l in "$O"/robovm-*.log; do [ -f "$l" ] && { grep -vE "^\[DEBUG\]" "$l" | tail -300 > "$R/$(basename "$l")"; }; done
+            ipa=$(ls "$O"/ipa/*.ipa 2>/dev/null | head -1); [ -n "$ipa" ] && ls -la "$ipa" > "$R/ipa.txt"
+            ( W=$(mktemp -d) && cd "$W" && git init -q && git checkout -q --orphan r-droid-$NAME-ios && cp -r "$R"/. . && git add -A \
+              && git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "droid ios $NAME (batch ${{ github.run_number }})" \
+              && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-droid-$NAME-ios ) || echo "publish failed for $NAME"
+            echo "::endgroup::"
+          done
