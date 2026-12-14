@@ -110,7 +110,18 @@ public class Resources {
         if (lab$over.fontScale > 0) mConfig.fontScale = lab$over.fontScale;
         if (lab$over.locale != null) mConfig.locale = lab$over.locale;
     }
-    @Deprecated public void updateConfiguration(Configuration c, DisplayMetrics m) {}
+    /** as Android, the configuration these resources answer changes (AppCompat's night mode for an activity that handles
+     *  uiMode itself; locale changers). Only the parts an app can choose are kept: night and type, font scale, language. */
+    @Deprecated public void updateConfiguration(Configuration c, DisplayMetrics m) {
+        if (c == null) return;
+        Configuration cur = new Configuration(getConfiguration());   // only what the caller changed sticks, so a copy-and-set-locale
+        Configuration o = lab$over != null ? new Configuration(lab$over) : new Configuration();
+        if (lab$over == null) { o.uiMode = 0; o.fontScale = 0; o.locale = null; }
+        if (c.uiMode != 0 && c.uiMode != -1 && c.uiMode != cur.uiMode) o.uiMode = c.uiMode;   // doesn't pin day/night or text size
+        if (c.fontScale > 0 && c.fontScale != cur.fontScale) o.fontScale = c.fontScale;
+        if (c.locale != null && !c.locale.equals(cur.locale)) o.locale = c.locale;
+        lab$over = o;
+    }
     public AssetManager getAssets() { if (mAssets == null) mAssets = new AssetManager(); return mAssets; }
     public InputStream openRawResource(int id) {
         String[] n = name(id);

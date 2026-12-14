@@ -263,7 +263,9 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         Bundle state = new Bundle();
         try { onSaveInstanceState(state); } catch (Throwable t) { Droid.log("droid-missing: saving state for recreate: " + t); state = new Bundle(); }
         sRecreateState.put(i, state);
-        finish(); Droid.launch(i, -1, null);
+        // the new copy is queued before this one finishes, so the stack never looks empty (which started the app's
+        // first screen again, on top of the rebuilt one)
+        Droid.launch(i, -1, null); finish();
     }
 
     // ---- starting and finishing ----
