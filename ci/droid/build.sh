@@ -120,9 +120,14 @@ headless() {
   S="$STEPS"; if [ -z "$S" ]; then S="$W/steps-default.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\n' > "$S"; fi
   set +e
   # the bench's SQLite driver and its logger first: apps that bundle a trimmed slf4j would otherwise break the driver
-  timeout --signal=QUIT --kill-after=15 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -cp "$W/rt-headless:$W/app.jar" \
+  timeout --signal=QUIT --kill-after=15 300 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -cp "$W/rt-headless:$W/app.jar" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
+  # the bench runs on a full JDK: list the Java classes the app's own code used that the iPhone's runtime lacks
+  if [ -f "$W/resolve.log" ]; then
+    python3 -I "$HERE/wide/jdkuse.py" "$W/resolve.log" "$W/app.jar" "$RL/robovm-rt.jar" "$OUT/headless/jdk-use.txt" 2>&1 | tee -a "$MD" || true
+    rm -f "$W/resolve.log"
+  fi
   # still running after 5 minutes: SIGQUIT printed every thread's stack to the log; keep the main thread's for the report
   if grep -q '^Full thread dump' "$OUT/headless-console.log" 2>/dev/null; then
     awk '/^Full thread dump/ {d=1} d && /^"main"/ {p=1} p {print} p && /^$/ {exit}' "$OUT/headless-console.log" > "$OUT/hang-main.txt"
