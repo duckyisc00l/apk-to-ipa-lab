@@ -52,6 +52,9 @@ public final class SystemServices {
         sByClass.put(android.app.usage.StorageStatsManager.class, "storagestats");
         sByClass.put(android.content.pm.LauncherApps.class, "launcherapps");
         sByClass.put(android.nfc.NfcManager.class, "nfc");
+        sByClass.put(android.view.accessibility.CaptioningManager.class, "captioning");
+        sByClass.put(android.bluetooth.BluetoothManager.class, "bluetooth");
+        sByClass.put(android.hardware.input.InputManager.class, "input");
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -98,6 +101,9 @@ public final class SystemServices {
         else if ("appops".equals(name)) o = new android.app.AppOpsManager();
         else if ("search".equals(name)) o = new android.app.SearchManager();
         else if ("usagestats".equals(name)) o = new android.app.usage.UsageStatsManager();
+        else if ("captioning".equals(name)) o = new android.view.accessibility.CaptioningManager();
+        else if ("bluetooth".equals(name)) o = new android.bluetooth.BluetoothManager();
+        else if ("input".equals(name)) o = new android.hardware.input.InputManager();
         else if ("storagestats".equals(name)) o = new android.app.usage.StorageStatsManager();
         else if ("launcherapps".equals(name)) o = new android.content.pm.LauncherApps();
         else if ("nfc".equals(name)) o = new android.nfc.NfcManager();

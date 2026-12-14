@@ -7,7 +7,7 @@ public final class androidx_sqlite_driver_bundled_BundledSQLiteConnectionKt {
     private androidx_sqlite_driver_bundled_BundledSQLiteConnectionKt() {}
     public static long nativePrepare(long db, String sql) {
         try {
-            long st = SqliteBridge.sql().prepare(db, sql);
+            long st = SqliteBridge.sql().prepare(db, android.database.sqlite.SQLiteDatabase.lab$collations(sql));
             SqliteBridge.stmtDb.put(st, db); SqliteBridge.stmtSql.put(st, sql.trim());
             return st;
         } catch (Sql.SqlError e) { throw SqliteBridge.err(e); }
