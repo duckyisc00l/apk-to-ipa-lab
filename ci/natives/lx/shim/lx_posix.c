@@ -626,6 +626,7 @@ LXS(int, clock_settime, int c, const struct timespec *t) { (void)c; (void)t; err
 LXS(int, chroot, const char *p) { (void)p; errno = EPERM; return -1; }
 
 // ---- batch 3: what the scout still found missing in 2+ apps ----
+#include <dirent.h>
 #include <fenv.h>
 #include <fnmatch.h>
 #include <ifaddrs.h>
@@ -721,6 +722,7 @@ LXS(size_t, __fwrite_chk, const void *p, size_t s, size_t n, FILE *f, size_t bn)
 LXS(int, __poll_chk, struct lx_pollfd *fds, unsigned long n, int t, size_t bn) { (void)bn; return lxs_poll(fds, n, t); }
 struct lx_dirent;
 struct lx_dirent *lxs_readdir(DIR *);
+pid_t lxs_gettid(void);
 LXS(int, readdir_r, DIR *d, struct lx_dirent *e, struct lx_dirent **res) {
   int save = errno; errno = 0; struct lx_dirent *x = lxs_readdir(d);
   if (!x) { *res = NULL; int r = errno; errno = save; return r ? lx_errno_from_darwin(r) : 0; }
