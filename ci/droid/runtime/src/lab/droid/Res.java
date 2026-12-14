@@ -107,7 +107,14 @@ public final class Res {
             String r = s.substring(s.startsWith("@+") ? 2 : 1); int q = r.indexOf(':'); if (q >= 0) r = r.substring(q + 1);
             int sl = r.indexOf('/'); if (sl < 0) return s;
             String type = r.substring(0, sl), name = r.substring(sl + 1);
-            if (type.equals("drawable") || type.equals("mipmap") || type.equals("layout") || type.equals("id") || type.equals("style")) return s;
+            if (type.equals("drawable") || type.equals("mipmap")) {
+                // <item type="drawable" name="a">?attr/b</item> (or @drawable/c, #colour): an alias kept in values, followed
+                Map<String, Object> al = drawables.containsKey(name) ? null : values.get(type);
+                Object a = al == null ? null : al.get(name);
+                if (a != null && !a.toString().isEmpty() && !a.equals(s)) { v = a; continue; }
+                return s;
+            }
+            if (type.equals("layout") || type.equals("id") || type.equals("style")) return s;
             Map<String, Object> t = values.get(type);
             Object nv = t == null ? null : t.get(name);
             if (nv == null && type.equals("color")) { Object d = drawables.get(name); if (d != null) return s; }
