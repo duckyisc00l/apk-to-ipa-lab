@@ -139,7 +139,7 @@ headless() {
     done
   fi
   # On a hang the JVM gets SIGQUIT at 290 s (it prints every thread's stack into the console log), then SIGKILL 10 s later.
-  timeout -s QUIT -k 10 290 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF$GCP" \
+  timeout -s QUIT -k 10 290 java -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:ErrorFile="$OUT/hs_err_pid%p.log" -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -cp "$W/rt-headless:$W/app.jar:$SQLJ:$SLF$GCP" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
