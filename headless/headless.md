@@ -1,0 +1,29 @@
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+
+## Missing Android features hit
+- android.app.ActivityManager.getHistoricalProcessExitReasons()
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start org.fossify.calendar density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+I/AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+I/FloatingActionButton: Setting a custom background is not supported.
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+droid-missing: android.app.ActivityManager.getHistoricalProcessExitReasons()
+W/RecyclerView: No adapter attached; skipping layout
+D/ProfileInstaller: Installing profile for org.fossify.calendar
+```
