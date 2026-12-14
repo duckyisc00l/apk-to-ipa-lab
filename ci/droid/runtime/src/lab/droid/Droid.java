@@ -52,6 +52,7 @@ public final class Droid {
             app = a != null ? a : new Application();
         }});
         if (app == null) app = new Application();
+        android.app.ActivityThread.lab$app(app);
         guard("Application.attachBaseContext", new Runnable() { public void run() { app.lab$attach(); } });
         // Android always has a default handler (it logs and ends the process); apps wrap it and fail on null
         if (Thread.getDefaultUncaughtExceptionHandler() == null) Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
