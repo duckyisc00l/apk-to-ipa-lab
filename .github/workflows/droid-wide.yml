@@ -36,7 +36,12 @@ jobs:
           import json, os
           ok = json.load(open("resolved.json"))["ok"]
           n = int(os.environ["CHUNK"])
-          print("chunks=" + json.dumps([{"i": i // n, "apps": json.dumps(ok[i:i + n])} for i in range(0, len(ok), n)]))
+          # apps that use up a runner's memory get one each, so the apps beside them still report
+          solo = set(l.split("#")[0].strip() for l in open("ci/droid/wide/solo.txt")) if os.path.exists("ci/droid/wide/solo.txt") else set()
+          name = lambda a: a.get("name") if isinstance(a, dict) else str(a)
+          rest = [a for a in ok if name(a) not in solo]
+          groups = [rest[i:i + n] for i in range(0, len(rest), n)] + [[a] for a in ok if name(a) in solo]
+          print("chunks=" + json.dumps([{"i": i, "apps": json.dumps(g)} for i, g in enumerate(groups)]))
           PY
       - uses: actions/upload-artifact@v4
         with: { name: wide-resolve, path: resolve.md, retention-days: 7 }
