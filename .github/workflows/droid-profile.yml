@@ -28,6 +28,20 @@ jobs:
       - name: Profile
         run: |
           set -u
+          mkdir -p out
+          # the runner itself was shut down mid-run before (exit 143, nothing published): so log memory, disk and the
+          # biggest processes every 15 s, and push out/ every minute, to see what fills up even if the run is lost
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          cat > /tmp/pub.sh <<'SH'
+          #!/bin/bash
+          rm -rf /tmp/pubwt && mkdir -p /tmp/pubwt && cd /tmp/pubwt && git init -q && cp -r "$GITHUB_WORKSPACE/out/." . 2>/dev/null
+          find . -name 'res-stacks.txt' -size +5M -delete
+          git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com add -A && git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "droid profile $GITHUB_RUN_NUMBER" \
+            && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:r-droid-profile
+          SH
+          chmod +x /tmp/pub.sh
+          ( while true; do echo "== $(date -u +%T) mem(MB): $(free -m | awk 'NR==2{print "used "$3" free "$4" avail "$7}') swap: $(free -m | awk 'NR==3{print $3}') disk(/ MB avail): $(df -m / | awk 'NR==2{print $4}') tmp: $(du -sm /tmp 2>/dev/null | cut -f1)"; ps -eo rss=,etime=,args= --sort=-rss | head -4 | cut -c1-200; sleep 15; done >> out/monitor.txt 2>&1 ) &
+          ( while true; do sleep 60; /tmp/pub.sh > /dev/null 2>&1; done ) &
           gh release download -R iBotPeaches/Apktool -p 'apktool_*.jar' -O /tmp/apktool.jar --clobber
           APPS=$(grep -v '^\s*#' ci/droid/wide/profile.txt | tr '\n' ' ')
           python3 -I ci/droid/wide/resolve.py ci/droid/wide/apps.txt /tmp/resolved.json /tmp/resolve.md $APPS
@@ -40,12 +54,16 @@ jobs:
             APK="$T/bundle/app.apk"; [ -f "$APK" ] || APK="$T/input"
             ls -l "$T/input" "$APK" > "$R/sizes.txt"
             unzip -Z1 "$APK" | awk -F/ '{print $1 "/" $2}' | sed 's#/[^/]*\.[^/]*$##' | sort | uniq -c | sort -rn | head -40 > "$R/apk-entries.txt"
-            /usr/bin/time -v -o "$R/apktool-time.txt" timeout 1200 java -jar /tmp/apktool.jar d -s -f -o "$T/dec" "$APK" > "$R/apktool.log" 2>&1
+            echo "apktool start $(date -u +%T)" >> out/monitor.txt
+            /usr/bin/time -v -o "$R/apktool-time.txt" timeout 1200 java -Xmx4g -jar /tmp/apktool.jar d -s -f -o "$T/dec" "$APK" > "$R/apktool.log" 2>&1
+            echo "apktool done $(date -u +%T)" >> out/monitor.txt; /tmp/pub.sh > /dev/null 2>&1
             (cd "$T/dec/res" 2>/dev/null && for d in */; do printf '%6d %8s %s\n' "$(ls "$d" | wc -l)" "$(du -sh "$d" | cut -f1)" "$d"; done | sort -rn | head -60) > "$R/res-folders.txt"
             find "$T/dec/res" -name '*.xml' -size +200k -exec ls -l {} \; 2>/dev/null | head -30 > "$R/big-xml.txt"
             du -sh "$T/dec"/* > "$R/dec-du.txt" 2>/dev/null
             # res.py, sampled: the raw stacks (folded) and the top functions, stopped after 20 minutes
-            timeout 1260 py-spy record --subprocesses -r 20 -d 1200 -f raw -o "$R/res-stacks.txt" -- /usr/bin/time -v -o "$R/res-time.txt" python3 ci/droid/res.py "$T/dec" "$T/res-out" > "$R/res.log" 2>&1 || echo "res.py exit $?" >> "$R/res.log"
+            echo "res.py start $(date -u +%T)" >> out/monitor.txt
+            # capped at 8 GB of memory so res.py fails, not the runner
+            ( ulimit -S -v 8000000; timeout 1260 py-spy record --subprocesses -r 20 -d 1200 -f raw -o "$R/res-stacks.txt" -- /usr/bin/time -v -o "$R/res-time.txt" python3 ci/droid/res.py "$T/dec" "$T/res-out" > "$R/res.log" 2>&1 || echo "res.py exit $?" >> "$R/res.log" )
             python3 - "$R/res-stacks.txt" > "$R/res-top.txt" <<'PY' || true
           import collections, sys
           own, incl = collections.Counter(), collections.Counter(); total = 0
@@ -62,13 +80,10 @@ jobs:
           print("\n## most time under (including callees)")
           for f, n in incl.most_common(40): print(f"{100.0 * n / total:5.1f}%  {f}")
           PY
+            echo "res.py done $(date -u +%T); output $(du -sh "$T/res-out" 2>/dev/null | cut -f1), files $(find "$T/res-out" -type f 2>/dev/null | wc -l)" >> out/monitor.txt
+            (cd "$T/res-out" 2>/dev/null && du -sm * | sort -rn | head -20) > "$R/res-out-du.txt"
             rm -rf "$T"
           done < /tmp/list.txt
       - name: Publish to branch r-droid-profile
         if: always()
-        run: |
-          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
-          cp -r out /tmp/out
-          git checkout --orphan r-droid-profile && git rm -rfq . && rm -rf ci .github
-          cp -r /tmp/out/. . && find . -name 'res-stacks.txt' -size +5M -delete
-          git add -A && git commit -qm "droid profile ${{ github.run_number }}" && git push -f origin r-droid-profile
+        run: /tmp/pub.sh
