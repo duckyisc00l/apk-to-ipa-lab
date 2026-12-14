@@ -82,13 +82,17 @@ public class TypedArray implements AutoCloseable {
         return new TypedArray(res, items);
     }
 
-    private Object res(int i) { return i < 0 || i >= mValues.length || mValues[i] == null ? null : Droid.res.resolve(mValues[i]); }
+    private Object res(int i) { return set(i) ? Droid.res.resolve(mValues[i]) : null; }
+    /** as Android's attribute resolution: "@null" and "@empty" are kept (they stop the search at a style lower down) but
+     *  read as no value; only hasValueOrEmpty sees "@empty". MaterialButton, for one, takes a background value here to
+     *  mean the app replaced its background. */
+    private boolean set(int i) { if (i < 0 || i >= mValues.length || mValues[i] == null) return false; String v = mValues[i]; return !v.equals("@null") && !v.equals("@empty"); }
     public int length() { return mValues.length; }
-    public int getIndexCount() { int n = 0; for (String v : mValues) if (v != null) n++; return n; }
-    public int getIndex(int at) { int n = 0; for (int i = 0; i < mValues.length; i++) if (mValues[i] != null) { if (n == at) return i; n++; } return -1; }
+    public int getIndexCount() { int n = 0; for (int i = 0; i < mValues.length; i++) if (set(i)) n++; return n; }
+    public int getIndex(int at) { int n = 0; for (int i = 0; i < mValues.length; i++) if (set(i)) { if (n == at) return i; n++; } return -1; }
     public Resources getResources() { return mRes; }
-    public boolean hasValue(int i) { return i >= 0 && i < mValues.length && mValues[i] != null; }
-    public boolean hasValueOrEmpty(int i) { return hasValue(i); }
+    public boolean hasValue(int i) { return set(i); }
+    public boolean hasValueOrEmpty(int i) { return set(i) || (i >= 0 && i < mValues.length && "@empty".equals(mValues[i])); }
     public CharSequence getText(int i) { Object v = res(i); if (v instanceof Map) { Object o = ((Map<?, ?>) v).get("other"); v = o == null ? null : Droid.res.resolve(o); } return v == null ? null : Res.unescape(v.toString()); }
     public String getString(int i) { CharSequence t = getText(i); return t == null ? null : t.toString(); }
     public String getNonResourceString(int i) { return hasValue(i) && !mValues[i].startsWith("@") ? mValues[i] : null; }

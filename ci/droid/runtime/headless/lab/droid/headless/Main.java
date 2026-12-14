@@ -12,12 +12,26 @@ import lab.droid.Droid;
  * Writes <out>/headless.md (SUMMARY line, log, notes), screenshots and view-tree dumps.
  */
 public final class Main {
+    /** Android and MobiVM have Bouncy Castle installed as the "BC" provider (PBE with AES, PKCS12 and others the JDK
+     *  lacks). The bench loads it in a class loader of its own, so an app that bundles its own Bouncy Castle keeps its
+     *  classes; an app that adds its own "BC" provider finds one there already, as on Android. */
+    static void bouncyCastle() {
+        String jar = System.getProperty("lab.bcprov");
+        if (jar == null || jar.isEmpty() || !new File(jar).isFile()) return;
+        try {
+            ClassLoader l = new java.net.URLClassLoader(new java.net.URL[] { new File(jar).toURI().toURL() }, ClassLoader.getSystemClassLoader().getParent());
+            java.security.Provider p = (java.security.Provider) l.loadClass("org.bouncycastle.jce.provider.BouncyCastleProvider").getConstructor().newInstance();
+            java.security.Security.addProvider(p);
+        } catch (Throwable t) { System.err.println("bench: Bouncy Castle not loaded: " + t); }
+    }
+
     public static void main(String[] a) throws Exception {
         File bundle = new File(a[0]), out = new File(a[1]); out.mkdirs();
         List<String> steps = new ArrayList<String>();
         if (a.length > 2) { BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(a[2]), "UTF-8")); String l; while ((l = r.readLine()) != null) if (!l.trim().isEmpty() && !l.trim().startsWith("#")) steps.add(l.trim()); r.close(); }
         else { steps.add("wait 1500"); steps.add("shot start"); steps.add("dump start"); }
         watch(Thread.currentThread());
+        bouncyCastle();
         HeadlessBackend be = new HeadlessBackend(bundle, new File(out, "data"), 390, 844 - 47 - 34, 3);
         StringBuilder md = new StringBuilder();
         boolean ok = true;

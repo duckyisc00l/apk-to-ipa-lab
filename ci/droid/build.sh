@@ -29,6 +29,8 @@ sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the s
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
   [ -f $SQLJ ] || mget org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar $SQLJ
   [ -f $SLF ] || mget org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar $SLF
+  # Android and MobiVM both ship Bouncy Castle as the "BC" security provider; the JDK has none, so the bench adds one
+  BCP=/tmp/bcprov-jdk18on-1.79.jar; [ -f $BCP ] || mget org/bouncycastle/bcprov-jdk18on/1.79/bcprov-jdk18on-1.79.jar $BCP || BCP=""
 }
 asm() {   # ASM core, tree and analysis (TypeFix)
   local a; for a in asm asm-tree asm-analysis; do [ -f /tmp/$a-9.7.jar ] || mget org/ow2/asm/$a/9.7/$a-9.7.jar /tmp/$a-9.7.jar; done
@@ -126,7 +128,7 @@ headless() {
   # bench JVM opens the same packages so it fails no more than the iPhone would
   OPENS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.math=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED"
   # the bench's SQLite driver and its logger first: apps that bundle a trimmed slf4j would otherwise break the driver
-  timeout --signal=QUIT --kill-after=15 300 java $OPENS -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -cp "$W/rt-headless:$W/app.jar" \
+  timeout --signal=QUIT --kill-after=15 300 java $OPENS -Xmx2g -XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -Dlab.bcprov="$BCP" -cp "$W/rt-headless:$W/app.jar" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; set -e
   # the bench runs on a full JDK: list the Java classes the app's own code used that the iPhone's runtime lacks
