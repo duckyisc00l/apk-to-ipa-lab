@@ -40,5 +40,5 @@ public class HorizontalScrollView extends FrameLayout {
     public boolean fullScroll(int d) { if (d == View.FOCUS_RIGHT && getChildCount() > 0) scrollTo(Math.max(0, getChildAt(0).getWidth() - getWidth()), 0); else scrollTo(0, 0); return true; }
     public boolean pageScroll(int d) { return fullScroll(d); }
     @Override public boolean canScrollHorizontally(int d) { return getChildCount() > 0 && getChildAt(0).getWidth() > getWidth(); }
-    @Override protected ViewGroup.LayoutParams generateDefaultLayoutParams() { return new FrameLayout.LayoutParams(-2, -1); }
+    @Override protected FrameLayout.LayoutParams generateDefaultLayoutParams() { return new FrameLayout.LayoutParams(-2, -1); }
 }

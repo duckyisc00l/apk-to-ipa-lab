@@ -84,9 +84,9 @@ public class GridLayout extends ViewGroup {
     public boolean isColumnOrderPreserved() { return mColumnOrderPreserved; }
     public void setPrinter(Object p) {}
 
-    @Override protected ViewGroup.LayoutParams generateDefaultLayoutParams() { return new LayoutParams(); }
+    @Override protected LayoutParams generateDefaultLayoutParams() { return new LayoutParams(); }
     @Override public LayoutParams generateLayoutParams(AttributeSet attrs) { return new LayoutParams(getContext(), attrs); }
-    @Override protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
+    @Override protected LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
         if (p instanceof LayoutParams) return new LayoutParams((LayoutParams) p);
         if (p instanceof MarginLayoutParams) return new LayoutParams((MarginLayoutParams) p);
         return new LayoutParams(p);

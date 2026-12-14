@@ -35,9 +35,9 @@ public class FrameLayout extends ViewGroup {
     public void setForegroundGravity(int g) { mForegroundGravity = g; }
     public int getForegroundGravity() { return mForegroundGravity; }
 
-    @Override protected ViewGroup.LayoutParams generateDefaultLayoutParams() { return new LayoutParams(-1, -1); }
+    @Override protected LayoutParams generateDefaultLayoutParams() { return new LayoutParams(-1, -1); }
     @Override public LayoutParams generateLayoutParams(AttributeSet attrs) { return new LayoutParams(getContext(), attrs); }
-    @Override protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) { return p instanceof MarginLayoutParams ? new LayoutParams((MarginLayoutParams) p) : new LayoutParams(p); }
+    @Override protected LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) { return p instanceof MarginLayoutParams ? new LayoutParams((MarginLayoutParams) p) : new LayoutParams(p); }
     @Override protected boolean checkLayoutParams(ViewGroup.LayoutParams p) { return p instanceof LayoutParams; }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {

@@ -41,7 +41,7 @@ public class Intent implements Parcelable, Cloneable {
     private Set<String> mCategories;
 
     public Intent() {}
-    public Intent(Intent o) { mAction = o.mAction; mType = o.mType; mData = o.mData; mComponent = o.mComponent; mFlags = o.mFlags; mPackage = o.mPackage;
+    public Intent(Intent o) { mAction = o.mAction; mType = o.mType; mData = o.mData; mComponent = o.mComponent; mFlags = o.mFlags; mPackage = o.mPackage; if (o.mSelector != null) mSelector = new Intent(o.mSelector);
         if (o.mExtras != null) mExtras = new Bundle(o.mExtras); if (o.mCategories != null) mCategories = new HashSet<String>(o.mCategories); }
     public Intent(String action) { mAction = action; }
     public Intent(String action, Uri uri) { mAction = action; mData = uri; }
@@ -137,7 +137,14 @@ public class Intent implements Parcelable, Cloneable {
     public void removeCategory(String c) { if (mCategories != null) mCategories.remove(c); }
     public boolean hasCategory(String c) { return mCategories != null && mCategories.contains(c); }
     public Set<String> getCategories() { return mCategories; }
-    public Intent setSelector(Intent s) { return this; }
+    private Intent mSelector;
+    // as Android: void, and the selector can't be this intent or carry a selector of its own
+    public void setSelector(Intent s) {
+        if (s == this) throw new IllegalArgumentException("Intent being set as a selector of itself");
+        if (s != null && s.mPackage != null) throw new IllegalArgumentException("Can't set selector when package name is already set");
+        mSelector = s;
+    }
+    public Intent getSelector() { return mSelector; }
     private ClipData mClip;
     public void setClipData(ClipData c) { mClip = c; }
     public ClipData getClipData() { return mClip; }

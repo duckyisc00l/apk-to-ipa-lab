@@ -378,6 +378,13 @@ public class View implements Drawable.Callback {
     public WindowInsets onApplyWindowInsets(WindowInsets i) { return i; }
     public WindowInsets dispatchApplyWindowInsets(WindowInsets i) { return i; }
     public WindowInsets getRootWindowInsets() { return new WindowInsets(); }
+    // as Android for a view that doesn't fit system windows: the caller gets the system window insets and they count as used
+    public WindowInsets computeSystemWindowInsets(WindowInsets in, android.graphics.Rect outLocalInsets) {
+        if (in == null) throw new NullPointerException();
+        android.graphics.Insets s = in.getSystemWindowInsets();
+        if (outLocalInsets != null) outLocalInsets.set(s.left, s.top, s.right, s.bottom);
+        return in.consumeSystemWindowInsets();
+    }
     public void requestApplyInsets() {}
     private ViewOutlineProvider lab$outline = ViewOutlineProvider.BACKGROUND; public void setOutlineProvider(ViewOutlineProvider p) { lab$outline = p; } public ViewOutlineProvider getOutlineProvider() { return lab$outline; }
     public void setClipToOutline(boolean c) {}

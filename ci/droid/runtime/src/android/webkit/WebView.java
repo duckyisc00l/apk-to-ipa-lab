@@ -159,8 +159,23 @@ public class WebView extends AbsoluteLayout {
     public void freeMemory() {}
     public void setNetworkAvailable(boolean up) {}
     public void setRendererPriorityPolicy(int p, boolean waivedWhenNotVisible) {}
-    public android.os.Bundle saveState(android.os.Bundle out) { if (out != null) out.putString("lab.webview.url", getUrl()); return out; }
-    public android.os.Bundle restoreState(android.os.Bundle in) { return in; }
+    // as Android: the state goes into the bundle and the call answers with the history list (null when there is nothing to save)
+    public WebBackForwardList saveState(android.os.Bundle out) {
+        if (out == null) throw new NullPointerException();
+        String u = getUrl(); if (u == null) return null;
+        out.putString("lab.webview.url", u); return copyBackForwardList();
+    }
+    public WebBackForwardList restoreState(android.os.Bundle in) {
+        if (in == null) throw new NullPointerException();
+        String u = in.getString("lab.webview.url"); if (u == null) return null;
+        loadUrl(u); return copyBackForwardList();
+    }
+    public WebBackForwardList copyBackForwardList() {
+        List<WebHistoryItem> items = new ArrayList<WebHistoryItem>(); int current;
+        if (mWeb != null) { String u = mWeb.url(); if (u != null) items.add(new WebHistoryItem(u, mWeb.title())); current = items.size() - 1; }
+        else { for (int i = 0; i < mHistory.size(); i++) items.add(new WebHistoryItem(mHistory.get(i), i == mIndex ? mTitle : null)); current = mIndex; }
+        return new WebBackForwardList(items, current);
+    }
     public void requestFocusNodeHref(android.os.Message m) {}
     public void requestImageRef(android.os.Message m) {}
 

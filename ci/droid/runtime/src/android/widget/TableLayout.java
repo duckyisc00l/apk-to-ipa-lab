@@ -36,9 +36,9 @@ public class TableLayout extends LinearLayout {
     public boolean isColumnShrinkable(int i) { return mShrinkAll || mShrink.contains(i); }
     public void setColumnCollapsed(int i, boolean b) { if (b) mCollapsed.add(i); else mCollapsed.remove(i); requestLayout(); }
     public boolean isColumnCollapsed(int i) { return mCollapsed.contains(i); }
-    @Override protected ViewGroup.LayoutParams generateDefaultLayoutParams() { return new LayoutParams(); }
+    @Override protected LinearLayout.LayoutParams generateDefaultLayoutParams() { return new LayoutParams(); }
     @Override public LayoutParams generateLayoutParams(AttributeSet attrs) { return new LayoutParams(getContext(), attrs); }
-    @Override protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
+    @Override protected LinearLayout.LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
         if (p instanceof MarginLayoutParams) return new LayoutParams((MarginLayoutParams) p); return new LayoutParams(p);
     }
     @Override protected boolean checkLayoutParams(ViewGroup.LayoutParams p) { return p instanceof TableLayout.LayoutParams; }

@@ -25,9 +25,9 @@ public class TableRow extends LinearLayout {
     public TableRow(Context c, AttributeSet a) { super(c, a); setOrientation(HORIZONTAL); }
     public View getVirtualChildAt(int i) { return getChildAt(i); }
     public int getVirtualChildCount() { return getChildCount(); }
-    @Override protected ViewGroup.LayoutParams generateDefaultLayoutParams() { return new LayoutParams(); }
+    @Override protected LinearLayout.LayoutParams generateDefaultLayoutParams() { return new LayoutParams(); }
     @Override public LayoutParams generateLayoutParams(AttributeSet attrs) { return new LayoutParams(getContext(), attrs); }
-    @Override protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
+    @Override protected LinearLayout.LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
         if (p instanceof MarginLayoutParams) return new LayoutParams((MarginLayoutParams) p); return new LayoutParams(p);
     }
     @Override protected boolean checkLayoutParams(ViewGroup.LayoutParams p) { return p instanceof TableRow.LayoutParams; }
