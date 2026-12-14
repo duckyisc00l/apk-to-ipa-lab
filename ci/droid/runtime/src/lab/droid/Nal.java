@@ -86,10 +86,10 @@ public final class Nal {
         try {
             Bits r = new Bits(rbsp(sps, 1));
             int profile = r.u(8); r.skip(8); int level = r.u(8); r.ue();
-            int chroma = 1;
+            int chroma = 1, bdl = 0, bdc = 0;
             if (profile == 100 || profile == 110 || profile == 122 || profile == 244 || profile == 44 || profile == 83 || profile == 86 || profile == 118 || profile == 128 || profile == 138 || profile == 139 || profile == 134 || profile == 135) {
                 chroma = r.ue(); if (chroma == 3) r.skip(1);
-                r.ue(); r.ue(); r.skip(1);
+                bdl = r.ue(); bdc = r.ue(); r.skip(1);
                 if (r.bit() == 1) for (int i = 0; i < (chroma != 3 ? 8 : 12); i++) if (r.bit() == 1) { int last = 8, next = 8; for (int j = 0; j < (i < 6 ? 16 : 64); j++) { if (next != 0) next = (last + r.se() + 256) % 256; last = next == 0 ? last : next; } }
             }
             r.ue();
@@ -107,7 +107,7 @@ public final class Nal {
                 int cx = chroma == 0 ? 1 : chroma == 3 ? 1 : 2, cy = (chroma == 1 ? 2 : 1) * (2 - frameMbsOnly);
                 w -= (cl + cr) * cx; h -= (ct + cb) * cy;
             }
-            return w > 0 && h > 0 ? new int[] { w, h, profile, level } : null;
+            return w > 0 && h > 0 ? new int[] { w, h, profile, level, chroma, bdl, bdc } : null;
         } catch (Throwable t) { return null; }
     }
 
@@ -146,6 +146,11 @@ public final class Nal {
         for (byte[] s : sps) { o.write(s.length >> 8); o.write(s.length); o.write(s, 0, s.length); }
         o.write(pps.size());
         for (byte[] s : pps) { o.write(s.length >> 8); o.write(s.length); o.write(s, 0, s.length); }
+        int prof = s0.length > 1 ? s0[1] & 255 : 66;
+        if (prof == 100 || prof == 110 || prof == 122 || prof == 144) {   // the high profiles' extra fields
+            int[] v = avcSps(s0);
+            o.write(0xFC | (v == null ? 1 : v[4])); o.write(0xF8 | (v == null ? 0 : v[5])); o.write(0xF8 | (v == null ? 0 : v[6])); o.write(0);
+        }
         return o.toByteArray();
     }
 
