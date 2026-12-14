@@ -80,7 +80,7 @@ PH "launched"
 prev=0   # screenshots at 5 s, halfway and at the end
 for t in 5 $(( WAIT / 2 )) $WAIT; do
   [ "$t" -gt "$prev" ] || continue; sleep $(( t - prev )); prev=$t
-  xcrun simctl io "$UDID" screenshot "$OUT/sim-${t}s.png" > /dev/null 2>&1
+  timeout 60 xcrun simctl io "$UDID" screenshot "$OUT/sim-${t}s.png" > /dev/null 2>&1   # a busy app can slow the Mac; never wait forever
 done
 PH "watched ${WAIT}s"
 SN=0; SF=0; EP=0; EF=0   # steps done / failed, expects passed / failed
@@ -250,7 +250,7 @@ PY
   fi
   [ "$SF" -gt 0 ] && { echo "## input errors (last lines)" >> "$OUT/sim.md"; tail -8 "$OUT/input.log" >> "$OUT/sim.md" 2>/dev/null; }
 fi
-if xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; then
+if timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; then
   echo "RESULT: still running after ${WAIT}s" | tee -a "$OUT/sim.md"; ok=0
 else
   echo "RESULT: NOT running after ${WAIT}s (crashed or quit)" | tee -a "$OUT/sim.md"; ok=1
