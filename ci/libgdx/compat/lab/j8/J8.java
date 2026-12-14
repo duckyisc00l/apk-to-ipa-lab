@@ -29,6 +29,11 @@ public final class J8 {
     public static <T> Spliterator<T> java_lang_Iterable__spliterator(Iterable<T> it) { return Spliterators.spliteratorUnknownSize(it.iterator(), 0); }
     public static <T> void java_util_Iterator__forEachRemaining(Iterator<T> it, Consumer<? super T> c) { if (c == null) throw new NullPointerException(); while (it.hasNext()) c.accept(it.next()); }
     public static <T> boolean java_util_Collection__removeIf(Collection<T> c, Predicate<? super T> p) { if (p == null) throw new NullPointerException(); boolean any = false; for (Iterator<T> it = c.iterator(); it.hasNext();) if (p.test(it.next())) { it.remove(); any = true; } return any; }
+    // ConcurrentHashMap's KeySetView, which MobiVM's ConcurrentHashMap names but its runtime lacks
+    public static <K, V> KeySetView<K, V> java_util_concurrent_ConcurrentHashMap__keySet(java.util.concurrent.ConcurrentHashMap<K, V> m) { return new KeySetView<K, V>(m, null); }
+    public static <K, V> KeySetView<K, V> java_util_concurrent_ConcurrentHashMap__keySet(java.util.concurrent.ConcurrentHashMap<K, V> m, V v) { if (v == null) throw new NullPointerException(); return new KeySetView<K, V>(m, v); }
+    public static <K> KeySetView<K, Boolean> java_util_concurrent_ConcurrentHashMap__newKeySet() { return new KeySetView<K, Boolean>(new java.util.concurrent.ConcurrentHashMap<K, Boolean>(), Boolean.TRUE); }
+    public static <K> KeySetView<K, Boolean> java_util_concurrent_ConcurrentHashMap__newKeySet(int n) { return new KeySetView<K, Boolean>(new java.util.concurrent.ConcurrentHashMap<K, Boolean>(n), Boolean.TRUE); }
     public static <T> Stream<T> java_util_Collection__stream(Collection<T> c) { return StreamSupport.stream(Spliterators.spliterator(c, Spliterator.ORDERED), false); }
     public static <T> Stream<T> java_util_Collection__parallelStream(Collection<T> c) { return java_util_Collection__stream(c); }
     public static <T> Spliterator<T> java_util_Collection__spliterator(Collection<T> c) { return Spliterators.spliterator(c, 0); }

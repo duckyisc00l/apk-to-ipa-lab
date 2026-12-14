@@ -146,6 +146,9 @@ public class Rewrite {
         { "java/util/function/", "lab/j8/function/" }, { "java/util/stream/", "lab/j8/stream/" },
         { "java/util/Optional", "lab/j8/Optional" }, { "java/util/StringJoiner", "lab/j8/StringJoiner" },
         { "java/util/Spliterator", "lab/j8/Spliterator" }, { "java/util/PrimitiveIterator", "lab/j8/PrimitiveIterator" },
+        { "java/util/concurrent/CompletableFuture", "lab/j8/CompletableFuture" }, { "java/util/concurrent/CompletionStage", "lab/j8/CompletionStage" },
+        { "java/util/concurrent/CompletionException", "lab/j8/CompletionException" },
+        { "java/util/concurrent/ConcurrentHashMap$KeySetView", "lab/j8/KeySetView" },
         { "java/time/", "org/threeten/bp/" } };
     // libraries that stand in for whole JDK packages: { prefix the class map points at, jar next to this tool, a class the app
     // may already carry (then its own copy is used), the stand-in helpers that go with it }
