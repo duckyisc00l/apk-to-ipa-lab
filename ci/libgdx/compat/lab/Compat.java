@@ -214,4 +214,21 @@ public final class Compat {
         if (!c.isConnected()) throw new java.nio.channels.NotYetConnectedException();
         c.socket().shutdownOutput(); return c;
     }
+
+    // An iPhone app can't start another program: iOS refuses fork and posix_spawn, so on the phone these calls fail with an
+    // IOException. They fail the same way on the Linux bench, so it shows what the phone does (libsu and other root shells,
+    // getprop, logcat) instead of running a real shell. Apps that start a program expect the IOException and carry on.
+    static java.io.IOException noProcess(String what) {
+        String m = "Cannot run program \"" + what + "\": an iPhone app can't start other programs";
+        System.err.println("droid-missing: " + m);
+        return new java.io.IOException(m);
+    }
+    static String first(String[] c) { return c == null || c.length == 0 ? "" : String.valueOf(c[0]); }
+    public static Process java_lang_Runtime__exec(Runtime r, String c) throws java.io.IOException { if (c == null) throw new NullPointerException(); throw noProcess(c.trim().split("\\s+")[0]); }
+    public static Process java_lang_Runtime__exec(Runtime r, String[] c) throws java.io.IOException { if (c == null) throw new NullPointerException(); throw noProcess(first(c)); }
+    public static Process java_lang_Runtime__exec(Runtime r, String c, String[] env) throws java.io.IOException { return java_lang_Runtime__exec(r, c); }
+    public static Process java_lang_Runtime__exec(Runtime r, String[] c, String[] env) throws java.io.IOException { return java_lang_Runtime__exec(r, c); }
+    public static Process java_lang_Runtime__exec(Runtime r, String c, String[] env, java.io.File dir) throws java.io.IOException { return java_lang_Runtime__exec(r, c); }
+    public static Process java_lang_Runtime__exec(Runtime r, String[] c, String[] env, java.io.File dir) throws java.io.IOException { return java_lang_Runtime__exec(r, c); }
+    public static Process java_lang_ProcessBuilder__start(ProcessBuilder b) throws java.io.IOException { java.util.List<String> c = b.command(); throw noProcess(c.isEmpty() ? "" : c.get(0)); }
 }
