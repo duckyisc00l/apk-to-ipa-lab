@@ -14,22 +14,25 @@ def classes(jar, skip=()):
     for n in zipfile.ZipFile(jar).namelist():
         if n.endswith(".class") and not n.startswith(skip): s.add(n[:-6].replace("/", "."))
     return s
-own = classes(app, ("lab/",))          # the app's classes, not the stand-ins the translator adds
+own = classes(app, ("lab/", "org/threeten/bp/"))   # the app's classes, not the stand-ins and backports the translator adds
 have = classes(rt)
 line = re.compile(r"\[class,resolve\] (\S+) (\S+)")
 uses = collections.OrderedDict()
+probes = collections.OrderedDict()     # looked up by reflection (Class.forName ...): apps usually catch the failure
 with open(log, errors="replace") as f:
     for l in f:
         m = line.search(l)
         if not m: continue
         src, dst = m.group(1), m.group(2)
-        if not dst.startswith(("java.", "javax.")) or dst in have: continue
+        if not dst.startswith(("java.", "javax.")) or dst.startswith("java.lang.invoke.") or dst in have: continue
         top = src.split("$")[0]
         if src not in own and top not in own: continue
-        uses.setdefault(dst, collections.Counter())[src] += 1
+        (probes if l.rstrip().endswith("(reflection)") else uses).setdefault(dst, collections.Counter())[src] += 1
 with open(out, "w") as w:
     if not uses:
         w.write("none\n")
     for dst, by in sorted(uses.items(), key=lambda kv: -len(kv[1])):
         w.write(f"{dst}\t{len(by)} app classes, e.g. {', '.join(c for c, _ in by.most_common(3))}\n")
+    for dst, by in sorted(probes.items(), key=lambda kv: -len(kv[1])):
+        if dst not in uses: w.write(f"reflection {dst}\t{len(by)} app classes, e.g. {', '.join(c for c, _ in by.most_common(3))}\n")
 print(f"JDK classes used at run time that the iPhone runtime lacks: {len(uses)}" + (f" ({', '.join(list(uses)[:6])}{' ...' if len(uses) > 6 else ''})" if uses else ""))
