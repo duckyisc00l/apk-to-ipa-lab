@@ -220,7 +220,8 @@ final class IosAv implements Av {
      */
     static final class IWriter implements VideoWriter {
         final File out, video, sound; final int fps, bitRate, rotation;
-        IosAudio.IRecorder mic;
+        volatile IosAudio.IRecorder mic; Thread micPrep;   // the microphone is made ready beside the app (it can take seconds), not on its main thread
+        IosAudio.IRecorder mic() { Thread t = micPrep; if (t != null) { try { t.join(5000); } catch (InterruptedException e) {} micPrep = null; } return mic; }
         AVAssetWriter w; AVAssetWriterInput in; AVAssetWriterInputPixelBufferAdaptor ad;
         long t0 = -1, pausedAt = -1, pausedTotal, lastPts = -1; int frames, dropped; boolean paused, failed, finished;
         IWriter(String path, int fps, int bitRate, boolean withSound, int rotation) {
@@ -228,8 +229,12 @@ final class IosAv implements Av {
             video = withSound ? new File(out.getParentFile(), out.getName() + ".video.mp4") : out;
             sound = withSound ? new File(out.getParentFile(), out.getName() + ".sound.m4a") : null;
             if (withSound) {
-                try { sound.delete(); mic = new IosAudio.IRecorder(sound.getAbsolutePath(), 44100, 1, 128000); }
-                catch (Throwable t) { Droid.log("av: video sound: " + t); mic = null; }
+                sound.delete();
+                micPrep = new Thread(new Runnable() { public void run() {
+                    try { mic = new IosAudio.IRecorder(sound.getAbsolutePath(), 44100, 1, 128000); }
+                    catch (Throwable t) { Droid.log("av: video sound: " + t); mic = null; }
+                } }, "lab-video-mic");
+                micPrep.setDaemon(true); micPrep.start();
             }
         }
         private boolean setup(int width, int height) {
@@ -248,13 +253,13 @@ final class IosAv implements Av {
             w.addInput(in);
             if (!w.startWriting()) { Droid.log("av: video writer: " + w.getError()); return false; }
             w.startSession(CMTime.Zero());
-            Droid.log("av: recording " + width + "x" + height + " at " + fps + " fps" + (mic != null ? " with sound" : ""));
+            Droid.log("av: recording " + width + "x" + height + " at " + fps + " fps" + (mic() != null ? " with sound" : ""));
             return true;
         }
         public synchronized void frame(Frame f) {
             if (failed || finished || paused) return;
             int width = f.width & ~1, height = f.height & ~1;
-            if (w == null && !(failed = !setup(width, height))) { t0 = System.nanoTime(); if (mic != null && !mic.start()) Droid.log("av: microphone did not start; video without sound"); }
+            if (w == null && !(failed = !setup(width, height))) { IosAudio.IRecorder m = mic(); t0 = System.nanoTime(); if (m != null && !m.start()) Droid.log("av: microphone did not start; video without sound"); }
             if (failed) return;
             long pts = System.nanoTime() - t0 - pausedTotal;
             if (pts <= lastPts) return;
@@ -296,13 +301,13 @@ final class IosAv implements Av {
             if (b == null || !b.isDirect()) return 0;
             try { ByteBuffer d = b.duplicate(); d.clear(); return org.robovm.rt.bro.BufferMarshalers.BufferMarshaler.getBufferAddress(d); } catch (Throwable t) { return 0; }
         }
-        public synchronized void pause() { if (!paused) { paused = true; pausedAt = System.nanoTime(); if (mic != null) mic.pause(); } }
-        public synchronized void resume() { if (paused) { paused = false; if (t0 >= 0) pausedTotal += System.nanoTime() - pausedAt; if (mic != null) mic.resume(); } }
+        public synchronized void pause() { if (!paused) { paused = true; pausedAt = System.nanoTime(); if (mic() != null) mic.pause(); } }
+        public synchronized void resume() { if (paused) { paused = false; if (t0 >= 0) pausedTotal += System.nanoTime() - pausedAt; if (mic() != null) mic.resume(); } }
         public void finish(final Failure done) {
             synchronized (this) {
                 if (finished) return;
                 finished = true;
-                if (mic != null) mic.stop();
+                if (mic() != null) mic.stop();
                 if (w == null) { done.failed("no camera frames were recorded"); return; }
                 in.markAsFinished();
             }
@@ -338,7 +343,7 @@ final class IosAv implements Av {
                 }});
             } catch (Throwable t) { Droid.log("av: video sound: " + t); out.delete(); video.renameTo(out); done.failed(null); }
         }
-        public synchronized void release() { if (!finished) { finished = true; if (mic != null) mic.release(); if (w != null) w.cancelWriting(); video.delete(); if (sound != null) sound.delete(); } }
+        public synchronized void release() { if (!finished) { finished = true; if (mic() != null) mic.release(); if (w != null) w.cancelWriting(); video.delete(); if (sound != null) sound.delete(); } }
     }
 
     static final class PatternCamera extends TestPattern.Camera {
