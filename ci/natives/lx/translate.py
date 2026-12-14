@@ -77,7 +77,27 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     shim = {l.strip() for l in open(a.shim_names) if l.strip() and not l.startswith("#")}
     passthrough = {l.strip() for l in open(a.passthrough) if l.strip() and not l.startswith("#")} if a.passthrough else set()
-    libs = [Lib(i, p) for i, p in enumerate(a.libs)]
+    # apps also ship files named lib*.so that aren't libraries (a zip of Python modules, a program run with exec):
+    # those are left out with a note, as Android's loader would never load them either
+    keep, skipped = [], []
+    for p in a.libs:
+        try:
+            with open(p, "rb") as f:
+                head = f.read(64)
+            if head[:4] != b"\x7fELF" or head[4] != 2 or head[5] != 1 or struct.unpack_from("<H", head, 16)[0] != 3:
+                skipped.append((p, "not an arm64 shared library"))
+                continue
+            if any(ph["type"] == 3 for ph in Elf(p).phdrs):   # PT_INTERP: a program the app runs with exec
+                skipped.append((p, "a program, not a library; iPhone apps can't start other programs"))
+                continue
+            keep.append(p)
+        except ValueError as e:
+            skipped.append((p, str(e).split(": ", 1)[-1]))
+    for p, why in skipped:
+        print(f"lx: left out {os.path.basename(p)} ({why})", file=sys.stderr)
+    if not keep:
+        sys.exit("lx: no arm64 shared libraries to translate")
+    libs = [Lib(i, p) for i, p in enumerate(keep)]
     # constructors run dependencies first (Android's linker order): sort by DT_NEEDED, keep the given order otherwise
     by_name, order, seen = {L.name: L for L in libs}, [], set()
     def visit(L):
