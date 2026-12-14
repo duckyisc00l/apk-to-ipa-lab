@@ -1,0 +1,18 @@
+[0.002s] Using G1
+[0.165s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 19M->10M(252M) 5.140ms
+[0.165s] Safepoint "G1CollectForAllocation", Time since last: 143078795 ns, Reaching safepoint: 2514 ns, Cleanup: 34411 ns, At safepoint: 5198192 ns, Total: 5235117 ns
+[0.630s] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 21M->12M(252M) 3.947ms
+[0.630s] Safepoint "G1CollectForAllocation", Time since last: 461290348 ns, Reaching safepoint: 2674 ns, Cleanup: 78796 ns, At safepoint: 3978537 ns, Total: 4060007 ns
+[1.878s] Safepoint "Cleanup", Time since last: 1018071407 ns, Reaching safepoint: 229895568 ns, Cleanup: 25468 ns, At safepoint: 10015 ns, Total: 229931051 ns
+[3.257s] Safepoint "Cleanup", Time since last: 1378725875 ns, Reaching safepoint: 3496 ns, Cleanup: 66067 ns, At safepoint: 2504 ns, Total: 72067 ns
+[4.257s] Safepoint "Cleanup", Time since last: 1000119788 ns, Reaching safepoint: 3325 ns, Cleanup: 30435 ns, At safepoint: 2404 ns, Total: 36164 ns
+[5.257s] Safepoint "Cleanup", Time since last: 1000112324 ns, Reaching safepoint: 3445 ns, Cleanup: 18237 ns, At safepoint: 2323 ns, Total: 24005 ns
+[6.921s] Safepoint "Cleanup", Time since last: 1663767882 ns, Reaching safepoint: 4286 ns, Cleanup: 70204 ns, At safepoint: 2884 ns, Total: 77374 ns
+[6.928s] GC(2) Pause Young (Concurrent Start) (G1 Humongous Allocation) 129M->115M(252M) 4.268ms
+[6.928s] Safepoint "G1TryInitiateConcMark", Time since last: 2831429 ns, Reaching safepoint: 1152 ns, Cleanup: 1252 ns, At safepoint: 4304304 ns, Total: 4306708 ns
+[6.928s] GC(3) Concurrent Mark Cycle
+[6.937s] GC(3) Pause Remark 127M->25M(90M) 1.680ms
+[6.937s] Safepoint "G1PauseRemark", Time since last: 6539995 ns, Reaching safepoint: 77484 ns, Cleanup: 4377 ns, At safepoint: 1707240 ns, Total: 1789101 ns
+[6.941s] GC(3) Pause Cleanup 25M->25M(90M) 0.045ms
+[6.941s] Safepoint "G1PauseCleanup", Time since last: 4304234 ns, Reaching safepoint: 1392 ns, Cleanup: 891 ns, At safepoint: 60409 ns, Total: 62692 ns
+[6.942s] GC(3) Concurrent Mark Cycle 13.258ms
