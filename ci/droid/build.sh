@@ -221,7 +221,7 @@ P
   <treeShaker>${TREESHAKER:-conservative}</treeShaker>
   <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
   <forceLinkClasses>
-    <pattern>android.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
+    <pattern>android.**</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
     $PKGS
     <pattern>com.android.okhttp.HttpHandler</pattern><pattern>com.android.okhttp.HttpsHandler</pattern><pattern>com.android.org.conscrypt.**</pattern>
     <!-- the default KeyStore type is BKS (an empty one backs every TLS context): its provider is found by name -->
@@ -231,7 +231,7 @@ P
   </forceLinkClasses>
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
-    <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework>
+    <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>OpenGLES</framework>
   </frameworks>
   <libs><lib>sqlite3</lib></libs>
 </config>
