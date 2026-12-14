@@ -2,6 +2,7 @@ package android.net;
 
 /** The device's one network, as the app sees it. */
 public class Network {
+    public static final android.os.Parcelable.Creator<Network> CREATOR = new android.os.Parcel.lab$Ref<Network>(Network.class);
     static final Network DEFAULT = new Network(100);
     private final int mId;
     Network(int id) { mId = id; }

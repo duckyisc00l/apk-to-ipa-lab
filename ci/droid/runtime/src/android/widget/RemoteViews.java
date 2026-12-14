@@ -2,6 +2,7 @@ package android.widget;
 
 /** Home-screen widgets and custom notifications don't exist on iPhone in this form; RemoteViews is accepted and ignored. */
 public class RemoteViews implements android.os.Parcelable {
+    public static final android.os.Parcelable.Creator<RemoteViews> CREATOR = new android.os.Parcel.lab$Ref<RemoteViews>(RemoteViews.class);
     public RemoteViews(String pkg, int layoutId) {}
     public void setTextViewText(int id, CharSequence t) {}
     public void setImageViewResource(int id, int r) {}

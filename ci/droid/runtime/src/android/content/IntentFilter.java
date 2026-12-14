@@ -7,6 +7,7 @@ import java.util.*;
  *  receiver hears only the broadcasts its filter asks for, in the runtime and in libraries that match filters
  *  themselves (LocalBroadcastManager). */
 public class IntentFilter {
+    public static final android.os.Parcelable.Creator<IntentFilter> CREATOR = new android.os.Parcel.lab$Ref<IntentFilter>(IntentFilter.class);
     public static final int SYSTEM_HIGH_PRIORITY = 1000, SYSTEM_LOW_PRIORITY = -1000;
     public static final int MATCH_CATEGORY_MASK = 0xfff0000, MATCH_ADJUSTMENT_MASK = 0x000ffff, MATCH_ADJUSTMENT_NORMAL = 0x8000,
         MATCH_CATEGORY_EMPTY = 0x0100000, MATCH_CATEGORY_SCHEME = 0x0200000, MATCH_CATEGORY_HOST = 0x0300000, MATCH_CATEGORY_PORT = 0x0400000,

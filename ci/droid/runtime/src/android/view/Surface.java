@@ -1,6 +1,7 @@
 package android.view;
 
 public class Surface {
+    public static final android.os.Parcelable.Creator<Surface> CREATOR = new android.os.Parcel.lab$Ref<Surface>(Surface.class);
     /** the SurfaceView or TextureView this surface shows in (EGL window surfaces draw there) */
     public android.view.View lab$view;
     /** for translated native code (ANativeWindow_fromSurface): the handle of a GPU layer over the view, or 0 */

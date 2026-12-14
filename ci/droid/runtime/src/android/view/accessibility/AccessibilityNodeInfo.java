@@ -204,7 +204,7 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
             ACTION_PAGE_DOWN = std(0x01020047), ACTION_PAGE_LEFT = std(0x01020048), ACTION_PAGE_RIGHT = std(0x01020049),
             ACTION_PRESS_AND_HOLD = std(0x0102004a), ACTION_IME_ENTER = std(0x01020054), ACTION_DRAG_START = std(0x01020056),
             ACTION_DRAG_DROP = std(0x01020057), ACTION_DRAG_CANCEL = std(0x01020058), ACTION_SHOW_TEXT_SUGGESTIONS = std(0x01020059),
-            ACTION_SCROLL_IN_DIRECTION = std(0x0102005e);
+            ACTION_SCROLL_IN_DIRECTION = std(0x0102005e), ACTION_SET_EXTENDED_SELECTION = std(0x0102005f);
         private final int id; private final CharSequence label;
         public AccessibilityAction(int id, CharSequence label) { this.id = id; this.label = label; }
         public int getId() { return id; }

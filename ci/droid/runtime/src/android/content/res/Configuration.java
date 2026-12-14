@@ -3,6 +3,7 @@ package android.content.res;
 import java.util.Locale;
 
 public final class Configuration implements Comparable<Configuration> {
+    public static final android.os.Parcelable.Creator<Configuration> CREATOR = new android.os.Parcel.lab$Ref<Configuration>(Configuration.class);
     public static final int ORIENTATION_UNDEFINED = 0, ORIENTATION_PORTRAIT = 1, ORIENTATION_LANDSCAPE = 2;
     public static final int UI_MODE_NIGHT_MASK = 48, UI_MODE_NIGHT_NO = 16, UI_MODE_NIGHT_YES = 32, UI_MODE_NIGHT_UNDEFINED = 0, UI_MODE_TYPE_MASK = 15, UI_MODE_TYPE_NORMAL = 1;
     public static final int SCREENLAYOUT_SIZE_MASK = 15, SCREENLAYOUT_SIZE_SMALL = 1, SCREENLAYOUT_SIZE_NORMAL = 2, SCREENLAYOUT_SIZE_LARGE = 3, SCREENLAYOUT_SIZE_XLARGE = 4, SCREENLAYOUT_LAYOUTDIR_MASK = 192, SCREENLAYOUT_LAYOUTDIR_RTL = 128;

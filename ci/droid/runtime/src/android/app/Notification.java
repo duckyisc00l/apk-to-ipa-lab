@@ -28,6 +28,8 @@ public class Notification implements Parcelable {
     public static final int BADGE_ICON_NONE = 0, BADGE_ICON_SMALL = 1, BADGE_ICON_LARGE = 2;
     public static final int FOREGROUND_SERVICE_DEFAULT = 0, FOREGROUND_SERVICE_IMMEDIATE = 1, FOREGROUND_SERVICE_DEFERRED = 2;
     public static final int STREAM_DEFAULT = -1;
+    /** Android's default sound attributes for a notification channel (NotificationChannelCompat reads it) */
+    public static final android.media.AudioAttributes AUDIO_ATTRIBUTES_DEFAULT = new android.media.AudioAttributes.Builder().setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION).build();
     public static final int COLOR_DEFAULT = 0;
     public static final String CATEGORY_ALARM = "alarm", CATEGORY_MESSAGE = "msg", CATEGORY_REMINDER = "reminder", CATEGORY_SERVICE = "service", CATEGORY_PROGRESS = "progress",
         CATEGORY_CALL = "call", CATEGORY_EVENT = "event", CATEGORY_EMAIL = "email", CATEGORY_ERROR = "err", CATEGORY_NAVIGATION = "navigation", CATEGORY_PROMO = "promo",

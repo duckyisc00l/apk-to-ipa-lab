@@ -1,6 +1,7 @@
 package android.content;
 
 public final class AttributionSource {
+    public static final android.os.Parcelable.Creator<AttributionSource> CREATOR = new android.os.Parcel.lab$Ref<AttributionSource>(AttributionSource.class);
     private final int mUid; private final String mPkg, mTag;
     public AttributionSource(int uid, String packageName, String attributionTag) { mUid = uid; mPkg = packageName; mTag = attributionTag; }
     public int getUid() { return mUid; }

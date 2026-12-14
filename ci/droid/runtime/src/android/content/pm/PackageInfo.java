@@ -1,6 +1,7 @@
 package android.content.pm;
 
 public class PackageInfo {
+    public static final android.os.Parcelable.Creator<PackageInfo> CREATOR = new android.os.Parcel.lab$Ref<PackageInfo>(PackageInfo.class);
     public String packageName, versionName, sharedUserId;
     public int versionCode, baseRevisionCode;
     public long firstInstallTime, lastUpdateTime;

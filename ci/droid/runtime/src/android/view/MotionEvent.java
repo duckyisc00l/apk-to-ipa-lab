@@ -2,6 +2,7 @@ package android.view;
 
 /** A touch event. Up to 10 fingers; coordinates in the view's own pixels. */
 public final class MotionEvent extends InputEvent {
+    public static final android.os.Parcelable.Creator<MotionEvent> CREATOR = new android.os.Parcel.lab$Ref<MotionEvent>(MotionEvent.class);
     public static final int ACTION_MASK = 0xff, ACTION_DOWN = 0, ACTION_UP = 1, ACTION_MOVE = 2, ACTION_CANCEL = 3, ACTION_OUTSIDE = 4, ACTION_POINTER_DOWN = 5,
             ACTION_POINTER_UP = 6, ACTION_HOVER_MOVE = 7, ACTION_SCROLL = 8, ACTION_HOVER_ENTER = 9, ACTION_HOVER_EXIT = 10, ACTION_BUTTON_PRESS = 11, ACTION_BUTTON_RELEASE = 12,
             ACTION_POINTER_INDEX_MASK = 0xff00, ACTION_POINTER_INDEX_SHIFT = 8, ACTION_POINTER_ID_MASK = 0xff00, ACTION_POINTER_ID_SHIFT = 8,
