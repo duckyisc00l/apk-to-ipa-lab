@@ -51,7 +51,9 @@ public final class Drawables {
             if (e != null) return fromEntry(e);
             if (type.equals("color")) return new ColorDrawable(Droid.res.colorOf(s));
             if (s.startsWith("@android:")) return null;
-            Droid.missing("drawable " + s);
+            // say what the build knew of the name (an alias in values, or nothing), so the next round shows why
+            java.util.Map<String, Object> vals = Droid.res.values.get(type); Object alias = vals == null ? null : vals.get(name);
+            Droid.missing("drawable " + s + (s.equals(ref) ? "" : " (from " + ref + ")") + (alias != null ? " = " + alias : " (not in the build)"));
             return null;
         }
         return null;
