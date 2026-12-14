@@ -224,7 +224,7 @@ public class Window {
     public final Callback getCallback() { return mCallback; }
     public void setTitle(CharSequence title) { if (mTitleView != null) mTitleView.setText(title); }
     public void setTitleColor(int c) { if (mTitleView != null) mTitleView.setTextColor(c); }
-    public View getCurrentFocus() { return null; }
+    public View getCurrentFocus() { return lab.droid.Droid.focused; }
     public boolean requestFeature(int featureId) {
         mFeatures.add(featureId);
         if (featureId == FEATURE_NO_TITLE) lab$setActionBarVisible(false);

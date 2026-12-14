@@ -47,6 +47,7 @@ public abstract class Node implements NView {
     public void setVisible(boolean v) { if (visible != v) { visible = v; onGeometry(); } }
     public void setAlpha(float a) { if (alpha != a) { alpha = a; onGeometry(); } }
     public void setTransform(float sx, float sy, float r) { scaleX = sx; scaleY = sy; rot = r; onGeometry(); }
+    public void focusField() {}
     public void setEnabled(boolean e) { if (enabled != e) { enabled = e; onLook(); onInput(); } }
     public void setText(String t) { if (t == null ? text != null : !t.equals(text)) { text = t; onLook(); onInput(); } }
     public String getText() { return kind.equals("seek") ? String.valueOf(progress) : text; }

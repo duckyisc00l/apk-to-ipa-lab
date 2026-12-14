@@ -102,6 +102,7 @@ final class INode extends Node {
             area = new UITextView(); area.setBackgroundColor(UIColor.clear()); area.setTextContainerInset(UIEdgeInsets.Zero()); area.getTextContainer().setLineFragmentPadding(0);
             area.setDelegate(new UITextViewDelegateAdapter() {
                 @Override public void didChange(UITextView tv) { text = tv.getText(); if (onChange != null) onChange.run(); }
+                @Override public void didBeginEditing(UITextView tv) { if (owner != null) owner.lab$nativeFocused(); }
             });
             view.addSubview(area);
         } else {
@@ -110,6 +111,7 @@ final class INode extends Node {
                 @Override public void onEditingChanged(UIControl c) { text = field.getText(); if (onChange != null) onChange.run(); }
             });
             field.setDelegate(new UITextFieldDelegateAdapter() {
+                @Override public void didBeginEditing(UITextField tf) { if (owner != null) owner.lab$nativeFocused(); }
                 @Override public boolean shouldReturn(UITextField tf) {
                     if (owner instanceof android.widget.TextView) ((android.widget.TextView) owner).lab$editorAction();
                     tf.resignFirstResponder(); return true;
@@ -147,6 +149,13 @@ final class INode extends Node {
         }
         layoutField();
         view.setNeedsDisplay();
+    }
+    /** the app asked for focus: the field may not exist or be on screen yet, so try again a few frames later */
+    @Override public void focusField() { focusTry(0); }
+    private void focusTry(final int n) {
+        if ((field != null || area != null) && view.getWindow() != null) { focus(); return; }
+        if (n >= 10) return;
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() { public void run() { focusTry(n + 1); } }, 50);
     }
     void focus() {
         long t0 = Droid.perf ? System.nanoTime() : 0;

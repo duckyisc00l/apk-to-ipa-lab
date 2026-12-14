@@ -121,7 +121,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     }
     protected void detachViewsFromParent(int start, int count) { for (int i = 0; i < count; i++) detachViewFromParent(start); }
     protected void detachAllViewsFromParent() { while (!mChildren.isEmpty()) detachViewFromParent(mChildren.size() - 1); }
-    protected void removeDetachedView(View child, boolean animate) { if (child.lab$attached) lab$attachTree(child, false); }
+    protected void removeDetachedView(View child, boolean animate) { View f = child.findFocus(); if (f != null) f.lab$loseFocus(); if (lab$focusedChild == child) clearChildFocus(child); if (child.lab$attached) lab$attachTree(child, false); }
     /** where children's native widgets go (ScrollView: its scroll area) */
     protected NView lab$nativeParent() { return nv(); }
     protected int lab$childScrollX() { return 0; }
@@ -131,6 +131,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void removeViewInLayout(View child) { removeView(child); }
     public void removeViewAt(int i) {
         View c = mChildren.remove(i);
+        if (c == lab$focusedChild) { View f = c.findFocus(); if (f != null) f.lab$loseFocus(); if (lab$focusedChild == c) clearChildFocus(c); }   // as Android: removing the focused view takes focus with it
         lab$nativeParent().remove(c.nv());
         c.mParent = null;
         if (c.lab$attached) lab$attachTree(c, false);
@@ -169,9 +170,24 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         for (int i = 0; i < mChildren.size(); i++) { View f = mChildren.get(i).lab$findTag(tag); if (f != null) return f; }
         return null;
     }
-    public View getFocusedChild() { return null; }
-    public void clearChildFocus(View child) {}
-    public void requestChildFocus(View child, View focused) {}
+    private View lab$focusedChild;
+    public View getFocusedChild() { return lab$focusedChild; }
+    public void clearChildFocus(View child) { if (lab$focusedChild != child) return; lab$focusedChild = null; if (getParent() != null) getParent().clearChildFocus(this); }
+    public void requestChildFocus(View child, View focused) { lab$focusedChild = child; if (getParent() != null) getParent().requestChildFocus(this, focused); }
+    @Override public boolean requestFocus(int direction, android.graphics.Rect prev) {
+        int f = getDescendantFocusability();
+        if (f == FOCUS_BLOCK_DESCENDANTS) return super.requestFocus(direction, prev);
+        if (f == FOCUS_BEFORE_DESCENDANTS && super.requestFocus(direction, prev)) return true;
+        if (onRequestFocusInDescendants(direction, prev)) return true;
+        return f == FOCUS_AFTER_DESCENDANTS && super.requestFocus(direction, prev);
+    }
+    protected boolean onRequestFocusInDescendants(int direction, android.graphics.Rect prev) {
+        int n = getChildCount(); boolean back = direction == View.FOCUS_UP || direction == View.FOCUS_LEFT || direction == View.FOCUS_BACKWARD;
+        for (int k = 0; k < n; k++) { View c = getChildAt(back ? n - 1 - k : k); if (c.getVisibility() == VISIBLE && c.requestFocus(direction, prev)) return true; }
+        return false;
+    }
+    @Override public View findFocus() { if (isFocused()) return this; return lab$focusedChild == null ? null : lab$focusedChild.findFocus(); }
+    @Override public void clearFocus() { if (lab$focusedChild != null) { View f = findFocus(); if (f != null && f != this) { f.clearFocus(); return; } } super.clearFocus(); }
     public void focusableViewAvailable(View v) {}
     public View focusSearch(View focused, int direction) { return null; }
     public void childDrawableStateChanged(View child) {}
@@ -243,7 +259,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     protected void dispatchDraw(android.graphics.Canvas c) {}
     protected boolean drawChild(android.graphics.Canvas c, View child, long t) { return false; }
     protected void measureChildren(int w, int h) { for (View c : mChildren) if (c.getVisibility() != GONE) measureChild(c, w, h); }
-    @Override public boolean hasFocus() { return false; }
+    @Override public boolean hasFocus() { return lab$focusedChild != null || isFocused(); }
 
     // ---- layout params ----
     protected LayoutParams generateDefaultLayoutParams() { return new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT); }

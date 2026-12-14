@@ -196,7 +196,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public WindowManager getWindowManager() { return (WindowManager) getSystemService(WINDOW_SERVICE); }
     public LayoutInflater getLayoutInflater() { return mWindow.getLayoutInflater(); }
     public MenuInflater getMenuInflater() { return new MenuInflater(this); }
-    public View getCurrentFocus() { return null; }
+    public View getCurrentFocus() { return lab.droid.Droid.focused; }
     public final boolean requestWindowFeature(int featureId) { return mWindow.requestFeature(featureId); }
     public ActionBar getActionBar() { if (mActionBar == null && mWindow.lab$actionBarVisible()) mActionBar = new ActionBar(this, mWindow); return mActionBar; }
     public void setActionBar(Toolbar toolbar) { Droid.missing("Activity.setActionBar(Toolbar)"); }

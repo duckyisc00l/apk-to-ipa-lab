@@ -37,6 +37,8 @@ public interface NView {
     void setOwnerDraws(boolean b);
     /** canvas views and any view with an OnTouchListener: touch callbacks (action, x, y in view pixels) */
     void setTouchSink(TouchSink sink);
+    /** text fields: take the keyboard (the app asked for focus or showSoftInput) */
+    void focusField();
 
     interface TouchSink { boolean touch(int action, float x, float y); }
 }

@@ -327,7 +327,40 @@ public class View implements Drawable.Callback {
     public boolean isFocusableInTouchMode() { return mFocusable; }
     public boolean requestFocus() { return requestFocus(FOCUS_DOWN); }
     public final boolean requestFocus(int direction) { return requestFocus(direction, null); }
-    public boolean requestFocus(int direction, Rect previouslyFocusedRect) { return lab$focus(); }
+    public boolean requestFocus(int direction, Rect previouslyFocusedRect) {
+        if (!lab$canFocus()) return false;
+        lab$takeFocus(direction, previouslyFocusedRect); return true;
+    }
+    /** as Android's canTakeFocus: focusable, enabled, shown, and no ancestor blocks its children */
+    boolean lab$canFocus() {
+        if (!mFocusable || !mEnabled || getVisibility() != VISIBLE) return false;
+        for (ViewParent p = mParent; p instanceof ViewGroup; p = ((View) p).mParent)
+            if (((ViewGroup) p).getDescendantFocusability() == ViewGroup.FOCUS_BLOCK_DESCENDANTS) return false;
+        return true;
+    }
+    private boolean lab$focused;
+    /** set while a native text field reports a tap, so taking focus doesn't ask the native field again */
+    public static boolean lab$nativeFocus;
+    void lab$takeFocus(int direction, Rect prev) {
+        if (lab$focused) { if (!lab$nativeFocus) lab$focus(); return; }
+        View old = Droid.focused; Droid.focused = this;
+        if (old != null) old.lab$loseFocus();
+        lab$focused = true;
+        if (mParent != null) mParent.requestChildFocus(this, this);
+        refreshDrawableState();
+        onFocusChanged(true, direction, prev);
+        if (!lab$nativeFocus) lab$focus();
+    }
+    /** a native text field began editing (the user tapped it): focus moves here as on Android */
+    public void lab$nativeFocused() { if (lab$focused) return; lab$nativeFocus = true; try { lab$takeFocus(FOCUS_DOWN, null); } finally { lab$nativeFocus = false; } }
+    void lab$loseFocus() {
+        if (!lab$focused) return;
+        lab$focused = false; if (Droid.focused == this) Droid.focused = null;
+        if (mParent != null) mParent.clearChildFocus(this);
+        refreshDrawableState();
+        onFocusChanged(false, 0, null);
+    }
+    protected void onFocusChanged(boolean gainFocus, int direction, Rect previouslyFocusedRect) { lab$focusChanged(gainFocus); }
     public final boolean requestFocusFromTouch() { return requestFocus(FOCUS_DOWN); }
     public boolean hasOverlappingRendering() { return true; }
     /** the time this frame is drawn at, as Android's drawing pass gives it */
@@ -341,14 +374,14 @@ public class View implements Drawable.Callback {
     public float getCameraDistance() { return lab$cameraDistance; }
     public boolean getGlobalVisibleRect(Rect r, android.graphics.Point offset) { boolean v = getGlobalVisibleRect(r); if (offset != null) { int[] l = new int[2]; getLocationInWindow(l); offset.set(l[0], l[1]); } return v; }
     protected boolean lab$focus() { return false; }
-    public void clearFocus() { Droid.be.hideKeyboard(); }
-    public boolean hasFocus() { return false; }
-    public boolean isFocused() { return false; }
-    public View findFocus() { return null; }
+    public void clearFocus() { boolean had = lab$focused; lab$loseFocus(); if (had || onCheckIsTextEditor()) Droid.be.hideKeyboard(); }
+    public boolean hasFocus() { return lab$focused; }
+    public boolean isFocused() { return lab$focused; }
+    public View findFocus() { return lab$focused ? this : null; }
     public void setOnFocusChangeListener(OnFocusChangeListener l) { mOnFocus = l; }
     public OnFocusChangeListener getOnFocusChangeListener() { return mOnFocus; }
     protected void lab$focusChanged(boolean f) { if (mOnFocus != null) mOnFocus.onFocusChange(this, f); }
-    public int[] getDrawableState() { List<Integer> s = new ArrayList<Integer>(); if (mEnabled) s.add(16842910); if (mPressed) s.add(16842919); if (mSelected) s.add(16842913); int[] r = new int[s.size()]; for (int i = 0; i < r.length; i++) r[i] = s.get(i); return r; }
+    public int[] getDrawableState() { List<Integer> s = new ArrayList<Integer>(); if (mEnabled) s.add(16842910); if (mPressed) s.add(16842919); if (mSelected) s.add(16842913); if (lab$focused) s.add(16842908); if (mActivated) s.add(16843518); int[] r = new int[s.size()]; for (int i = 0; i < r.length; i++) r[i] = s.get(i); return r; }
     public void refreshDrawableState() { drawableStateChanged(); }
     protected void drawableStateChanged() { if (mBackground != null && mBackground.setState(getDrawableState())) lab$pushBackground(); }
     protected int[] onCreateDrawableState(int extra) { return getDrawableState(); }
@@ -828,7 +861,7 @@ public class View implements Drawable.Callback {
         lab$attached = a;
         if (a) { onAttachedToWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewAttachedToWindow(this);
             onWindowVisibilityChanged(VISIBLE); onVisibilityChanged(this, mVisibility); }   // as Android's dispatchAttachedToWindow
-        else { onWindowVisibilityChanged(GONE); onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
+        else { if (lab$focused) lab$loseFocus(); onWindowVisibilityChanged(GONE); onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
     }
     public void lab$finishInflate() { onFinishInflate(); }
 

@@ -115,7 +115,7 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
     public void addContentView(View view, ViewGroup.LayoutParams params) { mWindow.addContentView(view, params); }
     public <T extends View> T findViewById(int id) { return mWindow.findViewById(id); }
     public final <T extends View> T requireViewById(int id) { T v = findViewById(id); if (v == null) throw new IllegalArgumentException("ID does not reference a View inside this Dialog"); return v; }
-    public View getCurrentFocus() { return null; }
+    public View getCurrentFocus() { return lab.droid.Droid.focused; }
     public final boolean requestWindowFeature(int featureId) { return mWindow.requestFeature(featureId); }
     public ActionBar getActionBar() { return null; }
     public void setVolumeControlStream(int s) {}

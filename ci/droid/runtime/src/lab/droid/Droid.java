@@ -30,6 +30,8 @@ public final class Droid {
     public static final List<Activity> stack = new ArrayList<Activity>();
     /** the whole screen: the top activity's window, then overlays (dialogs, toasts) */
     public static FrameLayout screen;
+    /** the one view that has focus, as Android's focused view in the top window */
+    public static android.view.View focused;
     static boolean layoutPending;
     private static final Set<String> loggedOnce = new HashSet<String>();
 
