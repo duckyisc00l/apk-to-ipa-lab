@@ -1,0 +1,29 @@
+view FrameLayout [0,0 1170x2289] bg=#ff000000
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              view FrameLayout #preview [0,364 1170x1560]
+                surface MySurfaceView [0,0 1170x1560]
+              image AppCompatImageButton #take_photo [435,1989 300x300] bg=#ff2f9cf2
+              image AppCompatImageButton #switch_camera [735,2109 180x180] bg=#ff000000 img=switch_camera.png
+              image AppCompatImageButton #switch_video [255,2109 180x180] img=take_video.png alpha=0.61
+              seek AppCompatSeekBar #zoom_seekbar [-150,1929 450x150] bg=#40000000 transform=1.0/1.0/90.0
+              image AppCompatImageButton #gallery [966,2085 132x132] bg=#ff000000 img=baseline_photo_library_white_48.png
+              image AppCompatImageButton #settings [990,36 180x180] bg=#ff000000 img=settings.png
+              image AppCompatImageButton #popup [0,36 180x180] bg=#ff000000 img=popup_flash_off.png
+              view FrameLayout #locker [0,0 1170x2289]
+              scroll ScrollView #popup_container [0,0 0x0]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,750 1002x789] bg=#ffffffff
+      view LinearLayout [0,0 1002x789]
+        view FrameLayout [0,0 1002x789]
+          view LinearLayout [0,0 1002x789]
+            label TextView [0,60 1002x107] "Open Camera"
+            scroll ScrollView [0,167 1002x430]
+              label TextView [0,0 1002x430] "Touch to focus, and press the circular blue shutter button to take photos. \n\nTo save to SD cards, see Settings/More camera controls/"Storage Access Framework". For more help, click "Online help" from Settings."
+            view LinearLayout [0,597 1002x168]
+              button Button [427,24 359x144] "ONLINE HELP"
+              button Button [786,24 192x144] "OK"
