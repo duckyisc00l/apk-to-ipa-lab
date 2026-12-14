@@ -55,6 +55,7 @@ public class TextView extends View {
             try {
                 if (at.has("textColor")) { String tv = at.get("textColor"); mTextColor = tv != null && tv.startsWith("?") ? lab.droid.Drawables.themeColor(tv, th) : at.color("textColor", mTextColor); }
                 if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
+                if (at.has("textColorLink")) mLinkColors = ColorStateList.valueOf(at.color("textColorLink", 0xFF1A73E8));
             } finally { if (ov != null) Droid.res.overlay = null; }
             Object st = at.resolved("textStyle");
             lab$applyFont(at.get("fontFamily"), st == null ? null : st.toString(), at.resolved("textFontWeight"));
@@ -201,7 +202,20 @@ public class TextView extends View {
     public final int getCurrentTextColor() { return lab$currentColor(); }
     public final ColorStateList getTextColors() { return mColors != null ? mColors : ColorStateList.valueOf(mTextColor); }
     public final ColorStateList getHintTextColors() { return ColorStateList.valueOf(mHintColor); }
-    public void setLinkTextColor(int c) {}
+    private ColorStateList mLinkColors;
+    public final void setLinkTextColor(int c) { mLinkColors = ColorStateList.valueOf(c); invalidate(); }
+    public final void setLinkTextColor(ColorStateList c) { mLinkColors = c; invalidate(); }
+    /** as Android, never null for a view built from a theme: the theme's textColorLink, else its accent colour */
+    public final ColorStateList getLinkTextColors() {
+        if (mLinkColors == null) {
+            String th = getContext() == null ? null : getContext().getTheme().lab$style;
+            int c = lab.droid.Drawables.themeColor("?android:attr/textColorLink", th);
+            if (c == 0) c = lab.droid.Drawables.themeColor("?attr/colorAccent", th);
+            if (c == 0) c = lab.droid.Drawables.themeColor("?attr/colorPrimary", th);
+            mLinkColors = ColorStateList.valueOf(c != 0 ? c : 0xFF1A73E8);
+        }
+        return mLinkColors;
+    }
     public void setHighlightColor(int c) {}
     public void setTypeface(Typeface tf) { if (tf == mTypeface) return; mTypeface = tf; mPaint.setTypeface(tf); lab$pushStyle(); requestLayout(); }
     public void setTypeface(Typeface tf, int style) { setTypeface(style > 0 ? Typeface.create(tf, style) : tf != null ? tf : Typeface.DEFAULT); }

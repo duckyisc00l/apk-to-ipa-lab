@@ -28,7 +28,7 @@ public class PackageManager {
         a.sourceDir = a.publicSourceDir = Droid.be.bundleDir().getPath(); a.nativeLibraryDir = a.sourceDir;
         a.targetSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("targetSdk") == null ? "34" : Droid.res.manifest.get("targetSdk")));
         a.minSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("minSdk") == null ? "21" : Droid.res.manifest.get("minSdk")));
-        a.labelRes = 0; a.nonLocalizedLabel = Res.str(Droid.res.manifest.get("label")); a.metaData = lab$metaData(); a.enabled = true;
+        lab$label(a, Res.str(Droid.res.manifest.get("label"))); a.metaData = lab$metaData(); a.enabled = true;
         return a;
     }
     static android.os.Bundle lab$metaData() { return lab$bundle(Res.map(Droid.res.manifest.get("metaData"))); }
@@ -70,6 +70,7 @@ public class PackageManager {
         if (c == null || (kind != null && !kind.equals(Res.str(c.get("kind"))))) throw new NameNotFoundException(cn.flattenToString());
         i.name = cn.getClassName(); i.packageName = cn.getPackageName(); i.applicationInfo = lab$appInfo(); i.processName = Droid.res.pkg;
         i.exported = "true".equals(Res.str(c.get("exported"))); i.enabled = !"false".equals(Res.str(c.get("enabled")));
+        lab$label(i, Res.str(c.get("label")));
         i.metaData = (flags & GET_META_DATA) != 0 ? lab$bundle(Res.map(c.get("metaData"))) : null;
         return i;
     }
@@ -141,7 +142,13 @@ public class PackageManager {
         ActivityInfo a = new ActivityInfo(); a.name = c.getClassName(); a.packageName = c.getPackageName(); a.applicationInfo = lab$appInfo(); return a;
     }
     public ActivityInfo getActivityInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getActivityInfo(c, (int) flags.v); }
-    public CharSequence getApplicationLabel(ApplicationInfo info) { return info.nonLocalizedLabel != null ? info.nonLocalizedLabel : Droid.res.pkg; }
+    public CharSequence getApplicationLabel(ApplicationInfo info) { return info.loadLabel(this); }
+    /** a manifest label as Android keeps it: a resource label ("@string/app_name") as labelRes, plain text as nonLocalizedLabel */
+    static void lab$label(PackageItemInfo i, String raw) {
+        if (raw == null || raw.isEmpty()) return;
+        if (raw.startsWith("@")) { int id = Droid.res.refId(raw); if (id != 0) { i.labelRes = id; i.nonLocalizedLabel = null; return; } }
+        i.nonLocalizedLabel = raw;
+    }
     public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return new android.graphics.drawable.ColorDrawable(0); }
     public Drawable getApplicationIcon(ApplicationInfo info) { return new android.graphics.drawable.ColorDrawable(0); }
     // icons of this app's own screens: the app's icon, as Android shows for an activity with none of its own
@@ -214,7 +221,15 @@ public class PackageManager {
     }
     public List<ResolveInfo> queryIntentActivities(Intent intent, int flags) {
         List<ResolveInfo> l = lab$query(intent, "activity", flags);
-        if (l.isEmpty() && intent.resolveActivity(this) != null) l.add(new ResolveInfo());
+        if (l.isEmpty() && intent.resolveActivity(this) != null) {
+            // handed to iPhone (Safari, Mail, Phone, the share sheet): one answer that names that, so code reading the
+            // component's package or class finds names rather than nothing
+            ResolveInfo r = new ResolveInfo(); ComponentName c = intent.resolveActivity(this);
+            r.activityInfo.packageName = c.getPackageName(); r.activityInfo.name = c.getClassName(); r.activityInfo.exported = true;
+            r.activityInfo.applicationInfo = new ApplicationInfo(); r.activityInfo.applicationInfo.packageName = c.getPackageName(); r.activityInfo.processName = c.getPackageName();
+            r.resolvePackageName = c.getPackageName(); r.isDefault = true; r.match = 0x108000;   // MATCH_CATEGORY_EMPTY | MATCH_ADJUSTMENT_NORMAL
+            l.add(r);
+        }
         return l;
     }
     public ResolveInfo resolveActivity(Intent intent, int flags) { List<ResolveInfo> l = queryIntentActivities(intent, flags); return l.isEmpty() ? null : l.get(0); }
