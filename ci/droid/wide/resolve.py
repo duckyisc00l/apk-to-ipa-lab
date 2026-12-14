@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Find the download link of every app in a wide-survey list (see apps.txt for the source kinds).
+
+    resolve.py <apps.txt> <resolved.json> <resolve.md> [names...]
+
+Only the maker's own site, F-Droid, IzzyOnDroid or the app's GitHub releases are asked. Nothing is downloaded here
+except small index files; the bench downloads each APK itself."""
+import fnmatch, io, json, os, re, subprocess, sys, time, urllib.parse, urllib.request, zipfile
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) apk-to-ipa-lab-survey"
+
+
+def get(url, timeout=60):
+    for i in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001 - retried, then reported
+            err = e
+            if getattr(e, "code", 0) == 404:
+                break
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f"{url}: {err}")
+
+
+def vkey(s):
+    return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", s)]
+
+
+_izzy = None
+
+
+def izzy(pkg):
+    global _izzy
+    if _izzy is None:
+        z = zipfile.ZipFile(io.BytesIO(get("https://apt.izzysoft.de/fdroid/repo/index-v1.jar", 300)))
+        _izzy = json.loads(z.read("index-v1.json"))["packages"]
+    vs = _izzy.get(pkg)
+    if not vs:
+        raise RuntimeError(f"{pkg} not in the IzzyOnDroid repo")
+    best = max(vs, key=lambda v: v.get("versionCode", 0))
+    return "https://apt.izzysoft.de/fdroid/repo/" + best["apkName"]
+
+
+def fdroid(pkg):
+    d = json.loads(get(f"https://f-droid.org/api/v1/packages/{pkg}"))
+    vc = d.get("suggestedVersionCode") or d["packages"][0]["versionCode"]
+    return f"https://f-droid.org/repo/{pkg}_{vc}.apk"
+
+
+def github(spec):
+    repo, _, glob = spec.partition(":")
+    rels = json.loads(subprocess.run(["gh", "api", f"repos/{repo}/releases?per_page=20"], capture_output=True, text=True, check=True).stdout)
+    rels = [r for r in rels if not r.get("draft")]
+    rels.sort(key=lambda r: bool(r.get("prerelease")))   # stable releases first, newest first within each
+    for r in rels:
+        apks = [a for a in r.get("assets", []) if a["name"].lower().endswith(".apk")]
+        if glob:
+            apks = [a for a in apks if fnmatch.fnmatch(a["name"], glob)]
+        else:
+            apks = [a for a in apks if not re.search(r"x86|debug|armeabi-v7a", a["name"], re.I)] or apks
+        if apks:
+            a = max(apks, key=lambda a: a["size"]) if not glob else apks[0]
+            return a["browser_download_url"]
+    raise RuntimeError(f"no release of {repo} has an APK" + (f" matching {glob}" if glob else ""))
+
+
+def page(spec):
+    url, _, rx = spec.partition("|")
+    html = get(url).decode("utf-8", "replace")
+    found = sorted(set(re.findall(rx, html)), key=vkey)
+    if not found:
+        raise RuntimeError(f"no link matching {rx} on {url}")
+    return urllib.parse.urljoin(url, found[-1])
+
+
+def special(what):
+    if what in ("firefox", "focus"):
+        v = json.loads(get("https://product-details.mozilla.org/1.0/mobile_versions.json"))["version"]
+        p = "fenix" if what == "firefox" else "focus"
+        return f"https://archive.mozilla.org/pub/{p}/releases/{v}/android/{p}-{v}-android-arm64-v8a/{p}-{v}.multi.android-arm64-v8a.apk"
+    if what == "torbrowser":
+        v = json.loads(get("https://aus1.torproject.org/torbrowser/update_3/release/downloads.json"))["version"]
+        return f"https://dist.torproject.org/torbrowser/{v}/tor-browser-android-aarch64-{v}.apk"
+    if what == "signal":
+        return json.loads(get("https://updates.signal.org/android/latest.json"))["url"]
+    raise RuntimeError(f"unknown special source {what}")
+
+
+def resolve(src):
+    kind, _, rest = src.partition(":")
+    if kind == "fdroid": return fdroid(rest)
+    if kind == "izzy": return izzy(rest)
+    if kind == "gh": return github(rest)
+    if kind == "url": return rest
+    if kind == "page": return page(rest)
+    if kind == "special": return special(rest)
+    raise RuntimeError(f"unknown source kind {kind}")
+
+
+def main():
+    lst, out, md = sys.argv[1:4]
+    only = set(sys.argv[4:])
+    rows = []
+    for l in open(lst, encoding="utf-8"):
+        l = l.strip()
+        if not l or l.startswith("#"):
+            continue
+        name, src = l.split(None, 1)
+        if only and name not in only:
+            continue
+        rows.append((name, src))
+    ok, bad = [], []
+    for name, src in rows:
+        try:
+            u = resolve(src)
+            if not u.startswith("https://"):
+                raise RuntimeError(f"not an https link: {u}")
+            ok.append({"name": name, "src": src, "url": u})
+        except Exception as e:  # noqa: BLE001 - one app's failure is a result, not a stop
+            bad.append({"name": name, "src": src, "why": str(e)[:300]})
+        time.sleep(0.3)
+    json.dump({"ok": ok, "bad": bad}, open(out, "w"), indent=1)
+    L = [f"# Wide survey: {len(ok)} of {len(rows)} apps found", ""]
+    if bad:
+        L += ["## Could not find a download", ""] + [f"- {b['name']} ({b['src'].split('|')[0]}): {b['why']}" for b in bad]
+    open(md, "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

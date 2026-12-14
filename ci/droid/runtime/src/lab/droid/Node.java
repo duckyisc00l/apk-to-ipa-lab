@@ -16,11 +16,15 @@ public abstract class Node implements NView {
     public Bg bg; public boolean visible = true, enabled = true, checked;
     public float alpha = 1, scaleX = 1, scaleY = 1, rot;
     public String text, hint, image;
-    public int color = 0xDE000000, hintColor, gravity = 0x33, maxLines = Integer.MAX_VALUE, inputType, scaleType, progress, max = 100, tint = 0xFF009688;
-    public float size = 42; public boolean bold;
+    /** the last wrap of this node's text (Painter.text), so a redraw doesn't measure its lines again */
+    String wrapT; float wrapW, wrapSize; int wrapFont, wrapMax; java.util.List<String> wrapLines; float[] wrapWidths;
+    public int color = 0xDE000000, hintColor, gravity = 0x33, maxLines = Integer.MAX_VALUE, inputType, scaleType, imageTint, progress, max = 100, tint = 0xFF009688;
+    public float size = 42; public int font;
     public Runnable onTap, onLong, onChange; public TouchSink sink;
 
     protected Node(String kind, View owner) { this.kind = kind; this.owner = owner; }
+    /** the browser engine of a "web" node, where the backend has one */
+    public NWeb lab$web() { return null; }
 
     // hooks for real views (all optional)
     protected void onFrame() {}
@@ -46,14 +50,15 @@ public abstract class Node implements NView {
     public void setEnabled(boolean e) { if (enabled != e) { enabled = e; onLook(); onInput(); } }
     public void setText(String t) { if (t == null ? text != null : !t.equals(text)) { text = t; onLook(); onInput(); } }
     public String getText() { return kind.equals("seek") ? String.valueOf(progress) : text; }
-    public void setTextStyle(int argb, float s, boolean b, int g, int ml) { color = argb; size = s; bold = b; gravity = g; maxLines = ml; onLook(); onInput(); }
+    public void setTextStyle(int argb, float s, int f, int g, int ml) { color = argb; size = s; font = f; gravity = g; maxLines = ml; onLook(); onInput(); }
     public void setHint(String h, int c) { hint = h; hintColor = c; onLook(); onInput(); }
     public void setInputType(int t) { inputType = t; onInput(); }
     public void setChecked(boolean c) { if (checked != c) { checked = c; onLook(); } }
     public boolean isChecked() { return checked; }
-    public void setImage(String p, int s) {
-        if (Droid.perf && p != null && !p.equals(image)) Droid.be.log("perf: image " + (owner == null ? kind : owner.getClass().getSimpleName() + "#" + Integer.toHexString(owner.getId())) + " -> " + p.substring(p.lastIndexOf('/') + 1));   // lab runs only
-        image = p; scaleType = s; onLook();
+    public void setImage(String p, int s, int t) {
+        if (s == scaleType && t == imageTint && (p == null ? image == null : p.equals(image))) return;
+        if (Droid.perf && p != null && !p.equals(image)) Droid.be.log("perf: image " + (owner == null ? kind : owner.getClass().getSimpleName() + "#" + Integer.toHexString(owner.getId())) + " -> " + p.substring(p.lastIndexOf('/') + 1));
+        image = p; scaleType = s; imageTint = t; onLook();
     }
     public void setProgress(int v, int m) { if (v != progress || m != max) { progress = v; max = m; onLook(); } }
     public void setContentSize(int w, int h) { cw = w; ch = h; onScroll(); }
@@ -62,9 +67,10 @@ public abstract class Node implements NView {
     public void setOnLongPress(Runnable r) { onLong = r; onHandlers(); }
     public void setOnChange(Runnable r) { onChange = r; onHandlers(); }
     public void setTint(int argb) { tint = argb; onLook(); }
-    public int imageTint;   // argb, 0 = none
     public void setImageTint(int argb) { if (imageTint != argb) { imageTint = argb; onLook(); } }
     public void invalidate() { onLook(); }
+    public boolean ownerDraws;
+    public void setOwnerDraws(boolean b) { if (ownerDraws != b) { ownerDraws = b; onLook(); } }
     public void setTouchSink(TouchSink s) { sink = s; onHandlers(); }
 
     public boolean isToggle() { return kind.equals("check") || kind.equals("switch") || kind.equals("radio"); }

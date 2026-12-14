@@ -30,8 +30,12 @@ public class ValueAnimator extends Animator {
     public static ValueAnimator ofFloat(float... v) { ValueAnimator a = new ValueAnimator(); a.setFloatValues(v); return a; }
     public static ValueAnimator ofPropertyValuesHolder(PropertyValuesHolder... v) { ValueAnimator a = new ValueAnimator(); a.setValues(v); return a; }
     public static ValueAnimator ofObject(TypeEvaluator e, Object... v) { ValueAnimator a = new ValueAnimator(); a.setObjectValues(v); a.setEvaluator(e); return a; }
-    public static void setDurationScale(float s) { sScale = s; }
+    public static void setDurationScale(float s) { sScale = s; for (DurationScaleChangeListener l : sScaleListeners) l.onChanged(s); }
     public static float getDurationScale() { return sScale; }
+    public interface DurationScaleChangeListener { void onChanged(float scale); }
+    private static final java.util.List<DurationScaleChangeListener> sScaleListeners = new java.util.concurrent.CopyOnWriteArrayList<DurationScaleChangeListener>();
+    public static boolean registerDurationScaleChangeListener(DurationScaleChangeListener l) { return l != null && sScaleListeners.add(l); }
+    public static boolean unregisterDurationScaleChangeListener(DurationScaleChangeListener l) { return sScaleListeners.remove(l); }
     public static boolean areAnimatorsEnabled() { return true; }
     public static long getFrameDelay() { return 16; }
     public static void setFrameDelay(long d) {}

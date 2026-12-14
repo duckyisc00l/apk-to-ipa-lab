@@ -1,6 +1,7 @@
 package android.os;
 
 public final class Message implements Parcelable {
+    public static final android.os.Parcelable.Creator<Message> CREATOR = new android.os.Parcel.lab$Ref<Message>(Message.class);
     public int what, arg1, arg2, sendingUid = -1, workSourceUid;
     public Object obj;
     public Messenger replyTo;
@@ -10,7 +11,7 @@ public final class Message implements Parcelable {
     private Bundle data;
     public Message() {}
     public static Message obtain() { return new Message(); }
-    public static Message obtain(Message o) { Message m = new Message(); m.what = o.what; m.arg1 = o.arg1; m.arg2 = o.arg2; m.obj = o.obj; m.target = o.target; m.callback = o.callback; m.data = o.data == null ? null : new Bundle(o.data); return m; }
+    public static Message obtain(Message o) { Message m = new Message(); m.what = o.what; m.arg1 = o.arg1; m.arg2 = o.arg2; m.obj = o.obj; m.target = o.target; m.callback = o.callback; m.data = o.data == null ? null : new Bundle(o.data); m.replyTo = o.replyTo; m.sendingUid = o.sendingUid; return m; }
     public static Message obtain(Handler h) { Message m = new Message(); m.target = h; return m; }
     public static Message obtain(Handler h, Runnable cb) { Message m = obtain(h); m.callback = cb; return m; }
     public static Message obtain(Handler h, int what) { Message m = obtain(h); m.what = what; return m; }
@@ -30,6 +31,6 @@ public final class Message implements Parcelable {
     public boolean isAsynchronous() { return false; }
     public void setAsynchronous(boolean a) {}
     public int describeContents() { return 0; }
-    public void writeToParcel(Parcel p, int f) {}
+    public void writeToParcel(Parcel p, int f) { p.lab$put(this); }
     public String toString() { return "{ what=" + what + " arg1=" + arg1 + " arg2=" + arg2 + " obj=" + obj + " }"; }
 }

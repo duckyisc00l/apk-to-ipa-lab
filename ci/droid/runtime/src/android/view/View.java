@@ -23,7 +23,7 @@ public class View implements Drawable.Callback {
             SYSTEM_UI_FLAG_IMMERSIVE = 2048, SYSTEM_UI_FLAG_IMMERSIVE_STICKY = 4096, SYSTEM_UI_FLAG_LIGHT_STATUS_BAR = 8192;
     public static final int LAYER_TYPE_NONE = 0, LAYER_TYPE_SOFTWARE = 1, LAYER_TYPE_HARDWARE = 2;
     public static final int FOCUS_BACKWARD = 1, FOCUS_FORWARD = 2, FOCUS_LEFT = 17, FOCUS_UP = 33, FOCUS_RIGHT = 66, FOCUS_DOWN = 130;
-    public static final int IMPORTANT_FOR_ACCESSIBILITY_AUTO = 0, IMPORTANT_FOR_ACCESSIBILITY_YES = 1, IMPORTANT_FOR_ACCESSIBILITY_NO = 2;
+    public static final int IMPORTANT_FOR_ACCESSIBILITY_AUTO = 0, IMPORTANT_FOR_ACCESSIBILITY_YES = 1, IMPORTANT_FOR_ACCESSIBILITY_NO = 2, IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS = 4;
     public static final int OVER_SCROLL_ALWAYS = 0, OVER_SCROLL_IF_CONTENT_SCROLLS = 1, OVER_SCROLL_NEVER = 2;
     public static final int SCROLLBARS_INSIDE_OVERLAY = 0, SCROLLBARS_OUTSIDE_OVERLAY = 0x2000000;
     public static final int DRAWING_CACHE_QUALITY_AUTO = 0;
@@ -32,8 +32,50 @@ public class View implements Drawable.Callback {
     protected static final int[] EMPTY_STATE_SET = new int[0];
     protected static final int[] ENABLED_STATE_SET = { 16842910 };
     protected static final int[] PRESSED_ENABLED_STATE_SET = { 16842919, 16842910 };
+    // the rest of AOSP's combinations of window focused, selected, focused, enabled and pressed
+    protected static final int[] PRESSED_STATE_SET = { 16842919 };
+    protected static final int[] FOCUSED_STATE_SET = { 16842908 };
+    protected static final int[] SELECTED_STATE_SET = { 16842913 };
+    protected static final int[] WINDOW_FOCUSED_STATE_SET = { 16842909 };
+    protected static final int[] PRESSED_FOCUSED_STATE_SET = { 16842919, 16842908 };
+    protected static final int[] PRESSED_SELECTED_STATE_SET = { 16842919, 16842913 };
+    protected static final int[] PRESSED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842909 };
+    protected static final int[] ENABLED_FOCUSED_STATE_SET = { 16842910, 16842908 };
+    protected static final int[] ENABLED_SELECTED_STATE_SET = { 16842910, 16842913 };
+    protected static final int[] ENABLED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842909 };
+    protected static final int[] FOCUSED_SELECTED_STATE_SET = { 16842908, 16842913 };
+    protected static final int[] FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842908, 16842909 };
+    protected static final int[] SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842913, 16842909 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_STATE_SET = { 16842919, 16842910, 16842908 };
+    protected static final int[] PRESSED_ENABLED_SELECTED_STATE_SET = { 16842919, 16842910, 16842913 };
+    protected static final int[] PRESSED_ENABLED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842909 };
+    protected static final int[] PRESSED_FOCUSED_SELECTED_STATE_SET = { 16842919, 16842908, 16842913 };
+    protected static final int[] PRESSED_FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842908, 16842909 };
+    protected static final int[] PRESSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842913, 16842909 };
+    protected static final int[] ENABLED_FOCUSED_SELECTED_STATE_SET = { 16842910, 16842908, 16842913 };
+    protected static final int[] ENABLED_FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842908, 16842909 };
+    protected static final int[] ENABLED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842913, 16842909 };
+    protected static final int[] FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842908, 16842913, 16842909 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_SELECTED_STATE_SET = { 16842919, 16842910, 16842908, 16842913 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842908, 16842909 };
+    protected static final int[] PRESSED_ENABLED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842913, 16842909 };
+    protected static final int[] PRESSED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842908, 16842913, 16842909 };
+    protected static final int[] ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842910, 16842908, 16842913, 16842909 };
+    protected static final int[] PRESSED_ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET = { 16842919, 16842910, 16842908, 16842913, 16842909 };
 
-    public static final Property<View, Float> ALPHA = null, TRANSLATION_X = null, TRANSLATION_Y = null, SCALE_X = null, SCALE_Y = null, ROTATION = null, X = null, Y = null;
+    // the properties animators take (ObjectAnimator.ofFloat(view, View.ALPHA, 1f), ViewPropertyAnimator-like code)
+    public static final Property<View, Float> ALPHA = new android.util.FloatProperty<View>("alpha") { public void setValue(View v, float x) { v.setAlpha(x); } public Float get(View v) { return v.getAlpha(); } };
+    public static final Property<View, Float> TRANSLATION_X = new android.util.FloatProperty<View>("translationX") { public void setValue(View v, float x) { v.setTranslationX(x); } public Float get(View v) { return v.getTranslationX(); } };
+    public static final Property<View, Float> TRANSLATION_Y = new android.util.FloatProperty<View>("translationY") { public void setValue(View v, float x) { v.setTranslationY(x); } public Float get(View v) { return v.getTranslationY(); } };
+    public static final Property<View, Float> TRANSLATION_Z = new android.util.FloatProperty<View>("translationZ") { public void setValue(View v, float x) { v.setTranslationZ(x); } public Float get(View v) { return v.getTranslationZ(); } };
+    public static final Property<View, Float> SCALE_X = new android.util.FloatProperty<View>("scaleX") { public void setValue(View v, float x) { v.setScaleX(x); } public Float get(View v) { return v.getScaleX(); } };
+    public static final Property<View, Float> SCALE_Y = new android.util.FloatProperty<View>("scaleY") { public void setValue(View v, float x) { v.setScaleY(x); } public Float get(View v) { return v.getScaleY(); } };
+    public static final Property<View, Float> ROTATION = new android.util.FloatProperty<View>("rotation") { public void setValue(View v, float x) { v.setRotation(x); } public Float get(View v) { return v.getRotation(); } };
+    public static final Property<View, Float> ROTATION_X = new android.util.FloatProperty<View>("rotationX") { public void setValue(View v, float x) { v.setRotationX(x); } public Float get(View v) { return v.getRotationX(); } };
+    public static final Property<View, Float> ROTATION_Y = new android.util.FloatProperty<View>("rotationY") { public void setValue(View v, float x) { v.setRotationY(x); } public Float get(View v) { return v.getRotationY(); } };
+    public static final Property<View, Float> X = new android.util.FloatProperty<View>("x") { public void setValue(View v, float x) { v.setX(x); } public Float get(View v) { return v.getX(); } };
+    public static final Property<View, Float> Y = new android.util.FloatProperty<View>("y") { public void setValue(View v, float x) { v.setY(x); } public Float get(View v) { return v.getY(); } };
+    public static final Property<View, Float> Z = new android.util.FloatProperty<View>("z") { public void setValue(View v, float x) { v.setZ(x); } public Float get(View v) { return v.getZ(); } };
 
     // ---- listeners ----
     public interface OnClickListener { void onClick(View v); }
@@ -113,7 +155,7 @@ public class View implements Drawable.Callback {
         mPaddingRight = Math.round(a.dimen("paddingRight", a.dimen("paddingEnd", Math.max(ph, 0))));
         mPaddingTop = Math.round(a.dimen("paddingTop", Math.max(pv, 0)));
         mPaddingBottom = Math.round(a.dimen("paddingBottom", Math.max(pv, 0)));
-        if (a.has("background")) setBackground(lab.droid.Drawables.from(a.get("background")));
+        if (a.has("background")) setBackground(lab.droid.Drawables.from(a.get("background"), getContext() == null ? null : getContext().getTheme().lab$style));
         if (a.has("backgroundTint") && mBackground != null) mBackground.setTint(a.color("backgroundTint", 0));
         String vis = a.get("visibility");
         if (vis != null) { Object r = Droid.res.resolve(vis); String v = r == null ? "" : r.toString();
@@ -180,12 +222,14 @@ public class View implements Drawable.Callback {
         lab$pushBackground();
         lab$wireTouch();
     }
-    void lab$wireTouch() {
+    /** lab: a runtime view that needs raw touches though the app didn't override onTouchEvent (a TextView with links) */
+    protected boolean lab$wantsTouch() { return false; }
+    protected final void lab$wireTouch() {
         if (lab$native == null) return;
         if (mOnClick != null || mClickable) lab$native.setOnTap(new Runnable() { public void run() { if (mEnabled) performClick(); } });
         else lab$native.setOnTap(null);
         if (mOnLongClick != null) lab$native.setOnLongPress(new Runnable() { public void run() { if (mEnabled) performLongClick(); } });
-        if (lab$touches() || "canvas".equals(lab$kind())) lab$native.setTouchSink(new NView.TouchSink() {
+        if (lab$touches() || lab$wantsTouch() || "canvas".equals(lab$kind())) lab$native.setTouchSink(new NView.TouchSink() {
             public boolean touch(int action, float x, float y) {
                 final MotionEvent e = MotionEvent.obtain(android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(), action, x, y, 0);
                 final boolean[] res = new boolean[1];
@@ -230,7 +274,11 @@ public class View implements Drawable.Callback {
         try { p.resolveLayoutDirection(LAYOUT_DIRECTION_LTR); } catch (Throwable t) { Droid.report("resolveLayoutDirection", t); }
     }
     public ViewGroup.LayoutParams getLayoutParams() { return mLayoutParams; }
-    public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; lab$resolveLp(p); requestLayout(); }
+    public void setLayoutParams(ViewGroup.LayoutParams p) { if (p == null) throw new NullPointerException("Layout parameters cannot be null"); mLayoutParams = p; lab$resolvedParams = null; lab$resolveParams(); requestLayout(); }
+    // as Android's resolveLayoutParams: layout params turn start/end into left/right for the view's direction
+    // (ConstraintLayout's start/end constraints only take effect here), once per params object
+    private ViewGroup.LayoutParams lab$resolvedParams;
+    final void lab$resolveParams() { ViewGroup.LayoutParams p = mLayoutParams; if (p != null && p != lab$resolvedParams) { lab$resolvedParams = p; p.resolveLayoutDirection(getLayoutDirection()); } }
     public void setPadding(int l, int t, int r, int b) { if (l == mPaddingLeft && t == mPaddingTop && r == mPaddingRight && b == mPaddingBottom) return; mPaddingLeft = l; mPaddingTop = t; mPaddingRight = r; mPaddingBottom = b; requestLayout(); }
     public void setPaddingRelative(int s, int t, int e, int b) { setPadding(s, t, e, b); }
     public int getPaddingLeft() { return mPaddingLeft; }
@@ -241,6 +289,9 @@ public class View implements Drawable.Callback {
     public int getPaddingEnd() { return mPaddingRight; }
     public boolean isPaddingRelative() { return false; }
     public int getLayoutDirection() { return LAYOUT_DIRECTION_LTR; }
+    public boolean isLayoutDirectionResolved() { return true; }
+    public boolean isTextDirectionResolved() { return true; }
+    public boolean isTextAlignmentResolved() { return true; }
     public void setLayoutDirection(int d) {}
     private int lab$textAlign = 1; public void setTextAlignment(int a) { lab$textAlign = a; } public int getTextAlignment() { return lab$textAlign; }
     public void setTextDirection(int d) {}
@@ -298,18 +349,22 @@ public class View implements Drawable.Callback {
     public void setKeepScreenOn(boolean k) {}
     public void setSystemUiVisibility(int v) {}
     public int getSystemUiVisibility() { return 0; }
+    public int getWindowSystemUiVisibility() { return 0; }
     public void setOnSystemUiVisibilityChangeListener(OnSystemUiVisibilityChangeListener l) {}
     public void setLayerType(int t, android.graphics.Paint p) {}
     public int getLayerType() { return LAYER_TYPE_NONE; }
-    private boolean lab$willNotDraw, lab$navCluster;
     public void setWillNotDraw(boolean w) { lab$willNotDraw = w; }
+    private boolean lab$willNotDraw, lab$navCluster, lab$focusHighlight = true, lab$focusedByDefault;
     public boolean willNotDraw() { return lab$willNotDraw; }
-    private PointerIcon lab$pointerIcon;
-    public void setPointerIcon(PointerIcon icon) { lab$pointerIcon = icon; }
-    public PointerIcon getPointerIcon() { return lab$pointerIcon; }
-    public PointerIcon onResolvePointerIcon(MotionEvent event, int pointerIndex) { return lab$pointerIcon; }
     public void setKeyboardNavigationCluster(boolean c) { lab$navCluster = c; }
-    public final boolean isKeyboardNavigationCluster() { return lab$navCluster; }
+    public boolean isKeyboardNavigationCluster() { return lab$navCluster; }
+    public void setDefaultFocusHighlightEnabled(boolean e) { lab$focusHighlight = e; }
+    public boolean getDefaultFocusHighlightEnabled() { return lab$focusHighlight; }
+    public void setFocusedByDefault(boolean f) { lab$focusedByDefault = f; }
+    public boolean isFocusedByDefault() { return lab$focusedByDefault; }
+    private WindowInsetsAnimation.Callback lab$insetsAnimCb;
+    /** the keyboard slides in on iPhone too, but its animation isn't reported step by step: the callback is kept, insets arrive whole */
+    public void setWindowInsetsAnimationCallback(WindowInsetsAnimation.Callback cb) { lab$insetsAnimCb = cb; }
     public void setDrawingCacheEnabled(boolean e) {}
     private int lab$a11y; public void setImportantForAccessibility(int m) { lab$a11y = m; } public int getImportantForAccessibility() { return lab$a11y; }
     private AccessibilityDelegate lab$a11yDelegate; public void setAccessibilityDelegate(AccessibilityDelegate d) { lab$a11yDelegate = d; } public AccessibilityDelegate getAccessibilityDelegate() { return lab$a11yDelegate; }
@@ -317,10 +372,15 @@ public class View implements Drawable.Callback {
     public void setVerticalScrollBarEnabled(boolean e) {}
     public void setHorizontalScrollBarEnabled(boolean e) {}
     public void setScrollBarStyle(int s) {}
-    public void setNestedScrollingEnabled(boolean e) {}
+    public void setNestedScrollingEnabled(boolean e) { lab$nestedScrolling = e; }
     public void setFitsSystemWindows(boolean f) {}
     public boolean getFitsSystemWindows() { return false; }
-    public void setSaveEnabled(boolean e) {}
+    private boolean mSaveEnabled = true;
+    public void setSaveEnabled(boolean e) { mSaveEnabled = e; }
+    public boolean isSaveEnabled() { return mSaveEnabled; }
+    private int mTransientState;
+    public void setHasTransientState(boolean has) { mTransientState = has ? mTransientState + 1 : Math.max(0, mTransientState - 1); }
+    public boolean hasTransientState() { return mTransientState > 0; }
     public void setOnCreateContextMenuListener(OnCreateContextMenuListener l) {}
     public void setOnKeyListener(OnKeyListener l) {}
     private OnScrollChangeListener mScrollListener;
@@ -332,23 +392,35 @@ public class View implements Drawable.Callback {
     public WindowInsets onApplyWindowInsets(WindowInsets i) { return i; }
     public WindowInsets dispatchApplyWindowInsets(WindowInsets i) { return i; }
     public WindowInsets getRootWindowInsets() { return new WindowInsets(); }
+    // as Android for a view that doesn't fit system windows: the caller gets the system window insets and they count as used
+    public WindowInsets computeSystemWindowInsets(WindowInsets in, android.graphics.Rect outLocalInsets) {
+        if (in == null) throw new NullPointerException();
+        android.graphics.Insets s = in.getSystemWindowInsets();
+        if (outLocalInsets != null) outLocalInsets.set(s.left, s.top, s.right, s.bottom);
+        return in.consumeSystemWindowInsets();
+    }
     public void requestApplyInsets() {}
     private ViewOutlineProvider lab$outline = ViewOutlineProvider.BACKGROUND; public void setOutlineProvider(ViewOutlineProvider p) { lab$outline = p; } public ViewOutlineProvider getOutlineProvider() { return lab$outline; }
     public void setClipToOutline(boolean c) {}
+    public void invalidateOutline() { invalidate(); }
+    private int lab$fadeLen = 0;
+    public void setFadingEdgeLength(int len) { lab$fadeLen = len; }
+    public int getVerticalFadingEdgeLength() { return lab$fadeLen; }
+    public int getHorizontalFadingEdgeLength() { return lab$fadeLen; }
     private android.animation.StateListAnimator lab$sla; public void setStateListAnimator(android.animation.StateListAnimator a) { lab$sla = a; } public android.animation.StateListAnimator getStateListAnimator() { return lab$sla; }
     public void setForeground(Drawable d) {}
     public Drawable getForeground() { return null; }
-    public void setTooltipText(CharSequence t) {}
+    private CharSequence lab$tooltip; public void setTooltipText(CharSequence t) { lab$tooltip = t; } public CharSequence getTooltipText() { return lab$tooltip; }
     public void setAutofillHints(String... h) {}
     private int lab$autofill; public void setImportantForAutofill(int m) { lab$autofill = m; } public int getImportantForAutofill() { return lab$autofill; }
     private android.view.autofill.AutofillId mAutofillId;
     public android.view.autofill.AutofillId getAutofillId() { if (mAutofillId == null) mAutofillId = new android.view.autofill.AutofillId(); return mAutofillId; }
     public void setAutofillId(android.view.autofill.AutofillId id) { mAutofillId = id; }
     public void announceForAccessibility(CharSequence t) {}
-    public void sendAccessibilityEvent(int t) {}
+    public void sendAccessibilityEvent(int t) { if (lab$a11yDelegate != null) lab$a11yDelegate.sendAccessibilityEvent(this, t); else lab$sendA11y(t); }
     public void setScrollContainer(boolean s) {}
     public void setTransitionName(String n) {}
-    public void setDuplicateParentStateEnabled(boolean e) {}
+    public void setDuplicateParentStateEnabled(boolean e) { lab$dupParentState = e; }
     public void setSaveFromParentEnabled(boolean e) {}
     public void setFilterTouchesWhenObscured(boolean e) {}
     public void setLabelFor(int id) {}
@@ -363,9 +435,19 @@ public class View implements Drawable.Callback {
     public boolean isInLayout() { return false; }
     public boolean isLayoutRequested() { return lab$layoutNeeded; }
     public boolean isAttachedToWindow() { return lab$attached; }
+    private static final KeyEvent.DispatcherState lab$keyState = new KeyEvent.DispatcherState();
+    /** the window's key tracker (long presses, Back from dialogs and search views) */
+    public KeyEvent.DispatcherState getKeyDispatcherState() { return lab$keyState; }
     public boolean isOpaque() { return false; }
     public boolean isDirty() { return false; }
     public boolean hasOnClickListeners() { return mOnClick != null; }
+    /** as Android: the window's controller, found through the activity behind the view's context */
+    public WindowInsetsController getWindowInsetsController() {
+        android.content.Context c = getContext();
+        for (int i = 0; i < 10 && c instanceof android.content.ContextWrapper && !(c instanceof android.app.Activity); i++) c = ((android.content.ContextWrapper) c).getBaseContext();
+        if (c instanceof android.app.Activity && ((android.app.Activity) c).getWindow() != null) return ((android.app.Activity) c).getWindow().getInsetsController();
+        return lab$attached ? new WindowInsetsController.Lab() : null;
+    }
     public IBinder getWindowToken() { return lab$attached ? IBinder.TOKEN : null; }
     public IBinder getApplicationWindowToken() { return getWindowToken(); }
     public Display getDisplay() { return new Display(); }
@@ -381,9 +463,16 @@ public class View implements Drawable.Callback {
     public static View inflate(android.content.Context context, int resource, ViewGroup root) { return LayoutInflater.from(context).inflate(resource, root); }
     public void setBackground(Drawable d) { setBackgroundDrawable(d); }
     @Deprecated public void setBackgroundDrawable(Drawable d) {
-        if (mBackground != null && mBackground != d && mBackground.getCallback() == this) mBackground.setCallback(null);
+        // the same drawable again is nothing new (Material's FloatingActionButton sets it on every measure: a layout
+        // request here would relayout every frame); a new one needs layout only when its size can differ, like Android
+        if (d == mBackground) return;
+        Drawable old = mBackground;
+        if (old != null && old.getCallback() == this) old.setCallback(null);
         mBackground = d; if (d != null) { d.setCallback(this); d.setState(getDrawableState()); }
-        lab$pushBackground(); requestLayout();
+        lab$pushBackground();
+        if (old == null || d == null || old.getIntrinsicWidth() != d.getIntrinsicWidth() || old.getIntrinsicHeight() != d.getIntrinsicHeight()
+            || old.getMinimumWidth() != d.getMinimumWidth() || old.getMinimumHeight() != d.getMinimumHeight()) requestLayout();
+        else { if (getWidth() > 0) d.setBounds(0, 0, getWidth(), getHeight()); invalidate(); }
     }
     // ---- Drawable.Callback: drawables that change or animate (Material indicators, animated vectors) redraw their view ----
     private boolean lab$repushing;
@@ -400,6 +489,11 @@ public class View implements Drawable.Callback {
     public void setBackgroundTintList(android.content.res.ColorStateList t) { if (mBackground != null && t != null) { mBackground.setTintList(t); lab$pushBackground(); } }
     public void setBackgroundTintMode(android.graphics.PorterDuff.Mode m) {}
     public android.content.res.ColorStateList getBackgroundTintList() { return null; }
+    public android.graphics.PorterDuff.Mode getBackgroundTintMode() { return null; }
+    private int mScrollIndicators;
+    public void setScrollIndicators(int i) { mScrollIndicators = i; }
+    public void setScrollIndicators(int i, int mask) { mScrollIndicators = (mScrollIndicators & ~mask) | (i & mask); }
+    public int getScrollIndicators() { return mScrollIndicators; }
 
     // ---- clicks and touch ----
     public void setOnClickListener(OnClickListener l) { if (l != null) mClickable = true; mOnClick = l; lab$wireTouch(); }
@@ -454,6 +548,8 @@ public class View implements Drawable.Callback {
         boolean fresh = !lab$measuredOnce;
         if (fresh) { lab$measuredOnce = true; Droid.freshMeasures++; }
         if (!lab$measureDirty && widthMeasureSpec == lab$oldWSpec && heightMeasureSpec == lab$oldHSpec) return;
+        Droid.measures++;
+        lab$resolveParams();
         lab$measureDirty = false;   // cleared first: a request made while measuring (by this view or a child) holds for the next pass
         lab$oldWSpec = widthMeasureSpec; lab$oldHSpec = heightMeasureSpec;
         lab$layoutRequired = true;
@@ -550,8 +646,11 @@ public class View implements Drawable.Callback {
     public float getRotation() { return mRotation; }
     public void setRotation(float r) { mRotation = r; lab$pushTransform(); }
     void lab$pushTransform() { if (lab$native != null) lab$native.setTransform(mScaleX, mScaleY, mRotation); }
-    public void setRotationX(float r) {}
-    public void setRotationY(float r) {}
+    private float lab$rotX, lab$rotY;   // kept for code that reads them back; the screen shows no 3D tilt
+    public void setRotationX(float r) { lab$rotX = r; }
+    public void setRotationY(float r) { lab$rotY = r; }
+    public float getRotationX() { return lab$rotX; }
+    public float getRotationY() { return lab$rotY; }
     private final android.graphics.Matrix lab$matrix = new android.graphics.Matrix();
     /** the view's own transform (translation, scale, rotation about the pivot; the centre when no pivot was set) */
     public android.graphics.Matrix getMatrix() {
@@ -612,7 +711,28 @@ public class View implements Drawable.Callback {
     final void lab$inval() {
         if (lab$native != null) lab$native.invalidate();
         if (lab$scrolls()) lab.droid.Frames.scroll(this);   // Android's next draw pass calls computeScroll: Scroller-driven views move on
+        if (lab$drawLays()) lab.droid.Frames.predraw(this);
     }
+    /** Compose's root view measures and places its content when it draws (dispatchDraw), and its content asks for that
+     *  with invalidate(), not requestLayout(). Android draws in the same frame as the invalidate, before the next posted
+     *  message, so code posted from a composition (a LaunchedEffect) finds content inside a Scaffold or a lazy list,
+     *  laid out lazily, already composed (a NavHost's graph). Here drawing comes later, so that step runs at the frame. */
+    private static final Map<Class<?>, Boolean> DRAW_LAYS = new HashMap<Class<?>, Boolean>();
+    private Boolean lab$drawLays;
+    final boolean lab$drawLays() {
+        Boolean b = lab$drawLays;
+        if (b == null) {
+            Class<?> c = getClass();
+            synchronized (DRAW_LAYS) {
+                b = DRAW_LAYS.get(c);
+                if (b == null) { b = Boolean.FALSE; for (Class<?> k = c; k != null && k != View.class; k = k.getSuperclass()) if (k.getName().endsWith("AndroidComposeView")) { b = Boolean.TRUE; break; } DRAW_LAYS.put(c, b); }
+            }
+            lab$drawLays = b;
+        }
+        return b;
+    }
+    /** the measure-and-place part of this view's draw (see lab$drawLays) */
+    public final void lab$predraw() { if (lab$attached && getWidth() > 0) onLayout(false, getLeft(), getTop(), getRight(), getBottom()); }
     private static final Map<Class<?>, Boolean> SCROLLS = new HashMap<Class<?>, Boolean>();
     private Boolean lab$scrolls;
     final boolean lab$scrolls() { Boolean b = lab$scrolls; if (b == null) lab$scrolls = b = overrides(SCROLLS, getClass(), "computeScroll", null); return b; }
@@ -652,8 +772,19 @@ public class View implements Drawable.Callback {
     protected void onWindowVisibilityChanged(int v) {}
     public void onScreenStateChanged(int s) {}
     protected void onConfigurationChanged(android.content.res.Configuration c) {}
-    protected android.os.Parcelable onSaveInstanceState() { return null; }
+    protected android.os.Parcelable onSaveInstanceState() { return AbsSavedState.EMPTY_STATE; }   // as Android: never null, so subclasses can wrap it
     protected void onRestoreInstanceState(android.os.Parcelable s) {}
+    /** each view with an id saves its state under that id, as Android's dispatchSaveInstanceState does */
+    public void saveHierarchyState(android.util.SparseArray<android.os.Parcelable> c) { dispatchSaveInstanceState(c); }
+    public void restoreHierarchyState(android.util.SparseArray<android.os.Parcelable> c) { dispatchRestoreInstanceState(c); }
+    protected void dispatchSaveInstanceState(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID && isSaveEnabled()) { android.os.Parcelable st = onSaveInstanceState(); if (st != null) c.put(getId(), st); }
+        if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) g.getChildAt(i).dispatchSaveInstanceState(c); }
+    }
+    protected void dispatchRestoreInstanceState(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID) { android.os.Parcelable st = c.get(getId()); if (st != null) onRestoreInstanceState(st); }
+        if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) g.getChildAt(i).dispatchRestoreInstanceState(c); }
+    }
     public void addOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mAttachListeners == null) mAttachListeners = new ArrayList<OnAttachStateChangeListener>(); mAttachListeners.add(l); }
     public void removeOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mAttachListeners != null) mAttachListeners.remove(l); }
     void lab$attach(boolean a) {
@@ -693,7 +824,87 @@ public class View implements Drawable.Callback {
     }
     public boolean startDragAndDrop(android.content.ClipData d, DragShadowBuilder b, Object local, int flags) { return false; }
     public static class DragShadowBuilder { public DragShadowBuilder(View v) {} public DragShadowBuilder() {} }
-    public static class AccessibilityDelegate { }
+    public static class AccessibilityDelegate {
+        public AccessibilityDelegate() {}
+        public void sendAccessibilityEvent(View host, int eventType) { host.lab$sendA11y(eventType); }
+        public boolean performAccessibilityAction(View host, int action, android.os.Bundle args) { return host.lab$performA11y(action, args); }
+        public void sendAccessibilityEventUnchecked(View host, android.view.accessibility.AccessibilityEvent e) { host.lab$sendA11yUnchecked(e); }
+        public boolean dispatchPopulateAccessibilityEvent(View host, android.view.accessibility.AccessibilityEvent e) { return host.lab$dispatchPopulateA11y(e); }
+        public void onPopulateAccessibilityEvent(View host, android.view.accessibility.AccessibilityEvent e) { host.lab$onPopulateA11y(e); }
+        public void onInitializeAccessibilityEvent(View host, android.view.accessibility.AccessibilityEvent e) { host.lab$onInitA11yEvent(e); }
+        public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) { host.lab$onInitA11yNode(info); }
+        public void addExtraDataToAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info, String key, android.os.Bundle args) {}
+        public boolean onRequestSendAccessibilityEvent(ViewGroup host, View child, android.view.accessibility.AccessibilityEvent e) { return true; }
+        public android.view.accessibility.AccessibilityNodeProvider getAccessibilityNodeProvider(View host) { return null; }
+    }
+    // Accessibility: the node and event plumbing apps and AndroidX drive. Nothing on the iPhone reads it yet, but
+    // performAccessibilityAction runs the real click, long click, focus and selection, as Android does.
+    public static final int ACCESSIBILITY_LIVE_REGION_NONE = 0, ACCESSIBILITY_LIVE_REGION_POLITE = 1, ACCESSIBILITY_LIVE_REGION_ASSERTIVE = 2;
+    public static final int ACCESSIBILITY_DATA_SENSITIVE_AUTO = 0, ACCESSIBILITY_DATA_SENSITIVE_YES = 1, ACCESSIBILITY_DATA_SENSITIVE_NO = 2;
+    private int lab$liveRegion, lab$a11yTraversalBefore = -1, lab$a11yTraversalAfter = -1, lab$labelFor = -1, lab$dataSensitive;
+    private boolean lab$heading, lab$srFocusable;
+    private CharSequence lab$paneTitle, lab$stateDescription;
+    public void setAccessibilityLiveRegion(int m) { lab$liveRegion = m; } public int getAccessibilityLiveRegion() { return lab$liveRegion; }
+    public void setAccessibilityHeading(boolean b) { lab$heading = b; } public boolean isAccessibilityHeading() { return lab$heading; }
+    public void setScreenReaderFocusable(boolean b) { lab$srFocusable = b; } public boolean isScreenReaderFocusable() { return lab$srFocusable; }
+    public void setAccessibilityPaneTitle(CharSequence t) { lab$paneTitle = t; } public CharSequence getAccessibilityPaneTitle() { return lab$paneTitle; }
+    public void setStateDescription(CharSequence t) { lab$stateDescription = t; } public CharSequence getStateDescription() { return lab$stateDescription; }
+    public void setAccessibilityTraversalBefore(int id) { lab$a11yTraversalBefore = id; } public int getAccessibilityTraversalBefore() { return lab$a11yTraversalBefore; }
+    public void setAccessibilityTraversalAfter(int id) { lab$a11yTraversalAfter = id; } public int getAccessibilityTraversalAfter() { return lab$a11yTraversalAfter; }
+    public int getLabelFor() { return lab$labelFor; }
+    public void setAccessibilityDataSensitive(int m) { lab$dataSensitive = m; } public int getAccessibilityDataSensitive() { return lab$dataSensitive; } public boolean isAccessibilityDataSensitive() { return lab$dataSensitive == ACCESSIBILITY_DATA_SENSITIVE_YES; }
+    public boolean isImportantForAccessibility() { return lab$a11y != IMPORTANT_FOR_ACCESSIBILITY_NO && lab$a11y != IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS; }
+    public boolean isAccessibilityFocused() { return false; }
+    public void setAccessibilitySelection(int start, int end) {}
+    public boolean hasExplicitFocusable() { return isFocusable(); }
+    public android.view.accessibility.AccessibilityNodeProvider getAccessibilityNodeProvider() { return lab$a11yDelegate != null ? lab$a11yDelegate.getAccessibilityNodeProvider(this) : null; }
+    public android.view.accessibility.AccessibilityNodeInfo createAccessibilityNodeInfo() {
+        android.view.accessibility.AccessibilityNodeProvider p = getAccessibilityNodeProvider();
+        if (p != null) { android.view.accessibility.AccessibilityNodeInfo i = p.createAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeProvider.HOST_VIEW_ID); if (i != null) return i; }
+        android.view.accessibility.AccessibilityNodeInfo info = android.view.accessibility.AccessibilityNodeInfo.obtain(this);
+        onInitializeAccessibilityNodeInfo(info);
+        return info;
+    }
+    public void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info) { if (lab$a11yDelegate != null) lab$a11yDelegate.onInitializeAccessibilityNodeInfo(this, info); else lab$onInitA11yNode(info); }
+    void lab$onInitA11yNode(android.view.accessibility.AccessibilityNodeInfo info) {
+        android.graphics.Rect r = new android.graphics.Rect(getLeft(), getTop(), getRight(), getBottom()); info.setBoundsInParent(r);
+        int[] at = new int[2]; getLocationOnScreen(at); info.setBoundsInScreen(new android.graphics.Rect(at[0], at[1], at[0] + getWidth(), at[1] + getHeight()));
+        if (getContext() != null) info.setPackageName(getContext().getPackageName());
+        if (getParent() instanceof View) info.setParent((View) getParent());
+        info.setClassName(getAccessibilityClassName()); info.setContentDescription(getContentDescription());
+        info.setEnabled(isEnabled()); info.setClickable(isClickable()); info.setLongClickable(isLongClickable());
+        info.setFocusable(isFocusable()); info.setFocused(isFocused()); info.setSelected(isSelected()); info.setVisibleToUser(isShown());
+        info.setImportantForAccessibility(isImportantForAccessibility()); info.setLiveRegion(lab$liveRegion); info.setHeading(lab$heading);
+        info.setScreenReaderFocusable(lab$srFocusable); info.setPaneTitle(lab$paneTitle); info.setStateDescription(lab$stateDescription); info.setTooltipText(lab$tooltip);
+        if (isFocusable()) info.addAction(isFocused() ? android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_FOCUS : android.view.accessibility.AccessibilityNodeInfo.ACTION_FOCUS);
+        info.addAction(isSelected() ? android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_SELECTION : android.view.accessibility.AccessibilityNodeInfo.ACTION_SELECT);
+        if (isClickable() && isEnabled()) info.addAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+        if (isLongClickable() && isEnabled()) info.addAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);
+        if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) info.addChild(g.getChildAt(i)); }
+    }
+    public void addExtraDataToAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info, String key, android.os.Bundle args) {}
+    public boolean performAccessibilityAction(int action, android.os.Bundle args) { return lab$a11yDelegate != null ? lab$a11yDelegate.performAccessibilityAction(this, action, args) : lab$performA11y(action, args); }
+    boolean lab$performA11y(int action, android.os.Bundle args) {
+        switch (action) {
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK: if (isClickable() && isEnabled()) { performClick(); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK: if (isLongClickable() && isEnabled()) { performLongClick(); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_FOCUS: return requestFocus();
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_FOCUS: if (isFocused()) { clearFocus(); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_SELECT: if (!isSelected()) { setSelected(true); return true; } return false;
+            case android.view.accessibility.AccessibilityNodeInfo.ACTION_CLEAR_SELECTION: if (isSelected()) { setSelected(false); return true; } return false;
+            default: return false;
+        }
+    }
+    public void sendAccessibilityEventUnchecked(android.view.accessibility.AccessibilityEvent e) { if (lab$a11yDelegate != null) lab$a11yDelegate.sendAccessibilityEventUnchecked(this, e); else lab$sendA11yUnchecked(e); }
+    void lab$sendA11y(int type) {}
+    void lab$sendA11yUnchecked(android.view.accessibility.AccessibilityEvent e) {}
+    public boolean dispatchPopulateAccessibilityEvent(android.view.accessibility.AccessibilityEvent e) { return lab$a11yDelegate != null ? lab$a11yDelegate.dispatchPopulateAccessibilityEvent(this, e) : lab$dispatchPopulateA11y(e); }
+    boolean lab$dispatchPopulateA11y(android.view.accessibility.AccessibilityEvent e) { onPopulateAccessibilityEvent(e); return false; }
+    public void onPopulateAccessibilityEvent(android.view.accessibility.AccessibilityEvent e) { if (lab$a11yDelegate != null) lab$a11yDelegate.onPopulateAccessibilityEvent(this, e); else lab$onPopulateA11y(e); }
+    void lab$onPopulateA11y(android.view.accessibility.AccessibilityEvent e) {}
+    public void onInitializeAccessibilityEvent(android.view.accessibility.AccessibilityEvent e) { if (lab$a11yDelegate != null) lab$a11yDelegate.onInitializeAccessibilityEvent(this, e); else lab$onInitA11yEvent(e); }
+    void lab$onInitA11yEvent(android.view.accessibility.AccessibilityEvent e) { e.setSource(this); e.setClassName(getAccessibilityClassName()); e.setEnabled(isEnabled()); e.setContentDescription(getContentDescription()); if (getContext() != null) e.setPackageName(getContext().getPackageName()); }
+    public void addChildrenForAccessibility(java.util.ArrayList<View> out) { if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) out.add(g.getChildAt(i)); } }
     public static class BaseSavedState extends android.view.AbsSavedState {
         public BaseSavedState(android.os.Parcelable superState) { super(superState); }
         public BaseSavedState(android.os.Parcel source) { super(source); }
@@ -701,8 +912,62 @@ public class View implements Drawable.Callback {
     public CharSequence getAccessibilityClassName() { return getClass().getName(); }
     // attribute-inspector bookkeeping (debug tooling only) and small helpers apps and AndroidX call
     public void saveAttributeDataForStyleable(android.content.Context c, int[] styleable, android.util.AttributeSet attrs, android.content.res.TypedArray t, int defStyleAttr, int defStyleRes) {}
+    public static final int FOCUSABLES_ALL = 0, FOCUSABLES_TOUCH_MODE = 1;
+    public boolean isInTouchMode() { return true; }
+    public void addFocusables(java.util.ArrayList<View> views, int direction) { addFocusables(views, direction, isInTouchMode() ? FOCUSABLES_TOUCH_MODE : FOCUSABLES_ALL); }
+    public void addFocusables(java.util.ArrayList<View> views, int direction, int mode) {
+        if (getVisibility() == VISIBLE && isFocusable() && isEnabled() && (mode != FOCUSABLES_TOUCH_MODE || isFocusableInTouchMode())) views.add(this);
+    }
+    public java.util.ArrayList<View> getFocusables(int direction) { java.util.ArrayList<View> r = new java.util.ArrayList<View>(); addFocusables(r, direction); return r; }
     public boolean hasFocusable() { return getVisibility() == VISIBLE && isFocusable(); }
     public void cancelPendingInputEvents() {}
     public void bringToFront() { ViewParent p = getParent(); if (p instanceof ViewGroup) ((ViewGroup) p).bringChildToFront(this); }
     public android.view.inputmethod.InputConnection onCreateInputConnection(android.view.inputmethod.EditorInfo info) { return null; }
+
+    // ---- what Compose and newer AndroidX ask of a view ----
+    private static long lab$nextDrawingId = 1;
+    private long lab$drawingId;
+    private boolean lab$forceDarkAllowed = true;
+    private int lab$importantForContentCapture;
+    private android.view.translation.ViewTranslationCallback lab$translationCallback;
+    public long getUniqueDrawingId() { if (lab$drawingId == 0) lab$drawingId = lab$nextDrawingId++; return lab$drawingId; }
+    public boolean hasWindowFocus() { return lab$attached; }
+    public void setForceDarkAllowed(boolean a) { lab$forceDarkAllowed = a; }
+    public boolean isForceDarkAllowed() { return lab$forceDarkAllowed; }
+    public static final int IMPORTANT_FOR_CONTENT_CAPTURE_AUTO = 0, IMPORTANT_FOR_CONTENT_CAPTURE_YES = 1, IMPORTANT_FOR_CONTENT_CAPTURE_NO = 2,
+            IMPORTANT_FOR_CONTENT_CAPTURE_YES_EXCLUDE_DESCENDANTS = 4, IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS = 8;
+    public void setImportantForContentCapture(int m) { lab$importantForContentCapture = m; }
+    public int getImportantForContentCapture() { return lab$importantForContentCapture; }
+    public boolean isImportantForContentCapture() { return false; }
+    public android.view.contentcapture.ContentCaptureSession getContentCaptureSession() { return null; }
+    public void setContentCaptureSession(android.view.contentcapture.ContentCaptureSession s) {}
+    public void setViewTranslationCallback(android.view.translation.ViewTranslationCallback cb) { lab$translationCallback = cb; }
+    public void clearViewTranslationCallback() { lab$translationCallback = null; }
+    /** maps this view's coordinates to the window's: the parents' transforms first, then this view's offset and own transform */
+    public void transformMatrixToGlobal(android.graphics.Matrix m) {
+        if (mParent instanceof View) { View p = (View) mParent; p.transformMatrixToGlobal(m); m.preTranslate(-p.mScrollX, -p.mScrollY); }
+        m.preTranslate(mLeft, mTop);
+        if (mScaleX != 1 || mScaleY != 1 || mRotation != 0 || mTx != 0 || mTy != 0) m.preConcat(getMatrix());
+    }
+    public void transformMatrixToLocal(android.graphics.Matrix m) {
+        android.graphics.Matrix g = new android.graphics.Matrix(); transformMatrixToGlobal(g);
+        android.graphics.Matrix inv = new android.graphics.Matrix(); if (g.invert(inv)) m.postConcat(inv);
+    }
+
+    // ---- hover, pointer icons, nested-scroll and duplicate-state flags, unhandled keys ----
+    private boolean lab$hovered, lab$nestedScrolling, lab$dupParentState;
+    private android.view.PointerIcon lab$pointerIcon;
+    private java.util.ArrayList<OnUnhandledKeyEventListener> lab$unhandledKey;
+    public interface OnUnhandledKeyEventListener { boolean onUnhandledKeyEvent(View v, KeyEvent event); }
+    public boolean isHovered() { return lab$hovered; }
+    public void setHovered(boolean h) { if (h != lab$hovered) { lab$hovered = h; refreshDrawableState(); onHoverChanged(h); } }
+    public void onHoverChanged(boolean h) {}
+    public final boolean isShowingLayoutBounds() { return false; }
+    public void setPointerIcon(android.view.PointerIcon p) { lab$pointerIcon = p; }
+    public android.view.PointerIcon getPointerIcon() { return lab$pointerIcon; }
+    public android.view.PointerIcon onResolvePointerIcon(MotionEvent e, int pointerIndex) { return lab$pointerIcon; }
+    public boolean isNestedScrollingEnabled() { return lab$nestedScrolling; }
+    public boolean isDuplicateParentStateEnabled() { return lab$dupParentState; }
+    public void addOnUnhandledKeyEventListener(OnUnhandledKeyEventListener l) { if (lab$unhandledKey == null) lab$unhandledKey = new java.util.ArrayList<OnUnhandledKeyEventListener>(); lab$unhandledKey.add(l); }
+    public void removeOnUnhandledKeyEventListener(OnUnhandledKeyEventListener l) { if (lab$unhandledKey != null) lab$unhandledKey.remove(l); }
 }

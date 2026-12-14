@@ -13,12 +13,13 @@ public interface NView {
     void setEnabled(boolean e);
     void setText(String t);
     String getText();
-    void setTextStyle(int argb, float sizePx, boolean bold, int gravity, int maxLines);
+    void setTextStyle(int argb, float sizePx, int font, int gravity, int maxLines);
     void setHint(String h, int argb);
     void setInputType(int inputType);
     void setChecked(boolean c);
     boolean isChecked();
-    void setImage(String path, int scaleType);
+    /** an image file; tint != 0 draws it in that colour (Android's image tint, SRC_IN) */
+    void setImage(String path, int scaleType, int tint);
     void setProgress(int value, int max);
     void setContentSize(int w, int h);
     void scrollTo(int x, int y);
@@ -32,6 +33,8 @@ public interface NView {
     void setImageTint(int argb);
     /** canvas views: redraw by calling owner.draw(Canvas) */
     void invalidate();
+    /** an image view whose picture is more than one image (a layered drawable): the owner draws it, as a canvas view */
+    void setOwnerDraws(boolean b);
     /** canvas views and any view with an OnTouchListener: touch callbacks (action, x, y in view pixels) */
     void setTouchSink(TouchSink sink);
 

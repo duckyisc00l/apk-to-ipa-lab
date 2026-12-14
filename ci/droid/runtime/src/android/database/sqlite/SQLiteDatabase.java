@@ -59,9 +59,19 @@ public final class SQLiteDatabase extends SQLiteClosable {
     public static int releaseMemory() { return 0; }
 
     // ---- the engine, serialised ----
+    private static final java.util.regex.Pattern ANDROID_COLLATIONS = java.util.regex.Pattern.compile("(?i)\\bCOLLATE\\s+[\"'`\\[]?(UNICODE|LOCALIZED|PHONEBOOK)[\"'`\\]]?(?![A-Za-z0-9_])");
+    /** Android's SQLite has the collations UNICODE and LOCALIZED (language-aware, case-blind); plain SQLite has neither,
+     *  so they become SQLite's own case-blind NOCASE, which sorts the same way for everyday text */
+    public static String lab$collations(String s) {
+        if (s == null || s.length() < 8) return s;
+        String u = s.toUpperCase(java.util.Locale.ROOT);
+        if (u.indexOf("COLLATE") < 0) return s;
+        return ANDROID_COLLATIONS.matcher(s).replaceAll("COLLATE NOCASE");
+    }
     long prepare(String s) {
         synchronized (lock) {
             checkOpen();
+            s = lab$collations(s);
             try { return sql().prepare(mDb, s); }
             catch (Sql.SqlError e) { throw error(e, s); }
         }

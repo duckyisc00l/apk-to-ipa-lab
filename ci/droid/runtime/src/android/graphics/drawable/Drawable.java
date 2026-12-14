@@ -25,10 +25,10 @@ public abstract class Drawable {
     public abstract int getOpacity();
     public int getAlpha() { return mAlpha; }
     protected void lab$alpha(int a) { mAlpha = a; }
-    public void setColorFilter(int color, PorterDuff.Mode mode) { lab$tint = color; setColorFilter(new PorterDuffColorFilter(color, mode)); }
+    public void setColorFilter(int color, PorterDuff.Mode mode) { boolean ch = lab$tint != color; lab$tint = color; setColorFilter(new PorterDuffColorFilter(color, mode)); if (ch) invalidateSelf(); }
     public ColorFilter getColorFilter() { return mColorFilter; }
-    public void clearColorFilter() { lab$tint = 0; setColorFilter(null); }
-    public void setTint(int tint) { lab$tint = tint; }
+    public void clearColorFilter() { boolean ch = lab$tint != 0; lab$tint = 0; setColorFilter(null); if (ch) invalidateSelf(); }
+    public void setTint(int tint) { if (lab$tint != tint) { lab$tint = tint; invalidateSelf(); } }
     /** the tint the native side should paint this drawable's image with, 0 = none */
     public int lab$tintColor() { return lab$tint; }
     private boolean lab$filterTinted;

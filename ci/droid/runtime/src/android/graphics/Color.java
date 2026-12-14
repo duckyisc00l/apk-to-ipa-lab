@@ -25,7 +25,35 @@ public class Color {
     public float blue() { return mC[2]; }
     public float alpha() { return mC[3]; }
     public static long pack(int c) { return ((long) c) << 32; }
-    public static int toArgb(long c) { return (int) (c >> 32); }
+    /** a colour long: sRGB ones carry ARGB in the top half; others carry half-float R, G, B and a 10-bit alpha */
+    public static int toArgb(long c) {
+        if ((c & 0x3fL) == 0) return (int) (c >> 32);
+        float r = half((short) (c >>> 48)), g = half((short) (c >>> 32)), b = half((short) (c >>> 16)), a = ((c >>> 6) & 0x3ff) / 1023f;
+        return argb(clamp(a), clamp(r), clamp(g), clamp(b));
+    }
+    private static float clamp(float v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    private static float half(short h) { return android.util.Half.toFloat(h); }
+    public static long pack(float r, float g, float b) { return pack(argb(1f, clamp(r), clamp(g), clamp(b))); }
+    public static long pack(float r, float g, float b, float a) { return pack(argb(clamp(a), clamp(r), clamp(g), clamp(b))); }
+    public static long pack(float r, float g, float b, float a, ColorSpace cs) { return pack(r, g, b, a); }
+    public static long convert(int c, ColorSpace cs) { return pack(c); }
+    public static long convert(long c, ColorSpace cs) { return c; }
+    public static boolean isSrgb(long c) { return (c & 0x3fL) == 0; }
+    public static boolean isInColorSpace(long c, ColorSpace cs) { return cs != null && cs.getId() == (int) (c & 0x3fL); }
+    public static boolean isWideGamut(long c) { return false; }
+    public static ColorSpace colorSpace(long c) { return ColorSpace.get(ColorSpace.Named.SRGB); }
+    public static float red(long c) { return red(toArgb(c)) / 255f; }
+    public static float green(long c) { return green(toArgb(c)) / 255f; }
+    public static float blue(long c) { return blue(toArgb(c)) / 255f; }
+    public static float alpha(long c) { return alpha(toArgb(c)) / 255f; }
+    public static float luminance(long c) { return luminance(toArgb(c)); }
+    public static Color valueOf(long c) { return valueOf(toArgb(c)); }
+    public long pack() { return pack(toArgb()); }
+    public ColorSpace getColorSpace() { return ColorSpace.get(ColorSpace.Named.SRGB); }
+    public float[] getComponents() { return mC.clone(); }
+    public int getComponentCount() { return 4; }
+    public float getComponent(int i) { return mC[i]; }
+    public boolean isSrgb() { return true; }
     public static int parseColor(String s) {
         if (s.startsWith("#")) { int c = lab.droid.Res.parseColor(s); if (c == 0 && !s.matches("#0+")) throw new IllegalArgumentException("Unknown color"); return c; }
         String n = s.toLowerCase();

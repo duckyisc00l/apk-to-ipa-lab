@@ -14,6 +14,7 @@ public class JobParameters {
     public int getClipGrantFlags() { return 0; }
     public boolean isOverrideDeadlineExpired() { return overrideDeadlineExpired; }
     public boolean isExpeditedJob() { return info.expedited; }
+    public boolean isUserInitiatedJob() { return false; }
     public android.net.Uri[] getTriggeredContentUris() { return triggered; }
     public String[] getTriggeredContentAuthorities() {
         if (triggered == null) return null;

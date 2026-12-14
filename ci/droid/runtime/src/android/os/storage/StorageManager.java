@@ -33,4 +33,13 @@ public class StorageManager {
     public boolean isCheckpointSupported() { return false; }
     public boolean isObbMounted(String path) { return false; }
     public String getMountedObbPath(String path) { return null; }
+    public boolean mountObb(String rawPath, String key, OnObbStateChangeListener listener) { return false; }
+    public boolean unmountObb(String rawPath, boolean force, OnObbStateChangeListener listener) { return false; }
+    public void registerStorageVolumeCallback(java.util.concurrent.Executor e, StorageVolumeCallback cb) {}
+    public void unregisterStorageVolumeCallback(StorageVolumeCallback cb) {}
+    public static class StorageVolumeCallback { public void onStateChanged(StorageVolume volume) {} }
+    public static abstract class OnObbStateChangeListener {
+        public static final int MOUNTED = 1, UNMOUNTED = 2, ERROR_INTERNAL = 20, ERROR_COULD_NOT_MOUNT = 21, ERROR_COULD_NOT_UNMOUNT = 22, ERROR_NOT_MOUNTED = 23, ERROR_ALREADY_MOUNTED = 24, ERROR_PERMISSION_DENIED = 25;
+        public void onObbStateChange(String path, int state) {}
+    }
 }

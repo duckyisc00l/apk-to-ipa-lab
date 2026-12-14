@@ -57,14 +57,25 @@ public class ContentResolver {
     public final android.os.ParcelFileDescriptor openFileDescriptor(Uri uri, String mode, android.os.CancellationSignal c) throws FileNotFoundException { return openFileDescriptor(uri, mode); }
     public final InputStream openTypedInputStream(Uri uri, String mimeType) throws FileNotFoundException { return openInputStream(uri); }
     public final String getType(Uri uri) { ContentProvider p = provider(uri); return p == null ? null : p.getType(uri); }
+    /** Android's own data stores (contacts, call log, texts, calendar, user dictionary, downloads) exist on every phone, and apps
+     *  expect a cursor from them, never null. On iPhone the app can't see that data, so they answer with no rows. */
+    private static final java.util.Set<String> SYSTEM = new java.util.HashSet<String>(java.util.Arrays.asList(
+        "com.android.contacts", "contacts", "call_log", "call_log_shadow", "sms", "mms", "mms-sms", "telephony", "icc",
+        "user_dictionary", "com.android.calendar", "downloads", "com.android.externalstorage.documents", "settings",
+        "com.android.blockednumber", "com.android.voicemail"));
+    private static android.database.Cursor lab$noProvider(Uri uri, String[] projection) {
+        if (uri != null && SCHEME_CONTENT.equals(uri.getScheme()) && SYSTEM.contains(uri.getAuthority()))
+            return new android.database.MatrixCursor(projection != null ? projection : new String[] { "_id" });
+        Droid.missing("ContentResolver.query " + (uri == null ? "null" : uri.getScheme() + "://" + uri.getAuthority())); return null;
+    }
     public final android.database.Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {
         ContentProvider p = provider(uri); if (p != null) return p.query(uri, projection, selection, args, sort);
-        Droid.missing("ContentResolver.query " + uri.getScheme() + "://" + uri.getAuthority()); return null;
+        return lab$noProvider(uri, projection);
     }
     public final android.database.Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort, android.os.CancellationSignal c) { return query(uri, projection, selection, args, sort); }
     public final android.database.Cursor query(Uri uri, String[] projection, android.os.Bundle queryArgs, android.os.CancellationSignal c) {
         ContentProvider p = provider(uri); if (p != null) return p.query(uri, projection, queryArgs, c);
-        Droid.missing("ContentResolver.query " + uri.getScheme() + "://" + uri.getAuthority()); return null;
+        return lab$noProvider(uri, projection);
     }
     public final Uri insert(Uri uri, ContentValues values) { ContentProvider p = provider(uri); if (p != null) return p.insert(uri, values); Droid.missing("ContentResolver.insert " + uri.getAuthority()); return null; }
     public final int bulkInsert(Uri uri, ContentValues[] values) { ContentProvider p = provider(uri); return p == null ? 0 : p.bulkInsert(uri, values); }
@@ -72,11 +83,14 @@ public class ContentResolver {
     public final int delete(Uri uri, String where, String[] args) { ContentProvider p = provider(uri); return p == null ? 0 : p.delete(uri, where, args); }
     public final android.os.Bundle call(Uri uri, String method, String arg, android.os.Bundle extras) { ContentProvider p = provider(uri); return p == null ? null : p.call(method, arg, extras); }
     public final android.os.Bundle call(String authority, String method, String arg, android.os.Bundle extras) { ContentProvider p = sProviders.get(authority); return p == null ? null : p.call(method, arg, extras); }
-    public final void notifyChange(Uri uri, android.database.ContentObserver observer) { android.app.job.JobScheduler.lab$contentChanged(uri); }
-    public final void notifyChange(Uri uri, android.database.ContentObserver observer, boolean syncToNetwork) { notifyChange(uri, observer); }
-    public final void notifyChange(Uri uri, android.database.ContentObserver observer, int flags) { notifyChange(uri, observer); }
-    public final void notifyChange(java.util.Collection<Uri> uris, android.database.ContentObserver observer, int flags) { if (uris != null) for (Uri u : uris) notifyChange(u, observer); }
+    public void notifyChange(Uri uri, android.database.ContentObserver observer) { android.app.job.JobScheduler.lab$contentChanged(uri); }
+    public void notifyChange(Uri uri, android.database.ContentObserver observer, boolean syncToNetwork) { notifyChange(uri, observer); }
+    public void notifyChange(Uri uri, android.database.ContentObserver observer, int flags) { notifyChange(uri, observer); }
+    public void notifyChange(java.util.Collection<Uri> uris, android.database.ContentObserver observer, int flags) { if (uris != null) for (Uri u : uris) notifyChange(u, observer); }
     public final void registerContentObserver(Uri uri, boolean descendants, android.database.ContentObserver observer) {}
     public final void unregisterContentObserver(android.database.ContentObserver observer) {}
     public void takePersistableUriPermission(Uri uri, int flags) {}
+    public void releasePersistableUriPermission(Uri uri, int flags) {}
+    public java.util.List<UriPermission> getPersistedUriPermissions() { return new java.util.ArrayList<UriPermission>(); }
+    public java.util.List<UriPermission> getOutgoingPersistedUriPermissions() { return new java.util.ArrayList<UriPermission>(); }
 }

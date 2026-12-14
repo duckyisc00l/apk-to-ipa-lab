@@ -6,6 +6,14 @@ import java.util.*;
 import lab.droid.*;
 
 public abstract class ViewGroup extends View implements ViewParent, ViewManager {
+    /** as Android: this group's own state only, its children's left to them (RecyclerView, ViewPager keep theirs) */
+    protected void dispatchFreezeSelfOnly(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID && isSaveEnabled()) { android.os.Parcelable st = onSaveInstanceState(); if (st != null) c.put(getId(), st); }
+    }
+    protected void dispatchThawSelfOnly(android.util.SparseArray<android.os.Parcelable> c) {
+        if (getId() != NO_ID) { android.os.Parcelable st = c.get(getId()); if (st != null) onRestoreInstanceState(st); }
+    }
+
     @Override public ViewGroupOverlay getOverlay() { if (lab$overlay == null) lab$overlay = new ViewGroupOverlay(this); return (ViewGroupOverlay) lab$overlay; }
     public static final int FOCUS_BEFORE_DESCENDANTS = 0x20000, FOCUS_AFTER_DESCENDANTS = 0x40000, FOCUS_BLOCK_DESCENDANTS = 0x60000;
     public static final int LAYOUT_MODE_CLIP_BOUNDS = 0, LAYOUT_MODE_OPTICAL_BOUNDS = 1;
@@ -82,7 +90,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     private void lab$addViewInner(View child, int index, LayoutParams p, boolean relayout) {
         if (child.mParent != null) throw new IllegalStateException("The specified child already has a parent. You must call removeView() on the child's parent first.");
         if (!checkLayoutParams(p)) p = generateLayoutParams(p);
-        child.mLayoutParams = p; View.lab$resolveLp(p);
+        child.mLayoutParams = p; child.lab$resolveParams();
         if (index < 0 || index > mChildren.size()) index = mChildren.size();
         mChildren.add(index, child);
         child.mParent = this;
@@ -97,7 +105,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     // as Android: attach/detach move a child in and out of the list without the add/remove callbacks
     // (RecyclerView recycles this way; ViewPager2 attaches its RecyclerView so and refuses any other child)
     protected void attachViewToParent(View child, int index, LayoutParams p) {
-        child.mLayoutParams = p != null ? p : child.mLayoutParams; View.lab$resolveLp(child.mLayoutParams);
+        child.mLayoutParams = p != null ? p : child.mLayoutParams; child.lab$resolveParams();
         if (index < 0 || index > mChildren.size()) index = mChildren.size();
         mChildren.add(index, child);
         child.mParent = this;
@@ -190,8 +198,26 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void setClipToPadding(boolean c) {}
     public boolean getClipToPadding() { return true; }
     public boolean getClipChildren() { return true; }
-    public void setDescendantFocusability(int f) {}
-    public int getDescendantFocusability() { return FOCUS_BEFORE_DESCENDANTS; }
+    private int lab$descFocus = FOCUS_BEFORE_DESCENDANTS;
+    public void setDescendantFocusability(int f) { lab$descFocus = f; }
+    public int getDescendantFocusability() { return lab$descFocus; }
+    @Override public void addFocusables(java.util.ArrayList<View> views, int direction, int mode) {
+        if (getVisibility() != VISIBLE) return;
+        if (lab$descFocus != FOCUS_AFTER_DESCENDANTS) super.addFocusables(views, direction, mode);
+        if (lab$descFocus != FOCUS_BLOCK_DESCENDANTS) for (int i = 0; i < getChildCount(); i++) getChildAt(i).addFocusables(views, direction, mode);
+        if (lab$descFocus == FOCUS_AFTER_DESCENDANTS) super.addFocusables(views, direction, mode);
+    }
+    public void offsetDescendantRectToMyCoords(View d, android.graphics.Rect r) { lab$offset(d, r, 1); }
+    public void offsetRectIntoDescendantCoords(View d, android.graphics.Rect r) { lab$offset(d, r, -1); }
+    private void lab$offset(View d, android.graphics.Rect r, int sign) {
+        View v = d;
+        while (v != null && v != this) {
+            r.offset(sign * (v.getLeft() - v.getScrollX()), sign * (v.getTop() - v.getScrollY()));
+            ViewParent p = v.getParent(); if (!(p instanceof View)) throw new IllegalArgumentException("parameter must be a descendant of this view");
+            v = (View) p;
+        }
+        if (v == null) throw new IllegalArgumentException("parameter must be a descendant of this view");
+    }
     public void setMotionEventSplittingEnabled(boolean s) {}
     private android.animation.LayoutTransition lab$lt; public void setLayoutTransition(android.animation.LayoutTransition t) { lab$lt = t; } public android.animation.LayoutTransition getLayoutTransition() { return lab$lt; }
     public void setAddStatesFromChildren(boolean a) {}
@@ -258,5 +284,9 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         return MeasureSpec.makeMeasureSpec(resultSize, resultMode);
     }
     @Override protected abstract void onLayout(boolean changed, int l, int t, int r, int b);
+    public boolean requestSendAccessibilityEvent(View child, android.view.accessibility.AccessibilityEvent e) { return onRequestSendAccessibilityEvent(child, e); }
+    public boolean onRequestSendAccessibilityEvent(View child, android.view.accessibility.AccessibilityEvent e) { AccessibilityDelegate d = getAccessibilityDelegate(); return d == null || d.onRequestSendAccessibilityEvent(this, child, e); }
+    /** a child below drew differently; passes up so the window redraws */
+    public void onDescendantInvalidated(View child, View target) { if (getParent() instanceof ViewGroup) ((ViewGroup) getParent()).onDescendantInvalidated(this, target); }
     @Override void lab$dispatchVisibility(View changed, int v) { super.lab$dispatchVisibility(changed, v); for (int i = 0; i < getChildCount(); i++) getChildAt(i).lab$dispatchVisibility(changed, v); }
 }

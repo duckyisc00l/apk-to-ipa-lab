@@ -48,6 +48,40 @@ def attr_key(k):
     return k
 
 
+PATH_ARGS = {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "s": 4, "q": 4, "t": 2, "a": 7, "z": 0}
+PATH_NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+
+
+def clean_path(d):
+    """an Android pathData in a form any SVG reader takes, read as Android's PathParser reads it: numbers after a
+    close (z) are dropped (CairoSVG loops on them forever, growing until the machine runs out of memory), arc flags
+    may be written together ("a1,1 0 011,1"), a run that stops short of a whole set of numbers is left out"""
+    out, i, n = [], 0, len(d)
+    cmd, args = None, []
+    def flush():
+        if cmd is None: return
+        k = PATH_ARGS[cmd.lower()]
+        if k == 0: out.append(cmd); return
+        whole = len(args) - len(args) % k
+        if whole: out.append(cmd + " " + " ".join(args[:whole]))
+    while i < n:
+        c = d[i]
+        if c.isalpha():
+            flush()
+            if c.lower() in PATH_ARGS: cmd, args = c, []
+            else: cmd, args = None, []   # not a path command: skip it and its numbers
+            i += 1; continue
+        if c in " \t\r\n,": i += 1; continue
+        if cmd is not None and cmd.lower() == "a" and len(args) % 7 in (3, 4) and c in "01":
+            args.append(c); i += 1; continue
+        m = PATH_NUM.match(d, i)
+        if not m: i += 1; continue
+        if cmd is not None and cmd.lower() != "z": args.append(m.group(0))
+        i = m.end()
+    flush()
+    return " ".join(out)
+
+
 def tree(el):
     t = {"tag": el.tag.split("}")[-1] if el.tag.startswith("{") else el.tag, "attrs": {attr_key(k): v for k, v in el.attrib.items()}}
     kids = [tree(c) for c in el if isinstance(c.tag, str)]
@@ -152,13 +186,14 @@ class Builder:
             tr = tree(ET.parse(path).getroot()); self.walk_ids(tr)
             if tr["tag"] in ("vector", "animated-vector"):
                 png = self.vector_png(t, name, path, tr)
-                self.drawables[name] = ({"file": png, "d": 3, "vector": True, **({"animated": True} if tr["tag"] == "animated-vector" else {})}) if png else tr
+                ttint = getattr(self, "_vector_tint", None)
+                self.drawables[name] = ({"file": png, "d": 3, "vector": True, "tree": self.vector_tree(t, name, tr), **({"animated": True} if tr["tag"] == "animated-vector" else {}), **({"tint": ttint, "tintDefault": self.resolve_color(ttint) or "#de000000"} if ttint else {})}) if png else tr
             else:
                 self.drawables[name] = tr
         elif t in ("drawable", "mipmap") and ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
             rel = self.copy(path, f"res/{t}/{name}{'.png' if path.endswith('.9.png') else ext}", ninepatch=path.endswith(".9.png"))
             self.drawables[name] = {"file": rel, "d": dens if dens else 1}
-        elif t in ("menu", "anim", "animator", "xml", "interpolator", "transition", "navigation") and ext == ".xml":
+        elif t in ("menu", "anim", "animator", "xml", "interpolator", "transition", "navigation", "font") and ext == ".xml":
             try: tr = tree(ET.parse(path).getroot()); self.walk_ids(tr); self.xml[f"{t}/{name}"] = tr
             except ET.ParseError: self.files[f"{t}/{name}"] = self.copy(path, f"res/{t}/{os.path.basename(path)}")
         else:
@@ -167,6 +202,13 @@ class Builder:
     def walk_ids(self, t):
         for v in t.get("attrs", {}).values(): self.scan_refs(v)
         for k in t.get("children", []): self.walk_ids(k)
+
+    def vector_tree(self, t, name, tr):
+        """the vector's own XML, kept beside its picture for code that reads it (Compose's ImageVector.vectorResource,
+        getXml): a file of its own, read only when asked for, so start-up doesn't parse every icon"""
+        rel = f"res/vtree/{t}/{name}.json"; dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, "w", encoding="utf-8") as f: json.dump(tr, f, ensure_ascii=False, separators=(",", ":"))
+        return rel
 
     def copy(self, path, rel, ninepatch=False):
         dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -197,10 +239,27 @@ class Builder:
         vw, vh = num(a.get("android:viewportWidth")), num(a.get("android:viewportHeight"))
         w, h = num(a.get("android:width")), num(a.get("android:height"))
         tint = a.get("android:tint")
+        # a colour from the theme (?attr/colorControlNormal, ?attr/colorOnSurface) can't be drawn once at build time: the
+        # same icon is white on a dark toolbar and dark on a light list. Draw it white and let the runtime tint it from
+        # the theme of the context that loads it, when the whole icon is that one theme colour.
+        self._vector_tint = None
+        def pcols(node):
+            out = []
+            for k in node.get("children", []):
+                if k["tag"] == "group": out += pcols(k)
+                elif k["tag"] == "path":
+                    for at in ("android:fillColor", "android:strokeColor"):
+                        v = k["attrs"].get(at)
+                        if v and not str(v).startswith("#00") and str(v) not in ("@android:color/transparent",): out.append(str(v))
+            return out
+        if tint and str(tint).startswith("?"): self._vector_tint = str(tint)
+        elif not tint:
+            cs = set(pcols(tr))
+            if len(cs) == 1 and next(iter(cs)).startswith("?"): self._vector_tint = next(iter(cs))
         def col(c):
             if not c or not str(c).startswith("#"):
                 r = self.resolve_color(c)
-                if not r: return ("#000000", 0.87) if c and str(c).startswith("?") else ("none", 1)
+                if not r: return (("#ffffff", 1) if self._vector_tint else ("#000000", 0.87)) if c and str(c).startswith("?") else ("none", 1)
                 c = r
             c = c[1:]
             if len(c) == 3: c = "".join(x * 2 for x in c)
@@ -247,10 +306,12 @@ class Builder:
                     rule = "evenodd" if ka.get("android:fillType") in ("evenOdd", "1") else "nonzero"
                     d = ka.get("android:pathData", "")
                     if str(d).startswith("@string/"): d = self.values.get("string", {}).get(d[8:], "")
-                    out.append(f'<path d="{d}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
+                    out.append(f'<path d="{clean_path(str(d))}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
             return out
         body = "".join(paths(tr))
-        if tint:
+        if self._vector_tint:   # white, keeping each path's alpha; the runtime gives the colour
+            body = re.sub(r'(fill|stroke)="#[0-9a-fA-F]{6}"', r'\1="#ffffff"', body)
+        elif tint:
             tc, ta = col(tint)
             if tc != "none":
                 body = re.sub(r'(fill|stroke)="(#[0-9a-fA-F]{6}|url\(#g\d+\))"', lambda m: f'{m.group(1)}="{tc}"', body)
@@ -259,11 +320,17 @@ class Builder:
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * 3}" height="{h * 3}" viewBox="0 0 {vw} {vh}">{body}</svg>'
         rel = rel or f"res/{t}/{name}.png"; dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
         ow, oh = (px, px * h / w) if px else (w * 3, h * 3)
+        import signal
+        def too_long(*a): raise TimeoutError("took over 10 s")
+        alarm = hasattr(signal, "SIGALRM")
+        if alarm: old_h = signal.signal(signal.SIGALRM, too_long); signal.setitimer(signal.ITIMER_REAL, 10)
         try:
             cairosvg.svg2png(bytestring=svg.encode(), write_to=dst, output_width=max(1, int(ow)), output_height=max(1, int(oh)))
             return rel
         except Exception as e:
             self.notes.append(f"vector {name}: {e}"); return None
+        finally:
+            if alarm: signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, old_h)
 
     def color_list(self, name):
         """a colour state list from res/color*/name.xml (its last item is the default state); read once, kept"""
@@ -378,6 +445,45 @@ class Builder:
                 name = f.split(".")[0]
                 try: self.file_res(t, name, p, dens, api)
                 except ET.ParseError as e: self.notes.append(f"bad xml {p}: {e}")
+        # Android picks a resource from any folder that fits the device; a name that only exists for tablets, landscape
+        # or night (layout-sw600dp/now_playing.xml, an alias in values-land) would be missing here. Take the closest fit.
+        def fit(d):
+            q = qualifiers(d)[1]
+            if any(re.match(r"^([a-z]{2,3}|r[A-Z]{2}|b\+.*|mcc\d+|mnc\d+)$", x) for x in q): return 9   # another language or country
+            if "port" in q or "notnight" in q: return 0
+            m = [int(re.match(r"^(?:sw|w|h)(\d+)dp$", x).group(1)) for x in q if re.match(r"^(?:sw|w|h)\d+dp$", x)]
+            if m: return 1 + min(m) / 10000.0
+            if "land" in q: return 3
+            if "night" in q: return 4
+            return 5
+        rest = sorted((fit(d), d) for d in folders if not keep(qualifiers(d)[1])[0])
+        filled = 0
+        for f_, d in rest:
+            t, quals = qualifiers(d)
+            if t == "values":
+                if f_ >= 9: continue
+                before = {(tt, n) for tt, m in self.values.items() if isinstance(m, dict) for n in m}
+                saved = {tt: dict(m) for tt, m in self.values.items() if isinstance(m, dict)}; saved_styles = dict(self.styles)
+                for f in sorted(os.listdir(os.path.join(resdir, d))):
+                    if f.endswith(".xml") and f != "public.xml": self.values_file(os.path.join(resdir, d, f), 0)
+                # keep only names nothing else defined
+                for tt, m in list(self.values.items()):
+                    if not isinstance(m, dict): continue
+                    for n in list(m):
+                        if (tt, n) in before: m[n] = saved[tt][n]
+                        else: filled += 1
+                for n in list(self.styles):
+                    if n in saved_styles: self.styles[n] = saved_styles[n]
+                continue
+            for f in sorted(os.listdir(os.path.join(resdir, d))):
+                p = os.path.join(resdir, d, f)
+                if os.path.isdir(p): continue
+                name = f.split(".")[0]
+                if (t, name) in self.best: continue
+                dens = next((DENS[x] for x in quals if x in DENS), None)
+                try: self.file_res(t, name, p, dens, -1); filled += 1
+                except ET.ParseError as e: self.notes.append(f"bad xml {p}: {e}")
+        if filled: self.notes.append(f"{filled} resources only in other folders (tablet, landscape, night...) taken from the closest fit")
         # colour selectors live in drawables (res/color/*.xml) so values.color lookups can fall back to them
         return have_public
 
@@ -404,7 +510,7 @@ class Builder:
             m["application"] = full(app.get(NS_A + "name"))
             m["label"] = app.get(NS_A + "label"); m["theme"] = app.get(NS_A + "theme"); m["themeParents"] = chain(app.get(NS_A + "theme"))
             m["icon"] = app.get(NS_A + "icon") or app.get(NS_A + "roundIcon")
-            acts, launcher, receivers, meta, components = {}, None, {}, {}, {}
+            acts, launcher, receivers, meta, components, links = {}, None, {}, {}, {}, []
             for el in app:
                 tag = el.tag; nm = el.get(NS_A + "name")
                 if tag == "meta-data" and nm: meta[nm] = el.get(NS_A + "value") if el.get(NS_A + "resource") is None else {"r": el.get(NS_A + "resource")}
@@ -416,6 +522,9 @@ class Builder:
                     for f in el.findall("intent-filter"):
                         a = [x.get(NS_A + "name") for x in f.findall("action")]; c = [x.get(NS_A + "name") for x in f.findall("category")]
                         if "android.intent.action.MAIN" in a and "android.intent.category.LAUNCHER" in c and launcher is None: launcher = cls
+                        elif a:   # links other apps can open this app with (custom URL schemes, shared files): lab.droid.links + Info.plist
+                            d = [{k: x.get(NS_A + k) for k in ("scheme", "host", "pathPrefix", "mimeType") if x.get(NS_A + k)} for x in f.findall("data")]
+                            links.append({"activity": cls, "actions": a, "categories": c, "data": d})
                 if tag == "receiver":
                     receivers[full(nm)] = [x.get(NS_A + "name") for f in el.findall("intent-filter") for x in f.findall("action")]
                 if tag in ("activity", "service", "receiver", "provider") and nm:
@@ -434,7 +543,11 @@ class Builder:
             orient = {"portrait": 1, "landscape": 0, "sensorPortrait": 7, "sensorLandscape": 6, "reverseLandscape": 8, "reversePortrait": 9, "userPortrait": 12, "userLandscape": 11}
             for a in acts.values():
                 if "orientation" in a: a["orientation"] = str(orient.get(a["orientation"], a["orientation"]))
-            m.update(activities=acts, launcher=launcher or (next(iter(acts)) if acts else None), receivers=receivers, metaData=meta, components=components)
+            m.update(activities=acts, launcher=launcher or (next(iter(acts)) if acts else None), receivers=receivers, metaData=meta, components=components, links=links)
+        m["permissions"] = sorted({x.get(NS_A + "name") for x in root.findall("uses-permission") + root.findall("uses-permission-sdk-23") if x.get(NS_A + "name")})
+        m["features"] = sorted({x.get(NS_A + "name") for x in root.findall("uses-feature") if x.get(NS_A + "name")})
+        gles = [x.get(NS_A + "glEsVersion") for x in root.findall("uses-feature") if x.get(NS_A + "glEsVersion")]
+        if gles: m["glEsVersion"] = gles[0]
         yml = os.path.join(self.src, "apktool.yml")
         if os.path.exists(yml):
             y = open(yml, encoding="utf-8", errors="replace").read()

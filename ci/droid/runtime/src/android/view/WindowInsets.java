@@ -40,7 +40,7 @@ public final class WindowInsets {
     public static final class Type {
         public static int statusBars() { return 1; } public static int navigationBars() { return 2; } public static int captionBar() { return 4; } public static int ime() { return 8; }
         public static int systemGestures() { return 16; } public static int mandatorySystemGestures() { return 32; } public static int tappableElement() { return 64; } public static int displayCutout() { return 128; }
-        public static int systemBars() { return 7; }
+        public static int systemBars() { return 7; } public static int systemOverlays() { return 256; }
     }
-    public static final class Builder { public Builder() {} public Builder(WindowInsets w) {} public Builder setInsets(int t, Insets i) { return this; } public Builder setSystemWindowInsets(Insets i) { return this; } public WindowInsets build() { return new WindowInsets(); } }
+    public static final class Builder { public Builder() {} public Builder(WindowInsets w) {} public Builder setInsets(int t, Insets i) { return this; } public Builder setSystemWindowInsets(Insets i) { return this; } public Builder setStableInsets(Insets i) { return this; } public Builder setTappableElementInsets(Insets i) { return this; } public Builder setSystemGestureInsets(Insets i) { return this; } public Builder setMandatorySystemGestureInsets(Insets i) { return this; } public Builder setInsetsIgnoringVisibility(int t, Insets i) { return this; } public Builder setVisible(int t, boolean v) { return this; } public Builder setDisplayCutout(DisplayCutout c) { return this; } public Builder setPrivacyIndicatorBounds(android.graphics.Rect r) { return this; } public WindowInsets build() { return new WindowInsets(); } }
 }

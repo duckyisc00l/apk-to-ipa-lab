@@ -33,10 +33,10 @@ public class EditText extends TextView {
         }});
     }
     @Override public Editable getText() { return (Editable) mText; }
-    public void setSelection(int start, int stop) {}
-    public void setSelection(int index) {}
-    public void selectAll() {}
-    public void extendSelection(int index) {}
+    public void setSelection(int start, int stop) { CharSequence t = getText(); if (t instanceof android.text.Spannable) android.text.Selection.setSelection((android.text.Spannable) t, start, stop); }
+    public void setSelection(int index) { setSelection(index, index); }
+    public void selectAll() { setSelection(0, getText().length()); }
+    public void extendSelection(int index) { CharSequence t = getText(); if (t instanceof android.text.Spannable) android.text.Selection.extendSelection((android.text.Spannable) t, index); }
     @Override protected boolean lab$focus() { nv().setEnabled(true); lab$requestKeyboard(); return true; }
     void lab$requestKeyboard() { Droid.log("droid: focus " + this); }
     @Override public boolean onCheckIsTextEditor() { return true; }

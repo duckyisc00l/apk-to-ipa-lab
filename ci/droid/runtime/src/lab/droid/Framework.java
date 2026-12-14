@@ -21,11 +21,32 @@ public final class Framework {
     }
 
     /** the id of android.R.<type>.<name> (from the android.jar table, else made up so lookups by name still agree) */
+    /** values of the platform's own resources that apps read by id or by name (getIdentifier(..., "android")): the
+     *  ones Android's framework-res gives every app, at a phone's usual values */
+    static final java.util.Map<String, String> VALUES = new java.util.HashMap<String, String>();
+    static {
+        String[] v = {
+            "integer/config_shortAnimTime", "200", "integer/config_mediumAnimTime", "400", "integer/config_longAnimTime", "500",
+            "integer/config_lowBatteryWarningLevel", "15", "integer/config_criticalBatteryWarningLevel", "5", "integer/config_lowBatteryCloseWarningBump", "5",
+            "integer/config_activityShortDur", "150", "integer/config_activityDefaultDur", "220",
+            "bool/config_showNavigationBar", "false", "bool/config_automatic_brightness_available", "true", "bool/config_enableMultiUserUI", "false",
+            "bool/config_voice_capable", "false", "bool/config_sms_capable", "false",
+            // the app's window here already sits between the status bar and the home indicator, so nothing needs padding for them
+            "dimen/status_bar_height", "0dp", "dimen/navigation_bar_height", "0dp", "dimen/navigation_bar_width", "0dp", "dimen/navigation_bar_height_landscape", "0dp",
+            "dimen/app_icon_size", "48dp", "dimen/thumbnail_width", "192dp", "dimen/thumbnail_height", "192dp",
+            "dimen/notification_large_icon_width", "64dp", "dimen/notification_large_icon_height", "64dp",
+            "dimen/dialog_min_width_major", "65%", "dimen/dialog_min_width_minor", "95%",
+        };
+        for (int i = 0; i < v.length; i += 2) VALUES.put(v[i], v[i + 1]);
+    }
+    /** the value of a platform resource by id, or null */
+    public static String value(int id) { String n = name(id); return n == null ? null : VALUES.get(n); }
+
     public static int id(String type, String name) {
         String want = type + "/" + name;
         for (java.util.Map.Entry<String, Object> e : Res.map(Droid.res.xml.get("android")).entrySet()) if (want.equals(e.getValue())) return Integer.parseInt(e.getKey());
         for (java.util.Map.Entry<Integer, String> e : LOCAL.entrySet()) if (want.equals(e.getValue())) return e.getKey();
-        if (!type.equals("id")) return 0;   // like Android: an unknown name has no id (ids are made up so views can carry them)
+        if (!type.equals("id") && !VALUES.containsKey(want)) return 0;   // like Android: an unknown name has no id (ids are made up so views can carry them)
         int id = 0x7d010000 + (want.hashCode() & 0xffff);
         LOCAL.put(id, want);
         return id;

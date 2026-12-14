@@ -1,5 +1,6 @@
 package android.graphics;
 
 public class PorterDuffXfermode extends Xfermode {
-    public PorterDuffXfermode(PorterDuff.Mode mode) {}
+    final PorterDuff.Mode lab$mode;
+    public PorterDuffXfermode(PorterDuff.Mode mode) { lab$mode = mode; }
 }

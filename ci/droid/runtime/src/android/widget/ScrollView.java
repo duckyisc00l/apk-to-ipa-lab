@@ -54,5 +54,5 @@ public class ScrollView extends FrameLayout {
     public int getMaxScrollAmount() { return getHeight() / 2; }
     @Override public void addView(View child) { if (getChildCount() > 0) throw new IllegalStateException("ScrollView can host only one direct child"); super.addView(child); }
     @Override public void addView(View child, int index, ViewGroup.LayoutParams p) { if (getChildCount() > 0) throw new IllegalStateException("ScrollView can host only one direct child"); super.addView(child, index, p); }
-    @Override protected ViewGroup.LayoutParams generateDefaultLayoutParams() { return new FrameLayout.LayoutParams(-1, -2); }
+    @Override protected FrameLayout.LayoutParams generateDefaultLayoutParams() { return new FrameLayout.LayoutParams(-1, -2); }
 }

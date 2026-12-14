@@ -5,7 +5,7 @@ public class Surface {
     public android.view.View lab$view;
     /** for translated native code (ANativeWindow_fromSurface): the handle of a GPU layer over the view, or 0 */
     public long lab$nativeLayer() {
-        lab.droid.gl.GlPlatform p = lab.droid.gl.GlPlatform.Holder.platform;
+        lab.droid.Extras p = lab.droid.Extras.Holder.extras;
         return p == null || lab$view == null ? 0 : p.nativeLayer(lab$view);
     }
     public static final int ROTATION_0 = 0, ROTATION_90 = 1, ROTATION_180 = 2, ROTATION_270 = 3;

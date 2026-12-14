@@ -21,7 +21,7 @@ public class TextView extends View {
     private CharSequence mHint;
     private int mTextColor, mHintColor = 0x61000000, mGravity = Gravity.TOP | Gravity.START, mMaxLines = Integer.MAX_VALUE, mInputType = InputType.TYPE_CLASS_TEXT, mImeOptions, mPaintFlags;
     private float mTextSizePx;
-    private boolean mBold, mAllCaps, mSingleLine;
+    private boolean mAllCaps, mSingleLine;
     private Typeface mTypeface = Typeface.DEFAULT;
     private ColorStateList mColors;
     private final ArrayList<TextWatcher> mWatchers = new ArrayList<TextWatcher>();
@@ -39,7 +39,9 @@ public class TextView extends View {
     public TextView(Context c, AttributeSet a, int s) { this(c, a, s, 0); }
     public TextView(Context c, AttributeSet a, int s, int r) {
         super(c, a, s, r);
-        mTextColor = Droid.res.colorOf(Droid.res.themeAttr("textColorPrimary"));
+        // colours from the theme are the context's: a dark toolbar's theme makes its title white
+        String th = c == null ? null : c.getTheme().lab$style;
+        mTextColor = lab.droid.Drawables.themeColor("?android:attr/textColorPrimary", th);
         if (mTextColor == 0) mTextColor = 0xDE000000;
         mTextSizePx = lab$defaultSizeSp() * Droid.res.density();
         lab$defaults();
@@ -51,17 +53,15 @@ public class TextView extends View {
             String ov = c == null ? null : android.content.res.Resources.lab$overlayOf(c.getTheme());
             if (ov != null) Droid.res.overlay = ov;
             try {
-                if (at.has("textColor")) { mTextColor = at.color("textColor", mTextColor); }
+                if (at.has("textColor")) { String tv = at.get("textColor"); mTextColor = tv != null && tv.startsWith("?") ? lab.droid.Drawables.themeColor(tv, th) : at.color("textColor", mTextColor); }
                 if (at.has("textColorHint")) mHintColor = at.color("textColorHint", mHintColor);
             } finally { if (ov != null) Droid.res.overlay = null; }
             Object st = at.resolved("textStyle");
-            if (st != null) { String s1 = st.toString(); mBold = s1.contains("bold") || s1.equals("1") || s1.equals("3"); }
-            Object ff = at.resolved("fontFamily");
-            if (ff != null && ff.toString().contains("medium")) mBold = true;
+            lab$applyFont(at.get("fontFamily"), st == null ? null : st.toString(), at.resolved("textFontWeight"));
             if (at.has("gravity")) mGravity = Gravity.lab$parse(at.get("gravity"), mGravity);
             {
                 String[][] keys = { {"drawableLeft", "drawableStart", "drawableLeftCompat", "drawableStartCompat"}, {"drawableTop", "drawableTopCompat"}, {"drawableRight", "drawableEnd", "drawableRightCompat", "drawableEndCompat"}, {"drawableBottom", "drawableBottomCompat"} };
-                for (int i = 0; i < 4; i++) for (String k : keys[i]) { String v = at.get(k); if (v != null && !"@null".equals(v)) { Drawable d = lab.droid.Drawables.from(v); if (d != null) { mCompound[i] = d; break; } } }
+                for (int i = 0; i < 4; i++) for (String k : keys[i]) { String v = at.get(k); if (v != null && !"@null".equals(v)) { Drawable d = lab.droid.Drawables.from(v, getContext().getTheme().lab$style); if (d != null) { mCompound[i] = d; break; } } }
                 if (at.has("drawablePadding")) mCompoundPadding = Math.round(at.dimen("drawablePadding", 0));
             }
             if (at.has("maxLines")) mMaxLines = at.integer("maxLines", mMaxLines);
@@ -72,8 +72,10 @@ public class TextView extends View {
             if (at.has("maxLength")) mFilters = new InputFilter[] { new InputFilter.LengthFilter(at.integer("maxLength", Integer.MAX_VALUE)) };
             if (at.has("maxWidth")) mMaxWidth = Math.round(at.dimen("maxWidth", 0));
             if (at.has("hint")) mHint = at.text("hint");
+            if (at.has("autoLink")) mAutoLink = lab$autoLinkMask(at.resolved("autoLink").toString());
+            if (at.has("linksClickable")) mLinksClickable = at.bool("linksClickable", true);
             String t = at.text("text");
-            if (t != null) mText = lab$wrap(t);
+            if (t != null) mText = lab$wrap(lab$autoLink(t));
         }
         mText = lab$wrap(mText);
         mPaint.setTextSize(mTextSizePx);
@@ -82,6 +84,15 @@ public class TextView extends View {
     /** subclass hook for widget defaults applied before the layout's own attributes */
     protected void lab$defaults() {}
     protected CharSequence lab$wrap(CharSequence t) { return t == null ? "" : t; }
+    static int lab$autoLinkMask(String s) {
+        if (s.length() > 0 && (Character.isDigit(s.charAt(0)) || s.startsWith("0x"))) return Res.parseInt(s);
+        int m = 0;
+        for (String p : s.split("\\|")) {
+            p = p.trim();
+            if (p.equals("web")) m |= 1; else if (p.equals("email")) m |= 2; else if (p.equals("phone")) m |= 4; else if (p.equals("map")) m |= 8; else if (p.equals("all")) m |= 15;
+        }
+        return m;
+    }
     static int lab$inputType(String s) {
         if (Character.isDigit(s.charAt(0)) || s.startsWith("0x")) return Res.parseInt(s);
         int t = 0;
@@ -111,7 +122,7 @@ public class TextView extends View {
         if (mHint != null) n.setHint(mHint.toString(), mHintColor);
         n.setInputType(mInputType);
     }
-    void lab$pushStyle() { if (lab$hasNative()) nv().setTextStyle(lab$currentColor(), mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), mGravity, mMaxLines); }
+    void lab$pushStyle() { if (lab$hasNative()) nv().setTextStyle(lab$currentColor(), mTextSizePx, lab$font(), mGravity, mMaxLines); }
     int lab$currentColor() { return mColors != null ? mColors.getColorForState(getDrawableState(), mTextColor) : mTextColor; }
     void lab$pushText() { if (lab$hasNative() && !lab$fromNative) nv().setText(lab$display()); }
     String lab$display() { String s = mText == null ? "" : mText.toString(); return mAllCaps ? s.toUpperCase() : s; }
@@ -125,8 +136,9 @@ public class TextView extends View {
         CharSequence old = mText;
         boolean same = old != null && old.toString().equals(text.toString());
         for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.beforeTextChanged(old, 0, old.length(), text.length());
-        mText = lab$wrap(text);
+        mText = lab$wrap(lab$autoLink(text));
         lab$pushText();
+        lab$wireTouch();
         for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.onTextChanged(mText, 0, old.length(), mText.length());
         if (!mWatchers.isEmpty() && mText instanceof Editable) for (TextWatcher w : new ArrayList<TextWatcher>(mWatchers)) w.afterTextChanged((Editable) mText);
         if (!same) requestLayout();
@@ -135,6 +147,9 @@ public class TextView extends View {
     public final void setText(int resid, BufferType type) { setText(getContext().getResources().getText(resid), type); }
     public final void setText(char[] text, int start, int len) { setText(new String(text, start, len)); }
     public CharSequence getText() { return mText; }
+    /** the text as Editable when it is (EditText, or setText with BufferType.EDITABLE), otherwise null as on Android */
+    public android.text.Editable getEditableText() { return mText instanceof android.text.Editable ? (android.text.Editable) mText : null; }
+    public android.text.TextDirectionHeuristic getTextDirectionHeuristic() { return getLayoutDirection() == LAYOUT_DIRECTION_RTL ? android.text.TextDirectionHeuristics.FIRSTSTRONG_RTL : android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR; }
     public int length() { return mText.length(); }
     public final void append(CharSequence t) { setText(mText.toString() + t); }
     public void append(CharSequence t, int s, int e) { append(t.subSequence(s, e)); }
@@ -176,8 +191,21 @@ public class TextView extends View {
     public final ColorStateList getHintTextColors() { return ColorStateList.valueOf(mHintColor); }
     public void setLinkTextColor(int c) {}
     public void setHighlightColor(int c) {}
-    public void setTypeface(Typeface tf) { if (tf == mTypeface) return; mTypeface = tf; lab$pushStyle(); requestLayout(); }
-    public void setTypeface(Typeface tf, int style) { mTypeface = tf; mBold = (style & Typeface.BOLD) != 0; lab$pushStyle(); requestLayout(); }
+    public void setTypeface(Typeface tf) { if (tf == mTypeface) return; mTypeface = tf; mPaint.setTypeface(tf); lab$pushStyle(); requestLayout(); }
+    public void setTypeface(Typeface tf, int style) { setTypeface(style > 0 ? Typeface.create(tf, style) : tf != null ? tf : Typeface.DEFAULT); }
+    /** the font every text call carries */
+    private int lab$font() { return mTypeface == null ? 0 : mTypeface.lab$font(); }
+    /** fontFamily (a name, @font/..., ?attr/...), textStyle and textFontWeight, folded into the typeface as Android does */
+    private void lab$applyFont(String family, String style, Object weight) {
+        Typeface tf = lab.droid.Fonts.typeface(family);
+        int st = 0;
+        if (style != null) { String l = style.toLowerCase(); if (l.contains("bold") || l.equals("1") || l.equals("3")) st |= Typeface.BOLD; if (l.contains("italic") || l.equals("2") || l.equals("3")) st |= Typeface.ITALIC; }
+        int w = -1; if (weight != null) try { w = Integer.parseInt(weight.toString().trim()); } catch (NumberFormatException e) {}
+        if (tf == null && st == 0 && w <= 0) return;
+        Typeface base = tf != null ? tf : mTypeface;
+        Typeface r = w > 0 ? Typeface.create(base, w, (st & Typeface.ITALIC) != 0) : st != 0 ? Typeface.create(base, st) : base;
+        mTypeface = r; mPaint.setTypeface(r);
+    }
     public Typeface getTypeface() { return mTypeface; }
     public void setGravity(int g) { mGravity = g; lab$pushStyle(); }
     public int getGravity() { return mGravity; }
@@ -189,6 +217,10 @@ public class TextView extends View {
     public void setSingleLine(boolean s) { mSingleLine = s; setMaxLines(s ? 1 : Integer.MAX_VALUE); }
     public void setMaxWidth(int w) { mMaxWidth = w; requestLayout(); }
     public void setMinWidth(int w) { setMinimumWidth(w); }
+    public int getMinWidth() { return getMinimumWidth(); }
+    private int mMarquee = 3;
+    public void setMarqueeRepeatLimit(int n) { mMarquee = n; }
+    public int getMarqueeRepeatLimit() { return mMarquee; }
     public void setMaxHeight(int h) {}
     public void setMinHeight(int h) { setMinimumHeight(h); }
     public void setEms(int e) {}
@@ -198,14 +230,22 @@ public class TextView extends View {
     public void setAllCaps(boolean c) { if (c == mAllCaps) return; mAllCaps = c; lab$pushText(); requestLayout(); }
     public boolean isAllCaps() { return mAllCaps; }
     public void setLineSpacing(float add, float mult) {}
-    public void setLetterSpacing(float s) {}
+    public void setLetterSpacing(float s) { if (s == mPaint.getLetterSpacing()) return; mPaint.setLetterSpacing(s); requestLayout(); }
+    public float getLetterSpacing() { return mPaint.getLetterSpacing(); }
+    private android.graphics.drawable.Drawable lab$cursor;
+    /** the caret is the iPhone's own, tinted to the text colour; this is the drawable apps read and tint */
+    public android.graphics.drawable.Drawable getTextCursorDrawable() { if (lab$cursor == null) lab$cursor = new android.graphics.drawable.ColorDrawable(getCurrentTextColor()); return lab$cursor; }
+    public void setTextCursorDrawable(android.graphics.drawable.Drawable d) { lab$cursor = d; }
+    public void setTextCursorDrawable(int res) { lab$cursor = res == 0 ? null : getContext().getDrawable(res); }
     public void setTextScaleX(float s) {}
     public void setShadowLayer(float r, float dx, float dy, int c) {}
     public void setIncludeFontPadding(boolean i) {}
     public void setTextIsSelectable(boolean s) {}
     public void setHorizontallyScrolling(boolean h) {}
     public void setCursorVisible(boolean v) {}
-    public void setMovementMethod(MovementMethod m) {}
+    private MovementMethod lab$movement;
+    public void setMovementMethod(MovementMethod m) { lab$movement = m; lab$wireTouch(); }
+    public final MovementMethod getMovementMethod() { return lab$movement; }
     private android.text.Editable.Factory lab$editableFactory = android.text.Editable.Factory.getInstance();
     private android.text.Spannable.Factory lab$spannableFactory = android.text.Spannable.Factory.getInstance();
     public final void setEditableFactory(android.text.Editable.Factory f) { if (f != null) lab$editableFactory = f; }
@@ -215,16 +255,47 @@ public class TextView extends View {
     private TransformationMethod mTransformation;
     public final TransformationMethod getTransformationMethod() { return mTransformation; }
     public void setTransformationMethod(TransformationMethod m) { mTransformation = m; if (m instanceof PasswordTransformationMethod) setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD); else if (m == null && (mInputType & InputType.TYPE_TEXT_VARIATION_PASSWORD) != 0) setInputType(InputType.TYPE_CLASS_TEXT); }
-    public void setAutoLinkMask(int m) {}
-    public void setLinksClickable(boolean c) {}
+    private int mAutoLink; private boolean mLinksClickable = true;
+    public void setAutoLinkMask(int m) { mAutoLink = m; }
+    public final int getAutoLinkMask() { return mAutoLink; }
+    public final void setLinksClickable(boolean c) { mLinksClickable = c; }
+    public final boolean getLinksClickable() { return mLinksClickable; }
+    /** lab: autoLink text gets its links found as it is set, as Android does in setText */
+    private CharSequence lab$autoLink(CharSequence text) {
+        if (mAutoLink == 0 || text == null || text.length() == 0) return text;
+        android.text.Spannable s = text instanceof android.text.Spannable ? (android.text.Spannable) text : new android.text.SpannableString(text);
+        if (android.text.util.Linkify.addLinks(s, mAutoLink)) {
+            if (mLinksClickable && !(lab$movement instanceof android.text.method.LinkMovementMethod)) setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
+            return s;
+        }
+        return text;
+    }
+    /** lab: a tap on a link reaches its span (Android's TextView hands touches to its movement method) */
+    @Override protected boolean lab$wantsTouch() { return lab$movement instanceof android.text.method.BaseMovementMethod && mText instanceof android.text.Spanned && ((android.text.Spanned) mText).getSpans(0, mText.length(), android.text.style.ClickableSpan.class).length > 0; }
+    @Override public boolean onTouchEvent(MotionEvent e) {
+        boolean handled = super.onTouchEvent(e);
+        if (lab$movement instanceof android.text.method.BaseMovementMethod && mText instanceof android.text.Spannable && isEnabled())
+            handled |= ((android.text.method.BaseMovementMethod) lab$movement).onTouchEvent(this, (android.text.Spannable) mText, e);
+        return handled;
+    }
     public void setFreezesText(boolean f) {}
     public void setBreakStrategy(int s) {}
+    private int lab$lbStyle, lab$lbWordStyle;
+    public void setLineBreakStyle(int s) { lab$lbStyle = s; } public int getLineBreakStyle() { return lab$lbStyle; }
+    public void setLineBreakWordStyle(int s) { lab$lbWordStyle = s; } public int getLineBreakWordStyle() { return lab$lbWordStyle; }
     public void setHyphenationFrequency(int f) {}
     public void setJustificationMode(int m) {}
     public void setTextLocale(java.util.Locale l) {}
     public void setElegantTextHeight(boolean e) {}
     public void setFontFeatureSettings(String s) {}
     public void setAutoSizeTextTypeWithDefaults(int t) {}
+    public int getAutoSizeTextType() { return 0; }
+    public int getAutoSizeStepGranularity() { return -1; }
+    public int getAutoSizeMinTextSize() { return -1; }
+    public int getAutoSizeMaxTextSize() { return -1; }
+    public int[] getAutoSizeTextAvailableSizes() { return new int[0]; }
+    public void setAutoSizeTextTypeUniformWithPresetSizes(int[] sizes, int unit) {}
+    /** text is kept in a SpannableStringBuilder here whatever the factory would build */
     public void setAutoSizeTextTypeUniformWithConfiguration(int a, int b, int c, int u) {}
     public void setTextAppearance(int resId) { setTextAppearance(getContext(), resId); }
     public void setTextAppearance(Context c, int resId) {
@@ -232,8 +303,11 @@ public class TextView extends View {
         Map<String, Object> items = new LinkedHashMap<String, Object>(); Droid.res.styleItems(n[1], items, 0);
         Object v;
         if ((v = items.get("android:textSize")) != null) { mTextSizePx = Droid.res.dimen(v); mPaint.setTextSize(mTextSizePx); }
-        if ((v = items.get("android:textColor")) != null) mTextColor = Droid.res.colorOf(v);
-        if ((v = items.get("android:textStyle")) != null) mBold = v.toString().contains("bold");
+        // ?android:textColorPrimary is white in a dark toolbar's theme and dark elsewhere: resolve it in the context's theme
+        if ((v = items.get("android:textColor")) != null) { Context tc = c != null ? c : getContext(); mTextColor = lab.droid.Drawables.themeColor(v.toString(), tc == null ? null : tc.getTheme().lab$style); }
+        Object fam = items.get("android:fontFamily"); if (fam == null) fam = items.get("fontFamily");
+        Object st = items.get("android:textStyle");
+        lab$applyFont(fam == null ? null : fam.toString(), st == null ? null : st.toString(), items.get("android:textFontWeight"));
         lab$pushStyle(); requestLayout();
     }
     public int getPaintFlags() { return mPaintFlags; }
@@ -246,7 +320,46 @@ public class TextView extends View {
     public void setLineHeight(int unit, float size) { setLineHeight(Math.round(TypedValue.applyDimension(unit, size, getResources().getDisplayMetrics()))); }
     /** the text's layout from the last measure (line count and widths from the platform's own text measuring) */
     private android.text.Layout mLabLayout;
-    public android.text.Layout getLayout() { return mLabLayout; }
+
+    // ---- text measuring, remembered: a long text is measured once per (text, size, width, lines), not on every pass ----
+    private final String[] lab$mS = new String[6]; private final float[] lab$mSize = new float[6]; private final int[] lab$mFont = new int[6];
+    private final int[] lab$mW = new int[6], lab$mLines = new int[6]; private final float[][] lab$mR = new float[6][]; private int lab$mNext;
+    private float[] lab$measure(String text, float size, int font, int w, int lines) {
+        for (int i = 0; i < 6; i++) {
+            String k = lab$mS[i];
+            if (k != null && lab$mW[i] == w && lab$mLines[i] == lines && lab$mSize[i] == size && lab$mFont[i] == font && (k == text || k.equals(text))) return lab$mR[i];
+        }
+        float[] r = Droid.be.measureText(text, size, font, w, lines);
+        int i = lab$mNext; lab$mNext = i == 5 ? 0 : i + 1;
+        lab$mS[i] = text; lab$mSize[i] = size; lab$mFont[i] = font; lab$mW[i] = w; lab$mLines[i] = lines; lab$mR[i] = r;
+        return r;
+    }
+    private String lab$layoutS; private int lab$layoutW = -1; private float lab$layoutSize;
+    // Android has a layout once the view is measured; some apps ask sooner (from a post or a text watcher), so make
+    // one for the current width (or the unwrapped text) rather than hand back null
+    public android.text.Layout getLayout() {
+        // text or size changed since the last measure: Android remakes its layout at once, so do the same
+        if (mLabLayout != null && (lab$layoutSize != mTextSizePx || (lab$layoutS != null && !lab$layoutS.equals(lab$display())))) { mLabLayout = null; lab$layoutS = null; }
+        if (mLabLayout == null) {
+            if (lab$layoutS != null) lab$makeLayout(lab$layoutS, lab$layoutW);
+            else { int lw = getWidth() - getPaddingLeft() - getPaddingRight(); lab$makeLayout(lab$display(), lw > 0 ? lw : 100000); }
+        }
+        return mLabLayout;
+    }
+    /** the layout Android would have made for this width */
+    private void lab$makeLayout(String s, int lw) {
+        int bold = lab$font();
+        lw = Math.max(1, lw);
+        float[] full = lab$measure(s, mTextSizePx, bold, lw, mMaxLines);
+        float[] one = lab$measure("X", mTextSizePx, bold, 100000, 1);
+        int lineH = Math.max(1, (int) Math.ceil(one[1]));
+        int lines = Math.max(1, Math.round(full[1] / lineH));
+        float[] unwrapped = lines > 1 ? lab$measure(s, mTextSizePx, bold, 100000, 1) : full;
+        float first = Math.min(lw, lines > 1 ? lw : full[0]);
+        float rest = lines > 1 ? Math.min(lw, Math.max(0, unwrapped[0] - lw * (lines - 1))) : first;
+        mLabLayout = new LabLayout(s, lw, lines, lineH, first, lines > 1 ? Math.max(rest, 1) : first);
+        lab$layoutS = s; lab$layoutW = lw; lab$layoutSize = mTextSizePx;
+    }
     private static final class LabLayout extends android.text.Layout {
         final CharSequence text; final int width, lines, lineH; final float[] lineW; final int[] starts;
         LabLayout(CharSequence text, int width, int lines, int lineH, float firstW, float restW) {
@@ -302,7 +415,7 @@ public class TextView extends View {
             else if (i == 1) { x = pl + (w - pl - pr - dw) / 2; y = pt; }
             else { x = pl + (w - pl - pr - dw) / 2; y = h - pb - dh; }
             if (lab$compoundViews[i] == null) { lab$compoundViews[i] = Droid.be.create("image", null); nv().add(lab$compoundViews[i]); }
-            lab$compoundViews[i].setImageTint(bg.tint); lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */);
+            lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */, bg.tint);
             lab$compoundViews[i].setFrame(x, y, dw, dh);
         }
     }
@@ -310,7 +423,7 @@ public class TextView extends View {
     public void setCompoundDrawablesRelative(Drawable s, Drawable t, Drawable e, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(s, t, e, b); }
     public Drawable[] getCompoundDrawables() { return mCompound; }
     public Drawable[] getCompoundDrawablesRelative() { return mCompound; }
-    public void setCompoundDrawablePadding(int p) { mCompoundPadding = p; }
+    public void setCompoundDrawablePadding(int p) { if (p == mCompoundPadding) return; mCompoundPadding = p; requestLayout(); }
     public int getCompoundDrawablePadding() { return mCompoundPadding; }
     public void setCompoundDrawableTintList(ColorStateList t) {}
     private int lab$cw(int i) { Drawable d = mCompound[i]; if (d == null) return 0; int w = d.getBounds().width(); return w > 0 ? w : Math.max(0, d.getIntrinsicWidth()); }
@@ -339,14 +452,13 @@ public class TextView extends View {
     }
     public void onEditorAction(int code) { lab$editorAction(); }
     public boolean isInputMethodTarget() { return false; }
-    public int getSelectionStart() { return mText.length(); }
-    public int getSelectionEnd() { return mText.length(); }
-    public boolean hasSelection() { return false; }
+    public int getSelectionStart() { int s = android.text.Selection.getSelectionStart(mText); return s < 0 ? mText.length() : s; }
+    public int getSelectionEnd() { int s = android.text.Selection.getSelectionEnd(mText); return s < 0 ? mText.length() : s; }
+    public boolean hasSelection() { return getSelectionStart() != getSelectionEnd(); }
     public boolean didTouchFocusSelect() { return false; }
     public void setSelectAllOnFocus(boolean s) {}
     public void setShowSoftInputOnFocus(boolean s) {}
     public void setTextSelectHandle(int r) {}
-    public void setTextCursorDrawable(int r) {}
     public void beginBatchEdit() {}
     public void endBatchEdit() {}
 
@@ -359,7 +471,7 @@ public class TextView extends View {
         String s = lab$display();
         if (s.length() == 0 && mHint != null) s = mHint.toString();
         if (s.length() == 0) s = " ";
-        float[] m = Droid.be.measureText(s, mTextSizePx, mBold || (mTypeface != null && mTypeface.isBold()), avail, mMaxLines);
+        float[] m = lab$measure(s, mTextSizePx, lab$font(), avail, mMaxLines);
         int w = (int) Math.ceil(m[0]) + padH, h = (int) Math.ceil(m[1]) + padV;
         {
             // compound drawables sit beside / above the text, as Android adds them to the size
@@ -377,21 +489,9 @@ public class TextView extends View {
         else { w = Math.max(w, getSuggestedMinimumWidth()); if (wMode == MeasureSpec.AT_MOST) w = Math.min(w, MeasureSpec.getSize(widthSpec)); }
         if (wMode != MeasureSpec.EXACTLY || true) {
             // text wraps inside the final width: measure height again for the real width
-            if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = Droid.be.measureText(s, mTextSizePx, mBold, Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
+            if (wMode == MeasureSpec.EXACTLY || w - padH < m[0]) { float[] m2 = lab$measure(s, mTextSizePx, lab$font(), Math.max(1, w - padH), mMaxLines); h = (int) Math.ceil(m2[1]) + padV; }
         }
-        {
-            // the layout Android would have made for this width
-            boolean bold = mBold || (mTypeface != null && mTypeface.isBold());
-            int lw = Math.max(1, w - padH);
-            float[] full = Droid.be.measureText(s, mTextSizePx, bold, lw, mMaxLines);
-            float[] one = Droid.be.measureText("X", mTextSizePx, bold, 100000, 1);
-            int lineH = Math.max(1, (int) Math.ceil(one[1]));
-            int lines = Math.max(1, Math.round(full[1] / lineH));
-            float[] unwrapped = lines > 1 ? Droid.be.measureText(s, mTextSizePx, bold, 100000, 1) : full;
-            float first = Math.min(lw, lines > 1 ? lw : full[0]);
-            float rest = lines > 1 ? Math.min(lw, Math.max(0, unwrapped[0] - lw * (lines - 1))) : first;
-            mLabLayout = new LabLayout(lab$display(), lw, lines, lineH, first, lines > 1 ? Math.max(rest, 1) : first);
-        }
+        { int lw = Math.max(1, w - padH); if (mLabLayout == null || lw != lab$layoutW || lab$layoutSize != mTextSizePx || !s.equals(lab$layoutS)) { mLabLayout = null; lab$layoutS = s; lab$layoutW = lw; } }
         if (hMode == MeasureSpec.EXACTLY) h = MeasureSpec.getSize(heightSpec);
         else { h = Math.max(h, getSuggestedMinimumHeight()); if (hMode == MeasureSpec.AT_MOST) h = Math.min(h, MeasureSpec.getSize(heightSpec)); }
         setMeasuredDimension(w, h);

@@ -8,6 +8,8 @@ import lab.droid.*;
  * which is kept as recorded drawing calls and replayed wherever the bitmap is drawn. Reading pixels back isn't supported yet.
  */
 public final class Bitmap implements android.os.Parcelable {
+    public void prepareToDraw() {}
+    public static final android.os.Parcelable.Creator<Bitmap> CREATOR = new android.os.Parcel.lab$Ref<Bitmap>(Bitmap.class);
     public enum Config { ALPHA_8, RGB_565, ARGB_4444, ARGB_8888, RGBA_F16, HARDWARE, RGBA_1010102 }
     public enum CompressFormat { JPEG, PNG, WEBP, WEBP_LOSSY, WEBP_LOSSLESS }
     public static final int DENSITY_NONE = 0;
@@ -27,10 +29,10 @@ public final class Bitmap implements android.os.Parcelable {
     public void lab$draw(NCanvas c, float l, float t, float r, float b, int alpha) {
         if (mRecycled) return;
         if (mPath != null) {
-            if (mSrcL == 0 && mSrcT == 0 && mSrcR == 1 && mSrcB == 1) { c.image(mPath, l, t, r, b, alpha); return; }
+            if (mSrcL == 0 && mSrcT == 0 && mSrcR == 1 && mSrcB == 1) { c.image(mPath, l, t, r, b, alpha, 0); return; }
             // a crop: draw the whole image scaled so the crop lands on dst, clipped to dst
             float fw = (r - l) / (mSrcR - mSrcL), fh = (b - t) / (mSrcB - mSrcT);
-            c.save(); c.clipRect(l, t, r, b); c.image(mPath, l - mSrcL * fw, t - mSrcT * fh, l - mSrcL * fw + fw, t - mSrcT * fh + fh, alpha); c.restore();
+            c.save(); c.clipRect(l, t, r, b); c.image(mPath, l - mSrcL * fw, t - mSrcT * fh, l - mSrcL * fw + fw, t - mSrcT * fh + fh, alpha, 0); c.restore();
             return;
         }
         c.save(); c.clipRect(l, t, r, b); c.translate(l, t);
@@ -42,6 +44,11 @@ public final class Bitmap implements android.os.Parcelable {
     public static Bitmap createBitmap(int w, int h, Config config) { if (w <= 0 || h <= 0) throw new IllegalArgumentException("width and height must be > 0"); return new Bitmap(w, h, config); }
     public static Bitmap createBitmap(int w, int h, Config config, boolean hasAlpha) { return createBitmap(w, h, config); }
     public static Bitmap createBitmap(android.util.DisplayMetrics d, int w, int h, Config config) { return createBitmap(w, h, config); }
+    public static Bitmap createBitmap(int w, int h, Config config, boolean hasAlpha, ColorSpace cs) { return createBitmap(w, h, config); }
+    public static Bitmap createBitmap(android.util.DisplayMetrics d, int w, int h, Config config, boolean hasAlpha) { return createBitmap(w, h, config); }
+    public static Bitmap createBitmap(android.util.DisplayMetrics d, int w, int h, Config config, boolean hasAlpha, ColorSpace cs) { return createBitmap(w, h, config); }
+    public ColorSpace getColorSpace() { return mConfig == Config.ALPHA_8 ? null : ColorSpace.get(ColorSpace.Named.SRGB); }
+    public void setColorSpace(ColorSpace cs) {}
     public static Bitmap createBitmap(int[] colors, int w, int h, Config config) { Bitmap b = createBitmap(w, h, config); Droid.missing("Bitmap from pixel arrays"); return b; }
     public static Bitmap createBitmap(int[] colors, int off, int stride, int w, int h, Config config) { return createBitmap(colors, w, h, config); }
     public static Bitmap createBitmap(Bitmap src) { return src.copy(src.mConfig, true); }
@@ -121,5 +128,5 @@ public final class Bitmap implements android.os.Parcelable {
         catch (IOException e) { return false; }
     }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

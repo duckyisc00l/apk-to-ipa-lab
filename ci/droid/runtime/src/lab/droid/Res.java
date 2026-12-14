@@ -51,6 +51,24 @@ public final class Res {
         } catch (IOException e) { throw new RuntimeException("can't read " + f, e); }
     }
 
+    /** a vector drawable's own XML, which the build keeps in a file of its own beside its picture (read on first use) */
+    private final HashMap<String, Object> vectorTrees = new HashMap<String, Object>();
+    public synchronized Object vectorTree(Object entry) {
+        if (!(entry instanceof Map)) return null;
+        Object rel = ((Map<?, ?>) entry).get("tree");
+        if (rel == null || Droid.be == null) return null;
+        String k = rel.toString();
+        if (vectorTrees.containsKey(k)) return vectorTrees.get(k);
+        Object t = null;
+        try {
+            InputStream in = new FileInputStream(new File(Droid.be.bundleDir(), k)); ByteArrayOutputStream b = new ByteArrayOutputStream();
+            byte[] buf = new byte[16384]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); in.close();
+            t = Json.parse(new String(b.toByteArray(), "UTF-8"));
+        } catch (IOException e) { Droid.log("droid-missing: vector XML " + k + ": " + e); }
+        vectorTrees.put(k, t);
+        return t;
+    }
+
     public String[] name(int id) { return ids.get(id); }
     private HashMap<String, Integer> androidAttrIds;   // name -> id, built on first use
     public Integer androidAttrId(String name) {
@@ -78,6 +96,27 @@ public final class Res {
         return id(r.substring(0, s), r.substring(s + 1));
     }
 
+    /** ?attr/x chains followed to the reference or value they end at (Theme.resolveAttribute reports that one's id) */
+    public String throughAttrs(String s) {
+        for (int g = 0; g < 12 && s != null && s.startsWith("?"); g++) {
+            Object v = themeAttr(s.substring(s.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", ""));
+            s = v == null ? null : v.toString();
+        }
+        return s;
+    }
+    private final Map<String, Integer> literalIds = new HashMap<String, Integer>();
+    /** an id for a colour a theme gives as a literal (#AARRGGBB): Android apps read such colours by resource id */
+    public int literalColorId(String literal) { return literalId("color", literal); }
+    /** the same for a literal size (16dp): on Android the framework's themes name @dimen resources, which apps read by id */
+    public synchronized int literalId(String type, String literal) {
+        Integer i = literalIds.get(type + ":" + literal);
+        if (i != null) return i;
+        int n = nextId++; String name = "lab_literal_" + Integer.toHexString(n);
+        ids.put(n, new String[]{type, name}); byName.put(type + "/" + name, n);
+        Map<String, Object> c = values.get(type); if (c == null) values.put(type, c = new HashMap<String, Object>());
+        c.put(name, literal); literalIds.put(type + ":" + literal, n);
+        return n;
+    }
     /** Follow @type/name and ?attr/name references until a plain value (or null). */
     public Object resolve(Object v) {
         for (int guard = 0; guard < 12 && v instanceof String; guard++) {
@@ -88,7 +127,14 @@ public final class Res {
             String r = s.substring(s.startsWith("@+") ? 2 : 1); int q = r.indexOf(':'); if (q >= 0) r = r.substring(q + 1);
             int sl = r.indexOf('/'); if (sl < 0) return s;
             String type = r.substring(0, sl), name = r.substring(sl + 1);
-            if (type.equals("drawable") || type.equals("mipmap") || type.equals("layout") || type.equals("id") || type.equals("style")) return s;
+            if (type.equals("drawable") || type.equals("mipmap")) {
+                // <item type="drawable" name="a">?attr/b</item> (or @drawable/c, #colour): an alias kept in values, followed
+                Map<String, Object> al = drawables.containsKey(name) ? null : values.get(type);
+                Object a = al == null ? null : al.get(name);
+                if (a != null && !a.toString().isEmpty() && !a.equals(s)) { v = a; continue; }
+                return s;
+            }
+            if (type.equals("layout") || type.equals("id") || type.equals("style")) return s;
             Map<String, Object> t = values.get(type);
             Object nv = t == null ? null : t.get(name);
             if (nv == null && type.equals("color")) { Object d = drawables.get(name); if (d != null) return s; }
@@ -121,7 +167,8 @@ public final class Res {
         if (tn.equals("string/cancel")) return "Cancel";
         if (tn.equals("string/yes")) return "Yes";
         if (tn.equals("string/no")) return "No";
-        return null;
+        String fv = Framework.VALUES.get(tn); if (fv != null) return fv;   // @android:integer/config_mediumAnimTime in an animation
+        return SystemColors.color(tn);
     }
 
     /** Theme attribute values: the app's theme items first, then sensible defaults. */
@@ -163,6 +210,25 @@ public final class Res {
         if (name.equals("textColorSecondary")) return "@android:color/secondary_text_light";
         if (name.equals("textColorTertiary")) return "@android:color/tertiary_text_light";
         if (name.equals("windowBackground") || name.equals("colorBackground")) return "#FFFAFAFA";
+        // more of the framework's light theme that apps ask for by android.R.attr (sizes as Material's, drawables
+        // the platform's own, which stand in as clear ones)
+        if (name.equals("listPreferredItemHeight")) return "64dp";
+        if (name.equals("listPreferredItemHeightSmall")) return "48dp";
+        if (name.equals("listPreferredItemHeightLarge")) return "80dp";
+        if (name.startsWith("listPreferredItemPadding")) return "16dp";
+        if (name.equals("dialogPreferredPadding")) return "24dp";
+        if (name.equals("scrollbarSize")) return "4dp";
+        if (name.equals("listDivider") || name.equals("dividerHorizontal") || name.equals("dividerVertical")) return "@android:drawable/divider_horizontal_bright";
+        if (name.equals("selectableItemBackground") || name.equals("selectableItemBackgroundBorderless") || name.equals("actionBarItemBackground") || name.equals("listChoiceBackgroundIndicator") || name.equals("listSelector")) return "@android:drawable/list_selector_background";
+        if (name.equals("colorControlNormal")) return "?android:attr/textColorSecondary";
+        if (name.equals("textColorHint")) return "#61000000";
+        if (name.equals("colorControlHighlight")) return "#1F000000";
+        if (name.equals("colorControlActivated")) return "?android:attr/colorAccent";
+        if (name.equals("colorForeground")) return "#FF000000";
+        if (name.equals("textColorPrimaryInverse")) return "@android:color/primary_text_dark";
+        if (name.equals("textAppearanceLarge")) return "@android:style/TextAppearance.Large";
+        if (name.equals("textAppearanceMedium")) return "@android:style/TextAppearance.Medium";
+        if (name.equals("textAppearanceSmall")) return "@android:style/TextAppearance.Small";
         return null;
     }
     @SuppressWarnings("unchecked")
@@ -381,15 +447,18 @@ public final class Res {
         } catch (NumberFormatException e) { return 0; }
         return f;
     }
-    public float dimen(int id) { String[] n = ids.get(id); return n == null ? 0 : dimen("@" + n[0] + "/" + n[1]); }
-    public int integer(int id) { String[] n = ids.get(id); if (n == null) return 0; Object v = resolve("@" + n[0] + "/" + n[1]); return v == null ? 0 : parseInt(v.toString()); }
-    public boolean bool(int id) { String[] n = ids.get(id); if (n == null) return false; Object v = resolve("@" + n[0] + "/" + n[1]); return v != null && "true".equals(v.toString()); }
+    public float dimen(int id) { String[] n = ids.get(id); if (n == null) { String f = Framework.value(id); return f == null ? 0 : dimen(f); } return dimen("@" + n[0] + "/" + n[1]); }
+    public int integer(int id) { String[] n = ids.get(id); if (n == null) { String f = Framework.value(id); return f == null ? 0 : parseInt(f); } Object v = resolve("@" + n[0] + "/" + n[1]); return v == null ? 0 : parseInt(v.toString()); }
+    public boolean bool(int id) { String[] n = ids.get(id); if (n == null) return "true".equals(Framework.value(id)); Object v = resolve("@" + n[0] + "/" + n[1]); return v != null && "true".equals(v.toString()); }
     /** an enum or flag attribute's value by name ("disjoint", "start|top"); null if the attr has no such names */
     @SuppressWarnings("unchecked")
     public Integer attrSymbol(int attrId, String s) {
         String attr = androidAttrs.get(attrId);
         if (attr == null) { String[] n = name(attrId); if (n == null) return null; attr = n[1]; }
         Object m = map(values.get("attrsym")).get(attr);
+        // framework gravity attributes (android:layout_gravity, android:gravity) carry no symbol table in the app's
+        // resources; DrawerLayout and others read them with getInt, so name them here
+        if (!(m instanceof Map) && attr.endsWith("ravity")) { int g = android.view.Gravity.lab$parse(s, -1); return g == -1 || g == 0 ? null : g; }
         if (!(m instanceof Map)) return FrameworkSymbols.get(attr, s);
         int r = 0; boolean any = false;
         for (String part : s.split("\\|")) { Object v = ((Map<String, Object>) m).get(part.trim()); if (v instanceof Number) { r |= ((Number) v).intValue(); any = true; } }
@@ -405,6 +474,16 @@ public final class Res {
     @SuppressWarnings("unchecked")
     public Map<String, Object> layout(int id) {
         String[] n = ids.get(id);
-        return n == null ? null : (Map<String, Object>) layouts.get(n[1]);
+        if (n == null) return null;
+        Object t = layouts.get(n[1]);
+        // <item type="layout" name="a">@layout/b</item>: an alias, followed a few steps
+        for (int i = 0; t == null && i < 4; i++) {
+            Object al = values.containsKey("layout") ? values.get("layout").get(n[1]) : null;
+            if (al == null) break;
+            int to = refId(al.toString()); n = to == 0 ? null : ids.get(to);
+            if (n == null) break;
+            t = layouts.get(n[1]);
+        }
+        return (Map<String, Object>) t;
     }
 }

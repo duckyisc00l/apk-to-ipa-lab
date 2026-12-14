@@ -14,6 +14,7 @@ import org.robovm.apple.uikit.*;
 final class INode extends Node {
     final IosBackend be; final UIView view; final UIView content;  // content: where children go (the scroll view itself for scrolls)
     UITextField field; UITextView area;
+    IWeb web;   // kind "web": a WKWebView filling the view
     boolean pressed;
 
     INode(IosBackend be, String kind, View owner) {
@@ -28,6 +29,7 @@ final class INode extends Node {
         view.setOpaque(false);   // a new UIView has no background colour and does not clip already: no calls for those
         view.setContentMode(UIViewContentMode.Redraw);
         view.setMultipleTouchEnabled(true);
+        if (kind.equals("web")) web = new IWeb(be, view);
         // a text box is painted like a label until it is first tapped; only then does it get UIKit's text field.
         // The first UITextField put on screen makes UIKit load its text input system, which took 2 to 9 s on the
         // lab's Simulator while opening a screen with a search box (AntennaPod's Add podcast); on a tap the keyboard
@@ -56,6 +58,7 @@ final class INode extends Node {
             if (Droid.perf) Droid.log("perf: text input warmed in " + (System.nanoTime() - t0) / 1000000 + " ms");
         } });
     }
+    @Override public NWeb lab$web() { return web; }
 
     private float d() { return be.density(); }
     private CGRect pt(float x, float y, float w, float h) { float d = d(); return new CGRect(x / d, y / d, w / d, h / d); }
@@ -122,7 +125,7 @@ final class INode extends Node {
         if (field != null) field.setFrame(r); else area.setFrame(r);
     }
     private void styleField() {
-        UIFont f = CgCanvas.font(size, bold, d());
+        UIFont f = CgCanvas.font(size, font, d());
         UIColor c = CgCanvas.ui(color);
         String t = text == null ? "" : text;
         int hg = gravity & 0x07;
@@ -130,7 +133,7 @@ final class INode extends Node {
         if (field != null) {
             field.setFont(f); field.setTextColor(c); field.setTextAlignment(al); field.setEnabled(enabled); field.setTintColor(CgCanvas.ui(tint));
             if (!t.equals(field.getText())) field.setText(t);
-            if (hint != null) field.setAttributedPlaceholder(CgCanvas.str(hint, size, bold, hintColor == 0 ? 0x61000000 : hintColor, d()));
+            if (hint != null) field.setAttributedPlaceholder(CgCanvas.str(hint, size, font, hintColor == 0 ? 0x61000000 : hintColor, d()));
             int cls = inputType & 0xF, var = inputType & 0xFF0;
             field.setKeyboardType(cls == 2 ? ((inputType & 0x2000) != 0 ? UIKeyboardType.DecimalPad : UIKeyboardType.NumberPad) : cls == 3 ? UIKeyboardType.PhonePad
                 : var == 0x20 ? UIKeyboardType.EmailAddress : var == 0x10 ? UIKeyboardType.URL : UIKeyboardType.Default);
@@ -235,7 +238,7 @@ final class INode extends Node {
             boolean nativeText = n.field != null || n.area != null;
             Painter.paint(n, c, n.d(), nativeText);
             if (n.pressed && n.onTap != null && !n.isToggle()) c.rect(0, 0, n.w, n.h, n.bg != null ? n.bg.radius : 0, 0x1F000000, 0, 0);  // Android's press ripple, simplified
-            if (n.kind.equals("canvas") && n.owner != null) n.owner.lab$drawNative(c);
+            if ((n.kind.equals("canvas") || n.ownerDraws) && n.owner != null) n.owner.lab$drawNative(c);
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text
         @org.robovm.objc.annotation.Method(selector = "isAccessibilityElement")
