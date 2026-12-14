@@ -120,6 +120,11 @@ public class Resources {
         if (t == null && n[0].equals("color")) {
             // a plain colour value read as a colour list (ResourcesCompat on a theme-dependent colour): one item, as Android's own list for it
             Object v = Droid.res.resolve("@color/" + n[1]);
+            // a colour kept as a theme attribute or another colour's alias: its value now, as Android resolves it
+            if (!(v instanceof String && ((String) v).startsWith("#"))) {
+                try { v = String.format("#%08x", Droid.res.colorOf(Droid.res.throughAttrs(v instanceof String ? (String) v : "@color/" + n[1]))); }
+                catch (RuntimeException e) { Droid.log("droid-missing: colour " + n[1] + " (" + v + ") read as a colour list"); }
+            }
             if (v instanceof String && ((String) v).startsWith("#")) {
                 java.util.Map<String, Object> item = new java.util.HashMap<String, Object>(), attrs = new java.util.HashMap<String, Object>(), sel = new java.util.HashMap<String, Object>();
                 attrs.put("android:color", v); item.put("tag", "item"); item.put("attrs", attrs);
