@@ -164,6 +164,10 @@ public final class Droid {
             show(a);
             a.performCreate();
         }});
+        // Android lays a new screen out in its first traversal, straight after onResume and before the work the screen
+        // posted while starting (a barrier on the main queue holds that work back). Compose apps rely on it: an effect
+        // started from setContent (Wallflow handing its intent to NavController) finds the NavHost's graph already set.
+        if (pendingLaunches == 0 && layoutPending()) { Activity n = top(); if (n != null && n.windowView().getParent() == screen) Frames.frame(); }
         // if the new screen failed to start, the one under it stays usable
         final Activity t = top();
         if (pendingLaunches == 0 && t != null && t.windowView().getParent() != screen) { show(t); guard("resume", new Runnable() { public void run() { t.performResume(); } }); }
