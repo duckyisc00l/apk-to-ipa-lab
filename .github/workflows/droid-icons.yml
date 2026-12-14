@@ -1,0 +1,172 @@
+name: droid-icons
+# Home screen icon check across a few hundred real apps (the wide survey's list on branch droid-wide, plus the
+# F-Droid survey list). For each app: download, make it one APK, decode its resources, draw the iPhone icon the way
+# the translator does (ci/droid/appicon.py through res.py), and also through the command-line mode other routes use.
+# Contact sheets and a table go to branch r-droid-icons. Linux only, no app code is run.
+on:
+  workflow_dispatch:
+    inputs:
+      only: { default: "", description: "space-separated app names (empty = all)" }
+  push:
+    branches: [droid-icons]
+    paths: [ci/droid/appicon.py, ci/droid/res.py, .github/workflows/droid-icons.yml]
+permissions:
+  contents: write
+concurrency:
+  group: droid-icons
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+  CHUNK: 15
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.r.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        env: { ONLY: "${{ inputs.only }}" }
+        run: |
+          git fetch -q --depth 1 origin droid-wide
+          mkdir -p /tmp/wide && git show FETCH_HEAD:ci/droid/wide/resolve.py > /tmp/wide/resolve.py && git show FETCH_HEAD:ci/droid/wide/apps.txt > /tmp/wide/apps.txt
+          # plus the F-Droid survey apps (added below)
+          python3 -I /tmp/wide/resolve.py /tmp/wide/apps.txt resolved.json resolve.md $ONLY
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          ok = json.load(open("resolved.json"))["ok"]
+          have = {a["name"] for a in ok}
+          for l in open("ci/droid/survey/apps.txt"):
+              p = l.split()
+              if len(p) >= 2 and not l.startswith("#") and p[0] not in have and not os.environ.get("ONLY"):
+                  ok.append({"name": p[0], "src": "fdroid", "url": "fdroid:" + p[1]})
+          n = int(os.environ["CHUNK"])
+          print("chunks=" + json.dumps([{"i": i // n, "apps": json.dumps(ok[i:i + n])} for i in range(0, len(ok), n)]))
+          PY
+  icons:
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        chunk: ${{ fromJSON(needs.resolve.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - run: |
+          pip install --quiet cairosvg pillow
+          ci/bundle/tools.sh > /dev/null
+          gh release download -R iBotPeaches/Apktool -p 'apktool_*.jar' -O /tmp/apktool.jar --clobber
+      - name: Draw each app's icon
+        env: { APPS: "${{ matrix.chunk.apps }}" }
+        run: |
+          echo "$APPS" > /tmp/chunk.json
+          n=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' /tmp/chunk.json)
+          mkdir -p res
+          for i in $(seq 0 $((n - 1))); do
+            eval "$(python3 - /tmp/chunk.json "$i" <<'PY'
+          import json, shlex, sys
+          a = json.load(open(sys.argv[1]))[int(sys.argv[2])]
+          for k in ("name", "url"): print(f"{k.upper()}={shlex.quote(a[k])}")
+          PY
+          )"
+            echo "::group::$NAME"; R="res/$NAME"; T=/tmp/w; rm -rf $T; mkdir -p "$R" $T
+            case "$URL" in
+              fdroid:*) P="${URL#fdroid:}"; V=$(curl -sSfL --retry 3 "https://f-droid.org/api/v1/packages/$P" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("suggestedVersionCode") or d["packages"][0]["versionCode"])') && URL="https://f-droid.org/repo/${P}_${V}.apk" ;;
+            esac
+            if ! curl -sSfL --retry 3 --max-time 600 -A "Mozilla/5.0 (X11; Linux x86_64) apk-to-ipa-lab-survey" -o $T/input "$URL"; then echo "download failed" > "$R/icon.txt"; echo "::endgroup::"; continue; fi
+            if ! python3 -I ci/bundle/bundle.py $T/input $T/b > /dev/null 2>&1 || [ ! -f $T/b/app.apk ]; then echo "bundle failed" > "$R/icon.txt"; echo "::endgroup::"; continue; fi
+            # the droid route's way: apktool + res.py (res.json + lab-appicon.png)
+            java -jar /tmp/apktool.jar d -s --no-assets -f -o $T/dec $T/b/app.apk > /dev/null 2>&1
+            APPICON_TRACE="$R/trace.txt" timeout 900 python3 ci/droid/res.py $T/dec $T/bundle > $T/res.txt 2> /dev/null || echo "res.py exit $?" >> "$R/trace.txt"
+            # the icon's own XML files, for looking into odd ones
+            grep -oE "^ *file [^ ]+\.(xml|png|webp|jpg)" "$R/trace.txt" 2>/dev/null | awk '{print $2}' | sort -u | while read -r f; do mkdir -p "$R/xml/$(dirname "$f")"; cp "$T/dec/res/$f" "$R/xml/$f" 2>/dev/null; done
+            grep -m1 -A3 "<application" $T/dec/AndroidManifest.xml > "$R/manifest-app.txt" 2>/dev/null || true
+            # colours that didn't resolve: where they are defined
+            grep -oE "colour @color/[^ ]+ -> None" "$R/trace.txt" 2>/dev/null | awk '{print $2}' | sort -u | while read -r c; do n=${c#@color/}; { echo "== $c"; grep -rn "name=\"$n\"" $T/dec/res/values* | head -8; ls $T/dec/res/color*/$n.xml 2>/dev/null | while read -r x; do echo "-- $x"; head -c 600 "$x"; echo; done; } >> "$R/colours.txt"; done
+            grep -n "LAUNCHER" -B6 $T/dec/AndroidManifest.xml | grep -oE '<activity[^>]*|<activity-alias[^>]*' | cut -c1-400 > "$R/launchers.txt" 2>/dev/null || true
+            python3 - $T/bundle "$R" <<'PY'
+          import json, os, sys
+          from PIL import Image
+          b, r = sys.argv[1:3]
+          try: d = json.load(open(f"{b}/res.json"))
+          except Exception as e: open(f"{r}/icon.txt", "w").write(f"res.py failed: {e}\n"); sys.exit()
+          m = d["manifest"]; ic = (m.get("icon") or "").split("/")[-1]; dr = d["drawables"].get(ic) if ic else None
+          before = "yes" if isinstance(dr, dict) and dr.get("file") else "no"   # what the IPA got before this fix
+          try: note = next((n for n in json.load(open("/tmp/w/res.txt"))["notes"] if n.startswith("app icon")), "app icon: ?")
+          except Exception: note = "app icon: ?"
+          after = "yes" if m.get("appIcon") else "no"
+          if after == "yes": Image.open(f"{b}/{m['appIcon']}").resize((192, 192), Image.LANCZOS).save(f"{r}/icon.png")
+          open(f"{r}/icon.txt", "w").write(f"before={before}\nafter={after}\n{note}\n")
+          PY
+            # the command-line way the other routes use (must give the same picture)
+            if python3 ci/droid/appicon.py $T/b/app.apk $T/cli.png > /dev/null 2>&1; then
+              python3 -c "
+          import sys; from PIL import Image, ImageChops
+          a = Image.open(sys.argv[1]).convert('RGB'); b = Image.open(sys.argv[2]).convert('RGB')
+          print('cli=same' if ImageChops.difference(a, b).getbbox() is None else 'cli=different')" $T/bundle/lab-appicon.png $T/cli.png >> "$R/icon.txt" 2>/dev/null || echo "cli=yes" >> "$R/icon.txt"
+            else echo "cli=no" >> "$R/icon.txt"; fi
+            cat "$R/icon.txt"; echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "icons-${{ matrix.chunk.i }}", path: res, retention-days: 3 }
+  sheet:
+    needs: [resolve, icons]
+    if: always() && needs.resolve.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "icons-*", path: /tmp/a, merge-multiple: true }
+      - name: Contact sheets and table
+        run: |
+          pip install --quiet pillow
+          python3 - /tmp/a /tmp/out <<'PY'
+          import os, sys
+          from PIL import Image, ImageDraw, ImageFont
+          src, out = sys.argv[1:3]; os.makedirs(f"{out}/icons", exist_ok=True)
+          rows, got = [], []
+          for n in sorted(os.listdir(src), key=str.lower):
+              t = open(f"{src}/{n}/icon.txt").read() if os.path.exists(f"{src}/{n}/icon.txt") else "no result"
+              kv = dict(l.split("=", 1) for l in t.splitlines() if "=" in l and not l.startswith("app icon"))
+              note = next((l for l in t.splitlines() if l.startswith("app icon") or "failed" in l), "")
+              rows.append((n, kv.get("before", "-"), kv.get("after", "-"), kv.get("cli", "-"), note.replace("app icon: ", "")))
+              if os.path.exists(f"{src}/{n}/icon.png"):
+                  got.append(n); Image.open(f"{src}/{n}/icon.png").resize((96, 96)).save(f"{out}/icons/{n}.png")
+          try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+          except Exception: font = ImageFont.load_default()
+          # iPhone-style sheets: each icon under the iOS rounded mask, 10 across, 60 a page
+          cell, cols, per = 132, 10, 60
+          for p in range(0, len(got), per):
+              page = got[p:p + per]; h = ((len(page) + cols - 1) // cols) * cell
+              sh = Image.new("RGB", (cols * cell, h), (28, 28, 30)); dr = ImageDraw.Draw(sh)
+              mask = Image.new("L", (96, 96), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, 95, 95), 22, fill=255)
+              for i, n in enumerate(page):
+                  x, y = (i % cols) * cell + 18, (i // cols) * cell + 8
+                  sh.paste(Image.open(f"{out}/icons/{n}.png").convert("RGB"), (x, y), mask)
+                  label = n if len(n) <= 16 else n[:15] + "…"
+                  w = dr.textlength(label, font=font); dr.text((x + 48 - w / 2, y + 100), label, fill="white", font=font)
+              sh.save(f"{out}/sheet-{p // per + 1}.png")
+          b = sum(1 for r in rows if r[1] == "yes"); a = sum(1 for r in rows if r[2] == "yes")
+          tested = sum(1 for r in rows if r[2] in ("yes", "no"))
+          same = sum(1 for r in rows if r[3] == "cli=same" or r[3] == "same")
+          md = [f"# Home screen icons ({tested} apps decoded)", "",
+                f"- **Before this fix:** {b} of {tested} IPAs would have had an icon.",
+                f"- **Now:** {a} of {tested}.", f"- Command-line mode (web, GameMaker, LOVE routes) drew the same picture for {same} of them.", ""]
+          md += [f"![sheet {i + 1}](sheet-{i + 1}.png)" for i in range((len(got) + per - 1) // per)]
+          md += ["", "| App | Before | Now | CLI | Icon source |", "|---|---|---|---|---|"]
+          md += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} |" for r in rows]
+          open(f"{out}/README.md", "w").write("\n".join(md) + "\n")
+          PY
+          head -8 /tmp/out/README.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to branch r-droid-icons
+        run: |
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-droid-icons && git rm -rfq . && rm -rf ci .github
+          mkdir -p apps && cp -r /tmp/a/. apps/ && rm -f apps/*/icon.png
+          cp -r /tmp/out/. . && git add -A && git commit -qm "droid icons ${{ github.run_number }}" && git push -f origin r-droid-icons
