@@ -17,6 +17,8 @@ public class ContentProviderClient implements AutoCloseable {
     public int delete(Uri uri, String where, String[] args) { return mProvider.delete(uri, where, args); }
     public android.os.ParcelFileDescriptor openFile(Uri uri, String mode) throws java.io.FileNotFoundException { return mProvider.openFile(uri, mode); }
     public android.os.Bundle call(String method, String arg, android.os.Bundle extras) { return mProvider.call(method, arg, extras); }
+    public ContentProviderResult[] applyBatch(java.util.ArrayList<ContentProviderOperation> ops) throws OperationApplicationException { return mProvider.applyBatch(ops); }
+    public ContentProviderResult[] applyBatch(String authority, java.util.ArrayList<ContentProviderOperation> ops) throws OperationApplicationException { return mProvider.applyBatch(authority, ops); }
     public boolean release() { return true; }
     @Deprecated public boolean releaseReference() { return true; }
     public void close() {}

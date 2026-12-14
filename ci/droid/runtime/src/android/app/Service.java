@@ -24,8 +24,11 @@ public abstract class Service extends ContextWrapper implements ComponentCallbac
     public final void stopSelf() { lab.droid.Services.stopSelf(this); }
     public final void stopSelf(int startId) { stopSelf(); }
     public final boolean stopSelfResult(int startId) { stopSelf(); return true; }
-    public final void startForeground(int id, Notification n) { if (n != null) { n.flags |= Notification.FLAG_FOREGROUND_SERVICE; n.lab$post(id); } }
+    public final void startForeground(int id, Notification n) { if (n != null) { n.flags |= Notification.FLAG_FOREGROUND_SERVICE; lab$fgId = id; NotificationManager.lab$record(null, id, n); } }
     public final void startForeground(int id, Notification n, int type) { startForeground(id, n); }
-    public final void stopForeground(boolean remove) {}
-    public final void stopForeground(int flags) {}
+    public final void stopForeground(boolean remove) { if (remove) lab$fgRemove(); }
+    private int lab$fgId = -1;
+    private void lab$fgRemove() { if (lab$fgId >= 0) new NotificationManager().cancel(lab$fgId); lab$fgId = -1; }
+    public static final int STOP_FOREGROUND_LEGACY = 0;
+    public final void stopForeground(int flags) { if ((flags & STOP_FOREGROUND_REMOVE) != 0) lab$fgRemove(); }
 }

@@ -116,7 +116,7 @@ jobs:
           if [ -d bundle/obb ]; then (cd bundle/obb && zip -q0 "../../$N.obb.zip" *); gh release upload inbox "$N.obb.zip" --clobber -R "$REPO"; OBB="$N.obb.zip"; fi
           DROID="inbox/$N.apk"
           case "$ENGINE" in
-            native) ROUTE=droid ;;
+            native|native-compose) ROUTE=droid ;;   # Compose runs on the same runtime as views
             web-cordova|web-capacitor|web-html5) ROUTE=web ;;
             godot) ROUTE=godot ;;          # Godot: recover the project, export the .pck, swap it into a prebuilt Godot shell
             gamemaker) ROUTE=gamemaker ;;  # GameMaker: the data file on the open-source Butterscotch runner

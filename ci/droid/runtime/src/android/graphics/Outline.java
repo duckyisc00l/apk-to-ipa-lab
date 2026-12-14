@@ -3,6 +3,8 @@ package android.graphics;
 public final class Outline {
     public final Rect lab$rect = new Rect(); public float lab$radius; private float mAlpha = 1;
     public Outline() {}
+    public Outline(Outline src) { set(src); }
+    public void set(Outline src) { lab$rect.set(src.lab$rect); lab$radius = src.lab$radius; mAlpha = src.mAlpha; }
     public void setEmpty() { lab$rect.setEmpty(); }
     public boolean isEmpty() { return lab$rect.isEmpty(); }
     public void setRect(int l, int t, int r, int b) { lab$rect.set(l, t, r, b); lab$radius = 0; }

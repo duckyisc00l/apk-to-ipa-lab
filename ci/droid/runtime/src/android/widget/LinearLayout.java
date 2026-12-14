@@ -57,11 +57,11 @@ public class LinearLayout extends ViewGroup {
     public void setDividerPadding(int p) {}
     public void setMeasureWithLargestChildEnabled(boolean e) {}
 
-    @Override protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
+    @Override protected LayoutParams generateDefaultLayoutParams() {
         return mOrientation == VERTICAL ? new LayoutParams(-1, -2) : new LayoutParams(-2, -2);
     }
     @Override public LayoutParams generateLayoutParams(AttributeSet attrs) { return new LayoutParams(getContext(), attrs); }
-    @Override protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
+    @Override protected LayoutParams generateLayoutParams(ViewGroup.LayoutParams p) {
         if (p instanceof LayoutParams) return new LayoutParams((LayoutParams) p);
         if (p instanceof MarginLayoutParams) return new LayoutParams((MarginLayoutParams) p);
         return new LayoutParams(p);

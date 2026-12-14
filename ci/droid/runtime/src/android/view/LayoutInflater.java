@@ -25,13 +25,27 @@ public class LayoutInflater {
 
     protected LayoutInflater(Context context) { mContext = context; }
     protected LayoutInflater(LayoutInflater original, Context newContext) { mContext = newContext; mFactory = original.mFactory; mFactory2 = original.mFactory2; mFilter = original.mFilter; }
+    // as Android: asks the context, so a theme wrapper (AppCompat's, Material's theme overlays) hands out a clone of its
+    // base context's inflater, which keeps the factory AppCompat installed (a header layout's <Button> is a MaterialButton)
     public static LayoutInflater from(Context context) {
         if (context == null) throw new AssertionError("LayoutInflater not found.");
-        synchronized (sByContext) {
-            LayoutInflater li = sByContext.get(context);
-            if (li == null) { li = new LayoutInflater(context); if (context instanceof Factory2) li.mPrivateFactory = (Factory2) context; sByContext.put(context, li); }
-            return li;
+        Object o = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        return o instanceof LayoutInflater ? (LayoutInflater) o : lab$of(context);
+    }
+    private static final ThreadLocal<int[]> sDepth = new ThreadLocal<int[]>() { protected int[] initialValue() { return new int[1]; } };
+    /** the context's own inflater (the system service): a wrapper's is a clone of its base context's, as ContextImpl and ContextThemeWrapper do */
+    public static LayoutInflater lab$of(Context context) {
+        synchronized (sByContext) { LayoutInflater li = sByContext.get(context); if (li != null) return li; }
+        LayoutInflater li = null;
+        Context base = context instanceof android.content.ContextWrapper ? ((android.content.ContextWrapper) context).getBaseContext() : null;
+        int[] depth = sDepth.get();
+        if (base != null && base != context && depth[0] < 24) {
+            depth[0]++;
+            try { li = from(base).cloneInContext(context); } finally { depth[0]--; }
         }
+        if (li == null) { li = new LayoutInflater(context); if (context instanceof Factory2) li.mPrivateFactory = (Factory2) context; }
+        synchronized (sByContext) { LayoutInflater had = sByContext.get(context); if (had != null) return had; sByContext.put(context, li); }
+        return li;
     }
     public LayoutInflater cloneInContext(Context newContext) { LayoutInflater li = new LayoutInflater(this, newContext); if (newContext instanceof Factory2) li.mPrivateFactory = (Factory2) newContext; return li; }
     public Context getContext() { return mContext; }

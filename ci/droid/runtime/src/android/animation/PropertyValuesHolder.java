@@ -9,6 +9,7 @@ public class PropertyValuesHolder implements Cloneable {
     public static PropertyValuesHolder ofFloat(Property<?, Float> prop, float... v) { PropertyValuesHolder p = ofFloat(prop == null ? "" : prop.getName(), v); p.mProperty = prop; return p; }
     public static PropertyValuesHolder ofInt(String name, int... v) { PropertyValuesHolder p = new PropertyValuesHolder(name); p.setIntValues(v); return p; }
     public static PropertyValuesHolder ofInt(Property<?, Integer> prop, int... v) { PropertyValuesHolder p = ofInt(prop == null ? "" : prop.getName(), v); p.mProperty = prop; return p; }
+    @SafeVarargs public static <V> PropertyValuesHolder ofObject(android.util.Property property, TypeEvaluator<V> e, V... v) { PropertyValuesHolder p = ofObject(property == null ? "" : property.getName(), e, (Object[]) v); p.mProperty = property; return p; }
     public static PropertyValuesHolder ofObject(String name, TypeEvaluator e, Object... v) { PropertyValuesHolder p = new PropertyValuesHolder(name); p.mValues = v; p.mEval = e; return p; }
     public static PropertyValuesHolder ofKeyframe(String name, Keyframe... k) { PropertyValuesHolder p = new PropertyValuesHolder(name); Object[] v = new Object[k.length]; for (int i = 0; i < k.length; i++) v[i] = k[i].getValue(); p.mValues = v; return p; }
     public void setFloatValues(float... v) { mValues = new Object[v.length]; for (int i = 0; i < v.length; i++) mValues[i] = v[i]; mEval = new FloatEvaluator(); mInt = false; }

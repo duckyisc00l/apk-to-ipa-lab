@@ -25,6 +25,14 @@ public class Xml {
         } catch (Throwable t) { lab.droid.Droid.missing("android.util.Xml.newPullParser (no pull parser here)"); throw new UnsupportedOperationException("no XML pull parser", t); }
     }
     public static XmlPullParser newFastPullParser() { return newPullParser(); }
+    /** Android's XML writer (preferences, backups, exports): the Java library's own where it has one, as on Android */
+    public static org.xmlpull.v1.XmlSerializer newSerializer() {
+        try { return (org.xmlpull.v1.XmlSerializer) Class.forName("org.kxml2.io.KXmlSerializer").newInstance(); }
+        catch (Throwable t) { return new lab.droid.XmlWriter(); }
+    }
+    public static org.xmlpull.v1.XmlSerializer newFastSerializer() { return newSerializer(); }
+    public static org.xmlpull.v1.XmlSerializer resolveSerializer(java.io.OutputStream out) throws IOException { org.xmlpull.v1.XmlSerializer s = newSerializer(); s.setOutput(out, "UTF-8"); return s; }
+    public static org.xmlpull.v1.XmlSerializer newBinarySerializer() { return newSerializer(); }
     public static XmlPullParser resolvePullParser(InputStream in) throws IOException {
         XmlPullParser p = newPullParser();
         try { p.setInput(in, "UTF-8"); } catch (Exception e) { throw new IOException(e); }

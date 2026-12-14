@@ -13,7 +13,14 @@ final class Notifications {
         try {
             UNUserNotificationCenter.currentNotificationCenter().setDelegate(new UNUserNotificationCenterDelegateAdapter() {
                 @Override public void willPresentNotification(UNUserNotificationCenter c, UNNotification n, VoidBlock1<UNNotificationPresentationOptions> done) {
+                    // a push while the app is open goes to the app (as Firebase messages do on Android) and isn't shown as a banner
+                    if (n.getRequest().getTrigger() instanceof UNPushNotificationTrigger) { IosExtras.pushReceived(n.getRequest().getContent()); done.invoke(UNNotificationPresentationOptions.None); return; }
                     done.invoke(UNNotificationPresentationOptions.with(UNNotificationPresentationOptions.Banner, UNNotificationPresentationOptions.Sound, UNNotificationPresentationOptions.List));
+                }
+                @Override public void didReceiveNotificationResponse(UNUserNotificationCenter c, UNNotificationResponse r, Runnable done) {
+                    // a tapped push opens the app with its data, as on Android
+                    if (r.getNotification().getRequest().getTrigger() instanceof UNPushNotificationTrigger) IosExtras.pushOpened(r.getNotification().getRequest().getContent());
+                    if (done != null) done.run();
                 }
             });
         } catch (Throwable t) { Droid.log("droid: notifications unavailable: " + t); }

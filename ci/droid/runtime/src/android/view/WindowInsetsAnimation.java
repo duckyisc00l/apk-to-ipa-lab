@@ -1,0 +1,36 @@
+package android.view;
+
+import android.graphics.Insets;
+import java.util.List;
+
+/** An inset change being animated (the keyboard sliding in). The lab applies insets whole, so none is ever in flight. */
+public final class WindowInsetsAnimation {
+    private final int type; private final android.view.animation.Interpolator interp; private final long duration;
+    private float fraction, alpha = 1;
+    public WindowInsetsAnimation(int typeMask, android.view.animation.Interpolator interpolator, long durationMillis) { type = typeMask; interp = interpolator; duration = durationMillis; }
+    public int getTypeMask() { return type; }
+    public float getFraction() { return fraction; }
+    public float getInterpolatedFraction() { return interp == null ? fraction : interp.getInterpolation(fraction); }
+    public android.view.animation.Interpolator getInterpolator() { return interp; }
+    public long getDurationMillis() { return duration; }
+    public void setFraction(float f) { fraction = f; }
+    public float getAlpha() { return alpha; }
+    public void setAlpha(float a) { alpha = a; }
+    public static final class Bounds {
+        private final Insets lower, upper;
+        public Bounds(Insets lowerBound, Insets upperBound) { lower = lowerBound; upper = upperBound; }
+        public Insets getLowerBound() { return lower; }
+        public Insets getUpperBound() { return upper; }
+        public Bounds inset(Insets i) { return this; }
+    }
+    public abstract static class Callback {
+        public static final int DISPATCH_MODE_STOP = 0, DISPATCH_MODE_CONTINUE_ON_SUBTREE = 1;
+        private final int mode;
+        public Callback(int dispatchMode) { mode = dispatchMode; }
+        public final int getDispatchMode() { return mode; }
+        public void onPrepare(WindowInsetsAnimation animation) {}
+        public Bounds onStart(WindowInsetsAnimation animation, Bounds bounds) { return bounds; }
+        public abstract WindowInsets onProgress(WindowInsets insets, List<WindowInsetsAnimation> runningAnimations);
+        public void onEnd(WindowInsetsAnimation animation) {}
+    }
+}

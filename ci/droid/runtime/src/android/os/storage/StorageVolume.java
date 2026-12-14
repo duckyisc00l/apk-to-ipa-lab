@@ -8,7 +8,19 @@ import java.io.File;
 public final class StorageVolume implements android.os.Parcelable {
     public static final String EXTRA_STORAGE_VOLUME = "android.os.storage.extra.STORAGE_VOLUME";
     private final File dir;
-    StorageVolume(File dir) { this.dir = dir; }
+    // Android's own private fields, which file managers read by reflection (Amaze reads mPath)
+    private final File mPath, mInternalPath;
+    private final String mId = "emulated;0", mDescription = "Internal storage", mFsUuid = null, mUuid = null, mState = android.os.Environment.MEDIA_MOUNTED;
+    private final boolean mPrimary = true, mRemovable = false, mEmulated = true, mAllowMassStorage = false, mExternallyManaged = false;
+    private final long mMaxFileSize = 0;
+    StorageVolume(File dir) { this.dir = dir; mPath = dir; mInternalPath = dir; }
+    public String getInternalPath() { return mInternalPath.getPath(); }
+    public String getId() { return mId; }
+    public String getFsUuid() { return mFsUuid; }
+    public String getUserLabel() { return mDescription; }
+    public boolean allowMassStorage() { return mAllowMassStorage; }
+    public long getMaxFileSize() { return mMaxFileSize; }
+    public boolean isExternallyManaged() { return mExternallyManaged; }
     public File getDirectory() { return dir; }
     public String getDescription(Context c) { return "Internal storage"; }
     public boolean isPrimary() { return true; }

@@ -55,6 +55,13 @@ public abstract class ContentProvider implements ComponentCallbacks2 {
     public String[] getStreamTypes(Uri uri, String filter) { return null; }
     public Bundle call(String method, String arg, Bundle extras) { return null; }
     public Bundle call(String authority, String method, String arg, Bundle extras) { return call(method, arg, extras); }
+    /** as Android: each operation in turn against this provider, later ones able to use earlier results */
+    public ContentProviderResult[] applyBatch(java.util.ArrayList<ContentProviderOperation> operations) throws OperationApplicationException {
+        ContentProviderResult[] r = new ContentProviderResult[operations.size()];
+        for (int i = 0; i < r.length; i++) r[i] = operations.get(i).apply(this, r, i);
+        return r;
+    }
+    public ContentProviderResult[] applyBatch(String authority, java.util.ArrayList<ContentProviderOperation> operations) throws OperationApplicationException { return applyBatch(operations); }
     public void shutdown() {}
     public void onConfigurationChanged(android.content.res.Configuration c) {}
     public void onLowMemory() {}
@@ -62,7 +69,7 @@ public abstract class ContentProvider implements ComponentCallbacks2 {
     public Uri canonicalize(Uri url) { return null; }
     public Uri uncanonicalize(Uri url) { return url; }
     public boolean refresh(Uri uri, Bundle extras, CancellationSignal c) { return false; }
-    public final boolean isTemporary() { return false; }
+    public boolean isTemporary() { return false; }
     public final ParcelFileDescriptor openFileHelper(Uri uri, String mode) throws FileNotFoundException {
         Cursor c = query(uri, new String[] { "_data" }, null, null, null);
         String path = null;

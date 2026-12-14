@@ -14,6 +14,7 @@ public final class Frames {
     private static final Object LOCK = new Object();
     private static ArrayList<Runnable> queued = new ArrayList<Runnable>(), running = new ArrayList<Runnable>();
     private static ArrayList<View> scrolls = new ArrayList<View>(), scrolling = new ArrayList<View>();
+    private static ArrayList<View> draws = new ArrayList<View>(), drawing = new ArrayList<View>();
     private static boolean requested;
     /** the current frame's time, System.nanoTime() at its start (Choreographer's frameTimeNanos) */
     public static volatile long frameNanos = System.nanoTime();
@@ -29,6 +30,10 @@ public final class Frames {
     public static void remove(Runnable r) { synchronized (LOCK) { while (queued.remove(r)) {} } }
     /** a view that overrides computeScroll was invalidated: call computeScroll at the next frame, as Android's draw pass does */
     public static void scroll(View v) { synchronized (LOCK) { if (!scrolls.contains(v)) scrolls.add(v); request(); } }
+    /** a view that measures and places its content when drawn (Compose) was invalidated: do that step at the next frame,
+     *  after layout, as Android's draw follows its layout in the same traversal */
+    public static void predraw(View v) { if (v == inPredraw) return; synchronized (LOCK) { if (!draws.contains(v)) draws.add(v); request(); } }
+    private static View inPredraw;   // its own invalidates while it lays out belong to this draw, as on Android
     /** lay the screen out at the next frame */
     public static void layout() { synchronized (LOCK) { request(); } }
 
@@ -41,11 +46,12 @@ public final class Frames {
     private static final Runnable TICK = new Runnable() { public void run() { frame(); } };
 
     static void frame() {
-        ArrayList<Runnable> run; ArrayList<View> sc;
+        ArrayList<Runnable> run; ArrayList<View> sc, dr;
         synchronized (LOCK) {
             requested = false;
             run = queued; queued = running; running = run;
             sc = scrolls; scrolls = scrolling; scrolling = sc;
+            dr = draws; draws = drawing; drawing = dr;
         }
         frameNanos = System.nanoTime(); count++;
         for (int i = 0, n = run.size(); i < n; i++) {
@@ -58,6 +64,16 @@ public final class Frames {
         }
         sc.clear();
         if (Droid.layoutPending()) Droid.layoutNow();   // a layout asked for by this frame's callbacks happens in this frame, as on Android
+        if (!dr.isEmpty()) {
+            for (int i = 0, n = dr.size(); i < n; i++) {
+                View v = dr.get(i);
+                inPredraw = v;
+                try { v.lab$predraw(); } catch (Throwable t) { Droid.report("draw", t); }
+                inPredraw = null;
+            }
+            dr.clear();
+            if (Droid.layoutPending()) Droid.layoutNow();
+        }
         Runnable p = probe;
         if (p != null) p.run();
     }

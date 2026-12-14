@@ -11,8 +11,25 @@ public class AnimationUtils {
     public static Animation loadAnimation(Context c, int id) {
         String[] n = Droid.res.name(id);
         Object tree = n == null ? null : Droid.res.xml.get(n[0] + "/" + n[1]);
-        if (!(tree instanceof Map)) { Droid.missing("animation " + (n == null ? id : n[1])); return new AlphaAnimation(1, 1); }
+        if (!(tree instanceof Map)) {
+            Animation p = platform(id, n != null ? n[1] : (id >>> 16) == 0x010a ? Framework.name(id) : null);
+            if (p != null) return p;
+            Droid.missing("animation " + (n == null ? id : n[1])); return new AlphaAnimation(1, 1);
+        }
         return build((Map<String, Object>) tree, null);
+    }
+    /** Android's own android.R.anim set (fade_in, fade_out, slide_in_left, slide_out_right), with its durations and curves */
+    static Animation platform(int id, String name) {
+        String s = name == null ? "" : name.substring(name.lastIndexOf('/') + 1);
+        if (id == 0x010a0000 || s.equals("fade_in")) { Animation a = new AlphaAnimation(0, 1); a.setDuration(500); a.setInterpolator(new DecelerateInterpolator()); return a; }
+        if (id == 0x010a0001 || s.equals("fade_out")) { Animation a = new AlphaAnimation(1, 0); a.setDuration(400); a.setInterpolator(new AccelerateInterpolator()); return a; }
+        boolean in = id == 0x010a0002 || s.equals("slide_in_left"), out = id == 0x010a0003 || s.equals("slide_out_right");
+        if (!in && !out) return null;
+        AnimationSet set = new AnimationSet(true);
+        set.addAnimation(new TranslateAnimation(Animation.RELATIVE_TO_PARENT, in ? -0.5f : 0, Animation.RELATIVE_TO_PARENT, in ? 0 : 0.5f, Animation.ABSOLUTE, 0, Animation.ABSOLUTE, 0));
+        set.addAnimation(new AlphaAnimation(in ? 0 : 1, in ? 1 : 0));
+        set.setDuration(400);
+        return set;
     }
     static float f(Map<String, Object> a, String k, float d) { Object v = a.get("android:" + k); if (v == null) return d; String s = String.valueOf(Droid.res.resolve(v)); try { return Float.parseFloat(s.replace("%p", "").replace("%", "")); } catch (Exception e) { return Droid.res.dimen(s); } }
     static int type(Map<String, Object> a, String k) { Object v = a.get("android:" + k); if (v == null) return Animation.ABSOLUTE; String s = v.toString(); return s.endsWith("%p") ? Animation.RELATIVE_TO_PARENT : s.endsWith("%") ? Animation.RELATIVE_TO_SELF : Animation.ABSOLUTE; }

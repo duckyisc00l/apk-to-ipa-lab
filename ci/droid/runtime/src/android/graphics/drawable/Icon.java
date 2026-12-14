@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 
 public final class Icon implements android.os.Parcelable {
+    public static final android.os.Parcelable.Creator<Icon> CREATOR = new android.os.Parcel.lab$Ref<Icon>(Icon.class);
     private final int mRes; private final Bitmap mBitmap;
     private Icon(int res, Bitmap b) { mRes = res; mBitmap = b; }
     public static Icon createWithResource(Context c, int resId) { return new Icon(resId, null); }
@@ -20,5 +21,5 @@ public final class Icon implements android.os.Parcelable {
     public int getType() { return mRes != 0 ? 2 : 1; }
     public Drawable loadDrawable(Context c) { return mRes != 0 ? c.getResources().getDrawable(mRes) : mBitmap != null ? new BitmapDrawable(null, mBitmap) : null; }
     public int describeContents() { return 0; }
-    public void writeToParcel(android.os.Parcel p, int f) {}
+    public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); }
 }

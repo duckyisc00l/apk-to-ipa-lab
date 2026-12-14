@@ -129,6 +129,20 @@ public class AutoStub {
         addMembers.computeIfAbsent(d, k -> new LinkedHashMap<String, M>()).put(member, m);
     }
 
+    /** a class the app bundled but the runtime replaces with its own (org.lsposed.hiddenapibypass.HiddenApiBypass): the
+     *  app's shrinker may have changed its copy's signatures (a result nobody used becomes void), so a call shaped like the
+     *  app's copy gets a stand-in of that exact shape on the runtime's class */
+    static boolean replaced(String n) { return n != null && !framework(n) && runtime.containsKey(n) && !n.startsWith("lab/") && !n.startsWith("java/") && !n.startsWith("javax/") && !jdk.containsKey(n); }
+    static int replacedAdded = 0;
+    static void needReplacedMember(String owner, String name, String desc, boolean isStatic) {
+        boolean field = !desc.startsWith("(");
+        String member = field ? name + ":" + desc : name + desc;
+        if (inRuntime(owner, member, new HashSet<String>())) return;
+        if (name.equals("<init>")) return;   // a constructor needs a real body; leave it to the run log
+        M m = new M(Opcodes.ACC_PUBLIC | (isStatic ? Opcodes.ACC_STATIC : 0), name, desc, null, null, null);
+        addMembers.computeIfAbsent(owner, k -> new LinkedHashMap<String, M>()).put(member, m);
+    }
+
     public static void main(String[] args) throws Exception {
         File rtDir = new File(args[0]);
         load(rtDir, runtime); load(new File(args[1]), app); load(new File(args[2]), android, true); load(new File(args[3]), jdk);
@@ -149,8 +163,8 @@ public class AutoStub {
                         return new MethodVisitor(Opcodes.ASM9) {
                             public void visitTryCatchBlock(Label a, Label b, Label h, String t) { if (t != null) needClass(t); }
                             String fw(String owner) { for (int i = 0; owner != null && i < 40; i++) { if (framework(owner)) return owner; Cls c = app.get(owner); if (c == null) return null; owner = c.sup; } return null; }
-                            public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) { if (owner.startsWith("[")) return; String f = fw(owner); if (f != null) { needClass(owner); needMember(owner, n + d); if (!f.equals(owner) && !appHas(owner, n + d)) needMember(f, n + d); } }
-                            public void visitFieldInsn(int op, String owner, String n, String d) { String f = fw(owner); if (f != null) { needClass(owner); needMember(owner, n + ":" + d); if (!f.equals(owner) && !appHas(owner, n + ":" + d)) needMember(f, n + ":" + d); } }
+                            public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) { if (owner.startsWith("[")) return; String f = fw(owner); if (f != null) { needClass(owner); needMember(owner, n + d); if (!f.equals(owner) && !appHas(owner, n + d)) needMember(f, n + d); } else if (replaced(owner)) needReplacedMember(owner, n, d, op == Opcodes.INVOKESTATIC); }
+                            public void visitFieldInsn(int op, String owner, String n, String d) { String f = fw(owner); if (f != null) { needClass(owner); needMember(owner, n + ":" + d); if (!f.equals(owner) && !appHas(owner, n + ":" + d)) needMember(f, n + ":" + d); } else if (replaced(owner)) needReplacedMember(owner, n, d, op == Opcodes.GETSTATIC || op == Opcodes.PUTSTATIC); }
                             public void visitTypeInsn(int op, String t) { if (!t.startsWith("[")) needClass(t); }
                             public void visitLdcInsn(Object v) { if (v instanceof Type && ((Type) v).getSort() == Type.OBJECT) needClass(((Type) v).getInternalName()); }
                         };

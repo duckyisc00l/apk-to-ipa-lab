@@ -38,7 +38,7 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
     protected Dialog(Context context, boolean cancelable, OnCancelListener cancelListener) { this(context); mCancelable = cancelable; mOnCancel = cancelListener; }
 
     public final Context getContext() { return mContext; }
-    public final Window getWindow() { return mWindow; }
+    public Window getWindow() { return mWindow; }
     public final Activity getOwnerActivity() { return mOwner; }
     public final void setOwnerActivity(Activity a) { mOwner = a; }
     public LayoutInflater getLayoutInflater() { return mWindow.getLayoutInflater(); }
@@ -115,7 +115,7 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
     public void addContentView(View view, ViewGroup.LayoutParams params) { mWindow.addContentView(view, params); }
     public <T extends View> T findViewById(int id) { return mWindow.findViewById(id); }
     public final <T extends View> T requireViewById(int id) { T v = findViewById(id); if (v == null) throw new IllegalArgumentException("ID does not reference a View inside this Dialog"); return v; }
-    public View getCurrentFocus() { return null; }
+    public View getCurrentFocus() { return lab.droid.Droid.focused; }
     public final boolean requestWindowFeature(int featureId) { return mWindow.requestFeature(featureId); }
     public ActionBar getActionBar() { return null; }
     public void setVolumeControlStream(int s) {}

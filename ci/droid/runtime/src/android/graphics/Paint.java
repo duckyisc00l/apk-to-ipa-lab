@@ -27,7 +27,7 @@ public class Paint {
     public Paint() {}
     public Paint(int flags) { mFlags = flags; }
     public Paint(Paint p) { set(p); }
-    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; }
+    public void set(Paint p) { mColor = p.mColor; mFlags = p.mFlags; mStrokeWidth = p.mStrokeWidth; mTextSize = p.mTextSize; mStyle = p.mStyle; mCap = p.mCap; mJoin = p.mJoin; mAlign = p.mAlign; mTypeface = p.mTypeface; mShader = p.mShader; mColorFilter = p.mColorFilter; mTextScaleX = p.mTextScaleX; mLetterSpacing = p.mLetterSpacing; mTextSkewX = p.mTextSkewX; mFeatures = p.mFeatures; mVariations = p.mVariations; mBlendMode = p.mBlendMode; mXfermode = p.mXfermode; mTextLocale = p.mTextLocale; mTextLocales = p.mTextLocales; }
     public void reset() { set(new Paint()); }
     public int getFlags() { return mFlags; }
     public void setFlags(int f) { mFlags = f; }
@@ -44,6 +44,7 @@ public class Paint {
     public void setSubpixelText(boolean s) {}
     public int getColor() { return mColor; }
     public void setColor(int c) { mColor = c; }
+    public long getColorLong() { return Color.pack(mColor); }
     public void setColor(long c) { mColor = Color.toArgb(c); }
     public void setARGB(int a, int r, int g, int b) { mColor = Color.argb(a, r, g, b); }
     public int getAlpha() { return mColor >>> 24; }
@@ -70,7 +71,17 @@ public class Paint {
     public MaskFilter setMaskFilter(MaskFilter m) { mMaskFilter = m; return m; }
     public void setShadowLayer(float r, float dx, float dy, int c) {}
     public void clearShadowLayer() {}
-    public void setBlendMode(BlendMode m) {}
+    BlendMode mBlendMode;
+    public void setBlendMode(BlendMode m) { mBlendMode = m; }
+    public BlendMode getBlendMode() { return mBlendMode; }
+    /** drawing with this paint erases (BlendMode.CLEAR or a PorterDuff CLEAR xfermode) */
+    boolean lab$clears() { return mBlendMode == BlendMode.CLEAR || (mXfermode instanceof PorterDuffXfermode && ((PorterDuffXfermode) mXfermode).lab$mode == PorterDuff.Mode.CLEAR); }
+    /** the colour a tinting filter paints a bitmap's drawing in, or 0 when it doesn't tint */
+    public int lab$tint() {
+        if (!(mColorFilter instanceof PorterDuffColorFilter)) return 0;
+        PorterDuffColorFilter f = (PorterDuffColorFilter) mColorFilter; PorterDuff.Mode m = f.lab$mode();
+        return m == PorterDuff.Mode.SRC_IN || m == PorterDuff.Mode.SRC_ATOP || m == PorterDuff.Mode.SRC ? (f.lab$color() == 0 ? 0x00FFFFFF : f.lab$color()) : 0;
+    }
     public Typeface getTypeface() { return mTypeface; }
     public Typeface setTypeface(Typeface t) { mTypeface = t; return t; }
     public Align getTextAlign() { return mAlign; }
@@ -79,15 +90,39 @@ public class Paint {
     public void setTextSize(float s) { if (s > 0) mTextSize = s; }
     public float getTextScaleX() { return mTextScaleX; }
     public void setTextScaleX(float s) { mTextScaleX = s; }
-    public float getTextSkewX() { return 0; }
-    public void setTextSkewX(float s) {}
+    float mTextSkewX;
+    String mFeatures, mVariations;
+    private static final java.util.regex.Pattern WGHT = java.util.regex.Pattern.compile("[\'\"]wght[\'\"]\\s+(-?[0-9.]+)");
+    public String getFontFeatureSettings() { return mFeatures; }
+    public void setFontFeatureSettings(String s) { mFeatures = s == null || s.length() == 0 ? null : s; }
+    public String getFontVariationSettings() { return mVariations; }
+    /** A "wght" axis picks the nearest real weight of the typeface (iPhone draws the app's fonts as fixed faces); other axes are kept but not drawn. */
+    public boolean setFontVariationSettings(String s) {
+        mVariations = s == null || s.length() == 0 ? null : s;
+        if (mVariations == null) return true;
+        java.util.regex.Matcher m = WGHT.matcher(mVariations);
+        if (m.find()) {
+            int w = Math.max(1, Math.min(1000, Math.round(Float.parseFloat(m.group(1)))));
+            Typeface t = mTypeface == null ? Typeface.DEFAULT : mTypeface;
+            mTypeface = Typeface.create(t, w, t.isItalic());
+        }
+        return true;
+    }
+    public float getTextSkewX() { return mTextSkewX; }
+    public void setTextSkewX(float s) { mTextSkewX = s; }
     public float getLetterSpacing() { return mLetterSpacing; }
     public void setLetterSpacing(float s) { mLetterSpacing = s; }
-    public void setTextLocale(java.util.Locale l) {}
+    /** the locale text is shaped for; null means the device's own (Android never returns null here) */
+    private java.util.Locale mTextLocale; private android.os.LocaleList mTextLocales;
+    public java.util.Locale getTextLocale() { return mTextLocale != null ? mTextLocale : java.util.Locale.getDefault(); }
+    public void setTextLocale(java.util.Locale l) { if (l == null) throw new IllegalArgumentException("locale cannot be null"); mTextLocale = l; mTextLocales = null; }
+    public android.os.LocaleList getTextLocales() { if (mTextLocales == null) mTextLocales = new android.os.LocaleList(getTextLocale()); return mTextLocales; }
+    public void setTextLocales(android.os.LocaleList l) { if (l == null || l.isEmpty()) throw new IllegalArgumentException("locales cannot be null or empty"); mTextLocales = l; mTextLocale = l.get(0); }
     public void setElegantTextHeight(boolean e) {}
     public void setHinting(int m) {}
-    boolean lab$bold() { return (mFlags & FAKE_BOLD_TEXT_FLAG) != 0 || (mTypeface != null && mTypeface.isBold()); }
-    public float measureText(String text) { return text == null || text.isEmpty() ? 0 : lab.droid.Droid.be.measureText(text, mTextSize, lab$bold(), 1000000, 1)[0]; }
+    /** the font every text call carries: the typeface's face, plus fake bold and the skew StyleSpan uses for fake italic */
+    public int lab$font() { return (mTypeface == null ? 0 : mTypeface.lab$font()) | ((mFlags & FAKE_BOLD_TEXT_FLAG) != 0 ? lab.droid.Fonts.BOLD : 0) | (mTextSkewX < 0 ? lab.droid.Fonts.ITALIC : 0); }
+    public float measureText(String text) { return text == null || text.isEmpty() ? 0 : lab.droid.Droid.be.measureText(text, mTextSize, lab$font(), 1000000, 1)[0]; }
     public float measureText(String text, int start, int end) { return measureText(text.substring(start, end)); }
     public float measureText(CharSequence text, int start, int end) { return measureText(text.subSequence(start, end).toString()); }
     public float measureText(char[] text, int index, int count) { return measureText(new String(text, index, count)); }

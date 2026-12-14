@@ -39,6 +39,12 @@ public class TypedArray implements AutoCloseable {
             out[i] = v;
         }
     }
+    /** Resources.obtainAttributes: only what the XML says, no style or theme (as on Android) */
+    static TypedArray lab$plain(Resources res, Attrs set, int[] attrs) {
+        int[] a = attrs == null ? new int[0] : attrs; String[] v = new String[a.length];
+        for (int i = 0; i < a.length; i++) v[i] = set == null ? null : set.byAttrId(a[i]);
+        TypedArray t = new TypedArray(res, v); System.arraycopy(a, 0, t.mAttrs, 0, a.length); return t;
+    }
     private static final class DefKey {
         final int[] a; final String s, t, at; final int h;
         DefKey(int[] a, String s, String t, String at) { this.a = a; this.s = s; this.t = t; this.at = at; h = ((System.identityHashCode(a) * 31 + (s == null ? 0 : s.hashCode())) * 31 + (t == null ? 0 : t.hashCode())) * 31 + (at == null ? 0 : at.hashCode()); }
@@ -80,18 +86,21 @@ public class TypedArray implements AutoCloseable {
     }
 
     private Object res(int i) {
-        if (i < 0 || i >= mValues.length || mValues[i] == null) return null;
+        if (!set(i)) return null;
         String o = ov(); if (o == null) return Droid.res.resolve(mValues[i]);
         Droid.res.overlay = o; try { return Droid.res.resolve(mValues[i]); } finally { Droid.res.overlay = null; }
     }
+    /** as Android's attribute resolution: "@null" and "@empty" are kept (they stop the search at a style lower down) but
+     *  read as no value; only hasValueOrEmpty sees "@empty". MaterialButton, for one, takes a background value here to
+     *  mean the app replaced its background. */
+    private boolean set(int i) { if (i < 0 || i >= mValues.length || mValues[i] == null) return false; String v = mValues[i]; return !v.equals("@null") && !v.equals("@empty"); }
     public int length() { return mValues.length; }
-    public int getIndexCount() { int n = 0; for (String v : mValues) if (v != null) n++; return n; }
-    public int getIndex(int at) { int n = 0; for (int i = 0; i < mValues.length; i++) if (mValues[i] != null) { if (n == at) return i; n++; } return -1; }
+    public int getIndexCount() { int n = 0; for (int i = 0; i < mValues.length; i++) if (set(i)) n++; return n; }
+    public int getIndex(int at) { int n = 0; for (int i = 0; i < mValues.length; i++) if (set(i)) { if (n == at) return i; n++; } return -1; }
     public Resources getResources() { return mRes; }
-    /** as Android: "@null" and "@empty" are no value (TYPE_NULL), so a style's "backgroundTint: @null" clears the tint
-     *  instead of tinting with 0, and Material buttons' "android:background: @empty" leaves them their own shaped background */
-    public boolean hasValue(int i) { return i >= 0 && i < mValues.length && mValues[i] != null && !mValues[i].equals("@null") && !mValues[i].equals("@empty"); }
-    public boolean hasValueOrEmpty(int i) { return i >= 0 && i < mValues.length && mValues[i] != null; }
+    /** Android resolves references first: app:tint="@color/x" where x is @null (EVMap's day colours) has no value */
+    public boolean hasValue(int i) { return set(i) && !(mValues[i].startsWith("@color/") && res(i) == null); }
+    public boolean hasValueOrEmpty(int i) { return set(i) || (i >= 0 && i < mValues.length && "@empty".equals(mValues[i])); }
     public CharSequence getText(int i) { Object v = res(i); if (v instanceof Map) { Object o = ((Map<?, ?>) v).get("other"); v = o == null ? null : Droid.res.resolve(o); } return v == null ? null : Res.unescape(v.toString()); }
     public String getString(int i) { CharSequence t = getText(i); return t == null ? null : t.toString(); }
     public String getNonResourceString(int i) { return hasValue(i) && !mValues[i].startsWith("@") ? mValues[i] : null; }
@@ -138,11 +147,12 @@ public class TypedArray implements AutoCloseable {
     public float getFraction(int i, int base, int pbase, float def) { Object v = res(i); if (v == null) return def; String s = v.toString(); boolean p = s.endsWith("%p"); try { return Float.parseFloat(s.replace("%p", "").replace("%", "")) / 100f * (p ? pbase : base); } catch (NumberFormatException e) { return def; } }
     public int getResourceId(int i, int def) { if (!hasValue(i)) return def; String s = mValues[i]; if (s.startsWith("?")) { Object r = Droid.res.themeAttr(s.substring(s.indexOf('/') + 1).replace("?", "")); s = r == null ? null : r.toString(); } int id = s == null ? 0 : Droid.res.refId(s); return id == 0 ? def : id; }
     public int getSourceResourceId(int i, int def) { return getResourceId(i, def); }
-    public Drawable getDrawable(int i) { return hasValue(i) ? Drawables.from(mValues[i]) : null; }
+    public Drawable getDrawable(int i) { return hasValue(i) ? Drawables.from(mValues[i], mTheme) : null; }
     public Drawable getDrawableForDensity(int i, int d) { return getDrawable(i); }
-    public android.graphics.Typeface getFont(int i) { return android.graphics.Typeface.DEFAULT; }
+    public android.graphics.Typeface getFont(int i) { if (!hasValue(i)) return null; return lab.droid.Fonts.typeface(mValues[i]); }
     public boolean getValue(int i, TypedValue out) {
         if (!hasValue(i)) return false;
+        if (mValues[i].startsWith("@null")) { out.type = TypedValue.TYPE_NULL; out.data = 0; out.string = null; out.resourceId = 0; return false; }   // as Android: @null reads as no value
         Object v = res(i); out.string = v == null ? mValues[i] : v.toString(); out.resourceId = Droid.res.refId(mValues[i]);
         String s = out.string.toString();
         if (s.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(s); }
