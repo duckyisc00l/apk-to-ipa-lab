@@ -33,6 +33,12 @@ public final class Droid {
     static boolean layoutPending;
     private static final Set<String> loggedOnce = new HashSet<String>();
 
+    /** The app's own APK as Android apps see it: droid/base.apk when the converter kept one (apps with native code read
+     *  their assets from it as a zip), otherwise the bundle folder. */
+    public static String apkPath() {
+        java.io.File f = new java.io.File(be.bundleDir(), "base.apk");
+        return f.isFile() ? f.getPath() : be.bundleDir().getPath();
+    }
     public static void log(String s) { if (be != null) be.log(s); else System.err.println(s); }
     /** log a missing feature once per name (the lab collects these lines: "droid-missing: ...") */
     public static void missing(String what) { if (loggedOnce.add(what)) log("droid-missing: " + what); }

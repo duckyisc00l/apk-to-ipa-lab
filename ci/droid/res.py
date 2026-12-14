@@ -122,7 +122,10 @@ class Builder:
             if tag == "id": self.id_for("id", name); continue
             val = text_of(e) if tag == "string" else (e.text or "").strip()
             if tag == "string": val = val.strip() if not (val.startswith(" ") or val.endswith(" ")) or '"' not in val else val
-            self.values.setdefault(tag, {})[name] = val
+            prev = self.values.setdefault(tag, {}).get(name)
+            if tag == "color" and prev is not None and prev != val:   # kept: a newer API's colour may be a system one we can't know
+                self.__dict__.setdefault("_older_colors", {}).setdefault(name, []).append(prev)
+            self.values[tag][name] = val
             self.id_for(tag, name)
 
     def attr_symbols(self, a):
@@ -181,8 +184,8 @@ class Builder:
         shutil.copyfile(path, dst)
         return rel
 
-    def vector_png(self, t, name, path, tr):
-        """render an Android vector drawable to PNG (3x) through SVG"""
+    def vector_png(self, t, name, path, tr, px=None, rel=None):
+        """render an Android vector drawable to PNG (3x, or px wide) through SVG"""
         try:
             import cairosvg
         except ImportError:
@@ -204,6 +207,28 @@ class Builder:
             if len(c) == 4: c = "".join(x * 2 for x in c)
             if len(c) == 8: return "#" + c[2:], int(c[:2], 16) / 255
             return "#" + c, 1
+        defs = []
+        def grad(v):
+            """a gradient fill (aapt moves inline <gradient>s into their own @drawable/$name__0 files) -> SVG paint"""
+            m = re.match(r"^@(?:drawable|color)/(.+)$", str(v or ""))
+            g = self.drawable_tree(m.group(1)) if m else None
+            if not isinstance(g, dict) or g.get("tag") != "gradient": return None
+            ga = g["attrs"]; gid = f"g{len(defs)}"
+            stops = [(num(i["attrs"].get("android:offset"), 0), i["attrs"].get("android:color")) for i in g.get("children", []) if i["tag"] == "item"]
+            if not stops:
+                cs = [ga.get("android:startColor"), ga.get("android:centerColor"), ga.get("android:endColor")]
+                stops = [(0, cs[0]), (0.5, cs[1]), (1, cs[2])] if cs[1] else [(0, cs[0]), (1, cs[2])]
+            st = "".join(f'<stop offset="{o}" stop-color="{col(c)[0]}" stop-opacity="{col(c)[1] if col(c)[0] != "none" else 0}"/>' for o, c in stops)
+            sp = {"clamp": "pad", "repeat": "repeat", "mirror": "reflect"}.get(ga.get("android:tileMode", ""), "pad")
+            if ga.get("android:type") in ("radial", "1"):
+                defs.append(f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" cx="{num(ga.get("android:centerX"), 0)}" cy="{num(ga.get("android:centerY"), 0)}" '
+                            f'r="{num(ga.get("android:gradientRadius"), 1)}" spreadMethod="{sp}">{st}</radialGradient>')
+            elif ga.get("android:type") in ("sweep", "2"):
+                return (col(stops[0][1])[0], col(stops[0][1])[1])   # SVG has no sweep gradient: its first colour
+            else:
+                defs.append(f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{num(ga.get("android:startX"), 0)}" y1="{num(ga.get("android:startY"), 0)}" '
+                            f'x2="{num(ga.get("android:endX"), 0)}" y2="{num(ga.get("android:endY"), 0)}" spreadMethod="{sp}">{st}</linearGradient>')
+            return f"url(#{gid})", 1
         def paths(node, xf=""):
             out = []
             for k in node.get("children", []):
@@ -216,23 +241,66 @@ class Builder:
                     g.append(f'<g transform="translate({tx + px} {ty + py}) rotate({rot}) scale({sx} {sy}) translate({-px} {-py})">')
                     g += paths(k); g.append("</g>"); out += g
                 elif k["tag"] == "path":
-                    fc, fa = col(ka.get("android:fillColor"))
-                    sc, sa = col(ka.get("android:strokeColor"))
+                    fc, fa = grad(ka.get("android:fillColor")) or col(ka.get("android:fillColor"))
+                    sc, sa = grad(ka.get("android:strokeColor")) or col(ka.get("android:strokeColor"))
                     fa *= num(ka.get("android:fillAlpha"), 1); sa *= num(ka.get("android:strokeAlpha"), 1)
                     rule = "evenodd" if ka.get("android:fillType") in ("evenOdd", "1") else "nonzero"
-                    out.append(f'<path d="{ka.get("android:pathData", "")}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
+                    d = ka.get("android:pathData", "")
+                    if str(d).startswith("@string/"): d = self.values.get("string", {}).get(d[8:], "")
+                    out.append(f'<path d="{d}" fill="{fc}" fill-opacity="{fa}" fill-rule="{rule}" stroke="{sc}" stroke-opacity="{sa}" stroke-width="{num(ka.get("android:strokeWidth"), 0)}"/>')
             return out
         body = "".join(paths(tr))
         if tint:
             tc, ta = col(tint)
-            if tc != "none": body = re.sub(r'fill="#[0-9a-fA-F]{6}"', f'fill="{tc}"', body)
+            if tc != "none":
+                body = re.sub(r'(fill|stroke)="(#[0-9a-fA-F]{6}|url\(#g\d+\))"', lambda m: f'{m.group(1)}="{tc}"', body)
+                body = f'<g opacity="{ta}">{body}</g>' if ta < 1 else body
+        if defs: body = "<defs>" + "".join(defs) + "</defs>" + body
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * 3}" height="{h * 3}" viewBox="0 0 {vw} {vh}">{body}</svg>'
-        rel = f"res/{t}/{name}.png"; dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        rel = rel or f"res/{t}/{name}.png"; dst = os.path.join(self.out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        ow, oh = (px, px * h / w) if px else (w * 3, h * 3)
         try:
-            cairosvg.svg2png(bytestring=svg.encode(), write_to=dst, output_width=max(1, int(w * 3)), output_height=max(1, int(h * 3)))
+            cairosvg.svg2png(bytestring=svg.encode(), write_to=dst, output_width=max(1, int(ow)), output_height=max(1, int(oh)))
             return rel
         except Exception as e:
             self.notes.append(f"vector {name}: {e}"); return None
+
+    def color_list(self, name):
+        """a colour state list from res/color*/name.xml (its last item is the default state); read once, kept"""
+        cache = self.__dict__.setdefault("_color_lists", {})
+        if name in cache: return cache[name]
+        if "_color_dirs" not in self.__dict__:
+            resdir = os.path.join(self.src, "res")
+            self._color_dirs = [os.path.join(resdir, d) for d in (sorted(os.listdir(resdir)) if os.path.isdir(resdir) else [])
+                                if d.split("-")[0] == "color" and "night" not in d]
+        r = None
+        for d in self._color_dirs:
+            p = os.path.join(d, name + ".xml")
+            if os.path.isfile(p):
+                try: r = tree(ET.parse(p).getroot())
+                except ET.ParseError: pass
+                break
+        cache[name] = r
+        return r
+
+    def drawable_tree(self, name):
+        """a drawable's XML tree, also one whose folder hasn't been read yet"""
+        if name in self.drawables: return self.drawables[name]
+        cache = self.__dict__.setdefault("_trees", {})
+        if name in cache: return cache[name]
+        if "_tree_dirs" not in self.__dict__:
+            resdir = os.path.join(self.src, "res")
+            self._tree_dirs = [os.path.join(resdir, d) for d in (sorted(os.listdir(resdir)) if os.path.isdir(resdir) else [])
+                               if d.split("-")[0] in ("drawable", "mipmap", "color")]
+        r = None
+        for d in self._tree_dirs:
+            p = os.path.join(d, name + ".xml")
+            if os.path.isfile(p):
+                try: r = tree(ET.parse(p).getroot())
+                except ET.ParseError: pass
+                break
+        cache[name] = r
+        return r
 
     def resolve_color(self, v, depth=0):
         if v is None or depth > 10: return None
@@ -242,10 +310,14 @@ class Builder:
         if m:
             nv = self.values.get("color", {}).get(m.group(1))
             if nv is None:
-                tr = self.drawables.get(m.group(1))
+                tr = self.drawables.get(m.group(1)) or self.color_list(m.group(1))
                 if isinstance(tr, dict) and tr.get("children"):
                     return self.resolve_color(tr["children"][-1]["attrs"].get("android:color"), depth + 1)
-            return self.resolve_color(nv, depth + 1)
+            r = self.resolve_color(nv, depth + 1)
+            for older in reversed(self.__dict__.get("_older_colors", {}).get(m.group(1), [])) if not r else []:
+                r = self.resolve_color(older, depth + 1)   # e.g. values-v31 says @android:color/system_accent1_400: use the plain one
+                if r: break
+            return r
         if v.startswith("?"):
             # a theme attribute: look it up in the app's light themes (the picture is drawn once, at build time)
             attr = v[1:].replace("attr/", "").replace("android:", "")
@@ -409,6 +481,10 @@ def main():
     data = {"package": man["package"], "ids": {str(v): list(k) for k, v in b.ids.items()}, "values": b.values, "layouts": b.layouts,
             "drawables": b.drawables, "styles": b.styles, "xml": b.xml, "files": b.files, "manifest": man, "attrs": attrs,
             "android": {str(k): v for k, v in andr.items() if not v.startswith("attr/")}, "extensions": []}
+    try:   # the home screen icon, drawn once here at 1024 px (adaptive, vector or bitmap launcher icons)
+        import appicon; rel = appicon.make(b, man)
+        if rel: man["appIcon"] = rel
+    except Exception as e: b.notes.append(f"app icon: {e!r}")
     json.dump(data, open(os.path.join(out, "res.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if rjava:
         types = {}

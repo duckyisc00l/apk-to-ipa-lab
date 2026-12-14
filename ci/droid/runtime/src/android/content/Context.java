@@ -40,8 +40,8 @@ public abstract class Context {
     public AssetManager getAssets() { return getResources().getAssets(); }
     public String getPackageName() { return Droid.res.pkg; }
     public String getOpPackageName() { return getPackageName(); }
-    public String getPackageCodePath() { return Droid.be.bundleDir().getPath(); }
-    public String getPackageResourcePath() { return Droid.be.bundleDir().getPath(); }
+    public String getPackageCodePath() { return Droid.apkPath(); }
+    public String getPackageResourcePath() { return Droid.apkPath(); }
     public Context getApplicationContext() { return Droid.app; }
     // one shared object, as on Android: views ask for it while measuring (right-to-left support, target SDK)
     private static volatile ApplicationInfo sAppInfo;

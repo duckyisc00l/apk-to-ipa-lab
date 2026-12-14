@@ -10,6 +10,7 @@ on:
       ios: { default: "true", description: "also build the IPA on a Mac (false = Linux checks only)" }
       wait: { default: "30", description: "seconds to watch the app in the Simulator" }
       tag: { default: "", description: "release tag for the IPA (blank = NAME-droid-RUN)" }
+      mac: { default: "intel", description: "Mac for the iPhone build: intel, or arm (an Apple-chip Mac: the Simulator app then also carries translated native libraries)" }
   workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
     inputs:
       apk: { type: string, default: "testapp" }
@@ -17,6 +18,7 @@ on:
       ios: { type: string, default: "true" }
       wait: { type: string, default: "30" }
       tag: { type: string, default: "" }
+      mac: { type: string, default: "intel" }
   push:
     branches: [main]
     paths: [".github/workflows/route-droid.yml", "ci/droid/**"]
@@ -73,7 +75,7 @@ jobs:
               sheet.save("out/headless-sheet.png")
           PY
       - uses: actions/upload-artifact@v4
-        with: { name: droid-work, path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/work/gdx.txt\nout/droid.md\nout/coverage.md", retention-days: 3 }
+        with: { name: droid-work, path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/work/gdx.txt\nout/work/dec/lib/arm64-v8a\nout/droid.md\nout/coverage.md", retention-days: 3 }
       - name: Publish to branch r-droid-${{ env.NAME }}
         if: always()
         run: |
@@ -85,8 +87,10 @@ jobs:
 
   ios:
     needs: linux
-    if: ${{ (inputs.ios || 'true') == 'true' }}
-    runs-on: macos-15-intel
+    # A push to main runs the Linux checks only: GitHub gives this account 5 Macs at once for every thread's runs,
+    # and a Mac build on each push kept them queued (lab, Dec 14: median 20 min, 1 in 10 over 95 min). Send it by hand for a Mac.
+    if: ${{ github.event_name != 'push' && (inputs.ios || 'true') == 'true' }}
+    runs-on: ${{ inputs.mac == 'arm' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -98,16 +102,48 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: actions/download-artifact@v4
         with: { name: droid-work, path: out }
+      # MobiVM compiles every Java library class it uses to machine code (8 to 19 min a build). Its own Java library
+      # (robovm-rt, objc, cocoatouch) never changes, so those compiled classes are kept between runs. A class is reused
+      # only while its .o is newer than the class (MobiVM's own check), so a changed class is always compiled afresh.
+      - name: Restore MobiVM's compiled Java library
+        id: aot
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
       - name: Compile for iPhone with MobiVM (Simulator app + unsigned IPA)
         run: |
           pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
-          ci/droid/build.sh "" "$NAME" out ios
+          T0=$(date +%s); ci/droid/build.sh "" "$NAME" out ios
+          echo "MobiVM build: $(( $(date +%s) - T0 )) s (compiled library cache: ${{ steps.aot.outputs.cache-hit == 'true' && 'reused' || 'none yet' }})" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep only MobiVM's own library in the cache (this app's classes change every run)
+        if: steps.aot.outputs.cache-hit != 'true'
+        run: |
+          C=~/.robovm/cache; [ -d "$C" ] || exit 0
+          mv "$C" "$C.full" && mkdir -p "$C"
+          (cd "$C.full" && find . -type d -path '*/rvm/robovm-*/lib/*.jar' -prune -print) | while read -r d; do
+            mkdir -p "$C/$(dirname "$d")" && mv "$C.full/$d" "$C/$d"; done
+          rm -rf "$C.full"; du -sh "$C" /tmp/rvm 2>/dev/null || true
+      - name: Save MobiVM's compiled Java library
+        if: steps.aot.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
       - name: Run it in the iPhone Simulator
         continue-on-error: true
         run: |
           S=ci/sim/steps/$NAME.txt; [ -f "$S" ] || S=""
           ci/sim/run.sh "out/sim-app/$NAME.app" out/sim "${{ inputs.wait || 30 }}" $S
           head -40 out/sim/sim.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Picture of the home screen icon
+        continue-on-error: true
+        run: ci/sim/homeicon.sh "out/sim-app/$NAME.app" out/sim
       - name: Release the unsigned IPA
         continue-on-error: true
         run: |

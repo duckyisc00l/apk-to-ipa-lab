@@ -11,6 +11,7 @@ public final class Main extends UIApplicationDelegateAdapter {
 
     @Override public boolean didFinishLaunching(UIApplication app, UIApplicationLaunchOptions opts) {
         CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());   // first: its font load runs beside the app's start
+        lab.natives.Lx.start();   // the app's translated native libraries (if any): constructors and JNI_OnLoad
         window = new UIWindow(UIScreen.getMainScreen().getBounds());
         Controller vc = new Controller();
         window.setRootViewController(vc);

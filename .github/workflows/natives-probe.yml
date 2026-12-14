@@ -29,10 +29,13 @@ jobs:
         with: { name: probe-so, path: probe }
   run:
     needs: build
+    # The free account has 5 Macs for every workflow together: pushes only build on Linux; the Mac checks run when
+    # someone sends this workflow by hand (natives-batch carries the app checks)
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: macos-15
     strategy:
       fail-fast: false
-      matrix: { api: [24, 29] }
+      matrix: { api: [24] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -71,6 +74,7 @@ jobs:
   robovm:
     # The real thing: a MobiVM app (Java compiled ahead of time) calls the translated library through MobiVM's JNI
     needs: build
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: macos-15
     env: { RVM_VERSION: "2.3.24" }
     steps:
