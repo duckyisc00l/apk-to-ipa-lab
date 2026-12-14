@@ -7,6 +7,22 @@ import java.util.*;
 public final class Broadcasts {
     private static final Map<BroadcastReceiver, IntentFilter> sReceivers = new LinkedHashMap<BroadcastReceiver, IntentFilter>();
     public static synchronized void register(BroadcastReceiver r, IntentFilter f) { sReceivers.put(r, f); }
+    /** Android's sticky broadcasts that apps read by registering a null receiver: only the battery's state here */
+    public static android.content.Intent sticky(IntentFilter f) {
+        if (f == null || !f.hasAction(android.content.Intent.ACTION_BATTERY_CHANGED)) return null;
+        android.os.BatteryManager b = new android.os.BatteryManager();
+        android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_BATTERY_CHANGED);
+        i.putExtra(android.os.BatteryManager.EXTRA_LEVEL, b.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY));
+        i.putExtra(android.os.BatteryManager.EXTRA_SCALE, 100);
+        i.putExtra(android.os.BatteryManager.EXTRA_STATUS, b.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_STATUS));
+        i.putExtra(android.os.BatteryManager.EXTRA_PLUGGED, b.isCharging() ? android.os.BatteryManager.BATTERY_PLUGGED_USB : 0);
+        i.putExtra(android.os.BatteryManager.EXTRA_PRESENT, true);
+        i.putExtra(android.os.BatteryManager.EXTRA_HEALTH, 2);
+        i.putExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 250);
+        i.putExtra(android.os.BatteryManager.EXTRA_VOLTAGE, 3900);
+        i.putExtra(android.os.BatteryManager.EXTRA_TECHNOLOGY, "Li-ion");
+        return i;
+    }
     public static synchronized void unregister(BroadcastReceiver r) { if (sReceivers.remove(r) == null) throw new IllegalArgumentException("Receiver not registered: " + r); }
     public static void send(final Context c, final Intent intent) {
         final List<BroadcastReceiver> targets = new ArrayList<BroadcastReceiver>();

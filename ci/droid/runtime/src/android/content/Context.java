@@ -155,7 +155,8 @@ public abstract class Context {
     public void sendBroadcast(Intent intent) { Broadcasts.send(this, intent); }
     public void sendBroadcast(Intent intent, String permission) { sendBroadcast(intent); }
     public void sendOrderedBroadcast(Intent intent, String permission) { sendBroadcast(intent); }
-    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f) { Broadcasts.register(r, f); return null; }
+    /** returns the sticky broadcast the filter matches (the battery's state), as Android does; a null receiver only asks for it */
+    public Intent registerReceiver(BroadcastReceiver r, IntentFilter f) { if (r != null) Broadcasts.register(r, f); return Broadcasts.sticky(f); }
     public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, int flags) { return registerReceiver(r, f); }
     public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h) { return registerReceiver(r, f); }
     public Intent registerReceiver(BroadcastReceiver r, IntentFilter f, String permission, Handler h, int flags) { return registerReceiver(r, f); }
