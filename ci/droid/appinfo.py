@@ -14,4 +14,7 @@ orient = {"1": "portrait", "7": "portrait", "9": "portrait", "12": "portrait", "
 icon = (m.get("icon") or "").split("/")[-1]
 dr = d["drawables"].get(icon) if icon else None
 f = dr.get("file", "-") if isinstance(dr, dict) else "-"
-print("\t".join([label or "App", m.get("versionName") or "1.0", str(m.get("versionCode") or "1"), orient, f or "-"]))
+perms = set(m.get("permissions") or [])
+# what iOS must be told before the app may ask: camera, microphone (the Info.plist usage strings)
+uses = ",".join(k for k, p in (("camera", "android.permission.CAMERA"), ("mic", "android.permission.RECORD_AUDIO")) if p in perms) or "-"
+print("\t".join([label or "App", m.get("versionName") or "1.0", str(m.get("versionCode") or "1"), orient, f or "-", uses]))

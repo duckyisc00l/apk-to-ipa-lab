@@ -328,6 +328,7 @@ class Builder:
                 else: t = ""
             return " ".join(out)
         m = {"package": pkg, "versionName": root.get(NS_A + "versionName"), "versionCode": root.get(NS_A + "versionCode")}
+        m["permissions"] = sorted({el.get(NS_A + "name") for el in root if el.tag in ("uses-permission", "uses-permission-sdk-23") and el.get(NS_A + "name")})
         if app is not None:
             m["application"] = full(app.get(NS_A + "name"))
             m["label"] = app.get(NS_A + "label"); m["theme"] = app.get(NS_A + "theme"); m["themeParents"] = chain(app.get(NS_A + "theme"))
