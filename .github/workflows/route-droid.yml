@@ -11,6 +11,7 @@ on:
       wait: { default: "30", description: "seconds to watch the app in the Simulator" }
       tag: { default: "", description: "release tag for the IPA (blank = NAME-droid-RUN)" }
       mac: { default: "intel", description: "Mac for the iPhone build: intel, or arm (an Apple-chip Mac: the Simulator app then also carries translated native libraries)" }
+      runner: { default: "", description: "Mac image to ask for (blank: macos-15-intel, or macos-26 for mac=arm)" }
   workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
     inputs:
       apk: { type: string, default: "testapp" }
@@ -19,6 +20,7 @@ on:
       wait: { type: string, default: "30" }
       tag: { type: string, default: "" }
       mac: { type: string, default: "intel" }
+      runner: { type: string, default: "" }
   push:
     branches: [main]
     paths: [".github/workflows/route-droid.yml", "ci/droid/**"]
@@ -90,7 +92,9 @@ jobs:
     # A push to main runs the Linux checks only: GitHub gives this account 5 Macs at once for every thread's runs,
     # and a Mac build on each push kept them queued (lab, Dec 14: median 20 min, 1 in 10 over 95 min). Send it by hand for a Mac.
     if: ${{ github.event_name != 'push' && (inputs.ios || 'true') == 'true' }}
-    runs-on: ${{ inputs.mac == 'arm' && 'macos-15' || 'macos-15-intel' }}
+    # Apple-chip Macs: macos-26, as GitHub has been cancelling macos-15 Apple-chip jobs after 15 min queued for want of
+    # capacity (Dec 14, from about 22:05Z) while macos-26 jobs start in seconds
+    runs-on: ${{ inputs.runner || (inputs.mac == 'arm' && 'macos-26' || 'macos-15-intel') }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
