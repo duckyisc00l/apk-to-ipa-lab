@@ -183,6 +183,14 @@ headless() {
     awk '/^droid-watch: / {buf=$0 "\n"; on=1; next} on && /^\tat / {buf=buf $0 "\n"; next} {on=0} END {printf "%s", buf}' "$OUT/headless-console.log" > "$OUT/hang-main.txt"
     say ""; say "## Hung: where the main thread was stuck"; head -30 "$OUT/hang-main.txt" | sed 's/^/    /' | tee -a "$MD"
   fi
+  # a hang: what filled the heap (the watchdog's class histogram and other busy threads) and the app's last log lines,
+  # since the console log itself isn't kept by the survey
+  if [ -f "$OUT/hang-main.txt" ]; then
+    { awk '/^droid-watch: (heap by class|thread |no class histogram)/ {on=1; print; next} on && /^\t/ {print; next} {on=0}' "$OUT/headless-console.log"
+      echo "--- the app's last log lines before the hang"
+      awk '/^Full thread dump/ || /^"/ {exit} /^droid-watch: / || /^\t/ || /^Picked up / {next} {print}' "$OUT/headless-console.log" | tail -120 | cut -c1-400
+    } > "$OUT/hang-log.txt" 2>/dev/null || true
+  fi
   # the JVM died mapping a method's frame (bad bytecode): keep the bytecode of the app methods named in the report
   if [ -f "$OUT/hs_err.log" ]; then
     m=$(grep -o "in method [A-Za-z0-9_\$<>]*" "$OUT/hs_err.log" | head -1 | awk '{print $3}')
