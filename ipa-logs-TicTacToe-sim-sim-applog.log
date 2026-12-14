@@ -1,0 +1,150 @@
+2026-12-14 20:40:54.804 Df App[14302:b053] [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.inputservice.input-ui-host
+2026-12-14 20:40:54.804 Df App[14302:b053] [com.apple.xpc:connection] [0x103bb7980] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-14 20:40:54.804 Df App[14302:b053] [com.apple.UIKit:KeyboardUI] creating new AutofillUI connection
+2026-12-14 20:40:54.808 Df App[14302:b053] [com.apple.xpc:connection] [0x103bb7ac0] activating connection: mach=true listener=false peer=false name=com.apple.rti-screencontinuity
+2026-12-14 20:40:54.808 Df App[14302:b053] [com.apple.xpc:connection] [0x103bb7ac0] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-14 20:40:54.809 Df App[14302:b053] [com.apple.xpc:connection] [0x103bb7ac0] invalidated after a failed init
+2026-12-14 20:40:54.809 Df App[14302:e505] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _configureConnection:withMachName:]_block_invoke_2  Client connection to service was invalidated: <NSXPCConnection: 0x13351ee40> connection to service named com.apple.rti-screencontinuity
+2026-12-14 20:40:54.809 Df App[14302:b053] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient beginAllowingRemoteTextInput:]  Begin allowing remote text input: FDFCFECB-53EB-4AE8-8D71-A8A7C11038E3
+2026-12-14 20:40:54.811 Df App[14302:b053] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _modifyTextEditingAllowedForReason:notify:animated:modifyAllowancesBlock:completion:]  Text editing allowed did change (editingAllowedAfter = YES)
+2026-12-14 20:40:54.847 Df App[14302:b053] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x103a08480>; (empty)> windowScene: <UIWindowScene: 0x103234c40; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 506A4C3D-DB20-45AD-95D8-FDEB8D2A8628; activationState: UISceneActivationStateForegroundActive>
+2026-12-14 20:40:54.852 Df App[14302:e505] [com.apple.FrontBoard:Common] [FBSSystemService][0x2f4a] Sending request to open "com.apple.iMessageAppsViewService"
+2026-12-14 20:40:54.873 Df App[14302:b053] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {0, 0}} visible: 0; notifyRemote: 1; isMinimized: NO
+2026-12-14 20:40:54.873 Df App[14302:b053] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
+2026-12-14 20:40:54.883 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Ending potential tap. (0x103a35400, pageProxyID=7)
+2026-12-14 20:40:54.883 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Single tap recognized - commit potential tap (0x103a35400, pageProxyID=7)
+2026-12-14 20:40:54.910 Df App[14302:b053] [com.apple.purplebuddy:launch] BYSetupAssistantHasCompletedInitialRun is YES in the simulator.
+2026-12-14 20:40:54.923 Df App[14302:b053] [com.apple.xpc:connection] [0x1362743c0] activating connection: mach=true listener=false peer=false name=com.apple.TextInput.preferences
+2026-12-14 20:40:54.944 Df App[14302:b063] [com.apple.network:path] nw_path_evaluator_start [B5404C4A-615C-4D26-89B5-7E611C8A101A <NULL> generic, multipath service: handover, attribution: developer]
+	path: satisfied (Path is satisfied), interface: en0
+2026-12-14 20:40:54.945 Df App[14302:b063] [com.apple.xpc:connection] [0x136274500] activating connection: mach=true listener=false peer=false name=com.apple.SystemConfiguration.NetworkInformation_sim
+2026-12-14 20:40:54.986 Df App[14302:b053] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient beginRemoteTextInputSessionWithID:options:documentTraits:initialDocumentState:]_block_invoke  Connection to service with mach name com.apple.rti-screencontinuity was invalidated. Attempting to create a new connection.
+2026-12-14 20:40:54.987 Df App[14302:b053] [com.apple.xpc:connection] [0x136275cc0] activating connection: mach=true listener=false peer=false name=com.apple.rti-screencontinuity
+2026-12-14 20:40:54.987 Df App[14302:b053] [com.apple.xpc:connection] [0x136275cc0] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-14 20:40:54.987 Df App[14302:b053] [com.apple.xpc:connection] [0x136275cc0] invalidated after a failed init
+2026-12-14 20:40:54.987 Df App[14302:e505] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _configureConnection:withMachName:]_block_invoke_2  Client connection to service was invalidated: <NSXPCConnection: 0x13351f5c0> connection to service named com.apple.rti-screencontinuity
+2026-12-14 20:40:54.987 Df App[14302:b053] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _beginSessionWithID:forServices:force:]  Begin text input session. sessionID = FDFCFECB-53EB-4AE8-8D71-A8A7C11038E3, options = <RTISessionOptions: 0x13626d260; shouldResign = NO; animated = YES; offscreenDirection = 0; enhancedWindowingModeEnabled = NO
+2026-12-14 20:40:55.384 Df App[14302:b053] [com.apple.WebKit:TextInput] Stopped deferring all input view updates (02)
+2026-12-14 20:40:55.522 Df App[14302:e55d] [com.apple.FrontBoard:Common] [FBSSystemService][0x387] Sending request to open "com.apple.iMessageAppsViewService"
+2026-12-14 20:40:55.662 Df App[14302:b063] [com.apple.FrontBoard:Common] [FBSSystemService][0x2f4a] Request successful: <BSProcessHandle: 0x13623ec70; iMessageAppsVie:19628; valid: YES>
+2026-12-14 20:40:55.674 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Synthetic click completed. (0x103a35400, pageProxyID=7)
+2026-12-14 20:40:55.829 Df App[14302:e55d] [com.apple.xpc:connection] [0x1335cdf80] activating connection: mach=true listener=false peer=false name=com.apple.iMessageAppsViewService.warmup-connection
+2026-12-14 20:40:55.830 Df App[14302:b063] [com.apple.FrontBoard:Common] [FBSSystemService][0x387] Request successful: <BSProcessHandle: 0x13623e730; iMessageAppsVie:19628; valid: YES>
+2026-12-14 20:40:56.195 Df App[14302:b063] [com.apple.TextInputUI:CandidateGeneration] All generators are not complete.
+2026-12-14 20:40:56.208 Df App[14302:b063] [com.apple.TextInputUI:CandidateGeneration] All generators are not complete.
+2026-12-14 20:40:56.451 E  App[14302:e505] [com.apple.TextInputUI:CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-12-14 20:40:56.458 Df App[14302:b063] [com.apple.TextInputUI:CandidateGeneration] Assigning candidates of source type kbd to `containerToPush, for autocorrection flow only` - D7937A38
+2026-12-14 20:40:56.458 Df App[14302:b063] [com.apple.TextInputUI:CandidateGeneration] Preparing to push <_TUIKeyboardCandidateContainer: 0x13626e760> to candidate receiver, for request token: D7937A38
+2026-12-14 20:40:56.458 Df App[14302:b063] [com.apple.TextInputUI:CandidateGeneration] Performing delayed generation for token=D7937A38
+2026-12-14 20:40:56.458 Df App[14302:e56c] [com.apple.TextInputUI:CandidateGeneration] containerToPush has an autocorrection list.  pushing to candidate receiver with request token. D7937A38.
+2026-12-14 20:40:57.529 Df App[14302:e55d] [com.apple.xpc:connection] [0x1335cde00] activating connection: mach=true listener=false peer=false name=com.apple.iMessageAppsViewService.warmup-connection
+2026-12-14 20:40:58.561 E  App[14302:e505] [com.apple.TextInputUI:CandidateGeneration] Attempted to update accumulator from source type: 0, after completion has already been called for token:[D7937A38]. This is an error and will be ignored.
+2026-12-14 20:41:07.858 Df App[14302:b101] [com.apple.DataDeliveryServices:Default] WebContent[14312] User info in callback: (null)
+2026-12-14 20:41:07.858 Df App[14302:b101] [com.apple.DataDeliveryServices:Default] WebContent[14312] Observed asset change notification: com.apple.MobileAsset.LinguisticData.dds.assets-updated, type: com.apple.MobileAsset.LinguisticData
+2026-12-14 20:41:08.003 Df App[14302:b101] [com.apple.DataDeliveryServices:Default] WebContent[14312] Asked to clear cache for asset type: com.apple.MobileAsset.LinguisticData
+2026-12-14 20:41:08.003 Df App[14302:b101] [com.apple.DataDeliveryServices:Default] WebContent[14312] Cache evicted 1 objects with prefixKey: com.apple.MobileAsset.LinguisticData, Evicted objects: (
+        (
+    )
+)
+2026-12-14 20:41:08.003 Df App[14302:b101] [com.apple.DataDeliveryServices:Default] WebContent[14312] Fired notification: com.apple.DataDeliveryServices.AssetUpdatedAndCacheCleared-com.apple.MobileAsset.LinguisticData
+2026-12-14 20:41:15.805 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 1
+2026-12-14 20:41:15.805 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 0, cachedOnly: 1
+2026-12-14 20:41:15.806 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 1
+2026-12-14 20:41:15.806 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 0, cachedOnly: 1
+2026-12-14 20:41:15.807 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 1
+2026-12-14 20:41:15.807 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 0, cachedOnly: 1
+2026-12-14 20:41:15.807 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 1
+2026-12-14 20:41:15.807 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 1, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 0, cachedOnly: 1
+2026-12-14 20:41:15.809 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 0
+2026-12-14 20:41:15.865 Df App[14302:b101] [com.apple.MobileAsset:V2] WebContent[14312] Got the query meta data reply for: com.apple.MobileAsset.LinguisticData, response: 0
+2026-12-14 20:41:15.866 Df App[14302:b101] [com.apple.MobileAsset:V2] WebContent[14312] Consumed extension
+2026-12-14 20:41:15.867 Df App[14302:b101] [com.apple.MobileAsset:V2] WebContent[14312] getLocalPath asset com.apple.MobileAsset.LinguisticData 9e5af7e2cffff3cded5db21909fd7d3a58b4ed43 local path is '/Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/private/var/MobileAsset/AssetsV2/com_apple_Mobi
+2026-12-14 20:41:15.867 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+    "Optional-en::9e5af7e2cffff3cded5db21909fd7d3a58b4ed43.asset"
+) was cached
+2026-12-14 20:41:15.869 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 0
+2026-12-14 20:41:15.869 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+    "Optional-en::9e5af7e2cffff3cded5db21909fd7d3a58b4ed43.asset"
+) was cached
+2026-12-14 20:41:15.869 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 0
+2026-12-14 20:41:15.869 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+    "Optional-en::9e5af7e2cffff3cded5db21909fd7d3a58b4ed43.asset"
+) was cached
+2026-12-14 20:41:15.870 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticDataAuto, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+) was cached: 1, cachedOnly: 0
+2026-12-14 20:41:15.871 Df App[14302:b101] [com.apple.DataDeliveryServices:Query] WebContent[14312] assetsForQuery: <query: com.apple.MobileAsset.LinguisticData, locO: 1, iO: 1, latO: 1, cO: 0, <filter: {
+    AssetLocale = "{(\134n    \134"en_US\134",\134n    en\134n)}";
+}>> final result: (
+    "Optional-en::9e5af7e2cffff3cded5db21909fd7d3a58b4ed43.asset"
+) was cached
+2026-12-14 20:41:37.451 A  App[14302:ce41] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-14 20:41:41.845 Df App[14302:b053] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.tictactoe-default
+2026-12-14 20:41:41.846 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1038ece00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-14 20:41:41.846 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-14 20:41:41.846 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103980000>; contextId: 0xC869006F
+2026-12-14 20:41:41.882 A  App[14302:b053] (UIKitCore) send gesture actions
+2026-12-14 20:41:41.883 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1038ece00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-14 20:41:41.883 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-14 20:41:41.883 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103980000>; contextId: 0xC869006F
+2026-12-14 20:41:41.888 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Single tap identified. Request details on potential zoom. (0x103a35400, pageProxyID=7)
+2026-12-14 20:41:41.892 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1038ece00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-14 20:41:42.039 A  App[14302:b053] (UIKitCore) send gesture actions
+2026-12-14 20:41:42.039 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Ending potential tap. (0x103a35400, pageProxyID=7)
+2026-12-14 20:41:42.039 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Single tap recognized - commit potential tap (0x103a35400, pageProxyID=7)
+2026-12-14 20:41:42.081 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Synthetic click completed. (0x103a35400, pageProxyID=7)
+2026-12-14 20:42:18.344 Df App[14302:b053] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.tictactoe-default
+2026-12-14 20:42:18.345 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1038ece00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-14 20:42:18.345 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-14 20:42:18.345 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103980000>; contextId: 0xC869006F
+2026-12-14 20:42:18.356 A  App[14302:b053] (UIKitCore) send gesture actions
+2026-12-14 20:42:18.357 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1038ece00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-14 20:42:18.357 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-14 20:42:18.357 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103980000>; contextId: 0xC869006F
+2026-12-14 20:42:18.360 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Single tap identified. Request details on potential zoom. (0x103a35400, pageProxyID=7)
+2026-12-14 20:42:18.362 Df App[14302:b053] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1038ece00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-14 20:42:18.374 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Potential tap would not cause a significant zoom. Trigger click. (0x103a35400, pageProxyID=7)
+2026-12-14 20:42:18.374 A  App[14302:b053] (UIKitCore) send gesture actions
+2026-12-14 20:42:18.375 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Ending potential tap. (0x103a35400, pageProxyID=7)
+2026-12-14 20:42:18.375 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Single tap recognized - commit potential tap (0x103a35400, pageProxyID=7)
+2026-12-14 20:42:18.414 Df App[14302:b053] [com.apple.WebKit:ViewGestures] Synthetic click completed. (0x103a35400, pageProxyID=7)
