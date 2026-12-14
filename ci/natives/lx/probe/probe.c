@@ -140,6 +140,38 @@ static int egl_checks(void) {
   return passed - before;
 }
 
+
+// Android's event loop and the descriptors it waits on (Flutter's message loop is built from these)
+void *ALooper_prepare(int); int ALooper_addFd(void *, int, int, int, int (*)(int, int, void *), void *);
+int ALooper_pollOnce(int, int *, int *, void **); void ALooper_wake(void *);
+int timerfd_create(int, int); struct lits { struct timespec iv, v; }; int timerfd_settime(int, int, const struct lits *, struct lits *);
+int eventfd(unsigned, int); int eventfd_write(int, uint64_t); int eventfd_read(int, uint64_t *);
+unsigned long crc32(unsigned long, const unsigned char *, unsigned);
+void *mmap(void *, size_t, int, int, int, long); void *mremap(void *, size_t, size_t, int, ...);
+static int cb_hits, cb_fd;
+static int on_ready(int fd, int ev, void *data) { (void)ev; cb_hits += (int)(long)data; cb_fd = fd; uint64_t v; long n = read(fd, &v, 8); (void)n; return 1; }
+static int loop_checks(void) {
+  int before = passed;
+  void *l = ALooper_prepare(0);
+  int tf = timerfd_create(1, 0x800 | 0x80000);
+  struct lits its = { {0, 0}, {0, 20000000} };   // fires once after 20 ms
+  int ok = l && tf >= 0 && timerfd_settime(tf, 0, &its, 0) == 0 && ALooper_addFd(l, tf, 0, 1, on_ready, (void *)1L) == 1;
+  struct timespec a, b; clock_gettime(1, &a);
+  int r = ALooper_pollOnce(2000, 0, 0, 0); clock_gettime(1, &b);
+  long ms = (b.s - a.s) * 1000 + (b.ns - a.ns) / 1000000;
+  CHECK("ALooper wakes for a timerfd (20 ms timer)", ok && r == -2 && cb_hits == 1 && cb_fd == tf && ms >= 15 && ms < 500);
+  say("timerfd fired after %ld ms\n", ms);
+  int ef = eventfd(0, 0x800); uint64_t got = 0;
+  int id = 0, oev = 0; ALooper_addFd(l, ef, 7, 1, 0, 0); eventfd_write(ef, 3); eventfd_write(ef, 4);
+  int r2 = ALooper_pollOnce(1000, &id, &oev, 0); eventfd_read(ef, &got);
+  CHECK("eventfd counter through ALooper (ident 7)", r2 == 7 && id == ef && (oev & 1) && got == 7);
+  ALooper_wake(l); CHECK("ALooper_wake", ALooper_pollOnce(1000, 0, 0, 0) == -1);
+  CHECK("zlib crc32", crc32(0, (const unsigned char *)"hello", 5) == 0x3610a686);
+  char *m = mmap(0, 16384, 3, 0x22, -1, 0); m[100] = 42;
+  char *m2 = mremap(m, 16384, 65536, 1); CHECK("mremap grows a mapping", m2 != (void *)-1 && m2[100] == 42);
+  return passed - before;
+}
+
 static const char *names[] = { "alpha", "beta", "gamma" };
 static int ctor_ran;
 __attribute__((constructor)) static void ctor(void) { ctor_ran = 41; ctor_ran++; }
@@ -217,6 +249,7 @@ int lx_probe_run(char *o, int n) {
   CHECK("dlopen + dlsym of own export", fn == lx_probe_run);
   posix_checks();
   egl_checks();
+  loop_checks();
   __android_log_print(4, "probe", "log with args %d %s", 42, "ok");
   say("probe: %d of %d passed\n", passed, total);
   return passed * 1000 + total;

@@ -121,7 +121,6 @@ LXS(wint_t, getwc, void *f) { return getwc(F(f)); }
 LXS(wint_t, fgetwc, void *f) { return fgetwc(F(f)); }
 LXS(wint_t, ungetwc, wint_t c, void *f) { return ungetwc(c, F(f)); }
 LXS(wint_t, putwc, wchar_t c, void *f) { return putwc(c, F(f)); }
-LXS(wint_t, fputwc, wchar_t c, void *f) { return fputwc(c, F(f)); }
 LXS(char *, fgets, char *s, int n, void *f) { return fgets(s, n, F(f)); }
 LXS(size_t, fwrite, const void *p, size_t a, size_t b, void *f) { return fwrite(p, a, b, F(f)); }
 LXS(size_t, fread, void *p, size_t a, size_t b, void *f) { return fread(p, a, b, F(f)); }

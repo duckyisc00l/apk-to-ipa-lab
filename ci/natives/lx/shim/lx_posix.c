@@ -15,7 +15,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/event.h>
+#include <math.h>
+#include <sys/mman.h>
 #include <sys/mount.h>
+#include <sys/resource.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
@@ -483,7 +486,141 @@ LXS(int, posix_fadvise, int fd, off_t o, off_t n, int a) { (void)fd; (void)o; (v
 LXS(int, posix_fallocate, int fd, off_t o, off_t n) { fstore_t s = { F_ALLOCATEALL, F_PEOFPOSMODE, 0, o + n, 0 }; fcntl(fd, F_PREALLOCATE, &s); return ftruncate(fd, o + n) ? errno : 0; }
 LXS(int, fallocate, int fd, int mode, off_t o, off_t n) { (void)mode; return lxs_posix_fallocate(fd, o, n) ? -1 : 0; }
 LXS(int, prlimit, int pid, int r, const void *n, void *o) { (void)pid; (void)r; (void)n; (void)o; errno = ENOSYS; return -1; }
-LXS(int, eventfd, unsigned v, int f) { (void)v; (void)f; errno = ENOSYS; return -1; }
-LXS(int, timerfd_create, int c, int f) { (void)c; (void)f; errno = ENOSYS; return -1; }
 LXS(int, inotify_init, void) { errno = ENOSYS; return -1; }
 LXS(int, inotify_init1, int f) { (void)f; errno = ENOSYS; return -1; }
+
+// ---------- more Linux-only or differently numbered calls (from the scout's list of what apps import) ----------
+#define LXD(type, name) type lxs_##name
+extern char **environ;
+LXD(char **, environ);
+LXD(char *, tzname)[2];
+LXD(int, daylight);
+LXD(long, timezone);
+__attribute__((constructor)) static void posix_data(void) {
+  tzset(); lxs_environ = environ; lxs_tzname[0] = tzname[0]; lxs_tzname[1] = tzname[1]; lxs_daylight = daylight; lxs_timezone = timezone;
+}
+LXS(char *, __strncpy_chk2, char *d, const char *s, size_t n, size_t dl, size_t sl) { (void)dl; (void)sl; return strncpy(d, s, n); }
+LXS(ssize_t, __write_chk, int fd, const void *b, size_t n, size_t bl) { (void)bl; return write(fd, b, n); }
+LXS(char *, __gnu_strerror_r, int e, char *b, size_t n) { strlcpy(b, strerror(lx_errno_to_darwin(e)), n); return b; }
+LXS(char *, strsignal, int s) { int d = sig_in(s); return strsignal(d ? d : s); }
+LXS(int, __libc_current_sigrtmin, void) { return 34; }
+LXS(int, __libc_current_sigrtmax, void) { return 64; }
+LXS(int, sigpending, uint64_t *s) { sigset_t d; int r = sigpending(&d); if (!r) *s = set_out(&d); return r; }
+LXS(int, sigwait, const uint64_t *s, int *sig) { sigset_t d = set_in(s); int x = 0, r = sigwait(&d, &x); if (!r) *sig = sig_out(x); return r ? lx_errno_from_darwin(r) : 0; }
+LXS(int, siginterrupt, int s, int flag) { int d = sig_in(s); return d ? siginterrupt(d, flag) : 0; }
+LXS(int, killpg, int pg, int s) { int d = s ? sig_in(s) : 0; return killpg(pg, d); }
+// mremap: Linux grows or moves a mapping; here a new mapping gets a copy (MREMAP_MAYMOVE), else it fails
+LXS(void *, mremap, void *old, size_t on, size_t nn, int flags, ...) {
+  if (nn <= on) { if (nn < on) munmap((char *)old + ((nn + 16383) & ~(size_t)16383), on - ((nn + 16383) & ~(size_t)16383)); return old; }
+  if (!(flags & 1)) { errno = ENOMEM; return (void *)-1; }
+  void *n = mmap(NULL, nn, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+  if (n == MAP_FAILED) return n;
+  memcpy(n, old, on); munmap(old, on); return n;
+}
+// scheduling policies: Linux OTHER 0, FIFO 1, RR 2; iOS OTHER 1, FIFO 4, RR 2
+static int pol_in(int p) { p &= ~0x40000000; return p == 1 ? SCHED_FIFO : p == 2 ? SCHED_RR : SCHED_OTHER; }
+LXS(int, sched_get_priority_max, int p) { return sched_get_priority_max(pol_in(p)); }
+LXS(int, sched_get_priority_min, int p) { return sched_get_priority_min(pol_in(p)); }
+LXS(int, sched_getscheduler, int pid) { (void)pid; return 0; }
+LXS(int, sched_setscheduler, int pid, int p, const void *sp) { (void)pid; (void)p; (void)sp; return 0; }
+LXS(int, sched_getparam, int pid, int *sp) { (void)pid; *sp = 0; return 0; }
+LXS(int, sched_setparam, int pid, const int *sp) { (void)pid; (void)sp; return 0; }
+LXS(int, sched_rr_get_interval, int pid, struct timespec *t) { (void)pid; t->tv_sec = 0; t->tv_nsec = 10000000; return 0; }
+LXS(int, __sched_cpucount, size_t n, const unsigned long *set) { int c = 0; for (size_t i = 0; i < n / sizeof *set; i++) c += __builtin_popcountl(set[i]); return c; }
+LXS(void *, __sched_cpualloc, size_t count) { return calloc(1, (count + 63) / 64 * 8); }
+LXS(void, __sched_cpufree, void *p) { free(p); }
+LXS(int, pthread_getcpuclockid, pthread_t t, int *c) { (void)t; *c = 3; return 0; }   // CLOCK_THREAD_CPUTIME_ID
+// resource limits: Linux numbers 0..15 differ from iOS's after RLIMIT_CORE
+static int rl_in(int r) { static const int m[] = { RLIMIT_CPU, RLIMIT_FSIZE, RLIMIT_DATA, RLIMIT_STACK, RLIMIT_CORE, RLIMIT_RSS, RLIMIT_NPROC, RLIMIT_NOFILE, RLIMIT_MEMLOCK, RLIMIT_AS }; return r >= 0 && r < 10 ? m[r] : -1; }
+LXS(int, getrlimit, int r, struct rlimit *l) {
+  int d = rl_in(r); if (d < 0) { l->rlim_cur = l->rlim_max = RLIM_INFINITY; return 0; }
+  int x = getrlimit(d, l); if (!x && l->rlim_cur > (rlim_t)1 << 62) l->rlim_cur = RLIM_INFINITY; return x;
+}
+LXS(int, setrlimit, int r, const struct rlimit *l) { int d = rl_in(r); return d < 0 ? 0 : setrlimit(d, l); }
+LXS(int, getrlimit64, int r, struct rlimit *l) { return lxs_getrlimit(r, l); }
+LXS(int, setrlimit64, int r, const struct rlimit *l) { return lxs_setrlimit(r, l); }
+LXS(int, prlimit64, int pid, int r, const struct rlimit *n, struct rlimit *o) { (void)pid; if (o && lxs_getrlimit(r, o)) return -1; return n ? lxs_setrlimit(r, n) : 0; }
+// passwd entries: bionic's struct is {name, passwd, uid, gid, gecos, dir, shell}
+struct lx_passwd { char *name, *passwd; uid_t uid; gid_t gid; char *gecos, *dir, *shell; };
+#include <pwd.h>
+static _Thread_local struct lx_passwd pw_one; static _Thread_local char pw_buf[1024];
+static int pw_out(struct passwd *p, struct lx_passwd *o, char *buf, size_t n) {
+  size_t used = 0;
+  #define CP(f, s) do { size_t k = strlen(s ? s : "") + 1; if (used + k > n) return ERANGE; memcpy(buf + used, s ? s : "", k); o->f = buf + used; used += k; } while (0)
+  CP(name, p->pw_name); CP(passwd, p->pw_passwd); CP(gecos, p->pw_gecos); CP(dir, p->pw_dir); CP(shell, p->pw_shell);
+  #undef CP
+  o->uid = p->pw_uid; o->gid = p->pw_gid; return 0;
+}
+static int pw_r(struct passwd *p, struct lx_passwd *o, char *b, size_t n, struct lx_passwd **res) {
+  *res = NULL; if (!p) return 0; int e = pw_out(p, o, b, n); if (!e) *res = o; return e ? 34 : 0;
+}
+LXS(int, getpwuid_r, uid_t u, struct lx_passwd *o, char *b, size_t n, struct lx_passwd **res) { return pw_r(getpwuid(u), o, b, n, res); }
+LXS(int, getpwnam_r, const char *nm, struct lx_passwd *o, char *b, size_t n, struct lx_passwd **res) { return pw_r(getpwnam(nm), o, b, n, res); }
+LXS(struct lx_passwd *, getpwuid, uid_t u) { struct lx_passwd *r; return pw_r(getpwuid(u), &pw_one, pw_buf, sizeof pw_buf, &r) ? NULL : r; }
+LXS(struct lx_passwd *, getpwnam, const char *nm) { struct lx_passwd *r; return pw_r(getpwnam(nm), &pw_one, pw_buf, sizeof pw_buf, &r) ? NULL : r; }
+LXS(int, pclose, void *f) { (void)f; errno = ECHILD; return -1; }
+LXS(int, tcgetattr, int fd, void *t) { (void)fd; (void)t; errno = ENOTTY; return -1; }
+LXS(int, tcsetattr, int fd, int a, const void *t) { (void)fd; (void)a; (void)t; errno = ENOTTY; return -1; }
+LXS(int, inotify_add_watch, int fd, const char *p, uint32_t m) { (void)fd; (void)p; (void)m; errno = ENOSYS; return -1; }
+LXS(int, inotify_rm_watch, int fd, int w) { (void)fd; (void)w; errno = EINVAL; return -1; }
+LXS(int, ptrace, int r, ...) { (void)r; errno = EPERM; return -1; }
+LXS(int, wait4, int pid, int *st, int o, void *ru) { (void)pid; (void)st; (void)o; (void)ru; errno = ECHILD; return -1; }
+LXS(int, waitid, int t, int id, void *i, int o) { (void)t; (void)id; (void)i; (void)o; errno = ECHILD; return -1; }
+LXS(int, forkpty, int *m, char *n, const void *t, const void *w) { (void)m; (void)n; (void)t; (void)w; errno = ENOSYS; return -1; }
+LXS(int, openpty, int *m, int *s, char *n, const void *t, const void *w) { (void)m; (void)s; (void)n; (void)t; (void)w; errno = ENOSYS; return -1; }
+LXS(int, getresuid, uid_t *r, uid_t *e, uid_t *s) { *r = getuid(); *e = *s = geteuid(); return 0; }
+LXS(int, getresgid, gid_t *r, gid_t *e, gid_t *s) { *r = getgid(); *e = *s = getegid(); return 0; }
+LXS(int, setresuid, uid_t r, uid_t e, uid_t s) { (void)r; (void)e; (void)s; return 0; }
+LXS(int, setresgid, gid_t r, gid_t e, gid_t s) { (void)r; (void)e; (void)s; return 0; }
+LXS(int, __get_h_errno_val, void) { return h_errno; }
+LXS(int *, __get_h_errno, void) { static _Thread_local int h; h = h_errno; return &h; }
+// Linux struct cmsghdr is {size_t len; int level; int type}, data 8-byte aligned
+struct lx_cmsg { size_t len; int level, type; };
+LXS(struct lx_cmsg *, __cmsg_nxthdr, struct lx_msghdr *m, struct lx_cmsg *c) {
+  char *next = (char *)c + ((c->len + 7) & ~(size_t)7), *end = (char *)m->control + m->controllen;
+  if (next + sizeof(struct lx_cmsg) > end || next + ((((struct lx_cmsg *)next)->len + 7) & ~(size_t)7) > end) return NULL;
+  return (struct lx_cmsg *)next;
+}
+// long double (binary128) math: computed in double, which is all iOS has
+static double d_from_q(lx_q q) {
+  uint64_t lo, hi; memcpy(&lo, &q, 8); memcpy(&hi, (char *)&q + 8, 8);
+  int sign = (int)(hi >> 63), e = (int)((hi >> 48) & 0x7fff); uint64_t man = ((hi & ((1ull << 48) - 1)) << 4) | (lo >> 60);
+  double d;
+  if (e == 0 && man == 0) d = 0; else if (e == 0x7fff) d = man ? __builtin_nan("") : __builtin_inf();
+  else { int de = e - 16383 + 1023; if (de >= 0x7ff) d = __builtin_inf(); else if (de <= 0) d = 0; else { uint64_t b = ((uint64_t)de << 52) | man; memcpy(&d, &b, 8); } }
+  return sign ? -d : d;
+}
+LXS(lx_q, ldexpl, lx_q x, int e) { return q_from_d(ldexp(d_from_q(x), e)); }
+LXS(lx_q, log10l, lx_q x) { return q_from_d(log10(d_from_q(x))); }
+LXS(lx_q, logl, lx_q x) { return q_from_d(log(d_from_q(x))); }
+LXS(lx_q, expl, lx_q x) { return q_from_d(exp(d_from_q(x))); }
+LXS(lx_q, powl, lx_q x, lx_q y) { return q_from_d(pow(d_from_q(x), d_from_q(y))); }
+LXS(lx_q, sqrtl, lx_q x) { return q_from_d(sqrt(d_from_q(x))); }
+LXS(lx_q, fabsl, lx_q x) { return q_from_d(fabs(d_from_q(x))); }
+LXS(lx_q, floorl, lx_q x) { return q_from_d(floor(d_from_q(x))); }
+LXS(lx_q, ceill, lx_q x) { return q_from_d(ceil(d_from_q(x))); }
+LXS(lx_q, frexpl, lx_q x, int *e) { return q_from_d(frexp(d_from_q(x), e)); }
+LXS(lx_q, modfl, lx_q x, lx_q *ip) { double i; double f = modf(d_from_q(x), &i); *ip = q_from_d(i); return q_from_d(f); }
+// fpos_t is a plain 64-bit offset on Android
+LXS(int, fgetpos, void *f, int64_t *p) { off_t o = ftello(lx_file(f)); if (o < 0) return -1; *p = o; return 0; }
+LXS(int, fsetpos, void *f, const int64_t *p) { return fseeko(lx_file(f), *p, SEEK_SET); }
+LXS(int, getc_unlocked, void *f) { return getc_unlocked(lx_file(f)); }
+LXS(int, putc_unlocked, int c, void *f) { return putc_unlocked(c, lx_file(f)); }
+// extended attributes: Linux has no position or options arguments
+#include <sys/xattr.h>
+LXS(ssize_t, getxattr, const char *p, const char *n, void *v, size_t s) { return getxattr(p, n, v, s, 0, 0); }
+LXS(ssize_t, lgetxattr, const char *p, const char *n, void *v, size_t s) { return getxattr(p, n, v, s, 0, XATTR_NOFOLLOW); }
+LXS(ssize_t, fgetxattr, int fd, const char *n, void *v, size_t s) { return fgetxattr(fd, n, v, s, 0, 0); }
+LXS(int, setxattr, const char *p, const char *n, const void *v, size_t s, int f) { return setxattr(p, n, v, s, 0, f & 3 ? (f == 1 ? XATTR_CREATE : XATTR_REPLACE) : 0); }
+LXS(int, fsetxattr, int fd, const char *n, const void *v, size_t s, int f) { return fsetxattr(fd, n, v, s, 0, f & 3 ? (f == 1 ? XATTR_CREATE : XATTR_REPLACE) : 0); }
+LXS(ssize_t, listxattr, const char *p, char *l, size_t s) { return listxattr(p, l, s, 0); }
+LXS(ssize_t, flistxattr, int fd, char *l, size_t s) { return flistxattr(fd, l, s, 0); }
+LXS(int, removexattr, const char *p, const char *n) { return removexattr(p, n, 0); }
+LXS(int, fremovexattr, int fd, const char *n) { return fremovexattr(fd, n, 0); }
+LXD(struct in6_addr, in6addr_any);
+LXD(struct in6_addr, in6addr_loopback) = { .s6_addr = { 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1 } };
+LXS(int, mkostemp, char *t, int flags) { int fd = mkstemp(t); if (fd >= 0 && (flags & 0x80000)) fcntl(fd, F_SETFD, FD_CLOEXEC); return fd; }
+LXS(int, mkfifoat, int dfd, const char *p, mode_t m) { return mkfifoat(dfd == -100 ? AT_FDCWD : dfd, p, m); }
+LXS(int, mknodat, int dfd, const char *p, mode_t m, dev_t d) { return mknodat(dfd == -100 ? AT_FDCWD : dfd, p, m, d); }
+LXS(int, clock_settime, int c, const struct timespec *t) { (void)c; (void)t; errno = EPERM; return -1; }
+LXS(int, chroot, const char *p) { (void)p; errno = EPERM; return -1; }
