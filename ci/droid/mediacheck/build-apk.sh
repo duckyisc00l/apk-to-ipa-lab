@@ -19,6 +19,13 @@ get "$C/com/google/guava/guava/33.0.0-android/guava-33.0.0-android.jar" "$T/libs
 get "$C/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar" "$T/libs/failureaccess.jar"
 get "$G/androidx/annotation/annotation-jvm/1.8.0/annotation-jvm-1.8.0.jar" "$T/libs/annotation.jar"
 get "$G/androidx/annotation/annotation-experimental/1.4.0/annotation-experimental-1.4.0.aar" "$T/ae.aar" && (cd "$T" && unzip -qo ae.aar classes.jar && mv classes.jar libs/annotation-experimental.jar)
+# what media3-exoplayer itself depends on (androidx collection, core, exifinterface), as an app's build bundles them
+get "$G/androidx/collection/collection/1.1.0/collection-1.1.0.jar" "$T/libs/collection.jar"
+for a in "core/core/1.9.0" "exifinterface/exifinterface/1.3.6" "concurrent/concurrent-futures/1.1.0" "lifecycle/lifecycle-common/2.5.1" "lifecycle/lifecycle-runtime/2.5.1"; do
+  n=$(basename "$(dirname "$a")"); v=$(basename "$a")
+  if get "$G/androidx/$a/$n-$v.aar" "$T/d.aar"; then (cd "$T" && rm -rf y && mkdir y && cd y && unzip -q ../d.aar classes.jar && mv classes.jar "$T/libs/$n.jar")
+  else get "$G/androidx/$a/$n-$v.jar" "$T/libs/$n.jar"; fi
+done
 CP=$(ls "$T"/libs/*.jar | tr '\n' ':')
 "$BT/aapt2" compile --dir "$HERE/res" -o "$T/res.zip"
 "$BT/aapt2" link -I "$AJ" --manifest "$HERE/AndroidManifest.xml" --min-sdk-version 21 --target-sdk-version 34 \

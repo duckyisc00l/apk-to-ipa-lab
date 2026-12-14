@@ -9,9 +9,11 @@ wait 5000
 shot 04-camera2
 wait 4000
 shot 05-oldcamera
-wait 5000
-shot 06-done
-dump 06-done
+wait 4000
+shot 06-extractor
+wait 6500
+shot 07-done
+dump 07-done
 expect text:exo: first frame
 expect text:exo: ended
 expect text:videoview: prepared 1280x720
@@ -19,3 +21,4 @@ expect text:mediaplayer: video 1280x720
 expect text:camera2: photo 1920x1080
 expect text:old camera: photo
 expect text:all checks done
+expect text:extractor: decoded

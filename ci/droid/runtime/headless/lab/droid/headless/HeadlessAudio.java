@@ -41,14 +41,28 @@ final class HeadlessAudio implements Audio {
             public void pause() { base = position(); since = -1; }
             public void seek(int ms) { base = ms; if (since >= 0) since = System.currentTimeMillis(); }
             public int position() { return since < 0 ? base : base + (int) (System.currentTimeMillis() - since); }
-            public int duration() { return -1; }
+            int[] probe;   // duration ms, video width, height: read from the file's own container (MP4, MP3, ...)
+            int[] probe() {
+                if (probe != null) return probe;
+                probe = new int[] { -1, 0, 0 };
+                if (src.startsWith("http")) return probe;
+                try { lab.droid.Demux.Source s = lab.droid.Demux.file(new java.io.File(src), 0, -1);
+                    try { for (lab.droid.Demux.Track t : lab.droid.Demux.open(s)) {
+                        android.media.MediaFormat f = t.format;
+                        probe[0] = Math.max(probe[0], (int) (f.getLong("durationUs", -1000) / 1000));
+                        if (f.getString("mime", "").startsWith("video/")) { probe[1] = f.getInteger("width", 0); probe[2] = f.getInteger("height", 0); }
+                    } } finally { s.close(); }
+                } catch (Throwable e) { Droid.log("audio: can't read " + src + ": " + e); }
+                return probe;
+            }
+            public int duration() { return probe()[0]; }
             public boolean playing() { return since >= 0; }
             public void setVolume(float v) {}
             public void setLooping(boolean on) { loop = on; }
             public void setSpeed(float s) {}
             public void onEnd(Runnable r) { end = r; }
             public void setVideo(lab.droid.Av.Sink s) { if (s != null) Droid.log("audio: player shows video in a surface"); }
-            public int[] videoSize() { return null; }
+            public int[] videoSize() { int[] p = probe(); return p[1] > 0 ? new int[] { p[1], p[2] } : null; }
             public void release() { since = -1; }
         };
     }

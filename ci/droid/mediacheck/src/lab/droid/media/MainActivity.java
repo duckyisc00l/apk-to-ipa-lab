@@ -293,7 +293,69 @@ public class MainActivity extends Activity {
             });
             stage.addView(sv, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         } catch (Throwable t) { say("old camera crashed: " + t); }
-        next(new Runnable() { public void run() { say("all checks done"); } }, 5000);
+        next(new Runnable() { public void run() { extractor(); } }, 5000);
+    }
+
+    // ---- 6 MediaExtractor + MediaCodec, the do-it-yourself player many editors and players use ----
+    private volatile boolean decoding;
+    private void extractor() {
+        final long t0 = SystemClock.uptimeMillis();
+        final SurfaceView sv = new SurfaceView(this);
+        sv.getHolder().addCallback(new SurfaceHolder.Callback() {
+            public void surfaceCreated(final SurfaceHolder holder) {
+                decoding = true;
+                new Thread(new Runnable() { public void run() { decode(holder.getSurface(), t0); } }, "decode").start();
+            }
+            public void surfaceChanged(SurfaceHolder holder, int f, int w, int hh) {}
+            public void surfaceDestroyed(SurfaceHolder holder) { decoding = false; }
+        });
+        stage.addView(sv, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        cleanup.add(new Runnable() { public void run() { decoding = false; } });
+        next(new Runnable() { public void run() { say("all checks done"); } }, 7500);
+    }
+    private void decode(Surface out, long t0) {
+        android.media.MediaExtractor x = new android.media.MediaExtractor();
+        android.media.MediaCodec vc = null;
+        try {
+            android.content.res.AssetFileDescriptor afd = getResources().openRawResourceFd(R.raw.clip);
+            x.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+            int vt = -1;
+            for (int i = 0; i < x.getTrackCount(); i++) {
+                android.media.MediaFormat f = x.getTrackFormat(i);
+                say("extractor: track " + i + " " + f.getString(android.media.MediaFormat.KEY_MIME));
+                if (vt < 0 && f.getString(android.media.MediaFormat.KEY_MIME).startsWith("video/")) vt = i;
+            }
+            x.selectTrack(vt);
+            android.media.MediaFormat f = x.getTrackFormat(vt);
+            vc = android.media.MediaCodec.createDecoderByType(f.getString(android.media.MediaFormat.KEY_MIME));
+            vc.configure(f, out, null, 0);
+            vc.start();
+            android.media.MediaCodec.BufferInfo bi = new android.media.MediaCodec.BufferInfo();
+            boolean inEnd = false; int shown = 0; long start = -1;
+            while (decoding) {
+                if (!inEnd) {
+                    int ii = vc.dequeueInputBuffer(10000);
+                    if (ii >= 0) {
+                        java.nio.ByteBuffer b = vc.getInputBuffer(ii);
+                        int n = x.readSampleData(b, 0);
+                        if (n < 0) { vc.queueInputBuffer(ii, 0, 0, 0, android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM); inEnd = true; }
+                        else { vc.queueInputBuffer(ii, 0, n, x.getSampleTime(), 0); x.advance(); }
+                    }
+                }
+                int oi = vc.dequeueOutputBuffer(bi, 10000);
+                if (oi >= 0) {
+                    if (start < 0) { start = SystemClock.uptimeMillis(); say("extractor: first frame in " + (start - t0) + " ms"); }
+                    long wait = bi.presentationTimeUs / 1000 - (SystemClock.uptimeMillis() - start);   // play at the clip's own speed
+                    if (wait > 0) Thread.sleep(Math.min(wait, 100));
+                    vc.releaseOutputBuffer(oi, bi.size > 0 || (bi.flags & 4) == 0);
+                    if ((bi.flags & android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break;
+                    shown++;
+                }
+            }
+            long ms = start < 0 ? 0 : SystemClock.uptimeMillis() - start;
+            say("extractor: decoded " + shown + " frames in " + ms + " ms" + (ms > 0 ? ", " + Math.round(shown * 10000f / ms) / 10f + " fps" : ""));
+        } catch (Throwable t) { say("extractor crashed: " + t); }
+        finally { if (vc != null) try { vc.stop(); vc.release(); } catch (Throwable t) {} x.release(); }
     }
 
     @Override protected void onDestroy() { for (Runnable c : cleanup) try { c.run(); } catch (Throwable t) {} super.onDestroy(); }
