@@ -24,8 +24,23 @@ public class TextUtils {
     public static CharSequence concat(CharSequence... text) { StringBuilder b = new StringBuilder(); for (CharSequence t : text) b.append(t); return b.toString(); }
     public static String htmlEncode(String s) { return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;").replace("\"", "&quot;"); }
     public static int getTrimmedLength(CharSequence s) { return s.toString().trim().length(); }
-    public static CharSequence ellipsize(CharSequence text, TextPaint p, float avail, TruncateAt where) { return text; }
-    public static CharSequence ellipsize(CharSequence text, TextPaint p, float avail, TruncateAt where, boolean preserveLength, Object callback) { return text; }
+    public static CharSequence ellipsize(CharSequence text, TextPaint p, float avail, TruncateAt where) { return ellipsize(text, p, avail, where, false, null); }
+    /** Cuts text to fit avail pixels, putting an ellipsis at the end, start or middle. */
+    public static CharSequence ellipsize(CharSequence text, TextPaint p, float avail, TruncateAt where, boolean preserveLength, Object callback) {
+        if (text == null || p == null || where == null || where == TruncateAt.MARQUEE || p.measureText(text, 0, text.length()) <= avail) return text;
+        String s = text.toString(), dots = "\u2026"; int n = s.length();
+        float room = avail - p.measureText(dots);
+        if (room <= 0) return "";
+        int lo = 0, hi = n;
+        while (lo < hi) {   // the most characters kept that still fit
+            int mid = (lo + hi + 1) >>> 1;
+            String t = where == TruncateAt.START ? s.substring(n - mid) : where == TruncateAt.MIDDLE ? s.substring(0, (mid + 1) / 2) + s.substring(n - mid / 2) : s.substring(0, mid);
+            if (p.measureText(t) <= room) lo = mid; else hi = mid - 1;
+        }
+        String r = where == TruncateAt.START ? dots + s.substring(n - lo) : where == TruncateAt.MIDDLE ? s.substring(0, (lo + 1) / 2) + dots + s.substring(n - lo / 2) : s.substring(0, lo) + dots;
+        if (preserveLength) { StringBuilder b = new StringBuilder(r); while (b.length() < n) b.append('\uFEFF'); return b.toString(); }
+        return r;
+    }
     public static CharSequence commaEllipsize(CharSequence text, TextPaint p, float avail, String oneMore, String more) { return text; }
     public static int indexOf(CharSequence s, char ch) { return s.toString().indexOf(ch); }
     public static int indexOf(CharSequence s, char ch, int start) { return s.toString().indexOf(ch, start); }

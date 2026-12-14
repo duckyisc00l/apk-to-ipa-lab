@@ -48,3 +48,11 @@ wait 2
 expect Milk and bread
 expect 2 notes, version 2
 shot notes
+swipe 3 300 250 300
+wait 2
+swipe 50% 80% 50% 20%
+wait 2
+tapon 3D
+wait 4
+expect 3D frames: 30+
+shot gl

@@ -31,6 +31,14 @@ public abstract class Drawable {
     public void setTint(int tint) { if (lab$tint != tint) { lab$tint = tint; invalidateSelf(); } }
     /** the tint the native side should paint this drawable's image with, 0 = none */
     public int lab$tintColor() { return lab$tint; }
+    private boolean lab$filterTinted;
+    /** A colour filter (how Material and AppCompat tint icons) acts as this drawable's tint; clearing it clears only a tint it set. */
+    protected final void lab$filterTint(ColorFilter cf) {
+        if (cf instanceof PorterDuffColorFilter) { lab$tint = ((PorterDuffColorFilter) cf).lab$color(); lab$filterTinted = true; }
+        else if (cf == null && lab$filterTinted) { lab$tint = 0; lab$filterTinted = false; }
+        else return;
+        invalidateSelf();
+    }
     private ColorStateList mTintList;
     private static final int[] LAB_ENABLED = { 16842910 };   // android.R.attr.state_enabled
     /** keeps the list and re-picks on state changes, as Android does; before any state is set the drawable is taken to be on an enabled view */

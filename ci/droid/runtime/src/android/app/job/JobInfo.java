@@ -12,9 +12,9 @@ public class JobInfo {
     final int networkType, backoffPolicy, priority; final android.net.NetworkRequest networkRequest; final android.content.ClipData clipData;
     private JobInfo(Builder b) {
         id = b.id; service = b.service; extras = b.extras; transientExtras = b.transientExtras; minLatency = b.minLatency; maxDelay = b.maxDelay; interval = b.interval; flex = b.flex;
+        triggers = b.triggers.toArray(new TriggerContentUri[0]); triggerDelay = b.triggerDelay < 0 ? 10000 : b.triggerDelay; triggerMaxDelay = b.triggerMaxDelay;
         backoff = b.backoff; periodic = b.periodic; persisted = b.persisted; charging = b.charging; idle = b.idle; batteryNotLow = b.batteryNotLow; storageNotLow = b.storageNotLow;
         expedited = b.expedited; important = b.important; networkType = b.networkType; backoffPolicy = b.backoffPolicy; priority = b.priority; networkRequest = b.networkRequest; clipData = b.clipData;
-        triggers = b.triggers.toArray(new TriggerContentUri[0]); triggerDelay = b.triggerDelay; triggerMaxDelay = b.triggerMaxDelay;
     }
     public int getId() { return id; }
     public ComponentName getService() { return service; }
@@ -43,19 +43,23 @@ public class JobInfo {
     public static long getMinFlexMillis() { return 5 * 60 * 1000L; }
     public static final class TriggerContentUri {
         public static final int FLAG_NOTIFY_FOR_DESCENDANTS = 1;
-        private final android.net.Uri uri; private final int flags;
+        final android.net.Uri uri; final int flags;
         public TriggerContentUri(android.net.Uri u, int flags) { uri = u; this.flags = flags; }
         public android.net.Uri getUri() { return uri; }
         public int getFlags() { return flags; }
+        boolean matches(android.net.Uri changed) {
+            if (uri == null || changed == null) return false;
+            String a = uri.toString(), c = changed.toString();
+            return c.equals(a) || (flags & FLAG_NOTIFY_FOR_DESCENDANTS) != 0 && c.startsWith(a.endsWith("/") ? a : a + "/");
+        }
     }
-    final TriggerContentUri[] triggers; final long triggerDelay, triggerMaxDelay; transient boolean lab$fired;
+    final TriggerContentUri[] triggers; final long triggerDelay, triggerMaxDelay;
     public TriggerContentUri[] getTriggerContentUris() { return triggers.length == 0 ? null : triggers.clone(); }
     public long getTriggerContentUpdateDelay() { return triggerDelay; }
     public long getTriggerContentMaxDelay() { return triggerMaxDelay; }
     public static final class Builder {
         int id; ComponentName service; PersistableBundle extras = new PersistableBundle(); android.os.Bundle transientExtras = new android.os.Bundle();
         long minLatency, maxDelay, interval, flex, backoff = DEFAULT_INITIAL_BACKOFF_MILLIS; boolean periodic, persisted, charging, idle, batteryNotLow, storageNotLow, expedited, important;
-        java.util.List<TriggerContentUri> triggers = new java.util.ArrayList<TriggerContentUri>(); long triggerDelay = -1, triggerMaxDelay = -1;
         int networkType, backoffPolicy = BACKOFF_POLICY_EXPONENTIAL, priority = PRIORITY_DEFAULT; android.net.NetworkRequest networkRequest; android.content.ClipData clipData;
         public Builder(int jobId, ComponentName jobService) { id = jobId; service = jobService; }
         public Builder setExtras(PersistableBundle e) { extras = e; return this; }
@@ -69,6 +73,7 @@ public class JobInfo {
         public Builder setRequiresBatteryNotLow(boolean b) { batteryNotLow = b; return this; }
         public Builder setRequiresDeviceIdle(boolean b) { idle = b; return this; }
         public Builder setRequiresStorageNotLow(boolean b) { storageNotLow = b; return this; }
+        final java.util.List<TriggerContentUri> triggers = new java.util.ArrayList<TriggerContentUri>(); long triggerDelay = -1, triggerMaxDelay = -1;
         public Builder addTriggerContentUri(TriggerContentUri u) { if (u != null) triggers.add(u); return this; }
         public Builder setTriggerContentUpdateDelay(long d) { triggerDelay = d; return this; }
         public Builder setTriggerContentMaxDelay(long d) { triggerMaxDelay = d; return this; }

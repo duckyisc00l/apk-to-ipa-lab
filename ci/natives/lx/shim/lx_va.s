@@ -49,6 +49,8 @@ LXVAR __android_log_print, lxv_android_log_print, 3, 0
 LXVAR __android_log_assert, lxv_android_log_assert, 3, 0
 LXVAR open, lxv_open, 2, 0
 LXVAR openat, lxv_openat, 3, 0
+LXVAR open64, lxv_open, 2, 0
+LXVAR openat64, lxv_openat, 3, 0
 LXVAR fcntl, lxv_fcntl, 2, 0
 LXVAR ioctl, lxv_ioctl, 2, 0
 LXVAR syslog, lxv_syslog, 2, 0

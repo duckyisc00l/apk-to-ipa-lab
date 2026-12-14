@@ -108,6 +108,8 @@ public final class HeadlessBackend implements Backend {
     /** main-thread work: tasks run, the longest (real time), and how many took longer than a 60 Hz frame */
     public long maxTaskNs; public int tasks, slowTasks;
     /** run queued work for the given (virtual) milliseconds */
+    /** main-thread time spent running posted work, for timing taps (LAB_PERF=1) */
+    public long busyNs;
     public void run(long ms) {
         // virtual time moves in slices with a little real time between them, so work the app does on
         // background threads (database, network, WorkManager) gets to post its results back while we wait,
@@ -120,7 +122,7 @@ public final class HeadlessBackend implements Backend {
                 synchronized (this) { t = queue.peek(); if (t == null || (Long) t[0] > slice) break; queue.poll(); now = Math.max(now, (Long) t[0]); }
                 long t0 = System.nanoTime();
                 try { ((Runnable) t[2]).run(); } catch (Throwable e) { log("headless: uncaught " + e); e.printStackTrace(); }
-                long dt = System.nanoTime() - t0; tasks++; if (dt > maxTaskNs) maxTaskNs = dt; if (dt > 16000000L) slowTasks++;
+                long dt = System.nanoTime() - t0; busyNs += dt; tasks++; if (dt > maxTaskNs) maxTaskNs = dt; if (dt > 16000000L) slowTasks++;
             }
             now = slice;
             try { Thread.sleep(slice >= end ? 1 : 12); } catch (InterruptedException e) {}

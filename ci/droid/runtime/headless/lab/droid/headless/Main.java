@@ -25,8 +25,12 @@ public final class Main {
         } catch (Throwable t) { System.err.println("bench: Bouncy Castle not loaded: " + t); }
     }
 
+    /** LAB_PERF=1: time each tap and name the view classes that took longest (local profiling) */
+    static final boolean PERF = System.getenv("LAB_PERF") != null;
     public static void main(String[] a) throws Exception {
+        if (PERF) Droid.perf = true;
         File bundle = new File(a[0]), out = new File(a[1]); out.mkdirs();
+        watchdog(new File(out.getParentFile(), "threads-stuck.txt"));
         List<String> steps = new ArrayList<String>();
         if (a.length > 2) { BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(a[2]), "UTF-8")); String l; while ((l = r.readLine()) != null) if (!l.trim().isEmpty() && !l.trim().startsWith("#")) steps.add(l.trim()); r.close(); }
         else { steps.add("wait 1500"); steps.add("shot start"); steps.add("dump start"); }
@@ -44,6 +48,7 @@ public final class Main {
             String res;
             try {
                 if (cmd.equals("wait")) { be.run(Long.parseLong(p[1])); res = "ok"; }
+                else if (PERF && cmd.equals("tap")) { long b0 = be.busyNs, t0 = System.nanoTime(); Droid.perfSelfTop(0); HNode n = be.find(s.substring(4)); boolean done = n != null && be.tapAt(n); long tap = System.nanoTime() - t0; be.run(400); res = (done ? "ok" : "FAIL") + " (tap " + tap / 1000000 + " ms, then " + (be.busyNs - b0) / 1000000 + " ms of main-thread work; " + Droid.perfSelfTop(6) + ")"; if (!done) ok = false; }
                 else if (cmd.equals("tap") || cmd.equals("long")) { String sel = s.substring(cmd.length() + 1); HNode n = be.find(sel); if (n == null) { res = "FAIL (not found)"; ok = false; } else { HNode ln = n; while (ln != null && ln.onLong == null) ln = ln.up(); boolean done = cmd.equals("long") ? (ln != null && run(ln.onLong)) : be.tapAt(n); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; } be.run(400); }
                 else if (cmd.equals("tapxy")) { boolean done = be.tapXY(Float.parseFloat(p[1]), Float.parseFloat(p[2])); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; be.run(400); }
                 else if (cmd.equals("type")) { HNode n = be.find(p[1]); res = n != null && be.type(n, p.length > 2 ? p[2] : "") ? "ok" : "FAIL"; if (!res.equals("ok")) ok = false; be.run(200); }
@@ -176,4 +181,23 @@ public final class Main {
     }
     static boolean run(Runnable r) { r.run(); return true; }
     static void write(File f, String s) throws IOException { Writer w = new OutputStreamWriter(new FileOutputStream(f), "UTF-8"); w.write(s); w.close(); }
+
+    /** If the run is still going at 150 s and 240 s, write every thread's stack (a hang report that needs no signals). */
+    static void watchdog(final File f) {
+        Thread w = new Thread(new Runnable() { public void run() {
+            long[] at = { 150000, 240000 }; long t0 = System.currentTimeMillis();
+            for (long t : at) {
+                try { Thread.sleep(Math.max(0, t0 + t - System.currentTimeMillis())); } catch (InterruptedException e) { return; }
+                StringBuilder b = new StringBuilder("== threads at " + (t / 1000) + " s\n");
+                for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) {
+                    Thread th = e.getKey(); if (th == Thread.currentThread()) continue;
+                    b.append('"').append(th.getName()).append("\" ").append(th.getState()).append('\n');
+                    for (StackTraceElement el : e.getValue()) b.append("\tat ").append(el).append('\n');
+                    b.append('\n');
+                }
+                try (Writer o = new OutputStreamWriter(new FileOutputStream(f, true), "UTF-8")) { o.write(b.toString()); } catch (IOException e) { }
+            }
+        } }, "lab-watchdog");
+        w.setDaemon(true); w.start();
+    }
 }

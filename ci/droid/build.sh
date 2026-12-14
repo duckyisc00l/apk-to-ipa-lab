@@ -163,6 +163,7 @@ headless() {
   # the bench's SQLite driver and its logger first: apps that bundle a trimmed slf4j would otherwise break the driver
   # On a hang the JVM gets SIGQUIT at 290 s (it prints every thread's stack into the console log), then SIGKILL 10 s later.
   # A watcher asks for thread stacks at 200 s, in case the run hangs (jcmd answers even where SIGQUIT output is lost).
+  rm -f "$OUT/threads-stuck.txt"
   ( sleep 200; p=$(pgrep -f "lab.droid.headless.Main $W/bundle" | head -1); [ -n "$p" ] && timeout 30 jcmd "$p" Thread.print > "$OUT/threads-at-200s.txt" 2>&1; [ -n "$p" ] && timeout 20 jcmd "$p" GC.heap_info >> "$OUT/threads-at-200s.txt" 2>&1 ) &
   WATCH=$!
   timeout --signal=QUIT --kill-after=15 300 java $OPENS -Xmx2g -Xlog:gc,safepoint:file="$OUT/jvm.log":uptime -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -Dlab.bcprov="$BCP" -cp "$W/rt-headless:$W/app.jar$GCP" \
@@ -236,7 +237,7 @@ headless() {
     (cd "$W" && zip -qr "$OUT/bundle.zip" bundle) || true
   fi
   say ""; say "## Linux test run (headless Android-lite)"; say "exit $rc"
-  if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then say "timed out: the main thread's stack at 200 s"; awk '/^"main"/{f=1} f&&/^$/{exit} f' "$OUT/threads-at-200s.txt" 2>/dev/null | head -50 | tee -a "$MD" || true; tail -5 "$OUT/jvm.log" 2>/dev/null | tee -a "$MD" || true; fi
+  if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then say "timed out: the main thread's stack at 150 s"; awk '/^"main"/{f=1} f&&/^$/{exit} f' "$OUT/threads-stuck.txt" 2>/dev/null | head -50 | tee -a "$MD" || true; tail -5 "$OUT/jvm.log" 2>/dev/null | tee -a "$MD" || true; fi
   head -60 "$OUT/headless/headless.md" 2>/dev/null >> "$MD" || tail -40 "$OUT/headless-console.log" | tee -a "$MD"
   # what a developer most needs: the Android parts this app really called that the runtime doesn't cover yet
   say ""; say "## Not covered yet: Android parts the app called while running (calls)"
