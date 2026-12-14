@@ -326,6 +326,45 @@ class Builder:
                 name = f.split(".")[0]
                 try: self.file_res(t, name, p, dens, api)
                 except ET.ParseError as e: self.notes.append(f"bad xml {p}: {e}")
+        # Android picks a resource from any folder that fits the device; a name that only exists for tablets, landscape
+        # or night (layout-sw600dp/now_playing.xml, an alias in values-land) would be missing here. Take the closest fit.
+        def fit(d):
+            q = qualifiers(d)[1]
+            if any(re.match(r"^([a-z]{2,3}|r[A-Z]{2}|b\+.*|mcc\d+|mnc\d+)$", x) for x in q): return 9   # another language or country
+            if "port" in q or "notnight" in q: return 0
+            m = [int(re.match(r"^(?:sw|w|h)(\d+)dp$", x).group(1)) for x in q if re.match(r"^(?:sw|w|h)\d+dp$", x)]
+            if m: return 1 + min(m) / 10000.0
+            if "land" in q: return 3
+            if "night" in q: return 4
+            return 5
+        rest = sorted((fit(d), d) for d in folders if not keep(qualifiers(d)[1])[0])
+        filled = 0
+        for f_, d in rest:
+            t, quals = qualifiers(d)
+            if t == "values":
+                if f_ >= 9: continue
+                before = {(tt, n) for tt, m in self.values.items() if isinstance(m, dict) for n in m}
+                saved = {tt: dict(m) for tt, m in self.values.items() if isinstance(m, dict)}; saved_styles = dict(self.styles)
+                for f in sorted(os.listdir(os.path.join(resdir, d))):
+                    if f.endswith(".xml") and f != "public.xml": self.values_file(os.path.join(resdir, d, f), 0)
+                # keep only names nothing else defined
+                for tt, m in list(self.values.items()):
+                    if not isinstance(m, dict): continue
+                    for n in list(m):
+                        if (tt, n) in before: m[n] = saved[tt][n]
+                        else: filled += 1
+                for n in list(self.styles):
+                    if n in saved_styles: self.styles[n] = saved_styles[n]
+                continue
+            for f in sorted(os.listdir(os.path.join(resdir, d))):
+                p = os.path.join(resdir, d, f)
+                if os.path.isdir(p): continue
+                name = f.split(".")[0]
+                if (t, name) in self.best: continue
+                dens = next((DENS[x] for x in quals if x in DENS), None)
+                try: self.file_res(t, name, p, dens, -1); filled += 1
+                except ET.ParseError as e: self.notes.append(f"bad xml {p}: {e}")
+        if filled: self.notes.append(f"{filled} resources only in other folders (tablet, landscape, night...) taken from the closest fit")
         # colour selectors live in drawables (res/color/*.xml) so values.color lookups can fall back to them
         return have_public
 
