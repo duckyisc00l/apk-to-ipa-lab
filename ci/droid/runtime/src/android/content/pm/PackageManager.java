@@ -124,7 +124,14 @@ public class PackageManager {
         p.signatures = new Signature[] { Signature.lab$app() }; p.signingInfo = new SigningInfo(p.signatures);
         return p;
     }
-    public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, 0); }
+    public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(packageName, (int) flags.v); }
+    /** Android 13's typed flags (Sentry, Firebase and others read the manifest's meta-data through this one) */
+    public static final class ApplicationInfoFlags { final long v; private ApplicationInfoFlags(long v) { this.v = v; } public static ApplicationInfoFlags of(long v) { return new ApplicationInfoFlags(v); } public long getValue() { return v; } }
+    public ApplicationInfo getApplicationInfo(String packageName, ApplicationInfoFlags flags) throws NameNotFoundException { return getApplicationInfo(packageName, (int) flags.v); }
+    public List<ApplicationInfo> getInstalledApplications(ApplicationInfoFlags flags) { return getInstalledApplications((int) flags.v); }
+    public List<PackageInfo> getInstalledPackages(PackageInfoFlags flags) { return getInstalledPackages((int) flags.v); }
+    public int getPackageUid(String packageName, int flags) throws NameNotFoundException { if (!Droid.res.pkg.equals(packageName)) throw new NameNotFoundException(packageName); return android.os.Process.myUid(); }
+    public int getPackageUid(String packageName, PackageInfoFlags flags) throws NameNotFoundException { return getPackageUid(packageName, (int) flags.v); }
     public ApplicationInfo getApplicationInfo(String packageName, int flags) throws NameNotFoundException {
         if (!Droid.res.pkg.equals(packageName)) { PackageInfo o = Extensions.packageInfo(packageName, flags); if (o != null && o.applicationInfo != null) return o.applicationInfo; throw new NameNotFoundException(packageName); }
         return lab$appInfo();
@@ -137,6 +144,43 @@ public class PackageManager {
     public CharSequence getApplicationLabel(ApplicationInfo info) { return info.nonLocalizedLabel != null ? info.nonLocalizedLabel : Droid.res.pkg; }
     public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return new android.graphics.drawable.ColorDrawable(0); }
     public Drawable getApplicationIcon(ApplicationInfo info) { return new android.graphics.drawable.ColorDrawable(0); }
+    // icons of this app's own screens: the app's icon, as Android shows for an activity with none of its own
+    public Drawable getDefaultActivityIcon() { return getApplicationIcon(lab$appInfo()); }
+    public Drawable getActivityIcon(ComponentName c) throws NameNotFoundException { if (!Droid.res.pkg.equals(c.getPackageName())) throw new NameNotFoundException(c.flattenToString()); return getApplicationIcon(lab$appInfo()); }
+    public Drawable getActivityIcon(Intent i) throws NameNotFoundException { ComponentName c = i.getComponent(); if (c == null) throw new NameNotFoundException(String.valueOf(i)); return getActivityIcon(c); }
+    public Drawable getActivityLogo(ComponentName c) throws NameNotFoundException { return null; }
+    public Drawable getApplicationLogo(ApplicationInfo info) { return null; }
+    public Drawable getUserBadgedIcon(Drawable icon, android.os.UserHandle user) { return icon; }
+    public Drawable getUserBadgedDrawableForDensity(Drawable d, android.os.UserHandle user, android.graphics.Rect r, int density) { return d; }
+    public CharSequence getUserBadgedLabel(CharSequence label, android.os.UserHandle user) { return label; }
+    /** a drawable from a package's resources: this app's own, or null as for a package Android can't find */
+    public Drawable getDrawable(String pkg, int resid, ApplicationInfo appInfo) {
+        if (resid == 0 || (pkg != null && !Droid.res.pkg.equals(pkg))) return null;
+        try { return lab$appResources().getDrawable(resid, null); } catch (RuntimeException e) { return null; }
+    }
+    public CharSequence getText(String pkg, int resid, ApplicationInfo appInfo) {
+        if (resid == 0 || (pkg != null && !Droid.res.pkg.equals(pkg))) return null;
+        try { return lab$appResources().getText(resid); } catch (RuntimeException e) { return null; }
+    }
+    /** a manifest &lt;property&gt;: none are kept from the manifest, so every name is missing, as Android reports it */
+    public static final class Property {
+        private final String name, pkg, cls; private final Object value;
+        Property(String name, Object value, String pkg, String cls) { this.name = name; this.value = value; this.pkg = pkg; this.cls = cls; }
+        public String getName() { return name; } public String getPackageName() { return pkg; } public String getClassName() { return cls; }
+        public boolean getBoolean() { return value instanceof Boolean && (Boolean) value; } public float getFloat() { return value instanceof Float ? (Float) value : 0f; }
+        public int getInteger() { return value instanceof Integer ? (Integer) value : 0; } public int getResourceId() { return getInteger(); }
+        public String getString() { return value instanceof String ? (String) value : null; }
+        public boolean isBoolean() { return value instanceof Boolean; } public boolean isFloat() { return value instanceof Float; } public boolean isInteger() { return value instanceof Integer; }
+        public boolean isResourceId() { return false; } public boolean isString() { return value instanceof String; }
+    }
+    public Property getProperty(String name, String packageName) throws NameNotFoundException { throw new NameNotFoundException(name); }
+    public Property getProperty(String name, ComponentName component) throws NameNotFoundException { throw new NameNotFoundException(name); }
+    public List<Property> queryApplicationProperty(String name) { return new ArrayList<Property>(); }
+    public List<Property> queryActivityProperty(String name) { return new ArrayList<Property>(); }
+    public List<ResolveInfo> queryIntentActivityOptions(ComponentName caller, Intent[] specifics, Intent intent, int flags) { return queryIntentActivities(intent, flags); }
+    public boolean isAutoRevokeWhitelisted() { return true; }
+    public boolean isAutoRevokeWhitelisted(String pkg) { return true; }
+    public PackageInfo getPackageArchiveInfo(String archiveFilePath, int flags) { return null; }
     public Intent getLaunchIntentForPackage(String pkg) { if (!Droid.res.pkg.equals(pkg)) return null; Intent i = new Intent(Intent.ACTION_MAIN); i.setClassName(pkg, Res.str(Droid.res.manifest.get("launcher"))); return i; }
     /** this app's own components of a kind that take the intent: the one it names, or those whose intent-filter has its action */
     List<ResolveInfo> lab$query(Intent intent, String kind, int flags) {
@@ -221,7 +265,7 @@ public class PackageManager {
     public String[] getPackagesForUid(int uid) { return new String[] { Droid.res.pkg }; }
     public String getNameForUid(int uid) { return Droid.res.pkg; }
     public boolean isSafeMode() { return false; }
-    public static final class PackageInfoFlags { public static PackageInfoFlags of(long v) { return new PackageInfoFlags(); } }
+    public static final class PackageInfoFlags { final long v; private PackageInfoFlags(long v) { this.v = v; } public static PackageInfoFlags of(long v) { return new PackageInfoFlags(v); } public long getValue() { return v; } }
     // the app's own resources (the only package installed here)
     public android.content.res.Resources getResourcesForApplication(String pkg) throws NameNotFoundException { return lab$appResources(); }
     public android.content.res.Resources getResourcesForApplication(ApplicationInfo info) throws NameNotFoundException { return lab$appResources(); }
