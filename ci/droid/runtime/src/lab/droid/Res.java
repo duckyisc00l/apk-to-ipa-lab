@@ -88,13 +88,15 @@ public final class Res {
     }
     private final Map<String, Integer> literalIds = new HashMap<String, Integer>();
     /** an id for a colour a theme gives as a literal (#AARRGGBB): Android apps read such colours by resource id */
-    public synchronized int literalColorId(String literal) {
-        Integer i = literalIds.get(literal);
+    public int literalColorId(String literal) { return literalId("color", literal); }
+    /** the same for a literal size (16dp): on Android the framework's themes name @dimen resources, which apps read by id */
+    public synchronized int literalId(String type, String literal) {
+        Integer i = literalIds.get(type + ":" + literal);
         if (i != null) return i;
         int n = nextId++; String name = "lab_literal_" + Integer.toHexString(n);
-        ids.put(n, new String[]{"color", name}); byName.put("color/" + name, n);
-        Map<String, Object> c = values.get("color"); if (c == null) values.put("color", c = new HashMap<String, Object>());
-        c.put(name, literal); literalIds.put(literal, n);
+        ids.put(n, new String[]{type, name}); byName.put(type + "/" + name, n);
+        Map<String, Object> c = values.get(type); if (c == null) values.put(type, c = new HashMap<String, Object>());
+        c.put(name, literal); literalIds.put(type + ":" + literal, n);
         return n;
     }
     /** Follow @type/name and ?attr/name references until a plain value (or null). */
@@ -183,6 +185,25 @@ public final class Res {
         if (name.equals("textColorSecondary")) return "@android:color/secondary_text_light";
         if (name.equals("textColorTertiary")) return "@android:color/tertiary_text_light";
         if (name.equals("windowBackground") || name.equals("colorBackground")) return "#FFFAFAFA";
+        // more of the framework's light theme that apps ask for by android.R.attr (sizes as Material's, drawables
+        // the platform's own, which stand in as clear ones)
+        if (name.equals("listPreferredItemHeight")) return "64dp";
+        if (name.equals("listPreferredItemHeightSmall")) return "48dp";
+        if (name.equals("listPreferredItemHeightLarge")) return "80dp";
+        if (name.startsWith("listPreferredItemPadding")) return "16dp";
+        if (name.equals("dialogPreferredPadding")) return "24dp";
+        if (name.equals("scrollbarSize")) return "4dp";
+        if (name.equals("listDivider") || name.equals("dividerHorizontal") || name.equals("dividerVertical")) return "@android:drawable/divider_horizontal_bright";
+        if (name.equals("selectableItemBackground") || name.equals("selectableItemBackgroundBorderless") || name.equals("actionBarItemBackground") || name.equals("listChoiceBackgroundIndicator") || name.equals("listSelector")) return "@android:drawable/list_selector_background";
+        if (name.equals("colorControlNormal")) return "?android:attr/textColorSecondary";
+        if (name.equals("textColorHint")) return "#61000000";
+        if (name.equals("colorControlHighlight")) return "#1F000000";
+        if (name.equals("colorControlActivated")) return "?android:attr/colorAccent";
+        if (name.equals("colorForeground")) return "#FF000000";
+        if (name.equals("textColorPrimaryInverse")) return "@android:color/primary_text_dark";
+        if (name.equals("textAppearanceLarge")) return "@android:style/TextAppearance.Large";
+        if (name.equals("textAppearanceMedium")) return "@android:style/TextAppearance.Medium";
+        if (name.equals("textAppearanceSmall")) return "@android:style/TextAppearance.Small";
         return null;
     }
     @SuppressWarnings("unchecked")

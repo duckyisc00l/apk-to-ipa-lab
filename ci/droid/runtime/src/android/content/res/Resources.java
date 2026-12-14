@@ -143,7 +143,7 @@ public class Resources {
             Object v = Droid.res.resolve(s);
             out.string = v == null ? s : v.toString();
             if (v != null && v.toString().startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(v.toString()); if (out.resourceId == 0) out.resourceId = Droid.res.literalColorId(v.toString()); }   // a literal colour (a theme's, or a framework one this bundle has no id for) gets an id of its own
-            else if (v != null && (v.toString().endsWith("dp") || v.toString().endsWith("sp") || v.toString().endsWith("px") || v.toString().endsWith("dip"))) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(v)); out.lab$px = Droid.res.dimen(v); }
+            else if (v != null && (v.toString().endsWith("dp") || v.toString().endsWith("sp") || v.toString().endsWith("px") || v.toString().endsWith("dip"))) { out.type = TypedValue.TYPE_DIMENSION; out.data = Math.round(Droid.res.dimen(v)); out.lab$px = Droid.res.dimen(v); if (out.resourceId == 0) out.resourceId = Droid.res.literalId("dimen", v.toString()); }
             else if ("true".equals(String.valueOf(v)) || "false".equals(String.valueOf(v))) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = "true".equals(String.valueOf(v)) ? 1 : 0; }
             else if (resolveRefs && v != null && s.matches("^@(android:)?string/.+")) { out.type = TypedValue.TYPE_STRING; out.data = 0; }
             else if (resolveRefs && v != null && s.matches("^@(android:)?integer/.+") && v.toString().matches("-?\\d+")) { out.type = TypedValue.TYPE_INT_DEC; out.data = Integer.parseInt(v.toString()); }

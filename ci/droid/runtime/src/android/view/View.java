@@ -711,7 +711,7 @@ public class View implements Drawable.Callback {
     protected void onWindowVisibilityChanged(int v) {}
     public void onScreenStateChanged(int s) {}
     protected void onConfigurationChanged(android.content.res.Configuration c) {}
-    protected android.os.Parcelable onSaveInstanceState() { return null; }
+    protected android.os.Parcelable onSaveInstanceState() { return AbsSavedState.EMPTY_STATE; }   // as Android: never null, so subclasses can wrap it
     protected void onRestoreInstanceState(android.os.Parcelable s) {}
     /** each view with an id saves its state under that id, as Android's dispatchSaveInstanceState does */
     public void saveHierarchyState(android.util.SparseArray<android.os.Parcelable> c) { dispatchSaveInstanceState(c); }
