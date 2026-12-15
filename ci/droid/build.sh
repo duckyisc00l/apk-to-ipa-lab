@@ -166,6 +166,13 @@ print(f"java resources: {n} files from the APK added to app.jar")
 PY2
   # 5. coverage: which Android features the app uses that the runtime lacks
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
+  # 5a. methods MobiVM's compiler (Soot) can't read: MobiVM stops the whole build on the first one, printing only its
+  #     usage text (CPU Info, Dec 15), so find them here, on any OS, with their bytecode (sootcheck.md)
+  asmx; mkdir -p "$W/sootcheck"
+  jc -cp "$ASMX:$RL/robovm-dist-compiler.jar" -d "$W/sootcheck" "$HERE/SootCheck.java"
+  java -Xss16m -cp "$ASMX:$RL/robovm-dist-compiler.jar:$W/sootcheck" SootCheck "$W/app.jar" \
+    "$RL/robovm-rt.jar:$W/rt-plain:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" "$OUT/sootcheck.md" ${SOOTCHECK_ALL:+all} 2>&1 \
+    | grep -vE "^Picked up|phantom class" | tail -3 | tee -a "$MD" || true
   sed -n '3,25p' "$OUT/coverage.md" | sed "s/^## Missing Android classes (uses)/## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)/" >> "$MD"
   python3 "$HERE/gmsreport.py" "$W/app.jar" "$W/bundle/res.json" > "$OUT/gms.md" 2>/dev/null && cat "$OUT/gms.md" >> "$MD" || true   # Play services -> Apple services
   # Android key store: say plainly where the app's keys live on iPhone
