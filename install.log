@@ -1,0 +1,19 @@
+[APK to IPA] downloading the translator (duckyisc00l/apk-to-ipa-lab)
+[APK to IPA] installing the converter's tools (your password is asked once, for the system packages)
+[setup] system packages (Java 17, Python, LLVM/clang/lld, lzfse, zip tools)
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+[setup] Python packages (androguard for web apps, anthropic for the optional AI fill-in)
+[setup] stand-in Xcode (iPhone SDK from theos/sdks, LLVM's Mach-O tools)
+ready: export PATH=/home/runner/.apk2ipa/xcode/bin:$PATH   (then: ci/droid/build.sh <apk> <Name> out all)
+openjdk version "17.0.21.1" 2026-11-17
+[setup] ready. Convert with: /home/runner/.apk2ipa/lab/ci/local/convert.sh <app file> <out folder> [Name]
+[APK to IPA] done. Open "APK to IPA" from your apps menu, or type: apk2ipa
