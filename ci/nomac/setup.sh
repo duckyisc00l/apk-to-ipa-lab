@@ -51,5 +51,5 @@ for p in otool:llvm-otool install_name_tool:llvm-install-name-tool nm:llvm-nm li
 cp "$(dirname "$0")/plutil.py" "$T/plutil"
 for t in codesign codesign_allocate symbols; do printf '#!/bin/sh\n# stand-in: nothing to do for an unsigned IPA\nexit 0\n' > "$T/$t"; done
 cp "$T/codesign" "$N/bin/codesign"
-chmod +x "$N/bin/"* "$T/"*
+for f in "$N/bin/"* "$T/"*; do [ -L "$f" ] || chmod +x "$f"; done   # links point at the system's own LLVM tools, already runnable
 echo "ready: export PATH=$N/bin:\$PATH   (then: ci/droid/build.sh <apk> <Name> out all)"

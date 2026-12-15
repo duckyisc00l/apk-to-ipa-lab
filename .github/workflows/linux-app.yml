@@ -59,7 +59,7 @@ jobs:
               echo "- binary: $(file -b "$a/$n" | cut -c1-80)"
               echo "- icon pack: $([ -f "$a/Assets.car" ] && echo "Assets.car $(stat -c%s "$a/Assets.car") bytes" || echo none)"
             done; } | tee summary.md >> "$GITHUB_STEP_SUMMARY"
-          mkdir -p r && cp summary.md install.log times.txt r/ && cp -r shots r/pictures 2>/dev/null; cp ~/APK2IPA/*.md ~/APK2IPA/*-log.txt r/ 2>/dev/null || true
+          mkdir -p r; cp summary.md install.log times.txt r/ 2>/dev/null || true; cp -r shots r/pictures 2>/dev/null || true; cp ~/APK2IPA/*.md ~/APK2IPA/*-log.txt r/ 2>/dev/null || true
           cd r && git init -q && git checkout -q -b r-linux-app && git add -A
           git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "linux app try ${{ github.run_number }}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-linux-app
