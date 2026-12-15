@@ -4,34 +4,37 @@
 # "may connect to a server for add-ons" question (Yes 35% 74%, No 65% 75%) stayed up because later taps were refused.
 # The rest are guesses from the faint menu (big icons in a row at 60% height, single player ~35%), a shot after each.
 # Runs at a few frames a second without a GPU, so screens need long waits.
+# Batch 8: Apply went through, then taps on No were refused (3 fps without a GPU); No is the focused button, so
+# the keyboard is tried: Enter picks whatever has focus, through the menus into a race, then Up to drive.
 landscape
 wait 25
 shot 0-controls
 tap 50% 73%
 wait 6
-shot 1-addons
-tap 65% 75%
+key return
 wait 6
-shot 2-menu
-tap 35% 60%
+shot 1-addons-done
+key return
 wait 8
-shot 3-karts
-tap 30% 45%
+shot 2-after-enter
+key return
 wait 8
-shot 4-mode
-tap 25% 55%
+shot 3-after-enter
+key return
 wait 8
-shot 5-tracks
-tap 30% 45%
+shot 4-after-enter
+key return
 wait 8
-shot 6-track-info
-tap 75% 85%
+shot 5-after-enter
+key return
 wait 20
-shot 7-loading
+shot 6-loading
 wait 20
-shot 8-race
-hold 85% 60% 3
+shot 7-race
+key up
+key up
+key up
 wait 3
-shot 9-later
+shot 8-later
 wait 10
-shot 10-later2
+shot 9-later2
