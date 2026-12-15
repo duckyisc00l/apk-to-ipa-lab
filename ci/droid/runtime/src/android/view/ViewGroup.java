@@ -129,9 +129,13 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     protected int lab$childScrollX() { return 0; }
     protected int lab$childScrollY() { return 0; }
     public void updateViewLayout(View v, LayoutParams p) { v.setLayoutParams(p); }
-    public void removeView(View child) { int i = mChildren.indexOf(child); if (i >= 0) removeViewAt(i); }
-    public void removeViewInLayout(View child) { removeView(child); }
-    public void removeViewAt(int i) {
+    // as Android: each remove goes through a private step, never through another overridable remove method, because
+    // apps override them and call each other (a ViewGroup whose removeView calls removeViewInLayout looped until the
+    // stack ran out); only removeAllViews goes through removeAllViewsInLayout, as Android's does
+    public void removeView(View child) { int i = mChildren.indexOf(child); if (i >= 0) lab$removeAt(i, true); }
+    public void removeViewInLayout(View child) { int i = mChildren.indexOf(child); if (i >= 0) lab$removeAt(i, false); }
+    public void removeViewAt(int i) { lab$removeAt(i, true); }
+    private void lab$removeAt(int i, boolean relayout) {
         View c = mChildren.remove(i);
         if (c == lab$focusedChild) { View f = c.findFocus(); if (f != null) f.lab$loseFocus(); if (lab$focusedChild == c) clearChildFocus(c); }   // as Android: removing the focused view takes focus with it
         lab$nativeParent().remove(c.nv());
@@ -139,12 +143,12 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         if (c.lab$attached) lab$attachTree(c, false);
         onViewRemoved(c);
         if (mHierarchyListener != null) mHierarchyListener.onChildViewRemoved(this, c);
-        requestLayout();
+        if (relayout) requestLayout();
     }
-    public void removeViews(int start, int count) { for (int i = 0; i < count; i++) removeViewAt(start); }
-    public void removeViewsInLayout(int start, int count) { removeViews(start, count); }
-    public void removeAllViews() { while (!mChildren.isEmpty()) removeViewAt(mChildren.size() - 1); }
-    public void removeAllViewsInLayout() { removeAllViews(); }
+    public void removeViews(int start, int count) { for (int i = 0; i < count && start < mChildren.size(); i++) lab$removeAt(start, false); requestLayout(); }
+    public void removeViewsInLayout(int start, int count) { for (int i = 0; i < count && start < mChildren.size(); i++) lab$removeAt(start, false); }
+    public void removeAllViews() { removeAllViewsInLayout(); requestLayout(); }
+    public void removeAllViewsInLayout() { while (!mChildren.isEmpty()) lab$removeAt(mChildren.size() - 1, false); }
     public void onViewAdded(View child) {}
     public void onViewRemoved(View child) {}
     public void setOnHierarchyChangeListener(OnHierarchyChangeListener l) { mHierarchyListener = l; }
