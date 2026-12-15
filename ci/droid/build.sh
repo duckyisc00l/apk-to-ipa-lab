@@ -1,6 +1,8 @@
 #!/bin/bash
 # Android-lite route: run a native Android app (Java/Kotlin, Android views) on iPhone with its own code, no rewrite.
 #   ci/droid/build.sh <apk> <name> <out dir> [prep|headless|ios|all] [steps file]
+# aifill   (any OS)  optional, after headless: AI-written stand-ins for missing members (aifill.py; off unless AI_SPEC)
+# gaps     (any OS)  missing-parts report gaps.md/gaps.json (gaps-ios after the Mac stage)
 # prep     (any OS)  apktool decode -> res.json bundle (res.py); classes.dex -> app.jar (dex2jar); JDK compat rewrite;
 #                    coverage report (which Android features the app uses that the runtime lacks)
 # headless (Linux)   run it on the lab's headless Android-lite backend: screenshots, a tap script, crash log
@@ -53,6 +55,10 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
   { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java"
+}
+fills() {   # the AI fill-in classes (aifill.py), when this build has them: before autostub, which delegates to them
+  [ -d "$W/fill/classes/lab" ] || return 0
+  cp -R "$W/fill/classes/." "$1/"; say "AI fill-in: $(find "$W/fill/classes" -name 'F_*.class' | wc -l | tr -d ' ') AI-generated classes added (ai-fill.md)"
 }
 autostub() {   # give a compiled runtime every Android member the app reaches (stand-ins that log "droid-missing")
   local AJ; AJ=$(android_jar); robovm; tools
@@ -154,6 +160,7 @@ headless() {
   sqlitejdbc
   rm -rf "$W/rt-headless"; mkdir -p "$W/rt-headless"
   jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java')
+  fills "$W/rt-headless"
   autostub "$W/rt-headless"
   # Android's org.json is part of the platform; the iPhone build gets it from robovm-rt, the Linux bench needs a copy
   robovm; (cd "$W/rt-headless" && unzip -qo "$RL/robovm-rt.jar" 'org/json/*' 2>/dev/null) || true
@@ -270,6 +277,7 @@ ios() {
   jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
      $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java')
   [ -f "$B/classes/lab/droid/ios/Main.class" ] || { say "runtime didn't compile"; exit 1; }
+  fills "$B/classes"
   autostub "$B/classes"
   # app files: the bundle (res.json, images, assets) under droid/, Roboto at the top (UIAppFonts)
   mkdir -p "$B/res/droid"; cp -R "$W/bundle/." "$B/res/droid/"; cp "$HERE/runtime/fonts/"*.ttf "$B/res/"
@@ -459,8 +467,18 @@ X
   [ "$rc" = 0 ] && [ "$rc2" = 0 ]
 }
 
+aifill() {   # optional: an AI model writes the missing Android members the headless run called (AI_SPEC, key in AI_API_KEY)
+  local AJ; AJ=$(android_jar); robovm
+  rm -rf "$W/fill" "$OUT/ai-fill"
+  python3 "$HERE/aifill.py" --spec "${AI_SPEC:-off}" --tsv "$OUT/autostub.tsv" --console "$OUT/headless-console.log" \
+    --app-jar "$W/app.jar" --rt "$W/rt-plain" --android-jar "$AJ" --robovm-rt "$RL/robovm-rt.jar" --out "$W/fill" \
+    --report "$OUT/ai-fill.md" --json "$OUT/ai-fill.json" --app "$NAME" | tee -a "$MD"
+  [ -d "$W/fill/src" ] && cp -R "$W/fill/src" "$OUT/ai-fill" || true
+}
+gaps() { python3 -I "$HERE/gaps.py" "$OUT" "$@" | tee -a "$MD"; }   # the missing-parts report: gaps.md, gaps.json
+
 case "$MODE" in
-  prep) prep;; headless) headless;; ios) ios;;
+  prep) prep;; headless) headless;; ios) ios;; aifill) aifill;; gaps) gaps;; gaps-ios) gaps --add-ios;;
   all) prep; headless; ios;;
   *) echo "mode: prep|headless|ios|all"; exit 2;;
 esac

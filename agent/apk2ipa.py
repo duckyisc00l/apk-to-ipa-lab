@@ -5,17 +5,21 @@ Everything it prints is JSON. It uses YOUR GitHub token, read from GH_TOKEN or G
 nothing is stored. The token needs Actions (write) and Contents (write) on the lab repo, which is what running a
 workflow and uploading an APK to the inbox release take.
 
-  apk2ipa.py convert <apk> [--name N] [--wait] [--timeout SECONDS]
+  apk2ipa.py convert <apk> [--name N] [--ai SPEC] [--wait] [--timeout SECONDS]
       <apk> is a link to an APK/XAPK/APKM/APKS/AAB, gh:owner/repo, fdroid:package.id, tag/file, a file already in
       the inbox release, testapp, or a LOCAL file path (it is uploaded to the inbox release first).
+      --ai turns on the optional AI fill-in for parts the translator lacks (native apps): off (default), claude,
+      claude:<model>, openai:<model>, gemini:<model>, openrouter:<model> or custom:<model>@<url>. The key is the lab
+      repo's secret AI_API_KEY; it is never passed here.
   apk2ipa.py status <run id>        where a run stands; once it is done, the IPA link and the build report
+  apk2ipa.py report <run id>        the missing-parts report: what didn't translate, and the block to send back
   apk2ipa.py wait <run id> [--timeout SECONDS]
   apk2ipa.py list [--limit N]       recent conversions
 
 Which lab: --repo owner/name, else APK2IPA_REPO, else your own copy named apk-to-ipa-lab (a fork or a copy made from
 it), else the original duckyisc00l/apk-to-ipa-lab, which only its owner's token can run. Python 3.8+, standard library only.
 """
-import argparse, calendar, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, calendar, io, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 API = "https://api.github.com"
 WORKFLOW = "apk-lab.yml"
@@ -103,7 +107,7 @@ def run_info(repo, run):
             "started": run.get("created_at")}
 
 
-def convert(apk, name="", repo=None, go=True):
+def convert(apk, name="", repo=None, go=True, ai="off"):
     """Start a conversion. Returns the run's id and link straight away (the build takes about 5 to 30 minutes)."""
     repo = repo or default_repo()
     uploaded = None
@@ -112,6 +116,8 @@ def convert(apk, name="", repo=None, go=True):
         apk = uploaded
     t0 = time.time()
     inputs = {"apk": apk or "", "name": name or "", "go": "true" if go else "false"}
+    if ai and ai != "off":   # older copies of the lab have no ai input, so it is only sent when used
+        inputs["ai"] = ai
     r = call("POST", f"/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches",
              {"ref": "main", "inputs": inputs, "return_run_details": True})
     if r.get("workflow_run_id"):
@@ -206,6 +212,32 @@ def wait(run_id, repo=None, timeout=5400, every=30):
         time.sleep(every)
 
 
+def report(run_id, repo=None):
+    """The run's missing-parts report (artifact NAME-missing-parts): summary, AI result, the feedback block, the full text."""
+    repo = repo or default_repo()
+    arts = call("GET", f"/repos/{repo}/actions/runs/{int(run_id)}/artifacts?per_page=100").get("artifacts", [])
+    art = next((x for x in arts if x["name"].endswith("-missing-parts") and not x.get("expired")), None) \
+        or next((x for x in arts if x["name"] == "missing-parts" and not x.get("expired")), None)
+    if not art:
+        raise Apk2IpaError("no missing-parts report on this run yet (it is made at the end of the run)")
+    req = urllib.request.Request(art["archive_download_url"], headers={"Authorization": f"Bearer {token()}", "User-Agent": "apk2ipa",
+                                                                      "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            z = zipfile.ZipFile(io.BytesIO(r.read()))
+    except urllib.error.HTTPError as e:
+        raise Apk2IpaError(f"GitHub said {e.code} when downloading the report")
+    def txt(n):
+        return z.read(n).decode("utf-8", "replace") if n in z.namelist() else ""
+    try:
+        g = json.loads(txt("gaps.json") or "{}")
+    except ValueError:
+        g = {}
+    return {"run_id": int(run_id), "summary": g.get("summary", ""), "ai": g.get("ai", {}),
+            "called_missing": g.get("called_missing", []), "feedback": txt("gaps-feedback.txt") or g.get("feedback", ""),
+            "report_markdown": txt("gaps.md")}
+
+
 def recent(repo=None, limit=10):
     repo = repo or default_repo()
     runs = call("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs?per_page={int(limit)}")["workflow_runs"]
@@ -218,18 +250,22 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("convert"); c.add_argument("apk", nargs="?", default=""); c.add_argument("--name", default="")
     c.add_argument("--detect-only", action="store_true"); c.add_argument("--wait", action="store_true")
+    c.add_argument("--ai", default="off", help="AI fill-in: off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, custom:<model>@<url>")
     c.add_argument("--timeout", type=int, default=5400)
     s = sub.add_parser("status"); s.add_argument("run_id")
+    r = sub.add_parser("report"); r.add_argument("run_id")
     w = sub.add_parser("wait"); w.add_argument("run_id"); w.add_argument("--timeout", type=int, default=5400)
     l = sub.add_parser("list"); l.add_argument("--limit", type=int, default=10)
     a = p.parse_args(argv)
     try:
         if a.cmd == "convert":
-            out = convert(a.apk, a.name, a.repo, go=not a.detect_only)
+            out = convert(a.apk, a.name, a.repo, go=not a.detect_only, ai=a.ai)
             if a.wait:
                 out = {**out, **wait(out["run_id"], a.repo, a.timeout)}
         elif a.cmd == "status":
             out = status(a.run_id, a.repo)
+        elif a.cmd == "report":
+            out = report(a.run_id, a.repo)
         elif a.cmd == "wait":
             out = wait(a.run_id, a.repo, a.timeout)
         else:

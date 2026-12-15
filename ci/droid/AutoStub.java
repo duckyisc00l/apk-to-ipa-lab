@@ -12,6 +12,13 @@ import org.objectweb.asm.*;
  * neutral value (0, false, null). Missing classes are generated whole from android.jar (superclasses and interfaces
  * too), so app code that subclasses or calls them loads and runs. Constants keep their real values.
  * Nothing is hidden: the run log lists every stand-in actually used, which is the to-do list for real implementations.
+ * Beside the report it writes <report>.tsv, one line per stand-in the app's code reaches (kind, class, member, descriptor,
+ * static, filled, callers), which ci/droid/gaps.py and ci/droid/aifill.py read.
+ * Fill-ins: a class lab/droid/fill/F_<class, / and $ as _> already in the runtime (compiled from ci/droid/aifill.py's
+ * AI-written Java, never by default) supplies real bodies. A stand-in whose member has a matching public static method
+ * there calls it instead of returning a neutral value: same name and descriptor for a static member, the instance first
+ * for an instance member, and _init(instance, args) after the super call for a constructor. Classes under
+ * lab/droid/fill are scanned like the app's own, so any Android class a fill-in uses is generated too.
  */
 public class AutoStub {
     static final class M { final int access; final String name, desc, sig; final String[] ex; final Object value; M(int a, String n, String d, String s, String[] e, Object v) { access = a; name = n; desc = d; sig = s; ex = e; value = v; } }
@@ -103,6 +110,14 @@ public class AutoStub {
     }
 
     static final Set<String> genClasses = new TreeSet<String>();
+    /** which app methods reach each framework member (owner/name+desc or owner/name:desc), a few per member */
+    static final Map<String, Set<String>> callers = new HashMap<String, Set<String>>();
+    static String curCaller = null;
+    static void reached(String owner, String member) {
+        if (curCaller == null) return;
+        Set<String> s = callers.computeIfAbsent(owner + "." + member, k -> new LinkedHashSet<String>());
+        if (s.size() < 4) s.add(curCaller);
+    }
     static final Map<String, Map<String, M>> addMembers = new TreeMap<String, Map<String, M>>();
 
     /** make sure a framework class exists (generate it, and its missing supers, from android.jar) */
@@ -120,6 +135,7 @@ public class AutoStub {
         if (inRuntime(owner, member, new HashSet<String>())) return;
         String d = declarer(owner, member, new HashSet<String>());
         if (d == null || !framework(d)) return;
+        reached(d, member);
         if (!runtime.containsKey(d)) { needClass(d); return; }       // generated classes get every member
         // owner is a class the runtime lacks (it gets generated) but the declaring class is the runtime's and has it:
         // nothing to add (adding it again would put a second copy in the class, which MobiVM refuses)
@@ -143,20 +159,15 @@ public class AutoStub {
         addMembers.computeIfAbsent(owner, k -> new LinkedHashMap<String, M>()).put(member, m);
     }
 
-    public static void main(String[] args) throws Exception {
-        File rtDir = new File(args[0]);
-        load(rtDir, runtime); load(new File(args[1]), app); load(new File(args[2]), android, true); load(new File(args[3]), jdk);
-        // 1. what the app reaches: calls, field uses, new, casts, and its own classes' supers and interfaces
-        try (ZipFile z = new ZipFile(args[1])) {
-            for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
-                ZipEntry en = e.nextElement(); if (!en.getName().endsWith(".class")) continue;
-                byte[] b; try (InputStream in = z.getInputStream(en)) { b = readAll(in); }
+    static void scan(byte[] b) {
                 new ClassReader(b).accept(new ClassVisitor(Opcodes.ASM9) {
-                    public void visit(int v, int acc, String name, String sig, String sup, String[] ifs) { needClass(sup); if (ifs != null) for (String i : ifs) needClass(i); }
+                    String cls;
+                    public void visit(int v, int acc, String name, String sig, String sup, String[] ifs) { cls = name; needClass(sup); if (ifs != null) for (String i : ifs) needClass(i); }
                     // framework types named only in the app's own signatures: reflection (getMethod / getDeclaredMethods,
                     // as AppCompat's ViewUtils does) resolves every one of them and fails on a class that doesn't exist
                     public FieldVisitor visitField(int acc, String name, String desc, String sig, Object v) { sigType(Type.getType(desc)); return null; }
                     public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                        curCaller = cls.replace('/', '.') + "." + name;
                         for (Type t : Type.getArgumentTypes(desc)) sigType(t);
                         sigType(Type.getReturnType(desc));
                         if (ex != null) for (String e2 : ex) needClass(e2);
@@ -170,8 +181,23 @@ public class AutoStub {
                         };
                     }
                 }, ClassReader.SKIP_FRAMES);
+    }
+
+    public static void main(String[] args) throws Exception {
+        File rtDir = new File(args[0]);
+        load(rtDir, runtime); load(new File(args[1]), app); load(new File(args[2]), android, true); load(new File(args[3]), jdk);
+        // 1. what the app reaches: calls, field uses, new, casts, and its own classes' supers and interfaces;
+        //    then the same for AI fill-ins already in the runtime (lab/droid/fill), which may use Android classes too
+        try (ZipFile z = new ZipFile(args[1])) {
+            for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
+                ZipEntry en = e.nextElement(); if (!en.getName().endsWith(".class")) continue;
+                try (InputStream in = z.getInputStream(en)) { scan(readAll(in)); }
             }
         }
+        File fillDir = new File(rtDir, "lab/droid/fill");
+        if (fillDir.isDirectory()) for (Path p : (Iterable<Path>) Files.walk(fillDir.toPath())::iterator)
+            if (p.toString().endsWith(".class")) scan(Files.readAllBytes(p));
+        curCaller = null;
         // generated classes' own supers may need members their subclasses call on them: covered by "every member"
         // 2. generate missing classes
         int genMethods = 0;
@@ -194,7 +220,28 @@ public class AutoStub {
             w.println("\n## Added members");
             for (Map.Entry<String, Map<String, M>> e : addMembers.entrySet()) for (String m : e.getValue().keySet()) w.println("- " + e.getKey().replace('/', '.') + "." + m);
         }
-        System.out.printf("autostub: %d classes generated (%d overrides inherited from the runtime), %d members added%n", genClasses.size(), inherited, added);
+        // one line per stand-in method the app's code reaches: the to-do list in a form scripts read
+        String tsv = args[4].replaceAll("\\.md$", "") + ".tsv";
+        try (PrintWriter w = new PrintWriter(new FileWriter(tsv))) {
+            w.println("kind\tclass\tname\tdesc\tstatic\tfilled\tcallers");
+            for (String n : genClasses) {
+                Cls a = android.get(n);
+                for (M m : a.methods.values()) {
+                    Set<String> cs = callers.get(n + "." + m.name + m.desc);
+                    if (cs == null || (m.access & Opcodes.ACC_PRIVATE) != 0) continue;
+                    row(w, "class", n, m, cs);
+                }
+            }
+            for (Map.Entry<String, Map<String, M>> e : addMembers.entrySet())
+                for (M m : e.getValue().values()) if (m.desc.startsWith("(")) row(w, "member", e.getKey(), m, callers.get(e.getKey() + "." + m.name + m.desc));
+        }
+        System.out.printf("autostub: %d classes generated (%d overrides inherited from the runtime), %d members added, %d filled in%n", genClasses.size(), inherited, added, filled.size());
+    }
+
+    static void row(PrintWriter w, String kind, String owner, M m, Set<String> cs) {
+        String c = cs == null ? "" : String.join(",", cs);
+        w.println(kind + "\t" + owner.replace('/', '.') + "\t" + m.name + "\t" + m.desc + "\t" + ((m.access & Opcodes.ACC_STATIC) != 0 ? 1 : 0)
+            + "\t" + (filled.contains(owner + "." + m.name + m.desc) ? 1 : 0) + "\t" + c);
     }
 
     // ---- bytecode ----
@@ -204,9 +251,33 @@ public class AutoStub {
         };
     }
     /** a stand-in body: log once, return a neutral value (constructors call a super constructor that exists) */
+    static final Set<String> filled = new HashSet<String>();
+    static String fillClass(String owner) { return "lab/droid/fill/F_" + owner.replace('/', '_').replace('$', '_'); }
+    /** a fill-in for this member (see the class comment): call it and return its result; false when there is none */
+    static boolean fill(MethodVisitor mv, String owner, M m, boolean ctor) {
+        String fc = fillClass(owner); Cls c = runtime.get(fc); if (c == null) return false;
+        boolean st = (m.access & Opcodes.ACC_STATIC) != 0;
+        String name = ctor ? "_init" : m.name;
+        String desc = st ? m.desc : "(L" + owner + ";" + m.desc.substring(1);
+        if (ctor) desc = desc.substring(0, desc.lastIndexOf(')') + 1) + "V";
+        M f = c.methods.get(name + desc);
+        if (f == null || (f.access & Opcodes.ACC_STATIC) == 0 || (f.access & Opcodes.ACC_PUBLIC) == 0) return false;
+        mv.visitLdcInsn(owner.replace('/', '.') + "." + m.name + (ctor ? "" : "()"));
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, "lab/droid/fill/Fill", "used", "(Ljava/lang/String;)V", false);
+        int slot = 0;
+        if (!st) { mv.visitVarInsn(Opcodes.ALOAD, 0); slot = 1; }
+        for (Type t : Type.getArgumentTypes(m.desc)) { mv.visitVarInsn(t.getOpcode(Opcodes.ILOAD), slot); slot += t.getSize(); }
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, fc, name, desc, false);
+        Type r = ctor ? Type.VOID_TYPE : Type.getReturnType(m.desc);
+        mv.visitInsn(r.getOpcode(Opcodes.IRETURN));
+        mv.visitMaxs(0, 0); mv.visitEnd();
+        filled.add(owner + "." + m.name + m.desc);
+        return true;
+    }
     static void body(MethodVisitor mv, String owner, String sup, M m, boolean ctor) {
         mv.visitCode();
         if (ctor) superCall(mv, owner, sup, m);
+        if (fill(mv, owner, m, ctor)) return;
         mv.visitLdcInsn(owner.replace('/', '.') + "." + m.name + (ctor ? "" : "()"));
         mv.visitMethodInsn(Opcodes.INVOKESTATIC, "lab/droid/Droid", "missing", "(Ljava/lang/String;)V", false);
         Type r = Type.getReturnType(m.desc);

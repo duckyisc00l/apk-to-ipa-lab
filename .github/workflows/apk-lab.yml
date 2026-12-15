@@ -4,9 +4,12 @@ run-name: "APK to IPA: ${{ inputs.name || inputs.apk || 'newest inbox file' }}"
 #   1. detect: fetch the APK (or APKM/XAPK), store it in the "inbox" release, and work out what it is built with.
 #   2. the matching route runs inside this run: native Java/Kotlin apps go through route-droid (the app's own code on
 #      the Android-lite runtime, compiled for iPhone with MobiVM); web apps (Cordova, Capacitor, HTML5) go through
-#      route-web-fast. No AI is involved anywhere in the conversion.
+#      route-web-fast. No AI is involved in the conversion unless the "ai" input turns on the optional AI fill-in
+#      (native apps only): then a model of your choice, with your own key in the secret AI_API_KEY, writes the Android
+#      parts the translator lacks, and the report marks that code as AI-generated.
 #   3. deliver: the unsigned IPA is attached to this run (Artifacts) and released as NAME-ipa-RUN, with the link
-#      at the top of the run's summary page.
+#      at the top of the run's summary page; the missing-parts report (what didn't translate, with a block to send
+#      back) is attached as NAME-missing-parts and emailed when the REPORT_GMAIL_* secrets are set.
 # APK, XAPK, APKM, APKS and AAB all work: the format is read from the file (ci/bundle/bundle.py merges the splits).
 # Leave "apk" blank to convert the newest file in the inbox release (upload it there first, from any browser).
 on:
@@ -15,6 +18,7 @@ on:
       apk: { required: false, default: "", description: "APK/XAPK/APKM/APKS/AAB link, gh:owner/repo, testapp, fdroid:package.id, tag/file, a file in the inbox release, or blank = newest inbox file" }
       name: { required: false, default: "", description: "short app name, letters and digits (blank = the app's own name)" }
       go: { default: "true", description: "build the IPA (false = only report what the app is built with)" }
+      ai: { required: false, default: "off", description: "AI fill-in for untranslated parts: off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, custom:<model>@<url> (key: secret AI_API_KEY)" }
 permissions:
   contents: write
   actions: write
@@ -140,6 +144,9 @@ jobs:
       ios: "true"
       wait: "30"
       tag: ${{ needs.detect.outputs.tag }}
+      ai: ${{ inputs.ai || 'off' }}
+    secrets:
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
 
   web:
     needs: detect
@@ -204,6 +211,29 @@ jobs:
       NEEDS: ${{ toJSON(needs) }}
       REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/report }
+      - uses: actions/download-artifact@v4
+        if: env.ROUTE == 'droid'
+        continue-on-error: true
+        with: { name: missing-parts, path: gaps }
+      - name: Missing-parts report
+        run: |
+          mkdir -p gaps
+          if [ ! -f gaps/gaps.json ]; then   # routes without their own report: say what is known
+            python3 - <<'PY'
+          import json, os
+          e = os.environ; n = e["N"]; route = e.get("ROUTE", ""); eng = e.get("ENGINE", "")
+          s = (f"no detailed list for the {route} route yet" if route not in ("", "none", "droid") else
+               "the droid route stopped before its report" if route == "droid" else f"not converted ({eng})")
+          fb = f"APK2IPA missing-parts feedback v1\napp: {n}\nroute: {route} | engine: {eng}\nsummary: {s}\nend"
+          g = {"app": {"name": n}, "route": route, "engine": eng, "summary": s, "feedback": fb, "ai": {"enabled": False, "status": "off"}}
+          json.dump(g, open("gaps/gaps.json", "w"), indent=1); open("gaps/gaps-feedback.txt", "w").write(fb + "\n")
+          open("gaps/gaps.md", "w").write(f"# Missing parts: {n}\n\n**{s}**\n\nIt is built with {eng}. The detailed list of untranslated parts is "
+              "made for native Android apps (the droid route) so far.\n\n## Send this back\n\n```text\n" + fb + "\n```\n")
+          PY
+          fi
+          python3 -c "import json; g=json.load(open('gaps/gaps.json')); print('missing parts:', g.get('summary', ''))"
       - name: Hand back the IPA
         run: |
           ROUTE_RESULT=$(python3 -c "import json,os; print(json.loads(os.environ['NEEDS']).get(os.environ['ROUTE'], {}).get('result', ''))"); export ROUTE_RESULT
@@ -237,7 +267,7 @@ jobs:
                 echo "Linux test bench report: [r-droid-$N](https://github.com/$REPO/tree/r-droid-$N)."
               fi
             } > /tmp/head.md
-            echo "IPA_OK=1" >> $GITHUB_ENV; export IPA_URL="$URL"
+            { echo "IPA_OK=1"; echo "IPA_URL=$URL"; } >> $GITHUB_ENV; export IPA_URL="$URL"
           else
             {
               if [ "$ROUTE" = none ]; then
@@ -265,8 +295,31 @@ jobs:
                "route": e.get("ROUTE", ""), "route_result": e.get("ROUTE_RESULT", ""), "tag": e["TAG"], "ipa_url": e.get("IPA_URL", ""),
                "release_url": f"https://github.com/{e['REPO']}/releases/tag/{e['TAG']}" if e.get("IPA_URL") else "",
                "obb_inside": bool(e.get("OBB")) and bool(e.get("IPA_URL"))}
+          try:
+              g = json.load(open("gaps/gaps.json"))
+          except (OSError, ValueError):
+              g = {}
+          ai = g.get("ai") or {}
+          r.update(missing_parts=g.get("summary", ""), missing_parts_artifact=f"{e['N']}-missing-parts",
+                   missing_called=len(g.get("called_missing") or []),
+                   ai={"on": bool(ai.get("enabled")), "status": ai.get("status", "off"), "provider": ai.get("provider") or "",
+                       "model": ai.get("model") or "", "filled": ai.get("filled") or 0})
           print("::notice title=apk2ipa-result::" + json.dumps(r, separators=(",", ":")))
           PY
       - uses: actions/upload-artifact@v4
         if: env.IPA_OK == '1'
         with: { name: "${{ needs.detect.outputs.n }}-ipa", path: ipa, retention-days: 14, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ needs.detect.outputs.n }}-missing-parts", path: gaps, retention-days: 90 }
+      # Email: Gmail with an app password. Secrets REPORT_GMAIL_ADDRESS (the mailbox, also the sender) and
+      # REPORT_GMAIL_APP_PASSWORD; without them the report is only in the artifact above. Subject is fixed so it can be searched.
+      - name: Email the missing-parts report
+        if: always()
+        continue-on-error: true
+        env:
+          MAIL_ADDR: ${{ secrets.REPORT_GMAIL_ADDRESS || vars.REPORT_GMAIL_ADDRESS }}
+          MAIL_PASS: ${{ secrets.REPORT_GMAIL_APP_PASSWORD }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 ci/report/mail.py gaps
+
