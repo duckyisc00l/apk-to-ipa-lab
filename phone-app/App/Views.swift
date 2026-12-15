@@ -48,9 +48,8 @@ struct SignInView: View {
                         openURL(tokenPage)
                     } label: {
                         Label("Make a token on GitHub", systemImage: "safari")
-                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
                     Text("Tick **repo** and **workflow**, tap Generate, then copy the token and paste it here.")
                         .font(.footnote).foregroundStyle(.secondary)
                     HStack {
@@ -63,8 +62,8 @@ struct SignInView: View {
                         } label: { Image(systemName: "doc.on.clipboard") }
                         .accessibilityLabel("Paste")
                     }
-                    .padding(12)
-                    .background(.background, in: RoundedRectangle(cornerRadius: 12))
+                    .padding(14)
+                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Look.field))
                     if let error {
                         Text(error).font(.footnote).foregroundStyle(.red)
                     }
@@ -75,9 +74,8 @@ struct SignInView: View {
                             if busy { ProgressView().tint(.white) }
                             Text(busy ? "Checking…" : "Sign in").bold()
                         }
-                        .frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PillButtonStyle(colors: Look.blue))
                     .disabled(busy || token.trimmingCharacters(in: .whitespaces).isEmpty)
                     DisclosureGroup("Which lab", isExpanded: $showRepo) {
                         TextField("Found for you (or type owner/repo)", text: $repoText)
@@ -88,8 +86,9 @@ struct SignInView: View {
                     }
                     .font(.footnote)
                 }
-                .padding(18)
-                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 20))
+                .padding(22)
+                .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(Look.card))
+                .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(Color.white.opacity(0.07), lineWidth: 1))
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 30)
@@ -135,122 +134,24 @@ struct HomeView: View {
     }
 
     var body: some View {
-        List {
-            if !lab.labReady {
-                Section { OwnLabCard() }
-            }
-            if lab.incomingFile == nil && !folderFiles.isEmpty {
-                Section {
-                    ForEach(folderFiles, id: \.self) { url in
-                        Button { use(url) } label: {
-                            HStack {
-                                Image(systemName: "shippingbox").foregroundStyle(Color.accentColor)
-                                Text(url.lastPathComponent).lineLimit(1).truncationMode(.middle)
-                                Spacer()
-                                Text("Use").bold().foregroundStyle(Color.accentColor)
-                            }
-                        }
-                        .buttonStyle(.plain)
-                    }
-                } header: {
-                    Text("In APK Lab's folder")
-                } footer: {
-                    Text("Files you put in Files › On My iPhone › APK Lab. Tap one to convert it.")
+        ScrollView {
+            VStack(spacing: 20) {
+                if !lab.labReady {
+                    Card { OwnLabCard() }
                 }
-            }
-            Section {
-                VStack(alignment: .leading, spacing: 14) {
-                    if let file = lab.incomingFile {
-                        ChosenFile(url: file) { lab.incomingFile = nil }
-                    } else {
-                        Button {
-                            lab.showPicker = true
-                        } label: {
-                            VStack(spacing: 8) {
-                                Image(systemName: "shippingbox.fill").font(.system(size: 30))
-                                Text("Choose an Android app").font(.headline)
-                                Text("APK, XAPK, APKM, APKS or AAB").font(.caption).foregroundStyle(.secondary)
-                            }
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 22)
-                            .background(RoundedRectangle(cornerRadius: 16).strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
-                                .foregroundStyle(Color.accentColor.opacity(0.6)))
-                        }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(Color.accentColor)
-                        .sheet(isPresented: $lab.showPicker) {
-                            DocumentPicker { url in use(url) }.ignoresSafeArea()
-                        }
-
-                        HStack {
-                            Image(systemName: "link").foregroundStyle(.secondary)
-                            TextField("or paste a link", text: $link)
-                                .keyboardType(.URL)
-                                .autocorrectionDisabled()
-                                .textInputAutocapitalization(.never)
-                            if link.isEmpty {
-                                Button("Paste") { link = UIPasteboard.general.string ?? "" }.font(.callout)
-                            } else {
-                                Button { link = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
-                            }
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    if let pickError { Text(pickError).font(.footnote).foregroundStyle(.red) }
-                    if lab.incomingFile == nil && folderFiles.isEmpty {
-                        Text("Or save the APK into Files › On My iPhone › APK Lab and it shows up here.")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-
-                    DisclosureGroup(isExpanded: $showOptions) {
-                        TextField("App name (blank = the app's own name)", text: $name)
-                            .autocorrectionDisabled()
-                            .padding(.top, 4)
-                        Text("Links can be a download link, gh:owner/repo or fdroid:package.id.")
-                            .font(.caption).foregroundStyle(.secondary).padding(.top, 2)
-                        AIToggle().padding(.top, 8)
-                    } label: {
-                        HStack {
-                            Text("Options")
-                            if lab.aiOn {
-                                Label("AI fill-in on", systemImage: "sparkles")
-                                    .font(.caption.bold()).foregroundStyle(.purple)
-                                    .padding(.horizontal, 8).padding(.vertical, 3)
-                                    .background(Color.purple.opacity(0.12), in: Capsule())
-                            }
-                        }
-                    }
-                    .font(.subheadline)
-
-                    Button {
-                        let id = lab.convert(file: lab.incomingFile, link: link, name: name)
-                        lab.incomingFile = nil
-                        link = ""
-                        name = ""
-                        lab.path = [id]
-                    } label: {
-                        Label("Convert to iPhone app", systemImage: "arrow.right.circle.fill")
-                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(!canConvert || !lab.labReady)
-                    Label("Converts on \(lab.repo)", systemImage: "server.rack")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-                .padding(.vertical, 6)
-            } footer: {
+                statusCard
+                convertCard
+                if lab.incomingFile == nil && !folderFiles.isEmpty { folderCard }
+                if !lab.conversions.isEmpty { conversionsCard }
                 Text("It's built on GitHub's Macs and comes back as an unsigned IPA for SideStore or LiveContainer.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 6)
             }
-
-            if !lab.conversions.isEmpty {
-                Section("Your conversions") {
-                    ForEach(lab.conversions) { c in
-                        NavigationLink(value: c.id) { ConversionRow(c: c) }
-                    }
-                    .onDelete { idx in idx.map { lab.conversions[$0] }.forEach(lab.remove) }
-                }
-            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 30)
         }
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle("APK Lab")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -277,6 +178,178 @@ struct HomeView: View {
         }
         .onAppear { folderFiles = lab.folderPackages() }
         .onChange(of: scenePhase) { phase in if phase == .active { folderFiles = lab.folderPackages() } }
+    }
+
+    // MARK: cards
+
+    private var active: Conversion? { lab.conversions.first { $0.phase.isActive } }
+
+    private var statusCard: some View {
+        Card(title: "Current status") {
+            HStack(spacing: 22) {
+                if let c = active {
+                    StatusRing(c: c, download: lab.downloads[c.id], size: 120, line: 10, showPercent: true)
+                } else if !lab.labReady {
+                    GlowBadge(symbol: "square.on.square.dashed", color: .orange)
+                } else if let c = lab.conversions.first, c.phase == .ready, lab.downloads[c.id] != nil || c.localIPA == nil {
+                    StatusRing(c: c, download: lab.downloads[c.id], size: 120, line: 10, showPercent: true)
+                } else {
+                    GlowBadge(symbol: "checkmark.shield.fill", color: .green)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(statusTitle).font(.title2.bold()).lineLimit(2).minimumScaleFactor(0.7)
+                    if let line = statusLine {
+                        Text(line).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { if let c = active { lab.path = [c.id] } }
+            CardLine()
+            NoteLine(text: "Converts on \(lab.repo)")
+        }
+    }
+
+    private var statusTitle: String {
+        if let c = active { return c.phase == .sending ? "Sending" : "Converting" }
+        if !lab.labReady { return "Not set up" }
+        return "Ready"
+    }
+
+    private var statusLine: String? {
+        if let c = active { return "\(c.title) · \(c.phase.label)" }
+        if !lab.labReady { return "Make your own lab first" }
+        if let c = lab.conversions.first, c.phase == .ready { return "Last one: \(c.title)" }
+        return "Pick an APK to start"
+    }
+
+    private var convertCard: some View {
+        Card(title: "Convert", subtitle: "Pick an Android app or paste a link.") {
+            if let file = lab.incomingFile {
+                ChosenFile(url: file) { lab.incomingFile = nil }
+                    .padding(14)
+                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Look.field))
+            } else {
+                Button {
+                    lab.showPicker = true
+                } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "shippingbox.fill").font(.title2).foregroundStyle(.white)
+                            .frame(width: 50, height: 50)
+                            .background(LinearGradient(colors: Look.blue, startPoint: .top, endPoint: .bottom),
+                                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Choose an Android app").font(.headline).foregroundStyle(.primary)
+                            Text("APK, XAPK, APKM, APKS or AAB").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                    }
+                    .padding(14)
+                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Look.field))
+                }
+                .buttonStyle(.plain)
+                .sheet(isPresented: $lab.showPicker) {
+                    DocumentPicker { url in use(url) }.ignoresSafeArea()
+                }
+
+                HStack {
+                    Image(systemName: "link").foregroundStyle(.secondary)
+                    TextField("or paste a link", text: $link)
+                        .keyboardType(.URL)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    if link.isEmpty {
+                        Button("Paste") { link = UIPasteboard.general.string ?? "" }.font(.callout.bold())
+                    } else {
+                        Button { link = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                    }
+                }
+                .buttonStyle(.borderless)
+                .padding(.horizontal, 16).padding(.vertical, 14)
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Look.field))
+            }
+            if let pickError { Text(pickError).font(.footnote).foregroundStyle(.red) }
+            if lab.incomingFile == nil && folderFiles.isEmpty {
+                NoteLine(text: "You can also drag an APK here, or save it in Files › On My iPhone › APK Lab.", symbol: "tray.and.arrow.down")
+                    .font(.caption)
+            }
+
+            DisclosureGroup(isExpanded: $showOptions) {
+                VStack(alignment: .leading, spacing: 10) {
+                    TextField("App name (blank = the app's own name)", text: $name)
+                        .autocorrectionDisabled()
+                        .padding(.horizontal, 14).padding(.vertical, 12)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Look.field))
+                    Text("Links can be a download link, gh:owner/repo or fdroid:package.id.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    AIToggle()
+                }
+                .padding(.top, 10)
+            } label: {
+                HStack {
+                    Text("Options").font(.subheadline.bold()).foregroundStyle(.primary)
+                    if lab.aiOn {
+                        Label("AI fill-in on", systemImage: "sparkles")
+                            .font(.caption.bold()).foregroundStyle(.purple)
+                            .padding(.horizontal, 8).padding(.vertical, 3)
+                            .background(Color.purple.opacity(0.18), in: Capsule())
+                    }
+                }
+            }
+
+            Button {
+                let id = lab.convert(file: lab.incomingFile, link: link, name: name)
+                lab.incomingFile = nil
+                link = ""
+                name = ""
+                lab.path = [id]
+            } label: {
+                Text("Convert to iPhone app")
+            }
+            .buttonStyle(PillButtonStyle(colors: Look.blue))
+            .disabled(!canConvert || !lab.labReady)
+        }
+    }
+
+    private var folderCard: some View {
+        Card(title: "In APK Lab's folder", subtitle: "Files in Files › On My iPhone › APK Lab.") {
+            ForEach(Array(folderFiles.enumerated()), id: \.element) { i, url in
+                if i > 0 { CardLine() }
+                HStack(spacing: 14) {
+                    Image(systemName: "shippingbox.fill").font(.title3).foregroundStyle(.blue).frame(width: 30)
+                    Text(url.lastPathComponent).lineLimit(1).truncationMode(.middle)
+                    Spacer()
+                    Button("Use") { use(url) }
+                        .font(.subheadline.bold())
+                        .padding(.horizontal, 16).padding(.vertical, 7)
+                        .background(Capsule().fill(Color.blue.opacity(0.2)))
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.blue)
+                }
+            }
+        }
+    }
+
+    private var conversionsCard: some View {
+        Card(title: "Your conversions", subtitle: "Tap one to see it. Press and hold to remove it.") {
+            ForEach(Array(lab.conversions.enumerated()), id: \.element.id) { i, c in
+                if i > 0 { CardLine() }
+                NavigationLink(value: c.id) {
+                    HStack {
+                        ConversionRow(c: c)
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .contextMenu {
+                    Button(role: .destructive) { lab.remove(c) } label: { Label("Remove", systemImage: "trash") }
+                }
+            }
+        }
     }
 
     /// A dropped file: copy it out while the system still lets us read it, then use the copy.
@@ -406,61 +479,81 @@ struct DetailView: View {
 
     var body: some View {
         if let c = lab.conversions.first(where: { $0.id == id }) {
-            List {
-                Section {
-                    VStack(spacing: 14) {
-                        StatusRing(c: c, download: lab.downloads[c.id], size: 132, line: 11, showPercent: true)
-                            .padding(.top, 8)
-                        Text(c.title).font(.title2.bold()).multilineTextAlignment(.center)
-                        Text(headline(c)).font(.headline).foregroundStyle(color(c))
-                        if !c.detail.isEmpty && c.phase.isActive {
-                            Text(c.detail).font(.footnote).foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center).lineLimit(3)
+            ScrollView {
+                VStack(spacing: 20) {
+                    Card(title: "Current status") {
+                        HStack(spacing: 22) {
+                            StatusRing(c: c, download: lab.downloads[c.id], size: 120, line: 10, showPercent: true)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(headline(c)).font(.title2.bold()).foregroundStyle(color(c))
+                                    .lineLimit(2).minimumScaleFactor(0.7)
+                                Text(c.title).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                            }
+                            Spacer(minLength: 0)
                         }
+                        CardLine()
                         TimelineView(.periodic(from: .now, by: 1)) { _ in
-                            Text(elapsed(c)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                            NoteLine(text: c.phase.isActive && !c.detail.isEmpty ? "\(c.detail) · \(elapsed(c))" : elapsed(c),
+                                     symbol: "clock")
                         }
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.bottom, 6)
-                }
 
-                if c.phase == .ready { readySection(c) }
+                    if c.phase == .ready { readyCard(c) }
 
-                if c.missingParts != nil || (c.aiSetting ?? "off") != "off" { reportSection(c) }
-
-                if let e = c.error {
-                    Section {
-                        Label(e, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(c.phase == .failed ? Color.red : Color.orange)
-                            .font(.subheadline)
-                        if c.phase == .failed || c.phase == .cancelled {
+                    if let e = c.error {
+                        Card(title: c.phase == .failed ? "It didn't work" : "Note") {
+                            Label(e, systemImage: "exclamationmark.triangle.fill")
+                                .foregroundStyle(c.phase == .failed ? Color.red : Color.orange)
+                                .font(.subheadline)
+                            if c.phase == .failed || c.phase == .cancelled {
+                                Button { lab.retry(c) } label: { Label("Try again", systemImage: "arrow.clockwise") }
+                                    .buttonStyle(PillButtonStyle(colors: Look.blue))
+                            }
+                        }
+                    } else if c.phase == .cancelled {
+                        Card(title: "Stopped") {
                             Button { lab.retry(c) } label: { Label("Try again", systemImage: "arrow.clockwise") }
+                                .buttonStyle(PillButtonStyle(colors: Look.blue))
                         }
                     }
-                } else if c.phase == .cancelled {
-                    Section { Button { lab.retry(c) } label: { Label("Try again", systemImage: "arrow.clockwise") } }
-                }
 
-                Section("Steps") {
-                    ForEach(stages(c), id: \.self) { s in StageRow(stage: s, c: c) }
-                }
+                    if c.missingParts != nil || (c.aiSetting ?? "off") != "off" { reportCard(c) }
 
-                Section {
-                    if let s = c.runURL, let url = URL(string: s) {
-                        Button { openURL(url) } label: { Label("Open the run on GitHub", systemImage: "safari") }
+                    Card(title: "Steps", subtitle: "Where the conversion is on GitHub.") {
+                        VStack(alignment: .leading, spacing: 14) {
+                            ForEach(stages(c), id: \.self) { s in StageRow(stage: s, c: c) }
+                        }
                     }
-                    if let s = c.releaseURL, let url = URL(string: s) {
-                        Button { openURL(url) } label: { Label("Open the release", systemImage: "shippingbox") }
+
+                    Card(title: "Details") {
+                        if let e = c.engine, !e.isEmpty {
+                            InfoRow(symbol: "gearshape.2.fill", color: .blue, label: "Built with", value: e)
+                        }
+                        if let n = c.runNumber {
+                            InfoRow(symbol: "number", color: .teal, label: "Run", value: "\(n)")
+                        }
+                        InfoRow(symbol: c.isFile ? "shippingbox.fill" : "link", color: .green,
+                                label: c.isFile ? "From file" : "From link", value: c.source)
+                        if c.runURL != nil || c.releaseURL != nil { CardLine() }
+                        if let s = c.runURL, let url = URL(string: s) {
+                            Button { openURL(url) } label: { Label("Open the run on GitHub", systemImage: "safari") }
+                                .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
+                        }
+                        if let s = c.releaseURL, let url = URL(string: s) {
+                            Button { openURL(url) } label: { Label("Open the release", systemImage: "shippingbox") }
+                                .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
+                        }
                     }
+
                     if c.phase.isActive && c.runID != nil {
-                        Button(role: .destructive) { Task { await lab.stop(c) } } label: {
-                            Label("Stop this conversion", systemImage: "stop.circle")
+                        Card(title: "Conversion", subtitle: "Stop the run on GitHub.") {
+                            Button { Task { await lab.stop(c) } } label: { Text("Stop") }
+                                .buttonStyle(PillButtonStyle(colors: Look.red))
                         }
                     }
-                } footer: {
-                    Text(footer(c))
                 }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
             }
             .navigationTitle(c.title)
             .navigationBarTitleDisplayMode(.inline)
@@ -474,41 +567,36 @@ struct DetailView: View {
     }
 
     @ViewBuilder
-    private func readySection(_ c: Conversion) -> some View {
-        Section {
+    private func readyCard(_ c: Conversion) -> some View {
+        Card(title: "Your IPA", subtitle: "Unsigned. SideStore or LiveContainer signs it when you install it.") {
             if let file = lab.localIPAURL(c) {
-                ShareLink(item: file) {
-                    Label("Share or save the IPA", systemImage: "square.and.arrow.up").font(.headline)
-                }
-                Text("It's also in Files › On My iPhone › APK Lab › IPAs.").font(.caption).foregroundStyle(.secondary)
+                ShareLink(item: file) { Label("Share or save the IPA", systemImage: "square.and.arrow.up") }
+                    .buttonStyle(PillButtonStyle(colors: Look.green))
+                NoteLine(text: "It's also in Files › On My iPhone › APK Lab › IPAs.", symbol: "folder")
+                    .font(.caption)
             } else if let p = lab.downloads[c.id] {
                 HStack {
-                    ProgressView(value: p)
+                    ProgressView(value: p).tint(.green)
                     Text("\(Int(p * 100))%").font(.caption.monospacedDigit())
                 }
             } else {
-                Button { Task { await lab.download(c.id) } } label: {
-                    Label("Download the IPA", systemImage: "arrow.down.circle.fill").font(.headline)
-                }
+                Button { Task { await lab.download(c.id) } } label: { Label("Download the IPA", systemImage: "arrow.down.circle.fill") }
+                    .buttonStyle(PillButtonStyle(colors: Look.green))
             }
             if let ipa = c.ipaURL {
-                Button { install(ipa, scheme: "sidestore", app: "SideStore") } label: {
-                    Label("Install with SideStore", systemImage: "square.and.arrow.down.on.square")
-                }
-                Button { install(ipa, scheme: "livecontainer", app: "LiveContainer") } label: {
-                    Label("Open in LiveContainer", systemImage: "shippingbox.and.arrow.backward")
+                HStack(spacing: 12) {
+                    Button { install(ipa, scheme: "sidestore", app: "SideStore") } label: { Text("SideStore") }
+                        .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
+                    Button { install(ipa, scheme: "livecontainer", app: "LiveContainer") } label: { Text("LiveContainer") }
+                        .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
                 }
             }
-        } header: {
-            Text("Your IPA")
-        } footer: {
-            Text("Unsigned. SideStore or LiveContainer signs it when you install it.")
         }
     }
 
     @ViewBuilder
-    private func reportSection(_ c: Conversion) -> some View {
-        Section {
+    private func reportCard(_ c: Conversion) -> some View {
+        Card(title: "What didn't translate", subtitle: c.missingParts != nil ? "The parts of the app the converter couldn't carry over." : nil) {
             if let m = c.missingParts {
                 Text(m).font(.subheadline)
                 if let n = c.missingCalled, n > 0 {
@@ -521,15 +609,10 @@ struct DetailView: View {
                 .font(.footnote)
                 .foregroundStyle((c.aiSetting ?? "off") == "off" ? Color.secondary : Color.purple)
             if c.missingParts != nil, let s = c.runURL, let url = URL(string: s) {
-                Button { openURL(url) } label: {
-                    Label("Open the full report", systemImage: "doc.text.magnifyingglass")
-                }
-            }
-        } header: {
-            Text("What didn't translate")
-        } footer: {
-            if c.missingParts != nil {
-                Text("The full report is the \(c.reportArtifact ?? "missing-parts") download at the bottom of the run's page.")
+                Button { openURL(url) } label: { Label("Open the full report", systemImage: "doc.text.magnifyingglass") }
+                    .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
+                Text("It's the \(c.reportArtifact ?? "missing-parts") download at the bottom of the run's page.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
     }
