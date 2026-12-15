@@ -55,6 +55,9 @@ public class MenuInflater {
             if (cls != null) {
                 Class<?> c = Class.forName(String.valueOf(cls), true, mContext.getClassLoader());
                 item.setActionView((View) c.getConstructor(android.content.Context.class).newInstance(mContext));
+            } else if (a.get("android:actionProviderClass") != null) {
+                Class<?> c = Class.forName(String.valueOf(a.get("android:actionProviderClass")), true, mContext.getClassLoader());
+                item.setActionProvider((ActionProvider) c.getConstructor(android.content.Context.class).newInstance(mContext));
             } else if (lay != null) {
                 int r = Droid.res.refId(String.valueOf(lay));
                 if (r != 0) item.setActionView(r);

@@ -218,7 +218,13 @@ public class Window {
     void lab$select(MenuItem item) {
         if (item.hasSubMenu()) { lab$openOverflow(((LabMenu) item.getSubMenu()).lab$items()); return; }
         if (item.isCheckable()) item.setChecked(!item.isChecked());
-        if (mContext instanceof android.app.Activity) ((android.app.Activity) mContext).lab$menuItemSelected(item);
+        boolean done = mContext instanceof android.app.Activity && ((android.app.Activity) mContext).lab$menuItemSelected(item);
+        // as Android's MenuBuilder.performItemAction: the item's action provider next (a share item opens the share sheet)
+        ActionProvider p = item.getActionProvider();
+        if (!done && p != null) {
+            if (p.hasSubMenu()) { LabMenu sub = new LabMenu(mContext); p.onPrepareSubMenu(sub); if (sub.size() > 0) lab$openOverflow(sub); }
+            else p.onPerformDefaultAction();
+        }
         // as Android's MenuBuilder.performItemAction: a collapsible action view opens after the click is delivered
         if (item instanceof LabMenu.Item && ((LabMenu.Item) item).lab$collapsible()) item.expandActionView();
     }

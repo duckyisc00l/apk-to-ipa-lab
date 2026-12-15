@@ -59,12 +59,12 @@ public class LabMenu implements Menu, SubMenu, ContextMenu {
         public MenuItem setShowAsActionFlags(int a) { mShow = a; return this; }
         public MenuItem setActionView(View v) { mActionView = v; return this; }
         public MenuItem setActionView(int r) { mActionView = LayoutInflater.from(mMenu.mContext).inflate(r, null); return this; }
-        public View getActionView() { return mActionView; }
+        public View getActionView() { if (mActionView == null && mProvider != null) mActionView = mProvider.onCreateActionView(this); return mActionView; }   // as Android's MenuItemImpl
         public MenuItem setActionProvider(ActionProvider p) { mProvider = p; return this; }
         public ActionProvider getActionProvider() { return mProvider; }
         boolean mExpanded; OnActionExpandListener mExpandListener;
         /** as Android: an item shown with SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW and an action view opens it across the bar */
-        public boolean lab$collapsible() { return mActionView != null && (mShow & SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW) != 0; }
+        public boolean lab$collapsible() { return getActionView() != null && (mShow & SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW) != 0; }
         public boolean expandActionView() {
             if (mExpanded || !lab$collapsible()) return false;
             if (mExpandListener != null && !mExpandListener.onMenuItemActionExpand(this)) return false;
