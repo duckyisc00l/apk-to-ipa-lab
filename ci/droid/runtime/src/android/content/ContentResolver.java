@@ -10,7 +10,7 @@ public class ContentResolver {
     public static final String QUERY_ARG_SQL_SELECTION = "android:query-arg-sql-selection", QUERY_ARG_SQL_SELECTION_ARGS = "android:query-arg-sql-selection-args",
         QUERY_ARG_SQL_SORT_ORDER = "android:query-arg-sql-sort-order", QUERY_ARG_LIMIT = "android:query-arg-limit", QUERY_ARG_OFFSET = "android:query-arg-offset";
     public static final String CURSOR_ITEM_BASE_TYPE = "vnd.android.cursor.item", CURSOR_DIR_BASE_TYPE = "vnd.android.cursor.dir";
-    private static final java.util.Map<String, ContentProvider> sProviders = new java.util.HashMap<String, ContentProvider>();
+    private static final java.util.Map<String, ContentProvider> sProviders = java.util.Collections.synchronizedMap(new java.util.HashMap<String, ContentProvider>());
     /** the runtime registers each provider of the app's manifest under its authorities (";"-separated) */
     public static void lab$register(String authorities, ContentProvider p) { if (authorities != null) for (String a : authorities.split(";")) if (!a.trim().isEmpty()) sProviders.put(a.trim(), p); }
     private static ContentProvider provider(Uri uri) {
