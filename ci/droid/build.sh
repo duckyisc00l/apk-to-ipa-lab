@@ -412,6 +412,12 @@ X
   printf 'app.version=%s\napp.id=%s\napp.mainclass=lab.droid.ios.Main\napp.executable=%s\napp.build=%s\napp.name=%s\n' "$VNAME" "$BID" "$NAME" "$VCODE" "$NAME" > "$B/robovm.properties"
   cd "$B"
   RCP="classes:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
+  # libGDX's own native code, already translated by lx above, does the same job as libGDX's iOS libraries; those old
+  # .a files have no Apple-chip Simulator slice and pull in ObjectAL (OpenAL, gone from current iOS SDKs), so they're
+  # left out when the translated ones are there (Pixel Wheels, libGDX 1.9.14: both builds failed to link)
+  if [ -f "$W/gdx.txt" ] && [ -n "$SIMLX" ] && grep -q "libgdx" "$W/lx/translate.txt" 2>/dev/null; then
+    say "libGDX: its native code is the app's own, translated (libGDX's iOS libraries not needed)"; rm -f "$W/gdx.txt"
+  fi
   if [ -f "$W/gdx.txt" ]; then   # libGDX's iOS native libraries (their jars carry the .a files and link settings)
     read -r GV GLIBS < "$W/gdx.txt"; mkdir -p "$W/gdx"
     for lib in $GLIBS; do
