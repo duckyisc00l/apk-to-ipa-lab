@@ -7,6 +7,7 @@ import org.robovm.apple.coregraphics.*;
 import lab.droid.Droid;
 import org.robovm.apple.foundation.NSAttributedString;
 import org.robovm.apple.foundation.NSAutoreleasePool;
+import org.robovm.apple.foundation.NSThread;
 import org.robovm.apple.uikit.*;
 
 /** android.graphics.Canvas onto Core Graphics. The context is scaled so all coordinates are Android pixels. */
@@ -178,6 +179,7 @@ final class CgCanvas implements NCanvas {
         "\u2192\u2713\u2026\u2022\u266a\u2605\u20ac\u00a3", "\ud83d\ude00\ud83c\udf99\ufe0f\u2764\ufe0f"
     };
     private static volatile boolean sFontWarm;
+    private static boolean sFirstMeasure;
     static void warmFonts(final float density) {
         if (sFontWarm) return;
         sFontWarm = true;
@@ -187,19 +189,27 @@ final class CgCanvas implements NCanvas {
             long tb = System.nanoTime();
             try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
                 for (boolean bold : new boolean[] { false, true }) new NSAttributedString("Ag 0123", attrs(14 * density, bold ? lab.droid.Fonts.BOLD : 0, 0xFF000000, density)).getSize();
-                if (IosPerf.ON) Droid.be.log("perf: warmed the main font in " + (System.nanoTime() - tb) / 1000000 + " ms (background)");
             } catch (Throwable e) { return; }
-            try { Thread.sleep(Math.max(0, 4000 - (System.nanoTime() - tb) / 1000000)); } catch (InterruptedException e) { return; }
+            final long mainFontMs = (System.nanoTime() - tb) / 1000000;
+            // the other scripts' fonts (CJK, Arabic, emoji: tens of MB) only once the first screen is laid out, and a few
+            // seconds after: loading them holds the font system, and on a slow disk the first screen's text measure waited
+            // seconds behind them (7 s on a busy Mac)
+            try {
+                for (int i = 0; i < 2400 && lab.droid.Droid.layouts == 0; i++) Thread.sleep(50);
+                if (IosPerf.ON || Droid.perf) Droid.log("perf: warmed the main font in " + mainFontMs + " ms (background, from main())");
+                Thread.sleep(3000);
+            } catch (InterruptedException e) { return; }
             long t0 = System.nanoTime();
             try (NSAutoreleasePool pool = new NSAutoreleasePool()) {
-                StringBuilder each = IosPerf.ON ? new StringBuilder() : null;
+                StringBuilder each = IosPerf.ON || Droid.perf ? new StringBuilder() : null;
                 for (boolean bold : new boolean[] { false, true })
                     for (int i = 0; i < WARM.length; i++) {
                         long t1 = System.nanoTime();
                         new NSAttributedString(WARM[i], attrs(14 * density, bold ? lab.droid.Fonts.BOLD : 0, 0xFF000000, density)).getSize();
                         if (each != null) each.append(' ').append((System.nanoTime() - t1) / 1000000);
+                        try { Thread.sleep(20); } catch (InterruptedException e) { return; }   // let the app's own text in between
                     }
-                if (IosPerf.ON) Droid.be.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background), each ms:" + each);
+                if (each != null) Droid.log("perf: warmed fallback fonts in " + (System.nanoTime() - t0) / 1000000 + " ms (background), each ms:" + each);
             } catch (Throwable e) { return; }
         } }, "lab-font-warm");
         // normal priority: iOS runs the lowest priority as background work with throttled disk reads, and a font file
@@ -214,7 +224,12 @@ final class CgCanvas implements NCanvas {
         if (s.isEmpty()) return 0;
         WKey k = new WKey(s, sizePx, font);
         synchronized (WIDTHS) { Float w = WIDTHS.get(k); if (w != null) return w; }
+        long t0 = sFirstMeasure ? 0 : System.nanoTime();
         float w = (float) str(s, sizePx, font, 0xFF000000, density).getSize().getWidth() * density;
+        if (!sFirstMeasure && NSThread.isCurrentThreadMainThread()) {
+            sFirstMeasure = true;
+            if (IosPerf.ON || Droid.perf) Droid.log("perf: first text measure on the main thread " + (System.nanoTime() - t0) / 1000000 + " ms");
+        }
         synchronized (WIDTHS) { if (WIDTHS.size() >= 8192) WIDTHS.clear(); WIDTHS.put(k, w); }
         return w;
     }
