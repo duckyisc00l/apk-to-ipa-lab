@@ -13,7 +13,7 @@ import java.util.*;
 import lab.droid.*;
 
 /** android.view.View on the Android-lite runtime: Android's measure/layout, drawn by a native widget. */
-public class View implements Drawable.Callback {
+public class View implements Drawable.Callback, KeyEvent.Callback {
     public static final int VISIBLE = 0, INVISIBLE = 4, GONE = 8, NO_ID = -1;
     public static final int MEASURED_STATE_MASK = 0xff000000, MEASURED_SIZE_MASK = 0x00ffffff, MEASURED_STATE_TOO_SMALL = 0x01000000, MEASURED_HEIGHT_STATE_SHIFT = 16;
     public static final int LAYOUT_DIRECTION_LTR = 0, LAYOUT_DIRECTION_RTL = 1, LAYOUT_DIRECTION_INHERIT = 2, LAYOUT_DIRECTION_LOCALE = 3;
@@ -495,7 +495,10 @@ public class View implements Drawable.Callback {
     public void setHasTransientState(boolean has) { mTransientState = has ? mTransientState + 1 : Math.max(0, mTransientState - 1); }
     public boolean hasTransientState() { return mTransientState > 0; }
     public void setOnCreateContextMenuListener(OnCreateContextMenuListener l) {}
-    public void setOnKeyListener(OnKeyListener l) {}
+    private OnKeyListener lab$onKey;
+    public void setOnKeyListener(OnKeyListener l) { lab$onKey = l; }
+    public boolean lab$hasKeyListener() { return lab$onKey != null; }
+    public boolean lab$keyListener(KeyEvent e) { return lab$onKey != null && isEnabled() && lab$onKey.onKey(this, e.getKeyCode(), e); }
     private OnScrollChangeListener mScrollListener;
     public void setOnScrollChangeListener(OnScrollChangeListener l) { mScrollListener = l; }
     public void setOnApplyWindowInsetsListener(OnApplyWindowInsetsListener l) {}
@@ -647,7 +650,17 @@ public class View implements Drawable.Callback {
     public boolean onInterceptTouchEvent(MotionEvent e) { return false; }
     public boolean onKeyDown(int keyCode, KeyEvent e) { return false; }
     public boolean onKeyUp(int keyCode, KeyEvent e) { return false; }
-    public boolean dispatchKeyEvent(KeyEvent e) { return false; }
+    public boolean onKeyMultiple(int keyCode, int count, KeyEvent e) { return false; }
+    public boolean onKeyLongPress(int keyCode, KeyEvent e) { return false; }
+    public boolean onKeyPreIme(int keyCode, KeyEvent e) { return false; }
+    public boolean onKeyShortcut(int keyCode, KeyEvent e) { return false; }
+    public boolean dispatchKeyEventPreIme(KeyEvent e) { return onKeyPreIme(e.getKeyCode(), e); }
+    public boolean dispatchKeyShortcutEvent(KeyEvent e) { return onKeyShortcut(e.getKeyCode(), e); }
+    /** as Android: the view's key listener first, then its onKeyDown / onKeyUp */
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        if (lab$onKey != null && isEnabled() && lab$onKey.onKey(this, e.getKeyCode(), e)) return true;
+        return e.dispatch(this, getKeyDispatcherState(), this);
+    }
     public void cancelLongPress() {}
     public void setTouchDelegate(TouchDelegate d) {}
 

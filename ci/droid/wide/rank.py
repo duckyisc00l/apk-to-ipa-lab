@@ -80,7 +80,9 @@ def explored(d):
         errs = [l[2:] for l in part[part.index("## Errors after taps"):].splitlines()[1:] if l.startswith("- ")]
     opened = sum(1 for _, w in taps if w.startswith("opened"))
     hit = sum(1 for _, w in taps if "; error: " in w)
-    return {"taps": len(taps), "opened": opened, "hit": hit, "errs": errs}
+    kb = [w for _, w in taps if "keyboard came up" in w]
+    typed = sum(1 for w in kb if "typed text showed" in w)
+    return {"taps": len(taps), "opened": opened, "hit": hit, "errs": errs, "kb": len(kb), "typed": typed}
 
 
 for a in apps:
@@ -109,6 +111,10 @@ if ex:
     L += [f"Past the first screen, the bench tapped **{T}** buttons, rows and tabs in **{len(ex)}** apps (never ones that pay, "
           f"send, delete or sign in): **{O}** opened a screen, dialog or menu, and **{H}** caused an error "
           f"({K} apps had an error after a tap).", ""]
+    KB = sum(a["explore"].get("kb", 0) for a in ex); TY = sum(a["explore"].get("typed", 0) for a in ex)
+    if KB:
+        L += [f"**{KB}** of those taps brought up the keyboard for a text box the app draws itself (Compose and the like); "
+              f"typed letters showed on screen after **{TY}** of them.", ""]
 L += ["## Where apps stop", "", "| Stage | Apps |", "|---|---|"]
 order = ["screen shown, clean", "screen shown, errors logged", "ran", "crashed, nothing on screen", "runtime failed to start",
          "headless didn't run", "prep failed", "other engine (not this runtime)", "couldn't make one APK", "download failed"]

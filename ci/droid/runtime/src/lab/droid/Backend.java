@@ -27,6 +27,11 @@ public interface Backend {
     /** measure text of a label/button/edit in pixels: returns {width, height} */
     float[] measureText(String text, float sizePx, int font, int maxWidthPx, int maxLines);
     void hideKeyboard();
+    /** show the keyboard for a view that takes typing through its own InputConnection (Compose, terminals):
+     *  each key goes to t (insert, deleteBackward); t gives the keyboard kind (numbers, email, password...) */
+    void startTextInput(TextInput t);
+    /** that keyboard is no longer wanted */
+    void stopTextInput(TextInput t);
     /** open a web link or other URL outside the app */
     void openUrl(String url);
     /** the system share sheet with text */

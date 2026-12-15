@@ -375,7 +375,13 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public boolean onKeyLongPress(int keyCode, KeyEvent event) { return false; }
     public boolean onKeyMultiple(int keyCode, int count, KeyEvent event) { return false; }
     public boolean onKeyShortcut(int keyCode, KeyEvent event) { return false; }
-    public boolean dispatchKeyEvent(KeyEvent event) { return event.getAction() == KeyEvent.ACTION_DOWN ? onKeyDown(event.getKeyCode(), event) : onKeyUp(event.getKeyCode(), event); }
+    /** as Android: the window's focused view gets the key first, then the activity. Back stays with the activity
+     *  (Android 13 and later send the back gesture past the views too) */
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        onUserInteraction();
+        if (event.getKeyCode() != KeyEvent.KEYCODE_BACK && getWindow() != null && getWindow().superDispatchKeyEvent(event)) return true;
+        return event.dispatch(this, null, this);
+    }
     public boolean dispatchKeyShortcutEvent(KeyEvent event) { return false; }
     public boolean dispatchTouchEvent(MotionEvent ev) { return onTouchEvent(ev); }
     public boolean dispatchTrackballEvent(MotionEvent ev) { return false; }

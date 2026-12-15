@@ -15,9 +15,11 @@ abstract class SpannableStringInternal implements Spanned, GetChars {
     public char charAt(int i) { return mText.charAt(i); }
     public CharSequence subSequence(int s, int e) { if (mSpans.isEmpty()) return mText.substring(s, e); SpannableString r = new SpannableString(mText.substring(s, e)); lab$copySpans(this, s, e, r, 0); return r; }
     /** copy src's spans in [s, e) into dst, shifted to start at off, clipped to the range (as Android's TextUtils.copySpansFrom does) */
-    static void lab$copySpans(Spanned src, int s, int e, SpannableStringInternal dst, int off) {
+    static void lab$copySpans(Spanned src, int s, int e, SpannableStringInternal dst, int off) { lab$copySpans(src, s, e, dst, off, false); }
+    /** all: also the spans marked NoCopySpan, as Android's SpannableStringBuilder.replace takes them (a keyboard's composing mark) */
+    static void lab$copySpans(Spanned src, int s, int e, SpannableStringInternal dst, int off, boolean all) {
         for (Object o : src.getSpans(s, e, Object.class)) {
-            if (o instanceof NoCopySpan) continue;
+            if (o instanceof NoCopySpan && !all) continue;
             int a = src.getSpanStart(o), b = src.getSpanEnd(o);
             if (b < s || a > e || (b == s && a != b) || (a == e && a != b)) continue;
             dst.mSpans.add(new Object[]{o, Math.max(a, s) - s + off, Math.min(b, e) - s + off, src.getSpanFlags(o)});

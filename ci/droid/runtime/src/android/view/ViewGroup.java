@@ -173,6 +173,15 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         return null;
     }
     private View lab$focusedChild;
+    /** as Android: a key goes to the focused view, down the chain of focused children */
+    @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        if (isFocused()) return super.dispatchKeyEvent(e);
+        return lab$focusedChild != null && lab$focusedChild.dispatchKeyEvent(e);
+    }
+    @Override public boolean dispatchKeyEventPreIme(KeyEvent e) {
+        if (isFocused()) return super.dispatchKeyEventPreIme(e);
+        return lab$focusedChild != null && lab$focusedChild.dispatchKeyEventPreIme(e);
+    }
     public View getFocusedChild() { return lab$focusedChild; }
     public void clearChildFocus(View child) { if (lab$focusedChild != child) return; lab$focusedChild = null; if (getParent() != null) getParent().clearChildFocus(this); }
     public void requestChildFocus(View child, View focused) { lab$focusedChild = child; if (getParent() != null) getParent().requestChildFocus(this, focused); }

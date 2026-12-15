@@ -551,9 +551,22 @@ public class TextView extends View {
     /** the keyboard's return key */
     public void lab$editorAction() {
         final int action = (mImeOptions & 0xff) != 0 ? (mImeOptions & 0xff) : android.view.inputmethod.EditorInfo.IME_ACTION_DONE;
+        lab$editorAction(action, null);
+    }
+    /** the keyboard's return key: the app's editor-action listener first; a field with only a key listener
+     *  (the older way to catch Enter) gets an Enter press and release, as a keyboard that sends keys would give it */
+    public void lab$editorAction(final int action, final android.view.KeyEvent key) {
         final TextView self = this;
-        if (mEditorAction != null) Droid.guard("onEditorAction", new Runnable() { public void run() { if (!mEditorAction.onEditorAction(self, action, null)) Droid.be.hideKeyboard(); } });
-        else Droid.be.hideKeyboard();
+        Droid.guard("onEditorAction", new Runnable() { public void run() {
+            boolean done = mEditorAction != null && mEditorAction.onEditorAction(self, action, key);
+            if (!done && key == null && lab$hasKeyListener()) {
+                long now = android.os.SystemClock.uptimeMillis();
+                android.view.KeyEvent d = new android.view.KeyEvent(now, now, android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_ENTER, 0, 0, -1, 0, android.view.KeyEvent.FLAG_SOFT_KEYBOARD | android.view.KeyEvent.FLAG_EDITOR_ACTION);
+                boolean a = lab$keyListener(d), b = lab$keyListener(android.view.KeyEvent.changeAction(d, android.view.KeyEvent.ACTION_UP));
+                done = a || b;
+            }
+            if (!done && key == null) Droid.be.hideKeyboard();
+        } });
     }
     public void onEditorAction(int code) { lab$editorAction(); }
     public boolean isInputMethodTarget() { return false; }

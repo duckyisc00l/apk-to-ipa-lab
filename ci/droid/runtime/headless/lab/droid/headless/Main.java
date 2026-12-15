@@ -55,6 +55,7 @@ public final class Main {
                 else if (cmd.equals("tap") || cmd.equals("long")) { String sel = s.substring(cmd.length() + 1); HNode n = be.find(sel); if (n == null) { res = "FAIL (not found)"; ok = false; } else { HNode ln = n; while (ln != null && ln.onLong == null) ln = ln.up(); boolean done = cmd.equals("long") ? (ln != null && run(ln.onLong)) : be.tapAt(n); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; } be.run(400); }
                 else if (cmd.equals("tapxy")) { boolean done = be.tapXY(Float.parseFloat(p[1]), Float.parseFloat(p[2])); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; be.run(400); }
                 else if (cmd.equals("type")) { HNode n = be.find(p[1]); res = n != null && be.type(n, p.length > 2 ? p[2] : "") ? "ok" : "FAIL"; if (!res.equals("ok")) ok = false; be.run(200); }
+                else if (cmd.equals("keys")) { res = keys(be, s.length() > 5 ? s.substring(5) : ""); if (!res.startsWith("ok")) ok = false; be.run(300); }
                 else if (cmd.equals("push")) { res = HeadlessExtras.testPush(s.substring(5)) ? "ok" : "FAIL (the app never registered for push)"; if (!res.equals("ok")) ok = false; be.run(400); }
                 else if (cmd.equals("back")) { be.back(); be.run(400); res = "ok"; }
                 else if (cmd.equals("rotate")) { be.setOrientation(p[1]); Droid.requestLayout(); be.run(200); res = "ok"; }
@@ -151,6 +152,18 @@ public final class Main {
         return out;
     }
     static int overlays() { return Droid.screen == null ? 0 : Droid.screen.getChildCount(); }
+    /** types on the keyboard that the app brought up for its own text field: \n is the return key, \b delete */
+    static String keys(HeadlessBackend be, String text) {
+        lab.droid.TextInput k = be.keyboard;
+        if (k == null || !k.active()) return "FAIL (no keyboard is up for a text field the app draws itself)";
+        String t = text.replace("\\n", "\n").replace("\\b", "\b");
+        for (int i = 0; i < t.length(); ) {   // one key at a time, as a person types
+            int cp = t.codePointAt(i); i += Character.charCount(cp);
+            if (cp == '\b') k.deleteBackward(); else k.insert(new String(Character.toChars(cp)));
+            be.run(20);
+        }
+        return "ok (typed into " + k.view.getClass().getSimpleName() + ")";
+    }
     static String explore(HeadlessBackend be, int max) {
         int taps = 0, opened = 0, errors = 0;
         android.app.Activity home = Droid.top(); int homeDepth = Droid.stack.size();
@@ -162,7 +175,7 @@ public final class Main {
             if (t == null) break;
             String l = (String) t[0]; done.add(l.toLowerCase());
             step = "explore: tap '" + l + "'"; stepAt = System.currentTimeMillis();
-            int mark = be.log.size(), depth = Droid.stack.size(), ov = overlays(); String before = be.dump();
+            int mark = be.log.size(), depth = Droid.stack.size(), ov = overlays(), shows = be.keyboardShows; String before = be.dump();
             boolean hit;
             if ((Float) t[1] < 0) { HNode n = be.find("text:" + l); if (n == null) for (HNode h : all(be)) if (l.equals(label(h))) { n = h; break; } hit = n != null && be.tapAt(n); }
             else hit = be.tapXY((Float) t[1], (Float) t[2]);
@@ -171,6 +184,19 @@ public final class Main {
             be.run(1500);
             String err = null;
             for (String x : be.log.subList(mark, be.log.size())) if (isError(x)) { err = x.split("\n", 2)[0]; if (err.length() > 200) err = err.substring(0, 200); break; }
+            // a tap that brought up the keyboard for a text box the app draws itself (Compose): type a few keys and
+            // a delete, as a person would, and see that the app takes them
+            String kb = "";
+            if (be.keyboardShows > shows && be.keyboard != null && be.keyboard.active() && Droid.top() == home) {
+                int km = be.log.size(); String b4 = be.dump() + drawn(be);
+                keys(be, "ab\\b"); be.run(500);
+                String kerr = null;
+                for (String x : be.log.subList(km, be.log.size())) if (isError(x)) { kerr = x.split("\n", 2)[0]; if (kerr.length() > 200) kerr = kerr.substring(0, 200); break; }
+                String after = be.dump() + drawn(be);
+                kb = kerr != null ? "; keyboard came up, typing hit an error" : !after.equals(b4) ? "; keyboard came up, typed text showed" : "; keyboard came up, typed text didn't show";
+                if (err == null && kerr != null) err = kerr;
+                lab.droid.TextInput.hide(); be.hideKeyboard();
+            }
             if (err != null) errors++;
             dismissErrorBoxes(be);
             String what;
@@ -181,7 +207,7 @@ public final class Main {
             else if (dialog) { what = "opened a dialog"; opened++; }
             else if (overlays() > ov) { what = "opened a menu or pop-up"; opened++; }
             else what = be.dump().equals(before) ? "nothing changed" : "the screen changed";
-            exploreLog.append("- tap '").append(l).append("' -> ").append(what).append(err == null ? "" : "; error: " + err).append('\n');
+            exploreLog.append("- tap '").append(l).append("' -> ").append(what).append(kb).append(err == null ? "" : "; error: " + err).append('\n');
             // back to the first screen: close what the tap opened, and nothing else (a back press on the first screen
             // would close the app)
             for (int i = 0; i < 4 && Droid.stack.size() > homeDepth; i++) { be.back(); be.run(800); dismissErrorBoxes(be); }
@@ -191,6 +217,13 @@ public final class Main {
             if (Droid.top() != home) { exploreLog.append("- (couldn't get back to the first screen; stopped exploring)\n"); break; }
         }
         return taps + " taps, " + opened + " opened a screen, dialog or menu, " + errors + " with an error";
+    }
+    /** the words drawn on screen (canvas-drawn apps like Compose), to see typed text appear */
+    static String drawn(HeadlessBackend be) {
+        AwtCanvas.trace = new StringBuilder(); AwtCanvas.traced = 0;
+        try { File tmp = File.createTempFile("trace", ".png"); be.screenshot(tmp); tmp.delete(); } catch (Throwable t) { /* no picture: compare the tree alone */ }
+        String d = AwtCanvas.trace.toString(); AwtCanvas.trace = null;
+        return d;
     }
     /** the bench's own "The app hit an error" boxes: closed as a tap would close them */
     static void dismissErrorBoxes(HeadlessBackend be) {

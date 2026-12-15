@@ -32,7 +32,7 @@ public class SpannableStringBuilder extends SpannableStringInternal implements C
             else if (b >= en) s[2] = b + delta; else if (b > st) s[2] = st + src.length();
             if ((Integer) s[1] > (Integer) s[2]) s[1] = s[2];
         }
-        if (src instanceof Spanned) lab$copySpans((Spanned) src, 0, src.length(), this, st);
+        if (src instanceof Spanned) lab$copySpans((Spanned) src, 0, src.length(), this, st, true);
         changed(before);
         return this;
     }

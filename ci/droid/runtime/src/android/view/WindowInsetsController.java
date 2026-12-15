@@ -19,8 +19,9 @@ public interface WindowInsetsController {
     /** The runtime's own controller: keeps the values an app sets; bars are drawn by the host. */
     final class Lab implements WindowInsetsController {
         private int mAppearance, mBehavior = BEHAVIOR_DEFAULT;
-        public void hide(int types) {}
-        public void show(int types) {}
+        /** the keyboard (ime) is the one inset an app can show or hide here; the bars belong to iOS */
+        public void hide(int types) { if ((types & 8) != 0) { lab.droid.TextInput.hide(); lab.droid.Droid.be.hideKeyboard(); } }
+        public void show(int types) { if ((types & 8) != 0) lab.droid.TextInput.show(null); }
         public void setSystemBarsAppearance(int appearance, int mask) { mAppearance = (mAppearance & ~mask) | (appearance & mask); }
         public int getSystemBarsAppearance() { return mAppearance; }
         public void setSystemBarsBehavior(int b) { mBehavior = b; }

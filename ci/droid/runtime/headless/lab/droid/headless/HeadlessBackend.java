@@ -85,7 +85,11 @@ public final class HeadlessBackend implements Backend {
         }
     };
     public float[] measureText(String text, float sizePx, int font, int maxW, int maxLines) { return Painter.measure(text, sizePx, font, maxW, maxLines, AWT); }
-    public void hideKeyboard() {}
+    public void hideKeyboard() { keyboard = null; }
+    /** the keyboard for a view with its own text connection (Compose); the bench's "keys" step types into it */
+    public lab.droid.TextInput keyboard; public int keyboardShows;
+    public void startTextInput(lab.droid.TextInput t) { keyboard = t; keyboardShows++; log("bench: keyboard up for " + t.view.getClass().getName() + " (input type 0x" + Integer.toHexString(t.inputType()) + ", action " + t.returnAction() + ")"); }
+    public void stopTextInput(lab.droid.TextInput t) { if (keyboard == t) keyboard = null; }
     public void openUrl(String url) { notes.add("openUrl " + url); log("headless: open " + url); }
     public void share(String text) { notes.add("share " + text); log("headless: share " + text); }
     public void vibrate(long ms) { notes.add("vibrate " + ms); }

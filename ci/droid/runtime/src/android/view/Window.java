@@ -293,7 +293,7 @@ public class Window {
     private WindowInsetsController mInsetsController;
     public WindowInsetsController getInsetsController() { if (mInsetsController == null) mInsetsController = new WindowInsetsController.Lab(); return mInsetsController; }
     public boolean superDispatchTouchEvent(MotionEvent e) { return mDecor.dispatchTouchEvent(e); }
-    public boolean superDispatchKeyEvent(KeyEvent e) { return false; }
+    public boolean superDispatchKeyEvent(KeyEvent e) { return mDecor != null && mDecor.dispatchKeyEvent(e); }
     public boolean superDispatchKeyShortcutEvent(KeyEvent e) { return false; }
     public boolean superDispatchGenericMotionEvent(MotionEvent e) { return false; }
     public boolean superDispatchTrackballEvent(MotionEvent e) { return false; }

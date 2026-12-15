@@ -61,7 +61,26 @@ public class TextUtils {
     public static CharSequence stringOrSpannedString(CharSequence s) { return s instanceof Spanned ? new SpannedString(s) : s == null ? null : s.toString(); }
     public static CharSequence replace(CharSequence template, String[] sources, CharSequence[] dest) { String t = template.toString(); for (int i = 0; i < sources.length; i++) t = t.replace(sources[i], dest[i]); return t; }
     public static CharSequence expandTemplate(CharSequence template, CharSequence... values) { String t = template.toString(); for (int i = 0; i < values.length; i++) t = t.replace("^" + (i + 1), values[i]); return t; }
-    public static int getCapsMode(CharSequence cs, int off, int reqModes) { return 0; }
+    /** as Android: which capitals a keyboard should offer at off (all letters, a word's first, a sentence's first) */
+    public static int getCapsMode(CharSequence cs, int off, int reqModes) {
+        if (off < 0) return 0;
+        int mode = 0;
+        if ((reqModes & CAP_MODE_CHARACTERS) != 0) mode |= CAP_MODE_CHARACTERS;
+        if ((reqModes & (CAP_MODE_WORDS | CAP_MODE_SENTENCES)) == 0) return mode;
+        int i; char c;
+        for (i = off; i > 0; i--) { c = cs.charAt(i - 1); if (c != '"' && c != '\'' && Character.getType(c) != Character.START_PUNCTUATION) break; }
+        int j = i;
+        while (j > 0 && ((c = cs.charAt(j - 1)) == ' ' || c == '\t')) j--;
+        if (j == 0 || cs.charAt(j - 1) == '\n') return mode | (reqModes & (CAP_MODE_WORDS | CAP_MODE_SENTENCES));
+        if ((reqModes & CAP_MODE_SENTENCES) == 0) { if (i != j) mode |= CAP_MODE_WORDS; return mode; }
+        if (i == j) return mode;
+        for (; j > 0; j--) { c = cs.charAt(j - 1); if (c != '"' && c != '\'' && Character.getType(c) != Character.END_PUNCTUATION) break; }
+        if (j > 0) { c = cs.charAt(j - 1); if (c == '.' || c == '?' || c == '!') {
+            if (c == '.') for (int k = j - 2; k >= 0; k--) { c = cs.charAt(k); if (c == '.') return mode; if (!Character.isLetter(c)) break; }
+            return mode | CAP_MODE_SENTENCES;
+        } }
+        return mode;
+    }
     public static int getLayoutDirectionFromLocale(Locale l) { return 0; }
     public static String listEllipsize(android.content.Context c, List<CharSequence> elements, String sep, TextPaint p, float avail, int more) { return join(sep, elements); }
     public static CharSequence makeSafeForPresentation(String s, int maxChars, float ellipsizeDip, int flags) { return s; }

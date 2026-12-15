@@ -124,7 +124,33 @@ public final class IosBackend implements Backend {
     final Painter.Width WIDTH = new Painter.Width() { public float width(String s, float z, int b) { return CgCanvas.width(s, z, b, density); } };
 
     public void hideKeyboard() { vc.getView().endEditing(true); }
-    void hideKeyboardUnlessField(INode n) { if (n.field == null && n.area == null && !n.kind.equals("edit")) hideKeyboard(); }
+    /** a touch outside any text box puts the keyboard away, as tapping outside a field does on iPhone; a touch on
+     *  the view whose own text connection has the keyboard (a Compose screen) leaves it to the app */
+    void hideKeyboardUnlessField(INode n) {
+        if (n.field != null || n.area != null || n.kind.equals("edit")) return;
+        TextInput t = TextInput.current();
+        if (t != null && keys != null && keys.isFirstResponder() && n.owner != null && isWithin(n.owner, t.view)) return;
+        hideKeyboard();
+    }
+    private static boolean isWithin(View v, View top) {
+        for (int i = 0; v != null && i < 100; i++) { if (v == top) return true; android.view.ViewParent p = v.getParent(); v = p instanceof View ? (View) p : null; }
+        return false;
+    }
+    private IKeyInput keys;
+    public void startTextInput(TextInput t) {
+        if (keys == null) { keys = new IKeyInput(); vc.getView().addSubview(keys); }
+        keys.configure(t);
+        if (!keys.isFirstResponder()) {
+            long t0 = Droid.perf ? System.nanoTime() : 0;
+            keys.becomeFirstResponder();
+            if (Droid.perf && System.nanoTime() - t0 > 20000000L) log("perf: keyboard focus took " + (System.nanoTime() - t0) / 1000000 + " ms");
+        }
+    }
+    public void stopTextInput(TextInput t) {
+        if (keys == null || keys.session != t) return;
+        keys.session = null;
+        if (keys.isFirstResponder()) keys.resignFirstResponder();
+    }
     public void openUrl(String url) {
         NSURL u = new NSURL(url);
         UIApplication.getSharedApplication().openURL(u, new UIApplicationOpenURLOptions(), null);
