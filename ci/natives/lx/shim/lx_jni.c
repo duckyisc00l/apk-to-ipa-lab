@@ -205,9 +205,19 @@ static int32_t w_RegisterNatives(void *env, void *cls, const struct native *m, i
 }
 
 // ---- the JavaVM wrapper
+struct attach_args { int32_t version; const char *name; void *group; };
+static int sane_name(const char *n) {   // a short printable string; anything else is left out rather than handed to the VM
+  if (!n) return 1;
+  for (int i = 0; i < 64; i++) { unsigned char c = (unsigned char)n[i]; if (!c) return 1; if (c < 0x20 || c > 0x7e) return 0; }
+  return 0;
+}
 static int32_t vm_attach(struct wvm *vm, void **penv, void *args, int idx) {
   void *e = NULL;
-  int32_t r = ((int32_t (*)(void *, void **, void *))(*(void ***)vm->real)[idx])(vm->real, &e, args);
+  struct attach_args a, *ap = args;
+  if (ap) { a = *ap; if (!sane_name(a.name)) a.name = NULL; ap = &a; }
+  int32_t (*f)(void *, void **, void *) = (int32_t (*)(void *, void **, void *))(*(void ***)vm->real)[idx];
+  int32_t r = f(vm->real, &e, ap);
+  if (r != 0 && ap && ap->name) { a.name = NULL; e = NULL; r = f(vm->real, &e, &a); }   // once more without a name
   *penv = r == 0 ? lxj_wrap_env(e) : NULL;
   if (r != 0 || !e) { static atomic_int said; if (atomic_fetch_add(&said, 1) < 8) { char b[160]; snprintf(b, sizeof b, "JavaVM: attaching a native thread failed (%d, env %s)", r, e ? "set" : "none"); lx_log(5, "lx-jni", b); } }
   return r;
