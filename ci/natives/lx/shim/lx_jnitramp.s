@@ -34465,6 +34465,7 @@ Lpool_common:
 // ___lxj_native_repack: like ___lxj_native_common, for a method whose arguments run onto the stack (x9 = plan,
 // lx_jni.c struct lxj_plan). The runtime packs stack arguments by size (Apple); the Android function reads one
 // 8-byte slot each, so they are copied into slots first. Small return values are widened as Apple callers expect.
+.globl ___lxj_native_repack
 .p2align 2
 ___lxj_native_repack:
   stp x29, x30, [sp, #-16]!
