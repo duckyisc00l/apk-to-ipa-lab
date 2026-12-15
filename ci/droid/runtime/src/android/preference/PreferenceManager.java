@@ -9,6 +9,61 @@ import lab.droid.*;
 public class PreferenceManager {
     public static final String KEY_HAS_SET_DEFAULT_VALUES = "_has_set_default_values";
     public static final String METADATA_KEY_PREFERENCES = "android.preference";
+    public interface OnActivityResultListener { boolean onActivityResult(int requestCode, int resultCode, android.content.Intent data); }
+    public interface OnActivityStopListener { void onActivityStop(); }
+    public interface OnActivityDestroyListener { void onActivityDestroy(); }
+    /** who handles a tap that a row didn't handle itself: the fragment or activity showing the screen */
+    interface TreeClick { boolean onPreferenceTreeClick(PreferenceScreen screen, Preference preference); }
+
+    private final Context mContext;
+    private String mName;
+    private int mMode = Context.MODE_PRIVATE;
+    private SharedPreferences mPrefs;
+    private PreferenceDataStore mDataStore;
+    private PreferenceScreen mScreen;
+    private long mNextId;
+    private boolean mNoCommit;
+    TreeClick mTreeClick;
+    private final List<OnActivityDestroyListener> mDestroy = new ArrayList<OnActivityDestroyListener>();
+    private final List<OnActivityStopListener> mStop = new ArrayList<OnActivityStopListener>();
+    private final List<OnActivityResultListener> mResult = new ArrayList<OnActivityResultListener>();
+
+    PreferenceManager(Context context) { mContext = context; mName = getDefaultSharedPreferencesName(context); }
+
+    synchronized long lab$nextId() { return mNextId++; }
+    boolean lab$treeClick(PreferenceScreen screen, Preference p) { return mTreeClick != null && mTreeClick.onPreferenceTreeClick(screen, p); }
+    Context lab$context() { return mContext; }
+
+    public PreferenceScreen createPreferenceScreen(Context context) { PreferenceScreen s = new PreferenceScreen(context, null); s.onAttachedToHierarchy(this); return s; }
+    public PreferenceScreen getPreferenceScreen() { return mScreen; }
+    boolean lab$setScreen(PreferenceScreen s) { if (s == mScreen) return false; mScreen = s; return true; }
+    public Preference findPreference(CharSequence key) { return mScreen == null ? null : mScreen.findPreference(key); }
+    public String getSharedPreferencesName() { return mName; }
+    public void setSharedPreferencesName(String name) { mName = name; mPrefs = null; }
+    public int getSharedPreferencesMode() { return mMode; }
+    public void setSharedPreferencesMode(int mode) { mMode = mode; mPrefs = null; }
+    public void setStorageDefault() { mPrefs = null; }
+    public void setStorageDeviceProtected() { mPrefs = null; }
+    public boolean isStorageDefault() { return true; }
+    public boolean isStorageDeviceProtected() { return false; }
+    public void setPreferenceDataStore(PreferenceDataStore ds) { mDataStore = ds; }
+    public PreferenceDataStore getPreferenceDataStore() { return mDataStore; }
+    public SharedPreferences getSharedPreferences() {
+        if (mDataStore != null) return null;
+        if (mPrefs == null) mPrefs = mContext.getSharedPreferences(mName, mMode);
+        return mPrefs;
+    }
+    /** a screen from a res/xml file, under rootPreferences when given */
+    public PreferenceScreen inflateFromResource(Context context, int resId, PreferenceScreen rootPreferences) {
+        return new PrefInflater(context, this).inflate(resId, rootPreferences);
+    }
+    void registerOnActivityDestroyListener(OnActivityDestroyListener l) { synchronized (mDestroy) { if (!mDestroy.contains(l)) mDestroy.add(l); } }
+    void unregisterOnActivityDestroyListener(OnActivityDestroyListener l) { synchronized (mDestroy) { mDestroy.remove(l); } }
+    void registerOnActivityStopListener(OnActivityStopListener l) { synchronized (mStop) { if (!mStop.contains(l)) mStop.add(l); } }
+    void registerOnActivityResultListener(OnActivityResultListener l) { synchronized (mResult) { if (!mResult.contains(l)) mResult.add(l); } }
+    void lab$activityStop() { List<OnActivityStopListener> c; synchronized (mStop) { c = new ArrayList<OnActivityStopListener>(mStop); } for (OnActivityStopListener l : c) l.onActivityStop(); }
+    void lab$activityDestroy() { List<OnActivityDestroyListener> c; synchronized (mDestroy) { c = new ArrayList<OnActivityDestroyListener>(mDestroy); mDestroy.clear(); } for (OnActivityDestroyListener l : c) l.onActivityDestroy(); }
+    void lab$activityResult(int req, int res, android.content.Intent data) { List<OnActivityResultListener> c; synchronized (mResult) { c = new ArrayList<OnActivityResultListener>(mResult); } for (OnActivityResultListener l : c) if (l.onActivityResult(req, res, data)) break; }
 
     public static SharedPreferences getDefaultSharedPreferences(Context context) {
         return context.getSharedPreferences(getDefaultSharedPreferencesName(context), getDefaultSharedPreferencesMode());
