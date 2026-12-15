@@ -3,6 +3,7 @@
 # and the render thread no longer waits forever for a display-link tick: the main menu draws at about 30 fps.
 # Menu (batch 23): Quick Race at 50% 33%, Championship 50% 46%, Settings 50% 76%. The next screens (vehicle, then track,
 # each with a Next button at the bottom right) are guesses, with a shot after each tap.
+# Batch 26: with multitouch reported, Quick Race opens Select Track; its Next arrow is at 95% 91% (90% 92% was just left of it).
 # axe: v1.6.0
 landscape
 wait 20
@@ -10,10 +11,10 @@ shot 0-menu
 tap 50% 33%
 wait 5
 shot 1-after-quick-race
-tap 90% 92%
+tap 95% 91%
 wait 5
 shot 2-after-next
-tap 90% 92%
+tap 95% 91%
 wait 10
 shot 3-race-loading
 wait 10
