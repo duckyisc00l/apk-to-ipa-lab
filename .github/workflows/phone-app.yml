@@ -1,0 +1,176 @@
+name: phone-app
+run-name: "APK Lab iPhone app"
+# APK Lab for iPhone (phone-app/): a SwiftUI front end for the apk-lab converter. Pick an APK or paste a link, it
+# starts apk-lab on GitHub and brings the IPA back. Nothing is converted on the phone.
+#   build:   unsigned Release IPA + a Debug simulator build. The simulator check signs in with this run's token,
+#            sends a real APK through the app's file path and watches the conversion start.
+#   wait:    (Linux, so no Mac sits idle) waits for that apk-lab run to finish.
+#   resume:  a fresh simulator gets the app's saved state back, opens it, and the app reads the result and
+#            downloads the IPA, like opening the app again later on a phone.
+#   release: phoneapp-build-N with APKLab.ipa and the screenshots.
+# Only one Mac job runs at a time. Add [skip e2e] to the commit message to only build.
+on:
+  push:
+    branches: [phone-app]
+    paths: ["phone-app/**", ".github/workflows/phone-app.yml"]
+  workflow_dispatch:
+    inputs:
+      e2e: { default: "true", description: "run the end-to-end simulator check" }
+permissions:
+  contents: write
+  actions: write
+  checks: read
+concurrency:
+  group: phone-app
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+  BUNDLE: com.duckyisc00l.apklab
+  E2E: ${{ (github.event_name == 'workflow_dispatch' && inputs.e2e == 'true') || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip e2e]')) }}
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    outputs:
+      run_id: ${{ steps.e2e.outputs.run_id }}
+    defaults: { run: { working-directory: phone-app } }
+    steps:
+      - name: Fast iPhone build settings (arm64 only, no dSYM, no index store)
+        working-directory: .
+        run: echo "$GITHUB_WORKSPACE/ci/fast/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: brew install xcodegen > /dev/null && xcodegen generate
+      - name: Build unsigned IPA
+        run: |
+          set -o pipefail
+          xcodebuild -project APKLab.xcodeproj -scheme APKLab -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | grep -E "error:|warning:|BUILD" | grep -v "^ld: warning" | tail -60
+          app=build/Build/Products/Release-iphoneos/APKLab.app
+          file "$app/APKLab"
+          ls "$app"
+          test -f "$app/Assets.car"
+          plutil -extract CFBundleIcons xml1 -o - "$app/Info.plist" | head -20
+          mkdir -p ../out Payload && cp -R "$app" Payload/ && zip -qry ../out/APKLab.ipa Payload && ls -la ../out/APKLab.ipa
+      - name: Simulator build
+        run: |
+          set -o pipefail
+          xcodebuild -project APKLab.xcodeproj -scheme APKLab -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
+            ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD" | tail -20
+          app=simbuild/Build/Products/Debug-iphonesimulator/APKLab.app
+          codesign --force --sign - --timestamp=none "$app"
+          (cd simbuild/Build/Products/Debug-iphonesimulator && zip -qry "$GITHUB_WORKSPACE/out/APKLab-sim.zip" APKLab.app)
+      - name: Simulator check, part 1 (sign in, send an APK, watch it start)
+        id: e2e
+        run: |
+          set -x
+          mkdir -p ../out/shots
+          app=$(pwd)/simbuild/Build/Products/Debug-iphonesimulator/APKLab.app
+          udid=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];p=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')];q=[x for x in p if x['name'] in ('iPhone 16 Pro','iPhone 17 Pro')] or p;print(q[-1]['udid'])")
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$udid" "$app"
+          shot() { sleep "${2:-0}"; xcrun simctl io "$udid" screenshot "$GITHUB_WORKSPACE/out/shots/$1.png"; }
+          xcrun simctl launch "$udid" "$BUNDLE"; shot 01-sign-in 8
+          xcrun simctl spawn "$udid" launchctl list | grep -i apklab && echo "STILL RUNNING"
+          xcrun simctl terminate "$udid" "$BUNDLE" || true
+          if [ "$E2E" != true ]; then exit 0; fi
+          data=$(xcrun simctl get_app_container "$udid" "$BUNDLE" data)
+          # a real APK through the app's own file path: Ionic Tic-Tac-Toe from its GitHub release
+          mkdir -p /tmp/apk && gh release download -R VarunS2002/Ionic-Tic-Tac-Toe -p '*.apk' -D /tmp/apk --clobber
+          ls -la /tmp/apk
+          mkdir -p "$data/Documents" && cp "$(ls -S /tmp/apk/*.apk | head -1)" "$data/Documents/TicTacToe.apk"
+          SIMCTL_CHILD_APKLAB_TEST_TOKEN="$GH_TOKEN" SIMCTL_CHILD_APKLAB_TEST_REPO="${{ github.repository }}" \
+          SIMCTL_CHILD_APKLAB_TEST_FILE=TicTacToe.apk SIMCTL_CHILD_APKLAB_TEST_NAME=PhoneAppTest \
+            xcrun simctl launch "$udid" "$BUNDLE"
+          shot 02-file-chosen 3
+          log="$data/Library/Caches/apklab-test.log"
+          for i in $(seq 60); do grep -q "run_id=\|failed=" "$log" 2>/dev/null && break; sleep 2; done
+          cat "$log" || true
+          shot 03-started 2
+          rid=$(sed -n 's/.*run_id=\([0-9]*\).*/\1/p' "$log" | tail -1)
+          [ -n "$rid" ] || { echo "::error::the app did not start a conversion"; exit 1; }
+          echo "run_id=$rid" >> "$GITHUB_OUTPUT"
+          shot 04-progress 75
+          xcrun simctl terminate "$udid" "$BUNDLE" || true
+          xcrun simctl launch "$udid" "$BUNDLE"; shot 05-home-list 6
+          xcrun simctl terminate "$udid" "$BUNDLE" || true
+          mkdir -p ../out/state && cp "$data/Library/Application Support/conversions.json" "$log" ../out/state/
+          cat ../out/state/conversions.json
+      - uses: actions/upload-artifact@v4
+        with: { name: phone-app-build, path: out, retention-days: 7 }
+
+  wait:
+    needs: build
+    if: needs.build.outputs.run_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Wait for the conversion the app started
+        run: |
+          rid=${{ needs.build.outputs.run_id }}
+          for i in $(seq 180); do
+            s=$(gh api "repos/${{ github.repository }}/actions/runs/$rid" --jq '.status + " " + (.conclusion // "")')
+            echo "$(date +%T) $s"
+            case "$s" in completed*) exit 0 ;; esac
+            sleep 30
+          done
+          echo "::error::the conversion took too long"; exit 1
+
+  resume:
+    needs: [build, wait]
+    if: needs.build.outputs.run_id != ''
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: phone-app-build, path: out }
+      - name: Simulator check, part 2 (open the app again, it fetches the IPA)
+        run: |
+          set -x
+          mkdir -p out/shots2 && cd out && unzip -q APKLab-sim.zip
+          udid=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];p=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')];q=[x for x in p if x['name'] in ('iPhone 16 Pro','iPhone 17 Pro')] or p;print(q[-1]['udid'])")
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$udid" APKLab.app
+          data=$(xcrun simctl get_app_container "$udid" "$BUNDLE" data)
+          mkdir -p "$data/Library/Application Support" "$data/Library/Caches"
+          cp state/conversions.json "$data/Library/Application Support/"
+          shot() { sleep "${2:-0}"; xcrun simctl io "$udid" screenshot "$GITHUB_WORKSPACE/out/shots2/$1.png"; }
+          SIMCTL_CHILD_APKLAB_TEST_TOKEN="$GH_TOKEN" SIMCTL_CHILD_APKLAB_TEST_REPO="${{ github.repository }}" \
+          SIMCTL_CHILD_APKLAB_TEST_OPEN_LATEST=1 xcrun simctl launch "$udid" "$BUNDLE"
+          log="$data/Library/Caches/apklab-test.log"
+          for i in $(seq 60); do grep -q "done=" "$log" 2>/dev/null && break; sleep 2; done
+          shot 06-result 1
+          for i in $(seq 90); do grep -q "downloaded=\|download_failed=" "$log" 2>/dev/null && break; sleep 2; done
+          cat "$log"
+          shot 07-ipa-on-phone 3
+          ls -la "$data/Documents/IPAs" || true
+          ipa=$(ls "$data"/Documents/IPAs/*.ipa | head -1)
+          unzip -l "$ipa" | head -15
+          unzip -l "$ipa" | grep -q "Payload/.*\.app/Info.plist" && echo "IPA_OK"
+          cp "$log" state/apklab-test-2.log
+          grep -q "downloaded=" "$log" || { echo "::error::the app did not download the IPA"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: phone-app-resume, path: "out/shots2\nout/state", retention-days: 7 }
+
+  release:
+    needs: [build, wait, resume]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art, merge-multiple: true }
+      - name: Release
+        run: |
+          find art -type f | sort
+          files="art/APKLab.ipa"
+          for f in art/shots/*.png art/shots2/*.png; do [ -f "$f" ] && files="$files $f"; done
+          for f in art/state/*.log; do [ -f "$f" ] && files="$files $f"; done
+          e2e="${{ needs.resume.result }}"
+          gh release create "phoneapp-build-${{ github.run_number }}" $files -R "${{ github.repository }}" --target "${{ github.sha }}" \
+            --title "APK Lab for iPhone, build ${{ github.run_number }}" \
+            --notes "Unsigned IPA of the APK Lab iPhone app (phone-app/). Install with SideStore or LiveContainer, sign in with a GitHub token (repo + workflow), pick an APK or paste a link, and the IPA comes back. Nothing is converted on the phone. End-to-end simulator check: ${e2e:-skipped}."

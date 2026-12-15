@@ -1,0 +1,610 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+// MARK: - root
+
+struct RootView: View {
+    @EnvironmentObject var lab: Lab
+
+    var body: some View {
+        if lab.token == nil {
+            SignInView()
+        } else {
+            NavigationStack(path: $lab.path) {
+                HomeView()
+                    .navigationDestination(for: UUID.self) { DetailView(id: $0) }
+            }
+        }
+    }
+}
+
+// MARK: - sign in
+
+struct SignInView: View {
+    @EnvironmentObject var lab: Lab
+    @Environment(\.openURL) private var openURL
+    @State private var token = ""
+    @State private var busy = false
+    @State private var error: String?
+    @State private var showRepo = false
+
+    private let tokenPage = URL(string: "https://github.com/settings/tokens/new?scopes=repo,workflow&description=APK%20Lab%20on%20iPhone")!
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                AppBadge(size: 96).padding(.top, 40)
+                VStack(spacing: 8) {
+                    Text("APK Lab").font(.largeTitle.bold())
+                    Text("Send an Android app to your converter and get an iPhone app back.")
+                        .font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
+                VStack(alignment: .leading, spacing: 14) {
+                    Label("Sign in to GitHub once", systemImage: "key.fill").font(.headline)
+                    Text("The converting happens on GitHub's Macs, so the app needs a GitHub token to start runs for you. It stays in this iPhone's Keychain.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Button {
+                        openURL(tokenPage)
+                    } label: {
+                        Label("Make a token on GitHub", systemImage: "safari")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    Text("Tick **repo** and **workflow**, tap Generate, then copy the token and paste it here.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    HStack {
+                        SecureField("Paste your token", text: $token)
+                            .textContentType(.password)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                        Button {
+                            if let s = UIPasteboard.general.string { token = s }
+                        } label: { Image(systemName: "doc.on.clipboard") }
+                        .accessibilityLabel("Paste")
+                    }
+                    .padding(12)
+                    .background(.background, in: RoundedRectangle(cornerRadius: 12))
+                    if let error {
+                        Text(error).font(.footnote).foregroundStyle(.red)
+                    }
+                    Button {
+                        Task { await go() }
+                    } label: {
+                        HStack {
+                            if busy { ProgressView().tint(.white) }
+                            Text(busy ? "Checking…" : "Sign in").bold()
+                        }
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(busy || token.trimmingCharacters(in: .whitespaces).isEmpty)
+                    DisclosureGroup("Which lab", isExpanded: $showRepo) {
+                        TextField("owner/repo", text: $lab.repo)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                            .font(.callout.monospaced())
+                            .padding(.top, 6)
+                    }
+                    .font(.footnote)
+                }
+                .padding(18)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 20))
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 30)
+        }
+    }
+
+    private func go() async {
+        busy = true
+        error = nil
+        do {
+            try await lab.signIn(token: token)
+            token = ""
+        } catch {
+            self.error = error.localizedDescription
+        }
+        busy = false
+    }
+}
+
+// MARK: - home
+
+struct HomeView: View {
+    @EnvironmentObject var lab: Lab
+    @State private var link = ""
+    @State private var name = ""
+    @State private var picking = false
+    @State private var showOptions = false
+    @State private var showSettings = false
+    @State private var pickError: String?
+
+    private static let types: [UTType] = {
+        var t = ["com.android.package-archive", "com.duckyisc00l.apklab.xapk", "com.duckyisc00l.apklab.apkm",
+                 "com.duckyisc00l.apklab.apks", "com.duckyisc00l.apklab.aab"].compactMap { UTType($0) }
+        t += Lab.packageExtensions.compactMap { UTType(filenameExtension: $0) }
+        t.append(.zip)
+        return t
+    }()
+
+    private var canConvert: Bool {
+        lab.incomingFile != nil || !link.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    var body: some View {
+        List {
+            Section {
+                VStack(alignment: .leading, spacing: 14) {
+                    if let file = lab.incomingFile {
+                        ChosenFile(url: file) { lab.incomingFile = nil }
+                    } else {
+                        Button {
+                            picking = true
+                        } label: {
+                            VStack(spacing: 8) {
+                                Image(systemName: "shippingbox.fill").font(.system(size: 30))
+                                Text("Choose an Android app").font(.headline)
+                                Text("APK, XAPK, APKM, APKS or AAB").font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 22)
+                            .background(RoundedRectangle(cornerRadius: 16).strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+                                .foregroundStyle(Color.accentColor.opacity(0.6)))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Color.accentColor)
+
+                        HStack {
+                            Image(systemName: "link").foregroundStyle(.secondary)
+                            TextField("or paste a link", text: $link)
+                                .keyboardType(.URL)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                            if link.isEmpty {
+                                Button("Paste") { link = UIPasteboard.general.string ?? "" }.font(.callout)
+                            } else {
+                                Button { link = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                            }
+                        }
+                        .buttonStyle(.borderless)
+                    }
+                    if let pickError { Text(pickError).font(.footnote).foregroundStyle(.red) }
+
+                    DisclosureGroup("Options", isExpanded: $showOptions) {
+                        TextField("App name (blank = the app's own name)", text: $name)
+                            .autocorrectionDisabled()
+                            .padding(.top, 4)
+                        Text("Links can be a download link, gh:owner/repo or fdroid:package.id.")
+                            .font(.caption).foregroundStyle(.secondary).padding(.top, 2)
+                    }
+                    .font(.subheadline)
+
+                    Button {
+                        let id = lab.convert(file: lab.incomingFile, link: link, name: name)
+                        lab.incomingFile = nil
+                        link = ""
+                        name = ""
+                        lab.path = [id]
+                    } label: {
+                        Label("Convert to iPhone app", systemImage: "arrow.right.circle.fill")
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!canConvert)
+                }
+                .padding(.vertical, 6)
+            } footer: {
+                Text("It's built on GitHub's Macs and comes back as an unsigned IPA for SideStore or LiveContainer.")
+            }
+
+            if !lab.conversions.isEmpty {
+                Section("Your conversions") {
+                    ForEach(lab.conversions) { c in
+                        NavigationLink(value: c.id) { ConversionRow(c: c) }
+                    }
+                    .onDelete { idx in idx.map { lab.conversions[$0] }.forEach(lab.remove) }
+                }
+            }
+        }
+        .navigationTitle("APK Lab")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                    .accessibilityLabel("Settings")
+            }
+        }
+        .refreshable { await lab.refreshAll() }
+        .fileImporter(isPresented: $picking, allowedContentTypes: Self.types) { result in
+            switch result {
+            case .success(let url):
+                guard Lab.packageExtensions.contains(url.pathExtension.lowercased()) else {
+                    pickError = "That isn't an Android package (APK, XAPK, APKM, APKS or AAB)."
+                    return
+                }
+                do {
+                    lab.incomingFile = try lab.takeFile(url)
+                    pickError = nil
+                } catch {
+                    pickError = "Couldn't open that file: \(error.localizedDescription)"
+                }
+            case .failure(let e):
+                pickError = e.localizedDescription
+            }
+        }
+        .sheet(isPresented: $showSettings) { SettingsView() }
+    }
+}
+
+struct ChosenFile: View {
+    let url: URL
+    let clear: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "shippingbox.fill")
+                .font(.title2).foregroundStyle(.white)
+                .frame(width: 48, height: 48)
+                .background(LinearGradient(colors: [.green, .blue], startPoint: .top, endPoint: .bottom),
+                            in: RoundedRectangle(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(url.lastPathComponent).font(.headline).lineLimit(2)
+                Text(size).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button(action: clear) { Image(systemName: "xmark.circle.fill").font(.title3).foregroundStyle(.secondary) }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Remove file")
+        }
+    }
+
+    private var size: String {
+        let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
+        let bytes = (attrs?[.size] as? NSNumber)?.int64Value ?? 0
+        return ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+    }
+}
+
+struct ConversionRow: View {
+    @EnvironmentObject var lab: Lab
+    let c: Conversion
+
+    var body: some View {
+        HStack(spacing: 12) {
+            StatusRing(c: c, download: lab.downloads[c.id], size: 40, line: 4)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(c.title).font(.headline).lineLimit(1)
+                Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var subtitle: String {
+        switch c.phase {
+        case .ready: return c.localIPA != nil ? "IPA on this iPhone" : "IPA ready to download"
+        case .failed: return "Didn't work"
+        case .cancelled: return "Stopped"
+        default: return "\(c.phase.label) · \(Int(c.percent * 100))%"
+        }
+    }
+}
+
+// MARK: - one conversion
+
+struct DetailView: View {
+    @EnvironmentObject var lab: Lab
+    @Environment(\.openURL) private var openURL
+    let id: UUID
+    @State private var openError: String?
+
+    var body: some View {
+        if let c = lab.conversions.first(where: { $0.id == id }) {
+            List {
+                Section {
+                    VStack(spacing: 14) {
+                        StatusRing(c: c, download: lab.downloads[c.id], size: 132, line: 11, showPercent: true)
+                            .padding(.top, 8)
+                        Text(c.title).font(.title2.bold()).multilineTextAlignment(.center)
+                        Text(headline(c)).font(.headline).foregroundStyle(color(c))
+                        if !c.detail.isEmpty && c.phase.isActive {
+                            Text(c.detail).font(.footnote).foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center).lineLimit(3)
+                        }
+                        TimelineView(.periodic(from: .now, by: 1)) { _ in
+                            Text(elapsed(c)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 6)
+                }
+
+                if c.phase == .ready { readySection(c) }
+
+                if let e = c.error {
+                    Section {
+                        Label(e, systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(c.phase == .failed ? Color.red : Color.orange)
+                            .font(.subheadline)
+                        if c.phase == .failed || c.phase == .cancelled {
+                            Button { lab.retry(c) } label: { Label("Try again", systemImage: "arrow.clockwise") }
+                        }
+                    }
+                } else if c.phase == .cancelled {
+                    Section { Button { lab.retry(c) } label: { Label("Try again", systemImage: "arrow.clockwise") } }
+                }
+
+                Section("Steps") {
+                    ForEach(stages(c), id: \.self) { s in StageRow(stage: s, c: c) }
+                }
+
+                Section {
+                    if let s = c.runURL, let url = URL(string: s) {
+                        Button { openURL(url) } label: { Label("Open the run on GitHub", systemImage: "safari") }
+                    }
+                    if let s = c.releaseURL, let url = URL(string: s) {
+                        Button { openURL(url) } label: { Label("Open the release", systemImage: "shippingbox") }
+                    }
+                    if c.phase.isActive && c.runID != nil {
+                        Button(role: .destructive) { Task { await lab.stop(c) } } label: {
+                            Label("Stop this conversion", systemImage: "stop.circle")
+                        }
+                    }
+                } footer: {
+                    Text(footer(c))
+                }
+            }
+            .navigationTitle(c.title)
+            .navigationBarTitleDisplayMode(.inline)
+            .refreshable { await lab.refresh(id) }
+            .alert("Couldn't open it", isPresented: Binding(get: { openError != nil }, set: { if !$0 { openError = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: { Text(openError ?? "") }
+        } else {
+            Text("This conversion was removed.").foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
+    private func readySection(_ c: Conversion) -> some View {
+        Section {
+            if let file = lab.localIPAURL(c) {
+                ShareLink(item: file) {
+                    Label("Share or save the IPA", systemImage: "square.and.arrow.up").font(.headline)
+                }
+                Text("It's also in Files › On My iPhone › APK Lab › IPAs.").font(.caption).foregroundStyle(.secondary)
+            } else if let p = lab.downloads[c.id] {
+                HStack {
+                    ProgressView(value: p)
+                    Text("\(Int(p * 100))%").font(.caption.monospacedDigit())
+                }
+            } else {
+                Button { Task { await lab.download(c.id) } } label: {
+                    Label("Download the IPA", systemImage: "arrow.down.circle.fill").font(.headline)
+                }
+            }
+            if let ipa = c.ipaURL {
+                Button { install(ipa, scheme: "sidestore", app: "SideStore") } label: {
+                    Label("Install with SideStore", systemImage: "square.and.arrow.down.on.square")
+                }
+                Button { install(ipa, scheme: "livecontainer", app: "LiveContainer") } label: {
+                    Label("Open in LiveContainer", systemImage: "shippingbox.and.arrow.backward")
+                }
+            }
+        } header: {
+            Text("Your IPA")
+        } footer: {
+            Text("Unsigned. SideStore or LiveContainer signs it when you install it.")
+        }
+    }
+
+    private func install(_ ipa: String, scheme: String, app: String) {
+        var q = URLComponents()
+        q.scheme = scheme
+        q.host = "install"
+        q.queryItems = [URLQueryItem(name: "url", value: ipa)]
+        guard let url = q.url else { return }
+        UIApplication.shared.open(url) { ok in
+            if !ok { openError = "\(app) doesn't seem to be on this iPhone. Use Share or save the IPA and open it from there instead." }
+        }
+    }
+
+    private func headline(_ c: Conversion) -> String {
+        switch c.phase {
+        case .ready: return c.localIPA != nil ? "Ready to install" : (lab.downloads[c.id] != nil ? "Downloading" : "Ready")
+        default: return c.phase.label
+        }
+    }
+
+    private func color(_ c: Conversion) -> Color {
+        switch c.phase {
+        case .ready: return .green
+        case .failed: return .red
+        case .cancelled: return .orange
+        default: return .primary
+        }
+    }
+
+    private func elapsed(_ c: Conversion) -> String {
+        let end = c.finishedAt ?? Date()
+        let s = max(0, Int(end.timeIntervalSince(c.createdAt)))
+        let text = s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, (s / 60) % 60, s % 60)
+                             : String(format: "%d:%02d", s / 60, s % 60)
+        return c.phase.isActive ? "\(text) so far" : "took \(text)"
+    }
+
+    private func footer(_ c: Conversion) -> String {
+        var bits: [String] = []
+        if let e = c.engine, !e.isEmpty { bits.append("Built with \(e)") }
+        if let n = c.runNumber { bits.append("run \(n)") }
+        bits.append(c.isFile ? "from \(c.source)" : c.source)
+        return bits.joined(separator: " · ")
+    }
+
+    private func stages(_ c: Conversion) -> [Phase] {
+        (c.isFile ? [.sending] : []) + [.starting, .reading, .building, .packing, .ready]
+    }
+}
+
+struct StageRow: View {
+    let stage: Phase
+    let c: Conversion
+
+    private static let order: [Phase] = [.sending, .starting, .queued, .reading, .building, .packing, .ready]
+
+    private var state: Int {   // 0 not yet, 1 now, 2 done, 3 failed here
+        let now = c.phase
+        if now == .ready { return 2 }
+        let mine = Self.order.firstIndex(of: stage) ?? 0
+        var cur = Self.order.firstIndex(of: now == .queued ? .starting : now) ?? 0
+        if now == .failed || now == .cancelled {
+            cur = Self.order.firstIndex(of: lastActive) ?? 0
+            return mine < cur ? 2 : (mine == cur ? 3 : 0)
+        }
+        return mine < cur ? 2 : (mine == cur ? 1 : 0)
+    }
+
+    private var lastActive: Phase {
+        if c.percent >= 0.93 { return .packing }
+        if c.percent >= 0.20 { return .building }
+        if c.percent >= 0.04 { return .reading }
+        return c.runID != nil ? .starting : (c.isFile ? .sending : .starting)
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Group {
+                switch state {
+                case 2: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                case 1: ProgressView().controlSize(.small)
+                case 3: Image(systemName: c.phase == .cancelled ? "stop.circle.fill" : "xmark.circle.fill")
+                        .foregroundStyle(c.phase == .cancelled ? Color.orange : Color.red)
+                default: Image(systemName: "circle").foregroundStyle(.tertiary)
+                }
+            }
+            .frame(width: 22)
+            Text(stage == .starting && c.phase == .queued ? Phase.queued.label : stage.label)
+                .foregroundStyle(state == 0 ? HierarchicalShapeStyle.secondary : HierarchicalShapeStyle.primary)
+        }
+    }
+}
+
+// MARK: - pieces
+
+struct StatusRing: View {
+    let c: Conversion
+    let download: Double?
+    let size: CGFloat
+    let line: CGFloat
+    var showPercent = false
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color.secondary.opacity(0.18), lineWidth: line)
+            Circle()
+                .trim(from: 0, to: max(0.02, fraction))
+                .stroke(tint, style: StrokeStyle(lineWidth: line, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .animation(.easeInOut(duration: 0.6), value: fraction)
+            center
+        }
+        .frame(width: size, height: size)
+    }
+
+    private var fraction: Double {
+        switch c.phase {
+        case .ready: return download ?? 1
+        case .failed, .cancelled: return max(c.percent, 0.02)
+        default: return c.percent
+        }
+    }
+
+    private var tint: Color {
+        switch c.phase {
+        case .ready: return .green
+        case .failed: return .red
+        case .cancelled: return .orange
+        default: return .accentColor
+        }
+    }
+
+    @ViewBuilder private var center: some View {
+        switch c.phase {
+        case .ready where download == nil:
+            Image(systemName: c.localIPA != nil ? "checkmark" : "arrow.down")
+                .font(.system(size: size * 0.32, weight: .bold)).foregroundStyle(.green)
+        case .failed:
+            Image(systemName: "xmark").font(.system(size: size * 0.3, weight: .bold)).foregroundStyle(.red)
+        case .cancelled:
+            Image(systemName: "stop.fill").font(.system(size: size * 0.26)).foregroundStyle(.orange)
+        default:
+            if showPercent {
+                Text("\(Int(fraction * 100))%").font(.system(size: size * 0.24, weight: .semibold, design: .rounded).monospacedDigit())
+            } else {
+                Text("\(Int(fraction * 100))").font(.system(size: size * 0.32, weight: .semibold, design: .rounded).monospacedDigit())
+            }
+        }
+    }
+}
+
+struct AppBadge: View {
+    let size: CGFloat
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
+                .fill(LinearGradient(colors: [Color(red: 0.2, green: 0.78, blue: 0.47), Color(red: 0.16, green: 0.38, blue: 0.92)],
+                                     startPoint: .top, endPoint: .bottom))
+            HStack(spacing: size * 0.06) {
+                Image(systemName: "shippingbox.fill")
+                Image(systemName: "arrow.right").font(.system(size: size * 0.18, weight: .bold))
+                Image(systemName: "iphone")
+            }
+            .font(.system(size: size * 0.26, weight: .semibold))
+            .foregroundStyle(.white)
+        }
+        .frame(width: size, height: size)
+        .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+    }
+}
+
+// MARK: - settings
+
+struct SettingsView: View {
+    @EnvironmentObject var lab: Lab
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirmSignOut = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("GitHub") {
+                    LabeledContent("Signed in as", value: lab.login ?? "—")
+                    if let note = lab.keychainNote { Text(note).font(.footnote).foregroundStyle(.orange) }
+                    Button("Sign out", role: .destructive) { confirmSignOut = true }
+                }
+                Section {
+                    TextField("owner/repo", text: $lab.repo)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .font(.body.monospaced())
+                } header: {
+                    Text("Which lab")
+                } footer: {
+                    Text("The GitHub repo whose converter runs. Leave it as \(Lab.defaultRepo) unless you use your own copy.")
+                }
+                Section {
+                    Toggle("Download the IPA when it's ready", isOn: $lab.autoDownload)
+                } footer: {
+                    Text("Conversions carry on on GitHub when you leave the app. Open it again to see where they are.")
+                }
+            }
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .confirmationDialog("Sign out of GitHub?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                Button("Sign out", role: .destructive) { lab.signOut(); dismiss() }
+            } message: {
+                Text("The token is removed from this iPhone. Your conversions stay listed.")
+            }
+        }
+    }
+}
