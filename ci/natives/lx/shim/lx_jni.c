@@ -208,14 +208,18 @@ static int32_t w_RegisterNatives(void *env, void *cls, const struct native *m, i
 static int32_t vm_attach(struct wvm *vm, void **penv, void *args, int idx) {
   void *e = NULL;
   int32_t r = ((int32_t (*)(void *, void **, void *))(*(void ***)vm->real)[idx])(vm->real, &e, args);
-  *penv = r == 0 ? lxj_wrap_env(e) : NULL; return r;
+  *penv = r == 0 ? lxj_wrap_env(e) : NULL;
+  if (r != 0 || !e) { static atomic_int said; if (atomic_fetch_add(&said, 1) < 8) { char b[160]; snprintf(b, sizeof b, "JavaVM: attaching a native thread failed (%d, env %s)", r, e ? "set" : "none"); lx_log(5, "lx-jni", b); } }
+  return r;
 }
 static int32_t vm_AttachCurrentThread(struct wvm *vm, void **p, void *a) { return vm_attach(vm, p, a, 4); }
 static int32_t vm_AttachCurrentThreadAsDaemon(struct wvm *vm, void **p, void *a) { return vm_attach(vm, p, a, 7); }
 static int32_t vm_GetEnv(struct wvm *vm, void **p, int32_t ver) {
   void *e = NULL;
   int32_t r = ((int32_t (*)(void *, void **, int32_t))(*(void ***)vm->real)[6])(vm->real, &e, ver);
-  *p = r == 0 ? lxj_wrap_env(e) : NULL; return r;
+  *p = r == 0 ? lxj_wrap_env(e) : NULL;
+  if ((r != 0 && r != -2) || (r == 0 && !e)) { static atomic_int said; if (atomic_fetch_add(&said, 1) < 8) { char b[160]; snprintf(b, sizeof b, "JavaVM: GetEnv(0x%x) gave %d, env %s", (unsigned)ver, r, e ? "set" : "none"); lx_log(5, "lx-jni", b); } }
+  return r;
 }
 static int32_t vm_DetachCurrentThread(struct wvm *vm) { return ((int32_t (*)(void *))(*(void ***)vm->real)[5])(vm->real); }
 static int32_t vm_DestroyJavaVM(struct wvm *vm) { (void)vm; return 0; }
