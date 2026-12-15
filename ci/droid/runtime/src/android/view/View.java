@@ -241,6 +241,9 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     }
     void lab$pushBackground() {
         if (lab$native == null) return;
+        Drawable cur = mBackground == null ? null : mBackground.getCurrent();
+        // a layer-list with insets or several visible layers can't be shown as one colour: the view draws it
+        if (cur instanceof android.graphics.drawable.LayerDrawable && !(cur instanceof android.graphics.drawable.RippleDrawable) && ((android.graphics.drawable.LayerDrawable) cur).lab$needsDraw()) { lab$native.setBackground(null); invalidate(); return; }
         lab$native.setBackground(Drawables.toBg(mBackground));
     }
 
