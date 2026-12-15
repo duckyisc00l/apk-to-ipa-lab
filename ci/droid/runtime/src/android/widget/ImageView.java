@@ -46,10 +46,11 @@ public class ImageView extends View {
     void lab$pushImage() {
         if (!lab$hasNative()) return;
         lab$pushedTint = mDrawable == null ? 0 : mDrawable.lab$tintColor();
-        boolean drawn = mDrawable instanceof LayerDrawable && ((LayerDrawable) mDrawable).lab$needsDraw();
+        Bg bg = Drawables.toBg(mDrawable);
+        // layered, or a drawable only its own draw() knows (an app's letter avatar, a built-in icon): drawn by onDraw
+        boolean drawn = mDrawable instanceof LayerDrawable && ((LayerDrawable) mDrawable).lab$needsDraw() || mDrawable != null && bg == null;
         if (drawn || lab$drawn) { lab$drawn = drawn; nv().setOwnerDraws(drawn); }
         if (drawn) { nv().setImage(null, 0, 0); nv().invalidate(); if (mAlpha != 255) nv().setAlpha(mAlpha / 255f); return; }
-        Bg bg = Drawables.toBg(mDrawable);
         if (bg != null && bg.image != null) nv().setImage(bg.image, mScale.ordinal(), bg.tint);
         else { nv().setImage(null, 0, 0); if (bg != null && getBackground() == null) nv().setBackground(bg); }
         if (mAlpha != 255) nv().setAlpha(mAlpha / 255f);
@@ -94,7 +95,7 @@ public class ImageView extends View {
     public void setCropToPadding(boolean c) {}
     public void setBaseline(int b) {}
 
-    /** as Android's ImageView: the drawable placed by the scale type inside the padding (only layered drawables come here) */
+    /** as Android's ImageView: the drawable placed by the scale type inside the padding (layered and self-drawing drawables come here) */
     @Override protected void onDraw(Canvas c) {
         if (!lab$drawn || mDrawable == null) return;
         int l = getPaddingLeft(), t = getPaddingTop(), aw = getWidth() - l - getPaddingRight(), ah = getHeight() - t - getPaddingBottom();
