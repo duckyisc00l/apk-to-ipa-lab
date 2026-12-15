@@ -75,6 +75,28 @@ prep() {
   AJ=$(android_jar); say "android.jar: ${AJ:-none}"
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
+  # every asset straight from the APK too: apktool's decode can leave some out (Godot's assets/.godot/ folder, which holds
+  # its exported scenes and script list, went missing and the game showed a blank screen)
+  python3 -I - "$APK" "$W/bundle/assets" <<'PYAS' | tee -a "$MD"
+import os, sys, zipfile
+src, out = sys.argv[1:3]
+n = 0
+with zipfile.ZipFile(src) as z:
+    for i in z.infolist():
+        f = i.filename
+        if not f.startswith("assets/") or f.endswith("/") or ".." in f.split("/"): continue
+        t = os.path.join(out, f[len("assets/"):])
+        if os.path.exists(t): continue
+        os.makedirs(os.path.dirname(t), exist_ok=True)
+        with open(t, "wb") as w: w.write(z.read(i))
+        n += 1
+    names = [i.filename for i in z.infolist() if i.filename.startswith("assets/") and not i.filename.endswith("/")]
+dots = [f for f in names if any(p.startswith(".") for p in f.split("/")[1:])]
+print(f"assets: {len(names)} files in the APK, {len(dots)} under names that start with a dot"
+      + (f" (e.g. {dots[0]})" if dots else "") + (f", {n} apktool left out, taken from the APK" if n else ""))
+pck = [f for f in z.namelist() if f.endswith((".pck", ".scn", ".remap"))][:3]
+if pck: print("  game data files: " + ", ".join(pck))
+PYAS
   # apps with native code often read their own APK as a zip (SDL, game engines: assets by path inside it), so keep a
   # copy as droid/base.apk, without its libraries and Java (both are already in the app another way)
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
@@ -391,7 +413,7 @@ P
   # and, on an Apple-silicon Mac, the Simulator build. lab.natives.Lx runs their JNI_OnLoad before the app starts.
   LXLIBS=""; SIMARCH=x86_64-simulator; SIMLX=""; [ "$(uname -m)" = arm64 ] && SIMARCH=arm64-simulator
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
-    if "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so 2>&1 | tail -3 | tee -a "$MD"; then
+    if LX_JAR="$W/app.jar" "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so 2>&1 | tail -3 | tee -a "$MD"; then
       LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
       if [ "$SIMARCH" = arm64-simulator ]; then SIMLX=1; else say "native libraries: in the iPhone build only (this Mac's Simulator is Intel)"; fi
     else say "native libraries: translation failed, the app is built without them"; fi

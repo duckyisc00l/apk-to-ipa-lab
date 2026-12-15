@@ -34454,12 +34454,78 @@ _lxj_pool:
   nop
   nop
 Lpool_common:
+  adrp x17, _lxj_pool_plan@PAGE
+  add x17, x17, _lxj_pool_plan@PAGEOFF
+  ldr x9, [x17, x16, lsl #3]
   adrp x17, _lxj_pool_target@PAGE
   add x17, x17, _lxj_pool_target@PAGEOFF
   ldr x17, [x17, x16, lsl #3]
+  cbnz x9, ___lxj_native_repack
   b ___lxj_native_common
+// ___lxj_native_repack: like ___lxj_native_common, for a method whose arguments run onto the stack (x9 = plan,
+// lx_jni.c struct lxj_plan). The runtime packs stack arguments by size (Apple); the Android function reads one
+// 8-byte slot each, so they are copied into slots first. Small return values are widened as Apple callers expect.
+.globl ___lxj_native_repack
+.p2align 2
+___lxj_native_repack:
+  stp x29, x30, [sp, #-16]!
+  mov x29, sp
+  sub sp, sp, #224
+  stp x1, x2, [sp, #0]
+  stp x3, x4, [sp, #16]
+  stp x5, x6, [sp, #32]
+  stp x7, x17, [sp, #48]
+  stp q0, q1, [sp, #64]
+  stp q2, q3, [sp, #96]
+  stp q4, q5, [sp, #128]
+  stp q6, q7, [sp, #160]
+  stp x8, x9, [sp, #192]
+  bl _lxj_wrap_env
+  str x0, [sp, #208]
+  ldr x0, [sp, #200]
+  ldrh w9, [x0, #2]
+  sub sp, sp, x9
+  add x1, x29, #16
+  mov x2, sp
+  bl _lxj_repack
+  sub x9, x29, #224
+  ldp x1, x2, [x9, #0]
+  ldp x3, x4, [x9, #16]
+  ldp x5, x6, [x9, #32]
+  ldp x7, x17, [x9, #48]
+  ldp q0, q1, [x9, #64]
+  ldp q2, q3, [x9, #96]
+  ldp q4, q5, [x9, #128]
+  ldp q6, q7, [x9, #160]
+  ldr x8, [x9, #192]
+  ldr x0, [x9, #208]
+  blr x17
+  sub x9, x29, #224
+  ldr x9, [x9, #200]
+  ldrb w9, [x9]
+  cmp w9, #'Z'
+  b.ne 1f
+  and w0, w0, #0xff
+  b 4f
+1:cmp w9, #'B'
+  b.ne 2f
+  sxtb w0, w0
+  b 4f
+2:cmp w9, #'C'
+  b.ne 3f
+  and w0, w0, #0xffff
+  b 4f
+3:cmp w9, #'S'
+  b.ne 4f
+  sxth w0, w0
+4:mov sp, x29
+  ldp x29, x30, [sp], #16
+  ret
 .section __DATA,__data
 .p2align 3
 .globl _lxj_pool_target
 _lxj_pool_target:
+  .space 8 * 8192
+.globl _lxj_pool_plan
+_lxj_pool_plan:
   .space 8 * 8192

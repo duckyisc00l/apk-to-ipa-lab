@@ -110,7 +110,7 @@ jobs:
               sheet.save("out/headless-sheet.png")
           PY
       - uses: actions/upload-artifact@v4
-        with: { name: droid-work, path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/work/gdx.txt\nout/work/dec/lib/arm64-v8a\nout/work/fill/classes\nout/droid.md\nout/coverage.md\nout/gaps.json\nout/ai-fill.md\nout/ai-fill.json", retention-days: 3 }
+        with: { name: droid-work, path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/work/gdx.txt\nout/work/dec/lib/arm64-v8a\nout/work/fill/classes\nout/droid.md\nout/coverage.md\nout/gaps.json\nout/ai-fill.md\nout/ai-fill.json", include-hidden-files: true, retention-days: 3 }
       - name: Publish to branch r-droid-${{ env.NAME }}
         if: always()
         run: |

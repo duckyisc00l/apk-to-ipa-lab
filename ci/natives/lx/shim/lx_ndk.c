@@ -122,3 +122,45 @@ LXS(int, AndroidBitmap_unlockPixels, struct wenv *env, void *bitmap) {
   static int said; if (!said++) lx_log(5, "lx", "AndroidBitmap: pixels written by native code are kept, not yet shown on screen");
   return 0;
 }
+
+// ---------- Android system paths: the font list Skia (Flutter, Chrome-based engines) reads, and its font files ----------
+// /system/etc/fonts.xml becomes a small list written once to the app's temp folder, naming the Roboto files the app
+// carries; /system/fonts/NAME is that file in the app bundle (other names fall back to Roboto Regular).
+static char bundle_dir[PATH_MAX], fonts_xml[PATH_MAX];
+static pthread_once_t sys_once = PTHREAD_ONCE_INIT;
+static void sys_init(void) {
+  CFURLRef u = CFBundleCopyBundleURL(CFBundleGetMainBundle());
+  strlcpy(bundle_dir, ".", sizeof bundle_dir);
+  if (u) { CFURLGetFileSystemRepresentation(u, true, (UInt8 *)bundle_dir, sizeof bundle_dir); CFRelease(u); }
+  const char *tmp = getenv("TMPDIR");
+  snprintf(fonts_xml, sizeof fonts_xml, "%s/lx-fonts.xml", tmp && *tmp ? tmp : "/tmp");
+  FILE *f = fopen(fonts_xml, "w");
+  if (!f) { fonts_xml[0] = 0; return; }
+  fputs("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<familyset version=\"23\">\n"
+        "  <family name=\"sans-serif\">\n"
+        "    <font weight=\"400\" style=\"normal\">Roboto-Regular.ttf</font>\n"
+        "    <font weight=\"500\" style=\"normal\">Roboto-Medium.ttf</font>\n"
+        "    <font weight=\"700\" style=\"normal\">Roboto-Bold.ttf</font>\n"
+        "  </family>\n  <alias name=\"roboto\" to=\"sans-serif\" />\n  <alias name=\"arial\" to=\"sans-serif\" />\n"
+        "  <alias name=\"helvetica\" to=\"sans-serif\" />\n  <alias name=\"serif\" to=\"sans-serif\" />\n"
+        "  <alias name=\"monospace\" to=\"sans-serif\" />\n</familyset>\n", f);
+  fclose(f);
+}
+// Android sets ANDROID_ROOT=/system for every process; Skia builds its font folder from it ("$ANDROID_ROOT/fonts/"),
+// so without it the fonts were looked for in /fonts/ and none were found (Flutter stopped on an empty font list)
+__attribute__((constructor)) static void android_env(void) { setenv("ANDROID_ROOT", "/system", 0); }
+
+const char *lx_path(const char *p, char *buf, size_t n) {
+  if (p && !strncmp(p, "/fonts/", 7)) { snprintf(buf, n, "/system%s", p); p = buf; }   // ANDROID_ROOT read as empty
+  if (!p || strncmp(p, "/system/", 8)) return p;
+  pthread_once(&sys_once, sys_init);
+  if (!strcmp(p, "/system/etc/fonts.xml") || !strcmp(p, "/system/etc/font_fallback.xml")) return fonts_xml[0] ? fonts_xml : p;
+  if (!strncmp(p, "/system/fonts/", 14)) {
+    char name[256]; struct stat st;
+    strlcpy(name, p + 14, sizeof name);   // p may be buf
+    snprintf(buf, n, "%s/%s", bundle_dir, name);
+    if (strchr(name, '/') || stat(buf, &st)) snprintf(buf, n, "%s/Roboto-Regular.ttf", bundle_dir);
+    return buf;
+  }
+  return p;
+}

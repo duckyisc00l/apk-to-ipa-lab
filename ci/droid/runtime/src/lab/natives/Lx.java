@@ -9,7 +9,16 @@ package lab.natives;
 public final class Lx {
     private Lx() {}
     private static native int start0();
-    private static int started = -2;
+    private static native void fbo0(int fbo);
+    /**
+     * the framebuffer that stands for "framebuffer 0" on this thread, for translated code: the runtime's EGL (an app's
+     * GLSurfaceView, Godot's renderer) makes the surface current on the Java side, and the engine then binds 0 to draw
+     */
+    public static void defaultFbo(int fbo) {
+        if (started < 0) return;
+        try { fbo0(fbo); } catch (UnsatisfiedLinkError e) { started = -1; }
+    }
+    private static volatile int started = -2;
     public static synchronized int start() {
         if (started != -2) return started;
         try { started = start0(); }

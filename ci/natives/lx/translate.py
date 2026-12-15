@@ -27,6 +27,92 @@ def page(x):
     return x & ~(PAGE - 1)
 
 
+def objdump_tool():
+    """an LLVM objdump (Linux: llvm-objdump; Mac: objdump or xcrun objdump), or None"""
+    import shutil, subprocess
+    for cmd in (["llvm-objdump"], ["objdump"], ["xcrun", "objdump"]):
+        if not shutil.which(cmd[0]):
+            continue
+        try:
+            v = subprocess.run(cmd + ["--version"], capture_output=True, text=True, timeout=30).stdout
+        except Exception:
+            continue
+        if "LLVM" in v:
+            return cmd
+    return None
+
+
+X18 = re.compile(r"\b[xw]18\b")
+
+
+def x18_uses(path, ranges):
+    """(address, mnemonic, operands) of every instruction that names x18 or w18, from an LLVM disassembly.
+    Apple's kernel clears x18 (the platform register) whenever a thread is switched out, so old Android code that
+    used it as a scratch register (GCC did) loses its value at random: each such instruction is moved to a stub
+    that keeps x18 in a per-thread slot instead."""
+    import subprocess
+    tool = objdump_tool()
+    if not tool:
+        return None
+    try:
+        out = subprocess.run(tool + ["-d", "--no-show-raw-insn", path], capture_output=True, text=True, timeout=1800).stdout
+    except Exception:
+        return None
+    res = []
+    for line in out.splitlines():
+        m = re.match(r"\s*([0-9a-f]+):\s+([a-z][\w.]*)\s*(.*)$", line)
+        if not m:
+            continue
+        ops = re.sub(r"\s*(//|;).*$", "", m.group(3)).strip()
+        if not X18.search(ops):
+            continue
+        a = int(m.group(1), 16)
+        if any(lo <= a < hi for lo, hi in ranges):
+            res.append((a, m.group(2), ops))
+    return res
+
+
+def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
+    """the stub for one x18 instruction (or the lines that replace it), or a reason it can't be done"""
+    n = lambda r: re.compile(rf"\b[xw]{r}\b")
+    used = {r for r in range(31) if n(r).search(ops + " " + " ".join(lines or []))}
+    tls = ["  mrs x17, tpidrro_el0", "  and x17, x17, #0xfffffffffffffff8", "  adrp x16, ___lx_x18off@PAGE",
+           "  ldr x16, [x16, ___lx_x18off@PAGEOFF]", "  ldr x16, [x17, x16]"]
+    if mnem in ("br", "blr", "ret", "braaz", "blraaz"):   # a jump through x18: x16/x17 are free at any call or jump
+        return [f"{lab}:"] + tls + [f"  {mnem} x16"] + ([f"  b {back}"] if mnem.startswith("bl") else [])
+    if re.match(r"sp\b|wsp\b", ops) or re.search(r"\[sp[^\]]*\]!|\[sp\],", ops):
+        return "it moves the stack pointer"
+    free = [r for r in range(9, 16) if r not in used]
+    if len(free) < 2:
+        return "no free scratch register"
+    S, T = free[0], free[1]
+    sub = lambda t: re.sub(r"\bx18\b", f"x{S}", re.sub(r"\bw18\b", f"w{S}", t))
+    load = [f"  stp x{S}, x{T}, [sp, #-128]", f"  mrs x{T}, tpidrro_el0", f"  and x{T}, x{T}, #0xfffffffffffffff8",
+            f"  adrp x{S}, ___lx_x18off@PAGE", f"  ldr x{S}, [x{S}, ___lx_x18off@PAGEOFF]", f"  add x{T}, x{T}, x{S}",
+            f"  ldr x{S}, [x{T}]"]
+    done = [f"  str x{S}, [x{T}]", f"  ldp x{S}, x{T}, [sp, #-128]"]
+    if lines is not None:   # already rewritten by an earlier pass (ADRP re-aimed, literal load)
+        return [f"{lab}:"] + load + ["  " + sub(x.strip()) for x in lines] + done + [f"  b {back}"]
+    if mnem in ("cbz", "cbnz", "tbz", "tbnz"):
+        m = re.match(r"(.*?),?\s*(?:0x)?([0-9a-f]+)\s*(<.*>)?$", ops)
+        if not m:
+            return "branch target not read"
+        tgt = int(m.group(2), 16)
+        rets.add(tgt)
+        return ([f"{lab}:"] + load + [f"  {mnem} {sub(m.group(1).rstrip(','))}, 1f"] + done + [f"  b {back}"] +
+                ["1:"] + done + [f"  b {tag}_r{tgt:x}"])
+    m = re.match(r"([xw]18),\s*(?:#)?(?:0x)?([0-9a-f]+)\s*(<.*>)?$", ops)
+    if mnem in ("adr", "adrp", "ldr", "ldrsw") and m and addr:   # pc-relative into x18: worked out from the label
+        e, w = addr(int(m.group(2), 16)), m.group(1)[0]
+        body = {"adrp": [f"  adrp x{S}, {e}@PAGE"], "adr": [f"  adrp x{S}, {e}@PAGE", f"  add x{S}, x{S}, {e}@PAGEOFF"],
+                "ldr": [f"  adrp x{S}, {e}@PAGE", f"  ldr {w}{S}, [x{S}, {e}@PAGEOFF]"],
+                "ldrsw": [f"  adrp x{S}, {e}@PAGE", f"  ldrsw x{S}, [x{S}, {e}@PAGEOFF]"]}[mnem]
+        return [f"{lab}:"] + load + body + done + [f"  b {back}"]
+    if mnem in ("adr", "adrp", "ldr", "ldrsw", "prfm") and re.search(r"#?-?0x[0-9a-f]+\s*<|^\S+,\s*(#)?0x[0-9a-f]+$", ops):
+        return "pc-relative"
+    return [f"{lab}:"] + load + [f"  {mnem} {sub(ops)}"] + done + [f"  b {back}"]
+
+
 class Lib:
     def __init__(self, idx, path):
         self.i, self.path = idx, path
@@ -67,11 +153,110 @@ def mangle(lib, name):
     return "_" + lib.tag + "_" + re.sub(r"[^A-Za-z0-9_]", lambda m: f"${ord(m.group()):02x}", name)
 
 
+# ---------- native methods the Java side declares (for Java_* exports: their stack arguments) ----------
+def jni_mangle(s):
+    out = []
+    for ch in s:
+        if ch == "/": out.append("_")
+        elif ch == "_": out.append("_1")
+        elif ch == ";": out.append("_2")
+        elif ch == "[": out.append("_3")
+        elif ch.isascii() and ch.isalnum(): out.append(ch)
+        else: out.append(f"_0{ord(ch):04x}")
+    return "".join(out)
+
+
+def class_natives(data):
+    """(class name, method name, descriptor) for each native method in one .class file"""
+    if data[:4] != b"\xca\xfe\xba\xbe":
+        return []
+    n, off, cp = struct.unpack_from(">H", data, 8)[0], 10, [None]
+    i = 1
+    while i < n:
+        t = data[off]
+        if t == 1:
+            ln = struct.unpack_from(">H", data, off + 1)[0]
+            cp.append(data[off + 3:off + 3 + ln].decode("utf-8", "replace")); off += 3 + ln
+        elif t in (7, 8, 16, 19, 20):
+            cp.append(struct.unpack_from(">H", data, off + 1)[0]); off += 3
+        elif t == 15:
+            cp.append(None); off += 4
+        elif t in (3, 4, 9, 10, 11, 12, 17, 18):
+            cp.append(None); off += 5
+        elif t in (5, 6):
+            cp += [None, None]; off += 9; i += 1
+        else:
+            return []
+        i += 1
+    this = cp[cp[struct.unpack_from(">H", data, off + 2)[0]]]
+    off += 6
+    nif = struct.unpack_from(">H", data, off)[0]; off += 2 + 2 * nif
+    def members(off, want):
+        cnt = struct.unpack_from(">H", data, off)[0]; off += 2; got = []
+        for _ in range(cnt):
+            acc, ni, di, na = struct.unpack_from(">HHHH", data, off); off += 8
+            for _ in range(na):
+                off += 6 + struct.unpack_from(">I", data, off + 2)[0]
+            if want and acc & 0x100:
+                got.append((this, cp[ni], cp[di]))
+        return off, got
+    off, _ = members(off, False)
+    _, got = members(off, True)
+    return got
+
+
+def stack_plan(desc):
+    """the plan ___lxj_native_repack follows (lx_jni.c plan_for), or None when nothing needs moving"""
+    if not desc.startswith("("):
+        return None
+    p, ngr, nfp, t = 1, 2, 0, []
+    while p < len(desc) and desc[p] != ")":
+        q = p
+        while desc[q] == "[": q += 1
+        q = desc.index(";", q) + 1 if desc[q] == "L" else q + 1
+        c = "L" if desc[p] in "[L" else desc[p]
+        p = q
+        fp = c in "FD"
+        if (nfp if fp else ngr) < 8:
+            if fp: nfp += 1
+            else: ngr += 1
+            continue
+        t.append(c)
+    ret = desc[p + 1] if p + 1 < len(desc) else "V"
+    if not any(c not in "JDL" for c in t) and ret not in "ZBCS":
+        return None
+    return ret, "".join(t)
+
+
+def java_plans(jar):
+    """Java_<class>_<method>[__<args>] -> plan, for every native method in the app's jar that needs one"""
+    plans = {}
+    if not jar or not os.path.isfile(jar):
+        return plans
+    import zipfile
+    with zipfile.ZipFile(jar) as z:
+        for nm in z.namelist():
+            if not nm.endswith(".class"):
+                continue
+            try:
+                found = class_natives(z.read(nm))
+            except (struct.error, IndexError, ValueError, TypeError):
+                continue
+            for cls, meth, desc in found:
+                pl = stack_plan(desc)
+                if pl:
+                    short = "Java_" + jni_mangle(cls) + "_" + jni_mangle(meth)
+                    plans.setdefault(short, pl)
+                    plans[short + "__" + jni_mangle(desc[1:desc.index(")")])] = pl
+    return plans
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--shim-names", required=True, help="names the shim implements (one per line)")
     ap.add_argument("--passthrough", help="names safe to bind straight to iOS libc (one per line)")
+    ap.add_argument("--jar", help="the app's classes (native method signatures for Java_* exports)")
     ap.add_argument("libs", nargs="+")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -137,6 +322,7 @@ def main():
 
     imports, missing, report = {}, set(), {"libs": []}
     java_syms = set()
+    jplans = java_plans(a.jar)
     lit_stubs = []
     asm = ["// generated by ci/natives/lx/translate.py", ".text"]
     stubs = []
@@ -272,6 +458,50 @@ def main():
                 elif w & 0xFFE0001F == 0xD4000001:
                     counts["svc"] += 1
                 k += 1
+        # x18, the platform register on Apple: kept in a per-thread slot (see x18_uses)
+        xu = x18_uses(L.path, L.exec_ranges)
+        if xu is None:
+            L.notes.append("x18 check skipped: no LLVM objdump here")
+        elif xu:
+            skipped = {}
+            for pc, mnem, ops in xu:
+                lab, back = f"L{L.tag}_x18_{pc:x}", f"{L.tag}_r{pc + 4:x}"
+                prev = patches.get(pc)
+                if prev and len(prev) == 1 and prev[0].startswith("b L"):   # a literal-load stub: rewrite that stub
+                    slab = prev[0][2:]
+                    st = next((t for t in lit_stubs if t[0] == f"{slab}:"), None)
+                    r = x18_stub(slab, back, mnem, ops, L.tag, rets, lines=st[1:-1]) if st else "stub not found"
+                    if isinstance(r, list):
+                        st[:] = r
+                        counts["x18"] = counts.get("x18", 0) + 1
+                    else:
+                        skipped[r] = skipped.get(r, 0) + 1
+                    continue
+                if pc in psize:
+                    continue
+                r = x18_stub(lab, back, mnem, ops, L.tag, rets, lines=prev, addr=L.addr)
+                if isinstance(r, str):
+                    skipped[r] = skipped.get(r, 0) + 1
+                    continue
+                lit_stubs.append(r)
+                patches[pc] = [f"b {lab}"]
+                rets.add(pc + 4)
+                counts["x18"] = counts.get("x18", 0) + 1
+            seen = {pc for pc, _, _ in xu}
+            for pc, prev in list(patches.items()):
+                if pc in seen or pc in psize or prev[0].startswith("b ") or not any(X18.search(x) for x in prev):
+                    continue
+                lab = f"L{L.tag}_x18_{pc:x}"
+                r = x18_stub(lab, f"{L.tag}_r{pc + 4:x}", "", "", L.tag, rets, lines=prev)
+                if isinstance(r, str):
+                    skipped[r] = skipped.get(r, 0) + 1
+                    continue
+                lit_stubs.append(r)
+                patches[pc] = [f"b {lab}"]
+                rets.add(pc + 4)
+                counts["x18"] = counts.get("x18", 0) + 1
+            L.notes.append(f"x18 (cleared by Apple's kernel): {counts.get('x18', 0)} instructions moved to stubs that keep it per thread"
+                           + "".join(f"; {v} left as they were ({k})" for k, v in skipped.items()))
         if counts["adr_rw"]:
             L.notes.append(f"{counts['adr_rw']} floating-point literal loads from writable data (left as is: wrong address if reached)")
         if counts["svc"]:
@@ -284,24 +514,34 @@ def main():
         # distance changes (Flutter wrote into this library's code pages and died of a bus error), so the stored
         # distance is re-aimed: found as a header word that leads from the image (or a few words into it) to the BSS.
         dsyms = {s.name: s for s in e.exports()}
+        # the BSS symbols are often stripped (only the instructions and data ones are exported): then the stored
+        # distance is the header word that leads from the image's start into the writable segment
+        rw_lo = min((p["vaddr"] for p in e.loads if p["flags"] & PF_W), default=None)
         for kind in ("Vm", "Isolate"):
             ins, bss = dsyms.get(f"_kDart{kind}SnapshotInstructions"), dsyms.get(f"_kDart{kind}SnapshotBss")
-            if not ins or not bss:
+            if not ins:
                 continue
             hits = []
             for o in range(ins.value, min(ins.value + 256, L.text_end - 7), 8):
                 v = struct.unpack_from("<Q", img, o)[0]
-                if 0 < v < 1 << 40 and 0 <= bss.value - v - ins.value <= 64 and (bss.value - v - ins.value) % 8 == 0:
-                    hits.append((o, bss.value - v))
-            if len(hits) == 1 and bss.value >= L.rw_floor:
-                at, base = hits[0]
-                dpages.add(bss.value - L.rw_floor)
-                patches[at] = [f"  .quad {L.tag}_dp{bss.value - L.rw_floor:x} - . + {at - base}"]
+                if not 0 < v < 1 << 40:
+                    continue
+                if bss:
+                    if 0 <= bss.value - v - ins.value <= 64 and (bss.value - v - ins.value) % 8 == 0:
+                        hits.append((o, bss.value - v, bss.value))
+                elif rw_lo is not None and rw_lo <= ins.value + v < L.rw_end and (ins.value + v) % 8 == 0:
+                    hits.append((o, ins.value, ins.value + v))
+            if len(hits) == 1 and hits[0][2] >= L.rw_floor:
+                at, base, tgt = hits[0]
+                dpages.add(tgt - L.rw_floor)
+                patches[at] = [f"  .quad {L.tag}_dp{tgt - L.rw_floor:x} - . + {at - base}"]
                 psize[at] = 8
                 patches.pop(at + 4, None)
-                L.notes.append(f"Dart {kind} snapshot: distance to its BSS (header word at {at:#x}) re-aimed at the moved data")
+                L.notes.append(f"Dart {kind} snapshot: distance to its BSS (header word at {at:#x}, BSS at {tgt:#x}"
+                               f"{'' if bss else ', found from the writable segment'}) re-aimed at the moved data")
             else:
-                L.notes.append(f"Dart {kind} snapshot: distance to its BSS found {len(hits)} times in the image header; left as it was")
+                L.notes.append(f"Dart {kind} snapshot: distance to its BSS found {len(hits)} times in the image header; left as it was "
+                               f"(exports: {' '.join(sorted(dsyms))[:200]})")
 
         asm += [f".section __TEXT,__{L.tag}_t,regular,pure_instructions", ".p2align 14", f".globl {L.tag}_t", f"{L.tag}_t:"]
         cur = 0
@@ -386,9 +626,19 @@ def main():
         for j, s in enumerate(exps):
             if s.name.startswith("Java_") and s.name not in java_syms:
                 java_syms.add(s.name)
-                asm += [".section __DATA,__const", ".p2align 3", f"{L.tag}_jt{j}: .quad {L.addr(s.value)}",
-                        ".section __TEXT,__lx_jni,regular,pure_instructions", ".p2align 2", f".globl _{s.name}", f"_{s.name}:",
-                        f"  adrp x17, {L.tag}_jt{j}@PAGE", f"  ldr x17, [x17, {L.tag}_jt{j}@PAGEOFF]", "  b ___lxj_native_common"]
+                asm += [".section __DATA,__const", ".p2align 3", f"{L.tag}_jt{j}: .quad {L.addr(s.value)}"]
+                pl = jplans.get(s.name)
+                if pl:   # stack arguments to move into Android's 8-byte slots (struct lxj_plan)
+                    ret, t = pl
+                    asm += [".p2align 2", f"{L.tag}_jp{j}: .byte {ord(ret)}, {len(t)}", f"  .short {(8 * len(t) + 15) & ~15}"] + \
+                           ([f"  .ascii \"{t}\""] if t else [])
+                    counts["jni_repack"] = counts.get("jni_repack", 0) + 1
+                asm += [".section __TEXT,__lx_jni,regular,pure_instructions", ".p2align 2", f".globl _{s.name}", f"_{s.name}:",
+                        f"  adrp x17, {L.tag}_jt{j}@PAGE", f"  ldr x17, [x17, {L.tag}_jt{j}@PAGEOFF]"]
+                asm += [f"  adrp x9, {L.tag}_jp{j}@PAGE", f"  add x9, x9, {L.tag}_jp{j}@PAGEOFF", "  b ___lxj_native_repack"] if pl \
+                    else ["  b ___lxj_native_common"]
+        if counts.get("jni_repack"):
+            L.notes.append(f"Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): {counts['jni_repack']}")
         asm += [".section __TEXT,__cstring,cstring_literals", f'L{L.tag}_name: .asciz "{L.name}"']
         for j, s in enumerate(exps):
             asm.append(f'L{L.tag}_s{j}: .asciz "{s.name}"')

@@ -5,6 +5,7 @@
 // come from the method signature, remembered when the library asked for the method ID.
 #include "lx_shim.h"
 #include <pthread.h>
+#include <stdio.h>
 #include <stdatomic.h>
 #include <stdlib.h>
 #include <string.h>
@@ -121,17 +122,73 @@ struct native { const char *name, *sig; void *fn; };
 extern void *lxj_pool_target[];                // lx_jni.s: thunk i jumps to lxj_pool_target[i] with x0 = wrapper env
 extern char lxj_pool[];                        // thunk i is at lxj_pool + 16 * i
 #define POOL 8192
+extern void *lxj_pool_plan[];                  // lx_jni.s: non-NULL = repack stack arguments (struct lxj_plan)
 static atomic_int pool_next;
-static void *thunk_for(void *fn) {
+static pthread_mutex_t pool_lock = PTHREAD_MUTEX_INITIALIZER;
+
+// Arguments past x7 / v7 go on the stack. Android gives each one an 8-byte slot; Apple packs them by size, and the
+// runtime calls the function the Apple way. A plan lists the stack arguments so ___lxj_native_repack can move them.
+struct lxj_plan { uint8_t ret; uint8_t n; uint16_t bytes; char t[]; };
+static const char *sig_skip(const char *p) {     // past one type in a JNI signature
+  while (*p == '[') p++;
+  if (*p == 'L') { while (*p && *p != ';') p++; if (*p) p++; } else if (*p) p++;
+  return p;
+}
+static struct lxj_plan *plan_for(const char *sig) {
+  if (!sig || *sig != '(') return NULL;
+  char t[256]; int n = 0, ngr = 2, nfp = 0, small = 0;   // x0 = env, x1 = this or class
+  const char *p = sig + 1;
+  while (*p && *p != ')') {
+    char c = *p == '[' || *p == 'L' ? 'L' : *p;
+    p = sig_skip(p);
+    int fp = c == 'F' || c == 'D';
+    if (fp ? nfp < 8 : ngr < 8) { if (fp) nfp++; else ngr++; continue; }
+    if (n < (int)sizeof t) t[n++] = c;
+    if (c != 'J' && c != 'D' && c != 'L') small = 1;
+  }
+  char r = *p == ')' ? p[1] : 'V';
+  int wide = r == 'Z' || r == 'B' || r == 'C' || r == 'S';
+  if (!small && !wide) return NULL;
+  struct lxj_plan *pl = calloc(1, sizeof *pl + n);
+  pl->ret = (uint8_t)r; pl->n = (uint8_t)n; pl->bytes = (uint16_t)((8 * n + 15) & ~15);
+  memcpy(pl->t, t, n);
+  return pl;
+}
+// a = the stack arguments as the runtime laid them out, o = 8-byte slots for the Android function
+void lxj_repack(const struct lxj_plan *pl, const uint8_t *a, uint64_t *o) {
+  size_t off = 0;
+  for (int i = 0; i < pl->n; i++) {
+    switch (pl->t[i]) {
+      case 'Z': o[i] = a[off]; off += 1; break;
+      case 'B': o[i] = (uint64_t)(int64_t)(int8_t)a[off]; off += 1; break;
+      case 'C': { uint16_t v; off = (off + 1) & ~(size_t)1; memcpy(&v, a + off, 2); o[i] = v; off += 2; break; }
+      case 'S': { int16_t v; off = (off + 1) & ~(size_t)1; memcpy(&v, a + off, 2); o[i] = (uint64_t)(int64_t)v; off += 2; break; }
+      case 'I': { int32_t v; off = (off + 3) & ~(size_t)3; memcpy(&v, a + off, 4); o[i] = (uint64_t)(int64_t)v; off += 4; break; }
+      case 'F': { uint32_t v; off = (off + 3) & ~(size_t)3; memcpy(&v, a + off, 4); o[i] = v; off += 4; break; }
+      default: { off = (off + 7) & ~(size_t)7; memcpy(&o[i], a + off, 8); off += 8; break; }
+    }
+  }
+}
+static void *thunk_for(void *fn, const char *sig) {
+  struct lxj_plan *pl = plan_for(sig);
+  pthread_mutex_lock(&pool_lock);
   int n = atomic_load(&pool_next);
-  for (int i = 0; i < n; i++) if (lxj_pool_target[i] == fn) return lxj_pool + 16 * i;
-  int i = atomic_fetch_add(&pool_next, 1);
-  if (i >= POOL) { lx_log(6, "lx-jni", "out of native-method thunks"); return fn; }
-  lxj_pool_target[i] = fn; return lxj_pool + 16 * i;
+  for (int i = 0; i < n; i++) {
+    struct lxj_plan *q = lxj_pool_plan[i];
+    if (lxj_pool_target[i] == fn && (q == pl || (q && pl && q->bytes == pl->bytes && q->ret == pl->ret && q->n == pl->n &&
+                                                  !memcmp(q->t, pl->t, pl->n)))) {
+      pthread_mutex_unlock(&pool_lock); free(pl); return lxj_pool + 16 * i;
+    }
+  }
+  if (n >= POOL) { pthread_mutex_unlock(&pool_lock); lx_log(6, "lx-jni", "out of native-method thunks"); free(pl); return fn; }
+  lxj_pool_plan[n] = pl; lxj_pool_target[n] = fn; atomic_store(&pool_next, n + 1);
+  pthread_mutex_unlock(&pool_lock);
+  if (pl && pl->n) { char b[320]; snprintf(b, sizeof b, "native %.256s: %d stack arguments moved into 8-byte slots", sig, pl->n); lx_log(4, "lx-jni", b); }
+  return lxj_pool + 16 * n;
 }
 static int32_t w_RegisterNatives(void *env, void *cls, const struct native *m, int32_t n) {
   struct native *c = malloc(sizeof *c * (n > 0 ? n : 1));
-  for (int i = 0; i < n; i++) { c[i] = m[i]; c[i].fn = thunk_for(m[i].fn); }
+  for (int i = 0; i < n; i++) { c[i] = m[i]; c[i].fn = thunk_for(m[i].fn, m[i].sig); }
   int32_t r = ((int32_t (*)(JNIEnvR, void *, const struct native *, int32_t))A_FN(215))(REAL(env), cls, c, n);
   free(c); return r;
 }

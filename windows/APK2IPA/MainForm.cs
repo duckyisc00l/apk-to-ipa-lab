@@ -3,126 +3,145 @@ using System.Diagnostics;
 namespace Apk2Ipa;
 
 /// <summary>The window: drop an Android app in, press Convert, get the IPA in a folder. It converts on this PC (the
-/// converter's own small Linux in WSL) or online in the person's own copy of the lab on GitHub.</summary>
+/// converter's own small Linux in WSL) or online in the person's own copy of the lab on GitHub. Two pages: the main
+/// one (status, convert, details, activity) and Settings (GitHub, AI fill-in, the converter on this PC) behind the cog.</summary>
 public sealed class MainForm : Form
 {
     readonly Converter conv = new();
     readonly Settings st = Settings.Load();
     CancellationTokenSource cts;
-    Converter.State state;
+    Converter.State state = (Converter.State)(-1);
     string file;
-    readonly TabControl tabs = new() { Dock = DockStyle.Fill };
     string shots; readonly HashSet<string> shot = new();
+    string busyWords; int pct; string lastIpa; bool failed;
 
-    // Convert tab
-    readonly Label drop = new()
-    {
-        Text = "Drop an Android app here\n(APK, XAPK, APKM, APKS or AAB)", TextAlign = ContentAlignment.MiddleCenter,
-        Dock = DockStyle.Fill, BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 11f), AllowDrop = true,
-    };
-    readonly Button browse = new() { Text = "Choose file…", AutoSize = true };
-    readonly TextBox name = new() { PlaceholderText = "App name (optional: blank uses the file name)", Width = 300 };
-    readonly RadioButton onPc = new() { Text = "On this PC", AutoSize = true, Checked = true };
-    readonly RadioButton online = new() { Text = "Online, in my lab on GitHub", AutoSize = true };
-    readonly TextBox outDir = new() { Width = 330 };
-    readonly Button outPick = new() { Text = "Change…", AutoSize = true };
-    readonly CheckBox quick = new() { Text = "Quick: skip the test run (faster, shorter missing-parts report)", AutoSize = true };
-    readonly ComboBox aiProv = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 110 };
-    readonly TextBox aiModel = new() { Width = 220 };
-    readonly TextBox aiUrl = new() { PlaceholderText = "https://…/v1 (Custom only)", Width = 200 };
-    readonly Button convert = new() { Text = "Convert", AutoSize = true, Font = new Font("Segoe UI", 10f, FontStyle.Bold) };
-    readonly Button stop = new() { Text = "Stop", AutoSize = true, Enabled = false };
-    readonly Button openOut = new() { Text = "Open IPA folder", AutoSize = true };
-    readonly ProgressBar bar = new() { Dock = DockStyle.Fill };
-    readonly Label step = new() { AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
-    readonly TextBox log = new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, Dock = DockStyle.Fill, Font = new Font("Consolas", 9f), WordWrap = false };
+    // Main page
+    readonly Btn cog = new(null, Btn.Kinds.Icon, "") { AccessibleName = "Settings" };
+    readonly StatusOrb orb = new();
+    readonly Info info = new() { Text = "Checking the converter…" };
+    readonly Btn setup = new("Set up converter", Btn.Kinds.Secondary, "");
+    readonly Btn wslOn = new("Turn on WSL", Btn.Kinds.Secondary, "");
+    readonly Row setupRow;
+    readonly DropZone drop = new();
+    readonly TextBox name = new() { PlaceholderText = "App name (optional: blank uses the file name)" };
+    readonly Segmented where = new("On this PC", "Online, in my lab");
+    readonly Toggle quick = new("Quick: skip the test run (faster, shorter missing-parts report)");
+    readonly Btn convert = new("Convert", Btn.Kinds.Primary);
+    readonly Detail dOut = new("", "IPAs are saved in") { Clickable = true };
+    readonly Detail dConv = new("", "Converter");
+    readonly Detail dLab = new("", "GitHub lab") { Clickable = true };
+    readonly Detail dAi = new("", "AI fill-in") { Clickable = true };
+    readonly Btn openOut = new("Open IPA folder", Btn.Kinds.Secondary, "");
+    readonly TextBox log = new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, WordWrap = true };
 
-    // Keys and GitHub tab
-    readonly TextBox repo = new() { PlaceholderText = "owner/apk-to-ipa-lab (blank: your own copy, found when you sign in)", Width = 380 };
-    readonly TextBox token = new() { UseSystemPasswordChar = true, PlaceholderText = "GitHub token (repo + workflow)", Width = 380 };
-    readonly Button makeToken = new() { Text = "Make a token on GitHub", AutoSize = true };
-    readonly Button signIn = new() { Text = "Sign in", AutoSize = true };
-    readonly Button signOut = new() { Text = "Sign out", AutoSize = true };
-    readonly Label who = new() { AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
-    readonly TextBox aiKey = new() { UseSystemPasswordChar = true, PlaceholderText = "AI API key", Width = 380 };
-    readonly CheckBox remember = new() { Text = "Remember it on this PC (encrypted for your Windows account) for converting here", AutoSize = true };
-    readonly Button keyToLab = new() { Text = "Save key to my lab on GitHub", AutoSize = true };
-    readonly Button keyFromLab = new() { Text = "Remove it from my lab", AutoSize = true };
-    readonly Label labKey = new() { AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
+    // Settings page
+    readonly Btn back = new(null, Btn.Kinds.Icon, "") { AccessibleName = "Back" };
+    readonly TextBox repo = new() { PlaceholderText = "owner/apk-to-ipa-lab (blank: your own copy, found when you sign in)" };
+    readonly TextBox token = new() { UseSystemPasswordChar = true, PlaceholderText = "GitHub token (repo + workflow)" };
+    readonly Btn makeToken = new("Make a token on GitHub", Btn.Kinds.Secondary, "");
+    readonly Btn signIn = new("Sign in", Btn.Kinds.Secondary);
+    readonly Btn signOut = new("Sign out", Btn.Kinds.Secondary);
+    readonly Info who = new() { Glyph = "" };
+    readonly ComboBox aiProv = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 180, FlatStyle = FlatStyle.Flat };
+    readonly TextBox aiModel = new();
+    readonly TextBox aiUrl = new() { PlaceholderText = "https://…/v1 (Custom only)" };
+    readonly TextBox aiKey = new() { UseSystemPasswordChar = true, PlaceholderText = "AI API key" };
+    readonly Toggle remember = new("Remember the key on this PC (encrypted)");
+    readonly Btn keyToLab = new("Save key to my lab", Btn.Kinds.Secondary, "");
+    readonly Btn keyFromLab = new("Remove it from my lab", Btn.Kinds.Secondary);
+    readonly Info labKey = new() { Glyph = "" };
+    readonly Info pcStatus = new() { Glyph = "" };
+    readonly Btn update = new("Update translator", Btn.Kinds.Secondary, "");
+    readonly Btn remove = new("Remove converter", Btn.Kinds.Secondary, "");
+    readonly TextBox outDir = new();
+    readonly Btn outPick = new("Change…", Btn.Kinds.Secondary);
 
-    // This PC tab
-    readonly Label status = new() { AutoSize = true, Font = new Font("Segoe UI", 10f, FontStyle.Bold), Padding = new Padding(0, 6, 0, 0) };
-    readonly Button setup = new() { Text = "Set up converter", AutoSize = true };
-    readonly Button wslOn = new() { Text = "Turn on WSL", AutoSize = true };
-    readonly Button update = new() { Text = "Update translator", AutoSize = true };
-    readonly Button remove = new() { Text = "Remove converter", AutoSize = true };
-
+    readonly Page main, settings;
     static readonly string[] Provs = { "Off", "Claude", "OpenAI", "Gemini", "OpenRouter", "Custom" };
+    bool Online => where.Selected == 1;
 
     public MainForm()
     {
         Text = "APK to IPA";
         try { Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath); } catch { }
-        Width = 800; Height = 780; MinimumSize = new Size(680, 620); Font = new Font("Segoe UI", 9f);
+        Width = 1040; Height = 790; MinimumSize = new Size(620, 600); Font = Theme.Body;
+        BackColor = Theme.Bg; ForeColor = Theme.Text;
 
-        Controls.Add(tabs);
+        // ---- main page ----
+        setupRow = new Row(setup, wslOn);
+        var statusCard = new Card("Current status")
+            .Add(orb, true).Add(new Divider(), true, 12).Add(info, true, 12).Add(setupRow, true, 10);
+        var convertCard = new Card("Convert", "Turn an Android app into an iPhone app.")
+            .Add(drop, true).Add(new Field(name), true, 12).Add(where, true, 12).Add(quick, true, 10).Add(convert, true, 16);
+        var detailsCard = new Card("Details", "Where things go and what's switched on.")
+            .Add(new Divider(), true, 0).Add(dOut, true, 8).Add(dConv, true, 0).Add(dLab, true, 0).Add(dAi, true, 0).Add(new Row(openOut), true, 10);
+        var logField = new Field(log, 300, 90) { Padding = new Padding(12, 10, 6, 10) };
+        var activityCard = new Card("Activity", "What the converter is doing, line by line.") { Fill = true }.Add(logField, true, 12);
+        activityCard.Grow = logField;
+        main = new Page("APK to IPA", cog);
+        main.AddLeft(statusCard, detailsCard); main.AddRight(convertCard, activityCard);
+        main.OneColumn(statusCard, convertCard, detailsCard, activityCard);
 
-        var t1 = Tab(tabs, "Convert");
-        Row(t1, drop, 96);
-        Row(t1, Flow(browse, Lbl("Name:"), name));
-        Row(t1, Flow(Lbl("Convert:"), onPc, online));
-        Row(t1, Flow(Lbl("Save IPAs in:"), outDir, outPick));
-        Row(t1, Flow(quick));
-        Row(t1, Flow(Lbl("AI fill-in:"), aiProv, aiModel, aiUrl));
-        Row(t1, Flow(convert, stop, openOut, step));
-        Row(t1, bar, 22);
-        t1.Controls.Add(log); t1.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        // ---- settings page ----
+        aiProv.BackColor = Theme.Field; aiProv.ForeColor = Theme.Text; aiProv.Font = Theme.Body;
+        var gitCard = new Card("GitHub", "Your own copy of the lab, for converting online.")
+            .Add(Cap("Lab"), false, 4).Add(new Field(repo), true, 4).Add(Cap("Token"), false, 10).Add(new Field(token), true, 4)
+            .Add(new Row(makeToken, signIn, signOut), true, 12).Add(who, true, 4)
+            .Add(Note("The token needs the repo and workflow permissions; \"Make a token on GitHub\" opens the page with both ticked. It is kept encrypted on this PC and only sent to GitHub."), true, 10);
+        var aiCard = new Card("AI fill-in", "Optional: an AI fills in the parts the translator can't.")
+            .Add(Cap("Provider"), false, 4).Add(aiProv, false, 4).Add(Cap("Model"), false, 10).Add(new Field(aiModel), true, 4)
+            .Add(Cap("Address (Custom only)"), false, 10).Add(new Field(aiUrl), true, 4).Add(Cap("Your API key"), false, 10).Add(new Field(aiKey), true, 4)
+            .Add(remember, true, 10).Add(new Row(keyToLab, keyFromLab), true, 10).Add(labKey, true, 4)
+            .Add(Note("On this PC the key goes only to the AI step of the conversion. For online conversions it has to be in your lab: \"Save key to my lab\" locks it on this PC with your lab's own key, so GitHub only ever stores the locked value (as the AI_API_KEY secret)."), true, 10);
+        var pcCard = new Card("Converter on this PC", "Its own small Linux (WSL), set up once.")
+            .Add(pcStatus, true, 4).Add(new Row(update, remove), true, 12)
+            .Add(Note("Converting on this PC uses its own small Linux (WSL, Ubuntu 24.04, named APK2IPA) with the lab's translator and tools in it: about 1.3 GB. It doesn't touch any Linux you already have. Windows on Intel or AMD (x64) only."), true, 10);
+        var outCard = new Card("Saving", "Where finished IPAs and their reports go.")
+            .Add(new Row(new Field(outDir, 340), outPick), true, 4);
+        settings = new Page("Settings", null, back) { Visible = false };
+        settings.AddLeft(gitCard, pcCard); settings.AddRight(aiCard, outCard);
+        settings.OneColumn(gitCard, aiCard, pcCard, outCard);
 
-        var t2 = Tab(tabs, "Keys and GitHub");
-        Row(t2, Head("GitHub: your own copy of the lab, for converting online and keeping your AI key there"));
-        Row(t2, Flow(Lbl("Lab:"), repo));
-        Row(t2, Flow(Lbl("Token:"), token));
-        Row(t2, Flow(makeToken, signIn, signOut, who));
-        Row(t2, Note("The token needs the repo and workflow permissions; \"Make a token on GitHub\" opens the page with both ticked. It is kept encrypted on this PC and only sent to GitHub."));
-        Row(t2, Head("Your AI key (for the optional AI fill-in)"));
-        Row(t2, Flow(Lbl("Key:"), aiKey));
-        Row(t2, Flow(remember));
-        Row(t2, Flow(keyToLab, keyFromLab, labKey));
-        Row(t2, Note("On this PC the key goes only to the AI step of the conversion. For online conversions it has to be in your lab: \"Save key to my lab\" locks it on this PC with your lab's own key, so GitHub only ever stores the locked value (as the AI_API_KEY secret)."));
-        t2.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-
-        var t3 = Tab(tabs, "Converter on this PC");
-        Row(t3, Flow(status));
-        Row(t3, Flow(setup, wslOn, update, remove));
-        Row(t3, Note("Converting on this PC uses its own small Linux (WSL, Ubuntu 24.04, named APK2IPA) with the lab's translator and tools in it: about 1.3 GB, set up once. It doesn't touch any Linux you already have. Windows on Intel or AMD (x64) only."));
-        t3.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        Controls.Add(settings); Controls.Add(main);
 
         aiProv.Items.AddRange(Provs);
         LoadAi();
         outDir.Text = st.ResolvedOutDir;
         quick.Checked = st.Quick;
-        online.Checked = st.Online; onPc.Checked = !st.Online;
+        where.Selected = st.Online ? 1 : 0;
         remember.Checked = !string.IsNullOrEmpty(st.AiKeyProtected);
         aiKey.Text = st.GetKey();
         repo.Text = st.Repo ?? "";
         token.Text = st.GetToken();
         who.Text = string.IsNullOrEmpty(st.Login) ? "Not signed in" : $"Signed in as {st.Login} · lab {st.Repo}";
-        aiProv.SelectedIndexChanged += (_, _) => AiFields();
-        onPc.CheckedChanged += (_, _) => Buttons();
+        aiProv.SelectedIndexChanged += (_, _) => { AiFields(); Details(); };
+        aiModel.TextChanged += (_, _) => Details();
+        where.Changed += (_, _) => { Buttons(); ShowStatus(); };
+        outDir.TextChanged += (_, _) => Details();
         AiFields();
 
-        drop.DragEnter += (_, e) => e.Effect = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
-        drop.DragDrop += (_, e) => { if (e.Data.GetData(DataFormats.FileDrop) is string[] f && f.Length > 0) Pick(f[0]); };
-        drop.Click += (_, _) => Browse();
-        browse.Click += (_, _) => Browse();
-        outPick.Click += (_, _) => { using var d = new FolderBrowserDialog { SelectedPath = outDir.Text }; if (d.ShowDialog(this) == DialogResult.OK) outDir.Text = d.SelectedPath; };
-        openOut.Click += (_, _) => { Directory.CreateDirectory(outDir.Text); Process.Start(new ProcessStartInfo("explorer.exe", outDir.Text) { UseShellExecute = true }); };
-        setup.Click += async (_, _) => { tabs.SelectedIndex = 0; await Busy(async ct => { await conv.SetUpAsync(ct); }); };
-        update.Click += async (_, _) => { tabs.SelectedIndex = 0; await Busy(async ct => { await conv.UpdateAsync(ct); }); };
+        drop.DragEnter += (_, e) => { bool ok = e.Data.GetDataPresent(DataFormats.FileDrop); e.Effect = ok ? DragDropEffects.Copy : DragDropEffects.None; drop.Hover(ok); };
+        drop.DragLeave += (_, _) => drop.Hover(false);
+        drop.DragDrop += (_, e) => { drop.Hover(false); if (e.Data.GetData(DataFormats.FileDrop) is string[] f && f.Length > 0) Pick(f[0]); };
+        drop.Click += (_, _) => { if (cts == null) Browse(); };
+        cog.Click += (_, _) => ShowSettings(true);
+        back.Click += (_, _) => ShowSettings(false);
+        dLab.Click += (_, _) => ShowSettings(true);
+        dAi.Click += (_, _) => ShowSettings(true);
+        dOut.Click += (_, _) => PickFolder();
+        outPick.Click += (_, _) => PickFolder();
+        openOut.Click += (_, _) =>
+        {
+            Directory.CreateDirectory(outDir.Text);
+            if (lastIpa != null && File.Exists(lastIpa)) Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + lastIpa + "\"") { UseShellExecute = true });
+            else Process.Start(new ProcessStartInfo("explorer.exe", outDir.Text) { UseShellExecute = true });
+        };
+        setup.Click += async (_, _) => { ShowSettings(false); await Busy("Setting up", async ct => { await conv.SetUpAsync(ct); }); };
+        update.Click += async (_, _) => { ShowSettings(false); await Busy("Updating", async ct => { await conv.UpdateAsync(ct); }); };
         remove.Click += async (_, _) =>
         {
             if (MessageBox.Show(this, "Delete the converter's Linux (APK2IPA) and everything in it? Your IPAs stay where they are.", "APK to IPA", MessageBoxButtons.YesNo) == DialogResult.Yes)
-                await Busy(async _ => { await conv.RemoveAsync(); });
+                await Busy("Removing", async _ => { await conv.RemoveAsync(); });
         };
         wslOn.Click += (_, _) =>
         {
@@ -133,44 +152,87 @@ public sealed class MainForm : Form
         };
         makeToken.Click += (_, _) => Process.Start(new ProcessStartInfo(GitHubLab.TokenPage) { UseShellExecute = true });
         signIn.Click += async (_, _) => await SignIn();
-        signOut.Click += (_, _) => { st.SetToken(null); st.Login = null; token.Text = ""; who.Text = "Not signed in"; labKey.Text = ""; SaveSettings(); };
+        signOut.Click += (_, _) => { st.SetToken(null); st.Login = null; token.Text = ""; who.Text = "Not signed in"; labKey.Text = ""; SaveSettings(); Details(); ShowStatus(); };
         keyToLab.Click += async (_, _) => await LabKey(save: true);
         keyFromLab.Click += async (_, _) => await LabKey(save: false);
-        convert.Click += async (_, _) => await Convert();
-        stop.Click += (_, _) => cts?.Cancel();
+        convert.Click += async (_, _) => { if (cts != null) cts.Cancel(); else await Convert(); };
         FormClosing += (_, _) => SaveSettings();
 
         conv.Line += Log;
-        conv.Progress += (p, s) => Ui(() => { bar.Value = Math.Clamp(p, 0, 100); step.Text = s; });
+        conv.Progress += (p, s) => Ui(() => Prog(p, s));
+        Details(); Buttons(); ShowStatus();
         Shown += async (_, _) =>
         {
-            await RefreshState(); if (state != Converter.State.Ready && !st.Online) tabs.SelectedIndex = 2;
+            await RefreshState();
             string demo = Environment.GetEnvironmentVariable("APK2IPA_DEMO");
             if (!string.IsNullOrEmpty(demo)) await Demo(demo, Environment.GetEnvironmentVariable("APK2IPA_SHOTS") ?? "shots");
         };
     }
 
-    static TableLayoutPanel Tab(TabControl tabs, string title)
-    {
-        var page = new TabPage(title);
-        var t = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new Padding(8) };
-        page.Controls.Add(t); tabs.TabPages.Add(page); return t;
-    }
-    static Label Lbl(string t) => new() { Text = t, AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
-    static Label Head(string t) => new() { Text = t, AutoSize = true, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), Padding = new Padding(0, 10, 0, 2) };
-    static Label Note(string t) => new() { Text = t, AutoSize = true, MaximumSize = new Size(720, 0), ForeColor = SystemColors.GrayText, Padding = new Padding(0, 2, 0, 4) };
-    static FlowLayoutPanel Flow(params Control[] c)
-    {
-        var f = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = true, FlowDirection = FlowDirection.LeftToRight };
-        f.Controls.AddRange(c); return f;
-    }
-    static void Row(TableLayoutPanel t, Control c, int height = 0)
-    {
-        t.Controls.Add(c);
-        t.RowStyles.Add(height > 0 ? new RowStyle(SizeType.Absolute, height) : new RowStyle(SizeType.AutoSize));
-    }
+    protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); Theme.TitleBar(Handle); }
+
+    static Label Cap(string t) => new() { Text = t, AutoSize = true, Font = Theme.Small, ForeColor = Theme.Sub };
+    static Label Note(string t) => new() { Text = t, AutoSize = true, Font = Theme.Small, ForeColor = Theme.Sub };
     void Ui(Action a) { if (IsDisposed) return; if (InvokeRequired) BeginInvoke(a); else a(); }
     void Log(string s) => Ui(() => log.AppendText(s + Environment.NewLine));
+
+    void ShowSettings(bool on)
+    {
+        settings.Visible = on; main.Visible = !on;
+        (on ? settings : main).Relayout();
+    }
+
+    void PickFolder()
+    {
+        using var d = new FolderBrowserDialog { SelectedPath = outDir.Text };
+        if (d.ShowDialog(this) == DialogResult.OK) outDir.Text = d.SelectedPath;
+    }
+
+    /// <summary>Progress from the converter or the online run: the ring fills and the line under it says the step.</summary>
+    void Prog(int p, string s)
+    {
+        pct = Math.Clamp(p, 0, 100);
+        if (!string.IsNullOrEmpty(s)) info.Text = s;
+        ShowStatus();
+    }
+
+    /// <summary>The big status light and its line, from what's going on now.</summary>
+    void ShowStatus()
+    {
+        if (cts != null) { orb.Show(StatusOrb.Looks.Busy, busyWords ?? "Working", pct); return; }
+        if (failed) { orb.Show(StatusOrb.Looks.Failed, "Didn't finish"); return; }
+        if (lastIpa != null) { orb.Show(StatusOrb.Looks.Done, "Done"); info.Text = "Saved " + Path.GetFileName(lastIpa) + " (unsigned: install it with SideStore, AltStore, LiveContainer or TrollStore)"; return; }
+        if (Online)
+        {
+            bool signed = !string.IsNullOrEmpty(st.Login);
+            orb.Show(signed ? StatusOrb.Looks.Ready : StatusOrb.Looks.Needs, signed ? "Ready to convert" : "Sign in to GitHub");
+            info.Text = signed ? $"Converts online in {st.Repo}" : "Converting online needs your lab: open Settings (the cog) and sign in";
+            return;
+        }
+        switch (state)
+        {
+            case Converter.State.Ready: orb.Show(StatusOrb.Looks.Ready, "Ready to convert"); info.Text = "Converter ready on this PC"; break;
+            case Converter.State.NotSetUp: orb.Show(StatusOrb.Looks.Needs, "Set up needed"); info.Text = "The converter needs finishing: press Set up converter"; break;
+            case Converter.State.NoDistro: orb.Show(StatusOrb.Looks.Needs, "Set up needed"); info.Text = "First time: press Set up converter (downloads about 1.3 GB, once)"; break;
+            case Converter.State.NoWsl: orb.Show(StatusOrb.Looks.Needs, "WSL is off"); info.Text = "Press Turn on WSL, restart Windows, then Set up converter"; break;
+            default: orb.Show(StatusOrb.Looks.Checking, "Checking…"); info.Text = "Checking the converter…"; break;
+        }
+    }
+
+    void Details()
+    {
+        dOut.Set(outDir.Text);
+        dConv.Set(state switch
+        {
+            Converter.State.Ready => "Ready on this PC",
+            Converter.State.NotSetUp or Converter.State.NoDistro => "Not set up yet",
+            Converter.State.NoWsl => "Needs WSL turned on",
+            _ => "Checking…",
+        });
+        dLab.Set(string.IsNullOrEmpty(st.Login) ? "Not signed in" : st.Repo);
+        string m = aiModel.Text.Trim();
+        dAi.Set(aiProv.SelectedIndex <= 0 ? "Off" : Provs[aiProv.SelectedIndex] + (m == "" ? "" : " · " + m));
+    }
 
     void LoadAi()
     {
@@ -213,7 +275,7 @@ public sealed class MainForm : Form
 
     void SaveSettings()
     {
-        st.OutDir = outDir.Text; st.Quick = quick.Checked; st.Online = online.Checked;
+        st.OutDir = outDir.Text; st.Quick = quick.Checked; st.Online = Online;
         string spec = AiSpec(out _); if (spec != null) st.AiSpec = spec;
         st.SetKey(remember.Checked ? aiKey.Text.Trim() : null);
         try { st.Save(); } catch { }
@@ -227,44 +289,49 @@ public sealed class MainForm : Form
 
     void Pick(string f)
     {
-        file = f; drop.Text = Path.GetFileName(f) + "\n(drop another to change)";
+        file = f; lastIpa = null; failed = false;
+        long size = 0; try { size = new FileInfo(f).Length; } catch { }
+        drop.Show(Path.GetFileName(f), (size >= 1048576 ? $"{size / 1048576.0:0.0} MB  ·  " : size > 0 ? $"{Math.Max(1, size / 1024)} KB  ·  " : "") + "drop another or click to change", true);
         name.PlaceholderText = "App name (blank: " + Path.GetFileNameWithoutExtension(f) + ")";
-        Buttons();
+        Buttons(); ShowStatus();
     }
 
     async Task RefreshState()
     {
-        status.Text = "Checking the converter…"; setup.Visible = wslOn.Visible = update.Visible = remove.Visible = false;
+        pcStatus.Text = "Checking the converter…";
         state = await conv.CheckAsync();
-        status.Text = state switch
+        pcStatus.Text = state switch
         {
             Converter.State.Ready => "Converter ready on this PC",
-            Converter.State.NotSetUp => "Converter needs finishing: press Set up converter",
-            Converter.State.NoDistro => "First time: press Set up converter (downloads about 1.3 GB, once)",
-            _ => "WSL isn't on: press Turn on WSL, restart Windows, then Set up converter",
+            Converter.State.NotSetUp => "Converter needs finishing: press Set up converter on the main page",
+            Converter.State.NoDistro => "Not set up yet: press Set up converter on the main page",
+            _ => "WSL isn't on: press Turn on WSL on the main page",
         };
-        Buttons();
+        Buttons(); Details(); ShowStatus();
     }
 
     void Buttons()
     {
         bool idle = cts == null;
-        setup.Visible = state is Converter.State.NoDistro or Converter.State.NotSetUp || conv.WslOff;
-        wslOn.Visible = state == Converter.State.NoWsl || conv.WslOff;
-        update.Visible = state == Converter.State.Ready;
-        remove.Visible = state is Converter.State.Ready or Converter.State.NotSetUp;
+        bool needSetup = state is Converter.State.NoDistro or Converter.State.NotSetUp || conv.WslOff;
+        bool needWsl = state == Converter.State.NoWsl || conv.WslOff;
+        Card.Show(setup, needSetup); Card.Show(wslOn, needWsl);
+        Card.Show(setupRow, (needSetup || needWsl) && idle);
+        Card.Show(update, state == Converter.State.Ready);
+        Card.Show(remove, state is Converter.State.Ready or Converter.State.NotSetUp);
         setup.Enabled = update.Enabled = wslOn.Enabled = remove.Enabled = signIn.Enabled = keyToLab.Enabled = keyFromLab.Enabled = idle;
-        quick.Enabled = onPc.Checked;
-        convert.Enabled = idle && file != null && (online.Checked || state == Converter.State.Ready);
-        stop.Enabled = !idle;
+        quick.Enabled = !Online && idle; where.Enabled = idle; drop.Enabled = idle;
+        if (idle) { convert.Kind = Btn.Kinds.Primary; convert.Text = "Convert"; convert.Enabled = file != null && (Online || state == Converter.State.Ready); }
+        else { convert.Kind = Btn.Kinds.Danger; convert.Text = "Stop"; convert.Enabled = true; }
+        main.Relayout(); settings.Relayout();
     }
 
-    async Task Busy(Func<CancellationToken, Task> work)
+    async Task Busy(string words, Func<CancellationToken, Task> work)
     {
-        cts = new CancellationTokenSource(); Buttons(); bar.Value = 0;
+        cts = new CancellationTokenSource(); busyWords = words; pct = 0; failed = false; Buttons(); ShowStatus();
         try { await work(cts.Token); }
-        catch (OperationCanceledException) { Log("Stopped."); }
-        catch (Exception e) { Log("Error: " + e.Message); }
+        catch (OperationCanceledException) { Log("Stopped."); info.Text = "Stopped"; }
+        catch (Exception e) { Log("Error: " + e.Message); info.Text = "Error: " + e.Message; failed = true; }
         finally { cts = null; await RefreshState(); }
     }
 
@@ -282,6 +349,7 @@ public sealed class MainForm : Form
             who.Text = $"Signed in as {gh.Login} · lab {gh.Repo}";
             var k = await gh.AiKeyUpdatedAsync();
             labKey.Text = k == null ? "No AI key in your lab" : $"AI key in your lab (set {k:yyyy-MM-dd})";
+            Details(); ShowStatus();
             return gh;
         }
         catch (Exception e) { who.Text = "Not signed in"; if (!quiet) MessageBox.Show(this, e.Message, "APK to IPA"); else Log(e.Message); return null; }
@@ -303,24 +371,27 @@ public sealed class MainForm : Form
     {
         string spec = AiSpec(out string problem);
         if (spec == null) { MessageBox.Show(this, problem, "APK to IPA"); return; }
-        if (onPc.Checked && spec != "off" && !spec.StartsWith("custom:") && aiKey.Text.Trim() == "")
+        if (!Online && spec != "off" && !spec.StartsWith("custom:") && aiKey.Text.Trim() == "")
         {
-            MessageBox.Show(this, "The AI fill-in needs your API key for " + Provs[aiProv.SelectedIndex] + " (Keys and GitHub tab), or set it to Off.", "APK to IPA"); return;
+            MessageBox.Show(this, "The AI fill-in needs your API key for " + Provs[aiProv.SelectedIndex] + " (Settings, the cog at the top), or set it to Off.", "APK to IPA"); return;
         }
         SaveSettings();
-        log.Clear();
-        if (online.Checked) { await ConvertOnline(spec); return; }
+        log.Clear(); lastIpa = null;
+        if (Online) { await ConvertOnline(spec); return; }
         Converter.Result r = null;
-        await Busy(async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), spec, aiKey.Text.Trim(), quick.Checked, ct); });
+        await Busy("Converting", async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), spec, aiKey.Text.Trim(), quick.Checked, ct); });
         if (r == null) return;
         if (r.ExitCode == 0 && r.Ipa != null) Finished(r.Ipa);
         else if (r.Online != null)
         {
             if (MessageBox.Show(this, "This app can't be converted on this PC yet: " + r.Online + "\n\nSend it to your lab on GitHub to convert it online?", "APK to IPA", MessageBoxButtons.YesNo) == DialogResult.Yes)
-            { online.Checked = true; await ConvertOnline(spec); }
+            { where.Selected = 1; await ConvertOnline(spec); }
         }
         else if (r.ExitCode != -2)
-            MessageBox.Show(this, "The conversion didn't finish. The log below, and the -log.txt file in the IPA folder, say where it stopped.", "APK to IPA");
+        {
+            failed = true; ShowStatus();
+            info.Text = "The conversion didn't finish: the Activity box and the -log.txt file in the IPA folder say where it stopped";
+        }
     }
 
     async Task ConvertOnline(string spec)
@@ -328,11 +399,11 @@ public sealed class MainForm : Form
         var gh = await SignIn();
         if (gh == null) return;
         if (spec != "off" && await gh.AiKeyUpdatedAsync() == null)
-            Log($"Note: your lab {gh.Repo} has no AI key yet, so the AI fill-in will be skipped (Keys and GitHub: Save key to my lab).");
+            Log($"Note: your lab {gh.Repo} has no AI key yet, so the AI fill-in will be skipped (Settings: Save key to my lab).");
         string ipa = null;
-        await Busy(async ct =>
+        await Busy("Converting online", async ct =>
         {
-            step.Text = "Sending " + Path.GetFileName(file) + " to " + gh.Repo; bar.Value = 5;
+            Prog(5, "Sending " + Path.GetFileName(file) + " to " + gh.Repo);
             string sent = await gh.UploadAsync(file);
             Log($"Sent to {gh.Repo}'s inbox as {sent}");
             long id = await gh.StartAsync(sent, name.Text.Trim(), spec);
@@ -344,21 +415,20 @@ public sealed class MainForm : Form
                 await Task.Delay(TimeSpan.FromSeconds(20), ct);
                 s = await gh.StatusAsync(id);
                 int mins = (int)(DateTime.Now - t0).TotalMinutes;
-                step.Text = $"Converting online ({mins} min so far; usually 5 to 30)";
-                bar.Value = Math.Min(90, 10 + mins * 3);
+                Prog(Math.Min(90, 10 + mins * 3), $"Converting online ({mins} min so far; usually 5 to 30)");
                 if (s.Jobs != lastJobs) { Log(s.Jobs); lastJobs = s.Jobs; }
             }
-            if (!s.Ok) { Log("No IPA: " + s.Why + "\n" + s.Url); step.Text = "No IPA"; return; }
-            step.Text = "Downloading the IPA"; bar.Value = 95;
+            if (!s.Ok) { Log("No IPA: " + s.Why + "\n" + s.Url); info.Text = "No IPA: " + s.Why; failed = true; return; }
+            Prog(95, "Downloading the IPA");
             ipa = await gh.DownloadAsync(s.Tag, outDir.Text);
-            Log("Saved " + ipa); bar.Value = 100;
+            Log("Saved " + ipa); Prog(100, "Saved");
         });
         if (ipa != null) Finished(ipa);
     }
 
     void Finished(string ipa)
     {
-        step.Text = "Done: " + Path.GetFileName(ipa);
+        lastIpa = ipa; failed = false; ShowStatus();
         if (shots != null) return;
         if (MessageBox.Show(this, Path.GetFileName(ipa) + " is ready (unsigned: install it with SideStore, AltStore, LiveContainer or TrollStore).\n\nOpen the folder?",
                 "APK to IPA", MessageBoxButtons.YesNo) == DialogResult.Yes)
@@ -394,28 +464,25 @@ public sealed class MainForm : Form
 
     async Task Demo(string app, string dir)
     {
-        shots = dir; StartPosition = FormStartPosition.Manual; Location = new Point(40, 40); Activate();
+        shots = dir; StartPosition = FormStartPosition.Manual; Location = new Point(10, 10); Activate();
         await Task.Delay(1500);
         Shot("1-first-launch");
-        conv.Progress += (p, s) =>
+        conv.Progress += (p, s) => Ui(() =>
         {
-            if (tabs.SelectedIndex != 0) return;
+            if (!main.Visible) return;
             if (cts != null && file == null && p >= 50) Shot("2-setting-up");
             if (cts != null && file != null && p >= 35) Shot("5-converting");
-        };
+        });
         if (state != Converter.State.Ready)
-        {
-            tabs.SelectedIndex = 0;
-            await Busy(async ct => { await conv.SetUpAsync(ct); });
-        }
-        tabs.SelectedIndex = 2; await Task.Delay(800); Shot("3-converter-ready");
-        tabs.SelectedIndex = 0; Pick(app); name.Text = Path.GetFileNameWithoutExtension(app); await Task.Delay(800); Shot("4-app-chosen");
+            await Busy("Setting up", async ct => { await conv.SetUpAsync(ct); });
+        await Task.Delay(800); Shot("3-converter-ready");
+        Pick(app); name.Text = Path.GetFileNameWithoutExtension(app); await Task.Delay(800); Shot("4-app-chosen");
         Converter.Result r = null;
         log.Clear();
-        await Busy(async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), "off", "", quick.Checked, ct); });
+        await Busy("Converting", async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), "off", "", quick.Checked, ct); });
         if (r?.Ipa != null) Finished(r.Ipa);
         await Task.Delay(800); Shot("6-done");
-        tabs.SelectedIndex = 1; await Task.Delay(800); Shot("7-keys-and-github");
+        ShowSettings(true); await Task.Delay(800); Shot("7-settings");
         Environment.ExitCode = r?.ExitCode ?? 1;
         Close();
     }

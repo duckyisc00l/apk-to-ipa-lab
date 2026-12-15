@@ -6,12 +6,13 @@
 #                             System.loadLibrary("<name>") succeeds (lab.natives.Lx.start runs JNI_OnLoad)
 #   OUT/libs.xml              <lib> lines for robovm.xml, pointing at OUT/current/ (link it to the arch being built)
 #   OUT/translate.txt         what the translator did, per library
+# LX_JAR (optional): the app's classes, so Java_* functions with arguments on the stack get them where Android puts them
 set -euo pipefail
 OUT="$1"; shift
 HERE="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 sh "$HERE/shim/mknames.sh" "$OUT/names" > /dev/null
-python3 -I "$HERE/translate.py" "$OUT/tr" --shim-names "$OUT/names/names.txt" --passthrough "$OUT/names/passthrough.txt" "$@" > "$OUT/translate.txt"
+python3 -I "$HERE/translate.py" "$OUT/tr" --shim-names "$OUT/names/names.txt" --passthrough "$OUT/names/passthrough.txt" ${LX_JAR:+--jar "$LX_JAR"} "$@" > "$OUT/translate.txt"
 NAMES=""; for so in "$@"; do n="$(basename "$so" .so)"; NAMES="$NAMES ${n#lib}"; done
 for arch in arm64 arm64-simulator; do
   case "$arch" in

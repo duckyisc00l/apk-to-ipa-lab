@@ -84,12 +84,12 @@ static int oflags_back(int d) {
   if (d & O_NONBLOCK) f |= 0x800; if (d & O_APPEND) f |= 0x400; if (d & O_CREAT) f |= 0x40;
   if (d & O_TRUNC) f |= 0x200;    if (d & O_EXCL) f |= 0x80;     return f;
 }
-int lxv_open(uint64_t *r, struct lx_va *ap) { (void)ap; int fd = open((const char *)r[0], oflags((int)r[1]), (int)r[2]); FAILS(fd); return fd; }
+int lxv_open(uint64_t *r, struct lx_va *ap) { (void)ap; char b[1024]; int fd = open(lx_path((const char *)r[0], b, sizeof b), oflags((int)r[1]), (int)r[2]); FAILS(fd); return fd; }
 int lxv_openat(uint64_t *r, struct lx_va *ap) {
   (void)ap; int dfd = (int)r[0] == -100 ? AT_FDCWD : (int)r[0];
-  int fd = openat(dfd, (const char *)r[1], oflags((int)r[2]), (int)r[3]); FAILS(fd); return fd; }
-LXS(int, __open_2, const char *p, int f) { int fd = open(p, oflags(f)); FAILS(fd); return fd; }
-LXS(int, __openat_2, int dfd, const char *p, int f) { int fd = openat(dfd == -100 ? AT_FDCWD : dfd, p, oflags(f)); FAILS(fd); return fd; }
+  char b[1024]; int fd = openat(dfd, lx_path((const char *)r[1], b, sizeof b), oflags((int)r[2]), (int)r[3]); FAILS(fd); return fd; }
+LXS(int, __open_2, const char *p, int f) { char b[1024]; int fd = open(lx_path(p, b, sizeof b), oflags(f)); FAILS(fd); return fd; }
+LXS(int, __openat_2, int dfd, const char *p, int f) { char b[1024]; int fd = openat(dfd == -100 ? AT_FDCWD : dfd, lx_path(p, b, sizeof b), oflags(f)); FAILS(fd); return fd; }
 LXS(int, creat, const char *p, mode_t m) { int fd = creat(p, m); FAILS(fd); return fd; }
 int lxv_fcntl(uint64_t *r, struct lx_va *ap) {
   (void)ap; int fd = (int)r[0], cmd = (int)r[1]; long a = (long)r[2], res;
@@ -216,19 +216,35 @@ LXS(int, clock_nanosleep, int c, int f, const struct timespec *t, struct timespe
 W(int, nanosleep, (const struct timespec *a, struct timespec *b), (a, b))
 
 // ---------- system info ----------
+// numbers are bionic's (libc/include/sys/sysconf.h), not glibc's: the code calling this was built against bionic.
+// Godot asked for the processor count with 0x61 and, read as glibc's numbering, got an error, so it started no
+// worker threads and its physics stopped on an empty thread list.
 LXS(long, sysconf, int n) {
   switch (n) {
-    case 30: case 39: return getpagesize();                      // _SC_PAGESIZE / _SC_PAGE_SIZE
-    case 83: return sysconf(_SC_NPROCESSORS_CONF);
-    case 84: return sysconf(_SC_NPROCESSORS_ONLN);
-    case 2: return 100;                                         // _SC_CLK_TCK
-    case 4: return sysconf(_SC_OPEN_MAX);
-    case 85: return sysconf(_SC_PHYS_PAGES);
-    case 86: return sysconf(_SC_PHYS_PAGES) / 2;                // _SC_AVPHYS_PAGES
-    case 0: return 4096;                                        // _SC_ARG_MAX (approx)
-    case 3: return 1024;                                        // _SC_CHILD_MAX
-    case 75: return 1024;                                       // _SC_THREAD_KEYS_MAX
-    case 77: return 16384;                                      // _SC_THREAD_STACK_MIN
+    case 0x00: return 4096 * 32;                                // _SC_ARG_MAX
+    case 0x05: return 1024;                                     // _SC_CHILD_MAX
+    case 0x06: return 100;                                      // _SC_CLK_TCK
+    case 0x0a: return sysconf(_SC_NGROUPS_MAX);
+    case 0x0b: return sysconf(_SC_OPEN_MAX);
+    case 0x1b: return sysconf(_SC_STREAM_MAX);
+    case 0x26: return sysconf(_SC_IOV_MAX);
+    case 0x27: case 0x28: return getpagesize();                 // _SC_PAGESIZE / _SC_PAGE_SIZE
+    case 0x47: case 0x48: return 1024;                          // _SC_GETGR_R_SIZE_MAX / _SC_GETPW_R_SIZE_MAX
+    case 0x49: return 256;                                      // _SC_LOGIN_NAME_MAX
+    case 0x4b: return 1024;                                     // _SC_THREAD_KEYS_MAX
+    case 0x4c: return 16384;                                    // _SC_THREAD_STACK_MIN
+    case 0x4d: return -1;                                       // _SC_THREAD_THREADS_MAX: no limit
+    case 0x60: return sysconf(_SC_NPROCESSORS_CONF);
+    case 0x61: return sysconf(_SC_NPROCESSORS_ONLN);
+    case 0x62: return sysconf(_SC_PHYS_PAGES);
+    case 0x63: return sysconf(_SC_PHYS_PAGES) / 2;              // _SC_AVPHYS_PAGES
+    case 0x64: return 200809L;                                  // _SC_MONOTONIC_CLOCK
+    case 0x6f: return 255;                                      // _SC_HOST_NAME_MAX
+    case 0x92: return 64 * 1024;                                // _SC_LEVEL1_DCACHE_SIZE
+    case 0x8f: return 128 * 1024;                               // _SC_LEVEL1_ICACHE_SIZE
+    case 0x91: case 0x94: case 0x97: return 64;                 // cache line sizes
+    case 0x95: return 4 * 1024 * 1024;                          // _SC_LEVEL2_CACHE_SIZE
+    case 0x90: case 0x93: case 0x96: return 8;                  // cache ways
   }
   errno = EINVAL; return -1;
 }

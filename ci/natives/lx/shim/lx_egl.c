@@ -45,6 +45,8 @@ GLF(void, glGetRenderbufferParameteriv, unsigned, unsigned, int *)
 GLF(void, glGetIntegerv, unsigned, int *)
 GLF(void, glViewport, int, int, int, int)
 GLF(void, glFlush, void)
+GLF(void, glReadPixels, int, int, int, int, unsigned, unsigned, void *)
+GLF(unsigned, glCheckFramebufferStatus, unsigned)
 enum { FB = 0x8D40, RB = 0x8D41, COLOR0 = 0x8CE0, DEPTH_ATT = 0x8D00, STENCIL_ATT = 0x8D20, RB_W = 0x8D42, RB_H = 0x8D43,
        D24S8 = 0x88F0, D16 = 0x81A5, D24 = 0x81A6, S8 = 0x8D48, RGBA8 = 0x8058, FB_BINDING = 0x8CA6 };
 
@@ -74,7 +76,10 @@ LXS(struct lx_window *, ANativeWindow_fromSurface, struct wenv *env, void *surfa
   void *mid = ((void *(*)(void *, void *, const char *, const char *))t[33])(real, cls, "lab$nativeLayer", "()J");
   if (!mid) { ((void (*)(void *))t[17])(real); lx_log(5, "lx", "ANativeWindow_fromSurface: this Surface has no GPU layer yet"); return NULL; }
   int64_t layer = ((int64_t (*)(void *, void *, void *, const void *))t[54])(real, surface, mid, NULL);   // CallLongMethodA
-  return lx_window_for_layer((void *)(intptr_t)layer);
+  if (!layer) { lx_log(5, "lx", "ANativeWindow_fromSurface: the Surface's layer isn't made yet"); return NULL; }
+  struct lx_window *w = lx_window_for_layer((void *)(intptr_t)layer);
+  if (w->refs == 1) { int a, b; layer_size(w->layer, &a, &b); char m[96]; snprintf(m, sizeof m, "ANativeWindow from a Surface: %dx%d", a, b); lx_log(4, "lx", m); }
+  return w;
 }
 LXS(void, ANativeWindow_acquire, struct lx_window *w) { if (w) { pthread_mutex_lock(&win_mu); w->refs++; pthread_mutex_unlock(&win_mu); } }
 LXS(void, ANativeWindow_release, struct lx_window *w) { if (w) { pthread_mutex_lock(&win_mu); if (w->refs > 0) w->refs--; pthread_mutex_unlock(&win_mu); } }   // kept: the layer outlives it
@@ -120,7 +125,7 @@ LXS(int, ANativeWindow_unlockAndPost, struct lx_window *w) {
 struct cfg { int id, depth, stencil, alpha, samples; };
 static struct cfg cfgs[] = { {1, 24, 8, 8, 0}, {2, 16, 0, 8, 0}, {3, 0, 0, 8, 0}, {4, 24, 8, 0, 0} };
 struct ctx { id_ eagl; int ver; };
-struct surf { struct lx_window *win; int pw, ph; struct cfg *c; unsigned fbo, color, ds; int w, h; id_ eagl; };
+struct surf { struct lx_window *win; int pw, ph; struct cfg *c; unsigned fbo, color, ds; int w, h; id_ eagl; int frames; };
 static _Thread_local int egl_err = EGL_SUCCESS;
 static _Thread_local struct ctx *cur_ctx;
 static _Thread_local struct surf *cur_draw, *cur_read;
@@ -243,7 +248,7 @@ static int storage(struct surf *s) {   // colour from the layer (or a plain rend
     MSG(void, id_, SEL)(cat, SEL_("begin")); MSG(void, id_, SEL, char)(cat, SEL_("setDisableActions:"), 1);
     char ok = MSG(char, id_, SEL, unsigned long, id_)(cur_ctx->eagl, SEL_("renderbufferStorage:fromDrawable:"), RB, s->win->layer);
     MSG(void, id_, SEL)(cat, SEL_("commit"));
-    if (!ok) return 0;
+    if (!ok) { lx_log(5, "lx", "EGL: the window's layer gave no colour buffer (renderbufferStorage:fromDrawable failed)"); return 0; }
     glGetRenderbufferParameteriv_get()(RB, RB_W, &s->w); glGetRenderbufferParameteriv_get()(RB, RB_H, &s->h);
   } else { s->w = s->pw; s->h = s->ph; glRenderbufferStorage_get()(RB, RGBA8, s->w, s->h); }
   glFramebufferRenderbuffer_get()(FB, COLOR0, RB, s->color);
@@ -255,6 +260,10 @@ static int storage(struct surf *s) {   // colour from the layer (or a plain rend
     } else { glRenderbufferStorage_get()(RB, s->c->depth > 16 ? D24 : D16, s->w, s->h); glFramebufferRenderbuffer_get()(FB, DEPTH_ATT, RB, s->ds); }
   }
   glBindRenderbuffer_get()(RB, s->color);
+  unsigned st = glCheckFramebufferStatus_get()(FB);
+  char b[200]; snprintf(b, sizeof b, "EGL: %s surface %dx%d, framebuffer %s (0x%x)", s->win ? "window" : "offscreen", s->w, s->h,
+                        st == 0x8CD5 ? "complete" : "INCOMPLETE", st);
+  lx_log(st == 0x8CD5 ? 4 : 5, "lx", b);
   return 1;
 }
 static int attach(struct surf *s) {
@@ -302,6 +311,13 @@ LXS(unsigned, eglSwapInterval, void *d, int n) { (void)d; (void)n; return OK(1);
 LXS(unsigned, eglSwapBuffers, void *d, struct surf *s) {
   (void)d; if (!s || !cur_ctx) return ERR(EGL_BAD_SURFACE, 0);
   if (!s->win) { glFlush_get()(); return OK(1); }
+  if (++s->frames == 1 || s->frames == 30 || s->frames == 300 || s->frames % 3000 == 0) {   // what reaches the screen
+    int was = 0; glGetIntegerv_get()(FB_BINDING, &was);
+    unsigned char px[4] = {0}; glBindFramebuffer_get()(FB, s->fbo); glReadPixels_get()(s->w / 2, s->h / 2, 1, 1, 0x1908, 0x1401, px);
+    glBindFramebuffer_get()(FB, (unsigned)was);
+    char b[160]; snprintf(b, sizeof b, "EGL: frame %d shown (%dx%d), middle pixel %d,%d,%d,%d", s->frames, s->w, s->h, px[0], px[1], px[2], px[3]);
+    lx_log(4, "lx", b);
+  }
   glBindRenderbuffer_get()(RB, s->color);
   MSG(char, id_, SEL, unsigned long)(cur_ctx->eagl, SEL_("presentRenderbuffer:"), RB);
   int lw, lh; layer_size(s->win->layer, &lw, &lh);   // the view changed size: new buffers, as Android's would be
@@ -320,6 +336,12 @@ LXS(void *, eglGetProcAddress, const char *n) {
   return p ? p : lxg_find(n);
 }
 
+// lab.natives.Lx.defaultFbo: the runtime's own EGL (GLSurfaceView, Godot) made a surface current on this thread
+void Java_lab_natives_Lx_fbo0(void *env, void *cls, int32_t fbo) {
+  (void)env; (void)cls;
+  if (fbo && !default_fbo) { static int said; if (!said++) lx_log(4, "lx", "EGL: drawing to a window the app's Java side set up"); }
+  default_fbo = (unsigned)fbo;
+}
 // framebuffer 0 means the current surface's framebuffer; asking which is bound says 0 for it, as on Android
 LXS(void, glBindFramebuffer, unsigned target, unsigned fb) { glBindFramebuffer_get()(target, fb ? fb : default_fbo); }
 GLF(void, glBindFramebufferOES, unsigned, unsigned)

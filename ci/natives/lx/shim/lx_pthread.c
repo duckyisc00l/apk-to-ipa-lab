@@ -172,3 +172,13 @@ LXS(int, sched_getaffinity, pid_t p, size_t n, void *m) { (void)p; memset(m, 0, 
   for (int i = 0; i < c && i < (int)n * 8; i++) ((unsigned char *)m)[i / 8] |= 1 << (i % 8); return 0; }
 LXS(int, setpriority, int w, int who, int p) { (void)w; (void)who; (void)p; return 0; }
 LXS(int, getpriority, int w, int who) { (void)w; (void)who; return 0; }
+
+// x18 is the platform register on Apple and the kernel clears it when a thread is switched out; old Android code
+// (built with GCC) used it as a scratch register, so the translator moves each such instruction to a stub that keeps
+// the value in this per-thread slot instead. The stubs read the slot straight from the thread's TSD array
+// (tpidrro_el0 + key * 8), the same place pthread_getspecific reads.
+uint64_t __lx_x18off;
+__attribute__((constructor)) static void x18_slot(void) {
+  pthread_key_t k;
+  if (pthread_key_create(&k, NULL) == 0) __lx_x18off = (uint64_t)k * 8;
+}
