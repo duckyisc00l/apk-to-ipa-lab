@@ -146,7 +146,7 @@ jobs:
             echo "| $NAME | $B | $S |" >> "$GITHUB_STEP_SUMMARY"
             # publish this app's results now, so a later app timing out doesn't lose them
             R=$(mktemp -d); cp "$O"/*.md "$R"/ 2>/dev/null || true; cp -R "$O/sim" "$R"/ 2>/dev/null || true
-            for l in "$O"/robovm-*.log; do [ -f "$l" ] && { grep -vE "^\[DEBUG\]" "$l" | tail -300 > "$R/$(basename "$l")"; }; done
+            for l in "$O"/robovm-*.log; do [ -f "$l" ] && { echo "phantom-class warnings left out: $(grep -c 'is a phantom class' "$l")"; grep -vE "^\[DEBUG\]|is a phantom class" "$l" | head -150; echo "... last 150 lines:"; grep -vE "^\[DEBUG\]|is a phantom class" "$l" | tail -150; } > "$R/$(basename "$l")"; }; done
             ipa=$(ls "$O"/ipa/*.ipa 2>/dev/null | head -1); [ -n "$ipa" ] && ls -la "$ipa" > "$R/ipa.txt"
             ( W=$(mktemp -d) && cd "$W" && git init -q && git checkout -q --orphan r-droid-$NAME-ios && cp -r "$R"/. . && git add -A \
               && git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "droid ios $NAME (batch ${{ github.run_number }})" \
