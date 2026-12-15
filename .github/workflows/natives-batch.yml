@@ -14,7 +14,7 @@ on:
       runner: { default: "", description: "Mac image to ask for, e.g. macos-15 or macos-26; macos-14 is retired and GitHub refuses it (blank: macos-26, or macos-15-intel for mac=intel). GitHub has at times cancelled macos-15 jobs after 15 min in the queue when it had no Apple-chip Mac free" }
 permissions:
   contents: write
-concurrency: { group: natives-batch, cancel-in-progress: true }
+concurrency: { group: "natives-batch-${{ inputs.mac == 'none' && 'linux' || 'mac' }}", cancel-in-progress: true }   # a Linux-only run (mac=none) leaves a Mac run alone
 env:
   GH_TOKEN: ${{ github.token }}
 jobs:
