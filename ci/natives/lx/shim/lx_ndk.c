@@ -146,12 +146,18 @@ static void sys_init(void) {
         "  <alias name=\"monospace\" to=\"sans-serif\" />\n</familyset>\n", f);
   fclose(f);
 }
+// Android sets ANDROID_ROOT=/system for every process; Skia builds its font folder from it ("$ANDROID_ROOT/fonts/"),
+// so without it the fonts were looked for in /fonts/ and none were found (Flutter stopped on an empty font list)
+__attribute__((constructor)) static void android_env(void) { setenv("ANDROID_ROOT", "/system", 0); }
+
 const char *lx_path(const char *p, char *buf, size_t n) {
+  if (p && !strncmp(p, "/fonts/", 7)) { snprintf(buf, n, "/system%s", p); p = buf; }   // ANDROID_ROOT read as empty
   if (!p || strncmp(p, "/system/", 8)) return p;
   pthread_once(&sys_once, sys_init);
   if (!strcmp(p, "/system/etc/fonts.xml") || !strcmp(p, "/system/etc/font_fallback.xml")) return fonts_xml[0] ? fonts_xml : p;
   if (!strncmp(p, "/system/fonts/", 14)) {
-    const char *name = p + 14; struct stat st;
+    char name[256]; struct stat st;
+    strlcpy(name, p + 14, sizeof name);   // p may be buf
     snprintf(buf, n, "%s/%s", bundle_dir, name);
     if (strchr(name, '/') || stat(buf, &st)) snprintf(buf, n, "%s/Roboto-Regular.ttf", bundle_dir);
     return buf;
