@@ -79,7 +79,13 @@ final class IosGlSurface implements Extras.GlSurface {
         if (released || ctx == null || layer == null) { if (!released) ex.gl.glFlush(); return; }
         ex.gl.glBindRenderbuffer(RB, color);
         ctx.presentRenderbuffer(RB);
+        if (Droid.perf) {   // how often the app's own GL drawing reaches the screen (games draw outside the runtime's frame count)
+            long now = System.nanoTime(); if (shown++ == 0) firstShown = now;
+            if (shown == 1 || shown == 10 || shown == 100 || shown % 1000 == 0)
+                Droid.log("perf: GL frames shown " + shown + ", " + (shown > 1 ? String.format("%.1f fps since the first", (shown - 1) * 1e9 / (now - firstShown)) : "first one") + " (" + w + "x" + h + ")");
+        }
     }
+    private long shown, firstShown;
     public void release() {
         if (released) return;
         released = true;

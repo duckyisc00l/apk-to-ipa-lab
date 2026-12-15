@@ -633,7 +633,13 @@ def main():
                     asm += [".p2align 2", f"{L.tag}_jp{j}: .byte {ord(ret)}, {len(t)}", f"  .short {(8 * len(t) + 15) & ~15}"] + \
                            ([f"  .ascii \"{t}\""] if t else [])
                     counts["jni_repack"] = counts.get("jni_repack", 0) + 1
+                # the first call logs the function's name (lx_jni.c lxj_java_first): which Java natives an app really uses
+                asm += [".section __DATA,__data", f"{L.tag}_jf{j}: .byte 0"]
                 asm += [".section __TEXT,__lx_jni,regular,pure_instructions", ".p2align 2", f".globl _{s.name}", f"_{s.name}:",
+                        f"  adrp x16, {L.tag}_jf{j}@PAGE", f"  add x16, x16, {L.tag}_jf{j}@PAGEOFF", "  ldrb w9, [x16]",
+                        f"  cbnz w9, L{L.tag}_jg{j}", f"  adr x17, L{L.tag}_jg{j}",
+                        f"  adrp x9, L{L.tag}_s{j}@PAGE", f"  add x9, x9, L{L.tag}_s{j}@PAGEOFF", "  b ___lxj_java_first",
+                        f"L{L.tag}_jg{j}:",
                         f"  adrp x17, {L.tag}_jt{j}@PAGE", f"  ldr x17, [x17, {L.tag}_jt{j}@PAGEOFF]"]
                 asm += [f"  adrp x9, {L.tag}_jp{j}@PAGE", f"  add x9, x9, {L.tag}_jp{j}@PAGEOFF", "  b ___lxj_native_repack"] if pl \
                     else ["  b ___lxj_native_common"]

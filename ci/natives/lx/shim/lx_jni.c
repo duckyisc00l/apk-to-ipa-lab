@@ -178,6 +178,12 @@ void lxj_first_call(long i) {
   if (atomic_fetch_add(&first_logged, 1) >= 400) return;
   char b[320]; snprintf(b, sizeof b, "native first called: %.300s", pool_name[i] ? pool_name[i] : "?"); lx_log(4, "lx-jni", b);
 }
+void lxj_java_first(uint8_t *flag, const char *name) {
+  if (*flag) return;
+  *flag = 1;
+  if (atomic_fetch_add(&first_logged, 1) >= 400) return;
+  char b[320]; snprintf(b, sizeof b, "native first called: %.300s", name ? name : "?"); lx_log(4, "lx-jni", b);
+}
 static void *thunk_for(void *fn, const char *name, const char *sig) {
   struct lxj_plan *pl = plan_for(sig);
   pthread_mutex_lock(&pool_lock);
