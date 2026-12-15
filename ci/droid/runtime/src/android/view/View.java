@@ -540,7 +540,8 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void setOnHoverListener(OnHoverListener l) {}
     public WindowInsets onApplyWindowInsets(WindowInsets i) { return i; }
     public WindowInsets dispatchApplyWindowInsets(WindowInsets i) { return lab$insetsL != null ? lab$insetsL.onApplyWindowInsets(this, i) : onApplyWindowInsets(i); }
-    /** for the runtime: as Android's traversal after attach, the (empty) window insets reach every view of a newly attached tree, so apps that set a field in their insets listener find it set */
+    /** for the runtime: as Android's traversal after attach, the (empty) window insets reach every view of a newly
+     *  attached tree, so apps that set a field in their insets listener find it set */
     public static void lab$applyInsets(View v) { try { v.dispatchApplyWindowInsets(new WindowInsets()); } catch (Throwable t) { lab.droid.Droid.report("window insets", t); } }
     public WindowInsets getRootWindowInsets() { return new WindowInsets(); }
     // as Android for a view that doesn't fit system windows: the caller gets the system window insets and they count as used

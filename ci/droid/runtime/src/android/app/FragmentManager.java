@@ -35,7 +35,13 @@ public class FragmentManager {
     final List<OnBackStackChangedListener> mListeners = new ArrayList<OnBackStackChangedListener>();
     FragmentManager(Activity a) { mActivity = a; }
     public FragmentTransaction beginTransaction() { return new FragmentTransaction(this); }
-    public boolean executePendingTransactions() { return false; }
+    final List<FragmentTransaction> mPending = new ArrayList<FragmentTransaction>();
+    /** runs the committed transactions now, in order (apps set up the new fragment's views right after) */
+    public boolean executePendingTransactions() {
+        boolean any = false;
+        while (!mPending.isEmpty()) { mPending.remove(0).run1(); any = true; }
+        return any;
+    }
     public Fragment findFragmentById(int id) { for (int i = mAdded.size() - 1; i >= 0; i--) if (mAdded.get(i).mContainerId == id) return mAdded.get(i); return null; }
     public Fragment findFragmentByTag(String tag) { for (Fragment f : mAdded) if (tag != null && tag.equals(f.mTag)) return f; return null; }
     public List<Fragment> getFragments() { return new ArrayList<Fragment>(mAdded); }

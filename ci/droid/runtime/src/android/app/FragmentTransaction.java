@@ -27,7 +27,8 @@ public class FragmentTransaction {
     public FragmentTransaction setReorderingAllowed(boolean r) { return this; }
     public FragmentTransaction setBreadCrumbTitle(CharSequence t) { return this; }
     public boolean isEmpty() { return mOps.isEmpty(); }
-    public int commit() { Droid.be.post(new Runnable() { public void run() { run1(); } }, 0); return 0; }
+    /** as Android, a commit runs soon on the main thread, or at once when the app calls executePendingTransactions */
+    public int commit() { mFm.mPending.add(this); Droid.be.post(new Runnable() { public void run() { if (mFm.mPending.remove(FragmentTransaction.this)) run1(); } }, 0); return 0; }
     public int commitAllowingStateLoss() { return commit(); }
     public void commitNow() { run1(); }
     public void commitNowAllowingStateLoss() { run1(); }

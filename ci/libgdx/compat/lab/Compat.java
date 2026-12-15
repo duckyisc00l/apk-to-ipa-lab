@@ -238,7 +238,11 @@ public final class Compat {
         try { Class.forName("lab.droid.Droid").getMethod("appExit", int.class).invoke(null, code); return true; }
         catch (ClassNotFoundException e) { return false; } catch (NoSuchMethodException e) { return false; }
         catch (IllegalAccessException e) { return false; }
-        catch (java.lang.reflect.InvocationTargetException e) { return false; }
+        catch (java.lang.reflect.InvocationTargetException e) {
+            // the Android runtime ends the call that asked to quit (nothing after exit runs, as on Android)
+            if (e.getCause() instanceof Error && e.getCause().getClass().getName().equals("lab.droid.AppQuit")) throw (Error) e.getCause();
+            return false;
+        }
     }
     public static void java_lang_System__exit(int code) { if (!appExit(code)) System.exit(code); }
     public static void java_lang_Runtime__exit(Runtime r, int code) { if (!appExit(code)) r.exit(code); }
