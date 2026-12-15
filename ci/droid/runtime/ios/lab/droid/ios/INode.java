@@ -159,7 +159,7 @@ final class INode extends Node {
      *  flat children's text in Android's order, else what UIKit itself would list, the visible subviews */
     static int AXGEN;
     /** painted text couldn't be given to accessibility: text stays in real views from then on */
-    static boolean AXOFF, axAsked; private static INode ROOT;
+    static boolean AXOFF, axAsked; private static INode ROOT; private static int axTries;
     static void axFailed(Throwable t) {
         if (AXOFF) return;
         AXOFF = true;
@@ -182,8 +182,11 @@ final class INode extends Node {
         if (!FLAT) return;
         org.robovm.apple.dispatch.DispatchQueue.getMainQueue().after(2500, java.util.concurrent.TimeUnit.MILLISECONDS, new Runnable() { public void run() {
             int[] c = new int[2];
-            try { ROOT.axWalk(c); Droid.be.log("ax: check ok, " + c[0] + " views hold painted text, " + c[1] + " elements"); }
-            catch (Throwable t) { axFailed(t); }
+            try {
+                ROOT.axWalk(c);
+                if (c[0] == 0 && ++axTries < 12) { axCheckLater(ROOT); return; }   // the first screen isn't up yet
+                Droid.be.log("ax: check ok, " + c[0] + " views hold painted text, " + c[1] + " elements");
+            } catch (Throwable t) { axFailed(t); }
         } });
     }
     private void axWalk(int[] c) {
@@ -196,12 +199,18 @@ final class INode extends Node {
         axCache = axElements(self); axGen = AXGEN;
         return axCache;
     }
-    /** an accessibility element whose container is a plain view (RoboVM's own constructor wants the protocol type) */
-    static final class AxEl extends UIAccessibilityElement {
-        static { org.robovm.objc.ObjCRuntime.bind(AxEl.class); }
-        AxEl(UIView container) { super((SkipInit) null); initObject(initIn(container)); }
-        @org.robovm.objc.annotation.Method(selector = "initWithAccessibilityContainer:")
-        protected native @org.robovm.rt.bro.annotation.Pointer long initIn(UIView container);
+    /** an accessibility element whose container is a plain view. RoboVM's constructor wants the protocol type, and an
+     *  init declared on a subclass of ours becomes a callback that calls itself, so: alloc and init by message */
+    private static long AX_CLS, SEL_ALLOC, SEL_INIT;
+    static UIAccessibilityElement axElement(UIView container) {
+        if (AX_CLS == 0) {
+            AX_CLS = org.robovm.objc.ObjCClass.getByType(UIAccessibilityElement.class).getHandle();
+            SEL_ALLOC = org.robovm.objc.Selector.register("alloc").getHandle();
+            SEL_INIT = org.robovm.objc.Selector.register("initWithAccessibilityContainer:").getHandle();
+        }
+        long h = org.robovm.objc.ObjCRuntime.ptr_objc_msgSend(AX_CLS, SEL_ALLOC);
+        h = org.robovm.objc.ObjCRuntime.ptr_objc_msgSend_ptr(h, SEL_INIT, container.getHandle());
+        return org.robovm.objc.ObjCObject.toObjCObject(UIAccessibilityElement.class, h, NSObject.FLAG_NO_RETAIN);   // ours from alloc: no extra retain
     }
     /** VoiceOver and the lab's Simulator checks see flat children's text as elements of this view */
     NSArray<NSObject> axElements(UIView self) {
@@ -216,7 +225,7 @@ final class INode extends Node {
             if (k.flat) {
                 String t = k.axText();
                 if (t == null) continue;
-                if (k.ax == null) { k.ax = new AxEl(self); k.ax.setAccessibilityTraits(UIAccessibilityTraits.StaticText); }
+                if (k.ax == null) { k.ax = axElement(self); k.ax.setAccessibilityTraits(UIAccessibilityTraits.StaticText); }
                 k.ax.setAccessibilityLabel(t);
                 k.ax.setAccessibilityFrameInContainerSpace(new CGRect(k.x / d, k.y / d, k.w / d, k.h / d));
                 a.add(k.ax);
@@ -297,6 +306,7 @@ final class INode extends Node {
         k.view.removeFromSuperview();
     }
     @Override protected void onLook() {
+        if (flat && AXOFF && (text != null && !text.isEmpty() || hint != null)) { unflatten(5); return; }   // text came later: it must be readable
         if (flat) { INode p = par(); if (p != null && p.live && w > 0 && h > 0) { float d = d(); p.view.setNeedsDisplay(new CGRect(x / d, y / d, w / d, h / d)); } return; }
         if (!live) return;
         if (!(view instanceof Scroll)) view.setNeedsDisplay(); else scrollLook();
