@@ -108,6 +108,9 @@ public class AudioTrack {
     public void release() { mStaticStop = true; if (mPcm != null) mPcm.release(); mPcm = null; mState = STATE_UNINITIALIZED; mPlay = PLAYSTATE_STOPPED; }
     public int setLoopPoints(int startFrame, int endFrame, int loopCount) { mLoopStart = startFrame; mLoopEnd = endFrame; mLoops = loopCount; return SUCCESS; }
     public int reloadStaticData() { return SUCCESS; }
+    /** every block of sound goes through the app's audio effects (lab.droid.AudioFx) on its way to the speaker */
+    private final lab.droid.AudioFx.Chain mFx = new lab.droid.AudioFx.Chain();
+    private void out(float[] f, int frames) { mFx.process(f, frames, mChannels, mRate, mSession); pcm().write(f, frames); }
 
     // ---- writes ----
     public int write(byte[] d, int off, int size) { return write(d, off, size, WRITE_BLOCKING); }
@@ -119,7 +122,7 @@ public class AudioTrack {
         float[] f = new float[frames * mChannels];
         ByteBuffer b = ByteBuffer.wrap(d, off, size).order(ByteOrder.LITTLE_ENDIAN);
         for (int i = 0; i < f.length; i++) f[i] = sample(b, bps);
-        if (frames > 0) pcm().write(f, frames);
+        if (frames > 0) out(f, frames);
         return frames * frameBytes();
     }
     public int write(short[] d, int off, int size) { return write(d, off, size, WRITE_BLOCKING); }
@@ -130,7 +133,7 @@ public class AudioTrack {
         int frames = allow(size / mChannels, mode);
         float[] f = new float[frames * mChannels];
         for (int i = 0; i < f.length; i++) f[i] = d[off + i] / 32768f;
-        if (frames > 0) pcm().write(f, frames);
+        if (frames > 0) out(f, frames);
         return frames * mChannels;
     }
     public int write(float[] d, int off, int size, int mode) {
@@ -140,7 +143,7 @@ public class AudioTrack {
         int frames = allow(size / mChannels, mode);
         float[] f = new float[frames * mChannels];
         System.arraycopy(d, off, f, 0, f.length);
-        if (frames > 0) pcm().write(f, frames);
+        if (frames > 0) out(f, frames);
         return frames * mChannels;
     }
     public int write(ByteBuffer buf, int size, int mode) {
@@ -182,7 +185,7 @@ public class AudioTrack {
         ByteBuffer b = ByteBuffer.wrap(mStatic, from * fb, (to - from) * fb).order(ByteOrder.LITTLE_ENDIAN);
         float[] f = new float[(to - from) * mChannels];
         for (int i = 0; i < f.length; i++) f[i] = sample(b, bps);
-        pcm().write(f, to - from);
+        out(f, to - from);
     }
     private void startStatic() {
         mStaticStop = false;

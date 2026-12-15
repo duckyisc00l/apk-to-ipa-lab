@@ -251,6 +251,10 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     sleep 1; kill -INT $REC 2>/dev/null; wait $REC 2>/dev/null; rm -f "$OUT/ui-now.json"
     [ -n "${SRV:-}" ] && kill "$SRV" 2>/dev/null
     PH "steps done"
+    # running right after the steps? (the recording's GIF work below can take minutes and starve a 3D game of CPU:
+    # SuperTuxKart was gone by the end of it in batch 26 with no crash report)
+    if timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; then echo "after the steps: still running" >> "$OUT/sim.md"
+    else echo "after the steps: NOT running" >> "$OUT/sim.md"; fi
     # recording -> frames (AVFoundation, through a small Swift script: no ffmpeg on GitHub's Macs) -> GIF + contact sheet.
     # The full-size .mov is too big to keep (180 MB for a few minutes): a small .mp4 copy is kept instead.
     rm -rf /tmp/simframes; mkdir -p /tmp/simframes

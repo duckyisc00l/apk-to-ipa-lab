@@ -6,6 +6,7 @@
 # iPhone yet (no UIPress handling), so taps only; a shot after each to place the next one.
 # Batch 25 (taps turned to upright points): Apply and the add-ons No worked; the main menu then asks about the
 # tutorial (No at 60% 68%), and Singleplayer is the second icon (32% 65%).
+# Batch 26: kart picker drawn with the 3D kart turning; Continue (the green tick) is at 95% 85%.
 # axe: v1.6.0
 landscape
 wait 25
@@ -22,5 +23,8 @@ shot 3-no-tutorial
 tap 32% 65%
 wait 10
 shot 4-single
+tap 95% 85%
+wait 12
+shot 5-after-kart
 wait 10
-shot 5-later
+shot 6-later

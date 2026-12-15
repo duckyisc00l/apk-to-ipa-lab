@@ -2,7 +2,7 @@ package android.media.audiofx;
 
 import java.util.StringTokenizer;
 
-/** Android's five-band equalizer with its usual presets: the levels are kept and read back (see AudioEffect). */
+/** Android's five-band equalizer with its usual presets: the levels are kept, read back and applied to the sound (see AudioEffect). */
 public class Equalizer extends AudioEffect {
     public static final int PARAM_NUM_BANDS = 0, PARAM_LEVEL_RANGE = 1, PARAM_BAND_LEVEL = 2, PARAM_CENTER_FREQ = 3, PARAM_BAND_FREQ_RANGE = 4,
         PARAM_GET_BAND = 5, PARAM_CURRENT_PRESET = 6, PARAM_GET_NUM_OF_PRESETS = 7, PARAM_GET_PRESET_NAME = 8, PARAM_STRING_SIZE_MAX = 32;
@@ -40,11 +40,13 @@ public class Equalizer extends AudioEffect {
         }
     }
 
-    public Equalizer(int priority, int audioSession) { super(EFFECT_TYPE_EQUALIZER, "Equalizer"); }
+    public Equalizer(int priority, int audioSession) { super(EFFECT_TYPE_EQUALIZER, "Equalizer", audioSession, lab.droid.AudioFx.EQ); }
+    /** hand the band levels to the sound filters */
+    private void push() { for (int i = 0; i < mLevels.length; i++) mFx.bandsDb[i] = mLevels[i] / 100f; fxChanged(); }
     public short getNumberOfBands() { check(); return (short) CENTRES.length; }
     public short[] getBandLevelRange() { check(); return new short[] { -1500, 1500 }; }
     public void setBandLevel(short band, short level) {
-        check(); band(band); mLevels[band] = (short) Math.max(-1500, Math.min(1500, level)); mPreset = -1;
+        check(); band(band); mLevels[band] = (short) Math.max(-1500, Math.min(1500, level)); mPreset = -1; push();
         if (mListener != null) mListener.onParameterChange(this, SUCCESS, PARAM_BAND_LEVEL, band, mLevels[band]);
     }
     public short getBandLevel(short band) { check(); band(band); return mLevels[band]; }
@@ -62,7 +64,7 @@ public class Equalizer extends AudioEffect {
     public short getCurrentPreset() { check(); return mPreset; }
     public void usePreset(short preset) {
         check(); if (preset < 0 || preset >= PRESETS.length) throw new IllegalArgumentException("usePreset() called with wrong preset: " + preset);
-        System.arraycopy(PRESET_LEVELS[preset], 0, mLevels, 0, mLevels.length); mPreset = preset;
+        System.arraycopy(PRESET_LEVELS[preset], 0, mLevels, 0, mLevels.length); mPreset = preset; push();
     }
     public short getNumberOfPresets() { check(); return (short) PRESETS.length; }
     public String getPresetName(short preset) { return preset >= 0 && preset < PRESETS.length ? PRESETS[preset] : ""; }
@@ -72,7 +74,7 @@ public class Equalizer extends AudioEffect {
     }
     public void setProperties(Settings s) {
         check(); if (s.numBands != mLevels.length || s.bandLevels == null || s.bandLevels.length != mLevels.length) throw new IllegalArgumentException("settings invalid band count: " + s.numBands);
-        System.arraycopy(s.bandLevels, 0, mLevels, 0, mLevels.length); mPreset = s.curPreset;
+        System.arraycopy(s.bandLevels, 0, mLevels, 0, mLevels.length); mPreset = s.curPreset; push();
     }
     private void band(short b) { if (b < 0 || b >= CENTRES.length) throw new IllegalArgumentException("invalid band: " + b); }
 }
