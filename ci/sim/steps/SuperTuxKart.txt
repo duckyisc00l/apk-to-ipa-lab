@@ -4,6 +4,8 @@
 # Batch 23 (AXe 1.6, iPhone SE on the macos-15 Mac): every tap reached SDL's onNativeTouch, but 50% 73% is just above
 # Apply on the SE's 16:9 screen (Apply spans 74-80%), so 77% is used. Hardware keys don't reach Android views on
 # iPhone yet (no UIPress handling), so taps only; a shot after each to place the next one.
+# Batch 25 (taps turned to upright points): Apply and the add-ons No worked; the main menu then asks about the
+# tutorial (No at 60% 68%), and Singleplayer is the second icon (32% 65%).
 # axe: v1.6.0
 landscape
 wait 25
@@ -14,8 +16,11 @@ shot 1-addons
 tap 65% 75%
 wait 10
 shot 2-menu
-tap 35% 60%
+tap 60% 68%
+wait 6
+shot 3-no-tutorial
+tap 32% 65%
 wait 10
-shot 3-after-single
+shot 4-single
 wait 10
-shot 4-later
+shot 5-later
