@@ -14,7 +14,7 @@ jobs:
       - name: Icon sets and packs
         run: |
           sudo apt-get install -y -q lzfse > /dev/null; pip install --quiet pillow
-          python3 ci/nomac/testicons.py sets
+          python3 ci/nomac/testicons.py sets && mkdir -p cars
           python3 ci/nomac/carwriter.py sets/orange/AppIcon.appiconset cars/orange.car
           LZFSE_OFF=1 python3 ci/nomac/carwriter.py sets/purple/AppIcon.appiconset cars/purple.car
           ls -la cars

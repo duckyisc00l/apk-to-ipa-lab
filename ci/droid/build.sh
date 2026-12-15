@@ -321,6 +321,9 @@ PY
            --app-icon AppIcon --output-partial-info-plist "$W/icon/partial.plist" --target-device iphone --target-device ipad \
            --output-format human-readable-text > "$W/icon/actool.log" 2>&1 && [ -f "$B/res/Assets.car" ]; then
         NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog"
+      elif ! command -v actool > /dev/null && python3 "$ROOT/ci/nomac/carwriter.py" "$W/icon/Assets.xcassets/AppIcon.appiconset" "$B/res/Assets.car" > "$W/icon/actool.log" 2>&1; then
+        # no Xcode (Linux, Windows through WSL): the same icon pack, written by ci/nomac/carwriter.py
+        NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog (written without Xcode)"
       else
         say "icon: $ICON (loose files; no asset catalog: $(tail -2 "$W/icon/actool.log" 2>/dev/null | tr '\n' ' '))"
       fi
