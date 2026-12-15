@@ -1,6 +1,12 @@
 # Pixel Wheels (libGDX 1.9.14, landscape racing game).
-# Dec 15: libGDX says its sprites picture is a corrupt PNG, but its own translated library decodes the same file
-# exactly outside the app (natives-libcheck), so log what the app hands the decoder.
-# env: LX_ARGS=Gdx2DPixmap_load:2x,3b,4i,5i
+# Dec 15: the corrupt-PNG error is gone (its own translated libGDX decodes the sprites exactly, in and out of the app),
+# but only one frame was drawn: the render thread waited forever for a display-link tick the simulator never gave.
+# axe: v1.6.0
+landscape
 wait 20
-shot start
+shot 0-menu
+wait 4
+shot 1-menu-later
+tap 50% 50%
+wait 4
+shot 2-after-tap
