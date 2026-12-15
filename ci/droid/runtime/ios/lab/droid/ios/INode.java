@@ -423,7 +423,9 @@ final class INode extends Node {
         fwd = null;
         if (!enabled) return;
         float[] p = loc(touches);
-        if (sink != null && !sink.touch(0, p[0], p[1]) && onTap == null && onLong == null && !isToggle() && !kind.equals("seek") && !lazyEdit()) {
+        boolean took = sink != null && sink.touch(0, p[0], p[1]);
+        if (Droid.perf) Droid.log("perf: touch on " + (owner == null ? "?" : owner.getClass().getName()) + (sink == null ? ", which has no touch handler" : took ? ", which took it" : ", which turned it down"));
+        if (sink != null && !took && onTap == null && onLong == null && !isToggle() && !kind.equals("seek") && !lazyEdit()) {
             // Android: a view that doesn't take the press passes it to its parent (a progress ring over a button, say)
             for (Node a = parent; a != null; a = a.parent) {
                 INode n = (INode) a;
