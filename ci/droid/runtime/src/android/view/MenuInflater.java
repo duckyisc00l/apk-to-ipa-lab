@@ -38,10 +38,27 @@ public class MenuInflater {
                 // Android's own inflater reads only android:showAsAction; app:showAsAction is for AppCompat's. A library's
                 // own menu items may refuse it (FabSpeedDial in Briar throws), so app: is only a hint here
                 if (a.get("android:showAsAction") != null) item.setShowAsAction(f); else try { item.setShowAsAction(f); } catch (RuntimeException e) { } }
+            if (show != null && Droid.res.resolve(show).toString().contains("collapseActionView") && item instanceof LabMenu.Item) item.setShowAsActionFlags(((LabMenu.Item) item).lab$showAs() | MenuItem.SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW);
+            lab$actionView(item, a);
             if ("false".equals(String.valueOf(a.get("android:visible")))) item.setVisible(false);
             if ("false".equals(String.valueOf(a.get("android:enabled")))) item.setEnabled(false);
             if ("true".equals(String.valueOf(a.get("android:checkable")))) item.setCheckable(true);
             if ("true".equals(String.valueOf(a.get("android:checked")))) item.setChecked(true);
         }
+    }
+    /** android:actionViewClass / android:actionLayout (app: ones too: AppCompat menus on the runtime's bar) */
+    private void lab$actionView(MenuItem item, Map<String, Object> a) {
+        if (!(item instanceof LabMenu.Item) || mContext == null) return;
+        Object cls = a.get("android:actionViewClass") != null ? a.get("android:actionViewClass") : a.get("app:actionViewClass");
+        Object lay = a.get("android:actionLayout") != null ? a.get("android:actionLayout") : a.get("app:actionLayout");
+        try {
+            if (cls != null) {
+                Class<?> c = Class.forName(String.valueOf(cls), true, mContext.getClassLoader());
+                item.setActionView((View) c.getConstructor(android.content.Context.class).newInstance(mContext));
+            } else if (lay != null) {
+                int r = Droid.res.refId(String.valueOf(lay));
+                if (r != 0) item.setActionView(r);
+            }
+        } catch (Throwable e) { Droid.missing("menu action view " + (cls != null ? cls : lay) + " (" + e + ")"); }
     }
 }

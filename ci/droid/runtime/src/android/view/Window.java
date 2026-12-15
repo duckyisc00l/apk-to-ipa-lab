@@ -159,9 +159,24 @@ public class Window {
     public void lab$showMenu(final LabMenu menu) {
         if (mMenuArea == null) return;
         mMenuArea.removeAllViews();
+        lab$barExpanded(false);
         if (menu == null) return;
         float d = Droid.res.density();
         int fg = mTitleView.getCurrentTextColor();
+        menu.lab$onChange = new Runnable() { public void run() { lab$showMenu(menu); } };
+        final LabMenu.Item open = menu.lab$expanded();
+        if (open != null) {
+            // an action view opened across the bar (a search box): a back arrow that closes it, then the view
+            lab$barExpanded(true);
+            TextView back = new TextView(mContext); back.setText("\u2190"); back.setTextSize(22); back.setTextColor(fg); back.setGravity(Gravity.CENTER);
+            back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { open.collapseActionView(); } });
+            mMenuArea.addView(back, new LinearLayout.LayoutParams(Math.round(48 * d), -1));
+            View av = open.getActionView();
+            if (av.getParent() != null) ((ViewGroup) av.getParent()).removeView(av);
+            if (av instanceof android.widget.SearchView) ((android.widget.SearchView) av).lab$colors(fg);
+            mMenuArea.addView(av, new LinearLayout.LayoutParams(0, -1, 1));
+            return;
+        }
         final List<MenuItem> overflow = new ArrayList<MenuItem>();
         int shown = 0;
         for (final MenuItem item : menu.lab$items()) {
@@ -171,6 +186,14 @@ public class Window {
             if (always || (ifRoom && shown < 2)) {
                 View b;
                 Drawable icon = item.getIcon();
+                View av = item.getActionView();
+                if (av != null && !(item instanceof LabMenu.Item && ((LabMenu.Item) item).lab$collapsible())) {
+                    if (av.getParent() != null) ((ViewGroup) av.getParent()).removeView(av);
+                    if (av instanceof android.widget.SearchView) ((android.widget.SearchView) av).lab$colors(fg);
+                    mMenuArea.addView(av, new LinearLayout.LayoutParams(-2, -1));
+                    shown++;
+                    continue;
+                }
                 if (icon != null && (how & MenuItem.SHOW_AS_ACTION_WITH_TEXT) == 0) {
                     ImageView iv = new ImageView(mContext); iv.setImageDrawable(icon); iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
                     iv.setPadding(Math.round(12 * d), Math.round(14 * d), Math.round(12 * d), Math.round(14 * d)); b = iv;
@@ -196,7 +219,22 @@ public class Window {
         if (item.hasSubMenu()) { lab$openOverflow(((LabMenu) item.getSubMenu()).lab$items()); return; }
         if (item.isCheckable()) item.setChecked(!item.isChecked());
         if (mContext instanceof android.app.Activity) ((android.app.Activity) mContext).lab$menuItemSelected(item);
+        // as Android's MenuBuilder.performItemAction: a collapsible action view opens after the click is delivered
+        if (item instanceof LabMenu.Item && ((LabMenu.Item) item).lab$collapsible()) item.expandActionView();
     }
+    /** while an action view is open the title and up arrow make room for it */
+    private boolean lab$expandedBar;
+    private int lab$upWas = View.GONE;
+    private void lab$barExpanded(boolean e) {
+        if (e == lab$expandedBar || mTitleView == null) return;
+        lab$expandedBar = e;
+        if (e) lab$upWas = mUp.getVisibility();
+        mTitleView.setVisibility(e ? View.GONE : View.VISIBLE);
+        mUp.setVisibility(e ? View.GONE : lab$upWas);
+        mMenuArea.setLayoutParams(e ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-2, -1));
+    }
+    /** back while an action view is open closes it (Android's collapse on back) */
+    public boolean lab$collapseActionView(LabMenu menu) { LabMenu.Item i = menu == null ? null : menu.lab$expanded(); return i != null && i.collapseActionView(); }
     public void lab$openOverflow(LabMenu m) { lab$openOverflow(m.lab$items()); }
     public void lab$openOverflow(final List<MenuItem> items) {
         final List<MenuItem> vis = new ArrayList<MenuItem>();

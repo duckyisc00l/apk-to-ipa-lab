@@ -11,6 +11,11 @@ public class LabMenu implements Menu, SubMenu, ContextMenu {
     private final List<MenuItem> mItems = new ArrayList<MenuItem>();
     private Item mParentItem;
     public LabMenu(Context c) { mContext = c; }
+    /** the bar showing this menu: told when an action view opens or closes */
+    public Runnable lab$onChange;
+    void lab$changed() { if (lab$onChange != null) lab$onChange.run(); else if (mParentItem != null) mParentItem.mMenu.lab$changed(); }
+    /** the item whose action view is open across the bar, if any */
+    public Item lab$expanded() { for (MenuItem i : mItems) if (i instanceof Item && ((Item) i).mExpanded) return (Item) i; return null; }
     public List<MenuItem> lab$items() { List<MenuItem> l = new ArrayList<MenuItem>(mItems); Collections.sort(l, new Comparator<MenuItem>() { public int compare(MenuItem a, MenuItem b) { return a.getOrder() - b.getOrder(); } }); return l; }
 
     public static class Item implements MenuItem {
@@ -57,10 +62,27 @@ public class LabMenu implements Menu, SubMenu, ContextMenu {
         public View getActionView() { return mActionView; }
         public MenuItem setActionProvider(ActionProvider p) { mProvider = p; return this; }
         public ActionProvider getActionProvider() { return mProvider; }
-        public boolean expandActionView() { return false; }
-        public boolean collapseActionView() { return false; }
-        public boolean isActionViewExpanded() { return false; }
-        public MenuItem setOnActionExpandListener(OnActionExpandListener l) { return this; }
+        boolean mExpanded; OnActionExpandListener mExpandListener;
+        /** as Android: an item shown with SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW and an action view opens it across the bar */
+        public boolean lab$collapsible() { return mActionView != null && (mShow & SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW) != 0; }
+        public boolean expandActionView() {
+            if (mExpanded || !lab$collapsible()) return false;
+            if (mExpandListener != null && !mExpandListener.onMenuItemActionExpand(this)) return false;
+            mExpanded = true;
+            if (mActionView instanceof CollapsibleActionView) ((CollapsibleActionView) mActionView).onActionViewExpanded();
+            mMenu.lab$changed();
+            return true;
+        }
+        public boolean collapseActionView() {
+            if (!mExpanded) return false;
+            if (mExpandListener != null && !mExpandListener.onMenuItemActionCollapse(this)) return false;
+            mExpanded = false;
+            if (mActionView instanceof CollapsibleActionView) ((CollapsibleActionView) mActionView).onActionViewCollapsed();
+            mMenu.lab$changed();
+            return true;
+        }
+        public boolean isActionViewExpanded() { return mExpanded; }
+        public MenuItem setOnActionExpandListener(OnActionExpandListener l) { mExpandListener = l; return this; }
     }
     public MenuItem add(CharSequence t) { return add(0, 0, 0, t); }
     public MenuItem add(int t) { return add(0, 0, 0, t); }
