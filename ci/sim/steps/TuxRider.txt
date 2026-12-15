@@ -1,18 +1,22 @@
-# Tux Rider (C, OpenGL ES 1, landscape): menu -> Training -> start a run; frame rate from the step recording
-# (the input tool sees the screen in landscape here, 667x375: Training is at 25% 44%)
+# Tux Rider (C, OpenGL ES 1, landscape): menu -> Training -> Go -> Bunny Hill -> Race; frame rate from the step recording
+# (the input tool sees the screen in landscape, so X and Y are landscape percentages: Training is at 25% 44%,
+#  Go and Race at the bottom right, 85% 88%). Dec 15 batch 4 reached the Bunny Hill page; Race needed a second tap.
 wait 4
 shot 0-menu
 tap 25% 44%
 wait 4
 shot 1-training
 tap 85% 88%
-wait 4
-shot 2-next
+wait 5
+shot 2-bunny-hill
 tap 85% 88%
 wait 6
-shot 3-racing
-tap 15% 60%
-wait 4
-shot 4-turn
+shot 3-race
+tap 85% 88%
 wait 8
-shot 5-later
+shot 4-racing
+hold 15% 60% 2
+wait 4
+shot 5-turn
+wait 8
+shot 6-later
