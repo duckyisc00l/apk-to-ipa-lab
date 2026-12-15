@@ -8,7 +8,7 @@ name: natives-batch
 on:
   workflow_dispatch:
     inputs:
-      apps: { description: "one app per line, or separated by ';': NAME URL (URL = APK address or release tag/file)", required: true }
+      apps: { description: "one app per line, or separated by ';': NAME URL (URL = APK address, release tag/file, or fdroid:PKG and the other kinds in ci/droid/wide/apps.txt)", required: true }
       wait: { default: "45", description: "seconds to watch each app in the Simulator" }
       mac: { default: "arm", description: "arm (Apple chip: translated native code also runs in the Simulator), intel, or none (Linux part only)" }
       runner: { default: "", description: "Mac image to ask for, e.g. macos-14 or macos-26 (blank: macos-26, or macos-15-intel for mac=intel). GitHub has at times cancelled macos-15 jobs after 15 min in the queue when it had no Apple-chip Mac free" }
@@ -52,6 +52,9 @@ jobs:
           mkdir -p in
           case "$APK_IN" in
             http*) curl -sSfL -o in/app.apk "$APK_IN" ;;
+            fdroid:*|izzy:*|gh:*|page:*|special:*)   # the wide survey's source kinds (ci/droid/wide/apps.txt)
+              U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$APK_IN")
+              case "$U" in https://*) echo "APK from $U"; curl -sSfL --retry 3 -o in/app.apk "$U" ;; *) echo "not an https link: $U"; exit 1 ;; esac ;;
             */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
             *) echo "apk input not understood: $APK_IN"; exit 1 ;;
           esac
