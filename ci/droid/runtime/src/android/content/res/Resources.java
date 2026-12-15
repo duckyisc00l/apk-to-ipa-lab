@@ -67,7 +67,14 @@ public class Resources {
     public boolean getBoolean(int id) { name(id); return Droid.res.bool(id); }
     public Drawable getDrawable(int id) { return getDrawable(id, null); }
     public Drawable getDrawable(int id, Theme t) {
-        String ref = lab$ref(id); Drawable d = Drawables.from(ref, t == null ? null : t.lab$style);
+        String ref;
+        try { ref = lab$ref(id); }
+        catch (NotFoundException e) {
+            // a platform id (0x01...) this build's table doesn't name: Android always has its own drawables, so stand in a
+            // clear one as for the named ones (Lawnchair falls back to android.R.mipmap.sym_def_app_icon and loops on a throw)
+            if ((id >>> 24) == 0x01) { Droid.missing("framework drawable #0x" + Integer.toHexString(id)); return new android.graphics.drawable.ColorDrawable(0); }
+            throw e;
+        } Drawable d = Drawables.from(ref, t == null ? null : t.lab$style);
         // the platform's own drawables (selectors, dividers) aren't bundled: stand in a clear one rather than crash
         if (d == null && ref != null && ref.startsWith("@android:")) { Droid.missing("framework drawable " + ref); return new android.graphics.drawable.ColorDrawable(0); }
         if (d == null) throw new NotFoundException("Drawable " + ref); return d;

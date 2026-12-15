@@ -546,7 +546,7 @@ class Builder:
                         if not k: continue
                         if x.get(NS_A + "resource") is not None: cm[k] = {"r": x.get(NS_A + "resource")}
                         else: cm[k] = x.get(NS_A + "value")
-                    c = {"kind": tag, "metaData": cm, "exported": el.get(NS_A + "exported"), "enabled": el.get(NS_A + "enabled"),
+                    c = {"kind": tag, "metaData": cm, "label": el.get(NS_A + "label"), "exported": el.get(NS_A + "exported"), "enabled": el.get(NS_A + "enabled"),
                          "permission": el.get(NS_A + "permission"), "authorities": el.get(NS_A + "authorities"), "process": el.get(NS_A + "process"),
                          "grantUriPermissions": el.get(NS_A + "grantUriPermissions"), "initOrder": el.get(NS_A + "initOrder"), "configChanges": el.get(NS_A + "configChanges"),
                          "actions": [x.get(NS_A + "name") for f in el.findall("intent-filter") for x in f.findall("action")]}

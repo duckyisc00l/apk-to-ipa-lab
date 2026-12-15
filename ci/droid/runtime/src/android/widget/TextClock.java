@@ -29,7 +29,8 @@ public class TextClock extends TextView {
             if (f24 != null && !f24.startsWith("@")) m24 = f24;
             if (tz != null) mTimeZone = tz;
         }
-        refreshTime();
+        // as on Android, the time is shown once the clock is on screen, not while it is built: subclasses that
+        // reformat it in setText (Fossify Clock's am/pm sizing) have not set their own fields yet
     }
     public CharSequence getFormat12Hour() { return m12; }
     public void setFormat12Hour(CharSequence f) { m12 = f; refreshTime(); }
@@ -39,6 +40,7 @@ public class TextClock extends TextView {
     public String getTimeZone() { return mTimeZone; }
     public void setTimeZone(String tz) { mTimeZone = tz; refreshTime(); }
     public void refreshTime() {
+        if (!mAttached) return;   // Android shows the time only while the clock is attached
         CharSequence f = is24HourModeEnabled() ? (m24 != null ? m24 : m12) : (m12 != null ? m12 : m24);
         if (f == null) f = DEFAULT_FORMAT_24_HOUR;
         try {
@@ -47,6 +49,6 @@ public class TextClock extends TextView {
             setText(d.format(new Date()));
         } catch (IllegalArgumentException e) { setText(f); }
     }
-    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); mAttached = true; removeCallbacks(mTick); post(mTick); }
+    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); mAttached = true; refreshTime(); removeCallbacks(mTick); post(mTick); }
     @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); mAttached = false; removeCallbacks(mTick); }
 }
