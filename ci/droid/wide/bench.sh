@@ -49,7 +49,9 @@ PY
   if [ "$ENGINE" = native ] || [ "$ENGINE" = native-compose ]; then
     if timeout $((PREP_MIN * 60)) "$ROOT/ci/droid/build.sh" "$T/dl/$NAME/$NAME.apk" "$NAME" "$T/out" prep > "$R/prep.log" 2>&1; then
       kv prep success
-      S=""; [ -f "$ROOT/ci/droid/steps/$NAME.txt" ] && S="$ROOT/ci/droid/steps/$NAME.txt"
+      # the usual launch steps, then a look past the first screen: up to 8 taps on its buttons, rows and tabs
+      S="$T/steps.txt"; printf 'wait 3000\nshot 01-launch\ndump 01-launch\nwait 3000\nshot 02-later\nexplore 8\n' > "$S"
+      [ -f "$ROOT/ci/droid/steps/$NAME.txt" ] && S="$ROOT/ci/droid/steps/$NAME.txt"
       if timeout 600 "$ROOT/ci/droid/build.sh" "$T/dl/$NAME/$NAME.apk" "$NAME" "$T/out" headless $S > "$R/headless.log" 2>&1; then kv headless success; else kv headless failure; fi
     else
       kv prep failure

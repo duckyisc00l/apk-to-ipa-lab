@@ -97,6 +97,8 @@ public class Dialog implements DialogInterface, Window.Callback, KeyEvent.Callba
     public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher() { return mBackDispatcher; }
     static final java.util.ArrayList<Dialog> lab$showing = new java.util.ArrayList<Dialog>();
     /** the newest showing dialog of this activity, if any */
+    /** for the bench: is a dialog of this activity showing */
+    public static boolean lab$showing(Activity a) { return lab$top(a) != null; }
     static Dialog lab$top(Activity a) { for (int i = lab$showing.size() - 1; i >= 0; i--) { Dialog d = lab$showing.get(i); if (d.mShowing && (d.mOwner == null || d.mOwner == a) && (d.mDim == null || d.mDim.getVisibility() == View.VISIBLE)) return d; } return null; }
     void lab$back() { if (!mBackDispatcher.lab$dispatch()) onBackPressed(); }
     public void setCancelable(boolean c) { mCancelable = c; }

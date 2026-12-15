@@ -67,6 +67,27 @@ for a in apps:
         a["stage"], a["smooth"] = stages.get(a["name"], ("?", "?"))
 
 
+def explored(d):
+    """the bench's look past the first screen (headless 'explore' step): taps, what they opened, errors after them"""
+    h = read(os.path.join(d, "headless", "headless.md"))
+    if "## Exploring" not in h:
+        return None
+    part = h[h.index("## Exploring"):]
+    part = part[:part.find("\n## Smoothness")] if "\n## Smoothness" in part else part
+    taps = re.findall(r"^- tap '(.*)' -> (.*)$", part, re.M)
+    errs = []
+    if "## Errors after taps" in part:
+        errs = [l[2:] for l in part[part.index("## Errors after taps"):].splitlines()[1:] if l.startswith("- ")]
+    opened = sum(1 for _, w in taps if w.startswith("opened"))
+    hit = sum(1 for _, w in taps if "; error: " in w)
+    return {"taps": len(taps), "opened": opened, "hit": hit, "errs": errs}
+
+
+for a in apps:
+    d = os.path.join(root, a["name"])
+    a["explore"] = explored(d) if os.path.isdir(d) and a["engine"] in DROID else None
+
+
 def bucket(st):
     if st.endswith("clean"): return "screen shown, clean"
     if "errors logged" in st: return "screen shown, errors logged"
@@ -81,6 +102,13 @@ shown = clean + by_stage.get("screen shown, errors logged", 0)
 L = [f"# Wide survey: {n} apps", ""]
 L += [f"Of the {droid_n} apps built with Android's own Java/Kotlin (this runtime's route), **{shown}** show a screen on the "
       f"Linux bench ({round(100 * shown / max(droid_n, 1))}%) and **{clean}** run with no error logged ({round(100 * clean / max(droid_n, 1))}%).", ""]
+ex = [a for a in apps if a.get("explore") and a["explore"]["taps"]]
+if ex:
+    T = sum(a["explore"]["taps"] for a in ex); O = sum(a["explore"]["opened"] for a in ex)
+    H = sum(a["explore"]["hit"] for a in ex); K = sum(1 for a in ex if a["explore"]["errs"])
+    L += [f"Past the first screen, the bench tapped **{T}** buttons, rows and tabs in **{len(ex)}** apps (never ones that pay, "
+          f"send, delete or sign in): **{O}** opened a screen, dialog or menu, and **{H}** caused an error "
+          f"({K} apps had an error after a tap).", ""]
 L += ["## Where apps stop", "", "| Stage | Apps |", "|---|---|"]
 order = ["screen shown, clean", "screen shown, errors logged", "ran", "crashed, nothing on screen", "runtime failed to start",
          "headless didn't run", "prep failed", "other engine (not this runtime)", "couldn't make one APK", "download failed"]
@@ -106,9 +134,27 @@ if g:
     L += ["", "## Google checks flagged, not faked (by apps)", ""]
     for f, ns in sorted(g.items(), key=lambda kv: -len(kv[1])):
         L.append(f"- **{len(ns)}** {f}  _({', '.join(sorted(ns))})_")
-L += ["", "## Every app", "", "| App | Source | Built with | Result | Smoothness | Bench time |", "|---|---|---|---|---|---|"]
+if ex:
+    errs = defaultdict(set)
+    for a in ex:
+        for e in a["explore"]["errs"]:
+            errs[re.sub(r"\s+", " ", e)[:220]].add(a["name"])
+    if errs:
+        L += ["", "## Errors after taps (by apps hit)", ""]
+        for e, ns in sorted(errs.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:60]:
+            L.append(f"- **{len(ns)}** {e}  _({', '.join(sorted(ns))})_")
+
+
+def taps(a):
+    e = a.get("explore")
+    if not e:
+        return ""
+    return f"{e['taps']} taps, {e['opened']} opened" + (f", {e['hit']} error" + ("s" if e["hit"] != 1 else "") if e["hit"] else "")
+
+
+L += ["", "## Every app", "", "| App | Source | Built with | Result | Smoothness | Taps past the first screen | Bench time |", "|---|---|---|---|---|---|---|"]
 for a in apps:
-    L.append(f"| {a['name']} | {a['src']} | {ENGINE_NAMES.get(a['engine'], a['engine'])} | {a['stage']} | {a.get('smooth', '')} | {a['secs']} s |")
+    L.append(f"| {a['name']} | {a['src']} | {ENGINE_NAMES.get(a['engine'], a['engine'])} | {a['stage']} | {a.get('smooth', '')} | {taps(a)} | {a['secs']} s |")
 if resolve_md != "-" and os.path.exists(resolve_md):
     r = read(resolve_md)
     if "## Could not find" in r:

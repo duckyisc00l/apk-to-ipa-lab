@@ -8,7 +8,10 @@ import lab.droid.Droid;
  * Run a converted app headless and follow a steps file:
  *   java -cp runtime-headless.jar:app.jar lab.droid.headless.Main <bundle dir> <out dir> [steps file]
  * Steps (one per line): tap <sel> | long <sel> | type <sel> <text> | back | wait <ms> | shot <name> | dump <name>
- *   | expect <sel> | expectnot <sel> | rotate portrait|landscape          sel = text:Hello | id:button_ok | class:EditText
+ *   | expect <sel> | expectnot <sel> | rotate portrait|landscape | explore <n>    sel = text:Hello | id:button_ok | class:EditText
+ * explore n: tap up to n things on the screen in turn (named buttons, rows, tabs; never ones that pay, send, delete or
+ * sign in), going back after each one that opened something, and report what each opened and any error it caused.
+ * Errors after the first explore step are reported on their own and leave the launch's PASS/FAIL as it was.
  * Writes <out>/headless.md (SUMMARY line, log, notes), screenshots and view-tree dumps.
  */
 public final class Main {
@@ -63,6 +66,7 @@ public final class Main {
                     String drawn = AwtCanvas.trace.toString(); AwtCanvas.trace = null;
                     write(new File(out, p[1] + ".tree.txt"), be.dump() + (drawn.isEmpty() ? "" : "\n# drawn (screen position and size)\n" + drawn));
                     res = "saved " + p[1] + ".tree.txt"; }
+                else if (cmd.equals("explore")) { if (exploreMark < 0) { smoothFirst = smoothness(be); exploreMark = be.log.size(); System.out.println(EXPLORE_MARK); System.out.flush(); } res = explore(be, Integer.parseInt(p[1])); }
                 else if (cmd.equals("expect")) { String sel = s.substring(7); res = be.find(sel) != null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else if (cmd.equals("expectnot")) { String sel = s.substring(10); res = be.find(sel) == null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else res = "unknown step";
@@ -70,10 +74,12 @@ public final class Main {
             md.append("- `").append(s).append("` -> ").append(res).append('\n');
         }
         step = "smoothness probe"; stepAt = System.currentTimeMillis();
-        String smooth = ok || be.root != null ? smoothness(be) : "";
+        // measured on the first screen, before any exploring taps, so rounds stay comparable
+        String smooth = smoothFirst != null ? smoothFirst : ok || be.root != null ? smoothness(be) : "";
         boolean crashed = false;
         // a crash the runtime caught, or one Compose caught in composition (the screen then stays empty)
-        for (String l : be.log) if (l.startsWith("droid-crash") || l.startsWith("E/ComposeInternal: Error was captured")) crashed = true;
+        int launchEnd = exploreMark < 0 ? be.log.size() : Math.min(exploreMark, be.log.size());
+        for (String l : be.log.subList(0, launchEnd)) if (isError(l)) crashed = true;
         if (crashed) ok = false;
         StringBuilder head = new StringBuilder("SUMMARY: ").append(ok ? "PASS" : "FAIL").append(crashed ? " (app errors logged)" : "").append("\n\n## Steps\n").append(md);
         head.append("\n## Missing Android features hit\n");
@@ -82,8 +88,15 @@ public final class Main {
         if (crashed) {
             head.append("\n## App errors (first line of each)\n");
             java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<String>();
-            for (String l : be.log) if (l.startsWith("droid-crash") || l.startsWith("E/ComposeInternal: Error was captured")) { String f = l.split("\n", 2)[0]; if (f.length() > 300) f = f.substring(0, 300); seen.add(f); }
+            for (String l : be.log.subList(0, launchEnd)) if (isError(l)) { String f = l.split("\n", 2)[0]; if (f.length() > 300) f = f.substring(0, 300); seen.add(f); }
             int n = 0; for (String f : seen) { if (++n > 30) { head.append("- …and ").append(seen.size() - 30).append(" more\n"); break; } head.append("- ").append(f).append('\n'); }
+        }
+        if (exploreMark >= 0) {
+            head.append("\n## Exploring (taps on the app's screens)\n").append(exploreLog);
+            java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<String>();
+            for (String l : be.log.subList(launchEnd, be.log.size())) if (isError(l)) { String f = l.split("\n", 2)[0]; if (f.length() > 300) f = f.substring(0, 300); seen.add(f); }
+            head.append("- errors after taps: ").append(seen.size()).append('\n');
+            if (!seen.isEmpty()) { head.append("\n## Errors after taps (first line of each)\n"); int n = 0; for (String f : seen) { if (++n > 20) break; head.append("- ").append(f).append('\n'); } }
         }
         head.append(smooth);
         head.append("\n## Notes (system actions)\n"); for (String n : be.notes) head.append("- ").append(n).append('\n');
@@ -94,6 +107,101 @@ public final class Main {
         System.out.println(head.substring(0, Math.min(head.length(), 4000)));
         System.exit(0);
     }
+    static boolean isError(String l) { return l.startsWith("droid-crash") || l.startsWith("E/ComposeInternal: Error was captured"); }
+    static int exploreMark = -1;
+    static String smoothFirst;
+    /** in the console: what follows came from the exploring taps, not the launch (the survey ranker cuts there) */
+    static final String EXPLORE_MARK = "== bench: exploring past the first screen ==";
+    static final StringBuilder exploreLog = new StringBuilder();
+    /** words on things a tap must never press in a survey: paying, sending, deleting, signing in or up, reporting,
+     *  calling, installing, leaving; and going back or closing, which the explorer does itself */
+    static final java.util.regex.Pattern RISKY = java.util.regex.Pattern.compile(
+        "(?i)\\b(buy|pay|purchas|price|subscri|donat|delet|remov|clear|eras|wipe|reset|format|send|post\\b|share|report|call\\b|dial|sms|e-?mail|sign|log ?in|log ?out|regist|account|accept|agree|allow|grant|permission|install|updat|upgrad|premium|pro\\b|order\\b|book\\b|submit|confirm|block|rate\\b|review|feedback|contact|exit|quit|close|back\\b|navigate up|cancel|dismiss|not now|skip|deny|connect|pair|scan|camera|record|wallet|bank|cards?\\b|vpn|start|stop|download|upload|import|export|backup|restore|sync|privacy|terms|licen|website|github|http|www\\.|\\w+\\.(com|org|net)\\b)");
+    static String label(HNode n) {
+        String t = n.text;
+        if ((t == null || t.trim().isEmpty()) && n.owner != null && n.owner.getContentDescription() != null) t = n.owner.getContentDescription().toString();
+        if (t == null) return null;
+        t = t.trim().replace('\n', ' ');
+        return t.length() < 2 || t.length() > 40 ? null : t;
+    }
+    /** things on the screen a tap can press: a named widget whose tap reaches a handler, or (a screen drawn on a canvas,
+     *  as Compose draws) a drawn word with a touch-handling view under it. {label, x, y} with x/y < 0 for a widget */
+    static List<Object[]> targets(HeadlessBackend be) {
+        List<Object[]> out = new ArrayList<Object[]>(); Set<String> seen = new HashSet<String>();
+        if (be.root == null) return out;
+        List<HNode> all = new ArrayList<HNode>(); be.root.collect(all, 0, 0, true);
+        for (HNode n : all) {
+            if (n.kind.equals("edit") || !n.enabled) continue;
+            String l = label(n); if (l == null || RISKY.matcher(l).find() || !seen.add(l.toLowerCase())) continue;
+            boolean handled = false;
+            for (HNode u = n; u != null && !handled; u = u.up()) handled = u.isToggle() || u.onTap != null || u.sink != null;
+            if (handled) out.add(new Object[] { l, -1f, -1f });
+        }
+        AwtCanvas.trace = new StringBuilder(); AwtCanvas.traced = 0;
+        try { File tmp = File.createTempFile("trace", ".png"); be.screenshot(tmp); tmp.delete(); } catch (Throwable t) { }
+        String drawn = AwtCanvas.trace.toString(); AwtCanvas.trace = null;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?m)^text '(.*)' \\[(-?\\d+),(-?\\d+) (\\d+)x(\\d+)\\]$").matcher(drawn);
+        int W = be.screenWidth(), H = be.screenHeight();
+        while (m.find()) {
+            String l = m.group(1).trim(); if (l.length() < 2 || l.length() > 30 || RISKY.matcher(l).find() || !seen.add(l.toLowerCase())) continue;
+            float x = Integer.parseInt(m.group(2)) + Integer.parseInt(m.group(4)) / 2f, y = Integer.parseInt(m.group(3)) + Integer.parseInt(m.group(5)) / 2f;
+            if (x < 0 || y < 0 || x >= W || y >= H) continue;
+            out.add(new Object[] { l, x, y });
+        }
+        return out;
+    }
+    static int overlays() { return Droid.screen == null ? 0 : Droid.screen.getChildCount(); }
+    static String explore(HeadlessBackend be, int max) {
+        int taps = 0, opened = 0, errors = 0;
+        android.app.Activity home = Droid.top(); int homeDepth = Droid.stack.size();
+        Set<String> done = new HashSet<String>();
+        while (taps < max) {
+            if (Droid.top() != home) break;
+            Object[] t = null;
+            for (Object[] c : targets(be)) if (!done.contains(((String) c[0]).toLowerCase())) { t = c; break; }
+            if (t == null) break;
+            String l = (String) t[0]; done.add(l.toLowerCase());
+            step = "explore: tap '" + l + "'"; stepAt = System.currentTimeMillis();
+            int mark = be.log.size(), depth = Droid.stack.size(), ov = overlays(); String before = be.dump();
+            boolean hit;
+            if ((Float) t[1] < 0) { HNode n = be.find("text:" + l); if (n == null) for (HNode h : all(be)) if (l.equals(label(h))) { n = h; break; } hit = n != null && be.tapAt(n); }
+            else hit = be.tapXY((Float) t[1], (Float) t[2]);
+            if (!hit) continue;
+            taps++;
+            be.run(1500);
+            String err = null;
+            for (String x : be.log.subList(mark, be.log.size())) if (isError(x)) { err = x.split("\n", 2)[0]; if (err.length() > 200) err = err.substring(0, 200); break; }
+            if (err != null) errors++;
+            dismissErrorBoxes(be);
+            String what;
+            android.app.Activity now = Droid.top();
+            boolean dialog = now == home && android.app.Dialog.lab$showing(home);
+            if (now != home && now != null && Droid.stack.size() > depth) { what = "opened " + now.getClass().getSimpleName(); opened++; }
+            else if (now == null || Droid.stack.size() < homeDepth) what = "the app closed its screen";
+            else if (dialog) { what = "opened a dialog"; opened++; }
+            else if (overlays() > ov) { what = "opened a menu or pop-up"; opened++; }
+            else what = be.dump().equals(before) ? "nothing changed" : "the screen changed";
+            exploreLog.append("- tap '").append(l).append("' -> ").append(what).append(err == null ? "" : "; error: " + err).append('\n');
+            // back to the first screen: close what the tap opened, and nothing else (a back press on the first screen
+            // would close the app)
+            for (int i = 0; i < 4 && Droid.stack.size() > homeDepth; i++) { be.back(); be.run(800); dismissErrorBoxes(be); }
+            if (Droid.top() == home && android.app.Dialog.lab$showing(home)) { be.back(); be.run(600); dismissErrorBoxes(be); }
+            while (Droid.top() == home && overlays() > ov) Droid.removeOverlay(Droid.screen.getChildAt(Droid.screen.getChildCount() - 1));
+            be.run(200);
+            if (Droid.top() != home) { exploreLog.append("- (couldn't get back to the first screen; stopped exploring)\n"); break; }
+        }
+        return taps + " taps, " + opened + " opened a screen, dialog or menu, " + errors + " with an error";
+    }
+    /** the bench's own "The app hit an error" boxes: closed as a tap would close them */
+    static void dismissErrorBoxes(HeadlessBackend be) {
+        if (Droid.screen == null) return;
+        for (int i = Droid.screen.getChildCount() - 1; i >= 0; i--) {
+            android.view.View v = Droid.screen.getChildAt(i);
+            if (v instanceof android.widget.TextView && String.valueOf(((android.widget.TextView) v).getText()).startsWith("The app hit an error")) v.performClick();
+        }
+        be.run(100);
+    }
+    static List<HNode> all(HeadlessBackend be) { List<HNode> a = new ArrayList<HNode>(); if (be.root != null) be.root.collect(a, 0, 0, true); return a; }
     static volatile String step = "start";
     static volatile long stepAt = System.currentTimeMillis();
     /** a step stuck for 30 s or more: print where the main thread is and how full the heap is, every 30 s, so a hang

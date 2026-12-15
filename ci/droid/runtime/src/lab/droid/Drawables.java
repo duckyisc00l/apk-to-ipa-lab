@@ -45,7 +45,9 @@ public final class Drawables {
             // a platform drawable the app's resources don't carry, named directly or through a theme attribute
             String t = ref;
             for (int i = 0; i < 8 && t != null && t.startsWith("?"); i++) { Object o = Droid.res.themeAttr(t.substring(t.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", "")); t = o == null ? null : o.toString(); }
-            return t != null && t.startsWith("@android:drawable/") ? platform(t) : null;
+            if (t != null && t.startsWith("@android:drawable/")) return platform(t);
+            if (!ref.startsWith("@null")) Droid.missing("drawable " + ref + (t == null ? " (a theme attribute the theme doesn't set)" : " = " + t + " (not in the build)"));
+            return null;
         }
         String s = r.toString();
         if (s.startsWith("#")) return new ColorDrawable(Res.parseColor(s));

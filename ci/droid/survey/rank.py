@@ -68,6 +68,8 @@ for name in sorted(os.listdir(root)):
     a["members"] = dict(bullets(section(cov, "Missing methods and fields")))
     hl = read(os.path.join(d, "headless", "headless.md"))
     con = read(os.path.join(d, "headless-console.log"))
+    # errors after the bench's exploring taps are reported on their own (wide/rank.py), not as launch crashes
+    con = con.split("== bench: exploring past the first screen ==", 1)[0]
     a["missing"] = [k for k, _ in bullets(section(hl, "Missing Android features hit"))]
     # Compose catches errors in composition itself and logs them; the screen stays empty, so count them as crashes
     con = re.sub(r"(?m)^E/ComposeInternal: Error was captured in composition\.\n([\w.$]+(?:Exception|Error))", r"droid-crash: composition: \1", con)
