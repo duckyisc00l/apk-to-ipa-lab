@@ -11,7 +11,7 @@ on:
       apps: { description: "one app per line, or separated by ';': NAME URL (URL = APK address, release tag/file, or fdroid:PKG and the other kinds in ci/droid/wide/apps.txt)", required: true }
       wait: { default: "45", description: "seconds to watch each app in the Simulator" }
       mac: { default: "arm", description: "arm (Apple chip: translated native code also runs in the Simulator), intel, or none (Linux part only)" }
-      runner: { default: "", description: "Mac image to ask for, e.g. macos-14 or macos-26 (blank: macos-26, or macos-15-intel for mac=intel). GitHub has at times cancelled macos-15 jobs after 15 min in the queue when it had no Apple-chip Mac free" }
+      runner: { default: "", description: "Mac image to ask for, e.g. macos-15 or macos-26; macos-14 is retired and GitHub refuses it (blank: macos-26, or macos-15-intel for mac=intel). GitHub has at times cancelled macos-15 jobs after 15 min in the queue when it had no Apple-chip Mac free" }
 permissions:
   contents: write
 concurrency: { group: natives-batch, cancel-in-progress: true }
