@@ -51,6 +51,8 @@ jobs:
           file "$app/APKLab"
           ls "$app"
           test -f "$app/Assets.car"
+          # LiveContainer's Fix File Picker, on from the first install
+          plutil -extract doSymlinkInbox raw -o - "$app/LCAppInfo.plist" | grep -qx true && echo "LCFIX_OK"
           plutil -extract CFBundleIcons xml1 -o - "$app/Info.plist" | head -20
           mkdir -p ../out Payload && cp -R "$app" Payload/ && zip -qry ../out/APKLab.ipa Payload && ls -la ../out/APKLab.ipa
       - name: Simulator build

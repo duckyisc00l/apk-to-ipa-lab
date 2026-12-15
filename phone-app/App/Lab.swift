@@ -154,6 +154,28 @@ final class Lab: ObservableObject {
         return path.contains("/Documents/Applications/") || env["LC_HOME_PATH"] != nil || path.contains("LiveContainer")
     }
 
+    enum PickerFix { case notLiveContainer, on, justTurnedOn, couldNotTurnOn }
+
+    /// LiveContainer reads each app's settings from LCAppInfo.plist in the app's own folder when the app starts.
+    /// "Fix File Picker" is the doSymlinkInbox key there, so APK Lab switches it on for itself; it counts from the next start.
+    static let pickerFix: PickerFix = {
+        guard inLiveContainer else { return .notLiveContainer }
+        let url = URL(fileURLWithPath: Bundle.main.bundlePath).appendingPathComponent("LCAppInfo.plist")
+        guard let data = try? Data(contentsOf: url),
+              var info = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any] else {
+            return .couldNotTurnOn
+        }
+        if (info["doSymlinkInbox"] as? Bool) == true { return .on }
+        info["doSymlinkInbox"] = true
+        do {
+            let out = try PropertyListSerialization.data(fromPropertyList: info, format: .binary, options: 0)
+            try out.write(to: url, options: .atomic)
+            return .justTurnedOn
+        } catch {
+            return .couldNotTurnOn
+        }
+    }()
+
     /// Where the app's own folder shows up in the Files app.
     static var folderInFiles: String {
         guard inLiveContainer else { return "Files › On My iPhone › APK Lab" }

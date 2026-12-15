@@ -271,10 +271,12 @@ struct HomeView: View {
                 .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Look.field))
             }
             if let pickError { Text(pickError).font(.footnote).foregroundStyle(.red) }
-            if lab.incomingFile == nil && Lab.inLiveContainer {
+            if lab.incomingFile == nil && (Lab.pickerFix == .justTurnedOn || Lab.pickerFix == .couldNotTurnOn) {
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Running in LiveContainer", systemImage: "shippingbox.and.arrow.backward").font(.subheadline.bold())
-                    Text("If the picker won't let you tap a file, open LiveContainer, press and hold APK Lab, open its settings and turn on Fix File Picker if it's there. Pasting a link always works.")
+                    Text(Lab.pickerFix == .justTurnedOn
+                         ? "I've switched on LiveContainer's Fix File Picker for APK Lab. Close APK Lab fully and open it again, and the picker will let you tap your APK."
+                         : "If the picker won't let you tap a file, open LiveContainer, press and hold APK Lab, open its settings and turn on Fix File Picker. Pasting a link always works.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 .padding(14)
