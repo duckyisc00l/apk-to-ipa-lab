@@ -14,7 +14,7 @@ import org.objectweb.asm.tree.analysis.*;
  * kind its user expects.
  */
 public class TypeFix {
-    static int fixed, failed, stackFixed; static final List<String> report = new ArrayList<String>();
+    static int fixed, failed, stackFixed, arraysSplit; static final List<String> report = new ArrayList<String>();
 
     static byte[] fix(byte[] b) {
         ClassReader cr = new ClassReader(b);
@@ -23,6 +23,7 @@ public class TypeFix {
         for (MethodNode m : cn.methods) {
             if (m.instructions.size() == 0) continue;
             stackGrown = false;
+            if (splitNewArrays(cn.name, m)) changed = true;
             String err = check(cn.name, m);
             if (stackGrown) { changed = true; stackFixed++; }
             if (err == null) continue;
@@ -252,5 +253,51 @@ public class TypeFix {
             default: return null;
         }
     }
+    /**
+     * dex reuses a register for a new array and, on another path, for some other object (CPU Info, fg0.a: one slot is
+     * an Object, a boolean[] that gets a BASTORE, and an Object[]). The JVM doesn't mind, but MobiVM's compiler (Soot)
+     * types the slot as one variable and gives up on the array store ("InternalTypingException", and MobiVM then
+     * stops the whole build). So a load whose only value is a freshly made array, from a slot that is also stored
+     * from elsewhere, reads a slot of its own instead, filled with the same array where it is made.
+     */
+    static boolean splitNewArrays(String owner, MethodNode m) {
+        Map<Integer, Integer> stores = new HashMap<Integer, Integer>();
+        for (AbstractInsnNode n : m.instructions.toArray())
+            if (n.getOpcode() == Opcodes.ASTORE) stores.merge(((VarInsnNode) n).var, 1, Integer::sum);
+        boolean any = false; for (int c : stores.values()) if (c > 1) { any = true; break; }
+        if (!any) return false;
+        Frame<SourceValue>[] fs;
+        try { fs = new Analyzer<SourceValue>(new SourceInterpreter()).analyze(owner, m); } catch (Throwable t) { return false; }
+        Map<AbstractInsnNode, List<VarInsnNode>> loads = new LinkedHashMap<AbstractInsnNode, List<VarInsnNode>>();
+        AbstractInsnNode[] insns = m.instructions.toArray();
+        for (int i = 0; i < insns.length; i++) {
+            if (insns[i].getOpcode() != Opcodes.ALOAD || fs[i] == null) continue;
+            VarInsnNode ld = (VarInsnNode) insns[i];
+            if (stores.getOrDefault(ld.var, 0) < 2) continue;
+            Set<AbstractInsnNode> src = fs[i].getLocal(ld.var).insns;
+            if (src.size() != 1) continue;
+            AbstractInsnNode st = src.iterator().next();
+            if (st.getOpcode() != Opcodes.ASTORE) continue;
+            Frame<SourceValue> at = fs[m.instructions.indexOf(st)];
+            if (at == null || at.getStackSize() == 0) continue;
+            Set<AbstractInsnNode> made = at.getStack(at.getStackSize() - 1).insns;
+            if (made.size() != 1) continue;
+            int op = made.iterator().next().getOpcode();
+            if (op != Opcodes.NEWARRAY && op != Opcodes.ANEWARRAY && op != Opcodes.MULTIANEWARRAY) continue;
+            loads.computeIfAbsent(st, k -> new ArrayList<VarInsnNode>()).add(ld);
+        }
+        if (loads.isEmpty()) return false;
+        for (Map.Entry<AbstractInsnNode, List<VarInsnNode>> e : loads.entrySet()) {
+            int fresh = m.maxLocals++;
+            InsnList pre = new InsnList(); pre.add(new InsnNode(Opcodes.DUP)); pre.add(new VarInsnNode(Opcodes.ASTORE, fresh));
+            m.instructions.insertBefore(e.getKey(), pre);
+            for (VarInsnNode ld : e.getValue()) ld.var = fresh;
+            arraysSplit++;
+        }
+        stripFrames(m);
+        m.maxStack++;
+        return true;
+    }
+
     static void stripFrames(MethodNode m) { for (AbstractInsnNode n : m.instructions.toArray()) if (n instanceof FrameNode) m.instructions.remove(n); }
 }
