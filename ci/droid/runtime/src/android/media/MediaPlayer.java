@@ -11,10 +11,10 @@ import lab.droid.Audio;
 import lab.droid.Droid;
 import lab.droid.FdFiles;
 
-/** Audio files and streams through the platform player (AVPlayer on iPhone). Listeners are called on the main thread. Video is not drawn. */
+/** Audio and video files and streams through the platform player (AVPlayer on iPhone; video shows in the SurfaceView or TextureView given). Listeners are called on the main thread. */
 public class MediaPlayer {
     public static final int MEDIA_ERROR_UNKNOWN = 1, MEDIA_ERROR_SERVER_DIED = 100, MEDIA_ERROR_IO = -1004, MEDIA_ERROR_MALFORMED = -1007, MEDIA_ERROR_UNSUPPORTED = -1010, MEDIA_ERROR_TIMED_OUT = -110;
-    public static final int MEDIA_INFO_UNKNOWN = 1, MEDIA_INFO_BUFFERING_START = 701, MEDIA_INFO_BUFFERING_END = 702, MEDIA_INFO_NOT_SEEKABLE = 801;
+    public static final int MEDIA_INFO_VIDEO_RENDERING_START = 3, MEDIA_INFO_UNKNOWN = 1, MEDIA_INFO_BUFFERING_START = 701, MEDIA_INFO_BUFFERING_END = 702, MEDIA_INFO_NOT_SEEKABLE = 801;
     public static final int SEEK_PREVIOUS_SYNC = 0, SEEK_NEXT_SYNC = 1, SEEK_CLOSEST_SYNC = 2, SEEK_CLOSEST = 3;
 
     public interface OnPreparedListener { void onPrepared(MediaPlayer mp); }
@@ -28,6 +28,7 @@ public class MediaPlayer {
     private String mSrc; private Audio.Player mP;
     private boolean mPrepared, mLooping; private float mVol = 1f, mSpeed = 1f; private int mSession = 1;
     private OnPreparedListener mOnPrepared; private OnCompletionListener mOnCompletion; private OnErrorListener mOnError;
+    private OnVideoSizeChangedListener mOnSize; private lab.droid.Av.Sink mSink; private int mVw, mVh;
     private OnInfoListener mOnInfo; private OnBufferingUpdateListener mOnBuffering; private OnSeekCompleteListener mOnSeek;
 
     public MediaPlayer() {}
@@ -37,7 +38,7 @@ public class MediaPlayer {
         catch (Throwable t) { Droid.log("MediaPlayer.create: " + t); return null; }
     }
     public static MediaPlayer create(Context c, Uri u) { try { MediaPlayer m = new MediaPlayer(); m.setDataSource(c, u); m.prepare(); return m; } catch (Throwable t) { Droid.log("MediaPlayer.create: " + t); return null; } }
-    public static MediaPlayer create(Context c, Uri u, android.view.SurfaceHolder h) { return create(c, u); }
+    public static MediaPlayer create(Context c, Uri u, android.view.SurfaceHolder h) { MediaPlayer m = create(c, u); if (m != null && h != null) m.setDisplay(h); return m; }
     public static MediaPlayer create(Context c, int resid, AudioAttributes a, int session) { return create(c, resid); }
 
     // ---- data sources ----
@@ -80,19 +81,21 @@ public class MediaPlayer {
         if (mP == null) {
             mP = Droid.be.audio().openPlayer(mSrc);
             mP.setVolume(mVol); mP.setLooping(mLooping); mP.setSpeed(mSpeed);
-            mP.onEnd(new Runnable() { public void run() { if (mOnCompletion != null) mOnCompletion.onCompletion(MediaPlayer.this); } });
+            if (mSink != null) mP.setVideo(mSink);
+            mP.onEnd(new Runnable() { public void run() { tick(false); if (mOnCompletion != null) mOnCompletion.onCompletion(MediaPlayer.this); } });
         }
         return mP;
     }
     /** Android prepares synchronously; here the file is opened and the player gets ready in the background, so position and duration may read 0 until it does */
     public void prepare() throws IOException {
         if (mSrc != null && !mSrc.startsWith("http") && !new File(mSrc).isFile()) throw new IOException("Prepare failed.: status=0x1 (" + mSrc + ")");
-        open().prepare(new Runnable() { public void run() {} }, new Audio.Failure() { public void failed(String why) { error(why); } });
+        open().prepare(new Runnable() { public void run() { videoReady(); } }, new Audio.Failure() { public void failed(String why) { error(why); } });
         mPrepared = true;
     }
     public void prepareAsync() {
         open().prepare(new Runnable() { public void run() {
             mPrepared = true;
+            videoReady();
             if (mOnBuffering != null) mOnBuffering.onBufferingUpdate(MediaPlayer.this, 100);
             if (mOnPrepared != null) mOnPrepared.onPrepared(MediaPlayer.this);
         }}, new Audio.Failure() { public void failed(String why) { error(why); } });
@@ -102,10 +105,23 @@ public class MediaPlayer {
         boolean handled = mOnError != null && mOnError.onError(this, MEDIA_ERROR_UNKNOWN, MEDIA_ERROR_IO);
         if (!handled && mOnCompletion != null) mOnCompletion.onCompletion(this);
     }
-    public void start() { open().play(); }
-    public void pause() { if (mP != null) mP.pause(); }
-    public void stop() { if (mP != null) { mP.pause(); mP.seek(0); } mPrepared = false; }
-    public void reset() { if (mP != null) mP.release(); mP = null; mSrc = null; mPrepared = false; }
+    /** the video's size is known once the player is ready: tell the app, as Android does before onPrepared */
+    private void videoReady() {
+        int[] z = mP == null ? null : mP.videoSize();
+        if (z == null || (z[0] == mVw && z[1] == mVh)) return;
+        mVw = z[0]; mVh = z[1];
+        if (mSink != null) mSink.setContentSize(mVw, mVh);
+        if (mOnSize != null) mOnSize.onVideoSizeChanged(this, mVw, mVh);
+    }
+    private boolean mRendered;
+    public void start() {
+        open().play();
+        tick(true);
+        if (!mRendered && mVw > 0 && mSink != null) { mRendered = true; final OnInfoListener l = mOnInfo; if (l != null) Droid.be.post(new Runnable() { public void run() { l.onInfo(MediaPlayer.this, MEDIA_INFO_VIDEO_RENDERING_START, 0); } }, 50); }
+    }
+    public void pause() { if (mP != null) mP.pause(); tick(false); }
+    public void stop() { if (mP != null) { mP.pause(); mP.seek(0); } mPrepared = false; tick(false); }
+    public void reset() { tick(false); if (mP != null) mP.release(); mP = null; mSrc = null; mPrepared = false; mVw = mVh = 0; mRendered = false; }
     public void release() { reset(); mOnPrepared = null; mOnCompletion = null; mOnError = null; }
     public void seekTo(int ms) { if (mP != null) mP.seek(ms); if (mOnSeek != null) { final OnSeekCompleteListener l = mOnSeek; Droid.be.post(new Runnable() { public void run() { l.onSeekComplete(MediaPlayer.this); } }, 0); } }
     public void seekTo(long ms, int mode) { seekTo((int) ms); }
@@ -124,18 +140,21 @@ public class MediaPlayer {
     public void setAudioAttributes(AudioAttributes a) {}
     public void setWakeMode(Context c, int mode) {}
     public void setScreenOnWhilePlaying(boolean on) {}
-    public void setDisplay(android.view.SurfaceHolder h) {}
-    public void setSurface(android.view.Surface s) {}
+    public void setDisplay(android.view.SurfaceHolder h) { setSurface(h == null ? null : h.getSurface()); }
+    private android.view.Surface mSurface; private boolean mTicking;
+    /** frames for a TextureView (onSurfaceTextureUpdated) while the video plays: the platform draws them itself */
+    private void tick(boolean on) { mTicking = on; if (mSurface != null) mSurface.lab$tick(on); }
+    public void setSurface(android.view.Surface s) { if (mSurface != null && mSurface != s) mSurface.lab$tick(false); mSurface = s; if (s != null && mTicking) s.lab$tick(true); mSink = s == null ? null : s.lab$sink(); if (mP != null) mP.setVideo(mSink); if (mSink != null && mVw > 0) mSink.setContentSize(mVw, mVh); }
     public void setNextMediaPlayer(MediaPlayer next) {}
     public void setAuxEffectSendLevel(float l) {}
     public void attachAuxEffect(int id) {}
-    public int getVideoWidth() { return 0; }
-    public int getVideoHeight() { return 0; }
+    public int getVideoWidth() { if (mVw == 0 && mP != null) videoReady(); return mVw; }
+    public int getVideoHeight() { if (mVh == 0 && mP != null) videoReady(); return mVh; }
     public void setOnPreparedListener(OnPreparedListener l) { mOnPrepared = l; }
     public void setOnCompletionListener(OnCompletionListener l) { mOnCompletion = l; }
     public void setOnErrorListener(OnErrorListener l) { mOnError = l; }
     public void setOnInfoListener(OnInfoListener l) { mOnInfo = l; }
     public void setOnBufferingUpdateListener(OnBufferingUpdateListener l) { mOnBuffering = l; }
     public void setOnSeekCompleteListener(OnSeekCompleteListener l) { mOnSeek = l; }
-    public void setOnVideoSizeChangedListener(OnVideoSizeChangedListener l) {}
+    public void setOnVideoSizeChangedListener(OnVideoSizeChangedListener l) { mOnSize = l; }
 }

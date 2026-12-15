@@ -1,6 +1,7 @@
 package lab.droid.ios;
 
 import java.io.File;
+import org.robovm.apple.coregraphics.CGSize;
 import lab.droid.Audio;
 import lab.droid.Droid;
 import org.robovm.apple.avfoundation.*;
@@ -23,13 +24,42 @@ final class IosAudio implements Audio {
             return IPlayer.ms(a.getDuration());
         } catch (Throwable t) { return -1; }
     }
-    private static boolean session;
+    private static volatile boolean session;
+    private static final Object SESSION = new Object();
+    /** Setting the audio session's category can take most of a second (714 ms on the Simulator, on the main thread in an
+     *  app's onResume), so it is done on its own thread; a player that starts meanwhile plays under the default category. */
     static void session() {
         if (session) return;
         session = true;
-        try { AVAudioSession s = AVAudioSession.getSharedInstance(); s.setCategory(AVAudioSessionCategory.Playback); s.setActive(true); }
-        catch (Throwable t) { Droid.log("droid: audio session: " + t); }
+        Thread t = new Thread(new Runnable() { public void run() {
+            synchronized (SESSION) {
+                if (recordSession) return;   // recording's category already covers playback
+                long t0 = System.nanoTime();
+                try { AVAudioSession s = AVAudioSession.getSharedInstance(); s.setCategory(AVAudioSessionCategory.Playback); s.setActive(true); }
+                catch (Throwable t) { Droid.log("droid: audio session: " + t); }
+                long ms = (System.nanoTime() - t0) / 1000000;
+                if (ms > 100) Droid.log("perf: audio session ready in " + ms + " ms (off the main thread)");
+            }
+        }}, "lab-audio-session");
+        t.setDaemon(true); t.start();
     }
+
+    private static volatile boolean recordSession;
+    /** recording needs play-and-record (sound still comes out of the speaker, not the earpiece); iPhone asks for the microphone on first use */
+    static void recordSession() {
+        if (recordSession) return;
+        synchronized (SESSION) {
+        if (recordSession) return;
+        recordSession = true; session = true;
+        try { AVAudioSession s = AVAudioSession.getSharedInstance(); s.setCategory(AVAudioSessionCategory.PlayAndRecord, AVAudioSessionCategoryOptions.DefaultToSpeaker.set(AVAudioSessionCategoryOptions.AllowBluetooth)); s.setActive(true); }
+        catch (Throwable t) { Droid.log("droid: record session: " + t); }
+        }
+    }
+    public Mic openMic(int rate, int channels) { return new IMic(rate, channels); }
+    private ISpeech speech;
+    public synchronized Speech speech() { if (speech == null) speech = new ISpeech(); return speech; }
+
+    public Recorder openRecorder(String path, int rate, int channels, int bitRate) { return new IRecorder(path, rate, channels, bitRate); }
 
     public Pcm openPcm(int rate, int channels, int bufferFrames) { return new IPcm(rate, channels, bufferFrames); }
     public Player openPlayer(String src) { return new IPlayer(src); }
@@ -102,12 +132,137 @@ final class IosAudio implements Audio {
         public void release() {}
     }
 
+    /** the microphone through AVAudioEngine's input: its own rate and channels, turned into the app's in a 2-second ring */
+    static final class IMic implements Mic {
+        final int rate, ch; final float[] ring; final Object lock = new Object();
+        int head, count; boolean running, released; double inRate, pos; AVAudioEngine engine;
+        IMic(int rate, int channels) { this.rate = rate > 0 ? rate : 44100; ch = Math.max(1, channels); ring = new float[this.rate * 2 * ch]; }
+        public boolean start() {
+            if (released) return false;
+            if (running) return true;
+            recordSession();
+            try {
+                engine = new AVAudioEngine();
+                AVAudioInputNode in = engine.getInputNode();
+                AVAudioFormat f = in.getOutputFormatForBus(0);
+                if (f == null || f.getChannelCount() == 0 || f.getSampleRate() <= 0) { Droid.log("droid: no microphone"); return false; }
+                inRate = f.getSampleRate(); pos = 0;
+                final int inCh = f.getChannelCount();
+                in.installTapOnBus(0, 1024, f, new org.robovm.objc.block.VoidBlock2<AVAudioPCMBuffer, AVAudioTime>() {
+                    public void invoke(AVAudioPCMBuffer b, AVAudioTime t) { push(b, inCh); }
+                });
+                engine.prepare();
+                engine.start();
+                synchronized (lock) { running = true; head = count = 0; }
+                return true;
+            } catch (Throwable t) { Droid.log("droid: microphone: " + t); return false; }
+        }
+        void push(AVAudioPCMBuffer b, int inCh) {
+            int n = b.getFrameLength(); if (n <= 0) return;
+            FloatPtr.FloatPtrPtr pp = b.getFloatChannelData(); if (pp == null) return;
+            float[][] d = new float[inCh][];
+            for (int c = 0; c < inCh; c++) d[c] = pp.next(c).get().toFloatArray(n);
+            double step = inRate / rate;
+            synchronized (lock) {
+                if (!running) return;
+                int cap = ring.length / ch;
+                while (pos < n) {
+                    int i = (int) pos; double fr = pos - i;
+                    int w = (head + count) % cap;
+                    for (int c = 0; c < ch; c++) {
+                        float[] src = d[Math.min(c, inCh - 1)];
+                        float a = src[i], z = i + 1 < n ? src[i + 1] : a;
+                        ring[w * ch + c] = (float) (a + (z - a) * fr);
+                    }
+                    if (count < cap) count++; else head = (head + 1) % cap;   // a slow reader loses the oldest sound, as on Android
+                    pos += step;
+                }
+                pos -= n;
+                lock.notifyAll();
+            }
+        }
+        public int read(float[] out, int frames, boolean blocking) {
+            synchronized (lock) {
+                while (blocking && running && count == 0) { try { lock.wait(20); } catch (InterruptedException e) { return 0; } }
+                int n = Math.min(frames, count), cap = ring.length / ch;
+                for (int k = 0; k < n; k++) { System.arraycopy(ring, head * ch, out, k * ch, ch); head = (head + 1) % cap; }
+                count -= n;
+                return n;
+            }
+        }
+        public void stop() {
+            synchronized (lock) { running = false; lock.notifyAll(); }
+            try { if (engine != null) { engine.getInputNode().removeTapOnBus(0); engine.stop(); } } catch (Throwable t) {}
+            engine = null;
+        }
+        public void release() { stop(); released = true; }
+    }
+
+    /** MediaRecorder's sound through AVAudioRecorder: AAC at the app's rate, channels and bit rate */
+    /** TextToSpeech through AVSpeechSynthesizer; Android's rate and pitch (1 = normal) map onto Apple's scales */
+    static final class ISpeech extends AVSpeechSynthesizerDelegateAdapter implements Speech {
+        final AVSpeechSynthesizer syn = new AVSpeechSynthesizer();
+        final java.util.Map<AVSpeechUtterance, Object[]> pending = new java.util.HashMap<AVSpeechUtterance, Object[]>();
+        ISpeech() { syn.setDelegate(this); }
+        public void speak(final String text, final String lang, final float rate, final float pitch, final float volume, final String id, final Events ev) {
+            IosAv.main(new Runnable() { public void run() {
+                session();
+                AVSpeechUtterance u = new AVSpeechUtterance(text == null ? "" : text);
+                if (lang != null) { AVSpeechSynthesisVoice v = new AVSpeechSynthesisVoice(lang); if (v.getLanguage() != null) u.setVoice(v); }
+                float def = AVSpeechUtterance.getDefaultSpeechRate(), lo = AVSpeechUtterance.getMinimumSpeechRate(), hi = AVSpeechUtterance.getMaximumSpeechRate();
+                float r = rate <= 0 ? def : rate >= 1 ? def + (hi - def) * Math.min(1f, (rate - 1) / 3f) : lo + (def - lo) * rate;
+                u.setRate(r);
+                u.setPitchMultiplier(Math.max(0.5f, Math.min(2f, pitch <= 0 ? 1 : pitch)));
+                u.setVolume(Math.max(0, Math.min(1, volume)));
+                synchronized (pending) { pending.put(u, new Object[] { id, ev }); }
+                syn.enqueueSpeakUtterance(u);
+            } });
+        }
+        private Object[] take(AVSpeechUtterance u, boolean keep) { synchronized (pending) { return keep ? pending.get(u) : pending.remove(u); } }
+        public void didStartSpeechUtterance(AVSpeechSynthesizer s, AVSpeechUtterance u) { Object[] o = take(u, true); if (o != null) ((Events) o[1]).started((String) o[0]); }
+        public void didFinishSpeechUtterance(AVSpeechSynthesizer s, AVSpeechUtterance u) { Object[] o = take(u, false); if (o != null) ((Events) o[1]).done((String) o[0]); }
+        public void didCancelSpeechUtterance(AVSpeechSynthesizer s, AVSpeechUtterance u) { Object[] o = take(u, false); if (o != null) ((Events) o[1]).stopped((String) o[0]); }
+        public void stop() { IosAv.main(new Runnable() { public void run() { syn.stopSpeaking(AVSpeechBoundary.Immediate); } }); }
+        public boolean speaking() { return syn.isSpeaking(); }
+        public String[] languages() {
+            java.util.Set<String> l = new java.util.TreeSet<String>();
+            try { for (AVSpeechSynthesisVoice v : AVSpeechSynthesisVoice.getSpeechVoices()) l.add(v.getLanguage()); } catch (Throwable t) {}
+            return l.toArray(new String[0]);
+        }
+    }
+
+    static final class IRecorder implements Recorder {
+        final AVAudioRecorder r;
+        IRecorder(String path, int rate, int channels, int bitRate) {
+            recordSession();
+            AVAudioSettings s = new AVAudioSettings().setFormat(org.robovm.apple.coreaudio.AudioFormat.MPEG4AAC)
+                .setSampleRate(rate >= 8000 ? rate : 44100).setNumberOfChannels(Math.max(1, Math.min(2, channels)));
+            if (bitRate > 0) s.setEncoderSettings(new AVAudioEncoderSettings().setBitRate(bitRate));
+            try { r = new AVAudioRecorder(new NSURL(new File(path)), s); }
+            catch (NSErrorException e) { throw new RuntimeException(e.getError() == null ? "recorder failed" : e.getError().getLocalizedDescription()); }
+            r.setMeteringEnabled(true);
+            r.prepareToRecord();
+        }
+        public boolean start() { return r.record(); }
+        public void pause() { r.pause(); }
+        public void resume() { r.record(); }
+        public void stop() { r.stop(); }
+        public int maxAmplitude() {
+            if (!r.isRecording()) return 0;
+            r.updateMeters();
+            double v = Math.pow(10, r.getPeakPowerForChannel(0) / 20.0);
+            return (int) Math.max(0, Math.min(32767, v * 32767));
+        }
+        public void release() { if (r.isRecording()) r.stop(); }
+    }
+
     static final class IPcm implements Pcm {
         final AVAudioEngine engine = new AVAudioEngine();
         final AVAudioPlayerNode node = new AVAudioPlayerNode();
         final AVAudioFormat fmt; final int ch, buf;
         final Object lock = new Object();
         long queued, done; int gen; boolean playing, released;
+        long written, base, last;   // frames written in all; frames played before the player was last stopped; last position given
         IPcm(int rate, int channels, int bufferFrames) {
             session();
             ch = Math.max(1, channels); buf = Math.max(1024, bufferFrames);
@@ -123,8 +278,11 @@ final class IosAudio implements Audio {
         }
         public void pause() { node.pause(); synchronized (lock) { playing = false; lock.notifyAll(); } }
         public void flush() {
-            boolean was; synchronized (lock) { was = playing; gen++; queued = 0; lock.notifyAll(); }
-            node.stop(); if (was) node.play();
+            boolean was; long at = framesPlayed();
+            synchronized (lock) { was = playing; gen++; queued = 0; lock.notifyAll(); }
+            node.stop();   // the player's own clock starts again from 0
+            synchronized (lock) { base = at; written = at; last = at; }
+            if (was) node.play();
         }
         public int write(float[] d, int frames) {
             if (released || frames <= 0) return 0;
@@ -137,7 +295,7 @@ final class IosAudio implements Audio {
             }
             b.setFrameLength(frames);
             final int n = frames; final int g;
-            synchronized (lock) { queued += n; g = gen; }
+            synchronized (lock) { queued += n; written += n; g = gen; }
             node.scheduleBuffer(b, new Runnable() { public void run() {
                 synchronized (lock) { if (g == gen) queued -= n; done += n; lock.notifyAll(); }
             }});
@@ -146,7 +304,23 @@ final class IosAudio implements Audio {
             }
             return frames;
         }
-        public long framesPlayed() { synchronized (lock) { return done; } }
+        public int space() { synchronized (lock) { return (int) Math.max(0, buf - queued); } }
+        /** where playback is, from the player's own clock (smooth, to the sample), so video kept in step with it isn't
+         *  judged late; counting finished buffers instead moved in jumps of a whole buffer */
+        public long framesPlayed() {
+            long p = -1;
+            try {
+                AVAudioTime nt = node.getLastRenderTime();
+                AVAudioTime pt = nt == null ? null : node.convertNodeTimeToPlayerTime(nt);
+                if (pt != null && pt.isSampleTimeValid() && pt.getSampleTime() >= 0) p = pt.getSampleTime();
+            } catch (Throwable t) {}
+            synchronized (lock) {
+                if (p < 0) return last;
+                p = Math.min(base + p, written);
+                if (p > last) last = p;
+                return last;
+            }
+        }
         public void setVolume(float v) { node.setVolume(v); }
         public void release() {
             synchronized (lock) { released = true; playing = false; lock.notifyAll(); }
@@ -193,7 +367,28 @@ final class IosAudio implements Audio {
         public void setLooping(boolean on) { loop = on; }
         public void setSpeed(float s) { speed = s <= 0 ? 1f : s; if (playing) p.setRate(speed); }
         public void onEnd(Runnable r) { end = r; }
+        private AVPlayerLayer layer; private IosAv.ISink sink;
+        public void setVideo(final lab.droid.Av.Sink s) {
+            IosAv.main(new Runnable() { public void run() {
+                if (sink == s) return;
+                if (sink != null && layer != null) sink.remove(layer);
+                sink = (IosAv.ISink) s;
+                if (sink == null) return;
+                if (layer == null) { layer = new AVPlayerLayer(p); layer.setVideoGravity(AVLayerVideoGravity.ResizeAspect); }
+                sink.put(layer);
+                int[] z = videoSize(); if (z != null) sink.setContentSize(z[0], z[1]);
+            } });
+        }
+        public int[] videoSize() {
+            try {
+                CGSize z = item.getPresentationSize();
+                int w = (int) Math.round(z.getWidth()), h = (int) Math.round(z.getHeight());
+                return w > 0 && h > 0 ? new int[] { w, h } : null;
+            } catch (Throwable t) { return null; }
+        }
         public void release() {
+            if (sink != null && layer != null) { final IosAv.ISink s = sink; final AVPlayerLayer l = layer; IosAv.main(new Runnable() { public void run() { l.setPlayer(null); s.remove(l); } }); }
+            sink = null;
             released = true; playing = false; p.pause();
             if (obs != null) { NSNotificationCenter.getDefaultCenter().removeObserver(obs); obs = null; }
         }

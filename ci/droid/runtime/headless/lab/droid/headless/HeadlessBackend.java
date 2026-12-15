@@ -66,6 +66,7 @@ public final class HeadlessBackend implements Backend {
     }
     public NView create(String kind, View owner) { return new HNode(this, kind, owner); }
     public void setRoot(NView r) { root = (HNode) r; }
+    public float refreshRate() { return 60; }
     public float density() { return density; }
     public int screenWidth() { return orientation.equals("landscape") ? Math.max(width, height) : width; }
     public int screenHeight() { return orientation.equals("landscape") ? Math.min(width, height) : height; }
@@ -103,6 +104,8 @@ public final class HeadlessBackend implements Backend {
     public Sql sql() { return sql; }
     private final lab.droid.Audio audio = new HeadlessAudio();
     public lab.droid.Audio audio() { return audio; }
+    private final lab.droid.Av av = new HeadlessAv();
+    public lab.droid.Av av() { return av; }
     public void keepAwake(boolean on) {}
     public int[] imageSize(String path) {
         try { BufferedImage i = javax.imageio.ImageIO.read(new File(path)); return i == null ? null : new int[] { i.getWidth(), i.getHeight() }; }

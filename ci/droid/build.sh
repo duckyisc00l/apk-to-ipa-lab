@@ -275,7 +275,11 @@ ios() {
   mkdir -p "$B/res/droid"; cp -R "$W/bundle/." "$B/res/droid/"; cp "$HERE/runtime/fonts/"*.ttf "$B/res/"
   cp "$W/jdkrefs.txt" "$B/res/droid/lab-jdkrefs.txt" 2>/dev/null || true
   python3 "$HERE/appinfo.py" "$W/bundle/res.json" > "$W/appinfo.txt"
-  IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON < "$W/appinfo.txt"
+  IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON USES < "$W/appinfo.txt"
+  # iOS stops an app that opens the camera or microphone without saying why in Info.plist
+  PRIV=""
+  case ",$USES," in *,camera,*) PRIV="$PRIV<key>NSCameraUsageDescription</key><string>$LABEL uses the camera.</string>";; esac
+  case ",$USES," in *,mic,*) PRIV="$PRIV<key>NSMicrophoneUsageDescription</key><string>$LABEL records sound.</string>";; esac
   say "app: $LABEL $VNAME ($VCODE), orientation $ORIENT"
   # home screen icon: every iPhone and iPad size, plus an asset catalog (Assets.car) where Xcode's actool is here.
   # iOS icons can't be see-through, so the picture is flattened on white (res.py already did for lab-appicon.png).
@@ -319,6 +323,10 @@ PY
     say "icon: none (the app has no launcher icon this could draw)"
   fi
   EXTRA_PLIST=$(python3 "$HERE/plistextra.py" "$W/bundle/res.json" 2>/dev/null || true)   # privacy prompts, link schemes, file types
+  # the camera and microphone reasons from appinfo only where plistextra.py gave none (a key twice breaks the plist)
+  for K in NSCameraUsageDescription NSMicrophoneUsageDescription; do
+    case "$EXTRA_PLIST" in *"<key>$K</key>"*) PRIV=$(printf '%s' "$PRIV" | sed "s#<key>$K</key><string>[^<]*</string>##");; esac
+  done
   case "$ORIENT" in
     portrait) OR='<string>UIInterfaceOrientationPortrait</string>';;
     landscape) OR='<string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
@@ -354,6 +362,7 @@ PY
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 $BG
 $ICONS
+$PRIV
 $EXTRA_PLIST
 </dict></plist>
 X
@@ -412,6 +421,12 @@ X
   printf 'app.version=%s\napp.id=%s\napp.mainclass=lab.droid.ios.Main\napp.executable=%s\napp.build=%s\napp.name=%s\n' "$VNAME" "$BID" "$NAME" "$VCODE" "$NAME" > "$B/robovm.properties"
   cd "$B"
   RCP="classes:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
+  # libGDX's own native code, already translated by lx above, does the same job as libGDX's iOS libraries; those old
+  # .a files have no Apple-chip Simulator slice and pull in ObjectAL (OpenAL, gone from current iOS SDKs), so they're
+  # left out when the translated ones are there (Pixel Wheels, libGDX 1.9.14: both builds failed to link)
+  if [ -f "$W/gdx.txt" ] && [ -n "$SIMLX" ] && grep -q "libgdx" "$W/lx/translate.txt" 2>/dev/null; then
+    say "libGDX: its native code is the app's own, translated (libGDX's iOS libraries not needed)"; rm -f "$W/gdx.txt"
+  fi
   if [ -f "$W/gdx.txt" ]; then   # libGDX's iOS native libraries (their jars carry the .a files and link settings)
     read -r GV GLIBS < "$W/gdx.txt"; mkdir -p "$W/gdx"
     for lib in $GLIBS; do
@@ -428,6 +443,12 @@ X
   "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
+  if [ $rc -ne 0 ] && grep -q "^Usage: robovm" "$OUT/robovm-sim.log"; then   # it stopped while setting up: the stack trace says where
+    # every exception the JVM throws is logged (an IllegalArgumentException prints no stack trace even with -verbose)
+    JVM_OPTS="-Xlog:exceptions=info:file=$OUT/robovm-sim-exceptions.log" "$RVM/bin/robovm" -verbose -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
+    grep -vE "phantom|^\[DEBUG\]" "$OUT/robovm-sim-verbose.log" | grep -B2 -A14 -E "Exception|Error" | head -40 | tee -a "$MD"
+    grep -F -A12 -e ": $(sed -n 's/^robovm: //p' "$OUT/robovm-sim.log" | head -1)>" "$OUT/robovm-sim-exceptions.log" 2>/dev/null | head -40 | tee -a "$MD"
+  fi
   t0=$(date +%s)
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
   "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1

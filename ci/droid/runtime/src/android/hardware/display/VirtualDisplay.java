@@ -1,5 +1,6 @@
 package android.hardware.display;
 
+/** Screen recording and casting surfaces: not available on iPhone (createVirtualDisplay gives null, as when it's refused). */
 public final class VirtualDisplay {
     public static abstract class Callback { public void onPaused() {} public void onResumed() {} public void onStopped() {} }
     VirtualDisplay() {}

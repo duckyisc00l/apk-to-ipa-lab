@@ -1,0 +1,31 @@
+# SuperTuxKart (C++, OpenGL ES 3, full 3D, landscape): first-run controls screen -> Apply -> Single player -> kart ->
+# race setup -> track -> Start race; frame rate from the step recording. X and Y are landscape percentages.
+# Dec 15 batch 4: the controls screen was up by 22 s, Apply at 50% 73%. The rest are first guesses from the faint menu
+# behind it (big icons in a row at 60% height: story ~20%, single player ~35%), with a shot after each tap to refine.
+wait 18
+shot 0-controls
+tap 50% 73%
+wait 4
+shot 1-menu
+tap 35% 60%
+wait 5
+shot 2-karts
+tap 30% 45%
+wait 4
+shot 3-after-kart
+tap 30% 45%
+wait 4
+shot 4-after-tap2
+tap 30% 45%
+wait 4
+shot 5-after-tap3
+tap 70% 85%
+wait 15
+shot 6-loading
+wait 15
+shot 7-race
+hold 85% 60% 3
+wait 3
+shot 8-later
+wait 10
+shot 9-later2

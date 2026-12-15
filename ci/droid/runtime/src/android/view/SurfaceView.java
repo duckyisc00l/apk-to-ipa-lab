@@ -1,90 +1,111 @@
 package android.view;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.util.AttributeSet;
 import java.util.ArrayList;
 import java.util.List;
-import lab.droid.Recorder;
+import lab.droid.Av;
+import lab.droid.Droid;
 
 /**
- * A view whose pixels come from elsewhere. Canvas drawing (lockCanvas/unlockCanvasAndPost, often from a game thread)
- * is recorded and replayed on the main thread; GLSurfaceView puts a GPU surface in it instead.
+ * A view whose picture comes from elsewhere: a video decoder, MediaPlayer, the camera (shown by the platform through
+ * this view's Av.Sink: AVPlayerLayer, AVSampleBufferDisplayLayer, AVCaptureVideoPreviewLayer on iPhone), or drawings
+ * an app's own thread makes with getHolder().lockCanvas() (games, custom renderers). OpenGL: GLSurfaceView and EGL
+ * window surfaces put a GPU layer over it (lab.droid.gl).
  */
 public class SurfaceView extends View {
     private final List<SurfaceHolder.Callback> mCallbacks = new ArrayList<SurfaceHolder.Callback>();
+    private final Surface mSurface = new Surface(this);
     private boolean mCreated, mCreating;
-    private int mFixedW = -1, mFixedH = -1, mFormat = -1;
-    private Recorder mShown, mDrawing;
-    private final Surface mSurface = new Surface() { @Override public boolean isValid() { return mCreated; } };
+    private int mW, mH, mFormat = -1;
+    private int[] mFixed;
+    private Av.Sink mSink;
+    private volatile Bitmap mPosted;
+    private volatile boolean mInvalidatePending;
 
-    { mSurface.lab$view = this; }
     public SurfaceView(Context c) { super(c); }
     public SurfaceView(Context c, AttributeSet a) { super(c, a); }
     public SurfaceView(Context c, AttributeSet a, int s) { super(c, a, s); }
-    public SurfaceView(Context c, AttributeSet a, int s, int r) { super(c, a, s); }
+    public SurfaceView(Context c, AttributeSet a, int s, int r) { super(c, a, s, r); }
 
-    @Override protected String lab$kind() { return "canvas"; }
+    @Override protected String lab$kind() { return "surface"; }
+    public synchronized Av.Sink lab$sink() {
+        if (mSink == null) mSink = Droid.be.av().sink(nv());
+        return mSink;
+    }
+    boolean lab$created() { return mCreated; }
+    int[] lab$fixedSize() { return mFixed; }
 
-    private final SurfaceHolder mHolder = new SurfaceHolder() {
-        public void addCallback(Callback cb) { synchronized (mCallbacks) { if (!mCallbacks.contains(cb)) mCallbacks.add(cb); } }
-        public void removeCallback(Callback cb) { synchronized (mCallbacks) { mCallbacks.remove(cb); } }
-        public boolean isCreating() { return mCreating; }
-        public void setType(int t) {}
-        public void setFixedSize(int w, int h) { mFixedW = w; mFixedH = h; if (mCreated) changed(); }
-        public void setSizeFromLayout() { mFixedW = mFixedH = -1; if (mCreated) changed(); }
-        public void setFormat(int f) { mFormat = f; }
-        public void setKeepScreenOn(boolean on) { SurfaceView.this.setKeepScreenOn(on); }
-        public Canvas lockCanvas() { return lockCanvas(null); }
-        public Canvas lockCanvas(Rect dirty) {
-            if (!mCreated) return null;
-            mDrawing = new Recorder();
-            // Android keeps the old pixels when only part is redrawn; replay the last frame first so a dirty-rect draw keeps them
-            if (dirty != null && mShown != null) mShown.replay(mDrawing);
-            return new Canvas(mDrawing, surfaceW(), surfaceH());
-        }
-        public void unlockCanvasAndPost(Canvas c) {
-            final Recorder r = mDrawing; mDrawing = null; if (r == null) return;
-            post(new Runnable() { public void run() { mShown = r; invalidate(); } });
-        }
-        public Rect getSurfaceFrame() { return new Rect(0, 0, surfaceW(), surfaceH()); }
-        public Surface getSurface() { return mSurface; }
-    };
     public SurfaceHolder getHolder() { return mHolder; }
-    int surfaceW() { return mFixedW > 0 ? mFixedW : getWidth(); }
-    int surfaceH() { return mFixedH > 0 ? mFixedH : getHeight(); }
     public void setZOrderOnTop(boolean onTop) {}
-    public void setZOrderMediaOverlay(boolean overlay) {}
-    public void setSecure(boolean secure) {}
+    public void setZOrderMediaOverlay(boolean isMediaOverlay) {}
+    public void setSecure(boolean isSecure) {}
+    public void setUseAlpha() {}
 
-    private List<SurfaceHolder.Callback> callbacks() { synchronized (mCallbacks) { return new ArrayList<SurfaceHolder.Callback>(mCallbacks); } }
-    /** the surface came into being (attached and laid out with a size) */
+    // ---- the surface lives while the view is attached and has a size (as Android's) ----
+    /** the surface came into being (attached and laid out with a size): GLSurfaceView starts its GPU surface here */
     protected void lab$surfaceCreated() {}
     protected void lab$surfaceDestroyed() {}
-    private void create() {
-        if (mCreated || !isAttachedToWindow() || getWidth() <= 0 || getHeight() <= 0) return;
-        mCreated = true; mCreating = true;
-        lab$surfaceCreated();
-        for (SurfaceHolder.Callback cb : callbacks()) cb.surfaceCreated(mHolder);
-        changed();
-        mCreating = false;
+    @Override void lab$attach(boolean a) { super.lab$attach(a); lab$update(); }
+    @Override public void layout(int l, int t, int r, int b) { super.layout(l, t, r, b); lab$update(); }
+    private void lab$update() {
+        boolean want = isAttachedToWindow() && getWidth() > 0 && getHeight() > 0;
+        int w = mFixed != null ? mFixed[0] : getWidth(), h = mFixed != null ? mFixed[1] : getHeight();
+        if (want && !mCreated) {
+            mCreated = true; mCreating = true; mW = w; mH = h;
+            lab$surfaceCreated();
+            for (SurfaceHolder.Callback c : new ArrayList<SurfaceHolder.Callback>(mCallbacks)) c.surfaceCreated(mHolder);
+            for (SurfaceHolder.Callback c : new ArrayList<SurfaceHolder.Callback>(mCallbacks)) c.surfaceChanged(mHolder, mFormat < 0 ? android.graphics.PixelFormat.RGBA_8888 : mFormat, w, h);
+            mCreating = false;
+        } else if (want && (w != mW || h != mH)) {
+            mW = w; mH = h;
+            for (SurfaceHolder.Callback c : new ArrayList<SurfaceHolder.Callback>(mCallbacks)) c.surfaceChanged(mHolder, mFormat < 0 ? android.graphics.PixelFormat.RGBA_8888 : mFormat, w, h);
+        } else if (!want && mCreated && !isAttachedToWindow()) {
+            mCreated = false;
+            for (SurfaceHolder.Callback c : new ArrayList<SurfaceHolder.Callback>(mCallbacks)) c.surfaceDestroyed(mHolder);
+            lab$surfaceDestroyed();
+        }
     }
-    private void changed() {
-        for (SurfaceHolder.Callback cb : callbacks()) cb.surfaceChanged(mHolder, mFormat < 0 ? 1 /* RGBA_8888 */ : mFormat, surfaceW(), surfaceH());
-        for (SurfaceHolder.Callback cb : callbacks()) if (cb instanceof SurfaceHolder.Callback2) ((SurfaceHolder.Callback2) cb).surfaceRedrawNeeded(mHolder);
+
+    // ---- lockCanvas drawings: kept and painted by the native view (from any thread) ----
+    void lab$post(Bitmap b) {
+        mPosted = b;
+        if (mInvalidatePending) return;
+        mInvalidatePending = true;
+        Runnable r = new Runnable() { public void run() { mInvalidatePending = false; if (lab$hasNative()) nv().invalidate(); } };
+        if (Droid.be.isMainThread()) r.run(); else Droid.be.post(r, 0);
     }
-    private void destroy() {
-        if (!mCreated) return;
-        for (SurfaceHolder.Callback cb : callbacks()) cb.surfaceDestroyed(mHolder);
-        lab$surfaceDestroyed();
-        mCreated = false; mShown = null;
+    @Override public void draw(Canvas c) {
+        Bitmap b = mPosted;
+        if (b != null) { int w = getWidth(), h = getHeight(); c.drawBitmap(b, null, new Rect(0, 0, w, h), null); }
+        super.draw(c);
     }
-    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); post(new Runnable() { public void run() { create(); } }); }
-    @Override protected void onDetachedFromWindow() { destroy(); super.onDetachedFromWindow(); }
-    @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
-        super.onSizeChanged(w, h, ow, oh);
-        if (!mCreated) create(); else if (mFixedW <= 0) changed();
-    }
-    @Override protected void onDraw(Canvas c) { Recorder r = mShown; if (r != null) r.replay(c.lab$native()); }
+    /** Android's SurfaceView draws nothing of its own unless asked (setWillNotDraw(false)) */
+    @Override protected void onDraw(Canvas c) {}
+
+    private final SurfaceHolder mHolder = new SurfaceHolder() {
+        public void addCallback(Callback c) {
+            if (c == null || mCallbacks.contains(c)) return;
+            mCallbacks.add(c);
+            // a callback added after the surface exists hears of it, as on Android once the next traversal runs
+            if (mCreated && !mCreating) { final Callback cb = c; post(new Runnable() { public void run() {
+                if (mCreated && mCallbacks.contains(cb)) { cb.surfaceCreated(this$holder()); cb.surfaceChanged(this$holder(), android.graphics.PixelFormat.RGBA_8888, mW, mH); } } }); }
+        }
+        public void removeCallback(Callback c) { mCallbacks.remove(c); }
+        public boolean isCreating() { return mCreating; }
+        public void setType(int type) {}
+        public void setFixedSize(int w, int h) { mFixed = new int[] { w, h }; if (mCreated) lab$update(); }
+        public void setSizeFromLayout() { mFixed = null; if (mCreated) lab$update(); }
+        public void setFormat(int format) { mFormat = format; }
+        public void setKeepScreenOn(boolean on) { SurfaceView.this.setKeepScreenOn(on); }
+        public Canvas lockCanvas() { return mSurface.lockCanvas(null); }
+        public Canvas lockCanvas(Rect dirty) { return mSurface.lockCanvas(dirty); }
+        public void unlockCanvasAndPost(Canvas c) { mSurface.unlockCanvasAndPost(c); }
+        public Rect getSurfaceFrame() { return new Rect(0, 0, mCreated ? mW : getWidth(), mCreated ? mH : getHeight()); }
+        public Surface getSurface() { return mSurface; }
+    };
+    private SurfaceHolder this$holder() { return mHolder; }
 }

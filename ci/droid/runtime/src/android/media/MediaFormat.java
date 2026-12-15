@@ -7,7 +7,7 @@ public final class MediaFormat {
     public static final String MIMETYPE_AUDIO_AAC = "audio/mp4a-latm", MIMETYPE_AUDIO_MPEG = "audio/mpeg", MIMETYPE_AUDIO_RAW = "audio/raw", MIMETYPE_AUDIO_FLAC = "audio/flac",
         MIMETYPE_AUDIO_OPUS = "audio/opus", MIMETYPE_AUDIO_VORBIS = "audio/vorbis", MIMETYPE_AUDIO_AMR_NB = "audio/3gpp", MIMETYPE_AUDIO_AMR_WB = "audio/amr-wb",
         MIMETYPE_AUDIO_AC3 = "audio/ac3", MIMETYPE_AUDIO_EAC3 = "audio/eac3", MIMETYPE_AUDIO_G711_ALAW = "audio/g711-alaw", MIMETYPE_AUDIO_G711_MLAW = "audio/g711-mlaw",
-        MIMETYPE_VIDEO_AVC = "video/avc", MIMETYPE_VIDEO_HEVC = "video/hevc", MIMETYPE_VIDEO_VP8 = "video/x-vnd.on2.vp8", MIMETYPE_VIDEO_VP9 = "video/x-vnd.on2.vp9",
+        MIMETYPE_VIDEO_RAW = "video/raw", MIMETYPE_VIDEO_AVC = "video/avc", MIMETYPE_VIDEO_HEVC = "video/hevc", MIMETYPE_VIDEO_VP8 = "video/x-vnd.on2.vp8", MIMETYPE_VIDEO_VP9 = "video/x-vnd.on2.vp9",
         MIMETYPE_VIDEO_AV1 = "video/av01", MIMETYPE_VIDEO_MPEG4 = "video/mp4v-es", MIMETYPE_VIDEO_H263 = "video/3gpp", MIMETYPE_TEXT_VTT = "text/vtt", MIMETYPE_TEXT_CEA_608 = "text/cea-608";
     public static final String KEY_MIME = "mime", KEY_SAMPLE_RATE = "sample-rate", KEY_CHANNEL_COUNT = "channel-count", KEY_CHANNEL_MASK = "channel-mask",
         KEY_PCM_ENCODING = "pcm-encoding", KEY_MAX_INPUT_SIZE = "max-input-size", KEY_BIT_RATE = "bitrate", KEY_DURATION = "durationUs", KEY_LANGUAGE = "language",

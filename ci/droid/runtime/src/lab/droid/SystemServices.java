@@ -26,6 +26,7 @@ public final class SystemServices {
         sByClass.put(android.telephony.TelephonyManager.class, "phone");
         sByClass.put(android.app.job.JobScheduler.class, "jobscheduler");
         sByClass.put(android.media.AudioManager.class, Context.AUDIO_SERVICE);
+        sByClass.put(android.hardware.camera2.CameraManager.class, Context.CAMERA_SERVICE);
         sByClass.put(android.content.pm.ShortcutManager.class, "shortcut");
         sByClass.put(android.appwidget.AppWidgetManager.class, "appwidget");
         sByClass.put(android.os.storage.StorageManager.class, "storage");
@@ -90,6 +91,7 @@ public final class SystemServices {
         else if ("wifi".equals(name)) o = new android.net.wifi.WifiManager();
         else if ("vibrator_manager".equals(name)) o = new android.os.VibratorManager();
         else if ("usb".equals(name)) o = new android.hardware.usb.UsbManager();
+        else if (Context.CAMERA_SERVICE.equals(name)) o = android.hardware.camera2.CameraManager.lab$create();
         else if ("account".equals(name)) o = android.accounts.AccountManager.get(ctx);
         else if ("autofill".equals(name)) o = new android.view.autofill.AutofillManager();
         else if ("phone".equals(name)) o = new android.telephony.TelephonyManager();
