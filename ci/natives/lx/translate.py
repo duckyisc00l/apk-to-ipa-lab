@@ -279,6 +279,30 @@ def main():
         if counts["tp_write"]:
             L.notes.append(f"{counts['tp_write']} writes to the thread pointer")
 
+        # Dart AOT snapshots (Flutter's libapp.so) keep the distance from each instructions image to its BSS in the
+        # image's header and add it at run time, where the runtime then writes. With the data moved to __DATA that
+        # distance changes (Flutter wrote into this library's code pages and died of a bus error), so the stored
+        # distance is re-aimed: found as a header word that leads from the image (or a few words into it) to the BSS.
+        dsyms = {s.name: s for s in e.exports()}
+        for kind in ("Vm", "Isolate"):
+            ins, bss = dsyms.get(f"_kDart{kind}SnapshotInstructions"), dsyms.get(f"_kDart{kind}SnapshotBss")
+            if not ins or not bss:
+                continue
+            hits = []
+            for o in range(ins.value, min(ins.value + 256, L.text_end - 7), 8):
+                v = struct.unpack_from("<Q", img, o)[0]
+                if 0 < v < 1 << 40 and 0 <= bss.value - v - ins.value <= 64 and (bss.value - v - ins.value) % 8 == 0:
+                    hits.append((o, bss.value - v))
+            if len(hits) == 1 and bss.value >= L.rw_floor:
+                at, base = hits[0]
+                dpages.add(bss.value - L.rw_floor)
+                patches[at] = [f"  .quad {L.tag}_dp{bss.value - L.rw_floor:x} - . + {at - base}"]
+                psize[at] = 8
+                patches.pop(at + 4, None)
+                L.notes.append(f"Dart {kind} snapshot: distance to its BSS (header word at {at:#x}) re-aimed at the moved data")
+            else:
+                L.notes.append(f"Dart {kind} snapshot: distance to its BSS found {len(hits)} times in the image header; left as it was")
+
         asm += [f".section __TEXT,__{L.tag}_t,regular,pure_instructions", ".p2align 14", f".globl {L.tag}_t", f"{L.tag}_t:"]
         cur = 0
         for pc in sorted(set(patches) | rets):
