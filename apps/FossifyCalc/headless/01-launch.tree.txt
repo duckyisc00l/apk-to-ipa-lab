@@ -1,0 +1,70 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MyAppBarLayout #main_appbar [0,0 1170x192] bg=#fffffbfe
+                view MaterialToolbar #main_toolbar [0,0 1170x192] bg=#fffffbfe
+                  canvas ActionMenuView [858,12 312x168]
+                    label ActionMenuItemView #history [0,36 120x96]
+                      image [24,12 72x72] img=ic_clock_vector.png tint=#ff333333
+                    label ActionMenuItemView #unit_converter [120,36 120x96]
+                      image [24,12 72x72] img=ic_square_foot_vector.png tint=#ff333333
+                    image i [240,48 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view NestedScrollView #main_nested_scrollview [0,192 1170x2097]
+                view LinearLayout #calculator_holder [0,0 1170x2097]
+                  label a #formula [0,0 1170x197]
+                  label a #result [0,197 1170x468] "0"
+                  view LinearLayout [0,665 1170x287]
+                    label a #btn_percent [24,24 245x239] "%" bg=#ff9a82db
+                    label a #btn_power [317,24 245x239] "^" bg=#ff9a82db
+                    label a #btn_root [610,24 244x239] "√" bg=#ff9a82db
+                    label a #btn_divide [902,24 244x239] "÷" bg=#ff9a82db
+                  view LinearLayout [0,952 1170x287]
+                    label a #btn_7 [24,24 245x239] "7" bg=#ff9a82db
+                    label a #btn_8 [317,24 245x239] "8" bg=#ff9a82db
+                    label a #btn_9 [610,24 244x239] "9" bg=#ff9a82db
+                    label a #btn_multiply [902,24 244x239] "×" bg=#ff9a82db
+                  view LinearLayout [0,1239 1170x286]
+                    label a #btn_4 [24,24 245x238] "4" bg=#ff9a82db
+                    label a #btn_5 [317,24 245x238] "5" bg=#ff9a82db
+                    label a #btn_6 [610,24 244x238] "6" bg=#ff9a82db
+                    label a #btn_minus [902,24 244x238] "-" bg=#ff9a82db
+                  view LinearLayout [0,1525 1170x286]
+                    label a #btn_1 [24,24 245x238] "1" bg=#ff9a82db
+                    label a #btn_2 [317,24 245x238] "2" bg=#ff9a82db
+                    label a #btn_3 [610,24 244x238] "3" bg=#ff9a82db
+                    label a #btn_plus [902,24 244x238] "+" bg=#ff9a82db
+                  view LinearLayout [0,1811 1170x286]
+                    label a #btn_0 [24,24 245x238] "0" bg=#ff9a82db
+                    label a #btn_decimal [317,24 245x238] "." bg=#ff9a82db
+                    label a #btn_clear [610,24 244x238] "C" bg=#ff9a82db
+                    label a #btn_equals [902,24 244x238] "=" bg=#ff9a82db
+
+# drawn (screen position and size)
+image [882,60 72x72]
+image [1002,60 72x72]
+image [1098,60 72x72]
+text '0' [1055,544 67x120]
+text '%' [110,933 74x102]
+text '^' [418,933 43x102]
+text '√' [702,933 61x102]
+text '÷' [995,933 59x102]
+text '7' [118,1220 57x102]
+text '8' [411,1220 57x102]
+text '9' [704,1220 57x102]
+text '×' [997,1220 54x102]
+text '4' [118,1507 57x102]
+text '5' [411,1507 57x102]
+text '6' [704,1507 57x102]
+text '-' [1010,1507 28x102]
+text '1' [118,1793 57x102]
+text '2' [411,1793 57x102]
+text '3' [704,1793 57x102]
+text '+' [995,1793 58x102]
+text '0' [118,2079 57x102]
+text '.' [427,2079 26x102]
+text 'C' [699,2079 66x102]
+text '=' [996,2079 57x102]

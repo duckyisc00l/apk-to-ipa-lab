@@ -1,0 +1,94 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              canvas CoordinatorLayout #main_coordinator_layout [0,0 1170x2289]
+                view AppBarLayout #appbar [0,0 1170x192]
+                  view CollapsingToolbarLayout #collapsing_toolbar [0,0 1170x192]
+                    view RelativeLayout [0,0 0x0]
+                    view MaterialToolbar #toolbar [0,0 1170x192]
+                      label AppCompatTextView [84,57 282x78] "My Music"
+                      image AppCompatImageButton [0,12 72x168] drawn
+                      canvas ActionMenuView [1050,12 120x168]
+                        label ActionMenuItemView #action_search [0,36 120x96]
+                          image [24,12 72x72] img=ic_search_black_24dp.png tint=#ff1c1b1f
+                        image OverflowMenuButton [120,84 0x0]
+                view RelativeLayout #fragment_container [0,192 1170x2097]
+                  view LinearLayout [0,0 1170x2097]
+                    hscroll TabLayout #my_music_tab_layout [0,0 1170x144]
+                      view SlidingTabIndicator [0,0 1170x144]
+                        view TabView [0,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_recent_actors_24dp.png tint=#ff1c1b1f
+                        view TabView [390,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_album_24dp.png tint=#ff1c1b1f
+                        view TabView [780,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_my_library_music_24dp.png tint=#ff1c1b1f
+                    canvas ViewPager #my_music_viewpager [0,144 1170x1953]
+                      view SwipeRefreshLayout #refresh_layout [0,0 1170x1953] bg=#fff1ecf1
+                        view LinearLayout [0,0 1170x1953]
+                          scroll ScrollView #empty_view [0,0 1170x1953]
+                            label MaterialTextView #empty_view_message [48,48 376x57] "No albums found."
+                      view SwipeRefreshLayout #refresh_layout [-1170,0 1170x1953] bg=#fff1ecf1
+                        view LinearLayout [0,0 1170x1953]
+                          scroll GridView #grid_refresh_gridview [0,0 1170x1953]
+                          scroll ScrollView #empty_view [0,1953 1170x0]
+                            label MaterialTextView #empty_view_message [48,48 355x57] "No artists found."
+                      view SwipeRefreshLayout #refresh_layout [1170,0 1170x1953] bg=#fff1ecf1
+                        view LinearLayout [0,0 1170x1953]
+                          scroll ListView #list_refresh_listview [0,0 1170x1953]
+                          scroll ScrollView #empty_view [0,1953 1170x0]
+                            label MaterialTextView #empty_view_message [48,48 352x57] "No tracks found."
+                view LinearLayout [1122,2097 0x0]
+              view FrameLayout #now_playing_dragger [0,0 1170x2289]
+                view NowPlayingView #now_playing_layout [0,0 1170x2289]
+                  view RelativeLayout #now_playing_headerLayout [0,2097 1170x192] bg=#fffcf8fc
+                    image AppCompatImageView #now_playing_topCover [0,0 192x192] img=cover_placeholder_96dp.png tint=#ff1c1b1f
+                    view LinearLayout #now_playing_header_textLayout [192,0 834x192]
+                      label MaterialTextView #now_playing_track_title [24,46 0x50]
+                      view LinearLayout [24,96 0x50]
+                        label MaterialTextView #now_playing_track_subtitle [0,0 0x50]
+                    view LinearLayout #now_playing_layout_dragged_down [1026,0 144x192]
+                      image AppCompatImageButton #now_playing_topPlayPauseButton [0,24 144x144] img=ic_play_arrow_48dp.png tint=#ff1c1b1f
+                  view RelativeLayout #now_playing_bodyLayout [0,2289 1170x0]
+                    view RelativeLayout #now_playing_coverLayout [0,0 1170x1855] bg=#fff1ecf1
+                      view ViewSwitcher #now_playing_view_switcher [0,0 1170x1855]
+                        view AlbumArtistView #now_playing_cover [0,0 1170x1855]
+                          image ImageView [0,0 1170x1855] img=cover_placeholder.png tint=#ff1c1b1f
+                    view LinearLayout #now_playing_control_layout [0,1855 1170x434]
+                      view RelativeLayout #now_playing_seekBarLayout [0,0 202x74] bg=#fffcf8fc
+                        label MaterialTextView #now_playing_elapsedTime [48,24 106x50] "00:00"
+                        label MaterialTextView #now_playing_duration [48,24 106x50] "00:00"
+                      view LinearLayout #now_playing_buttonLayout [0,74 1170x168] bg=#fffcf8fc
+                        image AppCompatImageButton #now_playing_bottomRepeatButton [0,0 234x144] img=ic_repeat_24dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomPreviousButton [234,0 234x144] img=ic_skip_previous_48dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomPlayPauseButton [468,0 234x144] img=ic_play_circle_fill_48dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomNextButton [702,0 234x144] img=ic_skip_next_48dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomRandomButton [936,0 234x144] img=ic_shuffle_24dp.png tint=#ff1c1b1f
+                    view RelativeLayout [0,1783 1170x144]
+                      seek AppCompatSeekBar #now_playing_seekBar [-49,12 1268x120]
+
+# drawn (screen position and size)
+text 'My Music' [84,52 281x66]
+path #ff49454f [64,47 -56x0]
+path #ff49454f [64,31 -56x0]
+path #ff49454f [64,63 -56x0]
+image [1074,60 72x72]
+image [159,228 72x72]
+image [549,228 72x72]
+image [939,228 72x72]
+text 'No albums found.' [48,381 378x48]
+text 'No artists found.' [-1122,2334 356x48]
+text 'No tracks found.' [1218,2334 353x48]
+image [0,2097 192x192]
+image [1026,2121 144x144]
+image [0,2632 1170x1170]
+text '00:00' [48,4165 107x42]
+text '00:00' [48,4165 107x42]
+image [81,4254 72x72]
+image [279,4218 144x144]
+image [513,4218 144x144]
+image [747,4218 144x144]
+image [1017,4254 72x72]

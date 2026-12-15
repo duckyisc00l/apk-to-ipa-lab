@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout [0,0 1170x2289]
+              canvas CoordinatorLayout #coordinatorLayout [0,0 1170x2289]
+                view AppBarLayout #toolbar_layout [0,0 1170x192]
+                  view MaterialToolbar #toolbar [0,0 1170x192]
+                    image AppCompatImageButton [0,12 72x168] drawn
+                    label AppCompatTextView [84,57 628x78] "KDE Connect Devices"
+                    canvas ActionMenuView [1170,12 0x168]
+                      image ActionMenuPresenter$OverflowMenuButton [0,84 0x0]
+                view FrameLayout #container [0,192 1170x2097]
+                  view ComposeView #composeView [0,0 1170x2097]
+                    canvas AndroidComposeView [0,0 1170x2097]
+
+# drawn (screen position and size)
+path #ff49454f [64,47 -56x0]
+path #ff49454f [64,31 -56x0]
+path #ff49454f [64,63 -56x0]
+text 'KDE Connect Devices' [84,52 628x66]
+text 'Other devices running KDE Conn' [84,231 918x42]
+text 'network should appear here.' [84,281 533x42]
+text 'Connected devices' [84,421 406x48]
+text 'No devices' [496,509 178x36]
+path #4d49454f [591,111 0x0]

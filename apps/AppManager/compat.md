@@ -1,0 +1,100 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 2382 calls, 28 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x2031
+- fixed  com/reandroid/utils/collection/ArrayCollection.removeIf(Llab/j8/function/Predicate;)Z  x4
+- fixed  j$/util/PrimitiveIterator$OfDouble.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfInt.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfLong.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;[Ljava/lang/String;Ljava/io/File;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x47
+- fixed  java/lang/reflect/AccessibleObject.getName()Ljava/lang/String;  x1
+- fixed  java/lang/reflect/AccessibleObject.getParameterTypes()[Ljava/lang/Class;  x1
+- fixed  java/lang/reflect/Method.getParameters()[Llab/j8/Parameter;  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x260
+- fixed  java/lang/reflect/Type.getTypeName()Ljava/lang/String;  x1
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;Ljava/util/Set;[Llab/nio/file/attribute/FileAttribute;)Ljava/nio/channels/FileChannel;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x6
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x2
+- fixed  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x4
+- fixed  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- fixed  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflect(Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectGetter(Ljava/lang/reflect/Field;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.reflectAs(Ljava/lang/Class;Ljava/lang/invoke/MethodHandle;)Ljava/lang/reflect/Member;  x1
+- NO HELPER  java/lang/reflect/Constructor.getAnnotatedParameterTypes()[Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Constructor.getAnnotatedReturnType()Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Method.getAnnotatedParameterTypes()[Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Method.getAnnotatedReturnType()Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/security/PrivateKey.destroy()V  x2
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/security/cert/X509Certificate.verify(Ljava/security/PublicKey;Ljava/security/Provider;)V  x1
+- NO HELPER  java/util/Collections.emptyNavigableMap()Ljava/util/NavigableMap;  x1
+- NO HELPER  java/util/Collections.emptySortedSet()Ljava/util/SortedSet;  x1
+- NO HELPER  java/util/zip/ZipEntry.getCreationTime()Llab/nio/file/attribute/FileTime;  x1
+- NO HELPER  java/util/zip/ZipEntry.getLastAccessTime()Llab/nio/file/attribute/FileTime;  x1
+- NO HELPER  java/util/zip/ZipEntry.getLastModifiedTime()Llab/nio/file/attribute/FileTime;  x1
+- NO HELPER  java/util/zip/ZipEntry.setLastModifiedTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x1
+- class not in rt  java/awt/BorderLayout  x2
+- class not in rt  java/awt/Container  x10
+- class not in rt  java/awt/Frame  x4
+- class not in rt  java/awt/GridBagConstraints  x3
+- class not in rt  java/awt/GridBagLayout  x1
+- class not in rt  java/awt/Insets  x3
+- class not in rt  java/awt/event/WindowAdapter  x3
+- class not in rt  java/awt/event/WindowEvent  x2
+- class not in rt  java/beans/BeanInfo  x1
+- class not in rt  java/beans/FeatureDescriptor  x1
+- class not in rt  java/beans/Introspector  x1
+- class not in rt  java/beans/PropertyDescriptor  x18
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/security/cert/CRLReason  x1
+- class not in rt  java/security/cert/Extension  x3
+- class not in rt  java/security/cert/PKIXRevocationChecker  x1
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/naming/Binding  x1
+- class not in rt  javax/naming/NamingEnumeration  x12
+- class not in rt  javax/naming/NamingException  x1
+- class not in rt  javax/naming/directory/Attribute  x6
+- class not in rt  javax/naming/directory/Attributes  x6
+- class not in rt  javax/naming/directory/DirContext  x15
+- class not in rt  javax/naming/directory/InitialDirContext  x5
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2
+- class not in rt  javax/swing/BorderFactory  x1
+- class not in rt  javax/swing/BoxLayout  x1
+- class not in rt  javax/swing/DefaultListModel  x2
+- class not in rt  javax/swing/JEditorPane  x2
+- class not in rt  javax/swing/JFrame  x3
+- class not in rt  javax/swing/JList  x7
+- class not in rt  javax/swing/JPanel  x6
+- class not in rt  javax/swing/JScrollPane  x21
+- class not in rt  javax/swing/JSplitPane  x24
+- class not in rt  javax/swing/JTabbedPane  x5
+- class not in rt  javax/swing/JTextPane  x5
+- class not in rt  javax/swing/JToolBar  x1
+- class not in rt  javax/swing/JTree  x20
+- class not in rt  javax/swing/JViewport  x2
+- class not in rt  javax/swing/ListModel  x1
+- class not in rt  javax/swing/event/CaretEvent  x2
+- class not in rt  javax/swing/event/TreeSelectionEvent  x3
+- class not in rt  javax/swing/text/Document  x2
+- class not in rt  javax/swing/text/Highlighter  x2
+- class not in rt  javax/swing/text/JTextComponent  x7
+- class not in rt  javax/swing/tree/TreePath  x4

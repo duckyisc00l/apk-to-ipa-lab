@@ -1,0 +1,23 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 158 calls, 21 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x44
+- fixed  com/google/common/collect/ImmutableCollection.spliterator()Llab/j8/Spliterator;  x1
+- fixed  com/google/common/collect/ImmutableList.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  com/google/common/collect/ImmutableList.spliterator()Llab/j8/Spliterator;  x1
+- fixed  com/google/common/collect/RegularImmutableBiMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x6
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;[Ljava/lang/String;Ljava/io/File;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/String.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x83
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/List.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x2
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Set.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x3

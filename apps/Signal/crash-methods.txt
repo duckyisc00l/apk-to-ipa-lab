@@ -1,0 +1,27 @@
+== org.thoughtcrime.securesms.dependencies.AppDependencies.getApplication
+  public static final android.app.Application getApplication();
+    Code:
+       0: getstatic     #886                // Field _application:Landroid/app/Application;
+       3: astore_0
+       4: aload_0
+       5: ifnull        10
+       8: aload_0
+       9: areturn
+      10: ldc_w         #887                // String _application
+      13: invokestatic  #796                // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      16: aconst_null
+      17: athrow
+
+== org.thoughtcrime.securesms.service.webrtc.AndroidTelecomUtil.<clinit>
+== org.thoughtcrime.securesms.keyvalue.SignalStore$Companion.account
+  public final org.thoughtcrime.securesms.keyvalue.AccountValues account();
+    Code:
+       0: invokestatic  #168                // Method org/thoughtcrime/securesms/keyvalue/SignalStore.access$getInstance$cp:()Lorg/thoughtcrime/securesms/keyvalue/SignalStore;
+       3: astore_1
+       4: aload_1
+       5: invokevirtual #172                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       8: pop
+       9: aload_1
+      10: invokevirtual #175                // Method org/thoughtcrime/securesms/keyvalue/SignalStore.getAccountValues:()Lorg/thoughtcrime/securesms/keyvalue/AccountValues;
+      13: areturn
+

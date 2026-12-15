@@ -1,0 +1,29 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 248 calls, 27 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x61
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x2
+- fixed  java/lang/Boolean.hashCode(Z)I  x11
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x31
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x25
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x77
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x2
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x9
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.naturalOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x6
+- fixed  java/util/HashMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/HashMap.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x3
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/concurrent/ConcurrentMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1

@@ -1,0 +1,27 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 175 calls, 13 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x31
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Class.getTypeName()Ljava/lang/String;  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x5
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x127
+- fixed  java/util/List.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- class not in rt  java/lang/management/ManagementFactory  x2
+- class not in rt  java/lang/management/MonitorInfo  x1
+- class not in rt  java/lang/management/ThreadInfo  x16
+- class not in rt  java/lang/management/ThreadMXBean  x2
+- class not in rt  javax/inject/Provider  x1543
+- class not in rt  javax/naming/Context  x1
+- class not in rt  javax/tools/ForwardingJavaFileManager  x1
+- class not in rt  javax/tools/JavaCompiler  x2
+- class not in rt  javax/tools/JavaCompiler$CompilationTask  x1
+- class not in rt  javax/tools/JavaFileManager  x1
+- class not in rt  javax/tools/SimpleJavaFileObject  x1
+- class not in rt  javax/tools/ToolProvider  x1

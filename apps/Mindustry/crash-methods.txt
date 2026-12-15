@@ -1,0 +1,227 @@
+== arc.util.SharedLibraryLoader.readFile
+  protected java.io.InputStream readFile(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field nativesJar:Ljava/lang/String;
+       4: ifnonnull     54
+       7: new           #81                 // class java/lang/StringBuilder
+      10: dup
+      11: ldc           #103                // String /
+      13: invokespecial #263                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      16: astore_2
+      17: aload_2
+      18: aload_1
+      19: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      22: pop
+      23: ldc           #2                  // class arc/util/SharedLibraryLoader
+      25: aload_2
+      26: invokevirtual #104                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      29: invokevirtual #310                // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      32: astore_2
+      33: aload_2
+      34: ifnull        39
+      37: aload_2
+      38: areturn
+      39: new           #167                // class arc/util/ArcRuntimeException
+      42: dup
+      43: ldc_w         #312                // String Unable to read file for extraction:
+      46: aload_1
+      47: invokestatic  #125                // Method arc/flabel/FParser$$ExternalSyntheticLambda4.m:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      50: invokespecial #216                // Method arc/util/ArcRuntimeException."<init>":(Ljava/lang/String;)V
+      53: athrow
+      54: new           #314                // class java/util/zip/ZipFile
+      57: astore_2
+      58: aload_2
+      59: aload_0
+      60: getfield      #22                 // Field nativesJar:Ljava/lang/String;
+      63: invokespecial #315                // Method java/util/zip/ZipFile."<init>":(Ljava/lang/String;)V
+      66: aload_2
+      67: aload_1
+      68: invokevirtual #319                // Method java/util/zip/ZipFile.getEntry:(Ljava/lang/String;)Ljava/util/zip/ZipEntry;
+      71: astore_3
+      72: aload_3
+      73: ifnull        86
+      76: aload_2
+      77: aload_3
+      78: invokevirtual #323                // Method java/util/zip/ZipFile.getInputStream:(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
+      81: areturn
+      82: astore_2
+      83: goto          134
+      86: new           #167                // class arc/util/ArcRuntimeException
+      89: astore_3
+      90: new           #81                 // class java/lang/StringBuilder
+      93: astore_2
+      94: aload_2
+      95: ldc_w         #325                // String Couldn\'t find \'
+      98: invokespecial #263                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     101: aload_2
+     102: aload_1
+     103: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     106: pop
+     107: aload_2
+     108: ldc_w         #327                // String \' in JAR:
+     111: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     114: pop
+     115: aload_2
+     116: aload_0
+     117: getfield      #22                 // Field nativesJar:Ljava/lang/String;
+     120: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     123: pop
+     124: aload_3
+     125: aload_2
+     126: invokevirtual #104                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     129: invokespecial #216                // Method arc/util/ArcRuntimeException."<init>":(Ljava/lang/String;)V
+     132: aload_3
+     133: athrow
+     134: new           #81                 // class java/lang/StringBuilder
+     137: dup
+     138: ldc_w         #329                // String Error reading \'
+     141: invokespecial #263                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     144: astore_3
+     145: aload_3
+     146: aload_1
+     147: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     150: pop
+     151: aload_3
+     152: ldc_w         #327                // String \' in JAR:
+     155: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     158: pop
+     159: aload_3
+     160: aload_0
+     161: getfield      #22                 // Field nativesJar:Ljava/lang/String;
+     164: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     167: pop
+     168: new           #167                // class arc/util/ArcRuntimeException
+     171: dup
+     172: aload_3
+     173: invokevirtual #104                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     176: aload_2
+     177: invokespecial #239                // Method arc/util/ArcRuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     180: athrow
+    Exception table:
+       from    to  target type
+          54    72    82   Class java/io/IOException
+          76    82    82   Class java/io/IOException
+          86   134    82   Class java/io/IOException
+}
+== arc.util.SharedLibraryLoader.loadFile
+  private void loadFile(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: aload_1
+       3: invokevirtual #141                // Method readFile:(Ljava/lang/String;)Ljava/io/InputStream;
+       6: invokevirtual #145                // Method crc:(Ljava/io/InputStream;)Ljava/lang/String;
+       9: astore_2
+      10: new           #26                 // class java/io/File
+      13: dup
+      14: aload_1
+      15: invokespecial #147                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      18: invokevirtual #150                // Method java/io/File.getName:()Ljava/lang/String;
+      21: astore_3
+      22: new           #81                 // class java/lang/StringBuilder
+      25: dup
+      26: invokespecial #82                 // Method java/lang/StringBuilder."<init>":()V
+      29: astore        4
+      31: aload         4
+      33: ldc           #84                 // String java.io.tmpdir
+      35: invokestatic  #90                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+      38: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      41: pop
+      42: aload         4
+      44: ldc           #152                // String /arc/
+      46: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      49: pop
+      50: aload         4
+      52: aload_2
+      53: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      56: pop
+      57: aload_0
+      58: aload_1
+      59: aload_2
+      60: new           #26                 // class java/io/File
+      63: dup
+      64: aload         4
+      66: invokevirtual #104                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      69: aload_3
+      70: invokespecial #107                // Method java/io/File."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      73: invokevirtual #155                // Method loadFile:(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/lang/Throwable;
+      76: astore        4
+      78: aload         4
+      80: ifnonnull     84
+      83: return
+      84: aload_2
+      85: aconst_null
+      86: invokestatic  #112                // Method java/io/File.createTempFile:(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+      89: astore        5
+      91: aload         5
+      93: invokevirtual #75                 // Method java/io/File.delete:()Z
+      96: ifeq          117
+      99: aload_0
+     100: aload_1
+     101: aload_2
+     102: aload         5
+     104: invokevirtual #155                // Method loadFile:(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/lang/Throwable;
+     107: astore        5
+     109: aload         5
+     111: ifnonnull     117
+     114: return
+     115: astore        5
+     117: new           #81                 // class java/lang/StringBuilder
+     120: dup
+     121: invokespecial #82                 // Method java/lang/StringBuilder."<init>":()V
+     124: astore        5
+     126: aload         5
+     128: getstatic     #115                // Field arc/util/OS.userHome:Ljava/lang/String;
+     131: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     134: pop
+     135: aload         5
+     137: ldc           #117                // String /.arc/
+     139: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     142: pop
+     143: aload         5
+     145: aload_2
+     146: invokevirtual #94                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     149: pop
+     150: aload_0
+     151: aload_1
+     152: aload_2
+     153: new           #26                 // class java/io/File
+     156: dup
+     157: aload         5
+     159: invokevirtual #104                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     162: aload_3
+     163: invokespecial #107                // Method java/io/File."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     166: invokevirtual #155                // Method loadFile:(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/lang/Throwable;
+     169: ifnonnull     173
+     172: return
+     173: aload_0
+     174: aload_1
+     175: aload_2
+     176: new           #26                 // class java/io/File
+     179: dup
+     180: ldc           #119                // String .temp/
+     182: aload_2
+     183: invokestatic  #125                // Method arc/flabel/FParser$$ExternalSyntheticLambda4.m:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     186: aload_3
+     187: invokespecial #107                // Method java/io/File."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     190: invokevirtual #155                // Method loadFile:(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/lang/Throwable;
+     193: ifnonnull     197
+     196: return
+     197: aload_0
+     198: aload_1
+     199: aload_2
+     200: new           #26                 // class java/io/File
+     203: dup
+     204: aload_3
+     205: invokespecial #147                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     208: invokevirtual #155                // Method loadFile:(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/lang/Throwable;
+     211: ifnonnull     215
+     214: return
+     215: new           #26                 // class java/io/File
+     218: dup
+     219: ldc           #157                // String java.library.path
+     221: invokestatic  #90                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+     224: aload_1
+     225: invokespecial #107                // Method java/io/File."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     228: astore_1

@@ -1,0 +1,56 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LauncherRootView #launcher [0,0 1170x2289]
+          view DragLayer #drag_layer [0,0 1170x2289]
+            view Workspace #workspace [-2685,-2125 6540x6540]
+              canvas CellLayout [2709,2161 1122x1905]
+                canvas ClickShadowView [1,0 260x417]
+                view ShortcutAndWidgetContainer [1,0 1120x1905]
+                  canvas QsbBlockerView #workspace_blocked_row [0,0 1120x381]
+                    view DateWidgetView [0,0 1120x381]
+                      label DoubleShadowTextClock #date_text1 [484,100 611x139] "December15"
+                      label DoubleShadowTextClock #date_text2 [848,239 247x42] "TUESDAY, 2026"
+                  label BubbleTextView [0,1524 224x381] "Lawnchair" drawn
+                  label BubbleTextView [224,1524 224x381] "Lawnchair" drawn
+                  label BubbleTextView [896,1524 224x381] "Lawnchair" drawn
+            canvas PageIndicatorLineCaret #page_indicator [0,1917 1170x84]
+              image ImageView #all_apps_handle [513,0 144x84] drawn
+            view DropTargetBar #drop_target_bar [0,24 1170x144] alpha=0.0
+              view FrameLayout [0,0 390x144]
+                label DeleteDropTarget #delete_target_text [23,0 344x144] "Remove"
+                  image [48,36 72x72] img=ic_remove_no_shadow.png
+              view FrameLayout [390,0 390x144]
+                label InfoDropTarget #info_target_text [20,0 349x144] "App info"
+                  image [48,36 72x72] img=ic_info_no_shadow.png
+              view FrameLayout [780,0 390x144]
+                label UninstallDropTarget #uninstall_target_text [16,0 357x144] "Uninstall"
+                  image [48,36 72x72] img=ic_uninstall_no_shadow.png
+            view SuperGContainerView #qsb_container [-150,36 1320x381]
+            view Hotseat #hotseat [0,2001 1170x288] bg=#3fffffff
+              canvas CellLayout #layout [0,0 1170x288]
+                canvas ClickShadowView [25,24 260x276]
+                view ShortcutAndWidgetContainer [25,24 1120x240]
+                  label BubbleTextView [224,0 224x240] "Lawnchair" drawn
+                  label BubbleTextView [672,0 224x240] "Lawnchair" drawn
+                  label BubbleTextView [896,0 224x240] "Lawnchair" drawn
+
+# drawn (screen position and size)
+image [0,0 1170x2289]
+text 'December15' [509,128 611x108]
+text 'TUESDAY, 2026' [873,272 249x36]
+text 'Lawnchair' [46,1820 181x39]
+image [67,1642 140x140]
+text 'Lawnchair' [270,1820 181x39]
+image [291,1642 140x140]
+text 'Lawnchair' [942,1820 181x39]
+image [963,1642 140x140]
+path #22000000 [572,1946 27x14]
+path #ffffffff [572,1946 27x14]
+text 'Lawnchair' [270,2253 181x39]
+image [291,2075 140x140]
+text 'Lawnchair' [718,2253 181x39]
+image [739,2075 140x140]
+text 'Lawnchair' [942,2253 181x39]
+image [963,2075 140x140]

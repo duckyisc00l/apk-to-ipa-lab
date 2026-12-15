@@ -1,0 +1,355 @@
+## com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath
+# Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-x86-64/libjnidispatch.so) not found in resource path (/tmp/wide/FirefoxF
+  private static void loadNativeDispatchLibraryFromClasspath();
+    Code:
+       0: ldc_w         #522                // String jnidispatch
+       3: invokestatic  #1397               // Method java/lang/System.mapLibraryName:(Ljava/lang/String;)Ljava/lang/String;
+       6: ldc_w         #1399               // String .dylib
+       9: ldc_w         #1401               // String .jnilib
+      12: invokevirtual #1404               // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      15: astore_0
+      16: invokestatic  #369                // Method com/sun/jna/Platform.isAIX:()Z
+      19: ifeq          26
+      22: ldc_w         #1454               // String libjnidispatch.a
+      25: astore_0
+      26: new           #269                // class java/lang/StringBuilder
+      29: astore_1
+      30: aload_1
+      31: ldc_w         #1456               // String /com/sun/jna/
+      34: invokespecial #285                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      37: aload_1
+      38: getstatic     #551                // Field com/sun/jna/Platform.RESOURCE_PREFIX:Ljava/lang/String;
+      41: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      44: pop
+      45: aload_1
+      46: ldc_w         #542                // String /
+      49: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      52: pop
+      53: aload_1
+      54: aload_0
+      55: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      58: pop
+      59: aload_1
+      60: invokevirtual #316                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      63: ldc           #2                  // class com/sun/jna/Native
+      65: invokevirtual #535                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      68: invokestatic  #516                // Method extractFromResourcePath:(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/io/File;
+      71: astore_2
+      72: aload_2
+      73: ifnonnull     93
+      76: aload_2
+      77: ifnonnull     93
+      80: new           #1373               // class java/lang/UnsatisfiedLinkError
+      83: astore_0
+      84: aload_0
+      85: ldc_w         #1458               // String Could not find JNA native support
+      88: invokespecial #1452               // Method java/lang/UnsatisfiedLinkError."<init>":(Ljava/lang/String;)V
+      91: aload_0
+      92: athrow
+      93: getstatic     #164                // Field LOG:Ljava/util/logging/Logger;
+      96: astore_0
+      97: getstatic     #230                // Field DEBUG_JNA_LOAD_LEVEL:Ljava/util/logging/Level;
+     100: astore_1
+     101: aload_0
+     102: aload_1
+     103: ldc_w         #1406               // String Trying {0}
+     106: aload_2
+     107: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     110: invokevirtual #613                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     113: ldc_w         #1408               // String jnidispatch.path
+     116: aload_2
+     117: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     120: invokestatic  #390                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     123: pop
+     124: aload_2
+     125: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     128: invokestatic  #1412               // Method lab/natives/Natives.load:(Ljava/lang/String;)V
+     131: aload_2
+     132: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     135: astore_3
+     136: aload_3
+     137: putstatic     #232                // Field jnidispatchPath:Ljava/lang/String;
+     140: aload_0
+     141: aload_1
+     142: ldc_w         #1414               // String Found jnidispatch at {0}
+     145: aload_3
+     146: invokevirtual #613                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     149: aload_2
+     150: invokestatic  #1460               // Method isUnpacked:(Ljava/io/File;)Z
+     153: ifeq          170
+     156: ldc_w         #671                // String jnidispatch.preserve
+     159: invokestatic  #216                // Method java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+     162: ifne          170
+     165: aload_2
+     166: invokestatic  #1462               // Method deleteLibrary:(Ljava/io/File;)Z
+     169: pop
+     170: return
+     171: astore_0
+     172: new           #1373               // class java/lang/UnsatisfiedLinkError
+     175: dup
+     176: aload_0
+     177: invokevirtual #702                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+     180: invokespecial #1452               // Method java/lang/UnsatisfiedLinkError."<init>":(Ljava/lang/String;)V
+     183: athrow
+    Exception table:
+       from    to  target type
+           0    16   171   Class java/io/IOException
+          16    22   171   Class java/io/IOException
+          26    72   171   Class java/io/IOException
+          80    93   171   Class java/io/IOException
+          93   170   171   Class java/io/IOException
+  ...
+
+## org.mozilla.geckoview.GeckoRuntime.init
+# start org.mozilla.focus.activity.MainActivity: java.lang.IllegalArgumentException: Crash handler service must run in a separate process
+  public boolean init(android.content.Context, org.mozilla.geckoview.GeckoRuntimeSettings);
+    Code:
+       0: aload_2
+       1: invokevirtual #745                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getPauseForDebuggerEnabled:()Z
+       4: istore        4
+       6: iload         4
+       8: istore_3
+       9: aload_2
+      10: invokevirtual #748                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getLowMemoryDetection:()Z
+      13: ifne          22
+      16: iload         4
+      18: bipush        8
+      20: ior
+      21: istore_3
+      22: aload_2
+      23: invokevirtual #751                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getCrashHandler:()Ljava/lang/Class;
+      26: astore        8
+      28: iload_3
+      29: istore        4
+      31: aload         8
+      33: ifnull        126
+      36: aload_1
+      37: invokevirtual #755                // Method android/content/Context.getPackageManager:()Landroid/content/pm/PackageManager;
+      40: astore        6
+      42: new           #757                // class android/content/ComponentName
+      45: astore        7
+      47: aload         7
+      49: aload_1
+      50: aload         8
+      52: invokespecial #758                // Method android/content/ComponentName."<init>":(Landroid/content/Context;Ljava/lang/Class;)V
+      55: aload         6
+      57: aload         7
+      59: iconst_0
+      60: invokevirtual #764                // Method android/content/pm/PackageManager.getServiceInfo:(Landroid/content/ComponentName;I)Landroid/content/pm/ServiceInfo;
+      63: getfield      #767                // Field android/content/pm/ServiceInfo.processName:Ljava/lang/String;
+      66: aload_1
+      67: invokestatic  #769                // Method getProcessName:(Landroid/content/Context;)Ljava/lang/String;
+      70: invokevirtual #303                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      73: ifne          104
+      76: invokestatic  #774                // Method org/mozilla/gecko/EventDispatcher.getInstance:()Lorg/mozilla/gecko/EventDispatcher;
+      79: aload_0
+      80: getfield      #121                // Field mEventListener:Lni0;
+      83: iconst_1
+      84: anewarray     #299                // class java/lang/String
+      87: dup
+      88: iconst_0
+      89: ldc_w         #776                // String GeckoView:ChildCrashReport
+      92: aastore
+      93: invokevirtual #780                // Method org/mozilla/gecko/EventDispatcher.registerUiThreadListener:(Lni0;[Ljava/lang/String;)V
+      96: iload_3
+      97: iconst_4
+      98: ior
+      99: istore        4
+     101: goto          126
+     104: new           #782                // class java/lang/IllegalArgumentException
+     107: astore_1
+     108: aload_1
+     109: ldc_w         #784                // String Crash handler service must run in a separate process
+     112: invokespecial #785                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+     115: aload_1
+     116: athrow
+     117: astore_1
+     118: ldc_w         #787                // String Crash handler must be registered as a service
+     121: invokestatic  #790                // Method mt1.b:(Ljava/lang/String;)V
+     124: iconst_0
+     125: ireturn
+     126: aload_2
+     127: invokevirtual #793                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getUseMaxScreenDepth:()Z
+     130: istore        5
+     132: getstatic     #653                // Field org/mozilla/gecko/GeckoAppShell.a:Ljava/lang/String;
+     135: astore        6
+     137: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     140: monitorenter
+     141: iload         5
+     143: putstatic     #795                // Field org/mozilla/gecko/GeckoAppShell.g:Z
+     146: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     149: monitorexit
+     150: aload_2
+     151: invokevirtual #799                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getDisplayDensityOverride:()Ljava/lang/Float;
+     154: astore        6
+     156: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     159: monitorenter
+     160: aload         6
+     162: ifnonnull     172
+     165: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     168: monitorexit
+     169: goto          204
+     172: getstatic     #802                // Field org/mozilla/gecko/GeckoAppShell.k:Ljava/lang/Float;
+     175: ifnull        195
+     178: ldc_w         #804                // String GeckoAppShell
+     181: ldc_w         #806                // String Tried to override screen density after it\'s already been set
+     184: invokestatic  #533                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+     187: pop
+     188: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     191: monitorexit
+     192: goto          204
+     195: aload         6
+     197: putstatic     #802                // Field org/mozilla/gecko/GeckoAppShell.k:Ljava/lang/Float;
+     200: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     203: monitorexit
+     204: aload_2
+     205: invokevirtual #810                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getDisplayDpiOverride:()Ljava/lang/Integer;
+     208: astore        6
+     210: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     213: monitorenter
+     214: aload         6
+     216: ifnonnull     226
+     219: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     222: monitorexit
+     223: goto          261
+     226: getstatic     #812                // Field org/mozilla/gecko/GeckoAppShell.j:I
+     229: ifeq          249
+     232: ldc_w         #804                // String GeckoAppShell
+     235: ldc_w         #814                // String Tried to override screen DPI after it\'s already been set
+     238: invokestatic  #533                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;)I
+     241: pop
+     242: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     245: monitorexit
+     246: goto          261
+     249: aload         6
+     251: invokevirtual #819                // Method java/lang/Integer.intValue:()I
+     254: putstatic     #812                // Field org/mozilla/gecko/GeckoAppShell.j:I
+     257: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     260: monitorexit
+     261: aload_2
+     262: invokevirtual #823                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getScreenSizeOverride:()Landroid/graphics/Rect;
+     265: astore        6
+     267: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     270: monitorenter
+     271: aload         6
+     273: putstatic     #826                // Field org/mozilla/gecko/GeckoAppShell.i:Landroid/graphics/Rect;
+     276: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     279: monitorexit
+     280: aload_2
+     281: invokevirtual #751                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getCrashHandler:()Ljava/lang/Class;
+     284: astore        6
+     286: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     289: monitorenter
+     290: aload         6
+     292: putstatic     #829                // Field org/mozilla/gecko/GeckoAppShell.c:Ljava/lang/Class;
+     295: ldc_w         #467                // class org/mozilla/gecko/GeckoAppShell
+     298: monitorexit
+     299: aload_2
+     300: invokevirtual #832                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getProguardUuid:()Ljava/lang/String;
+     303: putstatic     #836                // Field org/mozilla/gecko/GeckoJavaSampler.e:Ljava/lang/String;
+     306: invokestatic  #841                // Method org/mozilla/geckoview/GeckoFontScaleListener.getInstance:()Lorg/mozilla/geckoview/GeckoFontScaleListener;
+     309: aload_1
+     310: aload_2
+     311: invokevirtual #845                // Method org/mozilla/geckoview/GeckoFontScaleListener.attachToContext:(Landroid/content/Context;Lorg/mozilla/geckoview/GeckoRuntimeSettings;)V
+     314: aload_2
+     315: invokevirtual #849                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getExtras:()Landroid/os/Bundle;
+     318: astore        13
+     320: aload_2
+     321: invokevirtual #853                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getArguments:()[Ljava/lang/String;
+     324: astore        8
+     326: aload_2
+     327: invokevirtual #859                // Method org/mozilla/geckoview/RuntimeSettings.getPrefsMap:()Ljava/util/Map;
+     330: astore        9
+     332: aload_2
+     333: invokevirtual #862                // Method org/mozilla/geckoview/GeckoRuntimeSettings.getConfigFilePath:()Ljava/lang/String;
+     336: astore        6
+     338: aload         6
+     340: astore        12
+     342: aload         6
+     344: ifnonnull     385
+     347: aload_0
+     348: aload_1
+     349: invokespecial #864                // Method isApplicationDebuggable:(Landroid/content/Context;)Z
+     352: ifne          367
+     355: aload         6
+     357: astore        12
+     359: aload_0
+     360: aload_1
+     361: invokespecial #866                // Method isApplicationCurrentDebugApp:(Landroid/content/Context;)Z
+     364: ifeq          385
+     367: ldc_w         #868                // String /data/local/tmp/
+     370: aload_1
+     371: invokevirtual #280                // Method android/content/Context.getApplicationInfo:()Landroid/content/pm/ApplicationInfo;
+     374: getfield      #297                // Field android/content/pm/ApplicationInfo.packageName:Ljava/lang/String;
+     377: ldc_w         #870                // String -geckoview-config.yaml
+     380: invokestatic  #875                // Method cu.a:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     383: astore        12
+     385: aload         13
+     387: astore        11
+     389: aload         8
+     391: astore        6
+     393: aload         9
+     395: astore        7
+     397: aload         12
+     399: ifnull        605
+     402: aload         13
+     404: astore        11
+     406: aload         8
+     408: astore        6
+     410: aload         9
+     412: astore        7
+     414: aload         12
+     416: invokevirtual #878                // Method java/lang/String.isEmpty:()Z
+     419: ifne          605
+     422: aload         8
+     424: astore        6
+     426: aload         9
+     428: astore        11
+     430: aload         8
+     432: astore        10
+     434: aload         9
+     436: astore        7
+     438: new           #542                // class java/io/File
+     441: astore        14
+     443: aload         8
+     445: astore        6
+     447: aload         9
+     449: astore        11
+     451: aload         8
+     453: astore        10
+     455: aload         9
+     457: astore        7
+     459: aload         14
+     461: aload         12
+     463: invokespecial #879                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     466: aload         8
+     468: astore        6
+     470: aload         9
+     472: astore        11
+     474: aload         8
+     476: astore        10
+     478: aload         9
+     480: astore        7
+     482: aload         14
+     484: invokestatic  #885                // Method org/mozilla/gecko/util/DebugConfig.fromFile:(Ljava/io/File;)Lorg/mozilla/gecko/util/DebugConfig;
+     487: astore        14
+     489: aload         8
+     491: astore        6
+     493: aload         9
+     495: astore        11
+     497: aload         8
+     499: astore        10
+     501: aload         9
+     503: astore        7
+     505: aload         14
+
+## er2.b
+# onPreDraw: java.lang.IllegalStateException: Only one GeckoRuntime instance is allowed
+  public static void b(java.lang.String);
+    Code:
+       0: new           #12                 // class java/lang/IllegalStateException
+       3: dup
+       4: aload_0
+       5: invokespecial #16                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       8: athrow
+}

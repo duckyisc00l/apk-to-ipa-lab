@@ -1,0 +1,123 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289]
+              view ViewPager2 #viewPager [0,0 1170x2289]
+                canvas m [0,0 1170x2289]
+                  view FrameLayout [0,0 1170x2289]
+                    view SetupWizardLayout #setup_wizard_layout [0,0 1170x2289]
+                      view LinearLayout [0,0 1170x2289]
+                        scroll StickyHeaderScrollView #suw_bottom_scroll_view [0,0 1170x2097]
+                          view RelativeLayout [0,0 1170x2097]
+                            view FrameLayout #suw_layout_content [0,283 1170x1814]
+                              view LinearLayout [0,0 1170x1814]
+                                label a [72,48 1026x50] "Theme"
+                                view AppCompatSpinner #themeSpinner [48,98 1050x144] bg=#a000000
+                                  label TextView [0,19 369x105] "System default"
+                                label a [72,314 1026x50] "Font size"
+                                seek m0 #font_size [72,400 1026x144]
+                                label a #font_size_display_name [441,544 288x90] "System default"
+                                label a [72,706 1026x50] "Transaction list"
+                                view ComposeView #design_preview [72,756 1026x252]
+                                  canvas AndroidComposeView [0,0 1026x252]
+                            view LinearLayout #suw_layout_header [0,0 1170x283]
+                              canvas Illustration #suw_layout_decor [0,0 1170x283]
+                                label a #suw_layout_title [72,0 1026x235] "My Expenses adapts to your preference"
+                        view RelativeLayout #suw_layout_navigation_bar [0,2097 1170x192]
+                          view Toolbar #onboarding_menu [0,0 48x192]
+                          button MaterialButton #suw_navbar_next [919,24 203x144] "NEXT"
+                  view FrameLayout [1170,0 1170x2289]
+                    view SetupWizardLayout #setup_wizard_layout [0,0 1170x2289]
+                      view LinearLayout [0,0 1170x2289]
+                        scroll StickyHeaderScrollView #suw_bottom_scroll_view [0,0 1170x2097]
+                          view RelativeLayout [0,0 1170x2097]
+                            view FrameLayout #suw_layout_content [0,187 1170x1910]
+                              view LinearLayout [0,0 1170x1910]
+                                label a [72,48 967x99] "Your financial data is not sent to any server, neither operated by us nor by any third party."
+                                label a #auto_backup_label [72,219 1026x50] "Auto-backup"
+                                button MaterialSwitch #auto_backup [72,305 967x147] "Backup database daily at the specified time (only if data has changed). (07:00)"
+                            view LinearLayout #suw_layout_header [0,0 1170x187]
+                              canvas Illustration #suw_layout_decor [0,0 1170x187]
+                                label a #suw_layout_title [72,0 1026x139] "Your data stays in your hands"
+                        view RelativeLayout #suw_layout_navigation_bar [0,2097 1170x192]
+                          view Toolbar #onboarding_menu [0,0 345x192]
+                            canvas ActionMenuView [48,12 297x168]
+                              label ActionMenuItemView [0,47 297x74] "Experimental"
+                          button MaterialButton #suw_navbar_next [919,24 203x144] "NEXT"
+                  view FrameLayout [2340,0 1170x2289]
+                    view SetupWizardLayout #setup_wizard_layout [0,0 1170x2289]
+                      view LinearLayout [0,0 1170x2289]
+                        scroll StickyHeaderScrollView #suw_bottom_scroll_view [0,0 1170x2097]
+                          view RelativeLayout [0,0 1170x2097]
+                            view FrameLayout #suw_layout_content [0,187 1170x1910]
+                              view LinearLayout [0,0 1170x1910]
+                                scroll ScrollView [72,48 1026x1814]
+                                  view LinearLayout [0,0 1026x1814]
+                                    view TextInputLayout [0,0 1026x160]
+                                      view FrameLayout [0,16 1026x144]
+                                        edit TextInputEditText #Label [0,0 1026x144] "Budget Book"
+                                    label a [0,232 1026x50] "Opening balance"
+                                    view AmountInput #Amount [-12,282 1038x144]
+                                      button SwitchCompat #TaType [0,0 144x144]
+                                      edit AmountEditText #AmountEditText [0,0 0x0] "0"
+                                    label a [0,498 1026x50] "Currency"
+                                    view AppCompatSpinner #Currency [-24,584 1050x144] bg=#a000000
+                                      label TextView [0,19 243x105] "US Dollar"
+                                    button MaterialButton #MoreOptionsButton [626,728 400x144] "MORE OPTIONS"
+                            view LinearLayout #suw_layout_header [0,0 1170x187]
+                              canvas Illustration #suw_layout_decor [0,0 1170x187]
+                                label a #suw_layout_title [72,0 1026x139] "Let's set up your first account"
+                        view RelativeLayout #suw_layout_navigation_bar [0,2097 1170x192]
+                          view Toolbar #onboarding_menu [0,0 168x192]
+                            canvas ActionMenuView [48,12 120x168]
+                              label ActionMenuItemView #SetupMain [0,36 120x96]
+                                image [24,12 72x72] img=ic_account_circle.png tint=#ff49454f
+                          button MaterialButton #suw_navbar_done [754,24 368x144] "GET STARTED"
+              canvas PageIndicatorView2 #pageIndicatorView [477,0 216x48]
+
+# drawn (screen position and size)
+text 'Theme' [72,328 131x42]
+text 'System default' [72,421 322x48]
+text 'Font size' [72,594 171x42]
+text 'System default' [441,844 285x42]
+text 'Transaction list' [72,986 295x42]
+path #0 [243,1075 0x0]
+text 'Compact' [309,1047 173x42]
+path #ffffffff [501,1063 36x24]
+text 'Icons for categories' [567,1047 376x42]
+text '' [77,1154 81x72]
+text 'Fruits & Vegetables' [177,1120 366x42]
+text '1 Pizzeria Antonella' [177,1170 370x42]
+text 'Untitled project' [189,1223 290x42]
+text '$70.00' [949,1148 148x48]
+text 'Dec 15, 2026' [891,1206 206x36]
+image [0,435 1170x-152]
+image [0,0 1170x435]
+text 'My Expenses adapts to your' [72,43 902x72]
+text 'preference' [72,138 346x72]
+text 'NEXT' [967,2165 107x42]
+text 'Your financial data is not sen' [1242,232 965x42]
+text 'operated by us nor by any thir' [1242,281 696x42]
+text 'Auto-backup' [1242,403 240x42]
+text 'Backup database daily at the' [1374,489 542x42]
+text 'specified time (only if data h' [1374,538 582x42]
+text 'changed). (07:00)' [1374,587 336x42]
+image [1170,435 1170x-248]
+image [1170,0 1170x435]
+text 'Your data stays in your hands' [1242,43 948x72]
+text 'Experimental' [1242,2165 248x42]
+text 'NEXT' [2137,2165 107x42]
+text 'Budget Book' [2424,283 306x54]
+text 'Opening balance' [2412,464 315x42]
+text '0' [2412,549 30x54]
+text 'Currency' [2412,730 167x42]
+text 'US Dollar' [2412,859 195x48]
+text 'MORE OPTIONS' [3086,1007 304x42]
+image [2340,435 1170x-248]
+image [2340,0 1170x435]
+text 'Let's set up your first accoun' [2412,43 954x72]
+image [2412,2157 72x72]
+text 'GET STARTED' [3142,2165 272x42]

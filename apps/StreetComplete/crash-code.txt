@@ -1,0 +1,242 @@
+## org.bytedeco.javacpp.Loader.loadLibrary
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no jniMaplibreNativeC in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public static java.lang.String loadLibrary(java.lang.Class<?>, java.lang.String, java.lang.String...);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #463                // Method findResources:(Ljava/lang/Class;Ljava/lang/String;)[Ljava/net/URL;
+       5: aload_1
+       6: aload_2
+       7: invokestatic  #1208               // Method loadLibrary:([Ljava/net/URL;Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
+      10: astore_0
+      11: aload_0
+      12: areturn
+      13: astore_0
+      14: new           #179                // class java/lang/RuntimeException
+      17: dup
+      18: aload_0
+      19: invokespecial #822                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+      22: athrow
+    Exception table:
+       from    to  target type
+           0    11    13   Class java/io/IOException
+  ...
+  public static java.lang.String loadLibrary(java.lang.Class<?>, java.net.URL[], java.lang.String, java.lang.String...);
+    Code:
+       0: aload_2
+       1: astore        11
+       3: ldc           #2                  // class org/bytedeco/javacpp/Loader
+       5: monitorenter
+       6: invokestatic  #577                // Method isLoadLibraries:()Z
+       9: istore        10
+      11: aconst_null
+      12: astore        12
+      14: aconst_null
+      15: astore        14
+      17: aconst_null
+      18: astore        13
+      20: iload         10
+      22: ifne          30
+      25: ldc           #2                  // class org/bytedeco/javacpp/Loader
+      27: monitorexit
+      28: aconst_null
+      29: areturn
+      30: aload         11
+      32: ldc_w         #581                // String :
+      35: invokevirtual #69                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      38: ifeq          55
+      41: aload         11
+      43: iconst_1
+      44: invokevirtual #615                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      47: astore_2
+      48: goto          84
+      51: astore_0
+      52: goto          3036
+      55: aload         11
+      57: astore_2
+      58: aload         11
+      60: ldc_w         #581                // String :
+      63: invokevirtual #619                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      66: ifeq          84
+      69: aload         11
+      71: iconst_0
+      72: aload         11
+      74: ldc_w         #581                // String :
+      77: invokevirtual #623                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+      80: invokevirtual #288                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      83: astore_2
+      84: aload_2
+      85: ldc_w         #625                // String !
+      88: invokevirtual #559                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      91: ifeq          113
+      94: aload_2
+      95: iconst_0
+      96: aload_2
+      97: invokevirtual #343                // Method java/lang/String.length:()I
+     100: iconst_1
+     101: isub
+     102: invokevirtual #288                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     105: astore        17
+     107: iconst_1
+     108: istore        4
+     110: goto          122
+     113: iconst_0
+     114: istore        4
+     116: aload_2
+     117: astore        17
+     119: goto          110
+     122: aload         17
+     124: ldc           #188                // String #
+     126: invokevirtual #192                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     129: astore        11
+     131: aload         11
+     133: iconst_0
+     134: aaload
+     135: astore_2
+     136: aload_2
+     137: astore        18
+     139: aload         11
+     141: arraylength
+     142: iconst_1
+     143: if_icmple     165
+     146: aload_2
+     147: astore        18
+     149: aload         11
+     151: iconst_1
+     152: aaload
+     153: invokevirtual #343                // Method java/lang/String.length:()I
+     156: ifle          165
+     159: aload         11
+     161: iconst_1
+     162: aaload
+     163: astore        18
+     165: getstatic     #89                 // Field loadedLibraries:Ljava/util/Map;
+     168: aload         18
+     170: invokeinterface #1120,  2         // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     175: checkcast     #65                 // class java/lang/String
+     178: astore        11
+     180: getstatic     #78                 // Field classStack:Ljava/lang/ThreadLocal;
+     183: invokevirtual #1217               // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+     186: checkcast     #1219               // class java/util/Deque
+     189: aload_0
+     190: invokeinterface #1223,  2         // InterfaceMethod java/util/Deque.push:(Ljava/lang/Object;)V
+     195: aload_1
+     196: ifnull        205
+     199: aload_1
+     200: astore        19
+     202: goto          211
+     205: iconst_0
+     206: anewarray     #183                // class java/net/URL
+     209: astore        19
+     211: aload         19
+     213: arraylength
+     214: istore        9
+     216: aconst_null
+     217: astore_1
+     218: iconst_0
+     219: istore        6
+     221: aload         13
+     223: astore_2
+     224: iload         6
+     226: iload         9
+     228: if_icmpge     2267
+     231: aload         19
+     233: iload         6
+     235: aaload
+     236: astore        12
+     238: aload_1
+     239: astore        16
+     241: aload_1
+     242: astore        14
+     244: aload_1
+     245: astore        15
+     247: aload         12
+     249: invokevirtual #1224               // Method java/net/URL.toURI:()Ljava/net/URI;
+     252: astore        20
+     254: aload_1
+     255: astore        16
+     257: new           #197                // class java/io/File
+     260: astore        13
+     262: aload_1
+     263: astore        16
+     265: aload         13
+     267: aload         20
+     269: invokespecial #203                // Method java/io/File."<init>":(Ljava/net/URI;)V
+     272: goto          1442
+     275: astore_0
+     276: goto          3019
+     279: astore_0
+     280: aload         16
+     282: astore_1
+     283: goto          2933
+     286: astore        13
+     288: aload_1
+     289: astore        16
+     291: aload_1
+     292: astore        14
+     294: aload_1
+     295: astore        15
+     297: getstatic     #95                 // Field cacheLibraries:Z
+     300: ifeq          339
+     303: aload_1
+     304: astore        16
+     306: aload_1
+     307: astore        14
+     309: aload_1
+     310: astore        15
+     312: aload         12
+     314: aload         11
+     316: invokestatic  #169                // Method cacheResource:(Ljava/net/URL;Ljava/lang/String;)Ljava/io/File;
+     319: astore        12
+     321: goto          342
+     324: astore_0
+     325: aload         14
+     327: astore_1
+     328: goto          2829
+     331: astore_0
+     332: aload         15
+     334: astore        14
+     336: goto          325
+     339: aload_2
+     340: astore        12
+     342: aload         12
+     344: ifnull        350
+     347: goto          452
+     350: aload_1
+     351: astore        16
+     353: new           #197                // class java/io/File
+     356: astore        12
+     358: aload_1
+     359: astore        16
+     361: new           #199                // class java/net/URI
+     364: astore        14
+     366: aload_1
+     367: astore        16
+     369: aload         20
+     371: invokevirtual #1225               // Method java/net/URI.toString:()Ljava/lang/String;
+     374: astore        13
+     376: aload_1
+     377: astore        16
+     379: aload         14
+     381: aload         13
+     383: ldc           #188                // String #
+     385: invokevirtual #192                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     388: iconst_0
+     389: aaload
+     390: invokespecial #200                // Method java/net/URI."<init>":(Ljava/lang/String;)V
+     393: aload_1
+     394: astore        16
+     396: aload         12
+     398: aload         14
+     400: invokespecial #203                // Method java/io/File."<init>":(Ljava/net/URI;)V
+     403: goto          452
+     406: astore        12
+     408: goto          455
+     411: astore        12
+     413: goto          455
+     416: astore        12
+     418: aload_1
+     419: astore        16
+     421: aload         20
+     423: invokevirtual #1226               // Method java/net/URI.getPath:()Ljava/lang/String;
+     426: ifnull        449

@@ -1,0 +1,74 @@
+## app.organicmaps.sdk.OrganicMaps.<clinit>
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no organicmaps in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+
+
+## app.organicmaps.SplashActivity.onCreate
+# start app.organicmaps.SplashActivity: java.lang.NullPointerException: Cannot invoke "app.organicmaps.sdk.display.DisplayManager.isCarDisplayUsed()" because the 
+  public void onCreate(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #225                // Method androidx/fragment/app/FragmentActivity.onCreate:(Landroid/os/Bundle;)V
+       5: aload_0
+       6: getfield      #58                 // Field mInitCoreDelayedTask:Ljava/lang/Runnable;
+       9: invokestatic  #230                // Method app/organicmaps/sdk/util/concurrency/UiThread.cancelDelayedTasks:(Ljava/lang/Runnable;)V
+      12: aload_0
+      13: getstatic     #235                // Field app/organicmaps/R$layout.activity_splash:I
+      16: invokevirtual #239                // Method androidx/appcompat/app/AppCompatActivity.setContentView:(I)V
+      19: aload_0
+      20: invokevirtual #241                // Method adjustBrandingInfoPadding:()V
+      23: getstatic     #246                // Field android/os/Build$VERSION.SDK_INT:I
+      26: bipush        32
+      28: if_icmple     47
+      31: aload_0
+      32: invokevirtual #250                // Method android/app/Activity.getSplashScreen:()Landroid/window/SplashScreen;
+      35: new           #252                // class app/organicmaps/SplashActivity$$ExternalSyntheticLambda2
+      38: dup
+      39: invokespecial #253                // Method app/organicmaps/SplashActivity$$ExternalSyntheticLambda2."<init>":()V
+      42: invokeinterface #259,  2          // InterfaceMethod android/window/SplashScreen.setOnExitAnimationListener:(Landroid/window/SplashScreen$OnExitAnimationListener;)V
+      47: aload_0
+      48: aload_0
+      49: new           #261                // class androidx/activity/result/contract/ActivityResultContracts$RequestMultiplePermissions
+      52: dup
+      53: invokespecial #262                // Method androidx/activity/result/contract/ActivityResultContracts$RequestMultiplePermissions."<init>":()V
+      56: new           #264                // class app/organicmaps/SplashActivity$$ExternalSyntheticLambda3
+      59: dup
+      60: invokespecial #265                // Method app/organicmaps/SplashActivity$$ExternalSyntheticLambda3."<init>":()V
+      63: invokevirtual #271                // Method androidx/activity/ComponentActivity.registerForActivityResult:(Landroidx/activity/result/contract/ActivityResultContract;Landroidx/activity/result/ActivityResultCallback;)Landroidx/activity/result/ActivityResultLauncher;
+      66: putfield      #273                // Field mPermissionRequest:Landroidx/activity/result/ActivityResultLauncher;
+      69: aload_0
+      70: aload_0
+      71: new           #275                // class androidx/activity/result/contract/ActivityResultContracts$StartActivityForResult
+      74: dup
+      75: invokespecial #276                // Method androidx/activity/result/contract/ActivityResultContracts$StartActivityForResult."<init>":()V
+      78: new           #278                // class app/organicmaps/SplashActivity$$ExternalSyntheticLambda4
+      81: dup
+      82: aload_0
+      83: invokespecial #279                // Method app/organicmaps/SplashActivity$$ExternalSyntheticLambda4."<init>":(Lapp/organicmaps/SplashActivity;)V
+      86: invokevirtual #271                // Method androidx/activity/ComponentActivity.registerForActivityResult:(Landroidx/activity/result/contract/ActivityResultContract;Landroidx/activity/result/ActivityResultCallback;)Landroidx/activity/result/ActivityResultLauncher;
+      89: putfield      #281                // Field mApiRequest:Landroidx/activity/result/ActivityResultLauncher;
+      92: aload_0
+      93: aload_0
+      94: invokestatic  #287                // Method app/organicmaps/util/SharingUtils.RegisterLauncher:(Landroidx/appcompat/app/AppCompatActivity;)Landroidx/activity/result/ActivityResultLauncher;
+      97: putfield      #205                // Field mShareLauncher:Landroidx/activity/result/ActivityResultLauncher;
+     100: aload_0
+     101: invokestatic  #71                 // Method app/organicmaps/MwmApplication.from:(Landroid/content/Context;)Lapp/organicmaps/MwmApplication;
+     104: invokevirtual #291                // Method app/organicmaps/MwmApplication.getDisplayManager:()Lapp/organicmaps/sdk/display/DisplayManager;
+     107: invokevirtual #296                // Method app/organicmaps/sdk/display/DisplayManager.isCarDisplayUsed:()Z
+     110: ifeq          145
+     113: aload_0
+     114: invokestatic  #71                 // Method app/organicmaps/MwmApplication.from:(Landroid/content/Context;)Lapp/organicmaps/MwmApplication;
+     117: invokevirtual #300                // Method app/organicmaps/MwmApplication.getOrganicMaps:()Lapp/organicmaps/sdk/OrganicMaps;
+     120: invokevirtual #305                // Method app/organicmaps/sdk/OrganicMaps.arePlatformAndCoreInitialized:()Z
+     123: ifeq          145
+     126: aload_0
+     127: new           #128                // class android/content/Intent
+     130: dup
+     131: aload_0
+     132: ldc_w         #307                // class app/organicmaps/MapPlaceholderActivity
+     135: invokespecial #310                // Method android/content/Intent."<init>":(Landroid/content/Context;Ljava/lang/Class;)V
+     138: invokevirtual #316                // Method android/content/Context.startActivity:(Landroid/content/Intent;)V
+     141: aload_0
+     142: invokevirtual #203                // Method android/app/Activity.finish:()V
+     145: return
+  ...

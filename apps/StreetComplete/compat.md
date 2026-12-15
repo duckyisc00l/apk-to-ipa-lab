@@ -1,0 +1,39 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1495 calls, 34 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x42
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x10
+- fixed  java/lang/Boolean.hashCode(Z)I  x125
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x65
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x200
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x776
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x22
+- fixed  java/lang/Math.floorDiv(JJ)J  x19
+- fixed  java/lang/Math.floorMod(II)I  x4
+- fixed  java/lang/Math.floorMod(JJ)J  x18
+- fixed  java/lang/Math.multiplyExact(II)I  x4
+- fixed  java/lang/Math.multiplyExact(JJ)J  x33
+- fixed  java/lang/Math.subtractExact(JJ)J  x33
+- fixed  java/lang/Math.toIntExact(J)I  x22
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x78
+- fixed  java/net/URLConnection.getContentLengthLong()J  x1
+- fixed  java/nio/channels/SocketChannel.getLocalAddress()Ljava/net/SocketAddress;  x1
+- fixed  java/nio/channels/SocketChannel.getRemoteAddress()Ljava/net/SocketAddress;  x1
+- fixed  java/nio/channels/SocketChannel.shutdownInput()Ljava/nio/channels/SocketChannel;  x2
+- fixed  java/nio/channels/SocketChannel.shutdownOutput()Ljava/nio/channels/SocketChannel;  x2
+- fixed  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x5
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x15
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x2
+- NO HELPER  java/nio/channels/SocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/SocketChannel;  x2
+- NO HELPER  java/util/Locale.getDisplayScript(Ljava/util/Locale;)Ljava/lang/String;  x1
+- class not in rt  javax/management/ObjectName  x1

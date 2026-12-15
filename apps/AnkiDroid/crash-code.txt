@@ -1,0 +1,77 @@
+## at1.L
+# provider com.ichi2.anki.provider.CardContentProvider: java.lang.UnsatisfiedLinkError: no rsdroid in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:
+  public static void L(android.content.Context);
+    Code:
+       0: getstatic     #397                // Field android/os/Build.FINGERPRINT:Ljava/lang/String;
+       3: ldc_w         #399                // String robolectric
+       6: invokestatic  #401                // Method c34.g:(Ljava/lang/Object;Ljava/lang/Object;)Z
+       9: ifeq          13
+      12: return
+      13: ldc_w         #403                // String TMPDIR
+      16: invokestatic  #409                // Method android/system/Os.getenv:(Ljava/lang/String;)Ljava/lang/String;
+      19: astore_3
+      20: aload_3
+      21: ifnull        120
+      24: aload_3
+      25: invokevirtual #412                // Method java/lang/String.length:()I
+      28: ifne          34
+      31: goto          120
+      34: iconst_0
+      35: istore_2
+      36: new           #414                // class java/io/File
+      39: astore        4
+      41: aload         4
+      43: aload_3
+      44: invokespecial #416                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      47: ldc_w         #418                // String ankidroid-tmpdir-
+      50: aconst_null
+      51: aload         4
+      53: invokestatic  #422                // Method java/io/File.createTempFile:(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/io/File;
+      56: invokevirtual #426                // Method java/io/File.delete:()Z
+      59: istore_1
+      60: goto          116
+      63: astore        4
+      65: goto          73
+      68: astore        4
+      70: goto          95
+      73: getstatic     #431                // Field p88.a:Ln88;
+      76: aload         4
+      78: ldc_w         #433                // String Unable to access inherited TMPDIR: %s
+      81: iconst_1
+      82: anewarray     #4                  // class java/lang/Object
+      85: dup
+      86: iconst_0
+      87: aload_3
+      88: aastore
+      89: invokevirtual #438                // Method n88.n:(Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+      92: goto          114
+      95: getstatic     #431                // Field p88.a:Ln88;
+      98: aload         4
+     100: ldc_w         #440                // String Unable to use inherited TMPDIR: %s
+     103: iconst_1
+     104: anewarray     #4                  // class java/lang/Object
+     107: dup
+     108: iconst_0
+     109: aload_3
+     110: aastore
+     111: invokevirtual #438                // Method n88.n:(Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+     114: iconst_0
+     115: istore_1
+     116: iload_1
+     117: ifne          122
+     120: iconst_1
+     121: istore_2
+     122: ldc_w         #403                // String TMPDIR
+     125: aload_0
+     126: invokevirtual #444                // Method android/content/Context.getCacheDir:()Ljava/io/File;
+     129: invokevirtual #447                // Method java/io/File.getPath:()Ljava/lang/String;
+     132: iload_2
+     133: invokestatic  #451                // Method android/system/Os.setenv:(Ljava/lang/String;Ljava/lang/String;Z)V
+     136: ldc_w         #453                // String rsdroid
+     139: invokestatic  #458                // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+     142: return
+    Exception table:
+       from    to  target type
+          36    60    68   Class java/io/IOException
+          36    60    63   Class java/lang/SecurityException
+  ...

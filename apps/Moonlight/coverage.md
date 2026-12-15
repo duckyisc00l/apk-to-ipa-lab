@@ -1,0 +1,78 @@
+COVERAGE: 96.7% of the app's 4851 uses of the Android framework are provided by the runtime
+
+## Missing Android classes (uses)
+- android.view.InputDevice$MotionRange (12)
+- android.media.tv.TvContract (8)
+- android.os.CombinedVibration$ParallelCombination (4)
+- android.hardware.BatteryState (3)
+- android.hardware.lights.LightState$Builder (3)
+- android.hardware.lights.LightsManager (3)
+- android.hardware.lights.LightsRequest$Builder (3)
+- android.app.GameManager (2)
+- android.app.GameState (2)
+- android.hardware.lights.Light (2)
+- android.hardware.lights.LightsManager$LightsSession (2)
+- android.media.tv.TvContract$Channels (2)
+- android.net.ssl.EchConfigList (2)
+- android.net.ssl.EchConfigMismatchException (2)
+- android.view.Display$HdrCapabilities (2)
+- android.media.tv.TvContract$PreviewPrograms (1)
+
+## Missing methods and fields in classes the runtime has (uses)
+- android.view.InputDevice.getMotionRange(II)Landroid/view/InputDevice$MotionRange; (11)
+- android.view.InputDevice.getVendorId()I (9)
+- android.view.InputDevice.getProductId()I (8)
+- android.view.InputDevice.getId()I (5)
+- android.view.InputDevice.hasKeys([I)[Z (5)
+- android.view.InputDevice.getKeyboardType()I (4)
+- android.view.InputDevice.getVibratorManager()Landroid/os/VibratorManager; (4)
+- android.view.InputDevice.supportsSource(I)Z (4)
+- android.view.InputDevice.getBatteryState()Landroid/hardware/BatteryState; (3)
+- android.view.InputDevice.getLightsManager()Landroid/hardware/lights/LightsManager; (3)
+- android.view.InputDevice.getSensorManager()Landroid/hardware/SensorManager; (3)
+- android.view.View.hasPointerCapture()Z (3)
+- android.view.View.requestPointerCapture()V (3)
+- android.app.Activity.setShouldDockBigOverlays(Z)V (2)
+- android.app.PictureInPictureParams$Builder.setTitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder; (2)
+- android.net.ConnectivityManager.setProcessDefaultNetwork(Landroid/net/Network;)Z (2)
+- android.os.CombinedVibration.startParallel()Landroid/os/CombinedVibration$ParallelCombination; (2)
+- android.os.Vibrator.vibrate(Landroid/os/VibrationEffect;Landroid/os/VibrationAttributes;)V (2)
+- android.view.Display.getHdrCapabilities()Landroid/view/Display$HdrCapabilities; (2)
+- android.view.InputDevice.getControllerNumber()I (2)
+- android.view.InputDevice.getDescriptor()Ljava/lang/String; (2)
+- android.view.InputDevice.getVibrator()Landroid/os/Vibrator; (2)
+- android.view.MotionEvent.getOrientation(I)F (2)
+- android.view.View.releasePointerCapture()V (2)
+- android.app.PictureInPictureParams$Builder.setAutoEnterEnabled(Z)Landroid/app/PictureInPictureParams$Builder; (1)
+- android.app.PictureInPictureParams$Builder.setSeamlessResizeEnabled(Z)Landroid/app/PictureInPictureParams$Builder; (1)
+- android.app.PictureInPictureParams$Builder.setSourceRectHint(Landroid/graphics/Rect;)Landroid/app/PictureInPictureParams$Builder; (1)
+- android.app.PictureInPictureParams$Builder.setSubtitle(Ljava/lang/CharSequence;)Landroid/app/PictureInPictureParams$Builder; (1)
+- android.media.MediaCodec.getSupportedVendorParameters()Ljava/util/List; (1)
+- android.net.RouteInfo.getType()I (1)
+- android.net.RouteInfo.matches(Ljava/net/InetAddress;)Z (1)
+- android.net.ssl.SSLSockets.setEchConfigList(Ljavax/net/ssl/SSLSocket;Landroid/net/ssl/EchConfigList;)V (1)
+- android.os.Build$VERSION.SDK_INT_FULL:I (1)
+- android.os.Vibrator.vibrate([JILandroid/media/AudioAttributes;)V (1)
+- android.view.Display.getAppVsyncOffsetNanos()J (1)
+- android.view.InputDevice.getKeyCodeForKeyLocation(I)I (1)
+- android.view.InputDevice.isExternal()Z (1)
+- android.view.MotionEvent.getToolMajor(I)F (1)
+- android.view.MotionEvent.getToolMinor(I)F (1)
+- android.view.MotionEvent.getTouchMinor(I)F (1)
+- android.view.Surface.setProducerThrottlingEnabled(Z)V (1)
+- android.view.SurfaceView.requestUnbufferedDispatch(I)V (1)
+- android.view.SurfaceView.setOnCapturedPointerListener(Landroid/view/View$OnCapturedPointerListener;)V (1)
+- android.view.View.requestUnbufferedDispatch(I)V (1)
+- android.view.View.requestUnbufferedDispatch(Landroid/view/MotionEvent;)V (1)
+- android.view.WindowManager$LayoutParams.setKeyboardCaptureEnabled(Z)V (1)
+
+## Missing uses by package
+- android.view: 103
+- android.hardware.lights: 13
+- android.app: 12
+- android.media.tv: 11
+- android.os: 10
+- android.net.ssl: 5
+- android.net: 4
+- android.hardware: 3
+- android.media: 1

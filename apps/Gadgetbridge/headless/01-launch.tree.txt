@@ -1,0 +1,36 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ActionBarOverlayLayout$NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              view ViewPager2 #welcome_viewpager [0,0 1170x2199]
+                canvas ViewPager2$RecyclerViewImpl [0,0 1170x2199]
+                  view FrameLayout [0,0 1170x2199]
+                    view RelativeLayout [0,0 1170x2199]
+                      view LinearLayout [150,358 870x1483]
+                        image AppCompatImageView [60,0 750x750] img=splash_icon.png
+                        label MaterialTextView [0,750 870x106] "Welcome to"
+                        label MaterialTextView [0,856 870x106] "Gadgetbridge"
+                        label MaterialTextView [0,1022 870x211] "Break free from the proprietary apps and cloud services of gadget vendors."
+                        view TextInputLayout #app_theme_dropdown_input [0,1323 870x160]
+                          view FrameLayout [0,16 870x144]
+                            edit MaterialAutoCompleteTextView #app_theme_dropdown_menu [0,0 870x144] "System"
+                            view EndCompoundLayout [714,0 156x144]
+                              view FrameLayout [0,0 156x144]
+                                image CheckableImageButton #text_input_end_icon [12,0 144x144] img=mtrl_ic_arrow_drop_down.png tint=#ff5a5a5a
+              canvas WelcomePageIndicator #welcome_page_indicator [0,2199 1170x90]
+            view View [0,0 1170x24] bg=#1a000000 alpha=0.0
+
+# drawn (screen position and size)
+image [210,358 750x750]
+text 'Welcome to' [150,1102 476x90]
+text 'Gadgetbridge' [150,1208 539x90]
+text 'Break free from the proprietar' [150,1376 821x60]
+text 'apps and cloud services of' [150,1446 717x60]
+text 'gadget vendors.' [150,1516 431x60]
+image [150,1697 870x144]
+text 'System' [162,1729 179x54]
+image [912,1733 72x72]

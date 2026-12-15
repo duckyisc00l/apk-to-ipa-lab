@@ -1,0 +1,53 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout [0,0 1170x2289]
+              view AppBarLayout #appbarlayout [0,0 1170x456]
+                view CollapsingToolbarLayout #collapsingtoolbar [0,0 1170x456]
+                  view MaterialToolbar #topAppBar [0,0 1170x192]
+                    image AppCompatImageButton [0,12 72x168] img=ic_arrow_back.png tint=#ff1c1b1f
+                    view View [72,0 1098x192]
+              view NestedScrollView #container [0,456 1170x2097]
+                view LinearLayout [0,0 1170x1642]
+                  view MaterialCardView #emailCard [72,72 1026x728]
+                    view ConstraintLayout [0,0 1026x728]
+                      image AppCompatImageView #bugIcon [24,31 72x72] img=baseline_bug_report_24.png tint=#ff49454f
+                      label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #ohNo [96,24 906x85] "Oh no!"
+                      label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #crashExplainer [24,109 978x451] ""Gramophone crashed :(\n\nPlease send me a bug report so issues like what lead to this crash can be fixed!\n\nEach situation as unique as music, without your help it is likely this bug will "NOT be fixed! be fixed!"
+                      button MaterialButton #sendEmail [346,560 335x144] "SEND EMAIL"
+                  label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #error [0,872 1170x770] "Gramophone version: 1.1.2.31bc800 (org.akanework.gramophone)\n\nRelease type: Release\nBrand:        Apple\nModel:        iPhone\nSDK Level:    34\nThread:       DefaultDispatcher-worker-9\n\n\nTime:  2026-12-15 15:40:54\n--------- beginning of crash\nlab.droid.AppQuit: the app asked to quit (System.exit(10))"
+              button ExtendedFloatingActionButton #actionShare [784,2097 338x144] "SHARE"
+                image [48,36 72x72] img=ic_share_24.png tint=#ff21005d
+
+# drawn (screen position and size)
+image [0,60 72x72]
+image [96,559 72x72]
+text 'Oh no!' [168,547 207x72]
+text '"Gramophone crashed :(' [96,634 512x48]
+text '' [96,690 0x48]
+text 'Please send me a bug report so' [96,746 900x48]
+text 'what lead to this crash can be' [96,802 767x48]
+text '' [96,859 0x48]
+text 'Each situation as unique as mu' [96,915 904x48]
+text 'your help it is likely this bu' [96,971 979x48]
+text 'be fixed!' [96,1027 180x48]
+text 'SEND EMAIL' [466,1132 239x42]
+text 'Gramophone version: 1.1.2.31bc' [72,1362 660x33]
+text '(org.akanework.gramophone)' [72,1400 520x33]
+text '' [72,1439 0x33]
+text 'Release type: Release' [72,1478 420x33]
+text 'Brand:        Apple' [72,1516 380x33]
+text 'Model:        iPhone' [72,1555 400x33]
+text 'SDK Level:    34' [72,1594 320x33]
+text 'Thread:       DefaultDispatche' [72,1632 800x33]
+text '' [72,1671 0x33]
+text '' [72,1710 0x33]
+text 'Time:  2026-12-15 15:40:54' [72,1748 520x33]
+text '--------- beginning of crash' [72,1787 560x33]
+text 'lab.droid.AppQuit: the app ask' [72,1826 800x33]
+text '(System.exit(10))' [72,1864 340x33]
+text 'SHARE' [940,2141 134x42]
+image [832,2133 72x72]

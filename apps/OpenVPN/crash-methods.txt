@@ -1,0 +1,65 @@
+== de.blinkt.openvpn.core.NativeUtils.<clinit>
+== de.blinkt.openvpn.core.VpnStatus.logInformation
+  private static void logInformation();
+    Code:
+       0: invokestatic  #603                // Method de/blinkt/openvpn/core/NativeUtils.getNativeAPI:()Ljava/lang/String;
+       3: astore_2
+       4: goto          12
+       7: astore_2
+       8: ldc_w         #605                // String error
+      11: astore_2
+      12: getstatic     #608                // Field de/blinkt/openvpn/R$string.mobile_info:I
+      15: istore_0
+      16: getstatic     #613                // Field android/os/Build$VERSION.SDK_INT:I
+      19: istore_1
+      20: iload_0
+      21: bipush        10
+      23: anewarray     #4                  // class java/lang/Object
+      26: dup
+      27: iconst_0
+      28: getstatic     #618                // Field android/os/Build.MODEL:Ljava/lang/String;
+      31: aastore
+      32: dup
+      33: iconst_1
+      34: getstatic     #621                // Field android/os/Build.BOARD:Ljava/lang/String;
+      37: aastore
+      38: dup
+      39: iconst_2
+      40: getstatic     #624                // Field android/os/Build.BRAND:Ljava/lang/String;
+      43: aastore
+      44: dup
+      45: iconst_3
+      46: iload_1
+      47: invokestatic  #630                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      50: aastore
+      51: dup
+      52: iconst_4
+      53: aload_2
+      54: aastore
+      55: dup
+      56: iconst_5
+      57: getstatic     #633                // Field android/os/Build$VERSION.RELEASE:Ljava/lang/String;
+      60: aastore
+      61: dup
+      62: bipush        6
+      64: getstatic     #636                // Field android/os/Build.ID:Ljava/lang/String;
+      67: aastore
+      68: dup
+      69: bipush        7
+      71: getstatic     #639                // Field android/os/Build.FINGERPRINT:Ljava/lang/String;
+      74: aastore
+      75: dup
+      76: bipush        8
+      78: ldc           #51                 // String
+      80: aastore
+      81: dup
+      82: bipush        9
+      84: ldc           #51                 // String
+      86: aastore
+      87: invokestatic  #641                // Method logInfo:(I[Ljava/lang/Object;)V
+      90: return
+    Exception table:
+       from    to  target type
+           0     4     7   Class java/lang/UnsatisfiedLinkError
+           0     4     7   Class java/lang/NoClassDefFoundError
+

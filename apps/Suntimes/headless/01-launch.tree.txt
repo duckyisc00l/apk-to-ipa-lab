@@ -1,0 +1,250 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff4eff4
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              canvas ViewPager #container [0,0 1170x2289]
+                view WelcomeFirstPageView [0,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2289] bg=#fff4eff4
+                    view LinearLayout #icon_layout [0,0 1170x2145]
+                      view View [583,0 3x564]
+                      image ImageView #icon [393,612 384x384] img=ic_96dp_suntimes.png
+                      label AppCompatTextView #text0 [354,1020 462x127] "Suntimes"
+                      label AppCompatTextView #text1 [218,1171 733x50] "Displays sunlight and moonlight times."
+                      view View [583,1245 3x564]
+                      view FrameLayout [669,1809 453x144]
+                        button AppCompatButton #button_restore_backup [0,0 453x144] "RESTORE BACKUP" bg=#ffd6d7d7
+                      button AppCompatButton #button_online_help [763,1953 359x144] "ONLINE HELP" bg=#ffd6d7d7
+                view WelcomeAppearanceView [1170,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2289]
+                    view LinearLayout #header [48,48 1074x1536]
+                      image ImageView #icon [345,516 384x384] img=ic_128dp_style.png tint=#8a000000
+                      label AppCompatTextView #text_title [375,924 323x71] "Appearance"
+                    view LinearLayout #content_layout [0,1632 1170x513]
+                      view LinearLayout #theme_layout [48,48 1074x144]
+                        view AppCompatSpinner #spin_theme [0,0 1074x144] bg=#a000000
+                          label AppCompatTextView [0,43 661x57] "Material You (System Default)"
+                      view LinearLayout #text_layout [48,240 1074x273]
+                        label AppCompatTextView [0,0 203x57] "Text Size"
+                        view RadioGroup [96,57 882x144]
+                          radio AppCompatRadioButton #radio_text_small [0,0 294x144] "Small" (off)
+                          radio AppCompatRadioButton #radio_text_normal [294,0 294x144] "Normal" (on)
+                          radio AppCompatRadioButton #radio_text_large [588,0 294x144] "Large" (off)
+                view WelcomeUserInterfaceView [2340,0 1170x2289]
+                  scroll ScrollView #scroll [0,0 1170x2289]
+                    view ConstraintLayout [0,0 1170x2684] bg=#fff4eff4
+                      view LinearLayout #header [48,48 1074x431]
+                        image ImageView #icon [393,24 288x288] img=ic_128dp_settings.png tint=#8a000000
+                        label AppCompatTextView #text_title [344,336 385x71] "User Interface"
+                      view LinearLayout #options_layout [48,575 1074x1821]
+                        label AppCompatTextView [0,0 161x57] "Display"
+                        check AppCompatCheckBox #check_show_astro [0,81 557x144] "Astronomical Twilight" (off)
+                        check AppCompatCheckBox #check_show_nautical [0,225 461x144] "Nautical Twilight" (off)
+                        check AppCompatCheckBox #check_show_civil [0,369 381x144] "Civil Twilight" (on)
+                        check AppCompatCheckBox #check_show_noon [0,513 353x144] "Solar Noon" (on)
+                        check AppCompatCheckBox #check_show_midnight [0,657 418x144] "Solar Midnight" (off)
+                        check AppCompatCheckBox #check_show_blue [0,801 328x144] "Blue Hour" (off)
+                        check AppCompatCheckBox #check_show_gold [0,945 379x144] "Golden Hour" (off)
+                        view View [0,1113 1074x3] bg=#ff939094
+                        check AppCompatCheckBox #check_show_moon [0,1140 943x147] "Show moon rise and set times, phase, and illumination." (on)
+                        view View [0,1311 1074x3] bg=#ff939094
+                        check AppCompatCheckBox #check_show_solstice [0,1338 908x144] "Show time until next solstice or equinox." (on)
+                        check AppCompatCheckBox #check_show_crossquarter [0,1482 919x147] "Include midpoints between solstices and equinoxes." (on)
+                        button AppCompatButton #button_defaults [582,1677 492x144] "RESTORE DEFAULTS" bg=#ffd6d7d7
+                view WelcomeLocationView [3510,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2289]
+                    view LinearLayout [369,0 432x1368]
+                      image ImageView #icon [24,456 384x384] img=ic_128dp_place.png tint=#8a000000
+                      label AppCompatTextView #txt_title [98,864 235x71] "Location"
+                    view LinearLayout #content_layout [0,1368 1170x729]
+                      view LinearLayout [622,0 500x432]
+                        view FrameLayout [0,0 500x144]
+                          button AppCompatButton #button_build_places [0,0 500x144] "ADD WORLD PLACES" bg=#ffd6d7d7
+                        button AppCompatButton #button_lookup_location [111,144 389x144] "GET LOCATION" bg=#ffd6d7d7
+                        button AppCompatButton #button_import_places [245,288 255x144] "IMPORT" bg=#ffd6d7d7
+                      view View [48,528 1074x6] bg=#ff939094
+                      view FrameLayout #locationFragmentContainer [0,534 1170x195]
+                        scroll ScrollView [0,0 1170x195]
+                          view LinearLayout [0,0 1170x195]
+                            view LinearLayout [0,0 1170x195] bg=#fffffbfe
+                              view LocationConfigView #locationConfig [0,0 1170x195]
+                                view LinearLayout [0,-8 1170x180]
+                                  view LinearLayout #appwidget_location_name_layout [15,12 1116x156]
+                                    view LinearLayout #appwidget_location_controlPanel0 [0,48 72x72]
+                                      image ImageButton #appwidget_location_list [0,0 72x72] img=ic_action_place_light.png
+                                    view LinearLayout [72,12 972x144]
+                                      view ViewFlipper #view_flip [0,0 972x144]
+                                        view AppCompatSpinner #appwidget_location_nameSelect [0,0 972x144] bg=#a000000
+                                          view RelativeLayout [0,17 294x110]
+                                            view LinearLayout [0,30 264x50]
+                                              label AppCompatTextView [0,0 264x50] "New York City"
+                                    view LinearLayout #appwidget_location_controlPanel1 [1044,48 72x72]
+                                      image ImageButton #appwidget_location_add [0,0 72x72] img=ic_action_new_light.png
+                view WelcomeTimeZoneView [4680,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2289] bg=#fff4eff4
+                    view LinearLayout #icon_layout [0,0 1170x839]
+                      view LinearLayout [60,130 1049x384]
+                        image ImageView #icon [0,0 384x384] img=ic_200dp_time.png tint=#1f000000
+                        view LinearLayout [432,76 569x231]
+                          label AppCompatTextView #txt_about_name [0,0 289x71] "Time Zone"
+                          label AppCompatTextView #warning_timezone_note [0,83 569x148] "Etc/UTC is +4h 56min 6s from Local Mean Time (New York City)."
+                      label AppCompatTextView #warning_timezone [122,538 926x50] "[w] The time zone may be wrong for this location."
+                      button AppCompatButton #button_suggest_timezone [558,588 588x144] "RECOMMEND TIME ZONE" bg=#ffd6d7d7
+                    view LinearLayout #content_layout [0,839 1170x1258]
+                      view FrameLayout #timezoneFragmentContainer [0,0 1170x994]
+                        view LinearLayout [0,0 1170x994]
+                          view LinearLayout [0,0 1170x622] bg=#fff4eff4
+                            view ConstraintLayout [371,157 427x259]
+                              view LinearLayout #text_time_layout [0,0 427x209]
+                                label AppCompatTextView #text_time [6,6 323x197] "3:47"
+                                label AppCompatTextView #text_time_suffix [335,132 92x71] "PM"
+                              label AppCompatTextView #text_timezone [6,209 421x50] "Etc/UTC"
+                          view LinearLayout [0,622 1170x372] bg=#fffffbfe
+                            view LinearLayout [72,18 1026x324]
+                              view LinearLayout [0,0 1026x156]
+                                label AppCompatTextView #appwidget_timezone_mode_label [0,12 117x50] "Mode:"
+                                view AppCompatSpinner #appwidget_timezone_mode [117,12 909x144] bg=#a000000
+                                  label AppCompatTextView [0,47 352x50] "System Time Zone"
+                              view LinearLayout #appwidget_timezone_custom_layout [0,156 1026x168]
+                                view FrameLayout [0,24 995x144]
+                                  view AppCompatSpinner #appwidget_timezone_custom [0,0 995x144] bg=#a000000
+                                    view LinearLayout [0,19 613x106]
+                                      view LinearLayout [0,0 613x106]
+                                        label AppCompatTextView [0,0 613x50] "Etc/UTC"
+                                        label AppCompatTextView [0,50 613x56] "[0.0] Coordinated Universal Time"
+                                view LinearLayout #appwidget_timezone_custom_empty [995,43 31x106]
+                                  view LinearLayout [0,0 31x106]
+                                    view LinearLayout [0,0 31x106]
+                                      label AppCompatTextView [0,0 31x50] "…"
+                                      label AppCompatTextView [0,50 31x56] "…"
+                      view LinearLayout #appwidget_general_timeformatmode_layout [72,1042 1026x144]
+                        label AppCompatTextView #appwidget_general_timeformatmode_label [0,0 253x50] "Time Format:"
+                        view AppCompatSpinner #appwidget_general_timeformatmode [253,0 773x144] bg=#a000000
+                          label AppCompatTextView [0,47 142x50] "System"
+                view WelcomeAlarmsView [5850,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2289]
+                    view LinearLayout [0,0 1170x1123]
+                      image ImageView #icon [393,334 384x384] img=ic_200dp_alarm.png tint=#1f000000
+                      label AppCompatTextView #txt_title [488,742 193x71] "Alarms"
+                    view LinearLayout #content_layout [0,1123 1170x974]
+                      view LinearLayout [48,0 1074x926]
+                        view FrameLayout [819,0 255x144]
+                          button AppCompatButton #button_import_alarms [0,0 255x144] "IMPORT" bg=#ffd6d7d7
+                        view View [0,168 1074x3] bg=#ff939094
+                        view LinearLayout #layout_notifications [0,195 693x267]
+                          button AppCompatButton #button_notifications [0,0 406x144] "NOTIFICATIONS" bg=#ffd6d7d7
+                          label AppCompatTextView #text_notifications [12,156 669x99] "On lock screen: Off.\nAlarms may fail to display correctly."
+                        view LinearLayout #layout_batteryopt [0,462 1074x269]
+                          view View [0,24 1074x3] bg=#ff939094
+                          button AppCompatButton #button_optWhiteList [0,51 585x144] "BATTERY OPTIMIZATION" bg=#ffd6d7d7
+                          label AppCompatTextView #text_optWhiteList [12,207 584x50] "Not optimized (recommended)"
+                        view View [0,755 1074x3] bg=#ff939094
+                        check AppCompatCheckBox #check_alarms_showlauncher [0,782 857x144] "Show alarm clock icon in the app tray." (off)
+                view WelcomeLegalView [7020,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2289] bg=#fffffbfe
+                    scroll ScrollView #text_layout [48,48 1074x2049]
+                      view LinearLayout [0,0 1074x1672]
+                        view LinearLayout #icon_layout [0,48 1074x552]
+                          image ImageView #icon [345,24 384x384] img=ic_96dp_suntimes.png
+                          button AppCompatButton #button_about [0,408 233x144] "ABOUT" bg=#ffd6d7d7
+                        label AppCompatTextView #text1 [24,624 821x127] "Suntimes is free and open-source software."
+                        label AppCompatTextView #text2 [24,799 802x148] "Source Code:\nCopyright &#169 2014-2026 Forrest Guice \nSource code available under GPLv3."
+                        label AppCompatTextView #link1 [24,971 1016x50] "https://forrestguice.codeberg.page/Suntimes/license"
+                        label AppCompatTextView #text3 [24,1069 1013x197] "Privacy:\nSuntimes does not collect, store, or transmit personal user data. It contains no advertising, no analytics, no trackers, and no unnecessary permissions."
+                        label AppCompatTextView #link3 [24,1314 1015x50] "https://forrestguice.codeberg.page/Suntimes/privacy"
+                        view View [24,1436 1026x6] bg=#ff939094
+                        label AppCompatTextView #link0 [24,1454 865x50] "https://forrestguice.codeberg.page/Suntimes"
+                        view LinearLayout [24,1522 1026x144]
+                          check AppCompatCheckBox #check_donate [0,0 144x144] (off)
+              view LinearLayout #indicator_layout [0,2181 1170x72] bg=#fff4eff4
+              view View [0,2142 1170x3] bg=#ff939094 alpha=0.5
+              button AppCompatButton #button_next [967,2145 203x144] "NEXT"
+              button AppCompatButton #button_prev [0,2145 206x144] "BACK"
+
+# drawn (screen position and size)
+image [393,612 384x384]
+text 'Suntimes' [354,1012 462x108]
+text 'Displays sunlight and moonligh' [218,1168 737x42]
+text 'RESTORE BACKUP' [717,1853 356x42]
+text 'ONLINE HELP' [811,1997 262x42]
+image [1563,564 384x384]
+text 'Appearance' [1593,968 324x60]
+text 'Material You (System Default)' [1218,1720 658x48]
+text 'Text Size' [1218,1869 204x48]
+text 'Small' [1446,1977 90x36]
+text 'Normal' [1740,1973 139x42]
+text 'Large' [2034,1969 121x48]
+image [2781,72 288x288]
+text 'User Interface' [2732,380 386x60]
+text 'Display' [2388,572 160x48]
+text 'Astronomical Twilight' [2520,700 416x42]
+text 'Nautical Twilight' [2520,844 320x42]
+path #ffffffff [2432,1005 32x24]
+text 'Civil Twilight' [2520,988 241x42]
+path #ffffffff [2432,1149 32x24]
+text 'Solar Noon' [2520,1132 208x42]
+text 'Solar Midnight' [2520,1276 275x42]
+text 'Blue Hour' [2520,1420 182x42]
+text 'Golden Hour' [2520,1564 233x42]
+path #ffffffff [2432,1778 32x24]
+text 'Show moon rise and set times, ' [2520,1736 796x42]
+text 'illumination.' [2520,1785 236x42]
+path #ffffffff [2432,1974 32x24]
+text 'Show time until next solstice ' [2520,1957 764x42]
+path #ffffffff [2432,2120 32x24]
+text 'Include midpoints between sols' [2520,2078 773x42]
+text 'equinoxes.' [2520,2127 205x42]
+text 'RESTORE DEFAULTS' [3018,2296 396x42]
+image [3903,456 384x384]
+text 'Location' [3977,860 236x60]
+text 'ADD WORLD PLACES' [4180,1412 403x42]
+text 'GET LOCATION' [4291,1556 293x42]
+text 'IMPORT' [4425,1700 158x42]
+image [3525,1954 72x72]
+text 'New York City' [3597,1962 265x42]
+image [4569,1954 72x72]
+image [4740,130 384x384]
+text 'Time Zone' [5172,202 290x60]
+text 'Etc/UTC is +4h 56min 6s from' [5172,286 571x42]
+text 'Local Mean Time (New York' [5172,335 525x42]
+text 'City).' [5172,384 99x42]
+text '[w] The time zone may be wrong' [4802,535 926x42]
+text 'RECOMMEND TIME ZONE' [5286,632 492x42]
+text '3:47' [5057,990 323x168]
+text 'PM' [5386,1124 92x60]
+text 'Etc/UTC' [5320,1202 158x42]
+text 'Mode:' [4752,1488 117x42]
+text 'System Time Zone' [4869,1535 353x42]
+text 'Etc/UTC' [4752,1675 158x42]
+text '[0.0] Coordinated Universal Ti' [4752,1725 614x42]
+text '…' [5747,1675 31x42]
+text '…' [5747,1725 28x42]
+text 'Time Format:' [4752,1878 254x42]
+text 'System' [5005,1925 142x42]
+image [6243,334 384x384]
+text 'Alarms' [6338,738 193x60]
+text 'IMPORT' [6765,1167 158x42]
+text 'NOTIFICATIONS' [5946,1362 310x42]
+text 'On lock screen: Off.' [5910,1471 365x42]
+text 'Alarms may fail to display cor' [5910,1520 671x42]
+text 'BATTERY OPTIMIZATION' [5946,1680 488x42]
+text 'Not optimized (recommended)' [5910,1789 582x42]
+text 'Show alarm clock icon in the a' [6030,1949 713x42]
+image [7413,120 384x384]
+text 'ABOUT' [7116,548 137x42]
+text 'Suntimes is free and open-sour' [7092,668 817x54]
+text 'software.' [7092,731 231x54]
+text 'Source Code:' [7092,844 249x42]
+text 'Copyright &#169 2014-2026 Forr' [7092,893 802x42]
+text 'Source code available under GP' [7092,942 668x42]
+text 'https://forrestguice.codeberg.' [7092,1016 1013x42]
+text 'Privacy:' [7092,1114 147x42]
+text 'Suntimes does not collect, sto' [7092,1163 1009x42]
+text 'user data. It contains no adve' [7092,1212 992x42]
+text 'trackers, and no unnecessary p' [7092,1262 805x42]
+text 'https://forrestguice.codeberg.' [7092,1359 1014x42]
+text 'https://forrestguice.codeberg.' [7092,1499 863x42]
+text 'NEXT' [1015,2189 107x42]
+text 'BACK' [48,2189 110x42]

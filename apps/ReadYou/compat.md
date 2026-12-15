@@ -1,0 +1,33 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 850 calls, 26 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x56
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x2
+- fixed  java/lang/Boolean.hashCode(Z)I  x79
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x27
+- fixed  java/lang/Integer.compareUnsigned(II)I  x5
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x156
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x21
+- fixed  java/lang/Long.divideUnsigned(JJ)J  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x329
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/AccessibleObject.getParameters()[Llab/j8/Parameter;  x2
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x135
+- fixed  java/lang/reflect/Method.isDefault()Z  x2
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x5
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x8
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x11
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- class not in rt  javax/inject/Provider  x367

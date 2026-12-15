@@ -1,0 +1,66 @@
+## uy.a
+# start org.y20k.trackbook.MainActivity: java.lang.UnsatisfiedLinkError: no maplibre in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public static void a();
+    Code:
+       0: ldc           #2                  // class uy
+       2: monitorenter
+       3: getstatic     #34                 // Field b:Z
+       6: ifne          79
+       9: iconst_1
+      10: putstatic     #34                 // Field b:Z
+      13: getstatic     #28                 // Field a:Luy;
+      16: invokevirtual #22                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      19: pop
+      20: ldc           #36                 // String maplibre
+      22: invokestatic  #42                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      25: goto          79
+      28: astore_0
+      29: goto          83
+      32: astore_0
+      33: iconst_0
+      34: putstatic     #34                 // Field b:Z
+      37: ldc           #44                 // String Mbgl-LibraryLoader
+      39: ldc           #46                 // String Failed to load native shared library.
+      41: aload_0
+      42: invokestatic  #52                 // Method org/maplibre/android/log/Logger.e:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+      45: ldc           #46                 // String Failed to load native shared library.
+      47: aload_0
+      48: invokestatic  #58                 // Method j40.L:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      51: ldc           #60                 // String org.junit.Test
+      53: invokestatic  #66                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+      56: pop
+      57: goto          79
+      60: astore_1
+      61: ldc           #68                 // String org.robolectric.Robolectric
+      63: invokestatic  #66                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+      66: pop
+      67: goto          79
+      70: astore_1
+      71: ldc           #70                 // String android.os.Build
+      73: invokestatic  #66                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+      76: pop
+      77: aload_0
+      78: athrow
+      79: ldc           #2                  // class uy
+      81: monitorexit
+      82: return
+      83: ldc           #2                  // class uy
+      85: monitorexit
+      86: aload_0
+      87: athrow
+      88: astore_0
+      89: goto          79
+    Exception table:
+       from    to  target type
+           3    25    32   Class java/lang/UnsatisfiedLinkError
+           3    25    28   any
+          33    51    28   any
+          51    57    60   Class java/lang/ClassNotFoundException
+          51    57    28   any
+          61    67    70   Class java/lang/ClassNotFoundException
+          61    67    28   any
+          71    77    88   Class java/lang/ClassNotFoundException
+          71    77    28   any
+          77    79    28   any
+          83    86    28   any
+  ...

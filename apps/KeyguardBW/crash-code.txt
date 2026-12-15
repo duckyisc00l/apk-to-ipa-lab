@@ -1,0 +1,30 @@
+## qac.k
+# Application com.artemchep.keyguard.Main: r0f: Native crypto failed: operation=bootstrap.abi, code=LIBRARY_UNAVAILABLE
+  public static void k(java.lang.String, q0f);
+    Code:
+       0: new           #74                 // class r0f
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #76                 // Method r0f."<init>":(Ljava/lang/String;Lq0f;)V
+       9: athrow
+  ...
+
+## vo3.Y
+# start com.artemchep.keyguard.android.MainActivity: java.lang.ClassCastException: class android.app.Application cannot be cast to class p5d (android.app.Applicat
+  public static final hjj Y(android.content.Context);
+    Code:
+       0: aload_0
+       1: invokevirtual #253                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: pop
+       5: aload_0
+       6: invokevirtual #1265               // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+       9: astore_0
+      10: aload_0
+      11: invokevirtual #253                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      14: pop
+      15: aload_0
+      16: checkcast     #1267               // class p5d
+      19: invokeinterface #1270,  1         // InterfaceMethod p5d.j:()Lhjj;
+      24: areturn
+  ...

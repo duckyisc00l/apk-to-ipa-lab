@@ -1,0 +1,70 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289]
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #main_content_container_for_edge_to_edge [0,0 1170x2289]
+              view RelativeLayout [0,0 1170x2289]
+                view ViewPager2 #viewpager_default [0,0 1170x2289]
+                  canvas yi2 [0,0 1170x2289]
+                    view FrameLayout [0,0 1170x2289]
+                      view LinearLayout [0,0 1170x2289] bg=#ff212121
+                        view LinearLayout [0,0 1170x1654]
+                          image SVGImageView #imageView [120,120 930x1414] drawn
+                        view LinearLayout [0,1654 1170x485]
+                          label AppCompatTextView #textViewTitle [60,60 1050x141] "Accounts"
+                          label AppCompatTextView #textViewDescription [60,246 1050x99] "Multiple account types: checking, savings, credit, assets, and investments."
+                          label AppCompatTextView #textViewDescription2 [60,375 1050x50] "Swipe left to continue…"
+                view CircleIndicator3 #indicator_default [0,2169 1170x120]
+                  view View [487,52 15x15] bg=#ffffffff transform=1.8/1.8/0.0
+                  view View [532,52 15x15] bg=#ffffffff alpha=0.5
+                  view View [577,52 15x15] bg=#ffffffff alpha=0.5
+                  view View [622,52 15x15] bg=#ffffffff alpha=0.5
+                  view View [667,52 15x15] bg=#ffffffff alpha=0.5
+                label AppCompatTextView #skipTextView [947,2184 163x144] "CLOSE"
+
+# drawn (screen position and size)
+image [0,0 1170x2289]
+path #ffffffff [367,469 119x80]
+path #ffffffff [446,477 2x3]
+path #ffffffff [391,477 2x3]
+path #ffffffff [401,479 2x2]
+path #ffffffff [373,495 2x1]
+path #ffffffff [416,479 2x2]
+path #ffffffff [385,493 2x1]
+path #ffffffff [421,476 2x2]
+path #ffffffff [416,476 2x2]
+path #ffffffff [398,495 2x1]
+path #ffffffff [417,495 2x1]
+path #ffffffff [428,493 2x1]
+path #ffffffff [456,479 2x2]
+path #ffffffff [366,476 2x5]
+path #ffffffff [355,433 114x73]
+path #ffffffff [427,445 20x17]
+path #ffffffff [252,454 21x9]
+path #ffffffff [239,448 53x58]
+path #ffffffff [180,646 115x68]
+path #ffffffff [264,646 31x31]
+path #ffffffff [265,673 14x14]
+path #ffffffff [217,662 41x36]
+path #ffffffff [197,673 14x14]
+path #ffffffff [180,646 31x31]
+path #ffffffff [180,682 31x31]
+path #ffffffff [264,682 31x31]
+path #ffffffff [250,620 14x14]
+path #ffffffff [161,586 129x77]
+path #ffffffff [209,625 38x13]
+path #ffffffff [185,455 8x13]
+path #ffffffff [192,464 0x0]
+path #ffffffff [172,435 6x11]
+path #ffffffff [192,463 0x0]
+path #ffffffff [192,463 0x0]
+path #ffffffff [124,365 116x140]
+path #ffffffff [192,464 0x0]
+path #ffffffff [378,642 130x118]
+text 'Accounts' [332,1706 507x120]
+text 'Multiple account types: checki' [60,1897 921x42]
+text 'assets, and investments.' [60,1946 472x42]
+text 'Swipe left to continue…' [60,2026 439x42]
+text 'CLOSE' [947,2220 163x54]

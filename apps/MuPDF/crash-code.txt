@@ -1,0 +1,60 @@
+## com.artifex.mupdf.fitz.Context.init
+# start com.artifex.mupdf.viewer.DocumentActivity: java.lang.UnsatisfiedLinkError: cannot load mupdf library:
+  public static void init();
+    Code:
+       0: getstatic     #36                 // Field inited:Z
+       3: ifne          102
+       6: iconst_1
+       7: putstatic     #36                 // Field inited:Z
+      10: ldc           #38                 // String mupdf_java
+      12: invokestatic  #44                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      15: goto          33
+      18: astore_2
+      19: ldc           #46                 // String mupdf_java64
+      21: invokestatic  #44                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      24: goto          33
+      27: astore_1
+      28: ldc           #48                 // String mupdf_java32
+      30: invokestatic  #44                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      33: invokestatic  #52                 // Method initNative:()I
+      36: iflt          42
+      39: goto          102
+      42: new           #54                 // class java/lang/RuntimeException
+      45: dup
+      46: ldc           #56                 // String cannot initialize mupdf library
+      48: invokespecial #58                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      51: athrow
+      52: astore_3
+      53: new           #60                 // class java/lang/StringBuilder
+      56: dup
+      57: ldc           #62                 // String cannot load mupdf library:\n
+      59: invokespecial #63                 // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      62: astore_0
+      63: aload_0
+      64: aload_2
+      65: invokestatic  #67                 // Method stackTrace:(Ljava/lang/Throwable;)Ljava/lang/String;
+      68: invokevirtual #71                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      71: pop
+      72: aload_0
+      73: aload_1
+      74: invokestatic  #67                 // Method stackTrace:(Ljava/lang/Throwable;)Ljava/lang/String;
+      77: invokevirtual #71                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      80: pop
+      81: aload_0
+      82: aload_3
+      83: invokestatic  #67                 // Method stackTrace:(Ljava/lang/Throwable;)Ljava/lang/String;
+      86: invokevirtual #71                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      89: pop
+      90: new           #34                 // class java/lang/UnsatisfiedLinkError
+      93: dup
+      94: aload_0
+      95: invokevirtual #75                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      98: invokespecial #76                 // Method java/lang/UnsatisfiedLinkError."<init>":(Ljava/lang/String;)V
+     101: athrow
+     102: return
+    Exception table:
+       from    to  target type
+          10    15    18   Class java/lang/UnsatisfiedLinkError
+          19    24    27   Class java/lang/UnsatisfiedLinkError
+          28    33    52   Class java/lang/UnsatisfiedLinkError
+  ...

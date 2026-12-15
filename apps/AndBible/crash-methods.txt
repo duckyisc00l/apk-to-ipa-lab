@@ -1,0 +1,122 @@
+== io.requery.android.database.sqlite.SQLiteDatabase.<clinit>
+== net.bible.android.BibleApplication.onCreate
+  public final void onCreate();
+    Code:
+       0: getstatic     #124                // Field net/bible/service/common/CommonUtils.INSTANCE:Lnet/bible/service/common/CommonUtils;
+       3: astore        5
+       5: invokestatic  #128                // Method net/bible/service/common/CommonUtils.getApplicationVersionName:()Ljava/lang/String;
+       8: astore        5
+      10: getstatic     #134                // Field android/os/Build$VERSION.SDK_INT:I
+      13: istore_1
+      14: new           #136                // class java/lang/StringBuilder
+      17: dup
+      18: ldc           #138                // String BibleApplication:onCreate, AndBible version
+      20: invokespecial #139                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      23: astore        6
+      25: aload         6
+      27: aload         5
+      29: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      32: pop
+      33: aload         6
+      35: ldc           #145                // String  running on API
+      37: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      40: pop
+      41: aload         6
+      43: iload_1
+      44: invokevirtual #148                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      47: pop
+      48: ldc           #150                // String BibleApplication
+      50: aload         6
+      52: invokevirtual #153                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      55: invokestatic  #159                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      58: pop
+      59: aload_0
+      60: invokespecial #161                // Method android/app/Application.onCreate:()V
+      63: invokestatic  #165                // Method net/bible/service/common/CommonUtils.getTmpDir:()Ljava/io/File;
+      66: invokestatic  #171                // Method kotlin/io/FilesKt.deleteRecursively:(Ljava/io/File;)V
+      69: aload_0
+      70: ldc           #173                // String andBibleDatabase.db
+      72: invokevirtual #177                // Method android/content/Context.getDatabasePath:(Ljava/lang/String;)Ljava/io/File;
+      75: invokevirtual #182                // Method java/io/File.getParent:()Ljava/lang/String;
+      78: astore        5
+      80: aload         5
+      82: invokevirtual #39                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      85: pop
+      86: new           #179                // class java/io/File
+      89: dup
+      90: aload         5
+      92: invokespecial #183                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      95: putstatic     #189                // Field net/bible/android/control/backup/BackupControl.internalDbDir:Ljava/io/File;
+      98: new           #191                // class net/bible/android/BibleApplication$$ExternalSyntheticLambda7
+     101: dup
+     102: invokestatic  #197                // Method java/lang/Thread.getDefaultUncaughtExceptionHandler:()Ljava/lang/Thread$UncaughtExceptionHandler;
+     105: invokespecial #200                // Method net/bible/android/BibleApplication$$ExternalSyntheticLambda7."<init>":(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+     108: invokestatic  #203                // Method java/lang/Thread.setDefaultUncaughtExceptionHandler:(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+     111: aload_0
+     112: invokestatic  #209                // Method net/bible/android/control/event/ABEventBus.register:(Ljava/lang/Object;)V
+     115: new           #211                // class org/crosswire/common/util/PropertyMap
+     118: dup
+     119: invokespecial #212                // Method org/crosswire/common/util/PropertyMap."<init>":()V
+     122: astore        6
+     124: aload_0
+     125: invokevirtual #51                 // Method android/content/Context.getResources:()Landroid/content/res/Resources;
+     128: ldc           #213                // int 2131820551
+     130: invokevirtual #217                // Method android/content/res/Resources.openRawResource:(I)Ljava/io/InputStream;
+     133: astore        5
+     135: aload         6
+     137: aload         5
+     139: invokevirtual #221                // Method org/crosswire/common/util/PropertyMap.load:(Ljava/io/InputStream;)V
+     142: aload         5
+     144: aconst_null
+     145: invokestatic  #227                // Method kotlin/text/CharsKt.closeFinally:(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+     148: aload         6
+     150: putstatic     #233                // Field org/crosswire/jsword/book/install/InstallManager.preloadedSitemap:Lorg/crosswire/common/util/PropertyMap;
+     153: getstatic     #239                // Field net/bible/service/sword/mybible/MyBibleBookKt.myBibleBible:Lnet/bible/service/sword/mybible/MyBibleBookKt$myBibleBible$1;
+     156: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     159: getstatic     #249                // Field net/bible/service/sword/mybible/MyBibleBookKt.myBibleCommentary:Lnet/bible/service/sword/mybible/MyBibleBookKt$myBibleCommentary$1;
+     162: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     165: getstatic     #253                // Field net/bible/service/sword/mybible/MyBibleBookKt.myBibleDictionary:Lnet/bible/service/sword/mybible/MyBibleBookKt$myBibleDictionary$1;
+     168: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     171: getstatic     #259                // Field net/bible/service/sword/mysword/MySwordBookKt.mySwordBible:Lnet/bible/service/sword/mysword/MySwordBookKt$mySwordBible$1;
+     174: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     177: getstatic     #263                // Field net/bible/service/sword/mysword/MySwordBookKt.mySwordCommentary:Lnet/bible/service/sword/mysword/MySwordBookKt$mySwordCommentary$1;
+     180: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     183: getstatic     #267                // Field net/bible/service/sword/mysword/MySwordBookKt.mySwordDictionary:Lnet/bible/service/sword/mysword/MySwordBookKt$mySwordDictionary$1;
+     186: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     189: getstatic     #273                // Field net/bible/service/sword/epub/EpubBookKt.epubBookType:Lnet/bible/service/sword/epub/EpubBookKt$epubBookType$1;
+     192: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     195: getstatic     #279                // Field net/bible/service/sword/esword/ESwordBookKt.eSwordBible:Lnet/bible/service/sword/esword/ESwordBookKt$eSwordBible$1;
+     198: invokestatic  #245                // Method org/crosswire/jsword/book/sword/BookType.addSupportedBookType:(Lorg/crosswire/jsword/book/sword/BookType;)V
+     201: getstatic     #284                // Field net/bible/android/MyLocaleProvider.INSTANCE:Lnet/bible/android/MyLocaleProvider;
+     204: putstatic     #290                // Field org/crosswire/jsword/internationalisation/LocaleProviderManager.localeProvider:Lorg/crosswire/jsword/internationalisation/LocaleProvider;
+     207: ldc_w         #292                // String :memory:
+     210: aconst_null
+     211: invokestatic  #298                // Method io/requery/android/database/sqlite/SQLiteDatabase.openOrCreateDatabase:(Ljava/lang/String;Lio/requery/android/database/sqlite/SQLiteDatabase$CursorFactory;)Lio/requery/android/database/sqlite/SQLiteDatabase;
+     214: astore        5
+     216: aload         5
+     218: ldc_w         #300                // String select sqlite_version() AS sqlite_version
+     221: aconst_null
+     222: invokevirtual #304                // Method io/requery/android/database/sqlite/SQLiteDatabase.rawQuery:(Ljava/lang/String;[Ljava/lang/Object;)Landroid/database/Cursor;
+     225: astore        9
+     227: aload         9
+     229: invokeinterface #310,  1          // InterfaceMethod android/database/Cursor.moveToNext:()Z
+     234: ifeq          296
+     237: aload_0
+     238: getfield      #31                 // Field sqliteVersion:Ljava/lang/String;
+     241: astore        8
+     243: aload         9
+     245: iconst_0
+     246: invokeinterface #314,  2          // InterfaceMethod android/database/Cursor.getString:(I)Ljava/lang/String;
+     251: astore        6
+     253: new           #136                // class java/lang/StringBuilder
+     256: astore        7
+     258: aload         7
+     260: invokespecial #315                // Method java/lang/StringBuilder."<init>":()V
+     263: aload         7
+     265: aload         8
+     267: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     270: pop
+     271: aload         7
+     273: aload         6
+     275: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     278: pop

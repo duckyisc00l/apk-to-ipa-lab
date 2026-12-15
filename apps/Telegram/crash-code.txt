@@ -1,0 +1,247 @@
+## org.telegram.messenger.a.onCreate
+# Application.onCreate: java.lang.RuntimeException: can't load native libraries arm64-v8a lookup folder arm64-v8a
+  public final void onCreate();
+    Code:
+       0: aload_0
+       1: putstatic     #81                 // Field a:Lorg/telegram/messenger/a;
+       4: aload_0
+       5: invokevirtual #545                // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+       8: putstatic     #46                 // Field b:Landroid/content/Context;
+      11: aload_0
+      12: invokespecial #547                // Method android/app/Application.onCreate:()V
+      15: invokestatic  #523                // Method org/telegram/utils/twidget/WidgetEngineService.d:()Z
+      18: ifeq          22
+      21: return
+      22: getstatic     #550                // Field nl.a:Landroid/graphics/Typeface;
+      25: astore        7
+      27: getstatic     #221                // Field cy0.a:Z
+      30: istore        4
+      32: iconst_0
+      33: istore_2
+      34: iload         4
+      36: ifeq          405
+      39: ldc_w         #552                // String Hello World!
+      42: invokestatic  #289                // Method f84.b:(Ljava/lang/String;)V
+      45: new           #276                // class java/lang/StringBuilder
+      48: dup
+      49: ldc_w         #554                // String app start time =
+      52: invokespecial #279                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      55: astore        7
+      57: invokestatic  #559                // Method android/os/SystemClock.elapsedRealtime:()J
+      60: lstore        5
+      62: lload         5
+      64: putstatic     #561                // Field s:J
+      67: lload         5
+      69: aload         7
+      71: invokestatic  #566                // Method bi8.o:(JLjava/lang/StringBuilder;)V
+      74: getstatic     #46                 // Field b:Landroid/content/Context;
+      77: invokevirtual #496                // Method android/content/Context.getPackageManager:()Landroid/content/pm/PackageManager;
+      80: getstatic     #46                 // Field b:Landroid/content/Context;
+      83: invokevirtual #569                // Method android/content/Context.getPackageName:()Ljava/lang/String;
+      86: iconst_0
+      87: invokevirtual #573                // Method android/content/pm/PackageManager.getPackageInfo:(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+      90: astore        8
+      92: aload         8
+      94: getfield      #578                // Field android/content/pm/PackageInfo.versionCode:I
+      97: bipush        10
+      99: irem
+     100: istore_1
+     101: iload_1
+     102: iconst_1
+     103: if_icmpeq     164
+     106: iload_1
+     107: iconst_2
+     108: if_icmpeq     164
+     111: invokestatic  #579                // Method r:()V
+     114: new           #276                // class java/lang/StringBuilder
+     117: astore        7
+     119: aload         7
+     121: ldc_w         #581                // String direct
+     124: invokespecial #279                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     127: aload         7
+     129: getstatic     #586                // Field android/os/Build.CPU_ABI:Ljava/lang/String;
+     132: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     135: pop
+     136: aload         7
+     138: ldc_w         #588                // String
+     141: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     144: pop
+     145: aload         7
+     147: getstatic     #591                // Field android/os/Build.CPU_ABI2:Ljava/lang/String;
+     150: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     153: pop
+     154: aload         7
+     156: invokevirtual #287                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     159: astore        7
+     161: goto          211
+     164: new           #276                // class java/lang/StringBuilder
+     167: astore        7
+     169: aload         7
+     171: ldc_w         #593                // String store bundled
+     174: invokespecial #279                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     177: aload         7
+     179: getstatic     #586                // Field android/os/Build.CPU_ABI:Ljava/lang/String;
+     182: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     185: pop
+     186: aload         7
+     188: ldc_w         #588                // String
+     191: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     194: pop
+     195: aload         7
+     197: getstatic     #591                // Field android/os/Build.CPU_ABI2:Ljava/lang/String;
+     200: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     203: pop
+     204: aload         7
+     206: invokevirtual #287                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     209: astore        7
+     211: getstatic     #599                // Field java/util/Locale.US:Ljava/util/Locale;
+     214: astore        9
+     216: aload         8
+     218: getfield      #602                // Field android/content/pm/PackageInfo.versionName:Ljava/lang/String;
+     221: astore        9
+     223: aload         8
+     225: getfield      #578                // Field android/content/pm/PackageInfo.versionCode:I
+     228: istore_1
+     229: iload_1
+     230: bipush        10
+     232: idiv
+     233: istore_3
+     234: new           #276                // class java/lang/StringBuilder
+     237: astore        8
+     239: aload         8
+     241: ldc_w         #603                // String v
+     244: invokespecial #279                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     247: aload         8
+     249: aload         9
+     251: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     254: pop
+     255: aload         8
+     257: ldc_w         #605                // String  (
+     260: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     263: pop
+     264: aload         8
+     266: iload_3
+     267: invokevirtual #332                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     270: pop
+     271: aload         8
+     273: ldc_w         #607                // String [
+     276: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     279: pop
+     280: aload         8
+     282: iload_1
+     283: bipush        10
+     285: irem
+     286: invokevirtual #332                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     289: pop
+     290: aload         8
+     292: ldc_w         #609                // String ])
+     295: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     298: pop
+     299: aload         8
+     301: aload         7
+     303: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     306: pop
+     307: ldc_w         #611                // String buildVersion =
+     310: aload         8
+     312: invokevirtual #287                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     315: invokevirtual #617                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+     318: invokestatic  #289                // Method f84.b:(Ljava/lang/String;)V
+     321: goto          331
+     324: astore        7
+     326: aload         7
+     328: invokestatic  #122                // Method f84.g:(Ljava/lang/Throwable;)V
+     331: new           #276                // class java/lang/StringBuilder
+     334: dup
+     335: ldc_w         #619                // String device = manufacturer=
+     338: invokespecial #279                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     341: astore        7
+     343: aload         7
+     345: getstatic     #622                // Field android/os/Build.MANUFACTURER:Ljava/lang/String;
+     348: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     351: pop
+     352: aload         7
+     354: ldc_w         #624                // String , device=
+     357: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     360: pop
+     361: aload         7
+     363: getstatic     #627                // Field android/os/Build.DEVICE:Ljava/lang/String;
+     366: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     369: pop
+     370: aload         7
+     372: ldc_w         #629                // String , model=
+     375: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     378: pop
+     379: aload         7
+     381: getstatic     #632                // Field android/os/Build.MODEL:Ljava/lang/String;
+     384: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     387: pop
+     388: aload         7
+     390: ldc_w         #634                // String , product=
+     393: invokevirtual #337                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     396: pop
+     397: getstatic     #637                // Field android/os/Build.PRODUCT:Ljava/lang/String;
+     400: aload         7
+     402: invokestatic  #642                // Method ug9.r:(Ljava/lang/String;Ljava/lang/StringBuilder;)V
+     405: getstatic     #46                 // Field b:Landroid/content/Context;
+     408: ifnonnull     418
+     411: aload_0
+     412: invokevirtual #545                // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+     415: putstatic     #46                 // Field b:Landroid/content/Context;
+     418: getstatic     #46                 // Field b:Landroid/content/Context;
+     421: invokestatic  #228                // Method kg7.c:(Landroid/content/Context;)V
+     424: iconst_0
+     425: invokestatic  #645                // Method org/telegram/tgnet/ConnectionsManager.native_setJava:(Z)V
+     428: new           #647                // class ds
+     431: dup
+     432: aload_0
+     433: invokespecial #650                // Method ds."<init>":(Lorg/telegram/messenger/a;)V
+     436: pop
+     437: getstatic     #221                // Field cy0.a:Z
+     440: ifeq          476
+     443: new           #276                // class java/lang/StringBuilder
+     446: dup
+     447: ldc_w         #652                // String load libs time =
+     450: invokespecial #279                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     453: astore        7
+     455: aload         7
+     457: invokestatic  #559                // Method android/os/SystemClock.elapsedRealtime:()J
+     460: getstatic     #561                // Field s:J
+     463: lsub
+     464: invokevirtual #655                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+     467: pop
+     468: aload         7
+     470: invokevirtual #287                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     473: invokestatic  #289                // Method f84.b:(Ljava/lang/String;)V
+     476: new           #657                // class android/os/Handler
+     479: dup
+     480: getstatic     #46                 // Field b:Landroid/content/Context;
+     483: invokevirtual #661                // Method android/content/Context.getMainLooper:()Landroid/os/Looper;
+     486: invokespecial #664                // Method android/os/Handler."<init>":(Landroid/os/Looper;)V
+     489: putstatic     #666                // Field d:Landroid/os/Handler;
+     492: new           #394                // class qc
+     495: dup
+     496: iconst_5
+     497: invokespecial #395                // Method qc."<init>":(B)V
+     500: invokestatic  #669                // Method nl.e3:(Ljava/lang/Runnable;)V
+     503: invokestatic  #675                // Method my5.values:()[Lmy5;
+     506: astore        7
+     508: aload         7
+     510: arraylength
+     511: istore_3
+     512: iconst_0
+     513: istore_1
+     514: iload_1
+     515: iload_3
+     516: if_icmpge     535
+     519: aload         7
+     521: iload_1
+     522: aaload
+     523: invokestatic  #680                // Method xle.a:(Lmy5;)Z
+     526: ifne          541
+     529: iinc          1, 1
+     532: goto          514
+
+## org.telegram.tgnet.ConnectionsManager.native_isTestBackend
+# start org.telegram.ui.LaunchActivity: java.lang.UnsatisfiedLinkError: 'int org.telegram.tgnet.ConnectionsManager.native_isTestBackend(int)'
+  public static native int native_isTestBackend(int);
+  ...

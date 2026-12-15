@@ -1,0 +1,30 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffe0e0e0
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #coordinator_layout [0,0 1170x2289]
+              canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+                view LinearLayout #ui_layout [0,0 1170x2289]
+                  view FrameLayout #content_frame [0,0 1170x2289] bg=#ffe0e0e0
+                    web WebView [0,168 1170x2289] bg=#ffffffff
+                      scroll ScrollView [0,0 1170x2289]
+                        label TextView [0,0 1170x105] "￼ "
+                    view ConstraintLayout #toolbar_layout [0,0 1170x168] bg=#ffe0e0e0
+                      view Toolbar #toolbar [0,0 1170x168]
+                        view LinearLayout [0,0 1026x168]
+                          view FrameLayout #home_button [0,0 168x168]
+                            canvas TabCountView #tab_count_view [48,48 72x72]
+                          view ConstraintLayout #search_container [174,18 846x132] bg=#ffffffff
+                            edit SearchView #search [24,0 714x132] hint="Search"
+                            image AppCompatImageView #search_refresh [738,0 108x132] img=ic_action_refresh.png tint=#8a000000
+                        canvas ActionMenuView [1026,0 144x168]
+                          image m [0,84 144x0]
+                      canvas AnimatedProgressBar #progress_view [0,162 1170x6] alpha=0.0
+
+# drawn (screen position and size)
+text '￼ ' [24,189 61x48]
+text '1' [72,56 24x42]
+text 'Search' [210,48 167x54]
+image [930,48 72x72]

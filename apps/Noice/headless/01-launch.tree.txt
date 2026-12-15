@@ -1,0 +1,45 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff141218
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #background [0,0 1170x2289]
+              canvas AppIntroViewPager #view_pager [0,0 1170x2289]
+                view ConstraintLayout #main [0,0 1170x2289] bg=#ff23232d
+                  label AppCompatTextView #title [48,72 1074x389] "Welcome"
+                  image c0 #image [48,461 1074x974] img=app_banner.png tint=#ffe6e1e5
+                  label AppCompatTextView #description [48,1435 1074x584] "Focus, meditate and relax with natural calming noise.\n\nExplore all the features by swiping left!"
+                view ConstraintLayout #main [1170,0 1170x2289] bg=#ff23232d
+                  label AppCompatTextView #title [48,72 1074x389] "Design your ideal environment"
+                  image c0 #image [48,461 1074x974] img=ecosystem_200.png tint=#ffe6e1e5
+                  label AppCompatTextView #description [48,1435 1074x584] "Use the volume slider to adjust the volume of each sound. Some sounds will repeat seamlessly, while others will repeat with a random delay."
+              view View #bottom_separator [0,2078 1170x1] bg=#22000000
+              view View #bottom [0,2079 1170x210]
+              button MaterialButton #skip [36,2109 192x144] "SKIP" bg=#1fe6e0e9
+              view FrameLayout #indicator_container [441,2160 288x48]
+                view DotIndicatorController [0,0 288x48]
+                  image ImageView [0,0 48x48] drawn
+                  image ImageView [48,0 48x48] drawn
+                  image ImageView [96,0 48x48] drawn
+                  image ImageView [144,0 48x48] drawn
+                  image ImageView [192,0 48x48] drawn
+                  image ImageView [240,0 48x48] drawn
+              image a0 #next [990,2112 144x144] img=ic_appintro_next.png
+
+# drawn (screen position and size)
+text 'Welcome' [409,211 351x84]
+image [285,873 600x150]
+text 'Focus, meditate and relax with' [180,1611 814x48]
+text 'calming noise.' [432,1667 307x48]
+text '' [585,1724 0x48]
+text 'Explore all the features by sw' [177,1780 821x48]
+text 'Design your ideal' [1430,162 650x84]
+text 'environment' [1518,260 474x84]
+image [1455,648 600x600]
+text 'Use the volume slider to adjus' [1278,1611 956x48]
+text 'each sound. Some sounds will r' [1362,1667 789x48]
+text 'seamlessly, while others will ' [1311,1724 890x48]
+text 'random delay.' [1605,1780 303x48]
+text 'SKIP' [87,2153 90x42]
+image [1008,2130 108x108]

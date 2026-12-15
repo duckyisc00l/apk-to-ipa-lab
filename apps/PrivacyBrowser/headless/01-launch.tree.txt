@@ -1,0 +1,48 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#fffafafa
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+        view FitWindowsLinearLayout #action_bar_root [0,0 2289x1170]
+          view ContentFrameLayout [0,0 2289x1170]
+            view FrameLayout [0,0 2289x1170]
+              view FrameLayout #browser_framelayout [0,0 2289x1170]
+                canvas DrawerLayout #drawerlayout [0,0 2289x1170]
+                  canvas CoordinatorLayout #coordinatorlayout [0,0 2289x1170]
+                    view AppBarLayout #appbar_layout [0,0 2289x312] bg=#fffafafa
+                      view Toolbar #toolbar [0,0 2289x168]
+                        view LinearLayout [48,12 2121x144]
+                          image g5 [0,0 102x144] img=menu.png
+                          view RelativeLayout #url_relativelayout [102,0 2019x144]
+                            edit c5 #url_edittext [0,0 2019x144] "https://www.mojeek.com/"
+                        canvas ActionMenuView [2169,0 120x168]
+                          label ActionMenuItemView #javascript [0,36 120x96]
+                            image [24,12 72x72] img=privacy_mode.png
+                          image r1 [120,84 0x0]
+                      view LinearLayout #tabs_linearlayout [0,168 729x144]
+                        image g5 [0,0 132x144] img=close.png
+                        hscroll TabLayout #tablayout [132,0 465x144]
+                          view fb0 [0,0 465x144]
+                            view jb0 [0,0 465x144]
+                              view LinearLayout [36,0 393x144]
+                                image g5 #favorite_icon_imageview [0,33 78x78] img=world.png
+                                label k6 #title_textview [93,0 300x144] "https://www.mojeek.com/"
+                        image g5 [597,0 132x144] img=add.png
+                    view SwipeRefreshLayout #swiperefreshlayout [0,0 2289x1170]
+                      view ViewPager2 #webview_viewpager2 [0,312 2289x858]
+                        canvas vg0 [0,0 2289x858]
+                          view FrameLayout [0,0 2289x858]
+                            view FrameLayout [0,0 2289x858]
+                              web NestedScrollWebView #nestedscroll_webview [0,0 2289x858] bg=#fffafafa
+                                scroll ScrollView [0,0 2289x858]
+                                  label TextView [0,0 2289x105] "https://www.mojeek.com/"
+
+# drawn (screen position and size)
+image [48,48 72x72]
+text 'https://www.mojeek.com/' [162,44 634x54]
+image [2193,48 72x72]
+image [30,204 72x72]
+image [168,201 78x78]
+text 'https://www.m' [261,188 290x42]
+text 'ojeek.com/' [261,237 211x42]
+image [627,204 72x72]
+text 'https://www.mojeek.com/' [24,333 562x48]

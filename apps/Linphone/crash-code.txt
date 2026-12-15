@@ -1,0 +1,19 @@
+## org.linphone.core.FactoryImpl.<clinit>
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no c++_shared in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+
+
+## a.a.F
+# start org.linphone.ui.main.MainActivity: C0.z: lateinit property corePreferences has not been initialized
+  public static A1.a F();
+    Code:
+       0: getstatic     #126                // Field org/linphone/LinphoneApplication.g:LA1/a;
+       3: astore_0
+       4: aload_0
+       5: ifnull        10
+       8: aload_0
+       9: areturn
+      10: ldc           #128                // String corePreferences
+      12: invokestatic  #121                // Method c3/h.g:(Ljava/lang/String;)V
+      15: aconst_null
+      16: athrow
+  ...

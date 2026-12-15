@@ -1,0 +1,103 @@
+# Android-lite: Seafile
+
+android.jar: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+assets: 90 files in the APK, 0 under names that start with a dot
+own APK kept for native code: 3.9M
+dex2jar: 1 dex files -> 5553 classes
+ctorfix: 17 interface-method calls fixed in 10 classes
+ctorfix: 971 pass-through constructors added where R8 builds an object with an ancestor's constructor (the class's own constructor stays unrun)
+ctorfix: 1 added constructors call Object() (their superclass is Object, which takes no arguments)
+ctorfix: 1 methods with mixed-up value kinds repaired, 460 with too small a max stack
+ctorfix: 974 constructors put back in 918 classes
+app classes: 5716 (dropped 4 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 1; native methods with no stand-in: 6
+compat: 37 missing methods rewritten, 4 without helper, 0 classes absent from the rt
+java resources: 88 files from the APK added to app.jar
+coverage: 99.5% (57852 of 58150 framework uses), 45 missing classes, 90 missing members
+## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)
+- android.media.metrics.TrackChangeEvent$Builder (17)
+- android.text.PrecomputedText$Params (16)
+- android.media.metrics.PlaybackMetrics$Builder (14)
+- android.net.http.SslCertificate (11)
+- android.hardware.biometrics.BiometricPrompt$Builder (8)
+- android.hardware.biometrics.BiometricPrompt$CryptoObject (8)
+- android.content.AbstractThreadedSyncAdapter (7)
+- android.media.metrics.PlaybackErrorEvent$Builder (6)
+- android.media.metrics.PlaybackSession (6)
+- android.view.ContentInfo$Builder (5)
+- android.graphics.drawable.AnimatedImageDrawable (4)
+- android.media.LoudnessCodecController (4)
+- android.media.metrics.NetworkEvent$Builder (4)
+- android.media.metrics.PlaybackStateEvent$Builder (4)
+- android.net.http.SslCertificate$DName (4)
+- android.view.ContentInfo (3)
+- android.view.ScrollFeedbackProvider (3)
+- android.webkit.SslErrorHandler (3)
+- android.window.SurfaceSyncGroup (3)
+- android.accessibilityservice.AccessibilityServiceInfo (2)
+- android.app.ApplicationExitInfo (2)
+- android.content.SyncResult (2)
+
+## Android key store
+
+The app keeps keys in Android's key store. On iPhone they are kept in the app's private files, not in the Secure Enclave, and fingerprint or lock-screen limits on a key are not enforced.
+verify: stack sizes recomputed in 1 classes
+stack sizes recomputed in 1 classes; verify: 0 of 32400 app methods have code the JVM cannot map
+autostub: 73 classes generated (84 overrides inherited from the runtime), 94 members added, 0 filled in
+JDK classes used at run time that the iPhone runtime lacks: 0
+
+## Linux test run (headless Android-lite)
+exit 0
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 0 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## Missing Android features hit
+
+## Exploring (taps on the app's screens)
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 17 views measured
+- one-view relayout: 0.05 ms, 10 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.seafile.seadroid2 density 3.0 screen 1170x2289
+I/Utils: com.seafile.seadroid2 reflect app success.
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/SLog: App Env Info
+D/SLog: SDK: 34
+D/SLog: Brand: Apple
+D/SLog: Model: iPhone
+D/SLog: Release: 14
+D/SLog: Build Version: 4.0.16
+D/SLog: Build Code:460
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/SLog: DataMigrationActivity, finishMigration
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/AccountsActivity: AccountsActivity.onCreate is called
+I/AppCompatViewInflater: app:theme is now deprecated. Please move to using android:theme instead.
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/AccountsActivity: onResume
+D/AccountsActivity: refreshView
+D/ProfileInstaller: Installing profile for com.seafile.seadroid2
+```
+
+## Not covered yet: Android parts the app called while running (calls)
+- none: everything it called on the test run is covered

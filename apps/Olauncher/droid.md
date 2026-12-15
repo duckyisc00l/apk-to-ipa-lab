@@ -1,0 +1,101 @@
+# Android-lite: Olauncher
+
+android.jar: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+assets: 2 files in the APK, 0 under names that start with a dot
+dex2jar: 1 dex files -> 1833 classes
+ctorfix: 281 pass-through constructors added where R8 builds an object with an ancestor's constructor (the class's own constructor stays unrun)
+ctorfix: 1 added constructors call Object() (their superclass is Object, which takes no arguments)
+ctorfix: 0 methods with mixed-up value kinds repaired, 126 with too small a max stack
+ctorfix: 283 constructors put back in 260 classes
+app classes: 1896 (dropped 3 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 0
+compat: 9 missing methods rewritten, 0 without helper, 0 classes absent from the rt
+java resources: 82 files from the APK added to app.jar
+coverage: 99.7% (28923 of 29020 framework uses), 16 missing classes, 50 missing members
+## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)
+- android.text.PrecomputedText$Params$Builder (5)
+- android.view.ContentInfo$Builder (5)
+- android.text.PrecomputedText$Params (4)
+- android.accessibilityservice.AccessibilityService (3)
+- android.content.pm.LauncherApps$PinItemRequest (3)
+- android.view.ContentInfo (3)
+- android.view.ScrollFeedbackProvider (3)
+- android.accessibilityservice.AccessibilityServiceInfo (2)
+- android.app.ApplicationExitInfo (2)
+- android.graphics.drawable.AnimatedStateListDrawable (2)
+- android.content.pm.LauncherUserInfo (1)
+- android.graphics.drawable.ColorStateListDrawable (1)
+- android.text.method.MetaKeyKeyListener (1)
+- android.view.RoundedCorner (1)
+- android.view.textclassifier.TextClassificationManager (1)
+- android.view.textclassifier.TextClassifier (1)
+
+## Missing methods and fields in classes the runtime has (uses)
+- android.app.Activity.requestDragAndDropPermissions(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions; (2)
+- android.content.pm.ResolveInfo.specificIndex:I (2)
+- android.graphics.Paint.isElegantTextHeight()Z (2)
+- android.view.InputDevice.getMotionRange(II)Landroid/view/InputDevice$MotionRange; (2)
+verify: 0 of 12306 app methods have code the JVM cannot map
+autostub: 24 classes generated (41 overrides inherited from the runtime), 50 members added, 0 filled in
+JDK classes used at run time that the iPhone runtime lacks: 0
+
+## Linux test run (headless Android-lite)
+exit 0
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 5 taps, 1 opened a screen, dialog or menu, 0 with an error
+
+## Missing Android features hit
+- intent android.intent.action.SHOW_ALARMS null
+- ContentResolver.openInputStream content://com.android.calendar
+
+## Exploring (taps on the app's screens)
+- tap '3:49' -> nothing changed
+- tap 'Tue, 15 Dec, 80%' -> nothing changed
+- tap 'App' -> opened a menu or pop-up
+- tap '1. Swipe up for all apps' -> nothing changed
+- tap '2. Long press anywhere for set' -> nothing changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 19 views measured
+- one-view relayout: 0.06 ms, 11 views measured
+
+## Notes (system actions)
+- open Settings (this app's page)
+- openUrl content://com.android.calendar/time
+
+## Log (last 200 lines)
+```
+droid: start app.olauncher density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+headless: open Settings (this app's page)
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+D/ProfileInstaller: Installing profile for app.olauncher
+droid-missing: intent android.intent.action.SHOW_ALARMS null
+droid-missing: ContentResolver.openInputStream content://com.android.calendar
+links: can't read content://com.android.calendar/time: java.io.FileNotFoundException: No content provider: content://com.android.calendar/time
+headless: open content://com.android.calendar/time
+droid-toast: Long press to select app
+```
+
+## Not covered yet: Android parts the app called while running (calls)
+- intent android.intent.action.SHOW_ALARMS null (2)
+- ContentResolver.openInputStream content://com.android.calendar (2)

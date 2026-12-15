@@ -1,0 +1,46 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              scroll WidgetScrollView #widgetScroll [30,30 1110x2229]
+                view LinearLayout #widgetLayout [0,0 1110x2229]
+              view RelativeLayout #searchEditLayout [30,2139 1110x120] bg=#fffffbfe
+                view FrameLayout #leftHandSideButtonsWrapper [0,0 135x120]
+                  image AppCompatImageView #launcherButton [0,0 135x120] img=ic_launcher_white.png tint=#ff4caf50
+                edit SearchEditText #searchEditText [138,3 834x114] hint="Search apps, contacts, …"
+                view FrameLayout #rightHandSideButtonsWrapper [975,0 135x120]
+                  image AppCompatImageView #menuButton [0,0 135x120] img=dots.png tint=#ff1d1a22
+              scroll ScrollView [0,0 1170x603]
+                view LinearLayout #main_empty [30,0 1110x573]
+                  view LinearLayout [0,24 1110x175]
+                    image AppCompatImageView [48,51 72x72] img=ic_search.png tint=#ffc9c5ca
+                    view LinearLayout [180,36 882x103]
+                      label MaterialTextView [0,0 341x57] "Search anything"
+                      label MaterialTextView [0,57 291x46] "Just start typing"
+                  view LinearLayout [0,199 1110x175]
+                    image AppCompatImageView [48,51 72x72] img=ic_wifi_off.png tint=#ffc9c5ca
+                    view LinearLayout [180,36 882x103]
+                      label MaterialTextView [0,0 408x57] "No ads, no tracking"
+                      label MaterialTextView [0,57 496x46] "KISS has no Internet access"
+                  view LinearLayout [0,374 1110x175]
+                    image AppCompatImageView [48,51 72x72] img=ic_history.png tint=#ffc9c5ca
+                    view LinearLayout [180,36 882x103]
+                      label MaterialTextView [0,0 374x57] "Results that learn"
+                      label MaterialTextView [0,57 490x46] "Your usual pick comes first"
+
+# drawn (screen position and size)
+image [60,2162 75x75]
+text 'Search apps, contacts, …' [180,2175 527x48]
+image [1035,2162 75x75]
+image [78,75 72x72]
+text 'Search anything' [210,57 342x48]
+text 'Just start typing' [210,114 287x39]
+image [78,250 72x72]
+text 'No ads, no tracking' [210,232 411x48]
+text 'KISS has no Internet access' [210,289 492x39]
+image [78,425 72x72]
+text 'Results that learn' [210,407 374x48]
+text 'Your usual pick comes first' [210,464 480x39]

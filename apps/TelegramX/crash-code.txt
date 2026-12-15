@@ -1,0 +1,43 @@
+## org.thunderdog.challegram.N.init
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no cryptox in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public static boolean init();
+    Code:
+       0: ldc           #56                 // class z83
+       2: monitorenter
+       3: getstatic     #60                 // Field z83.a:Z
+       6: istore_0
+       7: iload_0
+       8: ifeq          17
+      11: ldc           #56                 // class z83
+      13: monitorexit
+      14: goto          57
+      17: ldc           #62                 // String cryptox
+      19: invokestatic  #68                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      22: ldc           #70                 // String sslx
+      24: invokestatic  #68                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      27: ldc           #72                 // String tdjni
+      29: invokestatic  #68                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      32: ldc           #74                 // String leveldbjni
+      34: invokestatic  #68                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      37: ldc           #76                 // String tgcallsjni
+      39: invokestatic  #68                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      42: ldc           #78                 // String tgxjni
+      44: invokestatic  #68                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      47: invokestatic  #81                 // Method setupLibraries:()V
+      50: iconst_1
+      51: putstatic     #60                 // Field z83.a:Z
+      54: ldc           #56                 // class z83
+      56: monitorexit
+      57: iconst_1
+      58: ireturn
+      59: astore_1
+      60: ldc           #56                 // class z83
+      62: monitorexit
+      63: aload_1
+      64: athrow
+    Exception table:
+       from    to  target type
+           3     7    59   any
+          17    54    59   any
+          60    63    59   any
+  ...

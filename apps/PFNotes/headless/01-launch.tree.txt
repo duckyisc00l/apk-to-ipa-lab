@@ -1,0 +1,39 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffcfcff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [3,868 1164x553]
+                    label MaterialTextView [380,0 403x106] "Welcome!"
+                    image AppCompatImageView [402,106 360x360]
+                    label MaterialTextView [0,496 1164x57] "This app lets you create and manage notes."
+                view RelativeLayout [1170,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [38,840 1093x609]
+                    label MaterialTextView [269,0 554x106] "Key Elements"
+                    image AppCompatImageView [366,106 360x360]
+                    label MaterialTextView [0,496 1093x113] "Currently it supports four types of notes: Text, Checklist, Audio, Sketch."
+              view LinearLayout #layoutDots [0,2139 1170x90]
+                label TextView [532,0 35x90] "•"
+                label TextView [567,0 35x90] "•"
+                label TextView [602,0 35x90] "•"
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button MaterialButton #btn_next [943,2145 203x144] "NEXT"
+              button MaterialButton #btn_skip [24,2145 192x144] "SKIP"
+
+# drawn (screen position and size)
+text 'Welcome!' [383,862 402x90]
+image [405,974 360x360]
+text 'This app lets you create and m' [123,1361 928x48]
+text 'Key Elements' [1477,834 553x90]
+image [1574,946 360x360]
+text 'Currently it supports four typ' [1328,1333 856x48]
+text 'Text, Checklist, Audio, Sketch' [1440,1389 634x48]
+text '•' [532,2131 35x105]
+text '•' [567,2131 35x105]
+text '•' [602,2131 35x105]
+text 'NEXT' [991,2189 107x42]
+text 'SKIP' [75,2189 90x42]

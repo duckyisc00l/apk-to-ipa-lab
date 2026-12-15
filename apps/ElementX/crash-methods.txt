@@ -1,0 +1,122 @@
+== org.matrix.rustsdk.Android.<clinit>
+== io.element.android.x.initializer.PlatformInitializer.create
+  public final java.lang.Object create(android.content.Context);
+    Code:
+       0: aload_1
+       1: invokevirtual #37                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: pop
+       5: aload_1
+       6: invokestatic  #43                 // Method org/matrix/rustsdk/Android.init:(Landroid/content/Context;)V
+       9: getstatic     #49                 // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      12: astore        4
+      14: goto          30
+      17: astore        4
+      19: new           #51                 // class kotlin/Result$Failure
+      22: dup
+      23: aload         4
+      25: invokespecial #54                 // Method kotlin/Result$Failure."<init>":(Ljava/lang/Throwable;)V
+      28: astore        4
+      30: aload         4
+      32: invokestatic  #60                 // Method kotlin/Result.exceptionOrNull_impl:(Ljava/lang/Object;)Ljava/lang/Throwable;
+      35: astore        4
+      37: aload         4
+      39: ifnull        52
+      42: ldc           #62                 // String PlatformInitializer
+      44: ldc           #64                 // String Failed to init the SDK with an Android Context. The app probably won\'t work properly.
+      46: aload         4
+      48: invokestatic  #70                 // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+      51: pop
+      52: aload_1
+      53: ldc           #72                 // class io/element/android/x/di/AppGraph$Impl
+      55: invokestatic  #78                 // Method coil3/decode/DecodeUtils.bindings:(Landroid/content/Context;Ljava/lang/Class;)Ljava/lang/Object;
+      58: checkcast     #72                 // class io/element/android/x/di/AppGraph$Impl
+      61: astore        5
+      63: aload         5
+      65: invokevirtual #82                 // Method io/element/android/x/di/AppGraph$Impl.tracingService:()Lio/element/android/libraries/matrix/impl/tracing/RustTracingService;
+      68: astore        6
+      70: aload         5
+      72: invokevirtual #85                 // Method io/element/android/x/di/AppGraph$Impl.platformService:()Lio/element/android/libraries/matrix/impl/tracing/RustTracingService;
+      75: astore        9
+      77: aload         5
+      79: invokevirtual #89                 // Method io/element/android/x/di/AppGraph$Impl.bugReporter:()Lio/element/android/features/rageshake/impl/reporter/DefaultBugReporter;
+      82: astore        4
+      84: getstatic     #95                 // Field timber/log/Timber.Forest:Ltimber/log/Timber$Forest;
+      87: astore_1
+      88: new           #97                 // class io/element/android/libraries/matrix/impl/tracing/RustTracingTree
+      91: dup
+      92: aload         6
+      94: getfield      #103                // Field io/element/android/libraries/matrix/impl/tracing/RustTracingService.buildMeta:Lio/element/android/libraries/core/meta/BuildMeta;
+      97: getfield      #109                // Field io/element/android/libraries/core/meta/BuildMeta.isDebuggable:Z
+     100: invokespecial #112                // Method io/element/android/libraries/matrix/impl/tracing/RustTracingTree."<init>":(Z)V
+     103: astore        7
+     105: aload_1
+     106: invokevirtual #37                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     109: pop
+     110: aconst_null
+     111: astore        6
+     113: aload         7
+     115: aload_1
+     116: if_acmpeq     760
+     119: getstatic     #116                // Field timber/log/Timber.trees:Ljava/util/ArrayList;
+     122: astore_1
+     123: aload_1
+     124: monitorenter
+     125: aload_1
+     126: aload         7
+     128: invokevirtual #122                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     131: pop
+     132: aload_1
+     133: iconst_0
+     134: anewarray     #124                // class timber/log/Timber$Tree
+     137: invokevirtual #128                // Method java/util/ArrayList.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     140: astore        7
+     142: aload         7
+     144: ifnull        739
+     147: aload         7
+     149: checkcast     #130                // class "[Ltimber/log/Timber$Tree;"
+     152: putstatic     #133                // Field timber/log/Timber.treeArray:[Ltimber/log/Timber$Tree;
+     155: aload_1
+     156: monitorexit
+     157: aload         5
+     159: invokevirtual #137                // Method io/element/android/x/di/AppGraph$Impl.preferencesStore:()Lio/element/android/libraries/preferences/impl/store/DefaultAppPreferencesStore;
+     162: astore_1
+     163: aload         5
+     165: invokevirtual #141                // Method io/element/android/x/di/AppGraph$Impl.featureFlagService:()Lio/element/android/libraries/featureflag/impl/DefaultFeatureFlagService;
+     168: astore        7
+     170: new           #143                // class io/element/android/x/initializer/PlatformInitializer$create$logLevel$1
+     173: dup
+     174: aload_1
+     175: aconst_null
+     176: iconst_0
+     177: invokespecial #146                // Method io/element/android/x/initializer/PlatformInitializer$create$logLevel$1."<init>":(Lio/element/android/libraries/preferences/impl/store/DefaultAppPreferencesStore;Lkotlin/coroutines/Continuation;I)V
+     180: astore        8
+     182: getstatic     #151                // Field kotlin/coroutines/EmptyCoroutineContext.INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
+     185: astore        5
+     187: aload         5
+     189: aload         8
+     191: invokestatic  #157                // Method kotlinx/coroutines/AwaitKt.runBlockingK:(Lkotlin/coroutines/CoroutineContext;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+     194: checkcast     #159                // class io/element/android/libraries/matrix/api/tracing/LogLevel
+     197: astore        11
+     199: aload         5
+     201: new           #161                // class kotlinx/coroutines/flow/FlowKt__CollectKt$launchIn$1
+     204: dup
+     205: aload         7
+     207: aconst_null
+     208: bipush        18
+     210: invokespecial #164                // Method kotlinx/coroutines/flow/FlowKt__CollectKt$launchIn$1."<init>":(Ljava/lang/Object;Lkotlin/coroutines/Continuation;I)V
+     213: invokestatic  #157                // Method kotlinx/coroutines/AwaitKt.runBlockingK:(Lkotlin/coroutines/CoroutineContext;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+     216: checkcast     #166                // class java/lang/Boolean
+     219: invokevirtual #170                // Method java/lang/Boolean.booleanValue:()Z
+     222: istore_3
+     223: aload         4
+     225: invokevirtual #37                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     228: pop
+     229: aload         4
+     231: getfield      #176                // Field io/element/android/features/rageshake/impl/reporter/DefaultBugReporter.currentLogDirectory:Ljava/io/File;
+     234: astore        7
+     236: aload         7
+     238: invokevirtual #181                // Method java/io/File.mkdirs:()Z
+     241: pop
+     242: aload         7
+     244: invokevirtual #185                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     247: astore        8

@@ -1,0 +1,82 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MyAppBarLayout #main_appbar [0,0 1170x192] bg=#fffffbfe
+                view MaterialToolbar #main_toolbar [0,0 1170x192] bg=#fffffbfe
+                  canvas ActionMenuView [1098,12 72x168]
+                    image i [0,48 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view RelativeLayout #main_holder [0,192 1170x2097]
+                canvas RtlViewPager #view_pager [0,0 1170x1905]
+                  canvas CoordinatorLayout #clock_fragment [0,0 1170x1905]
+                    view RelativeLayout #clock_holder [0,0 1170x1905]
+                      label MyTextClock #clock_time [72,48 1026x282] "3:50:33 PM"
+                      label MyTextClock #clock_date [0,342 1170x64] "Tue, 15 Dec"
+                    image MyFloatingActionButton #clock_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                  canvas CoordinatorLayout #alarm_fragment [1170,0 1170x1905]
+                    view RelativeLayout #alarm_holder [0,0 1170x1905]
+                      canvas MyRecyclerView #alarms_list [0,0 1170x1905]
+                        view ConstraintLayout #alarm_holder [0,0 1170x316]
+                          label MyTextView #alarm_time [48,24 930x211] "7:00 am"
+                          label MyTextView #alarm_days [48,235 930x57] "Mon, Tue, Wed, Thu, Fri"
+                          button MyMaterialSwitch #alarm_switch [978,86 144x144]
+                        view ConstraintLayout #alarm_holder [0,316 1170x316]
+                          label MyTextView #alarm_time [48,24 930x211] "9:00 am"
+                          label MyTextView #alarm_days [48,235 930x57] "Sun, Sat"
+                          button MyMaterialSwitch #alarm_switch [978,86 144x144]
+                    image MyFloatingActionButton #alarm_fab [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                  view ConstraintLayout #stopwatch_fragment [2340,0 1170x1905]
+                    label AutoFitTextView #stopwatch_time [0,590 1170x306] "0.0"
+                    image AppCompatImageView #stopwatch_play_pause [489,1641 192x192] bg=#ff9a82db img=ic_play_vector.png tint=#ffffffff
+                  view ConstraintLayout #timer_fragment [3510,0 1170x1905]
+                    view RelativeLayout #timer_holder [0,0 1170x1905]
+                      canvas MyRecyclerView #timers_list [0,0 1170x1905]
+                        view ConstraintLayout #timer_frame [0,0 1170x283]
+                          label AutoFitTextView #timer_time [48,36 708x211] "05:00"
+                          image AppCompatImageView #timer_play_pause [954,58 168x168] img=ic_play_vector.png tint=#ff21005d
+                    image MyFloatingActionButton #timer_add [954,1689 168x168] img=ic_plus_vector.png tint=#ffffffff
+                hscroll TabLayout #main_tabs_holder [0,1905 1170x192] bg=#fff6edff
+                  view g [0,0 1170x192]
+                    view k [0,0 292x192]
+                      view LinearLayout #tab_item_holder [104,36 84x156]
+                        image AppCompatImageView #tab_item_icon [0,0 84x84] img=ic_clock_filled_vector.png tint=#ff9a82db
+                        label a #tab_item_label [5,84 74x72] "Clock"
+                    view k [292,0 292x192]
+                      view LinearLayout #tab_item_holder [104,36 84x156]
+                        image AppCompatImageView #tab_item_icon [0,0 84x84] img=ic_alarm_vector.png tint=#ff21005d
+                        label a #tab_item_label [1,84 81x72] "Alarm"
+                    view k [584,0 293x192]
+                      view LinearLayout #tab_item_holder [73,36 146x156]
+                        image AppCompatImageView #tab_item_icon [31,0 84x84] img=ic_stopwatch_vector.png tint=#ff21005d
+                        label a #tab_item_label [0,84 146x72] "Stopwatch"
+                    view k [877,0 293x192]
+                      view LinearLayout #tab_item_holder [104,36 84x156]
+                        image AppCompatImageView #tab_item_icon [0,0 84x84] img=ic_hourglass_vector.png tint=#ff21005d
+                        label a #tab_item_label [3,84 78x72] "Timer"
+
+# drawn (screen position and size)
+image [1098,60 72x72]
+text '3:50:33…' [109,223 953x240]
+text 'Tue, 15 Dec' [446,530 278x54]
+image [1002,1929 72x72]
+text '7:00 am' [1218,203 647x180]
+text 'Mon, Tue, Wed, Thu, Fri' [1224,424 490x48]
+text '9:00 am' [1218,519 647x180]
+text 'Sun, Sat' [1224,740 174x48]
+image [2172,1929 72x72]
+text '0.0' [2759,777 333x240]
+image [2865,1869 120x120]
+text '05:00' [3558,215 448x180]
+image [4500,286 96x96]
+image [4512,1929 72x72]
+image [104,2133 84x84]
+text 'Clock' [109,2227 75x30]
+image [396,2133 84x84]
+text 'Alarm' [397,2227 81x30]
+image [688,2133 84x84]
+text 'Stopwatch' [657,2227 147x30]
+image [981,2133 84x84]
+text 'Timer' [984,2227 78x30]

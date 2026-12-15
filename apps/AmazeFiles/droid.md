@@ -1,0 +1,125 @@
+# Android-lite: AmazeFiles
+
+android.jar: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+assets: 4 files in the APK, 0 under names that start with a dot
+own APK kept for native code: 6.5M
+dex2jar: 1 dex files -> 7988 classes
+ctorfix: 3 interface-method calls fixed in 1 classes
+ctorfix: 1026 pass-through constructors added where R8 builds an object with an ancestor's constructor (the class's own constructor stays unrun)
+ctorfix: 0 methods with mixed-up value kinds repaired, 0 with too small a max stack
+ctorfix: 1029 constructors put back in 939 classes
+app classes: 8157 (dropped 5 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 1; native methods with no stand-in: 1
+compat: 21 missing methods rewritten, 6 without helper, 10 classes absent from the rt
+java resources: 108 files from the APK added to app.jar
+coverage: 99.7% (51035 of 51206 framework uses), 24 missing classes, 69 missing members
+## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)
+- android.graphics.Gainmap (16)
+- android.hardware.biometrics.BiometricPrompt$Builder (8)
+- android.hardware.biometrics.BiometricPrompt$CryptoObject (8)
+- android.text.PrecomputedText$Params$Builder (5)
+- android.view.ContentInfo$Builder (5)
+- android.graphics.drawable.AnimatedImageDrawable (4)
+- android.service.quicksettings.Tile (4)
+- android.text.PrecomputedText$Params (4)
+- android.media.MediaScannerConnection (3)
+- android.net.UrlQuerySanitizer (3)
+- android.os.DropBoxManager$Entry (3)
+- android.view.ContentInfo (3)
+- android.view.ScrollFeedbackProvider (3)
+- android.graphics.drawable.AnimatedStateListDrawable (2)
+- android.hardware.biometrics.BiometricPrompt (2)
+- android.hardware.biometrics.BiometricPrompt$AuthenticationResult (2)
+- android.os.DropBoxManager (2)
+- android.content.Intent$ShortcutIconResource (1)
+- android.drm.DrmManagerClient (1)
+- android.media.MediaDrm (1)
+- android.os.ParcelFormatException (1)
+- android.text.method.MetaKeyKeyListener (1)
+
+### Entitlements to turn on when signing
+
+The IPA is unsigned. In your Apple developer account turn these capabilities on for the bundle id, and sign with this entitlements file:
+
+- `com.apple.developer.associated-domains`: web links open the app (Universal Links): each site also serves /.well-known/apple-app-site-association naming the app
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>com.apple.developer.associated-domains</key><array><string>applinks:teamamaze.xyz</string></array>
+</dict></plist>
+```
+
+## Android key store
+
+The app keeps keys in Android's key store. On iPhone they are kept in the app's private files, not in the Secure Enclave, and fingerprint or lock-screen limits on a key are not enforced.
+verify: 0 of 44494 app methods have code the JVM cannot map
+autostub: 35 classes generated (36 overrides inherited from the runtime), 70 members added, 0 filled in
+JDK classes used at run time that the iPhone runtime lacks: 0
+
+## Linux test run (headless Android-lite)
+exit 0
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 8 taps, 1 opened a screen, dialog or menu, 0 with an error
+
+## Missing Android features hit
+
+## Exploring (taps on the app's screens)
+- tap 'Folders' -> nothing changed
+- tap 'Properties' -> opened a menu or pop-up
+- tap 'files' -> the screen changed
+- tap 'Dec 15, 2026 | 3:38 PM' -> the screen changed
+- tap 'No Files' -> nothing changed
+- tap 'Search' -> the screen changed
+- tap 'Home' -> the screen changed
+- tap 'Amaze' -> nothing changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 1.5 ms, 238 views measured
+- one-view relayout: 0.53 ms, 56 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.amaze.filemanager density 3.0 screen 1170x2289
+I/MultiDex: Installing application
+I/MultiDex: VM has multidex support, MultiDex support library is disabled.
+I/ACRA: ACRA is enabled for com.amaze.filemanager, initializing...
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/AppCompatViewInflater: app:theme is now deprecated. Please move to using android:theme instead.
+I/AppCompatViewInflater: app:theme is now deprecated. Please move to using android:theme instead.
+E/RecyclerView: No adapter attached; skipping layout
+E/RecyclerView: No adapter attached; skipping layout
+E/GlideExecutor: Request threw uncaught throwable
+java.lang.NullPointerException
+	at java.base/java.io.File.<init>(File.java:361)
+	at android.content.res.Resources.openRawResourceFd(Resources.java:141)
+	at com.bumptech.glide.load.model.DirectResourceLoader$ResourceDataFetcher.loadData(Unknown Source)
+	at com.bumptech.glide.load.engine.SourceGenerator.startNext(Unknown Source)
+	at com.bumptech.glide.load.engine.DecodeJob.runGenerators(Unknown Source)
+	at com.bumptech.glide.load.engine.DecodeJob.onDataFetcherFailed(Unknown Source)
+	at androidx.cardview.widget.CardView$1.onLoadFailed(Unknown Source)
+	at com.bumptech.glide.load.model.DirectResourceLoader$ResourceDataFetcher.loadData(Unknown Source)
+	at com.bumptech.glide.load.engine.SourceGenerator.startNext(Unknown Source)
+	at com.bumptech.glide.load.engine.DecodeJob.runGenerators(Unknown Source)
+	at com.bumptech.glide.load.engine.DecodeJob.runWrapped(Unknown Source)
+	at com.bumptech.glide.load.engine.DecodeJob.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at org.greenrobot.eventbus.AsyncPoster.run(Unknown Source)
+
+## Not covered yet: Android parts the app called while running (calls)
+- none: everything it called on the test run is covered

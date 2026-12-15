@@ -1,0 +1,48 @@
+## com.nextcloud.talk.data.source.local.TalkDatabase$Companion.build
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no sqlcipher in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public final com.nextcloud.talk.data.source.local.TalkDatabase build(android.content.Context, java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #85                 // String context
+       3: invokestatic  #88                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_2
+       7: ldc           #89                 // String dbName
+       9: invokestatic  #88                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: ldc           #91                 // String sqlcipher
+      14: invokestatic  #97                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      17: aload_0
+      18: aload_1
+      19: aload_2
+      20: invokevirtual #99                 // Method buildDatabase:(Landroid/content/Context;Ljava/lang/String;)Lcom/nextcloud/talk/data/source/local/TalkDatabase;
+      23: astore_3
+      24: aload_3
+      25: areturn
+      26: astore_3
+      27: ldc           #101                // String TalkDatabase
+      29: new           #103                // class java/lang/StringBuilder
+      32: dup
+      33: ldc           #105                // String Failed to open database \'
+      35: invokespecial #107                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      38: aload_2
+      39: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      42: ldc           #113                // String \', recreating it
+      44: invokevirtual #111                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      47: invokevirtual #117                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      50: aload_3
+      51: checkcast     #119                // class java/lang/Throwable
+      54: invokestatic  #125                // Method android/util/Log.e:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+      57: pop
+      58: aload_1
+      59: invokevirtual #131                // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+      62: aload_2
+      63: invokevirtual #135                // Method android/content/Context.deleteDatabase:(Ljava/lang/String;)Z
+      66: pop
+      67: aload_0
+      68: aload_1
+      69: aload_2
+      70: invokevirtual #99                 // Method buildDatabase:(Landroid/content/Context;Ljava/lang/String;)Lcom/nextcloud/talk/data/source/local/TalkDatabase;
+      73: areturn
+    Exception table:
+       from    to  target type
+          17    24    26   Class android/database/sqlite/SQLiteException
+  ...

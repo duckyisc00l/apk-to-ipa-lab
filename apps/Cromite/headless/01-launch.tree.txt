@@ -1,0 +1,47 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,959 1002x370] bg=#ffffffff
+      view LinearLayout [0,0 1002x370]
+        view FrameLayout [0,0 1002x370]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x370]
+            view ContentFrameLayout [0,0 1002x370]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x370]
+                view FrameLayout #contentPanel [0,0 1002x202]
+                  view NestedScrollView #scrollView [0,0 1002x202]
+                    view LinearLayout [0,0 1002x202]
+                      view Space #textSpacerNoTitle [0,0 1002x54]
+                      label mt7 [0,54 1002x148] "Your device couldn’t open Cromite. To fix the issue, download the latest Cromite update from your app store."
+                scroll ScrollView #buttonPanel [0,202 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button MaterialButton [774,12 192x144] "OK"
+  label TextView [0,0 1170x2289] "The app hit an error (start org.chromium.chrome.browser.firstrun.FirstRunActivity):\n\njava.lang.NullPointerException: Cannot read field "r" because "<local1>" is null\n	at li2.a(Unknown Source)\n	at pc0.w1(Unknown Source)\n	at pc0.O1(Unknown Source)\n	at pc0.F(Unknown Source)\n	at j72.b(Unknown Source)\n	at pc0.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:82)\n	at lab.droid.Droid$10.run(Droid.java:177)\n	at lab.droid.Droid.guard(Droid.java:321)\n	at lab.droid.Droid.create(Droid.java:161)\n	at lab.droid.Droid$9.run(Droid.java:155)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:131)\n	at lab.droid.headless.Main.main(Main.java:45)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'Your device couldn’t open Crom' [156,1010 842x42]
+text 'issue, download the latest Cro' [156,1059 796x42]
+text 'from your app store.' [156,1108 382x42]
+text 'OK' [926,1217 56x42]
+text 'The app hit an error (start' [48,142 371x33]
+text 'org.chromium.chrome.browser.fi' [48,180 822x33]
+text '' [48,219 0x33]
+text 'java.lang.NullPointerException' [48,258 1065x33]
+text 'null' [48,296 54x33]
+text '	at li2.a(Unknown Source)' [48,335 363x33]
+text '	at pc0.w1(Unknown Source)' [48,374 409x33]
+text '	at pc0.O1(Unknown Source)' [48,412 407x33]
+text '	at pc0.F(Unknown Source)' [48,451 383x33]
+text '	at j72.b(Unknown Source)' [48,490 373x33]
+text '	at pc0.onCreate(Unknown Sourc' [48,528 496x33]
+text '	at android.app.Activity.perfo' [48,567 792x33]
+text '	at lab.droid.Droid$10.run(Dro' [48,606 596x33]
+text '	at lab.droid.Droid.guard(Droi' [48,644 577x33]
+text '	at lab.droid.Droid.create(Dro' [48,683 583x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,722 577x33]
+text '	at lab.droid.headless.Headles' [48,760 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,799 678x33]
+text '' [48,838 0x33]
+text '' [48,876 0x33]
+text 'Tap to dismiss.' [48,915 227x33]

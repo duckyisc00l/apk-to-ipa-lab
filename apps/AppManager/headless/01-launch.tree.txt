@@ -1,0 +1,42 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,726 1002x837]
+      view LinearLayout [0,0 1002x837]
+        view FrameLayout [0,0 1002x837]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x837]
+            view ContentFrameLayout [0,0 1002x837]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x837]
+                view LinearLayout #topPanel [0,0 1002x50]
+                  view LinearLayout #title_template [0,0 171x50]
+                    label DialogTitle #alertTitle [0,0 171x50] "KeyStore"
+                view FrameLayout #customPanel [0,50 1002x559]
+                  view FrameLayout #custom [0,0 1002x559]
+                    canvas LinearLayoutCompat [0,0 1002x559]
+                      label AppCompatTextView [48,24 906x247] ""The following is the App Manager KeyStore password. Please store it in a secure place if you're going to back up/restore App Manager KeyStore. "This message will not be displayed again."
+                      view TextInputLayout [48,271 906x264]
+                        view FrameLayout [0,16 906x248]
+                          edit TextInputEditText #ks_pass [0,0 906x248] "eVJRCFM30CYv78nn2zQsQJ4QIRaX4z"
+                          view EndCompoundLayout [750,0 156x248]
+                            view FrameLayout [0,0 156x248]
+                              image CheckableImageButton #text_input_end_icon [12,52 144x144] img=design_ic_visibility.png tint=#ff49454f
+                scroll ScrollView #buttonPanel [0,609 1002x228]
+                  view ButtonBarLayout [0,0 1002x228]
+                    view Space #spacer [72,186 610x0]
+                    button MaterialButton [706,42 224x144] "CLOSE"
+
+# drawn (screen position and size)
+text 'KeyStore' [84,723 168x42]
+text '"The following is the App Mana' [132,797 821x42]
+text 'password. Please store it in a' [132,846 835x42]
+text 'you're going to back up/restor' [132,895 846x42]
+text 'KeyStore. "This message will n' [132,945 859x42]
+text 'again.' [132,994 116x42]
+text 'eVJRCFM30CYv78nn' [144,1094 720x75]
+text '2zQsQJ4QIRaX4z' [144,1182 630x75]
+image [930,1151 72x72]
+text 'CLOSE' [838,1421 128x42]

@@ -1,0 +1,119 @@
+## org.maplibre.android.module.loader.LibraryLoaderProviderImpl$MultiBackendLibraryLoader.load
+# start net.vonforst.evmap.MapsActivity: java.lang.UnsatisfiedLinkError: no maplibre-opengl in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/u
+  public void load(java.lang.String);
+    Code:
+       0: ldc           #17                 // String maplibre
+       2: aload_1
+       3: invokevirtual #23                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       6: ifeq          24
+       9: invokestatic  #29                 // Method org/maplibre/android/RenderingEngine.getCurrentType:()Lorg/maplibre/android/RenderingEngine$Type;
+      12: getstatic     #35                 // Field org/maplibre/android/RenderingEngine$Type.OPENGL:Lorg/maplibre/android/RenderingEngine$Type;
+      15: if_acmpne     24
+      18: ldc           #37                 // String maplibre-opengl
+      20: invokestatic  #42                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      23: return
+      24: aload_1
+      25: invokestatic  #42                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      28: return
+}
+
+## org.acra.collector.BaseReportFieldCollector.collect
+# the app asked to quit (System.exit(10)); an iPhone app can't quit itself, so it keeps running
+  public void collect(android.content.Context, org.acra.config.CoreConfiguration, org.acra.builder.ReportBuilder, org.acra.data.CrashReportData) throws org.acra.collector.CollectorException;
+    Code:
+       0: aload_1
+       1: ldc           #56                 // String context
+       3: invokestatic  #45                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_2
+       7: ldc           #57                 // String config
+       9: invokestatic  #45                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_3
+      13: ldc           #58                 // String reportBuilder
+      15: invokestatic  #45                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      18: aload         4
+      20: ldc           #59                 // String crashReportData
+      22: invokestatic  #45                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      25: aload_0
+      26: getfield      #50                 // Field reportFields:[Lorg/acra/ReportField;
+      29: astore        9
+      31: aload         9
+      33: arraylength
+      34: istore        6
+      36: iconst_0
+      37: istore        5
+      39: aload_1
+      40: astore        8
+      42: aload_0
+      43: astore_1
+      44: iload         5
+      46: iload         6
+      48: if_icmpge     167
+      51: aload         9
+      53: iload         5
+      55: aaload
+      56: astore        10
+      58: aload_1
+      59: aload         8
+      61: aload_2
+      62: aload         10
+      64: aload_3
+      65: invokevirtual #62                 // Method shouldCollect:(Landroid/content/Context;Lorg/acra/config/CoreConfiguration;Lorg/acra/ReportField;Lorg/acra/builder/ReportBuilder;)Z
+      68: istore        7
+      70: iload         7
+      72: ifeq          94
+      75: aload_1
+      76: aload         10
+      78: aload         8
+      80: aload_2
+      81: aload_3
+      82: aload         4
+      84: invokevirtual #65                 // Method collect:(Lorg/acra/ReportField;Landroid/content/Context;Lorg/acra/config/CoreConfiguration;Lorg/acra/builder/ReportBuilder;Lorg/acra/data/CrashReportData;)V
+      87: goto          94
+      90: astore_1
+      91: goto          101
+      94: iinc          5, 1
+      97: goto          44
+     100: astore_1
+     101: aload         4
+     103: aload         10
+     105: aconst_null
+     106: invokevirtual #71                 // Method org/acra/data/CrashReportData.put:(Lorg/acra/ReportField;Ljava/lang/String;)V
+     109: aload         10
+     111: invokevirtual #77                 // Method org/acra/ReportField.name:()Ljava/lang/String;
+     114: astore_2
+     115: aload_1
+     116: invokevirtual #80                 // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+     119: astore        4
+     121: new           #82                 // class java/lang/StringBuilder
+     124: dup
+     125: ldc           #84                 // String Error while retrieving
+     127: invokespecial #87                 // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     130: astore_3
+     131: aload_3
+     132: aload_2
+     133: invokevirtual #91                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     136: pop
+     137: aload_3
+     138: ldc           #93                 // String  data:
+     140: invokevirtual #91                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     143: pop
+     144: aload_3
+     145: aload         4
+     147: invokevirtual #91                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     150: pop
+     151: new           #53                 // class org/acra/collector/CollectorException
+     154: dup
+     155: aload_3
+     156: invokevirtual #96                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     159: aload_1
+     160: checkcast     #98                 // class java/lang/Throwable
+     163: invokespecial #101                // Method org/acra/collector/CollectorException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     166: athrow
+     167: return
+    Exception table:
+       from    to  target type
+          58    70   100   Class java/lang/Exception
+          75    87    90   Class java/lang/Exception
+  ...
+  public abstract void collect(org.acra.ReportField, android.content.Context, org.acra.config.CoreConfiguration, org.acra.builder.ReportBuilder, org.acra.data.CrashReportData) throws java.lang.Exception;
+  ...

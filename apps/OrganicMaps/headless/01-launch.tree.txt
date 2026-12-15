@@ -1,0 +1,49 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#ff006c35
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+        view FitWindowsLinearLayout #action_bar_root [0,0 2289x1170]
+          view ContentFrameLayout [0,0 2289x1170]
+            view ConstraintLayout [0,0 2289x1170]
+              image AppCompatImageView [918,365 450x450] img=ic_splash.png
+              view LinearLayout #ll__branding_info [0,912 2289x258]
+                label AppCompatTextView [920,0 449x85] "Organic Maps"
+                label AppCompatTextView [730,91 828x71] "Map data from OpenStreetMap"
+  label TextView [0,0 2289x1170] "The app hit an error (Application.onCreate):\n\njava.lang.UnsatisfiedLinkError: no organicmaps in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib\n	at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2434)\n	at java.base/java.lang.Runtime.loadLibrary0(Runtime.java:818)\n	at java.base/java.lang.System.loadLibrary(System.java:2006)\n	at lab.natives.Natives.loadLibrary(Natives.java:21)\n	at app.organicmaps.sdk.OrganicMaps.<clinit>(Unknown Source)\n	at app.organicmaps.MwmApplication.onCreate(Unknown Source)\n	at lab.droid.Droid$5.run(Droid.java:83)\n	at lab.droid.Droid.guard(Droid.java:321)\n	at lab.droid.Droid.start(Droid.java:83)\n	at lab.droid.headless.Main.main(Main.java:45)\n\n\nTap to dismiss." bg=#e0300000
+  label TextView [0,0 2289x1170] "The app hit an error (start app.organicmaps.SplashActivity):\n\njava.lang.NullPointerException: Cannot invoke "app.organicmaps.sdk.display.DisplayManager.isCarDisplayUsed()" because the return value of "app.organicmaps.MwmApplication.getDisplayManager()" is null\n	at app.organicmaps.SplashActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:82)\n	at lab.droid.Droid$10.run(Droid.java:177)\n	at lab.droid.Droid.guard(Droid.java:321)\n	at lab.droid.Droid.create(Droid.java:161)\n	at lab.droid.Droid$9.run(Droid.java:155)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:131)\n	at lab.droid.headless.Main.main(Main.java:45)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [918,365 450x450]
+text 'Organic Maps' [920,907 449x72]
+text 'Map data from OpenStreetMap' [730,999 828x60]
+text 'The app hit an error (Applicat' [48,142 626x33]
+text '' [48,180 0x33]
+text 'java.lang.UnsatisfiedLinkError' [48,219 1738x33]
+text '	at java.base/java.lang.ClassL' [48,258 1047x33]
+text '	at java.base/java.lang.Runtim' [48,296 919x33]
+text '	at java.base/java.lang.System' [48,335 897x33]
+text '	at lab.natives.Natives.loadLi' [48,374 735x33]
+text '	at app.organicmaps.sdk.Organi' [48,412 937x33]
+text '	at app.organicmaps.MwmApplica' [48,451 955x33]
+text '	at lab.droid.Droid$5.run(Droi' [48,490 558x33]
+text '	at lab.droid.Droid.guard(Droi' [48,528 577x33]
+text '	at lab.droid.Droid.start(Droi' [48,567 542x33]
+text '	at lab.droid.headless.Main.ma' [48,606 678x33]
+text '' [48,644 0x33]
+text '' [48,683 0x33]
+text 'Tap to dismiss.' [48,722 227x33]
+text 'The app hit an error (start ap' [48,142 872x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 2069x33]
+text '"app.organicmaps.MwmApplicatio' [48,258 946x33]
+text '	at app.organicmaps.SplashActi' [48,296 915x33]
+text '	at android.app.Activity.perfo' [48,335 792x33]
+text '	at lab.droid.Droid$10.run(Dro' [48,374 596x33]
+text '	at lab.droid.Droid.guard(Droi' [48,412 577x33]
+text '	at lab.droid.Droid.create(Dro' [48,451 583x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,490 577x33]
+text '	at lab.droid.headless.Headles' [48,528 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,567 678x33]
+text '' [48,606 0x33]
+text '' [48,644 0x33]
+text 'Tap to dismiss.' [48,683 227x33]

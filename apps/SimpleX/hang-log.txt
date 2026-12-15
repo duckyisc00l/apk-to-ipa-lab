@@ -1,0 +1,16 @@
+--- the app's last log lines before the hang
+droid: start chat.simplex.app density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/SIMPLEX: starting server
+droid-missing: android.net.LocalServerSocket.<init>
+D/SIMPLEX: started server
+droid-missing: android.net.LocalServerSocket.accept()
+D/SIMPLEX: started receiver
+droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: no app-lib in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+

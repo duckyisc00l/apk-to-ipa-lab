@@ -1,0 +1,21 @@
+## com.mapbox.mapboxsdk.net.NativeConnectivityListener.initialize
+# Application.onCreate: java.lang.UnsatisfiedLinkError: 'void com.mapbox.mapboxsdk.net.NativeConnectivityListener.initialize()'
+  protected native void initialize();
+  ...
+
+## de.grobox.transportr.TransportrApplication.getComponent
+# start de.grobox.transportr.map.MapActivity: kotlin.UninitializedPropertyAccessException: lateinit property component has not been initialized
+  public final de.grobox.transportr.AppComponent getComponent();
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field component:Lde/grobox/transportr/AppComponent;
+       4: astore_1
+       5: aload_1
+       6: ifnull        11
+       9: aload_1
+      10: areturn
+      11: ldc           #44                 // String component
+      13: invokestatic  #48                 // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      16: aconst_null
+      17: areturn
+  ...

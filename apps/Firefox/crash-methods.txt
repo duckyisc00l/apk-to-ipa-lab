@@ -1,0 +1,222 @@
+== com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath
+  private static void loadNativeDispatchLibraryFromClasspath();
+    Code:
+       0: ldc_w         #523                // String jnidispatch
+       3: invokestatic  #1399               // Method java/lang/System.mapLibraryName:(Ljava/lang/String;)Ljava/lang/String;
+       6: ldc_w         #1401               // String .dylib
+       9: ldc_w         #1403               // String .jnilib
+      12: invokevirtual #1406               // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      15: astore_0
+      16: invokestatic  #370                // Method com/sun/jna/Platform.isAIX:()Z
+      19: ifeq          26
+      22: ldc_w         #1456               // String libjnidispatch.a
+      25: astore_0
+      26: new           #269                // class java/lang/StringBuilder
+      29: astore_1
+      30: aload_1
+      31: ldc_w         #1458               // String /com/sun/jna/
+      34: invokespecial #285                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      37: aload_1
+      38: getstatic     #552                // Field com/sun/jna/Platform.RESOURCE_PREFIX:Ljava/lang/String;
+      41: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      44: pop
+      45: aload_1
+      46: ldc_w         #543                // String /
+      49: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      52: pop
+      53: aload_1
+      54: aload_0
+      55: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      58: pop
+      59: aload_1
+      60: invokevirtual #317                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      63: ldc           #2                  // class com/sun/jna/Native
+      65: invokevirtual #536                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      68: invokestatic  #517                // Method extractFromResourcePath:(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/io/File;
+      71: astore_2
+      72: aload_2
+      73: ifnonnull     93
+      76: aload_2
+      77: ifnonnull     93
+      80: new           #1375               // class java/lang/UnsatisfiedLinkError
+      83: astore_0
+      84: aload_0
+      85: ldc_w         #1460               // String Could not find JNA native support
+      88: invokespecial #1454               // Method java/lang/UnsatisfiedLinkError."<init>":(Ljava/lang/String;)V
+      91: aload_0
+      92: athrow
+      93: getstatic     #164                // Field LOG:Ljava/util/logging/Logger;
+      96: astore_3
+      97: getstatic     #230                // Field DEBUG_JNA_LOAD_LEVEL:Ljava/util/logging/Level;
+     100: astore_0
+     101: aload_3
+     102: aload_0
+     103: ldc_w         #1408               // String Trying {0}
+     106: aload_2
+     107: invokevirtual #644                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     110: invokevirtual #615                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     113: ldc_w         #1410               // String jnidispatch.path
+     116: aload_2
+     117: invokevirtual #644                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     120: invokestatic  #391                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     123: pop
+     124: aload_2
+     125: invokevirtual #644                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     128: invokestatic  #1414               // Method lab/natives/Natives.load:(Ljava/lang/String;)V
+     131: aload_2
+     132: invokevirtual #644                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     135: astore_1
+     136: aload_1
+     137: putstatic     #232                // Field jnidispatchPath:Ljava/lang/String;
+     140: aload_3
+     141: aload_0
+     142: ldc_w         #1416               // String Found jnidispatch at {0}
+     145: aload_1
+     146: invokevirtual #615                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     149: aload_2
+     150: invokestatic  #1462               // Method isUnpacked:(Ljava/io/File;)Z
+     153: ifeq          170
+     156: ldc_w         #673                // String jnidispatch.preserve
+     159: invokestatic  #216                // Method java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+     162: ifne          170
+     165: aload_2
+     166: invokestatic  #1464               // Method deleteLibrary:(Ljava/io/File;)Z
+     169: pop
+     170: return
+     171: astore_0
+     172: new           #1375               // class java/lang/UnsatisfiedLinkError
+     175: dup
+     176: aload_0
+     177: invokevirtual #704                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+     180: invokespecial #1454               // Method java/lang/UnsatisfiedLinkError."<init>":(Ljava/lang/String;)V
+     183: athrow
+    Exception table:
+       from    to  target type
+           0    16   171   Class java/io/IOException
+          16    22   171   Class java/io/IOException
+          26    72   171   Class java/io/IOException
+          80    93   171   Class java/io/IOException
+          93   170   171   Class java/io/IOException
+
+== com.sun.jna.Native.loadNativeDispatchLibrary
+  private static void loadNativeDispatchLibrary();
+    Code:
+       0: ldc_w         #657                // String jna.nounpack
+       3: invokestatic  #216                // Method java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+       6: ifne          29
+       9: invokestatic  #1378               // Method removeTemporaryFiles:()V
+      12: goto          29
+      15: astore_1
+      16: getstatic     #164                // Field LOG:Ljava/util/logging/Logger;
+      19: getstatic     #183                // Field java/util/logging/Level.WARNING:Ljava/util/logging/Level;
+      22: ldc_w         #1380               // String JNA Warning: IOException removing temporary files
+      25: aload_1
+      26: invokevirtual #197                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Throwable;)V
+      29: ldc_w         #1382               // String jna.boot.library.name
+      32: ldc_w         #523                // String jnidispatch
+      35: invokestatic  #915                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      38: astore_3
+      39: ldc_w         #1384               // String jna.boot.library.path
+      42: invokestatic  #172                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+      45: astore_1
+      46: aload_1
+      47: ifnull        351
+      50: new           #1386               // class java/util/StringTokenizer
+      53: dup
+      54: aload_1
+      55: getstatic     #1389               // Field java/io/File.pathSeparator:Ljava/lang/String;
+      58: invokespecial #1390               // Method java/util/StringTokenizer."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      61: astore        4
+      63: aload         4
+      65: invokevirtual #1393               // Method java/util/StringTokenizer.hasMoreTokens:()Z
+      68: ifeq          351
+      71: new           #458                // class java/io/File
+      74: dup
+      75: new           #458                // class java/io/File
+      78: dup
+      79: aload         4
+      81: invokevirtual #1396               // Method java/util/StringTokenizer.nextToken:()Ljava/lang/String;
+      84: invokespecial #639                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      87: aload_3
+      88: invokestatic  #1399               // Method java/lang/System.mapLibraryName:(Ljava/lang/String;)Ljava/lang/String;
+      91: ldc_w         #1401               // String .dylib
+      94: ldc_w         #1403               // String .jnilib
+      97: invokevirtual #1406               // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     100: invokespecial #1201               // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     103: astore        6
+     105: aload         6
+     107: invokevirtual #644                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     110: astore        5
+     112: getstatic     #164                // Field LOG:Ljava/util/logging/Logger;
+     115: astore_1
+     116: getstatic     #230                // Field DEBUG_JNA_LOAD_LEVEL:Ljava/util/logging/Level;
+     119: astore_2
+     120: aload_1
+     121: aload_2
+     122: ldc_w         #641                // String Looking in {0}
+     125: aload         5
+     127: invokevirtual #615                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     130: aload         6
+     132: invokevirtual #647                // Method java/io/File.exists:()Z
+     135: ifeq          180
+     138: aload_1
+     139: aload_2
+     140: ldc_w         #1408               // String Trying {0}
+     143: aload         5
+     145: invokevirtual #615                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     148: ldc_w         #1410               // String jnidispatch.path
+     151: aload         5
+     153: invokestatic  #391                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     156: pop
+     157: aload         5
+     159: invokestatic  #1414               // Method lab/natives/Natives.load:(Ljava/lang/String;)V
+     162: aload         5
+     164: putstatic     #232                // Field jnidispatchPath:Ljava/lang/String;
+     167: aload_1
+     168: aload_2
+     169: ldc_w         #1416               // String Found jnidispatch at {0}
+     172: aload         5
+     174: invokevirtual #615                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     177: goto          401
+     180: invokestatic  #381                // Method com/sun/jna/Platform.isMac:()Z
+     183: ifeq          63
+     186: ldc_w         #1418               // String dylib
+     189: astore_2
+     190: aload         5
+     192: ldc_w         #1418               // String dylib
+     195: invokevirtual #1421               // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+     198: istore_0
+     199: ldc_w         #1423               // String jnilib
+     202: astore_1
+     203: iload_0
+     204: ifne          215
+     207: ldc_w         #1418               // String dylib
+     210: astore_1
+     211: ldc_w         #1423               // String jnilib
+     214: astore_2
+     215: aload         5
+     217: iconst_0
+     218: aload         5
+     220: aload_2
+     221: invokevirtual #733                // Method java/lang/String.lastIndexOf:(Ljava/lang/String;)I
+     224: invokevirtual #736                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     227: aload_1
+     228: invokevirtual #578                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+     231: astore_1
+     232: getstatic     #164                // Field LOG:Ljava/util/logging/Logger;
+     235: astore        5
+     237: getstatic     #230                // Field DEBUG_JNA_LOAD_LEVEL:Ljava/util/logging/Level;
+     240: astore_2
+     241: aload         5
+     243: aload_2
+     244: ldc_w         #641                // String Looking in {0}
+     247: aload_1
+     248: invokevirtual #615                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     251: new           #458                // class java/io/File
+     254: dup
+     255: aload_1
+     256: invokespecial #639                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     259: invokevirtual #647                // Method java/io/File.exists:()Z
+     262: ifeq          63
+     265: aload         5
+== com.sun.jna.Native.<clinit>

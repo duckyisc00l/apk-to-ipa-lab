@@ -1,0 +1,85 @@
+== threads at 150 s
+"main" RUNNABLE
+	at app//chat.simplex.app.SimplexApp.onCreate$lambda$0(Unknown Source)
+	at app//chat.simplex.app.SimplexApp.$r8$lambda$eoLc_YR8Y_Vqo24L3vub_SdCX9o(Unknown Source)
+	at app//chat.simplex.app.SimplexApp$$ExternalSyntheticLambda0.run(Unknown Source)
+	at app//android.os.Handler$Task.run(Handler.java:38)
+	at app//lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:131)
+	at app//lab.droid.headless.Main.main(Main.java:45)
+
+"DefaultDispatcher-worker-2" TIMED_WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:376)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(Unknown Source)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(Unknown Source)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(Unknown Source)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source)
+
+"Common-Cleaner" TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:155)
+	at java.base@17.0.21.1/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:140)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+	at java.base@17.0.21.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:162)
+
+"Signal Dispatcher" RUNNABLE
+
+"Notification Thread" RUNNABLE
+
+"droid-watch" TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at app//lab.droid.headless.Main$1.run(Main.java:266)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+
+"Reference Handler" RUNNABLE
+	at java.base@17.0.21.1/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.Reference.processPendingReferences(Reference.java:253)
+	at java.base@17.0.21.1/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:215)
+
+"Finalizer" WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:155)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:176)
+	at java.base@17.0.21.1/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:172)
+
+"Java2D Disposer" WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:155)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:176)
+	at java.desktop@17.0.21.1/sun.java2d.Disposer.run(Disposer.java:145)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+
+"WM.task-1" WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1630)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+
+"WM.task-2" WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1630)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+
+"DefaultDispatcher-worker-1" TIMED_WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:376)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(Unknown Source)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(Unknown Source)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(Unknown Source)
+	at app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source)
+

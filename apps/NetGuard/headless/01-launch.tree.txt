@@ -1,0 +1,25 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  label TextView [0,0 1170x2289] "The app hit an error (start eu.faircode.netguard.ActivityMain):\n\njava.lang.NoClassDefFoundError: Could not initialize class eu.faircode.netguard.Util\n	at eu.faircode.netguard.ActivityMain.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:82)\n	at lab.droid.Droid$10.run(Droid.java:177)\n	at lab.droid.Droid.guard(Droid.java:321)\n	at lab.droid.Droid.create(Droid.java:161)\n	at lab.droid.Droid$9.run(Droid.java:155)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:131)\n	at lab.droid.headless.Main.main(Main.java:45)\nCaused by: java.lang.ExceptionInInitializerError: Exception lab.droid.AppQuit: the app asked to quit (System.exit(1)) [in thread "main"]\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (start eu' [48,142 889x33]
+text '' [48,180 0x33]
+text 'java.lang.NoClassDefFoundError' [48,219 849x33]
+text 'eu.faircode.netguard.Util' [48,258 360x33]
+text '	at eu.faircode.netguard.Activ' [48,296 932x33]
+text '	at android.app.Activity.perfo' [48,335 792x33]
+text '	at lab.droid.Droid$10.run(Dro' [48,374 596x33]
+text '	at lab.droid.Droid.guard(Droi' [48,412 577x33]
+text '	at lab.droid.Droid.create(Dro' [48,451 583x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,490 577x33]
+text '	at lab.droid.headless.Headles' [48,528 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,567 678x33]
+text 'Caused by: java.lang.Exception' [48,606 838x33]
+text 'lab.droid.AppQuit: the app ask' [48,644 963x33]
+text '"main"]' [48,683 101x33]
+text '' [48,722 0x33]
+text '' [48,760 0x33]
+text 'Tap to dismiss.' [48,799 227x33]

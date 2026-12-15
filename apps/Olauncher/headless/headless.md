@@ -1,0 +1,54 @@
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 5 taps, 1 opened a screen, dialog or menu, 0 with an error
+
+## Missing Android features hit
+- intent android.intent.action.SHOW_ALARMS null
+- ContentResolver.openInputStream content://com.android.calendar
+
+## Exploring (taps on the app's screens)
+- tap '3:49' -> nothing changed
+- tap 'Tue, 15 Dec, 80%' -> nothing changed
+- tap 'App' -> opened a menu or pop-up
+- tap '1. Swipe up for all apps' -> nothing changed
+- tap '2. Long press anywhere for set' -> nothing changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 19 views measured
+- one-view relayout: 0.06 ms, 11 views measured
+
+## Notes (system actions)
+- open Settings (this app's page)
+- openUrl content://com.android.calendar/time
+
+## Log (last 200 lines)
+```
+droid: start app.olauncher density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+headless: open Settings (this app's page)
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+D/ProfileInstaller: Installing profile for app.olauncher
+droid-missing: intent android.intent.action.SHOW_ALARMS null
+droid-missing: ContentResolver.openInputStream content://com.android.calendar
+links: can't read content://com.android.calendar/time: java.io.FileNotFoundException: No content provider: content://com.android.calendar/time
+headless: open content://com.android.calendar/time
+droid-toast: Long press to select app
+```

@@ -1,0 +1,69 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        label TextView [12,0 99x168] "‹"
+        label TextView [111,48 1047x71] "Simple Keyboard"
+        view LinearLayout [1158,0 0x168]
+      view FrameLayout [0,168 1170x2121]
+        view LinearLayout [0,0 1170x2121]
+          view FrameLayout [0,0 1170x2121]
+            view LinearLayout [0,0 1170x2121]
+              scroll ListView [0,0 1170x2121]
+                view FrameLayout [0,0 1170x193]
+                  view LinearLayout [0,0 1170x191]
+                    view LinearLayout [48,0 1074x191]
+                      label TextView [0,42 1074x57] "Languages"
+                      label TextView [0,99 1074x50] "English (US)"
+                  view View [0,191 1170x2] bg=#1f000000
+                view FrameLayout [0,193 1170x170]
+                  view LinearLayout [0,0 1170x168]
+                    view LinearLayout [48,13 1074x141]
+                      label TextView [0,42 1074x57] "Preferences"
+                  view View [0,168 1170x2] bg=#1f000000
+                view FrameLayout [0,363 1170x170]
+                  view LinearLayout [0,0 1170x168]
+                    view LinearLayout [48,13 1074x141]
+                      label TextView [0,42 1074x57] "Key press"
+                  view View [0,168 1170x2] bg=#1f000000
+                view FrameLayout [0,533 1170x170]
+                  view LinearLayout [0,0 1170x168]
+                    view LinearLayout [48,13 1074x141]
+                      label TextView [0,42 1074x57] "Appearance"
+                  view View [0,168 1170x2] bg=#1f000000
+                view FrameLayout [0,703 1170x170]
+                  view LinearLayout [0,0 1170x168]
+                    view LinearLayout [48,13 1074x141]
+                      label TextView [0,42 1074x57] "Privacy Policy"
+                  view View [0,168 1170x2] bg=#1f000000
+                view FrameLayout [0,873 1170x168]
+                  view LinearLayout [0,0 1170x168]
+                    view LinearLayout [48,13 1074x141]
+                      label TextView [0,42 1074x57] "License"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,887 1002x514] bg=#ffffffff
+      view LinearLayout [0,0 1002x514]
+        view FrameLayout [0,0 1002x514]
+          view LinearLayout [0,0 1002x514]
+            scroll ScrollView [0,60 1002x262]
+              label TextView [0,0 1002x262] "Simple Keyboard is not enabled. Click OK to open Languages & Input settings. You will need to select Simple Keyboard in your current keyboard to use it."
+            view LinearLayout [0,322 1002x168]
+              button Button [529,24 257x144] "CANCEL"
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+text '‹' [48,19 27x90]
+text 'Simple Keyboard' [111,44 458x60]
+text 'Languages' [48,207 235x48]
+text 'English (US)' [48,264 232x42]
+text 'Preferences' [48,413 254x48]
+text 'Key press' [48,583 206x48]
+text 'Appearance' [48,753 256x48]
+text 'Privacy Policy' [48,923 295x48]
+text 'License' [48,1093 162x48]
+text 'Simple Keyboard is not enabled' [156,944 796x48]
+text 'OK to open Languages & Input s' [156,1000 841x48]
+text 'You will need to select Simple' [156,1056 847x48]
+text 'in your current keyboard to us' [156,1112 707x48]
+text 'CANCEL' [661,1277 161x42]
+text 'OK' [938,1277 56x42]

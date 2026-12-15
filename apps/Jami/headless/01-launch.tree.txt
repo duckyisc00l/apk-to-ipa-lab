@@ -1,0 +1,48 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffdfdfd
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289]
+              view TwoPaneLayout #panel [0,0 1170x2289]
+                view FragmentContainerView #home_fragment [0,0 1170x2289]
+                  canvas CoordinatorLayout #content [0,0 1170x2289]
+                    view FragmentContainerView #fragment_container [0,0 1170x2865]
+                      canvas CoordinatorLayout #list_coordinator [0,0 1170x2865]
+                        progress ProgressBar #loading_indicator [513,1360 144x144]
+                        canvas RecyclerView #confs_list [0,0 1170x2865]
+                    view AppBarLayout #app_bar [0,0 1170x576]
+                      view LinearLayout #app_bar_container [0,0 1170x576] bg=#ccfdfdfd
+                        view SearchBar #search_bar [48,48 1074x168]
+                          image AppCompatImageButton [12,0 144x168]
+                          view FrameLayout #open_search_bar_text_view_container [391,56 293x57]
+                            label MaterialTextView #open_search_bar_text_view [0,0 293x57] hint="Search or add"
+                          canvas ActionMenuView [942,0 120x168]
+                            label ActionMenuItemView #menu_overflow [0,36 120x96]
+                              image [24,12 72x72] img=ic_baseline_more_vert.png tint=#ff656565
+                        hscroll HorizontalScrollView #conversation_filter_bar [0,240 1170x144]
+                          view ChipGroup #conversation_filters [48,0 1517x144]
+                            check Chip #filter_all [0,0 302x144] "All" (on)
+                            check Chip #filter_contacts [314,0 424x144] "Contacts" (off)
+                            check Chip #filter_groups [750,0 390x144] "Groups" (off)
+                            check Chip #filter_feeds [1152,0 365x144] "Feeds" (off)
+                    view SearchView #search_view [0,0 1170x2289]
+                      view View #open_search_view_scrim [0,0 1170x2289] bg=#52000000 alpha=0.0
+                    button ExtendedFloatingActionButton #new_swarm_fab [504,2121 642x144] "START CONVERSATION"
+                      image [48,36 72x72] img=baseline_chat_24.png tint=#fffdfdfd
+
+# drawn (screen position and size)
+text 'Search or add' [439,101 295x48]
+image [1014,96 72x72]
+image [78,285 54x54]
+path #ffffffff [182,301 32x24]
+text 'All' [270,284 50x42]
+image [392,285 54x54]
+text 'Contacts' [584,284 172x42]
+image [828,285 54x54]
+text 'Groups' [1020,284 138x42]
+image [1230,285 54x54]
+text 'Feeds' [1422,284 113x42]
+text 'START CONVERSATION' [648,2165 450x42]
+image [552,2157 72x72]

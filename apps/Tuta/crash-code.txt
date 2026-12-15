@@ -1,0 +1,21 @@
+## de.tutao.tutashared.offline.AndroidSqlCipherFacade.<init>
+# start de.tutao.tutanota.MainActivity: java.lang.UnsatisfiedLinkError: no sqlcipher in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public de.tutao.tutashared.offline.AndroidSqlCipherFacade(android.content.Context);
+    Code:
+       0: aload_1
+       1: ldc           #15                 // String context
+       3: invokestatic  #21                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokespecial #24                 // Method java/lang/Object."<init>":()V
+      10: aload_0
+      11: aload_1
+      12: putfield      #26                 // Field context:Landroid/content/Context;
+      15: ldc           #28                 // String sqlcipher
+      17: invokestatic  #34                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      20: aload_0
+      21: new           #36                 // class java/util/concurrent/ConcurrentHashMap
+      24: dup
+      25: invokespecial #37                 // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      28: putfield      #39                 // Field listIdLocks:Ljava/util/Map;
+      31: return
+  ...

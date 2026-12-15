@@ -1,0 +1,144 @@
+## com.tencent.mmkv.MMKV.initialize
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no mmkv in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public static void initialize(android.content.Context);
+    Code:
+       0: new           #213                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #214                // Method java/lang/StringBuilder."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: aload_0
+      10: invokevirtual #220                // Method android/content/Context.getFilesDir:()Ljava/io/File;
+      13: invokevirtual #226                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      16: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      19: pop
+      20: aload_1
+      21: ldc           #232                // String /mmkv
+      23: invokevirtual #230                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      26: pop
+      27: aload_1
+      28: invokevirtual #235                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      31: astore_1
+      32: aload_0
+      33: invokevirtual #239                // Method android/content/Context.getApplicationInfo:()Landroid/content/pm/ApplicationInfo;
+      36: getfield      #245                // Field android/content/pm/ApplicationInfo.flags:I
+      39: iconst_2
+      40: iand
+      41: ifne          72
+      44: getstatic     #78                 // Field checkedHandleSet:Ljava/util/HashSet;
+      47: astore_2
+      48: aload_2
+      49: monitorenter
+      50: iconst_0
+      51: putstatic     #82                 // Field isProcessModeCheckerEnabled:Z
+      54: aload_2
+      55: monitorexit
+      56: ldc           #165                // String MMKV
+      58: ldc           #247                // String Disable checkProcessMode()
+      60: invokestatic  #173                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      63: pop
+      64: goto          75
+      67: astore_0
+      68: aload_2
+      69: monitorexit
+      70: aload_0
+      71: athrow
+      72: invokestatic  #249                // Method enableProcessModeChecker:()V
+      75: aload_0
+      76: invokevirtual #252                // Method android/content/Context.getCacheDir:()Ljava/io/File;
+      79: invokevirtual #226                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      82: astore_0
+      83: ldc           #254                // String mmkv
+      85: invokestatic  #259                // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      88: aload_1
+      89: aload_0
+      90: iconst_1
+      91: iconst_0
+      92: invokestatic  #263                // Method jniInitialize:(Ljava/lang/String;Ljava/lang/String;IZ)V
+      95: aload_1
+      96: putstatic     #80                 // Field rootDir:Ljava/lang/String;
+      99: return
+    Exception table:
+       from    to  target type
+          50    56    67   any
+          68    70    67   any
+  ...
+
+## coil.size.Dimension.createViewModel
+# layout: java.lang.reflect.InvocationTargetException
+  public static androidx.lifecycle.ViewModel createViewModel(java.lang.Class);
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: invokevirtual #1790               // Method java/lang/Class.getDeclaredConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+       5: aconst_null
+       6: invokevirtual #1796               // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+       9: astore_1
+      10: ldc_w         #1798               // String {\n            modelClass…).newInstance()\n        }
+      13: aload_1
+      14: invokestatic  #1243               // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/String;Ljava/lang/Object;)V
+      17: aload_1
+      18: checkcast     #1800               // class androidx/lifecycle/ViewModel
+      21: astore_1
+      22: aload_1
+      23: areturn
+      24: astore_2
+      25: goto          36
+      28: astore_1
+      29: goto          66
+      32: astore_2
+      33: goto          96
+      36: new           #1206               // class java/lang/StringBuilder
+      39: dup
+      40: ldc_w         #1802               // String Cannot create an instance of
+      43: invokespecial #1209               // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      46: astore_1
+      47: aload_1
+      48: aload_0
+      49: invokevirtual #1805               // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      52: pop
+      53: new           #1738               // class java/lang/RuntimeException
+      56: dup
+      57: aload_1
+      58: invokevirtual #1216               // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      61: aload_2
+      62: invokespecial #1750               // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      65: athrow
+      66: new           #1206               // class java/lang/StringBuilder
+      69: dup
+      70: ldc_w         #1802               // String Cannot create an instance of
+      73: invokespecial #1209               // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      76: astore_2
+      77: aload_2
+      78: aload_0
+      79: invokevirtual #1805               // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      82: pop
+      83: new           #1738               // class java/lang/RuntimeException
+      86: dup
+      87: aload_2
+      88: invokevirtual #1216               // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      91: aload_1
+      92: invokespecial #1750               // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      95: athrow
+      96: new           #1206               // class java/lang/StringBuilder
+      99: dup
+     100: ldc_w         #1802               // String Cannot create an instance of
+     103: invokespecial #1209               // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     106: astore_1
+     107: aload_1
+     108: aload_0
+     109: invokevirtual #1805               // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     112: pop
+     113: new           #1738               // class java/lang/RuntimeException
+     116: dup
+     117: aload_1
+     118: invokevirtual #1216               // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     121: aload_2
+     122: invokespecial #1750               // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     125: athrow
+    Exception table:
+       from    to  target type
+           0    22    32   Class java/lang/NoSuchMethodException
+           0    22    28   Class java/lang/InstantiationException
+           0    22    24   Class java/lang/IllegalAccessException
+  ...

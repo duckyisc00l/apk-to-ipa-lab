@@ -1,0 +1,33 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 714 calls, 23 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x77
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x22
+- fixed  java/lang/Boolean.hashCode(Z)I  x59
+- fixed  java/lang/Byte.toUnsignedInt(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x103
+- fixed  java/lang/Integer.toUnsignedLong(I)J  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x14
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x299
+- fixed  java/lang/Math.toIntExact(J)I  x15
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x11
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x67
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;[Llab/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x18
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x8
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- class not in rt  java/awt/Graphics2D  x2
+- class not in rt  java/awt/Image  x3
+- class not in rt  java/awt/geom/AffineTransform  x2
+- class not in rt  java/awt/image/BufferedImage  x6
+- class not in rt  javax/imageio/ImageIO  x10
+- class not in rt  javax/imageio/ImageWriter  x2
+- class not in rt  javax/swing/filechooser/FileFilter  x2

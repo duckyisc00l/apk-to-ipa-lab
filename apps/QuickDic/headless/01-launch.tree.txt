@@ -1,0 +1,1941 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view Toolbar #toolbar [0,0 1170x192] bg=#fff3edf7
+                canvas wx [0,24 960x144]
+                  view LinearLayout #search_bar [0,0 960x144]
+                    view LinearLayout #search_edit_frame [24,0 912x144]
+                      image g4 #search_mag_icon [24,36 96x72] img=abc_ic_search_api_material.png tint=#ff49454f
+                      view LinearLayout #search_plate [120,0 792x144]
+                        edit SearchView$SearchAutoComplete #search_src_text [0,18 792x108] hint="Search Text"
+                canvas ActionMenuView [1170,12 0x168]
+                  image x0 [0,84 0x0]
+              scroll ListView [0,192 1170x2097]
+                view FrameLayout [0,0 1170x112]
+                  view LinearLayout #onDeviceHeaderLayout [0,0 1170x110] bg=#ff777777
+                    label np [30,30 1110x50] "Dictionaries on device"
+                  view View [0,110 1170x2] bg=#1f000000
+                view FrameLayout [0,112 1170x206]
+                  view LinearLayout [0,0 1170x204] bg=#ff777777
+                    view LinearLayout [30,30 1110x144] bg=#ff777777
+                      label np [0,0 980x50] "Downloadable dictionaries"
+                      button r5 #hideDownloadable [980,0 130x144] "Show" bg=#ff6750a4
+                  view View [0,204 1170x2] bg=#1f000000
+                view FrameLayout [0,318 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 195x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                      label np #dictionaryName [195,65 587x50] "English"
+                      button dp #downloadButton [782,0 388x180] "245.2MB"
+                        image [244,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 1,405,968 words; 247.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,550 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 195x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                      label np #dictionaryName [195,65 587x50] "French"
+                      button dp #downloadButton [782,0 388x180] "261.2MB"
+                        image [244,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 2,011,549 words; 264.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,782 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 195x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                      label np #dictionaryName [195,65 587x50] "German"
+                      button dp #downloadButton [782,0 388x180] "144.3MB"
+                        image [244,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 1,001,681 words; 145.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,1014 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 195x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                      label np #dictionaryName [195,65 611x50] "Italian"
+                      button dp #downloadButton [806,0 364x180] "32.5MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 383,309 words; 33.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,1246 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 195x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_portugal.png
+                      label np #dictionaryName [195,65 611x50] "Portuguese"
+                      button dp #downloadButton [806,0 364x180] "31.4MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "PT: 374,577 words; 32.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,1478 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 195x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                      label np #dictionaryName [195,65 611x50] "Spanish"
+                      button dp #downloadButton [806,0 364x180] "44.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "ES: 834,522 words; 45.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,1710 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_south_africa.png
+                      label np #dictionaryName [375,65 455x50] "English-Afrikaans"
+                      button dp #downloadButton [830,0 340x180] "1.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 5,188 words; AF: 13,169 words; 1.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,1942 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_albania.png
+                      label np #dictionaryName [375,65 455x50] "English-Albanian"
+                      button dp #downloadButton [830,0 340x180] "3.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 6,739 words; SQ: 23,173 words; 3.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,2174 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "GRC" bg=#fff3edf7
+                      label np #dictionaryName [375,65 431x50] "English-Ancient Greek"
+                      button dp #downloadButton [806,0 364x180] "11.6MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 7,868 words; grc: 51,905 words; 11.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,2406 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=arabic.png
+                      label np #dictionaryName [375,65 431x50] "English-Arabic"
+                      button dp #downloadButton [806,0 364x180] "16.4MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 16,582 words; AR: 82,224 words; 16.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,2638 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_armenia.png
+                      label np #dictionaryName [375,65 455x50] "English-Armenian"
+                      button dp #downloadButton [830,0 340x180] "8.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 14,682 words; HY: 31,334 words; 8.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,2870 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_azerbaijan.png
+                      label np #dictionaryName [375,65 455x50] "English-Azerbaijani"
+                      button dp #downloadButton [830,0 340x180] "0.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 17 words; AZ: 17 words; 0.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,3102 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "BN" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Bangla"
+                      button dp #downloadButton [830,0 340x180] "2.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 5,210 words; BN: 12,462 words; 3.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,3334 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_basque_country.png
+                      label np #dictionaryName [375,65 455x50] "English-Basque"
+                      button dp #downloadButton [830,0 340x180] "1.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 4,439 words; EU: 13,010 words; 1.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,3566 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_belarus.png
+                      label np #dictionaryName [375,65 455x50] "English-Belarusian"
+                      button dp #downloadButton [830,0 340x180] "3.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 11,674 words; BE: 25,517 words; 3.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,3798 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "BR" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Breton"
+                      button dp #downloadButton [830,0 340x180] "0.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 2,491 words; BR: 4,017 words; 0.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,4030 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_bulgaria.png
+                      label np #dictionaryName [375,65 455x50] "English-Bulgarian"
+                      button dp #downloadButton [830,0 340x180] "9.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 26,667 words; BG: 77,786 words; 10.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,4262 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_hong_kong.png
+                      label np #dictionaryName [375,65 455x50] "English-Cantonese"
+                      button dp #downloadButton [830,0 340x180] "1.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 5,512 words; yue: 13,854 words; 1.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,4494 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_catalonia.png
+                      label np #dictionaryName [375,65 431x50] "English-Catalan"
+                      button dp #downloadButton [806,0 364x180] "14.3MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 24,737 words; CA: 195,850 words; 14.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,4726 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_peoples_republic_of_china.png
+                      label np #dictionaryName [375,65 431x50] "English-Chinese"
+                      button dp #downloadButton [806,0 364x180] "58.6MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 30,621 words; ZH: 310,772 words; 59.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,4958 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "CU" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Church Slavic"
+                      button dp #downloadButton [830,0 340x180] "1.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 4,507 words; cu: 11,470 words; 1.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,5190 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_wales_2.png
+                      label np #dictionaryName [375,65 455x50] "English-ci"
+                      button dp #downloadButton [830,0 340x180] "5.2MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 8,853 words; CI: 28,590 words; 5.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,5422 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_czech_republic.png
+                      label np #dictionaryName [375,65 431x50] "English-Czech"
+                      button dp #downloadButton [806,0 364x180] "11.7MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 23,348 words; CS: 76,554 words; 12.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,5654 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_denmark.png
+                      label np #dictionaryName [375,65 455x50] "English-Danish"
+                      button dp #downloadButton [830,0 340x180] "8.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 16,908 words; DA: 63,584 words; 9.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,5886 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_netherlands.png
+                      label np #dictionaryName [375,65 431x50] "English-Dutch"
+                      button dp #downloadButton [806,0 364x180] "22.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 26,131 words; NL: 150,176 words; 22.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,6118 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_esperanto.png
+                      label np #dictionaryName [375,65 431x50] "English-Esperanto"
+                      button dp #downloadButton [806,0 364x180] "10.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 18,040 words; EO: 140,133 words; 10.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,6350 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_estonia.png
+                      label np #dictionaryName [375,65 455x50] "English-Estonian"
+                      button dp #downloadButton [830,0 340x180] "2.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 9,538 words; ET: 21,168 words; 3.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,6582 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "FO" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Faroese"
+                      button dp #downloadButton [830,0 340x180] "1.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 4,092 words; FO: 12,950 words; 1.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,6814 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_finland.png
+                      label np #dictionaryName [375,65 431x50] "English-Finnish"
+                      button dp #downloadButton [806,0 364x180] "39.5MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 42,196 words; FI: 264,648 words; 40.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,7046 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                      label np #dictionaryName [375,65 431x50] "English-French"
+                      button dp #downloadButton [806,0 364x180] "59.6MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 194,968 words; FR: 405,799 words; 61.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,7278 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_galicia.png
+                      label np #dictionaryName [375,65 431x50] "English-Galician"
+                      button dp #downloadButton [806,0 364x180] "13.1MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 15,297 words; GL: 209,994 words; 13.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,7510 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_georgia.png
+                      label np #dictionaryName [375,65 455x50] "English-Georgian"
+                      button dp #downloadButton [830,0 340x180] "4.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 14,061 words; KA: 30,968 words; 5.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,7742 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                      label np #dictionaryName [375,65 431x50] "English-German"
+                      button dp #downloadButton [806,0 364x180] "51.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 89,183 words; DE: 387,779 words; 52.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,7974 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_greece.png
+                      label np #dictionaryName [375,65 431x50] "English-Greek"
+                      button dp #downloadButton [806,0 364x180] "15.5MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 25,006 words; EL: 102,259 words; 16.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,8206 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_haiti.png
+                      label np #dictionaryName [375,65 455x50] "English-Haitian Creole"
+                      button dp #downloadButton [830,0 340x180] "0.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 1,090 words; HT: 2,342 words; 0.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,8438 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_hawaii.png
+                      label np #dictionaryName [375,65 455x50] "English-Hawaiian"
+                      button dp #downloadButton [830,0 340x180] "0.8MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 1,565 words; haw: 3,543 words; 0.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,8670 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_israel.png
+                      label np #dictionaryName [375,65 455x50] "English-Hebrew"
+                      button dp #downloadButton [830,0 340x180] "7.2MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 11,639 words; HE: 23,472 words; 7.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,8902 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=hindi.png
+                      label np #dictionaryName [375,65 455x50] "English-Hindi"
+                      button dp #downloadButton [830,0 340x180] "7.1MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 11,127 words; HI: 37,418 words; 7.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,9134 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_hungary.png
+                      label np #dictionaryName [375,65 431x50] "English-Hungarian"
+                      button dp #downloadButton [806,0 364x180] "15.5MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 23,282 words; HU: 93,757 words; 16.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,9366 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_iceland.png
+                      label np #dictionaryName [375,65 455x50] "English-Icelandic"
+                      button dp #downloadButton [830,0 340x180] "5.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 9,808 words; IS: 30,169 words; 5.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,9598 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_indonesia.png
+                      label np #dictionaryName [375,65 455x50] "English-Indonesian"
+                      button dp #downloadButton [830,0 340x180] "7.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 10,309 words; ID: 32,667 words; 7.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,9830 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_ireland.png
+                      label np #dictionaryName [375,65 455x50] "English-Irish"
+                      button dp #downloadButton [830,0 340x180] "9.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 16,026 words; GA: 43,086 words; 9.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,10062 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                      label np #dictionaryName [375,65 431x50] "English-Italian"
+                      button dp #downloadButton [806,0 364x180] "48.4MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 48,314 words; IT: 590,002 words; 50.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,10294 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_japan.png
+                      label np #dictionaryName [375,65 431x50] "English-Japanese"
+                      button dp #downloadButton [806,0 364x180] "35.4MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 26,093 words; JA: 183,853 words; 36.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,10526 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_south_korea.png
+                      label np #dictionaryName [375,65 431x50] "English-Korean"
+                      button dp #downloadButton [806,0 364x180] "14.3MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 17,554 words; KO: 62,157 words; 14.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,10758 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "KU" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Kurdish"
+                      button dp #downloadButton [830,0 340x180] "1.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 4,490 words; KU: 14,059 words; 1.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,10990 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_laos.png
+                      label np #dictionaryName [375,65 455x50] "English-Lao"
+                      button dp #downloadButton [830,0 340x180] "0.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 0 words; LO: 2,265 words; 0.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,11222 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "LA" bg=#fff3edf7
+                      label np #dictionaryName [375,65 431x50] "English-Latin"
+                      button dp #downloadButton [806,0 364x180] "58.9MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 14,493 words; LA: 841,260 words; 62.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,11454 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_latvia.png
+                      label np #dictionaryName [375,65 431x50] "English-Latvian"
+                      button dp #downloadButton [806,0 364x180] "10.0MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 8,886 words; LV: 129,985 words; 10.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,11686 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_lithuania.png
+                      label np #dictionaryName [375,65 455x50] "English-Lithuanian"
+                      button dp #downloadButton [830,0 340x180] "3.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 8,449 words; LT: 33,499 words; 4.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,11918 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "NDS" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Low German"
+                      button dp #downloadButton [830,0 340x180] "0.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 1,080 words; nds: 4,119 words; 0.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,12150 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_luxembourg.png
+                      label np #dictionaryName [375,65 455x50] "English-Luxembourgish"
+                      button dp #downloadButton [830,0 340x180] "1.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 2,098 words; LB: 8,908 words; 1.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,12382 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_macedonia.png
+                      label np #dictionaryName [375,65 455x50] "English-Macedonian"
+                      button dp #downloadButton [830,0 340x180] "8.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 13,342 words; MK: 76,593 words; 9.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,12614 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_malaysia.png
+                      label np #dictionaryName [375,65 455x50] "English-Malay"
+                      button dp #downloadButton [830,0 340x180] "4.2MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 10,005 words; MS: 24,519 words; 4.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,12846 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "ML" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Malayalam"
+                      button dp #downloadButton [830,0 340x180] "2.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 3,689 words; ML: 12,066 words; 2.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,13078 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_peoples_republic_of_china.png
+                      label np #dictionaryName [375,65 455x50] "English-Mandarin"
+                      button dp #downloadButton [830,0 340x180] "9.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 30,023 words; cmn: 132,853 words; 10.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,13310 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_isle_of_man.png
+                      label np #dictionaryName [375,65 455x50] "English-Manx"
+                      button dp #downloadButton [830,0 340x180] "0.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 3,367 words; GV: 5,126 words; 0.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,13542 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_new_zealand.png
+                      label np #dictionaryName [375,65 455x50] "English-Maori"
+                      button dp #downloadButton [830,0 340x180] "1.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 12,412 words; MI: 13,978 words; 1.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,13774 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "MR" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Marathi"
+                      button dp #downloadButton [830,0 340x180] "1.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 5,937 words; MR: 10,085 words; 1.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,14006 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_mongolia.png
+                      label np #dictionaryName [375,65 455x50] "English-Mongolian"
+                      button dp #downloadButton [830,0 340x180] "1.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 5,100 words; MN: 9,360 words; 1.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,14238 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_nepal.png
+                      label np #dictionaryName [375,65 455x50] "English-Nepali"
+                      button dp #downloadButton [830,0 340x180] "0.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 1,293 words; NE: 3,151 words; 0.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,14470 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_norway.png
+                      label np #dictionaryName [375,65 431x50] "English-Norwegian"
+                      button dp #downloadButton [806,0 364x180] "14.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 16,273 words; NO: 110,312 words; 14.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,14702 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "PDC" bg=#fff3edf7
+                      label np #dictionaryName [375,40 455x99] "English-Pennsylvania German"
+                      button dp #downloadButton [830,0 340x180] "0.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 188 words; pdc: 2,359 words; 0.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,14934 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_iran.png
+                      label np #dictionaryName [375,65 455x50] "English-Persian"
+                      button dp #downloadButton [830,0 340x180] "7.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 12,280 words; FA: 26,404 words; 8.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,15166 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_poland.png
+                      label np #dictionaryName [375,65 431x50] "English-Polish"
+                      button dp #downloadButton [806,0 364x180] "32.3MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 35,511 words; PL: 174,161 words; 33.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,15398 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_portugal.png
+                      label np #dictionaryName [375,65 431x50] "English-Portuguese"
+                      button dp #downloadButton [806,0 364x180] "32.5MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 38,368 words; PT: 393,128 words; 33.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,15630 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "PA" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Punjabi"
+                      button dp #downloadButton [830,0 340x180] "2.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 1,936 words; PA: 9,437 words; 2.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,15862 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_romania.png
+                      label np #dictionaryName [375,65 431x50] "English-Romanian"
+                      button dp #downloadButton [806,0 364x180] "16.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 19,237 words; RO: 131,688 words; 16.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,16094 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "ROM" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Romany"
+                      button dp #downloadButton [830,0 340x180] "3.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 19,251 words; rom: 43,072 words; 3.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,16326 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_russia.png
+                      label np #dictionaryName [375,65 431x50] "English-Russian"
+                      button dp #downloadButton [806,0 364x180] "54.9MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 40,101 words; RU: 478,710 words; 57.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,16558 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "SA" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Sanskrit"
+                      button dp #downloadButton [830,0 340x180] "5.1MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 3,004 words; SA: 12,023 words; 5.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,16790 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_scotland.png
+                      label np #dictionaryName [375,65 455x50] "English-Scottish Gaelic"
+                      button dp #downloadButton [830,0 340x180] "3.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 6,608 words; GD: 17,617 words; 3.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,17022 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "SH" bg=#fff3edf7
+                      label np #dictionaryName [375,40 431x99] "English-Serbo-Croatian"
+                      button dp #downloadButton [806,0 364x180] "14.0MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 13,575 words; SH: 93,150 words; 14.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,17254 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "SCN" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Sicilian"
+                      button dp #downloadButton [830,0 340x180] "0.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 2,389 words; scn: 6,036 words; 0.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,17486 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_slovakia.png
+                      label np #dictionaryName [375,65 455x50] "English-Slovak"
+                      button dp #downloadButton [830,0 340x180] "3.1MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 10,661 words; SK: 25,236 words; 3.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,17718 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_slovenia.png
+                      label np #dictionaryName [375,65 455x50] "English-Slovenian"
+                      button dp #downloadButton [830,0 340x180] "2.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 8,446 words; SL: 15,446 words; 2.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,17950 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_somalia.png
+                      label np #dictionaryName [375,65 455x50] "English-Somali"
+                      button dp #downloadButton [830,0 340x180] "0.2MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 553 words; SO: 1,364 words; 0.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,18182 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                      label np #dictionaryName [375,65 431x50] "English-Spanish"
+                      button dp #downloadButton [806,0 364x180] "52.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 41,125 words; ES: 766,265 words; 54.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,18414 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "SW" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Swahili"
+                      button dp #downloadButton [830,0 340x180] "2.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 4,384 words; SW: 18,905 words; 2.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,18646 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_sweden.png
+                      label np #dictionaryName [375,65 431x50] "English-Swedish"
+                      button dp #downloadButton [806,0 364x180] "28.6MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 26,407 words; SV: 310,430 words; 29.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,18878 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "TL" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Tagalog"
+                      button dp #downloadButton [830,0 340x180] "7.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 8,496 words; TL: 33,696 words; 7.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,19110 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_tajikistan.png
+                      label np #dictionaryName [375,65 455x50] "English-Tajik"
+                      button dp #downloadButton [830,0 340x180] "0.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 4,644 words; TG: 7,439 words; 0.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,19342 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "TA" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Tamil"
+                      button dp #downloadButton [830,0 340x180] "2.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 3,775 words; TA: 11,484 words; 3.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,19574 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_thailand.png
+                      label np #dictionaryName [375,65 455x50] "English-Thai"
+                      button dp #downloadButton [830,0 340x180] "7.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 9,933 words; TH: 22,727 words; 7.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,19806 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "BO" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Tibetan"
+                      button dp #downloadButton [830,0 340x180] "0.8MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 2,166 words; BO: 3,443 words; 0.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,20038 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_turkey.png
+                      label np #dictionaryName [375,65 431x50] "English-Turkish"
+                      button dp #downloadButton [806,0 364x180] "11.8MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 19,360 words; TR: 55,700 words; 12.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,20270 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_ukraine.png
+                      label np #dictionaryName [375,65 431x50] "English-Ukrainian"
+                      button dp #downloadButton [806,0 364x180] "12.7MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 18,684 words; UK: 76,699 words; 13.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,20502 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "UR" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Urdu"
+                      button dp #downloadButton [830,0 340x180] "3.1MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 5,310 words; UR: 13,078 words; 3.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,20734 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_vietnam.png
+                      label np #dictionaryName [375,65 431x50] "English-Vietnamese"
+                      button dp #downloadButton [806,0 364x180] "11.8MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 10,916 words; VI: 42,314 words; 12.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,20966 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "YI" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Yiddish"
+                      button dp #downloadButton [830,0 340x180] "2.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 5,241 words; YI: 12,981 words; 2.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,21198 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_the_united_kingdom.png
+                        button dp [180,0 180x120] "ZU" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "English-Zulu"
+                      button dp #downloadButton [830,0 340x180] "0.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "EN: 649 words; ZU: 3,438 words; 0.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,21430 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=arabic.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                      label np #dictionaryName [375,65 455x50] "Arabic-Spanish"
+                      button dp #downloadButton [830,0 340x180] "1.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "AR: 16,796 words; ES: 24,565 words; 1.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,21662 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=arabic.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_turkey.png
+                      label np #dictionaryName [375,65 455x50] "Arabic-Turkish"
+                      button dp #downloadButton [830,0 340x180] "1.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "AR: 13,050 words; TR: 12,661 words; 1.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,21894 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=arabic.png
+                      label np #dictionaryName [375,65 455x50] "French-Arabic"
+                      button dp #downloadButton [830,0 340x180] "3.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 18,113 words; AR: 36,008 words; 3.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,22126 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_bulgaria.png
+                      label np #dictionaryName [375,65 455x50] "French-Bulgarian"
+                      button dp #downloadButton [830,0 340x180] "8.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 24,525 words; BG: 179,559 words; 9.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,22358 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_peoples_republic_of_china.png
+                      label np #dictionaryName [375,65 455x50] "French-Chinese"
+                      button dp #downloadButton [830,0 340x180] "3.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 502 words; ZH: 30,100 words; 3.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,22590 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_czech_republic.png
+                      label np #dictionaryName [375,65 455x50] "French-Czech"
+                      button dp #downloadButton [830,0 340x180] "7.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 24,576 words; CS: 60,102 words; 7.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,22822 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_netherlands.png
+                      label np #dictionaryName [375,65 455x50] "French-Dutch"
+                      button dp #downloadButton [830,0 340x180] "6.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 27,500 words; NL: 62,238 words; 7.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,23054 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_esperanto.png
+                      label np #dictionaryName [375,65 431x50] "French-Esperanto"
+                      button dp #downloadButton [806,0 364x180] "10.2MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 19,613 words; EO: 161,152 words; 10.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,23286 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_greece.png
+                      label np #dictionaryName [375,65 455x50] "French-Greek"
+                      button dp #downloadButton [830,0 340x180] "3.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 23,672 words; EL: 27,733 words; 3.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,23518 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_iceland.png
+                      label np #dictionaryName [375,65 455x50] "French-Icelandic"
+                      button dp #downloadButton [830,0 340x180] "1.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 13,131 words; IS: 26,728 words; 1.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,23750 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                      label np #dictionaryName [375,65 431x50] "French-Italian"
+                      button dp #downloadButton [806,0 364x180] "57.0MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 54,100 words; IT: 1,204,941 words; 58.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,23982 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_japan.png
+                      label np #dictionaryName [375,65 455x50] "French-Japanese"
+                      button dp #downloadButton [830,0 340x180] "6.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 24,959 words; JA: 60,120 words; 6.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,24214 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        button dp [180,0 180x120] "LA" bg=#fff3edf7
+                      label np #dictionaryName [375,65 431x50] "French-Latin"
+                      button dp #downloadButton [806,0 364x180] "10.5MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 15,012 words; LA: 108,653 words; 10.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,24446 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_portugal.png
+                      label np #dictionaryName [375,65 431x50] "French-Portuguese"
+                      button dp #downloadButton [806,0 364x180] "20.5MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 33,890 words; PT: 275,810 words; 21.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,24678 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_russia.png
+                      label np #dictionaryName [375,65 431x50] "French-Russian"
+                      button dp #downloadButton [806,0 364x180] "18.1MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 34,725 words; RU: 254,089 words; 18.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,24910 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                      label np #dictionaryName [375,65 431x50] "French-Spanish"
+                      button dp #downloadButton [806,0 364x180] "21.0MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 36,631 words; ES: 238,992 words; 21.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,25142 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_sweden.png
+                      label np #dictionaryName [375,65 455x50] "French-Swedish"
+                      button dp #downloadButton [830,0 340x180] "4.8MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 27,270 words; SV: 65,045 words; 5.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,25374 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_ukraine.png
+                      label np #dictionaryName [375,65 455x50] "French-Ukrainian"
+                      button dp #downloadButton [830,0 340x180] "8.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "FR: 20,100 words; UK: 120,407 words; 8.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,25606 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_catalonia.png
+                      label np #dictionaryName [375,65 455x50] "German-Catalan"
+                      button dp #downloadButton [830,0 340x180] "1.8MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 41,744 words; CA: 23,172 words; 2.0MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,25838 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_czech_republic.png
+                      label np #dictionaryName [375,65 455x50] "German-Czech"
+                      button dp #downloadButton [830,0 340x180] "2.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 41,272 words; CS: 27,214 words; 2.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,26070 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_netherlands.png
+                      label np #dictionaryName [375,65 455x50] "German-Dutch"
+                      button dp #downloadButton [830,0 340x180] "2.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 49,502 words; NL: 37,843 words; 2.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,26302 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_esperanto.png
+                      label np #dictionaryName [375,65 455x50] "German-Esperanto"
+                      button dp #downloadButton [830,0 340x180] "1.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 30,861 words; EO: 20,149 words; 1.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,26534 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_france.png
+                      label np #dictionaryName [375,65 431x50] "German-French"
+                      button dp #downloadButton [806,0 364x180] "64.3MB"
+                        image [220,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 517,421 words; FR: 37,159 words; 65.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,26766 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_hungary.png
+                      label np #dictionaryName [375,65 455x50] "German-Hungarian"
+                      button dp #downloadButton [830,0 340x180] "2.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 43,835 words; HU: 36,323 words; 2.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,26998 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                      label np #dictionaryName [375,65 455x50] "German-Italian"
+                      button dp #downloadButton [830,0 340x180] "3.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 58,122 words; IT: 33,379 words; 3.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,27230 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_japan.png
+                      label np #dictionaryName [375,65 455x50] "German-Japanese"
+                      button dp #downloadButton [830,0 340x180] "4.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 42,041 words; JA: 42,089 words; 4.3MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,27462 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        button dp [180,0 180x120] "LA" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "German-Latin"
+                      button dp #downloadButton [830,0 340x180] "1.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 22,366 words; LA: 15,464 words; 1.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,27694 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_peoples_republic_of_china.png
+                      label np #dictionaryName [375,65 455x50] "German-Mandarin"
+                      button dp #downloadButton [830,0 340x180] "3.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 46,053 words; cmn: 45,880 words; 4.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,27926 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_poland.png
+                      label np #dictionaryName [375,65 455x50] "German-Polish"
+                      button dp #downloadButton [830,0 340x180] "2.9MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 55,113 words; PL: 39,622 words; 3.1MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,28158 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_portugal.png
+                      label np #dictionaryName [375,65 455x50] "German-Portuguese"
+                      button dp #downloadButton [830,0 340x180] "2.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 54,853 words; PT: 33,736 words; 2.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,28390 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_romania.png
+                      label np #dictionaryName [375,65 455x50] "German-Romanian"
+                      button dp #downloadButton [830,0 340x180] "1.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 35,656 words; RO: 21,252 words; 1.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,28622 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_russia.png
+                      label np #dictionaryName [375,65 455x50] "German-Russian"
+                      button dp #downloadButton [830,0 340x180] "4.2MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 60,611 words; RU: 49,600 words; 4.5MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,28854 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                      label np #dictionaryName [375,65 455x50] "German-Spanish"
+                      button dp #downloadButton [830,0 340x180] "3.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 60,216 words; ES: 45,993 words; 3.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,29086 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_sweden.png
+                      label np #dictionaryName [375,65 455x50] "German-Swedish"
+                      button dp #downloadButton [830,0 340x180] "2.5MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 50,221 words; SV: 38,114 words; 2.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,29318 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_germany.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_thailand.png
+                      label np #dictionaryName [375,65 455x50] "German-Thai"
+                      button dp #downloadButton [830,0 340x180] "1.1MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "DE: 17,864 words; TH: 13,126 words; 1.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,29550 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_the_netherlands.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Dutch"
+                      button dp #downloadButton [830,0 340x180] "1.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 25,955 words; NL: 32,118 words; 1.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,29782 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_greece.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Greek"
+                      button dp #downloadButton [830,0 340x180] "1.8MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 22,807 words; EL: 25,285 words; 1.9MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,30014 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_hungary.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Hungarian"
+                      button dp #downloadButton [830,0 340x180] "1.7MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 23,873 words; HU: 30,868 words; 1.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,30246 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_japan.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Japanese"
+                      button dp #downloadButton [830,0 340x180] "3.4MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 22,998 words; JA: 36,310 words; 3.7MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,30478 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        button dp [180,0 180x120] "LA" bg=#fff3edf7
+                      label np #dictionaryName [375,65 455x50] "Italian-Latin"
+                      button dp #downloadButton [830,0 340x180] "6.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 15,399 words; LA: 99,620 words; 6.4MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,30710 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_latvia.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Latvian"
+                      button dp #downloadButton [830,0 340x180] "0.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 11,059 words; LV: 10,861 words; 0.6MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,30942 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_poland.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Polish"
+                      button dp #downloadButton [830,0 340x180] "2.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 29,315 words; PL: 33,934 words; 2.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,31174 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_russia.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Russian"
+                      button dp #downloadButton [830,0 340x180] "3.0MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 31,431 words; RU: 43,384 words; 3.2MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,31406 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Spanish"
+                      button dp #downloadButton [830,0 340x180] "2.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 34,421 words; ES: 45,211 words; 2.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,31638 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_italy.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_sweden.png
+                      label np #dictionaryName [375,65 455x50] "Italian-Swedish"
+                      button dp #downloadButton [830,0 340x180] "1.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "IT: 25,987 words; SV: 30,651 words; 1.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,31870 1170x232]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_catalonia.png
+                      label np #dictionaryName [375,65 455x50] "Spanish-Catalan"
+                      button dp #downloadButton [830,0 340x180] "1.6MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "ES: 35,843 words; CA: 24,819 words; 1.8MB"
+                  view View [0,230 1170x2] bg=#1f000000
+                view FrameLayout [0,32102 1170x230]
+                  view LinearLayout [0,0 1170x230]
+                    view LinearLayout [0,0 1170x180]
+                      view LinearLayout #dictionaryLauncherButtons [0,0 375x120]
+                        image e4 [0,0 180x120] bg=#fff3edf7 img=flag_of_spain.png
+                        image e4 [180,0 180x120] bg=#fff3edf7 img=flag_of_portugal.png
+                      label np #dictionaryName [375,65 455x50] "Spanish-Portuguese"
+                      button dp #downloadButton [830,0 340x180] "2.3MB"
+                        image [196,42 96x96] img=ic_action_download.png
+                    label np #dictionaryDetails [0,180 1170x50] "ES: 44,430 words; PT: 35,524 words; 2.6MB"
+
+# drawn (screen position and size)
+image [60,60 72x72]
+image [144,24 792x144]
+text 'Search Text' [156,74 285x54]
+text 'Dictionaries on device' [30,219 415x42]
+text 'Downloadable dictionaries' [30,331 500x42]
+text 'Show' [1022,378 105x42]
+image [12,531 156x78]
+text 'English' [195,572 139x42]
+text '245.2MB' [830,572 173x42]
+image [1026,552 96x96]
+text 'EN: 1,405,968 words; 247.0MB' [0,687 574x42]
+image [18,754 144x96]
+text 'French' [195,804 129x42]
+text '261.2MB' [830,804 173x42]
+image [1026,784 96x96]
+text 'FR: 2,011,549 words; 264.0MB' [0,919 568x42]
+image [12,987 156x95]
+text 'German' [195,1036 149x42]
+text '144.3MB' [830,1036 173x42]
+image [1026,1016 96x96]
+text 'DE: 1,001,681 words; 145.6MB' [0,1151 571x42]
+image [18,1218 144x96]
+text 'Italian' [195,1268 118x42]
+text '32.5MB' [854,1268 149x42]
+image [1026,1248 96x96]
+text 'IT: 383,309 words; 33.1MB' [0,1383 500x42]
+image [18,1450 144x96]
+text 'Portuguese' [195,1500 217x42]
+text '31.4MB' [854,1500 149x42]
+image [1026,1480 96x96]
+text 'PT: 374,577 words; 32.0MB' [0,1615 514x42]
+image [18,1682 144x96]
+text 'Spanish' [195,1732 153x42]
+text '44.2MB' [854,1732 149x42]
+image [1026,1712 96x96]
+text 'ES: 834,522 words; 45.4MB' [0,1847 512x42]
+image [12,1923 156x78]
+image [198,1914 144x96]
+text 'English-Afrikaans' [375,1964 331x42]
+text '1.7MB' [878,1964 125x42]
+image [1026,1944 96x96]
+text 'EN: 5,188 words; AF: 13,169 wo' [0,2079 790x42]
+image [12,2155 156x78]
+image [203,2146 135x96]
+text 'English-Albanian' [375,2196 317x42]
+text '3.5MB' [878,2196 125x42]
+image [1026,2176 96x96]
+text 'EN: 6,739 words; SQ: 23,173 wo' [0,2311 794x42]
+image [12,2387 156x78]
+text 'GRC' [229,2398 82x42]
+text 'English-Ancient Greek' [375,2428 413x42]
+text '11.6MB' [854,2428 149x42]
+image [1026,2408 96x96]
+text 'EN: 7,868 words; grc: 51,905 w' [0,2543 824x42]
+image [12,2619 156x78]
+image [192,2624 156x69]
+text 'English-Arabic' [375,2660 272x42]
+text '16.4MB' [854,2660 149x42]
+image [1026,2640 96x96]
+text 'EN: 16,582 words; AR: 82,224 w' [0,2775 840x42]
+image [12,2851 156x78]
+image [192,2851 156x78]
+text 'English-Armenian' [375,2892 334x42]
+text '8.3MB' [878,2892 125x42]
+image [1026,2872 96x96]
+text 'EN: 14,682 words; HY: 31,334 w' [0,3007 818x42]
+image [12,3083 156x78]
+image [192,3083 156x78]
+text 'English-Azerbaijani' [375,3124 360x42]
+text '0.0MB' [878,3124 125x42]
+image [1026,3104 96x96]
+text 'EN: 17 words; AZ: 17 words; 0.' [0,3239 655x42]
+image [12,3315 156x78]
+text 'BN' [242,3326 56x42]
+text 'English-Bangla' [375,3356 280x42]
+text '2.9MB' [878,3356 125x42]
+image [1026,3336 96x96]
+text 'EN: 5,210 words; BN: 12,462 wo' [0,3471 795x42]
+image [12,3547 156x78]
+image [192,3542 156x87]
+text 'English-Basque' [375,3588 291x42]
+text '1.6MB' [878,3588 125x42]
+image [1026,3568 96x96]
+text 'EN: 4,439 words; EU: 13,010 wo' [0,3703 792x42]
+image [12,3779 156x78]
+image [192,3779 156x78]
+text 'English-Belarusian' [375,3820 349x42]
+text '3.6MB' [878,3820 125x42]
+image [1026,3800 96x96]
+text 'EN: 11,674 words; BE: 25,517 w' [0,3935 813x42]
+image [12,4011 156x78]
+text 'BR' [244,4022 52x42]
+text 'English-Breton' [375,4052 275x42]
+text '0.5MB' [878,4052 125x42]
+image [1026,4032 96x96]
+text 'EN: 2,491 words; BR: 4,017 wor' [0,4167 766x42]
+image [12,4243 156x78]
+image [192,4235 156x95]
+text 'English-Bulgarian' [375,4284 329x42]
+text '9.6MB' [878,4284 125x42]
+image [1026,4264 96x96]
+text 'EN: 26,667 words; BG: 77,786 w' [0,4399 841x42]
+image [12,4475 156x78]
+image [198,4466 144x96]
+text 'English-Cantonese' [375,4516 354x42]
+text '1.3MB' [878,4516 125x42]
+image [1026,4496 96x96]
+text 'EN: 5,512 words; yue: 13,854 w' [0,4631 806x42]
+image [12,4707 156x78]
+image [198,4698 144x96]
+text 'English-Catalan' [375,4748 296x42]
+text '14.3MB' [854,4748 149x42]
+image [1026,4728 96x96]
+text 'EN: 24,737 words; CA: 195,850 ' [0,4863 866x42]
+image [12,4939 156x78]
+image [198,4930 144x96]
+text 'English-Chinese' [375,4980 303x42]
+text '58.6MB' [854,4980 149x42]
+image [1026,4960 96x96]
+text 'EN: 30,621 words; ZH: 310,772 ' [0,5095 867x42]
+image [12,5171 156x78]
+text 'CU' [243,5182 55x42]
+text 'English-Church Slavic' [375,5212 407x42]
+text '1.5MB' [878,5212 125x42]
+image [1026,5192 96x96]
+text 'EN: 4,507 words; cu: 11,470 wo' [0,5327 786x42]
+image [12,5403 156x78]
+image [192,5395 156x95]
+text 'English-ci' [375,5444 184x42]
+text '5.2MB' [878,5444 125x42]
+image [1026,5424 96x96]
+text 'EN: 8,853 words; CI: 28,590 wo' [0,5559 779x42]
+image [12,5635 156x78]
+image [198,5626 144x96]
+text 'English-Czech' [375,5676 266x42]
+text '11.7MB' [854,5676 149x42]
+image [1026,5656 96x96]
+text 'EN: 23,348 words; CS: 76,554 w' [0,5791 840x42]
+image [12,5867 156x78]
+image [207,5858 127x96]
+text 'English-Danish' [375,5908 282x42]
+text '8.7MB' [878,5908 125x42]
+image [1026,5888 96x96]
+text 'EN: 16,908 words; DA: 63,584 w' [0,6023 818x42]
+image [12,6099 156x78]
+image [198,6090 144x96]
+text 'English-Dutch' [375,6140 263x42]
+text '22.2MB' [854,6140 149x42]
+image [1026,6120 96x96]
+text 'EN: 26,131 words; NL: 150,176 ' [0,6255 864x42]
+image [12,6331 156x78]
+image [198,6322 144x96]
+text 'English-Esperanto' [375,6372 343x42]
+text '10.2MB' [854,6372 149x42]
+image [1026,6352 96x96]
+text 'EN: 18,040 words; EO: 140,133 ' [0,6487 864x42]
+image [12,6563 156x78]
+image [195,6554 151x96]
+text 'English-Estonian' [375,6604 318x42]
+text '2.9MB' [878,6604 125x42]
+image [1026,6584 96x96]
+text 'EN: 9,538 words; ET: 21,168 wo' [0,6719 789x42]
+image [12,6795 156x78]
+text 'FO' [244,6806 52x42]
+text 'English-Faroese' [375,6836 301x42]
+text '1.7MB' [878,6836 125x42]
+image [1026,6816 96x96]
+text 'EN: 4,092 words; FO: 12,950 wo' [0,6951 791x42]
+image [12,7027 156x78]
+image [192,7019 156x95]
+text 'English-Finnish' [375,7068 290x42]
+text '39.5MB' [854,7068 149x42]
+image [1026,7048 96x96]
+text 'EN: 42,196 words; FI: 264,648 ' [0,7183 847x42]
+image [12,7259 156x78]
+image [198,7250 144x96]
+text 'English-French' [375,7300 280x42]
+text '59.6MB' [854,7300 149x42]
+image [1026,7280 96x96]
+text 'EN: 194,968 words; FR: 405,799' [0,7415 884x42]
+image [12,7491 156x78]
+image [198,7482 144x96]
+text 'English-Galician' [375,7532 303x42]
+text '13.1MB' [854,7532 149x42]
+image [1026,7512 96x96]
+text 'EN: 15,297 words; GL: 209,994 ' [0,7647 862x42]
+image [12,7723 156x78]
+image [198,7714 144x96]
+text 'English-Georgian' [375,7764 321x42]
+text '4.9MB' [878,7764 125x42]
+image [1026,7744 96x96]
+text 'EN: 14,061 words; KA: 30,968 w' [0,7879 817x42]
+image [12,7955 156x78]
+image [192,7947 156x95]
+text 'English-German' [375,7996 300x42]
+text '51.2MB' [854,7996 149x42]
+image [1026,7976 96x96]
+text 'EN: 89,183 words; DE: 387,779 ' [0,8111 863x42]
+image [12,8187 156x78]
+image [198,8178 144x96]
+text 'English-Greek' [375,8228 258x42]
+text '15.5MB' [854,8228 149x42]
+image [1026,8208 96x96]
+text 'EN: 25,006 words; EL: 102,259 ' [0,8343 858x42]
+image [12,8419 156x78]
+image [192,8411 156x95]
+text 'English-Haitian Creole' [375,8460 416x42]
+text '0.4MB' [878,8460 125x42]
+image [1026,8440 96x96]
+text 'EN: 1,090 words; HT: 2,342 wor' [0,8575 770x42]
+image [12,8651 156x78]
+image [192,8651 156x78]
+text 'English-Hawaiian' [375,8692 327x42]
+text '0.8MB' [878,8692 125x42]
+image [1026,8672 96x96]
+text 'EN: 1,565 words; haw: 3,543 wo' [0,8807 795x42]
+image [12,8883 156x78]
+image [204,8874 132x96]
+text 'English-Hebrew' [375,8924 294x42]
+text '7.2MB' [878,8924 125x42]
+image [1026,8904 96x96]
+text 'EN: 11,639 words; HE: 23,472 w' [0,9039 817x42]
+image [12,9115 156x78]
+image [192,9111 156x85]
+text 'English-Hindi' [375,9156 250x42]
+text '7.1MB' [878,9156 125x42]
+image [1026,9136 96x96]
+text 'EN: 11,127 words; HI: 37,418 w' [0,9271 805x42]
+image [12,9347 156x78]
+image [192,9347 156x78]
+text 'English-Hungarian' [375,9388 347x42]
+text '15.5MB' [854,9388 149x42]
+image [1026,9368 96x96]
+text 'EN: 23,282 words; HU: 93,757 w' [0,9503 845x42]
+image [12,9579 156x78]
+image [204,9570 132x96]
+text 'English-Icelandic' [375,9620 321x42]
+text '5.0MB' [878,9620 125x42]
+image [1026,9600 96x96]
+text 'EN: 9,808 words; IS: 30,169 wo' [0,9735 777x42]
+image [12,9811 156x78]
+image [198,9802 144x96]
+text 'English-Indonesian' [375,9852 361x42]
+text '7.4MB' [878,9852 125x42]
+image [1026,9832 96x96]
+text 'EN: 10,309 words; ID: 32,667 w' [0,9967 803x42]
+image [12,10043 156x78]
+image [192,10043 156x78]
+text 'English-Irish' [375,10084 234x42]
+text '9.5MB' [878,10084 125x42]
+image [1026,10064 96x96]
+text 'EN: 16,026 words; GA: 43,086 w' [0,10199 819x42]
+image [12,10275 156x78]
+image [198,10266 144x96]
+text 'English-Italian' [375,10316 269x42]
+text '48.4MB' [854,10316 149x42]
+image [1026,10296 96x96]
+text 'EN: 48,314 words; IT: 590,002 ' [0,10431 849x42]
+image [12,10507 156x78]
+image [198,10498 144x96]
+text 'English-Japanese' [375,10548 334x42]
+text '35.4MB' [854,10548 149x42]
+image [1026,10528 96x96]
+text 'EN: 26,093 words; JA: 183,853 ' [0,10663 862x42]
+image [12,10739 156x78]
+image [198,10730 144x96]
+text 'English-Korean' [375,10780 284x42]
+text '14.3MB' [854,10780 149x42]
+image [1026,10760 96x96]
+text 'EN: 17,554 words; KO: 62,157 w' [0,10895 842x42]
+image [12,10971 156x78]
+text 'KU' [243,10982 54x42]
+text 'English-Kurdish' [375,11012 296x42]
+text '1.4MB' [878,11012 125x42]
+image [1026,10992 96x96]
+text 'EN: 4,490 words; KU: 14,059 wo' [0,11127 794x42]
+image [12,11203 156x78]
+image [198,11194 144x96]
+text 'English-Lao' [375,11244 220x42]
+text '0.3MB' [878,11244 125x42]
+image [1026,11224 96x96]
+text 'EN: 0 words; LO: 2,265 words; ' [0,11359 685x42]
+image [12,11435 156x78]
+text 'LA' [245,11446 50x42]
+text 'English-Latin' [375,11476 246x42]
+text '58.9MB' [854,11476 149x42]
+image [1026,11456 96x96]
+text 'EN: 14,493 words; LA: 841,260 ' [0,11591 861x42]
+image [12,11667 156x78]
+image [192,11667 156x78]
+text 'English-Latvian' [375,11708 289x42]
+text '10.0MB' [854,11708 149x42]
+image [1026,11688 96x96]
+text 'EN: 8,886 words; LV: 129,985 w' [0,11823 837x42]
+image [12,11899 156x78]
+image [192,11891 156x95]
+text 'English-Lithuanian' [375,11940 352x42]
+text '3.9MB' [878,11940 125x42]
+image [1026,11920 96x96]
+text 'EN: 8,449 words; LT: 33,499 wo' [0,12055 787x42]
+image [12,12131 156x78]
+text 'NDS' [229,12142 83x42]
+text 'English-Low German' [375,12172 388x42]
+text '0.6MB' [878,12172 125x42]
+image [1026,12152 96x96]
+text 'EN: 1,080 words; nds: 4,119 wo' [0,12287 786x42]
+image [12,12363 156x78]
+image [192,12355 156x95]
+text 'English-Luxembourgish' [375,12404 445x42]
+text '1.5MB' [878,12404 125x42]
+image [1026,12384 96x96]
+text 'EN: 2,098 words; LB: 8,908 wor' [0,12519 763x42]
+image [12,12595 156x78]
+image [192,12595 156x78]
+text 'English-Macedonian' [375,12636 384x42]
+text '8.9MB' [878,12636 125x42]
+image [1026,12616 96x96]
+text 'EN: 13,342 words; MK: 76,593 w' [0,12751 826x42]
+image [12,12827 156x78]
+image [192,12827 156x78]
+text 'English-Malay' [375,12868 263x42]
+text '4.2MB' [878,12868 125x42]
+image [1026,12848 96x96]
+text 'EN: 10,005 words; MS: 24,519 w' [0,12983 825x42]
+image [12,13059 156x78]
+text 'ML' [241,13070 59x42]
+text 'English-Malayalam' [375,13100 357x42]
+text '2.0MB' [878,13100 125x42]
+image [1026,13080 96x96]
+text 'EN: 3,689 words; ML: 12,066 wo' [0,13215 798x42]
+image [12,13291 156x78]
+image [198,13282 144x96]
+text 'English-Mandarin' [375,13332 330x42]
+text '9.6MB' [878,13332 125x42]
+image [1026,13312 96x96]
+text 'EN: 30,023 words; cmn: 132,853' [0,13447 896x42]
+image [12,13523 156x78]
+image [192,13523 156x78]
+text 'English-Manx' [375,13564 255x42]
+text '0.9MB' [878,13564 125x42]
+image [1026,13544 96x96]
+text 'EN: 3,367 words; GV: 5,126 wor' [0,13679 771x42]
+image [12,13755 156x78]
+image [192,13755 156x78]
+text 'English-Maori' [375,13796 259x42]
+text '1.7MB' [878,13796 125x42]
+image [1026,13776 96x96]
+text 'EN: 12,412 words; MI: 13,978 w' [0,13911 812x42]
+image [12,13987 156x78]
+text 'MR' [239,13998 63x42]
+text 'English-Marathi' [375,14028 297x42]
+text '1.7MB' [878,14028 125x42]
+image [1026,14008 96x96]
+text 'EN: 5,937 words; MR: 10,085 wo' [0,14143 801x42]
+image [12,14219 156x78]
+image [192,14219 156x78]
+text 'English-Mongolian' [375,14260 351x42]
+text '1.6MB' [878,14260 125x42]
+image [1026,14240 96x96]
+text 'EN: 5,100 words; MN: 9,360 wor' [0,14375 782x42]
+image [12,14451 156x78]
+image [231,14442 79x96]
+text 'English-Nepali' [375,14492 271x42]
+text '0.4MB' [878,14492 125x42]
+image [1026,14472 96x96]
+text 'EN: 1,293 words; NE: 3,151 wor' [0,14607 770x42]
+image [12,14683 156x78]
+image [204,14674 132x96]
+text 'English-Norwegian' [375,14724 355x42]
+text '14.2MB' [854,14724 149x42]
+image [1026,14704 96x96]
+text 'EN: 16,273 words; NO: 110,312 ' [0,14839 870x42]
+image [12,14915 156x78]
+text 'PDC' [230,14926 81x42]
+text 'English-Pennsylvania' [375,14931 400x42]
+text 'German' [375,14980 149x42]
+text '0.3MB' [878,14956 125x42]
+image [1026,14936 96x96]
+text 'EN: 188 words; pdc: 2,359 word' [0,15071 753x42]
+image [12,15147 156x78]
+image [192,15141 156x90]
+text 'English-Persian' [375,15188 293x42]
+text '7.9MB' [878,15188 125x42]
+image [1026,15168 96x96]
+text 'EN: 12,280 words; FA: 26,404 w' [0,15303 814x42]
+image [12,15379 156x78]
+image [193,15370 155x96]
+text 'English-Polish' [375,15420 268x42]
+text '32.3MB' [854,15420 149x42]
+image [1026,15400 96x96]
+text 'EN: 35,511 words; PL: 174,161 ' [0,15535 860x42]
+image [12,15611 156x78]
+image [198,15602 144x96]
+text 'English-Portuguese' [375,15652 368x42]
+text '32.5MB' [854,15652 149x42]
+image [1026,15632 96x96]
+text 'EN: 38,368 words; PT: 393,128 ' [0,15767 863x42]
+image [12,15843 156x78]
+text 'PA' [243,15854 55x42]
+text 'English-Punjabi' [375,15884 293x42]
+text '2.0MB' [878,15884 125x42]

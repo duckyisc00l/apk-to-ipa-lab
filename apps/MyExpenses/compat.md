@@ -1,0 +1,397 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 4074 calls, 69 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x2603
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x7
+- fixed  java/lang/Boolean.hashCode(Z)I  x101
+- fixed  java/lang/Byte.hashCode(B)I  x12
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x3
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x19
+- fixed  java/lang/Double.isFinite(D)Z  x2
+- fixed  java/lang/Integer.compareUnsigned(II)I  x10
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x174
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x2
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x30
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x711
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x1
+- fixed  java/lang/Math.floorDiv(II)I  x1
+- fixed  java/lang/Math.multiplyExact(II)I  x1
+- fixed  java/lang/Math.negateExact(J)J  x1
+- fixed  java/lang/Math.subtractExact(JJ)J  x1
+- fixed  java/lang/Math.toIntExact(J)I  x23
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x8
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x5
+- fixed  java/lang/reflect/AccessibleObject.getParameters()[Llab/j8/Parameter;  x1
+- fixed  java/lang/reflect/Constructor.getParameterCount()I  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x260
+- fixed  java/lang/reflect/Method.isDefault()Z  x2
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;[Llab/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x2
+- fixed  java/nio/channels/SocketChannel.getLocalAddress()Ljava/net/SocketAddress;  x2
+- fixed  java/nio/channels/SocketChannel.getRemoteAddress()Ljava/net/SocketAddress;  x2
+- fixed  java/nio/channels/SocketChannel.shutdownInput()Ljava/nio/channels/SocketChannel;  x7
+- fixed  java/nio/channels/SocketChannel.shutdownOutput()Ljava/nio/channels/SocketChannel;  x4
+- fixed  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x7
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.naturalOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/Date.from(Lorg/threeten/bp/Instant;)Ljava/util/Date;  x5
+- fixed  java/util/Date.toInstant()Lorg/threeten/bp/Instant;  x1
+- fixed  java/util/HashMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/List.replaceAll(Llab/j8/function/UnaryOperator;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x11
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x2
+- fixed  java/util/TimeZone.getTimeZone(Lorg/threeten/bp/ZoneId;)Ljava/util/TimeZone;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfPresent(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.keySet()Llab/j8/KeySetView;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x3
+- fixed  javax/crypto/spec/PBEParameterSpec.getParameterSpec()Ljava/security/spec/AlgorithmParameterSpec;  x1
+- fixed  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x2
+- fixed  javax/net/ssl/SSLParameters.getServerNames()Ljava/util/List;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x3
+- fixed  javax/net/ssl/SSLParameters.setServerNames(Ljava/util/List;)V  x1
+- fixed  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- fixed  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x3
+- fixed  javax/net/ssl/SSLSocket.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.asType(Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.invoke()Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invoke(Ljavax/net/ssl/SSLParameters;)[Ljava/lang/String;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invoke(Ljavax/net/ssl/SSLParameters;[Ljava/lang/String;)V  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact()V  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(J)J  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(J)V  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(JI)Ljava/nio/ByteBuffer;  x2
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(JLjava/lang/foreign/MemorySegment;)J  x2
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Class;)Ljava/lang/Module;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Class;I)Ljava/lang/Object;  x2
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Class;Ljava/lang/invoke/MethodHandles$Lookup;)Ljava/lang/invoke/MethodHandles$Lookup;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Class;Ljava/nio/ByteOrder;)Ljava/lang/invoke/VarHandle;  x12
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Thread;)Z  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/invoke/VarHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/nio/Buffer;)J  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/nio/ByteBuffer;)V  x5
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/nio/ByteBuffer;I)Ljava/nio/ByteBuffer;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/nio/ByteBuffer;II)Ljava/nio/ByteBuffer;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/nio/ByteBuffer;ILjava/nio/ByteBuffer;II)Ljava/nio/ByteBuffer;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/nio/ByteBuffer;I[BII)Ljava/nio/ByteBuffer;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.findStatic(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x8
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.findVarHandle(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/invoke/VarHandle;  x11
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.findVirtual(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x14
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectConstructor(Ljava/lang/reflect/Constructor;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.arrayElementVarHandle(Ljava/lang/Class;)Ljava/lang/invoke/VarHandle;  x2
+- NO HELPER  java/lang/invoke/MethodHandles.explicitCastArguments(Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.filterArguments(Ljava/lang/invoke/MethodHandle;I[Ljava/lang/invoke/MethodHandle;)Ljava/lang/invoke/MethodHandle;  x2
+- NO HELPER  java/lang/invoke/MethodHandles.guardWithTest(Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodHandle;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x19
+- NO HELPER  java/lang/invoke/MethodHandles.publicLookup()Ljava/lang/invoke/MethodHandles$Lookup;  x7
+- NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x9
+- NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x9
+- NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x9
+- NO HELPER  java/net/URLClassLoader.close()V  x1
+- NO HELPER  java/nio/channels/DatagramChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/DatagramChannel;  x1
+- NO HELPER  java/nio/channels/DatagramChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/DatagramChannel;  x7
+- NO HELPER  java/nio/channels/ServerSocketChannel.bind(Ljava/net/SocketAddress;I)Ljava/nio/channels/ServerSocketChannel;  x3
+- NO HELPER  java/nio/channels/ServerSocketChannel.getLocalAddress()Ljava/net/SocketAddress;  x3
+- NO HELPER  java/nio/channels/ServerSocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/ServerSocketChannel;  x1
+- NO HELPER  java/nio/channels/SocketChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/SocketChannel;  x1
+- NO HELPER  java/nio/channels/SocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/SocketChannel;  x7
+- NO HELPER  java/nio/channels/spi/SelectorProvider.openDatagramChannel(Ljava/net/ProtocolFamily;)Ljava/nio/channels/DatagramChannel;  x2
+- NO HELPER  java/security/cert/CertPathValidatorException.<init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;ILjava/security/cert/CertPathValidatorException$Reason;)V  x2
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/security/cert/X509Certificate.verify(Ljava/security/PublicKey;Ljava/security/Provider;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getAlgorithmConstraints()Ljava/security/AlgorithmConstraints;  x2
+- NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getSNIMatchers()Ljava/util/Collection;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getUseCipherSuitesOrder()Z  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setAlgorithmConstraints(Ljava/security/AlgorithmConstraints;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x4
+- NO HELPER  javax/net/ssl/SSLParameters.setSNIMatchers(Ljava/util/Collection;)V  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setUseCipherSuitesOrder(Z)V  x1
+- NO HELPER  javax/xml/datatype/DatatypeConfigurationException.class$(Ljava/lang/String;)Ljava/lang/Class;  x2
+- NO HELPER  javax/xml/datatype/FactoryFinder.class$(Ljava/lang/String;)Ljava/lang/Class;  x2
+- NO HELPER  javax/xml/transform/TransformerException.class$(Ljava/lang/String;)Ljava/lang/Class;  x1
+- NO HELPER  javax/xml/validation/SchemaFactory.class$(Ljava/lang/String;)Ljava/lang/Class;  x1
+- NO HELPER  javax/xml/validation/SchemaFactoryFinder.access$100()Ljava/lang/String;  x1
+- NO HELPER  javax/xml/validation/SchemaFactoryFinder.class$(Ljava/lang/String;)Ljava/lang/Class;  x1
+- NO HELPER  javax/xml/validation/SchemaFactoryFinder.createServiceFileIterator()Ljava/util/Iterator;  x1
+- NO HELPER  javax/xml/xpath/XPathFactory.class$(Ljava/lang/String;)Ljava/lang/Class;  x1
+- NO HELPER  javax/xml/xpath/XPathFactoryFinder.access$100()Ljava/lang/String;  x1
+- NO HELPER  javax/xml/xpath/XPathFactoryFinder.class$(Ljava/lang/String;)Ljava/lang/Class;  x1
+- NO HELPER  javax/xml/xpath/XPathFactoryFinder.createServiceFileIterator()Ljava/util/Iterator;  x1
+- class not in rt  java/awt/AlphaComposite  x3
+- class not in rt  java/awt/BasicStroke  x31
+- class not in rt  java/awt/Canvas  x18
+- class not in rt  java/awt/Color  x41
+- class not in rt  java/awt/Component  x2
+- class not in rt  java/awt/Font  x53
+- class not in rt  java/awt/FontMetrics  x1
+- class not in rt  java/awt/GradientPaint  x4
+- class not in rt  java/awt/Graphics  x2
+- class not in rt  java/awt/Graphics2D  x17
+- class not in rt  java/awt/Image  x13
+- class not in rt  java/awt/MediaTracker  x4
+- class not in rt  java/awt/Paint  x1
+- class not in rt  java/awt/Polygon  x3
+- class not in rt  java/awt/Rectangle  x2
+- class not in rt  java/awt/RenderingHints  x10
+- class not in rt  java/awt/RenderingHints$Key  x1
+- class not in rt  java/awt/Shape  x3
+- class not in rt  java/awt/Stroke  x2
+- class not in rt  java/awt/TexturePaint  x2
+- class not in rt  java/awt/color/ColorSpace  x1
+- class not in rt  java/awt/font/FontRenderContext  x1
+- class not in rt  java/awt/font/GlyphVector  x1
+- class not in rt  java/awt/geom/AffineTransform  x61
+- class not in rt  java/awt/geom/Arc2D$Double  x2
+- class not in rt  java/awt/geom/Area  x10
+- class not in rt  java/awt/geom/Ellipse2D$Float  x2
+- class not in rt  java/awt/geom/Line2D  x2
+- class not in rt  java/awt/geom/Line2D$Double  x4
+- class not in rt  java/awt/geom/PathIterator  x5
+- class not in rt  java/awt/geom/Point2D  x4
+- class not in rt  java/awt/geom/Rectangle2D  x10
+- class not in rt  java/awt/geom/Rectangle2D$Double  x5
+- class not in rt  java/awt/geom/Rectangle2D$Float  x2
+- class not in rt  java/awt/geom/RoundRectangle2D$Double  x2
+- class not in rt  java/awt/image/BufferedImage  x15
+- class not in rt  java/awt/image/BufferedImageOp  x2
+- class not in rt  java/awt/image/ColorModel  x3
+- class not in rt  java/awt/image/MemoryImageSource  x9
+- class not in rt  java/awt/image/PixelGrabber  x11
+- class not in rt  java/awt/image/RenderedImage  x6
+- class not in rt  java/awt/image/renderable/RenderableImage  x1
+- class not in rt  java/beans/Introspector  x2
+- class not in rt  java/lang/Module  x1
+- class not in rt  java/lang/ProcessHandle  x2
+- class not in rt  java/lang/foreign/AddressLayout  x1
+- class not in rt  java/lang/foreign/Arena  x9
+- class not in rt  java/lang/foreign/FunctionDescriptor  x3
+- class not in rt  java/lang/foreign/Linker  x7
+- class not in rt  java/lang/foreign/MemorySegment  x7
+- class not in rt  java/lang/foreign/SymbolLookup  x3
+- class not in rt  java/lang/management/ManagementFactory  x2
+- class not in rt  java/lang/management/RuntimeMXBean  x2
+- class not in rt  java/net/SocketOption  x1
+- class not in rt  java/net/StandardProtocolFamily  x5
+- class not in rt  java/nio/channels/NetworkChannel  x10
+- class not in rt  java/security/cert/Extension  x5
+- class not in rt  java/security/cert/PKIXRevocationChecker  x9
+- class not in rt  javax/activation/DataHandler  x7
+- class not in rt  javax/activation/MimeType  x14
+- class not in rt  javax/activation/MimeTypeParseException  x11
+- class not in rt  javax/activation/UnsupportedDataTypeException  x3
+- class not in rt  javax/imageio/IIOImage  x1
+- class not in rt  javax/imageio/ImageIO  x3
+- class not in rt  javax/imageio/ImageWriteParam  x2
+- class not in rt  javax/imageio/ImageWriter  x3
+- class not in rt  javax/imageio/plugins/jpeg/JPEGImageWriteParam  x1
+- class not in rt  javax/imageio/stream/ImageOutputStream  x1
+- class not in rt  javax/lang/model/SourceVersion  x2
+- class not in rt  javax/mail/Authenticator  x1
+- class not in rt  javax/mail/Multipart  x1
+- class not in rt  javax/mail/PasswordAuthentication  x1
+- class not in rt  javax/mail/Session  x1
+- class not in rt  javax/mail/Transport  x1
+- class not in rt  javax/mail/internet/InternetAddress  x2
+- class not in rt  javax/mail/internet/MimeBodyPart  x3
+- class not in rt  javax/mail/internet/MimeMessage  x7
+- class not in rt  javax/mail/internet/MimeMultipart  x1
+- class not in rt  javax/microedition/khronos/egl/EGL10  x6
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x1
+- class not in rt  javax/naming/directory/Attribute  x1
+- class not in rt  javax/naming/directory/Attributes  x1
+- class not in rt  javax/naming/directory/DirContext  x3
+- class not in rt  javax/naming/directory/InitialDirContext  x1
+- class not in rt  javax/naming/directory/SearchControls  x4
+- class not in rt  javax/naming/ldap/LdapName  x2
+- class not in rt  javax/naming/ldap/Rdn  x2
+- class not in rt  javax/xml/bind/Binder  x1
+- class not in rt  javax/xml/bind/ContextFinder  x46
+- class not in rt  javax/xml/bind/ContextFinder$1  x2
+- class not in rt  javax/xml/bind/ContextFinder$2  x1
+- class not in rt  javax/xml/bind/ContextFinder$3  x1
+- class not in rt  javax/xml/bind/ContextFinder$4  x1
+- class not in rt  javax/xml/bind/ContextFinder$5  x1
+- class not in rt  javax/xml/bind/DataBindingException  x15
+- class not in rt  javax/xml/bind/DatatypeConverter  x42
+- class not in rt  javax/xml/bind/DatatypeConverterImpl  x62
+- class not in rt  javax/xml/bind/DatatypeConverterImpl$CalendarFormatter  x17
+- class not in rt  javax/xml/bind/DatatypeConverterInterface  x38
+- class not in rt  javax/xml/bind/GetPropertyAction  x3
+- class not in rt  javax/xml/bind/JAXB  x48
+- class not in rt  javax/xml/bind/JAXB$Cache  x1
+- class not in rt  javax/xml/bind/JAXBContext  x22
+- class not in rt  javax/xml/bind/JAXBContext$1  x2
+- class not in rt  javax/xml/bind/JAXBContextFactory  x2
+- class not in rt  javax/xml/bind/JAXBElement  x68
+- class not in rt  javax/xml/bind/JAXBException  x56
+- class not in rt  javax/xml/bind/JAXBIntrospector  x1
+- class not in rt  javax/xml/bind/JAXBPermission  x1
+- class not in rt  javax/xml/bind/MarshalException  x15
+- class not in rt  javax/xml/bind/Marshaller  x15
+- class not in rt  javax/xml/bind/Marshaller$Listener  x2
+- class not in rt  javax/xml/bind/Messages  x15
+- class not in rt  javax/xml/bind/ModuleUtil  x5
+- class not in rt  javax/xml/bind/PropertyException  x12
+- class not in rt  javax/xml/bind/SchemaOutputResolver  x2
+- class not in rt  javax/xml/bind/ServiceLoaderUtil  x10
+- class not in rt  javax/xml/bind/ServiceLoaderUtil$ExceptionHandler  x5
+- class not in rt  javax/xml/bind/TypeConstraintException  x5
+- class not in rt  javax/xml/bind/UnmarshalException  x12
+- class not in rt  javax/xml/bind/Unmarshaller  x14
+- class not in rt  javax/xml/bind/Unmarshaller$Listener  x2
+- class not in rt  javax/xml/bind/UnmarshallerHandler  x1
+- class not in rt  javax/xml/bind/ValidationEvent  x12
+- class not in rt  javax/xml/bind/ValidationEventHandler  x6
+- class not in rt  javax/xml/bind/ValidationEventLocator  x8
+- class not in rt  javax/xml/bind/ValidationException  x4
+- class not in rt  javax/xml/bind/WhiteSpaceProcessor  x20
+- class not in rt  javax/xml/bind/annotation/DomHandler  x3
+- class not in rt  javax/xml/bind/annotation/W3CDomHandler  x4
+- class not in rt  javax/xml/bind/annotation/XmlAccessOrder  x2
+- class not in rt  javax/xml/bind/annotation/XmlAccessType  x4
+- class not in rt  javax/xml/bind/annotation/XmlAccessorOrder  x3
+- class not in rt  javax/xml/bind/annotation/XmlAccessorType  x1
+- class not in rt  javax/xml/bind/annotation/XmlAnyElement  x1
+- class not in rt  javax/xml/bind/annotation/XmlAttribute  x6
+- class not in rt  javax/xml/bind/annotation/XmlElement  x12
+- class not in rt  javax/xml/bind/annotation/XmlElementDecl  x12
+- class not in rt  javax/xml/bind/annotation/XmlElementRef  x10
+- class not in rt  javax/xml/bind/annotation/XmlElementRefs  x3
+- class not in rt  javax/xml/bind/annotation/XmlElementWrapper  x5
+- class not in rt  javax/xml/bind/annotation/XmlElements  x1
+- class not in rt  javax/xml/bind/annotation/XmlEnum  x1
+- class not in rt  javax/xml/bind/annotation/XmlEnumValue  x1
+- class not in rt  javax/xml/bind/annotation/XmlMimeType  x2
+- class not in rt  javax/xml/bind/annotation/XmlNs  x6
+- class not in rt  javax/xml/bind/annotation/XmlNsForm  x5
+- class not in rt  javax/xml/bind/annotation/XmlRootElement  x4
+- class not in rt  javax/xml/bind/annotation/XmlSchema  x23
+- class not in rt  javax/xml/bind/annotation/XmlSchemaType  x8
+- class not in rt  javax/xml/bind/annotation/XmlSchemaTypes  x1
+- class not in rt  javax/xml/bind/annotation/XmlType  x9
+- class not in rt  javax/xml/bind/annotation/adapters/CollapsedStringAdapter  x4
+- class not in rt  javax/xml/bind/annotation/adapters/HexBinaryAdapter  x2
+- class not in rt  javax/xml/bind/annotation/adapters/NormalizedStringAdapter  x4
+- class not in rt  javax/xml/bind/annotation/adapters/XmlAdapter  x13
+- class not in rt  javax/xml/bind/annotation/adapters/XmlJavaTypeAdapter  x1
+- class not in rt  javax/xml/bind/annotation/adapters/XmlJavaTypeAdapters  x1
+- class not in rt  javax/xml/bind/attachment/AttachmentMarshaller  x4
+- class not in rt  javax/xml/bind/attachment/AttachmentUnmarshaller  x3
+- class not in rt  javax/xml/bind/helpers/AbstractMarshallerImpl  x43
+- class not in rt  javax/xml/bind/helpers/AbstractUnmarshallerImpl  x22
+- class not in rt  javax/xml/bind/helpers/DefaultValidationEventHandler  x5
+- class not in rt  javax/xml/bind/helpers/Messages  x28
+- class not in rt  javax/xml/bind/helpers/NotIdentifiableEventImpl  x2
+- class not in rt  javax/xml/bind/helpers/ValidationEventImpl  x33
+- class not in rt  javax/xml/bind/helpers/ValidationEventLocatorImpl  x20
+- class not in rt  javax/xml/bind/util/JAXBResult  x2
+- class not in rt  javax/xml/bind/util/JAXBSource  x5
+- class not in rt  javax/xml/bind/util/JAXBSource$1  x3
+- class not in rt  javax/xml/bind/util/Messages  x11
+- class not in rt  javax/xml/bind/util/ValidationEventCollector  x1
+- class not in rt  javax/xml/crypto/dom/DOMStructure  x1
+- class not in rt  javax/xml/crypto/dsig/XMLSignatureFactory  x15
+- class not in rt  javax/xml/crypto/dsig/dom/DOMSignContext  x3
+- class not in rt  javax/xml/crypto/dsig/keyinfo/KeyInfoFactory  x4
+- class not in rt  javax/xml/crypto/dsig/spec/XPathFilter2ParameterSpec  x1
+- class not in rt  javax/xml/crypto/dsig/spec/XPathType  x1
+- class not in rt  javax/xml/datatype/SecuritySupport  x10
+- class not in rt  javax/xml/datatype/SecuritySupport$1  x1
+- class not in rt  javax/xml/datatype/SecuritySupport$2  x1
+- class not in rt  javax/xml/datatype/SecuritySupport$3  x1
+- class not in rt  javax/xml/datatype/SecuritySupport$4  x1
+- class not in rt  javax/xml/datatype/SecuritySupport$5  x1
+- class not in rt  javax/xml/namespace/QName$1  x1
+- class not in rt  javax/xml/parsers/FactoryFinder  x20
+- class not in rt  javax/xml/parsers/FactoryFinder$ConfigurationError  x7
+- class not in rt  javax/xml/parsers/SecuritySupport  x11
+- class not in rt  javax/xml/parsers/SecuritySupport$1  x1
+- class not in rt  javax/xml/parsers/SecuritySupport$2  x1
+- class not in rt  javax/xml/parsers/SecuritySupport$3  x1
+- class not in rt  javax/xml/parsers/SecuritySupport$4  x1
+- class not in rt  javax/xml/parsers/SecuritySupport$5  x1
+- class not in rt  javax/xml/stream/FactoryConfigurationError  x6
+- class not in rt  javax/xml/stream/FactoryFinder  x23
+- class not in rt  javax/xml/stream/FactoryFinder$ConfigurationError  x9
+- class not in rt  javax/xml/stream/Location  x24
+- class not in rt  javax/xml/stream/SecuritySupport  x12
+- class not in rt  javax/xml/stream/SecuritySupport$1  x1
+- class not in rt  javax/xml/stream/SecuritySupport$2  x1
+- class not in rt  javax/xml/stream/SecuritySupport$3  x1
+- class not in rt  javax/xml/stream/SecuritySupport$4  x1
+- class not in rt  javax/xml/stream/SecuritySupport$5  x1
+- class not in rt  javax/xml/stream/XMLEventFactory  x24
+- class not in rt  javax/xml/stream/XMLEventReader  x25
+- class not in rt  javax/xml/stream/XMLEventWriter  x30
+- class not in rt  javax/xml/stream/XMLInputFactory  x2
+- class not in rt  javax/xml/stream/XMLStreamException  x17
+- class not in rt  javax/xml/stream/XMLStreamReader  x164
+- class not in rt  javax/xml/stream/XMLStreamWriter  x48
+- class not in rt  javax/xml/stream/events/Attribute  x12
+- class not in rt  javax/xml/stream/events/Characters  x12
+- class not in rt  javax/xml/stream/events/Comment  x1
+- class not in rt  javax/xml/stream/events/DTD  x2
+- class not in rt  javax/xml/stream/events/EndElement  x7
+- class not in rt  javax/xml/stream/events/EntityDeclaration  x2
+- class not in rt  javax/xml/stream/events/EntityReference  x1
+- class not in rt  javax/xml/stream/events/Namespace  x6
+- class not in rt  javax/xml/stream/events/ProcessingInstruction  x5
+- class not in rt  javax/xml/stream/events/StartDocument  x2
+- class not in rt  javax/xml/stream/events/StartElement  x13
+- class not in rt  javax/xml/stream/events/XMLEvent  x47
+- class not in rt  javax/xml/stream/util/StreamReaderDelegate  x2
+- class not in rt  javax/xml/transform/FactoryFinder  x18
+- class not in rt  javax/xml/transform/FactoryFinder$ConfigurationError  x5
+- class not in rt  javax/xml/transform/SecuritySupport  x10
+- class not in rt  javax/xml/transform/SecuritySupport$1  x1
+- class not in rt  javax/xml/transform/SecuritySupport$2  x1
+- class not in rt  javax/xml/transform/SecuritySupport$3  x1
+- class not in rt  javax/xml/transform/SecuritySupport$4  x1
+- class not in rt  javax/xml/transform/SecuritySupport$5  x1
+- class not in rt  javax/xml/transform/stax/StAXResult  x3
+- class not in rt  javax/xml/transform/stax/StAXSource  x4
+- class not in rt  javax/xml/validation/SchemaFactoryFinder$1  x2
+- class not in rt  javax/xml/validation/SchemaFactoryFinder$2  x1
+- class not in rt  javax/xml/validation/SchemaFactoryFinder$SingleIterator  x3
+- class not in rt  javax/xml/validation/SecuritySupport  x12
+- class not in rt  javax/xml/validation/SecuritySupport$1  x1
+- class not in rt  javax/xml/validation/SecuritySupport$2  x1
+- class not in rt  javax/xml/validation/SecuritySupport$3  x1
+- class not in rt  javax/xml/validation/SecuritySupport$4  x1
+- class not in rt  javax/xml/validation/SecuritySupport$5  x1
+- class not in rt  javax/xml/validation/SecuritySupport$6  x1
+- class not in rt  javax/xml/validation/SecuritySupport$7  x1
+- class not in rt  javax/xml/validation/SecuritySupport$8  x1
+- class not in rt  javax/xml/xpath/SecuritySupport  x12
+- class not in rt  javax/xml/xpath/SecuritySupport$1  x1
+- class not in rt  javax/xml/xpath/SecuritySupport$2  x1
+- class not in rt  javax/xml/xpath/SecuritySupport$3  x1
+- class not in rt  javax/xml/xpath/SecuritySupport$4  x1
+- class not in rt  javax/xml/xpath/SecuritySupport$5  x1
+- class not in rt  javax/xml/xpath/SecuritySupport$6  x1
+- class not in rt  javax/xml/xpath/SecuritySupport$7  x1
+- class not in rt  javax/xml/xpath/SecuritySupport$8  x1
+- class not in rt  javax/xml/xpath/XPathFactoryFinder$1  x2
+- class not in rt  javax/xml/xpath/XPathFactoryFinder$2  x1
+- class not in rt  javax/xml/xpath/XPathFactoryFinder$SingleIterator  x3

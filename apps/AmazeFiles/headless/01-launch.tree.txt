@@ -1,0 +1,90 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              canvas CoordinatorLayout #main_parent [0,0 1170x2289]
+                view FrameLayout #content_frame [0,384 1170x2073]
+                  view ConstraintLayout [0,0 1170x2073]
+                    view ViewPager2 #pager [0,0 1170x2073]
+                      canvas ViewPager2$RecyclerViewImpl [0,0 1170x2073]
+                        view FrameLayout [0,0 1170x2073]
+                          view FrameLayout [0,0 1170x2073]
+                            view SwipeRefreshLayout #activity_main_swipe_refresh_layout [0,0 1170x2073]
+                              canvas RecyclerView #listView [0,0 1170x2073]
+                                view RelativeLayout #second [0,0 1170x144]
+                                  label AppCompatTextView #text [0,0 1170x144] "Folders"
+                                view RelativeLayout #second [0,146 1170x216]
+                                  view RelativeLayout #icon_frame_grid [48,0 168x216]
+                                    view FrameLayout [0,48 120x120]
+                                      image AppCompatImageView #generic_icon [0,0 120x120] bg=#ffe91e63
+                                      label AppCompatTextView #generictext [0,0 120x120]
+                                  image AppCompatImageButton #properties [1002,48 120x120] img=ic_more_vert_black_48dp.png tint=#ff666666
+                                  view RelativeLayout [216,47 738x121]
+                                    label ThemedTextView #firstline [0,0 98x60] "files"
+                                    view RelativeLayout #summary [0,75 430x46]
+                                      label AppCompatTextView #date [0,0 400x46] "Dec 15, 2026 | 3:38 PM"
+                                      label AppCompatTextView #secondLine [430,0 0x46]
+                                      label AppCompatTextView #permis [430,0 0x46]
+                                view View [0,364 1170x216]
+                        view FrameLayout [1170,0 1170x2073]
+                          view FrameLayout [0,0 1170x2073]
+                            view SwipeRefreshLayout #activity_main_swipe_refresh_layout [0,0 1170x2073]
+                              canvas RecyclerView #listView [0,0 1170x2073]
+                                view RelativeLayout #second [0,0 1170x144]
+                                  label AppCompatTextView #text [0,0 1170x144] "Folders"
+                                view RelativeLayout #second [0,146 1170x216]
+                                  view RelativeLayout #icon_frame_grid [48,0 168x216]
+                                    view FrameLayout [0,48 120x120]
+                                      image AppCompatImageView #generic_icon [0,0 120x120] bg=#ffe91e63
+                                      label AppCompatTextView #generictext [0,0 120x120]
+                                  image AppCompatImageButton #properties [1002,48 120x120] img=ic_more_vert_black_48dp.png tint=#ff666666
+                                  view RelativeLayout [216,47 738x121]
+                                    label ThemedTextView #firstline [0,0 98x60] "files"
+                                    view RelativeLayout #summary [0,75 430x46]
+                                      label AppCompatTextView #date [0,0 400x46] "Dec 15, 2026 | 3:38 PM"
+                                      label AppCompatTextView #secondLine [430,0 0x46]
+                                      label AppCompatTextView #permis [430,0 0x46]
+                                view View [0,364 1170x216]
+                view AppBarLayout #lin [0,0 1170x384] bg=#ff3f51b5
+                  view Toolbar #action_bar [0,0 1170x168]
+                    image AppCompatImageButton [0,0 96x168] img=ic_drawer_l.png
+                    canvas ActionMenuView [930,0 240x168]
+                      label ActionMenuItemView #search [0,36 120x96]
+                        image [24,12 72x72] img=ic_search_white_24dp.png
+                      label ActionMenuItemView #home [120,36 120x96]
+                        image [24,12 72x72] img=ic_home_white_24dp.png
+                      image ActionMenuPresenter$OverflowMenuButton [240,84 0x0]
+                    label AppCompatTextView [216,59 131x50] "Amaze"
+                  view FrameLayout #buttonbarframe [0,168 1170x216]
+                    hscroll HorizontalScrollView #scroll [0,0 1170x0]
+                    view LinearLayout #pathbar [0,34 1170x147]
+                      hscroll HorizontalScrollView #scroll1 [0,0 1122x65]
+                        view LinearLayout [216,15 976x50]
+                          label AppCompatTextView #fullpath [0,0 976x50] "/tmp/wide/AmazeFiles/out/headless/data/external"
+                      label AppCompatTextView #pathname [0,65 534x82] "1 folders and 0 files"
+                view LinearLayout #indicator_layout [543,2169 84x72]
+                  canvas Indicator #indicator [0,48 84x24]
+                view SpeedDialView #fabs_menu [936,2073 228x210]
+                  image FloatingActionButton #sd_main_fab [12,-6 204x222] img=ic_add_white_24dp.png
+                canvas GestureExclusionView #placeholder_drag_start [0,0 48x2289]
+
+# drawn (screen position and size)
+text 'Folders' [216,424 157x48]
+image [1026,602 72x72]
+text 'files' [216,573 97x51]
+text 'Dec 15, 2026 | 3:38 PM' [216,649 399x39]
+text 'Folders' [1386,424 157x48]
+image [2196,602 72x72]
+text 'files' [1386,573 97x51]
+text 'Dec 15, 2026 | 3:38 PM' [1386,649 399x39]
+image [0,36 96x96]
+image [954,48 72x72]
+image [1074,48 72x72]
+text 'Amaze' [216,56 130x42]
+text '/tmp/wide/AmazeFiles/out/headl' [216,214 971x42]
+text '1 folders and 0 files' [216,279 318x36]
+path #50e91e63 [543,2217 84x24]
+image [1014,2142 72x72]
