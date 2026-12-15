@@ -7,10 +7,11 @@ on:
       apk: { description: "APK URL (free download)", required: true }
       lib: { description: "library inside lib/arm64-v8a/", required: true, default: "libgdx.so" }
       files: { description: "asset paths inside the APK, space separated", required: true }
+      runner: { description: "Apple-chip Mac label (macos-26, macos-15, macos-14)", required: false, default: "macos-26" }
 concurrency: { group: natives-libcheck, cancel-in-progress: true }
 jobs:
   check:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the APK
