@@ -231,10 +231,12 @@ struct HomeView: View {
             }
         }
         .refreshable { await lab.refreshAll() }
-        .fileImporter(isPresented: $picking, allowedContentTypes: Self.types) { result in
+        // any file can be picked: iOS often doesn't know .apk files (and a sideloaded app's own file types may not
+        // be registered at all), so it greys them out. The file is checked after it's picked instead.
+        .fileImporter(isPresented: $picking, allowedContentTypes: [.item]) { result in
             switch result {
             case .success(let url):
-                guard Lab.packageExtensions.contains(url.pathExtension.lowercased()) else {
+                guard Lab.packageExtensions.contains(url.pathExtension.lowercased()) || Lab.looksLikePackage(url) else {
                     pickError = "That isn't an Android package (APK, XAPK, APKM, APKS or AAB)."
                     return
                 }

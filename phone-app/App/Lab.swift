@@ -146,11 +146,22 @@ final class Lab: ObservableObject {
 
     static let packageExtensions = ["apk", "xapk", "apkm", "apks", "aab", "zip"]
 
+    /// An Android package is a zip inside: true when the file starts with the zip mark (for files saved without .apk).
+    static func looksLikePackage(_ url: URL) -> Bool {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let h = try? FileHandle(forReadingFrom: url) else { return false }
+        defer { try? h.close() }
+        return (try? h.read(upToCount: 4)) == Data([0x50, 0x4B, 0x03, 0x04])
+    }
+
     /// Copies a picked or opened file somewhere the app can keep reading it (the picker's copy can vanish).
     func takeFile(_ url: URL) throws -> URL {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let dest = Lab.incomingFolder.appendingPathComponent(url.lastPathComponent)
+        var fileName = url.lastPathComponent
+        if !Lab.packageExtensions.contains(url.pathExtension.lowercased()) { fileName += ".apk" }
+        let dest = Lab.incomingFolder.appendingPathComponent(fileName)
         try? FileManager.default.removeItem(at: dest)
         try FileManager.default.copyItem(at: url, to: dest)
         return dest
