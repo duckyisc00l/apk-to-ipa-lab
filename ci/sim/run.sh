@@ -4,7 +4,7 @@
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
 #   tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
-#   ui NAME (save the accessibility tree, list its texts) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
+#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
 # sim-sheet.png). Exit 0 only if the app is still running at the end and every step and expect passed.
@@ -217,6 +217,12 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           RUN "grant $a" xcrun simctl privacy "$UDID" grant "$a" "$BID";;
         simlocation) RUN "simlocation $a,$b" xcrun simctl location "$UDID" set "$a,$b";;   # where the Simulator says it is (it has no fix otherwise)
         shot) xcrun simctl io "$UDID" screenshot "$OUT/sim-$a.png" > /dev/null 2>&1 && echo "shot $a" >> "$OUT/sim.md";;
+        sample)   # where the app's threads spend their time for SECONDS (macOS sample; simulator apps are Mac processes):
+          # sample-NAME.txt in full, and the busiest stack tops in sim.md
+          spid=$(pgrep -nx "$EXE"); if [ -n "$spid" ]; then
+            timeout $(( ${b:-5} + 60 )) sample "$spid" "${b:-5}" -mayDie -file "$OUT/sample-$a.txt" > /dev/null 2>&1
+            { echo "sample $a (${b:-5}s), busiest stack tops:"; awk '/Sort by top of stack/{f=1; next} f && NF {print "  " $0; if (++n >= 25) exit}' "$OUT/sample-$a.txt"; } >> "$OUT/sim.md"
+          else echo "sample $a: app not running" >> "$OUT/sim.md"; fi;;
         uiat) timeout 60 axe describe-ui --point "$(P "$a" "$SW"),$(P "$b" "$SH")" --udid "$UDID" > "$OUT/ui-at.json" 2>> "$OUT/input.log" < /dev/null
           echo "uiat $a $b: $(python3 "$HERE/ui.py" labels "$OUT/ui-at.json")" >> "$OUT/sim.md";;
         ui) UI "$OUT/ui-$a.json"; echo "ui $a: $(python3 "$HERE/ui.py" labels "$OUT/ui-$a.json")" >> "$OUT/sim.md";;
