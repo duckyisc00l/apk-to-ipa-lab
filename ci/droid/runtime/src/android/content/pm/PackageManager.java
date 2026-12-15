@@ -272,12 +272,16 @@ public class PackageManager {
     }
     public List<ApplicationInfo> getInstalledApplications(int flags) { return Collections.singletonList(lab$appInfo()); }
     public boolean hasSystemFeature(String name) {
-        return name.equals(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)
+        // every iPhone screen takes five or more fingers: games pick their touch controls from the multitouch features
+        // (Pixel Wheels said "Player #1: Disconnected" without them, Dec 15)
+        return name.startsWith(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.faketouch") || name.equals("android.hardware.screen.landscape")
+                || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)
                 || name.equals(FEATURE_WIFI) || name.equals(FEATURE_BLUETOOTH) || name.startsWith("android.hardware.sensor.") || name.equals("android.hardware.faketouch") || name.equals("android.hardware.screen.portrait");
     }
     public boolean hasSystemFeature(String name, int version) { return hasSystemFeature(name); }
     public FeatureInfo[] getSystemAvailableFeatures() {
-        String[] names = { FEATURE_TOUCHSCREEN, "android.hardware.faketouch", "android.hardware.camera", "android.hardware.camera.any", "android.hardware.location",
+        String[] names = { FEATURE_TOUCHSCREEN, "android.hardware.touchscreen.multitouch", "android.hardware.touchscreen.multitouch.distinct",
+            "android.hardware.touchscreen.multitouch.jazzhand", "android.hardware.faketouch", "android.hardware.screen.landscape", "android.hardware.camera", "android.hardware.camera.any", "android.hardware.location",
             FEATURE_MICROPHONE, FEATURE_WIFI, FEATURE_BLUETOOTH, "android.hardware.screen.portrait" };
         FeatureInfo[] out = new FeatureInfo[names.length + 1];
         for (int i = 0; i < names.length; i++) { out[i] = new FeatureInfo(); out[i].name = names[i]; }
