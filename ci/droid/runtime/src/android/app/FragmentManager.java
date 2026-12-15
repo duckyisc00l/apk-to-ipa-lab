@@ -36,8 +36,11 @@ public class FragmentManager {
     FragmentManager(Activity a) { mActivity = a; }
     public FragmentTransaction beginTransaction() { return new FragmentTransaction(this); }
     final List<FragmentTransaction> mPending = new ArrayList<FragmentTransaction>();
-    /** runs the committed transactions now, in order (apps set up the new fragment's views right after) */
+    /** runs the committed transactions now, in order (apps set up the new fragment's views right after). A fragment
+     *  here goes straight to resumed, so while the activity is still starting (androidx's ReportFragment is added from
+     *  onCreate) they wait for the posted run, after the activity's own onResume, as before. */
     public boolean executePendingTransactions() {
+        if (!mActivity.lab$resumed()) return false;
         boolean any = false;
         while (!mPending.isEmpty()) { mPending.remove(0).run1(); any = true; }
         return any;

@@ -26,6 +26,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     private ActionBar mActionBar;
     private CharSequence mTitle;
     private boolean mFinished, mDestroyed, mResumed, mStarted, mCreated;
+    final boolean lab$resumed() { return mResumed; }
     private final List<Application.ActivityLifecycleCallbacks> mCallbacks = new ArrayList<Application.ActivityLifecycleCallbacks>();
     private LabMenu mMenu;
     private final Map<Integer, Dialog> mManagedDialogs = new HashMap<Integer, Dialog>();
