@@ -5,7 +5,8 @@ Game files are never committed to this repo.
 
 ## APK to IPA in one tap
 
-New here? Start with the step-by-step **[TUTORIAL.md](TUTORIAL.md)**.
+New here? Start with the step-by-step **[TUTORIAL.md](TUTORIAL.md)**. To convert with an app instead (Windows,
+Linux or iPhone), see **[APPS-TUTORIAL.md](APPS-TUTORIAL.md)**, with pictures of each step.
 
 **Actions → apk-lab → Run workflow.** Give it an app and it hands back an unsigned IPA from that same run: the
 download link sits at the top of the run's summary page, the IPA is under **Artifacts**, and it is released as

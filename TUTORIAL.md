@@ -17,6 +17,9 @@ What converts today:
 
 Package types: APK, XAPK, APKM, APKS and AAB all work, and so does a file with the wrong ending.
 
+**Rather use an app?** [APPS-TUTORIAL.md](APPS-TUTORIAL.md) shows, with pictures, how to convert with the Windows app,
+the Linux app and the APK Lab iPhone app.
+
 ---
 
 ## Part 1: Get your own copy of the lab
