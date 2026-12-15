@@ -1,30 +1,21 @@
 # SuperTuxKart (C++, OpenGL ES 3, full 3D, landscape): first-run controls screen -> Apply -> add-ons question -> No ->
 # Single player -> kart -> race mode -> track -> Start race; frame rate from the step recording. X and Y are # Batch 9 (AXe 2.3): Apply went through, then every later tap and key was refused or stopped part way. The Godot dice
 # game's taps all landed with AXe 1.6, so this uses it too and taps No on the add-ons question.
+# Batch 23 (AXe 1.6, iPhone SE on the macos-15 Mac): every tap reached SDL's onNativeTouch, but 50% 73% is just above
+# Apply on the SE's 16:9 screen (Apply spans 74-80%), so 77% is used. Hardware keys don't reach Android views on
+# iPhone yet (no UIPress handling), so taps only; a shot after each to place the next one.
 # axe: v1.6.0
 landscape
 wait 25
 shot 0-controls
-tap 50% 73%
-wait 8
+tap 50% 77%
+wait 10
 shot 1-addons
 tap 65% 75%
-wait 8
+wait 10
 shot 2-menu
 tap 35% 60%
 wait 10
 shot 3-after-single
-key return
 wait 10
-shot 4-after-enter
-key return
-wait 10
-shot 5-after-enter
-key return
-wait 20
-shot 6-loading
-wait 20
-shot 7-race
-key up
-wait 3
-shot 8-later
+shot 4-later
