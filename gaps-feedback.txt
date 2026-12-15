@@ -1,0 +1,118 @@
+APK2IPA missing-parts feedback v1
+app: Package Manager | package com.fengchengxiuyu.xapk.extractor.gp | version 1.2.6 | sdk 24-35
+converter: a263fd25fe | 2026-12-15 15:46 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49579221302
+summary: 8 Android parts called but not translated; 5 errors caught; hung on the test run; 99.0% of Android uses covered
+called-missing:
+  dalvik.system.BaseDexClassLoader.<init> x1
+  dalvik.system.DexClassLoader.<init> x1
+  android.app.AppOpsManager.startWatchingActive() x1
+  android.content.pm.PackageManager.requestChecksums() x1
+  bindService com.android.vending.licensing.ILicensingService com.android.vending x1
+  android.webkit.WebSettings.setDatabasePath() x1
+  WebView web page (shown as its address) x1
+  android.content.Intent.toURI() x1
+errors:
+  Application.attachBaseContext: java.lang.StackOverflowError x1
+  uncaught on AdWorker(Default) #6: java.lang.SecurityException: Binder invocation to an incorrect interface: com.google.android.gms.ads.identifier.internal.IAdvertisingIdService != com.google.android.gms.common.internal.I x1
+  uncaught on AdWorker(Default) #3: java.lang.SecurityException: Binder invocation to an incorrect interface: com.google.android.gms.ads.identifier.internal.IAdvertisingIdService != com.google.android.gms.common.internal.I x1
+  start com.fengchengxiuyu.tools.packagemanager.MainActivity: android.view.InflateException: Error inflating class androidx.appcompat.widget.ActionBarContextView: android.content.res.Resources$NotFoundException: Resource I x1
+  uncaught on AdWorker(Default) #39: java.lang.SecurityException: Binder invocation to an incorrect interface: com.google.android.gms.ads.identifier.internal.IAdvertisingIdService != com.google.android.gms.common.internal. x1
+hung:
+  droid-watch: step 'dump 01-launch' running 62 s, heap 539 of 2048 MB; main thread RUNNABLE
+  	at java.desktop@17.0.21.1/sun.java2d.loops.MaskFill.FillAAPgram(Native Method)
+  	at java.desktop@17.0.21.1/sun.java2d.pipe.AlphaColorPipe.fillParallelogram(AlphaColorPipe.java:75)
+  	at java.desktop@17.0.21.1/sun.java2d.pipe.PixelToParallelogramConverter.fillRectangle(PixelToParallelogramConverter.java:322)
+  	at java.desktop@17.0.21.1/sun.java2d.pipe.PixelToParallelogramConverter.fill(PixelToParallelogramConverter.java:159)
+  	at java.desktop@17.0.21.1/sun.java2d.pipe.ValidatePipe.fill(ValidatePipe.java:160)
+  	at java.desktop@17.0.21.1/sun.java2d.SunGraphics2D.fill(SunGraphics2D.java:2537)
+  	at app//lab.droid.headless.AwtCanvas.paint(AwtCanvas.java:30)
+  	at app//lab.droid.headless.AwtCanvas.rect(AwtCanvas.java:33)
+  	at app//lab.droid.Painter.paint(Painter.java:22)
+  	at app//lab.droid.headless.HNode.paint(HNode.java:46)
+  	at app//lab.droid.headless.HNode.paint(HNode.java:51)
+reached-not-called:
+  android.graphics.Region.<init>
+  android.transition.Transition.addListener()
+  android.transition.Transition.getTargets()
+  android.transition.Transition.removeListener()
+  android.transition.TransitionSet.addTransition()
+  android.app.ActivityManager$AppTask.finishAndRemoveTask()
+  android.app.Fragment.getTargetFragment()
+  android.content.ClipData.newIntent()
+  android.graphics.RegionIterator.next()
+  android.location.GpsStatus.getSatellites()
+  android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutFinished()
+  android.print.PrintDocumentInfo$Builder.<init>
+  android.print.PrintDocumentInfo$Builder.build()
+  android.print.PrintDocumentInfo$Builder.setContentType()
+  android.print.PrintDocumentInfo$Builder.setPageCount()
+  android.transition.Transition.addTarget()
+  android.view.View.getDrawingCache()
+  android.view.ViewParent.requestSendAccessibilityEvent()
+  android.content.ClipData$Item.getHtmlText()
+  android.content.Context.checkCallingOrSelfUriPermission()
+  android.content.pm.PackageManager.hasSigningCertificate()
+  android.content.res.Resources.getValue()
+  android.content.res.Resources.parseBundleExtra()
+  android.database.CursorWindow.getLong()
+  android.graphics.Color.convert()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.RegionIterator.<init>
+  android.location.GpsSatellite.getPrn()
+  android.media.metrics.TrackChangeEvent$Builder.setTrackState()
+  android.os.ParcelFileDescriptor.createPipe()
+  android.print.PrintAttributes.getColorMode()
+  android.print.PrintAttributes.getMediaSize()
+  android.print.PrintAttributes$Builder.build()
+  android.print.PrintAttributes$Builder.setColorMode()
+  android.print.PrintAttributes$Builder.setMediaSize()
+  android.print.PrintAttributes$Builder.setMinMargins()
+  android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutCancelled()
+  android.transition.Transition.getDuration()
+  android.transition.Transition.getPathMotion()
+  android.transition.Transition.removeTarget()
+  ... and 260 more
+missing-classes:
+  android.transition.Transition (47)
+  android.transition.TransitionSet (19)
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.print.PrintAttributes$Builder (17)
+  android.transition.TransitionValues (16)
+  android.location.GnssStatus (15)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.view.ContentInfo$Builder (14)
+  android.print.PrintAttributes (12)
+  android.print.PrintDocumentInfo$Builder (12)
+  android.view.WindowInsetsAnimationController (10)
+  android.adservices.adselection.AdSelectionConfig$Builder (9)
+  android.adservices.customaudience.CustomAudience$Builder (9)
+  android.app.RemoteAction (9)
+  android.view.FrameMetrics (9)
+  android.location.GpsSatellite (8)
+  android.webkit.ServiceWorkerWebSettings (8)
+  android.graphics.pdf.PdfDocument (7)
+  android.text.PrecomputedText (7)
+  android.adservices.measurement.DeletionRequest$Builder (6)
+  android.adservices.measurement.MeasurementManager (6)
+  android.adservices.measurement.WebSourceRegistrationRequest$Builder (6)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.print.PrintDocumentAdapter$LayoutResultCallback (6)
+  android.view.ContentInfo (6)
+  android.graphics.RegionIterator (5)
+  android.print.PrintAttributes$MediaSize (5)
+  android.text.PrecomputedText$Params$Builder (5)
+  android.webkit.TracingConfig$Builder (5)
+  ... and 90 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  class not in rt  java/lang/instrument/Instrumentation  x1
+  class not in rt  javax/annotation/MatchesPattern  x2
+  class not in rt  javax/annotation/MatchesPattern$Checker  x1
+  class not in rt  javax/annotation/Nonnegative$Checker  x1
+  class not in rt  javax/annotation/Nonnull$Checker  x1
+  class not in rt  javax/annotation/RegEx$Checker  x1
+  class not in rt  javax/annotation/meta/When  x4
+  class not in rt  javax/microedition/khronos/egl/EGL10  x12
+  class not in rt  javax/microedition/khronos/egl/EGLContext  x1
+end
