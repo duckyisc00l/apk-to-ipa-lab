@@ -336,7 +336,7 @@ int lx_probe_run(char *o, int n) {
   CHECK("monotonic clock", a.s > 0 && (c.s > a.s || (c.s == a.s && c.ns >= a.ns)));
   CHECK("math library", sin(0.0) == 0.0 && pow(2.0, 10.0) == 1024.0);
   char *m = malloc(1 << 20); m[(1 << 20) - 1] = 9; CHECK("malloc 1 MB", m[(1 << 20) - 1] == 9); free(m);
-  CHECK("sysconf page size", sysconf(30) >= 4096);
+  CHECK("sysconf page size", sysconf(0x27) >= 4096);  // bionic numbers _SC_PAGESIZE 0x27
   char pv[92]; __system_property_get("ro.build.version.sdk", pv);
   CHECK("system property", !strcmp(pv, "33"));
   void *self = dlopen("libprobe.so", 0);

@@ -1,40 +1,26 @@
 # SuperTuxKart (C++, OpenGL ES 3, full 3D, landscape): first-run controls screen -> Apply -> add-ons question -> No ->
-# Single player -> kart -> race mode -> track -> Start race; frame rate from the step recording. X and Y are landscape
-# percentages. Dec 15 batch 4: the controls screen was up by 22 s, Apply at 50% 73%. Batch 6: Apply worked, then the
-# "may connect to a server for add-ons" question (Yes 35% 74%, No 65% 75%) stayed up because later taps were refused.
-# The rest are guesses from the faint menu (big icons in a row at 60% height, single player ~35%), a shot after each.
-# Runs at a few frames a second without a GPU, so screens need long waits.
-# Batch 8: Apply went through, then taps on No were refused (3 fps without a GPU); No is the focused button, so
-# the keyboard is tried: Enter picks whatever has focus, through the menus into a race, then Up to drive.
+# Single player -> kart -> race mode -> track -> Start race; frame rate from the step recording. X and Y are # Batch 9 (AXe 2.3): Apply went through, then every later tap and key was refused or stopped part way. The Godot dice
+# game's taps all landed with AXe 1.6, so this uses it too and taps No on the add-ons question.
+# Batch 23 (AXe 1.6, iPhone SE on the macos-15 Mac): every tap reached SDL's onNativeTouch, but 50% 73% is just above
+# Apply on the SE's 16:9 screen (Apply spans 74-80%), so 77% is used. Hardware keys don't reach Android views on
+# iPhone yet (no UIPress handling), so taps only; a shot after each to place the next one.
+# Batch 25 (taps turned to upright points): Apply and the add-ons No worked; the main menu then asks about the
+# tutorial (No at 60% 68%), and Singleplayer is the second icon (32% 65%).
+# axe: v1.6.0
 landscape
 wait 25
 shot 0-controls
-tap 50% 73%
-wait 6
-key return
-wait 6
-shot 1-addons-done
-key return
-wait 8
-shot 2-after-enter
-key return
-wait 8
-shot 3-after-enter
-key return
-wait 8
-shot 4-after-enter
-key return
-wait 8
-shot 5-after-enter
-key return
-wait 20
-shot 6-loading
-wait 20
-shot 7-race
-key up
-key up
-key up
-wait 3
-shot 8-later
+tap 50% 77%
 wait 10
-shot 9-later2
+shot 1-addons
+tap 65% 75%
+wait 10
+shot 2-menu
+tap 60% 68%
+wait 6
+shot 3-no-tutorial
+tap 32% 65%
+wait 10
+shot 4-single
+wait 10
+shot 5-later

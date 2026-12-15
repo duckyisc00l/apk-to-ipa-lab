@@ -275,7 +275,15 @@ LXS(long, syscall, long n, long a, long b, long c) {
   (void)c; errno = ENOSYS; return -1;
 }
 LXS(ssize_t, getrandom, void *b, size_t n, unsigned f) { (void)f; arc4random_buf(b, n); return (ssize_t)n; }
-LXS(int, prctl, int op, unsigned long a) { if (op == 15) pthread_setname_np((const char *)a); return 0; }   // PR_SET_NAME
+LXS(int, prctl, int op, unsigned long a) {
+  if (op == 15) pthread_setname_np((const char *)a);   // PR_SET_NAME
+  else if (op == 16 && a) {   // PR_GET_NAME: up to 16 bytes with the NUL (callers pass the name on, e.g. to JNI's AttachCurrentThread)
+    char *b = (char *)a; b[0] = 0;
+    if (pthread_getname_np(pthread_self(), b, 16)) b[0] = 0;
+    b[15] = 0;
+  }
+  return 0;
+}
 
 // ---------- ctype table (bionic's _ctype_: one byte of flags per char, offset by one for EOF) ----------
 LXD(char, _ctype_)[257];

@@ -55,7 +55,12 @@ final class IosGlSurface implements Extras.GlSurface {
         g.glBindFramebuffer(FB, fbo); g.glBindRenderbuffer(RB, color);
         int[] v = new int[1];
         if (layer != null) {
-            if (!c.renderbufferStorage(RB, layer)) { Droid.log("droid-gl: the GPU layer refused its colour buffer"); return false; }
+            // the GL thread is not the main thread: with layer actions off, UIKit doesn't object to the layer changing here
+            org.robovm.apple.coreanimation.CATransaction.begin();
+            org.robovm.apple.coreanimation.CATransaction.setDisablesActions(true);
+            boolean ok;
+            try { ok = c.renderbufferStorage(RB, layer); } finally { org.robovm.apple.coreanimation.CATransaction.commit(); }
+            if (!ok) { Droid.log("droid-gl: the GPU layer refused its colour buffer"); return false; }
             g.glGetRenderbufferParameteriv(RB, RB_W, v, 0); w = v[0];
             g.glGetRenderbufferParameteriv(RB, RB_H, v, 0); h = v[0];
         } else g.glRenderbufferStorage(RB, RGBA8, w, h);
@@ -74,7 +79,13 @@ final class IosGlSurface implements Extras.GlSurface {
         if (released || ctx == null || layer == null) { if (!released) ex.gl.glFlush(); return; }
         ex.gl.glBindRenderbuffer(RB, color);
         ctx.presentRenderbuffer(RB);
+        if (Droid.perf) {   // how often the app's own GL drawing reaches the screen (games draw outside the runtime's frame count)
+            long now = System.nanoTime(); if (shown++ == 0) firstShown = now;
+            if (shown == 1 || shown == 10 || shown == 100 || shown % 1000 == 0)
+                Droid.log("perf: GL frames shown " + shown + ", " + (shown > 1 ? String.format("%.1f fps since the first", (shown - 1) * 1e9 / (now - firstShown)) : "first one") + " (" + w + "x" + h + ")");
+        }
     }
+    private long shown, firstShown;
     public void release() {
         if (released) return;
         released = true;

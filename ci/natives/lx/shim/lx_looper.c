@@ -99,6 +99,21 @@ struct looper { int kq, wr, ww, refs; pthread_mutex_t mu; struct reg *r; int n, 
 static pthread_key_t lkey; static pthread_once_t lonce = PTHREAD_ONCE_INIT;
 static void lkey_make(void) { pthread_key_create(&lkey, NULL); }
 LXS(struct looper *, ALooper_forThread, void) { pthread_once(&lonce, lkey_make); return pthread_getspecific(lkey); }
+// On Android the main thread's Java Looper also serves its ALooper's fds (Flutter's platform tasks, Unity, NativeActivity).
+// Here the main thread runs iOS's run loop, so the main thread's ALooper is drained from the main queue whenever its
+// kqueue has something ready (a timer, a wake, an added fd).
+static int lxs_ALooper_pollOnce_(int ms, int *ofd, int *oev, void **odata);
+static void main_drain(void *ctx) {
+  (void)ctx;
+  for (int i = 0; i < 256; i++) { int r = lxs_ALooper_pollOnce_(0, NULL, NULL, NULL); if (r == -3 || r == -4) break; }
+}
+static void main_pump(struct looper *l) {
+  dispatch_source_t s = dispatch_source_create(DISPATCH_SOURCE_TYPE_READ, (uintptr_t)l->kq, 0, dispatch_get_main_queue());
+  if (!s) { lx_log(5, "lx", "ALooper: the main thread's loop could not be tied to the iOS main queue"); return; }
+  dispatch_source_set_event_handler_f(s, main_drain);
+  dispatch_resume(s);
+  lx_log(4, "lx", "ALooper: main thread loop runs on the iOS main queue");
+}
 LXS(struct looper *, ALooper_prepare, int opts) {
   (void)opts; struct looper *l = lxs_ALooper_forThread();
   if (l) return l;
@@ -106,6 +121,7 @@ LXS(struct looper *, ALooper_prepare, int opts) {
   int p[2]; lx_pipe(p, 0x800 | 0x80000); l->wr = p[0]; l->ww = p[1];
   struct kevent k; EV_SET(&k, l->wr, EVFILT_READ, EV_ADD, 0, 0, NULL); kevent(l->kq, &k, 1, NULL, 0, NULL);
   pthread_setspecific(lkey, l);
+  if (pthread_main_np()) main_pump(l);
   return l;
 }
 LXS(void, ALooper_acquire, struct looper *l) { pthread_mutex_lock(&l->mu); l->refs++; pthread_mutex_unlock(&l->mu); }
@@ -136,7 +152,8 @@ LXS(int, ALooper_removeFd, struct looper *l, int fd) {
   if (found) filters(l, fd, 0, 0);
   return found;
 }
-LXS(int, ALooper_pollOnce, int ms, int *ofd, int *oev, void **odata) {
+LXS(int, ALooper_pollOnce, int ms, int *ofd, int *oev, void **odata) { return lxs_ALooper_pollOnce_(ms, ofd, oev, odata); }
+static int lxs_ALooper_pollOnce_(int ms, int *ofd, int *oev, void **odata) {
   struct looper *l = lxs_ALooper_forThread();
   if (!l) return -4;   // ALOOPER_POLL_ERROR
   struct kevent ev[16]; struct timespec ts = { ms / 1000, (long)(ms % 1000) * 1000000 };

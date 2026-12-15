@@ -1681,6 +1681,39 @@ ___lxj_native_common:
   mov sp, x29
   ldp x29, x30, [sp], #16
   br x17
+// first call of an exported Java_ function (translate.py): x16 = its flag byte, x9 = its name, x17 = where to go on;
+// logs the name (lx_jni.c lxj_java_first), keeping every argument register
+.globl ___lxj_java_first
+.p2align 2
+___lxj_java_first:
+  stp x29, x30, [sp, #-16]!
+  mov x29, sp
+  sub sp, sp, #208
+  stp x0, x1, [sp, #0]
+  stp x2, x3, [sp, #16]
+  stp x4, x5, [sp, #32]
+  stp x6, x7, [sp, #48]
+  stp q0, q1, [sp, #64]
+  stp q2, q3, [sp, #96]
+  stp q4, q5, [sp, #128]
+  stp q6, q7, [sp, #160]
+  stp x8, x17, [sp, #192]
+  mov x0, x16
+  mov x1, x9
+  mov x2, sp              // the saved x0-x7 (q0-q7 after), for LX_ARGS
+  bl _lxj_java_first
+  ldp x0, x1, [sp, #0]
+  ldp x2, x3, [sp, #16]
+  ldp x4, x5, [sp, #32]
+  ldp x6, x7, [sp, #48]
+  ldp q0, q1, [sp, #64]
+  ldp q2, q3, [sp, #96]
+  ldp q4, q5, [sp, #128]
+  ldp q6, q7, [sp, #160]
+  ldp x8, x17, [sp, #192]
+  mov sp, x29
+  ldp x29, x30, [sp], #16
+  br x17
 // pool of thunks for RegisterNatives: thunk i loads lxj_pool_target[i] into x17
 .globl _lxj_pool
 .p2align 4

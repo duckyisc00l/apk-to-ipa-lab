@@ -83,3 +83,18 @@ JNIEXPORT jlong JNICALL Java_lab_Probe_direct(JNIEnv *env, jclass c, jobject buf
 JNIEXPORT jint JNICALL Java_lab_Probe_spin(JNIEnv *env, jclass c, jint n) {   // pure native loop, for speed
   (void)env; (void)c; unsigned x = 1; for (jint i = 0; i < n; i++) x = x * 1664525u + 1013904223u; return (jint)x;
 }
+// libGDX's Gdx2DPixmap.load shape: a long[] and a byte[] both held with GetPrimitiveArrayCritical (nested), a slice of
+// the bytes read, results written into the long[], a direct ByteBuffer returned.
+static unsigned char crit_out[16];
+JNIEXPORT jobject JNICALL Java_lab_Probe_critical(JNIEnv *env, jclass c, jlongArray nd, jbyteArray buf, jint off, jint len) {
+  (void)c;
+  const unsigned char *b = (*env)->GetPrimitiveArrayCritical(env, buf, 0);
+  jlong *n = (*env)->GetPrimitiveArrayCritical(env, nd, 0);
+  unsigned h = 2166136261u;
+  for (jint i = 0; i < len; i++) h = (h ^ b[off + i]) * 16777619u;
+  n[0] = len; n[1] = (jlong)h; n[2] = (*env)->GetArrayLength(env, buf);
+  (*env)->ReleasePrimitiveArrayCritical(env, nd, n, 0);
+  (*env)->ReleasePrimitiveArrayCritical(env, buf, (void *)b, 0);
+  for (int i = 0; i < 16; i++) crit_out[i] = (unsigned char)(i * 5);
+  return (*env)->NewDirectByteBuffer(env, crit_out, 16);
+}

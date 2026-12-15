@@ -29,6 +29,7 @@ public class PackageManager {
         a.targetSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("targetSdk") == null ? "34" : Droid.res.manifest.get("targetSdk")));
         a.minSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("minSdk") == null ? "21" : Droid.res.manifest.get("minSdk")));
         lab$label(a, Res.str(Droid.res.manifest.get("label"))); a.metaData = lab$metaData(); a.enabled = true;
+        String ic = Res.str(Droid.res.manifest.get("icon")); if (ic != null && ic.startsWith("@")) a.icon = Droid.res.refId(ic);   // launchers load it as a resource
         return a;
     }
     static android.os.Bundle lab$metaData() { return lab$bundle(Res.map(Droid.res.manifest.get("metaData"))); }
@@ -151,8 +152,23 @@ public class PackageManager {
         if (raw.startsWith("@")) { int id = Droid.res.refId(raw); if (id != 0) { i.labelRes = id; i.nonLocalizedLabel = null; return; } }
         i.nonLocalizedLabel = raw;
     }
-    public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return new android.graphics.drawable.ColorDrawable(0); }
-    public Drawable getApplicationIcon(ApplicationInfo info) { return new android.graphics.drawable.ColorDrawable(0); }
+    public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return Droid.res.pkg.equals(pkg) ? lab$appIcon() : new android.graphics.drawable.ColorDrawable(0); }
+    public Drawable getApplicationIcon(ApplicationInfo info) { return info == null || info.packageName == null || Droid.res.pkg.equals(info.packageName) ? lab$appIcon() : new android.graphics.drawable.ColorDrawable(0); }
+    /** this app's own icon, as a launcher or a settings screen shows it: the picture the build drew from the launcher icon
+     *  (adaptive layers, vector or bitmap; the same one the home screen uses), else the manifest's icon resource */
+    public static Drawable lab$appIcon() {
+        Object f = Droid.res.manifest.get("appIcon");
+        if (f != null) {
+            java.io.File p = new java.io.File(Droid.be.bundleDir(), f.toString());
+            if (p.isFile()) {
+                int px = Math.max(1, Math.round(Droid.res.density() * 48));   // Android's launcher icon size, 48 dp
+                return new android.graphics.drawable.BitmapDrawable(null, android.graphics.Bitmap.lab$file(p.getPath(), px, px));
+            }
+        }
+        Object ic = Droid.res.manifest.get("icon");
+        Drawable d = ic == null ? null : Drawables.from(ic.toString());
+        return d != null ? d : new android.graphics.drawable.ColorDrawable(0);
+    }
     // icons of this app's own screens: the app's icon, as Android shows for an activity with none of its own
     public Drawable getDefaultActivityIcon() { return getApplicationIcon(lab$appInfo()); }
     public Drawable getActivityIcon(ComponentName c) throws NameNotFoundException { if (!Droid.res.pkg.equals(c.getPackageName())) throw new NameNotFoundException(c.flattenToString()); return getApplicationIcon(lab$appInfo()); }
@@ -258,12 +274,16 @@ public class PackageManager {
     }
     public List<ApplicationInfo> getInstalledApplications(int flags) { return Collections.singletonList(lab$appInfo()); }
     public boolean hasSystemFeature(String name) {
-        return name.equals(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)
+        // every iPhone screen takes five or more fingers: games pick their touch controls from the multitouch features
+        // (Pixel Wheels said "Player #1: Disconnected" without them, Dec 15)
+        return name.startsWith(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.faketouch") || name.equals("android.hardware.screen.landscape")
+                || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)
                 || name.equals(FEATURE_WIFI) || name.equals(FEATURE_BLUETOOTH) || name.startsWith("android.hardware.sensor.") || name.equals("android.hardware.faketouch") || name.equals("android.hardware.screen.portrait");
     }
     public boolean hasSystemFeature(String name, int version) { return hasSystemFeature(name); }
     public FeatureInfo[] getSystemAvailableFeatures() {
-        String[] names = { FEATURE_TOUCHSCREEN, "android.hardware.faketouch", "android.hardware.camera", "android.hardware.camera.any", "android.hardware.location",
+        String[] names = { FEATURE_TOUCHSCREEN, "android.hardware.touchscreen.multitouch", "android.hardware.touchscreen.multitouch.distinct",
+            "android.hardware.touchscreen.multitouch.jazzhand", "android.hardware.faketouch", "android.hardware.screen.landscape", "android.hardware.camera", "android.hardware.camera.any", "android.hardware.location",
             FEATURE_MICROPHONE, FEATURE_WIFI, FEATURE_BLUETOOTH, "android.hardware.screen.portrait" };
         FeatureInfo[] out = new FeatureInfo[names.length + 1];
         for (int i = 0; i < names.length; i++) { out[i] = new FeatureInfo(); out[i].name = names[i]; }

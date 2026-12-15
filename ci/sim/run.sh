@@ -4,7 +4,7 @@
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
 #   tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
-#   ui NAME (save the accessibility tree, list its texts) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
+#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
 # sim-sheet.png). Exit 0 only if the app is still running at the end and every step and expect passed.
@@ -51,6 +51,11 @@ for dom in com.apple.keyboard.ContinuousPath com.apple.Preferences; do
 fi
 export SIMCTL_CHILD_NSUnbufferedIO=YES   # passed to the app: Foundation output not held back
 export SIMCTL_CHILD_DROID_PERF=1   # Android-lite apps log frame rate, missed frames, launch and tap times (perf: lines)
+# "# env: LX_NAME=value" lines in the steps file reach the app (debug switches of the translated-code layer)
+if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
+  while IFS= read -r kv; do k="${kv%%=*}"; export "SIMCTL_CHILD_$k=${kv#*=}"; echo "env for the app: $kv" >> "$OUT/sim.md"
+  done < <(grep -oE '^# env: (LX|DROID)_[A-Z_]+=[^ ]*' "$STEPS" | cut -c8-)
+fi
 # let the home screen finish starting, or the first launch is refused too (not needed if it booted long ago)
 since=15; [ "$PREPBOOT" = 1 ] && since=$(( $(date +%s) - $(cat "$PREP/boot.done") ))
 [ "$since" -lt 15 ] && sleep $(( 15 - since ))
@@ -133,6 +138,12 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     fi
     echo "screen: ${SW}x${SH} points (steps may give X and Y in points or as 50%)" >> "$OUT/sim.md"
     P() { case "$1" in *%) awk -v v="${1%\%}" -v t="$2" 'BEGIN{printf "%d", v*t/100}';; *) echo "$1";; esac; }
+    # screen X and Y for a step's X,Y. After "landscape" the step gives them on the sideways game, but simctl and AXe
+    # still work in the phone's upright points, with the game's top along the phone's right edge (Pixel Wheels and
+    # SuperTuxKart, Dec 15): upright x = width - game y, upright y = game x
+    ROT=0
+    X() { if [ $ROT = 1 ]; then echo $(( SH - $(P "$2" "$SH") )); else P "$1" "$SW"; fi; }
+    Y() { if [ $ROT = 1 ]; then P "$1" "$SW"; else P "$2" "$SH"; fi; }
     # one line per step in sim.md; a failed step gets FAILED and its error
     # AXe sometimes answers "The input was refused" for a tap that goes through a moment later (seen on iOS 26 while a
     # game draws every frame): try such an input up to 3 times, a second apart
@@ -161,10 +172,10 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
       line="${line%$'\r'}"; cmd="${line%% *}"; arg="${line#"$cmd"}"; arg="${arg# }"
       read -r a b c d <<< "$arg"
       case "$cmd" in
-        tap) RUN "tap $a $b" axe tap -x "$(P "$a" "$SW")" -y "$(P "$b" "$SH")" --udid "$UDID";;
-        swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(P "$a" "$SW")" --start-y "$(P "$b" "$SH")" \
-                 --end-x "$(P "$c" "$SW")" --end-y "$(P "$d" "$SH")" --duration 0.2 --udid "$UDID";;
-        hold) RUN "hold $a $b ${c:-0.3}s" axe touch -x "$(P "$a" "$SW")" -y "$(P "$b" "$SH")" --down --up --delay "${c:-0.3}" --udid "$UDID";;   # touch down, wait, up (for buttons that miss quick taps)
+        tap) RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID";;
+        swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(X "$a" "$b")" --start-y "$(Y "$a" "$b")" \
+                 --end-x "$(X "$c" "$d")" --end-y "$(Y "$c" "$d")" --duration 0.2 --udid "$UDID";;
+        hold) RUN "hold $a $b ${c:-0.3}s" axe touch -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --down --up --delay "${c:-0.3}" --udid "$UDID";;   # touch down, wait, up (for buttons that miss quick taps)
         tapon)   # by accessibility label; if AXe refuses (none, or several), tap the first match's centre
           if timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null; then
             echo "tapon \"$arg\"" >> "$OUT/sim.md"; SN=$((SN+1))
@@ -207,7 +218,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         wait) sleep "$a";;
         landscape)   # the game turns sideways after the screen was measured (SuperTuxKart, Dec 15): X and Y are then
           # landscape percentages of the wide screen
-          [ "$SW" -lt "$SH" ] && { LSW=$SW; SW=$SH; SH=$LSW; }; echo "landscape: ${SW}x${SH} points" >> "$OUT/sim.md";;
+          [ "$SW" -lt "$SH" ] && { LSW=$SW; SW=$SH; SH=$LSW; }; ROT=1; echo "landscape: ${SW}x${SH} points on the sideways game (turned to upright points for taps)" >> "$OUT/sim.md";;
         serve)   # serve a folder of ci/sim (test fixtures, e.g. a podcast feed) on 127.0.0.1:PORT; the Simulator shares the Mac's network
           python3 -m http.server "${b:-8765}" --bind 127.0.0.1 --directory "$HERE/$a" > "$OUT/serve.log" 2>&1 & SRV=$!
           sleep 1; echo "serve $a on port ${b:-8765}" >> "$OUT/sim.md";;
@@ -217,7 +228,13 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           RUN "grant $a" xcrun simctl privacy "$UDID" grant "$a" "$BID";;
         simlocation) RUN "simlocation $a,$b" xcrun simctl location "$UDID" set "$a,$b";;   # where the Simulator says it is (it has no fix otherwise)
         shot) xcrun simctl io "$UDID" screenshot "$OUT/sim-$a.png" > /dev/null 2>&1 && echo "shot $a" >> "$OUT/sim.md";;
-        uiat) timeout 60 axe describe-ui --point "$(P "$a" "$SW"),$(P "$b" "$SH")" --udid "$UDID" > "$OUT/ui-at.json" 2>> "$OUT/input.log" < /dev/null
+        sample)   # where the app's threads spend their time for SECONDS (macOS sample; simulator apps are Mac processes):
+          # sample-NAME.txt in full, and the busiest stack tops in sim.md
+          spid=$(pgrep -nx "$EXE"); if [ -n "$spid" ]; then
+            timeout $(( ${b:-5} + 60 )) sample "$spid" "${b:-5}" -mayDie -file "$OUT/sample-$a.txt" > /dev/null 2>&1
+            { echo "sample $a (${b:-5}s), busiest stack tops:"; awk '/Sort by top of stack/{f=1; next} f && NF {print "  " $0; if (++n >= 25) exit}' "$OUT/sample-$a.txt"; } >> "$OUT/sim.md"
+          else echo "sample $a: app not running" >> "$OUT/sim.md"; fi;;
+        uiat) timeout 60 axe describe-ui --point "$(X "$a" "$b"),$(Y "$a" "$b")" --udid "$UDID" > "$OUT/ui-at.json" 2>> "$OUT/input.log" < /dev/null
           echo "uiat $a $b: $(python3 "$HERE/ui.py" labels "$OUT/ui-at.json")" >> "$OUT/sim.md";;
         ui) UI "$OUT/ui-$a.json"; echo "ui $a: $(python3 "$HERE/ui.py" labels "$OUT/ui-$a.json")" >> "$OUT/sim.md";;
         expect)   # the text must be in the accessibility tree; retried for up to ~8 s while the screen settles

@@ -13,6 +13,7 @@ final class IosVsync {
     private final Object lock = new Object();
     private Vsync link; private boolean starting;   // Vsync: a display link whose callback RoboVM's tree shaker can't drop
     private long frame, frameNanos; private int idleFrames, waiters, rate;
+    private long silentUntil; private boolean saidSilent;   // the display link gave no tick: callers pace themselves for a while
     IosVsync(IosBackend be) { this.be = be; }
 
     int rate() {
@@ -26,8 +27,20 @@ final class IosVsync {
         synchronized (lock) {
             idleFrames = 0; waiters++;
             if (link == null || link.link.isPaused()) wake();
-            long f = frame;
-            try { while (frame == f) lock.wait(50); }
+            long f = frame, t0 = System.nanoTime();
+            if (t0 < silentUntil) { waiters--; return -1; }
+            try {
+                // the simulator (and a screen that is off) can leave the display link silent: a render thread that
+                // waited for it forever drew one frame only (Pixel Wheels, Dec 15), so after 100 ms it paces itself
+                while (frame == f) {
+                    if (System.nanoTime() - t0 > 100_000_000L) {
+                        silentUntil = System.nanoTime() + 2_000_000_000L;
+                        if (!saidSilent) { saidSilent = true; lab.droid.Droid.log("frames: display link gave no tick in 100 ms, render threads use their own timer"); }
+                        return -1;
+                    }
+                    lock.wait(20);
+                }
+            }
             catch (InterruptedException e) { Thread.currentThread().interrupt(); }
             finally { waiters--; }
             return frameNanos;

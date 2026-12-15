@@ -1,0 +1,16 @@
+# Godot Dice Roller (Godot 4.4, landscape): the home screen, then roll the dice to see the 3D scene draw and move.
+# axe: v1.6.0
+# % points are of the portrait screen (the game is drawn turned): the Roll button is at the top of the left strip.
+# Dec 15: the game drew only about one frame every 18 s, so where its threads spend the time is sampled.
+wait 15
+shot home
+sample idle 8
+tap 8% 24%
+wait 2
+shot rolling
+sample rolling 8
+wait 5
+shot rolled
+tap 8% 57%
+wait 4
+shot quick-roll
