@@ -29,6 +29,7 @@ public class PackageManager {
         a.targetSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("targetSdk") == null ? "34" : Droid.res.manifest.get("targetSdk")));
         a.minSdkVersion = Res.parseInt(String.valueOf(Droid.res.manifest.get("minSdk") == null ? "21" : Droid.res.manifest.get("minSdk")));
         lab$label(a, Res.str(Droid.res.manifest.get("label"))); a.metaData = lab$metaData(); a.enabled = true;
+        String ic = Res.str(Droid.res.manifest.get("icon")); if (ic != null && ic.startsWith("@")) a.icon = Droid.res.refId(ic);   // launchers load it as a resource
         return a;
     }
     static android.os.Bundle lab$metaData() { return lab$bundle(Res.map(Droid.res.manifest.get("metaData"))); }
@@ -149,8 +150,23 @@ public class PackageManager {
         if (raw.startsWith("@")) { int id = Droid.res.refId(raw); if (id != 0) { i.labelRes = id; i.nonLocalizedLabel = null; return; } }
         i.nonLocalizedLabel = raw;
     }
-    public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return new android.graphics.drawable.ColorDrawable(0); }
-    public Drawable getApplicationIcon(ApplicationInfo info) { return new android.graphics.drawable.ColorDrawable(0); }
+    public Drawable getApplicationIcon(String pkg) throws NameNotFoundException { return Droid.res.pkg.equals(pkg) ? lab$appIcon() : new android.graphics.drawable.ColorDrawable(0); }
+    public Drawable getApplicationIcon(ApplicationInfo info) { return info == null || info.packageName == null || Droid.res.pkg.equals(info.packageName) ? lab$appIcon() : new android.graphics.drawable.ColorDrawable(0); }
+    /** this app's own icon, as a launcher or a settings screen shows it: the picture the build drew from the launcher icon
+     *  (adaptive layers, vector or bitmap; the same one the home screen uses), else the manifest's icon resource */
+    public static Drawable lab$appIcon() {
+        Object f = Droid.res.manifest.get("appIcon");
+        if (f != null) {
+            java.io.File p = new java.io.File(Droid.be.bundleDir(), f.toString());
+            if (p.isFile()) {
+                int px = Math.max(1, Math.round(Droid.res.density() * 48));   // Android's launcher icon size, 48 dp
+                return new android.graphics.drawable.BitmapDrawable(null, android.graphics.Bitmap.lab$file(p.getPath(), px, px));
+            }
+        }
+        Object ic = Droid.res.manifest.get("icon");
+        Drawable d = ic == null ? null : Drawables.from(ic.toString());
+        return d != null ? d : new android.graphics.drawable.ColorDrawable(0);
+    }
     // icons of this app's own screens: the app's icon, as Android shows for an activity with none of its own
     public Drawable getDefaultActivityIcon() { return getApplicationIcon(lab$appInfo()); }
     public Drawable getActivityIcon(ComponentName c) throws NameNotFoundException { if (!Droid.res.pkg.equals(c.getPackageName())) throw new NameNotFoundException(c.flattenToString()); return getApplicationIcon(lab$appInfo()); }
