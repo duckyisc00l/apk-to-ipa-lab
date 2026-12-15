@@ -71,15 +71,17 @@ final class GitHub {
     /// /user; they get a stand-in name, and the lab's own check decides.)
     func whoAmI() async throws -> (login: String, canRun: Bool) {
         var login = "GitHub token"
+        var isPerson = false
         do {
             let me = try await call("GET", "/user", what: "the sign-in") as? [String: Any]
-            if let l = me?["login"] as? String { login = l }
+            if let l = me?["login"] as? String { login = l; isPerson = true }
         } catch let e as GitHubError where e.message.contains("didn't accept") {
             throw e
         } catch {}
         let r = try await call("GET", "/repos/\(repo)", what: "the lab \(repo)") as? [String: Any]
         let perms = r?["permissions"] as? [String: Any]
-        let canRun = (perms?["push"] as? Bool) ?? (perms == nil)
+        // an app token's repo answer says push: false even when it may run workflows; only a person's is checked
+        let canRun = isPerson ? ((perms?["push"] as? Bool) ?? true) : true
         return (login, canRun)
     }
 
