@@ -49,11 +49,14 @@ int main(void) {
   lx_start();
   int (*run)(char *, int) = lx_sym("libprobe.so", "lx_probe_run");
   int (*cxx)(char *, int) = lx_sym("libprobe.so", "lx_probe_cxx");
+  int (*stb)(char *, int) = lx_sym("libprobe.so", "lx_probe_stb");
   if (!run) { printf("FAIL lx_probe_run not exported\n"); return 2; }
   static char out[16384];
   int r = run(out, sizeof out); fputs(out, stdout);
   int p = r / 1000, t = r % 1000;
   if (cxx) { fflush(stdout); r = cxx(out, sizeof out); fputs(out, stdout); p += r / 1000; t += r % 1000; }
+  if (stb) { fflush(stdout); r = stb(out, sizeof out); fputs(out, stdout); p += r; t += 4; }
+  else { printf("FAIL lx_probe_stb not exported\n"); t++; }
   pthread_t th; pthread_create(&th, NULL, tp_check, NULL); pthread_join(th, NULL);
   envtab[4] = GetVersion; envtab[6] = FindClass; envtab[33] = GetMethodID; envtab[113] = GetMethodID; envtab[51] = CallIntMethodA;
   envtab[60] = CallDoubleMethodA; envtab[143] = CallStaticVoidMethodA; envtab[30] = NewObjectA; envtab[215] = RegisterNatives;
