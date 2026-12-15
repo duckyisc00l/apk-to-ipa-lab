@@ -1,0 +1,85 @@
+APK2IPA missing-parts feedback v1
+app: Media Check | package lab.droid.media | version 1.0 | sdk 21-34
+converter: 81718fb992 | 2026-12-15 15:15 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49573097670
+summary: 5 Android parts called but not translated; 96.5% of Android uses covered
+called-missing:
+  android.media.AudioManager.getAudioDevicesForAttributes() x2
+  android.media.AudioManager.getPlaybackOffloadSupport() x2
+  android.media.AudioTrack.addOnRoutingChangedListener() x2
+  android.media.AudioTrack.removeOnRoutingChangedListener() x2
+  audio effects (Equalizer): AudioTrack sound is filtered; MediaPlayer (AVPlayer) sound is not changed yet x1
+reached-not-called:
+  android.net.http.UrlResponseInfo.getHeaders()
+  android.location.GpsStatus.getSatellites()
+  android.media.MediaParser.advance()
+  android.media.MediaParser$SeekMap.getSeekPoints()
+  android.net.http.HeaderBlock.getAsMap()
+  android.net.http.UrlResponseInfo.getHttpStatusCode()
+  android.content.ClipData.newIntent()
+  android.content.ClipData$Item.getHtmlText()
+  android.graphics.Paint.isElegantTextHeight()
+  android.location.GpsSatellite.getPrn()
+  android.media.AudioTrack.isDirectPlaybackSupported()
+  android.media.MediaDrm.setPropertyString()
+  android.media.MediaDrm$MediaDrmStateException.getDiagnosticInfo()
+  android.media.MediaParser.release()
+  android.media.MediaParser.seek()
+  android.media.MediaParser.setParameter()
+  android.media.MediaParser$SeekMap.getDurationMicros()
+  android.net.http.UrlRequest.cancel()
+  android.net.http.UrlResponseInfo.getHttpStatusText()
+  android.os.ParcelFileDescriptor.fromDatagramSocket()
+  android.view.ContentInfo.getClip()
+  android.view.ContentInfo$Builder.<init>
+  android.view.ContentInfo$Builder.build()
+  android.view.ContentInfo$Builder.setClip()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.widget.RemoteViews.addView()
+  android.widget.RemoteViews.removeAllViews()
+  android.widget.RemoteViews.setViewPadding()
+  android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()
+  android.accessibilityservice.AccessibilityServiceInfo.loadDescription()
+  android.app.Activity.isLaunchedFromBubble()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.app.Activity.setEnterSharedElementCallback()
+  android.app.Activity.setExitSharedElementCallback()
+  android.app.Activity.setLocusContext()
+  android.app.ActivityManager.getLauncherLargeIconSize()
+  android.app.AppComponentFactory.instantiateActivity()
+  android.app.AppComponentFactory.instantiateApplication()
+  android.app.AppComponentFactory.instantiateProvider()
+  android.app.AppComponentFactory.instantiateReceiver()
+  ... and 260 more
+missing-classes:
+  android.media.MediaParser (25)
+  android.media.MediaDrm (24)
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.location.GnssStatus (15)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.view.ContentInfo$Builder (14)
+  android.net.http.UrlResponseInfo (12)
+  android.view.WindowInsetsAnimationController (10)
+  android.app.RemoteAction (9)
+  android.location.GpsSatellite (9)
+  android.view.FrameMetrics (9)
+  android.net.http.UrlRequest$Builder (8)
+  android.app.AppComponentFactory (7)
+  android.net.http.UrlRequest (7)
+  android.text.PrecomputedText (7)
+  android.media.MediaParser$SeekMap (6)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.view.ContentInfo (6)
+  android.media.MediaParser$SeekPoint (5)
+  android.media.MediaParser$TrackData (5)
+  android.net.http.HeaderBlock (5)
+  android.text.PrecomputedText$Params$Builder (5)
+  android.content.pm.PermissionInfo (4)
+  android.location.GpsStatus (4)
+  android.media.metrics.NetworkEvent$Builder (4)
+  android.media.metrics.PlaybackStateEvent$Builder (4)
+  android.text.PrecomputedText$Params (4)
+  android.media.DrmInitData$SchemeInitData (3)
+  android.media.MediaDrm$KeyRequest (3)
+  ... and 26 more
+end
