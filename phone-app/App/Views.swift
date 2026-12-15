@@ -116,7 +116,9 @@ struct HomeView: View {
     @EnvironmentObject var lab: Lab
     @State private var link = ""
     @State private var name = ""
-    @State private var picking = false
+    @State private var folderFiles: [URL] = []
+    @State private var dropping = false
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showOptions = false
     @State private var pickError: String?
 
@@ -137,13 +139,32 @@ struct HomeView: View {
             if !lab.labReady {
                 Section { OwnLabCard() }
             }
+            if lab.incomingFile == nil && !folderFiles.isEmpty {
+                Section {
+                    ForEach(folderFiles, id: \.self) { url in
+                        Button { use(url) } label: {
+                            HStack {
+                                Image(systemName: "shippingbox").foregroundStyle(Color.accentColor)
+                                Text(url.lastPathComponent).lineLimit(1).truncationMode(.middle)
+                                Spacer()
+                                Text("Use").bold().foregroundStyle(Color.accentColor)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                } header: {
+                    Text("In APK Lab's folder")
+                } footer: {
+                    Text("Files you put in Files › On My iPhone › APK Lab. Tap one to convert it.")
+                }
+            }
             Section {
                 VStack(alignment: .leading, spacing: 14) {
                     if let file = lab.incomingFile {
                         ChosenFile(url: file) { lab.incomingFile = nil }
                     } else {
                         Button {
-                            picking = true
+                            lab.showPicker = true
                         } label: {
                             VStack(spacing: 8) {
                                 Image(systemName: "shippingbox.fill").font(.system(size: 30))
@@ -157,6 +178,9 @@ struct HomeView: View {
                         }
                         .buttonStyle(.plain)
                         .foregroundStyle(Color.accentColor)
+                        .sheet(isPresented: $lab.showPicker) {
+                            DocumentPicker { url in use(url) }.ignoresSafeArea()
+                        }
 
                         HStack {
                             Image(systemName: "link").foregroundStyle(.secondary)
@@ -173,6 +197,10 @@ struct HomeView: View {
                         .buttonStyle(.borderless)
                     }
                     if let pickError { Text(pickError).font(.footnote).foregroundStyle(.red) }
+                    if lab.incomingFile == nil && folderFiles.isEmpty {
+                        Text("Or save the APK into Files › On My iPhone › APK Lab and it shows up here.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
 
                     DisclosureGroup(isExpanded: $showOptions) {
                         TextField("App name (blank = the app's own name)", text: $name)
@@ -231,26 +259,86 @@ struct HomeView: View {
             }
         }
         .refreshable { await lab.refreshAll() }
-        // any file can be picked: iOS often doesn't know .apk files (and a sideloaded app's own file types may not
-        // be registered at all), so it greys them out. The file is checked after it's picked instead.
-        .fileImporter(isPresented: $picking, allowedContentTypes: [.item]) { result in
-            switch result {
-            case .success(let url):
-                guard Lab.packageExtensions.contains(url.pathExtension.lowercased()) || Lab.looksLikePackage(url) else {
-                    pickError = "That isn't an Android package (APK, XAPK, APKM, APKS or AAB)."
-                    return
-                }
-                do {
-                    lab.incomingFile = try lab.takeFile(url)
-                    pickError = nil
-                } catch {
-                    pickError = "Couldn't open that file: \(error.localizedDescription)"
-                }
-            case .failure(let e):
-                pickError = e.localizedDescription
+        .sheet(isPresented: $lab.showSettings) { SettingsView().environmentObject(lab) }
+        // drag an APK from Files (or anywhere) onto the app
+        .onDrop(of: [.fileURL, .item], isTargeted: $dropping) { providers in
+            guard let provider = providers.first else { return false }
+            takeDrop(provider)
+            return true
+        }
+        .overlay {
+            if dropping {
+                RoundedRectangle(cornerRadius: 20).strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 3, dash: [8, 6]))
+                    .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 20))
+                    .overlay(Label("Drop the APK here", systemImage: "arrow.down.doc.fill").font(.headline).foregroundStyle(Color.accentColor))
+                    .padding(8)
+                    .allowsHitTesting(false)
             }
         }
-        .sheet(isPresented: $lab.showSettings) { SettingsView().environmentObject(lab) }
+        .onAppear { folderFiles = lab.folderPackages() }
+        .onChange(of: scenePhase) { phase in if phase == .active { folderFiles = lab.folderPackages() } }
+    }
+
+    /// A dropped file: copy it out while the system still lets us read it, then use the copy.
+    private func takeDrop(_ provider: NSItemProvider) {
+        let type = provider.registeredTypeIdentifiers.first { UTType($0)?.conforms(to: .fileURL) == false } ?? UTType.item.identifier
+        provider.loadFileRepresentation(forTypeIdentifier: type) { url, error in
+            var copy: URL?
+            if let url {
+                let name = provider.suggestedName.map { n in url.pathExtension.isEmpty || n.hasSuffix(url.pathExtension) ? n : n + "." + url.pathExtension } ?? url.lastPathComponent
+                let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Drops")
+                try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let dest = folder.appendingPathComponent(name)
+                try? FileManager.default.removeItem(at: dest)
+                if (try? FileManager.default.copyItem(at: url, to: dest)) != nil { copy = dest }
+            }
+            DispatchQueue.main.async {
+                if let copy { use(copy) }
+                else { pickError = "Couldn't read the dropped file\(error.map { ": \($0.localizedDescription)" } ?? ".")" }
+            }
+        }
+    }
+
+    private func use(_ url: URL) {
+        guard Lab.packageExtensions.contains(url.pathExtension.lowercased()) || Lab.looksLikePackage(url) else {
+            pickError = "\(url.lastPathComponent) isn't an Android package (APK, XAPK, APKM, APKS or AAB)."
+            lab.log("picked_not_package=\(url.lastPathComponent)")
+            return
+        }
+        do {
+            lab.incomingFile = try lab.takeFile(url)
+            pickError = nil
+            lab.log("picked=\(url.lastPathComponent)")
+        } catch {
+            pickError = "Couldn't open \(url.lastPathComponent): \(error.localizedDescription)"
+            lab.log("pick_failed=\(error.localizedDescription)")
+        }
+    }
+}
+
+/// The system file picker, set to show every file and hand the app its own copy. (SwiftUI's fileImporter greyed
+/// out APKs: iOS doesn't know the .apk type, and a sideloaded app's own file types may never be registered.)
+struct DocumentPicker: UIViewControllerRepresentable {
+    let onPick: (URL) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onPick) }
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item, .data, .content, .archive], asCopy: true)
+        picker.allowsMultipleSelection = false
+        picker.shouldShowFileExtensions = true
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        let onPick: (URL) -> Void
+        init(_ onPick: @escaping (URL) -> Void) { self.onPick = onPick }
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            if let url = urls.first { onPick(url) }
+        }
     }
 }
 

@@ -71,6 +71,7 @@ final class Lab: ObservableObject {
     @Published var keychainNote: String?
     @Published var aiKey: AIKeyState = .unknown
     @Published var showSettings = false
+    @Published var showPicker = false
     /// True once the person typed a lab by hand; then sign-in leaves it alone instead of finding their own copy.
     @Published var repoPinned: Bool { didSet { UserDefaults.standard.set(repoPinned, forKey: "repoPinned") } }
     @Published var ownLab: OwnLabState = .unknown
@@ -145,6 +146,21 @@ final class Lab: ObservableObject {
     }
 
     static let packageExtensions = ["apk", "xapk", "apkm", "apks", "aab", "zip"]
+
+    /// Android packages saved straight into the app's own folder (Files › On My iPhone › APK Lab).
+    func folderPackages() -> [URL] {
+        let fm = FileManager.default
+        let items = (try? fm.contentsOfDirectory(at: Lab.documents, includingPropertiesForKeys: [.isDirectoryKey, .contentModificationDateKey],
+                                                 options: [.skipsHiddenFiles])) ?? []
+        return items.filter { url in
+            (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) != true &&
+            (Lab.packageExtensions.contains(url.pathExtension.lowercased()) || Lab.looksLikePackage(url))
+        }.sorted {
+            let a = (try? $0.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            let b = (try? $1.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            return a > b
+        }
+    }
 
     /// An Android package is a zip inside: true when the file starts with the zip mark (for files saved without .apk).
     static func looksLikePackage(_ url: URL) -> Bool {

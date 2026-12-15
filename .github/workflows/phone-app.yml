@@ -103,11 +103,18 @@ jobs:
           xcrun simctl terminate "$udid" "$BUNDLE" || true
           grep "lab=" "$log"
           grep -q "state=needsCopy for=apklab-test-nobody-7f3" "$log" && echo "OWNLAB_OK: no copy found, the app offers to make one"
-          if [ "$E2E" != true ]; then exit 0; fi
           # a real APK through the app's own file path: Ionic Tic-Tac-Toe from its GitHub release
           mkdir -p /tmp/apk && gh release download -R VarunS2002/Ionic-Tic-Tac-Toe -p '*.apk' -D /tmp/apk --clobber
           ls -la /tmp/apk
           mkdir -p "$data/Documents" && cp "$(ls -S /tmp/apk/*.apk | head -1)" "$data/Documents/TicTacToe.apk"
+          # an APK saved into the app's folder shows up on the home screen; the picker opens over it
+          xcrun simctl launch "$udid" "$BUNDLE"; shot 01e-folder 6
+          xcrun simctl terminate "$udid" "$BUNDLE" || true
+          SIMCTL_CHILD_APKLAB_TEST_PICK=1 xcrun simctl launch "$udid" "$BUNDLE"
+          for i in $(seq 15); do grep -q "picker_shown" "$log" 2>/dev/null && break; sleep 2; done
+          shot 01f-picker 4
+          xcrun simctl terminate "$udid" "$BUNDLE" || true
+          if [ "$E2E" != true ]; then exit 0; fi
           SIMCTL_CHILD_APKLAB_TEST_TOKEN="$GH_TOKEN" SIMCTL_CHILD_APKLAB_TEST_REPO="${{ github.repository }}" \
           SIMCTL_CHILD_APKLAB_TEST_FILE=TicTacToe.apk SIMCTL_CHILD_APKLAB_TEST_NAME=PhoneAppTest \
             xcrun simctl launch "$udid" "$BUNDLE"

@@ -55,6 +55,12 @@ enum TestHooks {
         if let pk = env["APKLAB_TEST_SEAL_PK"], let msg = env["APKLAB_TEST_SEAL_MSG"] {
             lab.log("sealed=\(GitHub.seal(msg, publicKeyBase64: pk) ?? "nil")")
         }
+        if env["APKLAB_TEST_PICK"] == "1" {
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            lab.showPicker = true
+            lab.log("picker_shown")
+            return
+        }
         if env["APKLAB_TEST_SETTINGS"] == "1" {
             lab.showSettings = true
             return
