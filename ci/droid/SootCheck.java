@@ -38,6 +38,7 @@ public class SootCheck {
         o.set_soot_classpath(cp);
         o.setPhaseOption("jb.dae", "enabled:false");
         o.setPhaseOption("jb.uce", "enabled:false");
+        soot.Scene.v().loadBasicClasses();   // java.lang.Object, Throwable and the runtime exceptions the throw analysis needs
         int methods = 0; List<String> bad = new ArrayList<String>();
         StringBuilder detail = new StringBuilder();
         long t0 = System.currentTimeMillis();
