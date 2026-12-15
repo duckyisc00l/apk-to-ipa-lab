@@ -15,6 +15,7 @@ static class Program
     ///   APK2IPA.exe --remove                    delete the converter's Linux
     ///   add --log file to also write everything to a file
     /// The AI key for --ai comes from APK2IPA_AI_KEY, else the one saved in the window.
+    /// APK2IPA_DEMO=<app file> (and APK2IPA_SHOTS=<folder>) opens the window and goes through it on its own, saving pictures.
     /// </summary>
     [STAThread]
     static int Main(string[] args)
@@ -23,7 +24,7 @@ static class Program
         {
             ApplicationConfiguration.Initialize();
             Application.Run(new MainForm());
-            return 0;
+            return Environment.ExitCode;
         }
         AttachConsole(-1);
         return Cli(args).GetAwaiter().GetResult();

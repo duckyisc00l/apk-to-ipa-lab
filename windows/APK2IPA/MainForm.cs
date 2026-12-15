@@ -11,6 +11,8 @@ public sealed class MainForm : Form
     CancellationTokenSource cts;
     Converter.State state;
     string file;
+    readonly TabControl tabs = new() { Dock = DockStyle.Fill };
+    string shots; readonly HashSet<string> shot = new();
 
     // Convert tab
     readonly Label drop = new()
@@ -63,7 +65,6 @@ public sealed class MainForm : Form
         try { Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath); } catch { }
         Width = 800; Height = 780; MinimumSize = new Size(680, 620); Font = new Font("Segoe UI", 9f);
 
-        var tabs = new TabControl { Dock = DockStyle.Fill };
         Controls.Add(tabs);
 
         var t1 = Tab(tabs, "Convert");
@@ -141,7 +142,12 @@ public sealed class MainForm : Form
 
         conv.Line += Log;
         conv.Progress += (p, s) => Ui(() => { bar.Value = Math.Clamp(p, 0, 100); step.Text = s; });
-        Shown += async (_, _) => { await RefreshState(); if (state != Converter.State.Ready && !st.Online) tabs.SelectedIndex = 2; };
+        Shown += async (_, _) =>
+        {
+            await RefreshState(); if (state != Converter.State.Ready && !st.Online) tabs.SelectedIndex = 2;
+            string demo = Environment.GetEnvironmentVariable("APK2IPA_DEMO");
+            if (!string.IsNullOrEmpty(demo)) await Demo(demo, Environment.GetEnvironmentVariable("APK2IPA_SHOTS") ?? "shots");
+        };
     }
 
     static TableLayoutPanel Tab(TabControl tabs, string title)
@@ -353,8 +359,64 @@ public sealed class MainForm : Form
     void Finished(string ipa)
     {
         step.Text = "Done: " + Path.GetFileName(ipa);
+        if (shots != null) return;
         if (MessageBox.Show(this, Path.GetFileName(ipa) + " is ready (unsigned: install it with SideStore, AltStore, LiveContainer or TrollStore).\n\nOpen the folder?",
                 "APK to IPA", MessageBoxButtons.YesNo) == DialogResult.Yes)
             Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + ipa + "\"") { UseShellExecute = true });
+    }
+
+    // ---- Pictures of the window, for the README and for checking it on a Windows machine with nobody at it ----
+    // APK2IPA_DEMO=<app file> APK2IPA_SHOTS=<folder>: goes through first launch, setup, choosing the app, converting
+    // and done, saving a picture of the window at each, then closes. Nothing here runs unless APK2IPA_DEMO is set.
+    void Shot(string n)
+    {
+        if (shots == null || !shot.Add(n)) return;
+        Ui(() =>
+        {
+            Application.DoEvents(); Refresh();
+            Directory.CreateDirectory(shots);
+            try
+            {
+                using var b = new Bitmap(Width, Height);
+                DrawToBitmap(b, new Rectangle(0, 0, Width, Height));
+                b.Save(Path.Combine(shots, n + ".png"), System.Drawing.Imaging.ImageFormat.Png);
+            }
+            catch (Exception e) { Log("picture " + n + ": " + e.Message); }
+            try
+            {   // the real screen too, title bar and all, where this machine has one
+                using var b = new Bitmap(Width, Height);
+                using (var g = Graphics.FromImage(b)) g.CopyFromScreen(Location, Point.Empty, Size);
+                b.Save(Path.Combine(shots, n + "-screen.png"), System.Drawing.Imaging.ImageFormat.Png);
+            }
+            catch (Exception e) { Log("screen picture " + n + ": " + e.Message); }
+        });
+    }
+
+    async Task Demo(string app, string dir)
+    {
+        shots = dir; StartPosition = FormStartPosition.Manual; Location = new Point(40, 40); Activate();
+        await Task.Delay(1500);
+        Shot("1-first-launch");
+        conv.Progress += (p, s) =>
+        {
+            if (tabs.SelectedIndex != 0) return;
+            if (cts != null && file == null && p >= 50) Shot("2-setting-up");
+            if (cts != null && file != null && p >= 35) Shot("5-converting");
+        };
+        if (state != Converter.State.Ready)
+        {
+            tabs.SelectedIndex = 0;
+            await Busy(async ct => { await conv.SetUpAsync(ct); });
+        }
+        tabs.SelectedIndex = 2; await Task.Delay(800); Shot("3-converter-ready");
+        tabs.SelectedIndex = 0; Pick(app); name.Text = Path.GetFileNameWithoutExtension(app); await Task.Delay(800); Shot("4-app-chosen");
+        Converter.Result r = null;
+        log.Clear();
+        await Busy(async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), "off", "", quick.Checked, ct); });
+        if (r?.Ipa != null) Finished(r.Ipa);
+        await Task.Delay(800); Shot("6-done");
+        tabs.SelectedIndex = 1; await Task.Delay(800); Shot("7-keys-and-github");
+        Environment.ExitCode = r?.ExitCode ?? 1;
+        Close();
     }
 }
