@@ -12,6 +12,7 @@ on:
       tag: { default: "", description: "release tag for the IPA (blank = NAME-droid-RUN)" }
       mac: { default: "intel", description: "Mac for the iPhone build: intel, or arm (an Apple-chip Mac: the Simulator app then also carries translated native libraries)" }
       runner: { default: "", description: "Mac image to ask for (blank: macos-15-intel, or macos-26 for mac=arm)" }
+      ai: { default: "off", description: "AI fill-in for untranslated parts: off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, custom:<model>@<url> (key: secret AI_API_KEY)" }
   workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
     inputs:
       apk: { type: string, default: "testapp" }
@@ -21,6 +22,9 @@ on:
       tag: { type: string, default: "" }
       mac: { type: string, default: "intel" }
       runner: { type: string, default: "" }
+      ai: { type: string, default: "off" }
+    secrets:
+      AI_API_KEY: { required: false }
   push:
     branches: [main]
     paths: [".github/workflows/route-droid.yml", "ci/droid/**"]
@@ -62,6 +66,34 @@ jobs:
           [ -f "ci/droid/steps/$NAME.txt" ] && S="ci/droid/steps/$NAME.txt"
           ci/droid/build.sh in/app.apk "$NAME" out headless $S
           cat out/droid.md >> "$GITHUB_STEP_SUMMARY"
+      # Optional, off by default: an AI model writes the Android members the test run called that the runtime lacks.
+      # The key is only in this step's environment; the app itself never runs in it (the rerun below has no key).
+      - name: AI fill-in (only when the ai input names a model)
+        id: aifill
+        if: ${{ inputs.ai != '' && inputs.ai != 'off' }}
+        continue-on-error: true
+        env:
+          AI_SPEC: ${{ inputs.ai }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: |
+          case "$AI_SPEC" in on|claude|claude:*) pip install --quiet anthropic ;; esac
+          ci/droid/build.sh in/app.apk "$NAME" out aifill
+      - name: Run it again with the AI fill-in
+        if: ${{ inputs.ai != '' && inputs.ai != 'off' && hashFiles('out/work/fill/classes/lab/**') != '' }}
+        continue-on-error: true
+        run: |
+          cp out/headless-console.log out/headless-console-before.log
+          S=""; [ "$APK_IN" = testapp ] && S=ci/droid/testapp/steps.txt
+          [ -f "ci/droid/steps/$NAME.txt" ] && S="ci/droid/steps/$NAME.txt"
+          ci/droid/build.sh in/app.apk "$NAME" out headless $S
+      - name: Missing-parts report
+        if: always()
+        run: |
+          ci/droid/build.sh in/app.apk "$NAME" out gaps
+          { echo; sed -n '1,/^## Send this back/p' out/gaps.md | head -80; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: missing-parts, path: "out/gaps.md\nout/gaps.json\nout/gaps-feedback.txt\nout/ai-fill.md\nout/ai-fill.json\nout/ai-fill", retention-days: 30, if-no-files-found: ignore }
       - name: Contact sheet of the screenshots
         if: always()
         run: |
@@ -78,12 +110,12 @@ jobs:
               sheet.save("out/headless-sheet.png")
           PY
       - uses: actions/upload-artifact@v4
-        with: { name: droid-work, path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/work/gdx.txt\nout/work/dec/lib/arm64-v8a\nout/droid.md\nout/coverage.md", retention-days: 3 }
+        with: { name: droid-work, path: "out/work/bundle\nout/work/app.jar\nout/work/jdkrefs.txt\nout/work/gdx.txt\nout/work/dec/lib/arm64-v8a\nout/work/fill/classes\nout/droid.md\nout/coverage.md\nout/gaps.json\nout/ai-fill.md\nout/ai-fill.json", retention-days: 3 }
       - name: Publish to branch r-droid-${{ env.NAME }}
         if: always()
         run: |
           mkdir -p /tmp/r; cp out/*.md out/*.png out/*.log /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
-          cp out/work/res.json.txt /tmp/r/ 2>/dev/null || true
+          cp out/work/res.json.txt out/gaps.json out/gaps-feedback.txt out/ai-fill.json /tmp/r/ 2>/dev/null || true; cp -R out/ai-fill /tmp/r/ 2>/dev/null || true
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan r-droid-$NAME && git rm -rfq . && rm -rf ci in out
           cp -r /tmp/r/. . && git add -A && git commit -qm "droid linux $NAME ${{ github.run_number }}" && git push -f origin r-droid-$NAME
@@ -153,17 +185,24 @@ jobs:
       - name: Picture of the home screen icon
         continue-on-error: true
         run: ci/sim/homeicon.sh "out/sim-app/$NAME.app" out/sim
+      - name: Missing-parts report, with the iPhone build
+        if: always()
+        run: ci/droid/build.sh "" "$NAME" out gaps-ios
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: missing-parts, overwrite: true, path: "out/gaps.md\nout/gaps.json\nout/gaps-feedback.txt\nout/ai-fill.md\nout/ai-fill.json", retention-days: 30, if-no-files-found: ignore }
       - name: Release the unsigned IPA
         continue-on-error: true
         run: |
           ipa=$(ls out/ipa/*.ipa | head -1); ls -la "$ipa"
           TAG="${{ inputs.tag }}"; [ -n "$TAG" ] || TAG="$NAME-droid-${{ github.run_number }}"
-          gh release create "$TAG" "$ipa" -R "${{ github.repository }}" --prerelease \
+          cp out/gaps.md "out/$NAME-missing-parts.md" 2>/dev/null || true
+          gh release create "$TAG" "$ipa" $(ls "out/$NAME-missing-parts.md" 2>/dev/null) -R "${{ github.repository }}" --prerelease \
             --notes "Unsigned IPA from the Android-lite route (the app's own Java on the lab's Android runtime for iPhone)."
       - name: Publish to branch r-droid-${{ env.NAME }}-ios
         if: always()
         run: |
-          mkdir -p /tmp/r; cp out/*.md /tmp/r/ 2>/dev/null || true; cp -R out/sim /tmp/r/ 2>/dev/null || true
+          mkdir -p /tmp/r; cp out/*.md out/gaps.json out/gaps-feedback.txt /tmp/r/ 2>/dev/null || true; cp -R out/sim /tmp/r/ 2>/dev/null || true
           for l in out/robovm-*.log; do [ -f "$l" ] && { grep -vE "^\[DEBUG\]" "$l" | tail -300 > /tmp/r/$(basename "$l"); }; done
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan r-droid-$NAME-ios && git rm -rfq . && rm -rf ci in out

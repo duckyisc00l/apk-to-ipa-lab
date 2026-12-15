@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Missing-parts report for one Android-lite conversion: everything the translator could not turn into working iPhone
+code, in one place, with a block to copy and send back so the next version of the translator covers it.
+
+  gaps.py <out dir>              after the Linux stages: writes <out>/gaps.md and <out>/gaps.json
+  gaps.py <out dir> --add-ios    after the Mac stage: adds the iPhone build and Simulator results to both
+
+It only reads what build.sh, aifill.py and ci/sim already wrote; any file may be missing.
+"""
+import collections, datetime, json, os, re, sys
+
+LIMIT = 40   # lines per list in gaps.md (gaps.json keeps up to 300)
+
+
+def rd(*p):
+    f = os.path.join(*p)
+    try:
+        with open(f, errors="replace") as h:
+            return h.read()
+    except OSError:
+        return ""
+
+
+def counts(text, tag):
+    c = collections.Counter()
+    for l in text.splitlines():
+        i = l.find(tag)
+        if i >= 0:
+            c[l[i + len(tag):].strip()[:220]] += 1
+    return c
+
+
+def app_info(out):
+    try:
+        d = json.load(open(os.path.join(out, "work", "bundle", "res.json")))
+    except (OSError, ValueError):
+        return {}
+    m = d.get("manifest", {}); v = d.get("values", {})
+    lab = m.get("label") or ""
+    mm = re.match(r"@(?:\+)?string/(.+)", lab or "")
+    if mm:
+        lab = v.get("string", {}).get(mm.group(1), lab)
+    return {"package": d.get("package", ""), "label": (lab or "").strip(), "version": m.get("versionName") or "",
+            "version_code": str(m.get("versionCode") or ""), "min_sdk": str(m.get("minSdk") or ""),
+            "target_sdk": str(m.get("targetSdk") or "")}
+
+
+def read_tsv(f):
+    rows = []
+    t = rd(f).splitlines()
+    if not t:
+        return rows
+    head = t[0].split("\t")
+    for l in t[1:]:
+        v = l.split("\t")
+        rows.append(dict(zip(head, v + [""] * (len(head) - len(v)))))
+    return rows
+
+
+def md_list(text, heading):
+    """the '- ' lines under one '## heading' of a markdown file"""
+    out, on = [], False
+    for l in text.splitlines():
+        if l.startswith("## "):
+            on = l[3:].strip().startswith(heading)
+            continue
+        if on and l.startswith("- "):
+            out.append(l[2:].strip())
+    return out
+
+
+def linux(out, name):
+    con = rd(out, "headless-console.log")
+    before = rd(out, "headless-console-before.log")
+    ai = {}
+    try:
+        ai = json.load(open(os.path.join(out, "ai-fill.json")))
+    except (OSError, ValueError):
+        pass
+    missing = counts(con, "droid-missing: ")
+    filled = counts(con, "droid-fill: ")
+    crashes = counts(con, "droid-crash: ")
+    miss_before = counts(before, "droid-missing: ") if before else None
+    rows = read_tsv(os.path.join(out, "autostub.tsv"))
+    called_keys = set(missing) | set(filled)
+    def key(r):
+        return r["class"] + "." + r["name"] + ("" if r["name"] == "<init>" else "()")
+    reached = [r for r in rows if r.get("callers") and key(r) not in called_keys and "lab/j8" not in r.get("desc", "")]
+    reached.sort(key=lambda r: (-len(r["callers"].split(",")), r["class"], r["name"]))
+    cov = rd(out, "coverage.md")
+    covm = re.search(r"COVERAGE: ([\d.]+)%", cov)
+    compat = rd(out, "compat.md")
+    jdk = [l for l in rd(out, "headless", "jdk-use.txt").splitlines() if l.strip() and l.strip() != "none"]
+    gms = [l for l in rd(out, "gms.md").splitlines() if l.startswith("| ") and not l.startswith("| Feature") and not l.startswith("|---")]
+    natives = sorted({os.path.basename(p) for p in _ls(os.path.join(out, "work", "dec", "lib", "arm64-v8a")) if p.endswith(".so")})
+    hang = rd(out, "hang-main.txt").splitlines()[:12]
+    verify = md_list(rd(out, "verify.md"), "")[:LIMIT]
+    g = {
+        "app": dict(app_info(out), name=name),
+        "when": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "run": _run_url(), "commit": os.environ.get("GITHUB_SHA", "")[:10], "route": "droid (Android-lite)",
+        "coverage_percent": float(covm.group(1)) if covm else None,
+        "called_missing": [{"member": k, "times": n} for k, n in missing.most_common(300)],
+        "called_missing_before_ai": ([{"member": k, "times": n} for k, n in miss_before.most_common(300)] if miss_before is not None else None),
+        "ai_filled_called": [{"member": k, "times": n} for k, n in filled.most_common(300)],
+        "reached_not_called": [{"member": key(r), "desc": r["desc"], "callers": r["callers"].split(",")} for r in reached[:300]],
+        "missing_classes": md_list(cov, "Missing Android classes")[:300],
+        "java_gaps": [l for l in md_list(compat, "Java calls") if not l.startswith("fixed")][:300],
+        "java_used_at_run_time": jdk[:300],
+        "play_services": gms,
+        "native_libraries": natives,
+        "native_translation": [l.rstrip() for l in rd(out, "work", "lx", "translate.txt").splitlines() if l.strip()][:120],
+        "native_methods_hit": [l for l in rd(out, "native-methods.txt").splitlines() if l.strip()][:60],
+        "errors_caught": [{"error": k, "times": n} for k, n in crashes.most_common(60)],
+        "hung": hang,
+        "bytecode_problems": verify,
+        "ai": {k: ai.get(k) for k in ("enabled", "status", "provider", "model", "reason", "filled", "asked", "requests",
+                                       "input_tokens", "output_tokens")} if ai else {"enabled": False, "status": "off"},
+        "ai_classes": ai.get("classes", []) if ai else [],
+        "ios": None,
+    }
+    return g
+
+
+def _ls(d):
+    try:
+        return os.listdir(d)
+    except OSError:
+        return []
+
+
+def _run_url():
+    s, r, i = (os.environ.get(k, "") for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
+    return f"{s}/{r}/actions/runs/{i}" if s and r and i else ""
+
+
+def ios(out, g):
+    def errs(f):
+        return [l.strip()[:300] for l in rd(out, f).splitlines() if re.search(r"\bERROR\b|error:", l) and "[DEBUG]" not in l][:30]
+    sim = rd(out, "sim", "sim.md")
+    simissing = counts(rd(out, "sim", "sim-console.log") + rd(out, "sim", "sim-applog.log"), "droid-missing: ")
+    ipa = [f for f in _ls(os.path.join(out, "ipa")) if f.endswith(".ipa")]
+    g["ios"] = {"ipa_built": bool(ipa), "simulator_build_errors": errs("robovm-sim.log"), "ipa_build_errors": errs("robovm-ipa.log"),
+                "simulator_summary": [l for l in sim.splitlines() if l.strip()][:15],
+                "called_missing_on_simulator": [{"member": k, "times": n} for k, n in simissing.most_common(100)]}
+    return g
+
+
+def summary(g):
+    n = len(g["called_missing"]); f = len(g["ai_filled_called"])
+    bits = [f"{n} Android part{'s' if n != 1 else ''} called but not translated"]
+    if g["ai"].get("enabled"):
+        bits.append(f"AI {g['ai'].get('status')}: {f} filled" if g["ai"].get("status") == "ok" else f"AI {g['ai'].get('status')}")
+    if g["errors_caught"]:
+        bits.append(f"{sum(e['times'] for e in g['errors_caught'])} errors caught")
+    if g["hung"]:
+        bits.append("hung on the test run")
+    if g["native_libraries"]:
+        bits.append(f"{len(g['native_libraries'])} native libraries")
+    if g["coverage_percent"] is not None:
+        bits.append(f"{g['coverage_percent']}% of Android uses covered")
+    if g["ios"] is not None:
+        bits.append("IPA built" if g["ios"]["ipa_built"] else "IPA build failed")
+    return "; ".join(bits)
+
+
+def feedback(g):
+    """compact plain text, made to be pasted back into a chat with Claude"""
+    a = g["app"]; L = []
+    L.append("APK2IPA missing-parts feedback v1")
+    L.append(f"app: {a.get('label') or a.get('name')} | package {a.get('package') or '?'} | version {a.get('version') or '?'} | sdk {a.get('min_sdk') or '?'}-{a.get('target_sdk') or '?'}")
+    L.append(f"converter: {g.get('commit') or 'local'} | {g['when']}" + (f" | {g['run']}" if g["run"] else ""))
+    L.append(f"summary: {summary(g)}")
+    if g["ai"].get("enabled"):
+        L.append(f"ai: {g['ai'].get('provider')} {g['ai'].get('model')} {g['ai'].get('status')}"
+                 + (f" ({g['ai'].get('reason')})" if g["ai"].get("reason") else ""))
+    def sec(title, items, n=60):
+        if items:
+            L.append(f"{title}:")
+            L.extend("  " + s for s in items[:n])
+            if len(items) > n:
+                L.append(f"  ... and {len(items) - n} more")
+    sec("called-missing", [f"{m['member']} x{m['times']}" for m in g["called_missing"]])
+    sec("ai-filled", [f"{m['member']} x{m['times']}" for m in g["ai_filled_called"]], 40)
+    sec("errors", [f"{e['error']} x{e['times']}" for e in g["errors_caught"]], 25)
+    sec("hung", g["hung"], 12)
+    sec("reached-not-called", [m["member"] for m in g["reached_not_called"]], 40)
+    sec("missing-classes", g["missing_classes"], 30)
+    sec("java", g["java_gaps"] + g["java_used_at_run_time"], 25)
+    sec("native", g["native_libraries"] + g["native_methods_hit"], 25)
+    sec("bytecode", g["bytecode_problems"], 15)
+    if g["ios"] is not None:
+        sec("ios-build-errors", g["ios"]["simulator_build_errors"] + g["ios"]["ipa_build_errors"], 20)
+        sec("ios-called-missing", [f"{m['member']} x{m['times']}" for m in g["ios"]["called_missing_on_simulator"]], 40)
+    L.append("end")
+    return "\n".join(L)
+
+
+def render(g):
+    a = g["app"]; title = a.get("label") or a.get("name") or "app"
+    M = [f"# Missing parts: {title}", "",
+         f"{a.get('package', '')} {a.get('version', '')}".strip() + f" · converted {g['when']}" + (f" · [run]({g['run']})" if g["run"] else ""), "",
+         f"**{summary(g)}**", "",
+         "These are the parts of the app the translator could not turn into working iPhone code. To get them covered, copy the "
+         "block at the end and send it to Claude.", ""]
+    ai = g["ai"]
+    if ai.get("enabled"):
+        M += ["## AI fill-in", ""]
+        if ai.get("status") == "ok":
+            M += [f"**{ai.get('provider')} {ai.get('model')}** wrote code for {ai.get('filled')} of {ai.get('asked')} missing members. "
+                  "That code is AI-generated and unreviewed, and it is only in this build (the plain no-AI conversion has none). "
+                  f"Its source is in `ai-fill/`. It used {ai.get('requests')} requests, {ai.get('input_tokens')} tokens in and {ai.get('output_tokens')} out.", ""]
+            for c in g["ai_classes"]:
+                n = sum(1 for m in c.get("members", []) if m.get("filled"))
+                M.append(f"- `{c['class']}`: {n} filled" + (f" (dropped: {c['error']})" if c.get("error") else ""))
+            if g["called_missing_before_ai"] is not None:
+                M += ["", f"Called but missing on the test run: {len(g['called_missing_before_ai'])} before the AI step, {len(g['called_missing'])} after."]
+            M.append("")
+        else:
+            M += [f"Not used: {ai.get('status')}" + (f", {ai.get('reason')}" if ai.get("reason") else "") + ".", ""]
+    def lst(h, items, fmt, note=""):
+        if not items:
+            return
+        M.extend([f"## {h}", ""] + ([note, ""] if note else []))
+        M.extend("- " + fmt(i) for i in items[:LIMIT])
+        if len(items) > LIMIT:
+            M.append(f"- ... and {len(items) - LIMIT} more (all in gaps.json)")
+        M.append("")
+    lst("Called while running, not translated", g["called_missing"], lambda m: f"`{m['member']}` ({m['times']}x)",
+        "The app really used these on the Linux test run; each one did nothing and returned an empty value.")
+    lst("Filled in by AI and used", g["ai_filled_called"], lambda m: f"`{m['member']}` ({m['times']}x)")
+    lst("Errors the runtime caught", g["errors_caught"], lambda e: f"{e['error']} ({e['times']}x)")
+    if g["hung"]:
+        M += ["## Hung on the test run", "", "```"] + g["hung"] + ["```", ""]
+    lst("In the app's code but not reached on the test run", g["reached_not_called"],
+        lambda m: f"`{m['member']}` from {', '.join(m['callers'][:2])}", "These are stand-ins too; they matter when a screen the test didn't open uses them.")
+    lst("Android classes the runtime lacks", g["missing_classes"], str)
+    lst("Java parts missing on iPhone", g["java_gaps"] + g["java_used_at_run_time"], str)
+    if g["play_services"]:
+        M += ["## Google Play services", "", "| Feature | On iPhone | Developer setup |", "|---|---|---|"] + g["play_services"] + [""]
+    lst("Native libraries", g["native_libraries"], lambda s: f"`{s}`")
+    if g["native_translation"]:
+        M += ["```"] + g["native_translation"][:30] + ["```", ""]
+    lst("Native methods the app hit", g["native_methods_hit"], str)
+    lst("Bytecode problems", g["bytecode_problems"], str)
+    i = g["ios"]
+    if i is not None:
+        M += ["## iPhone build", "", "IPA built." if i["ipa_built"] else "The IPA was not built.", ""]
+        lst("Simulator build errors", i["simulator_build_errors"], lambda s: f"`{s}`")
+        lst("IPA build errors", i["ipa_build_errors"], lambda s: f"`{s}`")
+        lst("Called but missing in the Simulator", i["called_missing_on_simulator"], lambda m: f"`{m['member']}` ({m['times']}x)")
+        if i["simulator_summary"]:
+            M += ["Simulator:", ""] + ["    " + s for s in i["simulator_summary"]] + [""]
+    M += ["## Send this back", "", "Copy everything in the box and send it to Claude to get these parts into the translator.", "",
+          "```text", feedback(g), "```", ""]
+    return "\n".join(M)
+
+
+def main():
+    out = sys.argv[1]
+    name = os.environ.get("NAME", "") or os.path.basename(os.path.abspath(out))
+    jf = os.path.join(out, "gaps.json")
+    if "--add-ios" in sys.argv:
+        try:
+            g = json.load(open(jf))
+        except (OSError, ValueError):
+            g = linux(out, name)
+        g = ios(out, g)
+    else:
+        g = linux(out, name)
+    g["summary"] = summary(g)
+    g["feedback"] = feedback(g)
+    json.dump(g, open(jf, "w"), indent=1)
+    open(os.path.join(out, "gaps.md"), "w").write(render(g))
+    open(os.path.join(out, "gaps-feedback.txt"), "w").write(g["feedback"] + "\n")
+    print("missing parts: " + g["summary"])
+
+
+if __name__ == "__main__":
+    main()
