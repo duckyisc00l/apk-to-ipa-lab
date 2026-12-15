@@ -513,7 +513,10 @@ sealed class Page : Panel
         if (busy) return; busy = true;
         try
         {
-            int sy = AutoScrollPosition.Y, w = ClientSize.Width - M * 2, viewH = ClientSize.Height;
+            // The width always leaves room for the scrollbar, so the cards are the same width whether or not it
+            // shows. Otherwise a line that wraps only at the narrower width can make the scrollbar come and go
+            // for ever (each layout undoing the last one).
+            int sy = AutoScrollPosition.Y, w = Width - SystemInformation.VerticalScrollBarWidth - M * 2 + 8, viewH = ClientSize.Height;
             if (headerRight != null) headerRight.Location = new Point(M + w - headerRight.Width, sy + 26);
             if (headerLeft != null) headerLeft.Location = new Point(M - 6, sy + 28);
             bool two = w >= 820 && right.Count > 0;
@@ -525,7 +528,8 @@ sealed class Page : Panel
                 bottom = Math.Max(lb, rb);
             }
             else bottom = Column(one ?? left.Concat(right).ToList(), M, w, sy, 0);
-            AutoScrollMinSize = new Size(0, bottom - sy + 12);
+            var min = new Size(0, bottom - sy + 12);
+            if (AutoScrollMinSize != min) AutoScrollMinSize = min;
         }
         finally { busy = false; }
     }

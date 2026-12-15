@@ -467,12 +467,12 @@ public sealed class MainForm : Form
         shots = dir; StartPosition = FormStartPosition.Manual; Location = new Point(10, 10); Activate();
         await Task.Delay(1500);
         Shot("1-first-launch");
-        conv.Progress += (p, s) =>
+        conv.Progress += (p, s) => Ui(() =>
         {
             if (!main.Visible) return;
             if (cts != null && file == null && p >= 50) Shot("2-setting-up");
             if (cts != null && file != null && p >= 35) Shot("5-converting");
-        };
+        });
         if (state != Converter.State.Ready)
             await Busy("Setting up", async ct => { await conv.SetUpAsync(ct); });
         await Task.Delay(800); Shot("3-converter-ready");
