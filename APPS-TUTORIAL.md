@@ -35,14 +35,15 @@ a paid certificate).
 
 ### 2. Set up the converter (once)
 
-The first time, the app opens on the **Converter on this PC** tab. Press **Set up converter**.
+The app has one main screen. The **Current status** card at the top left says what it needs. The first time it says
+**Set up needed**, with a **Set up converter** button under it. Press it.
 
 ![First launch: press Set up converter](docs/pictures/windows/1-first-launch.png)
 
 It downloads a small Ubuntu Linux (about 1.3 GB) and the translator's tools into it. This takes a few minutes, and
-the bar shows how far it has got.
+the ring fills to show how far it has got.
 
-![Setting up: the bar fills as the tools install](docs/pictures/windows/2-setting-up.png)
+![Setting up: the ring fills as the tools install](docs/pictures/windows/2-setting-up.png)
 
 - If the button says **Turn on WSL** instead, press it, say yes to the administrator prompt, restart Windows, then
   open the app again and press **Set up converter**.
@@ -50,33 +51,40 @@ the bar shows how far it has got.
 
 ![The WSL welcome window: close it](docs/pictures/windows/wsl-welcome-window.png)
 
-When it says **Converter ready on this PC**, you're set. You never need to do this again.
+When the light turns green and says **Ready to convert**, you're set. You never need to do this again.
 
 ![Converter ready](docs/pictures/windows/3-converter-ready.png)
 
 ### 3. Choose your app
 
-Go to the **Convert** tab. Drag your APK (or XAPK, APKM, APKS, AAB) onto the big box, or press **Choose file…**.
-The **Name** box is optional: it's the name the app gets on your iPhone.
+In the **Convert** card, drag your APK (or XAPK, APKM, APKS, AAB) onto the big box, or click the box to choose it.
+The name box under it is optional: it's the name the app gets on your iPhone.
 
 ![App chosen](docs/pictures/windows/4-app-chosen.png)
 
-Leave **Convert: On this PC** picked. Your IPAs are saved in **Documents\APK2IPA** unless you press **Change…**.
-Tick **Quick** if you want it faster (it skips the test run, so the missing-parts report is shorter).
+Leave **On this PC** picked. Your IPAs are saved in **Documents\APK2IPA** (the **Details** card shows where; click
+that line to change it). Switch on **Quick** if you want it faster (it skips the test run, so the missing-parts
+report is shorter).
 
 ### 4. Press Convert
 
-Press **Convert**. The bar and the log show each step: reading the app, translating its code, a test run, building
-for iPhone and packing the IPA. A simple app takes about 3 to 5 minutes; the first one takes longest.
+Press the orange **Convert** button. The ring shows how far it has got, the line under it says the step, and the
+**Activity** card shows every line: reading the app, translating its code, a test run, building for iPhone and
+packing the IPA. The button turns into a red **Stop** while it works. A simple app takes about 3 to 5 minutes; the
+first one takes longest.
 
 ![Converting](docs/pictures/windows/5-converting.png)
 
 ### 5. Get your IPA
 
-When it says **Done: YourApp.ipa**, press **Open IPA folder**. Next to the IPA is **YourApp-missing-parts.md**, the
-report of anything that didn't translate.
+When the light says **Done**, press **Open IPA folder** in the Details card. Next to the IPA is
+**YourApp-missing-parts.md**, the report of anything that didn't translate.
 
 ![Done](docs/pictures/windows/6-done.png)
+
+The app follows your PC's light or dark mode (Settings, Personalisation, Colours, "Choose your app mode"):
+
+![Dark mode](docs/pictures/windows/6-done-dark.png)
 
 Send the IPA to your iPhone (AirDrop from a Mac, a cloud drive, a cable, or email it to yourself), then install it
 with SideStore, AltStore, LiveContainer or TrollStore.
@@ -106,8 +114,8 @@ To remove it later: `bash ~/.apk2ipa/lab/linux/install.sh --remove`.
 
 ### 2. Check the converter is ready
 
-The installer already set the converter up, so the **Converter on this PC** tab says **Converter ready on this
-PC**. If it ever says *First time: press Set up converter*, press it and type your password when asked.
+The installer already set the converter up, so the **Current status** card shows a green light and **Ready to
+convert**. If it ever says **Set up needed**, press **Set up converter** under it and type your password when asked.
 
 ![First launch, before setup](docs/pictures/linux/1-first-launch.png)
 
@@ -117,20 +125,26 @@ PC**. If it ever says *First time: press Set up converter*, press it and type yo
 
 ### 3. Choose your app
 
-On the **Convert** tab, click the big box or **Choose file…** and pick your APK (or XAPK, APKM, APKS, AAB). The
-**Name** is optional. IPAs are saved in the **APK2IPA** folder in your home folder unless you press **Change…**.
+In the **Convert** card, click the big box and pick your APK (or XAPK, APKM, APKS, AAB). The name is optional.
+IPAs are saved in the **APK2IPA** folder in your home folder (click that line in the **Details** card to change it).
 
 ![App chosen](docs/pictures/linux/4-app-chosen.png)
 
 ### 4. Press Convert
 
+Press the orange **Convert** button; the ring fills as it works.
+
 ![Converting](docs/pictures/linux/5-converting.png)
 
 ### 5. Get your IPA
 
-When it says **Done: YourApp.ipa**, press **Open IPA folder**. The missing-parts report is next to it.
+When the light says **Done**, press **Open IPA folder**. The missing-parts report is next to it.
 
 ![Done](docs/pictures/linux/6-done.png)
+
+It follows your desktop's light or dark style (on GNOME: Settings, Appearance, Dark):
+
+![Dark mode](docs/pictures/linux/6-done-dark.png)
 
 From a terminal, the same thing is: `apk2ipa --convert MyApp.apk` (add `--quick` to skip the test run).
 
@@ -192,14 +206,15 @@ on your own free GitHub Actions minutes.
 2. Open **github.com/duckyisc00l/apk-to-ipa-lab** and press **Fork**, keep the name **apk-to-ipa-lab**, and press
    **Create fork**. Keep it public (public repos get free Actions minutes).
 3. In your fork, open the **Actions** tab and press **I understand my workflows, go ahead and enable them**.
-4. Make a token: in the Windows or Linux app, open the **Keys and GitHub** tab and press **Make a token on GitHub**
+4. Make a token: in the Windows or Linux app, press the cog at the top right to open **Settings**, and press
+   **Make a token on GitHub**
    (on iPhone, the sign-in screen has the same button). Keep **repo** and **workflow** ticked, press
    **Generate token**, copy it, paste it into **Token** and press **Sign in**.
 
-![Keys and GitHub](docs/pictures/windows/7-keys-and-github.png)
+![Settings](docs/pictures/windows/7-settings.png)
 
-Leave **Lab** blank and the app finds your copy by itself. Then pick **Convert: Online, in my lab on GitHub** on the
-Convert tab whenever you want to convert online.
+Leave **Lab** blank and the app finds your copy by itself. Then pick **Online, in my lab** in the Convert card
+whenever you want to convert online.
 
 ---
 
@@ -208,13 +223,13 @@ Convert tab whenever you want to convert online.
 The converter doesn't use AI. If you want, it can ask an AI to write the few Android parts the translator doesn't
 have yet for an app. It's **off** unless you add your own API key, and you pay your AI provider for what it uses.
 
-1. On the **Keys and GitHub** tab, paste your API key into **Key**.
-   - For converting on your PC, tick **Remember it on this PC**. On Windows it's kept encrypted for your Windows
+1. In **Settings** (the cog), paste your API key into **Your API key** in the **AI fill-in** card.
+   - For converting on your PC, switch on **Remember the key on this PC**. On Windows it's kept encrypted for your Windows
      account; on Linux it goes in your keyring. It's only ever handed to the AI step.
-   - For converting online (and the iPhone app), press **Save key to my lab on GitHub**. It's locked with your lab's
+   - For converting online (and the iPhone app), press **Save key to my lab**. It's locked with your lab's
      own key before it leaves your PC, and GitHub keeps it as the **AI_API_KEY** secret.
-2. On the **Convert** tab, set **AI fill-in** to Claude, OpenAI, Gemini, OpenRouter or Custom, and type the model
-   name (Claude can be left blank for its default).
+2. In the same card, set **Provider** to Claude, OpenAI, Gemini, OpenRouter or Custom, and type the model name
+   (Claude can be left blank for its default).
 
 The missing-parts report then says what the AI filled in.
 
@@ -226,4 +241,4 @@ The missing-parts report then says what the AI filled in.
 - **Windows: "WSL isn't on"**: press **Turn on WSL**, restart Windows, then **Set up converter**.
 - **The app installs but closes straight away on the iPhone**: open the missing-parts report; it lists the Android
   parts the app needed that the translator doesn't have yet.
-- **Get the newest translator**: **Converter on this PC** tab, **Update translator**.
+- **Get the newest translator**: **Settings** (the cog), **Converter on this PC**, **Update translator**.
