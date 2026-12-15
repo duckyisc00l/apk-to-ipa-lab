@@ -57,11 +57,11 @@ final class IosAv implements Av {
         ISink(INode n) { this.n = n; }
         private void ensureHost() {
             if (host != null) return;
-            host = new Host(n.view.getBounds());
+            host = new Host(n.real().getBounds());
             host.setAutoresizingMask(UIViewAutoresizing.FlexibleWidth.set(UIViewAutoresizing.FlexibleHeight));
             host.setUserInteractionEnabled(false);
             host.setBackgroundColor(UIColor.black());
-            n.view.insertSubview(host, 0);
+            n.real().insertSubview(host, 0);
         }
         /** show this layer (on top of the ones already there) */
         void put(final CALayer l) { main(new Runnable() { public void run() {

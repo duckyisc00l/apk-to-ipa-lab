@@ -321,6 +321,9 @@ PY
            --app-icon AppIcon --output-partial-info-plist "$W/icon/partial.plist" --target-device iphone --target-device ipad \
            --output-format human-readable-text > "$W/icon/actool.log" 2>&1 && [ -f "$B/res/Assets.car" ]; then
         NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog"
+      elif ! command -v actool > /dev/null && python3 "$ROOT/ci/nomac/carwriter.py" "$W/icon/Assets.xcassets/AppIcon.appiconset" "$B/res/Assets.car" > "$W/icon/actool.log" 2>&1; then
+        # no Xcode (Linux, Windows through WSL): the same icon pack, written by ci/nomac/carwriter.py
+        NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog (written without Xcode)"
       else
         say "icon: $ICON (loose files; no asset catalog: $(tail -2 "$W/icon/actool.log" 2>/dev/null | tr '\n' ' '))"
       fi
@@ -448,8 +451,13 @@ X
   t0=$(date +%s)
   sed "s|<!--lx-->|${SIMLX:+$LXLIBS}|" robovm.xml > robovm-sim.xml; sed "s|<!--lx-->|$LXLIBS|" robovm.xml > robovm-ipa.xml
   [ -n "$LXLIBS" ] && ln -sfn arm64-simulator "$W/lx/current"
+  if [ -n "${NOSIM:-}" ]; then   # no Mac (Linux, or Windows through WSL): there is no Simulator to build for
+    rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"
+  else
   "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
+  fi
+  [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
   grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
   if [ $rc -ne 0 ] && grep -q "^Usage: robovm" "$OUT/robovm-sim.log"; then   # it stopped while setting up: the stack trace says where
     # every exception the JVM throws is logged (an IllegalArgumentException prints no stack trace even with -verbose)
@@ -461,10 +469,45 @@ X
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
   "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
+  for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done
   grep -E "ERROR|error:" "$OUT/robovm-ipa.log" | head -20 | tee -a "$MD"
   set -e
   ls -la "$OUT/ipa" 2>/dev/null | tee -a "$MD" || true
   [ "$rc" = 0 ] && [ "$rc2" = 0 ]
+}
+
+dotfiles() {   # RoboVM's resource copy leaves out names that start with a dot (Godot keeps its exported scenes in
+  # assets/.godot/): put back whatever it dropped, in the Simulator app ($1 = .app folder) or the IPA ($1 = .ipa file)
+  local R="$B/res" n; n=$(cd "$R" && find . -name '.*' ! -name . | wc -l)
+  [ "$n" -gt 0 ] || return 0
+  python3 -I - "$R" "$1" <<'PY2' | tee -a "$MD"
+import os, sys, shutil, zipfile
+res, dst = sys.argv[1], sys.argv[2]
+files = []
+for d, dirs, fs in os.walk(res):
+    rel = os.path.relpath(d, res)
+    hidden = any(p.startswith(".") for p in rel.split(os.sep) if p != ".")
+    for f in fs:
+        if hidden or f.startswith("."):
+            files.append(os.path.normpath(os.path.join(rel, f)))
+added = 0
+if dst.endswith(".ipa"):
+    with zipfile.ZipFile(dst) as z:
+        names = set(z.namelist())
+    app = next((n.split("/")[1] for n in names if n.startswith("Payload/") and n.split("/")[1].endswith(".app")), None)
+    if app:
+        with zipfile.ZipFile(dst, "a", zipfile.ZIP_DEFLATED) as z:
+            for f in files:
+                n = f"Payload/{app}/{f}"
+                if n not in names:
+                    z.write(os.path.join(res, f), n); added += 1
+else:
+    for f in files:
+        t = os.path.join(dst, f)
+        if not os.path.exists(t):
+            os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copy2(os.path.join(res, f), t); added += 1
+print(f"files whose names start with a dot: {len(files)}, {added} put back in {os.path.basename(dst)}")
+PY2
 }
 
 aifill() {   # optional: an AI model writes the missing Android members the headless run called (AI_SPEC, key in AI_API_KEY)

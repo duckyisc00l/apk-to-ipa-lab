@@ -1,0 +1,82 @@
+name: nomac-icon-check
+# Does an icon pack (Assets.car) written on Linux by ci/nomac/carwriter.py work on iPhone like actool's?
+# Linux: three test icons (orange: carwriter with LZFSE, purple: carwriter without the lzfse tool, green: for actool).
+# Mac: assetutil reads each pack, then three icon-only test apps (no loose icon files) go on the Simulator's home screen.
+on:
+  workflow_dispatch: {}
+  push: { branches: [nomac-build], paths: ["ci/nomac/**", ".github/workflows/nomac-icon-check.yml"] }
+permissions: { contents: write }
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Icon sets and packs
+        run: |
+          sudo apt-get install -y -q lzfse > /dev/null; pip install --quiet pillow
+          python3 ci/nomac/testicons.py sets && mkdir -p cars
+          python3 ci/nomac/carwriter.py sets/orange/AppIcon.appiconset cars/orange.car
+          LZFSE_OFF=1 python3 ci/nomac/carwriter.py sets/purple/AppIcon.appiconset cars/purple.car
+          ls -la cars
+      - uses: actions/upload-artifact@v4
+        with: { name: nomac-icons, path: "sets\ncars", retention-days: 2 }
+  mac:
+    needs: linux
+    runs-on: macos-26
+    timeout-minutes: 40
+    env: { SIM_PREP_BOOT: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the iPhone Simulator ready in the background
+        run: (nohup ci/sim/prep.sh > /dev/null 2>&1 &)
+      - uses: actions/download-artifact@v4
+        with: { name: nomac-icons, path: . }
+      - name: actool's pack for the green icon, and what assetutil reads in each
+        run: |
+          mkdir -p out cars/green-res
+          cp -R sets/green/AppIcon.appiconset /tmp/ && mkdir -p /tmp/g.xcassets && mv /tmp/AppIcon.appiconset /tmp/g.xcassets/ \
+            && echo '{"info":{"version":1,"author":"xcode"}}' > /tmp/g.xcassets/Contents.json
+          xcrun actool /tmp/g.xcassets --compile cars/green-res --platform iphoneos --minimum-deployment-target 14.0 --app-icon AppIcon \
+            --output-partial-info-plist /tmp/p.plist --target-device iphone --target-device ipad --output-format human-readable-text | tail -3
+          mv cars/green-res/Assets.car cars/green.car
+          for c in orange purple green; do echo "== $c"; xcrun assetutil --info cars/$c.car > out/assetutil-$c.json 2>&1; echo "exit $?"; head -c 600 out/assetutil-$c.json; echo; done | tee out/assetutil.md
+      - name: Three icon-only test apps on the Simulator's home screen
+        run: |
+          cat > /tmp/main.m <<'M'
+          #import <UIKit/UIKit.h>
+          @interface D : UIResponder <UIApplicationDelegate> @property UIWindow *window; @end
+          @implementation D
+          - (BOOL)application:(UIApplication *)a didFinishLaunchingWithOptions:(NSDictionary *)o {
+            self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+            self.window.rootViewController = [UIViewController new]; self.window.rootViewController.view.backgroundColor = UIColor.whiteColor;
+            [self.window makeKeyAndVisible]; return YES; }
+          @end
+          int main(int c, char *v[]) { @autoreleasepool { return UIApplicationMain(c, v, nil, NSStringFromClass(D.class)); } }
+          M
+          xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=14.0 -fobjc-arc -framework UIKit /tmp/main.m -o /tmp/IconApp
+          for c in orange purple green; do
+            A=out/apps/Car-$c.app; mkdir -p "$A"; cp /tmp/IconApp "$A/IconApp"; cp cars/$c.car "$A/Assets.car"
+            cat > "$A/Info.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>CFBundleIdentifier</key><string>lab.nomac.$c</string><key>CFBundleName</key><string>Car $c</string>
+          <key>CFBundleDisplayName</key><string>Car $c</string><key>CFBundleExecutable</key><string>IconApp</string><key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string><key>MinimumOSVersion</key><string>14.0</string>
+          <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array><key>UILaunchScreen</key><dict/>
+          <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconName</key><string>AppIcon</string></dict></dict>
+          <key>CFBundleIcons~ipad</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconName</key><string>AppIcon</string></dict></dict>
+          </dict></plist>
+          P
+            codesign -f -s - "$A"
+          done
+          ci/sim/run.sh out/apps/Car-orange.app out/sim 8 || true
+          U=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next((x["udid"] for v in d.values() for x in v), ""))')
+          for c in purple green; do xcrun simctl install "$U" out/apps/Car-$c.app; done; sleep 5
+          ci/sim/homeicon.sh out/apps/Car-orange.app out/sim || true
+          for c in orange purple green; do xcrun simctl get_app_container "$U" lab.nomac.$c app > /dev/null && echo "$c installed"; done | tee -a out/assetutil.md
+      - name: Publish to branch r-nomac-icon
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp out/*.md out/*.json /tmp/r/ 2>/dev/null; cp out/sim/home-*.png /tmp/r/ 2>/dev/null; cp out/sim/*.md /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-nomac-icon && git rm -rfq . && rm -rf ci out sets cars
+          cp -r /tmp/r/. . && git add -A && git commit -qm "nomac icon check ${{ github.run_number }}" && git push -f origin r-nomac-icon

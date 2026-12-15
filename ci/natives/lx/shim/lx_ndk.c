@@ -71,10 +71,10 @@ LXS(struct lx_assetdir *, AAssetManager_openDir, void *mgr, const char *dir) {
 }
 LXS(const char *, AAssetDir_getNextFileName, struct lx_assetdir *a) {
   if (!a->d) return NULL;
-  for (struct dirent *e; (e = readdir(a->d));) {   // files only, as on Android
+  for (struct dirent *e; (e = readdir(a->d));) {   // files only, dot-named ones too, as on Android
     char p[PATH_MAX]; struct stat st;
     snprintf(p, sizeof p, "%s/%s", a->path, e->d_name);
-    if (e->d_name[0] != '.' && !stat(p, &st) && S_ISREG(st.st_mode)) { strlcpy(a->name, e->d_name, sizeof a->name); return a->name; }
+    if (!stat(p, &st) && S_ISREG(st.st_mode)) { strlcpy(a->name, e->d_name, sizeof a->name); return a->name; }
   }
   return NULL;
 }

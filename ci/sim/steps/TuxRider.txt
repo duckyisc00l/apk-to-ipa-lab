@@ -1,6 +1,8 @@
 # Tux Rider (C, OpenGL ES 1, landscape): menu -> Training -> Go -> Bunny Hill -> Race; frame rate from the step recording
-# (the input tool sees the screen in landscape, so X and Y are landscape percentages: Training is at 25% 44%,
-#  Go and Race at the bottom right, 85% 88%). Dec 15 batch 4 reached the Bunny Hill page; Race needed a second tap.
+# (X and Y are landscape percentages: Training is at 25% 44%, Go and Race at the bottom right, 85% 88%).
+# Dec 15 batch 7: every tap went through and it reached the Bunny Hill page, but two taps on Race did nothing (the menu's
+# snow kept falling, so it wasn't frozen). This run tries Race as a held press, then a little lower and left, then Enter.
+landscape
 wait 4
 shot 0-menu
 tap 25% 44%
@@ -9,14 +11,17 @@ shot 1-training
 tap 85% 88%
 wait 5
 shot 2-bunny-hill
-tap 85% 88%
-wait 6
-shot 3-race
-tap 85% 88%
+hold 85% 88% 0.5
 wait 8
-shot 4-racing
+shot 3-race-held
+hold 82% 91% 0.5
+wait 8
+shot 4-race-lower
+key return
+wait 10
+shot 5-racing
 hold 15% 60% 2
 wait 4
-shot 5-turn
+shot 6-turn
 wait 8
-shot 6-later
+shot 7-later

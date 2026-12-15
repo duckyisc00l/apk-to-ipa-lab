@@ -499,14 +499,14 @@ public final class IosExtras implements Extras {
     }
     private GlView overlay(View owner) {   // main thread
         INode n = (INode) owner.nv();
-        GlView v = new GlView(n.view.getBounds());
+        GlView v = new GlView(n.real().getBounds());
         v.setAutoresizingMask(UIViewAutoresizing.with(UIViewAutoresizing.FlexibleWidth, UIViewAutoresizing.FlexibleHeight));
         v.setUserInteractionEnabled(false);   // touches go to the Android view underneath
         v.setContentScaleFactor(be.density);
         CAEAGLLayer layer = (CAEAGLLayer) v.getLayer();
         layer.setOpaque(true);
         layer.setDrawableProperties(new EAGLDrawableProperties().setRetainedBacking(false).setColorFormat(EAGLColorFormat.RGBA8));
-        n.view.addSubview(v);
+        n.real().addSubview(v);
         return v;
     }
     public GlSurface glWindow(View owner, int depth, int stencil, int samples) {

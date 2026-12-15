@@ -30,11 +30,11 @@ final class IosMap implements Extras.MapSurface {
     IosMap(IosBackend be, android.view.View owner, Extras.MapSink sink) {
         this.be = be; this.sink = sink; this.d = be.density();
         INode n = (INode) owner.nv();
-        map = new MKMapView(n.view.getBounds());
+        map = new MKMapView(n.real().getBounds());
         map.setAutoresizingMask(UIViewAutoresizing.with(UIViewAutoresizing.FlexibleWidth, UIViewAutoresizing.FlexibleHeight));
         map.setDelegate(delegate);
         map.setShowsScale(false);
-        n.view.addSubview(map);
+        n.real().addSubview(map);
         // a tap that isn't on a marker is the map's click; a double tap stays MapKit's zoom
         final UITapGestureRecognizer twice = new UITapGestureRecognizer(new UIGestureRecognizer.OnGestureListener() { public void onGesture(UIGestureRecognizer g) {} });
         twice.setNumberOfTapsRequired(2);
