@@ -1700,6 +1700,7 @@ ___lxj_java_first:
   stp x8, x17, [sp, #192]
   mov x0, x16
   mov x1, x9
+  mov x2, sp              // the saved x0-x7 (q0-q7 after), for LX_ARGS
   bl _lxj_java_first
   ldp x0, x1, [sp, #0]
   ldp x2, x3, [sp, #16]

@@ -51,6 +51,11 @@ for dom in com.apple.keyboard.ContinuousPath com.apple.Preferences; do
 fi
 export SIMCTL_CHILD_NSUnbufferedIO=YES   # passed to the app: Foundation output not held back
 export SIMCTL_CHILD_DROID_PERF=1   # Android-lite apps log frame rate, missed frames, launch and tap times (perf: lines)
+# "# env: LX_NAME=value" lines in the steps file reach the app (debug switches of the translated-code layer)
+if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
+  while IFS= read -r kv; do k="${kv%%=*}"; export "SIMCTL_CHILD_$k=${kv#*=}"; echo "env for the app: $kv" >> "$OUT/sim.md"
+  done < <(grep -oE '^# env: (LX|DROID)_[A-Z_]+=[^ ]*' "$STEPS" | cut -c8-)
+fi
 # let the home screen finish starting, or the first launch is refused too (not needed if it booted long ago)
 since=15; [ "$PREPBOOT" = 1 ] && since=$(( $(date +%s) - $(cat "$PREP/boot.done") ))
 [ "$since" -lt 15 ] && sleep $(( 15 - since ))

@@ -178,9 +178,44 @@ void lxj_first_call(long i) {
   if (atomic_fetch_add(&first_logged, 1) >= 400) return;
   char b[320]; snprintf(b, sizeof b, "native first called: %.300s", pool_name[i] ? pool_name[i] : "?"); lx_log(4, "lx-jni", b);
 }
-void lxj_java_first(uint8_t *flag, const char *name) {
+// LX_ARGS="NAMEPART:3b,4i,5i" logs the arguments of the first call of each Java_ native whose name holds NAMEPART:
+// register xN as an int (i), a long or pointer (x) or a Java byte[] (b: its length, a hash and its first bytes, read
+// through the caller's own JNIEnv in x0). To see what an app really hands its native code.
+static void args_log(const char *name, const uint64_t *r) {
+  static const char *spec; static int got;
+  if (!got) { spec = getenv("LX_ARGS"); got = 1; }
+  if (!spec || !name) return;
+  const char *colon = strchr(spec, ':');
+  size_t n = colon ? (size_t)(colon - spec) : strlen(spec);
+  char part[128]; if (n >= sizeof part) return; memcpy(part, spec, n); part[n] = 0;
+  if (!n || !strstr(name, part)) return;
+  char b[1024]; int o = snprintf(b, sizeof b, "args %.200s:", name);
+  for (const char *p = colon ? colon + 1 : ""; *p && o < (int)sizeof b - 120; ) {
+    int reg = *p - '0'; char t = p[1];
+    if (reg < 0 || reg > 7 || !t) break;
+    uint64_t v = r[reg];
+    if (t == 'i') o += snprintf(b + o, sizeof b - o, " x%d=%d", reg, (int)v);
+    else if (t == 'x') o += snprintf(b + o, sizeof b - o, " x%d=0x%llx", reg, (unsigned long long)v);
+    else if (t == 'b' && v) {
+      void **env = (void **)r[0]; void **tab = *(void ***)env;
+      int (*len_of)(void *, void *) = (int (*)(void *, void *))tab[171];
+      void *(*crit)(void *, void *, uint8_t *) = (void *(*)(void *, void *, uint8_t *))tab[222];
+      void (*uncrit)(void *, void *, void *, int) = (void (*)(void *, void *, void *, int))tab[223];
+      int L = len_of(env, (void *)v); const unsigned char *d = crit(env, (void *)v, NULL);
+      unsigned h = 2166136261u; for (int i = 0; d && i < L; i++) h = (h ^ d[i]) * 16777619u;
+      o += snprintf(b + o, sizeof b - o, " x%d=byte[%d] hash %08x first", reg, L, h);
+      for (int i = 0; d && i < L && i < 16; i++) o += snprintf(b + o, sizeof b - o, " %02x", d[i]);
+      if (d && L > 16) { o += snprintf(b + o, sizeof b - o, " last"); for (int i = L - 8; i < L; i++) o += snprintf(b + o, sizeof b - o, " %02x", d[i]); }
+      if (d) uncrit(env, (void *)v, (void *)d, 2);
+    }
+    p += 2; if (*p == ',') p++;
+  }
+  lx_log(4, "lx-jni", b);
+}
+void lxj_java_first(uint8_t *flag, const char *name, const uint64_t *regs) {
   if (*flag) return;
   *flag = 1;
+  args_log(name, regs);
   if (atomic_fetch_add(&first_logged, 1) >= 400) return;
   char b[320]; snprintf(b, sizeof b, "native first called: %.300s", name ? name : "?"); lx_log(4, "lx-jni", b);
 }
