@@ -1,0 +1,90 @@
+APK2IPA missing-parts feedback v1
+app: Auxio | package org.oxycblt.auxio | version 4.1.5 | sdk 24-36
+converter: adae2999b8 | 2026-12-15 01:41 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49440236443
+summary: 4 Android parts called but not translated; AI skipped; 2 native libraries; 99.4% of Android uses covered
+ai: claude claude-opus-5-5 skipped (no API key: add the repository secret AI_API_KEY (claude))
+called-missing:
+  android.service.media.MediaBrowserService.<init> x2
+  android.content.Context.registerDeviceIdChangeListener() x2
+  android.service.media.MediaBrowserService.setSessionToken() x2
+  android.service.media.MediaBrowserService.notifyChildrenChanged() x2
+reached-not-called:
+  android.transition.Transition.addListener()
+  android.media.MediaDrm.release()
+  android.transition.Transition.addTarget()
+  android.transition.Transition.removeListener()
+  android.view.RoundedCorner.getRadius()
+  android.view.inputmethod.InputConnectionWrapper.<init>
+  android.app.Activity.requestDragAndDropPermissions()
+  android.graphics.Paint.isElegantTextHeight()
+  android.media.AudioTrack.isDirectPlaybackSupported()
+  android.media.LoudnessCodecController.addMediaCodec()
+  android.media.MediaCodec.subscribeToVendorParameters()
+  android.media.MediaCodec.unsubscribeFromVendorParameters()
+  android.transition.Transition.getTargets()
+  android.transition.TransitionSet.addTransition()
+  android.transition.TransitionSet.getTransitionAt()
+  android.transition.TransitionSet.getTransitionCount()
+  android.view.KeyEvent.getKeyData()
+  android.view.ViewParent.requestSendAccessibilityEvent()
+  android.view.WindowInsets.getRoundedCorner()
+  android.widget.RemoteViews.setContentDescription()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.window.BackEvent.getFrameTimeMillis()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.animation.LayoutTransition.isChangingLayout()
+  android.animation.ObjectAnimator.ofObject()
+  android.app.Activity.onMultiWindowModeChanged()
+  android.app.Activity.onPictureInPictureModeChanged()
+  android.app.Activity.onPictureInPictureUiStateChanged()
+  android.app.Notification$Builder.setShortCriticalText()
+  android.app.PictureInPictureUiState.isStashed()
+  android.app.PictureInPictureUiState.isTransitioningToPip()
+  android.content.ClipData$Item.<init>
+  android.content.ContentResolver.openTypedAssetFile()
+  android.content.Intent.createChooser()
+  android.content.Intent.filterHashCode()
+  android.content.res.Resources.parseBundleExtra()
+  android.graphics.Bitmap.createBitmap()
+  android.graphics.drawable.AnimatedStateListDrawable.addTransition()
+  android.graphics.drawable.ColorStateListDrawable.getColorStateList()
+  ... and 166 more
+missing-classes:
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.transition.Transition (17)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.transition.TransitionSet (11)
+  android.view.inputmethod.InputConnectionWrapper (9)
+  android.service.media.MediaBrowserService (7)
+  android.view.RoundedCorner (7)
+  android.media.LoudnessCodecController (6)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.text.PrecomputedText$Params$Builder (5)
+  android.view.ContentInfo$Builder (5)
+  android.view.inputmethod.InputContentInfo (5)
+  android.media.metrics.NetworkEvent$Builder (4)
+  android.media.metrics.PlaybackStateEvent$Builder (4)
+  android.text.PrecomputedText$Params (4)
+  android.app.PictureInPictureUiState (3)
+  android.icu.text.Transliterator (3)
+  android.icu.util.Measure (3)
+  android.icu.util.MeasureUnit (3)
+  android.media.MediaDrm (3)
+  android.service.media.MediaBrowserService$Result (3)
+  android.view.ContentInfo (3)
+  android.view.ScrollFeedbackProvider (3)
+  android.accessibilityservice.AccessibilityServiceInfo (2)
+  android.graphics.drawable.AnimatedStateListDrawable (2)
+  android.graphics.text.PositionedGlyphs (2)
+  android.media.RouteDiscoveryPreference$Builder (2)
+  android.media.browse.MediaBrowser$MediaItem (2)
+  android.graphics.drawable.ColorStateListDrawable (1)
+  ... and 12 more
+java:
+  java.nio.file.Files	1 app classes, e.g. okio.FileSystem
+native:
+  libffmpegJNI.so
+  libtagJNI.so
+end
