@@ -46,7 +46,7 @@ public sealed class MainForm : Form
     readonly TextBox aiModel = new();
     readonly TextBox aiUrl = new() { PlaceholderText = "https://…/v1 (Custom only)" };
     readonly TextBox aiKey = new() { UseSystemPasswordChar = true, PlaceholderText = "AI API key" };
-    readonly Toggle remember = new("Remember the key on this PC (encrypted for your Windows account)");
+    readonly Toggle remember = new("Remember the key on this PC (encrypted)");
     readonly Btn keyToLab = new("Save key to my lab", Btn.Kinds.Secondary, "");
     readonly Btn keyFromLab = new("Remove it from my lab", Btn.Kinds.Secondary);
     readonly Info labKey = new() { Glyph = "" };
@@ -70,12 +70,12 @@ public sealed class MainForm : Form
         // ---- main page ----
         setupRow = new Row(setup, wslOn);
         var statusCard = new Card("Current status")
-            .Add(orb, true).Add(new Divider(), true, 14).Add(info, true, 14).Add(setupRow, true, 12);
+            .Add(orb, true).Add(new Divider(), true, 12).Add(info, true, 12).Add(setupRow, true, 10);
         var convertCard = new Card("Convert", "Turn an Android app into an iPhone app.")
             .Add(drop, true).Add(new Field(name), true, 12).Add(where, true, 12).Add(quick, true, 10).Add(convert, true, 16);
         var detailsCard = new Card("Details", "Where things go and what's switched on.")
             .Add(new Divider(), true, 0).Add(dOut, true, 8).Add(dConv, true, 0).Add(dLab, true, 0).Add(dAi, true, 0).Add(new Row(openOut), true, 10);
-        var logField = new Field(log, 300, 150) { Padding = new Padding(12, 10, 6, 10) };
+        var logField = new Field(log, 300, 90) { Padding = new Padding(12, 10, 6, 10) };
         var activityCard = new Card("Activity", "What the converter is doing, line by line.") { Fill = true }.Add(logField, true, 12);
         activityCard.Grow = logField;
         main = new Page("APK to IPA", cog);
@@ -291,7 +291,7 @@ public sealed class MainForm : Form
     {
         file = f; lastIpa = null; failed = false;
         long size = 0; try { size = new FileInfo(f).Length; } catch { }
-        drop.Show(Path.GetFileName(f), (size > 0 ? $"{size / 1048576.0:0.0} MB  ·  " : "") + "drop another or click to change", true);
+        drop.Show(Path.GetFileName(f), (size >= 1048576 ? $"{size / 1048576.0:0.0} MB  ·  " : size > 0 ? $"{Math.Max(1, size / 1024)} KB  ·  " : "") + "drop another or click to change", true);
         name.PlaceholderText = "App name (blank: " + Path.GetFileNameWithoutExtension(f) + ")";
         Buttons(); ShowStatus();
     }

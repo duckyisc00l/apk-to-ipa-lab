@@ -146,6 +146,7 @@ sealed class Card : Panel
             if (stretch) c.Width = inner;
             if (c is Label l && l.AutoSize) { l.MaximumSize = new Size(inner, 0); }
             if (c is FlowLayoutPanel f) { f.Width = inner; f.Height = f.GetPreferredSize(new Size(inner, 0)).Height; }
+            if (c is Info info) info.Height = info.Measure(inner);
             c.Location = new Point(Pad, y);
             y += c.Height;
         }
@@ -263,7 +264,7 @@ sealed class StatusOrb : Drawn
 {
     public enum Looks { Checking, Ready, Needs, Busy, Done, Failed }
     Looks look = Looks.Checking; int pct; string words = "Checking…";
-    public StatusOrb() { Height = 104; AccessibleRole = AccessibleRole.StatusBar; }
+    public StatusOrb() { Height = 98; AccessibleRole = AccessibleRole.StatusBar; }
     public void Show(Looks l, string w, int p = 0) { look = l; words = w; pct = Math.Clamp(p, 0, 100); AccessibleName = w; Invalidate(); }
     public int Percent { set { pct = Math.Clamp(value, 0, 100); Invalidate(); } }
     protected override void OnPaint(PaintEventArgs e)
@@ -301,14 +302,23 @@ sealed class StatusOrb : Drawn
 sealed class Info : Drawn
 {
     public string Glyph = "";
+    const TextFormatFlags Wrap = TextFormatFlags.WordBreak | TextFormatFlags.Left | TextFormatFlags.Top;
     public Info() { Height = 22; }
-    protected override void OnTextChanged(EventArgs e) { base.OnTextChanged(e); Invalidate(); }
+    /// <summary>How tall the text needs to be at this width (it wraps onto more lines when long).</summary>
+    public int Measure(int width) => string.IsNullOrEmpty(Text) ? 22 :
+        Math.Max(22, TextRenderer.MeasureText(Text, Theme.Body, new Size(Math.Max(40, width - 28), 0), Wrap | TextFormatFlags.NoPadding).Height + 3);
+    protected override void OnTextChanged(EventArgs e)
+    {
+        base.OnTextChanged(e); Invalidate();
+        if (Measure(Width) != Height) Parent?.Parent?.PerformLayout();
+    }
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = Begin(e);
+        if (string.IsNullOrEmpty(Text)) return;
         using var f = Theme.Icon(11f);
-        Theme.Text2(g, Glyph, f, new Rectangle(0, 0, 20, Height), Theme.Sub, TextFormatFlags.VerticalCenter);
-        Theme.Text2(g, Text ?? "", Theme.Body, new Rectangle(28, 0, Width - 28, Height), Theme.Sub, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        Theme.Text2(g, Glyph, f, new Rectangle(0, 0, 20, 22), Theme.Sub, TextFormatFlags.VerticalCenter);
+        Theme.Text2(g, Text, Theme.Body, new Rectangle(28, 2, Width - 28, Height - 2), Theme.Sub, Wrap | TextFormatFlags.EndEllipsis);
     }
 }
 
@@ -319,7 +329,7 @@ sealed class Detail : Drawn
     public string Glyph, Label, Value;
     bool hover;
     public bool Clickable { set => Cursor = value ? Cursors.Hand : Cursors.Default; }
-    public Detail(string glyph, string label) { Glyph = glyph; Label = label; Height = 50; AccessibleRole = AccessibleRole.StaticText; }
+    public Detail(string glyph, string label) { Glyph = glyph; Label = label; Height = 48; AccessibleRole = AccessibleRole.StaticText; }
     public void Set(string v) { Value = v; AccessibleName = Label + ": " + v; Invalidate(); }
     protected override void OnMouseEnter(EventArgs e) { hover = Cursor == Cursors.Hand; Invalidate(); base.OnMouseEnter(e); }
     protected override void OnMouseLeave(EventArgs e) { hover = false; Invalidate(); base.OnMouseLeave(e); }
@@ -327,10 +337,10 @@ sealed class Detail : Drawn
     {
         var g = Begin(e);
         if (hover) { using var p = Theme.Round(new RectangleF(-6, 0, Width + 5, Height - 1), 10); using var b = new SolidBrush(Theme.Secondary); g.FillPath(b, p); }
-        using (var b = new SolidBrush(Theme.AccentSoft)) using (var p = Theme.Round(new RectangleF(0, 7, 36, 36), 10)) g.FillPath(b, p);
-        using (var f = Theme.Icon(14f)) Theme.Text2(g, Glyph, f, new Rectangle(0, 7, 36, 36), Theme.Accent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-        Theme.Text2(g, Label, Theme.Small, new Rectangle(50, 4, Width - 54, 20), Theme.Sub, TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
-        Theme.Text2(g, Value ?? "", Theme.Value, new Rectangle(50, 22, Width - 54, 26), Theme.Text, TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.PathEllipsis);
+        using (var b = new SolidBrush(Theme.AccentSoft)) using (var p = Theme.Round(new RectangleF(0, 6, 36, 36), 10)) g.FillPath(b, p);
+        using (var f = Theme.Icon(14f)) Theme.Text2(g, Glyph, f, new Rectangle(0, 6, 36, 36), Theme.Accent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        Theme.Text2(g, Label, Theme.Small, new Rectangle(50, 3, Width - 54, 20), Theme.Sub, TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+        Theme.Text2(g, Value ?? "", Theme.Value, new Rectangle(50, 21, Width - 54, 26), Theme.Text, TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.PathEllipsis);
         if (Cursor == Cursors.Hand) { using var f = Theme.Icon(10f); Theme.Text2(g, "", f, new Rectangle(Width - 20, 0, 18, Height), Theme.Sub, TextFormatFlags.VerticalCenter); }
     }
 }
@@ -515,7 +525,7 @@ sealed class Page : Panel
                 bottom = Math.Max(lb, rb);
             }
             else bottom = Column(one ?? left.Concat(right).ToList(), M, w, sy, 0);
-            AutoScrollMinSize = new Size(0, bottom - sy + M);
+            AutoScrollMinSize = new Size(0, bottom - sy + 12);
         }
         finally { busy = false; }
     }
@@ -536,7 +546,7 @@ sealed class Page : Panel
     {
         base.OnPaint(e);
         var g = e.Graphics; g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-        int x = headerLeft != null ? M + 40 : M;
+        int x = headerLeft != null ? M + 54 : M;
         TextRenderer.DrawText(g, title, Theme.Title, new Point(x - 4, AutoScrollPosition.Y + 18), Theme.Text, TextFormatFlags.NoPadding);
     }
     protected override void OnScroll(ScrollEventArgs se) { base.OnScroll(se); Invalidate(); }
