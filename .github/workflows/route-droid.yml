@@ -133,7 +133,9 @@ jobs:
     # Apple-chip Macs: macos-26, as GitHub has been cancelling macos-15 Apple-chip jobs after 15 min queued for want of
     # capacity (Dec 14, from about 22:05Z) while macos-26 jobs start in seconds
     runs-on: ${{ inputs.runner || (inputs.mac == 'arm' && 'macos-26' || 'macos-15-intel') }}
-    timeout-minutes: 90
+    # big apps take longer: Package Manager (111,000 methods, most of them Google's ads library) was still compiling
+    # for the Simulator when 90 minutes ran out (Dec 15), so no IPA came out. Minutes are free on this public repo.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with: { path: simprep-src, sparse-checkout: ci/sim }
