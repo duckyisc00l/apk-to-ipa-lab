@@ -57,6 +57,7 @@ public final class SystemServices {
         sByClass.put(android.hardware.input.InputManager.class, "input");
         sByClass.put(android.app.WallpaperManager.class, "wallpaper");
         sByClass.put(android.net.nsd.NsdManager.class, "servicediscovery");
+        sByClass.put(android.media.MediaRouter.class, Context.MEDIA_ROUTER_SERVICE);
     }
     public static String nameOf(Class<?> c) { return sByClass.get(c); }
     public static Object byClass(Context ctx, Class<?> c) { String n = sByClass.get(c); if (n == null) { Droid.missing("system service " + c.getName()); return null; } return get(ctx, n); }
@@ -111,6 +112,7 @@ public final class SystemServices {
         else if ("nfc".equals(name)) o = new android.nfc.NfcManager();
         else if ("wallpaper".equals(name)) o = android.app.WallpaperManager.getInstance(ctx);
         else if ("servicediscovery".equals(name)) o = new android.net.nsd.NsdManager();
+        else if (Context.MEDIA_ROUTER_SERVICE.equals(name)) o = new android.media.MediaRouter(ctx.getApplicationContext() != null ? ctx.getApplicationContext() : ctx);
         // services apps already treat as optional ("older Android" or "not on this device") and carry on without
         else if ("media_metrics".equals(name) || "permission_controller".equals(name) || "companiondevice".equals(name)) return null;
         else { Object ext = Extensions.service(ctx, name); if (ext != null) o = ext; else { Droid.missing("system service " + name); return null; } }

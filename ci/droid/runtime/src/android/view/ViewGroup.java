@@ -259,6 +259,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void setPersistentDrawingCache(int c) {}
     public void setAlwaysDrawnWithCacheEnabled(boolean a) {}
     public void setAnimationCacheEnabled(boolean a) {}
+    protected void setChildrenDrawnWithCacheEnabled(boolean a) {}
     public void setLayoutAnimation(android.view.animation.LayoutAnimationController c) {}
     public void scheduleLayoutAnimation() {}
     public void startViewTransition(View v) {}

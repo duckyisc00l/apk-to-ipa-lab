@@ -37,6 +37,7 @@ public class Paint {
     public void setDither(boolean d) {}
     public final boolean isFilterBitmap() { return true; }
     public void setFilterBitmap(boolean f) {}
+    public final boolean isFakeBoldText() { return (mFlags & FAKE_BOLD_TEXT_FLAG) != 0; }
     public void setFakeBoldText(boolean b) { mFlags = b ? mFlags | FAKE_BOLD_TEXT_FLAG : mFlags & ~FAKE_BOLD_TEXT_FLAG; }
     public void setUnderlineText(boolean u) {}
     public void setStrikeThruText(boolean s) {}
