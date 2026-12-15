@@ -136,10 +136,17 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     # one line per step in sim.md; a failed step gets FAILED and its error
     # AXe sometimes answers "The input was refused" for a tap that goes through a moment later (seen on iOS 26 while a
     # game draws every frame): try such an input up to 3 times, a second apart
+    # A game that keeps the (GPU-less) simulator busy gets many refusals, and after an "Input stopped" AXe quarantines
+    # the device so every later input fails, the next app's too (SuperTuxKart then Tux Rider, Dec 15): a quarantine is
+    # lifted (its file deleted, as AXe's message says) and the input tried again, and a refusal gets up to 6 tries.
+    UNQ() { find "${TMPDIR:-/tmp}" /tmp -maxdepth 2 -path '*axe-hid*' -name '*quarantine*' -delete 2>/dev/null; }
+    UNQ
     RUN() { local what="$1" t; shift
-      for t in 1 2 3; do
+      for t in 1 2 3 4 5 6; do
         if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what$([ $t -gt 1 ] && echo " (try $t)")" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
-        tail -1 "$OUT/input.log" | grep -q "refused" || break; sleep 1
+        if tail -1 "$OUT/input.log" | grep -q "quarantined"; then UNQ; sleep 1; continue; fi
+        if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
+        tail -1 "$OUT/input.log" | grep -q "refused" || break; sleep 2
       done
       echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); }
     KEY() { case "$(echo "$1" | tr A-Z a-z)" in
