@@ -18,7 +18,9 @@ if [ "${1:-}" != --user ]; then
     openjdk-17-jdk-headless python3 python3-pip python3-pil python3-cairosvg python3-venv \
     clang lld llvm lzfse > /dev/null
   say "Python packages (androguard for web apps, anthropic for the optional AI fill-in)"
-  python3 -m pip install -q --break-system-packages androguard anthropic 2>/dev/null || python3 -m pip install -q androguard anthropic || true
+  for p in androguard anthropic; do
+    PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m pip install -q --root-user-action=ignore "$p" || say "($p didn't install: only needed for web apps or the AI fill-in)"
+  done
 fi
 
 mkdir -p "$H/tmp" "$H/bin"

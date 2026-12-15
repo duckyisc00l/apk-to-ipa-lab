@@ -150,9 +150,17 @@ public sealed class Converter
 
     public async Task<string> WslPathAsync(string winPath)
     {
-        var (rc, outp) = await RunAsync(WslExe(), new[] { "-d", Distro, "-u", "root", "--", "wslpath", "-a", Path.GetFullPath(winPath) }, quiet: true, timeoutSec: 60);
-        string p = outp.Trim().Split('\n').LastOrDefault()?.Trim();
-        if (rc != 0 || string.IsNullOrEmpty(p)) { Say("Could not find " + winPath + " from inside the converter."); return null; }
+        string full = Path.GetFullPath(winPath);
+        var (rc, outp) = await RunAsync(WslExe(), new[] { "-d", Distro, "-u", "root", "--", "wslpath", "-a", full }, quiet: true, timeoutSec: 60);
+        string p = rc == 0 ? outp.Trim().Split('\n').LastOrDefault()?.Trim() : null;
+        if (string.IsNullOrEmpty(p) && full.Length > 2 && full[1] == ':')   // the usual mount: C:\x\y is /mnt/c/x/y
+            p = "/mnt/" + char.ToLowerInvariant(full[0]) + full[2..].Replace('\\', '/');
+        var (ok, why) = await RunAsync(WslExe(), new[] { "-d", Distro, "-u", "root", "--", "test", "-e", p ?? "/nonexistent" }, quiet: true, timeoutSec: 60);
+        if (ok != 0)
+        {
+            Say($"Could not find {full} from inside the converter (tried {p}). wslpath said: {outp.Trim()} {why.Trim()}");
+            return null;
+        }
         return p;
     }
 
