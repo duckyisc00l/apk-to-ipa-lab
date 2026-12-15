@@ -328,6 +328,18 @@ LXS(void, glGetIntegerv, unsigned what, int *v) {
   glGetIntegerv_get()(what, v);
   if ((what == FB_BINDING || what == 0x8CAA) && default_fbo && (unsigned)*v == default_fbo) *v = 0;   // (DRAW_/READ_)FRAMEBUFFER_BINDING
 }
+// Arguments past the eighth go on the stack: Android gives each its own 8 bytes, iOS packs 32-bit ones 4 bytes apart.
+// So these take the late arguments as 64-bit (read where Android put them) and call iOS's function with the real types
+// (Godot 4's 3D texture uploads read their pixels from address 0x1401, GL_UNSIGNED_BYTE, without this).
+GLF(void, glTexSubImage3D, unsigned, int, int, int, int, int, int, int, unsigned, unsigned, const void *)
+LXS(void, glTexSubImage3D, unsigned t, int l, int x, int y, int z, int w, int h, int d, uint64_t fmt, uint64_t type, const void *px) {
+  glTexSubImage3D_get()(t, l, x, y, z, w, h, d, (unsigned)fmt, (unsigned)type, px); }
+GLF(void, glCompressedTexSubImage3D, unsigned, int, int, int, int, int, int, int, unsigned, int, const void *)
+LXS(void, glCompressedTexSubImage3D, unsigned t, int l, int x, int y, int z, int w, int h, int d, uint64_t fmt, uint64_t size, const void *px) {
+  glCompressedTexSubImage3D_get()(t, l, x, y, z, w, h, d, (unsigned)fmt, (int)size, px); }
+GLF(void, glBlitFramebuffer, int, int, int, int, int, int, int, int, unsigned, unsigned)
+LXS(void, glBlitFramebuffer, int sx0, int sy0, int sx1, int sy1, int dx0, int dy0, int dx1, int dy1, uint64_t mask, uint64_t filter) {
+  glBlitFramebuffer_get()(sx0, sy0, sx1, sy1, dx0, dy0, dx1, dy1, (unsigned)mask, (unsigned)filter); }
 // EGL images and fences: images wrap Android hardware buffers, which iOS doesn't have, so creating one fails cleanly
 // (callers then upload with glTexImage2D). Fences are answered as already signalled, since glFinish-style waits suffice.
 LXS(void *, eglCreateImageKHR, void *d, void *c, unsigned target, void *buf, const int *a) { (void)d; (void)c; (void)target; (void)buf; (void)a; return ERR(0x300C, NULL); }   // BAD_PARAMETER
