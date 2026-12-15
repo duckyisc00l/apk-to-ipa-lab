@@ -27,7 +27,17 @@ public class TextUtils {
     public static String join(CharSequence delimiter, Iterable tokens) { StringBuilder b = new StringBuilder(); boolean first = true; for (Object t : tokens) { if (!first) b.append(delimiter); b.append(t); first = false; } return b.toString(); }
     public static String[] split(String text, String expression) { return text.length() == 0 ? new String[0] : text.split(expression, -1); }
     public static String[] split(String text, java.util.regex.Pattern p) { return text.length() == 0 ? new String[0] : p.split(text, -1); }
-    public static CharSequence concat(CharSequence... text) { StringBuilder b = new StringBuilder(); for (CharSequence t : text) b.append(t); return b.toString(); }
+    /** as Android: styled text stays styled (a SpannedString when any part has spans), otherwise a plain String */
+    public static CharSequence concat(CharSequence... text) {
+        if (text.length == 0) return "";
+        if (text.length == 1) return text[0];
+        boolean spanned = false;
+        for (CharSequence t : text) if (t instanceof Spanned) { spanned = true; break; }
+        if (!spanned) { StringBuilder b = new StringBuilder(); for (CharSequence t : text) b.append(t); return b.toString(); }
+        SpannableStringBuilder b = new SpannableStringBuilder();
+        for (CharSequence t : text) b.append(t == null ? "null" : t);
+        return new SpannedString(b);
+    }
     public static String htmlEncode(String s) { return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;").replace("\"", "&quot;"); }
     public static int getTrimmedLength(CharSequence s) { return s.toString().trim().length(); }
     public static CharSequence ellipsize(CharSequence text, TextPaint p, float avail, TruncateAt where) { return ellipsize(text, p, avail, where, false, null); }
