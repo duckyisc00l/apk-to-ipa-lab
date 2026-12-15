@@ -471,6 +471,20 @@ X
       RCP="$RCP:$j"; say "libGDX: linked $a $GV (iOS)"
     done
   fi
+  # a MobiVM build gets RVM_LIMIT seconds (default 40 min). Near the end, what it is busy with (linker, compiler, dsymutil)
+  # goes to robovm-slow-WHICH.txt with a 5-second sample of the busiest one; then it is stopped. EVMap (MapLibre) took 111
+  # min for the Simulator build and then sat in dsymutil until the batch's Mac job was cancelled (Dec 15)
+  rvm_timed() {
+    local which=$1 lim=${RVM_LIMIT:-2400}; shift
+    "$@" & local p=$!
+    ( sleep "$lim"; { date; ps -axo pid,ppid,etime,pcpu,rss,command | grep -E 'ld|clang|dsymutil|llc|opt|java|lipo|ar ' | grep -v grep | cut -c1-260
+        b=$(ps -axo pid,pcpu,command | grep -E '/ld |ld64|dsymutil|clang|llc' | grep -v grep | sort -k2 -nr | awk 'NR==1{print $1}')
+        [ -n "$b" ] && sample "$b" 5 -mayDie 2>/dev/null | awk '/Sort by top of stack/{f=1} f' | head -30; } > "$OUT/robovm-slow-$which.txt" 2>&1
+      say "MobiVM $which build: still going after $lim s, stopped (see robovm-slow-$which.txt)"
+      pkill -TERM -P "$p" 2>/dev/null; kill -TERM "$p" 2>/dev/null; sleep 20
+      pkill -KILL -P "$p" 2>/dev/null; kill -KILL "$p" 2>/dev/null; pkill -KILL -x dsymutil 2>/dev/null; pkill -KILL -x ld 2>/dev/null ) &
+    local w=$!; wait "$p"; local r=$?; kill "$w" 2>/dev/null; wait "$w" 2>/dev/null; return $r
+  }
   set +e
   t0=$(date +%s)
   sed "s|<!--lx-->|${SIMLX:+$LXLIBS}|" robovm.xml > robovm-sim.xml; sed "s|<!--lx-->|$LXLIBS|" robovm.xml > robovm-ipa.xml
@@ -478,7 +492,7 @@ X
   if [ -n "${NOSIM:-}" ]; then   # no Mac (Linux, or Windows through WSL): there is no Simulator to build for
     rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"
   else
-  "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
+  rvm_timed sim "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
@@ -495,7 +509,7 @@ X
   fi
   t0=$(date +%s)
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
-  "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
+  rvm_timed ipa "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done

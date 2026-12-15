@@ -1,0 +1,10 @@
+# BinaryEye (barcode scanner, zxing-cpp native code). Dec 15: all three native libraries translated and started; on the
+# Linux bench the first-run "Advanced" choice closed the screen (zxing-cpp could not load there). The scanner itself
+# needs a camera, which the Simulator doesn't have, so this checks the first-run choice and the screen after it.
+wait 10
+shot 0-first-run
+tap 50% 70%
+wait 8
+shot 1-after-advanced
+wait 10
+shot 2-later
