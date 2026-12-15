@@ -1,0 +1,86 @@
+APK2IPA missing-parts feedback v1
+app: AntennaPod | package de.danoeh.antennapod | version 3.13.0 | sdk 23-36
+converter: 71bbc6b670 | 2026-12-15 02:39 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49448324831
+summary: 0 Android parts called but not translated; 1 native libraries; 99.4% of Android uses covered
+reached-not-called:
+  android.media.audiofx.AudioEffect.setEnabled()
+  android.media.audiofx.LoudnessEnhancer.setTargetGain()
+  android.service.media.MediaBrowserService$Result.detach()
+  android.transition.Transition.addListener()
+  android.transition.Transition.getTargets()
+  android.media.audiofx.AudioEffect.release()
+  android.transition.Transition.addTarget()
+  android.transition.Transition.removeListener()
+  android.transition.TransitionSet.addTransition()
+  android.view.ViewAnimationUtils.createCircularReveal()
+  android.view.inputmethod.InputConnectionWrapper.<init>
+  android.app.Activity.requestDragAndDropPermissions()
+  android.content.Context.checkCallingOrSelfUriPermission()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.drawable.Drawable.createFromXmlInner()
+  android.media.MediaDrm.getPropertyString()
+  android.media.MediaDrm.release()
+  android.media.MediaDrm$MediaDrmStateException.getDiagnosticInfo()
+  android.media.audiofx.AudioEffect.getEnabled()
+  android.media.audiofx.LoudnessEnhancer.<init>
+  android.media.audiofx.LoudnessEnhancer.getTargetGain()
+  android.media.browse.MediaBrowser.getSessionToken()
+  android.media.metrics.TrackChangeEvent$Builder.setTrackState()
+  android.security.NetworkSecurityPolicy.getInstance()
+  android.service.media.MediaBrowserService.setSessionToken()
+  android.service.media.MediaBrowserService$BrowserRoot.<init>
+  android.service.media.MediaBrowserService$Result.sendResult()
+  android.service.quicksettings.TileService.requestListeningState()
+  android.transition.TransitionSet.getTransitionAt()
+  android.transition.TransitionSet.getTransitionCount()
+  android.view.KeyEvent.getKeyData()
+  android.view.View.dispatchGenericMotionEvent()
+  android.view.ViewGroup.getLayoutMode()
+  android.view.WindowInsets.getRoundedCorner()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.animation.LayoutTransition.isChangingLayout()
+  android.animation.ObjectAnimator.ofObject()
+  android.app.Activity.onMultiWindowModeChanged()
+  ... and 249 more
+missing-classes:
+  android.transition.Transition (22)
+  android.media.MediaDrm (18)
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.transition.TransitionSet (16)
+  android.media.audiofx.AudioEffect (15)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.service.media.MediaBrowserService (14)
+  android.service.media.MediaBrowserService$Result (12)
+  android.view.inputmethod.InputConnectionWrapper (9)
+  android.media.audiofx.LoudnessEnhancer (8)
+  android.os.SharedMemory (7)
+  android.media.browse.MediaBrowser (6)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.security.NetworkSecurityPolicy (5)
+  android.text.PrecomputedText$Params$Builder (5)
+  android.view.ContentInfo$Builder (5)
+  android.view.inputmethod.InputContentInfo (5)
+  android.graphics.drawable.AnimatedImageDrawable (4)
+  android.media.LoudnessCodecController (4)
+  android.media.browse.MediaBrowser$MediaItem (4)
+  android.media.metrics.NetworkEvent$Builder (4)
+  android.media.metrics.PlaybackStateEvent$Builder (4)
+  android.text.PrecomputedText$Params (4)
+  android.media.MediaDrm$KeyRequest (3)
+  android.media.VolumeProvider (3)
+  android.view.ContentInfo (3)
+  android.view.ScrollFeedbackProvider (3)
+  android.view.ViewAnimationUtils (3)
+  android.window.SurfaceSyncGroup (3)
+  ... and 33 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1
+  NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+  class not in rt  java/security/cert/PKIXRevocationChecker  x2
+native:
+  libconscrypt_jni.so
+end

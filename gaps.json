@@ -1,0 +1,2185 @@
+{
+ "app": {
+  "package": "de.danoeh.antennapod",
+  "label": "AntennaPod",
+  "version": "3.13.0",
+  "version_code": "3130095",
+  "min_sdk": "23",
+  "target_sdk": "36",
+  "name": "AntennaPod"
+ },
+ "when": "2026-12-15 02:39 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49448324831",
+ "commit": "71bbc6b670",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.4,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.media.audiofx.AudioEffect.setEnabled()",
+   "desc": "(Z)I",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.initLoudnessEnhancer",
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.setVolume",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.applyVolumeAdaption",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.initLoudnessEnhancer"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.LoudnessEnhancer.setTargetGain()",
+   "desc": "(I)V",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.initLoudnessEnhancer",
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.setVolume",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.applyVolumeAdaption",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.initLoudnessEnhancer"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService$Result.detach()",
+   "desc": "()V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserServiceCompat$MediaBrowserServiceImplApi23$5.detach",
+    "androidx.media3.session.legacy.MediaBrowserServiceCompat$MediaBrowserServiceImplApi26$1.detach",
+    "androidx.media3.session.legacy.MediaBrowserServiceCompat$MediaBrowserServiceImplApi23$2.detach",
+    "androidx.media.MediaBrowserServiceCompat$MediaBrowserServiceImplApi26$1.detach"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.addListener()",
+   "desc": "(Landroid/transition/Transition$TransitionListener;)Landroid/transition/Transition;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21$2.onTransitionStart",
+    "androidx.fragment.app.FragmentTransitionCompat21.scheduleHideFragmentView",
+    "androidx.fragment.app.FragmentTransitionCompat21.scheduleRemoveTargets",
+    "androidx.fragment.app.FragmentTransitionCompat21.setListenerForTransitionEnd"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.getTargets()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.addTargets",
+    "androidx.fragment.app.FragmentTransitionCompat21.replaceTargets",
+    "androidx.fragment.app.FragmentTransitionCompat21.setSharedElementTargets",
+    "androidx.fragment.app.FragmentTransitionCompat21.swapSharedElementTargets"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.AudioEffect.release()",
+   "desc": "()V",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.initLoudnessEnhancer",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.initLoudnessEnhancer",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.onDestroy"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.addTarget()",
+   "desc": "(Landroid/view/View;)Landroid/transition/Transition;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.addTarget",
+    "androidx.fragment.app.FragmentTransitionCompat21.addTargets",
+    "androidx.fragment.app.FragmentTransitionCompat21.replaceTargets"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.removeListener()",
+   "desc": "(Landroid/transition/Transition$TransitionListener;)Landroid/transition/Transition;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21$2.onTransitionEnd",
+    "androidx.fragment.app.FragmentTransitionCompat21$2.onTransitionStart",
+    "androidx.fragment.app.FragmentTransitionCompat21$3.onTransitionEnd"
+   ]
+  },
+  {
+   "member": "android.transition.TransitionSet.addTransition()",
+   "desc": "(Landroid/transition/Transition;)Landroid/transition/TransitionSet;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.mergeTransitionsInSequence",
+    "androidx.fragment.app.FragmentTransitionCompat21.mergeTransitionsTogether",
+    "androidx.fragment.app.FragmentTransitionCompat21.wrapTransitionInSet"
+   ]
+  },
+  {
+   "member": "android.view.ViewAnimationUtils.createCircularReveal()",
+   "desc": "(Landroid/view/View;IIFF)Landroid/animation/Animator;",
+   "callers": [
+    "com.bytehamster.lib.preferencesearch.ui.AnimationUtils$1.onLayoutChange",
+    "com.skydoves.balloon.Balloon$dismiss$$inlined$circularUnRevealed$1.run",
+    "g3.a.run"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputConnectionWrapper.<init>",
+   "desc": "(Landroid/view/inputmethod/InputConnection;Z)V",
+   "callers": [
+    "androidx.emoji2.viewsintegration.EmojiInputConnection.<init>",
+    "androidx.core.view.inputmethod.InputConnectionCompat$1.<init>",
+    "androidx.core.view.inputmethod.InputConnectionCompat$2.<init>"
+   ]
+  },
+  {
+   "member": "android.app.Activity.requestDragAndDropPermissions()",
+   "desc": "(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.a",
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.b"
+   ]
+  },
+  {
+   "member": "android.content.Context.checkCallingOrSelfUriPermission()",
+   "desc": "(Landroid/net/Uri;I)I",
+   "callers": [
+    "androidx.documentfile.provider.DocumentsContractApi19.canWrite",
+    "androidx.documentfile.provider.TreeDocumentFile.canRead"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.isElegantTextHeight()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.text.PrecomputedTextCompat$Params.hashCode",
+    "androidx.core.text.PrecomputedTextCompat$Params.toString"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.createFromXmlInner()",
+   "desc": "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "com.google.android.material.focus.FocusRingDrawable.inflate",
+    "androidx.appcompat.resources.Compatibility$Api21Impl.createFromXmlInner"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.getPropertyString()",
+   "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getKeyRequest",
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.requiresSecureDecoder"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.release()",
+   "desc": "()V",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.release",
+    "android.support.v4.media.a.g"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$MediaDrmStateException.getDiagnosticInfo()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.media3.exoplayer.drm.DefaultDrmSession.d",
+    "androidx.media3.exoplayer.analytics.a.invoke"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.AudioEffect.getEnabled()",
+   "desc": "()Z",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.initLoudnessEnhancer",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.initLoudnessEnhancer"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.LoudnessEnhancer.<init>",
+   "desc": "(I)V",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.initLoudnessEnhancer",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.initLoudnessEnhancer"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.LoudnessEnhancer.getTargetGain()",
+   "desc": "()F",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.ExoPlayerWrapper.initLoudnessEnhancer",
+    "de.danoeh.antennapod.playback.service.Media3PlaybackService.initLoudnessEnhancer"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getSessionToken()",
+   "desc": "()Landroid/media/session/MediaSession$Token;",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserCompat$ConnectionCallback$ConnectionCallbackImpl.onConnected",
+    "androidx.media3.session.legacy.MediaBrowserCompat.getSessionToken"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setTrackState()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "j0.c.h",
+    "c1.z.k"
+   ]
+  },
+  {
+   "member": "android.security.NetworkSecurityPolicy.getInstance()",
+   "desc": "()Landroid/security/NetworkSecurityPolicy;",
+   "callers": [
+    "okhttp3.internal.platform.Android10Platform.isCleartextTrafficPermitted",
+    "okhttp3.internal.platform.AndroidPlatform.isCleartextTrafficPermitted"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService.setSessionToken()",
+   "desc": "(Landroid/media/session/MediaSession$Token;)V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserServiceCompat$MediaBrowserServiceImplApi23$1.run",
+    "androidx.media.MediaBrowserServiceCompat$MediaBrowserServiceImplApi21$1.run"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService$BrowserRoot.<init>",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserServiceCompat$MediaBrowserServiceImplApi23$MediaBrowserServiceApi23.onGetRoot",
+    "androidx.media.MediaBrowserServiceCompat$MediaBrowserServiceImplApi23$MediaBrowserServiceApi23.onGetRoot"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService$Result.sendResult()",
+   "desc": "(Ljava/lang/Object;)V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserServiceCompat$ResultWrapper.sendResult",
+    "androidx.media.MediaBrowserServiceCompat$ResultWrapper.sendResult"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.requestListeningState()",
+   "desc": "(Landroid/content/Context;Landroid/content/ComponentName;)V",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.QuickSettingsTileService.onBind",
+    "a.d.m"
+   ]
+  },
+  {
+   "member": "android.transition.TransitionSet.getTransitionAt()",
+   "desc": "(I)Landroid/transition/Transition;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.addTargets",
+    "androidx.fragment.app.FragmentTransitionCompat21.replaceTargets"
+   ]
+  },
+  {
+   "member": "android.transition.TransitionSet.getTransitionCount()",
+   "desc": "()I",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.addTargets",
+    "androidx.fragment.app.FragmentTransitionCompat21.replaceTargets"
+   ]
+  },
+  {
+   "member": "android.view.KeyEvent.getKeyData()",
+   "desc": "(Landroid/view/KeyCharacterMap$KeyData;)Z",
+   "callers": [
+    "androidx.appcompat.view.menu.MenuBuilder.b",
+    "androidx.appcompat.view.menu.MenuBuilder.c"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchGenericMotionEvent()",
+   "desc": "(Landroid/view/MotionEvent;)Z",
+   "callers": [
+    "androidx.drawerlayout.widget.DrawerLayout.dispatchTransformedGenericPointerEvent",
+    "androidx.drawerlayout.widget.DrawerLayout.dispatchGenericMotionEvent"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.getLayoutMode()",
+   "desc": "()I",
+   "callers": [
+    "androidx.gridlayout.widget.GridLayout$Bounds.getOffset",
+    "androidx.gridlayout.widget.GridLayout$Axis.getGroupBounds"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsets.getRoundedCorner()",
+   "desc": "(I)Landroid/view/RoundedCorner;",
+   "callers": [
+    "c1.w.d",
+    "c1.d.f"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.getTextClassifier",
+    "androidx.appcompat.widget.AppCompatTextView.access$501"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setTextClassifier()",
+   "desc": "(Landroid/view/textclassifier/TextClassifier;)V",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.setTextClassifier",
+    "androidx.appcompat.widget.AppCompatTextView.access$901"
+   ]
+  },
+  {
+   "member": "android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.google.android.material.textfield.MaterialAutoCompleteTextView.c"
+   ]
+  },
+  {
+   "member": "android.animation.LayoutTransition.isChangingLayout()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.viewpager2.widget.AnimateLayoutChangeDetector.a"
+   ]
+  },
+  {
+   "member": "android.animation.ObjectAnimator.ofObject()",
+   "desc": "(Ljava/lang/Object;Landroid/util/Property;Landroid/animation/TypeConverter;Landroid/graphics/Path;)Landroid/animation/ObjectAnimator;",
+   "callers": [
+    "androidx.transition.ChangeBounds.createAnimator"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onMultiWindowModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "androidx.activity.ComponentActivity.onMultiWindowModeChanged"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onPictureInPictureModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "androidx.activity.ComponentActivity.onPictureInPictureModeChanged"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onPictureInPictureUiStateChanged()",
+   "desc": "(Landroid/app/PictureInPictureUiState;)V",
+   "callers": [
+    "de.danoeh.antennapod.ui.screen.playback.video.VideoplayerActivity.onPictureInPictureUiStateChanged"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setEnterSharedElementCallback()",
+   "desc": "(Landroid/app/SharedElementCallback;)V",
+   "callers": [
+    "androidx.fragment.app.FragmentActivity.setEnterSharedElementCallback"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setExitSharedElementCallback()",
+   "desc": "(Landroid/app/SharedElementCallback;)V",
+   "callers": [
+    "androidx.fragment.app.FragmentActivity.setExitSharedElementCallback"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getReason()",
+   "desc": "()I",
+   "callers": [
+    "de.danoeh.antennapod.ui.glide.a.c"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getTimestamp()",
+   "desc": "()J",
+   "callers": [
+    "i0.a.c"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureParams$Builder.setAutoEnterEnabled()",
+   "desc": "(Z)Landroid/app/PictureInPictureParams$Builder;",
+   "callers": [
+    "c1.b.j"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureParams$Builder.setSourceRectHint()",
+   "desc": "(Landroid/graphics/Rect;)Landroid/app/PictureInPictureParams$Builder;",
+   "callers": [
+    "b2.a.e"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureUiState.isTransitioningToPip()",
+   "desc": "()Z",
+   "callers": [
+    "de.danoeh.antennapod.ui.screen.playback.video.f.a"
+   ]
+  },
+  {
+   "member": "android.app.job.JobInfo$Builder.setTraceTag()",
+   "desc": "(Ljava/lang/String;)Landroid/app/job/JobInfo$Builder;",
+   "callers": [
+    "m0.a.b"
+   ]
+  },
+  {
+   "member": "android.content.ClipData$Item.<init>",
+   "desc": "(Ljava/lang/CharSequence;Ljava/lang/String;Landroid/content/Intent;Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.core.app.ShareCompat.a"
+   ]
+  },
+  {
+   "member": "android.content.Intent.fillIn()",
+   "desc": "(Landroid/content/Intent;I)I",
+   "callers": [
+    "androidx.media3.session.MediaButtonReceiver.handleIntentAndMaybeStartTheService"
+   ]
+  },
+  {
+   "member": "android.content.Intent$ShortcutIconResource.fromContext()",
+   "desc": "(Landroid/content/Context;I)Landroid/content/Intent$ShortcutIconResource;",
+   "callers": [
+    "androidx.core.content.pm.ShortcutManagerCompat.createShortcutResultIntent"
+   ]
+  },
+  {
+   "member": "android.content.pm.ComponentInfo.getIconResource()",
+   "desc": "()I",
+   "callers": [
+    "androidx.appcompat.widget.SuggestionsAdapter.bindView"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtra()",
+   "desc": "(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.preference.PreferenceInflater.c"
+   ]
+  },
+  {
+   "member": "android.database.AbstractWindowedCursor.hasWindow()",
+   "desc": "()Z",
+   "callers": [
+    "okio.Options$Companion.query"
+   ]
+  },
+  {
+   "member": "android.database.DatabaseUtils.dumpCurrentRowToString()",
+   "desc": "(Landroid/database/Cursor;)Ljava/lang/String;",
+   "callers": [
+    "de.danoeh.antennapod.storage.database.PodDBAdapter.walCheckpoint"
+   ]
+  },
+  {
+   "member": "android.drm.DrmManagerClient.release()",
+   "desc": "()V",
+   "callers": [
+    "android.support.v4.media.a.g"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.asShared()",
+   "desc": "()Landroid/graphics/Bitmap;",
+   "callers": [
+    "e0.b.c"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.createBitmap()",
+   "desc": "(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;",
+   "callers": [
+    "androidx.transition.TransitionUtils$Api28Impl.a"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.AnimatedStateListDrawable.addTransition()",
+   "desc": "(IILandroid/graphics/drawable/Drawable;Z)V",
+   "callers": [
+    "com.google.android.material.checkbox.MaterialCheckBox.a"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.ColorStateListDrawable.getColorStateList()",
+   "desc": "()Landroid/content/res/ColorStateList;",
+   "callers": [
+    "b0.d.b"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.isProjected()",
+   "desc": "()Z",
+   "callers": [
+    "b0.d.k"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.onLayoutDirectionChanged()",
+   "desc": "(I)Z",
+   "callers": [
+    "com.google.android.material.chip.ChipDrawable.onLayoutDirectionChanged"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableWrapper.hasFocusStateSpecified()",
+   "desc": "()Z",
+   "callers": [
+    "com.google.android.material.focus.FocusRingDrawable.hasFocusStateSpecified"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api30Impl.a"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.b"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.d"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat.toIcon"
+   ]
+  },
+  {
+   "member": "android.media.AudioDescriptor.getDescriptor()",
+   "desc": "()[B",
+   "callers": [
+    "c1.c.m"
+   ]
+  },
+  {
+   "member": "android.media.AudioDescriptor.getStandard()",
+   "desc": "()I",
+   "callers": [
+    "c1.b.a"
+   ]
+  },
+  {
+   "member": "android.media.AudioDeviceInfo.getAudioDescriptors()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "c1.b.i"
+   ]
+  },
+  {
+   "member": "android.media.AudioDeviceInfo.getSpeakerLayoutChannelMask()",
+   "desc": "()I",
+   "callers": [
+    "k0.j.a"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getAudioDevicesForAttributes()",
+   "desc": "(Landroid/media/AudioAttributes;)Ljava/util/List;",
+   "callers": [
+    "k0.a.b"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getDirectPlaybackSupport()",
+   "desc": "(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)I",
+   "callers": [
+    "k0.i.a"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getDirectProfilesForAttributes()",
+   "desc": "(Landroid/media/AudioAttributes;)Ljava/util/List;",
+   "callers": [
+    "a.i.b"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getPlaybackOffloadSupport()",
+   "desc": "(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)I",
+   "callers": [
+    "c1.z.b"
+   ]
+  },
+  {
+   "member": "android.media.AudioRouting.getRoutedDevice()",
+   "desc": "()Landroid/media/AudioDeviceInfo;",
+   "callers": [
+    "a0.c.c"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.addOnRoutingChangedListener()",
+   "desc": "(Landroid/media/AudioRouting$OnRoutingChangedListener;Landroid/os/Handler;)V",
+   "callers": [
+    "a.f.n"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.isDirectPlaybackSupported()",
+   "desc": "(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)Z",
+   "callers": [
+    "a2.b.j"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.registerStreamEventCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/media/AudioTrack$StreamEventCallback;)V",
+   "callers": [
+    "b0.a.g"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.removeOnRoutingChangedListener()",
+   "desc": "(Landroid/media/AudioRouting$OnRoutingChangedListener;)V",
+   "callers": [
+    "a.e.q"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.setLogSessionId()",
+   "desc": "(Landroid/media/metrics/LogSessionId;)V",
+   "callers": [
+    "c1.z.h"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.setOffloadEndOfStream()",
+   "desc": "()V",
+   "callers": [
+    "android.support.v4.media.session.c.e"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.unregisterStreamEventCallback()",
+   "desc": "(Landroid/media/AudioTrack$StreamEventCallback;)V",
+   "callers": [
+    "androidx.lifecycle.b.c"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack$Builder.setContext()",
+   "desc": "(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;",
+   "callers": [
+    "e1.d.b"
+   ]
+  },
+  {
+   "member": "android.media.LoudnessCodecController.addMediaCodec()",
+   "desc": "(Landroid/media/MediaCodec;)Z",
+   "callers": [
+    "m0.b.a"
+   ]
+  },
+  {
+   "member": "android.media.LoudnessCodecController.create()",
+   "desc": "(ILjava/util/concurrent/Executor;Landroid/media/LoudnessCodecController$OnLoudnessCodecUpdateListener;)Landroid/media/LoudnessCodecController;",
+   "callers": [
+    "m0.a.a"
+   ]
+  },
+  {
+   "member": "android.media.LoudnessCodecController.removeMediaCodec()",
+   "desc": "(Landroid/media/MediaCodec;)V",
+   "callers": [
+    "m0.c.a"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.detachOutputSurface()",
+   "desc": "()V",
+   "callers": [
+    "m0.a.c"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.subscribeToVendorParameters()",
+   "desc": "(Ljava/util/List;)V",
+   "callers": [
+    "c1.z.i"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.unsubscribeFromVendorParameters()",
+   "desc": "(Ljava/util/List;)V",
+   "callers": [
+    "e0.b.g"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec$CryptoInfo$Pattern.set()",
+   "desc": "(II)V",
+   "callers": [
+    "a.a.o"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.<init>",
+   "desc": "(Ljava/util/UUID;)V",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.<init>"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.closeSession()",
+   "desc": "([B)V",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.closeSession"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.getKeyRequest()",
+   "desc": "([B[BLjava/lang/String;ILjava/util/HashMap;)Landroid/media/MediaDrm$KeyRequest;",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getKeyRequest"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.getPlaybackComponent()",
+   "desc": "([B)Landroid/media/MediaDrm$PlaybackComponent;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.b"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.getProvisionRequest()",
+   "desc": "()Landroid/media/MediaDrm$ProvisionRequest;",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getProvisionRequest"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.getSecurityLevel()",
+   "desc": "([B)I",
+   "callers": [
+    "b2.c.a"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.openSession()",
+   "desc": "()[B",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.openSession"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.provideKeyResponse()",
+   "desc": "([B[B)[B",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.provideKeyResponse"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.provideProvisionResponse()",
+   "desc": "([B)V",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.provideProvisionResponse"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.queryKeyStatus()",
+   "desc": "([B)Ljava/util/HashMap;",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.queryKeyStatus"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.requiresSecureDecoder()",
+   "desc": "(Ljava/lang/String;I)Z",
+   "callers": [
+    "c1.c.j"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.restoreKeys()",
+   "desc": "([B[B)V",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.restoreKeys"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.setOnEventListener()",
+   "desc": "(Landroid/media/MediaDrm$OnEventListener;)V",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.setOnEventListener"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.setPropertyString()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.<init>"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$KeyRequest.getData()",
+   "desc": "()[B",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getKeyRequest"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$KeyRequest.getDefaultUrl()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getKeyRequest"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$KeyRequest.getRequestType()",
+   "desc": "()I",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getKeyRequest"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$PlaybackComponent.setLogSessionId()",
+   "desc": "(Landroid/media/metrics/LogSessionId;)V",
+   "callers": [
+    "c1.b.k"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$ProvisionRequest.getData()",
+   "desc": "()[B",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getProvisionRequest"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$ProvisionRequest.getDefaultUrl()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.media3.exoplayer.drm.FrameworkMediaDrm.getProvisionRequest"
+   ]
+  },
+  {
+   "member": "android.media.RouteDiscoveryPreference$Builder.<init>",
+   "desc": "(Ljava/util/List;Z)V",
+   "callers": [
+    "d1.a.d"
+   ]
+  },
+  {
+   "member": "android.media.RouteDiscoveryPreference$Builder.build()",
+   "desc": "()Landroid/media/RouteDiscoveryPreference;",
+   "callers": [
+    "i0.a.e"
+   ]
+  },
+  {
+   "member": "android.media.Spatializer.getSpatializedChannelMasks()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "r0.c.a"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.<init>",
+   "desc": "(III)V",
+   "callers": [
+    "androidx.media3.session.legacy.VolumeProviderCompat$2.<init>"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.<init>",
+   "desc": "(IIILjava/lang/String;)V",
+   "callers": [
+    "androidx.media3.session.legacy.VolumeProviderCompat$1.<init>"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.setCurrentVolume()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.media3.session.MediaSessionImpl$PlayerListener.onDeviceVolumeChanged"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.AudioEffect.queryEffects()",
+   "desc": "()[Landroid/media/audiofx/AudioEffect$Descriptor;",
+   "callers": [
+    "de.danoeh.antennapod.model.feed.VolumeAdaptionSetting.isBoostSupported"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.<init>",
+   "desc": "(Landroid/content/Context;Landroid/content/ComponentName;Landroid/media/browse/MediaBrowser$ConnectionCallback;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserCompat$MediaBrowserImplApi23.<init>"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.connect()",
+   "desc": "()V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserCompat.connect"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.disconnect()",
+   "desc": "()V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserCompat.disconnect"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getExtras()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.media3.session.legacy.MediaBrowserCompat$ConnectionCallback$ConnectionCallbackImpl.onConnected"
+   ]
+  },
+  {
+   "member": "android.media.metrics.MediaMetricsManager.createPlaybackSession()",
+   "desc": "()Landroid/media/metrics/PlaybackSession;",
+   "callers": [
+    "c1.z.d"
+   ]
+  },
+  {
+   "member": "android.media.metrics.NetworkEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/NetworkEvent;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.d"
+   ]
+  },
+  {
+   "member": "android.media.metrics.NetworkEvent$Builder.setNetworkType()",
+   "desc": "(I)Landroid/media/metrics/NetworkEvent$Builder;",
+   "callers": [
+    "c1.w.b"
+   ]
+  },
+  {
+   "member": "android.media.metrics.NetworkEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/NetworkEvent$Builder;",
+   "callers": [
+    "e0.b.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/PlaybackErrorEvent;",
+   "callers": [
+    "j0.c.d"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setErrorCode()",
+   "desc": "(I)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "e0.b.f"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setException()",
+   "desc": "(Ljava/lang/Exception;)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setSubErrorCode()",
+   "desc": "(I)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "c1.z.c"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "c1.w.c"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.build()",
+   "desc": "()Landroid/media/metrics/PlaybackMetrics;",
+   "callers": [
+    "j0.c.f"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setAudioUnderrunCount()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.c.f"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setDrmType()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.b.l"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setMediaDurationMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.z.n"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setNetworkBytesRead()",
+   "desc": "(J)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.z.j"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setNetworkTransferDurationMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "e0.b.i"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setPlaybackType()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "j0.c.g"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setPlayerName()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.c.d"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setPlayerVersion()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.d.c"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setStreamSource()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.k"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setStreamType()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "e0.b.h"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setVideoFramesDropped()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.d.i"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setVideoFramesPlayed()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "c1.w.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.getSessionId()",
+   "desc": "()Landroid/media/metrics/LogSessionId;",
+   "callers": [
+    "e0.b.d"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportNetworkEvent()",
+   "desc": "(Landroid/media/metrics/NetworkEvent;)V",
+   "callers": [
+    "c1.b.m"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportPlaybackErrorEvent()",
+   "desc": "(Landroid/media/metrics/PlaybackErrorEvent;)V",
+   "callers": [
+    "c1.c.g"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportPlaybackMetrics()",
+   "desc": "(Landroid/media/metrics/PlaybackMetrics;)V",
+   "callers": [
+    "c1.w.f"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportPlaybackStateEvent()",
+   "desc": "(Landroid/media/metrics/PlaybackStateEvent;)V",
+   "callers": [
+    "c1.d.j"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportTrackChangeEvent()",
+   "desc": "(Landroid/media/metrics/TrackChangeEvent;)V",
+   "callers": [
+    "c1.b.n"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackStateEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/PlaybackStateEvent;",
+   "callers": [
+    "c1.d.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackStateEvent$Builder.setState()",
+   "desc": "(I)Landroid/media/metrics/PlaybackStateEvent$Builder;",
+   "callers": [
+    "c1.b.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackStateEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackStateEvent$Builder;",
+   "callers": [
+    "c1.c.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.<init>",
+   "desc": "(I)V",
+   "callers": [
+    "c1.z.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/TrackChangeEvent;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.f"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setAudioSampleRate()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.w.l"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setBitrate()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "j0.c.i"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setChannelCount()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.d.k"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setCodecName()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.l"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setContainerMimeType()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "e0.b.k"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setHeight()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.c.h"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setLanguage()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.n"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setLanguageRegion()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.w.h"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setSampleMimeType()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.z.l"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.b.f"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setTrackChangeReason()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.w.g"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setVideoFrameRate()",
+   "desc": "(F)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "e0.b.j"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setWidth()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "c1.b.o"
+   ]
+  },
+  {
+   "member": "android.media.session.MediaSession.setPlaybackToRemote()",
+   "desc": "(Landroid/media/VolumeProvider;)V",
+   "callers": [
+    "androidx.media3.session.legacy.MediaSessionCompat.setPlaybackToRemote"
+   ]
+  },
+  {
+   "member": "android.os.ParcelFileDescriptor.createReliablePipe()",
+   "desc": "()[Landroid/os/ParcelFileDescriptor;",
+   "callers": [
+    "androidx.car.app.media.OpenMicrophoneResponse.getCarMicrophoneInputStream"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.create()",
+   "desc": "(Ljava/lang/String;I)Landroid/os/SharedMemory;",
+   "callers": [
+    "b0.m.a"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.getSize()",
+   "desc": "()I",
+   "callers": [
+    "b0.j.a"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.mapReadOnly()",
+   "desc": "()Ljava/nio/ByteBuffer;",
+   "callers": [
+    "b0.i.a"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.mapReadWrite()",
+   "desc": "()Ljava/nio/ByteBuffer;",
+   "callers": [
+    "b0.n.a"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.setProtect()",
+   "desc": "(I)Z",
+   "callers": [
+    "b0.o.a"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.unmap()",
+   "desc": "(Ljava/nio/ByteBuffer;)V",
+   "callers": [
+    "b0.k.a"
+   ]
+  },
+  {
+   "member": "android.security.NetworkSecurityPolicy.isCleartextTrafficPermitted()",
+   "desc": "()Z",
+   "callers": [
+    "okhttp3.internal.platform.AndroidPlatform.isCleartextTrafficPermitted"
+   ]
+  },
+  {
+   "member": "android.security.NetworkSecurityPolicy.isCleartextTrafficPermitted()",
+   "desc": "(Ljava/lang/String;)Z",
+   "callers": [
+    "a.d.q"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService.getBrowserRootHints()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "a0.c.d"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService.getCurrentBrowserInfo()",
+   "desc": "()Landroid/media/session/MediaSessionManager$RemoteUserInfo;",
+   "callers": [
+    "a0.e.c"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService.notifyChildrenChanged()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "androidx.media.MediaBrowserServiceCompat$MediaBrowserServiceImplApi23.b"
+   ]
+  },
+  {
+   "member": "android.service.media.MediaBrowserService.notifyChildrenChanged()",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+   "callers": [
+    "a0.d.s"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.Tile.setState()",
+   "desc": "(I)V",
+   "callers": [
+    "a.f.p"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.Tile.updateTile()",
+   "desc": "()V",
+   "callers": [
+    "a0.c.q"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.getQsTile()",
+   "desc": "()Landroid/service/quicksettings/Tile;",
+   "callers": [
+    "a.e.e"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.onClick()",
+   "desc": "()V",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.QuickSettingsTileService.onClick"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.onStartListening()",
+   "desc": "()V",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.QuickSettingsTileService.onStartListening"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.onTileAdded()",
+   "desc": "()V",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.QuickSettingsTileService.onTileAdded"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyDisplayInfo.getOverrideNetworkType()",
+   "desc": "()I",
+   "callers": [
+    "b0.p.c"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyManager.registerTelephonyCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V",
+   "callers": [
+    "c1.w.i"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyManager.unregisterTelephonyCallback()",
+   "desc": "(Landroid/telephony/TelephonyCallback;)V",
+   "callers": [
+    "e0.b.l"
+   ]
+  },
+  {
+   "member": "android.text.BidiFormatter.getInstance()",
+   "desc": "()Landroid/text/BidiFormatter;",
+   "callers": [
+    "androidx.media3.ui.CanvasSubtitleOutput.dispatchDraw"
+   ]
+  },
+  {
+   "member": "android.text.BidiFormatter.unicodeWrap()",
+   "desc": "(Ljava/lang/String;Landroid/text/TextDirectionHeuristic;)Ljava/lang/String;",
+   "callers": [
+    "androidx.media3.ui.CanvasSubtitleOutput.dispatchDraw"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params.getBreakStrategy()",
+   "desc": "()I",
+   "callers": [
+    "a0.e.b"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params.getHyphenationFrequency()",
+   "desc": "()I",
+   "callers": [
+    "a0.f.a"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params.getTextDirection()",
+   "desc": "()Landroid/text/TextDirectionHeuristic;",
+   "callers": [
+    "b2.c.b"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params.getTextPaint()",
+   "desc": "()Landroid/text/TextPaint;",
+   "callers": [
+    "d2.a.b"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params$Builder.<init>",
+   "desc": "(Landroid/text/TextPaint;)V",
+   "callers": [
+    "a0.i.e"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params$Builder.build()",
+   "desc": "()Landroid/text/PrecomputedText$Params;",
+   "callers": [
+    "b2.e.f"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params$Builder.setBreakStrategy()",
+   "desc": "(I)Landroid/text/PrecomputedText$Params$Builder;",
+   "callers": [
+    "a0.g.c"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params$Builder.setHyphenationFrequency()",
+   "desc": "(I)Landroid/text/PrecomputedText$Params$Builder;",
+   "callers": [
+    "a0.h.c"
+   ]
+  },
+  {
+   "member": "android.text.PrecomputedText$Params$Builder.setTextDirection()",
+   "desc": "(Landroid/text/TextDirectionHeuristic;)Landroid/text/PrecomputedText$Params$Builder;",
+   "callers": [
+    "a0.i.d"
+   ]
+  },
+  {
+   "member": "android.text.format.DateUtils.getRelativeDateTimeString()",
+   "desc": "(Landroid/content/Context;JJJI)Ljava/lang/CharSequence;",
+   "callers": [
+    "de.danoeh.antennapod.ui.preferences.screen.synchronization.SynchronizationPreferencesFragment.updateLastSyncReport"
+   ]
+  },
+  {
+   "member": "android.text.method.KeyListener.clearMetaKeyState()",
+   "desc": "(Landroid/view/View;Landroid/text/Editable;I)V",
+   "callers": [
+    "androidx.emoji2.viewsintegration.EmojiKeyListener.clearMetaKeyState"
+   ]
+  },
+  {
+   "member": "android.text.method.KeyListener.onKeyDown()",
+   "desc": "(Landroid/view/View;Landroid/text/Editable;ILandroid/view/KeyEvent;)Z",
+   "callers": [
+    "androidx.emoji2.viewsintegration.EmojiKeyListener.onKeyDown"
+   ]
+  },
+  {
+   "member": "android.text.method.KeyListener.onKeyOther()",
+   "desc": "(Landroid/view/View;Landroid/text/Editable;Landroid/view/KeyEvent;)Z",
+   "callers": [
+    "androidx.emoji2.viewsintegration.EmojiKeyListener.onKeyOther"
+   ]
+  },
+  {
+   "member": "android.text.method.KeyListener.onKeyUp()",
+   "desc": "(Landroid/view/View;Landroid/text/Editable;ILandroid/view/KeyEvent;)Z",
+   "callers": [
+    "androidx.emoji2.viewsintegration.EmojiKeyListener.onKeyUp"
+   ]
+  },
+  {
+   "member": "android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress()",
+   "desc": "(Landroid/text/Spannable;)V",
+   "callers": [
+    "androidx.emoji2.text.EmojiCompat.handleOnKeyDown"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.clone()",
+   "desc": "()Landroid/transition/Transition;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.cloneTransition"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.getTargetIds()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.a"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.getTargetNames()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.a"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.getTargetTypes()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.a"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.removeTarget()",
+   "desc": "(Landroid/view/View;)Landroid/transition/Transition;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.replaceTargets"
+   ]
+  },
+  {
+   "member": "android.transition.Transition.setEpicenterCallback()",
+   "desc": "(Landroid/transition/Transition$EpicenterCallback;)V",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.setEpicenter"
+   ]
+  },
+  {
+   "member": "android.transition.TransitionManager.beginDelayedTransition()",
+   "desc": "(Landroid/view/ViewGroup;Landroid/transition/Transition;)V",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.beginDelayedTransition"
+   ]
+  },
+  {
+   "member": "android.transition.TransitionSet.setOrdering()",
+   "desc": "(I)Landroid/transition/TransitionSet;",
+   "callers": [
+    "androidx.fragment.app.FragmentTransitionCompat21.mergeTransitionsInSequence"
+   ]
+  },
+  {
+   "member": "android.util.LogPrinter.<init>",
+   "desc": "(ILjava/lang/String;)V",
+   "callers": [
+    "androidx.gridlayout.widget.GridLayout.<clinit>"
+   ]
+  },
+  {
+   "member": "android.util.SparseArray.contentHashCode()",
+   "desc": "()I",
+   "callers": [
+    "c1.b.b"
+   ]
+  },
+  {
+   "member": "android.view.AttachedSurfaceControl.applyTransactionOnDraw()",
+   "desc": "(Landroid/view/SurfaceControl$Transaction;)Z",
+   "callers": [
+    "c1.b.p"
+   ]
+  },
+  {
+   "member": "android.view.Choreographer$FrameData.getFrameTimelines()",
+   "desc": "()[Landroid/view/Choreographer$FrameTimeline;",
+   "callers": [
+    "androidx.activity.g.d"
+   ]
+  },
+  {
+   "member": "android.view.Choreographer$FrameTimeline.getExpectedPresentationTimeNanos()",
+   "desc": "()J",
+   "callers": [
+    "k0.a.a"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo.getClip()",
+   "desc": "()Landroid/content/ClipData;",
+   "callers": [
+    "c1.w.a"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo.getFlags()",
+   "desc": "()I",
+   "callers": [
+    "e0.b.a"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo.getSource()",
+   "desc": "()I",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.a"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo$Builder.<init>",
+   "desc": "(Landroid/content/ClipData;I)V",
+   "callers": [
+    "c1.b.g"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo$Builder.build()",
+   "desc": "()Landroid/view/ContentInfo;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.i"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo$Builder.setExtras()",
+   "desc": "(Landroid/os/Bundle;)Landroid/view/ContentInfo$Builder;",
+   "callers": [
+    "c1.d.l"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo$Builder.setFlags()",
+   "desc": "(I)Landroid/view/ContentInfo$Builder;",
+   "callers": [
+    "j0.c.j"
+   ]
+  },
+  {
+   "member": "android.view.ContentInfo$Builder.setLinkUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/view/ContentInfo$Builder;",
+   "callers": [
+    "c1.c.i"
+   ]
+  },
+  {
+   "member": "android.view.Display.getHdrCapabilities()",
+   "desc": "()Landroid/view/Display$HdrCapabilities;",
+   "callers": [
+    "a.b.b"
+   ]
+  },
+  {
+   "member": "android.view.Display$HdrCapabilities.getSupportedHdrTypes()",
+   "desc": "()[I",
+   "callers": [
+    "a.c.r"
+   ]
+  },
+  {
+   "member": "android.view.InputDevice.getMotionRange()",
+   "desc": "(II)Landroid/view/InputDevice$MotionRange;",
+   "callers": [
+    "androidx.core.view.DifferentialMotionFlingController.onMotionEvent"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setAlphabeticShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.a"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setNumericShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.e"
+   ]
+  },
+  {
+   "member": "android.view.RoundedCorner.getRadius()",
+   "desc": "()I",
+   "callers": [
+    "e0.b.b"
+   ]
+  },
+  {
+   "member": "android.view.ScrollFeedbackProvider.createProvider()",
+   "desc": "(Landroid/view/View;)Landroid/view/ScrollFeedbackProvider;",
+   "callers": [
+    "androidx.core.view.ScrollFeedbackProviderCompat$ScrollFeedbackProviderApi35Impl.<init>"
+   ]
+  },
+  {
+   "member": "android.view.ScrollFeedbackProvider.onScrollLimit()",
+   "desc": "(IIIZ)V",
+   "callers": [
+    "androidx.core.view.ScrollFeedbackProviderCompat$ScrollFeedbackProviderApi35Impl.onScrollLimit"
+   ]
+  },
+  {
+   "member": "android.view.ScrollFeedbackProvider.onScrollProgress()",
+   "desc": "(IIII)V",
+   "callers": [
+    "androidx.core.view.ScrollFeedbackProviderCompat$ScrollFeedbackProviderApi35Impl.onScrollProgress"
+   ]
+  },
+  {
+   "member": "android.view.SurfaceView.setSurfaceLifecycle()",
+   "desc": "(I)V",
+   "callers": [
+    "e1.d.c"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchKeyShortcutEvent()",
+   "desc": "(Landroid/view/KeyEvent;)Z",
+   "callers": [
+    "androidx.appcompat.app.AppCompatActivity.onKeyDown"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.View.getReceiveContentMimeTypes()",
+   "desc": "()[Ljava/lang/String;",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api31Impl.getReceiveContentMimeTypes"
+   ]
+  },
+  {
+   "member": "android.view.View.getRootSurfaceControl()",
+   "desc": "()Landroid/view/AttachedSurfaceControl;",
+   "callers": [
+    "de.danoeh.antennapod.playback.service.internal.a.h"
+   ]
+  },
+  {
+   "member": "android.view.View.onCreateContextMenu()",
+   "desc": "(Landroid/view/ContextMenu;)V",
+   "callers": [
+    "de.danoeh.antennapod.ui.view.ShownotesWebView.onCreateContextMenu"
+   ]
+  },
+  {
+   "member": "android.view.View.onProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.View.onProvideAutofillVirtualStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.View.performReceiveContent()",
+   "desc": "(Landroid/view/ContentInfo;)Landroid/view/ContentInfo;",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api31Impl.performReceiveContent"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextFocusLeftId()",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.material.datepicker.MaterialCalendarGridView.<init>"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextFocusRightId()",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.material.datepicker.MaterialCalendarGridView.<init>"
+   ]
+  },
+  {
+   "member": "android.view.View.showContextMenu()",
+   "desc": "()Z",
+   "callers": [
+    "de.danoeh.antennapod.ui.view.ShownotesWebView.onLongClick"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.dispatchProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.startActionModeForChild()",
+   "desc": "(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;",
+   "callers": [
+    "androidx.appcompat.widget.ActionBarContainer.startActionModeForChild"
+   ]
+  },
+  {
+   "member": "android.view.ViewParent.requestSendAccessibilityEvent()",
+   "desc": "(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z",
+   "callers": [
+    "androidx.customview.widget.ExploreByTouchHelper.sendEventForVirtualView"
+   ]
+  },
+  {
+   "member": "android.view.Window.getNavigationBarDividerColor()",
+   "desc": "()I",
+   "callers": [
+    "b2.e.b"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onPointerCaptureChanged()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.appcompat.view.WindowCallbackWrapper$Api26Impl.a"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onProvideKeyboardShortcuts()",
+   "desc": "(Ljava/util/List;Landroid/view/Menu;I)V",
+   "callers": [
+    "androidx.appcompat.view.WindowCallbackWrapper$Api24Impl.a"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.EditorInfo.setInitialSurroundingSubText()",
+   "desc": "(Ljava/lang/CharSequence;I)V",
+   "callers": [
+    "androidx.core.view.inputmethod.EditorInfoCompat$Api30Impl.a"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputConnectionWrapper.beginBatchEdit()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.emoji2.text.EmojiCompat.handleDeleteSurroundingText"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputConnectionWrapper.commitContent()",
+   "desc": "(Landroid/view/inputmethod/InputContentInfo;ILandroid/os/Bundle;)Z",
+   "callers": [
+    "androidx.core.view.inputmethod.InputConnectionCompat$1.commitContent"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputConnectionWrapper.deleteSurroundingTextInCodePoints()",
+   "desc": "(II)Z",
+   "callers": [
+    "androidx.emoji2.viewsintegration.EmojiInputConnection.deleteSurroundingTextInCodePoints"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputConnectionWrapper.endBatchEdit()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.emoji2.text.EmojiCompat.handleDeleteSurroundingText"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputConnectionWrapper.performPrivateCommand()",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;)Z",
+   "callers": [
+    "androidx.core.view.inputmethod.InputConnectionCompat$2.performPrivateCommand"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputContentInfo.<init>",
+   "desc": "(Landroid/net/Uri;Landroid/content/ClipDescription;Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.core.view.inputmethod.InputContentInfoCompat$InputContentInfoCompatApi25Impl.<init>"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputContentInfo.getContentUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.core.view.inputmethod.InputContentInfoCompat$InputContentInfoCompatApi25Impl.getContentUri"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputContentInfo.getDescription()",
+   "desc": "()Landroid/content/ClipDescription;",
+   "callers": [
+    "androidx.core.view.inputmethod.InputContentInfoCompat$InputContentInfoCompatApi25Impl.getDescription"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputContentInfo.getLinkUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.core.view.inputmethod.InputContentInfoCompat$InputContentInfoCompatApi25Impl.getLinkUri"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputContentInfo.requestPermission()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.inputmethod.InputContentInfoCompat$InputContentInfoCompatApi25Impl.requestPermission"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassificationManager.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextClassifierHelper$Api26Impl.a"
+   ]
+  },
+  {
+   "member": "android.widget.AbsListView.layoutChildren()",
+   "desc": "()V",
+   "callers": [
+    "androidx.appcompat.widget.DropDownListView.onForwardedEvent"
+   ]
+  },
+  {
+   "member": "android.widget.AutoCompleteTextView.onKeyPreIme()",
+   "desc": "(ILandroid/view/KeyEvent;)Z",
+   "callers": [
+    "androidx.appcompat.widget.SearchView$SearchAutoComplete.onKeyPreIme"
+   ]
+  },
+  {
+   "member": "android.widget.EditText.onTextContextMenuItem()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.onTextContextMenuItem"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setEnterTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "androidx.appcompat.widget.MenuPopupWindow$Api23Impl.a"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setExitTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "androidx.appcompat.widget.MenuPopupWindow$Api23Impl.b"
+   ]
+  },
+  {
+   "member": "android.widget.RemoteViews.setContentDescription()",
+   "desc": "(ILjava/lang/CharSequence;)V",
+   "callers": [
+    "de.danoeh.antennapod.ui.widget.WidgetUpdater.updateWidget"
+   ]
+  },
+  {
+   "member": "android.widget.RemoteViews.setViewPadding()",
+   "desc": "(IIIII)V",
+   "callers": [
+    "de.danoeh.antennapod.ui.widget.WidgetUpdater.updateWidget"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.getTextMetricsParams()",
+   "desc": "()Landroid/text/PrecomputedText$Params;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$Api28Impl.b"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.onDragEvent()",
+   "desc": "(Landroid/view/DragEvent;)Z",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.onDragEvent"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setImeHintLocales()",
+   "desc": "(Landroid/os/LocaleList;)V",
+   "callers": [
+    "a0.d.t"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setPrivateImeOptions()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "androidx.appcompat.widget.SearchView.setSearchableInfo"
+   ]
+  },
+  {
+   "member": "android.widget.Toolbar.getSubtitle()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "com.google.android.material.appbar.CollapsingToolbarLayout.f"
+   ]
+  },
+  {
+   "member": "android.widget.Toolbar.getTitleMarginBottom()",
+   "desc": "()I",
+   "callers": [
+    "a.c.b"
+   ]
+  },
+  {
+   "member": "android.widget.Toolbar.getTitleMarginEnd()",
+   "desc": "()I",
+   "callers": [
+    "a.a.a"
+   ]
+  },
+  {
+   "member": "android.widget.Toolbar.getTitleMarginStart()",
+   "desc": "()I",
+   "callers": [
+    "a0.d.a"
+   ]
+  },
+  {
+   "member": "android.widget.Toolbar.getTitleMarginTop()",
+   "desc": "()I",
+   "callers": [
+    "a.b.a"
+   ]
+  },
+  {
+   "member": "android.window.SurfaceSyncGroup.<init>",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "e1.e.a"
+   ]
+  },
+  {
+   "member": "android.window.SurfaceSyncGroup.add()",
+   "desc": "(Landroid/view/AttachedSurfaceControl;Ljava/lang/Runnable;)Z",
+   "callers": [
+    "e1.g.b"
+   ]
+  },
+  {
+   "member": "android.window.SurfaceSyncGroup.markSyncReady()",
+   "desc": "()V",
+   "callers": [
+    "e1.f.b"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.transition.Transition (22)",
+  "android.media.MediaDrm (18)",
+  "android.media.metrics.TrackChangeEvent$Builder (17)",
+  "android.transition.TransitionSet (16)",
+  "android.media.audiofx.AudioEffect (15)",
+  "android.media.metrics.PlaybackMetrics$Builder (14)",
+  "android.service.media.MediaBrowserService (14)",
+  "android.service.media.MediaBrowserService$Result (12)",
+  "android.view.inputmethod.InputConnectionWrapper (9)",
+  "android.media.audiofx.LoudnessEnhancer (8)",
+  "android.os.SharedMemory (7)",
+  "android.media.browse.MediaBrowser (6)",
+  "android.media.metrics.PlaybackErrorEvent$Builder (6)",
+  "android.media.metrics.PlaybackSession (6)",
+  "android.security.NetworkSecurityPolicy (5)",
+  "android.text.PrecomputedText$Params$Builder (5)",
+  "android.view.ContentInfo$Builder (5)",
+  "android.view.inputmethod.InputContentInfo (5)",
+  "android.graphics.drawable.AnimatedImageDrawable (4)",
+  "android.media.LoudnessCodecController (4)",
+  "android.media.browse.MediaBrowser$MediaItem (4)",
+  "android.media.metrics.NetworkEvent$Builder (4)",
+  "android.media.metrics.PlaybackStateEvent$Builder (4)",
+  "android.text.PrecomputedText$Params (4)",
+  "android.media.MediaDrm$KeyRequest (3)",
+  "android.media.VolumeProvider (3)",
+  "android.view.ContentInfo (3)",
+  "android.view.ScrollFeedbackProvider (3)",
+  "android.view.ViewAnimationUtils (3)",
+  "android.window.SurfaceSyncGroup (3)",
+  "android.accessibilityservice.AccessibilityServiceInfo (2)",
+  "android.app.ApplicationExitInfo (2)",
+  "android.database.AbstractWindowedCursor (2)",
+  "android.graphics.drawable.AnimatedStateListDrawable (2)",
+  "android.media.AudioDescriptor (2)",
+  "android.media.MediaDrm$MediaDrmStateException (2)",
+  "android.media.MediaDrm$ProvisionRequest (2)",
+  "android.media.RouteDiscoveryPreference$Builder (2)",
+  "android.service.media.MediaBrowserService$BrowserRoot (2)",
+  "android.service.quicksettings.Tile (2)",
+  "android.text.BidiFormatter (2)",
+  "android.transition.Transition$EpicenterCallback (2)",
+  "android.app.PictureInPictureUiState (1)",
+  "android.content.Intent$ShortcutIconResource (1)",
+  "android.drm.DrmManagerClient (1)",
+  "android.graphics.drawable.ColorStateListDrawable (1)",
+  "android.media.AudioRouting (1)",
+  "android.media.MediaDrm$PlaybackComponent (1)",
+  "android.media.MediaDrmException (1)",
+  "android.media.audiofx.AudioEffect$Descriptor (1)",
+  "android.media.browse.MediaBrowser$ConnectionCallback (1)",
+  "android.media.metrics.MediaMetricsManager (1)",
+  "android.telephony.TelephonyDisplayInfo (1)",
+  "android.text.method.MetaKeyKeyListener (1)",
+  "android.transition.TransitionManager (1)",
+  "android.util.LogPrinter (1)",
+  "android.view.AttachedSurfaceControl (1)",
+  "android.view.Choreographer$FrameTimeline (1)",
+  "android.view.Display$HdrCapabilities (1)",
+  "android.view.RoundedCorner (1)",
+  "android.view.SurfaceControl$Transaction (1)",
+  "android.view.textclassifier.TextClassificationManager (1)",
+  "android.view.textclassifier.TextClassifier (1)"
+ ],
+ "java_gaps": [
+  "backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)",
+  "NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1",
+  "NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1",
+  "class not in rt  java/security/cert/PKIXRevocationChecker  x2"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [
+  "libconscrypt_jni.so"
+ ],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "summary": "0 Android parts called but not translated; 1 native libraries; 99.4% of Android uses covered",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: AntennaPod | package de.danoeh.antennapod | version 3.13.0 | sdk 23-36\nconverter: 71bbc6b670 | 2026-12-15 02:39 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49448324831\nsummary: 0 Android parts called but not translated; 1 native libraries; 99.4% of Android uses covered\nreached-not-called:\n  android.media.audiofx.AudioEffect.setEnabled()\n  android.media.audiofx.LoudnessEnhancer.setTargetGain()\n  android.service.media.MediaBrowserService$Result.detach()\n  android.transition.Transition.addListener()\n  android.transition.Transition.getTargets()\n  android.media.audiofx.AudioEffect.release()\n  android.transition.Transition.addTarget()\n  android.transition.Transition.removeListener()\n  android.transition.TransitionSet.addTransition()\n  android.view.ViewAnimationUtils.createCircularReveal()\n  android.view.inputmethod.InputConnectionWrapper.<init>\n  android.app.Activity.requestDragAndDropPermissions()\n  android.content.Context.checkCallingOrSelfUriPermission()\n  android.graphics.Paint.isElegantTextHeight()\n  android.graphics.drawable.Drawable.createFromXmlInner()\n  android.media.MediaDrm.getPropertyString()\n  android.media.MediaDrm.release()\n  android.media.MediaDrm$MediaDrmStateException.getDiagnosticInfo()\n  android.media.audiofx.AudioEffect.getEnabled()\n  android.media.audiofx.LoudnessEnhancer.<init>\n  android.media.audiofx.LoudnessEnhancer.getTargetGain()\n  android.media.browse.MediaBrowser.getSessionToken()\n  android.media.metrics.TrackChangeEvent$Builder.setTrackState()\n  android.security.NetworkSecurityPolicy.getInstance()\n  android.service.media.MediaBrowserService.setSessionToken()\n  android.service.media.MediaBrowserService$BrowserRoot.<init>\n  android.service.media.MediaBrowserService$Result.sendResult()\n  android.service.quicksettings.TileService.requestListeningState()\n  android.transition.TransitionSet.getTransitionAt()\n  android.transition.TransitionSet.getTransitionCount()\n  android.view.KeyEvent.getKeyData()\n  android.view.View.dispatchGenericMotionEvent()\n  android.view.ViewGroup.getLayoutMode()\n  android.view.WindowInsets.getRoundedCorner()\n  android.widget.TextView.getTextClassifier()\n  android.widget.TextView.setTextClassifier()\n  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()\n  android.animation.LayoutTransition.isChangingLayout()\n  android.animation.ObjectAnimator.ofObject()\n  android.app.Activity.onMultiWindowModeChanged()\n  ... and 249 more\nmissing-classes:\n  android.transition.Transition (22)\n  android.media.MediaDrm (18)\n  android.media.metrics.TrackChangeEvent$Builder (17)\n  android.transition.TransitionSet (16)\n  android.media.audiofx.AudioEffect (15)\n  android.media.metrics.PlaybackMetrics$Builder (14)\n  android.service.media.MediaBrowserService (14)\n  android.service.media.MediaBrowserService$Result (12)\n  android.view.inputmethod.InputConnectionWrapper (9)\n  android.media.audiofx.LoudnessEnhancer (8)\n  android.os.SharedMemory (7)\n  android.media.browse.MediaBrowser (6)\n  android.media.metrics.PlaybackErrorEvent$Builder (6)\n  android.media.metrics.PlaybackSession (6)\n  android.security.NetworkSecurityPolicy (5)\n  android.text.PrecomputedText$Params$Builder (5)\n  android.view.ContentInfo$Builder (5)\n  android.view.inputmethod.InputContentInfo (5)\n  android.graphics.drawable.AnimatedImageDrawable (4)\n  android.media.LoudnessCodecController (4)\n  android.media.browse.MediaBrowser$MediaItem (4)\n  android.media.metrics.NetworkEvent$Builder (4)\n  android.media.metrics.PlaybackStateEvent$Builder (4)\n  android.text.PrecomputedText$Params (4)\n  android.media.MediaDrm$KeyRequest (3)\n  android.media.VolumeProvider (3)\n  android.view.ContentInfo (3)\n  android.view.ScrollFeedbackProvider (3)\n  android.view.ViewAnimationUtils (3)\n  android.window.SurfaceSyncGroup (3)\n  ... and 33 more\njava:\n  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)\n  NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1\n  NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1\n  class not in rt  java/security/cert/PKIXRevocationChecker  x2\nnative:\n  libconscrypt_jni.so\nend"
+}
