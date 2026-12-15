@@ -63,6 +63,14 @@ PY
       [ -f "$T/out/headless/headless.md" ] && [ -f "$T/out/work/app.jar" ] && \
         python3 -I "$ROOT/ci/droid/wide/crashcode.py" "$T/out/headless/headless.md" "$T/out/work/app.jar" "$R/crash-code.txt" || true
     fi
+    # apps named on round.txt's probe: line keep their translated jar and prepared bundle (published to branch
+    # r-droid-probe), so the headless run can be repeated and inspected off the runner
+    case " ${PROBE:-} " in *" $NAME "*)
+      if [ -f "$T/out/work/app.jar" ] && [ -d "$T/out/work/bundle" ]; then
+        mkdir -p "$R/probe"; cp "$T/out/work/app.jar" "$R/probe/"; (cd "$T/out/work" && zip -qr "$R/probe/bundle.zip" bundle) || true
+        [ -f "$T/out/work/gdx.txt" ] && cp "$T/out/work/gdx.txt" "$R/probe/"
+      fi;;
+    esac
     tail -c 200000 "$R/prep.log" > "$R/prep.tail" && mv "$R/prep.tail" "$R/prep.log"
     for f in "$R/headless.log" "$R/headless-console.log"; do [ -f "$f" ] && { tail -c 300000 "$f" > "$f.t"; mv "$f.t" "$f"; }; done
   fi

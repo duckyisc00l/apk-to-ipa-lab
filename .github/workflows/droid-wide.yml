@@ -98,6 +98,7 @@ jobs:
       - name: Bench this share of the apps
         env: { APPS: "${{ matrix.chunk.apps }}" }
         run: |
+          export PROBE=$(sed -n 's/^probe:[[:space:]]*//p' ci/droid/wide/round.txt)
           echo "$APPS" > /tmp/chunk.json
           ci/droid/wide/bench.sh /tmp/chunk.json results
           du -sh results
@@ -124,5 +125,12 @@ jobs:
           git checkout --orphan r-droid-wide && git rm -rfq . && rm -rf ci .github
           cp /tmp/wide.md README.md
           # small per-app results (no screenshots) so later rounds can be compared
+          mkdir -p /tmp/p && for d in /tmp/s/*/probe; do [ -d "$d" ] && mv "$d" "/tmp/p/$(basename "$(dirname "$d")")"; done
           mkdir -p apps && (cd /tmp/s && find . \( -name "*.png" -o -name "*.log" \) -delete && cp -r . "$GITHUB_WORKSPACE/apps/")
           git add -A && git commit -qm "droid wide ${{ github.run_number }}" && git push -f origin r-droid-wide
+      - name: Publish probed apps to branch r-droid-probe
+        run: |
+          [ -n "$(ls /tmp/p 2>/dev/null)" ] || exit 0
+          (cd /tmp/p && find . -type f -size +90M -exec split -b 90M {} {}.part- \; -exec rm {} \;)
+          git checkout -q --orphan r-droid-probe && git rm -rfq . 2>/dev/null; rm -rf apps README.md ci .github
+          cp -r /tmp/p/. . && git add -A && git commit -qm "droid probe ${{ github.run_number }}" && git push -f origin r-droid-probe
