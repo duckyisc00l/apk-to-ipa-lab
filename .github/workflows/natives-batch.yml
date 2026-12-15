@@ -134,7 +134,8 @@ jobs:
               B="$B $(( $(date +%s) - t0 ))s"
               if [ -d "$O/sim-app/$NAME.app" ]; then
                 ST=ci/sim/steps/$NAME.txt; [ -f "$ST" ] || ST=""
-                ci/sim/run.sh "$O/sim-app/$NAME.app" "$O/sim" "$WAIT" $ST || true
+                AX=""; [ -n "$ST" ] && AX=$(grep -m1 -oE '^# axe: v[0-9.]+' "$ST" | cut -d' ' -f3)
+                SIM_AXE_VERSION="$AX" ci/sim/run.sh "$O/sim-app/$NAME.app" "$O/sim" "$WAIT" $ST || true
                 S=$(head -1 "$O/sim/sim.md" 2>/dev/null | cut -c1-90)
                 xcrun simctl terminate booted "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$O/sim-app/$NAME.app/Info.plist")" 2>/dev/null || true
               fi
