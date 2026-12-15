@@ -23,10 +23,14 @@ public class Handler {
 
     static final class Task implements Delayed, Runnable {
         final Handler h; final Runnable r; final Message m; final Object token; final long at; boolean cancelled, quit;
+        private static final java.util.concurrent.atomic.AtomicLong SEQ = new java.util.concurrent.atomic.AtomicLong();
+        /** posting order: tasks due at the same moment run in the order they were posted, as Android's queue does
+         *  (the delay queue's heap alone may swap them; ExoPlayer then saw a picture before its format and stopped) */
+        final long seq = SEQ.incrementAndGet();
         Task(Handler h, Runnable r, Message m, Object token, long at) { this.h = h; this.r = r; this.m = m; this.token = token; this.at = at; }
         static Task quitTask() { Task t = new Task(null, null, null, null, 0); t.quit = true; return t; }
         public long getDelay(TimeUnit u) { return u.convert(at - SystemClock.uptimeMillis(), TimeUnit.MILLISECONDS); }
-        public int compareTo(Delayed o) { return Long.compare(at, ((Task) o).at); }
+        public int compareTo(Delayed o) { Task t = (Task) o; int c = Long.compare(at, t.at); return c != 0 ? c : Long.compare(seq, t.seq); }
         public void run() {
             if (cancelled) return;
             h.mPending.remove(this);
