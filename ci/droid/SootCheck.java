@@ -13,12 +13,14 @@ import org.objectweb.asm.util.*;
  *
  *   java -cp ASM:asm-util:robovm-dist-compiler.jar:tools SootCheck app.jar sootClasspath out.md [all]
  *
- * By default only classes with invokedynamic are read (MobiVM's lambda step reads every method of those first);
- * "all" reads every class.
+ * Every class is read (MobiVM's lambda step reads every method of every class it compiles; apps from dex have no
+ * invokedynamic left, D8 took it out), for at most SOOTCHECK_SECONDS (default 600); "indy" reads only classes with
+ * invokedynamic.
  */
 public class SootCheck {
     public static void main(String[] a) throws Exception {
-        String appJar = a[0], cp = a[1], out = a[2]; boolean all = a.length > 3 && a[3].equals("all");
+        String appJar = a[0], cp = a[1], out = a[2]; boolean all = !(a.length > 3 && a[3].equals("indy"));
+        long limit = Long.parseLong(System.getenv().getOrDefault("SOOTCHECK_SECONDS", "600")) * 1000; int done = 0; boolean cut = false;
         Map<String, byte[]> classes = new TreeMap<String, byte[]>();
         try (ZipFile z = new ZipFile(appJar)) {
             for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
@@ -40,6 +42,8 @@ public class SootCheck {
         StringBuilder detail = new StringBuilder();
         long t0 = System.currentTimeMillis();
         for (Map.Entry<String, byte[]> c : classes.entrySet()) {
+            if (System.currentTimeMillis() - t0 > limit) { cut = true; break; }
+            done++;
             soot.SootClass sc;
             try { sc = soot.Scene.v().loadClassAndSupport(c.getKey()); }
             catch (Throwable t) { bad.add(c.getKey() + " (class): " + t); continue; }
@@ -55,12 +59,12 @@ public class SootCheck {
             }
         }
         StringBuilder r = new StringBuilder("# MobiVM read check (Soot)\n\n");
-        r.append(classes.size()).append(all ? " classes" : " classes with invokedynamic").append(", ").append(methods).append(" methods read in ")
-         .append((System.currentTimeMillis() - t0) / 1000).append(" s: ").append(bad.size()).append(" MobiVM can't read\n\n");
+        r.append(cut ? done + " of " : "").append(classes.size()).append(all ? " classes" : " classes with invokedynamic").append(", ").append(methods).append(" methods read in ")
+         .append((System.currentTimeMillis() - t0) / 1000).append(" s: ").append(bad.size()).append(" MobiVM can't read").append(cut ? " (stopped at the time limit)" : "").append("\n\n");
         for (String b : bad.subList(0, Math.min(bad.size(), 60))) r.append("- ").append(b).append("\n");
         r.append(detail);
         try (Writer w = new FileWriter(out)) { w.write(r.toString()); }
-        System.out.println("sootcheck: " + methods + " methods read, " + bad.size() + " MobiVM can't read" + (bad.isEmpty() ? "" : " (first: " + bad.get(0) + ")"));
+        System.out.println("sootcheck: " + (cut ? done + " of " + classes.size() + " classes (time limit), " : classes.size() + " classes, ") + methods + " methods read, " + bad.size() + " MobiVM can't read" + (bad.isEmpty() ? "" : " (first: " + bad.get(0) + ")"));
     }
 
     static boolean hasIndy(byte[] b) {

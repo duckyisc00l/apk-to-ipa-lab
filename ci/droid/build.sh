@@ -170,8 +170,8 @@ PY2
   #     usage text (CPU Info, Dec 15), so find them here, on any OS, with their bytecode (sootcheck.md)
   asmx; mkdir -p "$W/sootcheck"
   jc -cp "$ASMX:$RL/robovm-dist-compiler.jar" -d "$W/sootcheck" "$HERE/SootCheck.java"
-  java -Xss16m -cp "$ASMX:$RL/robovm-dist-compiler.jar:$W/sootcheck" SootCheck "$W/app.jar" \
-    "$RL/robovm-rt.jar:$W/rt-plain:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" "$OUT/sootcheck.md" ${SOOTCHECK_ALL:+all} 2>&1 \
+  java -Xss16m -Xmx4g -cp "$ASMX:$RL/robovm-dist-compiler.jar:$W/sootcheck" SootCheck "$W/app.jar" \
+    "$RL/robovm-rt.jar:$W/rt-plain:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" "$OUT/sootcheck.md" 2>&1 \
     | grep -vE "^Picked up|phantom class" | tail -3 | tee -a "$MD" || true
   sed -n '3,25p' "$OUT/coverage.md" | sed "s/^## Missing Android classes (uses)/## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)/" >> "$MD"
   python3 "$HERE/gmsreport.py" "$W/app.jar" "$W/bundle/res.json" > "$OUT/gms.md" 2>/dev/null && cat "$OUT/gms.md" >> "$MD" || true   # Play services -> Apple services
