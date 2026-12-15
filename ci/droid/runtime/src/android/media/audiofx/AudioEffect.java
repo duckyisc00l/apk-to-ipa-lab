@@ -1,10 +1,13 @@
 package android.media.audiofx;
 
 import java.util.UUID;
+import lab.droid.AudioFx;
 import lab.droid.Droid;
 
-/** Android's audio effects (equalizer, bass boost ...). Their settings are kept and read back so an app's effect screens
- *  work, but the sound itself is not changed: iPhone playback here has no matching effect chain yet. */
+/** Android's audio effects (equalizer, bass boost, virtualizer, loudness enhancer). Their settings are kept and read back,
+ *  and while an effect is switched on it changes the sound of AudioTrack playback on its audio session (ExoPlayer, games,
+ *  most music players; session 0 means everything the app plays): see lab.droid.AudioFx. MediaPlayer playback (AVPlayer
+ *  on the iPhone) is not changed yet. */
 public class AudioEffect {
     public static final int SUCCESS = 0, ERROR = -1, ALREADY_EXISTS = -2, ERROR_NO_INIT = -3, ERROR_BAD_VALUE = -4, ERROR_INVALID_OPERATION = -5,
         ERROR_NO_MEMORY = -6, ERROR_DEAD_OBJECT = -7;
@@ -42,11 +45,20 @@ public class AudioEffect {
     private final int mId;
     private boolean mEnabled, mReleased;
     private OnEnableStatusChangeListener mEnableL;
+    /** what the sound filters read; null for effects that don't change the sound */
+    final AudioFx.Params mFx;
 
-    AudioEffect(UUID type, String name) {
+    AudioEffect(UUID type, String name) { this(type, name, 0, -1); }
+    AudioEffect(UUID type, String name, int audioSession, int kind) {
         mDesc = new Descriptor(); mDesc.type = type; mDesc.uuid = type; mDesc.connectMode = EFFECT_INSERT; mDesc.name = name; mDesc.implementor = "Android-lite";
-        synchronized (AudioEffect.class) { mId = sNextId++; if (!sSaid) { sSaid = true; Droid.missing("audio effects (" + name + "): settings kept, the sound is not changed"); } }
+        mFx = kind >= 0 ? AudioFx.add(audioSession, kind) : null;
+        synchronized (AudioEffect.class) {
+            mId = sNextId++;
+            if (!sSaid) { sSaid = true; Droid.missing("audio effects (" + name + "): AudioTrack sound is filtered; MediaPlayer (AVPlayer) sound is not changed yet"); }
+        }
     }
+    /** the subclasses call this after changing a setting, so playing tracks pick it up on their next block */
+    void fxChanged() { AudioFx.changed(); }
     public static Descriptor[] queryEffects() {
         return new Descriptor[] { d(EFFECT_TYPE_EQUALIZER, "Equalizer"), d(EFFECT_TYPE_BASS_BOOST, "Bass Boost"), d(EFFECT_TYPE_VIRTUALIZER, "Virtualizer"),
             d(EFFECT_TYPE_LOUDNESS_ENHANCER, "Loudness Enhancer") };
@@ -56,13 +68,14 @@ public class AudioEffect {
     public Descriptor getDescriptor() { check(); return mDesc; }
     public int setEnabled(boolean enabled) {
         check(); boolean ch = mEnabled != enabled; mEnabled = enabled;
+        if (mFx != null && ch) { mFx.enabled = enabled; AudioFx.changed(); }
         if (ch && mEnableL != null) mEnableL.onEnableStatusChange(this, enabled);
         return SUCCESS;
     }
     public boolean getEnabled() { check(); return mEnabled; }
     public int getId() { check(); return mId; }
     public boolean hasControl() { check(); return true; }
-    public void release() { mReleased = true; }
+    public void release() { if (!mReleased && mFx != null) { mFx.enabled = false; AudioFx.remove(mFx); } mReleased = true; }
     public void setEnableStatusListener(OnEnableStatusChangeListener l) { mEnableL = l; }
     public void setControlStatusListener(OnControlStatusChangeListener l) { }
     /** as on Android: a released effect throws on use */

@@ -331,7 +331,37 @@ public class MainActivity extends Activity {
             }});
             sp.load(this, R.raw.clip, 1);
         } catch (Throwable t) { say("soundpool crashed: " + t); }
-        next(new Runnable() { public void run() { record(); } }, 2500);
+        next(new Runnable() { public void run() { audioFx(); } }, 2500);
+    }
+
+    /** audio effects on a player's session, as music apps do: equalizer, bass boost, virtualizer and loudness on an AudioTrack, a second of tone through them */
+    private void audioFx() {
+        new Thread(new Runnable() { public void run() {
+            try {
+                int rate = 44100;
+                android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+                int session = am.generateAudioSessionId();
+                final android.media.AudioTrack t = new android.media.AudioTrack(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).build(),
+                    new android.media.AudioFormat.Builder().setSampleRate(rate).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_STEREO).build(),
+                    rate, android.media.AudioTrack.MODE_STREAM, session);
+                android.media.audiofx.Equalizer eq = new android.media.audiofx.Equalizer(0, session);
+                eq.usePreset((short) 5);
+                android.media.audiofx.BassBoost bb = new android.media.audiofx.BassBoost(0, session); bb.setStrength((short) 600);
+                android.media.audiofx.Virtualizer vz = new android.media.audiofx.Virtualizer(0, session); vz.setStrength((short) 500);
+                android.media.audiofx.LoudnessEnhancer le = new android.media.audiofx.LoudnessEnhancer(session); le.setTargetGain(300);
+                eq.setEnabled(true); bb.setEnabled(true); vz.setEnabled(true); le.setEnabled(true);
+                say("audiofx: session " + session + ", preset " + eq.getPresetName(eq.getCurrentPreset()) + ", bass " + bb.getRoundedStrength() + ", enabled " + (eq.getEnabled() && bb.getEnabled() && vz.getEnabled() && le.getEnabled()));
+                t.play();
+                short[] tone = new short[rate * 2]; // one second, stereo
+                for (int i = 0; i < rate; i++) { short v = (short) (3000 * Math.sin(2 * Math.PI * 110 * i / rate)); tone[2 * i] = v; tone[2 * i + 1] = (short) (v / 2); }
+                long w0 = SystemClock.uptimeMillis();
+                int n = t.write(tone, 0, tone.length);
+                say("audiofx: a second of tone through four effects, " + n + " samples taken in " + (SystemClock.uptimeMillis() - w0) + " ms");
+                SystemClock.sleep(300);
+                t.stop(); t.release(); eq.release(); bb.release(); vz.release(); le.release();
+            } catch (Throwable t) { say("audiofx crashed: " + t); }
+        } }, "audiofx").start();
+        next(new Runnable() { public void run() { record(); } }, 1800);
     }
 
     /** the microphone: raw samples for a second (AudioRecord), then a short AAC file (MediaRecorder) played back */
