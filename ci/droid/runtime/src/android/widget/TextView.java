@@ -482,13 +482,19 @@ public class TextView extends View {
     // ---- compound drawables: small native images laid over the label at the edges Android puts them ----
     private lab.droid.NView[] lab$compoundViews = new lab.droid.NView[4];
     @Override protected void onLayout(boolean changed, int l, int t, int r, int b) { super.onLayout(changed, l, t, r, b); lab$pushCompound(); }
+    /** compound drawables with no image form (a shape, a built-in icon, an app's own Drawable): drawn over the label */
+    private boolean[] lab$compoundDrawn = new boolean[4];
+    private int[][] lab$compoundAt = new int[4][];
     void lab$pushCompound() {
         if (!lab$hasNative()) return;
         int w = getWidth(), h = getHeight();
+        boolean anyDrawn = false;
         for (int i = 0; i < 4; i++) {
             Drawable d = mCompound[i];
             lab.droid.Bg bg = d == null ? null : lab.droid.Drawables.toBg(d);
-            if (bg == null || bg.image == null) { if (lab$compoundViews[i] != null) { nv().remove(lab$compoundViews[i]); lab$compoundViews[i] = null; } continue; }
+            boolean draw = d != null && (bg == null || bg.image == null && ((bg.color >>> 24) != 0 || bg.strokeWidth > 0) || d instanceof android.graphics.drawable.LayerDrawable && ((android.graphics.drawable.LayerDrawable) d).lab$needsDraw());
+            lab$compoundDrawn[i] = draw; anyDrawn |= draw;
+            if (bg == null || bg.image == null || draw) { if (lab$compoundViews[i] != null) { nv().remove(lab$compoundViews[i]); lab$compoundViews[i] = null; } if (!draw) continue; }
             android.graphics.Rect bd = d.getBounds();
             int dw = bd.width() > 0 ? bd.width() : Math.max(0, d.getIntrinsicWidth()), dh = bd.height() > 0 ? bd.height() : Math.max(0, d.getIntrinsicHeight());
             int pl = getPaddingLeft(), pr = getPaddingRight(), pt = getPaddingTop(), pb = getPaddingBottom();
@@ -497,9 +503,23 @@ public class TextView extends View {
             else if (i == 2) { x = w - pr - dw; y = pt + (h - pt - pb - dh) / 2; }
             else if (i == 1) { x = pl + (w - pl - pr - dw) / 2; y = pt; }
             else { x = pl + (w - pl - pr - dw) / 2; y = h - pb - dh; }
+            if (draw) { lab$compoundAt[i] = new int[] { x, y, dw, dh }; continue; }
             if (lab$compoundViews[i] == null) { lab$compoundViews[i] = Droid.be.create("image", null); nv().add(lab$compoundViews[i]); }
             lab$compoundViews[i].setImage(bg.image, 3 /* FIT_CENTER */, bg.tint);
             lab$compoundViews[i].setFrame(x, y, dw, dh);
+        }
+        if (anyDrawn || lab$anyCompoundDrawn) { lab$anyCompoundDrawn = anyDrawn; nv().setOwnerDraws(anyDrawn); nv().invalidate(); }
+    }
+    private boolean lab$anyCompoundDrawn;
+    /** the label draws its own text; only the compound drawables that have no image form are painted here (an app's onDraw is not run for labels) */
+    @Override public void lab$drawNative(lab.droid.NCanvas nc) {
+        if (!lab$anyCompoundDrawn) return;
+        android.graphics.Canvas c = new android.graphics.Canvas(nc, getWidth(), getHeight());
+        for (int i = 0; i < 4; i++) {
+            final Drawable d = mCompound[i]; int[] at = lab$compoundAt[i];
+            if (!lab$compoundDrawn[i] || d == null || at == null) continue;
+            d.setBounds(at[0], at[1], at[0] + at[2], at[1] + at[3]);
+            try { d.draw(c); } catch (RuntimeException e) { Droid.missing("compound drawable draw " + d.getClass().getName() + " (" + e + ")"); }
         }
     }
     public void setCompoundDrawables(Drawable l, Drawable t, Drawable r, Drawable b) { setCompoundDrawablesWithIntrinsicBounds(l, t, r, b); }
