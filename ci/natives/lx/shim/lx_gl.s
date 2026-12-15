@@ -425,23 +425,6 @@ Lp_glBlendFuncSeparateOES: .quad 0
 .section __TEXT,__cstring
 Ln_glBlendFuncSeparateOES: .asciz "glBlendFuncSeparateOES"
 .text
-.globl _lxs_glBlitFramebuffer
-.p2align 2
-_lxs_glBlitFramebuffer:
-  adrp x16, Lp_glBlitFramebuffer@PAGE
-  ldr x17, [x16, Lp_glBlitFramebuffer@PAGEOFF]
-  cbz x17, 1f
-  br x17
-1: add x16, x16, Lp_glBlitFramebuffer@PAGEOFF
-  adrp x17, Ln_glBlitFramebuffer@PAGE
-  add x17, x17, Ln_glBlitFramebuffer@PAGEOFF
-  b _lxg_slow
-.data
-.p2align 3
-Lp_glBlitFramebuffer: .quad 0
-.section __TEXT,__cstring
-Ln_glBlitFramebuffer: .asciz "glBlitFramebuffer"
-.text
 .globl _lxs_glBufferData
 .p2align 2
 _lxs_glBufferData:
@@ -883,23 +866,6 @@ _lxs_glCompressedTexSubImage2D:
 Lp_glCompressedTexSubImage2D: .quad 0
 .section __TEXT,__cstring
 Ln_glCompressedTexSubImage2D: .asciz "glCompressedTexSubImage2D"
-.text
-.globl _lxs_glCompressedTexSubImage3D
-.p2align 2
-_lxs_glCompressedTexSubImage3D:
-  adrp x16, Lp_glCompressedTexSubImage3D@PAGE
-  ldr x17, [x16, Lp_glCompressedTexSubImage3D@PAGEOFF]
-  cbz x17, 1f
-  br x17
-1: add x16, x16, Lp_glCompressedTexSubImage3D@PAGEOFF
-  adrp x17, Ln_glCompressedTexSubImage3D@PAGE
-  add x17, x17, Ln_glCompressedTexSubImage3D@PAGEOFF
-  b _lxg_slow
-.data
-.p2align 3
-Lp_glCompressedTexSubImage3D: .quad 0
-.section __TEXT,__cstring
-Ln_glCompressedTexSubImage3D: .asciz "glCompressedTexSubImage3D"
 .text
 .globl _lxs_glCopyBufferSubData
 .p2align 2
@@ -4470,23 +4436,6 @@ _lxs_glTexSubImage2D:
 Lp_glTexSubImage2D: .quad 0
 .section __TEXT,__cstring
 Ln_glTexSubImage2D: .asciz "glTexSubImage2D"
-.text
-.globl _lxs_glTexSubImage3D
-.p2align 2
-_lxs_glTexSubImage3D:
-  adrp x16, Lp_glTexSubImage3D@PAGE
-  ldr x17, [x16, Lp_glTexSubImage3D@PAGEOFF]
-  cbz x17, 1f
-  br x17
-1: add x16, x16, Lp_glTexSubImage3D@PAGEOFF
-  adrp x17, Ln_glTexSubImage3D@PAGE
-  add x17, x17, Ln_glTexSubImage3D@PAGEOFF
-  b _lxg_slow
-.data
-.p2align 3
-Lp_glTexSubImage3D: .quad 0
-.section __TEXT,__cstring
-Ln_glTexSubImage3D: .asciz "glTexSubImage3D"
 .text
 .globl _lxs_glTransformFeedbackVaryings
 .p2align 2
