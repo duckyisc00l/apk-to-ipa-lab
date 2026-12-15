@@ -234,6 +234,9 @@ final class INode extends Node {
         for (UIView v : content.getSubviews()) if (!seen.contains(v)) a.add(v);   // text fields, GL layers and the like
         return a;
     }
+    /** a tappable group the app named itself (a tab: icon and title under one description) is one button to the screen
+     *  reader, as Android's TalkBack treats it; a touch anywhere on it finds it */
+    boolean described() { return owner != null && owner.getContentDescription() != null && owner.getContentDescription().length() > 0; }
     private String axText() {
         if (!visible || w <= 0 || h <= 0) return null;
         if (text != null && !text.isEmpty()) return text;
@@ -493,7 +496,7 @@ final class INode extends Node {
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text
         @org.robovm.objc.annotation.Method(selector = "isAccessibilityElement")
-        public boolean lab$isAxElement() { return n.visible && ((n.text != null && !n.text.isEmpty()) || (n.hint != null && n.field == null && n.area == null) || n.isToggle() || n.onTap != null && n.kids.isEmpty()) && n.field == null && n.area == null; }
+        public boolean lab$isAxElement() { return n.visible && ((n.text != null && !n.text.isEmpty()) || (n.hint != null && n.field == null && n.area == null) || n.isToggle() || n.onTap != null && (n.kids.isEmpty() || n.described())) && n.field == null && n.area == null; }
         // flat children's text as elements of this view; null keeps UIKit's own answer (its subviews)
         @org.robovm.objc.annotation.Method(selector = "accessibilityElements")
         public NSArray<NSObject> lab$axElements() {
