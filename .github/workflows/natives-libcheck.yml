@@ -1,0 +1,41 @@
+name: natives-libcheck
+# Decodes an app's own pictures with its own translated libGDX library on a Mac, outside the app (ci/natives/lx/probe/pngcheck.c):
+# tells a translation fault from a bad file when an app says a picture is corrupt. One Mac job, by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      apk: { description: "APK URL (free download)", required: true }
+      lib: { description: "library inside lib/arm64-v8a/", required: true, default: "libgdx.so" }
+      files: { description: "asset paths inside the APK, space separated", required: true }
+concurrency: { group: natives-libcheck, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the APK
+        env: { APK: "${{ inputs.apk }}", LIB: "${{ inputs.lib }}", FILES: "${{ inputs.files }}" }
+        run: |
+          mkdir -p apk && curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors "$APK" -o apk/app.apk
+          cd apk && unzip -o -q app.apk "lib/arm64-v8a/$LIB" $(for f in $FILES; do printf 'assets/%s ' "$f"; done)
+          ls -la "lib/arm64-v8a/$LIB" $(for f in $FILES; do printf 'assets/%s ' "$f"; done)
+          unzip -v app.apk | grep -E "$(echo $FILES | tr ' ' '|')" || true
+      - name: Translate
+        env: { LIB: "${{ inputs.lib }}" }
+        run: |
+          sh ci/natives/lx/shim/mknames.sh names && mkdir -p out
+          python3 -I ci/natives/lx/translate.py out --shim-names names/names.txt --passthrough names/passthrough.txt "apk/lib/arm64-v8a/$LIB" | tee translate.txt
+      - name: Build and decode
+        env: { LIB: "${{ inputs.lib }}", FILES: "${{ inputs.files }}" }
+        run: |
+          S=ci/natives/lx/shim; P=ci/natives/lx/probe
+          mkdir -p png && python3 -I $P/gen_png.py png/probe_png.h
+          (cd out && clang -c lx.s -o lx.o)
+          mkdir -p obj && cd obj
+          clang -O2 -w -I ../png -I ../$P -c ../$S/*.c ../$S/*.s ../names/lx_names.c ../$P/pngcheck.c
+          clang -o ../pngcheck *.o ../out/lx.o -framework CoreFoundation -framework CoreGraphics -framework AudioToolbox -lobjc -lz -lc++
+          cd ..
+          set -o pipefail; ./pngcheck "$LIB" $(for f in $FILES; do printf 'apk/assets/%s ' "$f"; done) 2>&1 | tee check.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: libcheck, path: "*.txt" }
