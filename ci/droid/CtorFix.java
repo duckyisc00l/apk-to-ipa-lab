@@ -42,6 +42,7 @@ public class CtorFix {
                 public void visit(int v, int acc, String name, String sig, String s, String[] ifs) { me = name; sup.put(name, s); direct.put(name, ifs == null ? new String[0] : ifs); ctors.put(name, new HashSet<String>()); if ((acc & Opcodes.ACC_INTERFACE) != 0) ifaces.add(name); anno = (acc & Opcodes.ACC_ANNOTATION) != 0; }
                 public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
                     if (name.equals("<init>")) ctors.get(me).add(desc);
+                    else if ((acc & Opcodes.ACC_PRIVATE) == 0 && (acc & Opcodes.ACC_STATIC) == 0) open.add(me + " " + name + desc);
                     final boolean clinit = anno && name.equals("<clinit>");
                     if (clinit) annoInit.add(me);
                     return new MethodVisitor(Opcodes.ASM9) {
@@ -61,6 +62,7 @@ public class CtorFix {
                             if (op == Opcodes.INVOKESPECIAL && n.equals("<init>")) want.computeIfAbsent(owner, k -> new TreeSet<String>()).add(d);
                             calls.add(me + " " + owner + " " + itf);
                             if (op == Opcodes.INVOKESPECIAL && !n.equals("<init>") && !owner.equals(me)) superCalls.add(me + " " + owner);   // dex2jar may not mark itf yet
+                            if (op == Opcodes.INVOKESPECIAL && !n.equals("<init>") && owner.equals(me)) selfSuper.add(me);
                             last = null;
                         }
                     };
@@ -90,6 +92,14 @@ public class CtorFix {
         int sc = 0;
         for (Map.Entry<String, Map<String, String[]>> e : via.entrySet()) { int[] k = {0}; files.put(e.getKey() + ".class", fixSuper(files.get(e.getKey() + ".class"), e.getValue(), k)); sc += k[0]; }
         if (sc > 0) System.out.println("ctorfix: " + sc + " super calls on indirect superinterfaces routed through a direct one in " + via.size() + " classes");
+        // dex's invoke-super may name the calling class itself (Play's PairIP wrapper does: Application.attachBaseContext
+        // calls super.attachBaseContext through its own class). ART looks the method up from the superclass; the JVM,
+        // given an invokespecial on its own class, finds the class's own method and calls itself forever
+        // (StackOverflowError). invoke-direct only ever reaches private methods, so such a call on a non-private
+        // method of the class is a super call: name the superclass.
+        int ss = 0;
+        for (String c : selfSuper) { int[] k = {0}; byte[] b = fixSelfSuper(files.get(c + ".class"), c, sup.get(c), k); if (k[0] > 0) { files.put(c + ".class", b); ss += k[0]; } }
+        if (ss > 0) System.out.println("ctorfix: " + ss + " super calls that named their own class pointed at the superclass");
         if (!annoInit.isEmpty()) {
             int reads = 0;
             for (Map.Entry<String, byte[]> f : files.entrySet()) {
@@ -199,6 +209,8 @@ public class CtorFix {
         cw.visitEnd(); return cw.toByteArray();
     }
     static final Set<String> calls = new HashSet<String>();
+    static final Set<String> open = new HashSet<String>();       // "class name+desc" of every non-private instance method
+    static final Set<String> selfSuper = new TreeSet<String>();  // classes with an invokespecial naming their own class
     static final Map<String, Boolean> jdk = new HashMap<String, Boolean>();
     /** whether owner is an interface: the app's own classes, and the JDK's java.* / javax.* (same on MobiVM); else unknown */
     static Boolean isIface(String owner) {
@@ -239,6 +251,22 @@ public class CtorFix {
         String[] ds = direct.get(t); if (ds == null) return false;
         for (String d : ds) if (inherits(d, target, seen)) return true;
         return !ifaces.contains(t) && inherits(sup.get(t), target, seen);
+    }
+    static byte[] fixSelfSuper(byte[] b, final String me, final String up, final int[] k) {
+        if (up == null) return b;
+        ClassReader cr = new ClassReader(b);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
+            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
+                return new MethodVisitor(Opcodes.ASM9, super.visitMethod(acc, name, desc, sig, ex)) {
+                    public void visitMethodInsn(int op, String owner, String n, String d, boolean itf) {
+                        if (op == Opcodes.INVOKESPECIAL && !itf && owner.equals(me) && !n.equals("<init>") && open.contains(me + " " + n + d)) { k[0]++; owner = up; }
+                        super.visitMethodInsn(op, owner, n, d, itf);
+                    }
+                };
+            }
+        }, 0);
+        return cw.toByteArray();
     }
     static byte[] fixSuper(byte[] b, final Map<String, String[]> to, final int[] k) {
         ClassReader cr = new ClassReader(b);

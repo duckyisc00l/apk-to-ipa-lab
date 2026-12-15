@@ -65,6 +65,7 @@ public final class Gms implements Extensions.PackageProvider, Extensions.BinderP
         if (act.contains("integrity") || act.contains("safetynet")) { flag("Play Integrity / SafetyNet asked for: not available on iPhone (Google's servers can't vouch for this app here), the app gets an error"); return null; }
         if (act.equals("com.google.android.finsky.BIND_GET_INSTALL_REFERRER_SERVICE")) return Referrer.binder();
         if (act.equals("com.google.android.finsky.BIND_IN_APP_REVIEW_SERVICE")) return Review.binder();
+        if (act.equals(AdId.ACTION)) return AdId.binder();
         if (act.endsWith(".START") || act.startsWith("com.google.android.gms")) return Broker.binder(act);
         flag("bind " + act + " (" + pkg + "): not available");
         return null;

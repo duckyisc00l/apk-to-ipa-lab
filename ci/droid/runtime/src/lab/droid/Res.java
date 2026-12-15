@@ -70,6 +70,16 @@ public final class Res {
     }
 
     public String[] name(int id) { return ids.get(id); }
+    private final Map<Integer, String> typeByRange = new HashMap<Integer, String>();
+    /** the resource type an app id's type number stands for, from any other id of that type in the table (null if none):
+     *  a download that left out a split (an APKPure "XAPK" holding only the base APK) still names its type */
+    public synchronized String typeOfRange(int id) {
+        int k = id >>> 16;
+        if (typeByRange.containsKey(k)) return typeByRange.get(k);
+        String t = null;
+        for (Map.Entry<Integer, String[]> e : ids.entrySet()) if ((e.getKey() >>> 16) == k) { t = e.getValue()[0]; break; }
+        typeByRange.put(k, t); return t;
+    }
     private HashMap<String, Integer> androidAttrIds;   // name -> id, built on first use
     public Integer androidAttrId(String name) {
         HashMap<String, Integer> m = androidAttrIds;

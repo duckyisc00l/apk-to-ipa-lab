@@ -73,6 +73,9 @@ public class Resources {
             // a platform id (0x01...) this build's table doesn't name: Android always has its own drawables, so stand in a
             // clear one as for the named ones (Lawnchair falls back to android.R.mipmap.sym_def_app_icon and loops on a throw)
             if ((id >>> 24) == 0x01) { Droid.missing("framework drawable #0x" + Integer.toHexString(id)); return new android.graphics.drawable.ColorDrawable(0); }
+            // an app picture the table lacks while its neighbours are pictures: the download left out the part (a split
+            // APK) that holds them, as APKPure's base-only "XAPK" files do. Show nothing there rather than stop the screen
+            if (lab$lostPicture(id)) { Droid.missing("app picture #0x" + Integer.toHexString(id) + " (not in this download: its screen-size split APK is missing)"); return new android.graphics.drawable.ColorDrawable(0); }
             throw e;
         } Drawable d = Drawables.from(ref, t == null ? null : t.lab$style);
         // the platform's own drawables (selectors, dividers) aren't bundled: stand in a clear one rather than crash
@@ -141,7 +144,13 @@ public class Resources {
     public AssetFileDescriptor openRawResourceFd(int id) { String[] n = name(id); String path = Res.str(Res.map(Droid.res.xml.get("files")).get(n[0] + "/" + n[1])); return new AssetFileDescriptor(new File(Droid.be.bundleDir(), path)); }
     /** "@type/name" for the app's resources, "@android:type/name" for the framework's */
     private String lab$ref(int id) { String[] n = name(id); return (Droid.res.name(id) == null ? "@android:" : "@") + n[0] + "/" + n[1]; }
+    /** an app picture id the table lacks while its neighbours are pictures (see getDrawable) */
+    private static boolean lab$lostPicture(int id) {
+        if ((id >>> 24) != 0x7f || Droid.res.name(id) != null) return false;
+        String ty = Droid.res.typeOfRange(id); return "drawable".equals(ty) || "mipmap".equals(ty);
+    }
     public void getValue(int id, TypedValue out, boolean resolve) {
+        if (lab$lostPicture(id)) { out.type = TypedValue.TYPE_NULL; out.data = 0; out.string = null; out.resourceId = id; out.assetCookie = 1; return; }   // getDrawable shows nothing there
         String[] n = name(id); String ref = (Droid.res.name(id) == null ? "@android:" : "@") + n[0] + "/" + n[1];
         Object v = Droid.res.resolve(ref); String vs = v == null ? null : v.toString();
         out.string = vs; out.resourceId = id; out.type = TypedValue.TYPE_STRING; out.assetCookie = 1;

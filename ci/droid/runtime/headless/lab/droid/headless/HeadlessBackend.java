@@ -189,6 +189,7 @@ public final class HeadlessBackend implements Backend {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setColor(Color.WHITE); g.fillRect(0, 0, w, h);
+        g.clipRect(0, 0, w, h);   // so drawing can tell what part of a shape shows (AwtCanvas.rect trims huge views to it)
         if (root != null) root.paint(g, this);
         g.dispose();
         out.getParentFile().mkdirs();

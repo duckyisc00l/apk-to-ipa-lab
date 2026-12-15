@@ -576,6 +576,15 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void setScrollContainer(boolean s) {}
     private String lab$transitionName;
     public void setTransitionName(String n) { lab$transitionName = n; }
+    // content handed to the view (paste, drop, keyboard images): the listener sees it first, then the view itself
+    private String[] lab$receiveTypes; private OnReceiveContentListener lab$receive;
+    public void setOnReceiveContentListener(String[] mimeTypes, OnReceiveContentListener l) { lab$receiveTypes = l == null ? null : mimeTypes; lab$receive = l; }
+    public String[] getReceiveContentMimeTypes() { return lab$receiveTypes; }
+    public ContentInfo performReceiveContent(ContentInfo p) {
+        if (lab$receive != null) { ContentInfo r = lab$receive.onReceiveContent(this, p); return r == null ? null : onReceiveContent(r); }
+        return onReceiveContent(p);
+    }
+    public ContentInfo onReceiveContent(ContentInfo p) { return p; }
     public String getTransitionName() { return lab$transitionName; }
     public void setDuplicateParentStateEnabled(boolean e) { lab$dupParentState = e; }
     public void setSaveFromParentEnabled(boolean e) {}

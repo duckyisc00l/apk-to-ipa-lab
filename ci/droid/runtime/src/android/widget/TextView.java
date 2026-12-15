@@ -159,6 +159,17 @@ public class TextView extends View {
     public final void setText(int resid, BufferType type) { setText(getContext().getResources().getText(resid), type); }
     public final void setText(char[] text, int start, int len) { setText(new String(text, start, len)); }
     public CharSequence getText() { return mText; }
+    /** pasted or dropped content: an editable text view puts its text in place of the selection, as Android does */
+    @Override public android.view.ContentInfo onReceiveContent(android.view.ContentInfo p) {
+        if (p == null || p.getClip() == null || !(mText instanceof android.text.Editable)) return p;
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < p.getClip().getItemCount(); i++) { CharSequence t = p.getClip().getItemAt(i).coerceToText(getContext()); if (t != null) b.append(i > 0 && b.length() > 0 ? "\n" : "").append(t); }
+        if (b.length() == 0) return p;
+        android.text.Editable e = (android.text.Editable) mText;
+        int a = Math.max(0, Math.min(getSelectionStart(), getSelectionEnd())), z = Math.min(e.length(), Math.max(getSelectionStart(), getSelectionEnd()));
+        e.replace(a, z, b);
+        return null;
+    }
     /** the text as Editable when it is (EditText, or setText with BufferType.EDITABLE), otherwise null as on Android */
     public android.text.Editable getEditableText() { return mText instanceof android.text.Editable ? (android.text.Editable) mText : null; }
     public android.text.TextDirectionHeuristic getTextDirectionHeuristic() { return getLayoutDirection() == LAYOUT_DIRECTION_RTL ? android.text.TextDirectionHeuristics.FIRSTSTRONG_RTL : android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR; }
@@ -350,6 +361,14 @@ public class TextView extends View {
     public void setLineBreakWordStyle(int s) { lab$lbWordStyle = s; } public int getLineBreakWordStyle() { return lab$lbWordStyle; }
     public void setHyphenationFrequency(int f) { mHyphenation = f; }
     public int getHyphenationFrequency() { return mHyphenation; }
+    /** the settings text is measured with, for text measured ahead (PrecomputedText) */
+    public android.text.PrecomputedText.Params getTextMetricsParams() {
+        return new android.text.PrecomputedText.Params.Builder(getPaint()).setBreakStrategy(getBreakStrategy()).setHyphenationFrequency(getHyphenationFrequency()).setTextDirection(getTextDirectionHeuristic()).build();
+    }
+    public void setTextMetricsParams(android.text.PrecomputedText.Params p) {
+        if (p == null) return;
+        setBreakStrategy(p.getBreakStrategy()); setHyphenationFrequency(p.getHyphenationFrequency());
+    }
     public void setJustificationMode(int m) {}
     private java.util.Locale mLocale;
     public void setTextLocale(java.util.Locale l) { mLocale = l; }

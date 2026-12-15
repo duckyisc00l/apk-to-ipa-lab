@@ -28,6 +28,8 @@ public class WebSettings {
     public void setJavaScriptEnabled(boolean f) { js = f; if (lab$engine != null) lab$engine.setJavaScript(f); } public boolean getJavaScriptEnabled() { return js; }
     public void setDomStorageEnabled(boolean f) { dom = f; } public boolean getDomStorageEnabled() { return dom; }
     public void setDatabaseEnabled(boolean f) { db = f; } public boolean getDatabaseEnabled() { return db; }
+    /** does nothing since Android 4.4 (the web view keeps its own storage), and here too */
+    @Deprecated public void setDatabasePath(String p) {}
     public void setAllowFileAccess(boolean f) { fileAccess = f; } public boolean getAllowFileAccess() { return fileAccess; }
     public void setAllowContentAccess(boolean f) { contentAccess = f; } public boolean getAllowContentAccess() { return contentAccess; }
     public void setAllowFileAccessFromFileURLs(boolean f) {} public void setAllowUniversalAccessFromFileURLs(boolean f) {}

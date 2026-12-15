@@ -7,7 +7,7 @@ public class ActivityManager {
     public static class MemoryInfo implements android.os.Parcelable { public long availMem = 2L << 30, totalMem = 6L << 30, threshold = 256L << 20; public boolean lowMemory; public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); } }
     public static class RunningAppProcessInfo { public static final int IMPORTANCE_FOREGROUND = 100, IMPORTANCE_VISIBLE = 200, IMPORTANCE_BACKGROUND = 400; public String processName; public int pid, uid, importance = IMPORTANCE_FOREGROUND; public String[] pkgList; }
     public static class RunningServiceInfo {}
-    public static class RunningTaskInfo {}
+    public static class RunningTaskInfo { public android.content.ComponentName baseActivity, topActivity; public int id = 1, taskId = 1, numActivities, numRunning; public boolean isRunning = true; public android.content.Intent baseIntent; }
     public static class AppTask {}
     public static class TaskDescription implements android.os.Parcelable {
         private String label; private android.graphics.Bitmap iconBitmap; private int icon, primary, background, statusBar, navigationBar;
@@ -47,6 +47,16 @@ public class ActivityManager {
     public static boolean isUserAMonkey() { return false; }
     public List<RunningAppProcessInfo> getRunningAppProcesses() { RunningAppProcessInfo i = new RunningAppProcessInfo(); i.processName = lab.droid.Droid.res.pkg; i.pid = android.os.Process.myPid(); return Collections.singletonList(i); }
     public List<RunningServiceInfo> getRunningServices(int max) { return new ArrayList<RunningServiceInfo>(); }
+    /** since Android 5 only the caller's own task is listed: the app's activities, bottom to top */
+    @Deprecated public List<RunningTaskInfo> getRunningTasks(int max) {
+        List<RunningTaskInfo> r = new ArrayList<RunningTaskInfo>();
+        List<Activity> st = lab.droid.Droid.stack; if (st.isEmpty() || max <= 0) return r;
+        RunningTaskInfo t = new RunningTaskInfo(); String pkg = lab.droid.Droid.res.pkg;
+        t.baseActivity = new android.content.ComponentName(pkg, st.get(0).getClass().getName());
+        t.topActivity = new android.content.ComponentName(pkg, st.get(st.size() - 1).getClass().getName());
+        t.numActivities = t.numRunning = st.size(); t.baseIntent = st.get(0).getIntent();
+        r.add(t); return r;
+    }
     public List<AppTask> getAppTasks() { return new ArrayList<AppTask>(); }
     public void killBackgroundProcesses(String pkg) {}
     /** why earlier runs of the app ended: iOS keeps no such record */

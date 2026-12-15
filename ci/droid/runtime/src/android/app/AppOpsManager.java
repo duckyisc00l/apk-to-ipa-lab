@@ -34,6 +34,10 @@ public class AppOpsManager {
     public void startWatchingMode(String op, String pkg, OnOpChangedListener l) {}
     public void startWatchingMode(String op, String pkg, int flags, OnOpChangedListener l) {}
     public void stopWatchingMode(OnOpChangedListener l) {}
+    /** told when another app starts or stops using an op (the camera, the microphone): no other app runs here, so never */
+    public interface OnOpActiveChangedListener { void onOpActiveChanged(String op, int uid, String packageName, boolean active); }
+    public void startWatchingActive(String[] ops, java.util.concurrent.Executor e, OnOpActiveChangedListener l) {}
+    public void stopWatchingActive(OnOpActiveChangedListener l) {}
     /** told of each private-data access the app makes (location, camera ...): iPhone reports none of these, so it's kept and never called */
     public static abstract class OnOpNotedCallback {
         public OnOpNotedCallback() { }

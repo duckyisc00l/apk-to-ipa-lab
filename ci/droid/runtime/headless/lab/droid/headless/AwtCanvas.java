@@ -30,7 +30,12 @@ final class AwtCanvas implements NCanvas {
         if (style == 0 || style == 2) g.fill(s);
         if (style == 1 || style == 2) { g.setStroke(new BasicStroke(sw)); g.draw(s); }
     }
-    public void rect(float l, float t, float r, float b, float rad, int argb, int style, float sw) { paint(rad > 0 ? new RoundRectangle2D.Float(l, t, r - l, b - t, rad * 2, rad * 2) : new Rectangle2D.Float(l, t, r - l, b - t), argb, style, sw); }
+    public void rect(float l, float t, float r, float b, float rad, int argb, int style, float sw) {
+        if (r - l > 8192 || b - t > 8192) {   // a view measured huge (millions of px): Java2D's antialiased fill walks the whole shape, so trim it to what can show; the edges and corners stay outside the visible area
+            Rectangle c = g.getClipBounds();
+            if (c != null) { float pad = rad + sw + 4; l = Math.max(l, c.x - pad); t = Math.max(t, c.y - pad); r = Math.min(r, c.x + c.width + pad); b = Math.min(b, c.y + c.height + pad); if (r <= l || b <= t) return; }
+        }
+        paint(rad > 0 ? new RoundRectangle2D.Float(l, t, r - l, b - t, rad * 2, rad * 2) : new Rectangle2D.Float(l, t, r - l, b - t), argb, style, sw); }
     public void oval(float l, float t, float r, float b, int argb, int style, float sw) { paint(new Ellipse2D.Float(l, t, r - l, b - t), argb, style, sw); }
     public void line(float x1, float y1, float x2, float y2, int argb, float w, boolean round) { g.setColor(new Color(argb, true)); g.setStroke(new BasicStroke(w, round ? BasicStroke.CAP_ROUND : BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND)); g.draw(new Line2D.Float(x1, y1, x2, y2)); }
     public void path(float[] xy, int n, boolean close, int argb, int style, float sw) {

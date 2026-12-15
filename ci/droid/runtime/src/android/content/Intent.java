@@ -175,6 +175,8 @@ public class Intent implements Parcelable, Cloneable {
     public Intent setIdentifier(String id) { return this; }
     public int filterHashCode() { return String.valueOf(mAction).hashCode() * 31 * 31 + String.valueOf(mData).hashCode() * 31 + String.valueOf(mComponent).hashCode(); }
     public boolean filterEquals(Intent o) { return o != null && String.valueOf(mAction).equals(String.valueOf(o.mAction)) && String.valueOf(mData).equals(String.valueOf(o.mData)) && String.valueOf(mComponent).equals(String.valueOf(o.mComponent)); }
+    /** the old name of toUri(0) */
+    @Deprecated public String toURI() { return toUri(0); }
     /** Android's "intent:" form, which parseUri reads back. */
     public String toUri(int flags) {
         StringBuilder b = new StringBuilder();
