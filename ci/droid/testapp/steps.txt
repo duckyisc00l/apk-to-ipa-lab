@@ -73,3 +73,16 @@ tap text:3D
 wait 2000
 expect text:3D frames: 30+
 shot 10-gl
+back
+wait 300
+tap text:Typing
+wait 500
+tap text:Open terminal
+keys ls\b\bpwd\n
+expect text:term: pwd/
+tap text:Open search
+keys cafe\b\bfé
+expect text:field: café (cursor 4)
+keys \n
+expect text:searched: café
+shot 11-typing

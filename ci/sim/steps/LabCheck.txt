@@ -56,3 +56,21 @@ tapon 3D
 wait 4
 expect 3D frames: 30+
 shot gl
+swipe 3 300 250 300
+wait 2
+tapon Typing
+wait 2
+tapon Open terminal
+wait 2
+trytap Continue
+softtype pwd
+wait 2
+expect term: pwd
+shot typing-term
+tapon Open search
+wait 2
+softtype hello
+key return
+wait 2
+expect searched: hello
+shot typing-search
