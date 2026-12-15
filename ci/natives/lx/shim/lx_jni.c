@@ -169,7 +169,16 @@ void lxj_repack(const struct lxj_plan *pl, const uint8_t *a, uint64_t *o) {
     }
   }
 }
-static void *thunk_for(void *fn, const char *sig) {
+uint8_t lxj_pool_seen[POOL];                    // lx_jni.s: 0 = thunk i not called yet (log its name once)
+static const char *pool_name[POOL];
+static atomic_int first_logged;
+void lxj_first_call(long i) {
+  if (i < 0 || i >= POOL || lxj_pool_seen[i]) return;
+  lxj_pool_seen[i] = 1;
+  if (atomic_fetch_add(&first_logged, 1) >= 400) return;
+  char b[320]; snprintf(b, sizeof b, "native first called: %.300s", pool_name[i] ? pool_name[i] : "?"); lx_log(4, "lx-jni", b);
+}
+static void *thunk_for(void *fn, const char *name, const char *sig) {
   struct lxj_plan *pl = plan_for(sig);
   pthread_mutex_lock(&pool_lock);
   int n = atomic_load(&pool_next);
@@ -181,14 +190,16 @@ static void *thunk_for(void *fn, const char *sig) {
     }
   }
   if (n >= POOL) { pthread_mutex_unlock(&pool_lock); lx_log(6, "lx-jni", "out of native-method thunks"); free(pl); return fn; }
-  lxj_pool_plan[n] = pl; lxj_pool_target[n] = fn; atomic_store(&pool_next, n + 1);
+  lxj_pool_plan[n] = pl; lxj_pool_target[n] = fn;
+  { size_t ln = strlen(name ? name : "?") + strlen(sig ? sig : "") + 1; char *nm = malloc(ln); if (nm) snprintf(nm, ln, "%s%s", name ? name : "?", sig ? sig : ""); pool_name[n] = nm; }
+  atomic_store(&pool_next, n + 1);
   pthread_mutex_unlock(&pool_lock);
   if (pl && pl->n) { char b[320]; snprintf(b, sizeof b, "native %.256s: %d stack arguments moved into 8-byte slots", sig, pl->n); lx_log(4, "lx-jni", b); }
   return lxj_pool + 16 * n;
 }
 static int32_t w_RegisterNatives(void *env, void *cls, const struct native *m, int32_t n) {
   struct native *c = malloc(sizeof *c * (n > 0 ? n : 1));
-  for (int i = 0; i < n; i++) { c[i] = m[i]; c[i].fn = thunk_for(m[i].fn, m[i].sig); }
+  for (int i = 0; i < n; i++) { c[i] = m[i]; c[i].fn = thunk_for(m[i].fn, m[i].name, m[i].sig); }
   int32_t r = ((int32_t (*)(JNIEnvR, void *, const struct native *, int32_t))A_FN(215))(REAL(env), cls, c, n);
   free(c); return r;
 }
