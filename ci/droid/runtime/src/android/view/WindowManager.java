@@ -52,13 +52,16 @@ public interface WindowManager extends ViewManager {
         public Display getDefaultDisplay() { return new Display(); }
         public WindowMetrics getCurrentWindowMetrics() { return new WindowMetrics(new android.graphics.Rect(0, 0, Droid.be.screenWidth(), Droid.be.screenHeight()), new WindowInsets()); }
         public WindowMetrics getMaximumWindowMetrics() { return getCurrentWindowMetrics(); }
-        public void addView(View v, ViewGroup.LayoutParams p) {
+        private static android.widget.FrameLayout.LayoutParams lab$frame(ViewGroup.LayoutParams p) {
             int g = p instanceof LayoutParams ? ((LayoutParams) p).gravity : 0;
             android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(p.width, p.height, g == 0 ? android.view.Gravity.TOP | android.view.Gravity.START : g);
             if (p instanceof LayoutParams) { lp.leftMargin = ((LayoutParams) p).x; lp.topMargin = ((LayoutParams) p).y; }
-            mOverlays.put(v, v); Droid.addOverlay(v, lp);
+            return lp;
         }
-        public void updateViewLayout(View v, ViewGroup.LayoutParams p) { if (mOverlays.containsKey(v)) { Droid.removeOverlay(v); addView(v, p); } }
+        public void addView(View v, ViewGroup.LayoutParams p) { mOverlays.put(v, v); Droid.addOverlay(v, lab$frame(p)); }
+        // as Android, moving or resizing a window keeps it attached: taking it off and on again ran its detach code
+        // (a Compose pop-up dropped its content mid-layout)
+        public void updateViewLayout(View v, ViewGroup.LayoutParams p) { if (mOverlays.containsKey(v)) { v.setLayoutParams(lab$frame(p)); Droid.requestLayout(); } }
         public void removeView(View v) { if (mOverlays.remove(v) != null) Droid.removeOverlay(v); }
         public void removeViewImmediate(View v) { removeView(v); }
     }

@@ -70,7 +70,9 @@ public class PackageManager {
         if (c == null || (kind != null && !kind.equals(Res.str(c.get("kind"))))) throw new NameNotFoundException(cn.flattenToString());
         i.name = cn.getClassName(); i.packageName = cn.getPackageName(); i.applicationInfo = lab$appInfo(); i.processName = Droid.res.pkg;
         i.exported = "true".equals(Res.str(c.get("exported"))); i.enabled = !"false".equals(Res.str(c.get("enabled")));
-        lab$label(i, Res.str(c.get("label")));
+        // a component with no label of its own takes the app's, as Android's package parser fills it in
+        // (settings screens read ActivityInfo.labelRes for their title)
+        String lb = Res.str(c.get("label")); lab$label(i, lb == null || lb.isEmpty() ? Res.str(Droid.res.manifest.get("label")) : lb);
         i.metaData = (flags & GET_META_DATA) != 0 ? lab$bundle(Res.map(c.get("metaData"))) : null;
         return i;
     }
