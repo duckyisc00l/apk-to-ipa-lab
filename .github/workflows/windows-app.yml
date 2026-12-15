@@ -101,9 +101,18 @@ jobs:
           "window: exit $($p.ExitCode) in $([int]((Get-Date) - $t).TotalSeconds) s" | Tee-Object pictures.txt
           Get-ChildItem shots | Format-Table Name, Length
           exit $p.ExitCode
+      - name: The same in dark mode
+        if: always()
+        run: |
+          $env:APK2IPA_DEMO = "$PWD\apps\LabCheck.apk"; $env:APK2IPA_SHOTS = "$PWD\shots-dark"; $env:APK2IPA_THEME = "dark"
+          $t = Get-Date
+          $p = Start-Process app\APK2IPA.exe -Wait -PassThru
+          "window (dark): exit $($p.ExitCode) in $([int]((Get-Date) - $t).TotalSeconds) s" | Tee-Object -Append pictures.txt
+          Get-ChildItem shots-dark | Format-Table Name, Length
+          exit $p.ExitCode
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: windows-pictures, path: "shots\npictures.txt", retention-days: 7 }
+        with: { name: windows-pictures, path: "shots\nshots-dark\npictures.txt", retention-days: 7 }
 
   check:
     needs: [build, try, pictures]
@@ -122,7 +131,7 @@ jobs:
         run: |
           { echo "# Windows app try ($(date -u +%F' '%H:%MZ), run ${{ github.run_number }})"; echo
             echo '```'; cat w/times.txt pics/pictures.txt 2>/dev/null; echo '```'
-            echo "Pictures of the window: $(ls pics/shots 2>/dev/null | xargs)"; echo
+            echo "Pictures of the window: $(ls pics/shots pics/shots-dark 2>/dev/null | xargs)"; echo
             for i in w/ipas/*.ipa; do [ -f "$i" ] || continue
               echo "## $(basename "$i") ($(du -h "$i" | cut -f1))"; d=$(mktemp -d); unzip -q "$i" -d "$d"
               a=$(ls -d "$d"/Payload/*.app); n=$(basename "$a" .app)
@@ -135,6 +144,7 @@ jobs:
         run: |
           mkdir -p r && cp summary.md r/ 2>/dev/null; cp w/*.log w/times.txt r/ 2>/dev/null; cp w/ipas/*.md w/ipas/*.txt r/ 2>/dev/null || true
           [ -d pics/shots ] && cp -r pics/shots r/pictures || true
+          [ -d pics/shots-dark ] && cp -r pics/shots-dark r/pictures-dark || true
           cd r && git init -q && git checkout -q -b r-windows-app && git add -A
           git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "windows app try ${{ github.run_number }}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-windows-app
