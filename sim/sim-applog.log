@@ -1,0 +1,199 @@
+2026-12-15 00:21:52.368 Df Plutonic[31586:4c722] [com.apple.xpc:connection] [0x10b2adcf0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-15 00:21:52.519 Df Plutonic[31586:4c722] perf: probe on
+2026-12-15 00:21:52.573 Df Plutonic[31586:4c778] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@ca4db40)
+2026-12-15 00:21:52.574 Df Plutonic[31586:4c778] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@ca4d720)
+2026-12-15 00:21:52.595 A  Plutonic[31586:4c779] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-15 00:21:52.628 Df Plutonic[31586:4c778] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-15 00:21:52.629 Df Plutonic[31586:4c778] netcheck: KeyStore BKS ok (0 entries)
+2026-12-15 00:21:52.682 Df Plutonic[31586:4c778] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-15 00:21:52.823 Df Plutonic[31586:4c77a] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-15 00:21:52.836 Df Plutonic[31586:4c77a] [com.apple.xpc:connection] [0x10b2b6aa0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-15 00:21:52.843 Df Plutonic[31586:4c722] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-15 00:21:52.865 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-15 00:21:52.866 Df Plutonic[31586:4c722] [com.apple.runningboard:connection] Initializing connection
+2026-12-15 00:21:52.866 Df Plutonic[31586:4c722] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-15 00:21:52.866 Df Plutonic[31586:4c77a] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-15 00:21:52.866 Df Plutonic[31586:4c77a] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-15 00:21:52.866 Df Plutonic[31586:4c722] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-15 00:21:52.866 Df Plutonic[31586:4c77a] [com.apple.xpc:connection] [0x10bba0280] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-15 00:21:52.867 Df Plutonic[31586:4c722] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-15 00:21:52.868 Df Plutonic[31586:4c722] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-15 00:21:52.869 A  Plutonic[31586:4c77b] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:21:52.870 Df Plutonic[31586:4c77a] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-15 00:21:52.870 Df Plutonic[31586:4c77a] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.plutonic((null))>
+2026-12-15 00:21:52.872 Df Plutonic[31586:4c722] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x10bb30880; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-15 00:21:52.872 Df Plutonic[31586:4c722] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10b8fc5a0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-15 00:21:52.873 Df Plutonic[31586:4c722] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10b8fc5a0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-15 00:21:52.873 Df Plutonic[31586:4c722] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x10bb30680>
+2026-12-15 00:21:52.877 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-15 00:21:52.880 Df Plutonic[31586:4c772] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-15 00:21:52.880 Df Plutonic[31586:4c772] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-15 00:21:52.880 Df Plutonic[31586:4c772] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x10bbdc2d0>
+2026-12-15 00:21:52.892 Df Plutonic[31586:4c772] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10bbdc2d0>
+2026-12-15 00:21:52.892 Df Plutonic[31586:4c772] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10b8d2140>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 3469 (elapsed = 0).
+2026-12-15 00:21:52.892 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-15 00:21:52.893 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-15 00:21:52.895 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-15 00:21:52.896 Df Plutonic[31586:4c722] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10bba0500> for initial
+2026-12-15 00:21:52.896 Df Plutonic[31586:4c722] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10bba0500> for CADisplay KVO
+2026-12-15 00:21:52.898 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-15 00:21:52.900 Df Plutonic[31586:4c722] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-15 00:21:52.901 Df Plutonic[31586:4c722] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-15 00:21:52.903 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-15 00:21:52.907 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-15 00:21:52.908 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-15 00:21:52.909 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-15 00:21:52.910 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-15 00:21:52.910 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-15 00:21:52.911 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-15 00:21:52.911 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-15 00:21:52.911 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-15 00:21:52.912 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-15 00:21:52.913 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-15 00:21:52.917 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-15 00:21:52.918 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-15 00:21:52.919 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-15 00:21:52.921 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-15 00:21:52.922 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-15 00:21:52.924 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-15 00:21:52.926 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-15 00:21:52.927 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-15 00:21:52.928 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-15 00:21:52.929 Df Plutonic[31586:4c772] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-15 00:21:52.934 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-15 00:21:52.935 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-15 00:21:52.935 Df Plutonic[31586:4c77d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-15 00:21:53.132 A  Plutonic[31586:4c772] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-15 00:21:53.159 Df Plutonic[31586:4c722] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-15 00:21:53.159 Df Plutonic[31586:4c722] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:21:53.160 Df Plutonic[31586:4c722] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:21:53.160 Df Plutonic[31586:4c722] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:21:53.161 Df Plutonic[31586:4c722] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-15 00:21:53.165 Df Plutonic[31586:4c722] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-15 00:21:53.170 Df Plutonic[31586:4c722] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-15 00:21:53.170 Df Plutonic[31586:4c722] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x10bbdc2d0>
+2026-12-15 00:21:53.170 Df Plutonic[31586:4c722] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10bbdc2d0>
+2026-12-15 00:21:53.170 Df Plutonic[31586:4c722] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10f90b500>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 3469 (elapsed = 0).
+2026-12-15 00:21:53.170 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-15 00:21:53.172 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.172 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.175 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.244 Df Plutonic[31586:4c722] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x10f9aaca0>; with scene: <UIWindowScene: 0x10f976a00>
+2026-12-15 00:21:53.244 Df Plutonic[31586:4c722] [com.apple.BacklightServices:scenes] 0x10f822610 setDelegate:<0x10f822640 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.plutonic-default
+2026-12-15 00:21:53.245 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.245 Df Plutonic[31586:4c722] [com.apple.UIKit:EventDeferring] [0x10f9ab5d0] Initialized with scene: <UIWindowScene: 0x10f976a00>; behavior: <_UIEventDeferringBehavior_iOS: 0x10f9a5220>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-15 00:21:53.245 Df Plutonic[31586:4c722] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-15 00:21:53.245 Df Plutonic[31586:4c722] [com.apple.xpc:connection] [0x10bba0dc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c779] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10b885860; process scope; status: target> was:none
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10f976a00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.plutonic-default
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:EventDeferring] [0x10f9ab5d0] Scene target of event deferring environments did update: scene: 0x10f976a00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10f976a00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.plutonic-default
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10f823360: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10f976a00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10f976a00: Window scene became target of keyboard environment
+2026-12-15 00:21:53.260 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.261 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.263 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.264 F  Plutonic[31586:4c722] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-15 00:21:53.264 A  Plutonic[31586:4c722] (libsystem_trace.dylib) Activity for state dumps
+2026-12-15 00:21:53.265 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.267 Df Plutonic[31586:4c722] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.plutonic-default  persistentID: 5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6
+2026-12-15 00:21:53.268 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-15 00:21:53.268 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-15 00:21:53.269 Df Plutonic[31586:4c722] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-15 00:21:53.274 Df Plutonic[31586:4c722] [com.apple.xpc:connection] [0x10bba1540] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-15 00:21:53.275 Df Plutonic[31586:4c722] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-15 00:21:53.425 Df Plutonic[31586:4c77d] [com.apple.xpc:connection] [0x10bba1f40] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-15 00:21:53.526 Df Plutonic[31586:4c722] droid: start com.game.plutonic density 3.0 screen 1206x2334
+2026-12-15 00:21:53.535 Df Plutonic[31586:4c722] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-15 00:21:53.542 Df Plutonic[31586:4c722] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6) Scene updated orientation preferences: none -> ( Pu )
+2026-12-15 00:21:53.552 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-15 00:21:53.552 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10f976a00: Window became key in scene: UIWindow: 0x10bbe4400; contextId: 0xCB614383: reason: UIWindowScene: 0x10f976a00: Window requested to become key in scene: 0x10bbe4400
+2026-12-15 00:21:53.552 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10f976a00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10bbe4400; reason: UIWindowScene: 0x10f976a00: Window requested to become key in scene: 0x10bbe4400
+2026-12-15 00:21:53.552 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10bbe4400; contextId: 0xCB614383; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.plutonic-default
+2026-12-15 00:21:53.553 Df Plutonic[31586:4c722] [com.apple.UIKit:EventDeferring] [0x10f9ab5d0] Begin local event deferring requested for token: 0x10b887f00; environments: 1; reason: UIWindowScene: 0x10f976a00: Begin event deferring in keyboardFocus for window: 0x10bbe4400
+2026-12-15 00:21:53.554 Df Plutonic[31586:4c77d] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-15 00:21:53.558 Df Plutonic[31586:4c77a] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10b885860; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.plutonic-default; status: ancestor> was:target
+2026-12-15 00:21:53.560 Df Plutonic[31586:4c722] [com.apple.UserNotifications:Connections] [com.duckyisc00l.plutonic] Creating a user notification center
+2026-12-15 00:21:53.561 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-15 00:21:53.568 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-15 00:21:53.568 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-15 00:21:53.569 Df Plutonic[31586:4c722] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-15 00:21:53.572 Df Plutonic[31586:4c77d] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-15 00:21:53.573 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.574 Df Plutonic[31586:4c77d] [com.apple.xpc:session] [0x10bbdc0f0] Session created.
+2026-12-15 00:21:53.574 Df Plutonic[31586:4c77d] [com.apple.xpc:session] [0x10bbdc0f0] Session created from connection [0x10fb24140]
+2026-12-15 00:21:53.574 Df Plutonic[31586:4c77d] [com.apple.xpc:connection] [0x10fb24140] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-15 00:21:53.574 Df Plutonic[31586:4c77d] [com.apple.xpc:session] [0x10bbdc0f0] Session activated
+2026-12-15 00:21:53.631 A  Plutonic[31586:4c77a] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:21:53.639 Df Plutonic[31586:4c722] [com.apple.xpc:connection] [0x10fb24500] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-15 00:21:53.641 A  Plutonic[31586:4c77d] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:21:53.667 Df Plutonic[31586:4c722] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [D3ED64B0-A39E-4124-8AE4-907F8EF102D7] (reporting strategy default)>
+2026-12-15 00:21:53.667 Df Plutonic[31586:4c722] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [2CD33A0E-3411-4B21-8DEA-3F7555472677] (reporting strategy default)>
+2026-12-15 00:21:53.667 Df Plutonic[31586:4c722] [com.apple.network:activity] Set activity <nw_activity 50:1 [D3ED64B0-A39E-4124-8AE4-907F8EF102D7] (reporting strategy default)> as the global parent
+2026-12-15 00:21:53.667 Df Plutonic[31586:4c722] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-15 00:21:53.667 Df Plutonic[31586:4c722] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10b8d2140>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 3469 (elapsed = 1), _expireHandler: (null)
+2026-12-15 00:21:53.667 Df Plutonic[31586:4c722] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10bbdc2d0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10b8d2140>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 3469 (elapsed = 1))
+2026-12-15 00:21:53.668 Df Plutonic[31586:4c722] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-15 00:21:53.668 Df Plutonic[31586:4c722] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-15 00:21:53.668 Df Plutonic[31586:4c722] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-15 00:21:53.669 Df Plutonic[31586:4c722] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.plutonic-default  persistentID: 5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6
+2026-12-15 00:21:53.669 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:53.672 Df Plutonic[31586:4c77a] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-15 00:21:53.672 Df Plutonic[31586:4c77a] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x10f90b500>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 3469 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-15 00:21:53.672 Df Plutonic[31586:4c77a] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10bbdc2d0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x10f90b500>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 3469 (elapsed = 1))
+2026-12-15 00:21:53.672 Df Plutonic[31586:4c77a] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x10bbdc2d0> for task identifier: 2
+2026-12-15 00:21:53.742 A  Plutonic[31586:4c77d] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:21:53.806 Sd Plutonic[31586:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-15 00:21:53.806 Df Plutonic[31586:4c722] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-15 00:21:53.827 Df Plutonic[31586:4c722] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+2026-12-15 00:21:53.827 Df Plutonic[31586:4c722] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=com.game.plutonic/com.godot.game.GodotApp } with parameters []
+2026-12-15 00:21:53.834 Df Plutonic[31586:4c722] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-15 00:21:53.848 Df Plutonic[31586:4c722] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+2026-12-15 00:21:53.849 Df Plutonic[31586:4c722] V/Godot: Initializing Godot plugin registry
+2026-12-15 00:21:53.850 Df Plutonic[31586:4c722] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-15 00:21:53.853 Df Plutonic[31586:4c722] droid-crash: start com.godot.game.GodotApp: java.lang.UnsatisfiedLinkError: Couldn't load godot_android from loader java.lang.PathClassLoader[/Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Bundle/Application/9B17A338-AEBD-49DB-9CEE-D6376934FA92/Plutonic.app/lib/classes0.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Bundle/Application/9B17A338-AEBD-49DB-9CEE-D6376934FA92/Plutonic.app/lib/app.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Bundle/Application/9B17A338-AEBD-49DB-9CEE-D6376934FA92/Plutonic.app/lib/robovm-objc.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Bundle/Application/9B17A338-AEBD-49DB-9CEE-D6376934FA92/Plutonic.app/lib/robovm-cocoatouch.jar]: findLibrary returned null
+	at java.lang.Runtime.loadLibrary(Runtime.java:397)
+	at java.lang.<…>
+2026-12-15 00:21:53.854 Df Plutonic[31586:4c722] [com.apple.UIKit:EventDeferring] [0x10f9ab5d0] Scene target of event deferring environments did update: scene: 0x10f976a00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-15 00:21:53.854 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10f976a00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.plutonic-default
+2026-12-15 00:21:53.855 Df Plutonic[31586:4c722] frames: display link silent, using timers at 60 Hz
+2026-12-15 00:21:54.021 A  Plutonic[31586:4c772] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:21:54.114 Df Plutonic[31586:4c722] perf: slow draw 259 ms in android.widget.TextView#ffffffff 0x0
+2026-12-15 00:21:54.119 Df Plutonic[31586:4c722] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-15 00:21:54.122 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:54.123 Df Plutonic[31586:4c722] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10f976a00> (5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6)
+2026-12-15 00:21:54.124 Df Plutonic[31586:4c722] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.plutonic-default  persistentID: 5F7E7EBB-7B47-466C-A16E-38FF48C4E4E6
+2026-12-15 00:21:54.124 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-15 00:21:54.124 Df Plutonic[31586:4c722] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-15 00:21:54.125 Df Plutonic[31586:4c722] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-15 00:21:54.132 Df Plutonic[31586:4c722] perf: stall 325 ms = app code (taps, posts) 48 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 310 ms (11 views), other 0 ms
+2026-12-15 00:21:54.166 Df Plutonic[31586:4c722] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-15 00:21:54.166 Df Plutonic[31586:4c722] perf: first frame 8370 ms after launch, 1651 ms after main()
+2026-12-15 00:21:54.167 Df Plutonic[31586:4c722] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-15 00:21:54.176 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-15 00:21:54.176 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-15 00:21:54.180 Df Plutonic[31586:4c722] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-15 00:21:54.269 Df Plutonic[31586:4c722] [com.apple.network:activity] <nw_activity 50:1 [D3ED64B0-A39E-4124-8AE4-907F8EF102D7] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 5906ms
+2026-12-15 00:21:54.270 Df Plutonic[31586:4c722] [com.apple.network:activity] <nw_activity 50:2 [2CD33A0E-3411-4B21-8DEA-3F7555472677] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 5906ms
+2026-12-15 00:21:54.270 Df Plutonic[31586:4c722] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [D3ED64B0-A39E-4124-8AE4-907F8EF102D7] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-15 00:21:54.270 Df Plutonic[31586:4c722] [com.apple.network:activity] Unset the global parent activity
+2026-12-15 00:21:54.270 Df Plutonic[31586:4c722] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-15 00:21:54.811 Df Plutonic[31586:4c722] perf: 1 frames, main thread stalls 4 over 16.7 ms, 1 over 50 ms, longest 325.7 ms, runtime work 4782 us avg, 4782 us max | so far 1 s drawing, 4 stalls, 1 over 50 ms, longest 325.7 ms, work max 4782 us
+2026-12-15 00:21:55.336 Df Plutonic[31586:4c788] perf: warmed 9 view classes in 0 ms (background)
+2026-12-15 00:21:55.366 Df Plutonic[31586:4c722] perf: stall 279 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 279 ms
+2026-12-15 00:21:55.474 Df Plutonic[31586:4c722] perf: stall 108 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 108 ms
+2026-12-15 00:21:55.849 Df Plutonic[31586:4c722] perf: stall 205 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 205 ms
+2026-12-15 00:21:56.139 Df Plutonic[31586:4c722] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x10b9f8900; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-15 00:21:56.666 Df Plutonic[31586:4c722] perf: text input warmed in 104 ms
+2026-12-15 00:21:56.667 Df Plutonic[31586:4c722] perf: stall 106 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 106 ms
+2026-12-15 00:21:59.993 Df Plutonic[31586:4c9fb] D/ProfileInstaller: Installing profile for com.game.plutonic
