@@ -284,24 +284,34 @@ def main():
         # distance changes (Flutter wrote into this library's code pages and died of a bus error), so the stored
         # distance is re-aimed: found as a header word that leads from the image (or a few words into it) to the BSS.
         dsyms = {s.name: s for s in e.exports()}
+        # the BSS symbols are often stripped (only the instructions and data ones are exported): then the stored
+        # distance is the header word that leads from the image's start into the writable segment
+        rw_lo = min((p["vaddr"] for p in e.loads if p["flags"] & PF_W), default=None)
         for kind in ("Vm", "Isolate"):
             ins, bss = dsyms.get(f"_kDart{kind}SnapshotInstructions"), dsyms.get(f"_kDart{kind}SnapshotBss")
-            if not ins or not bss:
+            if not ins:
                 continue
             hits = []
             for o in range(ins.value, min(ins.value + 256, L.text_end - 7), 8):
                 v = struct.unpack_from("<Q", img, o)[0]
-                if 0 < v < 1 << 40 and 0 <= bss.value - v - ins.value <= 64 and (bss.value - v - ins.value) % 8 == 0:
-                    hits.append((o, bss.value - v))
-            if len(hits) == 1 and bss.value >= L.rw_floor:
-                at, base = hits[0]
-                dpages.add(bss.value - L.rw_floor)
-                patches[at] = [f"  .quad {L.tag}_dp{bss.value - L.rw_floor:x} - . + {at - base}"]
+                if not 0 < v < 1 << 40:
+                    continue
+                if bss:
+                    if 0 <= bss.value - v - ins.value <= 64 and (bss.value - v - ins.value) % 8 == 0:
+                        hits.append((o, bss.value - v, bss.value))
+                elif rw_lo is not None and rw_lo <= ins.value + v < L.rw_end and (ins.value + v) % 8 == 0:
+                    hits.append((o, ins.value, ins.value + v))
+            if len(hits) == 1 and hits[0][2] >= L.rw_floor:
+                at, base, tgt = hits[0]
+                dpages.add(tgt - L.rw_floor)
+                patches[at] = [f"  .quad {L.tag}_dp{tgt - L.rw_floor:x} - . + {at - base}"]
                 psize[at] = 8
                 patches.pop(at + 4, None)
-                L.notes.append(f"Dart {kind} snapshot: distance to its BSS (header word at {at:#x}) re-aimed at the moved data")
+                L.notes.append(f"Dart {kind} snapshot: distance to its BSS (header word at {at:#x}, BSS at {tgt:#x}"
+                               f"{'' if bss else ', found from the writable segment'}) re-aimed at the moved data")
             else:
-                L.notes.append(f"Dart {kind} snapshot: distance to its BSS found {len(hits)} times in the image header; left as it was")
+                L.notes.append(f"Dart {kind} snapshot: distance to its BSS found {len(hits)} times in the image header; left as it was "
+                               f"(exports: {' '.join(sorted(dsyms))[:200]})")
 
         asm += [f".section __TEXT,__{L.tag}_t,regular,pure_instructions", ".p2align 14", f".globl {L.tag}_t", f"{L.tag}_t:"]
         cur = 0
