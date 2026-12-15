@@ -1,0 +1,98 @@
+2026-12-15 10:20:54.812 DiceRoller[21068:58684] perf: probe on
+2026-12-15 10:20:54.925 DiceRoller[21068:58684] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-15 10:20:54.945 DiceRoller[21068:58730] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-15 10:20:54.953 DiceRoller[21068:58730] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-15 10:20:54.960 DiceRoller[21068:58730] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@11bbb750)
+2026-12-15 10:20:54.961 DiceRoller[21068:58730] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@11bbb330)
+lx: 2 translated libraries started
+2026-12-15 10:20:55.048 DiceRoller[21068:58730] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-15 10:20:55.048 DiceRoller[21068:58730] netcheck: KeyStore BKS ok (0 entries)
+2026-12-15 10:20:55.133 DiceRoller[21068:58730] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-15 10:20:55.194 DiceRoller[21068:58684] droid: start net.canvoki.godot_dice_roller density 3.0 screen 1206x2334
+2026-12-15 10:20:55.208 DiceRoller[21068:58684] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-15 10:20:55.360 DiceRoller[21068:58684] D/GodotActivity: Starting intent Intent { act=android.intent.action.MAIN cmp=net.canvoki.godot_dice_roller/com.godot.game.GodotApp } with parameters null
+2026-12-15 10:20:55.372 DiceRoller[21068:58684] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-15 10:20:55.384 DiceRoller[21068:58684] V/Godot: OnCreate: GodotFragment{113a0c00} (0dc23bf8-4a62-49dc-9c44-d8ecf6712917 id=0x7f070033)
+2026-12-15 10:20:55.384 DiceRoller[21068:58684] V/Godot: Initializing Godot plugin registry
+2026-12-15 10:20:55.386 DiceRoller[21068:58684] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-15 10:20:55.394 DiceRoller[21068:58684] V/Godot: OnInitNativeLayer: GodotFragment{113a0c00} (0dc23bf8-4a62-49dc-9c44-d8ecf6712917 id=0x7f070033)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_initialize
+2026-12-15 10:20:55.403 DiceRoller[21068:58684] V/Godot: Godot native layer initialization completed: true
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_setup
+2026-12-15 10:20:55.585 DiceRoller[21068:58684] V/Godot: Godot native layer setup completed
+2026-12-15 10:20:55.585 DiceRoller[21068:58684] V/Godot: OnInitRenderView: GodotFragment{113a0c00} (0dc23bf8-4a62-49dc-9c44-d8ecf6712917 id=0x7f070033)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getRendererInfo
+2026-12-15 10:20:55.587 DiceRoller[21068:58684] D/Godot: usesVulkan(): false
+			renderingDevice: opengl3 (ProjectSettings)
+			renderer: gl_compatibility (ProjectSettings)
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterSingleton
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterMethod
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getGlobal
+2026-12-15 10:20:55.591 DiceRoller[21068:58684] V/Godot: OnStart: GodotFragment{113a0c00} (0dc23bf8-4a62-49dc-9c44-d8ecf6712917 id=0x7f070033)
+2026-12-15 10:20:55.591 DiceRoller[21068:58684] V/Godot: OnResume: GodotFragment{113a0c00} (0dc23bf8-4a62-49dc-9c44-d8ecf6712917 id=0x7f070033)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_focusin
+2026-12-15 10:20:55.596 DiceRoller[21068:58684] frames: display link silent, using timers at 60 Hz
+2026-12-15 10:20:55.600 DiceRoller[21068:58783] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+2026-12-15 10:20:55.625 DiceRoller[21068:58684] perf: first frame 4862 ms after launch, 820 ms after main()
+2026-12-15 10:20:55.625 DiceRoller[21068:58684] perf: stall 284 ms = app code (taps, posts) 256 ms (inflating 1 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 42 ms (13 views), other 0 ms
+2026-12-15 10:20:55.626 DiceRoller[21068:58684] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-15 10:20:55.769 DiceRoller[21068:58684] perf: stall 126 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 115 ms), drawing 0 ms (8 views), other 126 ms
+2026-12-15 10:20:55.769 DiceRoller[21068:58684] perf:   by view class (own ms x calls): FrameLayout 115 ms (measure 0.0 x12, layout 115.7 x8)
+I/lx: EGL: drawing to a window the app's Java side set up
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_newcontext
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_resize
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onRendererResumed
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_step
+I/godot: Godot Engine v4.4.1.stable.custom_build.49a5bc7b6 (2025-03-25 23:11:16 UTC) - https://godotengine.org
+
+I/godot: OpenGL API OpenGL ES 3.0 APPLE-23.1.1 - Compatibility - Using Device: Apple Inc. - Apple Software Renderer
+
+2026-12-15 10:20:56.343 DiceRoller[21068:58684] perf: 2 frames, main thread stalls 3 over 16.7 ms, 2 over 50 ms, longest 284.8 ms, runtime work 2 us avg, 2 us max | so far 1 s drawing, 3 stalls, 2 over 50 ms, longest 284.8 ms, work max 2 us
+I/godot: 
+
+2026-12-15 10:20:57.882 DiceRoller[21068:58771] perf: warmed 9 view classes in 750 ms (background)
+2026-12-15 10:20:58.318 DiceRoller[21068:58684] perf: text input warmed in 63 ms
+2026-12-15 10:20:58.320 DiceRoller[21068:58684] perf: stall 66 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 66 ms
+2026-12-15 10:20:58.542 DiceRoller[21068:58783] perf: GL frames shown 1, first one (2250x1146)
+2026-12-15 10:20:58.872 DiceRoller[21068:58783] perf: GL frames shown 1, first one (2250x1146)
+E/godot: WARNING: DiceShape: registering 'Poker'
+
+E/godot:    at: push_warning (core/variant/variant_utility.cpp:1118)
+
+2026-12-15 10:20:59.239 DiceRoller[21068:58783] V/Godot: OnGodotSetupCompleted
+E/godot: ERROR: Couldn't open directory at path "user://dicesets_v1/".
+
+E/godot:    at: get_files_at (core/io/dir_access.cpp:571)
+
+2026-12-15 10:20:59.289 DiceRoller[21068:58783] V/Godot: OnGodotMainLoopStarted
+2026-12-15 10:21:00.729 DiceRoller[21068:58978] D/ProfileInstaller: Installing profile for net.canvoki.godot_dice_roller
+2026-12-15 10:21:25.238 DiceRoller[21068:58684] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-15 10:23:29.709 DiceRoller[21068:58684] perf: stall 453 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 453 ms
+2026-12-15 10:23:29.918 DiceRoller[21068:58684] perf: stall 209 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 209 ms
+objc[21068]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x12179c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x11eb8c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-15 10:23:31.603 DiceRoller[21068:58684] perf: stall 156 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 156 ms
+2026-12-15 10:23:31.761 DiceRoller[21068:58684] perf: stall 78 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 78 ms
+2026-12-15 10:23:33.084 DiceRoller[21068:58684] perf: stall 69 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 69 ms
+2026-12-15 10:24:51.105 DiceRoller[21068:58684] perf: stall 63 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 63 ms
+2026-12-15 10:24:58.378 DiceRoller[21068:58783] perf: GL frames shown 10, 0.0 fps since the first (2250x1146)
+2026-12-15 10:25:18.132 DiceRoller[21068:58684] perf: stall 23324 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 23324 ms
+2026-12-15 10:25:18.141 DiceRoller[21068:58759] perf: main thread busy 711 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 10:25:21.876 DiceRoller[21068:58759] perf: main thread busy 805 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 10:25:21.878 DiceRoller[21068:58684] perf: stall 3242 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 3242 ms
+2026-12-15 10:25:37.249 DiceRoller[21068:58759] perf: main thread busy 716 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 10:25:37.262 DiceRoller[21068:58684] perf: stall 15383 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 15383 ms
+2026-12-15 10:25:46.096 DiceRoller[21068:58759] perf: main thread busy 734 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 10:25:47.112 DiceRoller[21068:58759] perf: main thread busy 8442 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 10:25:48.347 DiceRoller[21068:58759] perf: main thread busy 9458 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 10:25:48.960 DiceRoller[21068:58759] perf: main thread busy 10697 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 10:25:49.112 DiceRoller[21068:58684] perf: stall 11355 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 11355 ms
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_shouldDispatchInputToRenderThread
+2026-12-15 10:26:15.506 DiceRoller[21068:58684] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-15 10:26:15.526 DiceRoller[21068:58684] perf: stall 218 ms = app code (taps, posts) 4 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 3 ms (1 views), other 210 ms
+2026-12-15 10:26:15.814 DiceRoller[21068:58684] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_dispatchTouchEvent
+2026-12-15 10:26:18.683 DiceRoller[21068:58684] perf: stall 74 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 74 ms
+2026-12-15 10:26:51.985 DiceRoller[21068:58684] perf: stall 84 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 84 ms
+2026-12-15 10:27:48.581 DiceRoller[21068:58684] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-15 10:27:48.598 DiceRoller[21068:58684] perf: stall 115 ms = app code (taps, posts) 3 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 2 ms (1 views), other 108 ms
+2026-12-15 10:27:48.889 DiceRoller[21068:58684] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)

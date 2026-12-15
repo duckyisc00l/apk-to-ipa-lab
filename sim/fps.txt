@@ -1,0 +1,29 @@
+-rw-r--r--@ 1 runner  staff  2758929 Dec 15 10:27 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-DiceRoller/sim/sim-steps.mov
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+second 40: 4 new frames
+second 100: 1 new frames
+second 135: 1 new frames
+second 144: 1 new frames
+second 149: 1 new frames
+second 154: 1 new frames
+second 158: 1 new frames
+second 164: 1 new frames
+second 169: 1 new frames
+second 175: 1 new frames
+second 189: 1 new frames
+second 194: 1 new frames
+second 202: 1 new frames
+second 210: 1 new frames
+second 217: 1 new frames
+second 227: 1 new frames
+fps: median 4, p10 4, best 4 over 1 seconds of motion (129 frames decoded)
+fps.swift exit 0
