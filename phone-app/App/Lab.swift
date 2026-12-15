@@ -71,6 +71,17 @@ final class Lab: ObservableObject {
     @Published var keychainNote: String?
     @Published var aiKey: AIKeyState = .unknown
     @Published var showSettings = false
+    /// True once the person typed a lab by hand; then sign-in leaves it alone instead of finding their own copy.
+    @Published var repoPinned: Bool { didSet { UserDefaults.standard.set(repoPinned, forKey: "repoPinned") } }
+    @Published var ownLab: OwnLabState = .unknown
+
+    enum OwnLabState: Equatable {
+        case unknown, checking, ready, needsCopy, copying(String), switchOn(String), problem(String)
+    }
+    /// Converting is possible: the lab in use is theirs (or one they picked by hand).
+    var labReady: Bool {
+        switch ownLab { case .needsCopy, .copying, .checking, .switchOn, .problem: return false; default: return true }
+    }
 
     enum AIKeyState: Equatable {
         case unknown, checking, missing, saved(Date), problem(String)
@@ -80,6 +91,7 @@ final class Lab: ObservableObject {
 
     init() {
         repo = UserDefaults.standard.string(forKey: "repo") ?? Lab.defaultRepo
+        repoPinned = UserDefaults.standard.bool(forKey: "repoPinned")
         login = UserDefaults.standard.string(forKey: "login")
         autoDownload = UserDefaults.standard.object(forKey: "autoDownload") as? Bool ?? true
         aiOn = UserDefaults.standard.bool(forKey: "aiOn")
@@ -91,6 +103,10 @@ final class Lab: ObservableObject {
             if !FileManager.default.fileExists(atPath: Lab.ipaFolder.appendingPathComponent(conversions[i].localIPA!).path) {
                 conversions[i].localIPA = nil
             }
+        }
+        // a person's token: make sure the lab in use is still their own copy
+        if token != nil, !repoPinned, let who = login, who != "GitHub token" {
+            Task { await self.findLab() }
         }
     }
 
@@ -153,16 +169,80 @@ final class Lab: ObservableObject {
     func signIn(token raw: String) async throws {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { throw GitHubError(message: "Paste a token first.") }
-        let me = try await GitHub(token: t, repo: repo).whoAmI()
-        guard me.canRun else {
-            throw GitHubError(message: "\(me.login) can't start runs on \(repo). Use the token of the account that owns it, or set your own copy of the lab in Settings.")
+        // whose token is it, and which lab is theirs
+        let person = try await GitHub(token: t, repo: repo).personLogin()
+        if let person, !repoPinned {
+            await findLab(token: t, login: person)
+        }
+        if ownLab != .needsCopy {
+            let me = try await GitHub(token: t, repo: repo).whoAmI()
+            guard me.canRun else {
+                throw GitHubError(message: "\(me.login) can't start runs on \(repo). Pick your own copy of the lab under Which lab, or leave it empty to find it for you.")
+            }
         }
         let status = Keychain.save(t)
         keychainNote = status == errSecSuccess ? nil : "The Keychain didn't take the token (code \(status)), so you'll need to sign in again next time."
         log("keychain_save=\(status == errSecSuccess ? "ok" : "\(status)")")
         token = t
-        login = me.login
+        login = person ?? "GitHub token"
         resumePolling()
+    }
+
+    // MARK: the person's own lab
+
+    /// Looks for the signed-in person's own copy of the lab and switches to it. With none, the app offers to make one.
+    func findLab(token t: String? = nil, login who: String? = nil) async {
+        guard let t = t ?? token, let who = who ?? login, who != "GitHub token" else { return }
+        ownLab = .checking
+        let gh = GitHub(token: t, repo: repo)
+        if let own = await gh.findOwnLab(login: who) {
+            if repo != own { repo = own }
+            // a copy whose converter GitHub still has switched off can't convert yet
+            let state = (try? await gh.call("GET", "/repos/\(own)/actions/workflows/\(GitHub.workflow)", what: "the converter") as? [String: Any])?["state"] as? String
+            if state == nil || state == "active" {
+                ownLab = .ready
+            } else {
+                ownLab = await gh.switchOnConverter(own) ? .ready : .switchOn(own)
+            }
+        } else {
+            if repo != Lab.defaultRepo { repo = Lab.defaultRepo }
+            ownLab = .needsCopy
+        }
+        log("lab=\(repo) state=\(ownLab) for=\(who)")
+    }
+
+    /// Typed a lab by hand (or cleared the box to have it found again).
+    func pickLab(_ text: String) {
+        let r = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if r.isEmpty {
+            repoPinned = false
+            Task { await findLab() }
+        } else {
+            repoPinned = true
+            if repo != r { repo = r }
+            ownLab = .ready
+        }
+    }
+
+    /// Makes the person's own copy of the lab on GitHub (a fork of the original) and switches it to that.
+    func makeOwnCopy() async {
+        guard let gh = github, let who = login else { return }
+        ownLab = .copying("Making your copy on GitHub…")
+        do {
+            let made = try await gh.makeOwnCopy(login: who) { [weak self] note in self?.ownLab = .copying(note) }
+            repoPinned = false
+            repo = made.repo
+            ownLab = made.on ? .ready : .switchOn(made.repo)
+            log("copy=\(made.repo) on=\(made.on)")
+        } catch {
+            ownLab = .problem(error.localizedDescription)
+        }
+    }
+
+    /// After switching the converter on by hand in GitHub's Actions tab.
+    func recheckSwitchOn() async {
+        guard let gh = github else { return }
+        ownLab = await gh.switchOnConverter(repo) ? .ready : .switchOn(repo)
     }
 
     func signOut() {
@@ -170,6 +250,7 @@ final class Lab: ObservableObject {
         aiKey = .unknown
         token = nil
         login = nil
+        ownLab = .unknown
     }
 
     // MARK: the person's own AI key (an Actions secret in their lab, never kept on the phone)

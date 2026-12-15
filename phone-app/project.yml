@@ -30,3 +30,7 @@ targets:
         CODE_SIGNING_ALLOWED: "NO"
         CODE_SIGNING_REQUIRED: "NO"
         CODE_SIGN_IDENTITY: ""
+      configs:
+        # the simulator build is signed ad hoc so the Keychain works; only this app target gets the entitlements
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: App/Sim.entitlements

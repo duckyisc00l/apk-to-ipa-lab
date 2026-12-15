@@ -58,7 +58,7 @@ jobs:
           set -o pipefail
           xcodebuild -project APKLab.xcodeproj -scheme APKLab -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
-            ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS=App/Sim.entitlements \
+            ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- \
             build 2>&1 | grep -E "error:|BUILD" | tail -20
           app=simbuild/Build/Products/Debug-iphonesimulator/APKLab.app
           codesign -d --entitlements - "$app" 2>&1 | tail -8 || true
@@ -94,6 +94,15 @@ jobs:
           got = SealedBox(PrivateKey(open('/tmp/sk','rb').read())).decrypt(base64.b64decode(open('/tmp/sealed').read().strip())).decode()
           assert got == 'sk-test-lock-check-123', got
           print('SEAL_OK: the app locks a secret the way GitHub unlocks it')"
+          # someone without their own copy of the lab signs in: the app looks for theirs and offers to make one
+          SIMCTL_CHILD_APKLAB_TEST_TOKEN="$GH_TOKEN" SIMCTL_CHILD_APKLAB_TEST_REPO="${{ github.repository }}" \
+          SIMCTL_CHILD_APKLAB_TEST_LOGIN=apklab-test-nobody-7f3 xcrun simctl launch "$udid" "$BUNDLE"
+          for i in $(seq 30); do grep -q "state=" "$log" 2>/dev/null && break; sleep 2; done
+          shot 01c-own-lab 3
+          for i in $(seq 15); do grep -q "lab_restored" "$log" 2>/dev/null && break; sleep 2; done
+          xcrun simctl terminate "$udid" "$BUNDLE" || true
+          grep "lab=" "$log"
+          grep -q "state=needsCopy for=apklab-test-nobody-7f3" "$log" && echo "OWNLAB_OK: no copy found, the app offers to make one"
           if [ "$E2E" != true ]; then exit 0; fi
           # a real APK through the app's own file path: Ionic Tic-Tac-Toe from its GitHub release
           mkdir -p /tmp/apk && gh release download -R VarunS2002/Ionic-Tic-Tac-Toe -p '*.apk' -D /tmp/apk --clobber

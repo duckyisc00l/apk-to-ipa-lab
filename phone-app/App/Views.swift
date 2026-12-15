@@ -27,6 +27,7 @@ struct SignInView: View {
     @State private var busy = false
     @State private var error: String?
     @State private var showRepo = false
+    @State private var repoText = ""
 
     private let tokenPage = URL(string: "https://github.com/settings/tokens/new?scopes=repo,workflow&description=APK%20Lab%20on%20iPhone")!
 
@@ -79,7 +80,7 @@ struct SignInView: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(busy || token.trimmingCharacters(in: .whitespaces).isEmpty)
                     DisclosureGroup("Which lab", isExpanded: $showRepo) {
-                        TextField("owner/repo", text: $lab.repo)
+                        TextField("Found for you (or type owner/repo)", text: $repoText)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
                             .font(.callout.monospaced())
@@ -99,6 +100,7 @@ struct SignInView: View {
         busy = true
         error = nil
         do {
+            lab.pickLab(repoText)
             try await lab.signIn(token: token)
             token = ""
         } catch {
@@ -132,6 +134,9 @@ struct HomeView: View {
 
     var body: some View {
         List {
+            if !lab.labReady {
+                Section { OwnLabCard() }
+            }
             Section {
                 VStack(alignment: .leading, spacing: 14) {
                     if let file = lab.incomingFile {
@@ -200,7 +205,9 @@ struct HomeView: View {
                             .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(!canConvert)
+                    .disabled(!canConvert || !lab.labReady)
+                    Label("Converts on \(lab.repo)", systemImage: "server.rack")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 6)
             } footer: {
@@ -763,22 +770,13 @@ struct SettingsView: View {
                     if let note = lab.keychainNote { Text(note).font(.footnote).foregroundStyle(.orange) }
                     Button("Sign out", role: .destructive) { confirmSignOut = true }
                 }
-                Section {
-                    TextField("owner/repo", text: $lab.repo)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .font(.body.monospaced())
-                } header: {
-                    Text("Which lab")
-                } footer: {
-                    Text("The GitHub repo whose converter runs. Leave it as \(Lab.defaultRepo) unless you use your own copy.")
-                }
+                WhichLabSection()
                 Section {
                     AIToggle()
                 } header: {
                     Text("AI fill-in")
                 }
-                AIKeySection()
+                if lab.labReady { AIKeySection() }
                 Section {
                     Toggle("Download the IPA when it's ready", isOn: $lab.autoDownload)
                 } footer: {
@@ -793,6 +791,86 @@ struct SettingsView: View {
             } message: {
                 Text("The token is removed from this iPhone. Your conversions stay listed.")
             }
+        }
+    }
+}
+
+
+/// Shown on the home screen until the person has a lab of their own to convert on.
+struct OwnLabCard: View {
+    @EnvironmentObject var lab: Lab
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            switch lab.ownLab {
+            case .checking:
+                HStack { ProgressView(); Text("Finding your lab on GitHub…").font(.subheadline) }
+            case .copying(let note):
+                HStack { ProgressView(); Text(note).font(.subheadline) }
+            case .switchOn(let repo):
+                Label("One tap left on GitHub", systemImage: "hand.tap.fill").font(.headline)
+                Text("GitHub keeps a new copy's converter switched off until you say so. Open your copy's Actions tab, tap the green button to switch workflows on, then come back here.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Button {
+                    if let u = URL(string: "https://github.com/\(repo)/actions") { openURL(u) }
+                } label: { Label("Open Actions on GitHub", systemImage: "safari").frame(maxWidth: .infinity) }
+                .buttonStyle(.bordered)
+                Button {
+                    Task { await lab.recheckSwitchOn() }
+                } label: { Text("I've switched it on").bold().frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent)
+            case .problem(let why):
+                Label("Your copy isn't ready", systemImage: "exclamationmark.triangle.fill").font(.headline).foregroundStyle(.orange)
+                Text(why).font(.subheadline).foregroundStyle(.secondary)
+                Button {
+                    Task { await lab.makeOwnCopy() }
+                } label: { Text("Try again").bold().frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent)
+            default:
+                Label("Make your own lab", systemImage: "square.on.square.dashed").font(.headline)
+                Text("\(lab.login ?? "Your account") doesn't have a copy of the converter yet. Your copy runs on your own GitHub, with your own free Actions minutes and your own AI key.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Button {
+                    Task { await lab.makeOwnCopy() }
+                } label: {
+                    Label("Make my own copy", systemImage: "plus.square.on.square").bold()
+                        .frame(maxWidth: .infinity).padding(.vertical, 4)
+                }
+                .buttonStyle(.borderedProminent)
+                Text("This makes \(lab.login ?? "you")/apk-to-ipa-lab on GitHub, a public copy of \(Lab.defaultRepo).")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 6)
+    }
+}
+
+/// Settings: which lab the app converts on.
+struct WhichLabSection: View {
+    @EnvironmentObject var lab: Lab
+    @State private var text = ""
+
+    var body: some View {
+        Section {
+            LabeledContent("Converts on") {
+                Text(lab.repo).font(.callout.monospaced()).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            if lab.repoPinned {
+                Button("Find my own copy instead") { text = ""; lab.pickLab("") }
+            } else if lab.ownLab == .ready {
+                Label("Your own copy", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+            }
+            TextField("Use another lab (owner/repo)", text: $text)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+                .font(.body.monospaced())
+                .submitLabel(.done)
+                .onSubmit { if !text.trimmingCharacters(in: .whitespaces).isEmpty { lab.pickLab(text) } }
+        } header: {
+            Text("Which lab")
+        } footer: {
+            Text("Signing in finds your own copy of the lab on your GitHub. Type another owner/repo only if you want to use a different one.")
         }
     }
 }

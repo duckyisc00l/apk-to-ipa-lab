@@ -29,7 +29,7 @@ enum TestHooks {
     static func run(_ lab: Lab) async {
         #if DEBUG
         let env = ProcessInfo.processInfo.environment
-        if let repo = env["APKLAB_TEST_REPO"], !repo.isEmpty { lab.repo = repo }
+        if let repo = env["APKLAB_TEST_REPO"], !repo.isEmpty { lab.pickLab(repo) }
         if let t = env["APKLAB_TEST_TOKEN"], !t.isEmpty, lab.token == nil {
             do {
                 try await lab.signIn(token: t)
@@ -38,6 +38,18 @@ enum TestHooks {
                 lab.log("sign_in_failed=\(error.localizedDescription)")
                 return
             }
+        }
+        // sign-in's own-lab check for someone else's account (the test token has no username of its own)
+        if let who = env["APKLAB_TEST_LOGIN"], !who.isEmpty {
+            let (oldLogin, oldRepo) = (lab.login, lab.repo)
+            lab.repoPinned = false
+            lab.login = who
+            await lab.findLab(login: who)
+            try? await Task.sleep(nanoseconds: 15_000_000_000)   // time for a screenshot of the offer
+            lab.login = oldLogin
+            lab.pickLab(oldRepo)
+            lab.log("lab_restored")
+            return
         }
         // lock a test value with a test public key, so the check can unlock it the way GitHub does
         if let pk = env["APKLAB_TEST_SEAL_PK"], let msg = env["APKLAB_TEST_SEAL_MSG"] {

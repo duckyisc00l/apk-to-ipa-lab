@@ -67,6 +67,17 @@ final class GitHub {
 
     // MARK: account
 
+    /// The token's GitHub username, or nil for a GitHub App or Actions token (they can't read /user).
+    func personLogin() async throws -> String? {
+        do {
+            return (try await call("GET", "/user", what: "the sign-in") as? [String: Any])?["login"] as? String
+        } catch let e as GitHubError where e.message.contains("didn't accept") {
+            throw e
+        } catch {
+            return nil
+        }
+    }
+
     /// The signed-in login, and whether it can start runs on the lab. (GitHub App and Actions tokens can't read
     /// /user; they get a stand-in name, and the lab's own check decides.)
     func whoAmI() async throws -> (login: String, canRun: Bool) {
