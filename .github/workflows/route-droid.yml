@@ -13,6 +13,7 @@ on:
       mac: { default: "intel", description: "Mac for the iPhone build: intel, or arm (an Apple-chip Mac: the Simulator app then also carries translated native libraries)" }
       runner: { default: "", description: "Mac image to ask for (blank: macos-15-intel, or macos-26 for mac=arm)" }
       ai: { default: "off", description: "AI fill-in for untranslated parts: off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, custom:<model>@<url> (key: secret AI_API_KEY)" }
+      probe: { default: "false", description: "true = also publish the translated jar and prepared bundle to branch r-droid-NAME (probe/), for repeat runs off the runner" }
   workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
     inputs:
       apk: { type: string, default: "testapp" }
@@ -116,6 +117,10 @@ jobs:
         run: |
           mkdir -p /tmp/r; cp out/*.md out/*.png out/*.log /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
           cp out/work/res.json.txt out/gaps.json out/gaps-feedback.txt out/ai-fill.json /tmp/r/ 2>/dev/null || true; cp -R out/ai-fill /tmp/r/ 2>/dev/null || true
+          if [ "${{ inputs.probe }}" = true ] && [ -f out/work/app.jar ] && [ -d out/work/bundle ]; then
+            mkdir -p /tmp/r/probe; cp out/work/app.jar /tmp/r/probe/; (cd out/work && zip -qr /tmp/r/probe/bundle.zip bundle) || true
+            [ -f out/work/gdx.txt ] && cp out/work/gdx.txt /tmp/r/probe/ || true
+          fi
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan r-droid-$NAME && git rm -rfq . && rm -rf ci in out
           cp -r /tmp/r/. . && git add -A && git commit -qm "droid linux $NAME ${{ github.run_number }}" && git push -f origin r-droid-$NAME
