@@ -14,11 +14,19 @@
 
 static int err(int e) { return e ? lx_errno_from_darwin(e) : 0; }
 
+// bionic's mutex, cond and rwlock are arrays of int32, so apps (miniaudio's ma_event, a std::mutex inside a struct)
+// may put them on a 4-byte boundary. The iOS object's pointer is read with 8-byte atomics, which fault (a bus error)
+// when not 8-aligned, so it lives at the first 8-aligned spot in the object: for a mutex after the state word (offset
+// 8 or 4), for a cond or rwlock at offset 0 or 4. An 8-aligned object keeps the old layout.
+#define LX_SLOT(T, x, from) ((_Atomic(T *) *)(((uintptr_t)(x) + (from) + 7) & ~(uintptr_t)7))
+#define mslot(x) LX_SLOT(pthread_mutex_t, x, 4)
+#define cslot(x) LX_SLOT(pthread_cond_t, x, 0)
+#define lslot(x) LX_SLOT(pthread_rwlock_t, x, 0)
 // ---- mutex: word 0 = bionic "state" (type bits for static initialisers), words 1..2 = pointer to the iOS mutex
 struct lx_mutex { int32_t state; int32_t pad; _Atomic(pthread_mutex_t *) m; char rest[24]; };
 struct lx_mutexattr { int type; };
 static pthread_mutex_t *mtx(struct lx_mutex *x) {
-  pthread_mutex_t *m = atomic_load_explicit(&x->m, memory_order_acquire);
+  pthread_mutex_t *m = atomic_load_explicit(mslot(x), memory_order_acquire);
   if (m) return m;
   m = malloc(sizeof *m);
   pthread_mutexattr_t a; pthread_mutexattr_init(&a);
@@ -26,7 +34,7 @@ static pthread_mutex_t *mtx(struct lx_mutex *x) {
   pthread_mutexattr_settype(&a, t == 1 ? PTHREAD_MUTEX_RECURSIVE : t == 2 ? PTHREAD_MUTEX_ERRORCHECK : PTHREAD_MUTEX_NORMAL);
   pthread_mutex_init(m, &a); pthread_mutexattr_destroy(&a);
   pthread_mutex_t *want = NULL;
-  if (!atomic_compare_exchange_strong(&x->m, &want, m)) { pthread_mutex_destroy(m); free(m); m = want; }
+  if (!atomic_compare_exchange_strong(mslot(x), &want, m)) { pthread_mutex_destroy(m); free(m); m = want; }
   return m;
 }
 LXS(int, pthread_mutexattr_init, struct lx_mutexattr *a) { a->type = 0; return 0; }
@@ -38,7 +46,7 @@ LXS(int, pthread_mutexattr_setprotocol, struct lx_mutexattr *a, int s) { (void)a
 LXS(int, pthread_mutex_init, struct lx_mutex *x, const struct lx_mutexattr *a) {
   memset(x, 0, sizeof *x); x->state = a ? (a->type == 1 ? 0x4000 : a->type == 2 ? 0x8000 : 0) : 0; mtx(x); return 0; }
 LXS(int, pthread_mutex_destroy, struct lx_mutex *x) {
-  pthread_mutex_t *m = atomic_exchange(&x->m, NULL); if (m) { pthread_mutex_destroy(m); free(m); } return 0; }
+  pthread_mutex_t *m = atomic_exchange(mslot(x), NULL); if (m) { pthread_mutex_destroy(m); free(m); } return 0; }
 LXS(int, pthread_mutex_lock, struct lx_mutex *x) { return err(pthread_mutex_lock(mtx(x))); }
 LXS(int, pthread_mutex_trylock, struct lx_mutex *x) { int r = pthread_mutex_trylock(mtx(x)); return r == EBUSY ? 16 : err(r); }
 LXS(int, pthread_mutex_unlock, struct lx_mutex *x) { return err(pthread_mutex_unlock(mtx(x))); }
@@ -52,11 +60,11 @@ LXS(int, pthread_mutex_timedlock, struct lx_mutex *x, const struct timespec *t) 
 struct lx_cond { _Atomic(pthread_cond_t *) c; char rest[40]; };
 struct lx_condattr { int clock; };
 static pthread_cond_t *cnd(struct lx_cond *x) {
-  pthread_cond_t *c = atomic_load_explicit(&x->c, memory_order_acquire);
+  pthread_cond_t *c = atomic_load_explicit(cslot(x), memory_order_acquire);
   if (c) return c;
   c = malloc(sizeof *c); pthread_cond_init(c, NULL);
   pthread_cond_t *want = NULL;
-  if (!atomic_compare_exchange_strong(&x->c, &want, c)) { pthread_cond_destroy(c); free(c); c = want; }
+  if (!atomic_compare_exchange_strong(cslot(x), &want, c)) { pthread_cond_destroy(c); free(c); c = want; }
   return c;
 }
 LXS(int, pthread_condattr_init, struct lx_condattr *a) { a->clock = 0; return 0; }
@@ -64,7 +72,7 @@ LXS(int, pthread_condattr_destroy, struct lx_condattr *a) { (void)a; return 0; }
 LXS(int, pthread_condattr_setclock, struct lx_condattr *a, int c) { a->clock = c; return 0; }
 LXS(int, pthread_condattr_setpshared, struct lx_condattr *a, int s) { (void)a; (void)s; return 0; }
 LXS(int, pthread_cond_init, struct lx_cond *x, const struct lx_condattr *a) { (void)a; memset(x, 0, sizeof *x); cnd(x); return 0; }
-LXS(int, pthread_cond_destroy, struct lx_cond *x) { pthread_cond_t *c = atomic_exchange(&x->c, NULL); if (c) { pthread_cond_destroy(c); free(c); } return 0; }
+LXS(int, pthread_cond_destroy, struct lx_cond *x) { pthread_cond_t *c = atomic_exchange(cslot(x), NULL); if (c) { pthread_cond_destroy(c); free(c); } return 0; }
 LXS(int, pthread_cond_signal, struct lx_cond *x) { return err(pthread_cond_signal(cnd(x))); }
 LXS(int, pthread_cond_broadcast, struct lx_cond *x) { return err(pthread_cond_broadcast(cnd(x))); }
 LXS(int, pthread_cond_wait, struct lx_cond *x, struct lx_mutex *m) { return err(pthread_cond_wait(cnd(x), mtx(m))); }
@@ -86,15 +94,15 @@ LXS(int, pthread_cond_timedwait_relative_np, struct lx_cond *x, struct lx_mutex 
 // ---- rwlock (bionic 56 bytes)
 struct lx_rwlock { _Atomic(pthread_rwlock_t *) l; char rest[48]; };
 static pthread_rwlock_t *rwl(struct lx_rwlock *x) {
-  pthread_rwlock_t *l = atomic_load_explicit(&x->l, memory_order_acquire);
+  pthread_rwlock_t *l = atomic_load_explicit(lslot(x), memory_order_acquire);
   if (l) return l;
   l = malloc(sizeof *l); pthread_rwlock_init(l, NULL);
   pthread_rwlock_t *want = NULL;
-  if (!atomic_compare_exchange_strong(&x->l, &want, l)) { pthread_rwlock_destroy(l); free(l); l = want; }
+  if (!atomic_compare_exchange_strong(lslot(x), &want, l)) { pthread_rwlock_destroy(l); free(l); l = want; }
   return l;
 }
 LXS(int, pthread_rwlock_init, struct lx_rwlock *x, const void *a) { (void)a; memset(x, 0, sizeof *x); rwl(x); return 0; }
-LXS(int, pthread_rwlock_destroy, struct lx_rwlock *x) { pthread_rwlock_t *l = atomic_exchange(&x->l, NULL); if (l) { pthread_rwlock_destroy(l); free(l); } return 0; }
+LXS(int, pthread_rwlock_destroy, struct lx_rwlock *x) { pthread_rwlock_t *l = atomic_exchange(lslot(x), NULL); if (l) { pthread_rwlock_destroy(l); free(l); } return 0; }
 LXS(int, pthread_rwlock_rdlock, struct lx_rwlock *x) { return err(pthread_rwlock_rdlock(rwl(x))); }
 LXS(int, pthread_rwlock_wrlock, struct lx_rwlock *x) { return err(pthread_rwlock_wrlock(rwl(x))); }
 LXS(int, pthread_rwlock_tryrdlock, struct lx_rwlock *x) { int r = pthread_rwlock_tryrdlock(rwl(x)); return r == EBUSY ? 16 : err(r); }
