@@ -32,16 +32,24 @@ jobs:
           echo "install: $(( $(date +%s) - t )) s" | tee times.txt
           ls -la ~/.local/bin/apk2ipa ~/.local/share/applications/apk2ipa.desktop
       - name: A desktop to show the window on (Xvfb and a small window manager, for title bars)
-        run: sudo apt-get install -y -qq xvfb openbox imagemagick fonts-dejavu > /dev/null
+        run: |
+          sudo apt-get install -y -qq xvfb openbox imagemagick fonts-dejavu > /dev/null
+          sudo apt-get install -y -qq fonts-ubuntu > /dev/null || true   # Ubuntu's own desktop font, where it's offered
       - name: The window, from first launch to a finished IPA, with a picture at each step
         run: |
           rm -rf ~/.apk2ipa/xcode   # so the first picture shows a first launch, and Set up runs through the window
-          Xvfb :9 -screen 0 1000x860x24 & sleep 2
+          Xvfb :9 -screen 0 1100x860x24 & sleep 2
           export DISPLAY=:9; openbox & sleep 2
           t=$(date +%s)
           APK2IPA_DEMO="$PWD/apps/LabCheck.apk" APK2IPA_SHOTS="$PWD/shots" timeout 1800 ~/.local/bin/apk2ipa; rc=$?
           echo "window: exit $rc in $(( $(date +%s) - t )) s" | tee -a times.txt
           ls -la shots ~/APK2IPA; exit $rc
+      - name: The same in dark mode
+        continue-on-error: true
+        run: |
+          export DISPLAY=:9; t=$(date +%s)
+          APK2IPA_THEME=dark APK2IPA_DEMO="$PWD/apps/LabCheck.apk" APK2IPA_SHOTS="$PWD/shots-dark" timeout 1800 ~/.local/bin/apk2ipa; rc=$?
+          echo "window (dark): exit $rc in $(( $(date +%s) - t )) s" | tee -a times.txt; ls -la shots-dark; exit $rc
       - name: Convert LabCheckXAPK.xapk from the terminal (quick)
         continue-on-error: true
         run: |
@@ -59,7 +67,7 @@ jobs:
               echo "- binary: $(file -b "$a/$n" | cut -c1-80)"
               echo "- icon pack: $([ -f "$a/Assets.car" ] && echo "Assets.car $(stat -c%s "$a/Assets.car") bytes" || echo none)"
             done; } | tee summary.md >> "$GITHUB_STEP_SUMMARY"
-          mkdir -p r; cp summary.md install.log times.txt r/ 2>/dev/null || true; cp -r shots r/pictures 2>/dev/null || true; cp ~/APK2IPA/*.md ~/APK2IPA/*-log.txt r/ 2>/dev/null || true
+          mkdir -p r; cp summary.md install.log times.txt r/ 2>/dev/null || true; cp -r shots r/pictures 2>/dev/null || true; cp -r shots-dark r/pictures-dark 2>/dev/null || true; cp ~/APK2IPA/*.md ~/APK2IPA/*-log.txt r/ 2>/dev/null || true
           cd r && git init -q && git checkout -q -b r-linux-app && git add -A
           git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "linux app try ${{ github.run_number }}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-linux-app
