@@ -14,4 +14,6 @@ public interface IBinder {
     boolean transact(int code, Parcel data, Parcel reply, int flags) throws RemoteException;
     void linkToDeath(DeathRecipient recipient, int flags) throws RemoteException;
     boolean unlinkToDeath(DeathRecipient recipient, int flags);
+    /** Android's 64 KB: Media3 splits big lists by it (0 divided by zero and crashed the player's position updates) */
+    static int getSuggestedMaxIpcSizeBytes() { return 64 * 1024; }
 }
