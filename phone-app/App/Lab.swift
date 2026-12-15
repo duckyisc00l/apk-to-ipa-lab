@@ -147,6 +147,24 @@ final class Lab: ObservableObject {
 
     static let packageExtensions = ["apk", "xapk", "apkm", "apks", "aab", "zip"]
 
+    /// True when the app runs inside LiveContainer (its apps live in LiveContainer's Documents/Applications).
+    static var inLiveContainer: Bool {
+        let path = Bundle.main.bundlePath
+        let env = ProcessInfo.processInfo.environment
+        return path.contains("/Documents/Applications/") || env["LC_HOME_PATH"] != nil || path.contains("LiveContainer")
+    }
+
+    /// Where the app's own folder shows up in the Files app.
+    static var folderInFiles: String {
+        guard inLiveContainer else { return "Files › On My iPhone › APK Lab" }
+        let path = documents.path
+        if let r = path.range(of: "/Documents/") {
+            let rest = path[r.upperBound...].split(separator: "/").joined(separator: " › ")
+            return "Files › On My iPhone › LiveContainer › \(rest) › Documents"
+        }
+        return "Files › On My iPhone › LiveContainer › Data › Application › (APK Lab's folder) › Documents"
+    }
+
     /// Android packages saved straight into the app's own folder (Files › On My iPhone › APK Lab).
     func folderPackages() -> [URL] {
         let fm = FileManager.default

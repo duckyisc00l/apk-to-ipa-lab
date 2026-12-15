@@ -271,9 +271,20 @@ struct HomeView: View {
                 .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Look.field))
             }
             if let pickError { Text(pickError).font(.footnote).foregroundStyle(.red) }
+            if lab.incomingFile == nil && Lab.inLiveContainer {
+                VStack(alignment: .leading, spacing: 6) {
+                    Label("Running in LiveContainer", systemImage: "shippingbox.and.arrow.backward").font(.subheadline.bold())
+                    Text("If the picker won't let you tap a file, open LiveContainer, press and hold APK Lab, open its settings and turn on Fix File Picker if it's there. Pasting a link always works.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.orange.opacity(0.14)))
+            }
             if lab.incomingFile == nil && folderFiles.isEmpty {
-                NoteLine(text: "You can also drag an APK here, or save it in Files › On My iPhone › APK Lab.", symbol: "tray.and.arrow.down")
+                NoteLine(text: "You can also drag an APK here, or save it in \(Lab.folderInFiles).", symbol: "tray.and.arrow.down")
                     .font(.caption)
+                    .textSelection(.enabled)
             }
 
             DisclosureGroup(isExpanded: $showOptions) {
@@ -314,7 +325,7 @@ struct HomeView: View {
     }
 
     private var folderCard: some View {
-        Card(title: "In APK Lab's folder", subtitle: "Files in Files › On My iPhone › APK Lab.") {
+        Card(title: "In APK Lab's folder", subtitle: "Files in \(Lab.folderInFiles).") {
             ForEach(Array(folderFiles.enumerated()), id: \.element) { i, url in
                 if i > 0 { CardLine() }
                 HStack(spacing: 14) {
