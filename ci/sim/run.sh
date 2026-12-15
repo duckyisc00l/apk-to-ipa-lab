@@ -205,6 +205,9 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         type) RUN "type \"$arg\"" axe type "$arg" --udid "$UDID";;
         key) RUN "key $arg" axe key "$(KEY "$a")" --udid "$UDID";;
         wait) sleep "$a";;
+        landscape)   # the game turns sideways after the screen was measured (SuperTuxKart, Dec 15): X and Y are then
+          # landscape percentages of the wide screen
+          [ "$SW" -lt "$SH" ] && { LSW=$SW; SW=$SH; SH=$LSW; }; echo "landscape: ${SW}x${SH} points" >> "$OUT/sim.md";;
         serve)   # serve a folder of ci/sim (test fixtures, e.g. a podcast feed) on 127.0.0.1:PORT; the Simulator shares the Mac's network
           python3 -m http.server "${b:-8765}" --bind 127.0.0.1 --directory "$HERE/$a" > "$OUT/serve.log" 2>&1 & SRV=$!
           sleep 1; echo "serve $a on port ${b:-8765}" >> "$OUT/sim.md";;
