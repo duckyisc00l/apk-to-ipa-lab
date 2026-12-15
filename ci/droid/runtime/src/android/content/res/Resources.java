@@ -138,6 +138,13 @@ public class Resources {
         String[] n = name(id); String ref = (Droid.res.name(id) == null ? "@android:" : "@") + n[0] + "/" + n[1];
         Object v = Droid.res.resolve(ref); String vs = v == null ? null : v.toString();
         out.string = vs; out.resourceId = id; out.type = TypedValue.TYPE_STRING; out.assetCookie = 1;
+        if (vs == null && Droid.res.name(id) != null) {
+            // a file resource (a font, raw data, an XML file): Android gives its path, which is how ResourcesCompat.getFont
+            // tells a font file from a font-family XML
+            String f = Res.str(Res.map(Droid.res.xml.get("files")).get(n[0] + "/" + n[1]));
+            if (f == null && Droid.res.xml.get(n[0] + "/" + n[1]) != null) f = "res/" + n[0] + "/" + n[1] + ".xml";
+            if (f != null) { out.string = f; out.data = 0; return; }
+        }
         if (vs == null) { out.type = TypedValue.TYPE_NULL; out.data = 0; return; }
         if (vs.startsWith("#")) { out.type = TypedValue.TYPE_INT_COLOR_ARGB8; out.data = Res.parseColor(vs); return; }
         if (vs.equals("true") || vs.equals("false")) { out.type = TypedValue.TYPE_INT_BOOLEAN; out.data = vs.equals("true") ? 1 : 0; return; }

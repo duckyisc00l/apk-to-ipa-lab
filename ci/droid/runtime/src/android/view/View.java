@@ -126,6 +126,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     private List<OnAttachStateChangeListener> mAttachListeners;
     private CharSequence mContentDescription;
     boolean lab$attached;
+    ViewTreeObserver lab$vto;   // floating observer until attached
     private boolean lab$layoutNeeded = true;
     private NView lab$native;
 
@@ -939,7 +940,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     void lab$attach(boolean a) {
         if (a == lab$attached) return;
         lab$attached = a;
-        if (a) { onAttachedToWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewAttachedToWindow(this);
+        if (a) { ViewTreeObserver.lab$join(this); onAttachedToWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewAttachedToWindow(this);
             onWindowVisibilityChanged(VISIBLE); onVisibilityChanged(this, mVisibility); }   // as Android's dispatchAttachedToWindow
         else { if (lab$focused) lab$loseFocus(); onWindowVisibilityChanged(GONE); onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
     }

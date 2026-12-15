@@ -14,18 +14,34 @@ public final class ViewTreeObserver {
     public interface OnWindowAttachListener { void onWindowAttached(); void onWindowDetached(); }
     public interface OnWindowFocusChangeListener { void onWindowFocusChanged(boolean hasFocus); }
     private static final ViewTreeObserver sInstance = new ViewTreeObserver();
-    static ViewTreeObserver lab$get(View v) { return sInstance; }
+    /** As on Android, a view that isn't attached gets a floating observer of its own; it joins the window's on attach,
+     *  so listeners of a view that never shows (an inflate that failed, a view built and dropped) never run. Once joined,
+     *  the floating one forwards to the window's. A removal always reaches the window's too: there is one window observer
+     *  here, so a listener a detached view takes off must not stay behind and run for the screens that follow. */
+    private ViewTreeObserver mMerged;
+    static ViewTreeObserver lab$get(View v) {
+        if (v.lab$attached || v == Droid.screen) return sInstance;
+        if (v.lab$vto == null) v.lab$vto = new ViewTreeObserver();
+        return v.lab$vto;
+    }
+    static void lab$join(View v) {
+        ViewTreeObserver f = v.lab$vto; if (f == null) return; v.lab$vto = null;
+        sInstance.mLayout.addAll(f.mLayout); sInstance.mPreDraw.addAll(f.mPreDraw); sInstance.mDraw.addAll(f.mDraw);
+        f.mLayout.clear(); f.mPreDraw.clear(); f.mDraw.clear(); f.mMerged = sInstance;
+        if (!sInstance.mLayout.isEmpty() || !sInstance.mPreDraw.isEmpty()) Droid.requestLayout();
+    }
+    private ViewTreeObserver t() { return mMerged != null ? mMerged : this; }
     final List<OnGlobalLayoutListener> mLayout = new ArrayList<OnGlobalLayoutListener>();
     final List<OnPreDrawListener> mPreDraw = new ArrayList<OnPreDrawListener>();
     final List<OnDrawListener> mDraw = new ArrayList<OnDrawListener>();
     public boolean isAlive() { return true; }
-    public void addOnGlobalLayoutListener(OnGlobalLayoutListener l) { mLayout.add(l); Droid.requestLayout(); }
-    public void removeOnGlobalLayoutListener(OnGlobalLayoutListener l) { mLayout.remove(l); }
-    @Deprecated public void removeGlobalOnLayoutListener(OnGlobalLayoutListener l) { mLayout.remove(l); }
-    public void addOnPreDrawListener(OnPreDrawListener l) { mPreDraw.add(l); Droid.requestLayout(); }
-    public void removeOnPreDrawListener(OnPreDrawListener l) { mPreDraw.remove(l); }
-    public void addOnDrawListener(OnDrawListener l) { mDraw.add(l); }
-    public void removeOnDrawListener(OnDrawListener l) { mDraw.remove(l); }
+    public void addOnGlobalLayoutListener(OnGlobalLayoutListener l) { t().mLayout.add(l); Droid.requestLayout(); }
+    public void removeOnGlobalLayoutListener(OnGlobalLayoutListener l) { mLayout.remove(l); sInstance.mLayout.remove(l); }
+    @Deprecated public void removeGlobalOnLayoutListener(OnGlobalLayoutListener l) { mLayout.remove(l); sInstance.mLayout.remove(l); }
+    public void addOnPreDrawListener(OnPreDrawListener l) { t().mPreDraw.add(l); Droid.requestLayout(); }
+    public void removeOnPreDrawListener(OnPreDrawListener l) { mPreDraw.remove(l); sInstance.mPreDraw.remove(l); }
+    public void addOnDrawListener(OnDrawListener l) { t().mDraw.add(l); }
+    public void removeOnDrawListener(OnDrawListener l) { mDraw.remove(l); sInstance.mDraw.remove(l); }
     public void addOnGlobalFocusChangeListener(OnGlobalFocusChangeListener l) {}
     public void removeOnGlobalFocusChangeListener(OnGlobalFocusChangeListener l) {}
     public void addOnScrollChangedListener(OnScrollChangedListener l) {}

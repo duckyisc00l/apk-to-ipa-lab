@@ -18,9 +18,14 @@ public final class ObjectAnimator extends ValueAnimator {
     @SafeVarargs public static <T, V> ObjectAnimator ofObject(T target, Property<T, V> prop, TypeEvaluator<V> e, V... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofObject(prop, e, v)); return a; }
     public static ObjectAnimator ofObject(Object target, String prop, TypeEvaluator e, Object... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(PropertyValuesHolder.ofObject(prop, e, v)); return a; }
     public static ObjectAnimator ofPropertyValuesHolder(Object target, PropertyValuesHolder... v) { ObjectAnimator a = new ObjectAnimator(); a.mTarget = target; a.setValues(v); return a; }
-    public void setPropertyName(String n) { if (mValues != null && mValues.length > 0) mValues[0].setPropertyName(n); }
-    public void setProperty(Property p) { if (mValues != null && mValues.length > 0) mValues[0].setProperty(p); }
-    public String getPropertyName() { return mValues == null || mValues.length == 0 ? null : mValues[0].getPropertyName(); }
+    private String mPropertyName;   // as Android, kept for an animator with no values yet (Material's motion specs are just names and timings)
+    public void setPropertyName(String n) { mPropertyName = n; if (mValues != null && mValues.length > 0) mValues[0].setPropertyName(n); }
+    public void setProperty(Property p) { if (p != null) mPropertyName = p.getName(); if (mValues != null && mValues.length > 0) mValues[0].setProperty(p); }
+    public String getPropertyName() { return mValues == null || mValues.length == 0 ? mPropertyName : mValues[0].getPropertyName(); }
+    @Override public void setIntValues(int... v) { boolean fresh = mValues == null || mValues.length == 0; super.setIntValues(v); lab$named(fresh); }
+    @Override public void setFloatValues(float... v) { boolean fresh = mValues == null || mValues.length == 0; super.setFloatValues(v); lab$named(fresh); }
+    @Override public void setObjectValues(Object... v) { boolean fresh = mValues == null || mValues.length == 0; super.setObjectValues(v); lab$named(fresh); }
+    private void lab$named(boolean fresh) { if (fresh && mPropertyName != null && mValues != null && mValues.length > 0) mValues[0].setPropertyName(mPropertyName); }
     public Object getTarget() { return mTarget; }
     @Override public void setTarget(Object t) { mTarget = t; }
     public void setAutoCancel(boolean c) {}

@@ -43,6 +43,7 @@ public class AnimatorInflater {
         if (own != null) holders.add(0, own);
         ValueAnimator va = tag.equals("objectAnimator") ? new ObjectAnimator() : new ValueAnimator();
         if (!holders.isEmpty()) va.setValues(holders.toArray(new PropertyValuesHolder[0]));
+        else if (va instanceof ObjectAnimator && s(a, "propertyName") != null) ((ObjectAnimator) va).setPropertyName(s(a, "propertyName"));
         va.setDuration(l(a, "duration", 300));
         va.setStartDelay(l(a, "startOffset", 0));
         String rc = s(a, "repeatCount"); if (rc != null) va.setRepeatCount(rc.equals("infinite") ? ValueAnimator.INFINITE : (int) fl(rc));

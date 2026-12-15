@@ -127,6 +127,14 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public final void performDestroy() {
         performPause();
         if (mDestroyed) return;
+        if (!mCreated) {
+            // onCreate threw (on Android the app would have closed): its lifecycle never reached CREATED, so there is
+            // nothing to destroy, and onDestroy would only trip over the half-made state (androidx: "no event down from INITIALIZED")
+            mDestroyed = true;
+            for (Dialog d : mManagedDialogs.values()) d.dismiss();
+            ((ViewGroup) mWindow.getDecorView()).lab$attachRoot(false);
+            return;
+        }
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreDestroyed(this);
         onDestroy(); mDestroyed = true;
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityDestroyed(this);
@@ -209,6 +217,8 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public Intent getIntent() { return mIntent; }
     public void setIntent(Intent i) { mIntent = i; }
     public ComponentName getComponentName() { return new ComponentName(this, getClass()); }
+    /** as Android: the activity's own preferences file, named after the activity */
+    public android.content.SharedPreferences getPreferences(int mode) { return getSharedPreferences(getLocalClassName(), mode); }
     public String getLocalClassName() { String c = getClass().getName(), p = getPackageName(); return c.startsWith(p + ".") ? c.substring(p.length() + 1) : c; }
     public String getCallingPackage() { return mCaller == null ? null : getPackageName(); }
     public ComponentName getCallingActivity() { return mCaller == null ? null : mCaller.getComponentName(); }
