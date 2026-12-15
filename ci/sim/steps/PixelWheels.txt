@@ -1,12 +1,23 @@
-# Pixel Wheels (libGDX 1.9.14, landscape racing game).
+# Pixel Wheels (libGDX 1.9.14, landscape racing game). X and Y are landscape percentages.
 # Dec 15: the corrupt-PNG error is gone (its own translated libGDX decodes the sprites exactly, in and out of the app),
-# but only one frame was drawn: the render thread waited forever for a display-link tick the simulator never gave.
+# and the render thread no longer waits forever for a display-link tick: the main menu draws at about 30 fps.
+# Menu (batch 23): Quick Race at 50% 33%, Championship 50% 46%, Settings 50% 76%. The next screens (vehicle, then track,
+# each with a Next button at the bottom right) are guesses, with a shot after each tap.
 # axe: v1.6.0
 landscape
 wait 20
 shot 0-menu
+tap 50% 33%
+wait 5
+shot 1-after-quick-race
+tap 90% 92%
+wait 5
+shot 2-after-next
+tap 90% 92%
+wait 10
+shot 3-race-loading
+wait 10
+shot 4-race
+key up
 wait 4
-shot 1-menu-later
-tap 50% 50%
-wait 4
-shot 2-after-tap
+shot 5-driving
