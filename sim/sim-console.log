@@ -1,0 +1,44 @@
+2026-12-15 13:39:58.043 LabCheckWide[28106:77764] perf: probe on
+2026-12-15 13:39:58.203 LabCheckWide[28106:77850] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-15 13:39:58.206 LabCheckWide[28106:77850] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-15 13:39:58.211 LabCheckWide[28106:77850] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@c2a78d0)
+2026-12-15 13:39:58.212 LabCheckWide[28106:77850] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@c2a74b0)
+2026-12-15 13:39:58.249 LabCheckWide[28106:77764] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-15 13:39:58.518 LabCheckWide[28106:77764] droid: start lab.droid.check density 2.0 screen 750x1294
+2026-12-15 13:39:58.526 LabCheckWide[28106:77764] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-15 13:39:58.669 LabCheckWide[28106:77850] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-15 13:39:58.670 LabCheckWide[28106:77850] netcheck: KeyStore BKS ok (0 entries)
+2026-12-15 13:39:58.980 LabCheckWide[28106:77764] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-15 13:39:59.031 LabCheckWide[28106:77764] I/LabCheck: obb dir /Users/runner/Library/Developer/CoreSimulator/Devices/D4A45A9C-542C-41D1-95B4-4C3985FCF877/data/Containers/Data/Application/877C500F-CAB8-4F8C-9880-B27FD8FFA778/Documents/droid-data/external/Android/obb/lab.droid.check: []
+2026-12-15 13:39:59.180 LabCheckWide[28106:77764] perf: first text measure on the main thread 0 ms
+2026-12-15 13:39:59.229 LabCheckWide[28106:77867] perf: warmed the main font in 450 ms (background, from main())
+2026-12-15 13:39:59.470 LabCheckWide[28106:77850] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-15 13:39:59.662 LabCheckWide[28106:77764] perf: slow draw 301 ms in android.widget.LinearLayout#ffffffff 686x80
+2026-12-15 13:39:59.676 LabCheckWide[28106:77764] perf: flat views 14, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-15 13:39:59.677 LabCheckWide[28106:77764] perf: first frame 35672 ms after launch, 1639 ms after main()
+2026-12-15 13:39:59.677 LabCheckWide[28106:77764] perf: stall 706 ms = app code (taps, posts) 234 ms (inflating 52 ms, 1 layouts), frame pass 0 ms (measure+layout 24 ms), drawing 433 ms (35 views), other 38 ms
+2026-12-15 13:39:59.677 LabCheckWide[28106:77764] perf:   by view class (own ms x calls): TextView 23 ms (measure 21.9 x20, layout 0.0 x9, create 0.7 x5, attach 0.4 x5); LinearLayout 12 ms (measure 0.0 x14, layout 0.6 x7, create 0.5 x4, attach 11.5 x4); Button 1 ms (measure 0.3 x20, layout 0.0 x8, create 0.5 x8, attach 0.9 x8); ImageView 1 ms (measure 0.0 x2, layout 0.0 x1, create 0.4 x1, attach 0.5 x1)
+2026-12-15 13:39:59.678 LabCheckWide[28106:77764] frames: display link silent, using timers at 60 Hz
+2026-12-15 13:39:59.973 LabCheckWide[28106:77764] perf: 2 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 706.0 ms, runtime work 6 us avg, 6 us max | so far 1 s drawing, 3 stalls, 1 over 50 ms, longest 706.0 ms, work max 6 us
+2026-12-15 13:40:00.051 LabCheckWide[28106:77897] perf: audio session ready in 512 ms (off the main thread)
+2026-12-15 13:40:00.826 LabCheckWide[28106:77885] perf: warmed 13 view classes in 0 ms (background)
+2026-12-15 13:40:01.040 LabCheckWide[28106:77764] ax: check ok, 5 views hold painted text, 22 elements
+2026-12-15 13:40:01.112 LabCheckWide[28106:77886] I/LabCheck: audiotrack played 11025 of 11025 frames
+2026-12-15 13:40:01.184 LabCheckWide[28106:77886] droid: decoding audio/mpeg 44100 Hz x1 on iOS
+2026-12-15 13:40:01.184 LabCheckWide[28106:77886] I/LabCheck: mediacodec output {sample-rate=44100, channel-count=1, pcm-encoding=2, mime=audio/raw}
+2026-12-15 13:40:01.189 LabCheckWide[28106:77886] I/LabCheck: mediacodec decoded 21 mp3 frames to 23663 samples, peak 3899
+2026-12-15 13:40:01.323 LabCheckWide[28106:77764] perf: stall 198 ms = app code (taps, posts) 193 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4 ms
+2026-12-15 13:40:01.742 LabCheckWide[28106:77764] perf: text input warmed in 70 ms
+2026-12-15 13:40:01.751 LabCheckWide[28106:77764] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-15 13:40:01.954 LabCheckWide[28106:77764] I/LabCheck: mediaplayer ready, duration 250 ms
+2026-12-15 13:40:02.331 LabCheckWide[28106:77764] I/LabCheck: mediaplayer finished
+2026-12-15 13:40:04.539 LabCheckWide[28106:77867] perf: warmed fallback fonts in 2306 ms (background), each ms: 1017 489 92 20 12 87 0 8 3 23 54 21 55 5 6 0 28 0
+2026-12-15 13:40:44.071 LabCheckWide[28106:77764] perf: stall 68 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 68 ms
+2026-12-15 13:41:07.463 LabCheckWide[28106:77764] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 57 ms
+2026-12-15 13:41:22.020 LabCheckWide[28106:77764] perf: stall 63 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 63 ms
+2026-12-15 13:41:22.500 LabCheckWide[28106:77764] perf: stall 66 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 66 ms
+2026-12-15 13:41:22.838 LabCheckWide[28106:77764] perf: stall 137 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 137 ms
+2026-12-15 13:41:26.810 LabCheckWide[28106:77764] perf: stall 71 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 71 ms
+2026-12-15 13:41:28.019 LabCheckWide[28106:77764] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-15 13:41:28.169 LabCheckWide[28106:77764] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-15 13:41:29.422 LabCheckWide[28106:77764] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
