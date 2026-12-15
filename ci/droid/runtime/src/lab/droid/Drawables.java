@@ -46,7 +46,7 @@ public final class Drawables {
             String t = ref;
             String attr = null;
             for (int i = 0; i < 8 && t != null && t.startsWith("?"); i++) { attr = t.substring(t.indexOf('/') + 1).replace("?", "").replace("android:", "").replace("attr/", ""); Object o = Droid.res.themeAttr(attr); t = o == null ? null : o.toString(); }
-            if (t != null && t.startsWith("@android:drawable/")) { Drawable p = platform(t); if (p != null) return p; }
+            if (t != null && t.startsWith("@android:drawable/")) return platform(t);   // null for the rest, quietly as before: callers put their own default in
             if (t == null && attr != null) { Drawable g = Glyph.forAttr(attr); if (g != null) return g; }
             if (!ref.startsWith("@null")) Droid.missing("drawable " + ref + (t == null ? " (a theme attribute the theme doesn't set)" : " = " + t + " (not in the build)"));
             return null;
