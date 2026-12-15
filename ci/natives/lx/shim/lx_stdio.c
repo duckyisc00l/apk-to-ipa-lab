@@ -147,7 +147,7 @@ LXS(ssize_t, getline, char **l, size_t *n, void *f) { return getline(l, n, F(f))
 LXS(ssize_t, getdelim, char **l, size_t *n, int d, void *f) { return getdelim(l, n, d, F(f)); }
 LXS(FILE *, fopen, const char *p, const char *m) {
   char mm[8]; size_t j = 0; for (; *m && j < 7; m++) if (*m != 'e') mm[j++] = *m; mm[j] = 0;   // glibc/bionic "e" = O_CLOEXEC
-  FILE *f = fopen(p, mm); if (!f) lx_set_errno(); return f; }
+  char b[1024]; FILE *f = fopen(lx_path(p, b, sizeof b), mm); if (!f) lx_set_errno(); return f; }
 LXS(FILE *, fopen64, const char *p, const char *m) { return lxs_fopen(p, m); }
 LXS(FILE *, fdopen, int fd, const char *m) { FILE *f = fdopen(fd, m); if (!f) lx_set_errno(); return f; }
 LXS(FILE *, freopen, const char *p, const char *m, void *f) { return freopen(p, m, F(f)); }

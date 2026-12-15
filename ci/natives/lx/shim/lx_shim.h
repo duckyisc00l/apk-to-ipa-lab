@@ -18,3 +18,5 @@ void lx_log(int prio, const char *tag, const char *msg);
 void lx_start(void);
 void *lx_sym(const char *lib, const char *name);
 void *lxj_wrap_env(void *real);
+// Android system paths the app may open (fonts), mapped to iOS files; other paths come back as they were
+const char *lx_path(const char *p, char *buf, size_t n);

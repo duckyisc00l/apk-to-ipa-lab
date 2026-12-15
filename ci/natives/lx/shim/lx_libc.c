@@ -84,12 +84,12 @@ static int oflags_back(int d) {
   if (d & O_NONBLOCK) f |= 0x800; if (d & O_APPEND) f |= 0x400; if (d & O_CREAT) f |= 0x40;
   if (d & O_TRUNC) f |= 0x200;    if (d & O_EXCL) f |= 0x80;     return f;
 }
-int lxv_open(uint64_t *r, struct lx_va *ap) { (void)ap; int fd = open((const char *)r[0], oflags((int)r[1]), (int)r[2]); FAILS(fd); return fd; }
+int lxv_open(uint64_t *r, struct lx_va *ap) { (void)ap; char b[1024]; int fd = open(lx_path((const char *)r[0], b, sizeof b), oflags((int)r[1]), (int)r[2]); FAILS(fd); return fd; }
 int lxv_openat(uint64_t *r, struct lx_va *ap) {
   (void)ap; int dfd = (int)r[0] == -100 ? AT_FDCWD : (int)r[0];
-  int fd = openat(dfd, (const char *)r[1], oflags((int)r[2]), (int)r[3]); FAILS(fd); return fd; }
-LXS(int, __open_2, const char *p, int f) { int fd = open(p, oflags(f)); FAILS(fd); return fd; }
-LXS(int, __openat_2, int dfd, const char *p, int f) { int fd = openat(dfd == -100 ? AT_FDCWD : dfd, p, oflags(f)); FAILS(fd); return fd; }
+  char b[1024]; int fd = openat(dfd, lx_path((const char *)r[1], b, sizeof b), oflags((int)r[2]), (int)r[3]); FAILS(fd); return fd; }
+LXS(int, __open_2, const char *p, int f) { char b[1024]; int fd = open(lx_path(p, b, sizeof b), oflags(f)); FAILS(fd); return fd; }
+LXS(int, __openat_2, int dfd, const char *p, int f) { char b[1024]; int fd = openat(dfd == -100 ? AT_FDCWD : dfd, lx_path(p, b, sizeof b), oflags(f)); FAILS(fd); return fd; }
 LXS(int, creat, const char *p, mode_t m) { int fd = creat(p, m); FAILS(fd); return fd; }
 int lxv_fcntl(uint64_t *r, struct lx_va *ap) {
   (void)ap; int fd = (int)r[0], cmd = (int)r[1]; long a = (long)r[2], res;
