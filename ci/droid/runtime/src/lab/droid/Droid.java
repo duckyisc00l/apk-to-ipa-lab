@@ -39,6 +39,7 @@ public final class Droid {
      *  code is an app that gives up after an error (ACRA exits with 10 once it has caught one), so it counts as a crash. */
     public static void appExit(int code) {
         log((code != 0 ? "droid-crash: " : "droid: ") + "the app asked to quit (System.exit(" + code + ")); an iPhone app can't quit itself, so it keeps running");
+        throw new AppQuit(code);   // as Android, nothing after exit runs (Kotlin's exitProcess would otherwise throw "returned normally")
     }
     /** The app's own APK as Android apps see it: droid/base.apk when the converter kept one (apps with native code read
      *  their assets from it as a zip), otherwise the bundle folder. */
@@ -354,6 +355,7 @@ public final class Droid {
     private static final Map<String, Integer> reported = new HashMap<String, Integer>();
     private static int overlays;
     public static void report(String what, Throwable t) {
+        for (Throwable c = t; c != null; c = c.getCause()) if (c instanceof AppQuit) return;   // already logged when it asked to quit
         // the same error again (a layout that keeps failing): log it a few times, show it once, never loop
         String keyOf = what + ": " + t;
         Integer seen = reported.get(keyOf); reported.put(keyOf, seen == null ? 1 : seen + 1);
