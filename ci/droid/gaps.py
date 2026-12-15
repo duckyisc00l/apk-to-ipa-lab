@@ -136,7 +136,17 @@ def _run_url():
 
 def ios(out, g):
     def errs(f):
-        return [l.strip()[:300] for l in rd(out, f).splitlines() if re.search(r"\bERROR\b|error:", l) and "[DEBUG]" not in l][:30]
+        """compiler errors, and a Java exception that stopped MobiVM with its first frames"""
+        out_, ls = [], rd(out, f).splitlines()
+        for i, l in enumerate(ls):
+            if "[DEBUG]" in l or "phantom class" in l:
+                continue
+            if re.search(r"\bERROR\b|error:|^robovm: ", l):
+                out_.append(l.strip()[:300])
+            elif re.match(r"^[\w.$]+(Exception|Error)(: |$)", l):
+                out_.append(l.strip()[:300])
+                out_.extend("  " + x.strip()[:200] for x in ls[i + 1:i + 5] if x.lstrip().startswith("at "))
+        return list(dict.fromkeys(out_))[:30]
     sim = rd(out, "sim", "sim.md")
     simissing = counts(rd(out, "sim", "sim-console.log") + rd(out, "sim", "sim-applog.log"), "droid-missing: ")
     ipa = [f for f in _ls(os.path.join(out, "ipa")) if f.endswith(".ipa")]
