@@ -54,7 +54,7 @@ final class Lab: ObservableObject {
 
     @Published private(set) var token: String?
     @Published var login: String? { didSet { UserDefaults.standard.set(login, forKey: "login") } }
-    @Published var repo: String { didSet { UserDefaults.standard.set(repo, forKey: "repo") } }
+    @Published var repo: String { didSet { UserDefaults.standard.set(repo, forKey: "repo"); aiKey = .unknown } }
     @Published var autoDownload: Bool { didSet { UserDefaults.standard.set(autoDownload, forKey: "autoDownload") } }
     /// AI fill-in for the parts the translator can't do (native apps). Off unless turned on; the key stays in the
     /// lab's AI_API_KEY secret on GitHub, never in this app.
@@ -69,6 +69,12 @@ final class Lab: ObservableObject {
     @Published var path: [UUID] = []
     @Published var incomingFile: URL?
     @Published var keychainNote: String?
+    @Published var aiKey: AIKeyState = .unknown
+    @Published var showSettings = false
+
+    enum AIKeyState: Equatable {
+        case unknown, checking, missing, saved(Date), problem(String)
+    }
 
     private var pollTask: Task<Void, Never>?
 
@@ -161,8 +167,34 @@ final class Lab: ObservableObject {
 
     func signOut() {
         Keychain.delete()
+        aiKey = .unknown
         token = nil
         login = nil
+    }
+
+    // MARK: the person's own AI key (an Actions secret in their lab, never kept on the phone)
+
+    func checkAIKey() async {
+        guard let gh = github else { return }
+        aiKey = .checking
+        do {
+            if let d = try await gh.aiKeyUpdated() { aiKey = .saved(d) } else { aiKey = .missing }
+        } catch {
+            aiKey = .problem(error.localizedDescription)
+        }
+    }
+
+    func saveAIKey(_ key: String) async throws {
+        guard let gh = github else { return }
+        try await gh.saveAIKey(key)
+        aiKey = .saved(Date())
+        log("ai_key_saved")
+    }
+
+    func removeAIKey() async throws {
+        guard let gh = github else { return }
+        try await gh.deleteAIKey()
+        aiKey = .missing
     }
 
     // MARK: converting

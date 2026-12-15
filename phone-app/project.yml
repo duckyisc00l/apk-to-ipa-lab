@@ -1,5 +1,10 @@
 name: APKLab
 options: { bundleIdPrefix: com.duckyisc00l, deploymentTarget: { iOS: "16.0" } }
+packages:
+  # libsodium's sealed box: how GitHub wants a secret locked before it is sent (the AI key in Settings)
+  Sodium:
+    url: https://github.com/jedisct1/swift-sodium
+    exactVersion: 0.9.1
 targets:
   APKLab:
     type: application
@@ -7,6 +12,8 @@ targets:
     sources:
       - path: App
         excludes: ["Info.plist"]
+    dependencies:
+      - package: Sodium
     scheme: {}
     settings:
       base:

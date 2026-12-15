@@ -39,6 +39,14 @@ enum TestHooks {
                 return
             }
         }
+        // lock a test value with a test public key, so the check can unlock it the way GitHub does
+        if let pk = env["APKLAB_TEST_SEAL_PK"], let msg = env["APKLAB_TEST_SEAL_MSG"] {
+            lab.log("sealed=\(GitHub.seal(msg, publicKeyBase64: pk) ?? "nil")")
+        }
+        if env["APKLAB_TEST_SETTINGS"] == "1" {
+            lab.showSettings = true
+            return
+        }
         if let f = env["APKLAB_TEST_FILE"], !f.isEmpty {
             let src = Lab.documents.appendingPathComponent(f)
             if let copy = try? lab.takeFile(src) {

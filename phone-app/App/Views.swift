@@ -116,7 +116,6 @@ struct HomeView: View {
     @State private var name = ""
     @State private var picking = false
     @State private var showOptions = false
-    @State private var showSettings = false
     @State private var pickError: String?
 
     private static let types: [UTType] = {
@@ -220,7 +219,7 @@ struct HomeView: View {
         .navigationTitle("APK Lab")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                Button { lab.showSettings = true } label: { Image(systemName: "gearshape") }
                     .accessibilityLabel("Settings")
             }
         }
@@ -242,7 +241,7 @@ struct HomeView: View {
                 pickError = e.localizedDescription
             }
         }
-        .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $lab.showSettings) { SettingsView().environmentObject(lab) }
     }
 }
 
@@ -634,10 +633,117 @@ struct AIToggle: View {
                     .textInputAutocapitalization(.never)
                     .font(.callout.monospaced())
             }
+            if lab.aiOn && lab.aiKey == .missing {
+                Label("Add your AI key in Settings first, or the run can't use AI.", systemImage: "key")
+                    .font(.caption.bold()).foregroundStyle(.orange)
+            }
             Text(lab.aiOn
                  ? "For native Android apps: a model writes the parts the translator can't, using the key in the lab's AI_API_KEY secret on GitHub. The key never comes to this iPhone, and the report marks AI-written code."
                  : "Off: the conversion uses no AI at all.")
                 .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
+struct AIKeySection: View {
+    @EnvironmentObject var lab: Lab
+    @State private var key = ""
+    @State private var busy = false
+    @State private var message: String?
+    @State private var confirmRemove = false
+
+    var body: some View {
+        Section {
+            HStack {
+                Image(systemName: icon).foregroundStyle(tint)
+                Text(status).font(.subheadline)
+                Spacer()
+                if lab.aiKey == .checking { ProgressView().controlSize(.small) }
+            }
+            HStack {
+                SecureField(isSaved ? "Paste a new key to replace it" : "Paste your AI key", text: $key)
+                    .textContentType(.password)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                Button {
+                    if let s = UIPasteboard.general.string { key = s }
+                } label: { Image(systemName: "doc.on.clipboard") }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Paste")
+            }
+            Button {
+                Task { await save() }
+            } label: {
+                HStack {
+                    if busy { ProgressView().controlSize(.small) }
+                    Text(isSaved ? "Replace the key on GitHub" : "Save the key to GitHub")
+                }
+            }
+            .disabled(busy || key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
+            if isSaved {
+                Button("Remove the key", role: .destructive) { confirmRemove = true }
+            }
+        } header: {
+            Text("Your AI key")
+        } footer: {
+            Text("Locked on this iPhone with your lab's own GitHub lock, then saved as the AI_API_KEY secret in \(lab.repo). Only that lab's runs can read it, it never shows in a run, and the iPhone doesn't keep a copy. Your AI provider bills your own account.")
+        }
+        .task { if lab.aiKey == .unknown { await lab.checkAIKey() } }
+        .confirmationDialog("Remove your AI key from \(lab.repo)?", isPresented: $confirmRemove, titleVisibility: .visible) {
+            Button("Remove", role: .destructive) { Task { await remove() } }
+        } message: {
+            Text("AI fill-in won't work in that lab until you save a key again.")
+        }
+    }
+
+    private var isSaved: Bool { if case .saved = lab.aiKey { return true } else { return false } }
+
+    private var status: String {
+        switch lab.aiKey {
+        case .unknown, .checking: return "Checking \(lab.repo)…"
+        case .missing: return "No AI key saved yet"
+        case .saved(let d):
+            return d == .distantPast ? "Saved on GitHub" : "Saved on GitHub, \(d.formatted(date: .abbreviated, time: .shortened))"
+        case .problem(let e): return e
+        }
+    }
+
+    private var icon: String {
+        switch lab.aiKey {
+        case .saved: return "checkmark.seal.fill"
+        case .problem: return "exclamationmark.triangle.fill"
+        default: return "key"
+        }
+    }
+
+    private var tint: Color {
+        switch lab.aiKey {
+        case .saved: return .green
+        case .problem: return .orange
+        default: return .secondary
+        }
+    }
+
+    private func save() async {
+        busy = true
+        message = nil
+        do {
+            try await lab.saveAIKey(key)
+            key = ""
+            message = "Saved. Turn on AI fill-in when you convert to use it."
+        } catch {
+            message = error.localizedDescription
+        }
+        busy = false
+    }
+
+    private func remove() async {
+        do {
+            try await lab.removeAIKey()
+            message = "Removed from \(lab.repo)."
+        } catch {
+            message = error.localizedDescription
         }
     }
 }
@@ -672,6 +778,7 @@ struct SettingsView: View {
                 } header: {
                     Text("AI fill-in")
                 }
+                AIKeySection()
                 Section {
                     Toggle("Download the IPA when it's ready", isOn: $lab.autoDownload)
                 } footer: {
