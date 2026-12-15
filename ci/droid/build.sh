@@ -502,7 +502,7 @@ X
   if grep -q "^Usage: robovm" "$OUT/robovm-sim.log"; then
     [ $rc -eq 0 ] && { rc=1; say "Simulator build: MobiVM stopped while setting up (usage text, no app)"; }
     # every exception the JVM throws is logged (an IllegalArgumentException prints no stack trace even with -verbose)
-    JVM_OPTS="-Xlog:exceptions=info:file=$OUT/robovm-sim-exceptions.log" "$RVM/bin/robovm" -verbose -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
+    JVM_OPTS="-Xlog:exceptions=info:file=$OUT/robovm-sim-exceptions.log" "$RVM/bin/robovm" -verbose -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
     grep -vE "phantom|^\[DEBUG\]" "$OUT/robovm-sim-verbose.log" | grep -B2 -A14 -E "Exception|Error" | head -40 | tee -a "$MD"
     grep -F -A12 -e ": $(sed -n 's/^robovm: //p' "$OUT/robovm-sim.log" | head -1)>" "$OUT/robovm-sim-exceptions.log" 2>/dev/null | head -40 | tee -a "$MD"
     grep -q "^robovm: " "$OUT/robovm-sim.log" || { echo "exceptions MobiVM threw while setting up (last 3, no message given):"; grep -E "^\[.*Exception <" "$OUT/robovm-sim-exceptions.log" | grep -E "NullPointer|IllegalArgument|IllegalState|ClassCast|IndexOutOf" | tail -3; } 2>/dev/null | tee -a "$MD"
