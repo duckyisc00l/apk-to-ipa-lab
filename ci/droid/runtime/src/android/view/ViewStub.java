@@ -21,7 +21,8 @@ public final class ViewStub extends View {
         super(c, a, s, r);
         if (a instanceof Attrs) {
             Attrs at = (Attrs) a;
-            String l = at.get("layout"); if (l != null) mLayoutResource = Droid.res.refId(l);
+            String l = at.get("layout"); if (l != null && l.startsWith("?")) l = Droid.res.throughAttrs(l);   // android:layout="?errorViewLayout" (Mastodon's appkit): the theme names the layout
+            if (l != null) mLayoutResource = Droid.res.refId(l);
             String i = at.get("inflatedId"); if (i != null) mInflatedId = Droid.res.refId(i.replace("@+id/", "@id/"));
         }
         super.setVisibility(GONE);
