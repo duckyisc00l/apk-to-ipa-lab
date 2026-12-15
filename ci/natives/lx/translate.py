@@ -27,6 +27,92 @@ def page(x):
     return x & ~(PAGE - 1)
 
 
+def objdump_tool():
+    """an LLVM objdump (Linux: llvm-objdump; Mac: objdump or xcrun objdump), or None"""
+    import shutil, subprocess
+    for cmd in (["llvm-objdump"], ["objdump"], ["xcrun", "objdump"]):
+        if not shutil.which(cmd[0]):
+            continue
+        try:
+            v = subprocess.run(cmd + ["--version"], capture_output=True, text=True, timeout=30).stdout
+        except Exception:
+            continue
+        if "LLVM" in v:
+            return cmd
+    return None
+
+
+X18 = re.compile(r"\b[xw]18\b")
+
+
+def x18_uses(path, ranges):
+    """(address, mnemonic, operands) of every instruction that names x18 or w18, from an LLVM disassembly.
+    Apple's kernel clears x18 (the platform register) whenever a thread is switched out, so old Android code that
+    used it as a scratch register (GCC did) loses its value at random: each such instruction is moved to a stub
+    that keeps x18 in a per-thread slot instead."""
+    import subprocess
+    tool = objdump_tool()
+    if not tool:
+        return None
+    try:
+        out = subprocess.run(tool + ["-d", "--no-show-raw-insn", path], capture_output=True, text=True, timeout=1800).stdout
+    except Exception:
+        return None
+    res = []
+    for line in out.splitlines():
+        m = re.match(r"\s*([0-9a-f]+):\s+([a-z][\w.]*)\s*(.*)$", line)
+        if not m:
+            continue
+        ops = re.sub(r"\s*(//|;).*$", "", m.group(3)).strip()
+        if not X18.search(ops):
+            continue
+        a = int(m.group(1), 16)
+        if any(lo <= a < hi for lo, hi in ranges):
+            res.append((a, m.group(2), ops))
+    return res
+
+
+def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
+    """the stub for one x18 instruction (or the lines that replace it), or a reason it can't be done"""
+    n = lambda r: re.compile(rf"\b[xw]{r}\b")
+    used = {r for r in range(31) if n(r).search(ops + " " + " ".join(lines or []))}
+    tls = ["  mrs x17, tpidrro_el0", "  and x17, x17, #0xfffffffffffffff8", "  adrp x16, ___lx_x18off@PAGE",
+           "  ldr x16, [x16, ___lx_x18off@PAGEOFF]", "  ldr x16, [x17, x16]"]
+    if mnem in ("br", "blr", "ret", "braaz", "blraaz"):   # a jump through x18: x16/x17 are free at any call or jump
+        return [f"{lab}:"] + tls + [f"  {mnem} x16"] + ([f"  b {back}"] if mnem.startswith("bl") else [])
+    if re.match(r"sp\b|wsp\b", ops) or re.search(r"\[sp[^\]]*\]!|\[sp\],", ops):
+        return "it moves the stack pointer"
+    free = [r for r in range(9, 16) if r not in used]
+    if len(free) < 2:
+        return "no free scratch register"
+    S, T = free[0], free[1]
+    sub = lambda t: re.sub(r"\bx18\b", f"x{S}", re.sub(r"\bw18\b", f"w{S}", t))
+    load = [f"  stp x{S}, x{T}, [sp, #-128]", f"  mrs x{T}, tpidrro_el0", f"  and x{T}, x{T}, #0xfffffffffffffff8",
+            f"  adrp x{S}, ___lx_x18off@PAGE", f"  ldr x{S}, [x{S}, ___lx_x18off@PAGEOFF]", f"  add x{T}, x{T}, x{S}",
+            f"  ldr x{S}, [x{T}]"]
+    done = [f"  str x{S}, [x{T}]", f"  ldp x{S}, x{T}, [sp, #-128]"]
+    if lines is not None:   # already rewritten by an earlier pass (ADRP re-aimed, literal load)
+        return [f"{lab}:"] + load + ["  " + sub(x.strip()) for x in lines] + done + [f"  b {back}"]
+    if mnem in ("cbz", "cbnz", "tbz", "tbnz"):
+        m = re.match(r"(.*?),?\s*(?:0x)?([0-9a-f]+)\s*(<.*>)?$", ops)
+        if not m:
+            return "branch target not read"
+        tgt = int(m.group(2), 16)
+        rets.add(tgt)
+        return ([f"{lab}:"] + load + [f"  {mnem} {sub(m.group(1).rstrip(','))}, 1f"] + done + [f"  b {back}"] +
+                ["1:"] + done + [f"  b {tag}_r{tgt:x}"])
+    m = re.match(r"([xw]18),\s*(?:#)?(?:0x)?([0-9a-f]+)\s*(<.*>)?$", ops)
+    if mnem in ("adr", "adrp", "ldr", "ldrsw") and m and addr:   # pc-relative into x18: worked out from the label
+        e, w = addr(int(m.group(2), 16)), m.group(1)[0]
+        body = {"adrp": [f"  adrp x{S}, {e}@PAGE"], "adr": [f"  adrp x{S}, {e}@PAGE", f"  add x{S}, x{S}, {e}@PAGEOFF"],
+                "ldr": [f"  adrp x{S}, {e}@PAGE", f"  ldr {w}{S}, [x{S}, {e}@PAGEOFF]"],
+                "ldrsw": [f"  adrp x{S}, {e}@PAGE", f"  ldrsw x{S}, [x{S}, {e}@PAGEOFF]"]}[mnem]
+        return [f"{lab}:"] + load + body + done + [f"  b {back}"]
+    if mnem in ("adr", "adrp", "ldr", "ldrsw", "prfm") and re.search(r"#?-?0x[0-9a-f]+\s*<|^\S+,\s*(#)?0x[0-9a-f]+$", ops):
+        return "pc-relative"
+    return [f"{lab}:"] + load + [f"  {mnem} {sub(ops)}"] + done + [f"  b {back}"]
+
+
 class Lib:
     def __init__(self, idx, path):
         self.i, self.path = idx, path
@@ -272,6 +358,50 @@ def main():
                 elif w & 0xFFE0001F == 0xD4000001:
                     counts["svc"] += 1
                 k += 1
+        # x18, the platform register on Apple: kept in a per-thread slot (see x18_uses)
+        xu = x18_uses(L.path, L.exec_ranges)
+        if xu is None:
+            L.notes.append("x18 check skipped: no LLVM objdump here")
+        elif xu:
+            skipped = {}
+            for pc, mnem, ops in xu:
+                lab, back = f"L{L.tag}_x18_{pc:x}", f"{L.tag}_r{pc + 4:x}"
+                prev = patches.get(pc)
+                if prev and len(prev) == 1 and prev[0].startswith("b L"):   # a literal-load stub: rewrite that stub
+                    slab = prev[0][2:]
+                    st = next((t for t in lit_stubs if t[0] == f"{slab}:"), None)
+                    r = x18_stub(slab, back, mnem, ops, L.tag, rets, lines=st[1:-1]) if st else "stub not found"
+                    if isinstance(r, list):
+                        st[:] = r
+                        counts["x18"] = counts.get("x18", 0) + 1
+                    else:
+                        skipped[r] = skipped.get(r, 0) + 1
+                    continue
+                if pc in psize:
+                    continue
+                r = x18_stub(lab, back, mnem, ops, L.tag, rets, lines=prev, addr=L.addr)
+                if isinstance(r, str):
+                    skipped[r] = skipped.get(r, 0) + 1
+                    continue
+                lit_stubs.append(r)
+                patches[pc] = [f"b {lab}"]
+                rets.add(pc + 4)
+                counts["x18"] = counts.get("x18", 0) + 1
+            seen = {pc for pc, _, _ in xu}
+            for pc, prev in list(patches.items()):
+                if pc in seen or pc in psize or prev[0].startswith("b ") or not any(X18.search(x) for x in prev):
+                    continue
+                lab = f"L{L.tag}_x18_{pc:x}"
+                r = x18_stub(lab, f"{L.tag}_r{pc + 4:x}", "", "", L.tag, rets, lines=prev)
+                if isinstance(r, str):
+                    skipped[r] = skipped.get(r, 0) + 1
+                    continue
+                lit_stubs.append(r)
+                patches[pc] = [f"b {lab}"]
+                rets.add(pc + 4)
+                counts["x18"] = counts.get("x18", 0) + 1
+            L.notes.append(f"x18 (cleared by Apple's kernel): {counts.get('x18', 0)} instructions moved to stubs that keep it per thread"
+                           + "".join(f"; {v} left as they were ({k})" for k, v in skipped.items()))
         if counts["adr_rw"]:
             L.notes.append(f"{counts['adr_rw']} floating-point literal loads from writable data (left as is: wrong address if reached)")
         if counts["svc"]:
