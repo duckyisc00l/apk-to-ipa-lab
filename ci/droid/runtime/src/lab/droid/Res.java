@@ -470,6 +470,8 @@ public final class Res {
     }
     /** drawable name -> image path (relative to bundle), XML tree (Map), or a colour value */
     public Object drawable(String name) { return drawables.get(name); }
+    /** a drawable by its type too: a mipmap that shares a drawable's name is kept as "mipmap/<name>" */
+    public Object drawable(String type, String name) { if ("mipmap".equals(type)) { Object m = drawables.get("mipmap/" + name); if (m != null) return m; } return drawables.get(name); }
 
     @SuppressWarnings("unchecked")
     public Map<String, Object> layout(int id) {

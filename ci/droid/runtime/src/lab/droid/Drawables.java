@@ -56,7 +56,7 @@ public final class Drawables {
         if (s.startsWith("@") && s.contains("/")) {
             String type = s.substring(s.startsWith("@+") ? 2 : 1, s.indexOf('/')), name = s.substring(s.indexOf('/') + 1);
             if (type.contains(":")) type = type.substring(type.indexOf(':') + 1);
-            Object e = Droid.res.drawable(name);
+            Object e = Droid.res.drawable(type, name);
             if (e != null) return fromEntry(e);
             if (type.equals("color")) return new ColorDrawable(Droid.res.colorOf(s));
             if (s.startsWith("@android:")) return platform(s);

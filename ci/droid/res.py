@@ -180,6 +180,16 @@ class Builder:
         self.best[key] = rank
         self.id_for(t, name)
         ext = os.path.splitext(path)[1].lower()
+        # a drawable and a mipmap of the same name are two resources (RadioDroid's drawable/ic_launcher.png beside its
+        # adaptive mipmap one): the drawable keeps the bare name, and the mipmap then answers as "mipmap/<name>"
+        dkey = name
+        if t in ("drawable", "mipmap"):
+            owner = self.__dict__.setdefault("_dtype", {})
+            if t == "mipmap" and owner.get(name) == "drawable": dkey = "mipmap/" + name
+            elif t == "drawable" and owner.get(name) == "mipmap":
+                if name in self.drawables: self.drawables["mipmap/" + name] = self.drawables[name]
+                owner[name] = "drawable"
+            else: owner[name] = t
         if t == "layout":
             self.layouts[name] = tree(ET.parse(path).getroot()); self.walk_ids(self.layouts[name])
         elif t in ("drawable", "mipmap", "color") and ext == ".xml":
@@ -187,12 +197,12 @@ class Builder:
             if tr["tag"] in ("vector", "animated-vector"):
                 png = self.vector_png(t, name, path, tr)
                 ttint = getattr(self, "_vector_tint", None)
-                self.drawables[name] = ({"file": png, "d": 3, "vector": True, "tree": self.vector_tree(t, name, tr), **({"animated": True} if tr["tag"] == "animated-vector" else {}), **({"tint": ttint, "tintDefault": self.resolve_color(ttint) or "#de000000"} if ttint else {})}) if png else tr
+                self.drawables[dkey] = ({"file": png, "d": 3, "vector": True, "tree": self.vector_tree(t, name, tr), **({"animated": True} if tr["tag"] == "animated-vector" else {}), **({"tint": ttint, "tintDefault": self.resolve_color(ttint) or "#de000000"} if ttint else {})}) if png else tr
             else:
-                self.drawables[name] = tr
+                self.drawables[dkey] = tr
         elif t in ("drawable", "mipmap") and ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
             rel = self.copy(path, f"res/{t}/{name}{'.png' if path.endswith('.9.png') else ext}", ninepatch=path.endswith(".9.png"))
-            self.drawables[name] = {"file": rel, "d": dens if dens else 1}
+            self.drawables[dkey] = {"file": rel, "d": dens if dens else 1}
         elif t in ("menu", "anim", "animator", "xml", "interpolator", "transition", "navigation", "font") and ext == ".xml":
             try: tr = tree(ET.parse(path).getroot()); self.walk_ids(tr); self.xml[f"{t}/{name}"] = tr
             except ET.ParseError: self.files[f"{t}/{name}"] = self.copy(path, f"res/{t}/{os.path.basename(path)}")

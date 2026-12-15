@@ -157,7 +157,7 @@ public class Resources {
         String[] n = Droid.res.name(id);
         if (n == null) throw new NotFoundException(what + " #0x" + Integer.toHexString(id));
         Object t = n[0].equals("layout") ? Droid.res.layouts.get(n[1]) : Droid.res.xml.get(n[0] + "/" + n[1]);
-        if (t == null && (n[0].equals("drawable") || n[0].equals("color") || n[0].equals("mipmap"))) t = Droid.res.drawable(n[1]);
+        if (t == null && (n[0].equals("drawable") || n[0].equals("color") || n[0].equals("mipmap"))) t = Droid.res.drawable(n[0], n[1]);
         // a vector drawn to a picture at build time: its own XML, for code that parses it (Compose vectorResource)
         if (t instanceof java.util.Map && ((java.util.Map<?, ?>) t).get("tag") == null && ((java.util.Map<?, ?>) t).get("tree") != null) t = Droid.res.vectorTree(t);
         if (t == null && n[0].equals("color")) {

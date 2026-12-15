@@ -13,7 +13,7 @@ o = act.get("orientation", "")
 orient = {"1": "portrait", "7": "portrait", "9": "portrait", "12": "portrait", "0": "landscape", "6": "landscape", "8": "landscape", "11": "landscape"}.get(o, "any")
 # res.py draws the home screen icon (adaptive, vector or bitmap) into lab-appicon.png; older bundles: the icon's own file
 icon = (m.get("icon") or "").split("/")[-1]
-dr = d["drawables"].get(icon) if icon else None
+dr = (d["drawables"].get("mipmap/" + icon) if "mipmap/" in (m.get("icon") or "") else None) or (d["drawables"].get(icon) if icon else None)
 f = m.get("appIcon") or (dr.get("file", "-") if isinstance(dr, dict) else "-")
 perms = set(m.get("permissions") or [])
 # what iOS must be told before the app may ask: camera, microphone (the Info.plist usage strings)
