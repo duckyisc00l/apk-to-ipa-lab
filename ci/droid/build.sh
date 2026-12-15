@@ -90,7 +90,12 @@ with zipfile.ZipFile(src) as z:
         os.makedirs(os.path.dirname(t), exist_ok=True)
         with open(t, "wb") as w: w.write(z.read(i))
         n += 1
-if n: print(f"assets: {n} files apktool left out, taken from the APK")
+    names = [i.filename for i in z.infolist() if i.filename.startswith("assets/") and not i.filename.endswith("/")]
+dots = [f for f in names if any(p.startswith(".") for p in f.split("/")[1:])]
+print(f"assets: {len(names)} files in the APK, {len(dots)} under names that start with a dot"
+      + (f" (e.g. {dots[0]})" if dots else "") + (f", {n} apktool left out, taken from the APK" if n else ""))
+pck = [f for f in z.namelist() if f.endswith((".pck", ".scn", ".remap"))][:3]
+if pck: print("  game data files: " + ", ".join(pck))
 PYAS
   # apps with native code often read their own APK as a zip (SDL, game engines: assets by path inside it), so keep a
   # copy as droid/base.apk, without its libraries and Java (both are already in the app another way)
