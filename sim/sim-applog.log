@@ -1,0 +1,936 @@
+2026-12-15 00:25:23.032 Df OpenCamW[9166:7d1f] [com.apple.xpc:connection] [0x10a2eb160] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-15 00:25:23.406 Df OpenCamW[9166:7d1f] perf: probe on
+2026-12-15 00:25:23.528 Df OpenCamW[9166:7d47] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-15 00:25:23.528 Df OpenCamW[9166:7d1f] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-15 00:25:23.530 Df OpenCamW[9166:7d47] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-15 00:25:23.530 Df OpenCamW[9166:7d47] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x10a2f0360>
+2026-12-15 00:25:23.532 Df OpenCamW[9166:7d47] [com.apple.runningboard:connection] Initializing connection
+2026-12-15 00:25:23.540 Df OpenCamW[9166:7d47] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-15 00:25:23.542 Df OpenCamW[9166:7d47] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-15 00:25:23.542 Df OpenCamW[9166:7d47] [com.apple.xpc:connection] [0x10a2e43f0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-15 00:25:23.543 Df OpenCamW[9166:7d4e] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-15 00:25:23.551 Df OpenCamW[9166:7d4e] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-15 00:25:23.552 Df OpenCamW[9166:7d4e] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.opencamw((null))>
+2026-12-15 00:25:23.553 Df OpenCamW[9166:7d1f] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-15 00:25:23.557 Df OpenCamW[9166:7d1f] [com.apple.xpc:connection] [0x10aa0c280] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-15 00:25:23.559 Df OpenCamW[9166:7d47] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10a2f0360>
+2026-12-15 00:25:23.579 Df OpenCamW[9166:7d47] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10a8e84c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 635 (elapsed = 0).
+2026-12-15 00:25:23.579 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-15 00:25:23.581 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-15 00:25:23.582 A  OpenCamW[9166:7d4e] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:25:23.584 Df OpenCamW[9166:7d1f] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-15 00:25:23.587 Df OpenCamW[9166:7d1f] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-15 00:25:23.596 Df OpenCamW[9166:7d1f] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-15 00:25:23.598 Df OpenCamW[9166:7d1f] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x10a9dca20; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-15 00:25:23.598 Df OpenCamW[9166:7d1f] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10a9d81e0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-15 00:25:23.598 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-15 00:25:23.599 Df OpenCamW[9166:7d1f] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10a9d81e0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-15 00:25:23.599 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-15 00:25:23.600 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-15 00:25:23.600 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-15 00:25:23.601 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-15 00:25:23.609 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-15 00:25:23.613 Df OpenCamW[9166:7d1f] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x10a9dd140>
+2026-12-15 00:25:23.615 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-15 00:25:23.627 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-15 00:25:23.647 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-15 00:25:23.648 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-15 00:25:23.667 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-15 00:25:23.667 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-15 00:25:23.668 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-15 00:25:23.668 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-15 00:25:23.675 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-15 00:25:23.676 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-15 00:25:23.682 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-15 00:25:23.686 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-15 00:25:23.686 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-15 00:25:23.694 Df OpenCamW[9166:7d1f] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10aa0c500> for initial
+2026-12-15 00:25:23.695 Df OpenCamW[9166:7d1f] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10aa0c500> for CADisplay KVO
+2026-12-15 00:25:23.696 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-15 00:25:23.698 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-15 00:25:23.698 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-15 00:25:23.700 Df OpenCamW[9166:7d47] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-15 00:25:23.707 Df OpenCamW[9166:7d54] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-15 00:25:23.707 Df OpenCamW[9166:7d1f] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-15 00:25:23.709 Df OpenCamW[9166:7d1f] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-15 00:25:23.710 Df OpenCamW[9166:7d54] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-15 00:25:23.750 A  OpenCamW[9166:7d4f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-15 00:25:23.761 Df OpenCamW[9166:7d54] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-15 00:25:23.761 Df OpenCamW[9166:7d54] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-15 00:25:23.762 Df OpenCamW[9166:7d54] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-15 00:25:23.763 Df OpenCamW[9166:7d1f] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-15 00:25:23.763 Df OpenCamW[9166:7d1f] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:25:23.763 Df OpenCamW[9166:7d1f] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:25:23.764 Df OpenCamW[9166:7d1f] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-15 00:25:23.765 Df OpenCamW[9166:7d1f] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-15 00:25:23.768 Df OpenCamW[9166:7d1f] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-15 00:25:23.772 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-15 00:25:23.773 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x10a2f0360>
+2026-12-15 00:25:23.773 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10a2f0360>
+2026-12-15 00:25:23.773 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10aae89c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 635 (elapsed = 0).
+2026-12-15 00:25:23.774 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-15 00:25:23.775 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.775 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.776 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.777 Df OpenCamW[9166:7d1f] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x10aae4e70>; with scene: <UIWindowScene: 0x10a2f6e40>
+2026-12-15 00:25:23.777 Df OpenCamW[9166:7d1f] [com.apple.BacklightServices:scenes] 0x10aab9170 setDelegate:<0x10aab9770 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.opencamw-default
+2026-12-15 00:25:23.778 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.778 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDeferring] [0x10aae5030] Initialized with scene: <UIWindowScene: 0x10a2f6e40>; behavior: <_UIEventDeferringBehavior_iOS: 0x10a9df700>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-15 00:25:23.778 Df OpenCamW[9166:7d1f] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-15 00:25:23.778 Df OpenCamW[9166:7d1f] [com.apple.xpc:connection] [0x10aa0cdc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-15 00:25:23.781 Df OpenCamW[9166:7d1f] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10a886940; process scope; status: target> was:none
+2026-12-15 00:25:23.781 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-15 00:25:23.781 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10a2f6e40; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.opencamw-default
+2026-12-15 00:25:23.782 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDeferring] [0x10aae5030] Scene target of event deferring environments did update: scene: 0x10a2f6e40; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-15 00:25:23.782 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10a2f6e40; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.opencamw-default
+2026-12-15 00:25:23.782 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10aab99e0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-15 00:25:23.782 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-15 00:25:23.782 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10a2f6e40; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10a2f6e40: Window scene became target of keyboard environment
+2026-12-15 00:25:23.782 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.783 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.784 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.785 F  OpenCamW[9166:7d1f] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-15 00:25:23.785 A  OpenCamW[9166:7d1f] (libsystem_trace.dylib) Activity for state dumps
+2026-12-15 00:25:23.786 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:23.791 Df OpenCamW[9166:7d1f] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.opencamw-default  persistentID: 4D8D26A8-A960-4132-8994-08199039FC2E
+2026-12-15 00:25:23.792 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-15 00:25:23.793 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-15 00:25:23.793 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-15 00:25:23.795 Df OpenCamW[9166:7d1f] [com.apple.xpc:connection] [0x10aa0d540] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-15 00:25:23.796 Df OpenCamW[9166:7d1f] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-15 00:25:23.818 Df OpenCamW[9166:7d58] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-15 00:25:24.293 Df OpenCamW[9166:7d58] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-15 00:25:24.294 Df OpenCamW[9166:7d58] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x10aae89c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 635 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-15 00:25:24.294 Df OpenCamW[9166:7d58] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10a2f0360> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x10aae89c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 635 (elapsed = 0))
+2026-12-15 00:25:24.365 Df OpenCamW[9166:7d1f] droid: start net.sourceforge.opencamera density 3.0 screen 1206x2334
+2026-12-15 00:25:24.403 Df OpenCamW[9166:7d1f] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-15 00:25:24.420 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E) Scene updated orientation preferences: none -> ( Pu Ll Lr )
+2026-12-15 00:25:24.449 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-15 00:25:24.449 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10a2f6e40: Window became key in scene: UIWindow: 0x10aa24000; contextId: 0xEEB6A930: reason: UIWindowScene: 0x10a2f6e40: Window requested to become key in scene: 0x10aa24000
+2026-12-15 00:25:24.449 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10a2f6e40; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10aa24000; reason: UIWindowScene: 0x10a2f6e40: Window requested to become key in scene: 0x10aa24000
+2026-12-15 00:25:24.450 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10aa24000; contextId: 0xEEB6A930; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.opencamw-default
+2026-12-15 00:25:24.450 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDeferring] [0x10aae5030] Begin local event deferring requested for token: 0x10a885c80; environments: 1; reason: UIWindowScene: 0x10a2f6e40: Begin event deferring in keyboardFocus for window: 0x10aa24000
+2026-12-15 00:25:24.451 Df OpenCamW[9166:7d58] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-15 00:25:24.457 Df OpenCamW[9166:7d53] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10a886940; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.opencamw-default; status: ancestor> was:target
+2026-12-15 00:25:24.457 Df OpenCamW[9166:7d1f] [com.apple.UserNotifications:Connections] [com.duckyisc00l.opencamw] Creating a user notification center
+2026-12-15 00:25:24.459 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-15 00:25:24.461 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-15 00:25:24.461 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-15 00:25:24.462 Df OpenCamW[9166:7d1f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-15 00:25:24.465 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:24.465 Df OpenCamW[9166:7d58] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-15 00:25:24.467 Df OpenCamW[9166:7d58] [com.apple.xpc:session] [0x10aa494f0] Session created.
+2026-12-15 00:25:24.469 Df OpenCamW[9166:7d58] [com.apple.xpc:session] [0x10aa494f0] Session created from connection [0x10abc4000]
+2026-12-15 00:25:24.469 Df OpenCamW[9166:7d58] [com.apple.xpc:connection] [0x10abc4000] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-15 00:25:24.472 Df OpenCamW[9166:7d58] [com.apple.xpc:session] [0x10aa494f0] Session activated
+2026-12-15 00:25:24.518 Df OpenCamW[9166:7d1f] [com.apple.xpc:connection] [0x10abc4500] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-15 00:25:24.536 A  OpenCamW[9166:7d53] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:25:24.552 Df OpenCamW[9166:7d1f] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [67D29F43-55CD-4459-A030-FD721D3026BD] (reporting strategy default)>
+2026-12-15 00:25:24.552 Df OpenCamW[9166:7d1f] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [042FBB16-1665-4D24-8A82-7EBCA7B4450C] (reporting strategy default)>
+2026-12-15 00:25:24.552 Df OpenCamW[9166:7d1f] [com.apple.network:activity] Set activity <nw_activity 50:1 [67D29F43-55CD-4459-A030-FD721D3026BD] (reporting strategy default)> as the global parent
+2026-12-15 00:25:24.552 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-15 00:25:24.552 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10a8e84c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 635 (elapsed = 1), _expireHandler: (null)
+2026-12-15 00:25:24.553 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10a2f0360> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10a8e84c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 635 (elapsed = 1))
+2026-12-15 00:25:24.553 Df OpenCamW[9166:7d1f] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x10a2f0360> for task identifier: 1
+2026-12-15 00:25:24.554 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-15 00:25:24.554 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-15 00:25:24.554 Df OpenCamW[9166:7d1f] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-15 00:25:24.555 Df OpenCamW[9166:7d1f] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.opencamw-default  persistentID: 4D8D26A8-A960-4132-8994-08199039FC2E
+2026-12-15 00:25:24.556 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:24.557 Sd OpenCamW[9166:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-15 00:25:24.557 Df OpenCamW[9166:7d1f] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-15 00:25:24.568 Df OpenCamW[9166:7d1f] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-15 00:25:24.640 Df OpenCamW[9166:7d1f] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-15 00:25:24.649 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900d8 -> switch_camera.png
+2026-12-15 00:25:24.651 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900d9 -> baseline_add_a_photo_white_48.png
+2026-12-15 00:25:24.651 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900a8 -> ic_pause_circle_outline_white_48dp.png
+2026-12-15 00:25:24.652 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09004e -> baseline_close_white_48.png
+2026-12-15 00:25:24.652 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900da -> take_video.png
+2026-12-15 00:25:24.654 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09007d -> baseline_photo_library_white_48.png
+2026-12-15 00:25:24.655 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900c5 -> settings.png
+2026-12-15 00:25:24.657 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900a9 -> popup.png
+2026-12-15 00:25:24.658 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09006d -> ic_exposure_white_48dp.png
+2026-12-15 00:25:24.659 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09006f -> exposure_unlocked.png
+2026-12-15 00:25:24.660 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f090101 -> white_balance_unlocked.png
+2026-12-15 00:25:24.661 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09005f -> raw_off_icon.png
+2026-12-15 00:25:24.662 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900d5 -> ic_gps_fixed_white_48dp.png
+2026-12-15 00:25:24.663 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900ef -> baseline_text_fields_white_48.png
+2026-12-15 00:25:24.664 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900d2 -> ic_text_format_white_48dp.png
+2026-12-15 00:25:24.665 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f090079 -> key_visualizer.png
+2026-12-15 00:25:24.665 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f090045 -> auto_stabilise_icon.png
+2026-12-15 00:25:24.666 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09005d -> flash_off.png
+2026-12-15 00:25:24.666 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f090074 -> ic_face_white_48dp.png
+2026-12-15 00:25:24.667 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f090044 -> ic_mic_white_48dp.png
+2026-12-15 00:25:24.667 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09005e -> mobile_unlock_48px.png
+2026-12-15 00:25:24.667 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900ae -> motion_photos_on_48px.png
+2026-12-15 00:25:24.668 Df OpenCamW[9166:7d1f] perf: image AppCompatImageView#7f09008e -> baseline_bluetooth_white_48.png
+2026-12-15 00:25:24.668 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900f7 -> baseline_delete_white_48.png
+2026-12-15 00:25:24.668 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900c6 -> share.png
+2026-12-15 00:25:24.669 Df OpenCamW[9166:7d1f] perf: image AppCompatImageView#7f090070 -> ic_exposure_white_48dp.png
+2026-12-15 00:25:24.674 Df OpenCamW[9166:7d1f] perf: image AppCompatImageView#7f09008b -> iso_icon.png
+2026-12-15 00:25:24.674 Df OpenCamW[9166:7d1f] perf: image AppCompatImageView#7f090071 -> baseline_shutter_speed_white_48.png
+2026-12-15 00:25:24.675 Df OpenCamW[9166:7d1f] perf: image AppCompatImageView#7f090102 -> ic_colorize_white_48dp.png
+2026-12-15 00:25:24.770 E  OpenCamW[9166:7d6f] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x10f04d5c0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-15 00:25:24.772 A  OpenCamW[9166:7d6f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-15 00:25:24.836 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke_2: camera-history/unknown/preferred-camera-history changed... newDownplayUserPreferredCameraOverrideHistory = F (based on camera-history/unknown/preferred-camera-history), new user preferred camera history (null)
+2026-12-15 00:25:24.837 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: dispatching async to preferred camera property refresh queue
+2026-12-15 00:25:24.838 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _cameraHistoryDispatchQueue]_block_invoke: using main queue for refreshing camera properties
+2026-12-15 00:25:24.838 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: async dispatch to preferred camera property refresh queue returned
+2026-12-15 00:25:24.839 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: change handler for camera-history/unknown/preferred-camera-history returning
+2026-12-15 00:25:24.839 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: camera-history/override/preferred-camera-history changed... newDownplayUserPreferredCameraOverrideHistory = F (based on camera-history/unknown/preferred-camera-history), new user preferred camera override history (null)
+2026-12-15 00:25:24.839 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: dispatching async to preferred camera property refresh queue
+2026-12-15 00:25:24.840 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: async dispatch to preferred camera property refresh queue returned
+2026-12-15 00:25:24.840 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: change handler for camera-history/override/preferred-camera-history returning
+2026-12-15 00:25:24.840 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: camera-history/system-wide/streaming-camera-history changed... new streaming camera history (null)
+2026-12-15 00:25:24.841 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: dispatching async to preferred camera property refresh queue
+2026-12-15 00:25:24.843 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: async dispatch to preferred camera property refresh queue returned
+2026-12-15 00:25:24.843 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: change handler for camera-history/system-wide/streaming-camera-history returning
+2026-12-15 00:25:24.844 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke: doing deferred dispatch async to preferred camera property refresh queue
+2026-12-15 00:25:24.844 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _setUpCameraHistoryOnce]_block_invoke_2: deferred async dispatch to preferred camera property refresh queue returned
+2026-12-15 00:25:24.849 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureDevice >>>> +[AVCaptureDevice _listEligibleEffects]_block_invoke: App with preferencesDomain 'unknown' bundle 'com.duckyisc00l.opencamw' is NOT eligible for NSCameraBackgroundReplacementEnabled effects
+2026-12-15 00:25:24.850 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureDevice >>>> +[AVCaptureDevice _listEligibleEffects]_block_invoke: App with preferencesDomain 'unknown' bundle 'com.duckyisc00l.opencamw' is NOT eligible for NSCameraPortraitEffectEnabled effects
+2026-12-15 00:25:24.850 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureDevice >>>> +[AVCaptureDevice _listEligibleEffects]_block_invoke: App with preferencesDomain 'unknown' bundle 'com.duckyisc00l.opencamw' is NOT eligible for NSCameraStudioLightEnabled effects
+2026-12-15 00:25:24.850 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureDevice >>>> +[AVCaptureDevice _listEligibleEffects]_block_invoke: App with preferencesDomain 'unknown' bundle 'com.duckyisc00l.opencamw' is NOT eligible for NSCameraReactionEffectsEnabled effects
+2026-12-15 00:25:24.851 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureDevice >>>> +[AVCaptureDevice reactionEffectGesturesEnabledDefault]_block_invoke: Using default from system 0
+2026-12-15 00:25:24.851 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureDevice >>>> +[AVCaptureDevice setUpReactionEffectsStateOnce]_block_invoke: Suppressed gestures 1 : enabled 0 have shown 0
+2026-12-15 00:25:24.853 E  OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-15 00:25:24.854 E  OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-15 00:25:24.854 E  OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-15 00:25:24.854 E  OpenCamW[9166:7d1f] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-15 00:25:24.855 E  OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-15 00:25:24.855 E  OpenCamW[9166:7d1f] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-15 00:25:24.855 E  OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+2026-12-15 00:25:24.855 E  OpenCamW[9166:7d1f] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:601
+2026-12-15 00:25:24.856 E  OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-15 00:25:24.856 E  OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-15 00:25:24.866 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureDevice >>>> _registerVideoDevicesOnce: Did not find front wide camera. registeredVideoDevices: (
+    "<AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>"
+)
+2026-12-15 00:25:24.965 Df OpenCamW[9166:7d1f] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-15 00:25:25.051 Df OpenCamW[9166:7d4d] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-15 00:25:25.063 Df OpenCamW[9166:7d4d] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-15 00:25:25.070 Df OpenCamW[9166:7d4d] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@bc8e960)
+2026-12-15 00:25:25.071 Df OpenCamW[9166:7d4d] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@bc8e1e0)
+2026-12-15 00:25:25.098 Df OpenCamW[9166:7d4e] [com.apple.xpc:connection] [0x10abc7200] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-15 00:25:25.260 Df OpenCamW[9166:7d1f] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-15 00:25:25.268 E  OpenCamW[9166:7d1f] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x10f169700> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-15 00:25:25.306 Df OpenCamW[9166:7d63] perf: main thread busy 714 ms, at: AVAudioSession.$m$setCategory$error$ < AVAudioSession.setCategory < AVAudioSession.setCategory:282 < IosAudio.session:31 < IosAudio$IPlayer.<init>:320 < IosAudio.openPlayer:50 < SoundPool.load:67 < SoundPool.load:51 < SoundPoolManager.loadSound < MainActivity.onResume < Activity.performResume:104 < Activity.performCreate:88 < Droid$10.run:176 < Droid.guard:320 < Droid.create:160 < Droid$9.run:154 < IosBackend.guard:119 < IosBackend$1.run:44 < RunnableAsObjCBlockMarshaler.invoked:136 < UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:25:25.372 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:111   Set volume on device 86 to 0.60
+2026-12-15 00:25:25.372 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:111   Set volume on device 86 to 0.60
+2026-12-15 00:25:25.377 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-15 00:25:25.414 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 110
+2026-12-15 00:25:25.414 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:1008  PrimarySessionActiveWithInputEnabled 0 -> 0
+2026-12-15 00:25:25.441 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<< URLAsset >>> FigAssetCreateWithURL: Called for asset 0x10f14de80 by client [], url [0x10a917600] <file // redacted-DV0BPR // ???> createFlags 0x8 optionsDict <redacted>
+2026-12-15 00:25:25.443 Df OpenCamW[9166:7d1f] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder with URL <0x10f0b59e0>: 1797294325 URLAsset withURL 9166:OpenCamW  4261609371238891667
+2026-12-15 00:25:25.452 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLLoaderCreate: newLoader: 0x10f083e20
+2026-12-15 00:25:25.452 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.customurl.cfurlconnection.0x10f0aa280 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:25:25.452 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x10f083e40: handler: 0x10f0aa280 priority: 100
+2026-12-15 00:25:25.452 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.authkeychain.0x10f0aa300 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:25:25.452 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x10f083e40: handler: 0x10f0aa300 priority: 800
+2026-12-15 00:25:25.453 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVReadWriteDispatchQueue >>>> usesSerialQueue_block_invoke: Using read/write queue
+2026-12-15 00:25:25.479 Df OpenCamW[9166:7d1f] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-15 00:25:25.479 Df OpenCamW[9166:7d1f] [com.apple.xpc:connection] [0x10abc7700] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-15 00:25:25.481 Df OpenCamW[9166:7d1f] [com.apple.runningboard:process] Hit the server for a process handle 5d86f4c000023ce that resolved to: [app<com.duckyisc00l.opencamw((null))>:9166]
+2026-12-15 00:25:25.481 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke_2: currentItem KVO: P/UI will willChange AVPlayer.currentItem
+2026-12-15 00:25:25.482 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/UI did willChange AVPlayer.currentItem
+2026-12-15 00:25:25.482 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _setCurrentItem:]: currentItem KVO: P/UI updating current item from (null) to I/ALB.01
+2026-12-15 00:25:25.482 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: P/UI setting timeControlStatus=0, reasonForWaitingToPlay=(null)
+2026-12-15 00:25:25.484 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/UI will didChange AVPlayer.currentItem
+2026-12-15 00:25:25.484 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/UI did didChange AVPlayer.currentItem
+2026-12-15 00:25:25.484 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader loadValuesAsynchronouslyForKeys:keysForCollectionKeys:completionHandler:]: called (self: 0x10aae4ee0, keys: (
+    streaming
+), keysForCollectionKeys: (null), handler: non-nil)
+2026-12-15 00:25:25.484 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader loadValuesAsynchronouslyForKeys:keysForCollectionKeys:completionHandler:]: Calling FigAssetLoadValuesAsyncForProperties for properties (
+    "assetProperty_AssetType"
+)
+2026-12-15 00:25:25.484 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader loadValuesAsynchronouslyForKeys:keysForCollectionKeys:completionHandler:]: Batch 0x10a9dfb20: asset batch ID = 1 (err=0, alreadyLoaded=0)
+2026-12-15 00:25:25.486 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<< URLAsset >>> FigAssetCreateWithURL: Called for asset 0x10f14e400 by client [], url [0x10a916a60] <file // redacted-COTTFJ // ???> createFlags 0x8 optionsDict <redacted>
+2026-12-15 00:25:25.486 Df OpenCamW[9166:7d1f] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder with URL <0x10f0b5ec0>: 1797294325 URLAsset withURL 9166:OpenCamW  2521046783290207439
+2026-12-15 00:25:25.486 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLLoaderCreate: newLoader: 0x10f1981c0
+2026-12-15 00:25:25.486 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.customurl.cfurlconnection.0x10f0aae80 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:25:25.486 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x10f1981e0: handler: 0x10f0aae80 priority: 100
+2026-12-15 00:25:25.486 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.authkeychain.0x10f0aaf00 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:25:25.486 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x10f1981e0: handler: 0x10f0aaf00 priority: 800
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke_2: currentItem KVO: P/AE will willChange AVPlayer.currentItem
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/AE did willChange AVPlayer.currentItem
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _setCurrentItem:]: currentItem KVO: P/AE updating current item from (null) to I/GYR.01
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: P/AE setting timeControlStatus=0, reasonForWaitingToPlay=(null)
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/AE will didChange AVPlayer.currentItem
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/AE did didChange AVPlayer.currentItem
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader loadValuesAsynchronouslyForKeys:keysForCollectionKeys:completionHandler:]: called (self: 0x10aae6300, keys: (
+    streaming
+), keysForCollectionKeys: (null), handler: non-nil)
+2026-12-15 00:25:25.487 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader loadValuesAsynchronouslyForKeys:keysForCollectionKeys:completionHandler:]: Calling FigAssetLoadValuesAsyncForProperties for properties (
+    "assetProperty_AssetType"
+)
+2026-12-15 00:25:25.488 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader loadValuesAsynchronouslyForKeys:keysForCollectionKeys:completionHandler:]: Batch 0x10f1ac160: asset batch ID = 1 (err=0, alreadyLoaded=0)
+2026-12-15 00:25:25.493 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification: Received kFigAssetNotification_BatchPropertyLoadComplete (payload: {
+    "assetPayload_BatchID" = 1;
+})
+2026-12-15 00:25:25.494 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification_block_invoke: Batch 0x10a9dfb20: Marking asset batch ID 1 as complete
+2026-12-15 00:25:25.494 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader _invokeCompletionHandlerForLoadingBatches:]: Batch 0x10a9dfb20: dispatching completion handler
+2026-12-15 00:25:25.494 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification: Received kFigAssetNotification_BatchPropertyLoadComplete (payload: {
+    "assetPayload_BatchID" = 1;
+})
+2026-12-15 00:25:25.494 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification_block_invoke: Batch 0x10f1ac160: Marking asset batch ID 1 as complete
+2026-12-15 00:25:25.494 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader _invokeCompletionHandlerForLoadingBatches:]: Batch 0x10f1ac160: dispatching completion handler
+2026-12-15 00:25:25.499 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> FigPlayerSurrogateCreateWithOptions: new player 0x10f16c900 P/AE
+2026-12-15 00:25:25.499 Df OpenCamW[9166:7dae] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> FigPlayerSurrogateCreateWithOptions: new player 0x10f16c840 P/UI
+2026-12-15 00:25:25.512 Df OpenCamW[9166:7da9] perf: media query images/media 0 rows in 10 ms
+2026-12-15 00:25:25.700 Df OpenCamW[9166:7da9] perf: media query images/media 0 rows in 187 ms
+2026-12-15 00:25:25.719 Df OpenCamW[9166:7da9] perf: media query video/media 0 rows in 6 ms
+2026-12-15 00:25:25.725 Df OpenCamW[9166:7da9] perf: media query video/media 0 rows in 0 ms
+2026-12-15 00:25:25.732 Df OpenCamW[9166:7d5a] perf: warmed the main font in 1854 ms (background)
+2026-12-15 00:25:25.733 Df OpenCamW[9166:7d4d] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-15 00:25:25.733 Df OpenCamW[9166:7d4d] netcheck: KeyStore BKS ok (0 entries)
+2026-12-15 00:25:25.821 Df OpenCamW[9166:7d1f] frames: display link silent, using timers at 60 Hz
+2026-12-15 00:25:25.821 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDeferring] [0x10aae5030] Scene target of event deferring environments did update: scene: 0x10a2f6e40; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-15 00:25:25.821 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10a2f6e40; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.opencamw-default
+2026-12-15 00:25:25.861 Df OpenCamW[9166:7db7] av: camera 0 opened (test pattern, no camera here)
+2026-12-15 00:25:25.956 Df OpenCamW[9166:7d1f] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-15 00:25:25.976 Df OpenCamW[9166:7d63] perf: main thread busy 1416 ms, at: UIImage.$m$imageWithContentsOfFile$ < UIImage.getImageWithContentsOfFile < UIImage.getImage:659 < IosBackend.image:172 < IosBackend.image:177 < CgCanvas.image:237 < Painter.image:97 < Painter.paint:47 < INode$Paint.draw0:252 < INode$Paint.draw:242 < INode$Paint.$cb$drawRect$ < UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:25:26.036 Df OpenCamW[9166:7d1f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-15 00:25:26.041 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:26.044 Df OpenCamW[9166:7d1f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a2f6e40> (4D8D26A8-A960-4132-8994-08199039FC2E)
+2026-12-15 00:25:26.044 Df OpenCamW[9166:7d1f] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.opencamw-default  persistentID: 4D8D26A8-A960-4132-8994-08199039FC2E
+2026-12-15 00:25:26.044 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-15 00:25:26.045 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-15 00:25:26.047 Df OpenCamW[9166:7d1f] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-15 00:25:26.055 Df OpenCamW[9166:7d1f] perf: first frame 21557 ms after launch, 2652 ms after main()
+2026-12-15 00:25:26.055 Df OpenCamW[9166:7d1f] perf: stall 1498 ms = app code (taps, posts) 1264 ms (inflating 113 ms, 2 layouts), frame pass 0 ms (measure+layout 323 ms), drawing 202 ms (37 views), other 31 ms
+2026-12-15 00:25:26.058 Df OpenCamW[9166:7d1f] perf:   by view class (own ms x calls): TextView 313 ms (measure 313.9 x4, layout 0.0 x2); ScrollView 42 ms (measure 0.0 x4, layout 0.0 x2, create 0.4 x2, attach 42.3 x2); AppCompatImageButton 23 ms (measure 0.0 x12, layout 0.0 x6, create 9.7 x26, attach 13.9 x26); FrameLayout 9 ms (measure 0.0 x12, layout 8.5 x6, create 0.1 x2, attach 0.5 x2); HorizontalWheelView 3 ms (create 3.3 x4, attach 0.5 x4); AppCompatImageView 2 ms (create 0.2 x5, attach 2.6 x5); AppCompatSeekBar 1 ms (measure 0.0 x2, layout 0.0 x1, create 1.5 x3, attach 0.3 x3)
+2026-12-15 00:25:26.058 Df OpenCamW[9166:7d1f] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 1498.1 ms, runtime work 0 us avg, 0 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 1498.1 ms, work max 0 us
+2026-12-15 00:25:26.059 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for userPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.059 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.059 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.059 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.060 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.063 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.064 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.064 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.064 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for systemPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.064 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.064 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.067 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.067 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.067 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.067 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.068 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.068 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: userPreferredCameraChanged T, resolved userPreferredCamera = (null), current sUserPreferredCamera = (null)
+2026-12-15 00:25:26.069 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: systemPreferredCameraChanged T, resolved systemPreferredCamera = (null), current sSystemPreferredCamera = (null)
+2026-12-15 00:25:26.070 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: changing sUserPreferredCamera from (null) to (null)
+2026-12-15 00:25:26.071 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: changing sSystemPreferredCamera from (null) to (null)
+2026-12-15 00:25:26.072 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for userPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.072 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.072 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.072 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.073 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.075 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.075 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.075 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.075 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for systemPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.076 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.076 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.079 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.081 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.082 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.082 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.082 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.082 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: userPreferredCameraChanged F, resolved userPreferredCamera = (null), current sUserPreferredCamera = (null)
+2026-12-15 00:25:26.083 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: systemPreferredCameraChanged F, resolved systemPreferredCamera = (null), current sSystemPreferredCamera = (null)
+2026-12-15 00:25:26.087 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for userPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.087 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.088 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.088 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.089 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.089 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.090 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.090 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.091 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for systemPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.091 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.091 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.092 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.092 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.092 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.093 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.093 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.094 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: userPreferredCameraChanged F, resolved userPreferredCamera = (null), current sUserPreferredCamera = (null)
+2026-12-15 00:25:26.094 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: systemPreferredCameraChanged F, resolved systemPreferredCamera = (null), current sSystemPreferredCamera = (null)
+2026-12-15 00:25:26.094 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for userPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.094 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.095 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.095 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.096 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.096 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.097 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.098 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.101 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: getting current value for systemPreferredCamera (allowsSuspendedPreferredCameras = F)
+2026-12-15 00:25:26.102 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: current list of devices:
+2026-12-15 00:25:26.102 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.102 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.103 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: devices with media types (
+    vide,
+    muxx
+):
+2026-12-15 00:25:26.103 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: <AVCaptureFigVideoDevice: 0x10ab14e00 [(null)][(null)]>
+2026-12-15 00:25:26.104 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: -------------
+2026-12-15 00:25:26.108 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _defaultDeviceWithDeviceType:mediaTypes:position:cameraOverrideHistoryAllowed:cameraOverrideHistorySuspendedAllowed:wombatsMustBeMagic:userPreferredCameraHistorySuspendedAllowed:invalidSpecialDeviceTypes:]: 6. fallback code first device in list (if any)
+2026-12-15 00:25:26.111 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: userPreferredCameraChanged F, resolved userPreferredCamera = (null), current sUserPreferredCamera = (null)
+2026-12-15 00:25:26.111 Df OpenCamW[9166:7d1f] [com.apple.cameracapture:] <<<< AVCaptureFigVideoDevice >>>> +[AVCaptureFigVideoDevice _refreshPreferredCameraProperties:]: systemPreferredCameraChanged F, resolved systemPreferredCamera = (null), current sSystemPreferredCamera = (null)
+2026-12-15 00:25:26.114 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_setActionAtEndOnRealPlayerOnQ: [0x10f16c900|P/AE] actionAtEnd Stop
+2026-12-15 00:25:26.119 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_CreatePlaybackItemFromAsset: [0x10f16c900] P/AE Created new item 0x10f320d00 I/GYR.01
+2026-12-15 00:25:26.121 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem _updateItemIdentifierForCoordinatedPlayback]_block_invoke: <I/GYR.01|0x10aa85ce0> setting coordination identifier to (null)
+2026-12-15 00:25:26.123 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_setActionAtEndOnRealPlayerOnQ: [0x10f16c840|P/UI] actionAtEnd Stop
+2026-12-15 00:25:26.123 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_CreatePlaybackItemFromAsset: [0x10f16c840] P/UI Created new item 0x10f320c00 I/ALB.01
+2026-12-15 00:25:26.125 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem _updateItemIdentifierForCoordinatedPlayback]_block_invoke: <I/ALB.01|0x10aa858d0> setting coordination identifier to (null)
+2026-12-15 00:25:26.126 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_AddToPlayQueue: [0x10f16c840] P/UI add 0x10f320c00 I/ALB.01 after 0x0
+2026-12-15 00:25:26.127 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_addToPlayQueueInternal: [0x10f16c840] P/UI adding item 0x10f320c00(0x0) I/ALB.01 to play queue after item 0x0(0x0)
+2026-12-15 00:25:26.127 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_addToPlayQueueInternal: [0x10f16c840] P/UI play queue now: [item 0x10f320c00 I/ALB.01]
+2026-12-15 00:25:26.127 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeOnQ: [0x10f16c840] P/UI preparing item 0x10f320c00(0x0) I/ALB.01 for loading
+2026-12-15 00:25:26.127 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeOnQ: [0x10f16c840] P/UI load ok 0x10f320c00(0x0) I/ALB.01 already loaded
+2026-12-15 00:25:26.127 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c840|P/UI] for item <0x10f320c00|I/ALB.01> enqueueing = 0
+2026-12-15 00:25:26.128 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09007d -> baseline_photo_library_white_48.png
+2026-12-15 00:25:26.129 Df OpenCamW[9166:7d1f] camera: camera 0 (test pattern) opened (old camera API)
+2026-12-15 00:25:26.138 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:25:26.138 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:25:26.138 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:25:26.147 Df OpenCamW[9166:7d58] [com.apple.xpc:connection] [0x10abc4140] activating connection: mach=true listener=false peer=false name=com.apple.accessibility.mediaaccessibilityd
+2026-12-15 00:25:26.152 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-15 00:25:26.152 Df OpenCamW[9166:7d1f] perf: stall 97 ms = app code (taps, posts) 22 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (4 views), other 73 ms
+2026-12-15 00:25:26.154 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-15 00:25:26.174 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-15 00:25:26.174 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-15 00:25:26.182 Df OpenCamW[9166:7d1f] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-15 00:25:26.219 Df OpenCamW[9166:7d1f] av: surface showed 1 frames
+2026-12-15 00:25:26.241 Df OpenCamW[9166:7d4d] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-15 00:25:26.262 Df OpenCamW[9166:7d1f] [com.apple.network:activity] <nw_activity 50:1 [67D29F43-55CD-4459-A030-FD721D3026BD] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 8984ms
+2026-12-15 00:25:26.262 Df OpenCamW[9166:7d1f] [com.apple.network:activity] <nw_activity 50:2 [042FBB16-1665-4D24-8A82-7EBCA7B4450C] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 8984ms
+2026-12-15 00:25:26.262 Df OpenCamW[9166:7d1f] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [67D29F43-55CD-4459-A030-FD721D3026BD] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-15 00:25:26.262 Df OpenCamW[9166:7d1f] [com.apple.network:activity] Unset the global parent activity
+2026-12-15 00:25:26.262 Df OpenCamW[9166:7d1f] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-15 00:25:26.555 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< FigPlayerResourceArbiter >>>> FigPlayerResourceArbiterCreate: 0x10f1cad10: [DeviceBudget: 18446744073709551615] [Budget: 18446744073709551615] [StepCost: 0] {
+ Groups: 
+}
+2026-12-15 00:25:26.555 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< FigPlayerResourceArbiter >>>> FigPlayerResourceArbiterRegisterConsumer: 0x10f1cad10: Registered new consumer: 1, group (null) consumer name F-com.apple.avfoundation.AVPlayer.9166-2 (P/UI)
+2026-12-15 00:25:26.555 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> FigPlayerFileCreateWithOptions: returning player(0x10f20de00) P/UI, err=0
+2026-12-15 00:25:26.555 Df OpenCamW[9166:7d53] [com.apple.coremedia:] <<<< FigPlayerResourceArbiter >>>> FigPlayerResourceArbiterRegisterConsumer: 0x10f1cad10: Registered new consumer: 2, group (null) consumer name F-com.apple.avfoundation.AVPlayer.9166-1 (P/AE)
+2026-12-15 00:25:26.555 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> FigPlayerFileCreateWithOptions: returning player(0x10f20e300) P/AE, err=0
+2026-12-15 00:25:26.557 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_stopResetDisturbReprepareAndResumeWithTransaction: [0x10f20de00] P/UI called for reason: DecodeMultipleAudioTracksChanged
+2026-12-15 00:25:26.557 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_stopResetDisturbReprepareAndResumeWithTransaction: [0x10f20e300] P/AE called for reason: DecodeMultipleAudioTracksChanged
+2026-12-15 00:25:26.559 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20de00] P/UI new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: ClientPolicyChanged, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.559 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20e300] P/AE new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: ClientPolicyChanged, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.560 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> fp_CreatePlaybackItem: [0x10f20e300] P/AE <file // redacted-COTTFJ // ???> asset 0x10f14e400 -> new item 0x10f37c000 I/GYR.01
+2026-12-15 00:25:26.560 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> fp_CreatePlaybackItem: [0x10f20de00] P/UI <file // redacted-DV0BPR // ???> asset 0x10f14de80 -> new item 0x10f2c5400 I/ALB.01
+2026-12-15 00:25:26.568 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_createRealItemInternal: created real item 0x10f2c5400 for surrogate item <0x10f320c00|I/ALB.01>
+2026-12-15 00:25:26.568 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_setCurrentTimeWithRangeAndIDGuts: <0x10f2c5400|I/ALB.01> called, time = 0.000, flags = 0x3, range = [-inf, inf], seekID = 100000001
+2026-12-15 00:25:26.568 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_setCurrentTimeWithRangeAndIDGuts: <0x10f2c5400|I/ALB.01> to 0.000 - setting remembered time
+2026-12-15 00:25:26.568 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_setCurrentTimeWithRangeAndIDGuts: <0x10f2c5400|I/ALB.01> no boss, posting SeekDidComplete immediately (seekID 100000001)
+2026-12-15 00:25:26.568 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_createRealItemInternal: created real item 0x10f37c000 for surrogate item <0x10f320d00|I/GYR.01>
+2026-12-15 00:25:26.569 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_applyLoudnessInfo: [0x10f20de00] P/UI item [0x10f2c5400] I/ALB.01 is not the working item so no need to pass down loudnessinfo yet for track 0
+2026-12-15 00:25:26.569 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_applyLoudnessInfo: [0x10f20de00] P/UI item [0x10f2c5400] I/ALB.01 is not the working item so no need to pass down loudnessinfo yet for track 0
+2026-12-15 00:25:26.569 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_setCurrentTimeWithRangeAndIDGuts: <0x10f37c000|I/GYR.01> called, time = 0.000, flags = 0x3, range = [-inf, inf], seekID = 100000001
+2026-12-15 00:25:26.569 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_connectLayerSynchronizerToVideoOutputs: [0x10f20de00:0x10f2c5400] Settings layerSyncConfiguration: (null) on layerSync 0x10f286ca0
+2026-12-15 00:25:26.569 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_setCurrentTimeWithRangeAndIDGuts: <0x10f37c000|I/GYR.01> to 0.000 - setting remembered time
+2026-12-15 00:25:26.569 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c840] P/UI called for item 0x10f320c00 I/ALB.01. item index is 0 in surrogate playQueue. realPlayer 0x10f20de00, realItem 0x10f2c5400.
+2026-12-15 00:25:26.570 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c840] P/UI called for item 0x10f320c00 I/ALB.01. switching real player from [0x0] to [0x10f20de00].
+2026-12-15 00:25:26.570 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c840] P/UI adding item 0x10f320c00(0x10f2c5400) I/ALB.01 to real player play queue
+2026-12-15 00:25:26.570 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 after 0x0
+2026-12-15 00:25:26.570 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20de00] P/UI play queue is no longer hungry
+2026-12-15 00:25:26.570 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: there was no current item, ergo there must have been a gap => will disturb playback
+2026-12-15 00:25:26.570 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 became current but is not yet ready for inspection
+2026-12-15 00:25:26.571 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20de00] P/UI play queue now: [item 0x10f2c5400 I/ALB.01 (boss 0x0)]
+2026-12-15 00:25:26.571 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_stopResetDisturbReprepareAndResumeWithTransaction: [0x10f20de00] P/UI called for reason: playerfig_AddToPlayQueue
+2026-12-15 00:25:26.571 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_repreparePlayQueue: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 is current but is not yet ready for inspection
+2026-12-15 00:25:26.571 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_prepareWorkingItem: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 is the working item but is not yet ready for inspection
+2026-12-15 00:25:26.571 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20de00] P/UI new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: CurrentItemChanged, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.572 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_setCurrentTimeWithRangeAndIDGuts: <0x10f37c000|I/GYR.01> no boss, posting SeekDidComplete immediately (seekID 100000001)
+2026-12-15 00:25:26.572 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_setActionAtEndOnRealPlayerOnQ: [0x10f16c840|P/UI] actionAtEnd Stop
+2026-12-15 00:25:26.572 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> avplayer_fpNotificationCallback_block_invoke: P/UI kFigPlayerNotification_CurrentItemDidChange, already current. No need to advance current item to match Fig (FigPlaybackItem = 0x10f18f890)
+2026-12-15 00:25:26.573 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_applyLoudnessInfo: [0x10f20e300] P/AE item [0x10f37c000] I/GYR.01 is not the working item so no need to pass down loudnessinfo yet for track 0
+2026-12-15 00:25:26.573 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_connectLayerSynchronizerToVideoOutputs: [0x10f20e300:0x10f37c000] Settings layerSyncConfiguration: (null) on layerSync 0x10f286ca0
+2026-12-15 00:25:26.573 Df OpenCamW[9166:7d53] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_applyLoudnessInfo: [0x10f20e300] P/AE item [0x10f37c000] I/GYR.01 is not the working item so no need to pass down loudnessinfo yet for track 0
+2026-12-15 00:25:26.573 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_AddToPlayQueue: [0x10f16c900] P/AE add 0x10f320d00 I/GYR.01 after 0x0
+2026-12-15 00:25:26.573 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_addToPlayQueueInternal: [0x10f16c900] P/AE adding item 0x10f320d00(0x10f37c000) I/GYR.01 to play queue after item 0x0(0x0)
+2026-12-15 00:25:26.573 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_addToPlayQueueInternal: [0x10f16c900] P/AE play queue now: [item 0x10f320d00 I/GYR.01]
+2026-12-15 00:25:26.573 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeOnQ: [0x10f16c900] P/AE preparing item 0x10f320d00(0x10f37c000) I/GYR.01 for loading
+2026-12-15 00:25:26.574 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeOnQ: [0x10f16c900] P/AE load ok 0x10f320d00(0x10f37c000) I/GYR.01 already loaded
+2026-12-15 00:25:26.574 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c900|P/AE] for item <0x10f320d00|I/GYR.01> enqueueing = 0
+2026-12-15 00:25:26.574 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c900] P/AE called for item 0x10f320d00 I/GYR.01. item index is 0 in surrogate playQueue. realPlayer 0x10f20e300, realItem 0x10f37c000.
+2026-12-15 00:25:26.574 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c900] P/AE called for item 0x10f320d00 I/GYR.01. switching real player from [0x0] to [0x10f20e300].
+2026-12-15 00:25:26.574 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeOnQ: [0x10f16c900] P/AE adding item 0x10f320d00(0x10f37c000) I/GYR.01 to real player play queue
+2026-12-15 00:25:26.574 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 after 0x0
+2026-12-15 00:25:26.574 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20e300] P/AE play queue is no longer hungry
+2026-12-15 00:25:26.575 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: there was no current item, ergo there must have been a gap => will disturb playback
+2026-12-15 00:25:26.575 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 became current but is not yet ready for inspection
+2026-12-15 00:25:26.575 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10f20e300] P/AE play queue now: [item 0x10f37c000 I/GYR.01 (boss 0x0)]
+2026-12-15 00:25:26.575 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_stopResetDisturbReprepareAndResumeWithTransaction: [0x10f20e300] P/AE called for reason: playerfig_AddToPlayQueue
+2026-12-15 00:25:26.575 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_repreparePlayQueue: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 is current but is not yet ready for inspection
+2026-12-15 00:25:26.575 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_prepareWorkingItem: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 is the working item but is not yet ready for inspection
+2026-12-15 00:25:26.576 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20e300] P/AE new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: CurrentItemChanged, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.576 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_setActionAtEndOnRealPlayerOnQ: [0x10f16c900|P/AE] actionAtEnd Stop
+2026-12-15 00:25:26.576 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> avplayer_fpNotificationCallback_block_invoke: P/AE kFigPlayerNotification_CurrentItemDidChange, already current. No need to advance current item to match Fig (FigPlaybackItem = 0x10f18f020)
+2026-12-15 00:25:26.657 Df OpenCamW[9166:7da7] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-15 00:25:26.657 Df OpenCamW[9166:7da7] [com.apple.xpc:connection] [0x10abc7d40] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-15 00:25:26.658 A  OpenCamW[9166:7da7] (PlugInKit) continuous-discovery
+2026-12-15 00:25:26.658 Df OpenCamW[9166:7da7] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a884720> created discovery driver
+2026-12-15 00:25:26.658 Df OpenCamW[9166:7da7] [com.apple.PlugInKit:discovery] [d 2C2E5854-C41D-42A9-804C-82E3F143826E] <PKHost:0x10a8eaf80> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-15 00:25:26.667 Df OpenCamW[9166:7d52] [com.apple.PlugInKit:discovery] [d 2C2E5854-C41D-42A9-804C-82E3F143826E] <PKHost:0x10a8eaf80> Completed discovery. Final # of matches: 0
+2026-12-15 00:25:26.667 Df OpenCamW[9166:7d52] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a884720> delivering update to host (0 plugins)
+2026-12-15 00:25:26.667 A  OpenCamW[9166:7d52] (ExtensionFoundation) discovering extensions
+2026-12-15 00:25:26.667 Df OpenCamW[9166:7d52] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-15 00:25:26.667 Df OpenCamW[9166:7d52] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a884720> installing watchers for continuous discovery
+2026-12-15 00:25:26.667 A  OpenCamW[9166:7da7] (PlugInKit) continuous-discovery
+2026-12-15 00:25:26.667 Df OpenCamW[9166:7d52] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-15 00:25:26.667 Df OpenCamW[9166:7da7] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a886fa0> created discovery driver
+2026-12-15 00:25:26.667 Df OpenCamW[9166:7da7] [com.apple.PlugInKit:discovery] [d ADCDBC42-8457-4EC4-BF72-071E95FD6A9D] <PKHost:0x10a8eaf80> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-15 00:25:26.668 Df OpenCamW[9166:7d52] [com.apple.xpc:connection] [0x10abc7ac0] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-15 00:25:26.669 Df OpenCamW[9166:7d52] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-15 00:25:26.670 Df OpenCamW[9166:7d52] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-15 00:25:26.670 Df OpenCamW[9166:7d52] [com.apple.xpc:connection] [0x10abc4f00] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-15 00:25:26.674 Df OpenCamW[9166:7d53] [com.apple.PlugInKit:discovery] [d ADCDBC42-8457-4EC4-BF72-071E95FD6A9D] <PKHost:0x10a8eaf80> Completed discovery. Final # of matches: 0
+2026-12-15 00:25:26.674 Df OpenCamW[9166:7d53] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a886fa0> delivering update to host (0 plugins)
+2026-12-15 00:25:26.675 A  OpenCamW[9166:7d53] (ExtensionFoundation) discovering extensions
+2026-12-15 00:25:26.675 Df OpenCamW[9166:7d53] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-15 00:25:26.675 A  OpenCamW[9166:7da7] (PlugInKit) continuous-discovery
+2026-12-15 00:25:26.675 Df OpenCamW[9166:7da7] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a885da0> created discovery driver
+2026-12-15 00:25:26.675 Df OpenCamW[9166:7da7] [com.apple.PlugInKit:discovery] [d E5CA71E8-A0F7-4F48-96C4-9F2C35744EC7] <PKHost:0x10a8eaf80> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-15 00:25:26.675 Df OpenCamW[9166:7d53] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a886fa0> installing watchers for continuous discovery
+2026-12-15 00:25:26.677 Df OpenCamW[9166:7d52] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-15 00:25:26.699 Df OpenCamW[9166:7d53] [com.apple.PlugInKit:discovery] [d E5CA71E8-A0F7-4F48-96C4-9F2C35744EC7] <PKHost:0x10a8eaf80> Completed discovery. Final # of matches: 4
+2026-12-15 00:25:26.700 Df OpenCamW[9166:7d53] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a885da0> delivering update to host (4 plugins)
+2026-12-15 00:25:26.700 A  OpenCamW[9166:7d53] (ExtensionFoundation) discovering extensions
+2026-12-15 00:25:26.704 Df OpenCamW[9166:7d53] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x10f2dc0e0> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x10f2dc1c0> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x10f2dc2a0> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x10f2dc380> {id = com.apple.texttospeech.SiriAUSP}
+)}
+2026-12-15 00:25:26.704 Df OpenCamW[9166:7d53] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10a885da0> installing watchers for continuous discovery
+2026-12-15 00:25:26.709 Df OpenCamW[9166:7da7] [com.apple.coreaudio:audiocomp] AudioComponentPluginMgr.mm:907   First wildcard component search: acdc/vorb/0
+2026-12-15 00:25:26.710 E  OpenCamW[9166:7da7] [com.apple.coremedia:] <<< FFR_Common >>> signalled err=-12873 at <>:4023
+2026-12-15 00:25:26.711 E  OpenCamW[9166:7da8] [com.apple.coremedia:] <<< FFR_Common >>> signalled err=-12873 at <>:4023
+2026-12-15 00:25:26.711 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification: Received kFigAssetNotification_BatchPropertyLoadComplete (payload: {
+    "assetPayload_BatchID" = 3;
+})
+2026-12-15 00:25:26.711 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader _invokeCompletionHandlerForLoadingBatches:]: No completed batches
+2026-12-15 00:25:26.711 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.711 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.711 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.711 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.712 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification: Received kFigAssetNotification_BatchPropertyLoadComplete (payload: {
+    "assetPayload_BatchID" = 3;
+})
+2026-12-15 00:25:26.712 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.712 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader _invokeCompletionHandlerForLoadingBatches:]: No completed batches
+2026-12-15 00:25:26.712 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.712 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.712 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.713 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.713 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.713 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.713 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.713 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.713 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20e300] P/AE item 0x10f37c000 I/GYR.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification: Received kFigAssetNotification_BatchPropertyLoadComplete (payload: {
+    "assetPayload_BatchID" = 2;
+})
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader _invokeCompletionHandlerForLoadingBatches:]: No completed batches
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyBatchLoaded: [0x10f20e300] P/AE current item 0x10f37c000 I/GYR.01 became ready for inspection for the first time
+2026-12-15 00:25:26.714 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyBatchLoaded: Prepare item <0x10f37c000|I/GYR.01> on dispatch queue
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7dcd] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_prepareWorkingItem2: [0x10f20e300|P/AE] <0x10f37c000|I/GYR.01> itemfig_rebuildRenderPipelinesAndBoss() failed with err=-12873
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyFailedToLoad: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 failed to become ready for inspection while in play queue
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7dcd] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_prepareWorkingItem2: [0x10f20e300|P/AE] <0x10f37c000|I/GYR.01> posting FailedToBecomeReadyForPlayback due to error -12873
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> handleFigAssetLoadingNotification: Received kFigAssetNotification_BatchPropertyLoadComplete (payload: {
+    "assetPayload_BatchID" = 2;
+})
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7dcd] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20e300] P/AE new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: CurrentItemDetailsLoaded, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.715 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.716 Df OpenCamW[9166:7dac] [com.apple.coremedia:] <<<< AVAssetInspectorLoader >>>> -[AVFigAssetInspectorLoader _invokeCompletionHandlerForLoadingBatches:]: No completed batches
+2026-12-15 00:25:26.716 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyBatchLoaded: [0x10f20de00] P/UI current item 0x10f2c5400 I/ALB.01 became ready for inspection for the first time
+2026-12-15 00:25:26.716 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_assetPropertyBatchLoaded: Prepare item <0x10f2c5400|I/ALB.01> on dispatch queue
+2026-12-15 00:25:26.716 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_prepareWorkingItem2: [0x10f20de00|P/UI] <0x10f2c5400|I/ALB.01> itemfig_rebuildRenderPipelinesAndBoss() failed with err=-12873
+2026-12-15 00:25:26.716 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_prepareWorkingItem2: [0x10f20de00|P/UI] <0x10f2c5400|I/ALB.01> posting FailedToBecomeReadyForPlayback due to error -12873
+2026-12-15 00:25:26.716 Df OpenCamW[9166:7dac] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20de00] P/UI new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: CurrentItemDetailsLoaded, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.716 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11849) status (-12873)
+2026-12-15 00:25:26.743 Df OpenCamW[9166:7d1f] SoundPool: /Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Bundle/Application/4F235BF8-E908-4532-9AC3-4DA2B03AD2E2/OpenCamW.app/droid/res/raw/mybeep.ogg: Operation Stopped
+2026-12-15 00:25:26.743 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _setRate:rateChangeReason:figPlayerSetRateHandler:]_block_invoke: P/UI setting timeControlStatus=0, reasonForWaitingToPlay=(null)
+2026-12-15 00:25:26.744 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20de00] P/UI new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: ClientInitiated, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.744 Df OpenCamW[9166:7d1f] SoundPool: /Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Bundle/Application/4F235BF8-E908-4532-9AC3-4DA2B03AD2E2/OpenCamW.app/droid/res/raw/mybeep_hi.ogg: Operation Stopped
+2026-12-15 00:25:26.744 Df OpenCamW[9166:7d1f] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _setRate:rateChangeReason:figPlayerSetRateHandler:]_block_invoke: P/AE setting timeControlStatus=0, reasonForWaitingToPlay=(null)
+2026-12-15 00:25:26.745 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20e300] P/AE new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: ClientInitiated, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.972 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x10f320c00] I/ALB.01 called
+2026-12-15 00:25:26.972 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: <I/ALB.01|0x10aa858d0> currentItem KVO: called
+2026-12-15 00:25:26.972 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_Invalidate: <0x10f2c5400|I/ALB.01> called
+2026-12-15 00:25:26.972 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01
+2026-12-15 00:25:26.972 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10f20de00] P/UI play queue before flush: [item 0x10f2c5400 I/ALB.01 (boss 0x0)]
+2026-12-15 00:25:26.972 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10f20de00] P/UI item 0x10f2c5400 I/ALB.01 is current item -- can't avoid a pause when current item has to be changed
+2026-12-15 00:25:26.972 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10f20de00|P/UI] <0x10f2c5400|I/ALB.01> posting ItemStoppedBeingCurrent
+2026-12-15 00:25:26.972 E  OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> signalled err=-12864 at <>:10127
+2026-12-15 00:25:26.973 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10f20de00] P/UI play queue now: []
+2026-12-15 00:25:26.973 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_stopResetDisturbReprepareAndResumeWithTransaction: [0x10f20de00] P/UI called for reason: playerfig_RemoveFromPlayQueue
+2026-12-15 00:25:26.973 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10f20de00] P/UI new playback state: Paused (Player) (playerRate: 0.000), WILL NOT update boss rate (nan), previous state: Paused, change reason: CurrentItemChanged, playthrough prediction: unknown, options: None
+2026-12-15 00:25:26.973 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10f20de00] P/UI posting PlayQueueBecameHungry
+2026-12-15 00:25:26.974 E  OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> signalled err=-12864 at <>:10127
+2026-12-15 00:25:26.974 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_invalidateInternalOnPlayerQ: [0x10f16c840] P/UI play queue now: []
+2026-12-15 00:25:26.974 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_Invalidate: [0x10f16c840] P/UI called
+2026-12-15 00:25:26.974 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_Invalidate: [0x10f20de00|P/UI]
+2026-12-15 00:25:26.974 Df OpenCamW[9166:7dad] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10f20de00] P/UI item 0x0
+2026-12-15 00:25:26.974 Df OpenCamW[9166:7dad] [com.apple.coremedia:] <<<< FigPlayerResourceArbiter >>>> FigPlayerResourceArbiterUnregisterConsumer: 0x10f1cad10: Unregistered consumer: 1
+2026-12-15 00:25:26.974 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: <I/ALB.01|0x10aa858d0> currentItem KVO
+2026-12-15 00:25:26.975 Df OpenCamW[9166:7d4a] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x10f320c00] I/ALB.01 called
+2026-12-15 00:25:26.975 Df OpenCamW[9166:7d4a] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x10f320c00] I/ALB.01 called
+2026-12-15 00:25:26.975 Df OpenCamW[9166:7d4a] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_Finalize: <0x10f2c5400|I/ALB.01> called
+2026-12-15 00:25:26.975 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<< URLAsset >>> URLAssetFinalize: Called for asset 0x10f14de80
+2026-12-15 00:25:26.976 Df OpenCamW[9166:7da8] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_invalidate: 0x10f083e20 called
+2026-12-15 00:25:26.977 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer dealloc]: AVPlayer [0x10aa85cc0] P/UI releasing figPlayer 0x10f1a42a0
+2026-12-15 00:25:26.977 Df OpenCamW[9166:7d4a] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_Finalize: [0x10f16c840] P/UI called
+2026-12-15 00:25:26.977 Df OpenCamW[9166:7d4a] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_Invalidate: [0x10f20de00|P/UI]
+2026-12-15 00:25:27.058 Df OpenCamW[9166:7d1f] perf: 2 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 97.6 ms, runtime work 337 us avg, 399 us max | so far 2 s drawing, 3 stalls, 2 over 50 ms, longest 1498.1 ms, work max 399 us
+2026-12-15 00:25:27.553 Df OpenCamW[9166:7d1f] perf: text input warmed in 92 ms
+2026-12-15 00:25:27.558 Df OpenCamW[9166:7d1f] perf: stall 102 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 102 ms
+2026-12-15 00:25:28.059 Df OpenCamW[9166:7d1f] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 102.6 ms, runtime work 79 us avg, 79 us max | so far 3 s drawing, 4 stalls, 3 over 50 ms, longest 1498.1 ms, work max 399 us
+2026-12-15 00:25:28.595 Df OpenCamW[9166:7d5a] perf: warmed fallback fonts in 707 ms (background), each ms: 480 154 13 6 6 8 0 4 7 16 1 1 1 1 0 0 0 0
+2026-12-15 00:25:28.740 Df OpenCamW[9166:7d6d] perf: warmed 39 view classes in 36 ms (background)
+2026-12-15 00:25:31.325 Df OpenCamW[9166:7f07] D/ProfileInstaller: Installing profile for net.sourceforge.opencamera
+2026-12-15 00:25:36.122 Df OpenCamW[9166:7d1f] av: surface showed 300 frames
+2026-12-15 00:25:45.927 A  OpenCamW[9166:7d58] (RunningBoardServices) didChangeInheritances
+2026-12-15 00:25:48.978 Df OpenCamW[9166:7d47] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-15 00:26:40.043 A  OpenCamW[9166:7d53] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-15 00:26:40.176 Df OpenCamW[9166:7d1f] perf: stall 459 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 459 ms
+2026-12-15 00:26:40.349 Df OpenCamW[9166:7d1f] perf: stall 173 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 173 ms
+2026-12-15 00:26:44.776 Df OpenCamW[9166:7d1f] perf: stall 147 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 147 ms
+2026-12-15 00:26:46.384 Df OpenCamW[9166:7d1f] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x10a990900; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-15 00:27:06.128 Df OpenCamW[9166:7d1f] av: surface showed 3000 frames
+2026-12-15 00:27:18.216 Df OpenCamW[9166:7d63] perf: main thread busy 759 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:18.624 Df OpenCamW[9166:7d63] perf: main thread busy 2301 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:19.097 Df OpenCamW[9166:7d1f] perf: stall 3080 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 3079 ms
+2026-12-15 00:27:19.123 Df OpenCamW[9166:7d63] perf: main thread busy 3020 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:26.085 Df OpenCamW[9166:7d1f] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 54 ms (1 views), other 3 ms
+2026-12-15 00:27:33.575 Df OpenCamW[9166:7d1f] perf: stall 73 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 72 ms
+2026-12-15 00:27:43.529 Df OpenCamW[9166:7d63] perf: main thread busy 701 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:43.538 Df OpenCamW[9166:7d1f] perf: stall 1014 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1014 ms
+2026-12-15 00:27:45.665 Df OpenCamW[9166:7d1f] perf: stall 2066 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 2066 ms
+2026-12-15 00:27:45.675 Df OpenCamW[9166:7d63] perf: main thread busy 750 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:47.071 Df OpenCamW[9166:7d1f] perf: stall 1145 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1145 ms
+2026-12-15 00:27:47.095 Df OpenCamW[9166:7d63] perf: main thread busy 785 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:47.990 Df OpenCamW[9166:7d63] perf: main thread busy 727 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:47.992 Df OpenCamW[9166:7d1f] perf: stall 895 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 895 ms
+2026-12-15 00:27:48.670 Df OpenCamW[9166:7d1f] perf: stall 638 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 638 ms
+2026-12-15 00:27:49.798 Df OpenCamW[9166:7d63] perf: main thread busy 736 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:49.799 Df OpenCamW[9166:7d1f] perf: stall 1104 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1104 ms
+2026-12-15 00:27:51.669 Df OpenCamW[9166:7d63] perf: main thread busy 748 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:51.670 Df OpenCamW[9166:7d1f] perf: stall 1795 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1795 ms
+2026-12-15 00:27:56.065 Df OpenCamW[9166:7d63] perf: main thread busy 700 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:27:56.070 Df OpenCamW[9166:7d1f] perf: stall 4380 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4380 ms
+2026-12-15 00:28:30.645 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.opencamw-default
+2026-12-15 00:28:30.657 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:28:30.660 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:28:30.661 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:28:30.718 Df OpenCamW[9166:7d1f] perf: stall 175 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 2 ms (1 views), other 173 ms
+2026-12-15 00:28:30.722 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:28:30.722 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:28:30.722 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:28:30.745 Df OpenCamW[9166:7d1f] perf: tap to frame 20.9 ms (OK)
+2026-12-15 00:28:30.981 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-15 00:28:31.171 Df OpenCamW[9166:7d1f] perf: 1 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 175.7 ms, runtime work 1371 us avg, 1371 us max | so far 4 s drawing, 58 stalls, 18 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:28:36.745 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.opencamw-default
+2026-12-15 00:28:36.745 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:28:36.745 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:28:36.745 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:28:36.771 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:28:36.771 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:28:36.772 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:28:36.780 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:28:36.781 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:28:36.792 Df OpenCamW[9166:7d1f] perf: tap to frame 19.9 ms (#ffffffff)
+2026-12-15 00:28:37.187 Df OpenCamW[9166:7d1f] perf: 2 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 31.3 ms, runtime work 158 us avg, 227 us max | so far 5 s drawing, 59 stalls, 18 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:28:37.497 E  OpenCamW[9166:7d1f] [com.apple.UIKit:SystemGestureGate] <0x10aa0df40> Gesture: System gesture gate timed out.
+2026-12-15 00:28:40.088 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:28:43.929 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-15 00:28:54.533 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.opencamw-default
+2026-12-15 00:28:54.537 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:28:54.537 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:28:54.537 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:28:54.542 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:28:54.542 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:28:54.542 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:28:54.583 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-15 00:28:54.590 Df OpenCamW[9166:7d1f] perf: tap to frame 44.6 ms (Take Photo)
+2026-12-15 00:28:54.880 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:28:54.880 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:28:55.017 Df OpenCamW[9166:96e5] perf: camera photo 4032x3024 in 136 ms
+2026-12-15 00:28:55.041 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:28:55.227 Df OpenCamW[9166:7d1f] perf: 12 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 40.2 ms, runtime work 167 us avg, 729 us max | so far 6 s drawing, 67 stalls, 18 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:28:55.332 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09007d -> b0-846818716125
+2026-12-15 00:28:55.375 Df OpenCamW[9166:7d1f] (CoreVideo) Pixel format registry initialized. Constant classes enabled.
+2026-12-15 00:28:55.405 Df OpenCamW[9166:7d1f] perf: stall 75 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 2 ms (2 views), other 72 ms
+2026-12-15 00:28:56.228 Df OpenCamW[9166:7d1f] perf: 8 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 75.7 ms, runtime work 89 us avg, 230 us max | so far 7 s drawing, 68 stalls, 19 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:29:12.274 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.opencamw-default
+2026-12-15 00:29:12.276 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:29:12.276 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:29:12.276 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:29:12.277 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:29:12.277 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:29:12.277 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:29:12.281 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:29:12.283 Df OpenCamW[9166:7d1f] camera: preview 1440x1080 on screen
+2026-12-15 00:29:12.294 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f0900da -> take_photo.png
+2026-12-15 00:29:12.306 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-15 00:29:12.306 Df OpenCamW[9166:7d1f] perf: tap to frame 28.5 ms (Switch to video mode)
+2026-12-15 00:29:12.307 Df OpenCamW[9166:7db7] av: camera 0 opened (test pattern, no camera here)
+2026-12-15 00:29:12.307 Df OpenCamW[9166:7d1f] camera: camera 0 (test pattern) opened (old camera API)
+2026-12-15 00:29:12.311 Df OpenCamW[9166:7d1f] camera: preview 1920x1080 on screen
+2026-12-15 00:29:12.311 Df OpenCamW[9166:7d1f] camera: preview 1920x1080 on screen
+2026-12-15 00:29:12.312 Df OpenCamW[9166:7d1f] camera: preview 1920x1080 on screen
+2026-12-15 00:29:13.303 Df OpenCamW[9166:7d1f] perf: 2 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 31.8 ms, runtime work 290 us avg, 472 us max | so far 8 s drawing, 76 stalls, 19 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:29:14.305 Df OpenCamW[9166:7d1f] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 533 us avg, 533 us max | so far 9 s drawing, 76 stalls, 19 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:29:21.222 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.opencamw-default
+2026-12-15 00:29:21.225 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:29:21.225 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:29:21.225 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:29:21.230 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:29:21.230 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:29:21.230 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:29:21.243 Df OpenCamW[9166:7d1f] camera: streaming again for the recording (the app stopped its preview before recording)
+2026-12-15 00:29:21.243 Df OpenCamW[9166:7d1f] camera: preview 1920x1080 on screen
+2026-12-15 00:29:21.246 Df OpenCamW[9166:7d1f] MediaRecorder: recording its camera to /Users/runner/Library/Developer/CoreSimulator/Devices/7A654C94-4A1D-4F23-8C91-662448C37039/data/Containers/Data/Application/9AD26280-6A41-4ED6-AC9B-37485EA2908F/Documents/droid-data/external/DCIM/OpenCamera/VID_20261215_002921.mp4
+2026-12-15 00:29:21.258 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-15 00:29:21.264 Df OpenCamW[9166:7d1f] perf: tap to frame 33.5 ms (Start recording video)
+2026-12-15 00:29:21.437 Df OpenCamW[9166:7d1f] perf: stall 142 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 141 ms
+2026-12-15 00:29:21.437 Df OpenCamW[9166:7d1f] perf: 1 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 142.4 ms, runtime work 302 us avg, 302 us max | so far 10 s drawing, 78 stalls, 20 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:29:21.575 Df OpenCamW[9166:c53b] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:111   Set volume on device 86 to 0.60
+2026-12-15 00:29:21.580 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:1008  PrimarySessionActiveWithInputEnabled 0 -> 1
+2026-12-15 00:29:21.627 E  OpenCamW[9166:c53c] [com.apple.coremedia:] (Fig) signalled err=0 at <>:85
+2026-12-15 00:29:21.707 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 113
+2026-12-15 00:29:21.823 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:1008  PrimarySessionActiveWithInputEnabled 1 -> 1
+2026-12-15 00:29:21.859 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.opencamw: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-15 00:29:21.884 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:304   (0x179546840) Input format:  1 ch,  44100 Hz, Float32
+2026-12-15 00:29:21.886 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:307   (0x179546840) Output format:  1 ch,  44100 Hz, aac  (0x00000000) 0 bits/channel, 0 bytes/packet, 0 frames/packet, 0 bytes/frame
+2026-12-15 00:29:21.899 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:702   (0x179546840) @@@@ 'aac ' encoder configuration: srIn = 44100, srOut = 44100, chans = 1, bitRateFormat = 1, bitrate = 64000, quality (complexity) = 64, VBRQ = -1, speechOptimization = 0, packetSizeLimit = 0 (bits), packetBitSizeMin = 0 (bits), mMaxPacketSize = 768 (bytes), userBandwidth = 0, delayMode = 0, mCodecDelay = 2112, drcConfiguration = 0, mPrePostFillMask = 0x0
+2026-12-15 00:29:21.911 Df OpenCamW[9166:c53b] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-15 00:29:21.914 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x34e7753b0, from  1 ch,  44100 Hz, Float32 (actually:  1 ch,  44100 Hz, Float32) to  1 ch,  44100 Hz, aac  (0x00000000) 0 bits/channel, 0 bytes/packet, 0 frames/packet, 0 bytes/frame (actually:  1 ch,  44100 Hz, aac  (0x00000000) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame)
+2026-12-15 00:29:21.915 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:488   AudioQueueObject: aq@0x179545e00: New input; format  1 ch,  44100 Hz, aac  (0x00000000) 0 bits/channel, 0 bytes/packet, 0 frames/packet, 0 bytes/frame (passthrough? no)
+2026-12-15 00:29:21.930 Df OpenCamW[9166:c53c] av: recording 1920x1080 at 30 fps with sound
+2026-12-15 00:29:21.932 Df OpenCamW[9166:96e5] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:735   AQMEDevice (0x10f228ad8) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-15 00:29:21.941 Df OpenCamW[9166:96e5] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-15 00:29:21.942 Df OpenCamW[9166:96e5] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-15 00:29:21.943 Df OpenCamW[9166:96e5] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x34e775710, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-15 00:29:21.947 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x34e775c80, from  2 ch,  48000 Hz, Float32, interleaved to  2 ch,  48000 Hz, Float32, deinterleaved
+2026-12-15 00:29:21.948 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x34e776370, from  2 ch,  48000 Hz, Float32, deinterleaved to  1 ch,  44100 Hz, Float32 (actually:  1 ch,  44100 Hz, Float32)
+2026-12-15 00:29:21.950 Df OpenCamW[9166:7dce] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1461  Could not load preset file, invalid model/product name!
+2026-12-15 00:29:21.950 Df OpenCamW[9166:7dce] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3273  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-15 00:29:21.950 Df OpenCamW[9166:7dce] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x179529f80>; running count now 1
+2026-12-15 00:29:21.950 Df OpenCamW[9166:7dce] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2857  FetchAndLogFrameSize starting IO deviceID=113, frame size is 512
+2026-12-15 00:29:21.950 Df OpenCamW[9166:7dce] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2663  aqmeio@0x10f25a418: set input stream usage to 0 on device 113, err = 0
+2026-12-15 00:29:22.021 Df OpenCamW[9166:7dce] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2826  aqmeio@0x10f25a418, device 113 (iOSSimulatorAudioDevice-9166-1), AudioDeviceStart (err 0)
+2026-12-15 00:29:22.049 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:304   (0x12d7b4a40) Input format:  1 ch,  44100 Hz, Float32
+2026-12-15 00:29:22.049 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:307   (0x12d7b4a40) Output format:  1 ch,  44100 Hz, aac  (0x00000000) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame
+2026-12-15 00:29:22.050 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:702   (0x12d7b4a40) @@@@ 'aac ' encoder configuration: srIn = 44100, srOut = 44100, chans = 1, bitRateFormat = 1, bitrate = 64000, quality (complexity) = 64, VBRQ = -1, speechOptimization = 0, packetSizeLimit = 0 (bits), packetBitSizeMin = 0 (bits), mMaxPacketSize = 768 (bytes), userBandwidth = 0, delayMode = 0, mCodecDelay = 2112, drcConfiguration = 0, mPrePostFillMask = 0x0
+2026-12-15 00:29:22.051 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x34e7760a0, from  1 ch,  44100 Hz, Float32 (actually:  1 ch,  44100 Hz, Float32) to  1 ch,  44100 Hz, aac  (0x00000000) 0 bits/channel, 0 bytes/packet, 1024 frames/packet, 0 bytes/frame
+2026-12-15 00:29:22.051 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AQ]        AQAudioConverter.h:65    AQAudioConverter: Constructed an AudioConverter for the client <AudioQueueObject@0x179545e00; ; [9166]; rec>.
+2026-12-15 00:29:22.051 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10030 SetLoudnessFromLM: -> aq@0x179545e00:
+2026-12-15 00:29:22.051 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10034 SetLoudnessFromLM: input queue, returning immediately
+2026-12-15 00:29:22.052 Df OpenCamW[9166:c53b] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1327  AudioConverter -> 0x34e7760a0: The in-process GetProperty call returned 1886547824 for property 1752658554 with size 8.
+2026-12-15 00:29:22.052 Df OpenCamW[9166:c53b] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:702   (0x12d7b4a40) @@@@ 'aac ' encoder configuration: srIn = 44100, srOut = 44100, chans = 1, bitRateFormat = 1, bitrate = 128000, quality (complexity) = 64, VBRQ = -1, speechOptimization = 0, packetSizeLimit = 0 (bits), packetBitSizeMin = 0 (bits), mMaxPacketSize = 768 (bytes), userBandwidth = 0, delayMode = 0, mCodecDelay = 2112, drcConfiguration = 0, mPrePostFillMask = 0x0
+2026-12-15 00:29:22.056 Df OpenCamW[9166:c53b] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x179545e00; ; [9166]; rec>; running count now 1
+2026-12-15 00:29:22.064 E  OpenCamW[9166:c559] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-9166-1: Abandoning I/O cycle because reconfig pending
+2026-12-15 00:29:22.068 Df OpenCamW[9166:c53b] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2663  aqmeio@0x10f25a418: set input stream usage to 1 on device 113, err = 0
+2026-12-15 00:29:27.107 E  OpenCamW[9166:7d77] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-15 00:29:44.962 Df OpenCamW[9166:7d1f] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.opencamw-default
+2026-12-15 00:29:44.963 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:29:44.963 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:29:44.963 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:29:44.971 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-15 00:29:44.972 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-15 00:29:44.972 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10aa24000>; contextId: 0xEEB6A930
+2026-12-15 00:29:44.979 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2663  aqmeio@0x10f25a418: set input stream usage to 0 on device 113, err = 0
+2026-12-15 00:29:44.979 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:459   AQME Default-InputOutput: client stopping: <AudioQueueObject@0x179545e00; ; [9166]; rec>; running count now 0
+2026-12-15 00:29:44.983 Df OpenCamW[9166:c559] [com.apple.coreaudio:AudioConverter] AudioConverter -> 0x34e7760a0: The in-process SetProperty call returned 1886547824 for property 1633842276 with size 4.
+2026-12-15 00:29:44.984 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:702   (0x12d7b4a40) @@@@ 'aac ' encoder configuration: srIn = 44100, srOut = 44100, chans = 1, bitRateFormat = 1, bitrate = 128000, quality (complexity) = 64, VBRQ = -1, speechOptimization = 0, packetSizeLimit = 0 (bits), packetBitSizeMin = 0 (bits), mMaxPacketSize = 768 (bytes), userBandwidth = 0, delayMode = 0, mCodecDelay = 2112, drcConfiguration = 0, mPrePostFillMask = 0x0
+2026-12-15 00:29:44.987 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:2875  CanScheduleDisposal: aq@0x179545e00: can schedule disposal: 0
+2026-12-15 00:29:44.988 Df OpenCamW[9166:c559] [com.apple.coreaudio:AudioConverter] AudioConverter -> 0x34e7760a0: The in-process SetProperty call returned 1886547824 for property 1633842276 with size 4.
+2026-12-15 00:29:44.988 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:ac]   ACMP4AACBaseEncoder.cpp:702   (0x12d7b4a40) @@@@ 'aac ' encoder configuration: srIn = 44100, srOut = 44100, chans = 1, bitRateFormat = 1, bitrate = 128000, quality (complexity) = 64, VBRQ = -1, speechOptimization = 0, packetSizeLimit = 0 (bits), packetBitSizeMin = 0 (bits), mMaxPacketSize = 768 (bytes), userBandwidth = 0, delayMode = 0, mCodecDelay = 2112, drcConfiguration = 0, mPrePostFillMask = 0x0
+2026-12-15 00:29:44.989 Df OpenCamW[9166:7d1f] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:618   ~AudioQueueObject: aq@0x179545e00: Deleting
+2026-12-15 00:29:45.071 Df OpenCamW[9166:cd84] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_handleLastStep: (0x118082800) state finish writing called
+2026-12-15 00:29:45.072 Df OpenCamW[9166:cd84] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_handleLastStep: Was not in started state when trying to handle last step finish writing called
+2026-12-15 00:29:45.080 Df OpenCamW[9166:c584] [com.apple.coremedia:] <<<< FigFile >>>> FigFileForkSynchronize: fsync starts fork 0x10ac54df0 fd 13
+2026-12-15 00:29:45.080 Df OpenCamW[9166:c584] [com.apple.coremedia:] <<<< FigFile >>>> FigFileForkSynchronize: fsync ends   fork 0x10ac54df0 fd 13
+2026-12-15 00:29:45.089 Df OpenCamW[9166:cd84] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerfamily_setFailureStatusIfError: (0x118082800) err 0 state finish writing called
+2026-12-15 00:29:45.089 Df OpenCamW[9166:cd84] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_handleLastStep: Leaving [0x118082800] err 0 state finish writing completed
+2026-12-15 00:29:45.090 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigExportCommmon >>>> assetReaderTrack_Invalidate: (0x118253f00)
+2026-12-15 00:29:45.092 Df OpenCamW[9166:c551] av: recorded 711 frames in 22999 ms
+2026-12-15 00:29:45.100 Df OpenCamW[9166:7d1f] perf: stall 131 ms = app code (taps, posts) 122 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 8 ms
+2026-12-15 00:29:45.107 Df OpenCamW[9166:7d1f] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10a990a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-15 00:29:45.109 Df OpenCamW[9166:7d1f] perf: tap to frame 136.8 ms (Stop recording video)
+2026-12-15 00:29:45.147 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<< URLAsset >>> FigAssetCreateWithURL: Called for asset 0x179566440 by client [], url [0x34e790b40] <file // redacted-32NYAN // mp4> createFlags 0x8 optionsDict <redacted>
+2026-12-15 00:29:45.149 Df OpenCamW[9166:c551] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> figPruneOSTransactionArrayWhilePerformingOperation: [Fig Transaction] Pruned transaction weak reference holder: <0x10f0b59e0>
+2026-12-15 00:29:45.149 Df OpenCamW[9166:c551] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder with URL <0x14ac30460>: 1797294585 URLAsset withURL 9166:OpenCamW  13369556152678019819
+2026-12-15 00:29:45.153 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLLoaderCreate: newLoader: 0x34e6f1030
+2026-12-15 00:29:45.154 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.customurl.cfurlconnection.0x10aa8a580 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:29:45.154 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x34e6f1050: handler: 0x10aa8a580 priority: 100
+2026-12-15 00:29:45.154 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.authkeychain.0x10aa8bf00 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:29:45.154 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x34e6f1050: handler: 0x10aa8bf00 priority: 800
+2026-12-15 00:29:45.157 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<< URLAsset >>> FigAssetCreateWithURL: Called for asset 0x179566fc0 by client [], url [0x34e792b20] <file // redacted-ZNWLQC // m4a> createFlags 0x8 optionsDict <redacted>
+2026-12-15 00:29:45.158 Df OpenCamW[9166:c551] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder with URL <0x14ac313c0>: 1797294585 URLAsset withURL 9166:OpenCamW  3905931370827336730
+2026-12-15 00:29:45.158 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLLoaderCreate: newLoader: 0x34e6f0850
+2026-12-15 00:29:45.158 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.customurl.cfurlconnection.0x10aa88300 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:29:45.158 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x34e6f0870: handler: 0x10aa88300 priority: 100
+2026-12-15 00:29:45.159 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.authkeychain.0x10aa89600 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:29:45.159 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x34e6f0870: handler: 0x10aa89600 priority: 800
+2026-12-15 00:29:45.269 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<< URLAsset >>> FigAssetCreateWithURL: Called for asset 0x179567480 by client [], url [0x34e790660] <file // redacted-32NYAN // mp4> createFlags 0x8 optionsDict <redacted>
+2026-12-15 00:29:45.269 Df OpenCamW[9166:cd87] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder with URL <0x14ac31d60>: 1797294585 URLAsset withURL 9166:OpenCamW  13369556152678019819
+2026-12-15 00:29:45.270 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLLoaderCreate: newLoader: 0x34e6f0690
+2026-12-15 00:29:45.275 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.customurl.cfurlconnection.0x10aa89d80 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:29:45.275 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x34e6f06b0: handler: 0x10aa89d80 priority: 100
+2026-12-15 00:29:45.275 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> FigCustomURLHandlerCreate: newHandler: com.apple.avfoundation.authkeychain.0x10aa8b780 options: {
+    "CURLHOption_OKToLogURLs" = 0;
+}
+2026-12-15 00:29:45.275 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_installHandler: 0x34e6f06b0: handler: 0x10aa8b780 priority: 800
+2026-12-15 00:29:45.287 Df OpenCamW[9166:c551] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder <0x14ac32200>: 1797294585 URLAsset withFormatReader 9166:OpenCamW
+2026-12-15 00:29:45.287 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> FigAssetExportSessionCreateWithAsset: 0x118082e00
+2026-12-15 00:29:45.291 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> figAssetExportSession_ExportAsynchronously: 0x118082e00
+2026-12-15 00:29:45.291 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> figAssetExportSession_validateOutputFileTypeForExport: 0x118082e00
+2026-12-15 00:29:45.291 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> figAssetExportSession_transitionToStatus: 0x118082e00 newStatus 1
+2026-12-15 00:29:45.291 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> figAssetExportSession_createRemakerAndBeginExport: 0x118082e00
+2026-12-15 00:29:45.372 Df OpenCamW[9166:c551] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder <0x14ac32400>: 1797294585 URLAsset withFormatReader 9166:OpenCamW
+2026-12-15 00:29:45.373 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Remaker >>>> remaker_SetTimeRange: (0x10f17a000) [0.000,inf]
+2026-12-15 00:29:45.374 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Remaker >>>> remaker_AddPassthroughTrackWithOptions: (0x10f17a000) id 1
+2026-12-15 00:29:45.376 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Remaker >>>> remaker_AddPassthroughTrackWithOptions: (0x10f17a000) id 2
+2026-12-15 00:29:45.376 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Remaker >>>> remaker_StartOutput: (0x10f17a000) Starting
+2026-12-15 00:29:45.379 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Boss >>>> bossBuildMentorForTrack: <0x34e688a80|> track 1 (vide) enableForStepping mentor 0x1795df900 (snippetMentor 0x0 -> loopingMentor 0x0 -> superEditMentor 0x1795df900 -> editMentor 0x1795dea00 -> gaplessMentor 0x0 -> videoMentor 0x10f222400
+2026-12-15 00:29:45.380 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Boss >>>> bossBuildMentorForTrack: <0x34e688a80|> track 2 (soun) enableForStepping mentor 0x1795dfc00 (snippetMentor 0x1795dfc00 -> loopingMentor 0x0 -> superEditMentor 0x1795df300 -> editMentor 0x1795df600 -> gaplessMentor 0x0 -> audioMentor 0x10f228600
+2026-12-15 00:29:45.380 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Boss >>>> FigPlaybackBossCreate: returning boss = 0x34e688a80
+2026-12-15 00:29:45.380 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Boss >>>> FigPlaybackBossSendSamplesForTimeRange: <0x34e688a80|> called, startTime = 0.000, endTime = inf, options = 0
+2026-12-15 00:29:45.380 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Boss >>>> bossSetMentorModesToForwardPlayback: <0x34e688a80|> called, tracks 0...1, start time 0.000, end time inf, rate 1.00, previousOutputDisposition=1
+2026-12-15 00:29:45.380 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< Remaker >>>> remaker_StartOutput: (0x10f17a000) posting Remaker_Started
+2026-12-15 00:29:45.380 Df OpenCamW[9166:c551] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_PostFailureNotificationIfError: (0x10f17a000) state started
+2026-12-15 00:29:45.380 Df OpenCamW[9166:7d4f] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> figAssetExportSession_transitionToStatus: 0x118082e00 newStatus 2
+2026-12-15 00:29:45.381 Df OpenCamW[9166:cd8d] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_MentorPrerollComplete: <0x34e688a80|> track 2 s, currentOrder 0x86ee6193056207fe (2001), orderFromPayload 0x86ee6193056207fe (2001), DidReachPrerollLevel, CURRENT, masterOrder 0x86ee619302c0cffe (1000001), waitingForMentorPreroll
+2026-12-15 00:29:45.504 Df OpenCamW[9166:7d1f] perf: 1 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 131.1 ms, runtime work 502 us avg, 502 us max | so far 11 s drawing, 82 stalls, 21 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:29:45.586 Df OpenCamW[9166:cd87] [com.apple.xpc:connection] [0x10abc48c0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-15 00:29:45.596 Df OpenCamW[9166:cd87] [com.apple.xpc:connection] [0x10abc5680] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-15 00:29:45.596 Df OpenCamW[9166:cd87] [com.apple.xpc:connection] [0x10abc5f40] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-15 00:29:45.603 Df OpenCamW[9166:cd87] [com.apple.coremedia:playback-memory] <<< FigOSTransactionsUtilities >>> FigOSTransactionCreateWithProcessName: [Fig Transaction] Added transaction weak reference holder <0x14ac32e40>: 1797294585 VTDecompressionSession NULL 0:(null)
+2026-12-15 00:29:45.603 E  OpenCamW[9166:cd87] [com.apple.coremedia:] (Fig) signalled err=-12900 at <>:1242
+2026-12-15 00:29:45.604 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< VMC >>>> vmc2BuildDecompressionSession: [0x10f0c9900:(null)] decompression session 0x10f3ced00 (error 0)
+2026-12-15 00:29:45.607 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< VMC >>>> VMC2CreateWithCallbacks: Created [0x10f0c9900:(null):0x10f3ced00] on behalf of client pid 9166
+2026-12-15 00:29:45.607 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< VRP >>>> FigVideoRenderPipelineCreateWithFigImageQueueArray: Created video render pipeline (0x10a855f00)  associated with VMC VMC2 0x10f0c9900 (null) retainCount: 1 allocator: 0x1e6e940c0 and image queues [[FigImageQueue 0x14ad1d900]]
+2026-12-15 00:29:45.623 Df OpenCamW[9166:cdac] [com.apple.coremedia:] <<<< VMC >>>> vmc2GMFigLogDumpStats: VMC [0x10f0c9900:(null)]: client pid 9166; timebase time: 0.000 s rate: 0.00. recent stats: cfq empty: 1 times; frames decoded: 1, dropped: 0; decode: mean 0.015 s, max: 0.015 s; codec service tier: 0; number of black frames for empty media: 0, number of frames replaced by black frames: 0; number of frames output late: 0
+2026-12-15 00:29:45.623 Df OpenCamW[9166:cdac] [com.apple.coremedia:] <<<< VMC >>>> vmc2GMFigLogDumpStats: VMC [0x10f0c9900:(null)]:Snapshots:
+CodecType: avc1, DecodedPixelBuffer: BGRA, 1920 x 1080
+Last Decoded Frames [
+{PTS: 1.063 s, decode: 14.799 ms},
+]
+2026-12-15 00:29:45.647 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< VRP >>>> figVideoRenderPipelineFinalize: Finalizing [0x10a855f00]
+2026-12-15 00:29:45.648 Df OpenCamW[9166:cd87] (CoreVideo) pool 0x10f3ccc00 being deallocated [0 in use, 1 free] _targetBufferCountsBitfield 0x0
+2026-12-15 00:29:45.649 Df OpenCamW[9166:cd87] (CoreVideo) pool 0x0 being deallocated [0 in use, 0 free] _targetBufferCountsBitfield 0x0
+2026-12-15 00:29:45.649 Df OpenCamW[9166:cd87] (CoreVideo) pool 0x10f3cd740 being deallocated [1 in use, 0 free] _targetBufferCountsBitfield 0x0
+2026-12-15 00:29:45.649 Df OpenCamW[9166:cd87] [com.apple.coremedia:] <<<< VMC >>>> vmc2Finalize: Finalized VMC [0x10f0c9900] (null)
+2026-12-15 00:29:45.664 Df OpenCamW[9166:7d1f] perf: image AppCompatImageButton#7f09007d -> b1-897233051083
+2026-12-15 00:29:45.677 A  OpenCamW[9166:7d1f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-15 00:29:45.736 Df OpenCamW[9166:cd94] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_MentorPrerollComplete: <0x34e688a80|> track 1 v, currentOrder 0x86ee619305601bfe (1001), orderFromPayload 0x86ee619305601bfe (1001), DidReachPrerollLevel, CURRENT, masterOrder 0x86ee619302c0cffe (1000001), waitingForMentorPreroll
+2026-12-15 00:29:45.736 Df OpenCamW[9166:cd94] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_beginPrerollPhase2: <0x34e688a80|> Beginning Preroll Phase 2, masterOrder 0x86ee619302c0cffe (1000001)
+2026-12-15 00:29:45.736 Df OpenCamW[9166:cd94] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBossPrerollCompleted: <0x34e688a80|> called
+2026-12-15 00:29:45.739 Df OpenCamW[9166:cd84] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_MentorStopping: <0x34e688a80|> all mentors are now idle
+2026-12-15 00:29:45.739 Df OpenCamW[9166:cd84] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_sendBecameIdleNotificationIfNowIdle: <0x34e688a80|> posting BecameIdle notification now that all mentors have finished prerolling
+2026-12-15 00:29:45.740 Df OpenCamW[9166:7d4f] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_SinglePassBossBecameIdle: (0x10f17a000) state started
+2026-12-15 00:29:45.740 Df OpenCamW[9166:7d4f] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_handleLastStep: (0x10f17a000) state started
+2026-12-15 00:29:45.741 Df OpenCamW[9166:cd93] [com.apple.coremedia:] <<<< FigFile >>>> FigFileForkSynchronize: fsync starts fork 0x10ac563f0 fd 16
+2026-12-15 00:29:45.742 Df OpenCamW[9166:cd93] [com.apple.coremedia:] <<<< FigFile >>>> FigFileForkSynchronize: fsync ends   fork 0x10ac563f0 fd 16
+2026-12-15 00:29:45.742 Df OpenCamW[9166:7d4f] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_PostFailureNotificationIfError: (0x10f17a000) state finish writing called
+2026-12-15 00:29:45.742 Df OpenCamW[9166:7d4f] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_handleLastStep: Leaving [0x10f17a000] err 0 state finish writing completed
+2026-12-15 00:29:45.742 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> figAssetExportSession_transitionToStatus: 0x118082e00 newStatus 4
+2026-12-15 00:29:45.743 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBossPrerollCompleted: <0x34e688a80|> cleaning up for invalidation
+2026-12-15 00:29:45.743 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_sendBecameIdleNotificationIfNowIdle: <0x34e688a80|> posting BecameIdle notification now that all mentors have finished prerolling
+2026-12-15 00:29:45.743 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigExportCommmon >>>> assetReaderTrack_Invalidate: (0x34e661a40)
+2026-12-15 00:29:45.743 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigExportCommmon >>>> assetReaderTrack_Invalidate: (0x34e660d20)
+2026-12-15 00:29:45.743 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_Finalize: (0x10f17a000) state invalidated
+2026-12-15 00:29:45.743 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<< URLAsset >>> URLAssetFinalize: Called for asset 0x179567e00
+2026-12-15 00:29:45.744 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigExportCommmon >>>> FigAssetReaderTrackFinalize: (0x34e661a40)
+2026-12-15 00:29:45.744 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigExportCommmon >>>> assetReaderTrack_Invalidate: (0x34e661a40)
+2026-12-15 00:29:45.744 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigExportCommmon >>>> FigAssetReaderTrackFinalize: (0x34e660d20)
+2026-12-15 00:29:45.744 Df OpenCamW[9166:cd90] [com.apple.coremedia:] <<<< FigExportCommmon >>>> assetReaderTrack_Invalidate: (0x34e660d20)
+2026-12-15 00:29:45.745 Df OpenCamW[9166:cd90] av: sound put with the video in 651 ms after stop
+2026-12-15 00:29:46.505 Df OpenCamW[9166:7d1f] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.5 ms, runtime work 132 us avg, 132 us max | so far 12 s drawing, 83 stalls, 21 over 50 ms, longest 1498.1 ms, work max 1371 us
+2026-12-15 00:29:47.220 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< FigExportCommmon >>>> remakerFamily_Finalize: (0x118082800) state invalidated
+2026-12-15 00:29:47.221 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< FigExportCommmon >>>> FigAssetReaderTrackFinalize: (0x118253f00)
+2026-12-15 00:29:47.221 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< FigExportCommmon >>>> assetReaderTrack_Invalidate: (0x118253f00)
+2026-12-15 00:29:47.221 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< FigAssetExportSession >>>> FigAssetExportSession_Finalize: 0x118082e00
+2026-12-15 00:29:47.222 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<< URLAsset >>> URLAssetFinalize: Called for asset 0x179567900
+2026-12-15 00:29:47.222 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<< URLAsset >>> URLAssetFinalize: Called for asset 0x179566fc0
+2026-12-15 00:29:47.222 Df OpenCamW[9166:cd8f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_invalidate: 0x34e6f0850 called
+2026-12-15 00:29:47.223 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<< URLAsset >>> URLAssetFinalize: Called for asset 0x179566440
+2026-12-15 00:29:47.223 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_invalidate: 0x34e6f1030 called
+2026-12-15 00:29:47.223 Df OpenCamW[9166:7d4a] [com.apple.coremedia:] <<< URLAsset >>> URLAssetFinalize: Called for asset 0x179567480
+2026-12-15 00:29:47.224 Df OpenCamW[9166:cd8f] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_invalidate: 0x34e6f0690 called
+2026-12-15 00:29:47.224 Df OpenCamW[9166:7d4a] (CoreVideo) pool 0x0 being deallocated [0 in use, 0 free] _targetBufferCountsBitfield 0x0
+2026-12-15 00:29:47.225 Df OpenCamW[9166:7d4a] (CoreVideo) pool 0x10f356a00 being deallocated [711 in use, 0 free] _targetBufferCountsBitfield 0x0
+2026-12-15 00:30:23.901 E  OpenCamW[9166:7d1f] [com.apple.coreanimation:API] long update sync wait 1 : 7010:eeb6a930
+2026-12-15 00:30:29.372 Df OpenCamW[9166:7d63] perf: main thread busy 788 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-15 00:30:29.410 Df OpenCamW[9166:7d1f] perf: stall 7297 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 7296 ms
+2026-12-15 00:30:29.633 Df OpenCamW[9166:7d1f] perf: slow draw 200 ms in net.sourceforge.opencamera.preview.camerasurface.MySurfaceView#ffffffff 1206x2144
+2026-12-15 00:30:29.637 Df OpenCamW[9166:7d1f] perf: stall 231 ms = app code (taps, posts) 3 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 200 ms (1 views), other 27 ms
+2026-12-15 00:30:32.084 E  OpenCamW[9166:7d77] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
