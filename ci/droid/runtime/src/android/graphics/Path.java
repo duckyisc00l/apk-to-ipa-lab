@@ -68,6 +68,8 @@ public class Path {
     }
     public void addRoundRect(RectF rect, float[] radii, Direction d) { addRoundRect(rect, radii.length > 0 ? radii[0] : 0, radii.length > 1 ? radii[1] : 0, d); }
     public void addRoundRect(float l, float t, float r, float b, float[] radii, Direction d) { addRoundRect(new RectF(l, t, r, b), radii, d); }
+    /** API 34: the outline as moves, lines and closes (curves are kept as short lines here) */
+    public PathIterator getPathIterator() { return new PathIterator(this); }
     public void addPath(Path src) { for (Sub s : src.subs) { Sub c = new Sub(); c.xy = Arrays.copyOf(s.xy, s.xy.length); c.n = s.n; c.closed = s.closed; subs.add(c); } }
     public void addPath(Path src, float dx, float dy) { Path p = new Path(src); p.offset(dx, dy); addPath(p); }
     public void addPath(Path src, Matrix m) { Path p = new Path(src); p.transform(m); addPath(p); }
