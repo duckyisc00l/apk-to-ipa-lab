@@ -264,7 +264,10 @@ public class TextView extends View {
     public int getMinEms() { return mMinEms; }
     public int getMaxEms() { return mMaxEms; }
     private float lab$em() { return mTextSizePx * lab.droid.Painter.LINE + Math.max(0, lab$lineExtra()); }
-    public void setEllipsize(TextUtils.TruncateAt w) {}
+    private TextUtils.TruncateAt lab$ellipsize;
+    /** kept and read back; the last line shown ends in an ellipsis whenever text is cut */
+    public void setEllipsize(TextUtils.TruncateAt w) { lab$ellipsize = w; }
+    public TextUtils.TruncateAt getEllipsize() { return lab$ellipsize; }
     public void setAllCaps(boolean c) { if (c == mAllCaps) return; mAllCaps = c; lab$pushText(); requestLayout(); }
     public boolean isAllCaps() { return mAllCaps; }
     private float mSpacingAdd, mSpacingMult = 1f;
@@ -369,7 +372,7 @@ public class TextView extends View {
     /** Android calls this after the text changes (after the watchers); subclasses override it */
     protected void onTextChanged(CharSequence text, int start, int lengthBefore, int lengthAfter) {}
     public void setElegantTextHeight(boolean e) {}
-    public void setFontFeatureSettings(String s) {}
+    private String lab$fontFeatures; public void setFontFeatureSettings(String s) { lab$fontFeatures = s; } public String getFontFeatureSettings() { return lab$fontFeatures; }
     public void setAutoSizeTextTypeWithDefaults(int t) {}
     public int getAutoSizeTextType() { return 0; }
     public int getAutoSizeStepGranularity() { return -1; }

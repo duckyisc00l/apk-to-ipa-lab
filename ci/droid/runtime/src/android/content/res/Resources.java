@@ -196,7 +196,19 @@ public class Resources {
 
     public final class Theme {
         public String lab$style;
-        public void applyStyle(int resId, boolean force) { String[] n = Droid.res.name(resId); if (n != null) lab$style = n[1]; }
+        /** as Android: the style's attributes are laid over the theme's; with force false, ones the theme already sets
+         *  stay (PreferenceFragmentCompat lays its overlay under an app's own preferenceFragmentCompatStyle) */
+        public void applyStyle(int resId, boolean force) {
+            String[] n = Droid.res.name(resId); if (n == null) return;
+            String add = n[1], cur = lab$style;
+            if (cur == null) cur = force ? null : Droid.res.baseThemeName();
+            if (cur == null || cur.equals(add)) { lab$style = add; return; }
+            java.util.List<String> parts = new java.util.ArrayList<String>(java.util.Arrays.asList(cur.split("\\+")));
+            if (force) { parts.remove(add); parts.add(0, add); } else if (!parts.contains(add)) parts.add(add);
+            while (parts.size() > 8) parts.remove(force ? parts.size() - 1 : parts.size() - 2);   // a theme re-applied without end stays bounded
+            StringBuilder b = new StringBuilder(); for (String p : parts) { if (b.length() > 0) b.append('+'); b.append(p); }
+            lab$style = b.toString();
+        }
         /** this theme's own value for an attribute, then the app's */
         public Object lab$attr(String an) { Object v = lab$style == null ? null : Droid.res.styleItem(lab$style, an, 0); return v != null ? v : Droid.res.themeAttr(an); }
         public void setTo(Theme o) { lab$style = o.lab$style; }
@@ -244,4 +256,5 @@ public class Resources {
         public void rebase() {}
         public void dump(int p, String t, String pre) {}
     }
+    public Drawable getDrawableForDensity(int id, int density, Theme t) { return getDrawable(id, t); }
 }

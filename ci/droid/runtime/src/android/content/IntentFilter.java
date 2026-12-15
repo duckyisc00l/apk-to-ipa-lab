@@ -177,4 +177,5 @@ public class IntentFilter {
     }
 
     public String toString() { return "IntentFilter{actions=" + mActions + (mCategories.isEmpty() ? "" : " categories=" + mCategories) + (mSchemes.isEmpty() ? "" : " schemes=" + mSchemes) + (countDataTypes() == 0 ? "" : " types=" + mTypes + mBaseTypes) + "}"; }
+    public void dump(android.util.Printer du, String prefix) { du.println(prefix + "IntentFilter " + toString()); }
 }

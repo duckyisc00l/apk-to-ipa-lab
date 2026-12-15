@@ -61,4 +61,22 @@ public class DateUtils {
     public static String formatElapsedTime(long seconds) { long h = seconds / 3600, m = (seconds % 3600) / 60, s = seconds % 60; return h > 0 ? String.format("%d:%02d:%02d", h, m, s) : String.format("%02d:%02d", m, s); }
     public static String formatElapsedTime(StringBuilder b, long seconds) { return formatElapsedTime(seconds); }
     public static boolean isToday(long when) { Calendar a = Calendar.getInstance(), b = Calendar.getInstance(); b.setTimeInMillis(when); return a.get(Calendar.YEAR) == b.get(Calendar.YEAR) && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR); }
+    public static final int LENGTH_LONG = 10, LENGTH_MEDIUM = 20, LENGTH_SHORT = 30, LENGTH_SHORTER = 40, LENGTH_SHORTEST = 50;
+    /** a weekday's name (Calendar.SUNDAY .. SATURDAY) in the user's language, at Android's lengths */
+    public static String getDayOfWeekString(int dayOfWeek, int abbrev) {
+        java.text.DateFormatSymbols d = java.text.DateFormatSymbols.getInstance(Locale.getDefault());
+        String[] n = abbrev == LENGTH_LONG ? d.getWeekdays() : d.getShortWeekdays();
+        String s = dayOfWeek >= 1 && dayOfWeek < n.length ? n[dayOfWeek] : "";
+        if (abbrev == LENGTH_SHORTEST && s.length() > 1) return s.substring(0, 1);
+        if (abbrev == LENGTH_SHORTER && s.length() > 2) return s.substring(0, 2);
+        return s;
+    }
+    public static String getMonthString(int month, int abbrev) {
+        java.text.DateFormatSymbols d = java.text.DateFormatSymbols.getInstance(Locale.getDefault());
+        String[] n = abbrev == LENGTH_LONG ? d.getMonths() : d.getShortMonths();
+        String s = month >= 0 && month < n.length ? n[month] : "";
+        return abbrev == LENGTH_SHORTEST && s.length() > 1 ? s.substring(0, 1) : s;
+    }
+    /** "AM" or "PM" (Calendar.AM / PM) in the user's language */
+    public static String getAMPMString(int ampm) { String[] a = java.text.DateFormatSymbols.getInstance(Locale.getDefault()).getAmPmStrings(); return a[ampm == java.util.Calendar.PM ? 1 : 0]; }
 }

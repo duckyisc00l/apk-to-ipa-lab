@@ -32,4 +32,6 @@ public final class InputMethodManager {
     public java.util.List<InputMethodInfo> getInputMethodList() { return new java.util.ArrayList<InputMethodInfo>(); }
     public InputMethodSubtype getCurrentInputMethodSubtype() { return null; }
     public static final class InputMethodInfo {}
+    /** keyboards reachable by a shortcut key: the iPhone's keyboard switcher isn't one, so none */
+    public java.util.Map<InputMethodInfo, java.util.List<InputMethodSubtype>> getShortcutInputMethodsAndSubtypes() { return new java.util.HashMap<InputMethodInfo, java.util.List<InputMethodSubtype>>(); }
 }

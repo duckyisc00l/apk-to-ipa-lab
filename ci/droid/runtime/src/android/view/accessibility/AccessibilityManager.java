@@ -13,4 +13,8 @@ public final class AccessibilityManager {
     public void sendAccessibilityEvent(AccessibilityEvent e) {}
     public void interrupt() {}
     public int getRecommendedTimeoutMillis(int ms, int flags) { return ms; }
+    public interface AccessibilityServicesStateChangeListener { void onAccessibilityServicesStateChanged(AccessibilityManager m); }
+    public void addAccessibilityServicesStateChangeListener(java.util.concurrent.Executor e, AccessibilityServicesStateChangeListener l) { }
+    public void addAccessibilityServicesStateChangeListener(AccessibilityServicesStateChangeListener l) { }
+    public boolean removeAccessibilityServicesStateChangeListener(AccessibilityServicesStateChangeListener l) { return true; }
 }

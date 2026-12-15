@@ -519,7 +519,7 @@ class Builder:
         m["permissions"] = sorted({el.get(NS_A + "name") for el in root if el.tag in ("uses-permission", "uses-permission-sdk-23") and el.get(NS_A + "name")})
         if app is not None:
             m["application"] = full(app.get(NS_A + "name"))
-            m["label"] = app.get(NS_A + "label"); m["theme"] = app.get(NS_A + "theme"); m["themeParents"] = chain(app.get(NS_A + "theme"))
+            m["label"] = app.get(NS_A + "label"); m["usesCleartextTraffic"] = app.get(NS_A + "usesCleartextTraffic"); m["theme"] = app.get(NS_A + "theme"); m["themeParents"] = chain(app.get(NS_A + "theme"))
             m["icon"] = app.get(NS_A + "icon") or app.get(NS_A + "roundIcon")
             acts, launcher, receivers, meta, components, links = {}, None, {}, {}, {}, []
             for el in app:

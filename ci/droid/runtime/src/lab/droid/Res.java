@@ -194,6 +194,12 @@ public final class Res {
             return v;
         }
     }
+    /** the theme a screen's own Theme stands for until a style is applied to it: the activity's, else the app's */
+    public String baseThemeName() {
+        if (activityTheme != null) return activityTheme;
+        if (appTheme == null) { String t = str(manifest.get("theme")); appTheme = t == null ? "" : t.replace("@style/", ""); }
+        return appTheme.isEmpty() ? null : appTheme;
+    }
     private Object themeAttr0(String name) {
         Object v = activityTheme == null ? null : styleItem(activityTheme, name, 0);
         if (v != null) return v;
@@ -233,6 +239,7 @@ public final class Res {
     }
     @SuppressWarnings("unchecked")
     public String styleChain(String style) {
+        if (style != null && style.indexOf('+') >= 0) { StringBuilder b = new StringBuilder(); for (String part : style.split("\\+")) b.append(styleChain(part)); return b.toString(); }
         StringBuilder b = new StringBuilder();
         for (int i = 0; style != null && !style.isEmpty() && i < 48; i++) {
             b.append(style).append(' ');
@@ -264,6 +271,10 @@ public final class Res {
         return styleItem0(style, attr, depth);
     }
     private Object styleItem0(String style, String attr, int depth) {
+        if (style.indexOf('+') >= 0) {   // a theme with styles applied over it ("top+below"): the first that sets it wins
+            for (String part : style.split("\\+")) { Object v = styleItem0(part, attr, depth + 1); if (v != null) return v; }
+            return null;
+        }
         Map<String, Object> st = (Map<String, Object>) styles.get(style);
         if (st == null) {
             int dot = style.lastIndexOf('.');
@@ -345,6 +356,7 @@ public final class Res {
     }
     private void styleItems0(String style, Map<String, Object> out, int depth) {
         if (style == null || depth > 48) return;
+        if (style.indexOf('+') >= 0) { String[] parts = style.split("\\+"); for (int i = parts.length - 1; i >= 0; i--) styleItems0(parts[i], out, depth + 1); return; }
         Map<String, Object> st = (Map<String, Object>) styles.get(style);
         if (st == null) return;
         String parent = str(st.get("parent"));

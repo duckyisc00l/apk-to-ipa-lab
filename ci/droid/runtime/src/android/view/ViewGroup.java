@@ -96,7 +96,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         child.mParent = this;
         if (index == mChildren.size() - 1) lab$nativeParent().add(child.nv());
         else lab$nativeParent().addBefore(child.nv(), mChildren.get(index + 1).nv());
-        if (lab$attached) lab$attachTree(child, true);
+        if (lab$attached) { lab$attachTree(child, true); View.lab$applyInsets(child); }
         onViewAdded(child);
         if (mHierarchyListener != null) mHierarchyListener.onChildViewAdded(this, child);
         if (relayout) requestLayout();
@@ -112,7 +112,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         child.mParent = this;
         if (index == mChildren.size() - 1) lab$nativeParent().add(child.nv());
         else lab$nativeParent().addBefore(child.nv(), mChildren.get(index + 1).nv());
-        if (lab$attached && !child.lab$attached) lab$attachTree(child, true);
+        if (lab$attached && !child.lab$attached) { lab$attachTree(child, true); View.lab$applyInsets(child); }
     }
     protected void detachViewFromParent(View child) { int i = mChildren.indexOf(child); if (i >= 0) detachViewFromParent(i); }
     protected void detachViewFromParent(int index) {
@@ -159,6 +159,11 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     @Override public void requestLayout() { if (lab$suppressed) { lab$requestedWhileSuppressed = true; return; } super.requestLayout(); }
     public void bringChildToFront(View child) { int i = mChildren.indexOf(child); if (i < 0) return; mChildren.remove(i); mChildren.add(child); NView n = lab$nativeParent(); n.remove(child.nv()); n.add(child.nv()); requestLayout(); }
 
+    @Override public WindowInsets dispatchApplyWindowInsets(WindowInsets i) {
+        WindowInsets r = super.dispatchApplyWindowInsets(i); if (r == null) r = i;
+        for (int k = 0; k < mChildren.size(); k++) mChildren.get(k).dispatchApplyWindowInsets(r);
+        return r;
+    }
     static void lab$attachTree(View v, boolean a) {
         v.lab$attach(a);
         if (v instanceof ViewGroup) { ViewGroup g = (ViewGroup) v; for (int i = 0; i < g.mChildren.size(); i++) lab$attachTree(g.mChildren.get(i), a); }

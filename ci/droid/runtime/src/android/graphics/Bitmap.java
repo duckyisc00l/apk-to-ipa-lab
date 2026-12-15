@@ -116,8 +116,10 @@ public final class Bitmap implements android.os.Parcelable {
     public final void setHasMipMap(boolean m) {}
     public final boolean isPremultiplied() { return true; }
     public final void setPremultiplied(boolean p) {}
-    public final int getRowBytes() { return mWidth * 4; }
-    public final int getByteCount() { return mWidth * mHeight * 4; }
+    /** bytes per pixel as Android stores the config (ALPHA_8 one, RGB_565 and ARGB_4444 two); RGBA_F16 is kept at 8888 here */
+    private int lab$bpp() { return mConfig == Config.ALPHA_8 ? 1 : mConfig == Config.RGB_565 || mConfig == Config.ARGB_4444 ? 2 : 4; }
+    public final int getRowBytes() { return mWidth * lab$bpp(); }
+    public final int getByteCount() { return mWidth * mHeight * lab$bpp(); }
     public final int getAllocationByteCount() { return getByteCount(); }
     public int getGenerationId() { return System.identityHashCode(this); }
     public void reconfigure(int w, int h, Config c) { mWidth = w; mHeight = h; }
@@ -200,8 +202,12 @@ public final class Bitmap implements android.os.Parcelable {
         int[] s = lab$pixels();
         if (b instanceof java.nio.ByteBuffer) {
             java.nio.ByteBuffer bb = (java.nio.ByteBuffer) b;
-            if (bb.remaining() < s.length * 4) throw new RuntimeException("Buffer not large enough for pixels");
-            for (int c : s) bb.put((byte) (c >> 16)).put((byte) (c >> 8)).put((byte) c).put((byte) (c >>> 24));
+            int bpp = lab$bpp();
+            if (bb.remaining() < s.length * bpp) throw new RuntimeException("Buffer not large enough for pixels");
+            if (bpp == 1) { for (int c : s) bb.put((byte) (c >>> 24)); }   // ALPHA_8: the alpha byte only (Lawnchair's icon normalizer)
+            else if (mConfig == Config.RGB_565) { for (int c : s) { int v = ((c >> 19) & 31) << 11 | ((c >> 10) & 63) << 5 | ((c >> 3) & 31); bb.put((byte) v).put((byte) (v >> 8)); } }
+            else if (bpp == 2) { for (int c : s) { int v = ((c >> 20) & 15) << 12 | ((c >> 12) & 15) << 8 | ((c >> 4) & 15) << 4 | (c >>> 28); bb.put((byte) v).put((byte) (v >> 8)); } }   // ARGB_4444, stored RGBA
+            else for (int c : s) bb.put((byte) (c >> 16)).put((byte) (c >> 8)).put((byte) c).put((byte) (c >>> 24));
         } else if (b instanceof java.nio.IntBuffer) {
             java.nio.IntBuffer ib = (java.nio.IntBuffer) b;
             if (ib.remaining() < s.length) throw new RuntimeException("Buffer not large enough for pixels");
@@ -214,8 +220,12 @@ public final class Bitmap implements android.os.Parcelable {
         int n = mWidth * mHeight; int[] px = new int[n];
         if (b instanceof java.nio.ByteBuffer) {
             java.nio.ByteBuffer bb = (java.nio.ByteBuffer) b;
-            if (bb.remaining() < n * 4) throw new RuntimeException("Buffer not large enough for pixels");
-            for (int i = 0; i < n; i++) { int r = bb.get() & 255, g = bb.get() & 255, bl = bb.get() & 255, a = bb.get() & 255; px[i] = a << 24 | r << 16 | g << 8 | bl; }
+            int bpp = lab$bpp();
+            if (bb.remaining() < n * bpp) throw new RuntimeException("Buffer not large enough for pixels");
+            if (bpp == 1) { for (int i = 0; i < n; i++) px[i] = (bb.get() & 255) << 24; }
+            else if (mConfig == Config.RGB_565) { for (int i = 0; i < n; i++) { int v = (bb.get() & 255) | (bb.get() & 255) << 8; int r = (v >> 11) & 31, g = (v >> 5) & 63, bl = v & 31; px[i] = 0xff000000 | (r << 3 | r >> 2) << 16 | (g << 2 | g >> 4) << 8 | (bl << 3 | bl >> 2); } }
+            else if (bpp == 2) { for (int i = 0; i < n; i++) { int v = (bb.get() & 255) | (bb.get() & 255) << 8; px[i] = ((v & 15) * 17) << 24 | ((v >> 12) & 15) * 17 << 16 | ((v >> 8) & 15) * 17 << 8 | ((v >> 4) & 15) * 17; } }
+            else for (int i = 0; i < n; i++) { int r = bb.get() & 255, g = bb.get() & 255, bl = bb.get() & 255, a = bb.get() & 255; px[i] = a << 24 | r << 16 | g << 8 | bl; }
         } else if (b instanceof java.nio.IntBuffer) {
             java.nio.IntBuffer ib = (java.nio.IntBuffer) b;
             if (ib.remaining() < n) throw new RuntimeException("Buffer not large enough for pixels");

@@ -21,4 +21,6 @@ public class Process {
     public static void sendSignal(int pid, int signal) {}
     public static String myProcessName() { return lab.droid.Droid.res.pkg; }
     public static int getUidForName(String n) { return -1; }
+    public static long getStartRequestedElapsedRealtime() { return getStartElapsedRealtime(); }
+    public static long getStartRequestedUptimeMillis() { return getStartUptimeMillis(); }
 }

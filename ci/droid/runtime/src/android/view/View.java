@@ -482,7 +482,35 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     private WindowInsetsAnimation.Callback lab$insetsAnimCb;
     /** the keyboard slides in on iPhone too, but its animation isn't reported step by step: the callback is kept, insets arrive whole */
     public void setWindowInsetsAnimationCallback(WindowInsetsAnimation.Callback cb) { lab$insetsAnimCb = cb; }
-    public void setDrawingCacheEnabled(boolean e) {}
+    private boolean lab$drawingCache; private int lab$drawingCacheQuality;
+    public void setDrawingCacheEnabled(boolean e) { lab$drawingCache = e; }
+    public boolean isDrawingCacheEnabled() { return lab$drawingCache; }
+    public void setDrawingCacheQuality(int q) { lab$drawingCacheQuality = q; }
+    public int getDrawingCacheQuality() { return lab$drawingCacheQuality; }
+    /** a hardware layer is drawn anyway: nothing to build ahead */
+    public void buildLayer() { if (!isAttachedToWindow()) throw new IllegalStateException("View must be attached to a window before calling buildLayer()"); }
+    public boolean canResolveLayoutDirection() { return getParent() == null || !(getParent() instanceof View) || ((View) getParent()).canResolveLayoutDirection(); }
+    // fading edges and the fading of scroll bars: kept and read back (scroll bars here are iPhone's own and fade as iPhone's do)
+    private boolean lab$hFade, lab$vFade, lab$sbFade = true;
+    public void setHorizontalFadingEdgeEnabled(boolean e) { lab$hFade = e; } public boolean isHorizontalFadingEdgeEnabled() { return lab$hFade; }
+    public void setVerticalFadingEdgeEnabled(boolean e) { lab$vFade = e; } public boolean isVerticalFadingEdgeEnabled() { return lab$vFade; }
+    public void setScrollbarFadingEnabled(boolean e) { lab$sbFade = e; } public boolean isScrollbarFadingEnabled() { return lab$sbFade; }
+    /** a context click is a mouse's right button or a stylus button: an iPhone has neither, so the listener is kept and never called */
+    public interface OnContextClickListener { boolean onContextClick(View v); }
+    private OnContextClickListener lab$contextClick;
+    public void setOnContextClickListener(OnContextClickListener l) { if (!isContextClickable()) setContextClickable(true); lab$contextClick = l; }
+    private boolean lab$contextClickable; public void setContextClickable(boolean c) { lab$contextClickable = c; } public boolean isContextClickable() { return lab$contextClickable; }
+    public boolean performContextClick() { return lab$contextClick != null && lab$contextClick.onContextClick(this); }
+    public boolean performContextClick(float x, float y) { return performContextClick(); }
+    // handwriting (a stylus writing into a text field): iPhone's Scribble does this itself, so these are kept and read back
+    private boolean lab$hwDelegate, lab$autoHw = true; private Runnable lab$hwDelegatorCb;
+    public void setIsHandwritingDelegate(boolean d) { lab$hwDelegate = d; } public boolean isHandwritingDelegate() { return lab$hwDelegate; }
+    public void setHandwritingDelegatorCallback(Runnable r) { lab$hwDelegatorCb = r; } public Runnable getHandwritingDelegatorCallback() { return lab$hwDelegatorCb; }
+    private float[] lab$hwOffsets = new float[4];
+    public void setHandwritingBoundsOffsets(float l, float t, float r, float b) { lab$hwOffsets = new float[] { l, t, r, b }; }
+    public float getHandwritingBoundsOffsetLeft() { return lab$hwOffsets[0]; } public float getHandwritingBoundsOffsetTop() { return lab$hwOffsets[1]; }
+    public float getHandwritingBoundsOffsetRight() { return lab$hwOffsets[2]; } public float getHandwritingBoundsOffsetBottom() { return lab$hwOffsets[3]; }
+    public void setAutoHandwritingEnabled(boolean e) { lab$autoHw = e; } public boolean isAutoHandwritingEnabled() { return lab$autoHw; }
     private int lab$a11y; public void setImportantForAccessibility(int m) { lab$a11y = m; } public int getImportantForAccessibility() { return lab$a11y; }
     private AccessibilityDelegate lab$a11yDelegate; public void setAccessibilityDelegate(AccessibilityDelegate d) { lab$a11yDelegate = d; } public AccessibilityDelegate getAccessibilityDelegate() { return lab$a11yDelegate; }
     private int lab$overScroll = 1; public void setOverScrollMode(int m) { lab$overScroll = m; } public int getOverScrollMode() { return lab$overScroll; }
@@ -505,12 +533,15 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public boolean lab$keyListener(KeyEvent e) { return lab$onKey != null && isEnabled() && lab$onKey.onKey(this, e.getKeyCode(), e); }
     private OnScrollChangeListener mScrollListener;
     public void setOnScrollChangeListener(OnScrollChangeListener l) { mScrollListener = l; }
-    public void setOnApplyWindowInsetsListener(OnApplyWindowInsetsListener l) {}
+    private OnApplyWindowInsetsListener lab$insetsL;
+    public void setOnApplyWindowInsetsListener(OnApplyWindowInsetsListener l) { lab$insetsL = l; }
     public void setOnGenericMotionListener(OnGenericMotionListener l) {}
     public void setOnDragListener(OnDragListener l) {}
     public void setOnHoverListener(OnHoverListener l) {}
     public WindowInsets onApplyWindowInsets(WindowInsets i) { return i; }
-    public WindowInsets dispatchApplyWindowInsets(WindowInsets i) { return i; }
+    public WindowInsets dispatchApplyWindowInsets(WindowInsets i) { return lab$insetsL != null ? lab$insetsL.onApplyWindowInsets(this, i) : onApplyWindowInsets(i); }
+    /** for the runtime: as Android's traversal after attach, the (empty) window insets reach every view of a newly attached tree, so apps that set a field in their insets listener find it set */
+    public static void lab$applyInsets(View v) { try { v.dispatchApplyWindowInsets(new WindowInsets()); } catch (Throwable t) { lab.droid.Droid.report("window insets", t); } }
     public WindowInsets getRootWindowInsets() { return new WindowInsets(); }
     // as Android for a view that doesn't fit system windows: the caller gets the system window insets and they count as used
     public WindowInsets computeSystemWindowInsets(WindowInsets in, android.graphics.Rect outLocalInsets) {
@@ -519,7 +550,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         if (outLocalInsets != null) outLocalInsets.set(s.left, s.top, s.right, s.bottom);
         return in.consumeSystemWindowInsets();
     }
-    public void requestApplyInsets() {}
+    public void requestApplyInsets() { if (lab$attached) lab$applyInsets(this); }
     private int lab$spotShadow = 0xFF000000, lab$ambientShadow = 0xFF000000;
     public void setOutlineSpotShadowColor(int c) { lab$spotShadow = c; } public int getOutlineSpotShadowColor() { return lab$spotShadow; }
     public void setOutlineAmbientShadowColor(int c) { lab$ambientShadow = c; } public int getOutlineAmbientShadowColor() { return lab$ambientShadow; }
@@ -547,7 +578,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public String getTransitionName() { return lab$transitionName; }
     public void setDuplicateParentStateEnabled(boolean e) { lab$dupParentState = e; }
     public void setSaveFromParentEnabled(boolean e) {}
-    public void setFilterTouchesWhenObscured(boolean e) {}
+    private boolean lab$filterObscured; public void setFilterTouchesWhenObscured(boolean e) { lab$filterObscured = e; } public boolean getFilterTouchesWhenObscured() { return lab$filterObscured; }
     public void setLabelFor(int id) {}
     public void setNextFocusDownId(int id) {}
     public void setNextFocusUpId(int id) {}

@@ -34,4 +34,18 @@ public class AppOpsManager {
     public void startWatchingMode(String op, String pkg, OnOpChangedListener l) {}
     public void startWatchingMode(String op, String pkg, int flags, OnOpChangedListener l) {}
     public void stopWatchingMode(OnOpChangedListener l) {}
+    /** told of each private-data access the app makes (location, camera ...): iPhone reports none of these, so it's kept and never called */
+    public static abstract class OnOpNotedCallback {
+        public OnOpNotedCallback() { }
+        public abstract void onNoted(SyncNotedAppOp op);
+        public abstract void onSelfNoted(SyncNotedAppOp op);
+        public abstract void onAsyncNoted(AsyncNotedAppOp op);
+    }
+    public static final class SyncNotedAppOp { private final String op; SyncNotedAppOp(String op) { this.op = op; } public String getOp() { return op; } public String getAttributionTag() { return null; } }
+    public static final class AsyncNotedAppOp { private final String op; AsyncNotedAppOp(String op) { this.op = op; } public String getOp() { return op; } public String getMessage() { return ""; } public String getAttributionTag() { return null; } public int getNotingUid() { return android.os.Process.myUid(); } public long getTime() { return 0; } }
+    private OnOpNotedCallback lab$noted;
+    public void setOnOpNotedCallback(java.util.concurrent.Executor e, OnOpNotedCallback cb) {
+        if (cb != null && lab$noted != null) throw new IllegalStateException("COLLECTION_MODE_NOTE_OP_CALLBACK already set");
+        lab$noted = cb;
+    }
 }

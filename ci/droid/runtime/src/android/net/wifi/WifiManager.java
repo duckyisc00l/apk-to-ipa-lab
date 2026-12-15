@@ -44,4 +44,5 @@ public class WifiManager {
     public int getMaxSignalLevel() { return 4; }
     public static int compareSignalLevel(int a, int b) { return a - b; }
     public android.net.DhcpInfo getDhcpInfo() { return new android.net.DhcpInfo(); }
+    public boolean isScanThrottleEnabled() { return true; }
 }

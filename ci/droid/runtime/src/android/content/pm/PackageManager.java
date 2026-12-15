@@ -285,4 +285,5 @@ public class PackageManager {
     public android.content.res.Resources getResourcesForApplication(String pkg) throws NameNotFoundException { return lab$appResources(); }
     public android.content.res.Resources getResourcesForApplication(ApplicationInfo info) throws NameNotFoundException { return lab$appResources(); }
     private static android.content.res.Resources lab$appResources() { return lab.droid.Droid.app != null ? lab.droid.Droid.app.getResources() : android.content.res.Resources.getSystem(); }
+    public int getApplicationEnabledSetting(String pkg) { if (!Droid.res.pkg.equals(pkg)) throw new IllegalArgumentException("Unknown package: " + pkg); return COMPONENT_ENABLED_STATE_DEFAULT; }
 }

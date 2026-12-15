@@ -8,4 +8,6 @@ public class BatteryManager {
     public int getIntProperty(int id) { return id == BATTERY_PROPERTY_CAPACITY ? 80 : id == BATTERY_PROPERTY_STATUS ? BATTERY_STATUS_DISCHARGING : 0; }
     public long getLongProperty(int id) { return getIntProperty(id); }
     public boolean isCharging() { return false; }
+    /** time left until full: Android answers -1 when it can't tell, as here (iPhone doesn't give apps a charging estimate) */
+    public long computeChargeTimeRemaining() { return -1; }
 }

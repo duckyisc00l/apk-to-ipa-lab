@@ -15,4 +15,11 @@ public class EditorInfo implements android.text.InputType {
     public CharSequence getInitialTextBeforeCursor(int len, int flags) { if (mSurrounding == null || initialSelStart < 0) return null; int e = Math.min(mSurrounding.length(), Math.max(0, initialSelStart - mSurroundingOffset)); return mSurrounding.subSequence(Math.max(0, e - len), e); }
     public CharSequence getInitialSelectedText(int flags) { if (mSurrounding == null || initialSelStart < 0 || initialSelEnd < initialSelStart) return null; int a = initialSelStart - mSurroundingOffset, b = initialSelEnd - mSurroundingOffset; return a < 0 || b > mSurrounding.length() ? null : mSurrounding.subSequence(a, b); }
     public CharSequence getInitialTextAfterCursor(int len, int flags) { if (mSurrounding == null || initialSelEnd < 0) return null; int s = Math.max(0, Math.min(mSurrounding.length(), initialSelEnd - mSurroundingOffset)); return mSurrounding.subSequence(s, Math.min(mSurrounding.length(), s + len)); }
+    // the stylus gestures a text field accepts (iPhone's Scribble handles writing itself): kept and read back
+    private java.util.List<Class<?>> lab$hwGestures = new java.util.ArrayList<Class<?>>();
+    private java.util.Set<Class<?>> lab$hwPreviews = new java.util.HashSet<Class<?>>();
+    public void setSupportedHandwritingGestures(java.util.List<Class<?>> g) { lab$hwGestures = new java.util.ArrayList<Class<?>>(g); }
+    public java.util.List<Class<?>> getSupportedHandwritingGestures() { return new java.util.ArrayList<Class<?>>(lab$hwGestures); }
+    public void setSupportedHandwritingGesturePreviews(java.util.Set<Class<?>> g) { lab$hwPreviews = new java.util.HashSet<Class<?>>(g); }
+    public java.util.Set<Class<?>> getSupportedHandwritingGesturePreviews() { return new java.util.HashSet<Class<?>>(lab$hwPreviews); }
 }

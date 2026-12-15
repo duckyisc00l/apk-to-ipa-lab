@@ -101,6 +101,8 @@ public abstract class Context {
     public Context createDeviceContext(int deviceId) { if (deviceId != DEVICE_ID_DEFAULT) throw new IllegalArgumentException("not a valid device id: " + deviceId); return this; }
 
     public SharedPreferences getSharedPreferences(String name, int mode) { return Prefs.get(name == null ? "null" : name); }
+    /** all of an app's contexts share one preferences folder here (no separate device-protected storage), so it's already there */
+    public boolean moveSharedPreferencesFrom(Context source, String name) { return true; }
     public boolean deleteSharedPreferences(String name) { new File(new File(Droid.be.dataDir(), "shared_prefs"), name + ".json").delete(); return true; }
 
     // ---- files ----
