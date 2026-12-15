@@ -1,0 +1,14 @@
+phantom-class warnings left out: 181
+RoboVM has detected that you are running on a slow HDD. Please consider mounting a RAM disk.
+To create a 2GB RAM disk, run this in your terminal:
+SIZE=2048 ; diskutil erasevolume HFS+ 'RoboVM RAM Disk' `hdiutil attach -nomount ram://$((SIZE * 2048))`
+See http://docs.robovm.com/ for more info
+MobiVM sim build: still going after 2400 s, stopped (see robovm-slow-sim.txt)
+ci/droid/build.sh: line 486: 39784 Terminated: 15          "$@"
+... last 150 lines:
+RoboVM has detected that you are running on a slow HDD. Please consider mounting a RAM disk.
+To create a 2GB RAM disk, run this in your terminal:
+SIZE=2048 ; diskutil erasevolume HFS+ 'RoboVM RAM Disk' `hdiutil attach -nomount ram://$((SIZE * 2048))`
+See http://docs.robovm.com/ for more info
+MobiVM sim build: still going after 2400 s, stopped (see robovm-slow-sim.txt)
+ci/droid/build.sh: line 486: 39784 Terminated: 15          "$@"
