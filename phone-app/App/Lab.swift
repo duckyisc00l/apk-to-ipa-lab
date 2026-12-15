@@ -40,6 +40,12 @@ struct Conversion: Codable, Identifiable, Hashable {
     var releaseURL: String?
     var localIPA: String?       // file name in Documents/IPAs
     var error: String?
+    var aiSetting: String?      // what was asked for: nil/"off" or a provider
+    var missingParts: String?   // the missing-parts report's summary
+    var missingCalled: Int?
+    var aiStatus: String?       // what the run says the AI fill-in did
+    var aiFilled: Int?
+    var reportArtifact: String?
 }
 
 @MainActor
@@ -50,6 +56,14 @@ final class Lab: ObservableObject {
     @Published var login: String? { didSet { UserDefaults.standard.set(login, forKey: "login") } }
     @Published var repo: String { didSet { UserDefaults.standard.set(repo, forKey: "repo") } }
     @Published var autoDownload: Bool { didSet { UserDefaults.standard.set(autoDownload, forKey: "autoDownload") } }
+    /// AI fill-in for the parts the translator can't do (native apps). Off unless turned on; the key stays in the
+    /// lab's AI_API_KEY secret on GitHub, never in this app.
+    @Published var aiOn: Bool { didSet { UserDefaults.standard.set(aiOn, forKey: "aiOn") } }
+    @Published var aiProvider: String { didSet { UserDefaults.standard.set(aiProvider, forKey: "aiProvider") } }
+    var aiSetting: String {
+        let p = aiProvider.trimmingCharacters(in: .whitespacesAndNewlines)
+        return aiOn ? (p.isEmpty ? "claude" : p) : "off"
+    }
     @Published var conversions: [Conversion] = []
     @Published var downloads: [UUID: Double] = [:]
     @Published var path: [UUID] = []
@@ -62,6 +76,8 @@ final class Lab: ObservableObject {
         repo = UserDefaults.standard.string(forKey: "repo") ?? Lab.defaultRepo
         login = UserDefaults.standard.string(forKey: "login")
         autoDownload = UserDefaults.standard.object(forKey: "autoDownload") as? Bool ?? true
+        aiOn = UserDefaults.standard.bool(forKey: "aiOn")
+        aiProvider = UserDefaults.standard.string(forKey: "aiProvider") ?? "claude"
         token = Keychain.load()
         conversions = Lab.loadSaved()
         // a download that was cut off when the app closed: forget it so the button comes back
@@ -152,7 +168,8 @@ final class Lab: ObservableObject {
     // MARK: converting
 
     @discardableResult
-    func convert(file: URL?, link: String, name: String) -> UUID {
+    func convert(file: URL?, link: String, name: String, ai: String? = nil) -> UUID {
+        let aiChoice = ai ?? aiSetting
         let cleanName = String(name.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) && $0.isASCII }.prefix(24))
         let title: String
         if !cleanName.isEmpty {
@@ -164,10 +181,11 @@ final class Lab: ObservableObject {
         }
         var c = Conversion(title: title, source: file?.lastPathComponent ?? link, isFile: file != nil)
         c.phase = file == nil ? .starting : .sending
+        c.aiSetting = aiChoice
         conversions.insert(c, at: 0)
         save()
         let id = c.id
-        Task { await self.begin(id, file: file, link: link, name: cleanName) }
+        Task { await self.begin(id, file: file, link: link, name: cleanName, ai: aiChoice) }
         return id
     }
 
@@ -186,7 +204,7 @@ final class Lab: ObservableObject {
         save()
     }
 
-    private func begin(_ id: UUID, file: URL?, link: String, name: String) async {
+    private func begin(_ id: UUID, file: URL?, link: String, name: String, ai: String) async {
         guard let gh = github else { return }
         do {
             var apk = link.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -199,7 +217,7 @@ final class Lab: ObservableObject {
                 try? FileManager.default.removeItem(at: file)
             }
             update(id) { $0.phase = .starting; $0.percent = max($0.percent, 0.02); $0.detail = "Asking GitHub to start" }
-            let started = try await gh.start(apk: apk, name: name)
+            let started = try await gh.start(apk: apk, name: name, ai: ai)
             update(id) {
                 $0.runID = started.runID
                 $0.runNumber = started.runNumber
@@ -219,9 +237,9 @@ final class Lab: ObservableObject {
         if c.isFile {
             // the file was sent already: it is in the inbox under its safe name
             path = []
-            convert(file: nil, link: GitHub.safeName(c.source), name: "")
+            convert(file: nil, link: GitHub.safeName(c.source), name: "", ai: c.aiSetting ?? "off")
         } else {
-            convert(file: nil, link: c.source, name: "")
+            convert(file: nil, link: c.source, name: "", ai: c.aiSetting ?? "off")
         }
     }
 
@@ -263,8 +281,13 @@ final class Lab: ObservableObject {
         for c in conversions where c.phase.isActive && c.runID != nil { await refresh(c.id) }
     }
 
+    private var refreshing: Set<UUID> = []
+
     func refresh(_ id: UUID) async {
-        guard let gh = github, let c = conversions.first(where: { $0.id == id }), let runID = c.runID else { return }
+        guard let gh = github, let c = conversions.first(where: { $0.id == id }), let runID = c.runID,
+              c.phase.isActive, !refreshing.contains(id) else { return }
+        refreshing.insert(id)
+        defer { refreshing.remove(id) }
         do {
             let run = try await gh.run(runID)
             let jobs = try await gh.jobs(runID)
@@ -310,8 +333,7 @@ final class Lab: ObservableObject {
             let avg = fractions.reduce(0, +) / Double(max(fractions.count, 1))
             let running = route.first { status($0) == "in_progress" }
             let now = running.flatMap { steps($0).1 }
-            var where_ = running.map { name($0).components(separatedBy: " / ").last ?? "" } ?? ""
-            if where_.isEmpty { where_ = "Building" }
+            let where_ = running.map { Lab.jobLabel(name($0)) } ?? "Building"
             return (.building, 0.20 + 0.72 * avg, now.map { "\(where_): \($0)" } ?? where_)
         }
         if let detect = jobs.first(where: { name($0) == "detect" }), started(detect) {
@@ -338,6 +360,13 @@ final class Lab: ObservableObject {
             if let n = result?["name"] as? String, !n.isEmpty { $0.title = n }
             $0.engine = result?["engine"] as? String
             $0.route = result?["route"] as? String
+            if let m = result?["missing_parts"] as? String, !m.isEmpty { $0.missingParts = m }
+            $0.missingCalled = result?["missing_called"] as? Int
+            $0.reportArtifact = result?["missing_parts_artifact"] as? String
+            if let ai = result?["ai"] as? [String: Any] {
+                $0.aiStatus = ai["status"] as? String
+                $0.aiFilled = ai["filled"] as? Int
+            }
             $0.finishedAt = $0.finishedAt ?? Date()
             if let ipa, !ipa.isEmpty {
                 $0.phase = .ready
@@ -356,8 +385,22 @@ final class Lab: ObservableObject {
             }
         }
         let now = conversions.first { $0.id == id }
-        log("done=\(now?.phase.rawValue ?? "?") ipa=\(now?.ipaURL ?? "")")
+        log("done=\(now?.phase.rawValue ?? "?") ipa=\(now?.ipaURL ?? "") missing=\(now?.missingParts ?? "-")")
         if now?.phase == .ready, autoDownload, now?.localIPA == nil { await download(id) }
+    }
+
+    /// "web / sim (https://…, Name) / arm" -> "iPhone Simulator check"
+    static func jobLabel(_ full: String) -> String {
+        let parts = full.components(separatedBy: " / ")
+        var job = parts.count > 1 ? parts[1] : full
+        if let r = job.range(of: " (") { job = String(job[..<r.lowerBound]) }
+        switch job.lowercased() {
+        case "ipa", "build", "ios", "build-ios": return "Building the iPhone app"
+        case "sim", "simulator": return "iPhone Simulator check"
+        case "plan": return "Planning"
+        case "linux", "bench": return "Test bench"
+        default: return job.isEmpty ? "Building" : job.prefix(1).uppercased() + job.dropFirst()
+        }
     }
 
     static func why(result: [String: Any]?, jobs: [[String: Any]]) -> String {
@@ -367,9 +410,9 @@ final class Lab: ObservableObject {
         }
         let failed = jobs.filter { $0["conclusion"] as? String == "failure" }
         if let j = failed.first {
-            let job = (j["name"] as? String ?? "").components(separatedBy: " / ").last ?? "a step"
+            let job = Lab.jobLabel(j["name"] as? String ?? "")
             let step = (j["steps"] as? [[String: Any]] ?? []).first { $0["conclusion"] as? String == "failure" }?["name"] as? String
-            return "The \(job) job stopped\(step.map { " at “\($0)”" } ?? ""). The run on GitHub has the full log."
+            return "\(job) stopped\(step.map { " at “\($0)”" } ?? ""). The run on GitHub has the full log."
         }
         return "No IPA came out of this run. The run on GitHub has the log."
     }

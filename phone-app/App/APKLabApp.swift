@@ -44,14 +44,14 @@ enum TestHooks {
             if let copy = try? lab.takeFile(src) {
                 lab.incomingFile = copy
                 try? await Task.sleep(nanoseconds: 4_000_000_000)   // time for a screenshot of the chosen file
-                let id = lab.convert(file: copy, link: "", name: env["APKLAB_TEST_NAME"] ?? "")
+                let id = lab.convert(file: copy, link: "", name: env["APKLAB_TEST_NAME"] ?? "", ai: env["APKLAB_TEST_AI"] ?? "off")
                 lab.incomingFile = nil
                 lab.path = [id]
             } else {
                 lab.log("test_file_missing=\(f)")
             }
         } else if let link = env["APKLAB_TEST_LINK"], !link.isEmpty {
-            let id = lab.convert(file: nil, link: link, name: env["APKLAB_TEST_NAME"] ?? "")
+            let id = lab.convert(file: nil, link: link, name: env["APKLAB_TEST_NAME"] ?? "", ai: env["APKLAB_TEST_AI"] ?? "off")
             lab.path = [id]
         } else if env["APKLAB_TEST_OPEN_LATEST"] == "1", let first = lab.conversions.first {
             lab.path = [first.id]

@@ -132,9 +132,12 @@ final class GitHub {
     }
 
     /// Starts the apk-lab workflow. `apk` is a link, gh:owner/repo, fdroid:package, or a file in the inbox release.
-    func start(apk: String, name: String) async throws -> Started {
+    /// `ai` is the AI fill-in setting ("off", "claude", "openai:<model>"...); it is only sent when it's on, so labs
+    /// whose apk-lab has no "ai" input still work.
+    func start(apk: String, name: String, ai: String = "off") async throws -> Started {
         let t0 = Date()
-        let inputs: [String: Any] = ["apk": apk, "name": name, "go": "true"]
+        var inputs: [String: Any] = ["apk": apk, "name": name, "go": "true"]
+        if !ai.isEmpty && ai != "off" { inputs["ai"] = ai }
         let r = try await call("POST", "/repos/\(repo)/actions/workflows/\(GitHub.workflow)/dispatches",
                                json: ["ref": "main", "inputs": inputs, "return_run_details": true],
                                what: "starting the converter") as? [String: Any] ?? [:]

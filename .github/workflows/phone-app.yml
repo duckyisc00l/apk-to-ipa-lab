@@ -58,9 +58,10 @@ jobs:
           set -o pipefail
           xcodebuild -project APKLab.xcodeproj -scheme APKLab -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
-            ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD" | tail -20
+            ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS=App/Sim.entitlements \
+            build 2>&1 | grep -E "error:|BUILD" | tail -20
           app=simbuild/Build/Products/Debug-iphonesimulator/APKLab.app
-          codesign --force --sign - --timestamp=none "$app"
+          codesign -d --entitlements - "$app" 2>&1 | tail -8 || true
           (cd simbuild/Build/Products/Debug-iphonesimulator && zip -qry "$GITHUB_WORKSPACE/out/APKLab-sim.zip" APKLab.app)
       - name: Simulator check, part 1 (sign in, send an APK, watch it start)
         id: e2e
@@ -100,6 +101,7 @@ jobs:
           mkdir -p ../out/state && cp "$data/Library/Application Support/conversions.json" "$log" ../out/state/
           cat ../out/state/conversions.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: phone-app-build, path: out, retention-days: 7 }
 
   wait:
@@ -159,7 +161,7 @@ jobs:
 
   release:
     needs: [build, wait, resume]
-    if: always() && needs.build.result == 'success'
+    if: always() && needs.build.result != 'cancelled'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -167,6 +169,7 @@ jobs:
       - name: Release
         run: |
           find art -type f | sort
+          [ -f art/APKLab.ipa ] || { echo "::warning::no IPA was built, so no release"; exit 0; }
           files="art/APKLab.ipa"
           for f in art/shots/*.png art/shots2/*.png; do [ -f "$f" ] && files="$files $f"; done
           for f in art/state/*.log; do [ -f "$f" ] && files="$files $f"; done
@@ -174,3 +177,12 @@ jobs:
           gh release create "phoneapp-build-${{ github.run_number }}" $files -R "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "APK Lab for iPhone, build ${{ github.run_number }}" \
             --notes "Unsigned IPA of the APK Lab iPhone app (phone-app/). Install with SideStore or LiveContainer, sign in with a GitHub token (repo + workflow), pick an APK or paste a link, and the IPA comes back. Nothing is converted on the phone. End-to-end simulator check: ${e2e:-skipped}."
+      - name: Screenshots and logs on branch r-phone-app (readable without downloading artifacts)
+        if: always()
+        run: |
+          mkdir -p r && cd r && git init -q -b r-phone-app
+          mkdir -p shots && cp ../art/shots/*.png ../art/shots2/*.png shots/ 2>/dev/null || true
+          cp ../art/state/*.log ../art/state/*.json . 2>/dev/null || true
+          { echo "# APK Lab iPhone app, run ${{ github.run_number }}"; echo; echo "Commit ${{ github.sha }}. End-to-end check: ${{ needs.resume.result }}."; } > README.md
+          git add -A && git -c user.name=lab -c user.email=lab@users.noreply.github.com commit -qm "phone-app run ${{ github.run_number }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" r-phone-app

@@ -170,12 +170,23 @@ struct HomeView: View {
                     }
                     if let pickError { Text(pickError).font(.footnote).foregroundStyle(.red) }
 
-                    DisclosureGroup("Options", isExpanded: $showOptions) {
+                    DisclosureGroup(isExpanded: $showOptions) {
                         TextField("App name (blank = the app's own name)", text: $name)
                             .autocorrectionDisabled()
                             .padding(.top, 4)
                         Text("Links can be a download link, gh:owner/repo or fdroid:package.id.")
                             .font(.caption).foregroundStyle(.secondary).padding(.top, 2)
+                        AIToggle().padding(.top, 8)
+                    } label: {
+                        HStack {
+                            Text("Options")
+                            if lab.aiOn {
+                                Label("AI fill-in on", systemImage: "sparkles")
+                                    .font(.caption.bold()).foregroundStyle(.purple)
+                                    .padding(.horizontal, 8).padding(.vertical, 3)
+                                    .background(Color.purple.opacity(0.12), in: Capsule())
+                            }
+                        }
                     }
                     .font(.subheadline)
 
@@ -320,6 +331,8 @@ struct DetailView: View {
 
                 if c.phase == .ready { readySection(c) }
 
+                if c.missingParts != nil || (c.aiSetting ?? "off") != "off" { reportSection(c) }
+
                 if let e = c.error {
                     Section {
                         Label(e, systemImage: "exclamationmark.triangle.fill")
@@ -394,6 +407,46 @@ struct DetailView: View {
             Text("Your IPA")
         } footer: {
             Text("Unsigned. SideStore or LiveContainer signs it when you install it.")
+        }
+    }
+
+    @ViewBuilder
+    private func reportSection(_ c: Conversion) -> some View {
+        Section {
+            if let m = c.missingParts {
+                Text(m).font(.subheadline)
+                if let n = c.missingCalled, n > 0 {
+                    Text("\(n) of them \(n == 1 ? "is" : "are") actually used by the app.").font(.caption).foregroundStyle(.secondary)
+                }
+            } else if c.phase.isActive {
+                Text("The report comes with the result.").font(.subheadline).foregroundStyle(.secondary)
+            }
+            Label(aiLine(c), systemImage: "sparkles")
+                .font(.footnote)
+                .foregroundStyle((c.aiSetting ?? "off") == "off" ? Color.secondary : Color.purple)
+            if c.missingParts != nil, let s = c.runURL, let url = URL(string: s) {
+                Button { openURL(url) } label: {
+                    Label("Open the full report", systemImage: "doc.text.magnifyingglass")
+                }
+            }
+        } header: {
+            Text("What didn't translate")
+        } footer: {
+            if c.missingParts != nil {
+                Text("The full report is the \(c.reportArtifact ?? "missing-parts") download at the bottom of the run's page.")
+            }
+        }
+    }
+
+    private func aiLine(_ c: Conversion) -> String {
+        let asked = c.aiSetting ?? "off"
+        guard asked != "off" else { return "AI fill-in was off for this one." }
+        switch c.aiStatus {
+        case nil: return "AI fill-in is on (\(asked))."
+        case "off"?: return "AI fill-in was asked for, but the run didn't use it."
+        case let s?:
+            if let n = c.aiFilled, n > 0 { return "AI wrote \(n) missing part\(n == 1 ? "" : "s") (\(asked)); the report marks them." }
+            return "AI fill-in: \(s)."
         }
     }
 
@@ -566,6 +619,29 @@ struct AppBadge: View {
     }
 }
 
+struct AIToggle: View {
+    @EnvironmentObject var lab: Lab
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(isOn: $lab.aiOn) {
+                Label("AI fill-in for missing parts", systemImage: "sparkles")
+            }
+            .tint(.purple)
+            if lab.aiOn {
+                TextField("claude, or openai:<model>, gemini:<model>…", text: $lab.aiProvider)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .font(.callout.monospaced())
+            }
+            Text(lab.aiOn
+                 ? "For native Android apps: a model writes the parts the translator can't, using the key in the lab's AI_API_KEY secret on GitHub. The key never comes to this iPhone, and the report marks AI-written code."
+                 : "Off: the conversion uses no AI at all.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
 // MARK: - settings
 
 struct SettingsView: View {
@@ -590,6 +666,11 @@ struct SettingsView: View {
                     Text("Which lab")
                 } footer: {
                     Text("The GitHub repo whose converter runs. Leave it as \(Lab.defaultRepo) unless you use your own copy.")
+                }
+                Section {
+                    AIToggle()
+                } header: {
+                    Text("AI fill-in")
                 }
                 Section {
                     Toggle("Download the IPA when it's ready", isOn: $lab.autoDownload)
