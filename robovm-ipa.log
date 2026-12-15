@@ -1,0 +1,107 @@
+RoboVM has detected that you are running on a slow HDD. Please consider mounting a RAM disk.
+To create a 2GB RAM disk, run this in your terminal:
+SIZE=2048 ; diskutil erasevolume HFS+ 'RoboVM RAM Disk' `hdiutil attach -nomount ram://$((SIZE * 2048))`
+See http://docs.robovm.com/ for more info
+Warning: android.view.DragAndDropPermissions is a phantom class!
+Warning: android.animation.TypeConverter is a phantom class!
+Warning: android.view.textclassifier.TextClassification is a phantom class!
+Warning: android.view.textclassifier.TextClassification$Request is a phantom class!
+Warning: android.view.textclassifier.TextLanguage is a phantom class!
+Warning: android.view.textclassifier.TextLanguage$Request is a phantom class!
+Warning: android.view.textclassifier.TextLinks is a phantom class!
+Warning: android.view.textclassifier.TextLinks$Request is a phantom class!
+Warning: android.view.textclassifier.SelectionEvent is a phantom class!
+Warning: android.view.textclassifier.TextClassifierEvent is a phantom class!
+Warning: android.view.textclassifier.ConversationActions is a phantom class!
+Warning: android.view.textclassifier.ConversationActions$Request is a phantom class!
+Warning: android.view.textclassifier.TextSelection is a phantom class!
+Warning: android.view.textclassifier.TextSelection$Request is a phantom class!
+Warning: android.view.InputDevice$MotionRange is a phantom class!
+Warning: android.graphics.drawable.DrawableContainer$DrawableContainerState is a phantom class!
+Warning: android.icu.util.TimeUnit is a phantom class!
+Warning: android.icu.util.MeasureUnit$Complexity is a phantom class!
+Warning: android.icu.util.MeasureUnit$MeasurePrefix is a phantom class!
+Warning: android.icu.text.Replaceable is a phantom class!
+Warning: android.icu.text.Transliterator$Position is a phantom class!
+Warning: android.icu.text.UnicodeFilter is a phantom class!
+Warning: android.icu.text.UnicodeSet is a phantom class!
+Warning: android.media.UnsupportedSchemeException is a phantom class!
+Warning: android.media.MediaDrm$CryptoSession is a phantom class!
+Warning: android.media.MediaDrm$KeyRequest is a phantom class!
+Warning: android.media.MediaDrm$PlaybackComponent is a phantom class!
+Warning: android.media.MediaDrm$ProvisionRequest is a phantom class!
+Warning: android.media.ResourceBusyException is a phantom class!
+Warning: android.media.MediaDrm$OnEventListener is a phantom class!
+Warning: android.media.MediaDrm$OnExpirationUpdateListener is a phantom class!
+Warning: android.media.MediaDrm$OnKeyStatusChangeListener is a phantom class!
+Warning: android.media.MediaDrm$OnSessionLostStateListener is a phantom class!
+Warning: android.media.MediaDrm$KeyStatus is a phantom class!
+Warning: android.media.MediaDrm$ErrorCodes is a phantom class!
+Warning: android.media.MediaDrm$SessionException is a phantom class!
+Warning: android.media.MediaDrm$MetricsConstants is a phantom class!
+Warning: android.media.MediaDrm$LogMessage is a phantom class!
+Warning: android.media.RouteDiscoveryPreference is a phantom class!
+Warning: android.media.browse.MediaBrowser is a phantom class!
+Warning: android.media.metrics.BundleSession is a phantom class!
+Warning: android.media.metrics.EditingSession is a phantom class!
+Warning: android.media.metrics.RecordingSession is a phantom class!
+Warning: android.media.metrics.TranscodingSession is a phantom class!
+Warning: android.telephony.TelephonyCallback$DataActivityListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$ServiceStateListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$CellLocationListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$CarrierRoamingNtnListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$UserMobileDataStateListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$CallStateListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$ImsCallDisconnectCauseListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$CarrierNetworkListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$CallForwardingIndicatorListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$PhysicalChannelConfigListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$PreciseDataConnectionStateListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$EmergencyNumberListListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$ActiveDataSubscriptionIdListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$DataActivationStateListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$CellInfoListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$SignalStrengthsListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$DataConnectionStateListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$MessageWaitingIndicatorListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$RegistrationFailedListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$CallDisconnectCauseListener is a phantom class!
+Warning: android.telephony.TelephonyCallback$BarringInfoListener is a phantom class!
+Warning: android.transition.TransitionValues is a phantom class!
+Warning: android.transition.Transition$EpicenterCallback is a phantom class!
+Warning: android.transition.PathMotion is a phantom class!
+Warning: android.transition.TransitionPropagation is a phantom class!
+Warning: android.transition.Scene is a phantom class!
+Warning: android.view.inputmethod.CompletionInfo is a phantom class!
+Warning: android.view.inputmethod.CorrectionInfo is a phantom class!
+Warning: android.view.inputmethod.TextAttribute is a phantom class!
+Warning: android.view.inputmethod.ExtractedTextRequest is a phantom class!
+Warning: android.view.inputmethod.SurroundingText is a phantom class!
+Warning: android.view.inputmethod.HandwritingGesture is a phantom class!
+Warning: android.view.inputmethod.PreviewableHandwritingGesture is a phantom class!
+Warning: android.view.inputmethod.TextSnapshot is a phantom class!
+Warning: android.view.textclassifier.TextClassificationContext is a phantom class!
+Warning: android.view.textclassifier.TextClassificationSessionFactory is a phantom class!
+Warning: android.view.textclassifier.TextClassifier$EntityConfig is a phantom class!
+java.lang.Exception: null typing passed to useChecker
+	at soot.jimple.toolkits.typing.fast.UseChecker.check(UseChecker.java:50)
+	at soot.jimple.toolkits.typing.fast.TypeResolver.insertCasts(TypeResolver.java:347)
+	at soot.jimple.toolkits.typing.fast.TypeResolver.inferTypes(TypeResolver.java:124)
+	at soot.jimple.toolkits.typing.TypeAssigner.internalTransform(TypeAssigner.java:102)
+	at soot.BodyTransformer.transform(BodyTransformer.java:51)
+	at soot.Transform.apply(Transform.java:97)
+	at soot.JimpleBodyPack.applyPhaseOptions(JimpleBodyPack.java:66)
+	at soot.JimpleBodyPack.internalApply(JimpleBodyPack.java:92)
+	at soot.Pack.apply(Pack.java:117)
+	at soot.coffi.CoffiMethodSource.getBody(CoffiMethodSource.java:115)
+	at soot.SootMethod.getBodyFromMethodSource(SootMethod.java:87)
+	at soot.SootMethod.retrieveActiveBody(SootMethod.java:321)
+	at org.robovm.compiler.plugin.invokedynamic.InvokeDynamicCompilerPlugin.transformMethod(InvokeDynamicCompilerPlugin.java:75)
+	at org.robovm.compiler.plugin.invokedynamic.InvokeDynamicCompilerPlugin.beforeClass(InvokeDynamicCompilerPlugin.java:62)
+	at org.robovm.compiler.ClassCompiler.compile(ClassCompiler.java:763)
+	at org.robovm.compiler.ClassCompiler.compile(ClassCompiler.java:301)
+	at org.robovm.compiler.AppCompiler.compile(AppCompiler.java:341)
+	at org.robovm.compiler.AppCompiler.compile(AppCompiler.java:427)
+	at org.robovm.compiler.AppCompiler.compile(AppCompiler.java:506)
+	at org.robovm.compiler.AppCompiler.build(AppCompiler.java:957)
+	at org.robovm.compiler.AppCompiler.main(AppCompiler.java:905)
