@@ -1,0 +1,78 @@
+[  2%] Reading LabCheck.apk
+== Reading LabCheck.apk
+- **Package format:** APK
+- **Merge:** plain APK
+[  6%] Working out what the app is built with
+== Working out what the app is built with
+| game | file | unpack | engine | backend | Unity | arches | game DLLs | variant | route | protection |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LabCheck | LabCheck.apk | 1 APK(s) | native (Java/Kotlin only) |  |  |  |  | Java (Views) | run unchanged (step D) | none |
+Built with: native
+[ 10%] Decoding the app and translating its code (Java/Kotlin on the Android-lite runtime)
+== Decoding the app and translating its code (Java/Kotlin on the Android-lite runtime)
+# Android-lite: LabCheck
+
+I: Decoding AndroidManifest.xml with resources...
+I: Copying original files...
+I: Copying unknown files...
+android.jar: /tmp/android-34.jar
+{
+ "package": "lab.droid.check",
+ "launcher": "lab.droid.check.MainActivity",
+ "ids": 53,
+ "layouts": 1,
+ "drawables": 2,
+ "styles": 2,
+ "public.xml": true,
+ "notes": [
+  "app icon: @drawable/ic_dot (drawable/ic_dot.xml)"
+ ]
+}
+assets: 0 files in the APK, 0 under names that start with a dot
+downloaded dex-tools-2.4.39.zip from ThexXTURBOXx/dex2jar
+dex2jar: patched NewTransformer.java into dex-ir-2.4.39.jar
+dex2jar: 1 dex files -> 29 classes
+ctorfix: 0 methods with mixed-up value kinds repaired, 0 with too small a max stack
+ctorfix: 0 constructors put back in 0 classes
+app classes: 29 (dropped 0 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 0
+compat: 0 missing methods rewritten, 0 without helper, 0 classes absent from the rt
+java resources: 0 files from the APK added to app.jar
+coverage: 100.0% (227 of 227 framework uses), 0 missing classes, 0 missing members
+verify: 0 of 2337 app methods have code the JVM cannot map
+[ 35%] Test run on the Linux bench (finds the Android parts the translator lacks)
+== Test run on the Linux bench (finds the Android parts the translator lacks)
+    public static sun.misc.Unsafe unsafe;
+                          ^
+    private static final sun.misc.Unsafe U;
+                                 ^
+        try { Field f = sun.misc.Unsafe.class.getDeclaredField("theUnsafe"); f.setAccessible(true); U = (sun.misc.Unsafe) f.get(null); }
+                                ^
+        try { Field f = sun.misc.Unsafe.class.getDeclaredField("theUnsafe"); f.setAccessible(true); U = (sun.misc.Unsafe) f.get(null); }
+                                                                                                                 ^
+autostub: 0 classes generated (0 overrides inherited from the runtime), 0 members added, 0 filled in
+JDK classes used at run time that the iPhone runtime lacks: 0
+
+## Linux test run (headless Android-lite)
+exit 0
+
+## Not covered yet: Android parts the app called while running (calls)
+- none: everything it called on the test run is covered
+[ 50%] Compiling for iPhone (MobiVM; the first app takes longest, later ones reuse the compiled Java library)
+== Compiling for iPhone (MobiVM; the first app takes longest, later ones reuse the compiled Java library)
+autostub: 0 classes generated (0 overrides inherited from the runtime), 0 members added, 0 filled in
+app: Lab Check 1.2 (3), orientation any
+icon: lab-appicon.png, with an asset catalog (written without Xcode)
+Simulator build: skipped (no Mac here; the iPhone build is the one that matters)
+iPhone build: exit 0 in 156 s
+total 12544
+drwxr-xr-x 4 root root     4096 Dec 15 05:47 .
+drwxr-xr-x 5 root root     4096 Dec 15 05:45 ..
+drwxr-xr-x 4 root root     4096 Dec 15 05:47 LabCheck.app
+drwxr-xr-x 3 root root     4096 Dec 15 05:47 LabCheck.app.dSYM
+-rw-r--r-- 1 root root 12826798 Dec 15 05:47 LabCheck.ipa
+[ 95%] Writing the missing-parts report
+== Writing the missing-parts report
+[100%] Done
+DONE /mnt/d/a/apk-to-ipa-lab/apk-to-ipa-lab/ipas/LabCheck.ipa (13M, 202 s)
+IPA: D:\a\apk-to-ipa-lab\apk-to-ipa-lab\ipas\LabCheck.ipa
