@@ -321,6 +321,9 @@ PY
            --app-icon AppIcon --output-partial-info-plist "$W/icon/partial.plist" --target-device iphone --target-device ipad \
            --output-format human-readable-text > "$W/icon/actool.log" 2>&1 && [ -f "$B/res/Assets.car" ]; then
         NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog"
+      elif ! command -v actool > /dev/null && python3 "$ROOT/ci/nomac/carwriter.py" "$W/icon/Assets.xcassets/AppIcon.appiconset" "$B/res/Assets.car" > "$W/icon/actool.log" 2>&1; then
+        # no Xcode (Linux, Windows through WSL): the same icon pack, written by ci/nomac/carwriter.py
+        NAMEKEY='<key>CFBundleIconName</key><string>AppIcon</string>'; say "icon: $ICON, with an asset catalog (written without Xcode)"
       else
         say "icon: $ICON (loose files; no asset catalog: $(tail -2 "$W/icon/actool.log" 2>/dev/null | tr '\n' ' '))"
       fi
@@ -448,8 +451,12 @@ X
   t0=$(date +%s)
   sed "s|<!--lx-->|${SIMLX:+$LXLIBS}|" robovm.xml > robovm-sim.xml; sed "s|<!--lx-->|$LXLIBS|" robovm.xml > robovm-ipa.xml
   [ -n "$LXLIBS" ] && ln -sfn arm64-simulator "$W/lx/current"
+  if [ -n "${NOSIM:-}" ]; then   # no Mac (Linux, or Windows through WSL): there is no Simulator to build for
+    rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"
+  else
   "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
+  fi
   grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
   if [ $rc -ne 0 ] && grep -q "^Usage: robovm" "$OUT/robovm-sim.log"; then   # it stopped while setting up: the stack trace says where
     # every exception the JVM throws is logged (an IllegalArgumentException prints no stack trace even with -verbose)

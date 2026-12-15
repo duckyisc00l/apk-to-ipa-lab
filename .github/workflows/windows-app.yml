@@ -1,0 +1,146 @@
+name: windows-app
+# The Windows converter app (windows/APK2IPA): builds APK2IPA.exe, then tries it on a Windows machine the way a person
+# would use it, from nothing: it makes its own Linux in WSL, installs the translator, and converts LabCheck (APK) and
+# LabCheckXAPK (XAPK) on that PC. GitHub's Windows machines can't run WSL 2, so this is the app's WSL 1 fallback; a
+# PC with WSL 2 is faster. The "pictures" job does the same through the window itself and saves pictures of it.
+# The exe is released as "windows-app"; logs, the reports and the pictures go to branch r-windows-app.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [windows/**, ci/local/**, ci/nomac/**, .github/workflows/windows-app.yml]
+permissions:
+  contents: write
+concurrency:
+  group: windows-app
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - name: Build APK2IPA.exe
+        run: dotnet publish windows/APK2IPA -c Release -o dist
+      - uses: actions/upload-artifact@v4
+        with: { name: apk2ipa-exe, path: dist/APK2IPA.exe, retention-days: 7 }
+
+  try:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk2ipa-exe, path: app }
+      - name: Test apps from the inbox
+        shell: bash
+        run: |
+          mkdir -p apps && cd apps
+          gh release download inbox -R "${{ github.repository }}" -p LabCheck.apk -p LabCheckXAPK.xapk
+          ls -la
+      - name: WSL on this machine
+        continue-on-error: true
+        run: |
+          wsl --version
+          wsl --status
+          wsl --list --verbose
+      - name: Set up the converter (APK2IPA.exe --setup)
+        run: |
+          $t = Get-Date
+          $p = Start-Process app\APK2IPA.exe -ArgumentList '--setup','--log',"$PWD\setup.log" -Wait -PassThru -NoNewWindow
+          Get-Content setup.log -Tail 60
+          "setup: exit $($p.ExitCode) in $([int]((Get-Date) - $t).TotalSeconds) s" | Tee-Object -Append times.txt
+          exit $p.ExitCode
+      - name: Status
+        run: |
+          $p = Start-Process app\APK2IPA.exe -ArgumentList '--status','--log',"$PWD\status.log" -Wait -PassThru -NoNewWindow
+          Get-Content status.log; exit $p.ExitCode
+      - name: Convert LabCheck.apk (with the test run)
+        run: |
+          $t = Get-Date
+          $p = Start-Process app\APK2IPA.exe -ArgumentList '--convert',"$PWD\apps\LabCheck.apk",'--out',"$PWD\ipas",'--name','LabCheck','--log',"$PWD\convert1.log" -Wait -PassThru -NoNewWindow
+          Get-Content convert1.log -Tail 40
+          "LabCheck.apk: exit $($p.ExitCode) in $([int]((Get-Date) - $t).TotalSeconds) s" | Tee-Object -Append times.txt
+          exit $p.ExitCode
+      - name: Convert LabCheckXAPK.xapk (quick)
+        continue-on-error: true
+        run: |
+          $t = Get-Date
+          $p = Start-Process app\APK2IPA.exe -ArgumentList '--convert',"$PWD\apps\LabCheckXAPK.xapk",'--out',"$PWD\ipas",'--quick','--log',"$PWD\convert2.log" -Wait -PassThru -NoNewWindow
+          Get-Content convert2.log -Tail 30
+          "LabCheckXAPK.xapk: exit $($p.ExitCode) in $([int]((Get-Date) - $t).TotalSeconds) s" | Tee-Object -Append times.txt
+          exit $p.ExitCode
+      - name: What was made
+        if: always()
+        run: |
+          Get-Content times.txt -ErrorAction SilentlyContinue
+          Get-ChildItem ipas -ErrorAction SilentlyContinue | Format-Table Name, Length
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows-try, path: "*.log\ntimes.txt\nipas", retention-days: 7 }
+
+  pictures:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk2ipa-exe, path: app }
+      - name: Test app from the inbox
+        shell: bash
+        run: mkdir -p apps && cd apps && gh release download inbox -R "${{ github.repository }}" -p LabCheck.apk
+      - name: Use the window from first launch to a finished IPA, with a picture at each step
+        run: |
+          $env:APK2IPA_DEMO = "$PWD\apps\LabCheck.apk"; $env:APK2IPA_SHOTS = "$PWD\shots"
+          $t = Get-Date
+          $p = Start-Process app\APK2IPA.exe -Wait -PassThru
+          "window: exit $($p.ExitCode) in $([int]((Get-Date) - $t).TotalSeconds) s" | Tee-Object pictures.txt
+          Get-ChildItem shots | Format-Table Name, Length
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows-pictures, path: "shots\npictures.txt", retention-days: 7 }
+
+  check:
+    needs: [build, try, pictures]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: windows-try, path: w }
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: { name: windows-pictures, path: pics }
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: { name: apk2ipa-exe, path: exe }
+      - name: Look inside the IPAs made on Windows
+        run: |
+          { echo "# Windows app try ($(date -u +%F' '%H:%MZ), run ${{ github.run_number }})"; echo
+            echo '```'; cat w/times.txt pics/pictures.txt 2>/dev/null; echo '```'
+            echo "Pictures of the window: $(ls pics/shots 2>/dev/null | xargs)"; echo
+            for i in w/ipas/*.ipa; do [ -f "$i" ] || continue
+              echo "## $(basename "$i") ($(du -h "$i" | cut -f1))"; d=$(mktemp -d); unzip -q "$i" -d "$d"
+              a=$(ls -d "$d"/Payload/*.app); n=$(basename "$a" .app)
+              echo "- binary: $(file -b "$a/$n" | cut -c1-80)"
+              echo "- icon pack: $([ -f "$a/Assets.car" ] && echo "Assets.car $(stat -c%s "$a/Assets.car") bytes" || echo none)"
+              echo "- files: $(find "$a" -type f | wc -l)"
+            done; } | tee summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to branch r-windows-app
+        if: always()
+        run: |
+          mkdir -p r && cp summary.md r/ 2>/dev/null; cp w/*.log w/times.txt r/ 2>/dev/null; cp w/ipas/*.md w/ipas/*.txt r/ 2>/dev/null || true
+          [ -d pics/shots ] && cp -r pics/shots r/pictures || true
+          cd r && git init -q && git checkout -q -b r-windows-app && git add -A
+          git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "windows app try ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-windows-app
+      - name: Release the app (windows-app)
+        if: needs.try.result == 'success'
+        run: |
+          gh release view windows-app -R "${{ github.repository }}" > /dev/null 2>&1 || gh release create windows-app -R "${{ github.repository }}" --prerelease \
+            --title "APK to IPA for Windows" --notes "Download APK2IPA.exe and run it. It converts Android apps to unsigned iPhone IPAs on your own PC (through WSL), or online in your own copy of the lab on GitHub."
+          gh release upload windows-app exe/APK2IPA.exe --clobber -R "${{ github.repository }}"
