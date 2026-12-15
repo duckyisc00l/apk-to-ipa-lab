@@ -75,6 +75,23 @@ prep() {
   AJ=$(android_jar); say "android.jar: ${AJ:-none}"
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
+  # every asset straight from the APK too: apktool's decode can leave some out (Godot's assets/.godot/ folder, which holds
+  # its exported scenes and script list, went missing and the game showed a blank screen)
+  python3 -I - "$APK" "$W/bundle/assets" <<'PYAS' | tee -a "$MD"
+import os, sys, zipfile
+src, out = sys.argv[1:3]
+n = 0
+with zipfile.ZipFile(src) as z:
+    for i in z.infolist():
+        f = i.filename
+        if not f.startswith("assets/") or f.endswith("/") or ".." in f.split("/"): continue
+        t = os.path.join(out, f[len("assets/"):])
+        if os.path.exists(t): continue
+        os.makedirs(os.path.dirname(t), exist_ok=True)
+        with open(t, "wb") as w: w.write(z.read(i))
+        n += 1
+if n: print(f"assets: {n} files apktool left out, taken from the APK")
+PYAS
   # apps with native code often read their own APK as a zip (SDL, game engines: assets by path inside it), so keep a
   # copy as droid/base.apk, without its libraries and Java (both are already in the app another way)
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
