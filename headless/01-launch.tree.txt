@@ -1,0 +1,126 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FragmentContainerView #nav_host [0,0 1170x2289] bg=#fffcf8fc
+              view FragmentContainerView #nav_host [0,0 1170x2289]
+                canvas CoordinatorLayout #main_layout [0,0 1170x2289] bg=#fffcf8fc
+                  view EatInsetsFrameLayout [0,0 1170x2289]
+                    view FragmentContainerView #explore_nav_host [0,0 1170x2289]
+                      view FragmentContainerView #explore_nav_host [0,0 1170x2289]
+                        canvas CoordinatorLayout #home_layout [0,0 1170x2289] bg=#fffcf8fc
+                          view CoordinatorAppBarLayout #home_appbar [0,0 1170x336]
+                            view MultiToolbar #home_toolbar [0,0 1170x192]
+                              view AuxioToolbar #home_normal_toolbar [0,0 1170x192]
+                                view LinearLayout #toolbar_root [12,0 1146x192]
+                                  view FrameLayout #toolbar_content_frame [48,48 546x96]
+                                    view LinearLayout #toolbar_title_container [0,9 546x78]
+                                      label MaterialTextView #toolbar_title [0,0 546x78] "Auxio"
+                                  view MaterialButtonGroup #toolbar_action_group [642,24 504x144]
+                                    button RippleFixMaterialButton #action_search [0,0 168x144]
+                                      image [48,36 72x72] img=ic_search_24.png
+                                    button RippleFixMaterialButton #action_sort [168,0 168x144]
+                                      image [48,36 72x72] img=ic_sort_24.png
+                                    button RippleFixMaterialButton [336,0 168x144]
+                                      image [48,36 72x72] img=ic_more_vert_24.png
+                            hscroll TabLayout #home_tabs [0,192 1170x144]
+                              view TabLayout$SlidingTabIndicator [0,0 1170x144]
+                                view TabLayout$TabView [12,0 216x144]
+                                  label MaterialTextView [40,47 135x50] "Songs"
+                                view TabLayout$TabView [228,0 234x144]
+                                  label MaterialTextView [36,47 162x50] "Albums"
+                                view TabLayout$TabView [462,0 218x144]
+                                  label MaterialTextView [36,47 146x50] "Artists"
+                                view TabLayout$TabView [680,0 228x144]
+                                  label MaterialTextView [36,47 156x50] "Genres"
+                                view TabLayout$TabView [908,0 254x144]
+                                  label MaterialTextView [36,47 182x50] "Playlists"
+                          view FrameLayout #home_content [0,336 1170x2145]
+                            view ViewPager2 #home_pager [0,0 1170x1953]
+                              canvas ViewPager2$RecyclerViewImpl [0,0 1170x1953]
+                                view FrameLayout [0,0 1170x1953]
+                                  view FrameLayout [0,0 1170x1953]
+                                    view EdgeFrameLayout [0,0 1170x1953]
+                                      view LinearLayout #home_no_music [153,660 864x633]
+                                        image CookieImageView #home_no_music_placeholder [288,48 288x288] img=ic_song_48.png tint=#ff49454f
+                                        label MaterialTextView #home_no_music_msg [48,360 768x57] "Your songs will show up here."
+                                        button RippleFixMaterialButton #home_no_music_action [222,441 420x144] "MUSIC SOURCES"
+                                view FrameLayout [1170,0 1170x1953]
+                                  view FrameLayout [0,0 1170x1953]
+                                    view EdgeFrameLayout [0,0 1170x1953]
+                                      view LinearLayout #home_no_music [153,660 864x633]
+                                        image CookieImageView #home_no_music_placeholder [288,48 288x288] img=ic_album_48.png tint=#ff49454f
+                                        label MaterialTextView #home_no_music_msg [48,360 768x57] "Your albums will show up here."
+                                        button RippleFixMaterialButton #home_no_music_action [222,441 420x144] "MUSIC SOURCES"
+                                view FrameLayout [2340,0 1170x1953]
+                                  view FrameLayout [0,0 1170x1953]
+                                    view EdgeFrameLayout [0,0 1170x1953]
+                                      view LinearLayout #home_no_music [153,660 864x633]
+                                        image CookieImageView #home_no_music_placeholder [288,48 288x288] img=ic_artist_48.png tint=#ff49454f
+                                        label MaterialTextView #home_no_music_msg [48,360 768x57] "Your artists will show up here."
+                                        button RippleFixMaterialButton #home_no_music_action [222,441 420x144] "MUSIC SOURCES"
+                                view FrameLayout [3510,0 1170x1953]
+                                  view FrameLayout [0,0 1170x1953]
+                                    view EdgeFrameLayout [0,0 1170x1953]
+                                      view LinearLayout #home_no_music [153,660 864x633]
+                                        image CookieImageView #home_no_music_placeholder [288,48 288x288] img=ic_genre_48.png tint=#ff49454f
+                                        label MaterialTextView #home_no_music_msg [48,360 768x57] "Your genres will show up here."
+                                        button RippleFixMaterialButton #home_no_music_action [222,441 420x144] "MUSIC SOURCES"
+                                view FrameLayout [4680,0 1170x1953]
+                                  view FrameLayout [0,0 1170x1953]
+                                    view EdgeFrameLayout [0,0 1170x1953]
+                                      view LinearLayout #home_no_music [153,660 864x633]
+                                        image CookieImageView #home_no_music_placeholder [288,48 288x288] img=ic_playlist_48.png tint=#ff49454f
+                                        label MaterialTextView #home_no_music_msg [48,360 768x57] "Your playlists will show up here."
+                                        button RippleFixMaterialButton #home_no_music_action [222,441 420x144] "MUSIC SOURCES"
+                  view View #main_sheet_scrim [0,0 1170x2289] bg=#fff7f2f7 alpha=0.0
+                  canvas CoordinatorLayout #playback_sheet [0,2289 1170x2289]
+                    view FragmentContainerView #playback_bar_fragment [0,0 1170x204]
+                      view ConstraintLayout [0,0 1170x204]
+                        view CoverView #playback_cover [24,24 144x144]
+                          image ImageView #playback_cover [0,0 144x144]
+                        label MaterialTextView #playback_song [192,46 570x50]
+                        label MaterialTextView #playback_info [192,96 570x50]
+                        view ForcedLTRFrameLayout #playback_controls_wrapper [774,24 384x144]
+                          view MaterialButtonGroup #playback_controls_container [0,0 384x144]
+                            button RippleFixMaterialButton #playback_play_pause [0,0 192x144]
+                              image [48,36 72x72] img=ic_play_24.png
+                            button WidthFixMaterialButton #playback_secondary_action [192,0 192x144]
+                              image [48,36 72x72] img=ic_skip_next_24.png tint=#ff49454f
+                        view ForcedLTRFrameLayout #playback_progress_container [0,192 1170x12]
+                          canvas LinearProgressIndicator #playback_progress_bar [24,0 1122x12]
+
+# drawn (screen position and size)
+text 'Auxio' [60,52 192x66]
+image [702,60 72x72]
+image [870,60 72x72]
+image [1038,60 72x72]
+text 'Songs' [52,236 135x42]
+text 'Albums' [264,236 162x42]
+text 'Artists' [498,236 145x42]
+text 'Genres' [716,236 156x42]
+text 'Playlists' [944,236 182x42]
+path #ffe7e0ec [456,1044 258x288]
+image [513,1116 144x144]
+text 'Your songs will show up here.' [201,1353 678x48]
+text 'MUSIC SOURCES' [423,1481 324x42]
+path #ffe7e0ec [1626,1044 258x288]
+image [1683,1116 144x144]
+text 'Your albums will show up here.' [1371,1353 705x48]
+text 'MUSIC SOURCES' [1593,1481 324x42]
+path #ffe7e0ec [2796,1044 258x288]
+image [2853,1116 144x144]
+text 'Your artists will show up here' [2541,1353 682x48]
+text 'MUSIC SOURCES' [2763,1481 324x42]
+path #ffe7e0ec [3966,1044 258x288]
+image [4023,1116 144x144]
+text 'Your genres will show up here.' [3711,1353 698x48]
+text 'MUSIC SOURCES' [3933,1481 324x42]
+path #ffe7e0ec [5136,1044 258x288]
+image [5193,1116 144x144]
+text 'Your playlists will show up he' [4881,1353 725x48]
+text 'MUSIC SOURCES' [5103,1481 324x42]
+image [822,2349 72x72]
+image [1014,2349 72x72]
