@@ -520,6 +520,9 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         return in.consumeSystemWindowInsets();
     }
     public void requestApplyInsets() {}
+    private int lab$spotShadow = 0xFF000000, lab$ambientShadow = 0xFF000000;
+    public void setOutlineSpotShadowColor(int c) { lab$spotShadow = c; } public int getOutlineSpotShadowColor() { return lab$spotShadow; }
+    public void setOutlineAmbientShadowColor(int c) { lab$ambientShadow = c; } public int getOutlineAmbientShadowColor() { return lab$ambientShadow; }
     private ViewOutlineProvider lab$outline = ViewOutlineProvider.BACKGROUND; public void setOutlineProvider(ViewOutlineProvider p) { lab$outline = p; } public ViewOutlineProvider getOutlineProvider() { return lab$outline; }
     public void setClipToOutline(boolean c) {}
     public void invalidateOutline() { invalidate(); }

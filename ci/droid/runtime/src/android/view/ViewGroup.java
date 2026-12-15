@@ -335,4 +335,6 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     /** a child below drew differently; passes up so the window redraws */
     public void onDescendantInvalidated(View child, View target) { if (getParent() instanceof ViewGroup) ((ViewGroup) getParent()).onDescendantInvalidated(this, target); }
     @Override void lab$dispatchVisibility(View changed, int v) { super.lab$dispatchVisibility(changed, v); for (int i = 0; i < getChildCount(); i++) getChildAt(i).lab$dispatchVisibility(changed, v); }
+    /** Android clears a removed child's pending layout flags here; the runtime keeps none to clear */
+    protected void cleanupLayoutState(View child) {}
 }

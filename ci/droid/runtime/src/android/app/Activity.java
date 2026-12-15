@@ -220,6 +220,8 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     /** as Android: the activity's own preferences file, named after the activity */
     public android.content.SharedPreferences getPreferences(int mode) { return getSharedPreferences(getLocalClassName(), mode); }
     public String getLocalClassName() { String c = getClass().getName(), p = getPackageName(); return c.startsWith(p + ".") ? c.substring(p.length() + 1) : c; }
+    /** who started this screen: on iPhone nothing outside the app does, so there is no referrer */
+    public android.net.Uri getReferrer() { return null; }
     public String getCallingPackage() { return mCaller == null ? null : getPackageName(); }
     public ComponentName getCallingActivity() { return mCaller == null ? null : mCaller.getComponentName(); }
     public boolean isTaskRoot() { return Droid.stack.indexOf(this) == 0; }
