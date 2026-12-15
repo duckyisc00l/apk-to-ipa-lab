@@ -1,0 +1,20 @@
+2026-12-15 02:48:42.851 AlexVsBus[1762:249163] perf: probe on
+2026-12-15 02:48:42.975 AlexVsBus[1762:249332] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-15 02:48:42.975 AlexVsBus[1762:249332] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-15 02:48:42.994 AlexVsBus[1762:249332] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@ae99450)
+2026-12-15 02:48:42.995 AlexVsBus[1762:249332] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@ae99030)
+2026-12-15 02:48:43.068 AlexVsBus[1762:249332] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-15 02:48:43.069 AlexVsBus[1762:249332] netcheck: KeyStore BKS ok (0 entries)
+2026-12-15 02:48:43.173 AlexVsBus[1762:249332] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-15 02:48:43.271 AlexVsBus[1762:249163] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 1 translated libraries started
+2026-12-15 02:48:43.406 AlexVsBus[1762:249163] droid: start com.github.m374lx.alexvsbus density 3.0 screen 2250x1146
+2026-12-15 02:48:43.407 AlexVsBus[1762:249163] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-15 02:48:43.717 AlexVsBus[1762:249163] perf: first frame 6461 ms after launch, 868 ms after main()
+2026-12-15 02:48:43.718 AlexVsBus[1762:249163] perf: stall 57 ms = app code (taps, posts) 18 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 12 ms), drawing 48 ms (6 views), other 0 ms
+objc[1762]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x11117c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1112a4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-15 02:48:44.817 AlexVsBus[1762:249163] perf: stall 198 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 198 ms
+2026-12-15 02:48:44.819 AlexVsBus[1762:249163] perf: 2 frames, main thread stalls 7 over 16.7 ms, 2 over 50 ms, longest 198.9 ms, runtime work 3 us avg, 3 us max | so far 1 s drawing, 7 stalls, 2 over 50 ms, longest 198.9 ms, work max 3 us
+2026-12-15 02:48:44.892 AlexVsBus[1762:249163] perf: stall 75 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 75 ms
+2026-12-15 02:48:46.498 AlexVsBus[1762:249163] perf: text input warmed in 68 ms
+2026-12-15 02:48:46.498 AlexVsBus[1762:249163] perf: stall 73 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 73 ms
