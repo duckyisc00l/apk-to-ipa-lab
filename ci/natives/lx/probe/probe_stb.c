@@ -25,10 +25,12 @@ static int one(char *out, int *pos, int n, const char *name, const unsigned char
   return ok;
 }
 
-#define CASE(n, N) one(out, &pos, n_, #n, png_##n, sizeof png_##n, PNG_##N##_W, PNG_##N##_H, PNG_##N##_CH, PNG_##N##_HASH)
-__attribute__((visibility("default"))) int lx_probe_stb(char *out, int n_) {
-  int pos = 0, ok = 0;
+__attribute__((visibility("default"))) int lx_probe_stb(char *out, int n) {
+  int pos = 0, ok = 0, cnt = (int)(sizeof png_cases / sizeof *png_cases);
   out[0] = 0;
-  ok += CASE(rgba9, RGBA9); ok += CASE(rgb1, RGB1); ok += CASE(rgba0, RGBA0); ok += CASE(big9, BIG9);
-  return ok;
+  for (int i = 0; i < cnt; i++) {
+    const struct png_case *c = &png_cases[i];
+    ok += one(out, &pos, n, c->name, c->d, c->len, c->w, c->h, c->ch, c->hash);
+  }
+  return ok * 1000 + cnt;  // like lx_probe_run: passed * 1000 + total
 }

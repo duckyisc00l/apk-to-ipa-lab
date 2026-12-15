@@ -55,7 +55,7 @@ int main(void) {
   int r = run(out, sizeof out); fputs(out, stdout);
   int p = r / 1000, t = r % 1000;
   if (cxx) { fflush(stdout); r = cxx(out, sizeof out); fputs(out, stdout); p += r / 1000; t += r % 1000; }
-  if (stb) { fflush(stdout); r = stb(out, sizeof out); fputs(out, stdout); p += r; t += 4; }
+  if (stb) { fflush(stdout); r = stb(out, sizeof out); fputs(out, stdout); p += r / 1000; t += r % 1000; }
   else { printf("FAIL lx_probe_stb not exported\n"); t++; }
   pthread_t th; pthread_create(&th, NULL, tp_check, NULL); pthread_join(th, NULL);
   envtab[4] = GetVersion; envtab[6] = FindClass; envtab[33] = GetMethodID; envtab[113] = GetMethodID; envtab[51] = CallIntMethodA;
