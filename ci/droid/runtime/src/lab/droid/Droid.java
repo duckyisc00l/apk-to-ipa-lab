@@ -360,11 +360,17 @@ public final class Droid {
         if (seen != null) { if (seen < 3 || seen % 1000 == 0) log("droid-crash: " + what + " (again, x" + (seen + 1) + "): " + t); return; }
         StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw));
         log("droid-crash: " + what + ": " + sw);
+        // the error box is a view: build it on the main thread (an error on a game's GL or worker thread would
+        // otherwise make UIKit stop the app for touching views off the main thread)
+        final String trace = sw.toString(), whatF = what;
+        try { runOnMain(new Runnable() { public void run() { showError(whatF, trace); } }); } catch (Throwable ignored) {}
+    }
+    private static void showError(String what, String s) {
         try {
             if (screen == null || overlays >= 2) return;
             overlays++;
             TextView tv = new TextView(app);
-            String s = sw.toString(); if (s.length() > 1800) s = s.substring(0, 1800) + "...";
+            if (s.length() > 1800) s = s.substring(0, 1800) + "...";
             tv.setText("The app hit an error (" + what + "):\n\n" + s + "\n\nTap to dismiss.");
             tv.setTextSize(11); tv.setTextColor(0xFFFFFFFF); tv.setBackgroundColor(0xE0300000);
             int p = (int) (16 * res.density); tv.setPadding(p, p * 3, p, p);
