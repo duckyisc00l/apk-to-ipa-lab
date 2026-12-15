@@ -977,11 +977,17 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void removeOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mAttachListeners != null) mAttachListeners.remove(l); }
     void lab$attach(boolean a) {
         if (a == lab$attached) return;
-        lab$attached = a;
+        if (a) lab$attached = true;
         if (a) { ViewTreeObserver.lab$join(this); onAttachedToWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewAttachedToWindow(this);
             onWindowVisibilityChanged(VISIBLE); onVisibilityChanged(this, mVisibility); }   // as Android's dispatchAttachedToWindow
-        else { if (lab$focused) lab$loseFocus(); onWindowVisibilityChanged(GONE); onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
+        else {   // as Android, still attached while its detach callbacks run (Compose's AndroidView checks)
+            if (lab$detaching) return;
+            lab$detaching = true;
+            try { if (lab$focused) lab$loseFocus(); onWindowVisibilityChanged(GONE); onDetachedFromWindow(); if (mAttachListeners != null) for (OnAttachStateChangeListener l : new ArrayList<OnAttachStateChangeListener>(mAttachListeners)) l.onViewDetachedFromWindow(this); }
+            finally { lab$attached = false; lab$detaching = false; }
+        }
     }
+    private boolean lab$detaching;
     public void lab$finishInflate() { onFinishInflate(); }
 
     // ---- posting ----

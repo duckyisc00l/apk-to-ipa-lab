@@ -164,9 +164,11 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         for (int k = 0; k < mChildren.size(); k++) mChildren.get(k).dispatchApplyWindowInsets(r);
         return r;
     }
+    // as Android: a parent is attached before its children and detached after them
     static void lab$attachTree(View v, boolean a) {
-        v.lab$attach(a);
+        if (a) v.lab$attach(true);
         if (v instanceof ViewGroup) { ViewGroup g = (ViewGroup) v; for (int i = 0; i < g.mChildren.size(); i++) lab$attachTree(g.mChildren.get(i), a); }
+        if (!a) v.lab$attach(false);
     }
     /** for the runtime: the window root becomes attached */
     public void lab$attachRoot(boolean a) { lab$attachTree(this, a); }
