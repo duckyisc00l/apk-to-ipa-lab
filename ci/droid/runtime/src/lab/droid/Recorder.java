@@ -15,8 +15,12 @@ public final class Recorder implements NCanvas {
     /** erase the drawing (an erasing paint over the whole bitmap). The saves still open, and the transforms and clips
      *  in effect, stay: the code erasing usually sits inside its own save()/restore(), and dropping that save would
      *  leave an unmatched restore that unwinds the canvas it is replayed into, moving everything drawn after it. */
+    private int clears;
+    /** changes whenever the drawing does (drawing only appends; clear() rebuilds): Bitmap caches its pixels by it */
+    public long lab$version() { return ((long) clears << 32) | ops.size(); }
     public void clear() {
         if (ops.isEmpty()) return;
+        clears++;
         List<List<Op>> lv = new ArrayList<List<Op>>(); lv.add(new ArrayList<Op>());
         for (Op o : ops) {
             if (!(o instanceof State)) continue;

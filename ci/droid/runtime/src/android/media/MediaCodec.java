@@ -11,9 +11,10 @@ import lab.droid.Audio;
 import lab.droid.Droid;
 
 /**
- * Audio decoding for players such as ExoPlayer / Media3: compressed packets go to the platform decoder (AudioToolbox on iPhone)
- * and come back as 16-bit PCM output buffers. Both the synchronous (dequeue) and asynchronous (setCallback) APIs work.
- * Each queued packet is decoded on the thread that queues it.
+ * Decoding for players such as ExoPlayer / Media3. Audio: compressed packets go to the platform decoder (AudioToolbox on
+ * iPhone) and come back as 16-bit PCM output buffers, each decoded on the thread that queues it. Video (H.264, HEVC): see
+ * {@link VideoCodec}, pictures shown in the Surface's view by the platform's hardware decoder. Both the synchronous
+ * (dequeue) and asynchronous (setCallback) APIs work.
  */
 public final class MediaCodec {
     public static final int BUFFER_FLAG_KEY_FRAME = 1, BUFFER_FLAG_SYNC_FRAME = 1, BUFFER_FLAG_CODEC_CONFIG = 2, BUFFER_FLAG_END_OF_STREAM = 4, BUFFER_FLAG_PARTIAL_FRAME = 8, BUFFER_FLAG_DECODE_ONLY = 32;
@@ -73,6 +74,7 @@ public final class MediaCodec {
     private boolean mFormatSent, mStarted, mReleased;
     private Callback mCb; private Handler mCbHandler;
     private int mInSize = 256 * 1024;
+    private VideoCodec mV;   // set for video decoders
 
     private MediaCodec(String name, String mime) { mName = name; mMime = mime; }
     public static MediaCodec createByCodecName(String name) throws java.io.IOException {
@@ -94,6 +96,7 @@ public final class MediaCodec {
     public void configure(MediaFormat format, Surface surface, MediaCrypto crypto, int flags) {
         if ((flags & CONFIGURE_FLAG_ENCODE) != 0) throw new IllegalArgumentException("encoding is not supported");
         mInFormat = format;
+        if (mMime.startsWith("video/")) { mV = new VideoCodec(this, mMime); if (mCb != null) mV.setCallback(mCb, mCbHandler); if (mOnRendered != null) mV.setOnFrameRendered(mOnRendered, mOnRenderedH); mV.configure(format, surface); return; }
         mInSize = Math.max(64 * 1024, format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 0));
         ByteBuffer csd = format.getByteBuffer("csd-0");
         if (csd != null) { mCsd = new byte[csd.remaining()]; csd.get(mCsd); }
@@ -107,10 +110,11 @@ public final class MediaCodec {
         mDec = Droid.be.audio().openDecoder(mMime, rate, ch, mCsd);
         if (mDec == null) throw new CodecException(-1, 0, "this device can't decode " + mMime);
     }
-    public void setCallback(Callback cb, Handler h) { mCb = cb; mCbHandler = cb == null ? null : h != null ? h : new Handler(Looper.myLooper() != null ? Looper.myLooper() : Looper.getMainLooper()); }
+    public void setCallback(Callback cb, Handler h) { mCb = cb; mCbHandler = cb == null ? null : h != null ? h : new Handler(Looper.myLooper() != null ? Looper.myLooper() : Looper.getMainLooper()); if (mV != null) mV.setCallback(mCb, mCbHandler); }
     public void setCallback(Callback cb) { setCallback(cb, null); }
-    public void setOnFrameRenderedListener(OnFrameRenderedListener l, Handler h) {}
-    public void setOutputSurface(Surface s) {}
+    private OnFrameRenderedListener mOnRendered; private Handler mOnRenderedH;
+    public void setOnFrameRenderedListener(OnFrameRenderedListener l, Handler h) { mOnRendered = l; mOnRenderedH = h; if (mV != null) mV.setOnFrameRendered(l, h); }
+    public void setOutputSurface(Surface s) { if (mV != null) mV.setOutputSurface(s); }
     public void setVideoScalingMode(int m) {}
     public void setParameters(Bundle b) {}
     public void setAudioPresentation(Object p) {}
@@ -118,18 +122,21 @@ public final class MediaCodec {
     public void signalEndOfInputStream() {}
 
     public synchronized void start() {
+        if (mV != null) { mV.start(); mStarted = true; return; }
         if (mDec == null) throw new IllegalStateException("start() before configure()");
         mStarted = true;
         if (mCb != null) for (int i = 0; i < INPUTS; i++) if (mInFree[i]) postInput(i);
     }
-    public synchronized void stop() { mStarted = false; clear(); }
+    public synchronized void stop() { mStarted = false; if (mV != null) { mV.stop(); return; } clear(); }
     public synchronized void flush() {
+        if (mV != null) { mV.flush(); return; }
         clear();
         if (mDec != null) mDec.reset();
+        mFormatSent = false;   // the format goes out again before the next output, as a flushed player expects
         if (mCb != null) mStarted = false;   // async: start() resumes, as on Android
     }
-    public synchronized void reset() { stop(); if (mDec != null) mDec.release(); mDec = null; mFormatSent = false; mCb = null; }
-    public synchronized void release() { stop(); if (mDec != null) mDec.release(); mDec = null; mReleased = true; }
+    public synchronized void reset() { if (mV != null) { mV.release(); mV = null; } stop(); if (mDec != null) mDec.release(); mDec = null; mFormatSent = false; mCb = null; }
+    public synchronized void release() { if (mV != null) { mV.release(); mV = null; mReleased = true; return; } stop(); if (mDec != null) mDec.release(); mDec = null; mReleased = true; }
     private void clear() {
         mPending.clear();
         for (int i = 0; i < INPUTS; i++) mInFree[i] = true;
@@ -137,18 +144,20 @@ public final class MediaCodec {
     }
 
     // ---- input ----
-    public synchronized int dequeueInputBuffer(long timeoutUs) {
+    public int dequeueInputBuffer(long timeoutUs) { VideoCodec v = mV; return v != null ? v.dequeueInputBuffer(timeoutUs) : dequeueAudioInput(); }
+    private synchronized int dequeueAudioInput() {
         for (int i = 0; i < INPUTS; i++) if (mInFree[i]) { mInFree[i] = false; mIn[i].clear(); return i; }
         return INFO_TRY_AGAIN_LATER;
     }
-    public synchronized ByteBuffer getInputBuffer(int i) { if (i < 0 || i >= INPUTS) return null; mInFree[i] = false; mIn[i].clear(); return mIn[i]; }
-    @Deprecated public synchronized ByteBuffer[] getInputBuffers() { return mIn.clone(); }
+    public synchronized ByteBuffer getInputBuffer(int i) { if (mV != null) return mV.getInputBuffer(i); if (i < 0 || i >= INPUTS) return null; mInFree[i] = false; mIn[i].clear(); return mIn[i]; }
+    @Deprecated public synchronized ByteBuffer[] getInputBuffers() { return mV != null ? mV.inputBuffers() : mIn.clone(); }
     public void queueSecureInputBuffer(int index, int offset, CryptoInfo info, long ptsUs, int flags) {
         if (info != null && info.mode != CRYPTO_MODE_UNENCRYPTED) throw new CryptoException(CryptoException.ERROR_UNSUPPORTED_OPERATION, "encrypted media is not supported");
         int size = 0; if (info != null && info.numBytesOfClearData != null) for (int n : info.numBytesOfClearData) size += n;
         queueInputBuffer(index, offset, size, ptsUs, flags);
     }
     public void queueInputBuffer(int index, int offset, int size, long ptsUs, int flags) {
+        VideoCodec v = mV; if (v != null) { v.queueInputBuffer(index, offset, size, ptsUs, flags); return; }
         byte[] data;
         synchronized (this) {
             if (index < 0 || index >= INPUTS) throw new IllegalArgumentException("bad input index " + index);
@@ -203,7 +212,8 @@ public final class MediaCodec {
     private void postError(final CodecException e) { final Callback cb = mCb; mCbHandler.post(new Runnable() { public void run() { if (!mReleased) cb.onError(MediaCodec.this, e); } }); }
 
     // ---- output ----
-    public synchronized int dequeueOutputBuffer(BufferInfo info, long timeoutUs) {
+    public int dequeueOutputBuffer(BufferInfo info, long timeoutUs) { VideoCodec v = mV; return v != null ? v.dequeueOutputBuffer(info, timeoutUs) : dequeueAudioOutput(info, timeoutUs); }
+    private synchronized int dequeueAudioOutput(BufferInfo info, long timeoutUs) {
         if (mPending.isEmpty() && timeoutUs != 0) { try { wait(timeoutUs < 0 ? 100 : Math.max(1, Math.min(100, timeoutUs / 1000))); } catch (InterruptedException e) {} }
         Object[] p = mPending.poll();
         if (p == null) return INFO_TRY_AGAIN_LATER;
@@ -211,12 +221,12 @@ public final class MediaCodec {
         BufferInfo b = (BufferInfo) p[1]; info.set(b.offset, b.size, b.presentationTimeUs, b.flags);
         return (Integer) p[0];
     }
-    public synchronized ByteBuffer getOutputBuffer(int i) { if (i < 0 || i >= mOut.size()) return null; ByteBuffer b = mOut.get(i).duplicate().order(ByteOrder.nativeOrder()); return b; }
-    @Deprecated public synchronized ByteBuffer[] getOutputBuffers() { return mOut.toArray(new ByteBuffer[0]); }
-    public synchronized MediaFormat getOutputFormat() { return mOutFormat != null ? mOutFormat : MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_RAW, mDec == null ? 44100 : mDec.sampleRate(), mDec == null ? 2 : mDec.channels()); }
+    public synchronized ByteBuffer getOutputBuffer(int i) { if (mV != null) return mV.getOutputBuffer(i); if (i < 0 || i >= mOut.size()) return null; ByteBuffer b = mOut.get(i).duplicate().order(ByteOrder.nativeOrder()); return b; }
+    @Deprecated public synchronized ByteBuffer[] getOutputBuffers() { return mV != null ? new ByteBuffer[VideoCodec.OUTPUTS] : mOut.toArray(new ByteBuffer[0]); }
+    public synchronized MediaFormat getOutputFormat() { if (mV != null) return mV.getOutputFormat(); return mOutFormat != null ? mOutFormat : MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_RAW, mDec == null ? 44100 : mDec.sampleRate(), mDec == null ? 2 : mDec.channels()); }
     public MediaFormat getOutputFormat(int index) { return getOutputFormat(); }
     public synchronized MediaFormat getInputFormat() { return mInFormat; }
-    public synchronized void releaseOutputBuffer(int i, boolean render) { if (i >= 0 && i < mOutFree.size()) mOutFree.set(i, true); }
-    public void releaseOutputBuffer(int i, long renderTimestampNs) { releaseOutputBuffer(i, true); }
+    public void releaseOutputBuffer(int i, boolean render) { VideoCodec v = mV; if (v != null) { v.releaseOutputBuffer(i, render, 0); return; } synchronized (this) { if (i >= 0 && i < mOutFree.size()) mOutFree.set(i, true); } }
+    public void releaseOutputBuffer(int i, long renderTimestampNs) { VideoCodec v = mV; if (v != null) { v.releaseOutputBuffer(i, true, renderTimestampNs); return; } releaseOutputBuffer(i, true); }
     public android.os.PersistableBundle getMetrics() { return new android.os.PersistableBundle(); }
 }

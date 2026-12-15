@@ -31,6 +31,11 @@ public final class IosBackend implements Backend {
         if (root != null) root.view.removeFromSuperview();
         root = (INode) r; vc.content.addSubview(root.real()); INode.axCheckLater(root);
     }
+    private float refresh;
+    public float refreshRate() {
+        if (refresh <= 0) { try { refresh = (float) org.robovm.apple.uikit.UIScreen.getMainScreen().getMaximumFramesPerSecond(); } catch (Throwable t) { refresh = 60; } if (refresh <= 0) refresh = 60; }
+        return refresh;
+    }
     public float density() { return density; }
     public int screenWidth() { return Math.round((float) vc.content.getBounds().getWidth() * density); }
     public int screenHeight() { return Math.round((float) vc.content.getBounds().getHeight() * density); }
@@ -154,6 +159,8 @@ public final class IosBackend implements Backend {
     public Sql sql() { if (sql == null) sql = new NativeSql(); return sql; }
     private final IosAudio audio = new IosAudio();
     public lab.droid.Audio audio() { return audio; }
+    private lab.droid.Av av;
+    public synchronized lab.droid.Av av() { if (av == null) av = new IosAv(); return av; }
     public void keepAwake(boolean on) { UIApplication.getSharedApplication().setIdleTimerDisabled(on); }
 
     private static final Map<String, UIImage> IMAGES = new LinkedHashMap<String, UIImage>(64, 0.75f, true) {

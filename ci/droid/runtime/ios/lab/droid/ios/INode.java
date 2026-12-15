@@ -150,7 +150,7 @@ final class INode extends Node {
             k.lx = k.x; k.ly = k.y; k.lw = k.w; k.lh = k.h; k.painted = true;
             if (!k.visible || k.w <= 0 || k.h <= 0 || k.x >= dr || k.y >= db || k.x + k.w <= dl || k.y + k.h <= dt) continue;
             c.save(); c.translate(k.x, k.y); c.clipRect(0, 0, k.w, k.h);
-            Painter.paint(k, c, d, false); if ((k.kind.equals("canvas") || k.ownerDraws) && k.owner != null) k.owner.lab$drawNative(c);
+            Painter.paint(k, c, d, false); if ((k.kind.equals("canvas") || k.kind.equals("surface") || k.ownerDraws) && k.owner != null) k.owner.lab$drawNative(c);
             c.restore();
         }
     }
@@ -491,7 +491,7 @@ final class INode extends Node {
             boolean nativeText = n.field != null || n.area != null;
             Painter.paint(n, c, n.d(), nativeText);
             if (n.pressed && n.onTap != null && !n.isToggle()) c.rect(0, 0, n.w, n.h, n.bg != null ? n.bg.radius : 0, 0x1F000000, 0, 0);  // Android's press ripple, simplified
-            if ((n.kind.equals("canvas") || n.ownerDraws) && n.owner != null) n.owner.lab$drawNative(c);
+            if ((n.kind.equals("canvas") || n.kind.equals("surface") || n.ownerDraws) && n.owner != null) n.owner.lab$drawNative(c);
             if (FLAT) n.paintFlatKids(c, rect);
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text

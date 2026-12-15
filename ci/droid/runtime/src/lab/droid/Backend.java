@@ -13,6 +13,8 @@ public interface Backend {
     /** usable screen size in pixels (inside the notch and home bar) */
     int screenWidth();
     int screenHeight();
+    /** the screen's refresh in Hz (120 on ProMotion iPhones), for Display.getRefreshRate */
+    float refreshRate();
     void post(Runnable r, long delayMs);
     /** run r once on the main thread at the display's next refresh (Android's vsync); called at most once per frame */
     void nextFrame(Runnable r);
@@ -48,4 +50,6 @@ public interface Backend {
     Sql sql();
     /** sound: PCM streams and media playback */
     Audio audio();
+    /** video and cameras */
+    Av av();
 }

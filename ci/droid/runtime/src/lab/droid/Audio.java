@@ -9,6 +9,8 @@ public interface Audio {
         void flush();
         /** queue frames; blocks while more than the buffer is waiting (as AudioTrack's blocking write does) */
         int write(float[] interleaved, int frames);
+        /** frames that can be queued now without blocking (AudioTrack's non-blocking writes take only this many) */
+        int space();
         /** frames played since the stream was made */
         long framesPlayed();
         void setVolume(float v);
@@ -31,12 +33,51 @@ public interface Audio {
         void setLooping(boolean on);
         void setSpeed(float s);
         void onEnd(Runnable r);
+        /** show the picture of a video in this sink (null: sound only) */
+        void setVideo(Av.Sink s);
+        /** {width, height} of the video once known, else null (sound only, or not loaded yet) */
+        int[] videoSize();
         void release();
     }
     interface Failure { void failed(String why); }
     Player openPlayer(String pathOrUrl);
     /** a local file's length in ms from the platform's media framework, or -1 when it can't tell (callers then read MP3 frames) */
     int fileDuration(String path);
+
+    /** the microphone, for android.media.AudioRecord: float samples in [-1, 1], interleaved, at the asked rate */
+    interface Mic {
+        /** false when there is no microphone or the person said no (iPhone asks the first time) */
+        boolean start();
+        void stop();
+        /** up to frames frames into out; blocking waits for at least one; 0 when stopped */
+        int read(float[] out, int frames, boolean blocking);
+        void release();
+    }
+    Mic openMic(int sampleRate, int channels);
+    /** the microphone into a compressed file (AAC: .m4a, .mp4, .3gp, .aac), for android.media.MediaRecorder */
+    interface Recorder {
+        boolean start();
+        void pause();
+        void resume();
+        void stop();
+        /** loudest sample since the last call, 0..32767 */
+        int maxAmplitude();
+        void release();
+    }
+    Recorder openRecorder(String path, int sampleRate, int channels, int bitRate);
+
+    /** text to speech, for android.speech.tts.TextToSpeech */
+    interface Speech {
+        interface Events { void started(String id); void done(String id); void stopped(String id); }
+        /** queue one utterance; lang is a BCP-47 tag ("en-GB") or null for the phone's own; rate and pitch 1 = normal, volume 0..1 */
+        void speak(String text, String lang, float rate, float pitch, float volume, String id, Events ev);
+        /** stop now and drop the queue; each dropped utterance is reported stopped */
+        void stop();
+        boolean speaking();
+        /** languages that have a voice, as BCP-47 tags */
+        String[] languages();
+    }
+    Speech speech();
 
     /** a decoder for compressed audio packets (MP3, AAC...), for android.media.MediaCodec */
     interface Decoder {

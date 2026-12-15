@@ -5,7 +5,8 @@ import lab.droid.*;
 
 /**
  * A bitmap is either an image file (decoded resources, files, streams) or a drawing (Bitmap.createBitmap + Canvas),
- * which is kept as recorded drawing calls and replayed wherever the bitmap is drawn. Reading pixels back isn't supported yet.
+ * which is kept as recorded drawing calls and replayed wherever the bitmap is drawn. Reading pixels draws the bitmap
+ * into a pixel buffer once (kept until the drawing changes); pixels an app hands in become a small PNG in the drawing.
  */
 public final class Bitmap implements android.os.Parcelable {
     public void prepareToDraw() {}
@@ -49,8 +50,18 @@ public final class Bitmap implements android.os.Parcelable {
     public static Bitmap createBitmap(android.util.DisplayMetrics d, int w, int h, Config config, boolean hasAlpha, ColorSpace cs) { return createBitmap(w, h, config); }
     public ColorSpace getColorSpace() { return mConfig == Config.ALPHA_8 ? null : ColorSpace.get(ColorSpace.Named.SRGB); }
     public void setColorSpace(ColorSpace cs) {}
-    public static Bitmap createBitmap(int[] colors, int w, int h, Config config) { Bitmap b = createBitmap(w, h, config); Droid.missing("Bitmap from pixel arrays"); return b; }
-    public static Bitmap createBitmap(int[] colors, int off, int stride, int w, int h, Config config) { return createBitmap(colors, w, h, config); }
+    public static Bitmap createBitmap(int[] colors, int w, int h, Config config) { return createBitmap(colors, 0, w, w, h, config); }
+    public static Bitmap createBitmap(int[] colors, int off, int stride, int w, int h, Config config) {
+        if (colors == null) throw new NullPointerException("colors");
+        if (w <= 0 || h <= 0) throw new IllegalArgumentException("width and height must be > 0");
+        if (Math.abs(stride) < w || off < 0 || off + (h - 1) * stride + w > colors.length) throw new ArrayIndexOutOfBoundsException("colors is too short");
+        Bitmap b = createBitmap(w, h, config);
+        b.lab$putPixels(colors, off, stride, 0, 0, w, h);
+        b.mMutable = false;
+        return b;
+    }
+    public static Bitmap createBitmap(android.util.DisplayMetrics d, int[] colors, int w, int h, Config config) { return createBitmap(colors, w, h, config); }
+    public static Bitmap createBitmap(android.util.DisplayMetrics d, int[] colors, int off, int stride, int w, int h, Config config) { return createBitmap(colors, off, stride, w, h, config); }
     public static Bitmap createBitmap(Bitmap src) { return src.copy(src.mConfig, true); }
     public static Bitmap createBitmap(Bitmap src, int x, int y, int w, int h) { return createBitmap(src, x, y, w, h, null, false); }
     public static Bitmap createBitmap(Bitmap src, int x, int y, int w, int h, Matrix m, boolean filter) {
@@ -114,16 +125,113 @@ public final class Bitmap implements android.os.Parcelable {
     public void setHeight(int h) { mHeight = h; }
     public void eraseColor(int c) { if (mRec != null) { mRec.clear(); if (c != 0) mRec.fill(c); } }
     public void eraseColor(long c) { eraseColor(Color.toArgb(c)); }
-    public int getPixel(int x, int y) { Droid.missing("Bitmap.getPixel"); return 0; }
-    public void setPixel(int x, int y, int c) { Droid.missing("Bitmap.setPixel"); if (mRec != null) mRec.rect(x, y, x + 1, y + 1, 0, c, 0, 0); }
-    public void getPixels(int[] px, int off, int stride, int x, int y, int w, int h) { Droid.missing("Bitmap.getPixels"); }
-    public void setPixels(int[] px, int off, int stride, int x, int y, int w, int h) { Droid.missing("Bitmap.setPixels"); }
-    public void copyPixelsToBuffer(java.nio.Buffer b) { Droid.missing("Bitmap.copyPixelsToBuffer"); }
-    public void copyPixelsFromBuffer(java.nio.Buffer b) { Droid.missing("Bitmap.copyPixelsFromBuffer"); }
+    // ---- pixels ----
+    private int[] mPx;          // the bitmap drawn into pixels (ARGB, width x height), valid while mPxVer matches
+    private long mPxVer = -1;
+    private long lab$ver() { return mRec == null ? 0 : mRec.lab$version(); }
+    /** this bitmap's pixels (ARGB, not premultiplied, width x height); drawn once and kept until the drawing changes */
+    public int[] lab$pixels() {
+        long v = lab$ver();
+        int n = Math.max(0, mWidth) * Math.max(0, mHeight);
+        if (mPx != null && mPxVer == v && mPx.length == n) return mPx;
+        Extras e = Extras.Holder.extras;
+        int[] px = e == null || n == 0 ? null : e.pixels(this);
+        if (px == null || px.length < n) { if (n > 0) Droid.missing("Bitmap pixels of this bitmap"); px = new int[n]; }
+        mPx = px; mPxVer = v;
+        return px;
+    }
+    private void lab$check(int x, int y) {
+        if (mRecycled) throw new IllegalStateException("Can't call getPixel() on a recycled bitmap");
+        if (x < 0) throw new IllegalArgumentException("x must be >= 0");
+        if (y < 0) throw new IllegalArgumentException("y must be >= 0");
+        if (x >= mWidth) throw new IllegalArgumentException("x must be < bitmap.width()");
+        if (y >= mHeight) throw new IllegalArgumentException("y must be < bitmap.height()");
+    }
+    private void lab$checkArea(int x, int y, int w, int h, int off, int stride, int len) {
+        lab$check(x, y);
+        if (w < 0 || h < 0) throw new IllegalArgumentException("width and height must be >= 0");
+        if (x + w > mWidth) throw new IllegalArgumentException("x + width must be <= bitmap.width()");
+        if (y + h > mHeight) throw new IllegalArgumentException("y + height must be <= bitmap.height()");
+        if (Math.abs(stride) < w) throw new IllegalArgumentException("abs(stride) must be >= width");
+        if (w > 0 && h > 0) {
+            int last = off + (h - 1) * stride, lo = Math.min(off, last), hi = Math.max(off, last) + w;
+            if (lo < 0 || hi > len) throw new ArrayIndexOutOfBoundsException();
+        }
+    }
+    private void lab$mutable() {
+        if (!mMutable) throw new IllegalStateException("Cannot modify an immutable bitmap");
+    }
+    /** draw pixels into the drawing (as a small PNG) and into the kept pixels */
+    private void lab$putPixels(int[] px, int off, int stride, int x, int y, int w, int h) {
+        if (w <= 0 || h <= 0) return;
+        if (mRec == null) { Droid.missing("Bitmap.setPixels on an image file bitmap"); return; }
+        int[] keep = mPx != null && mPxVer == lab$ver() ? mPx : null;
+        String p = Png.file(px, off, stride, w, h);
+        if (p == null) { Droid.missing("Bitmap.setPixels (couldn't write the pixels)"); return; }
+        if (x == 0 && y == 0 && w == mWidth && h == mHeight) mRec.clear();   // the whole bitmap: replace, not draw over
+        mRec.image(p, x, y, x + w, y + h, 255, 0);
+        if (keep == null && x == 0 && y == 0 && w == mWidth && h == mHeight) keep = new int[w * h];
+        if (keep != null) {
+            for (int r = 0; r < h; r++) System.arraycopy(px, off + r * stride, keep, (y + r) * mWidth + x, w);
+            mPx = keep; mPxVer = lab$ver();
+        }
+    }
+    public int getPixel(int x, int y) { lab$check(x, y); return lab$pixels()[y * mWidth + x]; }
+    public void setPixel(int x, int y, int c) {
+        lab$mutable(); lab$check(x, y);
+        boolean kept = mPx != null && mPxVer == lab$ver();
+        if (mRec != null) mRec.rect(x, y, x + 1, y + 1, 0, c, 0, 0);
+        if (kept) { mPx[y * mWidth + x] = c; mPxVer = lab$ver(); }
+    }
+    public void getPixels(int[] px, int off, int stride, int x, int y, int w, int h) {
+        if (w == 0 || h == 0) return;
+        lab$checkArea(x, y, w, h, off, stride, px.length);
+        int[] s = lab$pixels();
+        for (int r = 0; r < h; r++) System.arraycopy(s, (y + r) * mWidth + x, px, off + r * stride, w);
+    }
+    public void setPixels(int[] px, int off, int stride, int x, int y, int w, int h) {
+        lab$mutable();
+        if (w == 0 || h == 0) return;
+        lab$checkArea(x, y, w, h, off, stride, px.length);
+        lab$putPixels(px, off, stride, x, y, w, h);
+    }
+    /** Android's ARGB_8888 memory order: R, G, B, A bytes per pixel */
+    public void copyPixelsToBuffer(java.nio.Buffer b) {
+        int[] s = lab$pixels();
+        if (b instanceof java.nio.ByteBuffer) {
+            java.nio.ByteBuffer bb = (java.nio.ByteBuffer) b;
+            if (bb.remaining() < s.length * 4) throw new RuntimeException("Buffer not large enough for pixels");
+            for (int c : s) bb.put((byte) (c >> 16)).put((byte) (c >> 8)).put((byte) c).put((byte) (c >>> 24));
+        } else if (b instanceof java.nio.IntBuffer) {
+            java.nio.IntBuffer ib = (java.nio.IntBuffer) b;
+            if (ib.remaining() < s.length) throw new RuntimeException("Buffer not large enough for pixels");
+            boolean le = ib.order() == java.nio.ByteOrder.LITTLE_ENDIAN;
+            for (int c : s) { int rgba = ((c >> 16) & 255) << 24 | ((c >> 8) & 255) << 16 | (c & 255) << 8 | (c >>> 24); ib.put(le ? Integer.reverseBytes(rgba) : rgba); }
+        } else Droid.missing("Bitmap.copyPixelsToBuffer to a " + (b == null ? "null" : b.getClass().getSimpleName()));
+    }
+    public void copyPixelsFromBuffer(java.nio.Buffer b) {
+        lab$mutable();
+        int n = mWidth * mHeight; int[] px = new int[n];
+        if (b instanceof java.nio.ByteBuffer) {
+            java.nio.ByteBuffer bb = (java.nio.ByteBuffer) b;
+            if (bb.remaining() < n * 4) throw new RuntimeException("Buffer not large enough for pixels");
+            for (int i = 0; i < n; i++) { int r = bb.get() & 255, g = bb.get() & 255, bl = bb.get() & 255, a = bb.get() & 255; px[i] = a << 24 | r << 16 | g << 8 | bl; }
+        } else if (b instanceof java.nio.IntBuffer) {
+            java.nio.IntBuffer ib = (java.nio.IntBuffer) b;
+            if (ib.remaining() < n) throw new RuntimeException("Buffer not large enough for pixels");
+            boolean le = ib.order() == java.nio.ByteOrder.LITTLE_ENDIAN;
+            for (int i = 0; i < n; i++) { int v = ib.get(); if (le) v = Integer.reverseBytes(v); px[i] = (v & 255) << 24 | (v >>> 8); }
+        } else { Droid.missing("Bitmap.copyPixelsFromBuffer from a " + (b == null ? "null" : b.getClass().getSimpleName())); return; }
+        lab$putPixels(px, 0, mWidth, 0, 0, mWidth, mHeight);
+    }
     public Bitmap extractAlpha() { return copy(Config.ALPHA_8, true); }
     public boolean sameAs(Bitmap o) { return o == this || (o != null && mPath != null && mPath.equals(o.mPath) && mWidth == o.mWidth && mHeight == o.mHeight); }
     public boolean compress(CompressFormat format, int quality, OutputStream stream) {
-        if (mPath == null) { Droid.missing("Bitmap.compress of a drawn bitmap"); return false; }
+        if (mPath == null) {   // a drawing: its pixels as PNG (asked-for JPEG/WebP get PNG too; image readers go by the bytes)
+            byte[] png = Png.encode(lab$pixels(), 0, mWidth, mWidth, mHeight);
+            if (png == null) return false;
+            try { stream.write(png); return true; } catch (IOException e) { return false; }
+        }
         try { InputStream in = new FileInputStream(mPath); byte[] buf = new byte[65536]; int n; while ((n = in.read(buf)) > 0) stream.write(buf, 0, n); in.close(); return true; }
         catch (IOException e) { return false; }
     }

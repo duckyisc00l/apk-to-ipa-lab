@@ -1,11 +1,13 @@
 package android.media;
 
-/** Decoders the platform can run: MP3 and AAC audio through AudioToolbox on iPhone. */
+/** Decoders the platform can run: MP3 and AAC audio through AudioToolbox, H.264 and HEVC video in hardware (iPhone). */
 public final class MediaCodecList {
     public static final int REGULAR_CODECS = 0, ALL_CODECS = 1;
     static final MediaCodecInfo[] CODECS = {
         new MediaCodecInfo("c2.lab.mp3.decoder", MediaFormat.MIMETYPE_AUDIO_MPEG),
         new MediaCodecInfo("c2.lab.aac.decoder", MediaFormat.MIMETYPE_AUDIO_AAC),
+        new MediaCodecInfo("c2.lab.avc.decoder", MediaFormat.MIMETYPE_VIDEO_AVC),
+        new MediaCodecInfo("c2.lab.hevc.decoder", MediaFormat.MIMETYPE_VIDEO_HEVC),
     };
     public MediaCodecList(int kind) {}
     public static int getCodecCount() { return CODECS.length; }

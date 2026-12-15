@@ -67,6 +67,42 @@ A conversion takes about 5 to 30 minutes. Open the run (Actions, then the top ru
 
 Then sideload it like any IPA.
 
+### The missing-parts report
+
+Every run also makes a **missing-parts report**: the Android parts the app used that the translator could not turn
+into iPhone code yet, errors it caught, native code, Play services, and at the end a block of text to copy and send
+back so those parts get added to the translator. It is under **Artifacts** as `YourApp-missing-parts` (and attached
+to the release for native apps).
+
+To get it by email too, add two repository secrets (Settings, Secrets and variables, Actions, New repository secret):
+
+- `REPORT_GMAIL_ADDRESS`: a Gmail address that sends the reports to itself;
+- `REPORT_GMAIL_APP_PASSWORD`: an [app password](https://myaccount.google.com/apppasswords) for that address
+  (Google asks for 2-Step Verification first). Use a mailbox made just for this, as the password can read its mail.
+
+Each email's subject is `APK2IPA missing parts: YourApp`. Without the secrets the report is only in the artifact.
+
+### Optional: AI fill-in
+
+The conversion itself uses no AI. If you want, a model of your choice can write the missing Android parts the app
+called on the test run: set **ai** when you run apk-lab, and put your own API key in a repository secret named
+`AI_API_KEY`. The key never goes in a log, a release or the repo, and the model gets only the list of missing parts,
+Android's description of them and the app's own code that calls them.
+
+| ai | Model | Key in `AI_API_KEY` |
+|---|---|---|
+| `off` | none (the default) | none |
+| `claude` | Claude Opus 5.5 | an Anthropic API key |
+| `claude:claude-sonnet-5-5` | any Claude model by its id | an Anthropic API key |
+| `openai:<model>` | an OpenAI model | an OpenAI key |
+| `gemini:<model>` | a Google Gemini model | a Gemini API key |
+| `openrouter:<model>` | any model on OpenRouter | an OpenRouter key |
+| `custom:<model>@<url>` | any OpenAI-style endpoint (Groq, Together, a server you run...) | that service's key |
+
+Code the AI writes only goes into that build. It is compiled and checked (no processes, no reading the machine's
+settings) before it is used, and the report marks it as AI-generated with its source in `ai-fill/`. Each run costs
+whatever your provider charges for the calls; the report lists the tokens used.
+
 ---
 
 ## Part 3: Let an AI agent run conversions

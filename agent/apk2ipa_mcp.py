@@ -35,6 +35,9 @@ TOOLS = [
                         "'testapp', or a local file path (uploaded to the inbox release). Empty = newest inbox file."},
                 "name": {"type": "string", "description": "Short name for the IPA, letters and digits. Empty = the app's own name."},
                 "detect_only": {"type": "boolean", "description": "Only report what the app is built with; build nothing.", "default": False},
+                "ai": {"type": "string", "default": "off", "description": "Optional AI fill-in for Android parts the translator "
+                       "lacks (native apps): off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, "
+                       "custom:<model>@<url>. Uses the lab repo's secret AI_API_KEY. The code it adds is marked AI-generated."},
                 "wait": {"type": "boolean", "description": "Block until the run finishes.", "default": False},
                 "timeout": {"type": "integer", "description": "Seconds to wait at most when wait=true.", "default": 3600},
                 "repo": REPO_PROP,
@@ -54,6 +57,12 @@ TOOLS = [
                         "timeout": {"type": "integer", "default": 3600}, "repo": REPO_PROP}, "required": ["run_id"]},
     },
     {
+        "name": "get_missing_parts",
+        "description": "A finished conversion's missing-parts report: what the translator could not turn into iPhone "
+                       "code, what the AI fill-in did if it was on, and a feedback block to send back to Claude.",
+        "inputSchema": {"type": "object", "properties": {"run_id": {"type": "integer"}, "repo": REPO_PROP}, "required": ["run_id"]},
+    },
+    {
         "name": "list_conversions",
         "description": "Recent conversion runs, newest first.",
         "inputSchema": {"type": "object", "properties": {"limit": {"type": "integer", "default": 10}, "repo": REPO_PROP}},
@@ -64,7 +73,7 @@ TOOLS = [
 def run_tool(name, a):
     repo = a.get("repo") or apk2ipa.default_repo()
     if name == "convert_apk":
-        out = apk2ipa.convert(a.get("apk", ""), a.get("name", ""), repo, go=not a.get("detect_only", False))
+        out = apk2ipa.convert(a.get("apk", ""), a.get("name", ""), repo, go=not a.get("detect_only", False), ai=a.get("ai", "off"))
         if a.get("wait"):
             out = {**out, **apk2ipa.wait(out["run_id"], repo, int(a.get("timeout", 3600)))}
         return out
@@ -72,6 +81,8 @@ def run_tool(name, a):
         return apk2ipa.status(int(a["run_id"]), repo)
     if name == "wait_for_conversion":
         return apk2ipa.wait(int(a["run_id"]), repo, int(a.get("timeout", 3600)))
+    if name == "get_missing_parts":
+        return apk2ipa.report(int(a["run_id"]), repo)
     if name == "list_conversions":
         return apk2ipa.recent(repo, int(a.get("limit", 10)))
     raise apk2ipa.Apk2IpaError(f"unknown tool {name}")

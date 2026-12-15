@@ -1,6 +1,8 @@
 #!/bin/bash
 # Android-lite route: run a native Android app (Java/Kotlin, Android views) on iPhone with its own code, no rewrite.
 #   ci/droid/build.sh <apk> <name> <out dir> [prep|headless|ios|all] [steps file]
+# aifill   (any OS)  optional, after headless: AI-written stand-ins for missing members (aifill.py; off unless AI_SPEC)
+# gaps     (any OS)  missing-parts report gaps.md/gaps.json (gaps-ios after the Mac stage)
 # prep     (any OS)  apktool decode -> res.json bundle (res.py); classes.dex -> app.jar (dex2jar); JDK compat rewrite;
 #                    coverage report (which Android features the app uses that the runtime lacks)
 # headless (Linux)   run it on the lab's headless Android-lite backend: screenshots, a tap script, crash log
@@ -53,6 +55,10 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
   { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java"
+}
+fills() {   # the AI fill-in classes (aifill.py), when this build has them: before autostub, which delegates to them
+  [ -d "$W/fill/classes/lab" ] || return 0
+  cp -R "$W/fill/classes/." "$1/"; say "AI fill-in: $(find "$W/fill/classes" -name 'F_*.class' | wc -l | tr -d ' ') AI-generated classes added (ai-fill.md)"
 }
 autostub() {   # give a compiled runtime every Android member the app reaches (stand-ins that log "droid-missing")
   local AJ; AJ=$(android_jar); robovm; tools
@@ -154,6 +160,7 @@ headless() {
   sqlitejdbc
   rm -rf "$W/rt-headless"; mkdir -p "$W/rt-headless"
   jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java')
+  fills "$W/rt-headless"
   autostub "$W/rt-headless"
   # Android's org.json is part of the platform; the iPhone build gets it from robovm-rt, the Linux bench needs a copy
   robovm; (cd "$W/rt-headless" && unzip -qo "$RL/robovm-rt.jar" 'org/json/*' 2>/dev/null) || true
@@ -270,12 +277,17 @@ ios() {
   jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
      $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java')
   [ -f "$B/classes/lab/droid/ios/Main.class" ] || { say "runtime didn't compile"; exit 1; }
+  fills "$B/classes"
   autostub "$B/classes"
   # app files: the bundle (res.json, images, assets) under droid/, Roboto at the top (UIAppFonts)
   mkdir -p "$B/res/droid"; cp -R "$W/bundle/." "$B/res/droid/"; cp "$HERE/runtime/fonts/"*.ttf "$B/res/"
   cp "$W/jdkrefs.txt" "$B/res/droid/lab-jdkrefs.txt" 2>/dev/null || true
   python3 "$HERE/appinfo.py" "$W/bundle/res.json" > "$W/appinfo.txt"
-  IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON < "$W/appinfo.txt"
+  IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON USES < "$W/appinfo.txt"
+  # iOS stops an app that opens the camera or microphone without saying why in Info.plist
+  PRIV=""
+  case ",$USES," in *,camera,*) PRIV="$PRIV<key>NSCameraUsageDescription</key><string>$LABEL uses the camera.</string>";; esac
+  case ",$USES," in *,mic,*) PRIV="$PRIV<key>NSMicrophoneUsageDescription</key><string>$LABEL records sound.</string>";; esac
   say "app: $LABEL $VNAME ($VCODE), orientation $ORIENT"
   # home screen icon: every iPhone and iPad size, plus an asset catalog (Assets.car) where Xcode's actool is here.
   # iOS icons can't be see-through, so the picture is flattened on white (res.py already did for lab-appicon.png).
@@ -319,6 +331,10 @@ PY
     say "icon: none (the app has no launcher icon this could draw)"
   fi
   EXTRA_PLIST=$(python3 "$HERE/plistextra.py" "$W/bundle/res.json" 2>/dev/null || true)   # privacy prompts, link schemes, file types
+  # the camera and microphone reasons from appinfo only where plistextra.py gave none (a key twice breaks the plist)
+  for K in NSCameraUsageDescription NSMicrophoneUsageDescription; do
+    case "$EXTRA_PLIST" in *"<key>$K</key>"*) PRIV=$(printf '%s' "$PRIV" | sed "s#<key>$K</key><string>[^<]*</string>##");; esac
+  done
   case "$ORIENT" in
     portrait) OR='<string>UIInterfaceOrientationPortrait</string>';;
     landscape) OR='<string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string>';;
@@ -354,6 +370,7 @@ PY
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 $BG
 $ICONS
+$PRIV
 $EXTRA_PLIST
 </dict></plist>
 X
@@ -412,6 +429,12 @@ X
   printf 'app.version=%s\napp.id=%s\napp.mainclass=lab.droid.ios.Main\napp.executable=%s\napp.build=%s\napp.name=%s\n' "$VNAME" "$BID" "$NAME" "$VCODE" "$NAME" > "$B/robovm.properties"
   cd "$B"
   RCP="classes:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
+  # libGDX's own native code, already translated by lx above, does the same job as libGDX's iOS libraries; those old
+  # .a files have no Apple-chip Simulator slice and pull in ObjectAL (OpenAL, gone from current iOS SDKs), so they're
+  # left out when the translated ones are there (Pixel Wheels, libGDX 1.9.14: both builds failed to link)
+  if [ -f "$W/gdx.txt" ] && [ -n "$SIMLX" ] && grep -q "libgdx" "$W/lx/translate.txt" 2>/dev/null; then
+    say "libGDX: its native code is the app's own, translated (libGDX's iOS libraries not needed)"; rm -f "$W/gdx.txt"
+  fi
   if [ -f "$W/gdx.txt" ]; then   # libGDX's iOS native libraries (their jars carry the .a files and link settings)
     read -r GV GLIBS < "$W/gdx.txt"; mkdir -p "$W/gdx"
     for lib in $GLIBS; do
@@ -428,6 +451,12 @@ X
   "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
+  if [ $rc -ne 0 ] && grep -q "^Usage: robovm" "$OUT/robovm-sim.log"; then   # it stopped while setting up: the stack trace says where
+    # every exception the JVM throws is logged (an IllegalArgumentException prints no stack trace even with -verbose)
+    JVM_OPTS="-Xlog:exceptions=info:file=$OUT/robovm-sim-exceptions.log" "$RVM/bin/robovm" -verbose -properties robovm.properties -config robovm.xml -os ios -arch x86_64-simulator -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
+    grep -vE "phantom|^\[DEBUG\]" "$OUT/robovm-sim-verbose.log" | grep -B2 -A14 -E "Exception|Error" | head -40 | tee -a "$MD"
+    grep -F -A12 -e ": $(sed -n 's/^robovm: //p' "$OUT/robovm-sim.log" | head -1)>" "$OUT/robovm-sim-exceptions.log" 2>/dev/null | head -40 | tee -a "$MD"
+  fi
   t0=$(date +%s)
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
   "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
@@ -438,8 +467,18 @@ X
   [ "$rc" = 0 ] && [ "$rc2" = 0 ]
 }
 
+aifill() {   # optional: an AI model writes the missing Android members the headless run called (AI_SPEC, key in AI_API_KEY)
+  local AJ; AJ=$(android_jar); robovm
+  rm -rf "$W/fill" "$OUT/ai-fill"
+  python3 "$HERE/aifill.py" --spec "${AI_SPEC:-off}" --tsv "$OUT/autostub.tsv" --console "$OUT/headless-console.log" \
+    --app-jar "$W/app.jar" --rt "$W/rt-plain" --android-jar "$AJ" --robovm-rt "$RL/robovm-rt.jar" --out "$W/fill" \
+    --report "$OUT/ai-fill.md" --json "$OUT/ai-fill.json" --app "$NAME" | tee -a "$MD"
+  [ -d "$W/fill/src" ] && cp -R "$W/fill/src" "$OUT/ai-fill" || true
+}
+gaps() { python3 -I "$HERE/gaps.py" "$OUT" "$@" | tee -a "$MD"; }   # the missing-parts report: gaps.md, gaps.json
+
 case "$MODE" in
-  prep) prep;; headless) headless;; ios) ios;;
+  prep) prep;; headless) headless;; ios) ios;; aifill) aifill;; gaps) gaps;; gaps-ios) gaps --add-ios;;
   all) prep; headless; ios;;
   *) echo "mode: prep|headless|ios|all"; exit 2;;
 esac

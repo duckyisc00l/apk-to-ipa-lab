@@ -3,6 +3,9 @@
 // library: that one is written to the log as library + offset, with the return addresses found by following the frame
 // pointers, before the default action makes the usual crash report. An exit() from the app is logged too, so a game
 // that quits on purpose is told apart from one that dies.
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE   /* Dl_info on Linux, for the syntax check; Darwin has it anyway */
+#endif
 #include "lx_shim.h"
 #include <signal.h>
 #include <stdio.h>
@@ -10,27 +13,40 @@
 #include <string.h>
 #include <stdint.h>
 #include <unistd.h>
+#include <dlfcn.h>
 
 struct lx_lib { const char *name; long ninits; void (**inits)(int, char **, char **); long nexps; void *exps; char *text; char *data; };
 extern struct { long n; struct lx_lib *lib[]; } __lx_libs __asm__("___lx_libs");
 
 static const char *base(const char *p) { const char *b = strrchr(p, '/'); return b ? b + 1 : p; }
+// all translated libraries sit in one binary, so one library's text..data range can take in the next library's text:
+// the library is the one whose text starts closest below the address
 static struct lx_lib *lib_at(uintptr_t a) {
-  for (long i = 0; i < __lx_libs.n; i++) { struct lx_lib *L = __lx_libs.lib[i]; if (a >= (uintptr_t)L->text && a < (uintptr_t)L->data) return L; }
-  return NULL;
+  struct lx_lib *best = NULL;
+  for (long i = 0; i < __lx_libs.n; i++) { struct lx_lib *L = __lx_libs.lib[i];
+    if (a >= (uintptr_t)L->text && a < (uintptr_t)L->data && (!best || L->text > best->text)) best = L; }
+  return best;
 }
 static void say(const char *s) { write(2, s, strlen(s)); }
 static void where(const char *what, uintptr_t a) {
   char b[256]; struct lx_lib *L = lib_at(a);
   if (L) snprintf(b, sizeof b, "lx:   %s %s+0x%lx\n", what, base(L->name), (unsigned long)(a - (uintptr_t)L->text));
-  else snprintf(b, sizeof b, "lx:   %s 0x%lx (not translated code)\n", what, (unsigned long)a);
+  else {   // name the iOS-side function (a shim, the runtime or a system library): dladdr isn't signal-safe, but this
+           // handler only runs on the way to a crash
+    Dl_info d; memset(&d, 0, sizeof d);
+    if (dladdr((void *)a, &d) && d.dli_fname)
+      snprintf(b, sizeof b, "lx:   %s 0x%lx (not translated code: %s+0x%lx in %s)\n", what, (unsigned long)a,
+               d.dli_sname ? d.dli_sname : "?", (unsigned long)(a - (uintptr_t)(d.dli_saddr ? d.dli_saddr : d.dli_fbase)), base(d.dli_fname));
+    else snprintf(b, sizeof b, "lx:   %s 0x%lx (not translated code)\n", what, (unsigned long)a);
+  }
   say(b);
 }
 
 static struct sigaction prev[32];
-static const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP };
+static const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP, SIGABRT };
 
 static void fault(int sig, siginfo_t *si, void *ucv) {
+  if (sig == SIGABRT) say("lx: abort() was called\n");
 #if defined(__arm64__) || defined(__aarch64__)
   ucontext_t *uc = (ucontext_t *)ucv;
 #ifdef __darwin_arm_thread_state64_get_pc
@@ -49,6 +65,27 @@ static void fault(int sig, siginfo_t *si, void *ucv) {
     }
     sigaction(sig, &(struct sigaction){ .sa_handler = SIG_DFL }, NULL);   // returning re-runs the faulting instruction
     return;
+  }
+  // not in translated code, but called from it (a shim, libc, GL, or Java reached through JNI): say so, then pass it on
+  // as usual (MobiVM may turn it into a Java exception). Only the first few, so a game's caught exceptions don't flood.
+  static int told;
+  if (told < 4) {
+    uintptr_t f = fp, hit = 0;
+    for (int i = 0; i < 32 && f && !(f & 7); i++) {
+      uintptr_t next = ((uintptr_t *)f)[0], ret = ((uintptr_t *)f)[1];
+      if (lib_at(ret)) { hit = ret; break; }
+      if (next <= f) break; f = next;
+    }
+    if (hit || lib_at(lr)) {
+      told++;
+      char b[200]; snprintf(b, sizeof b, "lx: signal %d outside translated code, address %p, with translated code below it on the stack\n", sig, si ? si->si_addr : NULL); say(b);
+      where("at", pc); where("called from", lr);
+      for (int i = 0; i < 24 && fp && !(fp & 7); i++) {
+        uintptr_t next = ((uintptr_t *)fp)[0], ret = ((uintptr_t *)fp)[1];
+        if (ret) where("from", ret);
+        if (next <= fp) break; fp = next;
+      }
+    }
   }
 #endif
   struct sigaction *p = &prev[sig];

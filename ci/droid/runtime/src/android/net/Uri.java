@@ -58,10 +58,15 @@ public abstract class Uri implements Comparable<Uri>, android.os.Parcelable {
     public static String decode(String s) { if (s == null) return null; try { return java.net.URLDecoder.decode(s.replace("+", "%2B"), "UTF-8"); } catch (Exception e) { return s; } }
 
     static final class Str extends Uri {
-        private final String s; private String scheme, ssp, authority, path, epath, query, fragment; private boolean parsed;
+        private final String s; private String scheme, ssp, authority, path, epath, query, fragment; private volatile boolean parsed;
         Str(String s) { this.s = s; }
+        /** parsed once, on first use; a shared Uri (MediaStore's EXTERNAL_CONTENT_URI) is read from several threads at once,
+         *  so the fields are filled before parsed says so (a reader saw a null authority while another thread parsed) */
         private void parse() {
-            if (parsed) return; parsed = true;
+            if (parsed) return;
+            synchronized (this) { if (parsed) return; parseNow(); parsed = true; }
+        }
+        private void parseNow() {
             String rest = s; int hash = rest.indexOf('#'); if (hash >= 0) { fragment = decode(rest.substring(hash + 1)); rest = rest.substring(0, hash); }
             int colon = rest.indexOf(':'), slash = rest.indexOf('/'), q0 = rest.indexOf('?');
             if (colon > 0 && (slash < 0 || colon < slash) && (q0 < 0 || colon < q0)) { scheme = rest.substring(0, colon); rest = rest.substring(colon + 1); }

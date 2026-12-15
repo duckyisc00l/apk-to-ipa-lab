@@ -1,4 +1,4 @@
-// lx shim, NDK parts: AAssetManager (the app's assets are plain files in the iOS app at assets/) and AndroidBitmap.
+// lx shim, NDK parts: AAssetManager (the app's assets are plain files in the iOS app at droid/assets/, or assets/) and AndroidBitmap.
 #include "lx_shim.h"
 #include <CoreFoundation/CoreFoundation.h>
 #include <dirent.h>
@@ -19,7 +19,10 @@ static void find_assets(void) {
   CFURLRef u = CFBundleCopyBundleURL(CFBundleGetMainBundle());
   char b[PATH_MAX] = ".";
   if (u) { CFURLGetFileSystemRepresentation(u, true, (UInt8 *)b, sizeof b); CFRelease(u); }
-  snprintf(assets_dir, sizeof assets_dir, "%s/assets", b);
+  // the Android-lite route puts the app's files under droid/ (droid/assets); a bare lx app has them at the top
+  struct stat st;
+  snprintf(assets_dir, sizeof assets_dir, "%s/droid/assets", b);
+  if (stat(assets_dir, &st) || !S_ISDIR(st.st_mode)) snprintf(assets_dir, sizeof assets_dir, "%s/assets", b);
 }
 static int asset_path(const char *name, char *out, size_t n) {
   pthread_once(&assets_once, find_assets);
