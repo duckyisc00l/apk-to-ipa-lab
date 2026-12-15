@@ -47,6 +47,7 @@ final class IosGlSurface implements Extras.GlSurface {
         int[] d = IosGl.DEFAULT_FBO.get();   // this thread's default framebuffer (what binding 0 means), reused
         if (d == null) { d = new int[2]; IosGl.DEFAULT_FBO.set(d); }
         d[0] = fbo; d[1] = es1 ? 1 : 0;
+        lab.natives.Lx.defaultFbo(fbo);   // the app's translated native code binds 0 for this surface too
         g.glBindFramebuffer(FB, fbo);
         return true;
     }

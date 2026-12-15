@@ -538,6 +538,7 @@ public final class IosExtras implements Extras {
         EAGLContext c = (EAGLContext) context;
         if (!EAGLContext.setCurrentContext(c)) return false;
         IosGl.DEFAULT_FBO.remove();
+        lab.natives.Lx.defaultFbo(0);
         if (c == null) { IosGl.ES1.remove(); return true; }
         if (c.getAPI() == EAGLRenderingAPI.OpenGLES1) IosGl.ES1.set(Boolean.TRUE); else IosGl.ES1.remove();
         return surface == null || ((IosGlSurface) surface).bind(c);

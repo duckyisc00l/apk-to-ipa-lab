@@ -336,6 +336,12 @@ LXS(void *, eglGetProcAddress, const char *n) {
   return p ? p : lxg_find(n);
 }
 
+// lab.natives.Lx.defaultFbo: the runtime's own EGL (GLSurfaceView, Godot) made a surface current on this thread
+void Java_lab_natives_Lx_fbo0(void *env, void *cls, int32_t fbo) {
+  (void)env; (void)cls;
+  if (fbo && !default_fbo) { static int said; if (!said++) lx_log(4, "lx", "EGL: drawing to a window the app's Java side set up"); }
+  default_fbo = (unsigned)fbo;
+}
 // framebuffer 0 means the current surface's framebuffer; asking which is bound says 0 for it, as on Android
 LXS(void, glBindFramebuffer, unsigned target, unsigned fb) { glBindFramebuffer_get()(target, fb ? fb : default_fbo); }
 GLF(void, glBindFramebufferOES, unsigned, unsigned)
