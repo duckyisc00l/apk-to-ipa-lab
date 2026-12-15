@@ -11,6 +11,7 @@ on:
       wait: { default: "30", description: "seconds to watch the app in the Simulator" }
       tag: { default: "", description: "release tag for the IPA (blank = NAME-droid-RUN)" }
       mac: { default: "intel", description: "Mac for the iPhone build: intel, or arm (an Apple-chip Mac: the Simulator app then also carries translated native libraries)" }
+      runner: { default: "", description: "Mac image to ask for (blank: macos-15-intel, or macos-26 for mac=arm)" }
   workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
     inputs:
       apk: { type: string, default: "testapp" }
@@ -19,6 +20,7 @@ on:
       wait: { type: string, default: "30" }
       tag: { type: string, default: "" }
       mac: { type: string, default: "intel" }
+      runner: { type: string, default: "" }
   push:
     branches: [main]
     paths: [".github/workflows/route-droid.yml", "ci/droid/**"]
@@ -90,7 +92,9 @@ jobs:
     # A push to main runs the Linux checks only: GitHub gives this account 5 Macs at once for every thread's runs,
     # and a Mac build on each push kept them queued (lab, Dec 14: median 20 min, 1 in 10 over 95 min). Send it by hand for a Mac.
     if: ${{ github.event_name != 'push' && (inputs.ios || 'true') == 'true' }}
-    runs-on: ${{ inputs.mac == 'arm' && 'macos-15' || 'macos-15-intel' }}
+    # Apple-chip Macs: macos-26, as GitHub has been cancelling macos-15 Apple-chip jobs after 15 min queued for want of
+    # capacity (Dec 14, from about 22:05Z) while macos-26 jobs start in seconds
+    runs-on: ${{ inputs.runner || (inputs.mac == 'arm' && 'macos-26' || 'macos-15-intel') }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -116,8 +120,12 @@ jobs:
       - name: Compile for iPhone with MobiVM (Simulator app + unsigned IPA)
         run: |
           pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
-          T0=$(date +%s); ci/droid/build.sh "" "$NAME" out ios
-          echo "MobiVM build: $(( $(date +%s) - T0 )) s (compiled library cache: ${{ steps.aot.outputs.cache-hit == 'true' && 'reused' || 'none yet' }})" | tee -a "$GITHUB_STEP_SUMMARY"
+          C=~/.robovm/cache; touch /tmp/aot.mark; T0=$(date +%s)
+          ci/droid/build.sh "" "$NAME" out ios
+          n() { find "$C" "$@" -name '*.class.o' 2>/dev/null | wc -l | tr -d ' '; }
+          { echo "MobiVM build: $(( $(date +%s) - T0 )) s; saved library ${{ steps.aot.outputs.cache-hit == 'true' && 'restored' || 'not there yet' }}"
+            echo "compiled classes: $(n -newer /tmp/aot.mark) of $(n) built this run; MobiVM's own library: $(n -path '*/rvm/robovm-*' -newer /tmp/aot.mark) of $(n -path '*/rvm/robovm-*')"
+          } | tee out/aot.md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep only MobiVM's own library in the cache (this app's classes change every run)
         if: steps.aot.outputs.cache-hit != 'true'
         run: |

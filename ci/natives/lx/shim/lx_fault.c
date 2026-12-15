@@ -28,9 +28,10 @@ static void where(const char *what, uintptr_t a) {
 }
 
 static struct sigaction prev[32];
-static const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP };
+static const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP, SIGABRT };
 
 static void fault(int sig, siginfo_t *si, void *ucv) {
+  if (sig == SIGABRT) say("lx: abort() was called\n");
 #if defined(__arm64__) || defined(__aarch64__)
   ucontext_t *uc = (ucontext_t *)ucv;
 #ifdef __darwin_arm_thread_state64_get_pc
@@ -49,6 +50,27 @@ static void fault(int sig, siginfo_t *si, void *ucv) {
     }
     sigaction(sig, &(struct sigaction){ .sa_handler = SIG_DFL }, NULL);   // returning re-runs the faulting instruction
     return;
+  }
+  // not in translated code, but called from it (a shim, libc, GL, or Java reached through JNI): say so, then pass it on
+  // as usual (MobiVM may turn it into a Java exception). Only the first few, so a game's caught exceptions don't flood.
+  static int told;
+  if (told < 4) {
+    uintptr_t f = fp, hit = 0;
+    for (int i = 0; i < 32 && f && !(f & 7); i++) {
+      uintptr_t next = ((uintptr_t *)f)[0], ret = ((uintptr_t *)f)[1];
+      if (lib_at(ret)) { hit = ret; break; }
+      if (next <= f) break; f = next;
+    }
+    if (hit || lib_at(lr)) {
+      told++;
+      char b[200]; snprintf(b, sizeof b, "lx: signal %d outside translated code, address %p, with translated code below it on the stack\n", sig, si ? si->si_addr : NULL); say(b);
+      where("at", pc); where("called from", lr);
+      for (int i = 0; i < 24 && fp && !(fp & 7); i++) {
+        uintptr_t next = ((uintptr_t *)fp)[0], ret = ((uintptr_t *)fp)[1];
+        if (ret) where("from", ret);
+        if (next <= fp) break; fp = next;
+      }
+    }
   }
 #endif
   struct sigaction *p = &prev[sig];
