@@ -24,21 +24,36 @@ final class IosAudio implements Audio {
             return IPlayer.ms(a.getDuration());
         } catch (Throwable t) { return -1; }
     }
-    private static boolean session;
+    private static volatile boolean session;
+    private static final Object SESSION = new Object();
+    /** Setting the audio session's category can take most of a second (714 ms on the Simulator, on the main thread in an
+     *  app's onResume), so it is done on its own thread; a player that starts meanwhile plays under the default category. */
     static void session() {
         if (session) return;
         session = true;
-        try { AVAudioSession s = AVAudioSession.getSharedInstance(); s.setCategory(AVAudioSessionCategory.Playback); s.setActive(true); }
-        catch (Throwable t) { Droid.log("droid: audio session: " + t); }
+        Thread t = new Thread(new Runnable() { public void run() {
+            synchronized (SESSION) {
+                if (recordSession) return;   // recording's category already covers playback
+                long t0 = System.nanoTime();
+                try { AVAudioSession s = AVAudioSession.getSharedInstance(); s.setCategory(AVAudioSessionCategory.Playback); s.setActive(true); }
+                catch (Throwable t) { Droid.log("droid: audio session: " + t); }
+                long ms = (System.nanoTime() - t0) / 1000000;
+                if (ms > 100) Droid.log("perf: audio session ready in " + ms + " ms (off the main thread)");
+            }
+        }}, "lab-audio-session");
+        t.setDaemon(true); t.start();
     }
 
-    private static boolean recordSession;
+    private static volatile boolean recordSession;
     /** recording needs play-and-record (sound still comes out of the speaker, not the earpiece); iPhone asks for the microphone on first use */
     static void recordSession() {
+        if (recordSession) return;
+        synchronized (SESSION) {
         if (recordSession) return;
         recordSession = true; session = true;
         try { AVAudioSession s = AVAudioSession.getSharedInstance(); s.setCategory(AVAudioSessionCategory.PlayAndRecord, AVAudioSessionCategoryOptions.DefaultToSpeaker.set(AVAudioSessionCategoryOptions.AllowBluetooth)); s.setActive(true); }
         catch (Throwable t) { Droid.log("droid: record session: " + t); }
+        }
     }
     public Mic openMic(int rate, int channels) { return new IMic(rate, channels); }
     private ISpeech speech;
