@@ -34454,6 +34454,11 @@ _lxj_pool:
   nop
   nop
 Lpool_common:
+  adrp x17, _lxj_pool_seen@PAGE
+  add x17, x17, _lxj_pool_seen@PAGEOFF
+  ldrb w9, [x17, x16]
+  cbz w9, Lpool_first
+Lpool_go:
   adrp x17, _lxj_pool_plan@PAGE
   add x17, x17, _lxj_pool_plan@PAGEOFF
   ldr x9, [x17, x16, lsl #3]
@@ -34462,6 +34467,34 @@ Lpool_common:
   ldr x17, [x17, x16, lsl #3]
   cbnz x9, ___lxj_native_repack
   b ___lxj_native_common
+// first call of thunk i: log the method's name (lx_jni.c lxj_first_call), keeping every argument register
+Lpool_first:
+  stp x29, x30, [sp, #-16]!
+  mov x29, sp
+  sub sp, sp, #208
+  stp x0, x1, [sp, #0]
+  stp x2, x3, [sp, #16]
+  stp x4, x5, [sp, #32]
+  stp x6, x7, [sp, #48]
+  stp q0, q1, [sp, #64]
+  stp q2, q3, [sp, #96]
+  stp q4, q5, [sp, #128]
+  stp q6, q7, [sp, #160]
+  stp x8, x16, [sp, #192]
+  mov x0, x16
+  bl _lxj_first_call
+  ldp x0, x1, [sp, #0]
+  ldp x2, x3, [sp, #16]
+  ldp x4, x5, [sp, #32]
+  ldp x6, x7, [sp, #48]
+  ldp q0, q1, [sp, #64]
+  ldp q2, q3, [sp, #96]
+  ldp q4, q5, [sp, #128]
+  ldp q6, q7, [sp, #160]
+  ldp x8, x16, [sp, #192]
+  mov sp, x29
+  ldp x29, x30, [sp], #16
+  b Lpool_go
 // ___lxj_native_repack: like ___lxj_native_common, for a method whose arguments run onto the stack (x9 = plan,
 // lx_jni.c struct lxj_plan). The runtime packs stack arguments by size (Apple); the Android function reads one
 // 8-byte slot each, so they are copied into slots first. Small return values are widened as Apple callers expect.
