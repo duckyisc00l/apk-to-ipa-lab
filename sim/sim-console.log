@@ -1,0 +1,45 @@
+2026-12-16 06:03:20.203 BinaryEye[99244:240610] perf: probe on
+2026-12-16 06:03:20.416 BinaryEye[99244:240725] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-16 06:03:20.416 BinaryEye[99244:240725] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-16 06:03:20.435 BinaryEye[99244:240725] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@cab66f0)
+2026-12-16 06:03:20.436 BinaryEye[99244:240725] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@cab62d0)
+2026-12-16 06:03:20.577 BinaryEye[99244:240725] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-16 06:03:20.578 BinaryEye[99244:240725] netcheck: KeyStore BKS ok (0 entries)
+2026-12-16 06:03:20.790 BinaryEye[99244:240725] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-16 06:03:21.092 BinaryEye[99244:240610] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 3 translated libraries started
+2026-12-16 06:03:21.359 BinaryEye[99244:240610] droid: start de.markusfisch.android.binaryeye density 3.0 screen 1206x2334
+2026-12-16 06:03:21.400 BinaryEye[99244:240610] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-16 06:03:21.475 BinaryEye[99244:240610] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-16 06:03:21.625 BinaryEye[99244:240610] perf: slow draw 113 ms in android.widget.FrameLayout#ffffffff 0x0
+2026-12-16 06:03:22.016 BinaryEye[99244:240610] frames: display link silent, using timers at 60 Hz
+2026-12-16 06:03:22.080 BinaryEye[99244:240610] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-16 06:03:22.125 BinaryEye[99244:240610] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-16 06:03:22.164 BinaryEye[99244:240610] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-16 06:03:22.170 BinaryEye[99244:240610] perf: image FloatingActionButton#7f0900ea -> ic_action_flash.png
+2026-12-16 06:03:22.325 BinaryEye[99244:240610] perf: slow draw 125 ms in com.google.android.material.floatingactionbutton.FloatingActionButton#7f0900ea 0x0
+2026-12-16 06:03:22.379 BinaryEye[99244:240610] perf: stall 326 ms = app code (taps, posts) 140 ms (inflating 39 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 169 ms (8 views), other 16 ms
+2026-12-16 06:03:22.379 BinaryEye[99244:240610] perf:   by view class (own ms x calls): DetectorView 11 ms (create 11.0 x1, attach 0.3 x1); FloatingActionButton 8 ms (create 7.4 x1, attach 0.8 x1); Toolbar 5 ms (create 5.0 x1, attach 0.8 x1); PreviewView 4 ms (create 4.5 x1, attach 0.2 x1); CoordinatorLayout 2 ms (create 2.5 x1, attach 0.0 x1); p7 1 ms (create 1.1 x1, attach 0.3 x1); ContentFrameLayout 1 ms (create 0.2 x1, attach 0.9 x1)
+2026-12-16 06:03:22.379 BinaryEye[99244:240610] perf: flat views 6, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-16 06:03:22.387 BinaryEye[99244:240610] perf: first text measure on the main thread 0 ms
+2026-12-16 06:03:22.387 BinaryEye[99244:240610] perf: image image -> ic_action_history.png
+2026-12-16 06:03:22.388 BinaryEye[99244:240610] perf: image image -> ic_action_create.png
+2026-12-16 06:03:22.404 BinaryEye[99244:240749] perf: warmed the main font in 226 ms (background, from main())
+2026-12-16 06:03:22.405 BinaryEye[99244:240610] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-16 06:03:22.450 BinaryEye[99244:240610] perf: image image -> logo.png
+2026-12-16 06:03:22.675 BinaryEye[99244:240610] perf: first frame 7861 ms after launch, 2478 ms after main()
+2026-12-16 06:03:22.675 BinaryEye[99244:240610] perf: stall 295 ms = app code (taps, posts) 58 ms (inflating 25 ms, 6 layouts), frame pass 8 ms (measure+layout 3 ms), drawing 9 ms (11 views), other 217 ms
+2026-12-16 06:03:22.757 BinaryEye[99244:240610] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+objc[99244]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x11222c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x112018398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-16 06:03:23.017 BinaryEye[99244:240610] perf: 4 frames, main thread stalls 6 over 16.7 ms, 3 over 50 ms, longest 326.5 ms, runtime work 3004 us avg, 8725 us max | so far 1 s drawing, 6 stalls, 3 over 50 ms, longest 326.5 ms, work max 8725 us
+2026-12-16 06:03:23.285 BinaryEye[99244:240610] perf: stall 252 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 252 ms
+2026-12-16 06:03:23.445 BinaryEye[99244:240610] perf: stall 160 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 160 ms
+2026-12-16 06:03:23.557 BinaryEye[99244:240610] perf: stall 66 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 66 ms
+2026-12-16 06:03:23.664 BinaryEye[99244:240777] perf: warmed 51 view classes in 43 ms (background)
+2026-12-16 06:03:23.920 BinaryEye[99244:240610] ax: check ok, 2 views hold painted text, 4 elements
+2026-12-16 06:03:24.357 BinaryEye[99244:240610] perf: stall 67 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 67 ms
+2026-12-16 06:03:24.577 BinaryEye[99244:240610] perf: text input warmed in 72 ms
+2026-12-16 06:03:24.577 BinaryEye[99244:240610] perf: stall 77 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 77 ms
+2026-12-16 06:03:26.399 BinaryEye[99244:240749] perf: warmed fallback fonts in 991 ms (background), each ms: 210 102 24 25 6 51 4 14 53 42 7 6 4 5 5 2 4 0
+2026-12-16 06:03:27.852 BinaryEye[99244:241262] D/ProfileInstaller: Installing profile for de.markusfisch.android.binaryeye
+2026-12-16 06:04:10.585 BinaryEye[99244:240610] ax: first ask from accessibility, 2 elements
