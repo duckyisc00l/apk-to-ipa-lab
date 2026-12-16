@@ -1,0 +1,302 @@
+phantom-class warnings left out: 151
+RoboVM has detected that you are running on a slow HDD. Please consider mounting a RAM disk.
+To create a 2GB RAM disk, run this in your terminal:
+SIZE=2048 ; diskutil erasevolume HFS+ 'RoboVM RAM Disk' `hdiutil attach -nomount ram://$((SIZE * 2048))`
+See http://docs.robovm.com/ for more info
+ld: warning: ignoring duplicate libraries: '-lc++', '-lsqlite3', '-lz'
+ld: warning: atom 'lx2_t' (/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/arm64/liblxapp.a[23](lx.o)) is larger than the max code size between branch island clusters, this may lead to unreachable branches
+ld: fixup error (kind=arm64_b26) at '_Java_org_libreoffice_kit_Document_setClientZoom.island' from branch-islands-file, B/BL out of range (displacement=185580832, max is +/-128MB), from 0x102A04018 to 0x10DAFFD38 ('_Java_org_libreoffice_kit_Document_setClientZoom')
+final section layout:
+    __PAGEZERO           addr=0x000000000, size=0x100000000, fileOffset=0x00000000, fileSize=0x00000000
+    __TEXT               addr=0x100000000, size=0x00ef9c000, fileOffset=0x00000000, fileSize=0x0ef9c000
+        __text           addr=0x100004000, size=0x0022074b8, fileOffset=0x00004000
+        __lx0_t          addr=0x10220c000, size=0x000144af8, fileOffset=0x0220c000
+        __lx3_t          addr=0x102354000, size=0x000056eb0, fileOffset=0x02354000
+        __lx8_t          addr=0x1023ac000, size=0x000005010, fileOffset=0x023ac000
+        __lx9_t          addr=0x1023b4000, size=0x000002f50, fileOffset=0x023b4000
+        __lx7_t          addr=0x1023b8000, size=0x00003a680, fileOffset=0x023b8000
+        __lx1_t          addr=0x1023f4000, size=0x000147450, fileOffset=0x023f4000
+        __lx4_t          addr=0x10253c000, size=0x00018d8e0, fileOffset=0x0253c000
+        __lx5_t          addr=0x1026cc000, size=0x00007a700, fileOffset=0x026cc000
+        __lx6_t          addr=0x102748000, size=0x00002f9f0, fileOffset=0x02748000
+        __lx10_t         addr=0x102778000, size=0x000038450, fileOffset=0x02778000
+        __lx12_t         addr=0x1027b4000, size=0x000131240, fileOffset=0x027b4000
+        __lx11_t         addr=0x1028e8000, size=0x000073cb0, fileOffset=0x028e8000
+        __lx13_t         addr=0x10295c000, size=0x0000a7090, fileOffset=0x0295c000
+        __lx2_t          addr=0x102a04000, size=0x00b0fb470, fileOffset=0x02a04000
+        __lx_jni         addr=0x10daff470, size=0x000001128, fileOffset=0x0daff470
+        __lx_stubs       addr=0x10db00598, size=0x000566c58, fileOffset=0x0db00598
+        __lx_missing     addr=0x10e0671f0, size=0x000000024, fileOffset=0x0e0671f0
+        __stubs          addr=0x10e067214, size=0x000001818, fileOffset=0x0e067214
+        __init_offsets   addr=0x10e068a2c, size=0x000000018, fileOffset=0x0e068a2c
+        __objc_methlist  addr=0x10e068a48, size=0x00000007c, fileOffset=0x0e068a48
+        __cstring        addr=0x10e068ac4, size=0x0000863b9, fileOffset=0x0e068ac4
+        __const          addr=0x10e0eee80, size=0x000e98438, fileOffset=0x0e0eee80
+        __objc_methname  addr=0x10ef872b8, size=0x0000003fc, fileOffset=0x0ef872b8
+        __gcc_except_tab addr=0x10ef876b4, size=0x00000a8fc, fileOffset=0x0ef876b4
+        __ustring        addr=0x10ef91fb0, size=0x000000a5c, fileOffset=0x0ef91fb0
+        __objc_classname addr=0x10ef92a0c, size=0x000000028, fileOffset=0x0ef92a0c
+        __objc_methtype  addr=0x10ef92a34, size=0x00000003f, fileOffset=0x0ef92a34
+        __unwind_info    addr=0x10ef92a74, size=0x000008c80, fileOffset=0x0ef92a74
+        __eh_frame       addr=0x10ef9b6f8, size=0x000000290, fileOffset=0x0ef9b6f8
+    __DATA_CONST         addr=0x10ef9c000, size=0x000c54000, fileOffset=0x0ef9c000, fileSize=0x00c54000
+        __got            addr=0x10ef9c000, size=0x000001100, fileOffset=0x0ef9c000
+        __const          addr=0x10ef9d100, size=0x000c52d30, fileOffset=0x0ef9d100
+        __cfstring       addr=0x10fbefe30, size=0x000000120, fileOffset=0x0fbefe30
+        __objc_classlist addr=0x10fbeff50, size=0x000000008, fileOffset=0x0fbeff50
+        __objc_catlist   addr=0x10fbeff58, size=0x000000008, fileOffset=0x0fbeff58
+        __objc_imageinfo addr=0x10fbeff60, size=0x000000008, fileOffset=0x0fbeff60
+    __DATA               addr=0x10fbf0000, size=0x001adc000, fileOffset=0x0fbf0000, fileSize=0x01a68000
+        __objc_const     addr=0x10fbf0000, size=0x0000000d0, fileOffset=0x0fbf0000
+        __objc_selrefs   addr=0x10fbf00d0, size=0x000000188, fileOffset=0x0fbf00d0
+        __objc_classrefs addr=0x10fbf0258, size=0x000000048, fileOffset=0x0fbf0258
+        __objc_data      addr=0x10fbf02a0, size=0x000000050, fileOffset=0x0fbf02a0
+        __data           addr=0x10fbf02f0, size=0x000efa268, fileOffset=0x0fbf02f0
+        __lx0_d          addr=0x110aec000, size=0x000016948, fileOffset=0x10aec000
+        __lx3_d          addr=0x110b04000, size=0x0000094e8, fileOffset=0x10b04000
+        __lx8_d          addr=0x110b10000, size=0x0000043a1, fileOffset=0x10b10000
+        __lx9_d          addr=0x110b18000, size=0x00000526d, fileOffset=0x10b18000
+        __lx7_d          addr=0x110b20000, size=0x00000bd28, fileOffset=0x10b20000
+        __lx1_d          addr=0x110b2c000, size=0x00000a014, fileOffset=0x10b2c000
+        __lx4_d          addr=0x110b38000, size=0x00000df48, fileOffset=0x10b38000
+        __lx5_d          addr=0x110b48000, size=0x000020c58, fileOffset=0x10b48000
+        __lx6_d          addr=0x110b6c000, size=0x000005564, fileOffset=0x10b6c000
+        __lx10_d         addr=0x110b74000, size=0x000007460, fileOffset=0x10b74000
+        __lx12_d         addr=0x110b7c000, size=0x00000a418, fileOffset=0x10b7c000
+        __lx11_d         addr=0x110b88000, size=0x000008bf0, fileOffset=0x10b88000
+        __lx13_d         addr=0x110b94000, size=0x0000094d8, fileOffset=0x10b94000
+        __lx2_d          addr=0x110ba0000, size=0x000ab78b0, fileOffset=0x10ba0000
+        __thread_vars    addr=0x1116578b0, size=0x000000198, fileOffset=0x116578b0
+        __thread_data    addr=0x111657a50, size=0x000000058, fileOffset=0x11657a50
+        __thread_bss     addr=0x111657ab0, size=0x0000005c0, fileOffset=0x00000000
+        __bss            addr=0x111658070, size=0x000048760, fileOffset=0x00000000
+        __common         addr=0x1116a2000, size=0x000026ff0, fileOffset=0x00000000
+    __LINKEDIT           addr=0x1116cc000, size=0x0066d8000, fileOffset=0x11658000, fileSize=0x066d5650
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+robovm: Command '[/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++, -o, /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/robovm14249220409400684278.tmp/LibreOfficeViewer, -Wl,-filelist,/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/robovm14249220409400684278.tmp/objects0, -L, /private/tmp/rvm/robovm-2.3.24/lib/vm/ios/arm64, -ObjC, -exported_symbols_list, /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/robovm14249220409400684278.tmp/exported_symbols, -Wl,-no_implicit_dylibs, -Wl,-dead_strip, -L/usr/lib/swift, -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos, -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.5/iphoneos, -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/iphoneos, -fPIC, --target=arm64-apple-ios14.0, -isysroot, /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk, -lrobovm-bc, -force_load, /private/tmp/rvm/robovm-2.3.24/lib/vm/ios/arm64/librobovm-rt.a, -lrobovm-core, -lgc, -lpthread, -ldl, -lm, -lz, -liconv, -lsqlite3, -framework, Foundation, -framework, UIKit, -framework, QuartzCore, -framework, CoreGraphics, -framework, CoreText, -framework, UserNotifications, -framework, AVFoundation, -framework, AudioToolbox, -framework, MediaPlayer, -framework, OpenGLES, -framework, CoreLocation, -framework, CoreMotion, -framework, SafariServices, -framework, StoreKit, -framework, MapKit, -framework, Photos, -weak_framework, PhotosUI, -weak_framework, AuthenticationServices, -lsqlite3, -lz, -lc++, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/liblxapp.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libc++_shared.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libfreebl3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/liblo-native-code.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libnspr4.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libnss3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libnssckbi.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libnssdbm3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libnssutil3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libplc4.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libplds4.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libsmime3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libsoftokn3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libsqlite3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-LibreOfficeViewer/work/lx/current/libssl3.a, -framework, MobileCoreServices, -Xlinker, -rpath, -Xlinker, /usr/lib/swift, -Xlinker, -rpath, -Xlinker, @executable_path/Frameworks, -Xlinker, -rpath, -Xlinker, @loader_path/Frameworks]' failed  (Exit value: 1)
+Usage: robovm [-options] class [run-args]
+   or  robovm [-options] -jar jarfile [run-args]
+Options:
+  -bootclasspath <list> 
+  -bootcp <list>        
+  -bcp <list>           : separated list of directories, JAR archives, and ZIP 
+                        archives to search for class files. Used to locate the 
+                        java.* and javax.* classes. Default is 
+                        <robovm-home>/lib/robovm-rt.jar.
+  -cp <list>            
+  -classpath <list>     : separated list of directories, JAR archives, and ZIP 
+                        archives to search for class files.
+  -cache <dir>          Directory where cached compiled class files will be placed.
+                        Default is ~/.robovm/cache
+  -clean                Compile class files even if a compiled version already 
+                        exists in the cache.
+  -d <dir>              Install the generated executable and other files in <dir>.
+                        Default is <wd>/<executableName>. Ignored if -run is specified.
+  -dump-intermediates   Dump intermediate files like assembler files and LLVM bitcode
+                        files to disk under ~/.robovm/cache/ or where the cache is.
+  -cc <path>            Path to the c compiler binary. gcc and clang are supported.
+  -home <dir>           Directory where RoboVM runtime has been installed.
+                        Default is $ROBOVM_HOME. If not set the following paths
+                        will be searched: ~/Applications/robovm/, ~/.robovm/home/,
+                        /usr/local/lib/robovm/, /opt/robovm/, /usr/lib/robovm/.
+  -tmp <dir>            Directory where temporary files will be placed during
+                        compilation. By default a new dir will be created under
+                        ${java.io.tmpdir}.
+  -jar <path>           Use main class as specified by the manifest in this JAR 
+                        archive.
+  -o <name>             The name of the target binary
+  -os <name>            The name of the OS to build for. Allowed values are 
+                        'auto', 'linux', 'macosx' and 'ios'. Default is 'auto' which
+                        means use the LLVM deafult.
+  -arch <name>          The name of the LLVM arch to compile for. Allowed values
+                        are 'auto', 'x86', 'x86_64', 'thumbv7', 'arm64'. Default is
+                        'auto' which means use the LLVM default.
+  -archs <list>         : separated list of archs. Used to build a fat binary which
+                        includes all the specified archs. Allowed values
+                        are 'x86', 'x86_64', 'thumbv7', 'arm64'.
+  -env <name>           The name platform environment. Allowed values
+                        are 'Native', 'Simulator'. Default is 'Native'
+  -target <name>        The target to build for. One of:
+                          'auto', 'console', 'ios'
+                        The default is 'auto' which means use -os to decide.
+  -forcelinkclasses <list>
+                        : separated list of class patterns matching
+                        classes that must be linked in even if not referenced
+                        (directly or indirectly) from the main class. If no main
+                        class is specified all classes will be linked in unless this
+                        option has been given. A pattern is an ANT style path pattern,
+                        e.g. com.foo.**.bar.*.Main. An alternative syntax using # is
+                        also supported, e.g. com.##.#.Main.
+  -treeshaker <mode>    The tree shaking algorithm to use. 'none', 'conservative' or
+                        'aggressive'. 'aggressive' will remove all unreachable method
+                        implementations when it's safe to do so. 'conservative' only
+                        removes unreachable methods marked as @WeaklyLinked. Methods
+                        in the main class and in force linked classes will never be
+                        stripped. Default is 'none'.
+  -threads <n>          The number of threads to use during class compilation. By
+                        default the number returned by Runtime.availableProcessors()
+                        will be used (4 on this host).
+  -run                  Run the executable directly without installing it (-d is
+                        ignored). The executable will be executed from the
+                        temporary dir specified with -tmp.
+  -archive              Archives the binary along with resources and supporting
+                        files in a format suitable for distribution (e.g. an IPA
+                        file for iOS apps). The archive will be created in the
+                        install dir specified using -d.
+  -debug                Generates debug information
+  -use-debug-libs       Links against debug versions of the RoboVM VM libraries
+  -libs <list>          : separated list of static library files (.a), object
+                        files (.o) and system libraries that should be included
+                        when linking the final executable.
+  -exportedsymbols <list>
+... last 150 lines:
+                        Default is <wd>/<executableName>. Ignored if -run is specified.
+  -dump-intermediates   Dump intermediate files like assembler files and LLVM bitcode
+                        files to disk under ~/.robovm/cache/ or where the cache is.
+  -cc <path>            Path to the c compiler binary. gcc and clang are supported.
+  -home <dir>           Directory where RoboVM runtime has been installed.
+                        Default is $ROBOVM_HOME. If not set the following paths
+                        will be searched: ~/Applications/robovm/, ~/.robovm/home/,
+                        /usr/local/lib/robovm/, /opt/robovm/, /usr/lib/robovm/.
+  -tmp <dir>            Directory where temporary files will be placed during
+                        compilation. By default a new dir will be created under
+                        ${java.io.tmpdir}.
+  -jar <path>           Use main class as specified by the manifest in this JAR 
+                        archive.
+  -o <name>             The name of the target binary
+  -os <name>            The name of the OS to build for. Allowed values are 
+                        'auto', 'linux', 'macosx' and 'ios'. Default is 'auto' which
+                        means use the LLVM deafult.
+  -arch <name>          The name of the LLVM arch to compile for. Allowed values
+                        are 'auto', 'x86', 'x86_64', 'thumbv7', 'arm64'. Default is
+                        'auto' which means use the LLVM default.
+  -archs <list>         : separated list of archs. Used to build a fat binary which
+                        includes all the specified archs. Allowed values
+                        are 'x86', 'x86_64', 'thumbv7', 'arm64'.
+  -env <name>           The name platform environment. Allowed values
+                        are 'Native', 'Simulator'. Default is 'Native'
+  -target <name>        The target to build for. One of:
+                          'auto', 'console', 'ios'
+                        The default is 'auto' which means use -os to decide.
+  -forcelinkclasses <list>
+                        : separated list of class patterns matching
+                        classes that must be linked in even if not referenced
+                        (directly or indirectly) from the main class. If no main
+                        class is specified all classes will be linked in unless this
+                        option has been given. A pattern is an ANT style path pattern,
+                        e.g. com.foo.**.bar.*.Main. An alternative syntax using # is
+                        also supported, e.g. com.##.#.Main.
+  -treeshaker <mode>    The tree shaking algorithm to use. 'none', 'conservative' or
+                        'aggressive'. 'aggressive' will remove all unreachable method
+                        implementations when it's safe to do so. 'conservative' only
+                        removes unreachable methods marked as @WeaklyLinked. Methods
+                        in the main class and in force linked classes will never be
+                        stripped. Default is 'none'.
+  -threads <n>          The number of threads to use during class compilation. By
+                        default the number returned by Runtime.availableProcessors()
+                        will be used (4 on this host).
+  -run                  Run the executable directly without installing it (-d is
+                        ignored). The executable will be executed from the
+                        temporary dir specified with -tmp.
+  -archive              Archives the binary along with resources and supporting
+                        files in a format suitable for distribution (e.g. an IPA
+                        file for iOS apps). The archive will be created in the
+                        install dir specified using -d.
+  -debug                Generates debug information
+  -use-debug-libs       Links against debug versions of the RoboVM VM libraries
+  -libs <list>          : separated list of static library files (.a), object
+                        files (.o) and system libraries that should be included
+                        when linking the final executable.
+  -exportedsymbols <list>
+                        : separated list of symbols that should be exported
+                        when linking the executable. This can be used when
+                        linking in function which will be called using bro.
+                        Wildcards can be used. * matches zero or more characters,
+                        ? matches one character. [abc], [a-z] matches one character
+                        from the specified set of characters.
+  -unhidesymbols <list>
+                        : separated list of global hidden symbols in linked in static
+                        libraries or frameworks that should be unhidden to be
+                        accessible to bro @Bridge methods. Wildcards are not
+                        supported. Unhidden symbols will always be exported.
+  -frameworks <list>    : separated list of frameworks that should be included
+                        when linking the final executable.
+  -weakframeworks <list>
+                        : separated list of frameworks that should be weakly linked
+                        into the final executable.
+  -frameworkpaths <list>
+                        : separated list of framework search paths used when searching
+                        for custom frameworks.
+  -resources <list>     : separated list of files and directories that should be
+                        copied to the install dir. Accepts Ant-style patterns.
+                        If a pattern is specified the longest non-pattern path before
+                        the first wildcard will be used as base directory and will
+                        not be recreated in the install dir.
+  -strip-archives-include <list>
+                        : separated list of file patterns. Matching files will always
+                        be included when stripping archives. The default is to include
+                        all non .class files when stripping archives.
+                        -strip-archives-include and -strip-archives-exclude patterns
+                        will be evaluated in order and the first matching pattern will
+                        specify whether a specific file should be included or not.
+  -strip-archives-exclude <list>
+                        : separated list of file patterns. Matching files will always
+                        be excluded when stripping archives. The default is to include
+                        all non .class files when stripping archives.
+                        -strip-archives-include and -strip-archives-exclude patterns
+                        will be evaluated in order and the first matching pattern will
+                        specify whether a specific file should be included or not.
+  -cacerts <value>      Use the specified cacerts file. Allowed value are 'none',
+                        'full'. Default is 'full' but no cacerts will be included
+                        unless the code actually needs them.
+  -skiprt               Do not add default robovm-rt.jar to bootclasspath
+  -config <file>        Reads the specified configuration XML file. Values set in
+                        the file will override values set earlier in the command
+                        line. Later options will override values set in the XML file.
+                        Can be specified multiple times to read multiple config files.
+  -dumpconfig <file>    Dumps a configuration XML file to the specified file. Specify
+                        '-' to dump the config to stdout.
+  -properties <file>    Reads a Java properties file which will be used when resolving
+                        variables (enclosed in ${...}) in config XML files and
+                        Info.plist files. Can be specified multiple times.
+  -Pname=value          Sets a property value. See the -properties option.
+  -verbose              Output messages about what the compiler is doing
+  -version              Print the version of the compiler and exit
+  -help, -?             Display this information
+Target specific options:
+  -createipa            (iOS) Create a .IPA file from the app bundle and place it in
+                        the install dir specified with -d. Alias for -archive.
+  -ipaarchs             (iOS) : separated list of architectures to include in the IPA.
+                        Either thumbv7 or arm64 or both. Alias for -archs.
+  -plist <file>         (iOS/OSX) Info.plist file to be used by the app. If not specified
+                        a simple Info.plist will be generated with a CFBundleIdentifier
+                        based on the main class name or executable file name.
+  -entitlements <file>  (iOS) Property list (.plist) file containing entitlements
+                        passed to codesign when signing the app.
+  -resourcerules <file> (iOS) Property list (.plist) file containing resource rules
+                        passed to codesign when signing the app.
+  -signidentity <id>    (iOS) Sign using this identity. Default is to look for an
+                        identity starting with 'iPhone Developer' or 'iOS Development'.
+                        Enclose in '/' to search by regexp, e.g. '/foo|bar/'
+  -skipsign             (iOS) Skips signing of the compiled Application. Can be used
+                        to create unsigned packages for testing on a jailbroken device.
+  -provisioningprofile <file>
+                        (iOS) Provisioning profile to use when building for a device.
+                        Either a UUID, an app name or app id prefix. If not specified
+                        a provisioning profile matching the signing identity and bundle
+                        id from the Info.plist file will be used.
+  -sdk <version>        (iOS) Version number of the iOS SDK to build against. If not
+                        specified the latest SDK that can be found will be used.
+iOS simulator launch options:
+  -printdevicetypes     The device type ids that can be used to launch a specific
+                        simulator via the -devicetype flag.
+  -devicetype <type>    The device type to use to launch the simulator e.g. "iPhone-6, 8.0"
+                        (defaults to an iPhone simulator using the latest SDK).
+DebuggerLaunchPlugin options:
+  -debug:logconsole     Flag: enables debugger logs to console
+  -debug:sourcepath     Locations of source files
+  -debug:jdwpport       TCP port JDWP server should listen or connects to
+  -debug:clientmode     Flag: specifies that JDWP server shall connect instead of listening
+  -debug:logdir         Custom location of log directory
+BuildGarbageCollectorPlugin options:
+  -buildGC:enable=false Flag: disables releasing compilation caches as soon as not needed
