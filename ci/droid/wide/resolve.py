@@ -43,9 +43,43 @@ def izzy(pkg):
     return "https://apt.izzysoft.de/fdroid/repo/" + best["apkName"]
 
 
+def zip_names(url):
+    """File names in a remote zip, from two small range requests (its end record, then its central directory)."""
+    def rng(a, b):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": f"bytes={a}-{b}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            size = int((r.headers.get("Content-Range") or "/0").rsplit("/", 1)[1] or 0)
+            return r.read(), size
+    tail, size = rng(0, 0)
+    tail, _ = rng(max(0, size - 65558), size - 1)
+    e = tail.rfind(b"PK\x05\x06")
+    if e < 0:
+        return []
+    cd_size, cd_off = int.from_bytes(tail[e + 12:e + 16], "little"), int.from_bytes(tail[e + 16:e + 20], "little")
+    cd, _ = rng(cd_off, cd_off + cd_size - 1)
+    names, i = [], 0
+    while i + 46 <= len(cd) and cd[i:i + 4] == b"PK\x01\x02":
+        n, x, c = (int.from_bytes(cd[i + k:i + k + 2], "little") for k in (28, 30, 32))
+        names.append(cd[i + 46:i + 46 + n].decode("utf-8", "replace")); i += 46 + n + x + c
+    return names
+
+
 def fdroid(pkg):
     d = json.loads(get(f"https://f-droid.org/api/v1/packages/{pkg}"))
     vc = d.get("suggestedVersionCode") or d["packages"][0]["versionCode"]
+    # some apps (VLC) publish one APK per processor under the same version name, and the suggested one can be the
+    # x86_64 build, whose native code can't be translated: take the one with 64-bit ARM code (or none at all)
+    vn = next((p.get("versionName") for p in d.get("packages", []) if p.get("versionCode") == vc), None)
+    same = [p["versionCode"] for p in d.get("packages", []) if vn and p.get("versionName") == vn]
+    if len(same) > 1:
+        for c in [vc] + [x for x in same if x != vc]:
+            url = f"https://f-droid.org/repo/{pkg}_{c}.apk"
+            try:
+                libs = {n.split("/")[1] for n in zip_names(url) if n.startswith("lib/") and n.count("/") >= 2}
+            except Exception:  # noqa: BLE001 - fall back to the suggested build
+                break
+            if not libs or "arm64-v8a" in libs:
+                return url
     return f"https://f-droid.org/repo/{pkg}_{vc}.apk"
 
 

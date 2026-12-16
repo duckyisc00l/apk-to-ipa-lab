@@ -489,7 +489,10 @@ X
         [ -n "$b" ] && sample "$b" 5 -mayDie 2>/dev/null | awk '/Sort by top of stack/{f=1} f' | head -30; } > "$OUT/robovm-slow-$which.txt" 2>&1
       say "MobiVM $which build: still going after $lim s, stopped (see robovm-slow-$which.txt)"
       pkill -TERM -P "$p" 2>/dev/null; kill -TERM "$p" 2>/dev/null; sleep 20
-      pkill -KILL -P "$p" 2>/dev/null; kill -KILL "$p" 2>/dev/null; pkill -KILL -x dsymutil 2>/dev/null; pkill -KILL -x ld 2>/dev/null ) &
+      pkill -KILL -P "$p" 2>/dev/null; kill -KILL "$p" 2>/dev/null; pkill -KILL -x dsymutil 2>/dev/null; pkill -KILL -x ld 2>/dev/null
+      # files MobiVM was writing when stopped may be cut short: drop the last few minutes' worth, so a later run (which
+      # gets this cache back) compiles those classes again and keeps the rest
+      find "$HOME/.robovm/cache" -type f -mmin -4 -delete 2>/dev/null ) &
     local w=$!; wait "$p"; local r=$?; kill "$w" 2>/dev/null; wait "$w" 2>/dev/null; return $r
   }
   set +e

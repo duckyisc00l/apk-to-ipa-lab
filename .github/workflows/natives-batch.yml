@@ -115,12 +115,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: "droid-work-*", path: dl }
       - name: Restore MobiVM's compiled Java library (route-droid keeps it; apps after the first reuse this job's own)
+        # this workflow also saves its own cache at the end (below), so a big app whose build was stopped at the time
+        # limit (EVMap, VLC: 40 min was not enough on an Intel Mac) carries on from the classes already compiled
         uses: actions/cache/restore@v4
         with:
           path: |
             ~/.robovm/cache
             /tmp/rvm
-          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
+          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-apps-${{ github.run_id }}
+          restore-keys: |
+            robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-apps-
+            robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
       - name: Build and run each app
         env: { APPS: "${{ needs.plan.outputs.apps }}", WAIT: "${{ inputs.wait || 45 }}" }
         run: |
@@ -148,8 +153,17 @@ jobs:
             R=$(mktemp -d); cp "$O"/*.md "$R"/ 2>/dev/null || true; cp -R "$O/sim" "$R"/ 2>/dev/null || true
             for l in "$O"/robovm-*.log; do [ -f "$l" ] && { { echo "phantom-class warnings left out: $(grep -c 'is a phantom class' "$l")"; grep -vE "^\[DEBUG\]|is a phantom class" "$l" | head -150; echo "... last 150 lines:"; grep -vE "^\[DEBUG\]|is a phantom class" "$l" | tail -150; } > "$R/$(basename "$l")"; }; done
             ipa=$(ls "$O"/ipa/*.ipa 2>/dev/null | head -1); [ -n "$ipa" ] && ls -la "$ipa" > "$R/ipa.txt"
+            cp "$O"/robovm-slow-*.txt "$R"/ 2>/dev/null || true
             ( W=$(mktemp -d) && cd "$W" && git init -q && git checkout -q --orphan r-droid-$NAME-ios && cp -r "$R"/. . && git add -A \
               && git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "droid ios $NAME (batch ${{ github.run_number }})" \
               && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-droid-$NAME-ios ) || echo "publish failed for $NAME"
             echo "::endgroup::"
           done
+      - name: Keep MobiVM's compiled classes for the next run (big apps carry on where a stopped build left off)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-apps-${{ github.run_id }}
