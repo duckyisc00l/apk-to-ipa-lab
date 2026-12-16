@@ -406,8 +406,18 @@ $PRIV
 $EXTRA_PLIST
 </dict></plist>
 X
+  # a very large app (REACH_ABOVE methods, default 60,000) leaves out the classes that can never run, so MobiVM compiles
+  # less: reach.py keeps every class named anywhere the app or the runtime may look one up by name (manifest, layouts and
+  # other resources, META-INF/services, string constants, JNI names in native libraries, generated _Impl companions)
+  # and everything those reach. Package Manager (Dec 16): 119,000 methods, mostly Google's ads library; both builds
+  # were still compiling when the 40-minute limit stopped them
+  AJAR="$W/app.jar"
+  rr=0; python3 -I "$HERE/reach.py" "$W/app.jar" "$W/reach" --above "${REACH_ABOVE:-60000}" --jar "$W/app-reach.jar" \
+    "$W/bundle" "$W/dec" "$HERE/runtime" > "$W/reach.txt" 2>&1 || rr=$?
+  tail -3 "$W/reach.txt" | tee -a "$MD"   # exit 3: under the size, nothing left out; anything else: the whole app is built
+  if [ $rr = 0 ] && [ -s "$W/app-reach.jar" ]; then AJAR="$W/app-reach.jar"; cp "$W/reach/roots.txt" "$OUT/reach-roots.txt"; fi
   # everything the app might create by name (activities, views in layouts, reflection) must survive the tree shaker
-  PKGS=$(python3 - "$W/app.jar" <<'P'
+  PKGS=$(python3 - "$AJAR" <<'P'
 import sys, zipfile
 s = set()
 for n in zipfile.ZipFile(sys.argv[1]).namelist():
@@ -462,7 +472,7 @@ X
   BID="com.duckyisc00l.$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)"
   printf 'app.version=%s\napp.id=%s\napp.mainclass=lab.droid.ios.Main\napp.executable=%s\napp.build=%s\napp.name=%s\n' "$VNAME" "$BID" "$NAME" "$VCODE" "$NAME" > "$B/robovm.properties"
   cd "$B"
-  RCP="classes:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
+  RCP="classes:$AJAR:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar"
   # libGDX's own native code, already translated by lx above, does the same job as libGDX's iOS libraries; those old
   # .a files have no Apple-chip Simulator slice and pull in ObjectAL (OpenAL, gone from current iOS SDKs), so they're
   # left out when the translated ones are there (Pixel Wheels, libGDX 1.9.14: both builds failed to link)

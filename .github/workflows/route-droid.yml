@@ -158,6 +158,9 @@ jobs:
             /tmp/rvm
           key: robovm-aot-${{ runner.os }}-${{ runner.arch }}-2.3.24-v1
       - name: Compile for iPhone with MobiVM (Simulator app + unsigned IPA)
+        # one app per job here, so each of the two builds may take up to 100 minutes (build.sh's own default, 40, suits
+        # the batch jobs); a very large app also leaves out the classes that can never run (reach.py, in build.sh)
+        env: { RVM_LIMIT: "6000" }
         run: |
           pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
           C=~/.robovm/cache; touch /tmp/aot.mark; T0=$(date +%s)
@@ -210,6 +213,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/r; cp out/*.md out/gaps.json out/gaps-feedback.txt /tmp/r/ 2>/dev/null || true; cp -R out/sim /tmp/r/ 2>/dev/null || true
+          cp out/robovm-slow-*.txt out/reach-roots.txt /tmp/r/ 2>/dev/null || true
           for l in out/robovm-*.log; do [ -f "$l" ] && { grep -vE "^\[DEBUG\]" "$l" | tail -300 > /tmp/r/$(basename "$l"); }; done
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan r-droid-$NAME-ios && git rm -rfq . && rm -rf ci in out
