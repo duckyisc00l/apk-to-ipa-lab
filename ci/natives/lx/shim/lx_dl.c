@@ -1,3 +1,4 @@
+#include <stdint.h>
 // lx shim, part 4: the dynamic linker. Translated libraries are already linked into the app, so dlopen finds one
 // by name in ___lx_libs, dlsym looks in its export table (then the shim's own names), and dl_iterate_phdr reports the
 // original ELF program headers (still at the start of each library's code image) so an unwinder can find .eh_frame.
@@ -106,6 +107,15 @@ int32_t Java_lab_natives_Lx_start0(void *env, void *cls) {
     if (!f) continue;
     int32_t v = f(lxj_wrap_vm(vm), NULL); n++;
     fprintf(stderr, "lx: JNI_OnLoad %s -> 0x%x\n", __lx_libs.lib[i]->name, v);
+    // a JNI_OnLoad that failed (androidx.graphics.path looks for android.graphics.Path.mNativePath, a Skia pointer
+    // this runtime doesn't have; CPU Info, Dec 16) can leave its exception pending: on Android only that library's
+    // loadLibrary would fail, so say which and clear it rather than end the whole app at launch
+    void **fn = *(void ***)env;
+    if (((uint8_t (*)(void *))fn[228])(env)) {   // ExceptionCheck
+      fprintf(stderr, "lx: JNI_OnLoad %s left an exception (cleared; that library's Java side may fail when used):\n", __lx_libs.lib[i]->name);
+      ((void (*)(void *))fn[16])(env);   // ExceptionDescribe (also clears it)
+      ((void (*)(void *))fn[17])(env);   // ExceptionClear
+    }
   }
   fprintf(stderr, "lx: %ld translated libraries started\n", __lx_libs.n);
   return n;
