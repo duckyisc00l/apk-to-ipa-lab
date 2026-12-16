@@ -9,6 +9,8 @@
 # Batch 26: kart picker drawn with the 3D kart turning; Continue (the green tick) is at 95% 85%.
 # Dec 16 (iPhone 17): taps are inside the app's own area ("area app"), which on the iPhone SE was the whole screen, so the
 # SE numbers still hold; on the whole iPhone 17 screen Apply at 77% fell just under the button.
+# Run 49724990578 (iPhone 17, app area): controls, add-ons, tutorial and Singleplayer all went through; the kart
+# picker's Continue tick is at 96% 72% (95% 85% was its label's edge).
 # axe: v1.6.0
 landscape
 area app
@@ -26,7 +28,7 @@ shot 3-no-tutorial
 tap 32% 65%
 wait 10
 shot 4-single
-tap 95% 85%
+tap 96% 72%
 wait 12
 shot 5-after-kart
 wait 10
