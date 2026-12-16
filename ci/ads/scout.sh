@@ -39,11 +39,11 @@ for x in $(find gma ump -path '*ios-arm64/*.framework/*' -type f -perm -u+x 2>/d
   echo "### LC_LINKER_OPTION in $x" >> "$OUT/ios.md"; (llvm-objdump-18 --macho --private-headers "$x" 2>/dev/null || llvm-objdump --macho --private-headers "$x") | grep -A4 LC_LINKER_OPTION | grep string | sort | uniq -c | sort -rn | head -60 >> "$OUT/ios.md"
 done
 # declarations of the classes a stand-in needs (selectors and types), one line each
-H=$(find gma -path '*ios-arm64/*' -name Headers -type d | head -1)
+H=$(find gma -path '*GoogleMobileAds.xcframework/ios-arm64/*' -name Headers -type d | head -1)
 echo "headers: $H" >> "$OUT/ios.md"
 if [ -n "$H" ]; then
-  ls "$H" > "$OUT/ios-headers.txt"
-  for h in "$H"/*.h; do echo "== $(basename "$h")"; grep -E '^\s*[-+] ?\(|^@interface|^@protocol|^@property|NS_SWIFT_NAME|^(FOUNDATION_EXPORT|GAD_EXTERN|extern)' "$h" | sed 's/^ *//'; done > "$OUT/ios-api.txt"
+  (cd "$H" && find . -name "*.h") > "$OUT/ios-headers.txt"
+  for h in $(find "$H" -name "*.h"); do echo "== $(basename "$h")"; grep -E '^\s*[-+] ?\(|^@interface|^@protocol|^@property|NS_SWIFT_NAME|^(FOUNDATION_EXPORT|GAD_EXTERN|extern)|^typedef|^  GAD|^ *[a-zA-Z(].*:\(' "$h" | sed 's/^ *//'; done > "$OUT/ios-api.txt"
 fi
 HU=$(find ump -path '*ios-arm64/*' -name Headers -type d | head -1)
 [ -n "$HU" ] && for h in "$HU"/*.h; do echo "== $(basename "$h")"; grep -E '^\s*[-+] ?\(|^@interface|^@protocol|^@property|NS_SWIFT_NAME|^typedef|^ *UMP' "$h" | sed 's/^ *//'; done > "$OUT/ios-ump-api.txt"
