@@ -80,6 +80,10 @@ def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
            "  ldr x16, [x16, ___lx_x18off@PAGEOFF]", "  ldr x16, [x17, x16]"]
     if mnem in ("br", "blr", "ret", "braaz", "blraaz"):   # a jump through x18: x16/x17 are free at any call or jump
         return [f"{lab}:"] + tls + [f"  {mnem} x16"] + ([f"  b {back}"] if mnem.startswith("bl") else [])
+    if re.search(r"\b[zp]\d+(\.[bhsdq]|/[zm])|\bza\b|\bzt0\b", ops + " " + " ".join(lines or [])):
+        # SVE or SME (OpenSSL's ChaCha/Poly paths, chosen at run time): Apple's assembler takes neither, and Apple's
+        # chips run neither, so the code is never reached there; left as it was rather than failing the whole library
+        return "SVE/SME, never run on Apple chips"
     if re.match(r"sp\b|wsp\b", ops) or re.search(r"\[sp[^\]]*\]!|\[sp\],", ops):
         return "it moves the stack pointer"
     free = [r for r in range(9, 16) if r not in used]
