@@ -1,0 +1,62 @@
+-rw-r--r--@ 1 runner  staff  32036100 Dec 16 05:35 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-PixelWheels/sim/sim-steps.mov
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+second 0: 1 new frames
+second 1: 1 new frames
+second 2: 2 new frames
+second 3: 1 new frames
+second 4: 1 new frames
+second 6: 1 new frames
+second 7: 1 new frames
+second 8: 1 new frames
+second 9: 1 new frames
+second 10: 1 new frames
+second 12: 1 new frames
+second 13: 1 new frames
+second 14: 1 new frames
+second 16: 2 new frames
+second 17: 2 new frames
+second 18: 1 new frames
+second 19: 2 new frames
+second 20: 2 new frames
+second 21: 3 new frames
+second 22: 1 new frames
+second 23: 1 new frames
+second 24: 4 new frames
+second 25: 1 new frames
+second 26: 1 new frames
+second 27: 11 new frames
+second 28: 3 new frames
+second 29: 2 new frames
+second 30: 1 new frames
+second 31: 2 new frames
+second 32: 1 new frames
+second 34: 2 new frames
+second 45: 1 new frames
+second 50: 1 new frames
+second 67: 1 new frames
+second 78: 1 new frames
+second 84: 1 new frames
+second 87: 1 new frames
+second 89: 1 new frames
+second 91: 1 new frames
+second 92: 2 new frames
+second 93: 1 new frames
+second 94: 2 new frames
+second 95: 1 new frames
+second 96: 1 new frames
+second 97: 2 new frames
+second 98: 2 new frames
+second 99: 2 new frames
+second 100: 1 new frames
+second 101: 1 new frames
+fps: median 4, p10 3, best 11 over 4 seconds of motion (377 frames decoded)
+fps.swift exit 0
