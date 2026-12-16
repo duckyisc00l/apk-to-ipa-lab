@@ -491,9 +491,20 @@ X
   # a MobiVM build gets RVM_LIMIT seconds (default 40 min). Near the end, what it is busy with (linker, compiler, dsymutil)
   # goes to robovm-slow-WHICH.txt with a 5-second sample of the busiest one; then it is stopped. EVMap (MapLibre) took 111
   # min for the Simulator build and then sat in dsymutil until the batch's Mac job was cancelled (Dec 15)
+  # MobiVM's own default heap is 2 GB. Package Manager's builds (Dec 16) sat at that ceiling for 100 minutes each with
+  # one core busy out of three, the sign of a compiler spending its time collecting garbage: give it 60% of the Mac's
+  # memory (an Apple-chip runner has 7 GB, an Intel one 14). The GC log and a count of compiled classes every 10
+  # minutes (robovm-progress-WHICH.txt) show how a long build is going
+  if [ -z "${JVM_MX:-}" ]; then
+    mem=$(sysctl -n hw.memsize 2>/dev/null || awk '/MemTotal/ {print $2 * 1024}' /proc/meminfo 2>/dev/null || echo 0)
+    mx=$(( mem * 6 / 10 / 1048576 )); [ "$mx" -lt 2048 ] && mx=2048; export JVM_MX="${mx}m"
+  fi
+  say "MobiVM heap: $JVM_MX"
   rvm_timed() {
     local which=$1 lim=${RVM_LIMIT:-2400}; shift
-    "$@" & local p=$!
+    touch "$W/rvm-start-$which"
+    JVM_OPTS="${JVM_OPTS:-} -Xlog:gc:file=$OUT/robovm-gc-$which.log:uptime" "$@" & local p=$!
+    ( while sleep 600; do echo "$(date -u +%H:%M) $(find "$HOME/.robovm/cache" -name '*.class.o' -newer "$W/rvm-start-$which" 2>/dev/null | wc -l | tr -d ' ') classes compiled; java heap after the last collection: $(tail -1 "$OUT/robovm-gc-$which.log" 2>/dev/null | grep -oE '[0-9]+M->[0-9]+M\([0-9]+M\)' | tail -1)"; done >> "$OUT/robovm-progress-$which.txt" ) & local pg=$!
     ( sleep "$lim"; { date; ps -axo pid,ppid,etime,pcpu,rss,command | grep -E 'ld|clang|dsymutil|llc|opt|java|lipo|ar ' | grep -v grep | cut -c1-260
         b=$(ps -axo pid,pcpu,command | grep -E '/ld |ld64|dsymutil|clang|llc' | grep -v grep | sort -k2 -nr | awk 'NR==1{print $1}')
         [ -n "$b" ] && sample "$b" 5 -mayDie 2>/dev/null | awk '/Sort by top of stack/{f=1} f' | head -30; } > "$OUT/robovm-slow-$which.txt" 2>&1
@@ -503,7 +514,7 @@ X
       # files MobiVM was writing when stopped may be cut short: drop the last few minutes' worth, so a later run (which
       # gets this cache back) compiles those classes again and keeps the rest
       find "$HOME/.robovm/cache" -type f -mmin -4 -delete 2>/dev/null ) &
-    local w=$!; wait "$p"; local r=$?; kill "$w" 2>/dev/null; wait "$w" 2>/dev/null; return $r
+    local w=$!; wait "$p"; local r=$?; kill "$w" "$pg" 2>/dev/null; wait "$w" "$pg" 2>/dev/null; return $r
   }
   set +e
   t0=$(date +%s)
