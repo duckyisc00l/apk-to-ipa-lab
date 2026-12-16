@@ -1,0 +1,96 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  label TextView [0,0 1170x2289] "The app hit an error (start net.vonforst.evmap.MapsActivity):\n\njava.lang.UnsatisfiedLinkError: no maplibre-opengl in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib\n	at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2434)\n	at java.base/java.lang.Runtime.loadLibrary0(Runtime.java:818)\n	at java.base/java.lang.System.loadLibrary(System.java:2006)\n	at lab.natives.Natives.loadLibrary(Natives.java:21)\n	at org.maplibre.android.module.loader.LibraryLoaderProviderImpl$MultiBackendLibraryLoader.load(Unknown Source)\n	at org.maplibre.android.LibraryLoader.load(Unknown Source)\n	at org.maplibre.android.net.NativeConnectivityListener.<clinit>(Unknown Source)\n	at org.maplibre.android.net.ConnectivityReceiver.instance(Unknown Source)\n	at org.maplibre.android.MapLibre.getInstance(Unknown Source)\n	at org.maplibre.android.MapLibre.getInstance(Unknown Source)\n	at org.maplibre.android.MapLibre.getInstance(Unknown Source)\n	at com.car2go.maps.maplibre.MapsConfiguration.initialize(Unknown Source)\n	at com.car2go.maps.MapFactory.createMap(Unknown Source)\n	at com.car2go.maps.MapFragment.createMap(Unknown Source)\n	at com.car2go.maps.MapFragment.onCreateView(Unknown Source)\n	at androidx.fragment.app.Fragment.performCreateView(Unknown Source)\n	at androidx.fragment.app.FragmentStateManager.createView(Unknown Source)\n	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(Unknown Source)\n	at androidx.fragment.app.FragmentManager.executeOpsTogether(Unknown Source)\n	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(Unknown Source)\n	at androidx.fragment.app.FragmentManager.execPendingActions(Unknown Source)\n	at androidx.fragment.app.FragmentManager.dispatchStateChange(Unknown Source)\n	at androidx.fragment.app.FragmentManager.dispatchViewCreated(Unknown Source)\n	at androidx.fragment.app.Frag...\n\nTap to dismiss." bg=#e0300000
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,710 1002x868] bg=#ffffffff
+      view LinearLayout [0,0 1002x868]
+        view FrameLayout [0,0 1002x868]
+          view LinearLayout [0,0 1002x868]
+            label TextView [0,60 1002x107] "EVMap"
+            scroll ScrollView [0,167 1002x509]
+              view LinearLayout [72,72 858x365]
+                label TextView [0,0 858x99] "EVMap crashed. Please send a crash report to the developer."
+                label TextView [0,99 858x122] "You can add a comment below:"
+                edit EditText [0,221 858x144]
+            view LinearLayout [0,676 1002x168]
+              button Button [529,24 257x144] "CANCEL"
+              button Button [786,24 192x144] "OK"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,710 1002x868] bg=#ffffffff
+      view LinearLayout [0,0 1002x868]
+        view FrameLayout [0,0 1002x868]
+          view LinearLayout [0,0 1002x868]
+            label TextView [0,60 1002x107] "EVMap"
+            scroll ScrollView [0,167 1002x509]
+              view LinearLayout [72,72 858x365]
+                label TextView [0,0 858x99] "EVMap crashed. Please send a crash report to the developer."
+                label TextView [0,99 858x122] "You can add a comment below:"
+                edit EditText [0,221 858x144]
+            view LinearLayout [0,676 1002x168]
+              button Button [529,24 257x144] "CANCEL"
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+text 'The app hit an error (start ne' [48,142 883x33]
+text '' [48,180 0x33]
+text 'java.lang.UnsatisfiedLinkError' [48,219 1016x33]
+text '/usr/java/packages/lib:/usr/li' [48,258 760x33]
+text '	at java.base/java.lang.ClassL' [48,296 1047x33]
+text '	at java.base/java.lang.Runtim' [48,335 919x33]
+text '	at java.base/java.lang.System' [48,374 897x33]
+text '	at lab.natives.Natives.loadLi' [48,412 735x33]
+text '	at' [48,451 29x33]
+text 'org.maplibre.android.module.lo' [48,490 1068x33]
+text 'kendLibraryLoader.load(Unknown' [48,528 607x33]
+text '	at org.maplibre.android.Libra' [48,567 887x33]
+text '	at org.maplibre.android.net.N' [48,606 1048x33]
+text 'Source)' [48,644 111x33]
+text '	at org.maplibre.android.net.C' [48,683 983x33]
+text 'Source)' [48,722 111x33]
+text '	at org.maplibre.android.MapLi' [48,760 933x33]
+text '	at org.maplibre.android.MapLi' [48,799 933x33]
+text '	at org.maplibre.android.MapLi' [48,838 933x33]
+text '	at com.car2go.maps.maplibre.M' [48,876 1003x33]
+text 'Source)' [48,915 111x33]
+text '	at com.car2go.maps.MapFactory' [48,954 919x33]
+text '	at com.car2go.maps.MapFragmen' [48,992 951x33]
+text '	at com.car2go.maps.MapFragmen' [48,1031 995x33]
+text '	at androidx.fragment.app.Frag' [48,1070 958x33]
+text 'Source)' [48,1109 111x33]
+text '	at androidx.fragment.app.Frag' [48,1147 1043x33]
+text 'Source)' [48,1186 111x33]
+text '	at' [48,1225 29x33]
+text 'androidx.fragment.app.Fragment' [48,1263 1061x33]
+text 'nknown Source)' [48,1302 232x33]
+text '	at' [48,1341 29x33]
+text 'androidx.fragment.app.Fragment' [48,1379 1073x33]
+text 'Source)' [48,1418 111x33]
+text '	at' [48,1457 29x33]
+text 'androidx.fragment.app.Fragment' [48,1495 1073x33]
+text 'ndExecute(Unknown Source)' [48,1534 416x33]
+text '	at' [48,1573 29x33]
+text 'androidx.fragment.app.Fragment' [48,1611 1066x33]
+text 'Source)' [48,1650 111x33]
+text '	at' [48,1689 29x33]
+text 'androidx.fragment.app.Fragment' [48,1727 1065x33]
+text 'n Source)' [48,1766 137x33]
+text '	at' [48,1805 29x33]
+text 'androidx.fragment.app.Fragment' [48,1843 1062x33]
+text 'n Source)' [48,1882 137x33]
+text '	at androidx.fragment.app.Frag' [48,1921 474x33]
+text '' [48,1959 0x33]
+text 'Tap to dismiss.' [48,1998 227x33]
+text 'EVMap' [156,766 191x60]
+text 'EVMap crashed. Please send a c' [156,946 814x42]
+text 'to the developer.' [156,995 313x42]
+text 'You can add a comment below:' [156,1117 592x42]
+text 'CANCEL' [661,1454 161x42]
+text 'OK' [938,1454 56x42]
+text 'EVMap' [156,766 191x60]
+text 'EVMap crashed. Please send a c' [156,946 814x42]
+text 'to the developer.' [156,995 313x42]
+text 'You can add a comment below:' [156,1117 592x42]
+text 'CANCEL' [661,1454 161x42]
+text 'OK' [938,1454 56x42]
