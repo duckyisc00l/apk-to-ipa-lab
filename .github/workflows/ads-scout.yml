@@ -1,0 +1,23 @@
+name: ads-scout
+# What Google's ads libraries look like, for swapping Android ads (play-services-ads) for the iPhone SDK (GoogleMobileAds):
+# the Android public API and its keep rules, and the iPhone SDK's layout, headers, Swift use and licence.
+# Results go to branch r-ads-scout (summaries only, no SDK files).
+on:
+  workflow_dispatch: {}
+  push: { branches: [ads-ios], paths: [".github/workflows/ads-scout.yml", "ci/ads/scout.sh"] }
+permissions: { contents: write }
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: Look at both SDKs
+        run: bash ci/ads/scout.sh out
+      - name: Publish to r-ads-scout
+        run: |
+          cd out && git init -q && git checkout -q -b r-ads-scout && git add -A
+          git -c user.name=lab -c user.email=lab@users.noreply.github.com commit -qm "ads scout ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r-ads-scout
