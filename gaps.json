@@ -1,0 +1,60 @@
+{
+ "app": {
+  "package": "lab.droid.check",
+  "label": "Lab Check",
+  "version": "1.2",
+  "version_code": "3",
+  "min_sdk": "21",
+  "target_sdk": "34",
+  "name": "AIOffCheck"
+ },
+ "when": "2026-12-16 06:17 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49733342675",
+ "commit": "a80d77168a",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 100.0,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [],
+ "missing_classes": [],
+ "java_gaps": [],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": {
+  "ipa_built": true,
+  "simulator_build_errors": [],
+  "ipa_build_errors": [],
+  "simulator_summary": [
+   "SUMMARY: PASS. launched, still running, crash reports 0",
+   "app: com.duckyisc00l.aioffcheck (AIOffCheck)",
+   "simulator: iPhone SE D4A45A9C-542C-41D1-95B4-4C3985FCF877",
+   "Mach-O 64-bit executable x86_64",
+   "com.duckyisc00l.aioffcheck: 15160",
+   "launched (try 1)",
+   "RESULT: still running after 30s",
+   "## first distinct errors (app output, then system log)",
+   "sim-console.log:3: Loading class 'java.util.logging.ConsoleHandler' failed   [x2 similar]",
+   "sim-console.log:4: java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler   [x2 similar]",
+   "sim-applog.log:18: [com.apple.os_debug_log:] assertion failed: 24H241 22F77: libxpc.dylib + 65538 [E086BB89-6564-32D7-BC95-9DEFC1A6777D]: 0x7d",
+   "sim-applog.log:124: [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path=\"/System/Library/EventTimingProfiles/Sim.Touch.plist\"",
+   "sim-applog.log:125: [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path=\"/System/Library/EventTimingProfiles/Sim.Pencil.plist\"",
+   "sim-applog.log:203: [com.apple.avfaudio:avae]      AVAudioIONodeImpl.mm:235   Engine@0x600003751080: associating with audio session (0x0), error -10879",
+   "sim-applog.log:227: [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1433  Could not load preset file, invalid model/product name!"
+  ],
+  "called_missing_on_simulator": []
+ },
+ "summary": "0 Android parts called but not translated; 100.0% of Android uses covered; IPA built",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Lab Check | package lab.droid.check | version 1.2 | sdk 21-34\nconverter: a80d77168a | 2026-12-16 06:17 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49733342675\nsummary: 0 Android parts called but not translated; 100.0% of Android uses covered; IPA built\nend"
+}

@@ -1,0 +1,33 @@
+2026-12-16 06:26:48.777 AIOffCheck[15160:47331] perf: probe on
+2026-12-16 06:26:48.881 AIOffCheck[15160:47331] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-16 06:26:48.891 AIOffCheck[15160:47357] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-16 06:26:48.896 AIOffCheck[15160:47357] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-16 06:26:48.930 AIOffCheck[15160:47357] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@bc08540)
+2026-12-16 06:26:48.937 AIOffCheck[15160:47357] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@bc08120)
+2026-12-16 06:26:49.011 AIOffCheck[15160:47357] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-16 06:26:49.020 AIOffCheck[15160:47357] netcheck: KeyStore BKS ok (0 entries)
+2026-12-16 06:26:49.048 AIOffCheck[15160:47331] droid: start lab.droid.check density 2.0 screen 750x1294
+2026-12-16 06:26:49.058 AIOffCheck[15160:47331] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-16 06:26:49.068 AIOffCheck[15160:47331] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-16 06:26:49.144 AIOffCheck[15160:47357] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-16 06:26:49.215 AIOffCheck[15160:47331] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-16 06:26:49.256 AIOffCheck[15160:47331] I/LabCheck: obb dir /Users/runner/Library/Developer/CoreSimulator/Devices/D4A45A9C-542C-41D1-95B4-4C3985FCF877/data/Containers/Data/Application/8A9625A0-A4CA-4F3C-B361-63D12D06CD06/Documents/droid-data/external/Android/obb/lab.droid.check: []
+2026-12-16 06:26:49.279 AIOffCheck[15160:47331] perf: first text measure on the main thread 0 ms
+2026-12-16 06:26:49.329 AIOffCheck[15160:47370] perf: warmed the main font in 84 ms (background, from main())
+2026-12-16 06:26:49.373 AIOffCheck[15160:47331] perf: flat views 14, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-16 06:26:49.379 AIOffCheck[15160:47331] perf: first frame 3673 ms after launch, 602 ms after main()
+2026-12-16 06:26:49.384 AIOffCheck[15160:47331] perf: stall 170 ms = app code (taps, posts) 93 ms (inflating 41 ms, 1 layouts), frame pass 0 ms (measure+layout 22 ms), drawing 73 ms (35 views), other 2 ms
+2026-12-16 06:26:49.390 AIOffCheck[15160:47331] perf:   by view class (own ms x calls): TextView 21 ms (measure 20.1 x20, layout 0.0 x9, create 0.5 x5, attach 0.3 x5); LinearLayout 10 ms (measure 0.0 x14, layout 1.5 x7, create 0.4 x4, attach 8.5 x4); ImageView 6 ms (measure 0.0 x2, layout 0.0 x1, create 0.2 x1, attach 5.7 x1); Button 1 ms (measure 0.1 x20, layout 0.0 x8, create 0.4 x8, attach 0.6 x8)
+2026-12-16 06:26:49.606 AIOffCheck[15160:47381] perf: audio session ready in 214 ms (off the main thread)
+2026-12-16 06:26:50.212 AIOffCheck[15160:47331] perf: 2 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 170.5 ms, runtime work 3 us avg, 3 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 170.5 ms, work max 3 us
+2026-12-16 06:26:50.510 AIOffCheck[15160:47379] I/LabCheck: audiotrack played 11025 of 11025 frames
+2026-12-16 06:26:50.544 AIOffCheck[15160:47379] droid: decoding audio/mpeg 44100 Hz x1 on iOS
+2026-12-16 06:26:50.545 AIOffCheck[15160:47379] I/LabCheck: mediacodec output {sample-rate=44100, channel-count=1, pcm-encoding=2, mime=audio/raw}
+2026-12-16 06:26:50.547 AIOffCheck[15160:47379] I/LabCheck: mediacodec decoded 21 mp3 frames to 23663 samples, peak 3899
+2026-12-16 06:26:50.624 AIOffCheck[15160:47331] perf: stall 112 ms = app code (taps, posts) 108 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 3 ms
+2026-12-16 06:26:50.715 AIOffCheck[15160:47378] perf: warmed 13 view classes in 0 ms (background)
+2026-12-16 06:26:50.979 AIOffCheck[15160:47331] I/LabCheck: mediaplayer ready, duration 250 ms
+2026-12-16 06:26:51.328 AIOffCheck[15160:47331] I/LabCheck: mediaplayer finished
+2026-12-16 06:26:51.573 AIOffCheck[15160:47331] ax: check ok, 5 views hold painted text, 22 elements
+2026-12-16 06:26:52.109 AIOffCheck[15160:47331] perf: text input warmed in 26 ms
+2026-12-16 06:26:52.914 AIOffCheck[15160:47370] perf: warmed fallback fonts in 577 ms (background), each ms: 91 43 16 6 4 13 0 1 0 8 3 2 2 1 2 0 3 0
