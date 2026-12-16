@@ -1,0 +1,110 @@
+# Android-lite: PixelWheels
+
+android.jar: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+assets: 116 files in the APK, 0 under names that start with a dot
+own APK kept for native code: 23M
+dex2jar: patched NewTransformer.java into dex-ir-2.4.39.jar
+dex2jar: 1 dex files -> 5147 classes
+libGDX natives: libgdx-box2d.so libgdx-freetype.so libgdx.so (iOS libraries 1.9.14 linked in the iPhone build)
+ctorfix: static initialiser taken out of 2 annotation types (0 reads of their fields redirected)
+ctorfix: 0 methods with mixed-up value kinds repaired, 0 with too small a max stack, 173 new arrays given a slot of their own
+ctorfix: 0 constructors put back in 0 classes
+app classes: 5146 (dropped 1 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 3; native methods with no stand-in: 370
+compat: 13 missing methods rewritten, 0 without helper, 4 classes absent from the rt
+java resources: 34 files from the APK added to app.jar
+coverage: 97.0% (9243 of 9532 framework uses), 34 missing classes, 112 missing members
+sootcheck: 5790 classes, 43052 methods read, 0 MobiVM can't read
+## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)
+- android.service.wallpaper.WallpaperService$Engine (22)
+- android.location.GnssStatus (15)
+- android.service.dreams.DreamService (15)
+- android.view.WindowInsetsAnimationController (10)
+- android.app.RemoteAction (9)
+- android.location.GpsSatellite (9)
+- android.view.FrameMetrics (9)
+- android.service.wallpaper.WallpaperService (8)
+- android.app.AppComponentFactory (7)
+- android.icu.text.DateFormat$HourCycle (7)
+- android.view.InputDevice$MotionRange (7)
+- android.content.pm.PermissionInfo (4)
+- android.location.GpsStatus (4)
+- android.icu.number.UnlocalizedNumberFormatter (3)
+- android.location.GnssMeasurementsEvent$Callback (3)
+- android.telephony.mbms.ServiceInfo (3)
+- android.accessibilityservice.AccessibilityServiceInfo (2)
+- android.app.GrammaticalInflectionManager (2)
+- android.graphics.drawable.DrawableContainer$DrawableContainerState (2)
+- android.icu.text.DateTimePatternGenerator (2)
+- android.icu.util.MeasureUnit (2)
+- android.location.GnssStatus$Callback (2)
+verify: 0 of 43052 app methods have code the JVM cannot map
+autostub: 48 classes generated (29 overrides inherited from the runtime), 113 members added, 0 filled in
+JDK classes used at run time that the iPhone runtime lacks: 4 (javax.microedition.khronos.egl.EGLContext, javax.microedition.khronos.egl.EGL10, javax.microedition.khronos.egl.EGLConfig, javax.microedition.khronos.opengles.GL10)
+
+## Linux test run (headless Android-lite)
+exit 0
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 5 views measured
+- one-view relayout: 0.03 ms, 5 views measured
+
+## Notes (system actions)
+- GL context ES 2
+- GL surface in GLSurfaceView20 (depth 16, stencil 0)
+
+## Log (last 200 lines)
+```
+droid: start com.agateau.tinywheels.android density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/AndroidInput: sensor listener setup
+W/GL2JNIView: creating OpenGL ES 2.0 context
+headless: GL context ES 2
+W/GL2JNIView: Returning a GLES 2 context
+headless: GL surface in GLSurfaceView20 (depth 16, stencil 0)
+I/AndroidGraphics: OGL renderer: Headless GL
+I/AndroidGraphics: OGL vendor: Lab
+I/AndroidGraphics: OGL version: OpenGL ES 3.0 Headless
+I/AndroidGraphics: OGL extensions: 
+I/AndroidGraphics: framebuffer: (8, 8, 8, 0)
+I/AndroidGraphics: depthbuffer: (16)
+I/AndroidGraphics: stencilbuffer: (0)
+I/AndroidGraphics: samples: (0)
+I/AndroidGraphics: coverage sampling: (false)
+I/AndroidGraphics: Managed meshes/app: { }
+I/AndroidGraphics: Managed textures/app: { }
+I/AndroidGraphics: Managed cubemap/app: { }
+I/AndroidGraphics: Managed shaders/app: { }
+I/AndroidGraphics: Managed buffers/app: { }
+I/PwGame.logStartup: -------------------------------------------
+I/PwGame.logStartup: Pixel Wheels: version='1.0.1'
+I/PwGame.logStartup: Java: vendor='Eclipse Adoptium' version='17.0.21.1'
+I/PwGame.logStartup: OS: name='Linux' version='7.0.0-1020-azure' arch='amd64'
+I/PwGame.logStartup: Android: version='14' sdk='34'
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/loop_1_0.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/loop_2_0.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/loop_3_0.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/loop_4_0.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/loop_5_0.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/drifting.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/bonus.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/explosion.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/shoot.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/impact.wav
+audio: player /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/assets/sounds/turbo.wav
+
+## Not covered yet: Android parts the app called while running (calls)
+- none: everything it called on the test run is covered
+native code folders in the APK: arm64-v8a (3 files),armeabi-v7a (3 files),armeabi (3 files),x86 (3 files),x86_64 (3 files)
