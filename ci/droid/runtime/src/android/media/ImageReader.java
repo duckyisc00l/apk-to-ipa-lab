@@ -68,9 +68,9 @@ public class ImageReader implements AutoCloseable {
     public void setOnImageAvailableListenerWithExecutor(OnImageAvailableListener l, Executor e) {
         synchronized (this) { mListener = l; mHandler = null; mExecutor = e; }
     }
-    public void discardFreeBuffers() { synchronized (this) { mFree.clear(); } }
+    public void discardFreeBuffers() { synchronized (this) { mFree.clear(); mFreeD.clear(); } }
     public void close() {
-        synchronized (this) { mClosed = true; mListener = null; mQueue.clear(); mFree.clear(); }
+        synchronized (this) { mClosed = true; mListener = null; mQueue.clear(); mFree.clear(); mFreeD.clear(); }
         mSurface.release();
     }
     public void detachImage(Image image) {}
@@ -115,7 +115,11 @@ public class ImageReader implements AutoCloseable {
         } };
         if (e != null) e.execute(r); else h.post(r);
     }
-    private void recycle(LabImage i) { if (!i.mJpeg && mFree.size() < mMax + 2) mFree.add(i.mData); }
+    private void recycle(LabImage i) {
+        if (!i.mJpeg && mFree.size() < mMax + 2) mFree.add(i.mData);
+        if (i.mDirect != null && mFreeD.size() < mMax + 2) { mFreeD.add(i.mDirect); i.mDirect = null; }
+    }
+    private final java.util.ArrayList<ByteBuffer> mFreeD = new java.util.ArrayList<ByteBuffer>();
 
     final class LabImage extends Image {
         final byte[] mData; final long mTs; boolean mJpeg, mOpen; Plane[] mPlanes; long mTime;
@@ -129,10 +133,18 @@ public class ImageReader implements AutoCloseable {
             if (mPlanes != null) return mPlanes;
             if (mJpeg) return mPlanes = new Plane[] { new P(ByteBuffer.wrap(mData), 0, 0) };
             int w = mW & ~1, h = mH & ~1, ys = w * h, uv = ys / 2;
-            return mPlanes = new Plane[] {
-                new P(ByteBuffer.wrap(mData, 0, ys).slice(), w, 1),
-                new P(ByteBuffer.wrap(mData, ys + 1, uv - 1).slice(), w, 2),
-                new P(ByteBuffer.wrap(mData, ys, uv - 1).slice(), w, 2) };
+            // direct buffers, as on Android: native scanners (zxing-cpp in BinaryEye, Dec 16) read the planes through
+            // GetDirectBufferAddress, which gives null for a wrapped array, and then read address 0 + offset
+            synchronized (ImageReader.this) {
+                for (int i = mFreeD.size() - 1; i >= 0 && mDirect == null; i--) if (mFreeD.get(i).capacity() == mData.length) mDirect = mFreeD.remove(i);
+            }
+            if (mDirect == null) mDirect = ByteBuffer.allocateDirect(mData.length);
+            mDirect.clear(); mDirect.put(mData); mDirect.clear();
+            return mPlanes = new Plane[] { new P(part(0, ys), w, 1), new P(part(ys + 1, uv - 1), w, 2), new P(part(ys, uv - 1), w, 2) };
+        }
+        ByteBuffer mDirect;
+        private ByteBuffer part(int at, int n) {
+            ByteBuffer d = mDirect.duplicate(); d.position(at); d.limit(at + n); return d.slice();
         }
         public void close() {
             synchronized (ImageReader.this) { if (!mOpen) return; mOpen = false; mOut--; recycle(this); }
