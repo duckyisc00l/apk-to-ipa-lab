@@ -2,7 +2,7 @@
 # Run an iPhone app in Apple's iPhone Simulator on a GitHub Mac (there are no real iPhones on GitHub).
 # Usage: ci/sim/run.sh <path to .app built for the simulator> <out dir> [seconds to wait, default 25] [input steps]
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
-#   tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
+#   area app (X and Y inside the app's own area from then on) | tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
 #   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
@@ -141,9 +141,18 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     # screen X and Y for a step's X,Y. After "landscape" the step gives them on the sideways game, but simctl and AXe
     # still work in the phone's upright points, with the game's top along the phone's right edge (Pixel Wheels and
     # SuperTuxKart, Dec 15): upright x = width - game y, upright y = game x
-    ROT=0
-    X() { if [ $ROT = 1 ]; then echo $(( SH - $(P "$2" "$SH") )); else P "$1" "$SW"; fi; }
-    Y() { if [ $ROT = 1 ]; then P "$1" "$SW"; else P "$2" "$SH"; fi; }
+    ROT=0; AREA=0
+    # after "area app", X and Y are inside the app's own part of the screen, which the runtime logs as
+    # "droid: content frame X,Y WxH" (an iPhone 17 keeps a sideways game 62 points clear of its camera cut-out and
+    # 21 above the home bar, so whole-screen percentages tuned on an iPhone SE land beside the buttons; Dec 16)
+    CF() { CX=0; CY=0; CW=$SW; CH=$SH
+      [ $AREA = 1 ] || return 0
+      local l; l=$(grep -a "droid: content frame" "$OUT/sim-console.log" 2>/dev/null | tail -1 | sed -E 's/.*frame ([0-9]+),([0-9]+) ([0-9]+)x([0-9]+).*/\1 \2 \3 \4/')
+      [ -n "$l" ] && read -r CX CY CW CH <<< "$l"; return 0; }
+    GX() { CF; echo $(( CX + $(P "$1" "$CW") )); }
+    GY() { CF; echo $(( CY + $(P "$1" "$CH") )); }
+    X() { if [ $ROT = 1 ]; then echo $(( SH - $(GY "$2") )); else GX "$1"; fi; }
+    Y() { if [ $ROT = 1 ]; then GX "$1"; else GY "$2"; fi; }
     # one line per step in sim.md; a failed step gets FAILED and its error
     # AXe sometimes answers "The input was refused" for a tap that goes through a moment later (seen on iOS 26 while a
     # game draws every frame): try such an input up to 3 times, a second apart
@@ -219,6 +228,8 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         landscape)   # the game turns sideways after the screen was measured (SuperTuxKart, Dec 15): X and Y are then
           # landscape percentages of the wide screen
           [ "$SW" -lt "$SH" ] && { LSW=$SW; SW=$SH; SH=$LSW; }; ROT=1; echo "landscape: ${SW}x${SH} points on the sideways game (turned to upright points for taps)" >> "$OUT/sim.md";;
+        area)   # "area app": X and Y from here on are inside the app's own area (see CF above)
+          AREA=1; CF; echo "area app: ${CW}x${CH} points at ${CX},${CY}" >> "$OUT/sim.md";;
         serve)   # serve a folder of ci/sim (test fixtures, e.g. a podcast feed) on 127.0.0.1:PORT; the Simulator shares the Mac's network
           python3 -m http.server "${b:-8765}" --bind 127.0.0.1 --directory "$HERE/$a" > "$OUT/serve.log" 2>&1 & SRV=$!
           sleep 1; echo "serve $a on port ${b:-8765}" >> "$OUT/sim.md";;

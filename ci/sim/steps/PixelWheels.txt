@@ -4,19 +4,20 @@
 # Menu (batch 23): Quick Race at 50% 33%, Championship 50% 46%, Settings 50% 76%. The next screens (vehicle, then track,
 # each with a Next button at the bottom right) are guesses, with a shot after each tap.
 # Batch 26: with multitouch reported, Quick Race opens Select Track; its Next arrow is at 95% 91% (90% 92% was just left of it).
-# Dec 16 (iPhone 17 Simulator on macos-26): the game is pillarboxed beside the camera cut-out, so the Next arrow sits at
-# 85% 87%; taps at 95% 91% landed in the black border and the track picker stayed put.
+# Dec 16 (iPhone 17 Simulator on macos-26): the game sits 62 points clear of the camera cut-out, so taps are now inside the
+# app's own area ("area app"): Quick Race 50% 35%, the Next arrow 91% 91% (whole-screen 95% 91% hit the black border).
 # axe: v1.6.0
 landscape
+area app
 wait 20
 shot 0-menu
-tap 50% 33%
+tap 50% 35%
 wait 5
 shot 1-after-quick-race
-tap 85% 87%
+tap 91% 91%
 wait 5
 shot 2-after-next
-tap 85% 87%
+tap 91% 91%
 wait 10
 shot 3-race-loading
 wait 10

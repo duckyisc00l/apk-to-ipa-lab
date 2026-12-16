@@ -71,6 +71,9 @@ final class Controller extends UIViewController {
         } else if (last == null || !last.equalsTo(r)) {
             Droid.screenChanged();
         }
+        if (last == null || !last.equalsTo(r))   // where the app sits on this phone (test steps aim taps inside it: ci/sim/run.sh "area app")
+            Droid.log("droid: content frame " + Math.round(r.getX()) + "," + Math.round(r.getY()) + " " + Math.round(r.getWidth()) + "x"
+                    + Math.round(r.getHeight()) + " of " + Math.round(b.getWidth()) + "x" + Math.round(b.getHeight()) + " points");
         last = r;
     }
     boolean light = true;
