@@ -1,0 +1,1067 @@
+== GADAdChoicesPosition.h
+typedef NS_ENUM(NSInteger, GADAdChoicesPosition) {
+GADAdChoicesPositionTopRightCorner,     ///< Top right corner.
+GADAdChoicesPositionTopLeftCorner,      ///< Top left corner.
+GADAdChoicesPositionBottomRightCorner,  ///< Bottom right corner.
+GADAdChoicesPositionBottomLeftCorner    ///< Bottom Left Corner.
+} NS_SWIFT_NAME(AdChoicesPosition);
+== GADNativeAdViewAdOptions.h
+NS_SWIFT_NAME(NativeAdViewAdOptions)
+@interface GADNativeAdViewAdOptions : GADAdLoaderOptions
+@property(nonatomic, assign) GADAdChoicesPosition preferredAdChoicesPosition;
+== GAMRequest.h
+NS_SWIFT_NAME(AdManagerRequest)
+@interface GAMRequest : GADRequest
+@property(nonatomic, copy, nullable) NSString *publisherProvidedID;
+@property(nonatomic, copy, nullable) NSArray<NSString *> *categoryExclusions;
+== GADNativeAd+ConfirmationClick.h
+@interface GADNativeAd (ConfirmedClick)
+@property(nonatomic, weak, nullable) id<GADNativeAdUnconfirmedClickDelegate>
+- (void)registerClickConfirmingView:(nullable UIView *)view;
+- (void)cancelUnconfirmedClick;
+== GADRTBRequestParameters.h
+NS_SWIFT_NAME(RTBMediationSignalsConfiguration)
+@interface GADRTBMediationSignalsConfiguration : NSObject
+@property(nonatomic, readonly, nonnull) NSArray<GADMediationCredentials *> *credentials;
+NS_SWIFT_NAME(RTBRequestParameters)
+@interface GADRTBRequestParameters : NSObject
+@property(nonatomic, readonly, nonnull) GADRTBMediationSignalsConfiguration *configuration;
+@property(nonatomic, readonly, nullable) id<GADAdNetworkExtras> extras;
+@property(nonatomic, readonly) GADAdSize adSize;
+== GADRTBAdapter.h
+typedef void (^GADRTBSignalCompletionHandler)(NSString *_Nullable signals,
+NS_SWIFT_NAME(RTBAdapter)
+@protocol GADRTBAdapter <GADMediationAdapter>
+- (nonnull instancetype)init;
+- (void)collectSignalsForRequestParameters:(nonnull GADRTBRequestParameters *)params
+completionHandler:(nonnull GADRTBSignalCompletionHandler)completionHandler;
+== GADAdSizeDelegate.h
+NS_SWIFT_NAME(AdSizeDelegate)
+@protocol GADAdSizeDelegate <NSObject>
+- (void)adView:(nonnull GADBannerView *)bannerView
+willChangeAdSizeTo:(GADAdSize)size NS_SWIFT_UI_ACTOR;
+== GADNativeAd.h
+NS_SWIFT_NAME(NativeAd)
+@interface GADNativeAd : NSObject
+@property(nonatomic, readonly, copy, nullable) NSString *headline;
+@property(nonatomic, readonly, copy, nullable) NSString *callToAction;
+@property(nonatomic, readonly, strong, nullable) GADNativeAdImage *icon;
+@property(nonatomic, readonly, copy, nullable) NSString *body;
+@property(nonatomic, readonly, strong, nullable) NSArray<GADNativeAdImage *> *images;
+@property(nonatomic, readonly, copy, nullable) NSDecimalNumber *starRating;
+@property(nonatomic, readonly, copy, nullable) NSString *store;
+@property(nonatomic, readonly, copy, nullable) NSString *price;
+@property(nonatomic, readonly, copy, nullable) NSString *advertiser;
+@property(nonatomic, readonly, copy, nullable) NSString *creativeSummary;
+@property(nonatomic, readonly, nonnull) GADMediaContent *mediaContent;
+@property(nonatomic, weak, nullable) id<GADNativeAdDelegate> delegate;
+@property(nonatomic, weak, nullable) UIViewController *rootViewController;
+@property(nonatomic, readonly, copy, nullable) NSDictionary<NSString *, id> *extraAssets;
+@property(nonatomic, readonly, nonnull) GADResponseInfo *responseInfo;
+@property(nonatomic, readwrite) int64_t placementID;
+@property(nonatomic, readonly, getter=isCustomMuteThisAdAvailable)
+BOOL customMuteThisAdAvailable NS_SWIFT_NAME(isCustomMuteThisAdAvailable);
+@property(nonatomic, readonly, nullable) NSArray<GADMuteThisAdReason *> *muteThisAdReasons;
+- (void)muteThisAdWithReason:(nullable GADMuteThisAdReason *)reason;
+@property(nonatomic, nullable, copy)
+NS_SWIFT_NAME(NativeAdLoaderDelegate)
+@protocol GADNativeAdLoaderDelegate <GADAdLoaderDelegate>
+- (void)adLoader:(nonnull GADAdLoader *)adLoader
+didReceiveNativeAd:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+NS_SWIFT_NAME(NativeAdView)
+@interface GADNativeAdView : UIView
+@property(nonatomic, strong, nullable) GADNativeAd *nativeAd;
+@property(nonatomic, weak, nullable) IBOutlet UIView *headlineView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *callToActionView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *iconView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *bodyView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *storeView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *priceView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *imageView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *starRatingView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *advertiserView;
+@property(nonatomic, weak, nullable) IBOutlet UIView *creativeSummaryView;
+@property(nonatomic, weak, nullable) IBOutlet GADMediaView *mediaView;
+@property(nonatomic, weak, nullable) IBOutlet GADAdChoicesView *adChoicesView;
+== GADAdChoicesView.h
+NS_SWIFT_NAME(AdChoicesView)
+@interface GADAdChoicesView : UIView
+== GADCustomEventNativeAdDelegate.h
+@protocol GADCustomEventNativeAdDelegate <NSObject>
+- (void)customEventNativeAd:(nonnull id<GADCustomEventNativeAd>)customEventNativeAd
+didFailToLoadWithError:(nonnull NSError *)error;
+- (void)customEventNativeAd:(nonnull id<GADCustomEventNativeAd>)customEventNativeAd
+== GADRewardedInterstitialAd.h
+typedef void (^GADRewardedInterstitialAdLoadCompletionHandler)(
+NS_SWIFT_NAME(RewardedInterstitialAd)
+@interface GADRewardedInterstitialAd : NSObject <GADAdMetadataProvider, GADFullScreenPresentingAd>
+@property(nonatomic, readonly, nonnull) NSString *adUnitID;
+@property(nonatomic, readonly, nonnull) GADResponseInfo *responseInfo;
+@property(nonatomic, readonly, nonnull) GADAdReward *adReward;
+@property(nonatomic, copy, nullable)
+@property(nonatomic, weak, nullable) id<GADFullScreenContentDelegate> fullScreenContentDelegate;
+@property(nonatomic, readwrite) int64_t placementID;
++ (void)loadWithAdUnitID:(nonnull NSString *)adUnitID
+request:(nullable GADRequest *)request
+completionHandler:(nonnull GADRewardedInterstitialAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:request:completionHandler:))NS_SWIFT_SENDING;
++ (void)loadWithAdResponseString:(nonnull NSString *)adResponseString
+NS_SWIFT_NAME(load(with:completionHandler:))NS_SWIFT_SENDING;
+- (BOOL)canPresentFromRootViewController:(nullable UIViewController *)rootViewController
+error:(NSError *_Nullable __autoreleasing *_Nullable)error
+NS_SWIFT_NAME(canPresent(from:)) NS_SWIFT_UI_ACTOR;
+- (void)presentFromRootViewController:(nullable UIViewController *)viewController
+userDidEarnRewardHandler:(nonnull GADUserDidEarnRewardHandler)userDidEarnRewardHandler
+NS_SWIFT_NAME(present(from:userDidEarnRewardHandler:)) NS_SWIFT_UI_ACTOR;
+@property(nonatomic, nullable, copy)
+== GADNativeMuteThisAdLoaderOptions.h
+NS_SWIFT_NAME(NativeMuteThisAdLoaderOptions)
+@interface GADNativeMuteThisAdLoaderOptions : GADAdLoaderOptions
+@property(nonatomic) BOOL customMuteThisAdRequested NS_SWIFT_NAME(isCustomMuteThisAdRequested);
+== GADAdSize.h
+typedef struct GAD_BOXABLE GADAdSize GADAdSize;
+} NS_SWIFT_NAME(AdSize);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeBanner NS_SWIFT_NAME(AdSizeBanner);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeLargeBanner NS_SWIFT_NAME(AdSizeLargeBanner);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeMediumRectangle NS_SWIFT_NAME(AdSizeMediumRectangle);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeFullBanner NS_SWIFT_NAME(AdSizeFullBanner);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeLeaderboard NS_SWIFT_NAME(AdSizeLeaderboard);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeSkyscraper NS_SWIFT_NAME(AdSizeSkyscraper);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeFluid NS_SWIFT_NAME(AdSizeFluid);
+FOUNDATION_EXPORT GADAdSize const GADAdSizeInvalid NS_SWIFT_NAME(AdSizeInvalid);
+FOUNDATION_EXPORT GADAdSize GADPortraitInlineAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(portraitInlineAdaptiveBanner(width:));
+FOUNDATION_EXPORT GADAdSize GADLandscapeInlineAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(landscapeInlineAdaptiveBanner(width:));
+FOUNDATION_EXPORT GADAdSize GADCurrentOrientationInlineAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(currentOrientationInlineAdaptiveBanner(width:));
+FOUNDATION_EXPORT GADAdSize GADInlineAdaptiveBannerAdSizeWithWidthAndMaxHeight(CGFloat width,
+NS_SWIFT_NAME(inlineAdaptiveBanner(width:maxHeight:));
+FOUNDATION_EXPORT GADAdSize GADLargePortraitAnchoredAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(largePortraitAnchoredAdaptiveBanner(width:));
+FOUNDATION_EXPORT GADAdSize GADLargeLandscapeAnchoredAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(largeLandscapeAnchoredAdaptiveBanner(width:));
+FOUNDATION_EXPORT GADAdSize GADLargeAnchoredAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(largeAnchoredAdaptiveBanner(width:));
+FOUNDATION_EXPORT GADAdSize GADAdSizeFromCGSize(CGSize size) NS_SWIFT_NAME(adSizeFor(cgSize:));
+FOUNDATION_EXPORT GADAdSize GADAdSizeFullWidthPortraitWithHeight(CGFloat height)
+NS_SWIFT_NAME(fullWidthPortrait(height:));
+FOUNDATION_EXPORT GADAdSize GADAdSizeFullWidthLandscapeWithHeight(CGFloat height)
+NS_SWIFT_NAME(fullWidthLandscape(height:));
+FOUNDATION_EXPORT BOOL GADAdSizeEqualToSize(GADAdSize size1, GADAdSize size2)
+NS_SWIFT_NAME(isAdSizeEqualToSize(size1:size2:));
+FOUNDATION_EXPORT BOOL IsGADAdSizeValid(GADAdSize size) NS_SWIFT_NAME(isAdSizeValid(size:));
+FOUNDATION_EXPORT BOOL GADAdSizeIsFluid(GADAdSize size) NS_SWIFT_NAME(isAdSizeFluid(size:));
+FOUNDATION_EXPORT CGSize CGSizeFromGADAdSize(GADAdSize size) NS_SWIFT_NAME(cgSize(for:));
+FOUNDATION_EXPORT NSString *_Nonnull NSStringFromGADAdSize(GADAdSize size)
+NS_SWIFT_NAME(string(for:));
+FOUNDATION_EXPORT NSValue *_Nonnull NSValueFromGADAdSize(GADAdSize size)
+NS_SWIFT_NAME(nsValue(for:));
+FOUNDATION_EXPORT GADAdSize GADAdSizeFromNSValue(NSValue *_Nonnull value)
+NS_SWIFT_NAME(adSizeFor(nsValue:));
+FOUNDATION_EXPORT GADAdSize const kGADAdSizeSmartBannerPortrait
+FOUNDATION_EXPORT GADAdSize const kGADAdSizeSmartBannerLandscape
+FOUNDATION_EXPORT GADAdSize GADPortraitAnchoredAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(portraitAnchoredAdaptiveBanner(width:)) GAD_DEPRECATED_MSG_REPLACEMENT_ATTRIBUTE(
+FOUNDATION_EXPORT GADAdSize GADLandscapeAnchoredAdaptiveBannerAdSizeWithWidth(CGFloat width)
+NS_SWIFT_NAME(landscapeAnchoredAdaptiveBanner(width:)) GAD_DEPRECATED_MSG_REPLACEMENT_ATTRIBUTE(
+FOUNDATION_EXPORT GADAdSize
+NS_SWIFT_NAME(currentOrientationAnchoredAdaptiveBanner(width:))
+== GADCustomEventRequest.h
+NS_SWIFT_NAME(CustomEventRequest)
+@interface GADCustomEventRequest : NSObject
+@property(nonatomic, readonly, copy, nullable) NSArray *userKeywords;
+@property(nonatomic, readonly, copy, nullable) NSDictionary *additionalParameters;
+@property(nonatomic, readonly, assign) BOOL isTesting;
+== GADMobileAds.h
+typedef void (^GADInitializationCompletionHandler)(GADInitializationStatus *_Nonnull status);
+typedef void (^GADAdInspectorCompletionHandler)(NSError *_Nullable error);
+typedef void (^GADSignalCompletionHandler)(GADSignal *_Nullable signal, NSError *_Nullable error);
+NS_SWIFT_NAME(MobileAds)
+@interface GADMobileAds : NSObject
+@property(class, nonatomic, readonly, nonnull) GADMobileAds *sharedInstance NS_SWIFT_NAME(shared);
+@property(nonatomic, readonly) GADVersionNumber versionNumber;
+@property(nonatomic, assign) float applicationVolume;
+@property(nonatomic, assign, getter=isApplicationMuted)
+BOOL applicationMuted NS_SWIFT_NAME(isApplicationMuted);
+@property(nonatomic, readonly, strong, nonnull) GADAudioVideoManager *audioVideoManager;
+@property(nonatomic, readonly, strong, nonnull) GADRequestConfiguration *requestConfiguration;
+@property(nonatomic, nonnull, readonly) GADInitializationStatus *initializationStatus;
+- (BOOL)isSDKVersionAtLeastMajor:(NSInteger)major
+minor:(NSInteger)minor
+patch:(NSInteger)patch
+NS_SWIFT_NAME(isSDKVersionAtLeast(major:minor:patch:));
+- (void)startWithCompletionHandler:(nullable GADInitializationCompletionHandler)completionHandler;
+- (void)disableSDKCrashReporting;
+- (void)disableMediationInitialization;
+- (void)presentAdInspectorFromViewController:(nullable UIViewController *)viewController
+NS_SWIFT_NAME(presentAdInspector(from:completionHandler:));
+- (void)registerWebView:(nonnull WKWebView *)webView;
++ (void)generateSignal:(nonnull GADSignalRequest *)request
+completionHandler:(nonnull GADSignalCompletionHandler)completionHandler;
+== GADAdValue.h
+typedef NS_ENUM(NSInteger, GADAdValuePrecision) {
+GADAdValuePrecisionUnknown = 0,
+GADAdValuePrecisionEstimated = 1,
+GADAdValuePrecisionPublisherProvided = 2,
+GADAdValuePrecisionPrecise = 3
+} NS_SWIFT_NAME(AdValuePrecision);
+NS_SWIFT_NAME(AdValue)
+@interface GADAdValue : NSObject <NSCopying>
+@property(nonatomic, readonly) GADAdValuePrecision precision;
+@property(nonatomic, nonnull, readonly) NSDecimalNumber *value;
+@property(nonatomic, nonnull, readonly) NSString *currencyCode;
+typedef void (^GADPaidEventHandler)(GADAdValue *_Nonnull value) GAD_DEPRECATED_MSG_ATTRIBUTE(
+== GADNativeAdUnconfirmedClickDelegate.h
+NS_SWIFT_NAME(NativeAdUnconfirmedClickDelegate)
+@protocol GADNativeAdUnconfirmedClickDelegate <NSObject>
+- (void)nativeAd:(nonnull GADNativeAd *)nativeAd
+didReceiveUnconfirmedClickOnAssetID:(nonnull GADNativeAssetIdentifier)assetID NS_SWIFT_UI_ACTOR;
+- (void)nativeAdDidCancelUnconfirmedClick:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+== GADRequestConfiguration.h
+typedef NSString *GADMaxAdContentRating NS_TYPED_ENUM;
+FOUNDATION_EXPORT GADMaxAdContentRating _Nonnull const GADMaxAdContentRatingGeneral;
+FOUNDATION_EXPORT GADMaxAdContentRating _Nonnull const GADMaxAdContentRatingParentalGuidance;
+FOUNDATION_EXPORT GADMaxAdContentRating _Nonnull const GADMaxAdContentRatingTeen;
+FOUNDATION_EXPORT GADMaxAdContentRating _Nonnull const GADMaxAdContentRatingMatureAudience;
+typedef NS_ENUM(NSInteger, GADPublisherPrivacyPersonalizationState) {
+GADPublisherPrivacyPersonalizationStateDefault = 0,
+GADPublisherPrivacyPersonalizationStateEnabled = 1,
+GADPublisherPrivacyPersonalizationStateDisabled = 2,
+} NS_SWIFT_NAME(PublisherPrivacyPersonalizationState);
+typedef NS_ENUM(NSInteger, GADAgeRestrictedTreatment) {
+GADAgeRestrictedTreatmentUnspecified = 0,
+GADAgeRestrictedTreatmentChild = 1,
+GADAgeRestrictedTreatmentTeen = 2,
+} NS_SWIFT_NAME(AgeRestrictedTreatment);
+NS_SWIFT_NAME(RequestConfiguration)
+@interface GADRequestConfiguration : NSObject
+@property(nonatomic, copy, nullable) GADMaxAdContentRating maxAdContentRating;
+@property(nonatomic, copy, nullable) NSArray<NSString *> *testDeviceIdentifiers;
+@property(nonatomic) GADAgeRestrictedTreatment ageRestrictedTreatment;
+@property(nonatomic) BOOL coarseLocationCollectionEnabled;
+- (void)setPublisherFirstPartyIDEnabled:(BOOL)enabled;
+@property(nonatomic) GADPublisherPrivacyPersonalizationState publisherPrivacyPersonalizationState;
+@property(nonatomic, nullable, copy) NSNumber *tagForUnderAgeOfConsent GAD_DEPRECATED_MSG_ATTRIBUTE(
+@property(nonatomic, nullable, copy)
+== GADCustomEventBanner.h
+@protocol GADCustomEventBanner <NSObject>
+@property(nonatomic, weak, nullable) id<GADCustomEventBannerDelegate> delegate;
+- (nonnull instancetype)init;
+- (void)requestBannerAd:(GADAdSize)adSize
+parameter:(nullable NSString *)serverParameter
+label:(nullable NSString *)serverLabel
+request:(nonnull GADCustomEventRequest *)request;
+== GADVideoOptions.h
+NS_SWIFT_NAME(VideoOptions)
+@interface GADVideoOptions : GADAdLoaderOptions
+@property(nonatomic, assign) BOOL startMuted NS_SWIFT_NAME(shouldStartMuted);
+@property(nonatomic, assign) BOOL customControlsRequested NS_SWIFT_NAME(areCustomControlsRequested);
+@property(nonatomic, assign) BOOL clickToExpandRequested NS_SWIFT_NAME(isClickToExpandRequested);
+== GADExtras.h
+NS_SWIFT_NAME(Extras)
+@interface GADExtras : NSObject <GADAdNetworkExtras>
+@property(nonatomic, copy, nullable) NSDictionary *additionalParameters;
+== GADCustomEventInterstitialDelegate.h
+@protocol GADCustomEventInterstitial;
+@protocol GADCustomEventInterstitialDelegate <NSObject>
+- (void)customEventInterstitialDidReceiveAd:(nonnull id<GADCustomEventInterstitial>)customEvent;
+- (void)customEventInterstitial:(nonnull id<GADCustomEventInterstitial>)customEvent
+didFailAd:(nullable NSError *)error;
+- (void)customEventInterstitialWasClicked:(nonnull id<GADCustomEventInterstitial>)customEvent;
+- (void)customEventInterstitialWillPresent:(nonnull id<GADCustomEventInterstitial>)customEvent;
+- (void)customEventInterstitialWillDismiss:(nonnull id<GADCustomEventInterstitial>)customEvent;
+- (void)customEventInterstitialDidDismiss:(nonnull id<GADCustomEventInterstitial>)customEvent;
+- (void)customEventInterstitial:(nonnull id<GADCustomEventInterstitial>)customEvent
+didReceiveAd:(nonnull NSObject *)ad
+- (void)customEventInterstitialWillLeaveApplication:
+== GADMultipleAdsAdLoaderOptions.h
+NS_SWIFT_NAME(MultipleAdsAdLoaderOptions)
+@interface GADMultipleAdsAdLoaderOptions : GADAdLoaderOptions
+@property(nonatomic) NSInteger numberOfAds;
+== GADAdReward.h
+typedef void (^GADUserDidEarnRewardHandler)(void);
+NS_SWIFT_NAME(AdReward)
+@interface GADAdReward : NSObject
+@property(nonatomic, readonly, nonnull) NSString *type;
+@property(nonatomic, readonly, nonnull) NSDecimalNumber *amount;
+- (nonnull instancetype)initWithRewardType:(nullable NSString *)rewardType
+rewardAmount:(nullable NSDecimalNumber *)rewardAmount
+== GADRewardedAd.h
+typedef void (^GADRewardedAdLoadCompletionHandler)(GADRewardedAd *_Nullable rewardedAd,
+NS_SWIFT_NAME(RewardedAd)
+@interface GADRewardedAd : NSObject <GADAdMetadataProvider, GADFullScreenPresentingAd>
+@property(nonatomic, readonly, nonnull) NSString *adUnitID;
+@property(nonatomic, readonly, nonnull) GADResponseInfo *responseInfo;
+@property(nonatomic, readonly, nonnull) GADAdReward *adReward;
+@property(nonatomic, copy, nullable)
+@property(nonatomic, weak, nullable) id<GADFullScreenContentDelegate> fullScreenContentDelegate;
+@property(nonatomic, readwrite) int64_t placementID;
++ (void)loadWithAdUnitID:(nonnull NSString *)adUnitID
+request:(nullable GADRequest *)request
+completionHandler:(nonnull GADRewardedAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:request:completionHandler:))NS_SWIFT_SENDING;
++ (void)loadWithAdResponseString:(nonnull NSString *)adResponseString
+completionHandler:(nonnull GADRewardedAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:completionHandler:))NS_SWIFT_SENDING;
+- (BOOL)canPresentFromRootViewController:(nullable UIViewController *)rootViewController
+error:(NSError *_Nullable __autoreleasing *_Nullable)error
+NS_SWIFT_NAME(canPresent(from:)) NS_SWIFT_UI_ACTOR;
+- (void)presentFromRootViewController:(nullable UIViewController *)rootViewController
+userDidEarnRewardHandler:(nonnull GADUserDidEarnRewardHandler)userDidEarnRewardHandler
+NS_SWIFT_NAME(present(from:userDidEarnRewardHandler:)) NS_SWIFT_UI_ACTOR;
+@property(nonatomic, nullable, copy)
+== GADAdFormat.h
+typedef NS_ENUM(NSInteger, GADAdFormat) {
+GADAdFormatBanner = 0,                ///< Banner.
+GADAdFormatInterstitial = 1,          ///< Interstitial.
+GADAdFormatRewarded = 2,              ///< Rewarded.
+GADAdFormatNative = 3,                ///< Native.
+GADAdFormatRewardedInterstitial = 4,  ///< Rewarded interstitial.
+GADAdFormatAppOpen = 6,               ///< App open.
+} NS_SWIFT_NAME(AdFormat);
+== GADMediaAspectRatio.h
+typedef NS_ENUM(NSInteger, GADMediaAspectRatio) {
+GADMediaAspectRatioUnknown = 0,
+GADMediaAspectRatioAny = 1,
+GADMediaAspectRatioLandscape = 2,
+GADMediaAspectRatioPortrait = 3,
+GADMediaAspectRatioSquare = 4
+} NS_SWIFT_NAME(MediaAspectRatio);
+== GADDebugOptionsViewController.h
+NS_SWIFT_NAME(DebugOptionsViewControllerDelegate)
+@protocol GADDebugOptionsViewControllerDelegate <NSObject>
+- (void)debugOptionsViewControllerDidDismiss:(nonnull GADDebugOptionsViewController *)controller
+NS_SWIFT_NAME(DebugOptionsViewController)
+@interface GADDebugOptionsViewController : UIViewController
++ (nonnull instancetype)debugOptionsViewControllerWithAdUnitID:(nonnull NSString *)adUnitID;
+@property(nonatomic, weak, nullable) IBOutlet id<GADDebugOptionsViewControllerDelegate> delegate;
+== GADAdNetworkExtras.h
+NS_SWIFT_NAME(AdNetworkExtras)
+@protocol GADAdNetworkExtras <NSObject>
+== GADDisplayAdMeasurement.h
+NS_SWIFT_NAME(DisplayAdMeasurement)
+@interface GADDisplayAdMeasurement : NSObject
+@property(nonatomic, weak, nullable) UIView *view;
+- (BOOL)startWithError:(NSError *_Nullable *_Nullable)error;
+== GADNativeAdImageAdLoaderOptions.h
+NS_SWIFT_NAME(NativeAdImageAdLoaderOptions)
+@interface GADNativeAdImageAdLoaderOptions : GADAdLoaderOptions
+@property(nonatomic, assign) BOOL disableImageLoading NS_SWIFT_NAME(isImageLoadingDisabled);
+@property(nonatomic, assign) BOOL shouldRequestMultipleImages;
+== GADAppEventDelegate.h
+NS_SWIFT_NAME(AppEventDelegate)
+@protocol GADAppEventDelegate <NSObject>
+- (void)adView:(nonnull GADBannerView *)banner
+didReceiveAppEvent:(nonnull NSString *)name
+withInfo:(nullable NSString *)info
+NS_SWIFT_NAME(adView(_:didReceiveAppEvent:with:)) NS_SWIFT_UI_ACTOR;
+- (void)interstitialAd:(nonnull GADInterstitialAd *)interstitialAd
+didReceiveAppEvent:(nonnull NSString *)name
+withInfo:(nullable NSString *)info
+NS_SWIFT_NAME(adView(_:didReceiveAppEvent:with:)) NS_SWIFT_UI_ACTOR;
+== GADNativeAdImage.h
+NS_SWIFT_NAME(NativeAdImage)
+@interface GADNativeAdImage : NSObject
+@property(nonatomic, readonly, strong, nullable) UIImage *image;
+@property(nonatomic, readonly, copy, nullable) NSURL *imageURL;
+@property(nonatomic, readonly, assign) CGFloat scale;
+== GADAdLoaderDelegate.h
+NS_SWIFT_NAME(AdLoaderDelegate)
+@protocol GADAdLoaderDelegate <NSObject>
+- (void)adLoader:(nonnull GADAdLoader *)adLoader
+didFailToReceiveAdWithError:(nonnull NSError *)error NS_SWIFT_UI_ACTOR;
+- (void)adLoaderDidFinishLoading:(nonnull GADAdLoader *)adLoader NS_SWIFT_UI_ACTOR;
+== GADVideoControllerDelegate.h
+NS_SWIFT_NAME(VideoControllerDelegate)
+@protocol GADVideoControllerDelegate <NSObject>
+- (void)videoControllerDidPlayVideo:(nonnull GADVideoController *)videoController NS_SWIFT_UI_ACTOR;
+- (void)videoControllerDidPauseVideo:(nonnull GADVideoController *)videoController
+- (void)videoControllerDidEndVideoPlayback:(nonnull GADVideoController *)videoController
+- (void)videoControllerDidMuteVideo:(nonnull GADVideoController *)videoController NS_SWIFT_UI_ACTOR;
+- (void)videoControllerDidUnmuteVideo:(nonnull GADVideoController *)videoController
+== GADMediaView.h
+NS_SWIFT_NAME(MediaView)
+@interface GADMediaView : UIView
+@property(nonatomic, nullable) GADMediaContent *mediaContent;
+== GADAdLoader.h
+@interface GADAdLoaderOptions : NSObject
+NS_SWIFT_NAME(AdLoader)
+@interface GADAdLoader : NSObject
+@property(nonatomic, weak, nullable) id<GADAdLoaderDelegate> delegate;
+@property(nonatomic, readonly, nonnull) NSString *adUnitID;
+@property(nonatomic, getter=isLoading, readonly) BOOL loading NS_SWIFT_NAME(isLoading);
+- (nonnull instancetype)initWithAdUnitID:(nonnull NSString *)adUnitID
+rootViewController:(nullable UIViewController *)rootViewController
+adTypes:(nonnull NSArray<GADAdLoaderAdType> *)adTypes
+options:(nullable NSArray<GADAdLoaderOptions *> *)options;
+- (void)loadRequest:(nullable GADRequest *)request;
+== GADNativeAdAssetIdentifiers.h
+typedef NSString *GADNativeAssetIdentifier NS_TYPED_ENUM;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeHeadlineAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeCallToActionAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeIconAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeBodyAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeStoreAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativePriceAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeImageAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeStarRatingAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeAdvertiserAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeMediaViewAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeAdChoicesViewAsset;
+FOUNDATION_EXPORT GADNativeAssetIdentifier _Nonnull const GADNativeCreativeSummaryAsset;
+== GADServerSideVerificationOptions.h
+NS_SWIFT_NAME(ServerSideVerificationOptions)
+@interface GADServerSideVerificationOptions : NSObject <NSCopying>
+@property(nonatomic, copy, nullable) NSString *userIdentifier;
+@property(nonatomic, copy, nullable) NSString *customRewardString NS_SWIFT_NAME(customRewardText);
+== GADAudioVideoManagerDelegate.h
+NS_SWIFT_NAME(AudioVideoManagerDelegate)
+@protocol GADAudioVideoManagerDelegate <NSObject>
+- (void)audioVideoManagerWillPlayVideo:(nonnull GADAudioVideoManager *)audioVideoManager
+- (void)audioVideoManagerDidPauseAllVideo:(nonnull GADAudioVideoManager *)audioVideoManager
+- (void)audioVideoManagerWillPlayAudio:(nonnull GADAudioVideoManager *)audioVideoManager
+- (void)audioVideoManagerDidStopPlayingAudio:(nonnull GADAudioVideoManager *)audioVideoManager
+== GADAdLoaderAdTypes.h
+typedef NSString *GADAdLoaderAdType NS_TYPED_ENUM NS_SWIFT_NAME(AdLoaderAdType);
+FOUNDATION_EXPORT GADAdLoaderAdType _Nonnull const GADAdLoaderAdTypeCustomNative;
+FOUNDATION_EXPORT GADAdLoaderAdType _Nonnull const GADAdLoaderAdTypeGAMBanner NS_SWIFT_NAME(adManagerBanner);
+FOUNDATION_EXPORT GADAdLoaderAdType _Nonnull const GADAdLoaderAdTypeNative;
+== GADNativeAdDelegate.h
+NS_SWIFT_NAME(NativeAdDelegate)
+@protocol GADNativeAdDelegate <NSObject>
+- (void)nativeAdDidRecordImpression:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)nativeAdDidRecordClick:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)nativeAdDidRecordSwipeGestureClick:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)nativeAd:(nonnull GADNativeAd *)nativeAd
+didRecordPaidEventWithAdValue:(nonnull GADAdValue *)value
+NS_SWIFT_NAME(nativeAd(_:didRecordPaidEventWith:)) NS_SWIFT_UI_ACTOR;
+- (void)nativeAdWillPresentScreen:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)nativeAdDidDismissScreen:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)nativeAdIsMuted:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)nativeAdWillDismissScreen:(nonnull GADNativeAd *)nativeAd NS_SWIFT_UI_ACTOR
+== GADAdMetadata.h
+typedef NSString *GADAdMetadataKey NS_TYPED_ENUM;
+@protocol GADAdMetadataDelegate;
+NS_SWIFT_NAME(AdMetadataProvider)
+@protocol GADAdMetadataProvider <NSObject>
+@property(nonatomic, readonly, nullable) NSDictionary<GADAdMetadataKey, id> *adMetadata;
+@property(nonatomic, weak, nullable) id<GADAdMetadataDelegate> adMetadataDelegate;
+NS_SWIFT_NAME(AdMetadataDelegate)
+@protocol GADAdMetadataDelegate <NSObject>
+- (void)adMetadataDidChange:(nonnull id<GADAdMetadataProvider>)ad NS_SWIFT_UI_ACTOR;
+== GADPresentationError.h
+typedef NS_ERROR_ENUM(GADErrorDomain, GADPresentationErrorCode){
+} NS_SWIFT_NAME(PresentationError);
+== GADBannerViewDelegate.h
+NS_SWIFT_NAME(BannerViewDelegate)
+@protocol GADBannerViewDelegate <NSObject>
+- (void)bannerViewDidReceiveAd:(nonnull GADBannerView *)bannerView NS_SWIFT_UI_ACTOR;
+- (void)bannerView:(nonnull GADBannerView *)bannerView
+didFailToReceiveAdWithError:(nonnull NSError *)error NS_SWIFT_UI_ACTOR;
+- (void)bannerViewDidRecordImpression:(nonnull GADBannerView *)bannerView NS_SWIFT_UI_ACTOR;
+- (void)bannerViewDidRecordClick:(nonnull GADBannerView *)bannerView NS_SWIFT_UI_ACTOR;
+- (void)bannerView:(nonnull GADBannerView *)bannerView
+didRecordPaidEventWithAdValue:(nonnull GADAdValue *)value
+NS_SWIFT_NAME(bannerView(_:didRecordPaidEventWith:)) NS_SWIFT_UI_ACTOR;
+- (void)bannerViewWillPresentScreen:(nonnull GADBannerView *)bannerView NS_SWIFT_UI_ACTOR;
+- (void)bannerViewDidDismissScreen:(nonnull GADBannerView *)bannerView NS_SWIFT_UI_ACTOR;
+- (void)bannerViewWillDismissScreen:(nonnull GADBannerView *)bannerView NS_SWIFT_UI_ACTOR
+== GADResponseInfo.h
+NS_SWIFT_NAME(AdNetworkResponseInfo)
+@interface GADAdNetworkResponseInfo : NSObject
+@property(nonatomic, readonly, nonnull) NSString *adNetworkClassName;
+@property(nonatomic, readonly, nonnull) NSDictionary<NSString *, id> *adUnitMapping;
+@property(nonatomic, readonly, nullable) NSString *adSourceName;
+@property(nonatomic, readonly, nullable) NSString *adSourceID;
+@property(nonatomic, readonly, nullable) NSString *adSourceInstanceName;
+@property(nonatomic, readonly, nullable) NSString *adSourceInstanceID;
+@property(nonatomic, readonly, nullable) NSError *error;
+@property(nonatomic, readonly) NSTimeInterval latency;
+@property(nonatomic, readonly, nonnull) NSDictionary<NSString *, id> *dictionaryRepresentation;
+FOUNDATION_EXPORT NSString *_Nonnull const GADGoogleAdNetworkClassName;
+FOUNDATION_EXPORT NSString *_Nonnull const GADCustomEventAdNetworkClassName;
+FOUNDATION_EXPORT NSString *_Nonnull GADErrorUserInfoKeyResponseInfo;
+NS_SWIFT_NAME(ResponseInfo)
+@interface GADResponseInfo : NSObject
+@property(nonatomic, readonly, nullable) NSString *responseIdentifier;
+@property(nonatomic, readonly, nonnull)
+NSDictionary<NSString *, id> *extrasDictionary NS_SWIFT_NAME(extras);
+@property(nonatomic, readonly, nullable) GADAdNetworkResponseInfo *loadedAdNetworkResponseInfo;
+@property(nonatomic, readonly, nonnull) NSArray<GADAdNetworkResponseInfo *> *adNetworkInfoArray;
+@property(nonatomic, readonly, nonnull) NSDictionary<NSString *, id> *dictionaryRepresentation;
+== GADMediaContent.h
+NS_SWIFT_NAME(MediaContent)
+@interface GADMediaContent : NSObject
+@property(nonatomic, readonly, nonnull) GADVideoController *videoController;
+@property(nonatomic, readonly) BOOL hasVideoContent;
+@property(nonatomic, readonly) CGFloat aspectRatio;
+@property(nonatomic, readonly) NSTimeInterval duration;
+@property(nonatomic, readonly) NSTimeInterval currentTime;
+@interface GADMediaContent (NativeAd)
+@property(nonatomic, nullable) UIImage *mainImage;
+== GADCustomEventParameters.h
+FOUNDATION_EXPORT NSString *_Nonnull const GADCustomEventParametersServer;
+== GADMuteThisAdReason.h
+NS_SWIFT_NAME(MuteThisAdReason)
+@interface GADMuteThisAdReason : NSObject
+@property(nonatomic, readonly, nonnull) NSString *reasonDescription NS_SWIFT_NAME(reason);
+== GADCustomNativeAdDelegate.h
+NS_SWIFT_NAME(CustomNativeAdDelegate)
+@protocol GADCustomNativeAdDelegate <NSObject>
+- (void)customNativeAdDidRecordImpression:(nonnull GADCustomNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)customNativeAdDidRecordClick:(nonnull GADCustomNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)customNativeAdWillPresentScreen:(nonnull GADCustomNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)customNativeAdDidDismissScreen:(nonnull GADCustomNativeAd *)nativeAd NS_SWIFT_UI_ACTOR;
+- (void)customNativeAdWillDismissScreen:(nonnull GADCustomNativeAd *)nativeAd NS_SWIFT_UI_ACTOR
+== GADCustomEventExtras.h
+NS_SWIFT_NAME(CustomEventExtras)
+@interface GADCustomEventExtras : NSObject <GADAdNetworkExtras>
+- (void)setExtras:(nullable NSDictionary *)extras forLabel:(nonnull NSString *)label;
+- (nullable NSDictionary *)extrasForLabel:(nonnull NSString *)label;
+- (void)removeAllExtras;
+- (nonnull NSDictionary *)allExtras;
+== GADCustomNativeAd.h
+typedef void (^GADNativeAdCustomClickHandler)(NSString *_Nonnull assetID);
+FOUNDATION_EXPORT NSString *_Nonnull const GADCustomNativeAdMediaViewKey;
+@protocol GADCustomNativeAdDelegate;
+NS_SWIFT_NAME(CustomNativeAd)
+@interface GADCustomNativeAd : NSObject
+@property(nonatomic, readonly, nonnull) NSString *formatID;
+@property(nonatomic, readonly, nonnull) NSArray<NSString *> *availableAssetKeys;
+@property(atomic, copy, nullable) GADNativeAdCustomClickHandler customClickHandler;
+@property(nonatomic, readonly, nullable) GADDisplayAdMeasurement *displayAdMeasurement;
+@property(nonatomic, readonly, nonnull) GADMediaContent *mediaContent;
+@property(nonatomic, weak, nullable) id<GADCustomNativeAdDelegate> delegate;
+@property(nonatomic, weak, nullable) UIViewController *rootViewController;
+@property(nonatomic, readonly, nonnull) GADResponseInfo *responseInfo;
+- (nullable GADNativeAdImage *)imageForKey:(nonnull NSString *)key;
+- (nullable NSString *)stringForKey:(nonnull NSString *)key;
+- (void)performClickOnAssetWithKey:(nonnull NSString *)assetKey;
+- (void)recordImpression;
+NS_SWIFT_NAME(CustomNativeAdLoaderDelegate)
+@protocol GADCustomNativeAdLoaderDelegate <GADAdLoaderDelegate>
+- (nonnull NSArray<NSString *> *)customNativeAdFormatIDsForAdLoader:(nonnull GADAdLoader *)adLoader;
+- (void)adLoader:(nonnull GADAdLoader *)adLoader
+didReceiveCustomNativeAd:(nonnull GADCustomNativeAd *)customNativeAd NS_SWIFT_UI_ACTOR;
+== GADCustomEventBannerDelegate.h
+@protocol GADCustomEventBanner;
+@protocol GADCustomEventBannerDelegate <NSObject>
+- (void)customEventBanner:(nonnull id<GADCustomEventBanner>)customEvent
+didReceiveAd:(nonnull UIView *)view;
+- (void)customEventBanner:(nonnull id<GADCustomEventBanner>)customEvent
+didFailAd:(nullable NSError *)error;
+- (void)customEventBannerWasClicked:(nonnull id<GADCustomEventBanner>)customEvent;
+@property(nonatomic, readonly, nonnull) UIViewController *viewControllerForPresentingModalView;
+- (void)customEventBannerWillPresentModal:(nonnull id<GADCustomEventBanner>)customEvent;
+- (void)customEventBannerWillDismissModal:(nonnull id<GADCustomEventBanner>)customEvent;
+- (void)customEventBannerDidDismissModal:(nonnull id<GADCustomEventBanner>)customEvent;
+- (void)customEventBanner:(nonnull id<GADCustomEventBanner>)customEvent
+clickDidOccurInAd:(nonnull UIView *)view
+- (void)customEventBannerWillLeaveApplication:(nonnull id<GADCustomEventBanner>)customEvent
+== GADAdLoader+ServerToServer.h
+@interface GADAdLoader (ServerToServer)
+- (nonnull instancetype)initWithRootViewController:(nullable UIViewController *)rootViewController;
+- (void)loadWithAdResponseString:(nonnull NSString *)adResponseString NS_SWIFT_NAME(load(with:));
+== GADNativeAd+CustomClickGesture.h
+@interface GADNativeAd (CustomClickGesture)
+@property(nonatomic, readonly, getter=isCustomClickGestureEnabled)
+BOOL customClickGestureEnabled NS_SWIFT_NAME(isCustomClickGestureEnabled);
+- (void)enableCustomClickGestures;
+- (void)recordCustomClickGesture;
+== GAMBannerViewOptions.h
+NS_SWIFT_NAME(AdManagerBannerViewOptions)
+@interface GAMBannerViewOptions : GADAdLoaderOptions
+@property(nonatomic, assign, getter=isManualImpressionEnabled) BOOL manualImpressionEnabled;
+== GADNativeAdMediaAdLoaderOptions.h
+NS_SWIFT_NAME(NativeAdMediaAdLoaderOptions)
+@interface GADNativeAdMediaAdLoaderOptions : GADAdLoaderOptions
+@property(nonatomic, assign) GADMediaAspectRatio mediaAspectRatio;
+== GADFullScreenContentDelegate.h
+@protocol GADFullScreenContentDelegate;
+NS_SWIFT_NAME(FullScreenPresentingAd)
+@protocol GADFullScreenPresentingAd <NSObject>
+@property(nonatomic, weak, nullable) id<GADFullScreenContentDelegate> fullScreenContentDelegate;
+NS_SWIFT_NAME(FullScreenContentDelegate)
+@protocol GADFullScreenContentDelegate <NSObject>
+- (void)adDidRecordImpression:(nonnull id<GADFullScreenPresentingAd>)ad NS_SWIFT_UI_ACTOR;
+- (void)adDidRecordClick:(nonnull id<GADFullScreenPresentingAd>)ad NS_SWIFT_UI_ACTOR;
+- (void)ad:(nonnull id<GADFullScreenPresentingAd>)ad
+didRecordPaidEventWithAdValue:(nonnull GADAdValue *)value
+NS_SWIFT_NAME(ad(_:didRecordPaidEventWith:)) NS_SWIFT_UI_ACTOR;
+- (void)ad:(nonnull id<GADFullScreenPresentingAd>)ad
+didFailToPresentFullScreenContentWithError:(nonnull NSError *)error NS_SWIFT_UI_ACTOR;
+- (void)adWillPresentFullScreenContent:(nonnull id<GADFullScreenPresentingAd>)ad NS_SWIFT_UI_ACTOR;
+- (void)adDidDismissFullScreenContent:(nonnull id<GADFullScreenPresentingAd>)ad NS_SWIFT_UI_ACTOR;
+- (void)adWillDismissFullScreenContent:(nonnull id<GADFullScreenPresentingAd>)ad NS_SWIFT_UI_ACTOR
+- (void)adDidPresentFullScreenContent:(nonnull id<GADFullScreenPresentingAd>)ad NS_UNAVAILABLE;
+== GADAppOpenAd.h
+typedef void (^GADAppOpenAdLoadCompletionHandler)(GADAppOpenAd *_Nullable appOpenAd,
+NS_SWIFT_NAME(AppOpenAd)
+@interface GADAppOpenAd : NSObject <GADFullScreenPresentingAd>
++ (void)loadWithAdUnitID:(nonnull NSString *)adUnitID
+request:(nullable GADRequest *)request
+completionHandler:(nonnull GADAppOpenAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:request:completionHandler:))NS_SWIFT_SENDING;
++ (void)loadWithAdResponseString:(nonnull NSString *)adResponseString
+completionHandler:(nonnull GADAppOpenAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:completionHandler:))NS_SWIFT_SENDING;
+@property(nonatomic, weak, nullable) id<GADFullScreenContentDelegate> fullScreenContentDelegate;
+@property(nonatomic, readonly, nonnull) NSString *adUnitID;
+@property(nonatomic, readonly, nonnull) GADResponseInfo *responseInfo;
+@property(nonatomic, readwrite) int64_t placementID;
+- (BOOL)canPresentFromRootViewController:(nullable UIViewController *)rootViewController
+error:(NSError *_Nullable __autoreleasing *_Nullable)error
+NS_SWIFT_NAME(canPresent(from:)) NS_SWIFT_UI_ACTOR;
+- (void)presentFromRootViewController:(nullable UIViewController *)rootViewController
+NS_SWIFT_NAME(present(from:)) NS_SWIFT_UI_ACTOR;
+@property(nonatomic, nullable, copy)
+== GADInterstitialAd.h
+typedef void (^GADInterstitialAdLoadCompletionHandler)(GADInterstitialAd *_Nullable interstitialAd,
+NS_SWIFT_NAME(InterstitialAd)
+@interface GADInterstitialAd : NSObject <GADFullScreenPresentingAd>
+@property(nonatomic, readonly, nonnull) NSString *adUnitID;
+@property(nonatomic, readonly, nonnull) GADResponseInfo *responseInfo;
+@property(nonatomic, weak, nullable) id<GADFullScreenContentDelegate> fullScreenContentDelegate;
+@property(nonatomic, readwrite) int64_t placementID;
++ (void)loadWithAdUnitID:(nonnull NSString *)adUnitID
+request:(nullable GADRequest *)request
+completionHandler:(nonnull GADInterstitialAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:request:completionHandler:))NS_SWIFT_SENDING;
++ (void)loadWithAdResponseString:(nonnull NSString *)adResponseString
+completionHandler:(nonnull GADInterstitialAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:completionHandler:))NS_SWIFT_SENDING;
+- (BOOL)canPresentFromRootViewController:(nullable UIViewController *)rootViewController
+error:(NSError *_Nullable __autoreleasing *_Nullable)error
+NS_SWIFT_NAME(canPresent(from:)) NS_SWIFT_UI_ACTOR;
+- (void)presentFromRootViewController:(nullable UIViewController *)rootViewController
+NS_SWIFT_NAME(present(from:)) NS_SWIFT_UI_ACTOR;
+@property(nonatomic, nullable, copy)
+== GADVideoController.h
+@protocol GADVideoControllerDelegate;
+NS_SWIFT_NAME(VideoController)
+@interface GADVideoController : NSObject
+@property(nonatomic, weak, nullable) id<GADVideoControllerDelegate> delegate;
+@property(nonatomic, getter=isMuted) BOOL muted;
+@property(nonatomic, readonly, getter=areCustomControlsEnabled)
+BOOL customControlsEnabled NS_SWIFT_NAME(areCustomControlsEnabled);
+@property(nonatomic, readonly, getter=isClickToExpandEnabled)
+BOOL clickToExpandEnabled NS_SWIFT_NAME(isClickToExpandEnabled);
+- (void)play;
+- (void)pause;
+- (void)stop;
+== GADCustomEventInterstitial.h
+@protocol GADCustomEventInterstitial <NSObject>
+@property(nonatomic, weak, nullable) id<GADCustomEventInterstitialDelegate> delegate;
+- (nonnull instancetype)init;
+- (void)requestInterstitialAdWithParameter:(nullable NSString *)serverParameter
+label:(nullable NSString *)serverLabel
+request:(nonnull GADCustomEventRequest *)request;
+- (void)presentFromRootViewController:(nonnull UIViewController *)rootViewController;
+== GoogleMobileAdsDefines.h
+== GAMInterstitialAd.h
+typedef void (^GAMInterstitialAdLoadCompletionHandler)(GAMInterstitialAd *_Nullable interstitialAd,
+NS_SWIFT_NAME(AdManagerInterstitialAd)
+@interface GAMInterstitialAd : GADInterstitialAd
+@property(nonatomic, weak, nullable) id<GADAppEventDelegate> appEventDelegate;
++ (void)loadWithAdManagerAdUnitID:(nonnull NSString *)adUnitID
+request:(nullable GAMRequest *)request
+completionHandler:(nonnull GAMInterstitialAdLoadCompletionHandler)completionHandler
+NS_SWIFT_NAME(load(with:request:completionHandler:));
++ (void)loadWithAdUnitID:(nonnull NSString *)adUnitID
+request:(nullable GADRequest *)request
+completionHandler:(nonnull GADInterstitialAdLoadCompletionHandler)completionHandler
+== GAMBannerView.h
+NS_SWIFT_NAME(AdManagerBannerAdLoaderDelegate)
+@protocol GAMBannerAdLoaderDelegate <GADAdLoaderDelegate>
+- (nonnull NSArray<NSValue *> *)validBannerSizesForAdLoader:(nonnull GADAdLoader *)adLoader;
+- (void)adLoader:(nonnull GADAdLoader *)adLoader
+didReceiveGAMBannerView:(nonnull GAMBannerView *)bannerView NS_SWIFT_UI_ACTOR;
+NS_SWIFT_NAME(AdManagerBannerView)
+@interface GAMBannerView : GADBannerView
+@property(nonatomic, copy, nullable) NSString *adUnitID;
+@property(nonatomic, weak, nullable) IBOutlet id<GADAppEventDelegate> appEventDelegate;
+@property(nonatomic, weak, nullable) IBOutlet id<GADAdSizeDelegate> adSizeDelegate;
+@property(nonatomic, copy, nullable) NSArray<NSValue *> *validAdSizes;
+@property(nonatomic) BOOL enableManualImpressions;
+@property(nonatomic, readonly, nonnull) GADVideoController *videoController;
+- (void)recordImpression;
+- (void)resize:(GADAdSize)size;
+- (void)setAdOptions:(nonnull NSArray<GADAdLoaderOptions *> *)adOptions;
+== GADRequest.h
+NS_SWIFT_NAME(Request)
+@interface GADRequest : NSObject <NSCopying>
++ (nonnull instancetype)request;
+- (void)registerAdNetworkExtras:(nonnull id<GADAdNetworkExtras>)extras;
+- (nullable id<GADAdNetworkExtras>)adNetworkExtrasFor:(nonnull Class<GADAdNetworkExtras>)aClass;
+- (void)removeAdNetworkExtrasFor:(nonnull Class<GADAdNetworkExtras>)aClass;
+@property(nonatomic, nullable, weak) UIWindowScene *scene;
+@property(nonatomic, copy, nullable) NSArray<NSString *> *keywords;
+@property(nonatomic, copy, nullable) NSString *contentURL;
+@property(nonatomic, copy, nullable)
+NSArray<NSString *> *neighboringContentURLStrings NS_SWIFT_NAME(neighboringContentURLs);
+@property(atomic, readwrite) int64_t placementID;
+@property(nonatomic, copy, nullable) NSString *requestAgent;
+@property(nonatomic, copy, nullable) NSDictionary<NSString *, id> *customTargeting;
+== GoogleMobileAds.h
+FOUNDATION_EXPORT const unsigned char GoogleMobileAdsVersionString[] NS_SWIFT_NAME(GoogleMobileAdsVersion);
+== GADNativeAdCustomClickGestureOptions.h
+NS_SWIFT_NAME(NativeAdCustomClickGestureOptions)
+@interface GADNativeAdCustomClickGestureOptions : GADAdLoaderOptions
+@property(nonatomic, assign) UISwipeGestureRecognizerDirection swipeGestureDirection;
+@property(nonatomic, assign, getter=areTapsAllowed) BOOL tapsAllowed NS_SWIFT_NAME(areTapsAllowed);
+- (nonnull instancetype)initWithSwipeGestureDirection:(UISwipeGestureRecognizerDirection)direction
+tapsAllowed:(BOOL)tapsAllowed NS_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)init NS_UNAVAILABLE;
+== GADMediationSwipeableInterstitialAd.h
+NS_SWIFT_NAME(MediationSwipeableInterstitialAd)
+@protocol GADMediationSwipeableInterstitialAd <GADMediationAd>
+@property(nonatomic, readonly, nonnull) UIView *view;
+NS_SWIFT_NAME(MediationSwipeableInterstitialAdConfiguration)
+@interface GADMediationSwipeableInterstitialAdConfiguration : GADMediationAdConfiguration
+@property(nonatomic, readonly) CGSize adSize;
+== GADMAdNetworkConnectorProtocol.h
+@protocol GADMAdNetworkAdapter;
+NS_SWIFT_NAME(MediationAdNetworkConnector)
+@protocol GADMAdNetworkConnector <GADMediationAdRequest>
+- (UIViewController *)viewControllerForPresentingModalView;
+- (float)adVolume;
+- (BOOL)adMuted;
+- (void)adapter:(id<GADMAdNetworkAdapter>)adapter didFailAd:(NSError *)error;
+- (void)adapter:(id<GADMAdNetworkAdapter>)adapter didReceiveAdView:(UIView *)view;
+- (void)adapterDidReceiveInterstitial:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapter:(id<GADMAdNetworkAdapter>)adapter
+didReceiveMediatedUnifiedNativeAd:(id<GADMediatedUnifiedNativeAd>)mediatedUnifiedNativeAd;
+- (void)adapterDidGetAdClick:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapterWillPresentFullScreenModal:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapterWillDismissFullScreenModal:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapterDidDismissFullScreenModal:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapterWillPresentInterstitial:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapterWillDismissInterstitial:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapterDidDismissInterstitial:(id<GADMAdNetworkAdapter>)adapter;
+- (void)adapter:(id<GADMAdNetworkAdapter>)adapter
+didReceiveInterstitial:(NSObject *)interstitial
+- (void)adapter:(id<GADMAdNetworkAdapter>)adapter
+clickDidOccurInBanner:(UIView *)view
+- (void)adapter:(id<GADMAdNetworkAdapter>)adapter
+didFailInterstitial:(NSError *)error GAD_DEPRECATED_MSG_ATTRIBUTE("Use -adapter:didFailAd:");
+- (void)adapterWillLeaveApplication:(id<GADMAdNetworkAdapter>)adapter
+== GADMediationBannerAd.h
+NS_SWIFT_NAME(MediationBannerAd)
+@protocol GADMediationBannerAd <GADMediationAd>
+@property(nonatomic, readonly, nonnull) UIView *view;
+- (void)changeAdSizeTo:(GADAdSize)adSize;
+NS_SWIFT_NAME(MediationBannerAdConfiguration)
+@interface GADMediationBannerAdConfiguration : GADMediationAdConfiguration
+@property(nonatomic, readonly) GADAdSize adSize;
+== GADVersionNumber.h
+typedef struct GADVersionNumber GADVersionNumber;
+} NS_SWIFT_NAME(VersionNumber);
+NS_SWIFT_NAME(string(for:));
+== GADMAdNetworkAdapterProtocol.h
+NS_SWIFT_NAME(MediationAdNetworkAdapter)
+@protocol GADMAdNetworkAdapter <NSObject>
++ (NSString *)adapterVersion;
++ (Class<GADAdNetworkExtras>)networkExtrasClass;
+- (instancetype)initWithGADMAdNetworkConnector:(id<GADMAdNetworkConnector>)connector;
+- (void)getBannerWithSize:(GADAdSize)adSize NS_SWIFT_NAME(getBanner(with:));
+- (void)getInterstitial;
+- (void)stopBeingDelegate;
+- (void)presentInterstitialFromRootViewController:(UIViewController *)rootViewController
+NS_SWIFT_NAME(presentInterstitial(from:));
+- (void)getNativeAdWithAdTypes:(NSArray<GADAdLoaderAdType> *)adTypes
+options:(NSArray<GADAdLoaderOptions *> *)options
+NS_SWIFT_NAME(getNativeAd(with:options:));
+- (BOOL)handlesUserClicks;
+- (BOOL)handlesUserImpressions;
+- (void)changeAdSizeTo:(GADAdSize)adSize;
+== GADMediatedUnifiedNativeAdNotificationSource.h
+NS_SWIFT_NAME(MediatedUnifiedNativeAdNotificationSource)
+@interface GADMediatedUnifiedNativeAdNotificationSource : NSObject
++ (void)mediatedNativeAdDidRecordImpression:
++ (void)mediatedNativeAdDidRecordClick:(nonnull id<GADMediatedUnifiedNativeAd>)mediatedNativeAd;
++ (void)mediatedNativeAdWillPresentScreen:(nonnull id<GADMediatedUnifiedNativeAd>)mediatedNativeAd;
++ (void)mediatedNativeAdWillDismissScreen:(nonnull id<GADMediatedUnifiedNativeAd>)mediatedNativeAd;
++ (void)mediatedNativeAdDidDismissScreen:(nonnull id<GADMediatedUnifiedNativeAd>)mediatedNativeAd;
++ (void)mediatedNativeAdDidPlayVideo:(nonnull id<GADMediatedUnifiedNativeAd>)mediatedNativeAd;
++ (void)mediatedNativeAdDidPauseVideo:(nonnull id<GADMediatedUnifiedNativeAd>)mediatedNativeAd;
++ (void)mediatedNativeAdDidEndVideoPlayback:
+== GADMediationAppOpenAd.h
+NS_SWIFT_NAME(MediationAppOpenAd)
+@protocol GADMediationAppOpenAd <GADMediationAd>
+- (void)presentFromViewController:(nonnull UIViewController *)viewController
+NS_SWIFT_NAME(present(from:));
+NS_SWIFT_NAME(MediationAppOpenAdConfiguration)
+@interface GADMediationAppOpenAdConfiguration : GADMediationAdConfiguration
+== GADMediatedUnifiedNativeAd.h
+NS_SWIFT_NAME(MediatedUnifiedNativeAd)
+@protocol GADMediatedUnifiedNativeAd <NSObject>
+@property(nonatomic, readonly, copy, nullable) NSString *headline;
+@property(nonatomic, readonly, nullable) NSArray<GADNativeAdImage *> *images;
+@property(nonatomic, readonly, copy, nullable) NSString *body;
+@property(nonatomic, readonly, nullable) GADNativeAdImage *icon;
+@property(nonatomic, readonly, copy, nullable) NSString *callToAction;
+@property(nonatomic, readonly, copy, nullable) NSDecimalNumber *starRating;
+@property(nonatomic, readonly, copy, nullable) NSString *store;
+@property(nonatomic, readonly, copy, nullable) NSString *price;
+@property(nonatomic, readonly, copy, nullable) NSString *advertiser;
+@property(nonatomic, readonly, copy, nullable) NSDictionary<NSString *, id> *extraAssets;
+@property(nonatomic, readonly, nullable) UIView *adChoicesView;
+@property(nonatomic, readonly, nullable) UIView *mediaView;
+@property(nonatomic, readonly) BOOL hasVideoContent;
+@property(nonatomic, readonly) CGFloat mediaContentAspectRatio;
+@property(nonatomic, readonly) NSTimeInterval duration;
+@property(nonatomic, readonly) NSTimeInterval currentTime;
+- (void)didRenderInView:(nonnull UIView *)view
+viewController:(nonnull UIViewController *)viewController;
+- (void)didRecordImpression;
+- (void)didRecordClickOnAssetWithName:(nonnull GADNativeAssetIdentifier)assetName
+view:(nonnull UIView *)view
+viewController:(nonnull UIViewController *)viewController
+NS_SWIFT_NAME(didRecordClickOnAsset(with:view:viewController:));
+- (void)didUntrackView:(nullable UIView *)view;
+== GADMediationAdRequest.h
+NS_SWIFT_NAME(MediationAdRequest)
+@protocol GADMediationAdRequest <NSObject>
+- (nullable NSString *)publisherId;
+- (nullable NSDictionary *)credentials;
+- (BOOL)testMode;
+- (nullable id<GADAdNetworkExtras>)networkExtras;
+- (nullable NSNumber *)childDirectedTreatment;
+- (nullable GADMaxAdContentRating)maxAdContentRating;
+- (nullable NSNumber *)underAgeOfConsent;
+- (nullable NSArray *)userKeywords;
+== GADMEnums.h
+typedef NS_ENUM(NSInteger, GADMBannerAnimationType) {
+GADMBannerAnimationTypeNone = 0,            ///< No animation.
+GADMBannerAnimationTypeFlipFromLeft = 1,    ///< Flip from left.
+GADMBannerAnimationTypeFlipFromRight = 2,   ///< Flip from right.
+GADMBannerAnimationTypeCurlUp = 3,          ///< Curl up.
+GADMBannerAnimationTypeCurlDown = 4,        ///< Curl down.
+GADMBannerAnimationTypeSlideFromLeft = 5,   ///< Slide from left.
+GADMBannerAnimationTypeSlideFromRight = 6,  ///< Slide from right.
+GADMBannerAnimationTypeFadeIn = 7,          ///< Fade in.
+GADMBannerAnimationTypeRandom = 8,          ///< Random animation.
+} NS_SWIFT_NAME(MediationBannerAnimationType);
+== GADMediationInterstitialAd.h
+NS_SWIFT_NAME(MediationInterstitialAd)
+@protocol GADMediationInterstitialAd <GADMediationAd>
+- (void)presentFromViewController:(nonnull UIViewController *)viewController
+NS_SWIFT_NAME(present(from:));
+NS_SWIFT_NAME(MediationInterstitialAdConfiguration)
+@interface GADMediationInterstitialAdConfiguration : GADMediationAdConfiguration
+== GADMediationAdapter.h
+typedef id<GADMediationBannerAdEventDelegate> _Nullable (^GADMediationBannerLoadCompletionHandler)(
+typedef id<GADMediationInterstitialAdEventDelegate> _Nullable (
+typedef id<GADMediationNativeAdEventDelegate> _Nullable (^GADMediationNativeLoadCompletionHandler)(
+typedef id<GADMediationRewardedAdEventDelegate> _Nullable (
+typedef id<GADMediationAppOpenAdEventDelegate> _Nullable (
+typedef id<GADMediationSwipeableInterstitialAdEventDelegate> _Nullable (
+typedef void (^GADMediationAdapterSetUpCompletionBlock)(NSError *_Nullable error);
+@protocol GADAdNetworkExtras;
+NS_SWIFT_NAME(MediationAdapter)
+@protocol GADMediationAdapter <NSObject>
++ (GADVersionNumber)adapterVersion;
++ (GADVersionNumber)adSDKVersion;
++ (nullable Class<GADAdNetworkExtras>)networkExtrasClass;
+- (nonnull instancetype)init;
++ (void)setUpWithConfiguration:(nonnull GADMediationServerConfiguration *)configuration
+completionHandler:(nonnull GADMediationAdapterSetUpCompletionBlock)completionHandler
+NS_SWIFT_NAME(setUp(with:completionHandler:));
+- (void)loadBannerForAdConfiguration:(nonnull GADMediationBannerAdConfiguration *)adConfiguration
+- (void)loadInterstitialForAdConfiguration:
+completionHandler:(nonnull GADMediationInterstitialLoadCompletionHandler)
+- (void)loadNativeAdForAdConfiguration:(nonnull GADMediationNativeAdConfiguration *)adConfiguration
+- (void)loadRewardedAdForAdConfiguration:
+- (void)loadRewardedInterstitialAdForAdConfiguration:
+- (void)loadAppOpenAdForAdConfiguration:
+- (void)
+== GADMediationAdConfiguration.h
+NS_SWIFT_NAME(MediationAdConfiguration)
+@interface GADMediationAdConfiguration : NSObject
+@property(nonatomic, readonly, nullable) NSString *bidResponse;
+@property(nonatomic, readonly, nullable) UIViewController *topViewController;
+@property(nonatomic, readonly, nonnull) GADMediationCredentials *credentials;
+@property(nonatomic, readonly, nullable) NSData *watermark;
+@property(nonatomic, readonly, nullable) id<GADAdNetworkExtras> extras;
+@property(nonatomic, readonly) BOOL isTestRequest;
+== GADMediationRewardedAd.h
+NS_SWIFT_NAME(MediationRewardedAd)
+@protocol GADMediationRewardedAd <GADMediationAd>
+- (void)presentFromViewController:(nonnull UIViewController *)viewController
+NS_SWIFT_NAME(present(from:));
+NS_SWIFT_NAME(MediationRewardedAdConfiguration)
+@interface GADMediationRewardedAdConfiguration : GADMediationAdConfiguration
+== GADMediationNativeAd.h
+NS_SWIFT_NAME(MediationNativeAd)
+@protocol GADMediationNativeAd <GADMediationAd, GADMediatedUnifiedNativeAd>
+- (BOOL)handlesUserClicks;
+- (BOOL)handlesUserImpressions;
+NS_SWIFT_NAME(MediationNativeAdConfiguration)
+@interface GADMediationNativeAdConfiguration : GADMediationAdConfiguration
+@property(nonatomic, readonly, nonnull) NSArray<GADAdLoaderOptions *> *options;
+== GADMediationAdEventDelegate.h
+NS_SWIFT_NAME(MediationAdEventDelegate)
+@protocol GADMediationAdEventDelegate <NSObject>
+- (void)reportImpression;
+- (void)reportClick;
+- (void)willPresentFullScreenView;
+- (void)didFailToPresentWithError:(nonnull NSError *)error;
+- (void)didDismissFullScreenView;
+- (void)willDismissFullScreenView GAD_DEPRECATED_MSG_ATTRIBUTE(
+NS_SWIFT_NAME(MediationBannerAdEventDelegate)
+@protocol GADMediationBannerAdEventDelegate <GADMediationAdEventDelegate>
+NS_SWIFT_NAME(MediationInterstitialAdEventDelegate)
+@protocol GADMediationInterstitialAdEventDelegate <GADMediationAdEventDelegate>
+NS_SWIFT_NAME(MediationNativeAdEventDelegate)
+@protocol GADMediationNativeAdEventDelegate <GADMediationAdEventDelegate>
+- (void)didPlayVideo;
+- (void)didPauseVideo;
+- (void)didEndVideo;
+- (void)didMuteVideo;
+- (void)didUnmuteVideo;
+NS_SWIFT_NAME(MediationRewardedAdEventDelegate)
+@protocol GADMediationRewardedAdEventDelegate <GADMediationAdEventDelegate>
+- (void)didRewardUser;
+- (void)didStartVideo;
+- (void)didEndVideo;
+NS_SWIFT_NAME(MediationAppOpenAdEventDelegate)
+@protocol GADMediationAppOpenAdEventDelegate <GADMediationAdEventDelegate>
+NS_SWIFT_NAME(MediationSwipeableInterstitialAdEventDelegate)
+@protocol GADMediationSwipeableInterstitialAdEventDelegate <GADMediationAdEventDelegate>
+== GADMediationAd.h
+NS_SWIFT_NAME(MediationAd)
+@protocol GADMediationAd <NSObject>
+== GADMediationServerConfiguration.h
+NS_SWIFT_NAME(MediationCredentials)
+@interface GADMediationCredentials : NSObject
+@property(nonatomic, readonly, nonnull) NSDictionary<NSString *, id> *settings;
+@property(nonatomic, readonly) GADAdFormat format;
+NS_SWIFT_NAME(MediationServerConfiguration)
+@interface GADMediationServerConfiguration : NSObject
+@property(nonatomic, readonly, nonnull) NSArray<GADMediationCredentials *> *credentials;
+== GADMediationAdSize.h
+FOUNDATION_EXPORT GADAdSize
+NS_SWIFT_NAME(closestValidSizeForAdSizes(original:possibleAdSizes:));
+== GADRewardedInterstitialSignalRequest.h
+NS_SWIFT_NAME(RewardedInterstitialSignalRequest)
+@interface GADRewardedInterstitialSignalRequest : GADSignalRequest
+- (nonnull instancetype)initWithSignalType:(nonnull NSString *)signalType;
+== GADBannerSignalRequest.h
+NS_SWIFT_NAME(BannerSignalRequest)
+@interface GADBannerSignalRequest : GADSignalRequest
+@property(nonatomic, getter=isManualImpressionEnabled) BOOL manualImpressionEnabled;
+@property(nonatomic, assign) GADAdSize adSize;
+@property(nonatomic, copy, nullable) NSArray<NSValue *> *adSizes;
+@property(nonatomic, copy, nullable) GADVideoOptions *videoOptions;
+- (nonnull instancetype)initWithSignalType:(nonnull NSString *)signalType;
+== GADSignalRequest.h
+NS_SWIFT_NAME(SignalRequest)
+@interface GADSignalRequest : NSObject <NSCopying>
+- (void)registerAdNetworkExtras:(nonnull id<GADAdNetworkExtras>)extras;
+- (nullable id<GADAdNetworkExtras>)adNetworkExtrasFor:(nonnull Class<GADAdNetworkExtras>)aClass;
+- (void)removeAdNetworkExtrasFor:(nonnull Class<GADAdNetworkExtras>)aClass;
+@property(nonatomic, nullable, weak) UIWindowScene *scene;
+@property(nonatomic, copy, nullable) NSArray<NSString *> *keywords;
+@property(nonatomic, copy, nullable) NSString *contentURL;
+@property(nonatomic, copy, nullable)
+NSArray<NSString *> *neighboringContentURLStrings NS_SWIFT_NAME(neighboringContentURLs);
+@property(nonatomic, copy, nullable) NSString *requestAgent;
+@property(nonatomic, copy, nullable) NSString *publisherProvidedID;
+@property(nonatomic, copy, nullable) NSArray<NSString *> *categoryExclusions;
+@property(nonatomic, copy, nullable) NSDictionary<NSString *, id> *customTargeting;
+@property(nonatomic, copy, nullable) NSString *adUnitID;
+- (nonnull instancetype)init NS_UNAVAILABLE;
+== GADRewardedSignalRequest.h
+NS_SWIFT_NAME(RewardedSignalRequest)
+@interface GADRewardedSignalRequest : GADSignalRequest
+- (nonnull instancetype)initWithSignalType:(nonnull NSString *)signalType;
+== GADAppOpenSignalRequest.h
+NS_SWIFT_NAME(AppOpenSignalRequest)
+@interface GADAppOpenSignalRequest : GADSignalRequest
+- (nonnull instancetype)initWithSignalType:(nonnull NSString *)signalType;
+== GADNativeSignalRequest.h
+NS_SWIFT_NAME(NativeSignalRequest)
+@interface GADNativeSignalRequest : GADSignalRequest
+@property(nonatomic) NSInteger numberOfAds;
+@property(nonatomic, assign, getter=isImageLoadingDisabled)
+BOOL disableImageLoading NS_SWIFT_NAME(isImageLoadingDisabled);
+@property(nonatomic, assign) BOOL shouldRequestMultipleImages;
+@property(nonatomic, assign) GADMediaAspectRatio mediaAspectRatio;
+@property(nonatomic, assign) GADAdChoicesPosition preferredAdChoicesPosition;
+@property(nonatomic, assign, getter=isCustomMuteThisAdRequested)
+BOOL customMuteThisAdRequested NS_SWIFT_NAME(isCustomMuteThisAdRequested);
+@property(nonatomic, assign) BOOL enableManualImpressions;
+- (void)enableSwipeGestureDirection:(UISwipeGestureRecognizerDirection)direction
+tapsAllowed:(BOOL)tapsAllowed;
+@property(nonatomic, copy, nullable) GADVideoOptions *videoOptions;
+@property(nonatomic, copy, nullable) NSArray<NSValue *> *adSizes;
+@property(nonatomic, copy, nullable) NSSet<GADAdLoaderAdType> *adLoaderAdTypes;
+@property(nonatomic, copy, nullable) NSArray<NSString *> *customNativeAdFormatIDs;
+- (nonnull instancetype)initWithSignalType:(nonnull NSString *)signalType;
+== GADSignal.h
+NS_SWIFT_NAME(Signal)
+@interface GADSignal : NSObject
+@property(nonatomic, readonly, nonnull) NSString *signalString NS_SWIFT_NAME(signal);
+- (nonnull instancetype)init NS_UNAVAILABLE;
+== GADInterstitialSignalRequest.h
+NS_SWIFT_NAME(InterstitialSignalRequest)
+@interface GADInterstitialSignalRequest : GADSignalRequest
+- (nonnull instancetype)initWithSignalType:(nonnull NSString *)signalType;
+== GADInitializationStatus.h
+typedef NS_ENUM(NSInteger, GADAdapterInitializationState) {
+GADAdapterInitializationStateNotReady = 0,
+GADAdapterInitializationStateReady = 1
+} NS_SWIFT_NAME(AdapterInitializationState);
+NS_SWIFT_NAME(AdapterStatus)
+@interface GADAdapterStatus : NSObject <NSCopying>
+@property(nonatomic, readonly) GADAdapterInitializationState state;
+@property(nonatomic, readonly, nonnull) NSString *description;
+@property(nonatomic, readonly) NSTimeInterval latency;
+NS_SWIFT_NAME(InitializationStatus)
+@interface GADInitializationStatus : NSObject <NSCopying>
+@property(nonatomic, readonly, nonnull)
+== GADNativeAdImage+Mediation.h
+@interface GADNativeAdImage (MediationAdditions)
+- (nonnull instancetype)initWithImage:(nonnull UIImage *)image;
+- (nonnull instancetype)initWithURL:(nonnull NSURL *)URL scale:(CGFloat)scale;
+== GADCustomEventNativeAd.h
+@protocol GADCustomEventNativeAdDelegate;
+@protocol GADCustomEventNativeAd <NSObject>
+@property(nonatomic, weak, nullable) id<GADCustomEventNativeAdDelegate> delegate;
+- (nonnull instancetype)init;
+- (void)requestNativeAdWithParameter:(nonnull NSString *)serverParameter
+request:(nonnull GADCustomEventRequest *)request
+adTypes:(nonnull NSArray *)adTypes
+options:(nonnull NSArray *)options
+rootViewController:(nonnull UIViewController *)rootViewController;
+- (BOOL)handlesUserClicks;
+- (BOOL)handlesUserImpressions;
+== GADRequestError.h
+FOUNDATION_EXPORT NSErrorDomain _Nonnull const GADErrorDomain;
+typedef NS_ERROR_ENUM(GADErrorDomain, GADErrorCode){
+} NS_SWIFT_NAME(RequestError);
+== GADBannerView.h
+NS_SWIFT_NAME(BannerView)
+@interface GADBannerView : UIView
+- (nonnull instancetype)initWithAdSize:(GADAdSize)adSize origin:(CGPoint)origin;
+- (nonnull instancetype)initWithAdSize:(GADAdSize)adSize;
+@property(nonatomic, copy, nullable) IBInspectable NSString *adUnitID;
+@property(nonatomic, weak, nullable) IBOutlet UIViewController *rootViewController;
+@property(nonatomic, assign) GADAdSize adSize;
+@property(nonatomic, weak, nullable) IBOutlet id<GADBannerViewDelegate> delegate;
+@property(nonatomic, weak, nullable) IBOutlet id<GADAdSizeDelegate> adSizeDelegate;
+- (void)loadRequest:(nullable GADRequest *)request;
+- (void)loadWithAdResponseString:(nonnull NSString *)adResponseString NS_SWIFT_NAME(load(with:));
+@property(nonatomic, assign, getter=isAutoloadEnabled)
+IBInspectable BOOL autoloadEnabled NS_SWIFT_NAME(isAutoloadEnabled);
+@property(nonatomic, readonly, nullable) GADResponseInfo *responseInfo;
+@property(nonatomic, readwrite) int64_t placementID;
+@property(nonatomic, readonly) BOOL isCollapsible;
+@property(nonatomic, nullable, copy)
+== GADAudioVideoManager.h
+NS_SWIFT_NAME(AudioVideoManager)
+@interface GADAudioVideoManager : NSObject
+@property(nonatomic, weak, nullable) id<GADAudioVideoManagerDelegate> delegate;
+@property(nonatomic, assign)
+BOOL audioSessionIsApplicationManaged NS_SWIFT_NAME(isAudioSessionApplicationManaged);
