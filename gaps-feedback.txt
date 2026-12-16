@@ -1,0 +1,98 @@
+APK2IPA missing-parts feedback v1
+app: Package Manager | package com.fengchengxiuyu.xapk.extractor.gp | version 1.2.6 | sdk 24-35
+converter: 4eda7b2079 | 2026-12-16 05:19 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49725097153
+summary: 7 Android parts called but not translated; 99.1% of Android uses covered; IPA build failed
+called-missing:
+  dalvik.system.BaseDexClassLoader.<init> x2
+  dalvik.system.DexClassLoader.<init> x2
+  android.content.pm.PackageManager.requestChecksums() x2
+  bindService com.android.vending.licensing.ILicensingService com.android.vending x2
+  WebView web page (shown as its address) x1
+  app picture #0x7f080017 (not in this download: its screen-size split APK is missing) x1
+  framework drawable @android:drawable/stat_notify_sync x1
+reached-not-called:
+  android.graphics.Region.<init>
+  android.app.ActivityManager$AppTask.finishAndRemoveTask()
+  android.app.Fragment.getTargetFragment()
+  android.content.ClipData.newIntent()
+  android.graphics.RegionIterator.next()
+  android.location.GpsStatus.getSatellites()
+  android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutFinished()
+  android.print.PrintDocumentInfo$Builder.<init>
+  android.print.PrintDocumentInfo$Builder.build()
+  android.print.PrintDocumentInfo$Builder.setContentType()
+  android.print.PrintDocumentInfo$Builder.setPageCount()
+  android.view.View.getDrawingCache()
+  android.view.ViewParent.requestSendAccessibilityEvent()
+  android.content.ClipData$Item.getHtmlText()
+  android.content.Context.checkCallingOrSelfUriPermission()
+  android.content.pm.PackageManager.hasSigningCertificate()
+  android.content.res.Resources.getValue()
+  android.content.res.Resources.parseBundleExtra()
+  android.database.CursorWindow.getLong()
+  android.graphics.Color.convert()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.RegionIterator.<init>
+  android.location.GpsSatellite.getPrn()
+  android.media.metrics.TrackChangeEvent$Builder.setTrackState()
+  android.os.ParcelFileDescriptor.createPipe()
+  android.print.PrintAttributes.getColorMode()
+  android.print.PrintAttributes.getMediaSize()
+  android.print.PrintAttributes$Builder.build()
+  android.print.PrintAttributes$Builder.setColorMode()
+  android.print.PrintAttributes$Builder.setMediaSize()
+  android.print.PrintAttributes$Builder.setMinMargins()
+  android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutCancelled()
+  android.view.KeyEvent.getKeyData()
+  android.view.View.dispatchGenericMotionEvent()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.webkit.ServiceWorkerController.setServiceWorkerClient()
+  android.widget.RemoteViews.addView()
+  android.widget.RemoteViews.removeAllViews()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  ... and 260 more
+missing-classes:
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.print.PrintAttributes$Builder (17)
+  android.location.GnssStatus (15)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.print.PrintAttributes (12)
+  android.print.PrintDocumentInfo$Builder (12)
+  android.view.WindowInsetsAnimationController (10)
+  android.adservices.adselection.AdSelectionConfig$Builder (9)
+  android.adservices.customaudience.CustomAudience$Builder (9)
+  android.app.RemoteAction (9)
+  android.view.FrameMetrics (9)
+  android.location.GpsSatellite (8)
+  android.webkit.ServiceWorkerWebSettings (8)
+  android.graphics.pdf.PdfDocument (7)
+  android.adservices.measurement.DeletionRequest$Builder (6)
+  android.adservices.measurement.MeasurementManager (6)
+  android.adservices.measurement.WebSourceRegistrationRequest$Builder (6)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.print.PrintDocumentAdapter$LayoutResultCallback (6)
+  android.graphics.RegionIterator (5)
+  android.print.PrintAttributes$MediaSize (5)
+  android.webkit.TracingConfig$Builder (5)
+  android.adservices.common.AdData$Builder (4)
+  android.adservices.customaudience.LeaveCustomAudienceRequest$Builder (4)
+  android.adservices.customaudience.TrustedBiddingData$Builder (4)
+  android.adservices.topics.GetTopicsRequest$Builder (4)
+  android.app.SharedElementCallback (4)
+  android.content.pm.PermissionInfo (4)
+  android.database.AbstractWindowedCursor (4)
+  ... and 78 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  class not in rt  java/lang/instrument/Instrumentation  x1
+  class not in rt  javax/annotation/MatchesPattern  x2
+  class not in rt  javax/annotation/MatchesPattern$Checker  x1
+  class not in rt  javax/annotation/Nonnegative$Checker  x1
+  class not in rt  javax/annotation/Nonnull$Checker  x1
+  class not in rt  javax/annotation/RegEx$Checker  x1
+  class not in rt  javax/annotation/meta/When  x4
+  class not in rt  javax/microedition/khronos/egl/EGL10  x12
+  class not in rt  javax/microedition/khronos/egl/EGLContext  x1
+end

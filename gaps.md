@@ -1,0 +1,238 @@
+# Missing parts: Package Manager
+
+com.fengchengxiuyu.xapk.extractor.gp 1.2.6 · converted 2026-12-16 05:19 UTC · [run](https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49725097153)
+
+**7 Android parts called but not translated; 99.1% of Android uses covered; IPA build failed**
+
+These are the parts of the app the translator could not turn into working iPhone code. To get them covered, copy the block at the end and send it to Claude.
+
+## Called while running, not translated
+
+The app really used these on the Linux test run; each one did nothing and returned an empty value.
+
+- `dalvik.system.BaseDexClassLoader.<init>` (2x)
+- `dalvik.system.DexClassLoader.<init>` (2x)
+- `android.content.pm.PackageManager.requestChecksums()` (2x)
+- `bindService com.android.vending.licensing.ILicensingService com.android.vending` (2x)
+- `WebView web page (shown as its address)` (1x)
+- `app picture #0x7f080017 (not in this download: its screen-size split APK is missing)` (1x)
+- `framework drawable @android:drawable/stat_notify_sync` (1x)
+
+## In the app's code but not reached on the test run
+
+These are stand-ins too; they matter when a screen the test didn't open uses them.
+
+- `android.graphics.Region.<init>` from androidx.core.graphics.RegionKt.and, androidx.core.graphics.RegionKt.minus
+- `android.app.ActivityManager$AppTask.finishAndRemoveTask()` from com.pairip.licensecheck.LicenseActivity.closeAllTasks, com.fengchengxiuyu.tools.packagemanager.utils.Utils.hardRestartApp
+- `android.app.Fragment.getTargetFragment()` from com.google.android.gms.dynamic.FragmentWrapper.zzi, androidx.preference.PreferenceDialogFragment.getPreference
+- `android.content.ClipData.newIntent()` from com.google.android.gms.internal.ads.zzgrj.<clinit>, androidx.core.app.RemoteInput.addDataResultToIntent
+- `android.graphics.RegionIterator.next()` from androidx.core.graphics.RegionKt.forEach, androidx.core.graphics.RegionKt$iterator$1.<init>
+- `android.location.GpsStatus.getSatellites()` from androidx.core.location.GpsStatusWrapper.<init>, androidx.core.location.GpsStatusWrapper.getSatellite
+- `android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutFinished()` from androidx.print.PrintHelper$PrintUriAdapter$1.onPostExecute, androidx.print.PrintHelper$PrintBitmapAdapter.onLayout
+- `android.print.PrintDocumentInfo$Builder.<init>` from androidx.print.PrintHelper$PrintUriAdapter$1.onPostExecute, androidx.print.PrintHelper$PrintBitmapAdapter.onLayout
+- `android.print.PrintDocumentInfo$Builder.build()` from androidx.print.PrintHelper$PrintUriAdapter$1.onPostExecute, androidx.print.PrintHelper$PrintBitmapAdapter.onLayout
+- `android.print.PrintDocumentInfo$Builder.setContentType()` from androidx.print.PrintHelper$PrintUriAdapter$1.onPostExecute, androidx.print.PrintHelper$PrintBitmapAdapter.onLayout
+- `android.print.PrintDocumentInfo$Builder.setPageCount()` from androidx.print.PrintHelper$PrintUriAdapter$1.onPostExecute, androidx.print.PrintHelper$PrintBitmapAdapter.onLayout
+- `android.view.View.getDrawingCache()` from com.google.android.material.circularreveal.CircularRevealHelper.buildCircularRevealCache, com.google.android.gms.internal.ads.zzbys.zza
+- `android.view.ViewParent.requestSendAccessibilityEvent()` from androidx.customview.widget.ExploreByTouchHelper.invalidateVirtualView, androidx.customview.widget.ExploreByTouchHelper.sendEventForVirtualView
+- `android.content.ClipData$Item.getHtmlText()` from androidx.core.content.IntentSanitizer$Api16Impl.checkOtherMembers, androidx.core.content.IntentSanitizer$Api16Impl$Api31Impl.checkOtherMembers
+- `android.content.Context.checkCallingOrSelfUriPermission()` from androidx.documentfile.provider.DocumentsContractApi19.canRead, androidx.documentfile.provider.DocumentsContractApi19.canWrite
+- `android.content.pm.PackageManager.hasSigningCertificate()` from androidx.browser.trusted.PackageIdentityUtils$Api28Implementation.packageMatchesToken, androidx.core.content.pm.PackageInfoCompat$Api28Impl.hasSigningCertificate
+- `android.content.res.Resources.getValue()` from com.google.android.gms.common.internal.ViewUtils.getXmlAttributeString, androidx.appcompat.widget.ResourcesWrapper.getValue
+- `android.content.res.Resources.parseBundleExtra()` from androidx.preference.PreferenceInflater.rInflate, androidx.appcompat.widget.ResourcesWrapper.parseBundleExtra
+- `android.database.CursorWindow.getLong()` from com.google.android.gms.common.data.DataHolder.getBoolean, com.google.android.gms.common.data.DataHolder.getLong
+- `android.graphics.Color.convert()` from androidx.core.graphics.a.j, androidx.core.graphics.ColorUtils$Api26Impl.compositeColors
+- `android.graphics.Paint.isElegantTextHeight()` from androidx.core.text.PrecomputedTextCompat$Params.hashCode, androidx.core.text.PrecomputedTextCompat$Params.toString
+- `android.graphics.RegionIterator.<init>` from androidx.core.graphics.RegionKt.forEach, androidx.core.graphics.RegionKt$iterator$1.<init>
+- `android.location.GpsSatellite.getPrn()` from androidx.core.location.GpsStatusWrapper.getConstellationType, androidx.core.location.GpsStatusWrapper.getSvid
+- `android.media.metrics.TrackChangeEvent$Builder.setTrackState()` from com.google.android.gms.internal.ads.e.A, com.google.android.gms.internal.ads.e.s
+- `android.os.ParcelFileDescriptor.createPipe()` from com.google.android.gms.internal.ads.zzfmx.zza, com.google.android.gms.internal.ads.zzcbt.writeToParcel
+- `android.print.PrintAttributes.getColorMode()` from androidx.print.PrintHelper.copyAttributes, androidx.print.PrintHelper$1.doInBackground
+- `android.print.PrintAttributes.getMediaSize()` from androidx.print.PrintHelper$PrintUriAdapter$1.onPostExecute, androidx.print.PrintHelper.copyAttributes
+- `android.print.PrintAttributes$Builder.build()` from androidx.print.PrintHelper.printBitmap, androidx.print.PrintHelper.writeBitmap
+- `android.print.PrintAttributes$Builder.setColorMode()` from androidx.print.PrintHelper.copyAttributes, androidx.print.PrintHelper.printBitmap
+- `android.print.PrintAttributes$Builder.setMediaSize()` from androidx.print.PrintHelper.copyAttributes, androidx.print.PrintHelper.printBitmap
+- `android.print.PrintAttributes$Builder.setMinMargins()` from androidx.print.PrintHelper.copyAttributes, androidx.print.PrintHelper.writeBitmap
+- `android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutCancelled()` from androidx.print.PrintHelper$PrintUriAdapter$1.onCancelled, androidx.print.PrintHelper$PrintUriAdapter.onLayout
+- `android.view.KeyEvent.getKeyData()` from androidx.appcompat.view.menu.MenuBuilder.findItemWithShortcutForKey, androidx.appcompat.view.menu.MenuBuilder.findItemsWithShortcutForKey
+- `android.view.View.dispatchGenericMotionEvent()` from androidx.drawerlayout.widget.DrawerLayout.dispatchTransformedGenericPointerEvent, androidx.drawerlayout.widget.DrawerLayout.dispatchGenericMotionEvent
+- `android.view.Window.removeOnFrameMetricsAvailableListener()` from androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.remove, androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.stop
+- `android.webkit.ServiceWorkerController.setServiceWorkerClient()` from androidx.webkit.internal.ApiHelperForN.setServiceWorkerClient, androidx.webkit.internal.ApiHelperForN.setServiceWorkerClientCompat
+- `android.widget.RemoteViews.addView()` from androidx.core.app.NotificationCompat$DecoratedCustomViewStyle.createRemoteViews, androidx.core.app.NotificationCompat$Style.buildIntoRemoteViews
+- `android.widget.RemoteViews.removeAllViews()` from androidx.core.app.NotificationCompat$DecoratedCustomViewStyle.createRemoteViews, androidx.core.app.NotificationCompat$Style.buildIntoRemoteViews
+- `android.widget.TextView.getTextClassifier()` from androidx.appcompat.widget.AppCompatEditText.getTextClassifier, androidx.appcompat.widget.AppCompatTextView.getTextClassifier
+- `android.widget.TextView.setTextClassifier()` from androidx.appcompat.widget.AppCompatEditText.setTextClassifier, androidx.appcompat.widget.AppCompatTextView.setTextClassifier
+- ... and 260 more (all in gaps.json)
+
+## Android classes the runtime lacks
+
+- android.media.metrics.TrackChangeEvent$Builder (17)
+- android.print.PrintAttributes$Builder (17)
+- android.location.GnssStatus (15)
+- android.media.metrics.PlaybackMetrics$Builder (14)
+- android.print.PrintAttributes (12)
+- android.print.PrintDocumentInfo$Builder (12)
+- android.view.WindowInsetsAnimationController (10)
+- android.adservices.adselection.AdSelectionConfig$Builder (9)
+- android.adservices.customaudience.CustomAudience$Builder (9)
+- android.app.RemoteAction (9)
+- android.view.FrameMetrics (9)
+- android.location.GpsSatellite (8)
+- android.webkit.ServiceWorkerWebSettings (8)
+- android.graphics.pdf.PdfDocument (7)
+- android.adservices.measurement.DeletionRequest$Builder (6)
+- android.adservices.measurement.MeasurementManager (6)
+- android.adservices.measurement.WebSourceRegistrationRequest$Builder (6)
+- android.media.metrics.PlaybackErrorEvent$Builder (6)
+- android.media.metrics.PlaybackSession (6)
+- android.print.PrintDocumentAdapter$LayoutResultCallback (6)
+- android.graphics.RegionIterator (5)
+- android.print.PrintAttributes$MediaSize (5)
+- android.webkit.TracingConfig$Builder (5)
+- android.adservices.common.AdData$Builder (4)
+- android.adservices.customaudience.LeaveCustomAudienceRequest$Builder (4)
+- android.adservices.customaudience.TrustedBiddingData$Builder (4)
+- android.adservices.topics.GetTopicsRequest$Builder (4)
+- android.app.SharedElementCallback (4)
+- android.content.pm.PermissionInfo (4)
+- android.database.AbstractWindowedCursor (4)
+- android.graphics.pdf.PdfDocument$Page (4)
+- android.location.GpsStatus (4)
+- android.media.LoudnessCodecController (4)
+- android.media.metrics.NetworkEvent$Builder (4)
+- android.media.metrics.PlaybackStateEvent$Builder (4)
+- android.print.pdf.PrintedPdfDocument (4)
+- android.renderscript.ScriptIntrinsicBlur (4)
+- android.webkit.ServiceWorkerController (4)
+- android.webkit.TracingController (4)
+- android.webkit.WebMessagePort (4)
+- ... and 68 more (all in gaps.json)
+
+## Java parts missing on iPhone
+
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/microedition/khronos/egl/EGL10  x12
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x1
+
+## Google Play services
+
+| Feature | On iPhone | Developer setup |
+|---|---|---|
+| Google Sign-In | works as Sign in with Apple: the account's ID token is Apple's | Sign in with Apple capability; your server checks the token with Apple (audience = bundle id), not Google |
+| Google Mobile Ads | not available (it loads code from Play services) | the Google Mobile Ads iOS SDK in a native app |
+
+## iPhone build
+
+The IPA was not built.
+
+## Send this back
+
+Copy everything in the box and send it to Claude to get these parts into the translator.
+
+```text
+APK2IPA missing-parts feedback v1
+app: Package Manager | package com.fengchengxiuyu.xapk.extractor.gp | version 1.2.6 | sdk 24-35
+converter: 4eda7b2079 | 2026-12-16 05:19 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/49725097153
+summary: 7 Android parts called but not translated; 99.1% of Android uses covered; IPA build failed
+called-missing:
+  dalvik.system.BaseDexClassLoader.<init> x2
+  dalvik.system.DexClassLoader.<init> x2
+  android.content.pm.PackageManager.requestChecksums() x2
+  bindService com.android.vending.licensing.ILicensingService com.android.vending x2
+  WebView web page (shown as its address) x1
+  app picture #0x7f080017 (not in this download: its screen-size split APK is missing) x1
+  framework drawable @android:drawable/stat_notify_sync x1
+reached-not-called:
+  android.graphics.Region.<init>
+  android.app.ActivityManager$AppTask.finishAndRemoveTask()
+  android.app.Fragment.getTargetFragment()
+  android.content.ClipData.newIntent()
+  android.graphics.RegionIterator.next()
+  android.location.GpsStatus.getSatellites()
+  android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutFinished()
+  android.print.PrintDocumentInfo$Builder.<init>
+  android.print.PrintDocumentInfo$Builder.build()
+  android.print.PrintDocumentInfo$Builder.setContentType()
+  android.print.PrintDocumentInfo$Builder.setPageCount()
+  android.view.View.getDrawingCache()
+  android.view.ViewParent.requestSendAccessibilityEvent()
+  android.content.ClipData$Item.getHtmlText()
+  android.content.Context.checkCallingOrSelfUriPermission()
+  android.content.pm.PackageManager.hasSigningCertificate()
+  android.content.res.Resources.getValue()
+  android.content.res.Resources.parseBundleExtra()
+  android.database.CursorWindow.getLong()
+  android.graphics.Color.convert()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.RegionIterator.<init>
+  android.location.GpsSatellite.getPrn()
+  android.media.metrics.TrackChangeEvent$Builder.setTrackState()
+  android.os.ParcelFileDescriptor.createPipe()
+  android.print.PrintAttributes.getColorMode()
+  android.print.PrintAttributes.getMediaSize()
+  android.print.PrintAttributes$Builder.build()
+  android.print.PrintAttributes$Builder.setColorMode()
+  android.print.PrintAttributes$Builder.setMediaSize()
+  android.print.PrintAttributes$Builder.setMinMargins()
+  android.print.PrintDocumentAdapter$LayoutResultCallback.onLayoutCancelled()
+  android.view.KeyEvent.getKeyData()
+  android.view.View.dispatchGenericMotionEvent()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.webkit.ServiceWorkerController.setServiceWorkerClient()
+  android.widget.RemoteViews.addView()
+  android.widget.RemoteViews.removeAllViews()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  ... and 260 more
+missing-classes:
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.print.PrintAttributes$Builder (17)
+  android.location.GnssStatus (15)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.print.PrintAttributes (12)
+  android.print.PrintDocumentInfo$Builder (12)
+  android.view.WindowInsetsAnimationController (10)
+  android.adservices.adselection.AdSelectionConfig$Builder (9)
+  android.adservices.customaudience.CustomAudience$Builder (9)
+  android.app.RemoteAction (9)
+  android.view.FrameMetrics (9)
+  android.location.GpsSatellite (8)
+  android.webkit.ServiceWorkerWebSettings (8)
+  android.graphics.pdf.PdfDocument (7)
+  android.adservices.measurement.DeletionRequest$Builder (6)
+  android.adservices.measurement.MeasurementManager (6)
+  android.adservices.measurement.WebSourceRegistrationRequest$Builder (6)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.print.PrintDocumentAdapter$LayoutResultCallback (6)
+  android.graphics.RegionIterator (5)
+  android.print.PrintAttributes$MediaSize (5)
+  android.webkit.TracingConfig$Builder (5)
+  android.adservices.common.AdData$Builder (4)
+  android.adservices.customaudience.LeaveCustomAudienceRequest$Builder (4)
+  android.adservices.customaudience.TrustedBiddingData$Builder (4)
+  android.adservices.topics.GetTopicsRequest$Builder (4)
+  android.app.SharedElementCallback (4)
+  android.content.pm.PermissionInfo (4)
+  android.database.AbstractWindowedCursor (4)
+  ... and 78 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  class not in rt  java/lang/instrument/Instrumentation  x1
+  class not in rt  javax/annotation/MatchesPattern  x2
+  class not in rt  javax/annotation/MatchesPattern$Checker  x1
+  class not in rt  javax/annotation/Nonnegative$Checker  x1
+  class not in rt  javax/annotation/Nonnull$Checker  x1
+  class not in rt  javax/annotation/RegEx$Checker  x1
+  class not in rt  javax/annotation/meta/When  x4
+  class not in rt  javax/microedition/khronos/egl/EGL10  x12
+  class not in rt  javax/microedition/khronos/egl/EGLContext  x1
+end
+```

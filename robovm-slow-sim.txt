@@ -1,0 +1,23 @@
+Wed Dec 16 07:01:17 UTC 2026
+  177     1 01:42:45   0.0   6800 /usr/libexec/containermanagerd_system --runmode=privileged --user-container-mode=current --bundle-container-mode=global --bundle-container-owner=_appinstalld --system-container-mode=none
+  223     1 01:42:44   0.0   6704 /System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar -daemon
+  258     1 01:42:42   0.0   9328 /usr/libexec/bootinstalld
+  280     1 01:42:41   0.0  22752 /usr/libexec/triald_system
+  361     1 01:42:38   0.0  11536 /usr/libexec/seld
+  448     1 01:42:34   0.0  12432 /System/Library/CoreServices/appplaceholdersyncd
+  496     1 01:42:28   0.0  26960 /System/Applications/Calendar.app/Contents/PlugIns/CalendarWidgetExtension.appex/Contents/MacOS/CalendarWidgetExtension -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuaUNhbC5DY
+  516     1 01:42:25   0.0  24256 /usr/libexec/triald
+  545     1 01:42:21   0.0  33552 /System/Applications/Photos.app/Contents/PlugIns/PhotosReliveWidget.appex/Contents/MacOS/PhotosReliveWidget -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuUGhvdG9zLlBob3Rvc1Jlb
+  572     1 01:42:13   0.0   8976 /System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd
+  588     1 01:42:10   0.0   8928 /System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd
+  765     1 01:41:51   0.0   9312 /System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd
+  815     1 01:41:46   0.0  14208 /System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild
+ 1004     1 01:41:29   0.0   1040 /bin/bash /opt/hca/start_hca.sh
+ 1016  1004 01:41:29   0.0  19040 /opt/hca/hosted-compute-agent
+ 1022  1016 01:41:29   0.0   6384 sudo -n PROVJOBD_E2E=1 /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/provjobd1707592587
+ 1025  1022 01:41:29  10.8  33184 /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/provjobd1707592587
+ 1520  1507 01:40:55   0.0   1056 /bin/bash ci/droid/build.sh  PackageManager out ios
+ 2231  1520 01:40:01   0.0   1040 /bin/bash /tmp/rvm/robovm-2.3.24/bin/robovm -properties robovm.properties -config robovm-sim.xml -os ios -arch arm64-simulator -cp classes:/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app-reach.jar:/tmp/rvm/robovm
+ 2232  1520 01:40:01   0.0   1520 /bin/bash ci/droid/build.sh  PackageManager out ios
+ 2233  1520 01:40:01   0.0   1568 /bin/bash ci/droid/build.sh  PackageManager out ios
+ 2239  2231 01:40:01 100.0 2103792 java -XX:+HeapDumpOnOutOfMemoryError -Xss1024k -Xmx4300m -Xlog:gc:file=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/robovm-gc-sim.log:uptime -jar /private/tmp/rvm/robovm-2.3.24/lib/robovm-dist-compiler.jar -properties
