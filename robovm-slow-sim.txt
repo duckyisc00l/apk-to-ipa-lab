@@ -1,0 +1,58 @@
+Mon Dec 21 17:04:25 UTC 2026
+  159     1 01:57:52   0.0   2624 /usr/libexec/containermanagerd_system --runmode=privileged --user-container-mode=current --bundle-container-mode=global --bundle-container-owner=_appinstalld --system-container-mode=none
+  222     1 01:57:50   0.0   2440 /System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar -daemon
+  309     1 01:57:42   0.0   2408 /usr/libexec/bootinstalld
+  341     1 01:57:40   0.0   3568 /usr/libexec/seld
+  441     1 01:57:36   0.0  10492 /usr/libexec/triald
+  491     1 01:57:30   0.0  15520 /System/Applications/Clock.app/Contents/PlugIns/WorldClockWidget.appex/Contents/MacOS/WorldClockWidget
+  753     1 01:57:01   0.0   2884 /System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild
+  832     1 01:56:53   0.0   2104 /System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd
+  834     1 01:56:53   0.0   2104 /System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd
+  883     1 01:56:37   0.0   3576 /usr/libexec/triald_system
+  922     1 01:56:33   0.0   2900 /System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd
+  980     1 01:56:29   0.0    524 /bin/bash /opt/hca/start_hca.sh
+  983   980 01:56:29   0.0  13596 /opt/hca/hosted-compute-agent
+  987   983 01:56:28   0.0   2344 sudo -n PROVJOBD_E2E=1 /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/provjobd723629388
+  990   987 01:56:28  41.6  39252 /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/provjobd723629388
+35370 35303 01:33:32   0.2  49400 /usr/libexec/triald
+35591 35303 01:33:01   0.0  81888 /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/EmailDaemon.framework/maild
+37542 35303 01:31:47   0.0  23640 /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/installd
+37632 35303 01:31:25   0.0  35076 /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/ins
+39341  3477    49:23   0.0   2240 /bin/bash ci/droid/build.sh  EVMap /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-EVMap ios
+65190 39341    40:08   0.0   1108 /bin/bash /tmp/rvm/robovm-2.3.24/bin/robovm -properties robovm.properties -config robovm-sim.xml -os ios -arch x86_64-simulator -cp classes:/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-EVMap/work/app-reach.jar:/tmp/rvm
+65191 39341    40:08   0.0    800 /bin/bash ci/droid/build.sh  EVMap /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-EVMap ios
+65192 39341    40:08   7.9    804 /bin/bash ci/droid/build.sh  EVMap /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-EVMap ios
+65198 65190    40:08  68.1 5053468 java -XX:+HeapDumpOnOutOfMemoryError -Xss1024k -Xmx8601m -Xlog:gc:file=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-EVMap/robovm-gc-sim.log:uptime -jar /private/tmp/rvm/robovm-2.3.24/lib/robovm-dist-compiler.jar -prop
+Sort by top of stack, same collapsed (when >= 5):
+        __workq_kernreturn  (in libsystem_kernel.dylib)        3837
+        mach_msg2_trap  (in libsystem_kernel.dylib)        3837
+
+Binary Images:
+       0x10fa08000 -        0x10fae324f +installcoordinationd (699.100.10) <93184747-E356-3734-8056-D2D2A7990690> /Volumes/*/InstallCoordination.framework/Support/installcoordinationd
+       0x10fb16000 -        0x10fb21fd7  libsystem_pthread.dylib (536.0.0.702.1) <2410DCD3-4D92-30B2-96EC-4BD6F78139D4> /usr/lib/system/libsystem_pthread.dylib
+       0x10fb74000 -        0x10fb7d93f  libsystem_platform.dylib (349.140.6) <308F812C-0A9C-39F7-B900-E26DAAD2DEF2> /usr/lib/system/libsystem_platform.dylib
+       0x10fb8d000 -        0x10fbc9b1f  libsystem_kernel.dylib (11417.140.69.713.47) <42669B25-D200-3F98-924A-47C1135D8BF4> /usr/lib/system/libsystem_kernel.dylib
+       0x10fc51000 -        0x10fcb0cdb +dyld_sim (1285.17) <1554FA4A-6505-3D45-9AA1-55D3C31BC4AA> /Volumes/*/dyld_sim
+       0x118a21000 -        0x118abb6e7  dyld (1.0.0 - 1286.12) <8B636E0C-5B59-33D2-8753-547C3A7FA74F> /usr/lib/dyld
+    0x7ff8019af000 -     0x7ff8019e98b8 +libobjc.A.dylib (940.4) <08BE3089-1995-3B6B-8D0D-B5905A292E56> /Volumes/*/libobjc.A.dylib
+    0x7ff8019ea000 -     0x7ff801a02839 +libsystem_trace.dylib (1643.120.5) <64096D83-2311-3DBD-96DF-0098207B84A4> /Volumes/*/libsystem_trace.dylib
+    0x7ff801a03000 -     0x7ff801a3a90d +libxpc.dylib (2894.122.1) <E086BB89-6564-32D7-BC95-9DEFC1A6777D> /Volumes/*/libxpc.dylib
+    0x7ff801a3b000 -     0x7ff801a3e0d0 +libsystem_blocks.dylib (96) <A2244F95-3E6D-3C71-AF95-EEB6EFF24622> /Volumes/*/libsystem_blocks.dylib
+    0x7ff801a3f000 -     0x7ff801ac4eff +libsystem_c.dylib (1698.100.8) <E0006E94-ED0B-3553-9188-DF7B26C3EE42> /Volumes/*/libsystem_c.dylib
+    0x7ff801ac5000 -     0x7ff801b08ce1 +libdispatch.dylib (1521.120.4) <28E4FCBC-FC35-3D9F-BF59-36D297024274> /Volumes/*/libdispatch.dylib
+    0x7ff801b09000 -     0x7ff801b4a09f +libsystem_malloc.dylib (715.120.13) <DF0F5677-B38C-31FF-B02A-27CBAFBE0870> /Volumes/*/libsystem_malloc.dylib
+    0x7ff801b4b000 -     0x7ff801bfd18b +libcorecrypto.dylib (1736.120.5) <0904A64F-23CB-31B8-B16D-79B4B92A60E0> /Volumes/*/libcorecrypto.dylib
+    0x7ff801bfe000 -     0x7ff801c14ffb +libc++abi.dylib (1900.180) <38EE0E6C-F1C2-3BA1-9E87-912150066845> /Volumes/*/libc++abi.dylib
+    0x7ff801c15000 -     0x7ff801c42b5b +libdyld.dylib (1285.17) <98C23FCF-6B92-30BA-979A-F5527624CE09> /Volumes/*/libdyld.dylib
+    0x7ff801c43000 -     0x7ff801c4bd93 +libsystem_darwin.dylib (1698.100.8) <6930EB0A-958B-3BAC-A5B2-C30715F1C414> /Volumes/*/libsystem_darwin.dylib
+    0x7ff801c4c000 -     0x7ff801ccaff7 +libc++.1.dylib (1900.180) <94083CE1-E49A-35E0-924F-BE45A564E56F> /Volumes/*/libc++.1.dylib
+    0x7ff801ccb000 -     0x7ff801cefcf7 +libsystem_info.dylib (597) <084B38C1-8894-3CF7-8FCA-66007AEDE83F> /Volumes/*/libsystem_info.dylib
+    0x7ff801cf0000 -     0x7ff80207effc  com.apple.CoreFoundation (6.9 - 3502) <A14DC6B1-6E11-370C-91BC-EEF65E80B420> /Volumes/*/CoreFoundation.framework/CoreFoundation
+    0x7ff80207f000 -     0x7ff8020f85cf  com.apple.SystemConfiguration (1.21 - 1.21) <F53D951A-B539-3D81-9FCF-913C46AA64EF> /Volumes/*/SystemConfiguration.framework/SystemConfiguration
+    0x7ff8020f9000 -     0x7ff802d7cf7d  com.apple.Foundation (6.9 - 3502) <B1613EF4-D54B-3D54-AEDC-4BEA18E33C23> /Volumes/*/Foundation.framework/Foundation
+    0x7ff802d7d000 -     0x7ff802dad51f +libCRFSuite.dylib (55) <DFB76A37-7F07-3B6B-9ED5-0A55041AB4E5> /Volumes/*/libCRFSuite.dylib
+    0x7ff802dae000 -     0x7ff802ffc297  com.apple.CoreServices (839 - 839) <2CB5CE53-E668-3CE8-92FD-D40EC3372EE2> /Volumes/*/CoreServices.framework/CoreServices
+    0x7ff802ffd000 -     0x7ff803144803 +libSparse.dylib (127.120.9) <F40F3C71-ED67-3165-A554-1F47D86E5060> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libSparse.dylib
+awk: write error on /dev/stdout
+ input record number 349, file 
+ source line number 1
