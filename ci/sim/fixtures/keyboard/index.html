@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keyboard test</title></head>
+<body style="font:20px -apple-system,sans-serif;margin:16px">
+<!-- ci/sim/run.sh "typed TEXT": the box reports what it holds to the serve step's server after every change -->
+<textarea id="t" autocapitalize="sentences" style="width:95%;height:30vh;font-size:22px"></textarea>
+<p id="echo">typed:</p>
+<script>
+var t = document.getElementById('t');
+t.addEventListener('input', function () {
+  document.getElementById('echo').textContent = 'typed: ' + t.value;
+  new Image().src = '/typed?v=' + encodeURIComponent(t.value) + '&n=' + Date.now();
+});
+</script>
+</body></html>

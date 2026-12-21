@@ -375,6 +375,11 @@ PY
   # a media player (foreground media playback, a media browser or session service) keeps playing with the screen off
   BG=""; grep -qE 'FOREGROUND_SERVICE_MEDIA_PLAYBACK|mediaPlayback|android\.media\.browse\.MediaBrowserService|androidx\.media3\.session\.MediaSessionService|androidx\.media3\.session\.MediaLibraryService' "$W/dec/AndroidManifest.xml" 2>/dev/null \
     && BG='<key>UIBackgroundModes</key><array><string>audio</string></array>'
+  BID="com.duckyisc00l.$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)"
+  # an Android keyboard becomes an iPhone keyboard extension (appex.py, after the builds); the app and its extensions share an app group
+  APPEX_KINDS=$(python3 -I "$HERE/appex.py" kinds "$W/bundle/res.json" 2>/dev/null || true)
+  APPEX_PLIST=$(python3 -I "$HERE/appex.py" plist "$W/bundle/res.json" "$BID" 2>/dev/null || true)
+  [ -n "$APPEX_KINDS" ] && say "iPhone extensions: $APPEX_KINDS"
   cat > "$B/Info.plist.xml" <<X
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -404,6 +409,7 @@ $BG
 $ICONS
 $PRIV
 $EXTRA_PLIST
+$APPEX_PLIST
 </dict></plist>
 X
   # a very large app (REACH_ABOVE methods, default 60,000) leaves out the classes that can never run, so MobiVM compiles
@@ -527,6 +533,8 @@ X
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
+  [ -n "$APPEX_KINDS" ] && [ -d "$OUT/sim-app/$NAME.app" ] && python3 -I "$HERE/appex.py" inject "$W/bundle/res.json" "$OUT/sim-app/$NAME.app" "$BID" "$W/appex.entitlements" 2>&1 | tee -a "$MD" \
+    && [ -f "$W/appex.entitlements" ] && "$HERE/appex-sign.sh" "$OUT/sim-app/$NAME.app" "$W/appex.entitlements" > /dev/null 2>&1
   grep -E "ERROR|error:" "$OUT/robovm-sim.log" | head -20 | tee -a "$MD"
   # it stopped while setting up: the stack trace says where. An exception with no message (a NullPointerException) prints
   # the usage text with NO "robovm:" line and exit 0 (CPU Info, Dec 15), so the usage text alone is the sign
@@ -544,6 +552,7 @@ X
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done
+  if [ -n "$APPEX_KINDS" ]; then for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && APPEX_SIGN="$HERE/appex-sign.sh" python3 -I "$HERE/appex.py" inject "$W/bundle/res.json" "$f" "$BID" "$W/appex.entitlements" 2>&1 | tee -a "$MD"; done; fi
   grep -E "ERROR|error:" "$OUT/robovm-ipa.log" | head -20 | tee -a "$MD"
   set -e
   ls -la "$OUT/ipa" 2>/dev/null | tee -a "$MD" || true

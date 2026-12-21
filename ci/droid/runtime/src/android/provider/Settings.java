@@ -123,7 +123,7 @@ public final class Settings {
             return id;
         }
         public static Uri getUriFor(String name) { return getUriFor(CONTENT_URI, name); }
-        public static String getString(ContentResolver r, String n) { return ANDROID_ID.equals(n) ? androidId() : Global.T.get(n) != null && T.get(n) == null ? Global.T.str(n) : T.str(n); }
+        public static String getString(ContentResolver r, String n) { if (DEFAULT_INPUT_METHOD.equals(n) || ENABLED_INPUT_METHODS.equals(n)) return lab.droid.Ime.secureSetting(n, T.str(n)); return ANDROID_ID.equals(n) ? androidId() : Global.T.get(n) != null && T.get(n) == null ? Global.T.str(n) : T.str(n); }
         public static boolean putString(ContentResolver r, String n, String v) { T.put(n, v); return true; }
         public static int getInt(ContentResolver r, String n, int d) { return T.get(n) == null ? Global.T.i(n, d) : T.i(n, d); }
         public static int getInt(ContentResolver r, String n) throws SettingNotFoundException { return T.get(n) == null ? Global.T.i(n) : T.i(n); }

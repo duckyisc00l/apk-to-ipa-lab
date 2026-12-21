@@ -1,0 +1,14 @@
+# Simple Keyboard (an Android keyboard app) as the iPhone keyboard: added in Settings, then typing into a web page's box
+wait 4
+shot app
+keyboard add
+serve fixtures/keyboard 8766
+open http://127.0.0.1:8766/index.html
+wait 10
+shot page
+tap 50% 22%
+wait 6
+shot keyboard-up
+ui keyboard-up
+memory keyboard-up
+extlog

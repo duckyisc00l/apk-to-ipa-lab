@@ -14,22 +14,25 @@ import org.robovm.apple.uikit.*;
 
 /** The Android-lite runtime on UIKit. Sizes cross the boundary in Android pixels: points x screen scale. */
 public final class IosBackend implements Backend {
-    final Controller vc; final float density; final File bundle, data;
+    final UIViewController vc; final UIView content; final float density; final File bundle, data;
+    /** inside a keyboard extension: the screen's sums stay the phone's, while the views fill the keyboard area */
+    final boolean keyboard;
     INode root; Runnable back; String orientation = "any";
 
-    IosBackend(Controller vc) {
-        this.vc = vc;
+    IosBackend(UIViewController vc, UIView content) {
+        this.vc = vc; this.content = content;
+        keyboard = vc instanceof UIInputViewController;
         density = (float) UIScreen.getMainScreen().getScale();
-        bundle = new File(NSBundle.getMainBundle().getBundlePath(), "droid");
-        NSURL docs = NSFileManager.getDefaultManager().getURLsForDirectory(NSSearchPathDirectory.DocumentDirectory, NSSearchPathDomainMask.UserDomainMask).get(0);
-        data = new File(docs.getPath(), "droid-data"); data.mkdirs();
+        bundle = new File(Ext.appBundle(), "droid");   // an extension reads the app's own files
+        data = Ext.dataDir();
         IosPerf.start();
     }
+    static void trimImages() { IMAGES.clear(); }
 
     public NView create(String kind, View owner) { return new INode(this, kind, owner); }
     public void setRoot(NView r) {
         if (root != null) root.view.removeFromSuperview();
-        root = (INode) r; vc.content.addSubview(root.real()); INode.axCheckLater(root);
+        root = (INode) r; content.addSubview(root.real()); INode.axCheckLater(root);
     }
     private float refresh;
     public float refreshRate() {
@@ -37,8 +40,11 @@ public final class IosBackend implements Backend {
         return refresh;
     }
     public float density() { return density; }
-    public int screenWidth() { return Math.round((float) vc.content.getBounds().getWidth() * density); }
-    public int screenHeight() { return Math.round((float) vc.content.getBounds().getHeight() * density); }
+    public int screenWidth() { return Math.round((float) content.getBounds().getWidth() * density); }
+    public int screenHeight() {
+        if (keyboard) { CGRect s = UIScreen.getMainScreen().getBounds(); return Math.round((float) (content.getBounds().getWidth() > s.getWidth() ? s.getWidth() : s.getHeight()) * density); }
+        return Math.round((float) content.getBounds().getHeight() * density);
+    }
     public void post(final Runnable r, long delayMs) {
         Runnable safe = new Runnable() { public void run() {
             if (Droid.perf) { long t = System.nanoTime(); guard(r); Droid.perfPosted += System.nanoTime() - t; } else guard(r);
@@ -158,6 +164,7 @@ public final class IosBackend implements Backend {
     }
     public void openUrl(String url) {
         NSURL u = new NSURL(url);
+        if (Ext.inExtension()) { Droid.missing("opening a link from a keyboard or share sheet (iPhone extensions can't open other apps): " + url); return; }
         UIApplication.getSharedApplication().openURL(u, new UIApplicationOpenURLOptions(), null);
     }
     public void share(String text) {
@@ -187,7 +194,7 @@ public final class IosBackend implements Backend {
     public lab.droid.Audio audio() { return audio; }
     private lab.droid.Av av;
     public synchronized lab.droid.Av av() { if (av == null) av = new IosAv(); return av; }
-    public void keepAwake(boolean on) { UIApplication.getSharedApplication().setIdleTimerDisabled(on); }
+    public void keepAwake(boolean on) { if (!Ext.inExtension()) UIApplication.getSharedApplication().setIdleTimerDisabled(on); }
 
     private static final Map<String, UIImage> IMAGES = new LinkedHashMap<String, UIImage>(64, 0.75f, true) {
         @Override protected boolean removeEldestEntry(Map.Entry<String, UIImage> e) { return size() > 120; }

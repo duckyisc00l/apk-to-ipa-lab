@@ -254,8 +254,20 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void setId(int id) { mId = id; }
     public Object getTag() { return mTag; }
     public void setTag(Object tag) { mTag = tag; }
+    public static final int FIND_VIEWS_WITH_TEXT = 1, FIND_VIEWS_WITH_CONTENT_DESCRIPTION = 2;
+    /** the views under this one whose text or description contains the words (ignoring case), as accessibility searches do */
+    public void findViewsWithText(ArrayList<View> out, CharSequence searched, int flags) {
+        if (searched == null || out == null) return;
+        String want = searched.toString().toLowerCase(java.util.Locale.ROOT);
+        CharSequence d = getContentDescription();
+        if ((flags & FIND_VIEWS_WITH_CONTENT_DESCRIPTION) != 0 && d != null && d.toString().toLowerCase(java.util.Locale.ROOT).contains(want)) { out.add(this); return; }
+        if ((flags & FIND_VIEWS_WITH_TEXT) != 0 && this instanceof android.widget.TextView) { CharSequence t = ((android.widget.TextView) this).getText(); if (t != null && t.toString().toLowerCase(java.util.Locale.ROOT).contains(want)) { out.add(this); return; } }
+        if (this instanceof ViewGroup) { ViewGroup g = (ViewGroup) this; for (int i = 0; i < g.getChildCount(); i++) g.getChildAt(i).findViewsWithText(out, searched, flags); }
+    }
     public Object getTag(int key) { return mKeyedTags == null ? null : mKeyedTags.get(key); }
     public void setTag(int key, Object tag) { if (mKeyedTags == null) mKeyedTags = new HashMap<Integer, Object>(); mKeyedTags.put(key, tag); }
+    /** a keyboard's window: the owners an app set on its window's decor (Compose's lifecycle and saved state) move to the view that is really shown */
+    public void lab$copyKeyedTags(View from) { if (from != null && from.mKeyedTags != null) for (Map.Entry<Integer, Object> e : from.mKeyedTags.entrySet()) if (getTag(e.getKey()) == null) setTag(e.getKey(), e.getValue()); }
     public static int generateViewId() { return lab$ids++; }
     private static int lab$ids = 0x00100000;
     public final ViewParent getParent() { return mParent; }

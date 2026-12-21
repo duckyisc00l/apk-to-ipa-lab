@@ -26,12 +26,25 @@ public final class InputMethodManager {
     public void updateExtractedText(View v, int token, ExtractedText text) {}
     public boolean isFullscreenMode() { return false; }
     public void invalidateInput(View v) {}
-    public void showInputMethodPicker() {}
+    /** iPhone has no keyboard picker an app can open: the person picks a keyboard with the globe key */
+    public void showInputMethodPicker() { if (lab.droid.Ime.active()) lab.droid.Ime.nextKeyboard(); }
     public void viewClicked(View v) {}
-    public java.util.List<InputMethodInfo> getEnabledInputMethodList() { return new java.util.ArrayList<InputMethodInfo>(); }
-    public java.util.List<InputMethodInfo> getInputMethodList() { return new java.util.ArrayList<InputMethodInfo>(); }
+    /** the app's own keyboard is the one keyboard an iPhone app can know about: listed once the person added it in Settings */
+    public java.util.List<InputMethodInfo> getEnabledInputMethodList() { java.util.List<InputMethodInfo> l = new java.util.ArrayList<InputMethodInfo>(); InputMethodInfo i = lab.droid.Ime.info(); if (i != null && (lab.droid.Ime.active() || lab.droid.Ime.added())) l.add(i); return l; }
+    public java.util.List<InputMethodInfo> getInputMethodList() { java.util.List<InputMethodInfo> l = new java.util.ArrayList<InputMethodInfo>(); InputMethodInfo i = lab.droid.Ime.info(); if (i != null) l.add(i); return l; }
+    public java.util.List<InputMethodSubtype> getEnabledInputMethodSubtypeList(InputMethodInfo imi, boolean allowsImplicitlySelectedSubtypes) { return new java.util.ArrayList<InputMethodSubtype>(); }
+    public InputMethodSubtype getLastInputMethodSubtype() { return null; }
+    public void setAdditionalInputMethodSubtypes(String imiId, InputMethodSubtype[] subtypes) {}
+    public void setInputMethod(android.os.IBinder token, String id) {}
+    public void setInputMethodAndSubtype(android.os.IBinder token, String id, InputMethodSubtype subtype) {}
+    public boolean setCurrentInputMethodSubtype(InputMethodSubtype subtype) { return false; }
+    public boolean switchToNextInputMethod(android.os.IBinder token, boolean onlyCurrentIme) { lab.droid.Ime.nextKeyboard(); return lab.droid.Ime.active(); }
+    public boolean switchToLastInputMethod(android.os.IBinder token) { return switchToNextInputMethod(token, false); }
+    public boolean shouldOfferSwitchingToNextInputMethod(android.os.IBinder token) { return lab.droid.Ime.offersSwitch(); }
+    public void showStatusIcon(android.os.IBinder token, String pkg, int iconId) {}
+    public void hideStatusIcon(android.os.IBinder token) {}
+    public void showInputMethodAndSubtypeEnabler(String imiId) { lab.droid.Extras x = lab.droid.Extras.Holder.extras; if (x != null) x.openSettings(); }
     public InputMethodSubtype getCurrentInputMethodSubtype() { return null; }
-    public static final class InputMethodInfo {}
     /** keyboards reachable by a shortcut key: the iPhone's keyboard switcher isn't one, so none */
     public java.util.Map<InputMethodInfo, java.util.List<InputMethodSubtype>> getShortcutInputMethodsAndSubtypes() { return new java.util.HashMap<InputMethodInfo, java.util.List<InputMethodSubtype>>(); }
 }

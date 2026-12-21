@@ -4,7 +4,9 @@
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
 #   area app (X and Y inside the app's own area from then on) | tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
-#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
+#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) |
+#   keyboard add (the app's keyboard extension, added in Settings) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
+#   memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
 # sim-sheet.png). Exit 0 only if the app is still running at the end and every step and expect passed.
@@ -39,8 +41,9 @@ NAME=$(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/ (.*//' | xar
 { echo "app: $BID ($EXE)"; echo "simulator: $NAME $UDID"; file "$APP/$EXE" | sed 's/.*: //'; } | tee "$OUT/sim.md"
 # The simulator refuses to open a completely unsigned app ("denied by service delegate (SBMainWorkspace)"):
 # give it a free local ad-hoc signature (frameworks first, then the app). This changes nothing on a phone build.
-find "$APP" -depth \( -name '*.framework' -o -name '*.dylib' -o -name '*.appex' \) -exec codesign --force --sign - --timestamp=none {} \; 2>/dev/null
-codesign --force --sign - --timestamp=none "$APP" 2>&1 | tail -1
+# (an app with extensions was signed with its app group by ci/droid/appex.py: that stays)
+find "$APP" -depth \( -name '*.framework' -o -name '*.dylib' -o -name '*.appex' \) -exec codesign --force --sign - --timestamp=none --preserve-metadata=entitlements {} \; 2>/dev/null
+codesign --force --sign - --timestamp=none --preserve-metadata=entitlements "$APP" 2>&1 | tail -1
 PH "signed"
 if [ "$PREPBOOT" = 0 ]; then
 xcrun simctl boot "$UDID" 2>/dev/null; xcrun simctl bootstatus "$UDID" -b > /dev/null
@@ -255,6 +258,25 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
             SCAN "$OUT/ui-now.json"; python3 "$HERE/ui.py" has "$OUT/ui-now.json" "$arg" && { hit=0; WEB=1; } || sleep 3; done
           if [ $hit = 0 ]; then echo "expect \"$arg\": PASS" >> "$OUT/sim.md"; EP=$((EP+1))
           else echo "expect \"$arg\": FAIL. On screen: $(python3 "$HERE/ui.py" labels "$OUT/ui-now.json")" >> "$OUT/sim.md"; EF=$((EF+1)); fi;;
+        keyboard)   # "keyboard add": the app's own keyboard extension added in Settings > Keyboards, first in the list
+          KB="$BID.keyboard"
+          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array "$KB" "en_US@sw=QWERTY;hw=Automatic" >> "$OUT/input.log" 2>&1
+          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboardsExpanded -int 1 >> "$OUT/input.log" 2>&1
+          xcrun simctl spawn "$UDID" defaults write com.apple.Preferences KeyboardLastUsed -string "$KB" >> "$OUT/input.log" 2>&1
+          { echo "keyboard add: $KB"; echo "  keyboard extensions iOS knows: $(xcrun simctl spawn "$UDID" pluginkit -m -p com.apple.keyboard-service 2>&1 | tr -s ' \n' ' ' | cut -c1-300)"; } >> "$OUT/sim.md";;
+        open)   # open a link in the Simulator (Safari for http): a page with a text field to type into, say
+          RUN "open $a" xcrun simctl openurl "$UDID" "$a";;
+        typed)   # what a fixtures/keyboard page's text box holds, as the page last reported it (it asks the serve step's server)
+          got=$(grep -aoE "GET /typed\?v=[^& ]*" "$OUT/serve.log" 2>/dev/null | tail -1 | sed 's/.*v=//' | python3 -c "import sys,urllib.parse; print(urllib.parse.unquote(sys.stdin.read().strip()))")
+          if [ "$got" = "$arg" ]; then echo "typed \"$arg\": PASS" >> "$OUT/sim.md"; EP=$((EP+1))
+          else echo "typed \"$arg\": FAIL (the text box holds \"$got\")" >> "$OUT/sim.md"; EF=$((EF+1)); fi;;
+        memory)   # memory of the app and of its extensions (a keyboard has about 48-70 MB before iOS stops it): macOS footprint
+          { echo "memory $a:"; for mp in $(pgrep -f "/$EXE\$" ; pgrep -f "\.appex/$EXE"); do
+              pth=$(ps -o command= -p "$mp" 2>/dev/null | cut -c1-200); fp=$(footprint -p "$mp" 2>/dev/null | grep -m1 -iE "^ *(phys_footprint|Footprint):|footprint" | tr -s ' ')
+              echo "  pid $mp ${pth##*/Bundle/Application/} : ${fp:-$(ps -o rss= -p "$mp" | awk '{printf "rss %d MB", $1/1024}')}"; done | sort -u; } >> "$OUT/sim.md";;
+        extlog)   # the extensions' own log lines (they don't write to the app's console): droid lines from the system log
+          timeout 120 xcrun simctl spawn "$UDID" log show --last 10m --style compact --predicate "eventMessage CONTAINS 'droid'" > "$OUT/ext-log.txt" 2>&1
+          { echo "extlog: $(grep -c . "$OUT/ext-log.txt") lines (ext-log.txt); keyboard lines:"; grep -aE "keyboard|extension|droid-crash|droid-missing|perf: keyboard" "$OUT/ext-log.txt" | grep -v "$EXE\[.*content frame" | tail -25 | cut -c1-300 | sed 's/^/  /'; } >> "$OUT/sim.md";;
         ''|'#'*) ;;
         *) echo "unknown step: $line" >> "$OUT/sim.md"; SF=$((SF+1));;
       esac
