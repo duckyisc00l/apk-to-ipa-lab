@@ -52,6 +52,14 @@ public final class Ime {
     static boolean bound;
 
     public static boolean active() { return ims != null; }
+    /** when the keyboard was last touched (the iPhone side sets it), to time a key from the finger to the field */
+    public static volatile long touchedAt;
+    private static int timed;
+    static void typedNow(String what) {
+        long t = touchedAt; if (t == 0 || timed >= 30) return;
+        touchedAt = 0; timed++;
+        Droid.log("perf: keyboard " + what + " " + (System.nanoTime() - t) / 100000 / 10.0 + " ms after the touch");
+    }
     public static boolean added() { try { return status != null && status.added(); } catch (Throwable t) { return false; } }
 
     /** the app's keyboard: a service whose intent-filter takes android.view.InputMethod */
@@ -179,7 +187,7 @@ public final class Ime {
         Conn() { String b = doc.before(); pos = b == null ? 0 : b.length(); String s = doc.selected(); lastStart = pos; lastEnd = pos + (s == null ? 0 : s.length()); }
 
         private String state() { return doc.before() + "\u0000" + doc.selected() + "\u0000" + doc.after(); }
-        void edited() { if (batch > 0) { pending = true; return; } later(); }
+        void edited() { typedNow("edit"); if (batch > 0) { pending = true; return; } later(); }
         private boolean posted;
         private void later() {
             if (posted) return; posted = true;

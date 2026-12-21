@@ -445,6 +445,7 @@ final class INode extends Node {
     }
     private void began0(NSSet<UITouch> touches) {
         fwd = null;
+        if (beganDepth == 1 && Ext.inExtension()) lab.droid.Ime.touchedAt = System.nanoTime();
         if (!enabled) return;
         float[] p = loc(touches);
         boolean took = sink != null && sink.touch(0, p[0], p[1]);
