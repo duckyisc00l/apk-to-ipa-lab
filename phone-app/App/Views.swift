@@ -298,6 +298,7 @@ struct HomeView: View {
                     Text("Links can be a download link, gh:owner/repo or fdroid:package.id.")
                         .font(.caption).foregroundStyle(.secondary)
                     AIToggle()
+                    OfflineToggle()
                 }
                 .padding(.top, 10)
             } label: {
@@ -308,6 +309,12 @@ struct HomeView: View {
                             .font(.caption.bold()).foregroundStyle(.purple)
                             .padding(.horizontal, 8).padding(.vertical, 3)
                             .background(Color.purple.opacity(0.18), in: Capsule())
+                    }
+                    if lab.offline {
+                        Label("Offline", systemImage: "airplane")
+                            .font(.caption.bold()).foregroundStyle(.orange)
+                            .padding(.horizontal, 8).padding(.vertical, 3)
+                            .background(Color.orange.opacity(0.18), in: Capsule())
                     }
                 }
             }
@@ -838,6 +845,23 @@ struct AIToggle: View {
     }
 }
 
+struct OfflineToggle: View {
+    @EnvironmentObject var lab: Lab
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(isOn: $lab.offline) {
+                Label("Offline (no internet)", systemImage: "airplane")
+            }
+            .tint(.orange)
+            Text(lab.offline
+                 ? "The converted app runs as a phone in airplane mode, so apps and games with an offline mode use it. Ones that need their servers, a sign-in or Google's licence check still won't start, as on any phone with no connection."
+                 : "Off: the converted app uses the internet as usual.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
 struct AIKeySection: View {
     @EnvironmentObject var lab: Lab
     @State private var key = ""
@@ -961,6 +985,11 @@ struct SettingsView: View {
                     AIToggle()
                 } header: {
                     Text("AI fill-in")
+                }
+                Section {
+                    OfflineToggle()
+                } header: {
+                    Text("Offline")
                 }
                 if lab.labReady { AIKeySection() }
                 Section {

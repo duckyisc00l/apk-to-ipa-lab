@@ -59,6 +59,8 @@ final class Lab: ObservableObject {
     /// AI fill-in for the parts the translator can't do (native apps). Off unless turned on; the key stays in the
     /// lab's AI_API_KEY secret on GitHub, never in this app.
     @Published var aiOn: Bool { didSet { UserDefaults.standard.set(aiOn, forKey: "aiOn") } }
+    /// the converted app runs with no internet, as in airplane mode (the lab's "offline" setting)
+    @Published var offline: Bool { didSet { UserDefaults.standard.set(offline, forKey: "offline") } }
     @Published var aiProvider: String { didSet { UserDefaults.standard.set(aiProvider, forKey: "aiProvider") } }
     var aiSetting: String {
         let p = aiProvider.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -96,6 +98,7 @@ final class Lab: ObservableObject {
         login = UserDefaults.standard.string(forKey: "login")
         autoDownload = UserDefaults.standard.object(forKey: "autoDownload") as? Bool ?? true
         aiOn = UserDefaults.standard.bool(forKey: "aiOn")
+        offline = UserDefaults.standard.bool(forKey: "offline")
         aiProvider = UserDefaults.standard.string(forKey: "aiProvider") ?? "claude"
         token = Keychain.load()
         conversions = Lab.loadSaved()
@@ -397,7 +400,7 @@ final class Lab: ObservableObject {
                 try? FileManager.default.removeItem(at: file)
             }
             update(id) { $0.phase = .starting; $0.percent = max($0.percent, 0.02); $0.detail = "Asking GitHub to start" }
-            let started = try await gh.start(apk: apk, name: name, ai: ai)
+            let started = try await gh.start(apk: apk, name: name, ai: ai, offline: offline)
             update(id) {
                 $0.runID = started.runID
                 $0.runNumber = started.runNumber

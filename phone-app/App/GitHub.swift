@@ -145,10 +145,13 @@ final class GitHub {
     /// Starts the apk-lab workflow. `apk` is a link, gh:owner/repo, fdroid:package, or a file in the inbox release.
     /// `ai` is the AI fill-in setting ("off", "claude", "openai:<model>"...); it is only sent when it's on, so labs
     /// whose apk-lab has no "ai" input still work.
-    func start(apk: String, name: String, ai: String = "off") async throws -> Started {
+    /// `offline` (sent only when on, for the same reason) makes the converted app run with no internet, as a phone in
+    /// airplane mode, so apps and games with an offline mode use it.
+    func start(apk: String, name: String, ai: String = "off", offline: Bool = false) async throws -> Started {
         let t0 = Date()
         var inputs: [String: Any] = ["apk": apk, "name": name, "go": "true"]
         if !ai.isEmpty && ai != "off" { inputs["ai"] = ai }
+        if offline { inputs["offline"] = "true" }
         let r = try await call("POST", "/repos/\(repo)/actions/workflows/\(GitHub.workflow)/dispatches",
                                json: ["ref": "main", "inputs": inputs, "return_run_details": true],
                                what: "starting the converter") as? [String: Any] ?? [:]

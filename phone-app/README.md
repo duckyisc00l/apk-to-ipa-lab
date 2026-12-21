@@ -11,6 +11,8 @@ downloads the finished IPA, the same calls `agent/apk2ipa.py` makes.
   (On My iPhone > APK Lab > IPAs), **Install with SideStore** or **Open in LiveContainer**.
 - **Opening files:** APK Lab is offered in Files and the share sheet for Android packages ("Open in APK Lab").
 - **Another lab:** Settings > Which lab takes `owner/repo` for your own copy.
+- **Offline:** Options (or Settings) > **Offline (no internet)** makes the converted app run as a phone in airplane
+  mode, so apps and games with an offline mode use it. Licence and sign-in checks still fail, as they would offline.
 
 Build: `.github/workflows/phone-app.yml` makes the unsigned IPA on a Mac runner and runs an end-to-end simulator
 check (sign in, send a real APK through the app, wait for the conversion, reopen the app, download the IPA). Each
