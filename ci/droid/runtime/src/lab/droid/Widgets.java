@@ -170,12 +170,20 @@ public final class Widgets {
         // several updates in a row (one per size, or a burst while playing) make one drawing
         Droid.be.post(new Runnable() { public void run() { flush(); } }, 300);
     }
+    private static int drawn;
+    /** one widget size per turn of the main thread, so drawing three sizes never holds up the app's own frames */
     private static void flush() {
-        List<Integer> ids;
-        synchronized (Widgets.class) { posted = false; ids = new ArrayList<Integer>(dirty); dirty.clear(); }
-        int n = 0;
-        for (int id : ids) if (draw(id)) n++;
-        if (n > 0 && reload != null) try { reload.run(); } catch (Throwable t) { Droid.log("droid: widget reload: " + t); }
+        int id;
+        synchronized (Widgets.class) {
+            Iterator<Integer> it = dirty.iterator();
+            if (!it.hasNext()) { posted = false; return; }
+            id = it.next(); it.remove();
+        }
+        if (draw(id)) drawn++;
+        boolean more; synchronized (Widgets.class) { more = !dirty.isEmpty(); if (!more) posted = false; }
+        if (more) { Droid.be.post(new Runnable() { public void run() { flush(); } }, 16); return; }
+        if (drawn > 0 && reload != null) try { reload.run(); } catch (Throwable t) { Droid.log("droid: widget reload: " + t); }
+        drawn = 0;
         List<int[]> waiting;
         synchronized (Widgets.class) { waiting = new ArrayList<int[]>(pendingClicks); pendingClicks.clear(); }
         for (int[] c : waiting) click(c[0], c[1]);

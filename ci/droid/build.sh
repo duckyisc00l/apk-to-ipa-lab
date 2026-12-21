@@ -525,6 +525,11 @@ X
   set +e
   t0=$(date +%s)
   sed "s|<!--lx-->|${SIMLX:+$LXLIBS}|" robovm.xml > robovm-sim.xml; sed "s|<!--lx-->|$LXLIBS|" robovm.xml > robovm-ipa.xml
+  # an app with extensions: the Simulator build carries the app group in the program (the Simulator reads it there)
+  if [ -n "$APPEX_KINDS" ]; then
+    python3 -I -c "import plistlib,sys; plistlib.dump({'com.apple.security.application-groups': ['group.' + sys.argv[2]]}, open(sys.argv[1], 'wb'))" Entitlements.plist "$BID"
+    sed -i.bak "s|<iosInfoPList>Info.plist.xml</iosInfoPList>|<iosInfoPList>Info.plist.xml</iosInfoPList><iosEntitlementsPList>Entitlements.plist</iosEntitlementsPList>|" robovm-sim.xml
+  fi
   [ -n "$LXLIBS" ] && ln -sfn arm64-simulator "$W/lx/current"
   if [ -n "${NOSIM:-}" ]; then   # no Mac (Linux, or Windows through WSL): there is no Simulator to build for
     rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"

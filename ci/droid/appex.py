@@ -278,7 +278,7 @@ def widget_source(res, m, app_label):
     return "".join(parts)
 
 
-def swiftc(sim, *args):
+def swiftc(sim, *args, ent=None):
     sdk = "iphonesimulator" if sim else "iphoneos"
     if sim:
         arch = "arm64" if os.uname().machine == "arm64" else "x86_64"
@@ -286,6 +286,8 @@ def swiftc(sim, *args):
     else:
         target = "arm64-apple-ios14.0"
     cmd = ["xcrun", "-sdk", sdk, "swiftc", "-target", target, "-O", *args]
+    if sim and ent:   # the Simulator reads entitlements (the app group) from the program itself, not from its signature
+        cmd += ["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__entitlements", "-Xlinker", ent]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         print("appex: swiftc failed: " + (r.stderr or r.stdout)[-1500:])
@@ -371,7 +373,10 @@ def add_widgets(app_dir, info, m, bid, res, label, sim):
         if os.path.exists(ext):
             shutil.rmtree(ext)
         os.makedirs(ext)
-        if not swiftc(sim, "-parse-as-library", "-application-extension", "-module-name", "LabWidgets", "-o", os.path.join(ext, "LabWidgets"), src):
+        ent = os.path.join(tmp, "ent.plist")
+        with open(ent, "wb") as f:
+            plistlib.dump(entitlements(bid), f)
+        if not swiftc(sim, "-parse-as-library", "-application-extension", "-module-name", "LabWidgets", "-o", os.path.join(ext, "LabWidgets"), src, ent=ent):
             shutil.rmtree(ext, ignore_errors=True); return []
         p = {k: info[k] for k in COPY if k in info and k != "UIAppFonts"}
         p.update({"CFBundleDisplayName": label, "CFBundleName": label, "CFBundleExecutable": "LabWidgets",
