@@ -1,0 +1,108 @@
+2026-12-21 22:34:01.452 HomeCheck[26422:72530] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-21 22:34:01.506 HomeCheck[26422:72605] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@f38fa20)
+2026-12-21 22:34:01.506 HomeCheck[26422:72605] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@f38f600)
+2026-12-21 22:34:01.606 HomeCheck[26422:72530] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-21 22:34:01.752 HomeCheck[26422:72605] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-21 22:34:01.753 HomeCheck[26422:72605] netcheck: KeyStore BKS ok (0 entries)
+2026-12-21 22:34:01.967 HomeCheck[26422:72530] droid: data in the app group group.com.duckyisc00l.homecheck
+2026-12-21 22:34:01.993 HomeCheck[26422:72530] droid: start lab.homecheck density 2.0 screen 750x1294
+2026-12-21 22:34:01.997 HomeCheck[26422:72530] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-21 22:34:02.020 HomeCheck[26422:72530] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-21 22:34:02.136 HomeCheck[26422:72530] perf: first text measure on the main thread 0 ms
+2026-12-21 22:34:02.181 HomeCheck[26422:72616] perf: warmed the main font in 202 ms (background, from main())
+2026-12-21 22:34:02.187 HomeCheck[26422:72530] perf: flat views 8, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-21 22:34:02.188 HomeCheck[26422:72530] perf: first frame 13045 ms after launch, 736 ms after main()
+2026-12-21 22:34:02.188 HomeCheck[26422:72530] perf: stall 70 ms = app code (taps, posts) 20 ms (inflating 4 ms, 1 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 65 ms (12 views), other 0 ms
+2026-12-21 22:34:02.323 HomeCheck[26422:72605] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-21 22:34:03.120 HomeCheck[26422:72530] perf: 2 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 70.7 ms, runtime work 3 us avg, 3 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 70.7 ms, work max 3 us
+2026-12-21 22:34:03.518 HomeCheck[26422:72530] droid: 1 widget provider(s) drawing their iPhone widgets
+2026-12-21 22:34:03.883 HomeCheck[26422:72530] droid: widget lab_homecheck_CountWidget-small drawn 340x340 px, 2 place(s) to tap, in 63 ms
+2026-12-21 22:34:03.886 HomeCheck[26422:72530] perf: stall 66 ms = app code (taps, posts) 63 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 2 ms
+2026-12-21 22:34:03.895 HomeCheck[26422:72627] perf: warmed 3 view classes in 1 ms (background)
+2026-12-21 22:34:03.943 HomeCheck[26422:72530] droid: widget lab_homecheck_CountWidget-medium drawn 728x340 px, 2 place(s) to tap, in 43 ms
+2026-12-21 22:34:04.021 HomeCheck[26422:72530] droid: widget lab_homecheck_CountWidget-large drawn 728x764 px, 2 place(s) to tap, in 61 ms
+2026-12-21 22:34:04.057 HomeCheck[26422:72530] perf: stall 99 ms = app code (taps, posts) 93 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 5 ms
+2026-12-21 22:34:04.526 HomeCheck[26422:72530] ax: check ok, 2 views hold painted text, 6 elements
+2026-12-21 22:34:05.080 HomeCheck[26422:72530] perf: text input warmed in 42 ms
+2026-12-21 22:34:05.086 HomeCheck[26422:72530] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-21 22:34:20.859 HomeCheck[26422:72623] perf: main thread busy 738 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:34:21.282 HomeCheck[26422:72623] perf: main thread busy 1476 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:34:22.240 HomeCheck[26422:72623] perf: main thread busy 2188 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:34:24.769 HomeCheck[26422:72623] perf: main thread busy 2945 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:34:25.360 HomeCheck[26422:72623] perf: main thread busy 5069 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:34:25.667 HomeCheck[26422:72623] perf: main thread busy 5866 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:34:25.861 HomeCheck[26422:72530] perf: stall 6060 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 6060 ms
+2026-12-21 22:34:26.257 HomeCheck[26422:72530] perf: stall 396 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 396 ms
+2026-12-21 22:34:26.464 HomeCheck[26422:72530] perf: stall 130 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 130 ms
+2026-12-21 22:34:27.704 HomeCheck[26422:72530] perf: stall 248 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 248 ms
+2026-12-21 22:34:28.810 HomeCheck[26422:72616] perf: warmed fallback fonts in 23627 ms (background), each ms: 22280 599 61 164 39 41 0 2 3 21 6 4 8 3 5 0 7 0
+2026-12-21 22:34:37.262 HomeCheck[26422:72530] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-21 22:34:37.907 HomeCheck[26422:72530] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-21 22:34:44.945 HomeCheck[26422:72530] perf: stall 93 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 93 ms
+2026-12-21 22:34:44.959 HomeCheck[26422:72530] perf: stall 85 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 85 ms
+2026-12-21 22:34:46.906 HomeCheck[26422:72530] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-21 22:35:19.219 HomeCheck[26422:72530] perf: stall 74 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 74 ms
+2026-12-21 22:35:22.158 HomeCheck[26422:72530] perf: stall 67 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 67 ms
+2026-12-21 22:35:26.807 HomeCheck[26422:72530] perf: stall 70 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 70 ms
+2026-12-21 22:35:27.358 HomeCheck[26422:72530] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-21 22:35:27.380 HomeCheck[26422:72530] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-21 22:35:27.705 HomeCheck[26422:72530] perf: stall 96 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 96 ms
+2026-12-21 22:35:28.070 HomeCheck[26422:72530] perf: stall 72 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 72 ms
+2026-12-21 22:35:36.271 HomeCheck[26422:72530] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-21 22:35:36.927 HomeCheck[26422:72530] perf: stall 72 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 72 ms
+2026-12-21 22:35:37.717 HomeCheck[26422:72530] perf: stall 110 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 110 ms
+2026-12-21 22:35:40.453 HomeCheck[26422:72530] perf: stall 77 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 77 ms
+2026-12-21 22:35:41.763 HomeCheck[26422:72530] droid: widget tap 10 place 1
+2026-12-21 22:35:41.830 HomeCheck[26422:72530] frames: display link silent, using timers at 60 Hz
+2026-12-21 22:35:41.919 HomeCheck[26422:72530] droid: widget tap 10 place 0
+2026-12-21 22:35:41.929 HomeCheck[26422:72530] perf: flat views 25, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-21 22:35:42.119 HomeCheck[26422:72530] droid: widget lab_homecheck_CountWidget-small drawn 340x340 px, 2 place(s) to tap, in 49 ms
+2026-12-21 22:35:42.126 HomeCheck[26422:72530] perf: stall 57 ms = app code (taps, posts) 50 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 6 ms
+2026-12-21 22:35:42.191 HomeCheck[26422:72530] droid: widget lab_homecheck_CountWidget-medium drawn 728x340 px, 2 place(s) to tap, in 54 ms
+2026-12-21 22:35:42.194 HomeCheck[26422:72530] perf: stall 58 ms = app code (taps, posts) 55 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 2 ms
+2026-12-21 22:35:42.194 HomeCheck[26422:72530] perf: 3 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 58.4 ms, runtime work 162 us avg, 322 us max | so far 2 s drawing, 113 stalls, 26 over 50 ms, longest 70.7 ms, work max 322 us
+2026-12-21 22:35:42.371 HomeCheck[26422:72530] droid: widget lab_homecheck_CountWidget-large drawn 728x764 px, 2 place(s) to tap, in 162 ms
+2026-12-21 22:35:42.375 HomeCheck[26422:72530] perf: stall 165 ms = app code (taps, posts) 162 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 2 ms
+2026-12-21 22:35:45.543 HomeCheck[26422:72530] ax: first ask from accessibility, 3 elements
+2026-12-21 22:35:47.851 HomeCheck[26422:72530] perf: stall 76 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 76 ms
+2026-12-21 22:35:58.386 HomeCheck[26422:72530] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-21 22:35:59.059 HomeCheck[26422:72530] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-21 22:36:11.318 HomeCheck[26422:72530] perf: stall 65 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 65 ms
+2026-12-21 22:36:15.039 HomeCheck[26422:72530] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-21 22:36:15.079 HomeCheck[26422:72530] perf: stall 88 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 88 ms
+2026-12-21 22:36:15.360 HomeCheck[26422:72530] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-21 22:36:16.785 HomeCheck[26422:72530] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-21 22:36:20.158 HomeCheck[26422:72530] perf: stall 89 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 89 ms
+2026-12-21 22:36:53.608 HomeCheck[26422:72623] perf: main thread busy 765 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:36:54.321 HomeCheck[26422:72623] perf: main thread busy 1491 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:36:54.419 HomeCheck[26422:72530] perf: stall 1590 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1590 ms
+2026-12-21 22:37:21.973 HomeCheck[26422:72623] perf: main thread busy 26924 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:37:21.974 HomeCheck[26422:72530] perf: stall 26938 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 26938 ms
+2026-12-21 22:37:32.063 HomeCheck[26422:72530] perf: stall 65 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 65 ms
+2026-12-21 22:42:42.919 HomeCheck[26422:72530] perf: stall 304136 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 304136 ms
+2026-12-21 22:42:42.923 HomeCheck[26422:72623] perf: main thread busy 304136 ms, at: AbstractStringBuilder.enlargeBuffer:94 < AbstractStringBuilder.append0:145 < StringBuilder.append:216 < IosPerf.check:117 < IosPerf.beat:95 < IosPerf.access$000:18 < IosPerf$1.run:28 < RunnableAsObjCBlockMarshaler.invoked:136 < UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-21 22:42:42.938 HomeCheck[26422:72530] droid: widget tap 10 place 0
+2026-12-21 22:42:42.964 HomeCheck[26422:72530] perf: flat views 42, turned real: children 3, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-21 22:42:43.919 HomeCheck[26422:72530] perf: 3 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 28.8 ms, runtime work 437 us avg, 873 us max | so far 3 s drawing, 206 stalls, 40 over 50 ms, longest 70.7 ms, work max 873 us
+2026-12-21 22:43:18.806 HomeCheck[26422:72530] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-21 22:43:35.121 HomeCheck[26422:72530] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 57 ms
+2026-12-21 22:43:58.106 HomeCheck[26422:72530] perf: stall 118 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 118 ms
+2026-12-21 22:43:58.176 HomeCheck[26422:72530] perf: stall 70 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 70 ms
+2026-12-21 22:45:20.883 HomeCheck[26422:72530] perf: stall 95 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 95 ms
+2026-12-21 22:45:22.041 HomeCheck[26422:72530] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-21 22:45:23.301 HomeCheck[26422:72530] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-21 22:45:25.515 HomeCheck[26422:72530] perf: stall 90 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 90 ms
+2026-12-21 22:45:27.360 HomeCheck[26422:72530] perf: stall 71 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 71 ms
+2026-12-21 22:45:30.725 HomeCheck[26422:72530] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-21 22:45:35.856 HomeCheck[26422:72530] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-21 22:45:43.495 HomeCheck[26422:72530] perf: stall 64 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 64 ms
+2026-12-21 22:45:43.518 HomeCheck[26422:72530] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-21 22:45:47.022 HomeCheck[26422:72530] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-21 22:45:50.726 HomeCheck[26422:72530] perf: stall 80 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 80 ms
+2026-12-21 22:45:51.155 HomeCheck[26422:72530] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-21 22:45:51.447 HomeCheck[26422:72530] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-21 22:45:54.797 HomeCheck[26422:72530] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-21 22:46:18.729 HomeCheck[26422:72530] perf: stall 65 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 65 ms
+2026-12-21 22:46:19.233 HomeCheck[26422:72530] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 57 ms
