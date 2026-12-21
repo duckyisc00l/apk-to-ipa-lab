@@ -161,6 +161,7 @@ for n in zi.namelist():
     zo.writestr(n, zi.read(n)); kept += n.endswith(".class")
 zo.close(); print(f"app classes: {kept} (dropped {dropped} that the runtime provides)")
 PY
+  ads_on && { python3 -I "$ROOT/ci/ads/cut.py" "$W/app-own.jar" "$W/rt-plain" 2>&1 | tee -a "$MD" || true; }
   # 3b. JNI methods whose library the runtime stands in for (lab.natives): Java bodies; System.loadLibrary skips those libraries
   java -cp "$ASM:$W/tools" NativeFix "$W/app-own.jar" "$W/rt-plain" "$W/app-own.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 4. Java library methods MobiVM's runtime lacks: point them at lab.Compat stand-ins (shared with the libGDX route)
