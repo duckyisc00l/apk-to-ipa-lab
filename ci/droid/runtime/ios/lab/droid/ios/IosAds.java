@@ -12,7 +12,11 @@ public final class IosAds implements AdsHost {
     /** tried at launch by lab.droid.Extensions */
     public static void install() {
         if (!(Droid.be instanceof IosBackend) || AdsHost.Holder.host != null) return;
-        if (!new java.io.File(Droid.be.bundleDir(), "lab-ads.properties").isFile()) return;
+        // build.sh adds kit=1 once Google's kit is linked in: without it the JNI functions aren't there
+        java.util.Properties p = new java.util.Properties();
+        try { java.io.FileInputStream in = new java.io.FileInputStream(new java.io.File(Droid.be.bundleDir(), "lab-ads.properties")); try { p.load(in); } finally { in.close(); } }
+        catch (java.io.IOException e) { return; }
+        if (!"1".equals(p.getProperty("kit"))) { Droid.log("droid-ads: Google's iPhone ads kit isn't linked into this build"); return; }
         AdsHost.Holder.host = new IosAds();
         if (System.nanoTime() == 42) ev(0, 0, null, 0, 0);   // keeps ev in the build: only the native side calls it
     }

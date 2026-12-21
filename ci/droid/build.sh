@@ -474,7 +474,7 @@ P
   fi
   if ads_on; then
     if bash "$ROOT/ci/ads/ios.sh" "$W/gma" > "$OUT/ads-ios.log" 2>&1 && [ -f "$W/gma/libs.xml" ]; then
-      tail -1 "$OUT/ads-ios.log" | tee -a "$MD"
+      tail -1 "$OUT/ads-ios.log" | tee -a "$MD"; echo "kit=1" >> "$B/res/droid/lab-ads.properties"
       ADSLIBS=$(tr -d '\n' < "$W/gma/libs.xml"); ADSFW=$(tr -d '\n' < "$W/gma/frameworks.xml"); ADSWEAK=$(tr -d '\n' < "$W/gma/weak.xml")
       [ -f "$W/gma/PrivacyInfo.xcprivacy" ] && [ ! -f "$B/res/PrivacyInfo.xcprivacy" ] && cp "$W/gma/PrivacyInfo.xcprivacy" "$B/res/"
       say "ads: Google's iPhone ads kit $(cat "$W/gma/version" 2>/dev/null) linked in"
