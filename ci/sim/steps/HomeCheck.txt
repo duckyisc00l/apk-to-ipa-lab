@@ -22,11 +22,19 @@ tapon Share
 wait 4
 shot share-sheet
 ui share-sheet
-trytap Save to Home Check
-wait 8
+# the sheet's app row is drawn by another process (no labels to find): Home Check is the third icon, at 58% 73%
+tap 58% 73%
+wait 10
 shot share-entry
+ui share-entry
 memory share
+extlog
 trytap Save
 wait 4
 shot after-share
+# the app shows what was shared (its main screen reads it on resume)
+open com.duckyisc00l.homecheck://lab-widget?id=10&n=0
+wait 4
+expect Shared:
+shot app-after-share
 extlog
