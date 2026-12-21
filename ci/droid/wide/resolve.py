@@ -5,7 +5,7 @@
 
 Only the maker's own site, F-Droid, IzzyOnDroid or the app's GitHub releases are asked. Nothing is downloaded here
 except small index files; the bench downloads each APK itself."""
-import fnmatch, io, json, os, re, subprocess, sys, time, urllib.parse, urllib.request, zipfile
+import fnmatch, io, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) apk-to-ipa-lab-survey"
 
@@ -133,7 +133,15 @@ def itch(rest):
     jar = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     op.addheaders = [("User-Agent", UA)]
-    page_html = op.open(base, timeout=60).read().decode("utf-8", "replace")
+    def fetch(req):   # itch.io answers 429 (too many requests) or 52x now and then: wait and ask again, a few times
+        for i in range(4):
+            try:
+                return op.open(req, timeout=60).read()
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 502, 503, 520, 521, 522, 524) or i == 3:
+                    raise RuntimeError(f"itch.io answered {e.code} for {getattr(req, 'full_url', req)}")
+                time.sleep(int(e.headers.get("Retry-After") or 0) or 20 * (i + 1))
+    page_html = fetch(base).decode("utf-8", "replace")
     tok = re.search(r'name="csrf_token"\s+value="([^"]+)"', page_html)
     ups = re.findall(r'data-upload_id="(\d+)".{0,1500}?class="name"[^>]*title="([^"]+)"', page_html, re.S)
     if not ups:
@@ -145,7 +153,7 @@ def itch(rest):
     data = urllib.parse.urlencode({"csrf_token": tok.group(1) if tok else ""}).encode()
     req = urllib.request.Request(f"{base}/file/{uid}?source=view_game&as_props=1&after_download_lightbox=true", data=data,
                                  headers={"X-Requested-With": "XMLHttpRequest", "Referer": base})
-    j = json.loads(op.open(req, timeout=60).read())
+    j = json.loads(fetch(req))
     if not j.get("url", "").startswith("https://"):
         raise RuntimeError(f"itch.io gave no download link for {name}: {str(j)[:200]}")
     print(f"itch.io: {name} (upload {uid}) from {base}", file=sys.stderr)
