@@ -419,13 +419,39 @@ final class INode extends Node {
 
     private INode fwd;   // the ancestor that took a gesture this view turned down
 
+    private static final java.util.List<INode> DECLINED = new java.util.ArrayList<INode>();
+    private static int beganDepth;
     void began(NSSet<UITouch> touches) {
+        if (beganDepth == 0) DECLINED.clear();
+        beganDepth++;
+        try { began0(touches); } finally { beganDepth--; }
+    }
+    /** the view under this one at the touch (a drawing overlay that turned the touch down, over the keys of a keyboard):
+     *  as Android offers a touch to the views below before the parent */
+    private INode below(NSSet<UITouch> touches) {
+        UIWindow w = view.getWindow(); if (w == null) return null;
+        DECLINED.add(this);
+        for (INode d : DECLINED) d.view.setUserInteractionEnabled(false);
+        UIView h;
+        try { h = w.hitTest(touches.getValues().iterator().next().getLocationInView(w), null); }
+        finally { for (INode d : DECLINED) d.view.setUserInteractionEnabled(true); }
+        for (UIView v = h; v != null; v = v.getSuperview()) {
+            INode n = v instanceof Paint ? ((Paint) v).n : v instanceof Scroll ? ((Scroll) v).n : null;
+            if (n == null) continue;
+            for (Node a = parent; a != null; a = a.parent) if (a == n) return null;   // an ancestor: the parents' turn, below
+            return n.wantsTouches() && n.enabled && !DECLINED.contains(n) ? n : null;
+        }
+        return null;
+    }
+    private void began0(NSSet<UITouch> touches) {
         fwd = null;
         if (!enabled) return;
         float[] p = loc(touches);
         boolean took = sink != null && sink.touch(0, p[0], p[1]);
         if (Droid.perf) Droid.log("perf: touch on " + (owner == null ? "?" : owner.getClass().getName()) + (sink == null ? ", which has no touch handler" : took ? ", which took it" : ", which turned it down"));
         if (sink != null && !took && onTap == null && onLong == null && !isToggle() && !kind.equals("seek") && !lazyEdit()) {
+            INode under = below(touches);
+            if (under != null) { fwd = under; under.began(touches); return; }
             // Android: a view that doesn't take the press passes it to its parent (a progress ring over a button, say)
             for (Node a = parent; a != null; a = a.parent) {
                 INode n = (INode) a;

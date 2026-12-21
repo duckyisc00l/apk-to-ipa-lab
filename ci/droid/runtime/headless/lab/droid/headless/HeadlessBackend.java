@@ -165,10 +165,21 @@ public final class HeadlessBackend implements Backend {
      *  it reaches the topmost touch-handling view under the point, at the point's own place in that view */
     public boolean tapXY(float X, float Y) {
         if (root == null) return false;
-        Object[] hit = new Object[3]; hitAt(root, 0, 0, X, Y, hit);
-        if (hit[0] == null) return false;
-        HNode n = (HNode) hit[0]; float lx = (Float) hit[1], ly = (Float) hit[2];
-        n.sink.touch(0, lx, ly); run(60); n.sink.touch(1, lx, ly); return true;
+        // every touch handler under the point, topmost first: one that turns the touch down passes it to the next, as on Android
+        List<Object[]> hits = new ArrayList<Object[]>(); hitAll(root, 0, 0, X, Y, hits);
+        if (hits.isEmpty()) return false;
+        for (int i = hits.size() - 1; i >= 0; i--) {
+            HNode n = (HNode) hits.get(i)[0]; float lx = (Float) hits.get(i)[1], ly = (Float) hits.get(i)[2];
+            if (n.sink.touch(0, lx, ly) || i == 0) { run(60); n.sink.touch(1, lx, ly); return true; }
+        }
+        return false;
+    }
+    private static void hitAll(HNode n, float ox, float oy, float X, float Y, List<Object[]> hits) {
+        if (!n.visible) return;
+        float ax = ox + n.x, ay = oy + n.y;
+        if (X < ax || Y < ay || X >= ax + n.w || Y >= ay + n.h) return;
+        if (n.sink != null && n.enabled) hits.add(new Object[] { n, X - ax, Y - ay });
+        for (HNode k : n.children()) hitAll(k, ax - n.sx, ay - n.sy, X, Y, hits);
     }
     private static void hitAt(HNode n, float ox, float oy, float X, float Y, Object[] hit) {
         if (!n.visible) return;
