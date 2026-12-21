@@ -551,7 +551,10 @@ X
   # minutes (robovm-progress-WHICH.txt) show how a long build is going
   if [ -z "${JVM_MX:-}" ]; then
     mem=$(sysctl -n hw.memsize 2>/dev/null || awk '/MemTotal/ {print $2 * 1024}' /proc/meminfo 2>/dev/null || echo 0)
-    mx=$(( mem * 6 / 10 / 1048576 )); [ "$mx" -lt 2048 ] && mx=2048; export JVM_MX="${mx}m"
+    # but on a 7 GB Apple-chip runner that left too little beside the Simulator and the linker: twice (LibreOffice
+    # Viewer, Capybara Adventure, Dec 16 and 21) the runner was killed mid-build with nothing saved, so 45% there
+    pct=60; [ "$mem" -lt 10737418240 ] && pct=45
+    mx=$(( mem * pct / 100 / 1048576 )); [ "$mx" -lt 2048 ] && mx=2048; export JVM_MX="${mx}m"
   fi
   say "MobiVM heap: $JVM_MX"
   rvm_timed() {
