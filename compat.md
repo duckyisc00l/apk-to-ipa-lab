@@ -1,0 +1,28 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 252 calls, 24 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x54
+- fixed  java/lang/Boolean.hashCode(Z)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x33
+- fixed  java/lang/Math.addExact(II)I  x2
+- fixed  java/lang/Math.addExact(JJ)J  x2
+- fixed  java/lang/Math.toIntExact(J)I  x2
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x105
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x11
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x3
+- fixed  java/util/Comparator.comparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.naturalOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reverseOrder()Ljava/util/Comparator;  x10
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x4
+- fixed  java/util/Comparator.thenComparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.thenComparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x3
+- fixed  java/util/concurrent/atomic/AtomicReference.getAndUpdate(Llab/j8/function/UnaryOperator;)Ljava/lang/Object;  x1
+- class not in rt  javax/microedition/khronos/egl/EGL10  x12
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x1
