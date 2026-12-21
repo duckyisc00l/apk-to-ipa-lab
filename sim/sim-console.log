@@ -1,0 +1,145 @@
+2026-12-21 18:06:05.367 AdsCheck[18334:54812] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-21 18:06:05.798 AdsCheck[18334:54999] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@19b70a20)
+2026-12-21 18:06:05.803 AdsCheck[18334:54999] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@19b70600)
+2026-12-21 18:06:05.808 AdsCheck[18334:54812] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-21 18:06:06.113 AdsCheck[18334:54999] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-21 18:06:06.113 AdsCheck[18334:54999] netcheck: KeyStore BKS ok (0 entries)
+2026-12-21 18:06:06.148 AdsCheck[18334:54812] droid: start lab.adscheck density 2.0 screen 750x1294
+2026-12-21 18:06:06.153 AdsCheck[18334:54812] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-21 18:06:06.176 AdsCheck[18334:54812] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-21 18:06:06.185 AdsCheck[18334:54812] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-21 18:06:06.494 AdsCheck[18334:54812] perf: slow draw 164 ms in android.widget.FrameLayout#ffffffff 0x0
+2026-12-21 18:06:06.682 AdsCheck[18334:54812] perf: first text measure on the main thread 0 ms
+2026-12-21 18:06:06.690 AdsCheck[18334:55008] perf: warmed the main font in 122 ms (background, from main())
+2026-12-21 18:06:06.843 AdsCheck[18334:54999] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-21 18:06:07.290 AdsCheck[18334:54812] perf: flat views 6, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-21 18:06:07.290 AdsCheck[18334:54812] perf: first frame 11392 ms after launch, 1935 ms after main()
+2026-12-21 18:06:07.290 AdsCheck[18334:54812] perf: stall 635 ms = app code (taps, posts) 29 ms (inflating 12 ms, 1 layouts), frame pass 0 ms (measure+layout 2 ms), drawing 180 ms (8 views), other 425 ms
+2026-12-21 18:06:07.298 AdsCheck[18334:54812] frames: display link silent, using timers at 60 Hz
+2026-12-21 18:06:07.655 AdsCheck[18334:54812] perf: 2 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 635.5 ms, runtime work 6 us avg, 6 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 635.5 ms, work max 6 us
+2026-12-21 18:06:08.526 AdsCheck[18334:55026] perf: main thread busy 730 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-21 18:06:09.045 AdsCheck[18334:54812] perf: stall 1281 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1281 ms
+2026-12-21 18:06:09.075 AdsCheck[18334:54812] ax: check ok, 1 views hold painted text, 5 elements
+2026-12-21 18:06:09.076 AdsCheck[18334:54812] I/adscheck: consent status 1, can request ads true
+2026-12-21 18:06:09.077 AdsCheck[18334:54812] droid-gms: ads: no iPhone ad codes were given to the converter, so Google's test ads show (they earn nothing)
+2026-12-21 18:06:09.077 AdsCheck[18334:54812] droid-ads: starting Google's iPhone ads kit (app ca-app-pub-3940256099942544~1458002511)
+2026-12-21 18:06:09.293 AdsCheck[18334:54812] perf: stall 169 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 169 ms
+2026-12-21 18:06:09.330 AdsCheck[18334:54812] perf: text input warmed in 36 ms
+2026-12-21 18:06:09.527 AdsCheck[18334:54812] perf: stall 125 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 125 ms
+2026-12-21 18:06:12.053 AdsCheck[18334:55054] perf: warmed 16 view classes in 404 ms (background)
+2026-12-21 18:06:12.825 AdsCheck[18334:55026] perf: main thread busy 712 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-21 18:06:13.059 AdsCheck[18334:54812] perf: stall 946 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 946 ms
+2026-12-21 18:06:13.906 AdsCheck[18334:55026] perf: main thread busy 764 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-21 18:06:14.265 AdsCheck[18334:55008] perf: warmed fallback fonts in 4566 ms (background), each ms: 2453 92 22 12 831 508 0 2 1 95 8 4 81 53 7 0 11 0
+2026-12-21 18:06:14.539 AdsCheck[18334:54812] perf: stall 1398 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1398 ms
+2026-12-21 18:06:15.984 AdsCheck[18334:54812] perf: stall 216 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 216 ms
+2026-12-21 18:06:16.596 AdsCheck[18334:54812] droid-ads: iPhone ads kit started
+2026-12-21 18:06:16.597 AdsCheck[18334:54812] I/adscheck: ads ready: [com.google.android.gms.ads.MobileAds]
+2026-12-21 18:06:16.597 AdsCheck[18334:54812] droid-ads: banner ca-app-pub-3940256099942544/6300978111 -> ca-app-pub-3940256099942544/2934735716 (320x50_mb, 320.0x50.0)
+2026-12-21 18:06:16.599 AdsCheck[18334:54812] droid-ads: interstitial ca-app-pub-3940256099942544/1033173712 -> ca-app-pub-3940256099942544/4411468910
+2026-12-21 18:06:16.601 AdsCheck[18334:54812] droid-ads: rewarded ca-app-pub-3940256099942544/5224354917 -> ca-app-pub-3940256099942544/1712485313
+2026-12-21 18:06:16.778 AdsCheck[18334:54812] perf: stall 162 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 162 ms
+2026-12-21 18:06:27.507 AdsCheck[18334:54812] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-21 18:06:27.552 AdsCheck[18334:54812] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-21 18:06:27.967 AdsCheck[18334:54812] perf: stall 67 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 67 ms
+2026-12-21 18:06:27.974 AdsCheck[18334:54812] perf: stall 66 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 66 ms
+2026-12-21 18:06:28.494 AdsCheck[18334:54812] perf: stall 345 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 345 ms
+2026-12-21 18:06:28.580 AdsCheck[18334:54812] droid-ads: banner loaded (320x50)
+2026-12-21 18:06:28.580 AdsCheck[18334:54812] I/adscheck: Banner loaded
+2026-12-21 18:06:28.616 AdsCheck[18334:54812] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 55 ms
+2026-12-21 18:06:28.647 AdsCheck[18334:54812] perf: flat views 6, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 1
+2026-12-21 18:06:28.655 AdsCheck[18334:54812] I/adscheck: banner impression
+2026-12-21 18:06:28.657 AdsCheck[18334:54812] droid-ads: interstitial loaded
+2026-12-21 18:06:28.657 AdsCheck[18334:54812] I/adscheck: interstitial loaded
+2026-12-21 18:06:29.631 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 39.2 ms, runtime work 396 us avg, 396 us max | so far 2 s drawing, 45 stalls, 14 over 50 ms, longest 635.5 ms, work max 396 us
+2026-12-21 18:06:29.771 AdsCheck[18334:54812] perf: stall 84 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 84 ms
+2026-12-21 18:06:30.462 AdsCheck[18334:54812] perf: stall 92 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 92 ms
+2026-12-21 18:06:31.645 AdsCheck[18334:54812] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-21 18:06:31.803 AdsCheck[18334:54812] droid-ads: rewarded loaded
+2026-12-21 18:06:31.805 AdsCheck[18334:54812] I/adscheck: rewarded loaded
+2026-12-21 18:06:41.886 AdsCheck[18334:54812] perf: stall 87 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 87 ms
+2026-12-21 18:06:48.545 AdsCheck[18334:54812] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-21 18:06:56.932 AdsCheck[18334:54812] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-21 18:07:47.107 AdsCheck[18334:54812] perf: stall 79 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 79 ms
+2026-12-21 18:07:47.331 AdsCheck[18334:54812] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-21 18:07:47.434 AdsCheck[18334:54812] perf: stall 66 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 66 ms
+2026-12-21 18:07:49.028 AdsCheck[18334:54812] I/adscheck: banner refreshed
+2026-12-21 18:07:49.036 AdsCheck[18334:54812] I/adscheck: banner impression
+2026-12-21 18:07:49.877 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 22.6 ms, runtime work 603 us avg, 603 us max | so far 3 s drawing, 138 stalls, 23 over 50 ms, longest 635.5 ms, work max 603 us
+2026-12-21 18:07:50.130 AdsCheck[18334:54812] perf: stall 94 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 94 ms
+2026-12-21 18:08:43.210 AdsCheck[18334:54812] perf: stall 80 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 80 ms
+2026-12-21 18:08:44.488 AdsCheck[18334:54812] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-21 18:08:44.785 AdsCheck[18334:54812] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-21 18:08:50.155 AdsCheck[18334:54812] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-21 18:08:51.744 AdsCheck[18334:54812] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-21 18:08:56.886 AdsCheck[18334:54812] perf: stall 123 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 123 ms
+2026-12-21 18:08:57.180 AdsCheck[18334:54812] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-21 18:08:58.292 AdsCheck[18334:54812] perf: stall 83 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 83 ms
+2026-12-21 18:09:00.692 AdsCheck[18334:54812] I/adscheck: banner refreshed
+2026-12-21 18:09:00.858 AdsCheck[18334:54812] perf: stall 208 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 208 ms
+2026-12-21 18:09:00.866 AdsCheck[18334:54812] I/adscheck: banner impression
+2026-12-21 18:09:00.952 AdsCheck[18334:54812] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-21 18:09:01.026 AdsCheck[18334:54812] perf: stall 74 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 74 ms
+2026-12-21 18:09:01.067 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 4 over 16.7 ms, 3 over 50 ms, longest 208.6 ms, runtime work 499 us avg, 499 us max | so far 4 s drawing, 178 stalls, 35 over 50 ms, longest 635.5 ms, work max 603 us
+2026-12-21 18:09:08.602 AdsCheck[18334:54812] perf: stall 102 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 102 ms
+2026-12-21 18:09:09.378 AdsCheck[18334:54812] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-21 18:09:15.169 AdsCheck[18334:54812] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-21 18:09:19.176 AdsCheck[18334:54812] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-21 18:09:24.151 AdsCheck[18334:54812] perf: stall 97 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 97 ms
+2026-12-21 18:09:31.865 AdsCheck[18334:55026] perf: main thread busy 982 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-21 18:09:31.973 AdsCheck[18334:54812] perf: stall 1092 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1092 ms
+2026-12-21 18:09:32.755 AdsCheck[18334:55026] perf: main thread busy 766 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-21 18:09:32.905 AdsCheck[18334:54812] perf: stall 930 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 930 ms
+2026-12-21 18:09:32.975 AdsCheck[18334:54812] perf: stall 70 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 70 ms
+2026-12-21 18:09:33.262 AdsCheck[18334:54812] perf: stall 251 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 251 ms
+2026-12-21 18:09:34.267 AdsCheck[18334:54812] perf: stall 130 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 130 ms
+2026-12-21 18:09:36.998 AdsCheck[18334:55026] perf: main thread busy 899 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-21 18:09:37.064 AdsCheck[18334:54812] perf: stall 1715 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1715 ms
+2026-12-21 18:09:39.248 AdsCheck[18334:54812] perf: stall 123 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 123 ms
+2026-12-21 18:09:41.209 AdsCheck[18334:54812] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-21 18:09:42.607 AdsCheck[18334:54812] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-21 18:10:06.566 AdsCheck[18334:54812] perf: stall 72 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 72 ms
+2026-12-21 18:10:11.812 AdsCheck[18334:54812] perf: stall 85 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 85 ms
+2026-12-21 18:10:13.972 AdsCheck[18334:54812] perf: stall 200 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 200 ms
+2026-12-21 18:10:14.044 AdsCheck[18334:54812] perf: stall 72 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 72 ms
+2026-12-21 18:10:14.262 AdsCheck[18334:54812] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-21 18:10:14.580 AdsCheck[18334:54812] I/adscheck: banner refreshed
+2026-12-21 18:10:14.582 AdsCheck[18334:54812] perf: stall 116 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 116 ms
+2026-12-21 18:10:14.637 AdsCheck[18334:54812] I/adscheck: banner impression
+2026-12-21 18:10:15.265 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 116.8 ms, runtime work 706 us avg, 706 us max | so far 5 s drawing, 279 stalls, 55 over 50 ms, longest 635.5 ms, work max 706 us
+2026-12-21 18:10:15.855 AdsCheck[18334:54812] perf: stall 86 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 86 ms
+2026-12-21 18:10:19.378 AdsCheck[18334:54812] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-21 18:10:20.774 AdsCheck[18334:54812] perf: stall 143 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 143 ms
+2026-12-21 18:10:20.943 AdsCheck[18334:54812] perf: stall 75 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 75 ms
+2026-12-21 18:10:21.029 AdsCheck[18334:54812] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-21 18:10:21.408 AdsCheck[18334:54812] ax: first ask from accessibility, 6 elements
+2026-12-21 18:10:29.261 AdsCheck[18334:54812] perf: touch on android.widget.Button, which has no touch handler
+2026-12-21 18:10:29.272 AdsCheck[18334:54812] I/adscheck: interstitial showing
+2026-12-21 18:10:29.295 AdsCheck[18334:54812] droid: content frame 0,0 375x667 of 375x667 points
+2026-12-21 18:10:29.604 AdsCheck[18334:54812] perf: tap redrew nothing in the runtime within 300 ms (Interstitial: a native control, or nothing to change)
+2026-12-21 18:10:58.191 AdsCheck[18334:55026] perf: main thread busy 725 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-21 18:10:59.144 AdsCheck[18334:54812] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-21 18:10:59.667 AdsCheck[18334:54812] I/adscheck: Interstitial closed
+2026-12-21 18:10:59.669 AdsCheck[18334:54812] droid-ads: interstitial ca-app-pub-3940256099942544/1033173712 -> ca-app-pub-3940256099942544/4411468910
+2026-12-21 18:10:59.960 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 5 over 16.7 ms, 4 over 50 ms, longest 286.0 ms, runtime work 178 us avg, 178 us max | so far 6 s drawing, 337 stalls, 76 over 50 ms, longest 635.5 ms, work max 706 us
+2026-12-21 18:11:03.201 AdsCheck[18334:54812] droid-ads: interstitial loaded
+2026-12-21 18:11:03.202 AdsCheck[18334:54812] I/adscheck: interstitial loaded
+2026-12-21 18:11:37.705 AdsCheck[18334:54812] perf: touch on android.widget.Button, which has no touch handler
+2026-12-21 18:11:37.720 AdsCheck[18334:54812] droid: content frame 0,0 375x667 of 375x667 points
+2026-12-21 18:11:38.020 AdsCheck[18334:54812] perf: tap redrew nothing in the runtime within 300 ms (Rewarded: a native control, or nothing to change)
+2026-12-21 18:11:43.502 AdsCheck[18334:54812] I/adscheck: reward 10 coins
+2026-12-21 18:11:44.085 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.4 ms, runtime work 186 us avg, 186 us max | so far 7 s drawing, 372 stalls, 80 over 50 ms, longest 635.5 ms, work max 706 us
+2026-12-21 18:12:42.838 AdsCheck[18334:54812] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-21 18:12:43.399 AdsCheck[18334:54812] I/adscheck: Rewarded closed
+2026-12-21 18:12:43.401 AdsCheck[18334:54812] droid-ads: rewarded ca-app-pub-3940256099942544/5224354917 -> ca-app-pub-3940256099942544/1712485313
+2026-12-21 18:12:44.238 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 6 over 16.7 ms, 4 over 50 ms, longest 243.8 ms, runtime work 61 us avg, 61 us max | so far 8 s drawing, 394 stalls, 88 over 50 ms, longest 635.5 ms, work max 706 us
+2026-12-21 18:12:45.798 AdsCheck[18334:54812] droid-ads: rewarded loaded
+2026-12-21 18:12:45.799 AdsCheck[18334:54812] I/adscheck: rewarded loaded
+2026-12-21 18:13:02.035 AdsCheck[18334:54812] I/adscheck: banner refreshed
+2026-12-21 18:13:02.039 AdsCheck[18334:54812] I/adscheck: banner impression
+2026-12-21 18:13:02.280 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.7 ms, runtime work 104 us avg, 104 us max | so far 9 s drawing, 398 stalls, 88 over 50 ms, longest 635.5 ms, work max 706 us
+2026-12-21 18:14:16.974 AdsCheck[18334:54812] I/adscheck: banner refreshed
+2026-12-21 18:14:16.986 AdsCheck[18334:54812] I/adscheck: banner impression
+2026-12-21 18:14:17.479 AdsCheck[18334:54812] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 23.4 ms, runtime work 86 us avg, 86 us max | so far 10 s drawing, 405 stalls, 89 over 50 ms, longest 635.5 ms, work max 706 us

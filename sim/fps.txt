@@ -1,0 +1,32 @@
+-rw-r--r--@ 1 runner  staff  3031168 Dec 21 18:12 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/sim/sim-steps.mov
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+second 5: 1 new frames
+second 19: 1 new frames
+second 34: 4 new frames
+second 35: 11 new frames
+second 36: 3 new frames
+second 37: 1 new frames
+second 38: 7 new frames
+second 39: 2 new frames
+second 63: 4 new frames
+second 64: 7 new frames
+second 65: 1 new frames
+second 102: 16 new frames
+second 103: 18 new frames
+second 104: 26 new frames
+second 105: 25 new frames
+second 106: 23 new frames
+second 107: 16 new frames
+second 108: 5 new frames
+second 109: 1 new frames
+second 110: 2 new frames
+second 167: 2 new frames
+second 168: 1 new frames
+fps: median 11, p10 4, best 26 over 13 seconds of motion (354 frames decoded)
+fps.swift exit 0
