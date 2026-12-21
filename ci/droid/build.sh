@@ -210,6 +210,14 @@ PY2
   # 6. bytecode check: methods the JVM's reference map (garbage collection) would reject; the bench runs unverified
   asmx; { [ -f "$W/tools/Verify.class" ] && [ "$W/tools/Verify.class" -nt "$HERE/Verify.java" ]; } || jc -cp "$ASMX" -d "$W/tools" "$HERE/Verify.java"
   java -cp "$ASMX:$W/tools" Verify "$W/app.jar" "$OUT/verify.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD" || true
+  # 7. the app's native code (lib/arm64-v8a/*.so) translated and assembled here, on Linux, where there is memory to
+  # spare: a Unity game's 60 MB il2cpp took 3 GB to assemble, more than a 7 GB Apple-chip Mac can give beside MobiVM
+  # (Dec 21). The Mac (ci/natives/lx/robovm.sh) then compiles only the small shim and links.
+  if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1 && command -v clang > /dev/null; then
+    if LX_JAR="$W/app.jar" LX_ASSEMBLE_ONLY=1 "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so > "$W/lx-prep.log" 2>&1; then
+      say "lx: translated and assembled on Linux ($(du -sh "$W/lx" | cut -f1) for both iPhone and Simulator)"
+    else say "lx: assembling on Linux failed (the Mac tries again): $(tail -2 "$W/lx-prep.log" | tr '\n' ' ' | cut -c1-300)"; rm -rf "$W/lx"; fi
+  fi
 }
 
 headless() {

@@ -30,7 +30,9 @@ def page(x):
 def objdump_tool():
     """an LLVM objdump (Linux: llvm-objdump; Mac: objdump or xcrun objdump), or None"""
     import shutil, subprocess
-    for cmd in (["llvm-objdump"], ["objdump"], ["xcrun", "objdump"]):
+    import glob
+    versioned = sorted(glob.glob("/usr/bin/llvm-objdump-*") + glob.glob("/usr/lib/llvm-*/bin/llvm-objdump"), reverse=True)
+    for cmd in [["llvm-objdump"]] + [[v] for v in versioned] + [["objdump"], ["xcrun", "objdump"]]:
         if not shutil.which(cmd[0]):
             continue
         try:
