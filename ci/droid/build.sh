@@ -54,7 +54,7 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 }
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
-  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java"
+  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TailFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java" "$HERE/TailFix.java"
 }
 fills() {   # the AI fill-in classes (aifill.py), when this build has them: before autostub, which delegates to them
   [ -d "$W/fill/classes/lab" ] || return 0

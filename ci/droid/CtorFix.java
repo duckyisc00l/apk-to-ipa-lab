@@ -130,6 +130,12 @@ public class CtorFix {
             if (!f.getKey().endsWith(".class")) continue;
             try { f.setValue(TypeFix.fix(f.getValue())); } catch (Throwable t) { TypeFix.report.add(f.getKey() + ": " + t); }
         }
+        // a shared "return this slot" tail where many kinds of object meet: each path gets its own copy (see TailFix)
+        for (Map.Entry<String, byte[]> f : files.entrySet()) {
+            if (!f.getKey().endsWith(".class")) continue;
+            try { f.setValue(TailFix.fix(f.getValue())); } catch (Throwable t) { TypeFix.report.add(f.getKey() + " (tail copies): " + t); }
+        }
+        if (TailFix.copies > 0) System.out.println("ctorfix: " + TailFix.copies + " shared return tails copied onto their paths in " + TailFix.methods + " methods");
         System.out.println("ctorfix: " + TypeFix.fixed + " methods with mixed-up value kinds repaired, " + TypeFix.stackFixed + " with too small a max stack, " + TypeFix.arraysSplit + " new arrays given a slot of their own" + (TypeFix.failed > 0 ? ", " + TypeFix.failed + " still rejected" : ""));
         for (String r : TypeFix.report) System.out.println("ctorfix:   " + r);
         // dex keeps no InnerClasses access, so a public nested class can come back package-private; ART lets other
