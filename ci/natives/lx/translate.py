@@ -54,12 +54,17 @@ def x18_uses(path, ranges):
     tool = objdump_tool()
     if not tool:
         return None
+    # read the disassembly as it comes, line by line: kept whole, a 60 MB library's (Unity's il2cpp) took about 3 GB
+    # and LibreOffice's 181 MB one about 9, which starved a 7 GB Apple-chip runner until it dropped off (Dec 21)
+    res = []
     try:
-        out = subprocess.run(tool + ["-d", "--no-show-raw-insn", path], capture_output=True, text=True, timeout=1800).stdout
+        proc = subprocess.Popen(tool + ["-d", "--no-show-raw-insn", path], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                text=True, bufsize=1 << 20)
     except Exception:
         return None
-    res = []
-    for line in out.splitlines():
+    for line in proc.stdout:
+        if "18" not in line:
+            continue
         m = re.match(r"\s*([0-9a-f]+):\s+([a-z][\w.]*)\s*(.*)$", line)
         if not m:
             continue
@@ -69,6 +74,11 @@ def x18_uses(path, ranges):
         a = int(m.group(1), 16)
         if any(lo <= a < hi for lo, hi in ranges):
             res.append((a, m.group(2), ops))
+    try:
+        proc.wait(timeout=1800)
+    except Exception:
+        proc.kill()
+        return None
     return res
 
 
