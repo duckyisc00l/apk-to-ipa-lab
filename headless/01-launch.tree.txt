@@ -1,0 +1,25 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#ffa8a8a8
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+        image ImageView [0,0 2289x1170] bg=#ffa8a8a8 drawn
+  view FrameLayout [0,0 2289x1170] bg=#52000000
+    view  [394,246 1500x677] bg=#ffffffff
+      view LinearLayout [0,0 1500x677]
+        view FrameLayout [0,0 1500x677]
+          view LinearLayout [0,0 1500x677]
+            label TextView [0,60 1500x107] "SDL Error"
+            scroll ScrollView [0,167 1500x318]
+              label TextView [0,0 1500x318] "An error occurred while trying to start the application. Please try again and/or reinstall.\n\nError: no SDL2 in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"
+            view LinearLayout [0,485 1500x168]
+              button Button [1284,24 192x144] "EXIT"
+
+# drawn (screen position and size)
+image [852,293 585x585]
+text 'SDL Error' [466,302 258x60]
+text 'An error occurred while trying' [466,410 1355x48]
+text 'again and/or reinstall.' [466,466 467x48]
+text '' [466,522 0x48]
+text 'Error: no SDL2 in java.library' [466,578 715x48]
+text '/usr/java/packages/lib:/usr/li' [466,635 1094x48]
+text 'EXIT' [1730,799 89x42]
