@@ -101,6 +101,7 @@ final class KeyboardVC {
             StringBuilder b = new StringBuilder();
             walk(getView(), 0, b, new int[] { 0 });
             Droid.log("droid: keyboard look " + when + ": " + b);
+            Droid.log("droid: keyboard views " + when + ": " + lab.droid.DrawCount.tree(Droid.screen, 0));
             final UIView v = getView(); final double w = v.getBounds().getWidth(), h = v.getBounds().getHeight();
             if (w <= 0 || h <= 0) return;
             UIGraphicsImageRendererFormat f = UIGraphicsImageRendererFormat.preferredFormat();

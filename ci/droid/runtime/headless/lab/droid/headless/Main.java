@@ -60,7 +60,7 @@ public final class Main {
         // a keyboard app's test starts with "ime": its keyboard over a text field instead of its launcher screen
         boolean ime = !steps.isEmpty() && steps.get(0).equals("ime");
         if (ime) steps.remove(0);
-        try { if (ime) BenchIme.start(be); else Droid.start(be); be.run(300); }
+        try { if (ime) BenchIme.start(be); else Droid.start(be); be.run(300); if (ime) System.out.println("keyboard views:" + lab.droid.DrawCount.tree(Droid.screen, 0)); }
         catch (Throwable t) { StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw)); md.append("## start failed\n```\n").append(sw).append("```\n"); ok = false; }
         for (String s : steps) {
             if (!ok && !s.startsWith("shot") && !s.startsWith("dump")) break;
