@@ -68,6 +68,8 @@ final class KeyboardVC {
             Ime.startInput(editorInfo(), false);
             Droid.layoutNow();
             Droid.log("perf: keyboard shown " + (System.nanoTime() - shownAt) / 1000000 + " ms after it was asked for");
+            // start-up's garbage (the app's resources read, its views made) goes before iOS counts the keyboard's memory
+            be.post(new Runnable() { public void run() { System.gc(); } }, 1500);
         } catch (Throwable t) { Droid.report("keyboard start", t); }
     }
 

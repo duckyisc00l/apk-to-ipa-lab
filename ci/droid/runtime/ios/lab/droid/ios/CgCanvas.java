@@ -191,6 +191,8 @@ final class CgCanvas implements NCanvas {
                 for (boolean bold : new boolean[] { false, true }) new NSAttributedString("Ag 0123", attrs(14 * density, bold ? lab.droid.Fonts.BOLD : 0, 0xFF000000, density)).getSize();
             } catch (Throwable e) { return; }
             final long mainFontMs = (System.nanoTime() - tb) / 1000000;
+            // an extension (a keyboard: about 70 MB before iOS stops it) loads other scripts' fonts only when its text needs them
+            if (Ext.inExtension()) return;
             // the other scripts' fonts (CJK, Arabic, emoji: tens of MB) only once the first screen is laid out, and a few
             // seconds after: loading them holds the font system, and on a slow disk the first screen's text measure waited
             // seconds behind them (7 s on a busy Mac)
