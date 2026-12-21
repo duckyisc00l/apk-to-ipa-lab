@@ -263,6 +263,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array "$KB" "en_US@sw=QWERTY;hw=Automatic" >> "$OUT/input.log" 2>&1
           xcrun simctl spawn "$UDID" defaults write -g AppleKeyboardsExpanded -int 1 >> "$OUT/input.log" 2>&1
           xcrun simctl spawn "$UDID" defaults write com.apple.Preferences KeyboardLastUsed -string "$KB" >> "$OUT/input.log" 2>&1
+          # the test taps come in through a pretend hardware keyboard and mouse, and iPhone then hides its on-screen keyboard:
+          # keep it showing (iPhone's own setting for that), and tell the Simulator app there is no Mac keyboard attached
+          xcrun simctl spawn "$UDID" defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool NO >> "$OUT/input.log" 2>&1
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false >> "$OUT/input.log" 2>&1
+          xcrun simctl spawn "$UDID" launchctl stop com.apple.kbd >> "$OUT/input.log" 2>&1
           { echo "keyboard add: $KB"; echo "  keyboard extensions iOS knows: $(xcrun simctl spawn "$UDID" pluginkit -m -p com.apple.keyboard-service 2>&1 | tr -s ' \n' ' ' | cut -c1-300)"; } >> "$OUT/sim.md";;
         kbtap)   # tap the app's own keyboard at X% Y% of its area (it lies at the bottom, as tall as its log says)
           if [ -z "${KBH:-}" ]; then
