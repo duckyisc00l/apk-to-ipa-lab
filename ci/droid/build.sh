@@ -300,8 +300,14 @@ headless() {
   fi
 }
 
+abclimit() {   # MobiVM's array-bounds analysis skips methods too big for it (AbcLimit.java: it ran for hours on some)
+  asm; mkdir -p "$W/abc"
+  if jc -cp "$ASM" -d "$W/abc" "$HERE/AbcLimit.java" && jc -source 8 -target 8 -cp "$RL/robovm-dist-compiler.jar" -d "$W/abc" "$HERE/abc/LabAbcGuard.java" \
+     && java -cp "$ASM:$W/abc" AbcLimit "$RL/robovm-dist-compiler.jar" "$W/abc/soot/jimple/toolkits/annotation/arraycheck/LabAbcGuard.class" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; then :
+  else say "abc limit: not added (MobiVM's compiler left as it is)"; fi
+}
 ios() {
-  robovm
+  robovm; abclimit
   B="$W/ios"; rm -rf "$B"; mkdir -p "$B/classes" "$B/res"
   jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
      $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java')
@@ -415,12 +421,7 @@ X
   rr=0; python3 -I "$HERE/reach.py" "$W/app.jar" "$W/reach" --above "${REACH_ABOVE:-60000}" --jar "$W/app-reach.jar" \
     "$W/bundle" "$W/dec" "$HERE/runtime" > "$W/reach.txt" 2>&1 || rr=$?
   tail -3 "$W/reach.txt" | tee -a "$MD"   # exit 3: under the size, nothing left out; anything else: the whole app is built
-  if [ $rr = 0 ] && [ -s "$W/app-reach.jar" ]; then AJAR="$W/app-reach.jar"; cp "$W/reach/roots.txt" "$OUT/reach-roots.txt"
-    # Package Manager (Dec 16): every class was compiled in the first 10 minutes, then MobiVM's own Java work went on for
-    # 90 more with no compiler or linker running, until the limit stopped it. The method-level tree shaker is the likely
-    # place on an app this size, so a very large app keeps all methods of the classes reach.py kept
-    [ -z "${TREESHAKER:-}" ] && TREESHAKER=none && say "very large app: MobiVM's method-level tree shaker is off"
-  fi
+  if [ $rr = 0 ] && [ -s "$W/app-reach.jar" ]; then AJAR="$W/app-reach.jar"; cp "$W/reach/roots.txt" "$OUT/reach-roots.txt"; fi
   # everything the app might create by name (activities, views in layouts, reflection) must survive the tree shaker
   PKGS=$(python3 - "$AJAR" <<'P'
 import sys, zipfile
