@@ -142,6 +142,17 @@ jobs:
           pip3 install --quiet --break-system-packages pillow 2>/dev/null || pip3 install --quiet pillow || true
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           echo "| app | build | simulator |" >> "$GITHUB_STEP_SUMMARY"; echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          # every 3 minutes: memory, the busiest processes and the newest build log lines, pushed to branch
+          # natives-heartbeat, so a Mac that dies mid-build (Apple-chip runners, Dec 16 and 21) still says what it was doing
+          ( while sleep 180; do
+              H=$(mktemp -d) && { date -u; echo "## memory"; memory_pressure 2>/dev/null | tail -3; vm_stat | head -8; sysctl -n vm.swapusage
+                echo "## busiest"; ps -Ao pid,pcpu,rss,etime,comm -r | head -12
+                echo "## disk"; df -h / | tail -1
+                echo "## newest log lines"; for f in $(ls -t out-*/robovm-*.log out-*/sim/sim.md out-*/droid.md 2>/dev/null | head -2); do echo "== $f"; tail -15 "$f"; done
+              } > "$H/heartbeat.txt" 2>&1 && ( cd "$H" && git init -q && git checkout -q --orphan natives-heartbeat && git add -A \
+                && git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "heartbeat ${{ github.run_id }}" \
+                && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" natives-heartbeat ) >/dev/null 2>&1
+            done ) & HB=$!
           for NAME in $(echo "$APPS" | python3 -c "import json,sys; print(' '.join(a['name'] for a in json.load(sys.stdin)))"); do
             echo "::group::$NAME"
             O="$PWD/out-$NAME"; B=built; S=skipped
@@ -169,6 +180,7 @@ jobs:
               && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-droid-$NAME-ios ) || echo "publish failed for $NAME"
             echo "::endgroup::"
           done
+          kill $HB 2>/dev/null || true
       - name: Keep MobiVM's compiled classes for the next run (big apps carry on where a stopped build left off)
         if: always()
         uses: actions/cache/save@v4
