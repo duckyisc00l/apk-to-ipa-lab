@@ -10,5 +10,19 @@ tap 50% 22%
 wait 6
 shot keyboard-up
 ui keyboard-up
-memory keyboard-up
+# the globe key: from the iPhone keyboard to Simple Keyboard (if iPhone didn't open it first)
+trytap Next keyboard
+wait 8
+shot keyboard-ours
+ui keyboard-ours
+memory keyboard-ours
+extlog
+# H (third row, middle right) then i (top row): the places from the test bench's drawing
+kbtap 60% 37%
+wait 2
+kbtap 75% 11%
+wait 3
+shot typed
+typed Hi
+memory after-typing
 extlog

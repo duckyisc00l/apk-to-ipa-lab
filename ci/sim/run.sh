@@ -5,7 +5,7 @@
 #   area app (X and Y inside the app's own area from then on) | tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
 #   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) |
-#   keyboard add (the app's keyboard extension, added in Settings) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
+#   keyboard add (the app's keyboard extension, added in Settings) | kbtap X% Y% (a key of that keyboard) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
 #   memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | groupfiles NAME (the app's widget pictures) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
@@ -264,6 +264,12 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           xcrun simctl spawn "$UDID" defaults write -g AppleKeyboardsExpanded -int 1 >> "$OUT/input.log" 2>&1
           xcrun simctl spawn "$UDID" defaults write com.apple.Preferences KeyboardLastUsed -string "$KB" >> "$OUT/input.log" 2>&1
           { echo "keyboard add: $KB"; echo "  keyboard extensions iOS knows: $(xcrun simctl spawn "$UDID" pluginkit -m -p com.apple.keyboard-service 2>&1 | tr -s ' \n' ' ' | cut -c1-300)"; } >> "$OUT/sim.md";;
+        kbtap)   # tap the app's own keyboard at X% Y% of its area (it lies at the bottom, as tall as its log says)
+          if [ -z "${KBH:-}" ]; then
+            KBH=$(timeout 60 xcrun simctl spawn "$UDID" log show --last 10m --style compact --predicate "eventMessage CONTAINS 'droid: keyboard height'" 2>/dev/null | grep -oE 'keyboard height [0-9]+' | tail -1 | grep -oE '[0-9]+$')
+            echo "kbtap: the keyboard is ${KBH:-unknown} points tall" >> "$OUT/sim.md"; fi
+          if [ -n "${KBH:-}" ]; then RUN "kbtap $a $b" axe tap -x "$(( SW * ${a%\%} / 100 ))" -y "$(( SH - KBH + KBH * ${b%\%} / 100 ))" --udid "$UDID"
+          else echo "kbtap $a $b FAILED: the keyboard's height isn't in the log (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
         open)   # open a link in the Simulator (Safari for http): a page with a text field to type into, say
           RUN "open $a" xcrun simctl openurl "$UDID" "$a";;
         typed)   # what a fixtures/keyboard page's text box holds, as the page last reported it (it asks the serve step's server)
