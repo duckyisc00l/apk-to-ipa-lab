@@ -24,7 +24,10 @@ shot share-sheet
 ui share-sheet
 # the sheet's app row is drawn by another process (no labels to find): Home Check is the third icon, at 58% 73%
 tap 58% 73%
-wait 12
+wait 8
+# again, in case the sheet was still sliding up (on the share screen this spot is empty)
+tap 58% 73%
+wait 10
 shot share-entry
 ui share-entry
 memory share
