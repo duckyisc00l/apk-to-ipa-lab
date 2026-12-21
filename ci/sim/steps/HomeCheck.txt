@@ -1,0 +1,30 @@
+# Home Check (ci/droid/homecheck): its widget as an iPhone widget (pictures and taps), and its share sheet entry
+wait 6
+shot app
+groupfiles start
+# a tap on the iPhone widget opens the app with the widget's link: place 1 is "Add one", place 0 the whole widget
+open com.duckyisc00l.homecheck://lab-widget?id=10&n=1
+wait 4
+open com.duckyisc00l.homecheck://lab-widget?id=10&n=0
+wait 4
+shot after-widget-taps
+expect Count: 1
+groupfiles after
+memory app
+# share a web page from Safari to "Save to Home Check"
+serve fixtures/keyboard 8766
+open http://127.0.0.1:8766/share.html
+wait 10
+shot page
+tapon Share
+wait 4
+shot share-sheet
+ui share-sheet
+trytap Save to Home Check
+wait 8
+shot share-entry
+memory share
+trytap Save
+wait 4
+shot after-share
+extlog

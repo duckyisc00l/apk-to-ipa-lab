@@ -31,7 +31,39 @@ def kinds(m):
         out.append("keyboard")
     if widget_providers(m):
         out.append("widgets")
+    if share_targets(m):
+        out.append("share")
     return out
+
+
+def share_targets(m):
+    """the app's activities that take ACTION_SEND / SEND_MULTIPLE, with their mime types"""
+    out = []
+    for l in m.get("links") or []:
+        a = l.get("actions") or []
+        if "android.intent.action.SEND" in a or "android.intent.action.SEND_MULTIPLE" in a:
+            out.append((l.get("activity"), "android.intent.action.SEND_MULTIPLE" in a,
+                        [d.get("mimeType") for d in l.get("data") or [] if d.get("mimeType")] or ["*/*"]))
+    return out
+
+
+def activation_rule(m):
+    """which shares the iPhone share sheet offers the app for (NSExtensionActivationRule), from its filters' mime types"""
+    rule = {}
+    for _, many, mimes in share_targets(m):
+        n = 20 if many else 1
+        for t in mimes:
+            top = t.split("/")[0]
+            if top in ("text", "*"):
+                rule["NSExtensionActivationSupportsText"] = True
+                rule["NSExtensionActivationSupportsWebURLWithMaxCount"] = 1
+            if top in ("image", "*"):
+                rule["NSExtensionActivationSupportsImageWithMaxCount"] = max(n, rule.get("NSExtensionActivationSupportsImageWithMaxCount", 0))
+            if top in ("video", "*"):
+                rule["NSExtensionActivationSupportsMovieWithMaxCount"] = max(n, rule.get("NSExtensionActivationSupportsMovieWithMaxCount", 0))
+            if top in ("application", "audio", "*") or t in ("text/*",):
+                rule["NSExtensionActivationSupportsFileWithMaxCount"] = max(n, rule.get("NSExtensionActivationSupportsFileWithMaxCount", 0))
+    return rule
 
 
 def widget_providers(m):
@@ -260,6 +292,21 @@ def swiftc(sim, *args):
     return r.returncode == 0
 
 
+def share_plist(app, bid, label, rule):
+    p = {k: app[k] for k in COPY if k in app}
+    p.update({
+        "CFBundleDisplayName": label, "CFBundleName": label, "CFBundleExecutable": app["CFBundleExecutable"],
+        "CFBundleIdentifier": bid + ".share", "CFBundleInfoDictionaryVersion": "6.0", "CFBundlePackageType": "XPC!",
+        "LabAppGroup": group(bid),
+        "NSExtension": {
+            "NSExtensionPointIdentifier": "com.apple.share-services",
+            "NSExtensionPrincipalClass": "LabShare",
+            "NSExtensionAttributes": {"NSExtensionActivationRule": rule or {"NSExtensionActivationSupportsText": True}},
+        },
+    })
+    return p
+
+
 def entitlements(bid):
     return {"com.apple.security.application-groups": [group(bid)]}
 
@@ -275,24 +322,41 @@ def add_to_app(app_dir, m, bid, res=None, sim=False):
     for k in kinds(m):
         if k == "widgets":
             made += add_widgets(app_dir, info, m, bid, res or {}, label, sim)
-        if k != "keyboard":
-            continue
-        ext = os.path.join(app_dir, "PlugIns", "Keyboard.appex")
-        if os.path.exists(ext):
-            shutil.rmtree(ext)
-        os.makedirs(ext)
-        shutil.copy2(os.path.join(app_dir, exe), os.path.join(ext, exe))
-        if os.path.isdir(os.path.join(app_dir, "lib")):   # MobiVM's class path (its resources) sits beside the program
-            shutil.copytree(os.path.join(app_dir, "lib"), os.path.join(ext, "lib"))
-        for font in info.get("UIAppFonts") or []:
-            if os.path.isfile(os.path.join(app_dir, font)):
-                shutil.copy2(os.path.join(app_dir, font), os.path.join(ext, font))
-        with open(os.path.join(ext, "Info.plist"), "wb") as f:
-            plistlib.dump(keyboard_plist(info, bid, label), f)
-        made.append(ext)
-        size = sum(os.path.getsize(os.path.join(d, x)) for d, _, fs in os.walk(ext) for x in fs)
-        print(f"appex: keyboard extension {bid}.keyboard added ({size // 1048576} MB, a copy of the app's program)")
+        if k == "keyboard":
+            made.append(java_appex(app_dir, info, "Keyboard", keyboard_plist(info, bid, label)))
+            print(f"appex: keyboard extension {bid}.keyboard added ({mb(made[-1])} MB, a copy of the app's program)")
+        if k == "share":
+            sl = label
+            for act, _, _ in share_targets(m):
+                c = (m.get("components") or {}).get(act) or {}
+                v = resolve(res or {}, c.get("label"))
+                if v and not v.startswith("@"):
+                    sl = v; break
+            made.append(java_appex(app_dir, info, "Share", share_plist(info, bid, sl, activation_rule(m))))
+            print(f"appex: share sheet entry {bid}.share \"{sl}\" added ({mb(made[-1])} MB, a copy of the app's program)")
     return made
+
+
+def mb(d):
+    return sum(os.path.getsize(os.path.join(a, x)) for a, _, fs in os.walk(d) for x in fs) // 1048576
+
+
+def java_appex(app_dir, info, name, plist):
+    """an extension that runs the app's own program (lab.droid.ios.Ext starts it as the extension)"""
+    exe = info["CFBundleExecutable"]
+    ext = os.path.join(app_dir, "PlugIns", name + ".appex")
+    if os.path.exists(ext):
+        shutil.rmtree(ext)
+    os.makedirs(ext)
+    shutil.copy2(os.path.join(app_dir, exe), os.path.join(ext, exe))
+    if os.path.isdir(os.path.join(app_dir, "lib")):   # MobiVM's class path (its resources) sits beside the program
+        shutil.copytree(os.path.join(app_dir, "lib"), os.path.join(ext, "lib"))
+    for font in info.get("UIAppFonts") or []:
+        if os.path.isfile(os.path.join(app_dir, font)):
+            shutil.copy2(os.path.join(app_dir, font), os.path.join(ext, font))
+    with open(os.path.join(ext, "Info.plist"), "wb") as f:
+        plistlib.dump(plist, f)
+    return ext
 
 
 def add_widgets(app_dir, info, m, bid, res, label, sim):

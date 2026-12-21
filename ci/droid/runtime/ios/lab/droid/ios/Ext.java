@@ -88,7 +88,7 @@ public final class Ext {
                 catch (Throwable t) { Foundation.log("droid: extension class " + c + ": " + t); }
             }
         } catch (Throwable t) { Foundation.log("droid: extension classes: " + t); }
-        ObjCClass.getByType(KeyboardVC.class);
+        ObjCClass.getByType(KeyboardVC.class); ObjCClass.getByType(ShareVC.class);
         if (System.getenv("ROBOVM_LAUNCH_MODE") == null) {
             System.setErr(new FoundationLogPrintStream()); System.setOut(new FoundationLogPrintStream());
         }

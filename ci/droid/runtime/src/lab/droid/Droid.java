@@ -25,6 +25,8 @@ public final class Droid {
         return sAccent;
     }
     public static Backend be;
+    /** set by an extension (the share sheet): what to do when its last activity closes, instead of starting the launcher */
+    public static Runnable onLastClosed;
     public static Res res;
     public static Application app;
     public static final List<Activity> stack = new ArrayList<Activity>();
@@ -204,6 +206,7 @@ public final class Droid {
         guard("destroy", new Runnable() { public void run() { a.performDestroy(); } });
         if (!wasTop) return;
         final Activity under = top();
+        if (under == null && onLastClosed != null) { onLastClosed.run(); return; }   // a share sheet: its activity closing ends the share
         if (under == null) {   // iPhone apps don't quit: start again from the launcher
             if (pendingLaunches > 0 || gaveUp) return;   // the next screen is already on its way
             long now = System.currentTimeMillis();

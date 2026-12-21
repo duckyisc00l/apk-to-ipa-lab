@@ -6,7 +6,7 @@
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
 #   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) |
 #   keyboard add (the app's keyboard extension, added in Settings) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
-#   memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | # comment
+#   memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | groupfiles NAME (the app's widget pictures) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
 # sim-sheet.png). Exit 0 only if the app is still running at the end and every step and expect passed.
@@ -274,6 +274,10 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           { echo "memory $a:"; for mp in $(pgrep -f "/$EXE\$" ; pgrep -f "\.appex/$EXE"); do
               pth=$(ps -o command= -p "$mp" 2>/dev/null | cut -c1-200); fp=$(footprint -p "$mp" 2>/dev/null | grep -m1 -iE "^ *(phys_footprint|Footprint):|footprint" | tr -s ' ')
               echo "  pid $mp ${pth##*/Bundle/Application/} : ${fp:-$(ps -o rss= -p "$mp" | awk '{printf "rss %d MB", $1/1024}')}"; done | sort -u; } >> "$OUT/sim.md";;
+        groupfiles)   # the pictures the app drew for its iPhone widgets (droid-widgets/ in its app group, or its own folder without one)
+          gdir=$(xcrun simctl get_app_container "$UDID" "$BID" "group.$BID" 2>/dev/null); [ -d "$gdir/droid-widgets" ] || gdir="$(xcrun simctl get_app_container "$UDID" "$BID" data 2>/dev/null)/Documents/.."
+          n=0; for f in "$gdir"/droid-widgets/*.png; do [ -f "$f" ] && cp "$f" "$OUT/widget-$a-$(basename "$f")" && n=$((n+1)); done
+          echo "groupfiles $a: $n widget picture(s) from $(echo "$gdir" | sed 's#.*/Containers/#Containers/#'); $(cat "$gdir"/droid-widgets/*.json 2>/dev/null | head -c 400)" >> "$OUT/sim.md";;
         extlog)   # the extensions' own log lines (they don't write to the app's console): droid lines from the system log
           timeout 120 xcrun simctl spawn "$UDID" log show --last 10m --style compact --predicate "eventMessage CONTAINS 'droid'" > "$OUT/ext-log.txt" 2>&1
           { echo "extlog: $(grep -c . "$OUT/ext-log.txt") lines (ext-log.txt); keyboard lines:"; grep -aE "keyboard|extension|droid-crash|droid-missing|perf: keyboard" "$OUT/ext-log.txt" | grep -v "$EXE\[.*content frame" | tail -25 | cut -c1-300 | sed 's/^/  /'; } >> "$OUT/sim.md";;
