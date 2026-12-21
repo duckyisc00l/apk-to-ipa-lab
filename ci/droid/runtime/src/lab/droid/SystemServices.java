@@ -43,6 +43,7 @@ public final class SystemServices {
         sByClass.put(android.hardware.display.DisplayManager.class, "display");
         sByClass.put(android.app.admin.DevicePolicyManager.class, "device_policy");
         sByClass.put(android.app.role.RoleManager.class, "role");
+        sByClass.put(android.telecom.TelecomManager.class, "telecom");
         sByClass.put(android.content.RestrictionsManager.class, "restrictions");
         sByClass.put(android.app.DownloadManager.class, "download");
         sByClass.put(android.hardware.biometrics.BiometricManager.class, "biometric");
@@ -99,6 +100,7 @@ public final class SystemServices {
         else if ("display".equals(name)) o = new android.hardware.display.DisplayManager();
         else if ("device_policy".equals(name)) o = new android.app.admin.DevicePolicyManager();
         else if ("role".equals(name)) o = new android.app.role.RoleManager();
+        else if ("telecom".equals(name)) o = new android.telecom.TelecomManager();
         else if ("restrictions".equals(name)) o = new android.content.RestrictionsManager();
         else if ("download".equals(name)) o = new android.app.DownloadManager();
         else if ("biometric".equals(name)) o = new android.hardware.biometrics.BiometricManager();

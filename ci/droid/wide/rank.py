@@ -104,6 +104,25 @@ shown = clean + by_stage.get("screen shown, errors logged", 0)
 L = [f"# Wide survey: {n} apps", ""]
 L += [f"Of the {droid_n} apps built with Android's own Java/Kotlin (this runtime's route), **{shown}** show a screen on the "
       f"Linux bench ({round(100 * shown / max(droid_n, 1))}%) and **{clean}** run with no error logged ({round(100 * clean / max(droid_n, 1))}%).", ""]
+# apps with errors whose first error is native code the bench can't load (it has none of Android's .so libraries)
+NATIVE = re.compile(r"UnsatisfiedLinkError|java\.library\.path|LIBRARY_UNAVAILABLE|Failed to load native|load native librar|load shared librar|Could not find .lib\S*\.so")
+errs = [a for a in apps if bucket(a["stage"]) == "screen shown, errors logged"]
+def first_error(a):
+    """the first error's line, and its cause lines where the log still has them"""
+    t = read(os.path.join(root, a["name"], "headless", "headless.md"))
+    m = re.search(r"^## App errors[^\n]*\n+- (.*)$", t, re.M)
+    if not m: return ""
+    first = m.group(1)
+    log = t[t.find("## Log"):] if "## Log" in t else ""
+    i = log.find(first[:120])
+    if i >= 0:
+        block = log[i:].splitlines()[1:80]
+        first += "\n" + "\n".join(l for l in block if l.startswith("Caused by"))
+    return first
+nat = [a["name"] for a in errs if NATIVE.search(first_error(a))]
+if errs:
+    L += [f"Of the **{len(errs)}** with errors logged, **{len(nat)}** stop first at native code the Linux bench can't load "
+          f"(it has none of Android's .so libraries); the other **{len(errs) - len(nat)}** are " + (", ".join(sorted(set(a["name"] for a in errs) - set(nat))) or "none") + ".", ""]
 ex = [a for a in apps if a.get("explore") and a["explore"]["taps"]]
 if ex:
     T = sum(a["explore"]["taps"] for a in ex); O = sum(a["explore"]["opened"] for a in ex)
