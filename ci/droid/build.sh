@@ -415,7 +415,12 @@ X
   rr=0; python3 -I "$HERE/reach.py" "$W/app.jar" "$W/reach" --above "${REACH_ABOVE:-60000}" --jar "$W/app-reach.jar" \
     "$W/bundle" "$W/dec" "$HERE/runtime" > "$W/reach.txt" 2>&1 || rr=$?
   tail -3 "$W/reach.txt" | tee -a "$MD"   # exit 3: under the size, nothing left out; anything else: the whole app is built
-  if [ $rr = 0 ] && [ -s "$W/app-reach.jar" ]; then AJAR="$W/app-reach.jar"; cp "$W/reach/roots.txt" "$OUT/reach-roots.txt"; fi
+  if [ $rr = 0 ] && [ -s "$W/app-reach.jar" ]; then AJAR="$W/app-reach.jar"; cp "$W/reach/roots.txt" "$OUT/reach-roots.txt"
+    # Package Manager (Dec 16): every class was compiled in the first 10 minutes, then MobiVM's own Java work went on for
+    # 90 more with no compiler or linker running, until the limit stopped it. The method-level tree shaker is the likely
+    # place on an app this size, so a very large app keeps all methods of the classes reach.py kept
+    [ -z "${TREESHAKER:-}" ] && TREESHAKER=none && say "very large app: MobiVM's method-level tree shaker is off"
+  fi
   # everything the app might create by name (activities, views in layouts, reflection) must survive the tree shaker
   PKGS=$(python3 - "$AJAR" <<'P'
 import sys, zipfile
@@ -504,10 +509,14 @@ X
     local which=$1 lim=${RVM_LIMIT:-2400}; shift
     touch "$W/rvm-start-$which"
     JVM_OPTS="${JVM_OPTS:-} -Xlog:gc:file=$OUT/robovm-gc-$which.log:uptime" "$@" & local p=$!
-    ( while sleep 600; do echo "$(date -u +%H:%M) $(find "$HOME/.robovm/cache" -name '*.class.o' -newer "$W/rvm-start-$which" 2>/dev/null | wc -l | tr -d ' ') classes compiled; java heap after the last collection: $(tail -1 "$OUT/robovm-gc-$which.log" 2>/dev/null | grep -oE '[0-9]+M->[0-9]+M\([0-9]+M\)' | tail -1)"; done >> "$OUT/robovm-progress-$which.txt" ) & local pg=$!
+    ( while sleep 600; do
+        # what MobiVM's main thread is doing (its top frames), for a build that runs long with nothing compiling
+        jp=$(pgrep -P "$p" java 2>/dev/null | head -1); [ -n "$jp" ] && { echo "== $(date -u +%H:%M) main thread"; jcmd "$jp" Thread.print 2>/dev/null | awk '/^"main"/{f=1} f&&/^$/{exit} f' | head -14; } >> "$OUT/robovm-progress-$which.txt"
+        echo "$(date -u +%H:%M) $(find "$HOME/.robovm/cache" -name '*.class.o' -newer "$W/rvm-start-$which" 2>/dev/null | wc -l | tr -d ' ') classes compiled; java heap after the last collection: $(tail -1 "$OUT/robovm-gc-$which.log" 2>/dev/null | grep -oE '[0-9]+M->[0-9]+M\([0-9]+M\)' | tail -1)"; done >> "$OUT/robovm-progress-$which.txt" ) & local pg=$!
     ( sleep "$lim"; { date; ps -axo pid,ppid,etime,pcpu,rss,command | grep -E 'ld|clang|dsymutil|llc|opt|java|lipo|ar ' | grep -v grep | cut -c1-260
         b=$(ps -axo pid,pcpu,command | grep -E '/ld |ld64|dsymutil|clang|llc' | grep -v grep | sort -k2 -nr | awk 'NR==1{print $1}')
-        [ -n "$b" ] && sample "$b" 5 -mayDie 2>/dev/null | awk '/Sort by top of stack/{f=1} f' | head -30; } > "$OUT/robovm-slow-$which.txt" 2>&1
+        [ -n "$b" ] && sample "$b" 5 -mayDie 2>/dev/null | awk '/Sort by top of stack/{f=1} f' | head -30
+        jp=$(pgrep -P "$p" java 2>/dev/null | head -1); [ -n "$jp" ] && { echo "== MobiVM's Java threads"; jcmd "$jp" Thread.print 2>/dev/null | grep -vE '^\s+- (locked|waiting|parking)' | head -250; }; } > "$OUT/robovm-slow-$which.txt" 2>&1
       say "MobiVM $which build: still going after $lim s, stopped (see robovm-slow-$which.txt)"
       pkill -TERM -P "$p" 2>/dev/null; kill -TERM "$p" 2>/dev/null; sleep 20
       pkill -KILL -P "$p" 2>/dev/null; kill -KILL "$p" 2>/dev/null; pkill -KILL -x dsymutil 2>/dev/null; pkill -KILL -x ld 2>/dev/null
