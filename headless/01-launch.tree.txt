@@ -1,0 +1,21 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff131313
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #container [0,0 1170x2289] bg=#ff011422
+              view FrameLayout #fragment_onboarding_placeholder [0,0 1170x2095]
+                view ConstraintLayout [0,0 1170x2095]
+                  image AppCompatImageView #imageView [504,524 162x162] img=ic_icon.png
+                  label MaterialTextView #welcome_title [48,758 1074x78] "Welcome to VLC!"
+                  label MaterialTextView #textView [72,860 1026x57] "The free and open source multimedia player"
+              button MaterialButton #next_button [919,2095 203x146] "NEXT"
+              button MaterialButton #skip_button [679,2095 192x146] "SKIP"
+
+# drawn (screen position and size)
+image [504,524 162x162]
+text 'Welcome to VLC!' [48,753 509x66]
+text 'The free and open source multi' [72,857 932x48]
+text 'NEXT' [967,2140 107x42]
+text 'SKIP' [730,2140 90x42]
