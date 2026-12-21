@@ -58,7 +58,7 @@ public class MainActivity extends Activity {
         } });
     }
 
-    boolean started;
+    boolean started, bannerShown;
     void start() {
         if (started) return; started = true;
         MobileAds.initialize(this, new OnInitializationCompleteListener() { public void onInitializationComplete(InitializationStatus s) {
@@ -66,7 +66,8 @@ public class MainActivity extends Activity {
         } });
         AdView banner = findViewById(R.id.banner);
         banner.setAdListener(new AdListener() {
-            @Override public void onAdLoaded() { say("Banner loaded"); }
+            // Google refreshes banners every minute or so: only the first load goes on screen
+            @Override public void onAdLoaded() { if (!bannerShown) { bannerShown = true; say("Banner loaded"); } else Log.i("adscheck", "banner refreshed"); }
             @Override public void onAdFailedToLoad(LoadAdError e) { say("Banner failed: " + e.getCode() + " " + e.getMessage()); }
             @Override public void onAdImpression() { Log.i("adscheck", "banner impression"); }
         });
