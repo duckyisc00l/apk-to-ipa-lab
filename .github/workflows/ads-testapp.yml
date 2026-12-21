@@ -6,7 +6,7 @@ on:
     inputs:
       ads: { default: "25.6.0", description: "play-services-ads version" }
   push:
-    branches: [ads-ios]
+    branches: [main]
     paths: ["ci/ads/testapp/**", ".github/workflows/ads-testapp.yml"]
 permissions:
   contents: write

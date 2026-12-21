@@ -4,7 +4,6 @@ name: ads-scout
 # Results go to branch r-ads-scout (summaries only, no SDK files).
 on:
   workflow_dispatch: {}
-  push: { branches: [ads-ios], paths: [".github/workflows/ads-scout.yml", "ci/ads/scout.sh"] }
 permissions: { contents: write }
 jobs:
   scout:
