@@ -271,7 +271,9 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           { echo "keyboard add: $KB"; echo "  keyboard extensions iOS knows: $(xcrun simctl spawn "$UDID" pluginkit -m -p com.apple.keyboard-service 2>&1 | tr -s ' \n' ' ' | cut -c1-300)"; } >> "$OUT/sim.md";;
         kbtap)   # tap the app's own keyboard at X% Y% of its area (it lies at the bottom, as tall as its log says)
           if [ -z "${KBH:-}" ]; then
-            KBH=$(timeout 60 xcrun simctl spawn "$UDID" log show --last 10m --style compact --predicate "eventMessage CONTAINS 'droid: keyboard height'" 2>/dev/null | grep -oE 'keyboard height [0-9]+' | tail -1 | grep -oE '[0-9]+$')
+            # (the system log is slow to read on GitHub's Macs: a minute or more. The extlog step's copy is read first.)
+            KBH=$(grep -aoE 'keyboard height [0-9]+' "$OUT/ext-log.txt" 2>/dev/null | tail -1 | grep -oE '[0-9]+$')
+            [ -n "$KBH" ] || KBH=$(timeout 180 xcrun simctl spawn "$UDID" log show --last 15m --style compact --predicate "eventMessage CONTAINS 'droid: keyboard height'" 2>/dev/null | grep -oE 'keyboard height [0-9]+' | tail -1 | grep -oE '[0-9]+$')
             echo "kbtap: the keyboard is ${KBH:-unknown} points tall" >> "$OUT/sim.md"; fi
           if [ -n "${KBH:-}" ]; then RUN "kbtap $a $b" axe tap -x "$(( SW * ${a%\%} / 100 ))" -y "$(( SH - KBH + KBH * ${b%\%} / 100 ))" --udid "$UDID"
           else echo "kbtap $a $b FAILED: the keyboard's height isn't in the log (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;

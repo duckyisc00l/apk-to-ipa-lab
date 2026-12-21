@@ -39,15 +39,31 @@ final class KeyboardVC {
         double w = getView().getBounds().getWidth();
         if (w <= 0) return;
         if (!started) { start(); return; }
-        if (w != width) { width = w; Droid.screenChanged(); }
+        if (w != width && mine()) { width = w; Droid.screenChanged(); }
     }
+
+    /** the view controller showing the keyboard now (iOS can make the next one before the last has gone) */
+    private static KeyboardVC current;
+    private static IosBackend shared;
+    private boolean mine() { return current == this; }
 
     private void start() {
         started = true; width = getView().getBounds().getWidth();
+        current = this;
+        if (shared != null && Ime.active()) {   // the app already runs in this process: it moves into this view controller
+            try {
+                shared.rehost(vc, content); be = shared;
+                Ime.rehost(host(), doc());
+                Ime.startInput(editorInfo(), false);
+                Droid.screenChanged();
+                Droid.log("perf: keyboard shown " + (System.nanoTime() - shownAt) / 1000000 + " ms after it was asked for (app already running)");
+            } catch (Throwable t) { Droid.report("keyboard again", t); }
+            return;
+        }
         try {
             CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());
             lab.natives.Lx.start();   // the app's translated native libraries (a keyboard's dictionary code), as the app starts them
-            be = new IosBackend(vc, content);
+            be = shared = new IosBackend(vc, content);
             Ime.start(be, host(), doc());
             Ime.startInput(editorInfo(), false);
             Droid.layoutNow();
@@ -56,16 +72,18 @@ final class KeyboardVC {
     }
 
     void viewWillAppear() {
-        if (started && Ime.active()) Ime.startInput(editorInfo(), false);
+        if (!started) return;
+        if (!mine()) { started = false; viewDidLayoutSubviews(); return; }   // an older view controller shown again: take the app back
+        if (Ime.active()) Ime.startInput(editorInfo(), false);
     }
     void viewDidDisappear() {
-        if (started) Ime.hidden();
+        if (started && mine()) Ime.hidden();
     }
     void textDidChange() {
-        if (started) Ime.docChanged(editorInfo());
+        if (started && mine()) Ime.docChanged(editorInfo());
     }
     void selectionDidChange() {
-        if (started) Ime.docChanged(null);
+        if (started && mine()) Ime.docChanged(null);
     }
     void didReceiveMemoryWarning() {
         Droid.lifecycle("lowmemory");

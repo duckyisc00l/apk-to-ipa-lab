@@ -107,6 +107,12 @@ public final class Ime {
         Droid.log("droid: keyboard " + cls + " started");
     }
 
+    /** a new keyboard view controller took over (the keyboard came back): its host and field, and its own height */
+    public static void rehost(Host h, Doc d) {
+        host = h; doc = d; height = 0;
+        Droid.log("droid: keyboard back in a new keyboard view");
+    }
+
     /** the person is typing in a field (a new one, or the same one again with restarting) */
     public static void startInput(final EditorInfo ei, final boolean restarting) {
         if (ims == null) return;

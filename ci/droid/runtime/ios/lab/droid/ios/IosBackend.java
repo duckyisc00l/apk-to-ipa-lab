@@ -14,7 +14,7 @@ import org.robovm.apple.uikit.*;
 
 /** The Android-lite runtime on UIKit. Sizes cross the boundary in Android pixels: points x screen scale. */
 public final class IosBackend implements Backend {
-    final UIViewController vc; final UIView content; final float density; final File bundle, data;
+    UIViewController vc; UIView content; final float density; final File bundle, data;
     /** inside a keyboard extension: the screen's sums stay the phone's, while the views fill the keyboard area */
     final boolean keyboard;
     INode root; Runnable back; String orientation = "any";
@@ -28,6 +28,11 @@ public final class IosBackend implements Backend {
         IosPerf.start();
     }
     static void trimImages() { IMAGES.clear(); }
+    /** a keyboard extension: iOS makes a new view controller each time the keyboard comes back; the running app moves into it */
+    void rehost(UIViewController v, UIView c) {
+        vc = v; content = c;
+        if (root != null) { root.real().removeFromSuperview(); content.addSubview(root.real()); }
+    }
 
     public NView create(String kind, View owner) { return new INode(this, kind, owner); }
     public void setRoot(NView r) {
