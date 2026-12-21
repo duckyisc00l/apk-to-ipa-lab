@@ -106,6 +106,35 @@ Code the AI writes only goes into that build. It is compiled and checked (no pro
 settings) before it is used, and the report marks it as AI-generated with its source in `ai-fill/`. Each run costs
 whatever your provider charges for the calls; the report lists the tokens used.
 
+### Apps with Google ads (AdMob)
+
+An app that shows Google's ads on Android shows Google's ads on iPhone too: the converter swaps Google's Android ads
+kit for Google's own iPhone ads kit. Banners, interstitials, rewarded ads, rewarded interstitials, app open ads and
+Google's consent message all work. Native ads (ads drawn in the app's own layout) don't yet: they report "no ad".
+
+Google ties every ad code to one app on one platform, so the iPhone app needs its own codes:
+
+1. In [AdMob](https://admob.google.com), add an app, pick **iOS**, and copy its **app ID** (`ca-app-pub-...~...`).
+2. Add an ad unit for each kind of ad the app shows (banner, interstitial, rewarded...) and copy each **ad unit ID**
+   (`ca-app-pub-.../...`).
+3. Put them in **ads** when you run apk-lab, separated by spaces:
+
+```
+app=ca-app-pub-1234567890123456~1111111111 banner=ca-app-pub-1234567890123456/2222222222 interstitial=ca-app-pub-1234567890123456/3333333333
+```
+
+To use the same codes for every run, save that line as a repository variable named `IOS_ADS` (Settings, Secrets and
+variables, Actions, Variables). The kinds are `banner`, `interstitial`, `rewarded`, `rewardedinterstitial`, `appopen`
+and `native`. If the app has two banners that need different codes, pair each Android unit with its iPhone unit:
+`ca-app-pub-...(Android unit)=ca-app-pub-...(iPhone unit)`. Also optional: `att=ask` shows Apple's tracking prompt
+before the first ad (ads earn more with it; iOS requires it to use the advertising ID), and `consent=off` skips
+Google's consent message (it only shows if you set one up in AdMob, under Privacy and messaging).
+
+With no codes, the app shows Google's test ads, which earn nothing, and the missing-parts report says so. The app's
+Android codes are never used on iPhone. If the app was shrunk so that Google's ads classes lost their names, the
+report says the ads can't be swapped; keeping `com.google.android.gms.ads.**` in the app's ProGuard rules fixes it.
+Before you publish, check that the app's App Store privacy answers cover the ads (Google lists what its kit collects).
+
 ---
 
 ## Part 3: Let an AI agent run conversions
