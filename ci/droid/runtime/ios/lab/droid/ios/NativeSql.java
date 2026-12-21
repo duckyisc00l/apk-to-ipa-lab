@@ -4,7 +4,9 @@ import java.nio.charset.Charset;
 import lab.droid.Sql;
 import org.robovm.rt.bro.Bro;
 import org.robovm.rt.bro.Struct;
+import org.robovm.rt.VM;
 import org.robovm.rt.bro.annotation.Bridge;
+import org.robovm.rt.bro.annotation.Callback;
 import org.robovm.rt.bro.annotation.Library;
 import org.robovm.rt.bro.annotation.Pointer;
 import org.robovm.rt.bro.ptr.BytePtr;
@@ -45,6 +47,36 @@ final class NativeSql implements Sql {
     @Bridge private static native int sqlite3_changes(@Pointer long db);
     @Bridge private static native long sqlite3_last_insert_rowid(@Pointer long db);
     @Bridge private static native int sqlite3_stmt_readonly(@Pointer long st);
+    @Bridge private static native int sqlite3_create_function_v2(@Pointer long db, BytePtr name, int nArg, int textRep, @Pointer long app,
+        @Pointer long func, @Pointer long step, @Pointer long fin, @Pointer long destroy);
+    @Bridge private static native BytePtr sqlite3_value_text(@Pointer long v);
+    @Bridge private static native int sqlite3_value_bytes(@Pointer long v);
+    @Bridge private static native void sqlite3_result_int(@Pointer long ctx, int v);
+    @Bridge private static native void sqlite3_result_null(@Pointer long ctx);
+    @Bridge private static native void sqlite3_result_error(@Pointer long ctx, BytePtr msg, int n);
+
+    /** Android's SQLite has REGEXP (X REGEXP Y calls regexp(Y, X): Y is the pattern, found anywhere in X); the system's has none */
+    private static long sRegexp;
+    private static String text(long v) {
+        BytePtr p = sqlite3_value_text(v); if (p == null) return null;
+        return new String(p.toByteArray(sqlite3_value_bytes(v)), UTF8);
+    }
+    @Callback private static void regexp(@Pointer long ctx, int argc, @Pointer long argv) {
+        try {
+            if (argc < 2) { sqlite3_result_null(ctx); return; }
+            String pat = text(VM.getPointer(argv)), val = text(VM.getPointer(argv + 8));
+            if (pat == null || val == null) { sqlite3_result_null(ctx); return; }
+            sqlite3_result_int(ctx, lab.droid.Sql.Fn.regexp(pat, val) ? 1 : 0);
+        } catch (Throwable t) {
+            try { sqlite3_result_error(ctx, z("REGEXP: " + t.getMessage()), -1); } catch (Throwable ignored) { /* nothing more to do in a C callback */ }
+        }
+    }
+    private static void functions(long db) {
+        try {
+            if (sRegexp == 0) sRegexp = VM.getCallbackMethodImpl(NativeSql.class.getDeclaredMethod("regexp", long.class, int.class, long.class));
+            sqlite3_create_function_v2(db, z("regexp"), 2, 1 | 0x800, 0, sRegexp, 0, 0, 0);   // SQLITE_UTF8 | SQLITE_DETERMINISTIC
+        } catch (Throwable t) { lab.droid.Droid.log("droid: database: no REGEXP (" + t + ")"); }
+    }
 
     private static final int OPEN_READONLY = 1, OPEN_READWRITE = 2, OPEN_CREATE = 4, OPEN_FULLMUTEX = 0x10000;
 
@@ -62,6 +94,7 @@ final class NativeSql implements Sql {
         long db = out.get();
         if (rc != 0) { SqlError e = err(db, rc); if (db != 0) sqlite3_close_v2(db); throw e; }
         sqlite3_busy_timeout(db, 5000);
+        functions(db);
         return db;
     }
     public void close(long db) { sqlite3_close_v2(db); }

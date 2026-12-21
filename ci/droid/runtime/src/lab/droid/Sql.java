@@ -31,6 +31,20 @@ public interface Sql {
     /** true if the statement only reads (SELECT, most PRAGMAs) */
     boolean readOnly(long stmt);
 
+    /** the SQL functions Android's SQLite has and plain SQLite lacks, for the engines to register */
+    final class Fn {
+        private Fn() {}
+        private static final java.util.LinkedHashMap<String, java.util.regex.Pattern> PATS = new java.util.LinkedHashMap<String, java.util.regex.Pattern>(16, 0.75f, true) {
+            @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, java.util.regex.Pattern> e) { return size() > 32; }
+        };
+        /** REGEXP as Android's (ICU) has it: true when the pattern is found anywhere in the value */
+        public static boolean regexp(String pattern, String value) {
+            java.util.regex.Pattern p;
+            synchronized (PATS) { p = PATS.get(pattern); if (p == null) PATS.put(pattern, p = java.util.regex.Pattern.compile(pattern)); }
+            return p.matcher(value).find();
+        }
+    }
+
     final class SqlError extends Exception {
         public final int code;
         public SqlError(int code, String msg) { super(msg); this.code = code; }

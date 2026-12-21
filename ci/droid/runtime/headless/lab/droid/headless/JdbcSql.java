@@ -37,11 +37,25 @@ final class JdbcSql implements Sql {
         } catch (ClassNotFoundException e) { throw e; }
         catch (Exception e) { throw new ClassNotFoundException("org.sqlite.JDBC", e); }
     }
+    private static java.lang.reflect.Method sInstall; private static boolean sNoFns;
+    /** REGEXP, as Android's SQLite has it (lab.sqlfn.LabSqlFn, built by build.sh next to the driver); none if it isn't there */
+    private static void functions(Connection c, java.sql.Driver drv) {
+        if (sNoFns) return;
+        try {
+            if (sInstall == null) {
+                ClassLoader l = drv != null ? drv.getClass().getClassLoader() : JdbcSql.class.getClassLoader();
+                sInstall = Class.forName("lab.sqlfn.LabSqlFn", true, l).getMethod("install", Connection.class);
+            }
+            sInstall.invoke(null, c);
+        } catch (ClassNotFoundException e) { sNoFns = true; }
+        catch (Throwable t) { lab.droid.Droid.log("droid: database: no REGEXP (" + t + ")"); }
+    }
     public synchronized long open(String path, boolean readOnly, boolean create) throws SqlError {
         try {
             java.sql.Driver drv = driver();
             if (!create && !path.equals(":memory:") && !new java.io.File(path).exists()) throw new SqlError(14, "unable to open database file");
             Db d = new Db(); d.c = drv != null ? drv.connect("jdbc:sqlite:" + path, new java.util.Properties()) : DriverManager.getConnection("jdbc:sqlite:" + path);
+            functions(d.c, drv);
             if (readOnly) d.c.setReadOnly(true);
             long h = next++; dbs.put(h, d); return h;
         } catch (ClassNotFoundException e) { throw new SqlError(1, "sqlite-jdbc is not on the classpath"); }

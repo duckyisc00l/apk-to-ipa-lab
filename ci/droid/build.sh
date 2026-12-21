@@ -38,6 +38,9 @@ sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the s
   [ -f $SQLJ ] || mget org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar $SQLJ
   [ -f $SLF ] || mget org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar $SLF
   # Android and MobiVM both ship Bouncy Castle as the "BC" security provider; the JDK has none, so the bench adds one
+  # Android's SQLite has REGEXP; sqlite-jdbc's hasn't, so the bench registers it (runtime/sqljdbc), loaded next to the driver
+  SQLFN=/tmp/lab-sqlfn; { [ -f $SQLFN/lab/sqlfn/LabSqlFn.class ] && [ $SQLFN/lab/sqlfn/LabSqlFn.class -nt "$HERE/runtime/sqljdbc/lab/sqlfn/LabSqlFn.java" ]; } || { mkdir -p $SQLFN; jc -source 8 -target 8 -cp $SQLJ -d $SQLFN "$HERE/runtime/sqljdbc/lab/sqlfn/LabSqlFn.java"; }
+  SLF="$SLF:$SQLFN"
   BCP=/tmp/bcprov-jdk18on-1.79.jar; [ -f $BCP ] || mget org/bouncycastle/bcprov-jdk18on/1.79/bcprov-jdk18on-1.79.jar $BCP || BCP=""
 }
 asm() {   # ASM core, tree and analysis (TypeFix)
@@ -54,7 +57,7 @@ android_jar() {   # the newest android.jar of the machine's Android SDK; else AP
 }
 tools() {   # the lab's bytecode tools (ASM): coverage, auto-stubs, constructor fix
   asm; mkdir -p "$W/tools"
-  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TailFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java" "$HERE/TailFix.java"
+  { [ -f "$W/tools/AutoStub.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/AutoStub.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/Coverage.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/CtorFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TypeFix.java" ] && [ -f "$W/tools/NativeFix.class" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/NativeFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/TailFix.java" ] && [ "$W/tools/AutoStub.class" -nt "$HERE/BypassFix.java" ]; } || jc -cp "$ASM" -d "$W/tools" "$HERE/Coverage.java" "$HERE/AutoStub.java" "$HERE/CtorFix.java" "$HERE/TypeFix.java" "$HERE/NativeFix.java" "$HERE/TailFix.java" "$HERE/BypassFix.java"
 }
 fills() {   # the AI fill-in classes (aifill.py), when this build has them: before autostub, which delegates to them
   [ -d "$W/fill/classes/lab" ] || return 0

@@ -134,7 +134,9 @@ public class CtorFix {
         for (Map.Entry<String, byte[]> f : files.entrySet()) {
             if (!f.getKey().endsWith(".class")) continue;
             try { f.setValue(TailFix.fix(f.getValue())); } catch (Throwable t) { TypeFix.report.add(f.getKey() + " (tail copies): " + t); }
+            try { f.setValue(BypassFix.fix(f.getValue())); } catch (Throwable t) { TypeFix.report.add(f.getKey() + " (hidden-API bypass): " + t); }
         }
+        for (String c : BypassFix.classes) System.out.println("ctorfix: " + c.replace('/', '.') + " is LSPosed's hidden-API bypass under another name; it answers without reading Android's runtime memory, as the runtime's stand-in does");
         if (TailFix.copies > 0) System.out.println("ctorfix: " + TailFix.copies + " shared return tails copied onto their paths in " + TailFix.methods + " methods");
         System.out.println("ctorfix: " + TypeFix.fixed + " methods with mixed-up value kinds repaired, " + TypeFix.stackFixed + " with too small a max stack, " + TypeFix.arraysSplit + " new arrays given a slot of their own" + (TypeFix.failed > 0 ? ", " + TypeFix.failed + " still rejected" : ""));
         for (String r : TypeFix.report) System.out.println("ctorfix:   " + r);
