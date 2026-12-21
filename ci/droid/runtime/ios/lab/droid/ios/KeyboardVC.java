@@ -113,9 +113,11 @@ final class KeyboardVC {
                     UIGraphicsImageRendererFormat f2 = UIGraphicsImageRendererFormat.preferredFormat(); f2.setScale(dd);
                     NSData p2 = new UIGraphicsImageRenderer(new org.robovm.apple.coregraphics.CGSize(lw / dd, lh / dd), f2).toPNG(new org.robovm.objc.block.VoidBlock1<UIGraphicsImageRendererContext>() {
                         public void invoke(UIGraphicsImageRendererContext c) {
-                            CgCanvas cg = new CgCanvas(c.getCGContext(), dd);
-                            leaf.lab$drawNative(cg);
-                            cg.text("Hello", 20, 60, 40, 0, 0xFFFF0000, 0);
+                            try {
+                                CgCanvas cg = new CgCanvas(c.getCGContext(), dd);
+                                try { cg.text("Hello", 20, 60, 40, 0, 0xFFFF0000, 0); } catch (Throwable t) { Droid.report("keyboard look text", t); }
+                                leaf.lab$drawNative(cg);
+                            } catch (Throwable t) { Droid.report("keyboard look draw", t); }
                         }
                     });
                     java.io.File d2 = new java.io.File(Ext.dataDir().getParentFile(), "droid-widgets");

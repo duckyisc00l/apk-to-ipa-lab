@@ -514,6 +514,10 @@ final class INode extends Node {
             else draw0(rect);
         }
         private void draw0(CGRect rect) {
+            // a Java error inside drawRect goes nowhere (UIKit drops it and the rest of the view stays undrawn): report it
+            try { draw1(rect); } catch (Throwable t) { Droid.report("drawing " + (n.owner == null ? n.kind : n.owner.getClass().getName()), t); }
+        }
+        private void draw1(CGRect rect) {
             CGContext g = UIGraphics.getCurrentContext();
             if (g == null || !n.visible) return;
             CgCanvas c = new CgCanvas(g, n.d());
