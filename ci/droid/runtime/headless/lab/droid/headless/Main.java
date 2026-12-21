@@ -35,8 +35,12 @@ public final class Main {
         String d = AwtCanvas.trace.toString(); AwtCanvas.trace = null;
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?m)^text '(.*)' \\[(-?\\d+),(-?\\d+) (\\d+)x(\\d+)\\]$").matcher(d);
         float[] best = null;
-        while (m.find()) if (m.group(1).equals(want)) best = new float[] { Integer.parseInt(m.group(2)) + Integer.parseInt(m.group(4)) / 2f, Integer.parseInt(m.group(3)) + Integer.parseInt(m.group(5)) / 2f };
-        return best;
+        float[] loose = null;   // a key may show its letter in the other case (shift on or off)
+        while (m.find()) {
+            float[] at = { Integer.parseInt(m.group(2)) + Integer.parseInt(m.group(4)) / 2f, Integer.parseInt(m.group(3)) + Integer.parseInt(m.group(5)) / 2f };
+            if (m.group(1).equals(want)) best = at; else if (m.group(1).equalsIgnoreCase(want)) loose = at;
+        }
+        return best != null ? best : loose;
     }
     /** LAB_PERF=1: time each tap and name the view classes that took longest (local profiling) */
     static final boolean PERF = System.getenv("LAB_PERF") != null;
