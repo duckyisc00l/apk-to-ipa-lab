@@ -454,6 +454,13 @@ X
     "$W/bundle" "$W/dec" "$HERE/runtime" > "$W/reach.txt" 2>&1 || rr=$?
   tail -3 "$W/reach.txt" | tee -a "$MD"   # exit 3: under the size, nothing left out; anything else: the whole app is built
   if [ $rr = 0 ] && [ -s "$W/app-reach.jar" ]; then AJAR="$W/app-reach.jar"; cp "$W/reach/roots.txt" "$OUT/reach-roots.txt"; fi
+  # class names that differ only in case (j$/time/A and j$/time/a) overwrite each other in MobiVM's cache on a Mac's disk,
+  # and the link fails (Package Manager, Dec 21): CaseFix renames one of each pair
+  asm; [ -f /tmp/asm-commons-9.7.jar ] || mget org/ow2/asm/asm-commons/9.7/asm-commons-9.7.jar /tmp/asm-commons-9.7.jar || true
+  mkdir -p "$W/casefix"; jc -cp "$ASM:/tmp/asm-commons-9.7.jar" -d "$W/casefix" "$HERE/CaseFix.java"
+  rc=0; java -cp "$ASM:/tmp/asm-commons-9.7.jar:$W/casefix" CaseFix "$AJAR" "$W/app-case.jar" > "$W/casefix.txt" 2>&1 || rc=$?
+  grep -v "^Picked up" "$W/casefix.txt" | tee -a "$MD"
+  if [ $rc = 0 ] && [ -s "$W/app-case.jar" ]; then AJAR="$W/app-case.jar"; fi
   # everything the app might create by name (activities, views in layouts, reflection) must survive the tree shaker
   PKGS=$(python3 - "$AJAR" <<'P'
 import sys, zipfile
