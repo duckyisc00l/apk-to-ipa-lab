@@ -1,0 +1,16 @@
+// Ads Check: a small Android app with Google's ads (banner, interstitial, rewarded, consent), Google's own test ad
+// units only. ci/ads/testapp.yml builds it; the converted app should show Google's iPhone test ads.
+plugins { id "com.android.application" version "8.13.0" }
+android {
+    namespace "lab.adscheck"
+    compileSdk 36
+    defaultConfig { applicationId "lab.adscheck"; minSdk 23; targetSdk 36; versionCode 1; versionName "1.0" }
+    buildTypes {
+        release { minifyEnabled true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"); signingConfig signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies {
+    implementation "com.google.android.gms:play-services-ads:${findProperty('adsVersion') ?: '25.6.0'}"
+    implementation "com.google.android.ump:user-messaging-platform:4.0.0"
+}

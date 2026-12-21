@@ -66,6 +66,24 @@ autostub() {   # give a compiled runtime every Android member the app reaches (s
   java -cp "$ASM:$W/tools" AutoStub "$1" "$W/app.jar" "$AJ" "$RL/robovm-rt.jar" "$OUT/autostub.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
 }
 
+# ---- Google's ads (play-services-ads) -> Google's iPhone ads kit (runtime/ads, ci/ads) ----
+# When the app uses Google's ads, prep writes bundle/lab-ads.properties (the developer's iPhone ad codes, from the ADS
+# setting) and every runtime build adds runtime/ads, compiled against runtime/adsapi (stand-ins for Google's classes
+# the app keeps: AdRequest, AdSize, listeners), whose own classes are then deleted again.
+ads_on() { [ -f "$W/bundle/lab-ads.properties" ]; }
+ads_src() { ads_on && find "$HERE/runtime/ads" "$HERE/runtime/adsapi" -name '*.java' || true; }
+ads_strip() {   # $1 = compiled runtime: drop the stand-ins so the app's own copies run
+  ads_on || return 0
+  local f c
+  for f in $(cd "$HERE/runtime/adsapi" && find . -name '*.java'); do
+    c="${f#./}"; c="${c%.java}"; rm -f "$1/$c.class" "$1/$c"\$*.class
+  done
+}
+ads_prep() {   # after step 2: does the app use Google's ads, and with which iPhone ad codes ($ADS)?
+  rm -f "$W/bundle/lab-ads.properties"
+  python3 -I "$ROOT/ci/ads/config.py" "$W/app-raw.jar" "$W/dec/AndroidManifest.xml" "${ADS:-}" "$W/bundle/lab-ads.properties" 2>&1 | tee -a "$MD" || true
+}
+
 prep() {
   : > "$MD"; say "# Android-lite: $NAME"; say ""
   # 1. resources and manifest, back to source XML (apktool), then the runtime's bundle
@@ -125,8 +143,10 @@ PYAPK
   tools; java -cp "$ASM:$W/tools" CtorFix "$W/app-d2j.jar" "$W/app-raw.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
   # 3. drop classes the runtime itself provides (some apps bundle copies of framework classes)
   robovm; asm
+  ads_prep
   rm -rf "$W/rt-plain"; mkdir -p "$W/rt-plain"
-  jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$W/rt-plain" $(find "$HERE/runtime/src" -name '*.java')
+  jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$W/rt-plain" $(find "$HERE/runtime/src" -name '*.java') $(ads_src)
+  ads_strip "$W/rt-plain"
   python3 - "$W/app-raw.jar" "$W/rt-plain" "$W/app-own.jar" <<'PY' | tee -a "$MD"
 import sys, os, zipfile
 src, rt, out = sys.argv[1:4]
@@ -188,7 +208,8 @@ PY2
 headless() {
   sqlitejdbc
   rm -rf "$W/rt-headless"; mkdir -p "$W/rt-headless"
-  jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java')
+  jc -source 8 -target 8 -d "$W/rt-headless" $(find "$HERE/runtime/src" "$HERE/runtime/headless" "$HERE/runtime/jdkstubs" -name '*.java') $(ads_src)
+  ads_strip "$W/rt-headless"
   fills "$W/rt-headless"
   autostub "$W/rt-headless"
   # Android's org.json is part of the platform; the iPhone build gets it from robovm-rt, the Linux bench needs a copy
@@ -304,8 +325,9 @@ ios() {
   robovm
   B="$W/ios"; rm -rf "$B"; mkdir -p "$B/classes" "$B/res"
   jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
-     $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java')
+     $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java') $(ads_src)
   [ -f "$B/classes/lab/droid/ios/Main.class" ] || { say "runtime didn't compile"; exit 1; }
+  ads_strip "$B/classes"
   fills "$B/classes"
   autostub "$B/classes"
   # app files: the bundle (res.json, images, assets) under droid/, Roboto at the top (UIAppFonts)
@@ -317,6 +339,15 @@ ios() {
   PRIV=""
   case ",$USES," in *,camera,*) PRIV="$PRIV<key>NSCameraUsageDescription</key><string>$LABEL uses the camera.</string>";; esac
   case ",$USES," in *,mic,*) PRIV="$PRIV<key>NSMicrophoneUsageDescription</key><string>$LABEL records sound.</string>";; esac
+  # Google's iPhone ads kit: its app ID (the SDK stops the app without one), Google's SKAdNetwork ID, the tracking prompt's
+  # reason when the developer asked for the prompt. The kit has Swift in it built for iOS 15 and up.
+  MINOS=14.0; ADSFW=""; ADSWEAK=""; ADSLIBS=""
+  if ads_on; then
+    APPID=$(sed -n 's/^app=//p' "$W/bundle/lab-ads.properties")
+    PRIV="$PRIV<key>GADApplicationIdentifier</key><string>$APPID</string><key>SKAdNetworkItems</key><array><dict><key>SKAdNetworkIdentifier</key><string>cstr6suwn9.skadnetwork</string></dict></array>"
+    grep -q '^att=ask' "$W/bundle/lab-ads.properties" && PRIV="$PRIV<key>NSUserTrackingUsageDescription</key><string>$LABEL uses this to show ads that suit you better.</string>"
+    MINOS=15.0
+  fi
   say "app: $LABEL $VNAME ($VCODE), orientation $ORIENT"
   # home screen icon: every iPhone and iPad size, plus an asset catalog (Assets.car) where Xcode's actool is here.
   # iOS icons can't be see-through, so the picture is flattened on white (res.py already did for lab-appicon.png).
@@ -389,7 +420,7 @@ PY
 <key>CFBundleShortVersionString</key><string>$VNAME</string>
 <key>CFBundleVersion</key><string>$VCODE</string>
 <key>LSRequiresIPhoneOS</key><true/>
-<key>MinimumOSVersion</key><string>14.0</string>
+<key>MinimumOSVersion</key><string>$MINOS</string>
 <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
 <key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
 <key>UISupportedInterfaceOrientations</key><array>$OR</array>
@@ -435,6 +466,13 @@ P
       if [ "$SIMARCH" = arm64-simulator ]; then SIMLX=1; else say "native libraries: in the iPhone build only (this Mac's Simulator is Intel)"; fi
     else say "native libraries: translation failed, the app is built without them"; fi
   fi
+  if ads_on; then
+    if bash "$ROOT/ci/ads/ios.sh" "$W/gma" 2>&1 | tail -6 | tee -a "$MD" && [ -f "$W/gma/libs.xml" ]; then
+      ADSLIBS=$(tr -d '\n' < "$W/gma/libs.xml"); ADSFW=$(tr -d '\n' < "$W/gma/frameworks.xml"); ADSWEAK=$(tr -d '\n' < "$W/gma/weak.xml")
+      [ -f "$W/gma/PrivacyInfo.xcprivacy" ] && [ ! -f "$B/res/PrivacyInfo.xcprivacy" ] && cp "$W/gma/PrivacyInfo.xcprivacy" "$B/res/"
+      say "ads: Google's iPhone ads kit $(cat "$W/gma/version" 2>/dev/null) linked in"
+    else say "ads: Google's iPhone ads kit couldn't be prepared, so the app is built without it (its ads won't show)"; fi
+  fi
   cat > "$B/robovm.xml" <<X
 <config>
   <executableName>\${app.executable}</executableName>
@@ -463,10 +501,10 @@ P
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
     <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>MediaPlayer</framework>
-    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>
+    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>$ADSFW
   </frameworks>
-  <weakFrameworks><framework>PhotosUI</framework><framework>AuthenticationServices</framework></weakFrameworks>
-  <libs><lib>sqlite3</lib><!--lx--></libs>
+  <weakFrameworks><framework>PhotosUI</framework><framework>AuthenticationServices</framework>$ADSWEAK</weakFrameworks>
+  <libs><lib>sqlite3</lib><!--lx-->$ADSLIBS</libs>
 </config>
 X
   BID="com.duckyisc00l.$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)"
@@ -520,10 +558,13 @@ X
   t0=$(date +%s)
   sed "s|<!--lx-->|${SIMLX:+$LXLIBS}|" robovm.xml > robovm-sim.xml; sed "s|<!--lx-->|$LXLIBS|" robovm.xml > robovm-ipa.xml
   [ -n "$LXLIBS" ] && ln -sfn arm64-simulator "$W/lx/current"
+  [ -n "$ADSLIBS" ] && ln -sfn simulator "$W/gma/current"
+  # the ads kit's Swift parts link against the Swift libraries of Xcode's toolchain and the SDK (clang reads LIBRARY_PATH)
+  ADSLP_SIM=""; ADSLP_IPA=""; [ -n "$ADSLIBS" ] && { ADSLP_SIM=$(cat "$W/gma/simulator/swiftpath"); ADSLP_IPA=$(cat "$W/gma/arm64/swiftpath"); }
   if [ -n "${NOSIM:-}" ]; then   # no Mac (Linux, or Windows through WSL): there is no Simulator to build for
     rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"
   else
-  rvm_timed sim "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
+  LIBRARY_PATH="$ADSLP_SIM${LIBRARY_PATH:+:$LIBRARY_PATH}" rvm_timed sim "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
@@ -540,7 +581,8 @@ X
   fi
   t0=$(date +%s)
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
-  rvm_timed ipa "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
+  [ -n "$ADSLIBS" ] && ln -sfn arm64 "$W/gma/current"
+  LIBRARY_PATH="$ADSLP_IPA${LIBRARY_PATH:+:$LIBRARY_PATH}" rvm_timed ipa "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done

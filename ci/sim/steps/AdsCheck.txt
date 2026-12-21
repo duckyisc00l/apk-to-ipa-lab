@@ -1,0 +1,23 @@
+# Ads Check in the iPhone Simulator: Google's iPhone test ads (banner at the bottom, interstitial, rewarded)
+wait 20
+shot start
+ui start
+expect Banner loaded
+tapon Interstitial
+wait 8
+shot interstitial
+ui interstitial
+trytap Close Advertisement
+trytap Close
+wait 3
+shot after-interstitial
+tapon Rewarded
+wait 8
+shot rewarded
+ui rewarded
+wait 25
+trytap Close Advertisement
+trytap Close
+wait 3
+shot after-rewarded
+ui end
