@@ -5,5 +5,6 @@
 APP="$1"; ENT="$2"
 command -v codesign > /dev/null 2>&1 || exit 0
 for l in "$APP"/Frameworks/*.dylib; do [ -f "$l" ] && codesign --force --sign - --timestamp=none "$l"; done
+for l in "$APP"/PlugIns/*.appex/*.dylib; do [ -f "$l" ] && codesign --force --sign - --timestamp=none "$l"; done
 for e in "$APP"/PlugIns/*.appex; do [ -d "$e" ] && codesign --force --sign - --timestamp=none --entitlements "$ENT" "$e"; done
 codesign --force --sign - --timestamp=none --entitlements "$ENT" "$APP"

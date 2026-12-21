@@ -12,36 +12,32 @@ import org.robovm.apple.coregraphics.CGRect;
 import org.robovm.apple.dispatch.DispatchQueue;
 import org.robovm.apple.foundation.*;
 import org.robovm.apple.uikit.*;
-import org.robovm.objc.annotation.CustomClass;
 import org.robovm.objc.block.VoidBlock2;
 
 /**
- * The share extension's view controller (Info.plist NSExtensionPrincipalClass LabShare): what the person shares from
- * another app becomes the Android app's ACTION_SEND intent (text, a link, pictures or files), and the activity that
- * takes it runs in the share sheet. When that activity closes, the share is done; a swipe down cancels it.
- *
- * iOS makes this object itself, so the Java fields below start empty and are filled in on first use.
+ * The share extension (Info.plist NSExtensionPrincipalClass LabShare): what the person shares from another app becomes
+ * the Android app's ACTION_SEND intent (text, a link, pictures or files), and the activity that takes it runs in the
+ * share sheet. When that activity closes, the share is done; a swipe down cancels it. iOS makes LabShare, a small Swift
+ * UIViewController (libLabExt.dylib), which hands its events here (Ext.hook).
  */
-@CustomClass("LabShare")
-public class ShareVC extends UIViewController {
+final class ShareVC {
+    final UIViewController vc;
+    ShareVC(UIViewController vc) { this.vc = vc; }
+    UIView getView() { return vc.getView(); }
+    NSExtensionContext getExtensionContext() { return vc.getExtensionContext(); }
     private UIView content;
     private IosBackend be;
     private boolean started, finished;
     private CGRect last;
 
-    public ShareVC() { super(); }
-    protected ShareVC(Handle h, long handle) { super(h, handle); }
-
-    @Override public void viewDidLoad() {
-        super.viewDidLoad();
+    void viewDidLoad() {
         getView().setBackgroundColor(UIColor.white());
         content = new UIView(getView().getBounds());
         content.setClipsToBounds(true);
         getView().addSubview(content);
     }
 
-    @Override public void viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews();
+    void viewDidLayoutSubviews() {
         UIView v = getView(); CGRect b = v.getBounds(); UIEdgeInsets s = v.getSafeAreaInsets();
         CGRect r = new CGRect(s.getLeft(), s.getTop(), b.getWidth() - s.getLeft() - s.getRight(), b.getHeight() - s.getTop() - s.getBottom());
         if (r.getWidth() <= 0 || r.getHeight() <= 0) return;
@@ -55,7 +51,7 @@ public class ShareVC extends UIViewController {
         try {
             CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());
             lab.natives.Lx.start();
-            be = new IosBackend(this, content);
+            be = new IosBackend(vc, content);
             Droid.onLastClosed = new Runnable() { public void run() { done(true); } };
             Droid.boot(be);
             be.setOnBack(new Runnable() { public void run() { Droid.back(); } });

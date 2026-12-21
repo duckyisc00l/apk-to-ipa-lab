@@ -263,6 +263,46 @@ public func labWidgetsReload() {
 '''
 
 
+EXT_SWIFT = r'''
+import UIKit
+// The view controllers iOS makes for the app's keyboard and share sheet entry (NSExtensionPrincipalClass). They are
+// ordinary UIKit classes, so UIKit sets them up as it expects; each event goes on to the app's Java side
+// (lab.droid.ios.Ext.hook), after UIKit's own handling.
+public typealias LabHook = @convention(c) (Int32, UnsafeMutableRawPointer?) -> Void
+var labHook: LabHook? = nil
+@_cdecl("lab_ext_set_hook") public func labExtSetHook(_ h: LabHook?) { labHook = h }
+func labCall(_ e: Int32, _ o: AnyObject) { labHook?(e, Unmanaged.passUnretained(o).toOpaque()) }
+
+@objc(LabKeyboard) class LabKeyboard: UIInputViewController {
+    override func viewDidLoad() { super.viewDidLoad(); labCall(0, self) }
+    override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); labCall(1, self) }
+    override func viewWillAppear(_ a: Bool) { super.viewWillAppear(a); labCall(2, self) }
+    override func viewDidDisappear(_ a: Bool) { super.viewDidDisappear(a); labCall(3, self) }
+    override func textDidChange(_ t: UITextInput?) { super.textDidChange(t); labCall(4, self) }
+    override func selectionDidChange(_ t: UITextInput?) { super.selectionDidChange(t); labCall(5, self) }
+    override func didReceiveMemoryWarning() { super.didReceiveMemoryWarning(); labCall(6, self) }
+}
+@objc(LabShare) class LabShare: UIViewController {
+    override func viewDidLoad() { super.viewDidLoad(); labCall(0, self) }
+    override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); labCall(1, self) }
+    override func viewWillAppear(_ a: Bool) { super.viewWillAppear(a); labCall(2, self) }
+    override func viewDidDisappear(_ a: Bool) { super.viewDidDisappear(a); labCall(3, self) }
+    override func didReceiveMemoryWarning() { super.didReceiveMemoryWarning(); labCall(6, self) }
+}
+'''
+
+
+def ext_dylib(sim, out):
+    """libLabExt.dylib, the Swift view controllers of the keyboard and share extensions"""
+    tmp = tempfile.mkdtemp(prefix="labext-")
+    try:
+        src = os.path.join(tmp, "ext.swift"); open(src, "w").write(EXT_SWIFT)
+        return swiftc(sim, "-emit-library", "-application-extension", "-module-name", "LabExt", "-Xlinker", "-install_name",
+                      "-Xlinker", "@rpath/libLabExt.dylib", "-o", out, src)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def widget_source(res, m, app_label):
     parts = [WIDGET_SWIFT]
     names = []
@@ -324,9 +364,13 @@ def add_to_app(app_dir, m, bid, res=None, sim=False):
     for k in kinds(m):
         if k == "widgets":
             made += add_widgets(app_dir, info, m, bid, res or {}, label, sim)
+        if k in ("keyboard", "share") and not shutil.which("xcrun"):
+            print(f"appex: the {k} extension needs Xcode's Swift compiler (a Mac): this build has none, so it stays inside the app")
+            continue
         if k == "keyboard":
-            made.append(java_appex(app_dir, info, "Keyboard", keyboard_plist(info, bid, label)))
-            print(f"appex: keyboard extension {bid}.keyboard added ({mb(made[-1])} MB, a copy of the app's program)")
+            e = java_appex(app_dir, info, "Keyboard", keyboard_plist(info, bid, label), sim)
+            if e:
+                made.append(e); print(f"appex: keyboard extension {bid}.keyboard added ({mb(e)} MB, a copy of the app's program)")
         if k == "share":
             sl = label
             for act, _, _ in share_targets(m):
@@ -334,8 +378,9 @@ def add_to_app(app_dir, m, bid, res=None, sim=False):
                 v = resolve(res or {}, c.get("label"))
                 if v and not v.startswith("@"):
                     sl = v; break
-            made.append(java_appex(app_dir, info, "Share", share_plist(info, bid, sl, activation_rule(m))))
-            print(f"appex: share sheet entry {bid}.share \"{sl}\" added ({mb(made[-1])} MB, a copy of the app's program)")
+            e = java_appex(app_dir, info, "Share", share_plist(info, bid, sl, activation_rule(m)), sim)
+            if e:
+                made.append(e); print(f"appex: share sheet entry {bid}.share \"{sl}\" added ({mb(e)} MB, a copy of the app's program)")
     return made
 
 
@@ -343,13 +388,16 @@ def mb(d):
     return sum(os.path.getsize(os.path.join(a, x)) for a, _, fs in os.walk(d) for x in fs) // 1048576
 
 
-def java_appex(app_dir, info, name, plist):
+def java_appex(app_dir, info, name, plist, sim):
     """an extension that runs the app's own program (lab.droid.ios.Ext starts it as the extension)"""
     exe = info["CFBundleExecutable"]
     ext = os.path.join(app_dir, "PlugIns", name + ".appex")
     if os.path.exists(ext):
         shutil.rmtree(ext)
     os.makedirs(ext)
+    if not ext_dylib(sim, os.path.join(ext, "libLabExt.dylib")):
+        shutil.rmtree(ext, ignore_errors=True)
+        return None
     shutil.copy2(os.path.join(app_dir, exe), os.path.join(ext, exe))
     if os.path.isdir(os.path.join(app_dir, "lib")):   # MobiVM's class path (its resources) sits beside the program
         shutil.copytree(os.path.join(app_dir, "lib"), os.path.join(ext, "lib"))

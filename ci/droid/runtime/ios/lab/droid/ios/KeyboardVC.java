@@ -6,16 +6,15 @@ import lab.droid.Ime;
 import org.robovm.apple.coregraphics.CGRect;
 import org.robovm.apple.foundation.*;
 import org.robovm.apple.uikit.*;
-import org.robovm.objc.annotation.CustomClass;
 
 /**
- * The keyboard extension's view controller (Info.plist NSExtensionPrincipalClass LabKeyboard): the Android keyboard
- * app's input view fills the keyboard area, and what it types goes into the field through the text document proxy.
- *
- * iOS makes this object itself, so the Java fields below start empty and are filled in on first use.
+ * The keyboard extension (Info.plist NSExtensionPrincipalClass LabKeyboard): the Android keyboard app's input view fills
+ * the keyboard area, and what it types goes into the field through the text document proxy. iOS makes LabKeyboard, a
+ * small Swift UIInputViewController (libLabExt.dylib, ci/droid/appex.py), which hands its events here (Ext.hook).
  */
-@CustomClass("LabKeyboard")
-public class KeyboardVC extends UIInputViewController {
+final class KeyboardVC {
+    final UIInputViewController vc;
+    KeyboardVC(UIInputViewController vc) { this.vc = vc; }
     private UIView content;
     private IosBackend be;
     private NSLayoutConstraint height;
@@ -23,11 +22,11 @@ public class KeyboardVC extends UIInputViewController {
     private double width;
     private long shownAt;
 
-    public KeyboardVC() { super(); }
-    protected KeyboardVC(Handle h, long handle) { super(h, handle); }
+    // what the view controller does, sent from Swift; the Swift class has already called UIKit's own
+    UIView getView() { return vc.getView(); }
+    UITextDocumentProxy getTextDocumentProxy() { return vc.getTextDocumentProxy(); }
 
-    @Override public void viewDidLoad() {
-        super.viewDidLoad();
+    void viewDidLoad() {
         shownAt = System.nanoTime();
         UIView v = getView();
         content = new UIView(v.getBounds());
@@ -36,8 +35,7 @@ public class KeyboardVC extends UIInputViewController {
         v.addSubview(content);
     }
 
-    @Override public void viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews();
+    void viewDidLayoutSubviews() {
         double w = getView().getBounds().getWidth();
         if (w <= 0) return;
         if (!started) { start(); return; }
@@ -49,7 +47,7 @@ public class KeyboardVC extends UIInputViewController {
         try {
             CgCanvas.warmFonts((float) UIScreen.getMainScreen().getScale());
             lab.natives.Lx.start();   // the app's translated native libraries (a keyboard's dictionary code), as the app starts them
-            be = new IosBackend(this, content);
+            be = new IosBackend(vc, content);
             Ime.start(be, host(), doc());
             Ime.startInput(editorInfo(), false);
             Droid.layoutNow();
@@ -57,24 +55,19 @@ public class KeyboardVC extends UIInputViewController {
         } catch (Throwable t) { Droid.report("keyboard start", t); }
     }
 
-    @Override public void viewWillAppear(boolean animated) {
-        super.viewWillAppear(animated);
+    void viewWillAppear() {
         if (started && Ime.active()) Ime.startInput(editorInfo(), false);
     }
-    @Override public void viewDidDisappear(boolean animated) {
-        super.viewDidDisappear(animated);
+    void viewDidDisappear() {
         if (started) Ime.hidden();
     }
-    @Override public void textDidChange(UITextInput textInput) {
-        super.textDidChange(textInput);
+    void textDidChange() {
         if (started) Ime.docChanged(editorInfo());
     }
-    @Override public void selectionDidChange(UITextInput textInput) {
-        super.selectionDidChange(textInput);
+    void selectionDidChange() {
         if (started) Ime.docChanged(null);
     }
-    @Override public void didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning();
+    void didReceiveMemoryWarning() {
         Droid.lifecycle("lowmemory");
         IosBackend.trimImages();
     }
@@ -117,9 +110,9 @@ public class KeyboardVC extends UIInputViewController {
             } else height.setConstant(pts);
             Droid.log("droid: keyboard height " + Math.round(pts) + " points");
         }
-        public void hide() { dismissKeyboard(); }
-        public void next() { advanceToNextInputMode(); }
-        public boolean offersSwitch() { try { return needsInputModeSwitchKey(); } catch (Throwable t) { return true; } }
+        public void hide() { vc.dismissKeyboard(); }
+        public void next() { vc.advanceToNextInputMode(); }
+        public boolean offersSwitch() { try { return vc.needsInputModeSwitchKey(); } catch (Throwable t) { return true; } }
         public void click() { UIDevice.getCurrentDevice().playInputClick(); }
     }; }
 }

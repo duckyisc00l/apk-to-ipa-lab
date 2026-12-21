@@ -4,6 +4,7 @@ import java.io.File;
 import org.robovm.apple.foundation.*;
 import org.robovm.objc.ObjCClass;
 import org.robovm.objc.ObjCObject;
+import org.robovm.apple.uikit.UIViewController;
 import org.robovm.rt.bro.Bro;
 import org.robovm.rt.bro.Struct;
 import org.robovm.rt.bro.annotation.Bridge;
@@ -77,6 +78,33 @@ public final class Ext {
         return data;
     }
 
+    @Library("LabExt")
+    static final class Swift { @Bridge(symbol = "lab_ext_set_hook") static native void lab_ext_set_hook(@org.robovm.rt.bro.annotation.Pointer long hook); }
+
+    private static final java.util.Map<Long, Object> HOSTS = new java.util.HashMap<Long, Object>();
+    /** an event of LabKeyboard or LabShare (0 viewDidLoad, 1 viewDidLayoutSubviews, 2 viewWillAppear, 3 viewDidDisappear,
+     *  4 textDidChange, 5 selectionDidChange, 6 didReceiveMemoryWarning), after UIKit's own handling */
+    @org.robovm.rt.bro.annotation.Callback
+    static void hook(int event, @org.robovm.rt.bro.annotation.Pointer long self) {
+        try {
+            Object h = HOSTS.get(self);
+            if (h == null) {
+                UIViewController c = ObjCObject.toObjCObject(UIViewController.class, self, 0);
+                if (c instanceof org.robovm.apple.uikit.UIInputViewController) h = new KeyboardVC((org.robovm.apple.uikit.UIInputViewController) c);
+                else h = new ShareVC(c);
+                HOSTS.put(self, h);
+            }
+            if (h instanceof KeyboardVC) {
+                KeyboardVC k = (KeyboardVC) h;
+                switch (event) { case 0: k.viewDidLoad(); break; case 1: k.viewDidLayoutSubviews(); break; case 2: k.viewWillAppear(); break;
+                    case 3: k.viewDidDisappear(); break; case 4: k.textDidChange(); break; case 5: k.selectionDidChange(); break; case 6: k.didReceiveMemoryWarning(); break; }
+            } else {
+                ShareVC v = (ShareVC) h;
+                switch (event) { case 0: v.viewDidLoad(); break; case 1: v.viewDidLayoutSubviews(); break; case 6: lab.droid.Droid.lifecycle("lowmemory"); break; default: break; }
+            }
+        } catch (Throwable t) { Foundation.log("droid-crash: extension event " + event + ": " + t); }
+    }
+
     /** main(): the extension's start, in place of UIApplication.main */
     static void main(String[] args) {
         // the classes Apple's extension main makes by name from Info.plist (NSExtensionPrincipalClass)
@@ -88,7 +116,13 @@ public final class Ext {
                 catch (Throwable t) { Foundation.log("droid: extension class " + c + ": " + t); }
             }
         } catch (Throwable t) { Foundation.log("droid: extension classes: " + t); }
-        ObjCClass.getByType(KeyboardVC.class); ObjCClass.getByType(ShareVC.class);
+        // the view controllers iOS makes by name (LabKeyboard, LabShare) are small Swift classes beside the program:
+        // they hand their events to hook() below
+        try {
+            Bro.addSearchPath(NSBundle.getMainBundle().getBundlePath());
+            Bro.bind(Swift.class);
+            Swift.lab_ext_set_hook(org.robovm.rt.VM.getCallbackMethodImpl(Ext.class.getDeclaredMethod("hook", int.class, long.class)));
+        } catch (Throwable t) { Foundation.log("droid-crash: extension: the Swift part (libLabExt.dylib) didn't load: " + t); }
         if (System.getenv("ROBOVM_LAUNCH_MODE") == null) {
             System.setErr(new FoundationLogPrintStream()); System.setOut(new FoundationLogPrintStream());
         }
