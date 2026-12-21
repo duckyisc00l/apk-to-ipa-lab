@@ -318,7 +318,10 @@ public final class Res {
         if (r == null) {
             String n = androidAttrs.get(id);
             if (n != null) r = new String[]{"android:" + n, n, "android:" + n, "app:" + n};
-            else { String[] tn = name(id); r = tn != null ? new String[]{tn[1], tn[1], "app:" + tn[1], "android:" + tn[1]} : NO_NAME; }
+            // an app attribute also answers to "android:" + its name, unless Android has an attribute of that name: then
+            // android:X is Android's own (AnkiDroid: its lists set android:fastScrollEnabled, the ListView one, and
+            // RecyclerView took it for its own fastScrollEnabled, wanted thumb pictures and failed to inflate)
+            else { String[] tn = name(id); r = tn != null ? new String[]{tn[1], tn[1], "app:" + tn[1], androidAttrId(tn[1]) != null ? null : "android:" + tn[1]} : NO_NAME; }
             synchronized (attrHigh) {
                 all = attrNames;
                 if (slot < 0 || slot >= all.length) {
