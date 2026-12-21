@@ -1,0 +1,34 @@
+[0.002s] Using G1
+[0.404s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 19M->10M(252M) 4.235ms
+[0.404s] Safepoint "G1CollectForAllocation", Time since last: 376722934 ns, Reaching safepoint: 2345 ns, Cleanup: 32981 ns, At safepoint: 4288779 ns, Total: 4324105 ns
+[0.746s] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 24M->13M(252M) 5.347ms
+[0.746s] Safepoint "G1CollectForAllocation", Time since last: 337107799 ns, Reaching safepoint: 4558 ns, Cleanup: 91751 ns, At safepoint: 5400890 ns, Total: 5497199 ns
+[1.594s] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 54M->25M(252M) 10.189ms
+[1.594s] Safepoint "G1CollectForAllocation", Time since last: 837127793 ns, Reaching safepoint: 3346 ns, Cleanup: 117490 ns, At safepoint: 10245888 ns, Total: 10366724 ns
+[1.975s] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 52M->28M(252M) 9.709ms
+[1.975s] Safepoint "G1CollectForAllocation", Time since last: 371453068 ns, Reaching safepoint: 78847 ns, Cleanup: 63228 ns, At safepoint: 9747189 ns, Total: 9889264 ns
+[2.105s] GC(4) Pause Young (Concurrent Start) (Metadata GC Threshold) 43M->29M(252M) 4.853ms
+[2.105s] Safepoint "CollectForMetadataAllocation", Time since last: 124763722 ns, Reaching safepoint: 4578 ns, Cleanup: 32531 ns, At safepoint: 4916262 ns, Total: 4953371 ns
+[2.106s] GC(5) Concurrent Mark Cycle
+[2.126s] Safepoint "CollectForMetadataAllocation", Time since last: 20701217 ns, Reaching safepoint: 20669 ns, Cleanup: 3166 ns, At safepoint: 28102 ns, Total: 51937 ns
+[2.139s] Safepoint "CollectForMetadataAllocation", Time since last: 12984864 ns, Reaching safepoint: 14707 ns, Cleanup: 2886 ns, At safepoint: 24205 ns, Total: 41798 ns
+[2.141s] GC(5) Pause Remark 31M->30M(107M) 2.018ms
+[2.142s] Safepoint "G1PauseRemark", Time since last: 214800 ns, Reaching safepoint: 82605 ns, Cleanup: 1512 ns, At safepoint: 2628172 ns, Total: 2712289 ns
+[2.160s] GC(5) Pause Cleanup 30M->30M(107M) 0.110ms
+[2.160s] Safepoint "G1PauseCleanup", Time since last: 15893676 ns, Reaching safepoint: 2057886 ns, Cleanup: 12433 ns, At safepoint: 145431 ns, Total: 2215750 ns
+[2.161s] GC(5) Concurrent Mark Cycle 55.296ms
+[2.948s] Safepoint "ICBufferFull", Time since last: 787884816 ns, Reaching safepoint: 5020 ns, Cleanup: 137486 ns, At safepoint: 8145 ns, Total: 150651 ns
+[3.572s] GC(6) Pause Young (Prepare Mixed) (Metadata GC Threshold) 84M->32M(107M) 7.209ms
+[3.572s] Safepoint "CollectForMetadataAllocation", Time since last: 616529595 ns, Reaching safepoint: 3948 ns, Cleanup: 124752 ns, At safepoint: 7253711 ns, Total: 7382411 ns
+[3.628s] GC(7) Pause Young (Mixed) (Metadata GC Threshold) 32M->32M(107M) 6.248ms
+[3.628s] Safepoint "CollectForMetadataAllocation", Time since last: 49993931 ns, Reaching safepoint: 6482 ns, Cleanup: 4208 ns, At safepoint: 6323404 ns, Total: 6334094 ns
+[3.682s] GC(8) Pause Young (Concurrent Start) (Metadata GC Threshold) 33M->32M(107M) 1.627ms
+[3.682s] GC(9) Concurrent Mark Cycle
+[3.682s] Safepoint "CollectForMetadataAllocation", Time since last: 52618379 ns, Reaching safepoint: 85489 ns, Cleanup: 19967 ns, At safepoint: 1703429 ns, Total: 1808885 ns
+[3.685s] Safepoint "CollectForMetadataAllocation", Time since last: 2209769 ns, Reaching safepoint: 433808 ns, Cleanup: 1733 ns, At safepoint: 17383 ns, Total: 452924 ns
+[3.719s] GC(9) Pause Remark 32M->32M(107M) 1.844ms
+[3.719s] Safepoint "G1PauseRemark", Time since last: 31977842 ns, Reaching safepoint: 5100 ns, Cleanup: 7664 ns, At safepoint: 1876758 ns, Total: 1889522 ns
+[3.732s] GC(9) Pause Cleanup 32M->32M(107M) 0.062ms
+[3.732s] Safepoint "G1PauseCleanup", Time since last: 12647696 ns, Reaching safepoint: 3216 ns, Cleanup: 1202 ns, At safepoint: 81762 ns, Total: 86180 ns
+[3.732s] GC(9) Concurrent Mark Cycle 49.994ms
+[5.044s] Safepoint "Cleanup", Time since last: 1312536332 ns, Reaching safepoint: 11401 ns, Cleanup: 183853 ns, At safepoint: 4499 ns, Total: 199753 ns
