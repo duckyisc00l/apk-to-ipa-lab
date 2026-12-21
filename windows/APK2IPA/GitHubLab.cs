@@ -99,10 +99,11 @@ public sealed class GitHubLab
     }
 
     /// <summary>Starts apk-lab for an inbox file (or a link, gh:owner/repo, fdroid:id); returns the run id.</summary>
-    public async Task<long> StartAsync(string apk, string name, string ai)
+    public async Task<long> StartAsync(string apk, string name, string ai, bool offline = false)
     {
         var inputs = new Dictionary<string, string> { ["apk"] = apk ?? "", ["name"] = name ?? "", ["go"] = "true" };
         if (!string.IsNullOrEmpty(ai) && ai != "off") inputs["ai"] = ai;
+        if (offline) inputs["offline"] = "true";   // no network on the phone, as in airplane mode
         var t0 = DateTime.UtcNow;
         var r = await Call(HttpMethod.Post, $"/repos/{Repo}/actions/workflows/{Workflow}/dispatches",
             new Dictionary<string, object> { ["ref"] = "main", ["inputs"] = inputs, ["return_run_details"] = true }, "starting the converter");

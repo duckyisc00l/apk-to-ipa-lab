@@ -61,6 +61,9 @@ def main():
             "AppStartPage": start,
             "AppKind": kind,
         })
+        # the converter's offline setting (OFFLINE=1): the shell blocks everything from the internet, as airplane mode
+        if os.environ.get("OFFLINE", "").lower() in ("1", "true", "on", "yes"):
+            info["LabOffline"] = True
 
         # --- icon: loose PNGs listed in CFBundleIconFiles
         icon = proj / "App" / "Assets.xcassets" / "AppIcon.appiconset" / "icon-1024.png"

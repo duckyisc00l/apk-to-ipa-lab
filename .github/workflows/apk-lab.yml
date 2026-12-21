@@ -20,6 +20,7 @@ on:
       go: { default: "true", description: "build the IPA (false = only report what the app is built with)" }
       ai: { required: false, default: "off", description: "AI fill-in for untranslated parts: off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, custom:<model>@<url> (key: secret AI_API_KEY)" }
       ads: { required: false, default: "", description: "apps with Google ads: your iPhone ad codes from AdMob, app=ca-app-pub-...~... banner=ca-app-pub-.../... (blank = variable IOS_ADS, else Google's test ads)" }
+      offline: { required: false, default: "false", description: "true = the app or game runs as a phone in airplane mode: no network, so ones with an offline mode use it (licence and sign-in checks still fail, as offline)" }
 permissions:
   contents: write
   actions: write
@@ -147,6 +148,7 @@ jobs:
       tag: ${{ needs.detect.outputs.tag }}
       ai: ${{ inputs.ai || 'off' }}
       ads: ${{ inputs.ads || '' }}
+      offline: ${{ inputs.offline || 'false' }}
     secrets:
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
 
@@ -161,6 +163,7 @@ jobs:
       name: ${{ needs.detect.outputs.n }}
       sim: true
       tag: ${{ needs.detect.outputs.tag }}
+      offline: ${{ inputs.offline || 'false' }}
 
   godot:
     needs: detect

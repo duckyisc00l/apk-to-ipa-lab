@@ -58,6 +58,7 @@ public final class Droid {
         res = Res.load(new File(b.bundleDir(), "res.json"));
         res.density = b.density();
         KeyStoreProvider.install();   // "AndroidKeyStore" for apps that keep their keys there
+        Offline.install();   // the converter's offline setting: no network, as in airplane mode
         log("droid: start " + res.pkg + " density " + res.density + " screen " + b.screenWidth() + "x" + b.screenHeight());
         guard("application", new Runnable() { public void run() {
             String an = Res.str(res.manifest.get("application"));

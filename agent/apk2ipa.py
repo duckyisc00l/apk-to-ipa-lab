@@ -5,7 +5,7 @@ Everything it prints is JSON. It uses YOUR GitHub token, read from GH_TOKEN or G
 nothing is stored. The token needs Actions (write) and Contents (write) on the lab repo, which is what running a
 workflow and uploading an APK to the inbox release take.
 
-  apk2ipa.py convert <apk> [--name N] [--ai SPEC] [--wait] [--timeout SECONDS]
+  apk2ipa.py convert <apk> [--name N] [--ai SPEC] [--offline] [--wait] [--timeout SECONDS]
       <apk> is a link to an APK/XAPK/APKM/APKS/AAB, gh:owner/repo, fdroid:package.id, tag/file, a file already in
       the inbox release, testapp, or a LOCAL file path (it is uploaded to the inbox release first).
       --ai turns on the optional AI fill-in for parts the translator lacks (native apps): off (default), claude,
@@ -107,7 +107,7 @@ def run_info(repo, run):
             "started": run.get("created_at")}
 
 
-def convert(apk, name="", repo=None, go=True, ai="off"):
+def convert(apk, name="", repo=None, go=True, ai="off", offline=False):
     """Start a conversion. Returns the run's id and link straight away (the build takes about 5 to 30 minutes)."""
     repo = repo or default_repo()
     uploaded = None
@@ -118,6 +118,8 @@ def convert(apk, name="", repo=None, go=True, ai="off"):
     inputs = {"apk": apk or "", "name": name or "", "go": "true" if go else "false"}
     if ai and ai != "off":   # older copies of the lab have no ai input, so it is only sent when used
         inputs["ai"] = ai
+    if offline:   # the app runs with no internet, as a phone in airplane mode (only sent when on, as with ai)
+        inputs["offline"] = "true"
     r = call("POST", f"/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches",
              {"ref": "main", "inputs": inputs, "return_run_details": True})
     if r.get("workflow_run_id"):
@@ -251,6 +253,7 @@ def main(argv=None):
     c = sub.add_parser("convert"); c.add_argument("apk", nargs="?", default=""); c.add_argument("--name", default="")
     c.add_argument("--detect-only", action="store_true"); c.add_argument("--wait", action="store_true")
     c.add_argument("--ai", default="off", help="AI fill-in: off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, custom:<model>@<url>")
+    c.add_argument("--offline", action="store_true", help="the app runs with no internet, as a phone in airplane mode")
     c.add_argument("--timeout", type=int, default=5400)
     s = sub.add_parser("status"); s.add_argument("run_id")
     r = sub.add_parser("report"); r.add_argument("run_id")
@@ -259,7 +262,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     try:
         if a.cmd == "convert":
-            out = convert(a.apk, a.name, a.repo, go=not a.detect_only, ai=a.ai)
+            out = convert(a.apk, a.name, a.repo, go=not a.detect_only, ai=a.ai, offline=a.offline)
             if a.wait:
                 out = {**out, **wait(out["run_id"], a.repo, a.timeout)}
         elif a.cmd == "status":

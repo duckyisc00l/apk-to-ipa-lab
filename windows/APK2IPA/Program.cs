@@ -11,7 +11,7 @@ static class Program
     ///   APK2IPA.exe --setup                     make the converter's Linux and install its tools
     ///   APK2IPA.exe --update                    get the newest translator
     ///   APK2IPA.exe --status                    Ready, NotSetUp, NoDistro or NoWsl
-    ///   APK2IPA.exe --convert app.apk [--out folder] [--name Name] [--quick] [--ai spec]
+    ///   APK2IPA.exe --convert app.apk [--out folder] [--name Name] [--quick] [--offline] [--ai spec]
     ///   APK2IPA.exe --remove                    delete the converter's Linux
     ///   add --log file to also write everything to a file
     /// The AI key for --ai comes from APK2IPA_AI_KEY, else the one saved in the window.
@@ -52,11 +52,11 @@ static class Program
             {
                 string key = Environment.GetEnvironmentVariable("APK2IPA_AI_KEY");
                 if (string.IsNullOrEmpty(key)) key = st.GetKey();
-                var r = await c.ConvertAsync(file, Arg(a, "--out") ?? st.ResolvedOutDir, Arg(a, "--name") ?? "", Arg(a, "--ai") ?? "off", key, a.Contains("--quick"));
+                var r = await c.ConvertAsync(file, Arg(a, "--out") ?? st.ResolvedOutDir, Arg(a, "--name") ?? "", Arg(a, "--ai") ?? "off", key, a.Contains("--quick"), a.Contains("--offline"));
                 W(r.ExitCode == 0 ? "IPA: " + r.Ipa : r.Online != null ? "Needs the online converter: " + r.Online : "Failed, exit " + r.ExitCode);
                 return r.ExitCode;
             }
-            W("usage: APK2IPA.exe [--setup | --update | --status | --remove | --convert <app file> [--out folder] [--name Name] [--quick] [--ai spec]] [--log file]");
+            W("usage: APK2IPA.exe [--setup | --update | --status | --remove | --convert <app file> [--out folder] [--name Name] [--quick] [--offline] [--ai spec]] [--log file]");
             return 2;
         }
         finally { lw?.Dispose(); }

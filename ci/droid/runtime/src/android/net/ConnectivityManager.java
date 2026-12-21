@@ -3,6 +3,7 @@ package android.net;
 import android.os.Handler;
 import java.util.ArrayList;
 import lab.droid.Droid;
+import lab.droid.Offline;
 
 /**
  * Network status. Reported as online over Wi-Fi, unmetered, which is what an app needs to start its normal work;
@@ -31,17 +32,18 @@ public class ConnectivityManager {
     }
     public interface OnNetworkActiveListener { void onNetworkActive(); }
 
-    public Network getActiveNetwork() { return Network.DEFAULT; }
-    public Network[] getAllNetworks() { return new Network[] { Network.DEFAULT }; }
-    @Deprecated public NetworkInfo getActiveNetworkInfo() { return new NetworkInfo(TYPE_WIFI, 0, "WIFI", ""); }
+    // with the converter's offline setting, as Android in airplane mode: no network at all (lab.droid.Offline)
+    public Network getActiveNetwork() { return Offline.on() ? null : Network.DEFAULT; }
+    public Network[] getAllNetworks() { return Offline.on() ? new Network[0] : new Network[] { Network.DEFAULT }; }
+    @Deprecated public NetworkInfo getActiveNetworkInfo() { return Offline.on() ? null : new NetworkInfo(TYPE_WIFI, 0, "WIFI", ""); }
     @Deprecated public NetworkInfo getNetworkInfo(int type) { return type == TYPE_WIFI ? getActiveNetworkInfo() : null; }
     @Deprecated public NetworkInfo getNetworkInfo(Network n) { return getActiveNetworkInfo(); }
-    @Deprecated public NetworkInfo[] getAllNetworkInfo() { return new NetworkInfo[] { getActiveNetworkInfo() }; }
-    public NetworkCapabilities getNetworkCapabilities(Network n) { return n == null ? null : NetworkCapabilities.online(); }
+    @Deprecated public NetworkInfo[] getAllNetworkInfo() { return Offline.on() ? new NetworkInfo[0] : new NetworkInfo[] { getActiveNetworkInfo() }; }
+    public NetworkCapabilities getNetworkCapabilities(Network n) { return n == null || Offline.on() ? null : NetworkCapabilities.online(); }
     public LinkProperties getLinkProperties(Network n) { return new LinkProperties(); }
     public boolean isActiveNetworkMetered() { return false; }
     public int getRestrictBackgroundStatus() { return RESTRICT_BACKGROUND_STATUS_DISABLED; }
-    public boolean isDefaultNetworkActive() { return true; }
+    public boolean isDefaultNetworkActive() { return !Offline.on(); }
     public boolean bindProcessToNetwork(Network n) { return true; }
     public Network getBoundNetworkForProcess() { return null; }
     public void reportNetworkConnectivity(Network n, boolean hasConnectivity) {}
@@ -50,6 +52,7 @@ public class ConnectivityManager {
 
     private void announce(final NetworkCallback cb, final NetworkRequest req) {
         synchronized (mCallbacks) { mCallbacks.add(cb); }
+        if (Offline.on()) return;   // no network comes up; a request with a time limit hears onUnavailable (below)
         Droid.be.post(new Runnable() { public void run() {
             synchronized (mCallbacks) { if (!mCallbacks.contains(cb)) return; }
             NetworkCapabilities c = NetworkCapabilities.online();
@@ -68,7 +71,10 @@ public class ConnectivityManager {
     public void registerBestMatchingNetworkCallback(NetworkRequest r, NetworkCallback cb, Handler h) { announce(cb, r); }
     public void requestNetwork(NetworkRequest r, NetworkCallback cb) { announce(cb, r); }
     public void requestNetwork(NetworkRequest r, NetworkCallback cb, Handler h) { announce(cb, r); }
-    public void requestNetwork(NetworkRequest r, NetworkCallback cb, int timeoutMs) { announce(cb, r); }
+    public void requestNetwork(NetworkRequest r, final NetworkCallback cb, int timeoutMs) {
+        announce(cb, r);
+        if (Offline.on()) Droid.be.post(new Runnable() { public void run() { synchronized (mCallbacks) { if (!mCallbacks.contains(cb)) return; } cb.onUnavailable(); } }, Math.max(0, timeoutMs));
+    }
     public void unregisterNetworkCallback(NetworkCallback cb) { synchronized (mCallbacks) { mCallbacks.remove(cb); } }
     public void unregisterNetworkCallback(android.app.PendingIntent op) {}
 }

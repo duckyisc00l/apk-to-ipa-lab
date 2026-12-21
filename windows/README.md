@@ -41,4 +41,5 @@ iPhone SDK from theos/sdks. **Remove converter** deletes that Linux. Without a M
 run; the IPA is the same.
 
 From a terminal: `APK2IPA.exe --setup`, `--status`, `--update`, `--convert app.apk [--out folder] [--name Name]
-[--quick] [--ai spec]`, `--remove`, each with `--log file` if you want the output in a file.
+[--quick] [--offline] [--ai spec]`, `--remove`, each with `--log file` if you want the output in a file. `--offline` (or
+the **Offline** switch) makes the app run with no internet, as a phone in airplane mode.

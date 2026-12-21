@@ -135,6 +135,20 @@ Android codes are never used on iPhone. If the app was shrunk so that Google's a
 report says the ads can't be swapped; keeping `com.google.android.gms.ads.**` in the app's ProGuard rules fixes it.
 Before you publish, check that the app's App Store privacy answers cover the ads (Google lists what its kit collects).
 
+### Optional: offline
+
+Turn on **offline** (the `offline` setting of apk-lab, the **Offline** switch in the Windows app and in APK Lab on
+iPhone, `--offline` from a terminal) and the converted app runs as a phone in airplane mode: it sees no network, and
+anything it tries to load from the internet fails the way it does on Android with no connection. Apps and games that
+have an offline mode of their own then use it.
+
+It doesn't get round anything. An app that needs its server, a sign-in, Google's licence check or Play Integrity
+still won't get past that step, as on any phone with no connection.
+
+What it covers: Android apps and games written in Java or Kotlin (their network status, connections, web pages and
+Google's ads) and web games (nothing from the internet loads, and the page reads as offline). Godot, GameMaker and
+LOVE games, and an Android game's own native code that opens its own connections, are not covered yet.
+
 ---
 
 ## Part 3: Let an AI agent run conversions

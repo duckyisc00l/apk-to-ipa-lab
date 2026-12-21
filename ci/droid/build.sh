@@ -93,6 +93,9 @@ prep() {
   AJ=$(android_jar); say "android.jar: ${AJ:-none}"
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
+  # the converter's offline setting (OFFLINE=1): the app runs as a phone in airplane mode (runtime: lab.droid.Offline)
+  rm -f "$W/bundle/lab-offline.txt"
+  case "${OFFLINE:-}" in 1|true|on|yes) echo "on" > "$W/bundle/lab-offline.txt"; say "offline: on (no network, as in airplane mode; licence and sign-in checks still fail as they would offline)";; esac
   # every asset straight from the APK too: apktool's decode can leave some out (Godot's assets/.godot/ folder, which holds
   # its exported scenes and script list, went missing and the game showed a blank screen)
   python3 -I - "$APK" "$W/bundle/assets" <<'PYAS' | tee -a "$MD"

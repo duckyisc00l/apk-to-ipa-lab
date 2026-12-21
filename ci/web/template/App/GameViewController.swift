@@ -20,6 +20,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
                                                                     injectionTime: .atDocumentStart,
                                                                     forMainFrameOnly: true))
         }
+        if Self.offline {   // the converter's offline setting: the page sees no network (navigator.onLine is false)
+            config.userContentController.addUserScript(WKUserScript(source: Self.offlineScript, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        }
         webView = WKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
         webView.backgroundColor = .black
@@ -37,8 +40,31 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        webView.load(URLRequest(url: LocalSchemeHandler.startURL))
+        guard Self.offline else { webView.load(URLRequest(url: LocalSchemeHandler.startURL)); return }
+        // Offline (Info.plist LabOffline, the converter's setting): as a phone in airplane mode, nothing from the internet
+        // loads (pages, scripts, pictures, fetch and XHR, web sockets); the game's own files and the device itself still do.
+        // Licence and sign-in checks fail as they would with no network; nothing is faked.
+        WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "lab-offline", encodedContentRuleList: Self.offlineRules) { [weak self] list, error in
+            guard let self = self else { return }
+            if let list = list { self.webView.configuration.userContentController.add(list) }
+            else { NSLog("offline: rule list failed: \(String(describing: error))") }
+            self.webView.load(URLRequest(url: LocalSchemeHandler.startURL))
+        }
     }
+
+    static let offline = (Bundle.main.object(forInfoDictionaryKey: "LabOffline") as? Bool) ?? false
+    // WebKit's rule filters have no "a|b", so each scheme and host has its own line
+    static let offlineRules = """
+    [{"trigger": {"url-filter": "^https?://"}, "action": {"type": "block"}},
+     {"trigger": {"url-filter": "^wss?://"}, "action": {"type": "block"}},
+     {"trigger": {"url-filter": "^https?://localhost[:/]"}, "action": {"type": "ignore-previous-rules"}},
+     {"trigger": {"url-filter": "^wss?://localhost[:/]"}, "action": {"type": "ignore-previous-rules"}},
+     {"trigger": {"url-filter": "^https?://127[.]0[.]0[.]1[:/]"}, "action": {"type": "ignore-previous-rules"}},
+     {"trigger": {"url-filter": "^wss?://127[.]0[.]0[.]1[:/]"}, "action": {"type": "ignore-previous-rules"}}]
+    """
+    static let offlineScript = """
+    try { Object.defineProperty(Navigator.prototype, 'onLine', { get: function () { return false; }, configurable: true }); } catch (e) {}
+    """
 
     override var prefersStatusBarHidden: Bool { true }
     override var prefersHomeIndicatorAutoHidden: Bool { true }

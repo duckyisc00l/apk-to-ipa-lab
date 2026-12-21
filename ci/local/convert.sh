@@ -6,6 +6,8 @@
 #   QUICK=1 skips the test run on the Linux bench (faster; the missing-parts report then only has what the code shows)
 #   AI_SPEC=claude|claude:<model>|openai:<model>|gemini:<model>|openrouter:<model>|custom:<model>@<url> with the key in
 #   AI_API_KEY turns on the optional AI fill-in (Java/Kotlin apps; off unless set). The key is never written to disk.
+#   OFFLINE=1 makes the app run with no internet, as a phone in airplane mode (Java/Kotlin apps; licence and sign-in
+#   checks still fail, as they would offline)
 # Writes <out>/<Name>.ipa, and for Java/Kotlin apps <out>/<Name>-missing-parts.md. Lines starting "PROGRESS <0-100>"
 # are for the Windows app's progress bar. Exit 0: IPA made; 3: this kind of app needs the online converter (the
 # reason is printed on a line starting "ONLINE"); anything else: it failed (see <out>/<Name>-log.txt).

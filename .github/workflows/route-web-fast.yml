@@ -21,12 +21,17 @@ on:
         description: "release tag for the IPA (blank = NAME-webfast-RUN)"
         required: false
         default: ""
+      offline:
+        description: "true = nothing from the internet loads, as on a phone in airplane mode (for web games with an offline mode)"
+        required: false
+        default: "false"
   workflow_call:   # apk-lab.yml calls this for web apps (Cordova, Capacitor, HTML5)
     inputs:
       apk_url: { type: string, default: "" }
       name: { type: string, default: "WebApp" }
       sim: { type: boolean, default: true }
       tag: { type: string, default: "" }
+      offline: { type: string, default: "false" }
 permissions:
   contents: write
 concurrency:
@@ -64,6 +69,7 @@ jobs:
       APP_NAME: ${{ matrix.app.name }}
       SHELLS_FROM: duckyisc00l/apk-to-ipa-lab   # prebuilt shells, used when this copy has not built its own
       OWNER_ID: ${{ github.repository_owner }}
+      OFFLINE: ${{ inputs.offline || 'false' }}   # ci/fast/inject.py sets Info.plist LabOffline (the shell then blocks the internet)
     steps:
       - uses: actions/checkout@v4
       - name: Get the prebuilt shell

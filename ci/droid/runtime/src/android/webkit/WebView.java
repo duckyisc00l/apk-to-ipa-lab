@@ -94,6 +94,7 @@ public class WebView extends AbsoluteLayout {
     public void loadUrl(String url) { loadUrl(url, null); }
     public void loadUrl(String url, Map<String, String> headers) {
         if (url == null) return;
+        if (offline(url)) return;
         if (mWeb != null) {
             if (url.startsWith("javascript:")) { String js = url.substring(11); try { js = java.net.URLDecoder.decode(js.replace("+", "%2B"), "UTF-8"); } catch (Exception e) {} mWeb.evaluate(js, null); }
             else mWeb.loadUrl(url, headers);
@@ -107,6 +108,21 @@ public class WebView extends AbsoluteLayout {
         } catch (IOException e) { html = null; }
         if (html == null) { Droid.missing("WebView web page (shown as its address)"); html = "<p>" + Html.escapeHtml(url) + "</p>"; }
         show(url, html, true);
+    }
+    /** the converter's offline setting (lab.droid.Offline): a page from the internet fails as Android's WebView does
+     *  with no network (ERROR_HOST_LOOKUP, net::ERR_INTERNET_DISCONNECTED) and a short notice shows in its place */
+    private boolean offline(final String url) {
+        if (!lab.droid.Offline.on() || !(url.startsWith("http://") || url.startsWith("https://"))) return false;
+        String h = android.net.Uri.parse(url).getHost();
+        if (h != null && (h.equals("localhost") || h.startsWith("127."))) return false;
+        String page = "<html><head><meta name='viewport' content='width=device-width'></head><body style='font-family:-apple-system,sans-serif;"
+            + "color:#555;text-align:center;padding-top:30vh'><p style='font-size:20px'>No internet</p><p>" + Html.escapeHtml(url) + "</p></body></html>";
+        if (mWeb != null) mWeb.loadHtml(page, null); else show(url, page, true);
+        post(new Runnable() { public void run() {
+            if (mClient != null) mClient.onReceivedError(WebView.this, new Request(url, false), new WebResourceError() {
+                public int getErrorCode() { return WebViewClient.ERROR_HOST_LOOKUP; } public CharSequence getDescription() { return "net::ERR_INTERNET_DISCONNECTED"; } });
+        }});
+        return true;
     }
     public void loadData(String data, String mime, String encoding) {
         String s = data == null ? "" : data;
@@ -200,6 +216,10 @@ public class WebView extends AbsoluteLayout {
     /** the engine's events, turned into the app's WebViewClient and WebChromeClient calls */
     private final class Sink implements lab.droid.NWeb.Sink {
         public boolean override(final String url, final boolean gesture) {
+            if (url != null && lab.droid.Offline.on()) {   // the app may handle the link itself; else no page from the internet
+                if (mClient != null && mClient.shouldOverrideUrlLoading(WebView.this, new Request(url, gesture))) return true;
+                return offline(url);
+            }
             if (mClient == null) return false;
             return mClient.shouldOverrideUrlLoading(WebView.this, new Request(url, gesture));
         }

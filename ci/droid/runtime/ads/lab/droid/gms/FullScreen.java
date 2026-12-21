@@ -24,7 +24,7 @@ public final class FullScreen {
         final FullScreen f = new FullScreen(format, unit); f.loaded = l;
         Ads.start(new Runnable() { public void run() {
             AdsHost h = Ads.host(); String ios = Ads.unit(unit, format);
-            if (h == null || ios == null) { f.fail(AdRequest.ERROR_CODE_NO_FILL, h == null ? "Google's iPhone ads kit isn't in this build" : "No iPhone ad unit for " + unit); return; }
+            if (h == null || ios == null) { f.fail(h == null ? Ads.noKitCode() : AdRequest.ERROR_CODE_NO_FILL, h == null ? Ads.noKitWhy() : "No iPhone ad unit for " + unit); return; }
             Droid.log("droid-ads: " + Ads.FORMAT[format] + " " + unit + " -> " + ios);
             h.load(f.id, HOST_KIND[format], ios);
         } });
@@ -38,7 +38,7 @@ public final class FullScreen {
         reward = r;
         AdsHost h = Ads.host();
         if (shown || h == null) {
-            AdError e = Ads.adError(shown ? 1 : 0, shown ? "The ad has already been shown." : "Google's iPhone ads kit isn't in this build");
+            AdError e = Ads.adError(shown ? 1 : 0, shown ? "The ad has already been shown." : Ads.noKitWhy());
             if (callback != null && e != null) callback.onAdFailedToShowFullScreenContent(e);
             return;
         }

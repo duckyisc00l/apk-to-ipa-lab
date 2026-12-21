@@ -38,6 +38,8 @@ TOOLS = [
                 "ai": {"type": "string", "default": "off", "description": "Optional AI fill-in for Android parts the translator "
                        "lacks (native apps): off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, "
                        "custom:<model>@<url>. Uses the lab repo's secret AI_API_KEY. The code it adds is marked AI-generated."},
+                "offline": {"type": "boolean", "default": False, "description": "The converted app runs with no internet, as a phone in "
+                            "airplane mode, so apps and games with an offline mode use it. Licence and sign-in checks still fail."},
                 "wait": {"type": "boolean", "description": "Block until the run finishes.", "default": False},
                 "timeout": {"type": "integer", "description": "Seconds to wait at most when wait=true.", "default": 3600},
                 "repo": REPO_PROP,
@@ -73,7 +75,8 @@ TOOLS = [
 def run_tool(name, a):
     repo = a.get("repo") or apk2ipa.default_repo()
     if name == "convert_apk":
-        out = apk2ipa.convert(a.get("apk", ""), a.get("name", ""), repo, go=not a.get("detect_only", False), ai=a.get("ai", "off"))
+        out = apk2ipa.convert(a.get("apk", ""), a.get("name", ""), repo, go=not a.get("detect_only", False), ai=a.get("ai", "off"),
+                              offline=bool(a.get("offline", False)))
         if a.get("wait"):
             out = {**out, **apk2ipa.wait(out["run_id"], repo, int(a.get("timeout", 3600)))}
         return out

@@ -4,7 +4,7 @@ iPhone IPA in a folder. It converts on this PC with the lab's translator (ci/loc
 or online in your own copy of the lab on GitHub (agent/apk2ipa.py's calls).
 
   apk2ipa                 the window (installed by linux/install.sh)
-  apk2ipa --convert app.apk [--out folder] [--name Name] [--quick]      the same from a terminal (or ci/local/convert.sh)
+  apk2ipa --convert app.apk [--out folder] [--name Name] [--quick] [--offline]   the same from a terminal (or ci/local/convert.sh)
 
 Settings: ~/.config/apk2ipa/settings.json. Secrets (GitHub token, AI key) go in the desktop's keyring through
 secret-tool where it is installed, else ~/.config/apk2ipa/secrets.json, readable only by you (mode 600).
@@ -122,7 +122,7 @@ def setup_cmds():
     return None
 
 
-def convert_local(app, out, name, ai_spec, ai_key, quick, on_line, on_progress, cancel=None):
+def convert_local(app, out, name, ai_spec, ai_key, quick, on_line, on_progress, cancel=None, offline=False):
     """Returns (exit code, ipa path or None, online reason or None)."""
     res = {"ipa": None, "online": None}
 
@@ -137,7 +137,7 @@ def convert_local(app, out, name, ai_spec, ai_key, quick, on_line, on_progress, 
             res["online"] = s[7:]
         on_line(s)
 
-    env = {"QUICK": "1" if quick else "", "AI_SPEC": ai_spec or "off"}
+    env = {"QUICK": "1" if quick else "", "AI_SPEC": ai_spec or "off", "OFFLINE": "1" if offline else ""}
     if ai_spec and ai_spec != "off" and ai_key:
         env["AI_API_KEY"] = ai_key   # environment only: never on the command line, never written to disk
     rc = run_lines(["bash", str(LAB / "ci/local/convert.sh"), app, out] + ([name] if name else []), line, env, cancel)
@@ -183,8 +183,8 @@ class Lab:
     def delete_ai_key(self):
         self.g.call("DELETE", f"/repos/{self.repo}/actions/secrets/AI_API_KEY")
 
-    def start(self, app, name, ai):
-        return self.g.convert(app, name=name, repo=self.repo, ai=ai)
+    def start(self, app, name, ai, offline=False):
+        return self.g.convert(app, name=name, repo=self.repo, ai=ai, offline=offline)
 
     def status(self, run_id):
         return self.g.status(run_id, self.repo)
@@ -560,6 +560,7 @@ def window():
                                      "labkey", "status")}
     mode = tk.StringVar(value="online" if st.get("online") else "pc")
     quick = tk.BooleanVar(value=bool(st.get("quick")))
+    offline = tk.BooleanVar(value=bool(st.get("offline")))
     remember = tk.BooleanVar(value=bool(secret_get("ai_key")))
     prov = tk.StringVar()
     v["out"].set(st.out_dir)
@@ -650,6 +651,8 @@ def window():
     seg.pack(fill="x", pady=(12, 0))
     qbox = Toggle(c.body, "Quick: skip the test run (faster, shorter report)", quick)
     qbox.pack(fill="x", pady=(10, 0))
+    obox = Toggle(c.body, "Offline: the app runs with no internet, as in airplane mode", offline)
+    obox.pack(fill="x", pady=(4, 0))
     bconv = Pill(c.body, "Convert", lambda: busy["cancel"].set() if busy["cancel"] else do_convert(), kind="primary")
     bconv.pack(fill="x", pady=(16, 0))
 
@@ -791,6 +794,7 @@ def window():
     def save():
         st.set("out_dir", v["out"].get())
         st.set("quick", quick.get())
+        st.set("offline", offline.get())
         st.set("online", mode.get() == "online")
         s, _ = ai_spec()
         if s:
@@ -828,6 +832,7 @@ def window():
         bsetup.set(enabled=idle)
         bupdate.set(enabled=idle)
         qbox.set_enabled(mode.get() == "pc" and idle)
+        obox.set_enabled(idle)
         seg.enabled = idle
         seg.draw()
 
@@ -985,7 +990,7 @@ def window():
                 if s != "off" and not g.ai_key_date():
                     ui(logln, f"Note: your lab {g.repo} has no AI key yet, so the AI fill-in will be skipped (Settings: Save key to my lab).")
                 ui(progress, 5, f"Sending {Path(app).name} to {g.repo}")
-                r = g.start(app, name, s)
+                r = g.start(app, name, s, offline.get())
                 ui(logln, f"Converting online: {r.get('run_url', '')}")
                 t0 = time.time()
                 while True:
@@ -1011,7 +1016,7 @@ def window():
 
         def local_job():
             rc, ipa, why = convert_local(app, out, name, s, key, quick.get(), lambda x: ui(logln, x),
-                                         lambda p, t: ui(progress, p, t), busy["cancel"])
+                                         lambda p, t: ui(progress, p, t), busy["cancel"], offline.get())
             return rc, ipa, why
 
         def after(r):
@@ -1112,7 +1117,7 @@ def cli(a):
     st = Settings()
     rc, ipa, why = convert_local(f, arg("--out") or st.out_dir, arg("--name") or "", arg("--ai") or "off",
                                  os.environ.get("APK2IPA_AI_KEY") or secret_get("ai_key"), "--quick" in a,
-                                 print, lambda p, s: print(f"[{p:3}%] {s}"))
+                                 print, lambda p, s: print(f"[{p:3}%] {s}"), offline="--offline" in a)
     print("IPA: " + ipa if rc == 0 and ipa else ("Needs the online converter: " + why if why else f"Failed, exit {rc}"))
     return rc
 

@@ -26,6 +26,8 @@ public sealed class MainForm : Form
     readonly TextBox name = new() { PlaceholderText = "App name (optional: blank uses the file name)" };
     readonly Segmented where = new("On this PC", "Online, in my lab");
     readonly Toggle quick = new("Quick: skip the test run (faster, shorter missing-parts report)");
+    // the app or game runs as a phone in airplane mode: no network, so ones with an offline mode use it
+    readonly Toggle offline = new("Offline: the app runs with no internet, as in airplane mode");
     readonly Btn convert = new("Convert", Btn.Kinds.Primary);
     readonly Detail dOut = new("", "IPAs are saved in") { Clickable = true };
     readonly Detail dConv = new("", "Converter");
@@ -72,7 +74,7 @@ public sealed class MainForm : Form
         var statusCard = new Card("Current status")
             .Add(orb, true).Add(new Divider(), true, 12).Add(info, true, 12).Add(setupRow, true, 10);
         var convertCard = new Card("Convert", "Turn an Android app into an iPhone app.")
-            .Add(drop, true).Add(new Field(name), true, 12).Add(where, true, 12).Add(quick, true, 10).Add(convert, true, 16);
+            .Add(drop, true).Add(new Field(name), true, 12).Add(where, true, 12).Add(quick, true, 10).Add(offline, true, 4).Add(convert, true, 16);
         var detailsCard = new Card("Details", "Where things go and what's switched on.")
             .Add(new Divider(), true, 0).Add(dOut, true, 8).Add(dConv, true, 0).Add(dLab, true, 0).Add(dAi, true, 0).Add(new Row(openOut), true, 10);
         var logField = new Field(log, 300, 90) { Padding = new Padding(12, 10, 6, 10) };
@@ -107,7 +109,7 @@ public sealed class MainForm : Form
         aiProv.Items.AddRange(Provs);
         LoadAi();
         outDir.Text = st.ResolvedOutDir;
-        quick.Checked = st.Quick;
+        quick.Checked = st.Quick; offline.Checked = st.Offline;
         where.Selected = st.Online ? 1 : 0;
         remember.Checked = !string.IsNullOrEmpty(st.AiKeyProtected);
         aiKey.Text = st.GetKey();
@@ -275,7 +277,7 @@ public sealed class MainForm : Form
 
     void SaveSettings()
     {
-        st.OutDir = outDir.Text; st.Quick = quick.Checked; st.Online = Online;
+        st.OutDir = outDir.Text; st.Quick = quick.Checked; st.Offline = offline.Checked; st.Online = Online;
         string spec = AiSpec(out _); if (spec != null) st.AiSpec = spec;
         st.SetKey(remember.Checked ? aiKey.Text.Trim() : null);
         try { st.Save(); } catch { }
@@ -320,7 +322,7 @@ public sealed class MainForm : Form
         Card.Show(update, state == Converter.State.Ready);
         Card.Show(remove, state is Converter.State.Ready or Converter.State.NotSetUp);
         setup.Enabled = update.Enabled = wslOn.Enabled = remove.Enabled = signIn.Enabled = keyToLab.Enabled = keyFromLab.Enabled = idle;
-        quick.Enabled = !Online && idle; where.Enabled = idle; drop.Enabled = idle;
+        quick.Enabled = !Online && idle; offline.Enabled = idle; where.Enabled = idle; drop.Enabled = idle;
         if (idle) { convert.Kind = Btn.Kinds.Primary; convert.Text = "Convert"; convert.Enabled = file != null && (Online || state == Converter.State.Ready); }
         else { convert.Kind = Btn.Kinds.Danger; convert.Text = "Stop"; convert.Enabled = true; }
         main.Relayout(); settings.Relayout();
@@ -379,7 +381,7 @@ public sealed class MainForm : Form
         log.Clear(); lastIpa = null;
         if (Online) { await ConvertOnline(spec); return; }
         Converter.Result r = null;
-        await Busy("Converting", async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), spec, aiKey.Text.Trim(), quick.Checked, ct); });
+        await Busy("Converting", async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), spec, aiKey.Text.Trim(), quick.Checked, offline.Checked, ct); });
         if (r == null) return;
         if (r.ExitCode == 0 && r.Ipa != null) Finished(r.Ipa);
         else if (r.Online != null)
@@ -406,7 +408,7 @@ public sealed class MainForm : Form
             Prog(5, "Sending " + Path.GetFileName(file) + " to " + gh.Repo);
             string sent = await gh.UploadAsync(file);
             Log($"Sent to {gh.Repo}'s inbox as {sent}");
-            long id = await gh.StartAsync(sent, name.Text.Trim(), spec);
+            long id = await gh.StartAsync(sent, name.Text.Trim(), spec, offline.Checked);
             var s = await gh.StatusAsync(id);
             Log("Converting online: " + s.Url);
             var t0 = DateTime.Now; string lastJobs = null;
@@ -479,7 +481,7 @@ public sealed class MainForm : Form
         Pick(app); name.Text = Path.GetFileNameWithoutExtension(app); await Task.Delay(800); Shot("4-app-chosen");
         Converter.Result r = null;
         log.Clear();
-        await Busy("Converting", async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), "off", "", quick.Checked, ct); });
+        await Busy("Converting", async ct => { r = await conv.ConvertAsync(file, outDir.Text, name.Text.Trim(), "off", "", quick.Checked, offline.Checked, ct); });
         if (r?.Ipa != null) Finished(r.Ipa);
         await Task.Delay(800); Shot("6-done");
         ShowSettings(true); await Task.Delay(800); Shot("7-settings");

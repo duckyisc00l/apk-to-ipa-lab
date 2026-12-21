@@ -111,7 +111,7 @@ public sealed class Converter
     public sealed class Result { public int ExitCode; public string Ipa; public string Online; public string OutDir; }
 
     /// <summary>Converts one app. aiSpec "" or "off" = no AI; the key only goes into the conversion's environment.</summary>
-    public async Task<Result> ConvertAsync(string file, string outDir, string name, string aiSpec, string aiKey, bool quick, CancellationToken ct = default)
+    public async Task<Result> ConvertAsync(string file, string outDir, string name, string aiSpec, string aiKey, bool quick, bool offline, CancellationToken ct = default)
     {
         Directory.CreateDirectory(outDir);
         string src = await WslPathAsync(file), dst = await WslPathAsync(outDir);
@@ -124,6 +124,7 @@ public sealed class Converter
             if (!string.IsNullOrEmpty(aiKey)) { env["AI_API_KEY"] = aiKey; share.Add("AI_API_KEY/u"); }
         }
         if (quick) { env["QUICK"] = "1"; share.Add("QUICK/u"); }
+        if (offline) { env["OFFLINE"] = "1"; share.Add("OFFLINE/u"); }   // the app runs with no network (airplane mode)
         if (share.Count > 0) env["WSLENV"] = string.Join(":", share);
         var res = new Result { OutDir = outDir };
         string cmd = $"bash {LabDir}/ci/local/convert.sh {Q(src)} {Q(dst)} {Q(name ?? "")}";
@@ -269,6 +270,7 @@ public sealed class Settings
     public string AiSpec { get; set; } = "off";
     public string AiKeyProtected { get; set; }
     public bool Quick { get; set; }
+    public bool Offline { get; set; }
 
     static string FilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "APK2IPA", "settings.json");
 

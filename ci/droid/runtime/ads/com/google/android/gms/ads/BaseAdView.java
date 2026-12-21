@@ -84,7 +84,7 @@ public abstract class BaseAdView extends ViewGroup {
     void request() {
         AdsHost h = Ads.host();
         String unit = Ads.unit(unitId, Ads.BANNER);
-        if (h == null || unit == null) { loading = false; Ads.failed(listener, AdRequest.ERROR_CODE_NO_FILL, h == null ? "Google's iPhone ads kit isn't in this build" : "No iPhone ad unit for " + unitId); return; }
+        if (h == null || unit == null) { loading = false; Ads.failed(listener, h == null ? Ads.noKitCode() : AdRequest.ERROR_CODE_NO_FILL, h == null ? Ads.noKitWhy() : "No iPhone ad unit for " + unitId); return; }
         float[] wh = dp(); int kind = 0;
         String f = String.valueOf(size);
         if (size == AdSize.FLUID || safeFluid()) kind = 3;

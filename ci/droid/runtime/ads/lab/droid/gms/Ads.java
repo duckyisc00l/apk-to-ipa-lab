@@ -50,6 +50,7 @@ public final class Ads {
     private static AdsHost sinked;
     /** the platform's ads kit, with this class listening to it (set before any call, consent checks included) */
     public static AdsHost host() {
+        if (lab.droid.Offline.on()) return null;   // no network: every ad fails to load, as with no fill
         AdsHost h = AdsHost.Holder.host;
         if (h != null && sinked != h) { synchronized (Ads.class) { if (sinked != h) { h.sink(SINK); sinked = h; } } }
         return h;
@@ -57,6 +58,9 @@ public final class Ads {
     public static synchronized Handler main() { if (main == null) main = new Handler(Looper.getMainLooper()); return main; }
     public static void onMain(Runnable r) { if (Looper.myLooper() == Looper.getMainLooper()) r.run(); else main().post(r); }
     public static void flag(String what) { Gms.flag("ads: " + what); }
+    /** why no ad can load when there's no kit to ask: no network (the converter's offline setting) or no kit in the build */
+    public static int noKitCode() { return lab.droid.Offline.on() ? AdRequest.ERROR_CODE_NETWORK_ERROR : AdRequest.ERROR_CODE_NO_FILL; }
+    public static String noKitWhy() { return lab.droid.Offline.on() ? "Network error (offline)" : "Google's iPhone ads kit isn't in this build"; }
 
     public static synchronized int listen(Listener l) { int id = next++; listeners.put(id, l); return id; }
     public static synchronized void forget(int id) { listeners.remove(id); }
@@ -82,6 +86,7 @@ public final class Ads {
 
     /** start the iPhone kit once (MobileAds.initialize, or the first ad if the app never calls it); r runs once it's up */
     public static void start(Runnable r) {
+        if (lab.droid.Offline.on()) { flag("the converter's offline setting is on, so no ads load (as on a phone with no network)"); if (r != null) onMain(r); return; }
         AdsHost h = host();
         if (h == null) { flag("Google's iPhone ads kit isn't in this build, so ads can't load"); if (r != null) onMain(r); return; }
         boolean go;
