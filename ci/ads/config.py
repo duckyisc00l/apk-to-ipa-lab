@@ -32,6 +32,9 @@ def main():
             print("ads: Google's ads kit is in the app but its classes were renamed by the app's shrinker (R8), so it can't be "
                   "swapped for the iPhone kit: the app's ads won't show. Keep com.google.android.gms.ads.** in the app's ProGuard rules to fix this.")
         return
+    # a shrunk app (R8) keeps a few names (classes in layouts and the manifest) and renames the rest: its calls to the
+    # renamed ones can't be pointed at the iPhone kit
+    shrunk = inside and "com/google/android/gms/ads/AdRequest.class" not in names and "com/google/android/gms/ads/AdRequest$Builder.class" not in names
     android_app = ""
     try:
         m = open(manifest, encoding="utf-8", errors="replace").read()
@@ -71,6 +74,8 @@ def main():
             del p[k]
     if any(n.startswith("com/google/android/ump/") for n in names):
         p["ump"] = "1"
+    if shrunk:
+        p["shrunk"] = "1"
     with open(out, "w") as f:
         for k in sorted(p):
             f.write(f"{k}={p[k]}\n")
@@ -86,6 +91,9 @@ def main():
         print(f"ads: the Android app's AdMob code is {android_app} (not used on iPhone)")
     if bad:
         print("ads: parts of the ads setting not understood, left out: " + " ".join(bad))
+    if shrunk:
+        print("ads: the app was shrunk (R8), which renamed most of Google's ads classes, so its ad calls can't reach the iPhone kit and "
+              "its ads won't show. Convert a build whose ProGuard rules keep them: -keep class com.google.android.gms.ads.** { *; }")
     if p.get("ump"):
         print("ads: the app asks for consent itself (Google's consent kit): that goes to the iPhone consent kit too")
 

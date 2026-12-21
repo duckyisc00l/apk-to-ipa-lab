@@ -44,6 +44,9 @@ def ads_row(resjson):
     except OSError:
         return ("not swapped: the app's shrinker renamed Google's ads classes, so its ads don't show",
                 "keep com.google.android.gms.ads.** in the app's ProGuard rules and convert again")
+    if p.get("shrunk") == "1":
+        return ("not swapped: the app was shrunk (R8) and most of Google's ads classes were renamed, so its ads don't show",
+                "convert a build that keeps them: -keep class com.google.android.gms.ads.** { *; } in the app's ProGuard rules")
     ios = "works on Google's iPhone ads kit: banners, interstitials, rewarded, app open and the consent message; native ads report no ad for now"
     if p.get("test") == "1":
         return (ios + ". Google's test ads show now (they earn nothing)",

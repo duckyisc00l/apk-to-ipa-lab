@@ -16,7 +16,7 @@ import lab.droid.gms.AdsHost;
 public abstract class BaseAdView extends ViewGroup {
     AdSize size; String unitId; AdListener listener; OnPaidEventListener paid; ResponseInfo info; long placement;
     final int id; boolean loading, shown; float loadedW, loadedH;
-    private final VideoController video = new VideoController();
+    private VideoController video;   // made when asked: a shrunk app may not have the class at all
 
     protected BaseAdView(Context c) { this(c, null, 0); }
     protected BaseAdView(Context c, AttributeSet a) { this(c, a, 0); }
@@ -70,7 +70,7 @@ public abstract class BaseAdView extends ViewGroup {
     public boolean isCollapsible() { return false; }
     public long getPlacementId() { return placement; }
     public void setPlacementId(long p) { placement = p; }
-    public VideoController getVideoController() { return video; }
+    public VideoController getVideoController() { if (video == null) video = new VideoController(); return video; }
     public void pause() {}
     public void resume() {}
     public void destroy() { AdsHost h = Ads.host(); if (h != null) h.free(id); Ads.forget(id); }
