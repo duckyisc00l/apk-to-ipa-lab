@@ -47,7 +47,13 @@ public final class Ads {
         }
         return cfg;
     }
-    public static AdsHost host() { return AdsHost.Holder.host; }
+    private static AdsHost sinked;
+    /** the platform's ads kit, with this class listening to it (set before any call, consent checks included) */
+    public static AdsHost host() {
+        AdsHost h = AdsHost.Holder.host;
+        if (h != null && sinked != h) { synchronized (Ads.class) { if (sinked != h) { h.sink(SINK); sinked = h; } } }
+        return h;
+    }
     public static synchronized Handler main() { if (main == null) main = new Handler(Looper.getMainLooper()); return main; }
     public static void onMain(Runnable r) { if (Looper.myLooper() == Looper.getMainLooper()) r.run(); else main().post(r); }
     public static void flag(String what) { Gms.flag("ads: " + what); }
@@ -85,7 +91,6 @@ public final class Ads {
             go = !started; started = true;
         }
         if (!go) return;
-        h.sink(SINK);
         Properties c = cfg();
         if ("1".equals(c.getProperty("test"))) flag("no iPhone ad codes were given to the converter, so Google's test ads show (they earn nothing)");
         int child = -1, under = -1; String rating = "";
