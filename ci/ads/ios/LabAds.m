@@ -178,12 +178,10 @@ JNIEXPORT void JNICALL J(load0)(JNIEnv *env, jclass cls, jint ident, jint kind, 
       if ([ad respondsToSelector:@selector(adReward)]) { GADAdReward *r = [ad adReward]; rtype = r.type; ramount = r.amount.doubleValue; }
       ev(ident, 10, rtype, ramount, 0);
     };
-    switch (kind) {
-      case 1: [GADRewardedAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADRewardedAd *ad, NSError *e) { done(ad, e); }]; break;
-      case 2: [GADRewardedInterstitialAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADRewardedInterstitialAd *ad, NSError *e) { done(ad, e); }]; break;
-      case 3: [GADAppOpenAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADAppOpenAd *ad, NSError *e) { done(ad, e); }]; break;
-      default: [GADInterstitialAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADInterstitialAd *ad, NSError *e) { done(ad, e); }];
-    }
+    if (kind == 1) [GADRewardedAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADRewardedAd *ad, NSError *e) { done(ad, e); }];
+    else if (kind == 2) [GADRewardedInterstitialAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADRewardedInterstitialAd *ad, NSError *e) { done(ad, e); }];
+    else if (kind == 3) [GADAppOpenAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADAppOpenAd *ad, NSError *e) { done(ad, e); }];
+    else [GADInterstitialAd loadWithAdUnitID:u request:gRequest() completionHandler:^(GADInterstitialAd *ad, NSError *e) { done(ad, e); }];
   });
 }
 JNIEXPORT void JNICALL J(show0)(JNIEnv *env, jclass cls, jint ident) {
@@ -241,13 +239,16 @@ JNIEXPORT void JNICALL J(consent0)(JNIEnv *env, jclass cls, jint ident, jint op,
         }];
         break;
       }
-      case 1: [UMPConsentForm loadAndPresentIfRequiredFromViewController:top() completionHandler:dismissed]; break;
-      case 2: [UMPConsentForm presentPrivacyOptionsFormFromViewController:top() completionHandler:dismissed]; break;
-      case 3: [UMPConsentInformation.sharedInstance reset]; break;
-      case 4: [UMPConsentForm loadWithCompletionHandler:^(UMPConsentForm *f, NSError *e) {
-        if (e || !f) ev(ident, 34, e ? errText(e) : @"no form", e ? e.code : 0, 0); else { gForm = f; ev(ident, 33, nil, 0, 0); }
-      }]; break;
-      case 5: if (gForm) { UMPConsentForm *f = gForm; gForm = nil; [f presentFromViewController:top() completionHandler:dismissed]; } else dismissed(nil); break;
+      case 1: { [UMPConsentForm loadAndPresentIfRequiredFromViewController:top() completionHandler:dismissed]; break; }
+      case 2: { [UMPConsentForm presentPrivacyOptionsFormFromViewController:top() completionHandler:dismissed]; break; }
+      case 3: { [UMPConsentInformation.sharedInstance reset]; break; }
+      case 4: {
+        [UMPConsentForm loadWithCompletionHandler:^(UMPConsentForm *f, NSError *e) {
+          if (e || !f) ev(ident, 34, e ? errText(e) : @"no form", e ? e.code : 0, 0); else { gForm = f; ev(ident, 33, nil, 0, 0); }
+        }];
+        break;
+      }
+      case 5: { if (gForm) { UMPConsentForm *f = gForm; gForm = nil; [f presentFromViewController:top() completionHandler:dismissed]; } else dismissed(nil); break; }
     }
   });
 }

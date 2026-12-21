@@ -473,11 +473,13 @@ P
     else say "native libraries: translation failed, the app is built without them"; fi
   fi
   if ads_on; then
-    if bash "$ROOT/ci/ads/ios.sh" "$W/gma" 2>&1 | tail -6 | tee -a "$MD" && [ -f "$W/gma/libs.xml" ]; then
+    if bash "$ROOT/ci/ads/ios.sh" "$W/gma" > "$OUT/ads-ios.log" 2>&1 && [ -f "$W/gma/libs.xml" ]; then
+      tail -1 "$OUT/ads-ios.log" | tee -a "$MD"
       ADSLIBS=$(tr -d '\n' < "$W/gma/libs.xml"); ADSFW=$(tr -d '\n' < "$W/gma/frameworks.xml"); ADSWEAK=$(tr -d '\n' < "$W/gma/weak.xml")
       [ -f "$W/gma/PrivacyInfo.xcprivacy" ] && [ ! -f "$B/res/PrivacyInfo.xcprivacy" ] && cp "$W/gma/PrivacyInfo.xcprivacy" "$B/res/"
       say "ads: Google's iPhone ads kit $(cat "$W/gma/version" 2>/dev/null) linked in"
-    else say "ads: Google's iPhone ads kit couldn't be prepared, so the app is built without it (its ads won't show)"; fi
+    else say "ads: Google's iPhone ads kit couldn't be prepared, so the app is built without it (its ads won't show)"
+      grep -E "error|Error|fatal" "$OUT/ads-ios.log" | head -15 | tee -a "$MD"; fi
   fi
   cat > "$B/robovm.xml" <<X
 <config>
