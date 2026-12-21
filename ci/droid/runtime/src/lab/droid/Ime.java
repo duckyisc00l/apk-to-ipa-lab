@@ -93,7 +93,7 @@ public final class Ime {
             ims = s;
             s.onCreate();
             s.lab$build();
-            Droid.screen.addView(s.lab$root(), new FrameLayout.LayoutParams(-1, -2, android.view.Gravity.BOTTOM));
+            Droid.screen.addView(s.lab$windowView(), new FrameLayout.LayoutParams(-1, -1));
             Droid.requestLayout();
         }});
         Droid.log("droid: keyboard " + cls + " started");

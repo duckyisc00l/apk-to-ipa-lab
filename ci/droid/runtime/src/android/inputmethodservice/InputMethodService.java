@@ -38,13 +38,23 @@ public class InputMethodService extends AbstractInputMethodService {
     private final InputBinding lab$binding = new InputBinding(null, null, 0, 0);
 
     /** Ime.start: the window and its two areas, then the app's own views */
+    /** Android's keyboard window (input_method.xml): parentPanel { fullscreenArea { extractArea, candidatesArea }, inputArea },
+     *  as the content of the window getWindow() gives, so keyboards that look these areas up by id find them */
     public final void lab$build() {
         lab$window = new Dialog(this);
+        android.view.Window w = lab$window.getWindow();
+        w.setCallback(null);   // touches go to the keyboard's views, not to a dialog
+        w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
         lab$root = new LinearLayout(this); lab$root.setOrientation(LinearLayout.VERTICAL);
-        lab$candidates = new FrameLayout(this); lab$candidates.setVisibility(View.GONE);
-        lab$input = new FrameLayout(this);
-        lab$root.addView(lab$candidates, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout full = new LinearLayout(this); full.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout extract = new FrameLayout(this); extract.setId(0x0102001c); extract.setVisibility(View.GONE);
+        lab$candidates = new FrameLayout(this); lab$candidates.setId(0x0102001d); lab$candidates.setVisibility(View.GONE);
+        lab$input = new FrameLayout(this); lab$input.setId(0x0102001e);
+        full.addView(extract, new LinearLayout.LayoutParams(-1, -2));
+        full.addView(lab$candidates, new LinearLayout.LayoutParams(-1, -2));
+        lab$root.addView(full, new LinearLayout.LayoutParams(-1, -2));
         lab$root.addView(lab$input, new LinearLayout.LayoutParams(-1, -2));
+        w.setContentView(lab$root, new ViewGroup.LayoutParams(-1, -2));
         onInitializeInterface();
         lab$makeViews();
     }
@@ -53,6 +63,9 @@ public class InputMethodService extends AbstractInputMethodService {
         View v = onCreateInputView(); if (v != null) setInputView(v);
         lab$root.lab$copyKeyedTags(lab$window.getWindow().getDecorView());
     }
+    /** what the keyboard area shows (the window's decor, which holds the keyboard's panels) */
+    public final View lab$windowView() { return lab$window.getWindow().getDecorView(); }
+    /** the panels themselves: their height is the keyboard's */
     public final View lab$root() { return lab$root; }
 
     public InputMethodService() { super(); }
