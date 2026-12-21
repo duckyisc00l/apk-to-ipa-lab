@@ -2,12 +2,12 @@ package lab.droid;
 
 /** Counts what a view draws (a look at a screen that can't be seen from outside, like a keyboard extension's). */
 public final class DrawCount implements NCanvas {
-    int rects, ovals, lines, paths, arcs, texts, images, fills, clips, transparent;
+    int alphas, rects, ovals, lines, paths, arcs, texts, images, fills, clips, transparent;
     final StringBuilder sample = new StringBuilder();
     private void note(String s) { if (sample.length() < 300) sample.append(s).append(' '); }
     private void col(int argb) { if ((argb >>> 24) == 0) transparent++; }
-    public void save() {} public void restore() {} public void translate(float dx, float dy) {} public void scale(float sx, float sy) {}
-    public void rotate(float d) {} public void concat(float a, float b, float c, float d, float tx, float ty) {} public void setAlpha(float a) {}
+    public void save() {} public void restore() {} public void translate(float dx, float dy) {} public void scale(float sx, float sy) { if (sx == 0 || sy == 0) note("scale0"); }
+    public void rotate(float d) {} public void concat(float a, float b, float c, float d, float tx, float ty) {} public void setAlpha(float a) { alphas++; if (alphas <= 3) note("alpha" + a); }
     public void clipRect(float l, float t, float r, float b) { clips++; if (r <= l || b <= t) note("emptyclip"); }
     public void clipPaths(float[] xy, int[] ends, int count, boolean evenOdd) { clips++; }
     public void rect(float l, float t, float r, float b, float rad, int argb, int style, float sw) { rects++; col(argb); if (rects <= 3) note("rect#" + Integer.toHexString(argb)); }
@@ -21,7 +21,7 @@ public final class DrawCount implements NCanvas {
     public void image(String p, float l, float t, float r, float b, int alpha, int tint) { images++; if (images <= 3) note("img:" + p.substring(Math.max(0, p.length() - 40)) + "/a" + alpha + "@" + (int) l + "," + (int) t + "-" + (int) r + "," + (int) b + (new java.io.File(p).isFile() ? "" : " MISSING")); }
     public void fill(int argb) { fills++; col(argb); note("fill#" + Integer.toHexString(argb)); }
     @Override public String toString() {
-        return "rects " + rects + " texts " + texts + " images " + images + " fills " + fills + " paths " + paths + " lines " + lines + " clips " + clips + " transparent " + transparent + " | " + sample;
+        return "alphas " + alphas + " rects " + rects + " texts " + texts + " images " + images + " fills " + fills + " paths " + paths + " lines " + lines + " clips " + clips + " transparent " + transparent + " | " + sample;
     }
     /** each view of the tree with what it draws by itself (children not counted) */
     public static String tree(android.view.View v, int depth) {
