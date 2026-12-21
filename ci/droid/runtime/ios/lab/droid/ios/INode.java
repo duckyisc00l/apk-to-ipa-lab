@@ -445,7 +445,7 @@ final class INode extends Node {
     }
     private void began0(NSSet<UITouch> touches) {
         fwd = null;
-        if (beganDepth == 1 && Ext.inExtension()) lab.droid.Ime.touchedAt = System.nanoTime();
+        if (beganDepth == 1) { long now = System.nanoTime(); lab.droid.Widgets.touchedAt = now; if (Ext.inExtension()) lab.droid.Ime.touchedAt = now; }
         if (!enabled) return;
         float[] p = loc(touches);
         boolean took = sink != null && sink.touch(0, p[0], p[1]);
@@ -558,8 +558,8 @@ final class INode extends Node {
             return v;
         }
         @Override public void touchesBegan(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.began(t); else super.touchesBegan(t, e); }
-        @Override public void touchesMoved(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.moved(t); else super.touchesMoved(t, e); }
-        @Override public void touchesEnded(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.ended(t, false); else super.touchesEnded(t, e); }
+        @Override public void touchesMoved(NSSet<UITouch> t, UIEvent e) { lab.droid.Widgets.touchedAt = System.nanoTime(); if (n.wantsTouches()) n.moved(t); else super.touchesMoved(t, e); }
+        @Override public void touchesEnded(NSSet<UITouch> t, UIEvent e) { lab.droid.Widgets.touchedAt = System.nanoTime(); if (n.wantsTouches()) n.ended(t, false); else super.touchesEnded(t, e); }
         @Override public void touchesCancelled(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.ended(t, true); else super.touchesCancelled(t, e); }
     }
 

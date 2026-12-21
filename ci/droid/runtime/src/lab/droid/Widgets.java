@@ -172,7 +172,11 @@ public final class Widgets {
     }
     private static int drawn;
     /** one widget size per turn of the main thread, so drawing three sizes never holds up the app's own frames */
+    /** when the person last touched the app (the iPhone side sets it): widget pictures wait for a quiet moment */
+    public static volatile long touchedAt;
     private static void flush() {
+        if (touchedAt != 0 && System.nanoTime() - touchedAt < 600_000_000L) {   // a finger is on the app, or just lifted
+            Droid.be.post(new Runnable() { public void run() { flush(); } }, 250); return; }
         int id;
         synchronized (Widgets.class) {
             Iterator<Integer> it = dirty.iterator();
