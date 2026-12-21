@@ -35,6 +35,21 @@ public final class Ext {
         return b;
     }
     /** the app group the app and its extensions share: the one a sideloading app gave it (ALTAppGroups), else the converter's */
+    private static Boolean kb;
+    /** running as a keyboard extension (its Info.plist's extension point is Apple's keyboard service) */
+    static boolean isKeyboard() {
+        if (kb == null) {
+            boolean k = false;
+            try {
+                if (inExtension()) {
+                    NSObject e = NSBundle.getMainBundle().getInfoDictionary().get(new NSString("NSExtension"));
+                    if (e instanceof NSDictionary) { NSObject p = ((NSDictionary<?, ?>) e).get(new NSString("NSExtensionPointIdentifier")); k = p != null && p.toString().equals("com.apple.keyboard-service"); }
+                }
+            } catch (Throwable t) { /* not a keyboard */ }
+            kb = k;
+        }
+        return kb;
+    }
     static String group() {
         for (NSBundle b : new NSBundle[] { NSBundle.getMainBundle() }) {
             NSDictionary<?, ?> d = b.getInfoDictionary(); if (d == null) continue;

@@ -13,6 +13,9 @@ import org.robovm.apple.uikit.*;
 /** android.graphics.Canvas onto Core Graphics. The context is scaled so all coordinates are Android pixels. */
 final class CgCanvas implements NCanvas {
     private final CGContext g; private final float d;
+    /** a keyboard extension draws text and images with Core Graphics and CoreText alone: UIKit's own drawing (through
+     *  UIGraphicsPushContext) put nothing on its screen, while the same calls drew in the app (Simple Keyboard, Dec 21) */
+    static final boolean CG_ONLY = Ext.isKeyboard();
     private final float[] alphaStack = new float[64]; private int depth; private float alpha = 1;
 
     CgCanvas(CGContext g, float density) { this.g = g; this.d = density; g.scaleCTM(1 / density, 1 / density); }
@@ -240,6 +243,16 @@ final class CgCanvas implements NCanvas {
         float w = align == 0 ? 0 : textWidth(s, size, font);
         float left = align == 1 ? x - w / 2 : align == 2 ? x - w : x;
         UIFont f = font(size, font, d);
+        if (CG_ONLY) {   // CoreText straight onto the context: the line's origin is its baseline
+            g.saveGState();
+            g.translateCTM(left, y); g.scaleCTM(d, d);
+            color(argb, true); color(argb, false);   // CoreText takes its colour from the context
+            g.setTextMatrix(CGAffineTransform.createScale(1, -1));
+            g.setTextPosition(0, 0);
+            org.robovm.apple.coretext.CTLine.create(str(s, size, font, argb, d)).draw(g);
+            g.restoreGState();
+            return;
+        }
         // NSAttributedString draws from the top of the line box, in points: draw in a point-scaled frame
         g.saveGState();
         g.translateCTM(left, y); g.scaleCTM(d, d);
@@ -251,6 +264,18 @@ final class CgCanvas implements NCanvas {
     public float textWidth(String s, float size, int font) { return width(s, size, font, d); }
 
     public void image(String path, float l, float t, float r, float b, int alpha255, int tint) {
+        if (CG_ONLY) {   // Core Graphics alone: the image flipped into the flipped context, a tint as a mask filled with its colour
+            UIImage base = IosBackend.image(path); CGImage cg = base == null ? null : base.getCGImage();
+            if (cg == null) return;
+            g.saveGState();
+            g.translateCTM(l, b); g.scaleCTM(1, -1);
+            CGRect rc = new CGRect(0, 0, r - l, b - t);
+            if (alpha255 < 255) g.setAlpha(alpha * alpha255 / 255f);
+            if (tint != 0) { g.clipToMask(rc, cg); color(tint, true); g.fillRect(rc); }
+            else g.drawImage(rc, cg);
+            g.restoreGState();
+            return;
+        }
         UIImage img = IosBackend.image(path, tint);
         if (img == null) return;
         UIGraphics.pushContext(g);
