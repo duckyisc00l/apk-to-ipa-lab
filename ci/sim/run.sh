@@ -63,6 +63,20 @@ PH "booted, home screen up"
 xcrun simctl install "$UDID" "$APP" || { echo "INSTALL FAILED" | tee -a "$OUT/sim.md"; exit 1; }
 PH "installed"
 before=$(date +%s)
+# memory watch: the app's size every 5 s into mem.txt, and the app stopped if it passes SIM_MEM_MB (default: a third
+# of the Mac's memory). A translated Unity game took a 7 GB Apple-chip runner down with it three times (Dec 21),
+# leaving no results at all; stopping the app keeps the rest of the run.
+MEMCAP=${SIM_MEM_MB:-$(( $(sysctl -n hw.memsize) / 3 / 1048576 ))}
+( while sleep 5; do
+    p=$(pgrep -nx "$EXE") || continue
+    kb=$(ps -o rss= -p "$p" 2>/dev/null | tr -d ' '); [ -n "$kb" ] || continue
+    echo "$(date -u +%H:%M:%S) $(( kb / 1024 )) MB" >> "$OUT/mem.txt"
+    if [ $(( kb / 1024 )) -gt "$MEMCAP" ]; then
+      echo "STOPPED: the app used $(( kb / 1024 )) MB, over the ${MEMCAP} MB cap (see mem.txt)" >> "$OUT/sim.md"
+      kill -9 "$p"; sleep 30
+    fi
+  done ) & MEMW=$!
+trap 'kill $MEMW 2>/dev/null' EXIT
 for try in 1 2 3; do
   export SIMCTL_CHILD_DROID_LAUNCH_MS=$(python3 -c 'import time; print(int(time.time()*1000))')   # launch time, for launch-to-first-frame
   if [ "$try" = 1 ]; then args=(--terminate-running-process --stdout="$OUT/sim-console.log" --stderr="$OUT/sim-console.log")
