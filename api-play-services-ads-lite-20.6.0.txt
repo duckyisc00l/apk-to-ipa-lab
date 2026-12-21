@@ -1,0 +1,1850 @@
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.AdRequest$ErrorCode extends java.lang.Enum<com.google.ads.AdRequest$ErrorCode> {
+  public static final com.google.ads.AdRequest$ErrorCode INVALID_REQUEST;
+  public static final com.google.ads.AdRequest$ErrorCode NO_FILL;
+  public static final com.google.ads.AdRequest$ErrorCode NETWORK_ERROR;
+  public static final com.google.ads.AdRequest$ErrorCode INTERNAL_ERROR;
+  public static com.google.ads.AdRequest$ErrorCode valueOf(java.lang.String);
+  public java.lang.String toString();
+  public static com.google.ads.AdRequest$ErrorCode[] values();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.AdRequest$Gender extends java.lang.Enum<com.google.ads.AdRequest$Gender> {
+  public static final com.google.ads.AdRequest$Gender UNKNOWN;
+  public static final com.google.ads.AdRequest$Gender MALE;
+  public static final com.google.ads.AdRequest$Gender FEMALE;
+  public static com.google.ads.AdRequest$Gender valueOf(java.lang.String);
+  public static com.google.ads.AdRequest$Gender[] values();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.AdRequest {
+  public static final java.lang.String VERSION;
+  public static final java.lang.String LOGTAG;
+  public static final java.lang.String TEST_EMULATOR;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.AdSize {
+  public static final int FULL_WIDTH;
+  public static final int AUTO_HEIGHT;
+  public static final int LANDSCAPE_AD_HEIGHT;
+  public static final int PORTRAIT_AD_HEIGHT;
+  public static final int LARGE_AD_HEIGHT;
+  public static final com.google.ads.AdSize SMART_BANNER;
+  public static final com.google.ads.AdSize BANNER;
+  public static final com.google.ads.AdSize IAB_MRECT;
+  public static final com.google.ads.AdSize IAB_BANNER;
+  public static final com.google.ads.AdSize IAB_LEADERBOARD;
+  public static final com.google.ads.AdSize IAB_WIDE_SKYSCRAPER;
+  public int getHeight();
+  public int getHeightInPixels(android.content.Context);
+  public int getWidth();
+  public int getWidthInPixels(android.content.Context);
+  public int hashCode();
+  public com.google.ads.AdSize findBestSize(com.google.ads.AdSize...);
+  public java.lang.String toString();
+  public com.google.ads.AdSize(com.google.android.gms.ads.AdSize);
+  public com.google.ads.AdSize(int, int);
+  public boolean equals(java.lang.Object);
+  public boolean isAutoHeight();
+  public boolean isCustomAdSize();
+  public boolean isFullWidth();
+  public boolean isSizeAppropriate(int, int);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.ads.mediation.AbstractAdViewAdapter implements com.google.android.gms.ads.mediation.MediationBannerAdapter,com.google.android.gms.ads.mediation.MediationNativeAdapter,com.google.android.gms.ads.mediation.OnImmersiveModeUpdatedListener,com.google.android.gms.internal.ads.zzcql,com.google.android.gms.ads.mediation.zzb {
+  public static final java.lang.String AD_UNIT_ID_PARAMETER;
+  public android.os.Bundle getInterstitialAdapterInfo();
+  public android.view.View getBannerView();
+  public java.lang.String getAdUnitId(android.os.Bundle);
+  public com.google.ads.mediation.AbstractAdViewAdapter();
+  public void onDestroy();
+  public void onImmersiveModeUpdated(boolean);
+  public void onPause();
+  public void onResume();
+  public void requestBannerAd(android.content.Context, com.google.android.gms.ads.mediation.MediationBannerListener, android.os.Bundle, com.google.android.gms.ads.AdSize, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+  public void requestInterstitialAd(android.content.Context, com.google.android.gms.ads.mediation.MediationInterstitialListener, android.os.Bundle, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+  public void requestNativeAd(android.content.Context, com.google.android.gms.ads.mediation.MediationNativeListener, android.os.Bundle, com.google.android.gms.ads.mediation.NativeMediationAdRequest, android.os.Bundle);
+  public void showInterstitial();
+  public com.google.android.gms.internal.ads.zzbiz getVideoController();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.mediation.AdUrlAdapter extends com.google.ads.mediation.AbstractAdViewAdapter implements com.google.android.gms.ads.mediation.MediationBannerAdapter,com.google.android.gms.ads.mediation.MediationInterstitialAdapter,com.google.android.gms.ads.mediation.MediationNativeAdapter {
+  public java.lang.String getAdUnitId(android.os.Bundle);
+  public com.google.ads.mediation.AdUrlAdapter();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.mediation.EmptyNetworkExtras implements com.google.ads.mediation.NetworkExtras {
+  public com.google.ads.mediation.EmptyNetworkExtras();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.ads.mediation.MediationAdRequest {
+  public android.location.Location getLocation();
+  public com.google.ads.AdRequest$Gender getGender();
+  public java.lang.Integer getAgeInYears();
+  public java.util.Date getBirthday();
+  public java.util.Set<java.lang.String> getKeywords();
+  public com.google.ads.mediation.MediationAdRequest(java.util.Date, com.google.ads.AdRequest$Gender, java.util.Set<java.lang.String>, boolean, android.location.Location);
+  public boolean isTesting();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.MediationAdapter<ADDITIONAL_PARAMETERS, SERVER_PARAMETERS extends com.google.ads.mediation.MediationServerParameters> {
+  public abstract java.lang.Class<ADDITIONAL_PARAMETERS> getAdditionalParametersType();
+  public abstract java.lang.Class<SERVER_PARAMETERS> getServerParametersType();
+  public abstract void destroy();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.MediationBannerAdapter<ADDITIONAL_PARAMETERS extends com.google.ads.mediation.NetworkExtras, SERVER_PARAMETERS extends com.google.ads.mediation.MediationServerParameters> extends com.google.ads.mediation.MediationAdapter<ADDITIONAL_PARAMETERS, SERVER_PARAMETERS> {
+  public abstract android.view.View getBannerView();
+  public abstract void requestBannerAd(com.google.ads.mediation.MediationBannerListener, android.app.Activity, SERVER_PARAMETERS, com.google.ads.AdSize, com.google.ads.mediation.MediationAdRequest, ADDITIONAL_PARAMETERS);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.MediationBannerListener {
+  public abstract void onClick(com.google.ads.mediation.MediationBannerAdapter<?, ?>);
+  public abstract void onDismissScreen(com.google.ads.mediation.MediationBannerAdapter<?, ?>);
+  public abstract void onFailedToReceiveAd(com.google.ads.mediation.MediationBannerAdapter<?, ?>, com.google.ads.AdRequest$ErrorCode);
+  public abstract void onLeaveApplication(com.google.ads.mediation.MediationBannerAdapter<?, ?>);
+  public abstract void onPresentScreen(com.google.ads.mediation.MediationBannerAdapter<?, ?>);
+  public abstract void onReceivedAd(com.google.ads.mediation.MediationBannerAdapter<?, ?>);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.MediationInterstitialAdapter<ADDITIONAL_PARAMETERS extends com.google.ads.mediation.NetworkExtras, SERVER_PARAMETERS extends com.google.ads.mediation.MediationServerParameters> extends com.google.ads.mediation.MediationAdapter<ADDITIONAL_PARAMETERS, SERVER_PARAMETERS> {
+  public abstract void requestInterstitialAd(com.google.ads.mediation.MediationInterstitialListener, android.app.Activity, SERVER_PARAMETERS, com.google.ads.mediation.MediationAdRequest, ADDITIONAL_PARAMETERS);
+  public abstract void showInterstitial();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.MediationInterstitialListener {
+  public abstract void onDismissScreen(com.google.ads.mediation.MediationInterstitialAdapter<?, ?>);
+  public abstract void onFailedToReceiveAd(com.google.ads.mediation.MediationInterstitialAdapter<?, ?>, com.google.ads.AdRequest$ErrorCode);
+  public abstract void onLeaveApplication(com.google.ads.mediation.MediationInterstitialAdapter<?, ?>);
+  public abstract void onPresentScreen(com.google.ads.mediation.MediationInterstitialAdapter<?, ?>);
+  public abstract void onReceivedAd(com.google.ads.mediation.MediationInterstitialAdapter<?, ?>);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.mediation.MediationServerParameters$MappingException extends java.lang.Exception {
+  public com.google.ads.mediation.MediationServerParameters$MappingException(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.MediationServerParameters$Parameter extends java.lang.annotation.Annotation {
+  public abstract java.lang.String name();
+  public abstract boolean required();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.ads.mediation.MediationServerParameters {
+  public com.google.ads.mediation.MediationServerParameters();
+  public void load(java.util.Map<java.lang.String, java.lang.String>) throws com.google.ads.mediation.MediationServerParameters$MappingException;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.NetworkExtras extends com.google.android.gms.ads.mediation.NetworkExtras {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.mediation.admob.AdMobAdapter extends com.google.ads.mediation.AbstractAdViewAdapter {
+  public static final java.lang.String NEW_BUNDLE;
+  public com.google.ads.mediation.admob.AdMobAdapter();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.customevent.CustomEvent {
+  public abstract void destroy();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.mediation.customevent.CustomEventAdapter implements com.google.ads.mediation.MediationBannerAdapter<com.google.android.gms.ads.mediation.customevent.CustomEventExtras, com.google.ads.mediation.customevent.CustomEventServerParameters>, com.google.ads.mediation.MediationInterstitialAdapter<com.google.android.gms.ads.mediation.customevent.CustomEventExtras, com.google.ads.mediation.customevent.CustomEventServerParameters> {
+  public android.view.View getBannerView();
+  public java.lang.Class<com.google.android.gms.ads.mediation.customevent.CustomEventExtras> getAdditionalParametersType();
+  public java.lang.Class<com.google.ads.mediation.customevent.CustomEventServerParameters> getServerParametersType();
+  public com.google.ads.mediation.customevent.CustomEventAdapter();
+  public void destroy();
+  public void requestBannerAd(com.google.ads.mediation.MediationBannerListener, android.app.Activity, com.google.ads.mediation.MediationServerParameters, com.google.ads.AdSize, com.google.ads.mediation.MediationAdRequest, com.google.ads.mediation.NetworkExtras);
+  public void requestBannerAd(com.google.ads.mediation.MediationBannerListener, android.app.Activity, com.google.ads.mediation.customevent.CustomEventServerParameters, com.google.ads.AdSize, com.google.ads.mediation.MediationAdRequest, com.google.android.gms.ads.mediation.customevent.CustomEventExtras);
+  public void requestInterstitialAd(com.google.ads.mediation.MediationInterstitialListener, android.app.Activity, com.google.ads.mediation.MediationServerParameters, com.google.ads.mediation.MediationAdRequest, com.google.ads.mediation.NetworkExtras);
+  public void requestInterstitialAd(com.google.ads.mediation.MediationInterstitialListener, android.app.Activity, com.google.ads.mediation.customevent.CustomEventServerParameters, com.google.ads.mediation.MediationAdRequest, com.google.android.gms.ads.mediation.customevent.CustomEventExtras);
+  public void showInterstitial();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.customevent.CustomEventBanner extends com.google.ads.mediation.customevent.CustomEvent {
+  public abstract void requestBannerAd(com.google.ads.mediation.customevent.CustomEventBannerListener, android.app.Activity, java.lang.String, java.lang.String, com.google.ads.AdSize, com.google.ads.mediation.MediationAdRequest, java.lang.Object);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.customevent.CustomEventBannerListener extends com.google.ads.mediation.customevent.CustomEventListener {
+  public abstract void onClick();
+  public abstract void onReceivedAd(android.view.View);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.customevent.CustomEventInterstitial extends com.google.ads.mediation.customevent.CustomEvent {
+  public abstract void requestInterstitialAd(com.google.ads.mediation.customevent.CustomEventInterstitialListener, android.app.Activity, java.lang.String, java.lang.String, com.google.ads.mediation.MediationAdRequest, java.lang.Object);
+  public abstract void showInterstitial();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.customevent.CustomEventInterstitialListener extends com.google.ads.mediation.customevent.CustomEventListener {
+  public abstract void onReceivedAd();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.ads.mediation.customevent.CustomEventListener {
+  public abstract void onDismissScreen();
+  public abstract void onFailedToReceiveAd();
+  public abstract void onLeaveApplication();
+  public abstract void onPresentScreen();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.ads.mediation.customevent.CustomEventServerParameters extends com.google.ads.mediation.MediationServerParameters {
+  public java.lang.String label;
+  public java.lang.String className;
+  public java.lang.String parameter;
+  public com.google.ads.mediation.customevent.CustomEventServerParameters();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.ads.mediation.customevent.zza implements com.google.ads.mediation.customevent.CustomEventBannerListener {
+  public com.google.ads.mediation.customevent.zza(com.google.ads.mediation.customevent.CustomEventAdapter, com.google.ads.mediation.MediationBannerListener);
+  public final void onClick();
+  public final void onDismissScreen();
+  public final void onFailedToReceiveAd();
+  public final void onLeaveApplication();
+  public final void onPresentScreen();
+  public final void onReceivedAd(android.view.View);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.ads.mediation.customevent.zzb implements com.google.ads.mediation.customevent.CustomEventInterstitialListener {
+  public com.google.ads.mediation.customevent.zzb(com.google.ads.mediation.customevent.CustomEventAdapter, com.google.ads.mediation.customevent.CustomEventAdapter, com.google.ads.mediation.MediationInterstitialListener);
+  public final void onDismissScreen();
+  public final void onFailedToReceiveAd();
+  public final void onLeaveApplication();
+  public final void onPresentScreen();
+  public final void onReceivedAd();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.ads.mediation.zza extends com.google.android.gms.ads.mediation.UnifiedNativeAdMapper {
+  public com.google.ads.mediation.zza(com.google.android.gms.ads.formats.UnifiedNativeAd);
+  public final void trackViews(android.view.View, java.util.Map<java.lang.String, android.view.View>, java.util.Map<java.lang.String, android.view.View>);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.ads.mediation.zzb extends com.google.android.gms.ads.AdListener implements com.google.android.gms.ads.admanager.AppEventListener,com.google.android.gms.internal.ads.zzbes {
+  public com.google.ads.mediation.zzb(com.google.ads.mediation.AbstractAdViewAdapter, com.google.android.gms.ads.mediation.MediationBannerListener);
+  public final void onAdClicked();
+  public final void onAdClosed();
+  public final void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError);
+  public final void onAdLoaded();
+  public final void onAdOpened();
+  public final void onAppEvent(java.lang.String, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.ads.mediation.zzc extends com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback {
+  public com.google.ads.mediation.zzc(com.google.ads.mediation.AbstractAdViewAdapter, com.google.android.gms.ads.mediation.MediationInterstitialListener);
+  public final void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError);
+  public final void onAdLoaded(java.lang.Object);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.ads.mediation.zzd extends com.google.android.gms.ads.FullScreenContentCallback {
+  public com.google.ads.mediation.zzd(com.google.ads.mediation.AbstractAdViewAdapter, com.google.android.gms.ads.mediation.MediationInterstitialListener);
+  public final void onAdDismissedFullScreenContent();
+  public final void onAdShowedFullScreenContent();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.ads.mediation.zze extends com.google.android.gms.ads.AdListener implements com.google.android.gms.ads.formats.UnifiedNativeAd$OnUnifiedNativeAdLoadedListener,com.google.android.gms.ads.formats.NativeCustomTemplateAd$OnCustomTemplateAdLoadedListener,com.google.android.gms.ads.formats.NativeCustomTemplateAd$OnCustomClickListener {
+  public com.google.ads.mediation.zze(com.google.ads.mediation.AbstractAdViewAdapter, com.google.android.gms.ads.mediation.MediationNativeListener);
+  public final void onAdClicked();
+  public final void onAdClosed();
+  public final void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError);
+  public final void onAdImpression();
+  public final void onAdLoaded();
+  public final void onAdOpened();
+  public final void onCustomClick(com.google.android.gms.ads.formats.NativeCustomTemplateAd, java.lang.String);
+  public final void onCustomTemplateAdLoaded(com.google.android.gms.ads.formats.NativeCustomTemplateAd);
+  public final void onUnifiedNativeAdLoaded(com.google.android.gms.ads.formats.UnifiedNativeAd);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.AdActivity extends android.app.Activity {
+  public static final java.lang.String CLASS_NAME;
+  public com.google.android.gms.ads.AdActivity();
+  public final void onBackPressed();
+  public final void onConfigurationChanged(android.content.res.Configuration);
+  public final void setContentView(int);
+  public final void setContentView(android.view.View);
+  public final void setContentView(android.view.View, android.view.ViewGroup$LayoutParams);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.AdError {
+  public static final java.lang.String UNDEFINED_DOMAIN;
+  public int getCode();
+  public com.google.android.gms.ads.AdError getCause();
+  public java.lang.String getDomain();
+  public java.lang.String getMessage();
+  public java.lang.String toString();
+  public com.google.android.gms.ads.AdError(int, java.lang.String, java.lang.String);
+  public com.google.android.gms.ads.AdError(int, java.lang.String, java.lang.String, com.google.android.gms.ads.AdError);
+  public final com.google.android.gms.internal.ads.zzbew zza();
+  public org.json.JSONObject zzb() throws org.json.JSONException;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.AdFormat extends java.lang.Enum<com.google.android.gms.ads.AdFormat> {
+  public static final com.google.android.gms.ads.AdFormat BANNER;
+  public static final com.google.android.gms.ads.AdFormat INTERSTITIAL;
+  public static final com.google.android.gms.ads.AdFormat REWARDED;
+  public static final com.google.android.gms.ads.AdFormat REWARDED_INTERSTITIAL;
+  public static final com.google.android.gms.ads.AdFormat NATIVE;
+  public static final com.google.android.gms.ads.AdFormat UNKNOWN;
+  public static com.google.android.gms.ads.AdFormat valueOf(java.lang.String);
+  public static com.google.android.gms.ads.AdFormat[] values();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.AdInspectorError$AdInspectorErrorCode extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.AdInspectorError extends com.google.android.gms.ads.AdError {
+  public static final int ERROR_CODE_INTERNAL_ERROR;
+  public static final int ERROR_CODE_FAILED_TO_LOAD;
+  public static final int ERROR_CODE_NOT_IN_TEST_MODE;
+  public static final int ERROR_CODE_ALREADY_OPEN;
+  public int getCode();
+  public com.google.android.gms.ads.AdInspectorError(int, java.lang.String, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.AdListener {
+  public com.google.android.gms.ads.AdListener();
+  public void onAdClicked();
+  public void onAdClosed();
+  public void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError);
+  public void onAdImpression();
+  public void onAdLoaded();
+  public void onAdOpened();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.AdLoadCallback<AdT> {
+  public com.google.android.gms.ads.AdLoadCallback();
+  public void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError);
+  public void onAdLoaded(AdT);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.AdLoader$Builder {
+  public com.google.android.gms.ads.AdLoader$Builder forAdManagerAdView(com.google.android.gms.ads.formats.OnAdManagerAdViewLoadedListener, com.google.android.gms.ads.AdSize...);
+  public com.google.android.gms.ads.AdLoader$Builder forCustomFormatAd(java.lang.String, com.google.android.gms.ads.nativead.NativeCustomFormatAd$OnCustomFormatAdLoadedListener, com.google.android.gms.ads.nativead.NativeCustomFormatAd$OnCustomClickListener);
+  public com.google.android.gms.ads.AdLoader$Builder forCustomTemplateAd(java.lang.String, com.google.android.gms.ads.formats.NativeCustomTemplateAd$OnCustomTemplateAdLoadedListener, com.google.android.gms.ads.formats.NativeCustomTemplateAd$OnCustomClickListener);
+  public com.google.android.gms.ads.AdLoader$Builder forNativeAd(com.google.android.gms.ads.nativead.NativeAd$OnNativeAdLoadedListener);
+  public com.google.android.gms.ads.AdLoader$Builder forUnifiedNativeAd(com.google.android.gms.ads.formats.UnifiedNativeAd$OnUnifiedNativeAdLoadedListener);
+  public com.google.android.gms.ads.AdLoader$Builder withAdListener(com.google.android.gms.ads.AdListener);
+  public com.google.android.gms.ads.AdLoader$Builder withAdManagerAdViewOptions(com.google.android.gms.ads.formats.AdManagerAdViewOptions);
+  public com.google.android.gms.ads.AdLoader$Builder withNativeAdOptions(com.google.android.gms.ads.formats.NativeAdOptions);
+  public com.google.android.gms.ads.AdLoader$Builder withNativeAdOptions(com.google.android.gms.ads.nativead.NativeAdOptions);
+  public com.google.android.gms.ads.AdLoader build();
+  public com.google.android.gms.ads.AdLoader$Builder(android.content.Context, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.AdLoader {
+  public void loadAd(com.google.android.gms.ads.AdRequest);
+  public void loadAd(com.google.android.gms.ads.admanager.AdManagerAdRequest);
+  public void loadAds(com.google.android.gms.ads.AdRequest, int);
+  public boolean isLoading();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.AdRequest$Builder {
+  public com.google.android.gms.ads.AdRequest$Builder addCustomEventExtrasBundle(java.lang.Class<? extends com.google.android.gms.ads.mediation.customevent.CustomEvent>, android.os.Bundle);
+  public com.google.android.gms.ads.AdRequest$Builder addKeyword(java.lang.String);
+  public com.google.android.gms.ads.AdRequest$Builder addNetworkExtras(com.google.android.gms.ads.mediation.NetworkExtras);
+  public com.google.android.gms.ads.AdRequest$Builder addNetworkExtrasBundle(java.lang.Class<? extends com.google.android.gms.ads.mediation.MediationExtrasReceiver>, android.os.Bundle);
+  public com.google.android.gms.ads.AdRequest$Builder setAdInfo(com.google.android.gms.ads.query.AdInfo);
+  public com.google.android.gms.ads.AdRequest$Builder setAdString(java.lang.String);
+  public com.google.android.gms.ads.AdRequest$Builder setContentUrl(java.lang.String);
+  public com.google.android.gms.ads.AdRequest$Builder setHttpTimeoutMillis(int);
+  public com.google.android.gms.ads.AdRequest$Builder setLocation(android.location.Location);
+  public com.google.android.gms.ads.AdRequest$Builder setNeighboringContentUrls(java.util.List<java.lang.String>);
+  public com.google.android.gms.ads.AdRequest$Builder setRequestAgent(java.lang.String);
+  public com.google.android.gms.ads.AdRequest build();
+  public com.google.android.gms.ads.AdRequest$Builder();
+  public final com.google.android.gms.ads.AdRequest$Builder zza(java.lang.String);
+  public final com.google.android.gms.ads.AdRequest$Builder zzb(java.util.Date);
+  public final com.google.android.gms.ads.AdRequest$Builder zzc(int);
+  public final com.google.android.gms.ads.AdRequest$Builder zzd(boolean);
+  public final com.google.android.gms.ads.AdRequest$Builder zze(boolean);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.AdRequest {
+  public static final int ERROR_CODE_INTERNAL_ERROR;
+  public static final int ERROR_CODE_INVALID_REQUEST;
+  public static final int ERROR_CODE_NETWORK_ERROR;
+  public static final int ERROR_CODE_NO_FILL;
+  public static final int ERROR_CODE_APP_ID_MISSING;
+  public static final int ERROR_CODE_REQUEST_ID_MISMATCH;
+  public static final int ERROR_CODE_INVALID_AD_STRING;
+  public static final int ERROR_CODE_MEDIATION_NO_FILL;
+  public static final int GENDER_UNKNOWN;
+  public static final int GENDER_MALE;
+  public static final int GENDER_FEMALE;
+  public static final int MAX_CONTENT_URL_LENGTH;
+  public static final java.lang.String DEVICE_ID_EMULATOR;
+  public android.location.Location getLocation();
+  public <T extends com.google.android.gms.ads.mediation.customevent.CustomEvent> android.os.Bundle getCustomEventExtrasBundle(java.lang.Class<T>);
+  public android.os.Bundle getCustomTargeting();
+  public <T extends com.google.android.gms.ads.mediation.MediationExtrasReceiver> android.os.Bundle getNetworkExtrasBundle(java.lang.Class<T>);
+  public java.lang.String getContentUrl();
+  public java.util.List<java.lang.String> getNeighboringContentUrls();
+  public java.util.Set<java.lang.String> getKeywords();
+  public boolean isTestDevice(android.content.Context);
+  public com.google.android.gms.internal.ads.zzbjg zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.AdService extends android.app.IntentService {
+  public com.google.android.gms.ads.AdService();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.AdSize {
+  public static final int FULL_WIDTH;
+  public static final int AUTO_HEIGHT;
+  public static final com.google.android.gms.ads.AdSize BANNER;
+  public static final com.google.android.gms.ads.AdSize FULL_BANNER;
+  public static final com.google.android.gms.ads.AdSize LARGE_BANNER;
+  public static final com.google.android.gms.ads.AdSize LEADERBOARD;
+  public static final com.google.android.gms.ads.AdSize MEDIUM_RECTANGLE;
+  public static final com.google.android.gms.ads.AdSize WIDE_SKYSCRAPER;
+  public static final com.google.android.gms.ads.AdSize SMART_BANNER;
+  public static final com.google.android.gms.ads.AdSize FLUID;
+  public static final com.google.android.gms.ads.AdSize INVALID;
+  public static final com.google.android.gms.ads.AdSize SEARCH;
+  public static final com.google.android.gms.ads.AdSize zza;
+  public int getHeight();
+  public int getHeightInPixels(android.content.Context);
+  public int getWidth();
+  public int getWidthInPixels(android.content.Context);
+  public int hashCode();
+  public static com.google.android.gms.ads.AdSize getCurrentOrientationAnchoredAdaptiveBannerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getCurrentOrientationInlineAdaptiveBannerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getCurrentOrientationInterscrollerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getInlineAdaptiveBannerAdSize(int, int);
+  public static com.google.android.gms.ads.AdSize getLandscapeAnchoredAdaptiveBannerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getLandscapeInlineAdaptiveBannerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getLandscapeInterscrollerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getPortraitAnchoredAdaptiveBannerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getPortraitInlineAdaptiveBannerAdSize(android.content.Context, int);
+  public static com.google.android.gms.ads.AdSize getPortraitInterscrollerAdSize(android.content.Context, int);
+  public java.lang.String toString();
+  public com.google.android.gms.ads.AdSize(int, int);
+  public boolean equals(java.lang.Object);
+  public boolean isAutoHeight();
+  public boolean isFluid();
+  public boolean isFullWidth();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.AdValue$PrecisionType extends java.lang.annotation.Annotation {
+  public static final int UNKNOWN;
+  public static final int ESTIMATED;
+  public static final int PUBLISHER_PROVIDED;
+  public static final int PRECISE;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.AdValue {
+  public int getPrecisionType();
+  public long getValueMicros();
+  public java.lang.String getCurrencyCode();
+  public static com.google.android.gms.ads.AdValue zza(int, java.lang.String, long);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.AdView extends com.google.android.gms.ads.BaseAdView {
+  public com.google.android.gms.ads.AdView(android.content.Context);
+  public com.google.android.gms.ads.AdView(android.content.Context, android.util.AttributeSet);
+  public com.google.android.gms.ads.AdView(android.content.Context, android.util.AttributeSet, int);
+  public final com.google.android.gms.ads.VideoController zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.AdapterResponseInfo {
+  public long getLatencyMillis();
+  public android.os.Bundle getCredentials();
+  public com.google.android.gms.ads.AdError getAdError();
+  public java.lang.String getAdapterClassName();
+  public java.lang.String toString();
+  public static com.google.android.gms.ads.AdapterResponseInfo zza(com.google.android.gms.internal.ads.zzbfm);
+  public final org.json.JSONObject zzb() throws org.json.JSONException;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.BaseAdView extends android.view.ViewGroup {
+  public com.google.android.gms.ads.AdListener getAdListener();
+  public com.google.android.gms.ads.AdSize getAdSize();
+  public com.google.android.gms.ads.OnPaidEventListener getOnPaidEventListener();
+  public com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public java.lang.String getAdUnitId();
+  public void destroy();
+  public void loadAd(com.google.android.gms.ads.AdRequest);
+  public void pause();
+  public void resume();
+  public void setAdListener(com.google.android.gms.ads.AdListener);
+  public void setAdSize(com.google.android.gms.ads.AdSize);
+  public void setAdUnitId(java.lang.String);
+  public void setOnPaidEventListener(com.google.android.gms.ads.OnPaidEventListener);
+  public boolean isLoading();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.FullScreenContentCallback {
+  public static final int ERROR_CODE_INTERNAL_ERROR;
+  public static final int ERROR_CODE_AD_REUSED;
+  public static final int ERROR_CODE_NOT_READY;
+  public static final int ERROR_CODE_APP_NOT_FOREGROUND;
+  public static final int ERROR_CODE_MEDIATION_SHOW_ERROR;
+  public com.google.android.gms.ads.FullScreenContentCallback();
+  public void onAdClicked();
+  public void onAdDismissedFullScreenContent();
+  public void onAdFailedToShowFullScreenContent(com.google.android.gms.ads.AdError);
+  public void onAdImpression();
+  public void onAdShowedFullScreenContent();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.LoadAdError extends com.google.android.gms.ads.AdError {
+  public com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public java.lang.String toString();
+  public com.google.android.gms.ads.LoadAdError(int, java.lang.String, java.lang.String, com.google.android.gms.ads.AdError, com.google.android.gms.ads.ResponseInfo);
+  public final org.json.JSONObject zzb() throws org.json.JSONException;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.MediaAspectRatio extends java.lang.annotation.Annotation {
+  public static final int UNKNOWN;
+  public static final int ANY;
+  public static final int LANDSCAPE;
+  public static final int PORTRAIT;
+  public static final int SQUARE;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.MediaContent {
+  public abstract float getAspectRatio();
+  public abstract float getCurrentTime();
+  public abstract float getDuration();
+  public abstract android.graphics.drawable.Drawable getMainImage();
+  public abstract com.google.android.gms.ads.VideoController getVideoController();
+  public abstract void setMainImage(android.graphics.drawable.Drawable);
+  public abstract boolean hasVideoContent();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.MediationUtils {
+  public static com.google.android.gms.ads.AdSize findClosestSize(android.content.Context, com.google.android.gms.ads.AdSize, java.util.List<com.google.android.gms.ads.AdSize>);
+  public com.google.android.gms.ads.MediationUtils();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.MobileAds {
+  public static final java.lang.String ERROR_DOMAIN;
+  public static com.google.android.gms.ads.RequestConfiguration getRequestConfiguration();
+  public static com.google.android.gms.ads.initialization.InitializationStatus getInitializationStatus();
+  public static java.lang.String getVersionString();
+  public static void disableMediationAdapterInitialization(android.content.Context);
+  public static void initialize(android.content.Context);
+  public static void initialize(android.content.Context, com.google.android.gms.ads.initialization.OnInitializationCompleteListener);
+  public static void openAdInspector(android.content.Context, com.google.android.gms.ads.OnAdInspectorClosedListener);
+  public static void openDebugMenu(android.content.Context, java.lang.String);
+  public static void registerRtbAdapter(java.lang.Class<? extends com.google.android.gms.ads.mediation.rtb.RtbAdapter>);
+  public static void registerWebView(android.webkit.WebView);
+  public static void setAppMuted(boolean);
+  public static void setAppVolume(float);
+  public static void setRequestConfiguration(com.google.android.gms.ads.RequestConfiguration);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.MobileAdsInitProvider extends android.content.ContentProvider {
+  public int delete(android.net.Uri, java.lang.String, java.lang.String[]);
+  public int update(android.net.Uri, android.content.ContentValues, java.lang.String, java.lang.String[]);
+  public android.database.Cursor query(android.net.Uri, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+  public android.net.Uri insert(android.net.Uri, android.content.ContentValues);
+  public java.lang.String getType(android.net.Uri);
+  public com.google.android.gms.ads.MobileAdsInitProvider();
+  public void attachInfo(android.content.Context, android.content.pm.ProviderInfo);
+  public boolean onCreate();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.MuteThisAdListener {
+  public abstract void onAdMuted();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.MuteThisAdReason {
+  public abstract java.lang.String getDescription();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.OnAdInspectorClosedListener {
+  public abstract void onAdInspectorClosed(com.google.android.gms.ads.AdInspectorError);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.OnPaidEventListener {
+  public abstract void onPaidEvent(com.google.android.gms.ads.AdValue);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.OnUserEarnedRewardListener {
+  public abstract void onUserEarnedReward(com.google.android.gms.ads.rewarded.RewardItem);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.RequestConfiguration$Builder {
+  public com.google.android.gms.ads.RequestConfiguration$Builder setMaxAdContentRating(java.lang.String);
+  public com.google.android.gms.ads.RequestConfiguration$Builder setTagForChildDirectedTreatment(int);
+  public com.google.android.gms.ads.RequestConfiguration$Builder setTagForUnderAgeOfConsent(int);
+  public com.google.android.gms.ads.RequestConfiguration$Builder setTestDeviceIds(java.util.List<java.lang.String>);
+  public com.google.android.gms.ads.RequestConfiguration build();
+  public com.google.android.gms.ads.RequestConfiguration$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.RequestConfiguration$MaxAdContentRating extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.RequestConfiguration$TagForChildDirectedTreatment extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.RequestConfiguration$TagForUnderAgeOfConsent extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.RequestConfiguration {
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED;
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE;
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE;
+  public static final int TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE;
+  public static final int TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE;
+  public static final int TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED;
+  public static final java.lang.String MAX_AD_CONTENT_RATING_UNSPECIFIED;
+  public static final java.lang.String MAX_AD_CONTENT_RATING_G;
+  public static final java.lang.String MAX_AD_CONTENT_RATING_PG;
+  public static final java.lang.String MAX_AD_CONTENT_RATING_T;
+  public static final java.lang.String MAX_AD_CONTENT_RATING_MA;
+  public static final java.util.List<java.lang.String> zza;
+  public int getTagForChildDirectedTreatment();
+  public int getTagForUnderAgeOfConsent();
+  public com.google.android.gms.ads.RequestConfiguration$Builder toBuilder();
+  public java.lang.String getMaxAdContentRating();
+  public java.util.List<java.lang.String> getTestDeviceIds();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.ResponseInfo {
+  public java.lang.String getMediationAdapterClassName();
+  public java.lang.String getResponseId();
+  public java.lang.String toString();
+  public java.util.List<com.google.android.gms.ads.AdapterResponseInfo> getAdapterResponses();
+  public static com.google.android.gms.ads.ResponseInfo zza(com.google.android.gms.internal.ads.zzbiw);
+  public static com.google.android.gms.ads.ResponseInfo zzb(com.google.android.gms.internal.ads.zzbiw);
+  public final org.json.JSONObject zzc() throws org.json.JSONException;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.VideoController$VideoLifecycleCallbacks {
+  public com.google.android.gms.ads.VideoController$VideoLifecycleCallbacks();
+  public void onVideoEnd();
+  public void onVideoMute(boolean);
+  public void onVideoPause();
+  public void onVideoPlay();
+  public void onVideoStart();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.VideoController {
+  public static final int PLAYBACK_STATE_UNKNOWN;
+  public static final int PLAYBACK_STATE_PLAYING;
+  public static final int PLAYBACK_STATE_PAUSED;
+  public static final int PLAYBACK_STATE_ENDED;
+  public static final int PLAYBACK_STATE_READY;
+  public int getPlaybackState();
+  public com.google.android.gms.ads.VideoController$VideoLifecycleCallbacks getVideoLifecycleCallbacks();
+  public com.google.android.gms.ads.VideoController();
+  public void mute(boolean);
+  public void pause();
+  public void play();
+  public void setVideoLifecycleCallbacks(com.google.android.gms.ads.VideoController$VideoLifecycleCallbacks);
+  public void stop();
+  public boolean hasVideoContent();
+  public boolean isClickToExpandEnabled();
+  public boolean isCustomControlsEnabled();
+  public boolean isMuted();
+  public final com.google.android.gms.internal.ads.zzbiz zza();
+  public final void zzb(com.google.android.gms.internal.ads.zzbiz);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.VideoOptions$Builder {
+  public com.google.android.gms.ads.VideoOptions$Builder setClickToExpandRequested(boolean);
+  public com.google.android.gms.ads.VideoOptions$Builder setCustomControlsRequested(boolean);
+  public com.google.android.gms.ads.VideoOptions$Builder setStartMuted(boolean);
+  public com.google.android.gms.ads.VideoOptions build();
+  public com.google.android.gms.ads.VideoOptions$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.VideoOptions {
+  public boolean getClickToExpandRequested();
+  public boolean getCustomControlsRequested();
+  public boolean getStartMuted();
+  public com.google.android.gms.ads.VideoOptions(com.google.android.gms.internal.ads.zzbkq);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder extends com.google.android.gms.ads.AdRequest$Builder {
+  public final com.google.android.gms.ads.AdRequest$Builder setAdInfo(com.google.android.gms.ads.query.AdInfo);
+  public final com.google.android.gms.ads.AdRequest$Builder setAdString(java.lang.String);
+  public final com.google.android.gms.ads.AdRequest build();
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder addCategoryExclusion(java.lang.String);
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder addCustomTargeting(java.lang.String, java.lang.String);
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder addCustomTargeting(java.lang.String, java.util.List<java.lang.String>);
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder setAdInfo(com.google.android.gms.ads.query.AdInfo);
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder setAdString(java.lang.String);
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder setPublisherProvidedId(java.lang.String);
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest build();
+  public com.google.android.gms.ads.admanager.AdManagerAdRequest$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.admanager.AdManagerAdRequest extends com.google.android.gms.ads.AdRequest {
+  public android.os.Bundle getCustomTargeting();
+  public java.lang.String getPublisherProvidedId();
+  public final com.google.android.gms.internal.ads.zzbjg zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.admanager.AdManagerAdView extends com.google.android.gms.ads.BaseAdView {
+  public com.google.android.gms.ads.VideoController getVideoController();
+  public com.google.android.gms.ads.VideoOptions getVideoOptions();
+  public com.google.android.gms.ads.admanager.AppEventListener getAppEventListener();
+  public com.google.android.gms.ads.admanager.AdManagerAdView(android.content.Context);
+  public com.google.android.gms.ads.admanager.AdManagerAdView(android.content.Context, android.util.AttributeSet);
+  public com.google.android.gms.ads.admanager.AdManagerAdView(android.content.Context, android.util.AttributeSet, int);
+  public void loadAd(com.google.android.gms.ads.admanager.AdManagerAdRequest);
+  public void recordManualImpression();
+  public void setAdSizes(com.google.android.gms.ads.AdSize...);
+  public void setAppEventListener(com.google.android.gms.ads.admanager.AppEventListener);
+  public void setManualImpressionsEnabled(boolean);
+  public void setVideoOptions(com.google.android.gms.ads.VideoOptions);
+  public com.google.android.gms.ads.AdSize[] getAdSizes();
+  public final boolean zza(com.google.android.gms.internal.ads.zzbhk);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.admanager.AdManagerInterstitialAd extends com.google.android.gms.ads.interstitial.InterstitialAd {
+  public abstract com.google.android.gms.ads.admanager.AppEventListener getAppEventListener();
+  public com.google.android.gms.ads.admanager.AdManagerInterstitialAd();
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.admanager.AdManagerAdRequest, com.google.android.gms.ads.admanager.AdManagerInterstitialAdLoadCallback);
+  public abstract void setAppEventListener(com.google.android.gms.ads.admanager.AppEventListener);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.admanager.AdManagerInterstitialAdLoadCallback extends com.google.android.gms.ads.AdLoadCallback<com.google.android.gms.ads.admanager.AdManagerInterstitialAd> {
+  public com.google.android.gms.ads.admanager.AdManagerInterstitialAdLoadCallback();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.admanager.AppEventListener {
+  public abstract void onAppEvent(java.lang.String, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.appopen.AppOpenAd$AppOpenAdLoadCallback extends com.google.android.gms.ads.AdLoadCallback<com.google.android.gms.ads.appopen.AppOpenAd> {
+  public com.google.android.gms.ads.appopen.AppOpenAd$AppOpenAdLoadCallback();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.appopen.AppOpenAd$AppOpenAdOrientation extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.appopen.AppOpenAd {
+  public static final int APP_OPEN_AD_ORIENTATION_PORTRAIT;
+  public static final int APP_OPEN_AD_ORIENTATION_LANDSCAPE;
+  public abstract com.google.android.gms.ads.FullScreenContentCallback getFullScreenContentCallback();
+  public abstract com.google.android.gms.ads.OnPaidEventListener getOnPaidEventListener();
+  public abstract com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public abstract java.lang.String getAdUnitId();
+  public com.google.android.gms.ads.appopen.AppOpenAd();
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.AdRequest, int, com.google.android.gms.ads.appopen.AppOpenAd$AppOpenAdLoadCallback);
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.admanager.AdManagerAdRequest, int, com.google.android.gms.ads.appopen.AppOpenAd$AppOpenAdLoadCallback);
+  public abstract void setFullScreenContentCallback(com.google.android.gms.ads.FullScreenContentCallback);
+  public abstract void setImmersiveMode(boolean);
+  public abstract void setOnPaidEventListener(com.google.android.gms.ads.OnPaidEventListener);
+  public abstract void show(android.app.Activity);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.AdManagerAdViewOptions$Builder {
+  public com.google.android.gms.ads.formats.AdManagerAdViewOptions$Builder setManualImpressionsEnabled(boolean);
+  public com.google.android.gms.ads.formats.AdManagerAdViewOptions$Builder setShouldDelayBannerRenderingListener(com.google.android.gms.ads.formats.ShouldDelayBannerRenderingListener);
+  public com.google.android.gms.ads.formats.AdManagerAdViewOptions build();
+  public com.google.android.gms.ads.formats.AdManagerAdViewOptions$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.AdManagerAdViewOptions extends com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable {
+  public static final android.os.Parcelable$Creator<com.google.android.gms.ads.formats.AdManagerAdViewOptions> CREATOR;
+  public final void writeToParcel(android.os.Parcel, int);
+  public boolean getManualImpressionsEnabled();
+  public final com.google.android.gms.internal.ads.zzbpz zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.formats.MediaView extends android.widget.FrameLayout {
+  public com.google.android.gms.ads.formats.MediaView(android.content.Context);
+  public com.google.android.gms.ads.formats.MediaView(android.content.Context, android.util.AttributeSet);
+  public com.google.android.gms.ads.formats.MediaView(android.content.Context, android.util.AttributeSet, int);
+  public com.google.android.gms.ads.formats.MediaView(android.content.Context, android.util.AttributeSet, int, int);
+  public void setImageScaleType(android.widget.ImageView$ScaleType);
+  public void setMediaContent(com.google.android.gms.ads.MediaContent);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.formats.NativeAd$AdChoicesInfo {
+  public abstract java.lang.CharSequence getText();
+  public abstract java.util.List<com.google.android.gms.ads.formats.NativeAd$Image> getImages();
+  public com.google.android.gms.ads.formats.NativeAd$AdChoicesInfo();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.formats.NativeAd$Image {
+  public abstract double getScale();
+  public abstract android.graphics.drawable.Drawable getDrawable();
+  public abstract android.net.Uri getUri();
+  public com.google.android.gms.ads.formats.NativeAd$Image();
+  public int zza();
+  public int zzb();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.formats.NativeAd {
+  public static final java.lang.String ASSET_ADCHOICES_CONTAINER_VIEW;
+  public com.google.android.gms.ads.formats.NativeAd();
+  public abstract void performClick(android.os.Bundle);
+  public abstract void reportTouchEvent(android.os.Bundle);
+  public abstract boolean recordImpression(android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.NativeAdOptions$AdChoicesPlacement extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.NativeAdOptions$Builder {
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder setAdChoicesPlacement(int);
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder setImageOrientation(int);
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder setMediaAspectRatio(int);
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder setRequestCustomMuteThisAd(boolean);
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder setRequestMultipleImages(boolean);
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder setReturnUrlsForImageAssets(boolean);
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder setVideoOptions(com.google.android.gms.ads.VideoOptions);
+  public com.google.android.gms.ads.formats.NativeAdOptions build();
+  public com.google.android.gms.ads.formats.NativeAdOptions$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.NativeAdOptions$NativeMediaAspectRatio extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.NativeAdOptions {
+  public static final int ORIENTATION_ANY;
+  public static final int ORIENTATION_PORTRAIT;
+  public static final int ORIENTATION_LANDSCAPE;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_UNKNOWN;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_ANY;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_LANDSCAPE;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_PORTRAIT;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_SQUARE;
+  public static final int ADCHOICES_TOP_LEFT;
+  public static final int ADCHOICES_TOP_RIGHT;
+  public static final int ADCHOICES_BOTTOM_RIGHT;
+  public static final int ADCHOICES_BOTTOM_LEFT;
+  public int getAdChoicesPlacement();
+  public int getImageOrientation();
+  public int getMediaAspectRatio();
+  public com.google.android.gms.ads.VideoOptions getVideoOptions();
+  public boolean shouldRequestMultipleImages();
+  public boolean shouldReturnUrlsForImageAssets();
+  public final boolean zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.NativeCustomTemplateAd$DisplayOpenMeasurement {
+  public abstract void setView(android.view.View);
+  public abstract boolean start();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.NativeCustomTemplateAd$OnCustomClickListener {
+  public abstract void onCustomClick(com.google.android.gms.ads.formats.NativeCustomTemplateAd, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.NativeCustomTemplateAd$OnCustomTemplateAdLoadedListener {
+  public abstract void onCustomTemplateAdLoaded(com.google.android.gms.ads.formats.NativeCustomTemplateAd);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.NativeCustomTemplateAd {
+  public static final java.lang.String ASSET_NAME_VIDEO;
+  public abstract com.google.android.gms.ads.VideoController getVideoController();
+  public abstract com.google.android.gms.ads.formats.MediaView getVideoMediaView();
+  public abstract com.google.android.gms.ads.formats.NativeAd$Image getImage(java.lang.String);
+  public abstract com.google.android.gms.ads.formats.NativeCustomTemplateAd$DisplayOpenMeasurement getDisplayOpenMeasurement();
+  public abstract java.lang.CharSequence getText(java.lang.String);
+  public abstract java.lang.String getCustomTemplateId();
+  public abstract java.util.List<java.lang.String> getAvailableAssetNames();
+  public abstract void destroy();
+  public abstract void performClick(java.lang.String);
+  public abstract void recordImpression();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.OnAdManagerAdViewLoadedListener {
+  public abstract void onAdManagerAdViewLoaded(com.google.android.gms.ads.admanager.AdManagerAdView);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.PublisherAdViewOptions$Builder {
+  public com.google.android.gms.ads.formats.PublisherAdViewOptions$Builder setShouldDelayBannerRenderingListener(com.google.android.gms.ads.formats.ShouldDelayBannerRenderingListener);
+  public com.google.android.gms.ads.formats.PublisherAdViewOptions$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.PublisherAdViewOptions extends com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable {
+  public static final android.os.Parcelable$Creator<com.google.android.gms.ads.formats.PublisherAdViewOptions> CREATOR;
+  public final void writeToParcel(android.os.Parcel, int);
+  public final com.google.android.gms.internal.ads.zzbhr zza();
+  public final com.google.android.gms.internal.ads.zzbpz zzb();
+  public final boolean zzc();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.ShouldDelayBannerRenderingListener {
+  public abstract boolean shouldDelayBannerRendering(java.lang.Runnable);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.UnifiedNativeAd$OnUnifiedNativeAdLoadedListener {
+  public abstract void onUnifiedNativeAdLoaded(com.google.android.gms.ads.formats.UnifiedNativeAd);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.formats.UnifiedNativeAd$UnconfirmedClickListener {
+  public abstract void onUnconfirmedClickCancelled();
+  public abstract void onUnconfirmedClickReceived(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.formats.UnifiedNativeAd {
+  public abstract android.os.Bundle getExtras();
+  public abstract com.google.android.gms.ads.MediaContent getMediaContent();
+  public abstract com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public abstract com.google.android.gms.ads.VideoController getVideoController();
+  public abstract com.google.android.gms.ads.formats.NativeAd$AdChoicesInfo getAdChoicesInfo();
+  public abstract com.google.android.gms.ads.formats.NativeAd$Image getIcon();
+  public abstract java.lang.Double getStarRating();
+  public abstract java.lang.String getAdvertiser();
+  public abstract java.lang.String getBody();
+  public abstract java.lang.String getCallToAction();
+  public abstract java.lang.String getHeadline();
+  public abstract java.lang.String getMediationAdapterClassName();
+  public abstract java.lang.String getPrice();
+  public abstract java.lang.String getStore();
+  public abstract java.util.List<com.google.android.gms.ads.formats.NativeAd$Image> getImages();
+  public abstract java.util.List<com.google.android.gms.ads.MuteThisAdReason> getMuteThisAdReasons();
+  public com.google.android.gms.ads.formats.UnifiedNativeAd();
+  public abstract void cancelUnconfirmedClick();
+  public abstract void destroy();
+  public abstract void enableCustomClickGesture();
+  public abstract void muteThisAd(com.google.android.gms.ads.MuteThisAdReason);
+  public abstract void performClick(android.os.Bundle);
+  public abstract void recordCustomClickGesture();
+  public abstract void reportTouchEvent(android.os.Bundle);
+  public abstract void setMuteThisAdListener(com.google.android.gms.ads.MuteThisAdListener);
+  public abstract void setOnPaidEventListener(com.google.android.gms.ads.OnPaidEventListener);
+  public abstract void setUnconfirmedClickListener(com.google.android.gms.ads.formats.UnifiedNativeAd$UnconfirmedClickListener);
+  public abstract boolean isCustomClickGestureEnabled();
+  public abstract boolean isCustomMuteThisAdEnabled();
+  public abstract boolean recordImpression(android.os.Bundle);
+  public abstract java.lang.Object zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.formats.UnifiedNativeAdAssetNames {
+  public static final java.lang.String ASSET_HEADLINE;
+  public static final java.lang.String ASSET_CALL_TO_ACTION;
+  public static final java.lang.String ASSET_ICON;
+  public static final java.lang.String ASSET_BODY;
+  public static final java.lang.String ASSET_ADVERTISER;
+  public static final java.lang.String ASSET_STORE;
+  public static final java.lang.String ASSET_PRICE;
+  public static final java.lang.String ASSET_IMAGE;
+  public static final java.lang.String ASSET_STAR_RATING;
+  public static final java.lang.String ASSET_MEDIA_VIDEO;
+  public static final java.lang.String ASSET_ADCHOICES_CONTAINER_VIEW;
+  public com.google.android.gms.ads.formats.UnifiedNativeAdAssetNames();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.zza extends android.widget.RelativeLayout {
+  public com.google.android.gms.ads.formats.zza(android.content.Context);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.zzc implements android.os.Parcelable$Creator<com.google.android.gms.ads.formats.AdManagerAdViewOptions> {
+  public final java.lang.Object createFromParcel(android.os.Parcel);
+  public com.google.android.gms.ads.formats.zzc();
+  public final java.lang.Object[] newArray(int);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.zze {
+  public static final java.util.WeakHashMap<android.view.View, com.google.android.gms.ads.formats.zze> zza;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.zzf implements android.os.Parcelable$Creator<com.google.android.gms.ads.formats.PublisherAdViewOptions> {
+  public final java.lang.Object createFromParcel(android.os.Parcel);
+  public com.google.android.gms.ads.formats.zzf();
+  public final java.lang.Object[] newArray(int);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.formats.zzg extends android.widget.FrameLayout {
+  public final void addView(android.view.View, int, android.view.ViewGroup$LayoutParams);
+  public final void bringChildToFront(android.view.View);
+  public final void onVisibilityChanged(android.view.View, int);
+  public final void removeAllViews();
+  public final void removeView(android.view.View);
+  public final boolean dispatchTouchEvent(android.view.MotionEvent);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.h5.H5AdsRequestHandler {
+  public com.google.android.gms.ads.h5.H5AdsRequestHandler(android.content.Context, com.google.android.gms.ads.h5.OnH5AdsEventListener);
+  public void clearAdObjects();
+  public boolean handleH5AdsRequest(java.lang.String);
+  public boolean shouldInterceptRequest(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.h5.H5AdsWebViewClient extends com.google.android.gms.internal.ads.zzbsk {
+  public android.webkit.WebViewClient getDelegateWebViewClient();
+  public com.google.android.gms.ads.h5.H5AdsWebViewClient(android.content.Context, android.webkit.WebView);
+  public void clearAdObjects();
+  public void setDelegateWebViewClient(android.webkit.WebViewClient);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.h5.OnH5AdsEventListener {
+  public abstract void onH5AdsEvent(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.initialization.AdapterStatus$State extends java.lang.Enum<com.google.android.gms.ads.initialization.AdapterStatus$State> {
+  public static final com.google.android.gms.ads.initialization.AdapterStatus$State NOT_READY;
+  public static final com.google.android.gms.ads.initialization.AdapterStatus$State READY;
+  public static com.google.android.gms.ads.initialization.AdapterStatus$State valueOf(java.lang.String);
+  public static com.google.android.gms.ads.initialization.AdapterStatus$State[] values();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.initialization.AdapterStatus {
+  public abstract int getLatency();
+  public abstract com.google.android.gms.ads.initialization.AdapterStatus$State getInitializationState();
+  public abstract java.lang.String getDescription();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.initialization.InitializationStatus {
+  public abstract java.util.Map<java.lang.String, com.google.android.gms.ads.initialization.AdapterStatus> getAdapterStatusMap();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.initialization.OnInitializationCompleteListener {
+  public abstract void onInitializationComplete(com.google.android.gms.ads.initialization.InitializationStatus);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.interstitial.InterstitialAd {
+  public abstract com.google.android.gms.ads.FullScreenContentCallback getFullScreenContentCallback();
+  public abstract com.google.android.gms.ads.OnPaidEventListener getOnPaidEventListener();
+  public abstract com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public abstract java.lang.String getAdUnitId();
+  public com.google.android.gms.ads.interstitial.InterstitialAd();
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.AdRequest, com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback);
+  public abstract void setFullScreenContentCallback(com.google.android.gms.ads.FullScreenContentCallback);
+  public abstract void setImmersiveMode(boolean);
+  public abstract void setOnPaidEventListener(com.google.android.gms.ads.OnPaidEventListener);
+  public abstract void show(android.app.Activity);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback extends com.google.android.gms.ads.AdLoadCallback<com.google.android.gms.ads.interstitial.InterstitialAd> {
+  public com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.mediation.Adapter implements com.google.android.gms.ads.mediation.MediationExtrasReceiver {
+  public abstract com.google.android.gms.ads.mediation.VersionInfo getSDKVersionInfo();
+  public abstract com.google.android.gms.ads.mediation.VersionInfo getVersionInfo();
+  public com.google.android.gms.ads.mediation.Adapter();
+  public abstract void initialize(android.content.Context, com.google.android.gms.ads.mediation.InitializationCompleteCallback, java.util.List<com.google.android.gms.ads.mediation.MediationConfiguration>);
+  public void loadBannerAd(com.google.android.gms.ads.mediation.MediationBannerAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationBannerAd, com.google.android.gms.ads.mediation.MediationBannerAdCallback>);
+  public void loadInterscrollerAd(com.google.android.gms.ads.mediation.MediationBannerAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationInterscrollerAd, com.google.android.gms.ads.mediation.MediationBannerAdCallback>);
+  public void loadInterstitialAd(com.google.android.gms.ads.mediation.MediationInterstitialAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationInterstitialAd, com.google.android.gms.ads.mediation.MediationInterstitialAdCallback>);
+  public void loadNativeAd(com.google.android.gms.ads.mediation.MediationNativeAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.UnifiedNativeAdMapper, com.google.android.gms.ads.mediation.MediationNativeAdCallback>);
+  public void loadRewardedAd(com.google.android.gms.ads.mediation.MediationRewardedAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationRewardedAd, com.google.android.gms.ads.mediation.MediationRewardedAdCallback>);
+  public void loadRewardedInterstitialAd(com.google.android.gms.ads.mediation.MediationRewardedAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationRewardedAd, com.google.android.gms.ads.mediation.MediationRewardedAdCallback>);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.InitializationCompleteCallback {
+  public abstract void onInitializationFailed(java.lang.String);
+  public abstract void onInitializationSucceeded();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationAdCallback {
+  public abstract void onAdClosed();
+  public abstract void onAdOpened();
+  public abstract void reportAdClicked();
+  public abstract void reportAdImpression();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationAdConfiguration$TagForChildDirectedTreatment extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.mediation.MediationAdConfiguration {
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE;
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE;
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED;
+  public int taggedForChildDirectedTreatment();
+  public int taggedForUnderAgeTreatment();
+  public android.content.Context getContext();
+  public android.location.Location getLocation();
+  public android.os.Bundle getMediationExtras();
+  public android.os.Bundle getServerParameters();
+  public java.lang.String getBidResponse();
+  public java.lang.String getMaxAdContentRating();
+  public java.lang.String getWatermark();
+  public com.google.android.gms.ads.mediation.MediationAdConfiguration(android.content.Context, java.lang.String, android.os.Bundle, android.os.Bundle, boolean, android.location.Location, int, int, java.lang.String, java.lang.String);
+  public boolean isTestRequest();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationAdLoadCallback<MediationAdT, MediationAdCallbackT> {
+  public abstract MediationAdCallbackT onSuccess(MediationAdT);
+  public abstract void onFailure(com.google.android.gms.ads.AdError);
+  public abstract void onFailure(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationAdRequest {
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE;
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE;
+  public static final int TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED;
+  public abstract int getGender();
+  public abstract int taggedForChildDirectedTreatment();
+  public abstract android.location.Location getLocation();
+  public abstract java.util.Date getBirthday();
+  public abstract java.util.Set<java.lang.String> getKeywords();
+  public abstract boolean isDesignedForFamilies();
+  public abstract boolean isTesting();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationAdapter extends com.google.android.gms.ads.mediation.MediationExtrasReceiver {
+  public abstract void onDestroy();
+  public abstract void onPause();
+  public abstract void onResume();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationBannerAd {
+  public abstract android.view.View getView();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationBannerAdCallback extends com.google.android.gms.ads.mediation.MediationAdCallback {
+  public abstract void onAdLeftApplication();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.mediation.MediationBannerAdConfiguration extends com.google.android.gms.ads.mediation.MediationAdConfiguration {
+  public com.google.android.gms.ads.AdSize getAdSize();
+  public com.google.android.gms.ads.mediation.MediationBannerAdConfiguration(android.content.Context, java.lang.String, android.os.Bundle, android.os.Bundle, boolean, android.location.Location, int, int, java.lang.String, com.google.android.gms.ads.AdSize, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationBannerAdapter extends com.google.android.gms.ads.mediation.MediationAdapter {
+  public abstract android.view.View getBannerView();
+  public abstract void requestBannerAd(android.content.Context, com.google.android.gms.ads.mediation.MediationBannerListener, android.os.Bundle, com.google.android.gms.ads.AdSize, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationBannerListener {
+  public abstract void onAdClicked(com.google.android.gms.ads.mediation.MediationBannerAdapter);
+  public abstract void onAdClosed(com.google.android.gms.ads.mediation.MediationBannerAdapter);
+  public abstract void onAdFailedToLoad(com.google.android.gms.ads.mediation.MediationBannerAdapter, int);
+  public abstract void onAdFailedToLoad(com.google.android.gms.ads.mediation.MediationBannerAdapter, com.google.android.gms.ads.AdError);
+  public abstract void onAdLeftApplication(com.google.android.gms.ads.mediation.MediationBannerAdapter);
+  public abstract void onAdLoaded(com.google.android.gms.ads.mediation.MediationBannerAdapter);
+  public abstract void onAdOpened(com.google.android.gms.ads.mediation.MediationBannerAdapter);
+  public abstract void zzd(com.google.android.gms.ads.mediation.MediationBannerAdapter, java.lang.String, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.mediation.MediationConfiguration {
+  public android.os.Bundle getServerParameters();
+  public com.google.android.gms.ads.AdFormat getFormat();
+  public com.google.android.gms.ads.mediation.MediationConfiguration(com.google.android.gms.ads.AdFormat, android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationExtrasReceiver {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationInterscrollerAd extends com.google.android.gms.ads.mediation.MediationBannerAd {
+  public abstract boolean shouldDelegateInterscrollerEffect();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationInterstitialAd {
+  public abstract void showAd(android.content.Context);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationInterstitialAdCallback extends com.google.android.gms.ads.mediation.MediationAdCallback {
+  public abstract void onAdFailedToShow(com.google.android.gms.ads.AdError);
+  public abstract void onAdFailedToShow(java.lang.String);
+  public abstract void onAdLeftApplication();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.mediation.MediationInterstitialAdConfiguration extends com.google.android.gms.ads.mediation.MediationAdConfiguration {
+  public com.google.android.gms.ads.mediation.MediationInterstitialAdConfiguration(android.content.Context, java.lang.String, android.os.Bundle, android.os.Bundle, boolean, android.location.Location, int, int, java.lang.String, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationInterstitialAdapter extends com.google.android.gms.ads.mediation.MediationAdapter {
+  public abstract void requestInterstitialAd(android.content.Context, com.google.android.gms.ads.mediation.MediationInterstitialListener, android.os.Bundle, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+  public abstract void showInterstitial();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationInterstitialListener {
+  public abstract void onAdClicked(com.google.android.gms.ads.mediation.MediationInterstitialAdapter);
+  public abstract void onAdClosed(com.google.android.gms.ads.mediation.MediationInterstitialAdapter);
+  public abstract void onAdFailedToLoad(com.google.android.gms.ads.mediation.MediationInterstitialAdapter, int);
+  public abstract void onAdFailedToLoad(com.google.android.gms.ads.mediation.MediationInterstitialAdapter, com.google.android.gms.ads.AdError);
+  public abstract void onAdLeftApplication(com.google.android.gms.ads.mediation.MediationInterstitialAdapter);
+  public abstract void onAdLoaded(com.google.android.gms.ads.mediation.MediationInterstitialAdapter);
+  public abstract void onAdOpened(com.google.android.gms.ads.mediation.MediationInterstitialAdapter);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationNativeAdCallback extends com.google.android.gms.ads.mediation.MediationAdCallback {
+  public abstract void onAdLeftApplication();
+  public abstract void onVideoComplete();
+  public abstract void onVideoMute();
+  public abstract void onVideoPause();
+  public abstract void onVideoPlay();
+  public abstract void onVideoUnmute();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.mediation.MediationNativeAdConfiguration extends com.google.android.gms.ads.mediation.MediationAdConfiguration {
+  public com.google.android.gms.ads.nativead.NativeAdOptions getNativeAdOptions();
+  public com.google.android.gms.ads.mediation.MediationNativeAdConfiguration(android.content.Context, java.lang.String, android.os.Bundle, android.os.Bundle, boolean, android.location.Location, int, int, java.lang.String, java.lang.String, com.google.android.gms.internal.ads.zzbnw);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationNativeAdapter extends com.google.android.gms.ads.mediation.MediationAdapter {
+  public abstract void requestNativeAd(android.content.Context, com.google.android.gms.ads.mediation.MediationNativeListener, android.os.Bundle, com.google.android.gms.ads.mediation.NativeMediationAdRequest, android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationNativeListener {
+  public abstract void onAdClicked(com.google.android.gms.ads.mediation.MediationNativeAdapter);
+  public abstract void onAdClosed(com.google.android.gms.ads.mediation.MediationNativeAdapter);
+  public abstract void onAdFailedToLoad(com.google.android.gms.ads.mediation.MediationNativeAdapter, int);
+  public abstract void onAdFailedToLoad(com.google.android.gms.ads.mediation.MediationNativeAdapter, com.google.android.gms.ads.AdError);
+  public abstract void onAdImpression(com.google.android.gms.ads.mediation.MediationNativeAdapter);
+  public abstract void onAdLeftApplication(com.google.android.gms.ads.mediation.MediationNativeAdapter);
+  public abstract void onAdLoaded(com.google.android.gms.ads.mediation.MediationNativeAdapter, com.google.android.gms.ads.mediation.UnifiedNativeAdMapper);
+  public abstract void onAdOpened(com.google.android.gms.ads.mediation.MediationNativeAdapter);
+  public abstract void onVideoEnd(com.google.android.gms.ads.mediation.MediationNativeAdapter);
+  public abstract void zzc(com.google.android.gms.ads.mediation.MediationNativeAdapter, com.google.android.gms.ads.formats.NativeCustomTemplateAd);
+  public abstract void zze(com.google.android.gms.ads.mediation.MediationNativeAdapter, com.google.android.gms.ads.formats.NativeCustomTemplateAd, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationRewardedAd {
+  public abstract void showAd(android.content.Context);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.MediationRewardedAdCallback extends com.google.android.gms.ads.mediation.MediationAdCallback {
+  public abstract void onAdFailedToShow(com.google.android.gms.ads.AdError);
+  public abstract void onAdFailedToShow(java.lang.String);
+  public abstract void onUserEarnedReward(com.google.android.gms.ads.rewarded.RewardItem);
+  public abstract void onVideoComplete();
+  public abstract void onVideoStart();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.mediation.MediationRewardedAdConfiguration extends com.google.android.gms.ads.mediation.MediationAdConfiguration {
+  public com.google.android.gms.ads.mediation.MediationRewardedAdConfiguration(android.content.Context, java.lang.String, android.os.Bundle, android.os.Bundle, boolean, android.location.Location, int, int, java.lang.String, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.NativeMediationAdRequest extends com.google.android.gms.ads.mediation.MediationAdRequest {
+  public abstract float getAdVolume();
+  public abstract com.google.android.gms.ads.formats.NativeAdOptions getNativeAdOptions();
+  public abstract com.google.android.gms.ads.nativead.NativeAdOptions getNativeAdRequestOptions();
+  public abstract boolean isAdMuted();
+  public abstract boolean isUnifiedNativeAdRequested();
+  public abstract java.util.Map<java.lang.String, java.lang.Boolean> zza();
+  public abstract boolean zzb();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.NetworkExtras {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.OnContextChangedListener {
+  public abstract void onContextChanged(android.content.Context);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.OnImmersiveModeUpdatedListener {
+  public abstract void onImmersiveModeUpdated(boolean);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.mediation.UnifiedNativeAdMapper {
+  public float getCurrentTime();
+  public float getDuration();
+  public float getMediaContentAspectRatio();
+  public final android.os.Bundle getExtras();
+  public android.view.View getAdChoicesContent();
+  public final com.google.android.gms.ads.formats.NativeAd$Image getIcon();
+  public final java.lang.Double getStarRating();
+  public final java.lang.String getAdvertiser();
+  public final java.lang.String getBody();
+  public final java.lang.String getCallToAction();
+  public final java.lang.String getHeadline();
+  public final java.lang.String getPrice();
+  public final java.lang.String getStore();
+  public final java.util.List<com.google.android.gms.ads.formats.NativeAd$Image> getImages();
+  public com.google.android.gms.ads.mediation.UnifiedNativeAdMapper();
+  public void handleClick(android.view.View);
+  public void recordImpression();
+  public void setAdChoicesContent(android.view.View);
+  public final void setAdvertiser(java.lang.String);
+  public final void setBody(java.lang.String);
+  public final void setCallToAction(java.lang.String);
+  public final void setExtras(android.os.Bundle);
+  public void setHasVideoContent(boolean);
+  public final void setHeadline(java.lang.String);
+  public final void setIcon(com.google.android.gms.ads.formats.NativeAd$Image);
+  public final void setImages(java.util.List<com.google.android.gms.ads.formats.NativeAd$Image>);
+  public void setMediaContentAspectRatio(float);
+  public void setMediaView(android.view.View);
+  public final void setOverrideClickHandling(boolean);
+  public final void setOverrideImpressionRecording(boolean);
+  public final void setPrice(java.lang.String);
+  public final void setStarRating(java.lang.Double);
+  public final void setStore(java.lang.String);
+  public void trackViews(android.view.View, java.util.Map<java.lang.String, android.view.View>, java.util.Map<java.lang.String, android.view.View>);
+  public void untrackView(android.view.View);
+  public final boolean getOverrideClickHandling();
+  public final boolean getOverrideImpressionRecording();
+  public boolean hasVideoContent();
+  public final android.view.View zza();
+  public final com.google.android.gms.ads.VideoController zzb();
+  public final java.lang.Object zzc();
+  public final void zzd(java.lang.Object);
+  public final void zze(com.google.android.gms.ads.VideoController);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.mediation.VersionInfo {
+  public int getMajorVersion();
+  public int getMicroVersion();
+  public int getMinorVersion();
+  public com.google.android.gms.ads.mediation.VersionInfo(int, int, int);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.mediation.admob.AdMobExtras implements com.google.ads.mediation.NetworkExtras {
+  public android.os.Bundle getExtras();
+  public com.google.android.gms.ads.mediation.admob.AdMobExtras(android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEvent {
+  public abstract void onDestroy();
+  public abstract void onPause();
+  public abstract void onResume();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.mediation.customevent.CustomEventAdapter implements com.google.android.gms.ads.mediation.MediationBannerAdapter,com.google.android.gms.ads.mediation.MediationInterstitialAdapter,com.google.android.gms.ads.mediation.MediationNativeAdapter {
+  public android.view.View getBannerView();
+  public com.google.android.gms.ads.mediation.customevent.CustomEventAdapter();
+  public void onDestroy();
+  public void onPause();
+  public void onResume();
+  public void requestBannerAd(android.content.Context, com.google.android.gms.ads.mediation.MediationBannerListener, android.os.Bundle, com.google.android.gms.ads.AdSize, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+  public void requestInterstitialAd(android.content.Context, com.google.android.gms.ads.mediation.MediationInterstitialListener, android.os.Bundle, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+  public void requestNativeAd(android.content.Context, com.google.android.gms.ads.mediation.MediationNativeListener, android.os.Bundle, com.google.android.gms.ads.mediation.NativeMediationAdRequest, android.os.Bundle);
+  public void showInterstitial();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEventBanner extends com.google.android.gms.ads.mediation.customevent.CustomEvent {
+  public abstract void requestBannerAd(android.content.Context, com.google.android.gms.ads.mediation.customevent.CustomEventBannerListener, java.lang.String, com.google.android.gms.ads.AdSize, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEventBannerListener extends com.google.android.gms.ads.mediation.customevent.CustomEventListener {
+  public abstract void onAdLoaded(android.view.View);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.mediation.customevent.CustomEventExtras implements com.google.ads.mediation.NetworkExtras {
+  public java.lang.Object getExtra(java.lang.String);
+  public com.google.android.gms.ads.mediation.customevent.CustomEventExtras();
+  public void setExtra(java.lang.String, java.lang.Object);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEventInterstitial extends com.google.android.gms.ads.mediation.customevent.CustomEvent {
+  public abstract void requestInterstitialAd(android.content.Context, com.google.android.gms.ads.mediation.customevent.CustomEventInterstitialListener, java.lang.String, com.google.android.gms.ads.mediation.MediationAdRequest, android.os.Bundle);
+  public abstract void showInterstitial();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEventInterstitialListener extends com.google.android.gms.ads.mediation.customevent.CustomEventListener {
+  public abstract void onAdLoaded();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEventListener {
+  public abstract void onAdClicked();
+  public abstract void onAdClosed();
+  public abstract void onAdFailedToLoad(int);
+  public abstract void onAdFailedToLoad(com.google.android.gms.ads.AdError);
+  public abstract void onAdLeftApplication();
+  public abstract void onAdOpened();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEventNative extends com.google.android.gms.ads.mediation.customevent.CustomEvent {
+  public abstract void requestNativeAd(android.content.Context, com.google.android.gms.ads.mediation.customevent.CustomEventNativeListener, java.lang.String, com.google.android.gms.ads.mediation.NativeMediationAdRequest, android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.customevent.CustomEventNativeListener extends com.google.android.gms.ads.mediation.customevent.CustomEventListener {
+  public abstract void onAdImpression();
+  public abstract void onAdLoaded(com.google.android.gms.ads.mediation.UnifiedNativeAdMapper);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.android.gms.ads.mediation.customevent.zza implements com.google.android.gms.ads.mediation.customevent.CustomEventBannerListener {
+  public com.google.android.gms.ads.mediation.customevent.zza(com.google.android.gms.ads.mediation.customevent.CustomEventAdapter, com.google.android.gms.ads.mediation.MediationBannerListener);
+  public final void onAdClicked();
+  public final void onAdClosed();
+  public final void onAdFailedToLoad(int);
+  public final void onAdFailedToLoad(com.google.android.gms.ads.AdError);
+  public final void onAdLeftApplication();
+  public final void onAdLoaded(android.view.View);
+  public final void onAdOpened();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.android.gms.ads.mediation.customevent.zzb implements com.google.android.gms.ads.mediation.customevent.CustomEventInterstitialListener {
+  public com.google.android.gms.ads.mediation.customevent.zzb(com.google.android.gms.ads.mediation.customevent.CustomEventAdapter, com.google.android.gms.ads.mediation.customevent.CustomEventAdapter, com.google.android.gms.ads.mediation.MediationInterstitialListener);
+  public final void onAdClicked();
+  public final void onAdClosed();
+  public final void onAdFailedToLoad(int);
+  public final void onAdFailedToLoad(com.google.android.gms.ads.AdError);
+  public final void onAdLeftApplication();
+  public final void onAdLoaded();
+  public final void onAdOpened();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.android.gms.ads.mediation.customevent.zzc implements com.google.android.gms.ads.mediation.customevent.CustomEventNativeListener {
+  public com.google.android.gms.ads.mediation.customevent.zzc(com.google.android.gms.ads.mediation.customevent.CustomEventAdapter, com.google.android.gms.ads.mediation.MediationNativeListener);
+  public final void onAdClicked();
+  public final void onAdClosed();
+  public final void onAdFailedToLoad(int);
+  public final void onAdFailedToLoad(com.google.android.gms.ads.AdError);
+  public final void onAdImpression();
+  public final void onAdLeftApplication();
+  public final void onAdLoaded(com.google.android.gms.ads.mediation.UnifiedNativeAdMapper);
+  public final void onAdOpened();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.mediation.rtb.RtbAdapter extends com.google.android.gms.ads.mediation.Adapter {
+  public com.google.android.gms.ads.mediation.rtb.RtbAdapter();
+  public abstract void collectSignals(com.google.android.gms.ads.mediation.rtb.RtbSignalData, com.google.android.gms.ads.mediation.rtb.SignalCallbacks);
+  public void loadRtbBannerAd(com.google.android.gms.ads.mediation.MediationBannerAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationBannerAd, com.google.android.gms.ads.mediation.MediationBannerAdCallback>);
+  public void loadRtbInterscrollerAd(com.google.android.gms.ads.mediation.MediationBannerAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationInterscrollerAd, com.google.android.gms.ads.mediation.MediationBannerAdCallback>);
+  public void loadRtbInterstitialAd(com.google.android.gms.ads.mediation.MediationInterstitialAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationInterstitialAd, com.google.android.gms.ads.mediation.MediationInterstitialAdCallback>);
+  public void loadRtbNativeAd(com.google.android.gms.ads.mediation.MediationNativeAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.UnifiedNativeAdMapper, com.google.android.gms.ads.mediation.MediationNativeAdCallback>);
+  public void loadRtbRewardedAd(com.google.android.gms.ads.mediation.MediationRewardedAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationRewardedAd, com.google.android.gms.ads.mediation.MediationRewardedAdCallback>);
+  public void loadRtbRewardedInterstitialAd(com.google.android.gms.ads.mediation.MediationRewardedAdConfiguration, com.google.android.gms.ads.mediation.MediationAdLoadCallback<com.google.android.gms.ads.mediation.MediationRewardedAd, com.google.android.gms.ads.mediation.MediationRewardedAdCallback>);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.mediation.rtb.RtbSignalData {
+  public android.content.Context getContext();
+  public android.os.Bundle getNetworkExtras();
+  public com.google.android.gms.ads.AdSize getAdSize();
+  public com.google.android.gms.ads.mediation.MediationConfiguration getConfiguration();
+  public java.util.List<com.google.android.gms.ads.mediation.MediationConfiguration> getConfigurations();
+  public com.google.android.gms.ads.mediation.rtb.RtbSignalData(android.content.Context, java.util.List<com.google.android.gms.ads.mediation.MediationConfiguration>, android.os.Bundle, com.google.android.gms.ads.AdSize);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.rtb.SignalCallbacks {
+  public abstract void onFailure(com.google.android.gms.ads.AdError);
+  public abstract void onFailure(java.lang.String);
+  public abstract void onSuccess(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.mediation.zza {
+  public final android.os.Bundle zza();
+  public final com.google.android.gms.ads.mediation.zza zzb(int);
+  public com.google.android.gms.ads.mediation.zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.mediation.zzb {
+  public abstract com.google.android.gms.internal.ads.zzbiz getVideoController();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.nativead.AdChoicesView extends android.widget.RelativeLayout {
+  public com.google.android.gms.ads.nativead.AdChoicesView(android.content.Context);
+  public com.google.android.gms.ads.nativead.AdChoicesView(android.content.Context, android.util.AttributeSet);
+  public com.google.android.gms.ads.nativead.AdChoicesView(android.content.Context, android.util.AttributeSet, int);
+  public com.google.android.gms.ads.nativead.AdChoicesView(android.content.Context, android.util.AttributeSet, int, int);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.nativead.MediaView extends android.widget.FrameLayout {
+  public com.google.android.gms.ads.nativead.MediaView(android.content.Context);
+  public com.google.android.gms.ads.nativead.MediaView(android.content.Context, android.util.AttributeSet);
+  public com.google.android.gms.ads.nativead.MediaView(android.content.Context, android.util.AttributeSet, int);
+  public com.google.android.gms.ads.nativead.MediaView(android.content.Context, android.util.AttributeSet, int, int);
+  public void setImageScaleType(android.widget.ImageView$ScaleType);
+  public void setMediaContent(com.google.android.gms.ads.MediaContent);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.nativead.NativeAd$AdChoicesInfo {
+  public abstract java.lang.CharSequence getText();
+  public abstract java.util.List<com.google.android.gms.ads.nativead.NativeAd$Image> getImages();
+  public com.google.android.gms.ads.nativead.NativeAd$AdChoicesInfo();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.nativead.NativeAd$Image {
+  public abstract double getScale();
+  public abstract android.graphics.drawable.Drawable getDrawable();
+  public abstract android.net.Uri getUri();
+  public com.google.android.gms.ads.nativead.NativeAd$Image();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeAd$OnNativeAdLoadedListener {
+  public abstract void onNativeAdLoaded(com.google.android.gms.ads.nativead.NativeAd);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeAd$UnconfirmedClickListener {
+  public abstract void onUnconfirmedClickCancelled();
+  public abstract void onUnconfirmedClickReceived(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.nativead.NativeAd {
+  public abstract android.os.Bundle getExtras();
+  public abstract com.google.android.gms.ads.MediaContent getMediaContent();
+  public abstract com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public abstract com.google.android.gms.ads.nativead.NativeAd$AdChoicesInfo getAdChoicesInfo();
+  public abstract com.google.android.gms.ads.nativead.NativeAd$Image getIcon();
+  public abstract java.lang.Double getStarRating();
+  public abstract java.lang.String getAdvertiser();
+  public abstract java.lang.String getBody();
+  public abstract java.lang.String getCallToAction();
+  public abstract java.lang.String getHeadline();
+  public abstract java.lang.String getPrice();
+  public abstract java.lang.String getStore();
+  public abstract java.util.List<com.google.android.gms.ads.nativead.NativeAd$Image> getImages();
+  public abstract java.util.List<com.google.android.gms.ads.MuteThisAdReason> getMuteThisAdReasons();
+  public com.google.android.gms.ads.nativead.NativeAd();
+  public abstract void cancelUnconfirmedClick();
+  public abstract void destroy();
+  public abstract void enableCustomClickGesture();
+  public abstract void muteThisAd(com.google.android.gms.ads.MuteThisAdReason);
+  public abstract void performClick(android.os.Bundle);
+  public abstract void recordCustomClickGesture();
+  public abstract void reportTouchEvent(android.os.Bundle);
+  public abstract void setMuteThisAdListener(com.google.android.gms.ads.MuteThisAdListener);
+  public abstract void setOnPaidEventListener(com.google.android.gms.ads.OnPaidEventListener);
+  public abstract void setUnconfirmedClickListener(com.google.android.gms.ads.nativead.NativeAd$UnconfirmedClickListener);
+  public abstract boolean isCustomClickGestureEnabled();
+  public abstract boolean isCustomMuteThisAdEnabled();
+  public abstract boolean recordImpression(android.os.Bundle);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.nativead.NativeAdAssetNames {
+  public static final java.lang.String ASSET_HEADLINE;
+  public static final java.lang.String ASSET_CALL_TO_ACTION;
+  public static final java.lang.String ASSET_ICON;
+  public static final java.lang.String ASSET_BODY;
+  public static final java.lang.String ASSET_ADVERTISER;
+  public static final java.lang.String ASSET_STORE;
+  public static final java.lang.String ASSET_PRICE;
+  public static final java.lang.String ASSET_IMAGE;
+  public static final java.lang.String ASSET_STAR_RATING;
+  public static final java.lang.String ASSET_MEDIA_VIDEO;
+  public static final java.lang.String ASSET_ADCHOICES_CONTAINER_VIEW;
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeAdOptions$AdChoicesPlacement extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.nativead.NativeAdOptions$Builder {
+  public com.google.android.gms.ads.nativead.NativeAdOptions$Builder setAdChoicesPlacement(int);
+  public com.google.android.gms.ads.nativead.NativeAdOptions$Builder setMediaAspectRatio(int);
+  public com.google.android.gms.ads.nativead.NativeAdOptions$Builder setRequestCustomMuteThisAd(boolean);
+  public com.google.android.gms.ads.nativead.NativeAdOptions$Builder setRequestMultipleImages(boolean);
+  public com.google.android.gms.ads.nativead.NativeAdOptions$Builder setReturnUrlsForImageAssets(boolean);
+  public com.google.android.gms.ads.nativead.NativeAdOptions$Builder setVideoOptions(com.google.android.gms.ads.VideoOptions);
+  public com.google.android.gms.ads.nativead.NativeAdOptions build();
+  public com.google.android.gms.ads.nativead.NativeAdOptions$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeAdOptions$NativeMediaAspectRatio extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.nativead.NativeAdOptions {
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_UNKNOWN;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_ANY;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_LANDSCAPE;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_PORTRAIT;
+  public static final int NATIVE_MEDIA_ASPECT_RATIO_SQUARE;
+  public static final int ADCHOICES_TOP_LEFT;
+  public static final int ADCHOICES_TOP_RIGHT;
+  public static final int ADCHOICES_BOTTOM_RIGHT;
+  public static final int ADCHOICES_BOTTOM_LEFT;
+  public int getAdChoicesPlacement();
+  public int getMediaAspectRatio();
+  public com.google.android.gms.ads.VideoOptions getVideoOptions();
+  public boolean shouldRequestMultipleImages();
+  public boolean shouldReturnUrlsForImageAssets();
+  public final boolean zza();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.nativead.NativeAdView extends android.widget.FrameLayout {
+  public final android.view.View getAdvertiserView();
+  public final android.view.View getBodyView();
+  public final android.view.View getCallToActionView();
+  public final android.view.View getHeadlineView();
+  public final android.view.View getIconView();
+  public final android.view.View getImageView();
+  public final android.view.View getPriceView();
+  public final android.view.View getStarRatingView();
+  public final android.view.View getStoreView();
+  public com.google.android.gms.ads.nativead.AdChoicesView getAdChoicesView();
+  public final com.google.android.gms.ads.nativead.MediaView getMediaView();
+  public com.google.android.gms.ads.nativead.NativeAdView(android.content.Context);
+  public com.google.android.gms.ads.nativead.NativeAdView(android.content.Context, android.util.AttributeSet);
+  public com.google.android.gms.ads.nativead.NativeAdView(android.content.Context, android.util.AttributeSet, int);
+  public com.google.android.gms.ads.nativead.NativeAdView(android.content.Context, android.util.AttributeSet, int, int);
+  public final void addView(android.view.View, int, android.view.ViewGroup$LayoutParams);
+  public final void bringChildToFront(android.view.View);
+  public void destroy();
+  public final void onVisibilityChanged(android.view.View, int);
+  public final void removeAllViews();
+  public final void removeView(android.view.View);
+  public void setAdChoicesView(com.google.android.gms.ads.nativead.AdChoicesView);
+  public final void setAdvertiserView(android.view.View);
+  public final void setBodyView(android.view.View);
+  public final void setCallToActionView(android.view.View);
+  public final void setClickConfirmingView(android.view.View);
+  public final void setHeadlineView(android.view.View);
+  public final void setIconView(android.view.View);
+  public final void setImageView(android.view.View);
+  public final void setMediaView(com.google.android.gms.ads.nativead.MediaView);
+  public void setNativeAd(com.google.android.gms.ads.nativead.NativeAd);
+  public final void setPriceView(android.view.View);
+  public final void setStarRatingView(android.view.View);
+  public final void setStoreView(android.view.View);
+  public final boolean dispatchTouchEvent(android.view.MotionEvent);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.nativead.NativeAdViewHolder {
+  public static java.util.WeakHashMap<android.view.View, com.google.android.gms.ads.nativead.NativeAdViewHolder> zza;
+  public com.google.android.gms.ads.nativead.NativeAdViewHolder(android.view.View, java.util.Map<java.lang.String, android.view.View>, java.util.Map<java.lang.String, android.view.View>);
+  public final void setClickConfirmingView(android.view.View);
+  public void setNativeAd(com.google.android.gms.ads.nativead.NativeAd);
+  public void unregisterNativeAd();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeCustomFormatAd$DisplayOpenMeasurement {
+  public abstract void setView(android.view.View);
+  public abstract boolean start();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeCustomFormatAd$OnCustomClickListener {
+  public abstract void onCustomClick(com.google.android.gms.ads.nativead.NativeCustomFormatAd, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeCustomFormatAd$OnCustomFormatAdLoadedListener {
+  public abstract void onCustomFormatAdLoaded(com.google.android.gms.ads.nativead.NativeCustomFormatAd);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.nativead.NativeCustomFormatAd {
+  public static final java.lang.String ASSET_NAME_VIDEO;
+  public abstract com.google.android.gms.ads.VideoController getVideoController();
+  public abstract com.google.android.gms.ads.nativead.MediaView getVideoMediaView();
+  public abstract com.google.android.gms.ads.nativead.NativeAd$Image getImage(java.lang.String);
+  public abstract com.google.android.gms.ads.nativead.NativeCustomFormatAd$DisplayOpenMeasurement getDisplayOpenMeasurement();
+  public abstract java.lang.CharSequence getText(java.lang.String);
+  public abstract java.lang.String getCustomFormatId();
+  public abstract java.util.List<java.lang.String> getAvailableAssetNames();
+  public abstract void destroy();
+  public abstract void performClick(java.lang.String);
+  public abstract void recordImpression();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.nativead.zzb {
+  public final com.google.android.gms.ads.nativead.NativeAdView zza;
+  public com.google.android.gms.ads.nativead.zzb(com.google.android.gms.ads.nativead.NativeAdView);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.nativead.zzc {
+  public final com.google.android.gms.ads.nativead.NativeAdView zza;
+  public com.google.android.gms.ads.nativead.zzc(com.google.android.gms.ads.nativead.NativeAdView);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.query.AdInfo {
+  public com.google.android.gms.ads.query.QueryInfo getQueryInfo();
+  public java.lang.String getAdString();
+  public static java.lang.String getRequestId(java.lang.String);
+  public com.google.android.gms.ads.query.AdInfo(com.google.android.gms.ads.query.QueryInfo, java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.query.QueryInfo {
+  public android.os.Bundle getQueryBundle();
+  public java.lang.String getQuery();
+  public java.lang.String getRequestId();
+  public static void generate(android.content.Context, com.google.android.gms.ads.AdFormat, com.google.android.gms.ads.AdRequest, com.google.android.gms.ads.query.QueryInfoGenerationCallback);
+  public final com.google.android.gms.internal.ads.zzbjt zza();
+  public com.google.android.gms.ads.query.QueryInfo(com.google.android.gms.internal.ads.zzbjt);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.query.QueryInfoGenerationCallback {
+  public com.google.android.gms.ads.query.QueryInfoGenerationCallback();
+  public void onFailure(java.lang.String);
+  public void onSuccess(com.google.android.gms.ads.query.QueryInfo);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.query.ReportingInfo$Builder {
+  public com.google.android.gms.ads.query.ReportingInfo$Builder setAssetViews(java.util.Map<java.lang.String, android.view.View>);
+  public com.google.android.gms.ads.query.ReportingInfo build();
+  public com.google.android.gms.ads.query.ReportingInfo$Builder(android.view.View);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.query.ReportingInfo {
+  public void reportTouchEvent(android.view.MotionEvent);
+  public void updateClickUrl(android.net.Uri, com.google.android.gms.ads.query.UpdateClickUrlCallback);
+  public void updateImpressionUrls(java.util.List<android.net.Uri>, com.google.android.gms.ads.query.UpdateImpressionUrlsCallback);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.query.UpdateClickUrlCallback {
+  public com.google.android.gms.ads.query.UpdateClickUrlCallback();
+  public void onFailure(java.lang.String);
+  public void onSuccess(android.net.Uri);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.query.UpdateImpressionUrlsCallback {
+  public com.google.android.gms.ads.query.UpdateImpressionUrlsCallback();
+  public void onFailure(java.lang.String);
+  public void onSuccess(java.util.List<android.net.Uri>);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.rewarded.OnAdMetadataChangedListener {
+  public abstract void onAdMetadataChanged();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public interface com.google.android.gms.ads.rewarded.RewardItem {
+  public static final com.google.android.gms.ads.rewarded.RewardItem DEFAULT_REWARD;
+  public abstract int getAmount();
+  public abstract java.lang.String getType();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.rewarded.RewardedAd {
+  public abstract android.os.Bundle getAdMetadata();
+  public abstract com.google.android.gms.ads.FullScreenContentCallback getFullScreenContentCallback();
+  public abstract com.google.android.gms.ads.OnPaidEventListener getOnPaidEventListener();
+  public abstract com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public abstract com.google.android.gms.ads.rewarded.OnAdMetadataChangedListener getOnAdMetadataChangedListener();
+  public abstract com.google.android.gms.ads.rewarded.RewardItem getRewardItem();
+  public abstract java.lang.String getAdUnitId();
+  public com.google.android.gms.ads.rewarded.RewardedAd();
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.AdRequest, com.google.android.gms.ads.rewarded.RewardedAdLoadCallback);
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.admanager.AdManagerAdRequest, com.google.android.gms.ads.rewarded.RewardedAdLoadCallback);
+  public abstract void setFullScreenContentCallback(com.google.android.gms.ads.FullScreenContentCallback);
+  public abstract void setImmersiveMode(boolean);
+  public abstract void setOnAdMetadataChangedListener(com.google.android.gms.ads.rewarded.OnAdMetadataChangedListener);
+  public abstract void setOnPaidEventListener(com.google.android.gms.ads.OnPaidEventListener);
+  public abstract void setServerSideVerificationOptions(com.google.android.gms.ads.rewarded.ServerSideVerificationOptions);
+  public abstract void show(android.app.Activity, com.google.android.gms.ads.OnUserEarnedRewardListener);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.rewarded.RewardedAdLoadCallback extends com.google.android.gms.ads.AdLoadCallback<com.google.android.gms.ads.rewarded.RewardedAd> {
+  public com.google.android.gms.ads.rewarded.RewardedAdLoadCallback();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.rewarded.ServerSideVerificationOptions$Builder {
+  public com.google.android.gms.ads.rewarded.ServerSideVerificationOptions$Builder setCustomData(java.lang.String);
+  public com.google.android.gms.ads.rewarded.ServerSideVerificationOptions$Builder setUserId(java.lang.String);
+  public com.google.android.gms.ads.rewarded.ServerSideVerificationOptions build();
+  public com.google.android.gms.ads.rewarded.ServerSideVerificationOptions$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public class com.google.android.gms.ads.rewarded.ServerSideVerificationOptions {
+  public java.lang.String getCustomData();
+  public java.lang.String getUserId();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+final class com.google.android.gms.ads.rewarded.zza implements com.google.android.gms.ads.rewarded.RewardItem {
+  public final int getAmount();
+  public final java.lang.String getType();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd {
+  public abstract android.os.Bundle getAdMetadata();
+  public abstract com.google.android.gms.ads.FullScreenContentCallback getFullScreenContentCallback();
+  public abstract com.google.android.gms.ads.OnPaidEventListener getOnPaidEventListener();
+  public abstract com.google.android.gms.ads.ResponseInfo getResponseInfo();
+  public abstract com.google.android.gms.ads.rewarded.OnAdMetadataChangedListener getOnAdMetadataChangedListener();
+  public abstract com.google.android.gms.ads.rewarded.RewardItem getRewardItem();
+  public abstract java.lang.String getAdUnitId();
+  public com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd();
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.AdRequest, com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback);
+  public static void load(android.content.Context, java.lang.String, com.google.android.gms.ads.admanager.AdManagerAdRequest, com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback);
+  public abstract void setFullScreenContentCallback(com.google.android.gms.ads.FullScreenContentCallback);
+  public abstract void setImmersiveMode(boolean);
+  public abstract void setOnAdMetadataChangedListener(com.google.android.gms.ads.rewarded.OnAdMetadataChangedListener);
+  public abstract void setOnPaidEventListener(com.google.android.gms.ads.OnPaidEventListener);
+  public abstract void setServerSideVerificationOptions(com.google.android.gms.ads.rewarded.ServerSideVerificationOptions);
+  public abstract void show(android.app.Activity, com.google.android.gms.ads.OnUserEarnedRewardListener);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public abstract class com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback extends com.google.android.gms.ads.AdLoadCallback<com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd> {
+  public com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder {
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder addCustomEventExtrasBundle(java.lang.Class<? extends com.google.android.gms.ads.mediation.customevent.CustomEvent>, android.os.Bundle);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder addNetworkExtras(com.google.android.gms.ads.mediation.NetworkExtras);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder addNetworkExtrasBundle(java.lang.Class<? extends com.google.android.gms.ads.mediation.MediationAdapter>, android.os.Bundle);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setAdBorderSelectors(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setAdTest(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setAdjustableLineHeight(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setAdvancedOptionValue(java.lang.String, java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setAttributionSpacingBelow(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setBorderSelections(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setChannel(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorAdBorder(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorAdSeparator(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorAnnotation(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorAttribution(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorBackground(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorBorder(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorDomainLink(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorText(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setColorTitleLink(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setCssWidth(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setDetailedAttribution(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setFontFamily(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setFontFamilyAttribution(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setFontSizeAnnotation(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setFontSizeAttribution(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setFontSizeDescription(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setFontSizeDomainLink(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setFontSizeTitle(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setHostLanguage(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setIsClickToCallEnabled(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setIsLocationEnabled(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setIsPlusOnesEnabled(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setIsSellerRatingsEnabled(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setIsSiteLinksEnabled(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setIsTitleBold(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setIsTitleUnderlined(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setLocationColor(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setLocationFontSize(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setLongerHeadlines(boolean);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setNumber(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setPage(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setQuery(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setStyleId(java.lang.String);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder setVerticalSpacing(int);
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest build();
+  public com.google.android.gms.ads.search.DynamicHeightSearchAdRequest$Builder();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.search.DynamicHeightSearchAdRequest {
+  public <T extends com.google.android.gms.ads.mediation.customevent.CustomEvent> android.os.Bundle getCustomEventExtrasBundle(java.lang.Class<T>);
+  public <T extends com.google.android.gms.ads.mediation.MediationAdapter> android.os.Bundle getNetworkExtrasBundle(java.lang.Class<T>);
+  public java.lang.String getQuery();
+  public boolean isTestDevice(android.content.Context);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.search.SearchAdRequest {
+  public static final int ERROR_CODE_INTERNAL_ERROR;
+  public static final int ERROR_CODE_INVALID_REQUEST;
+  public static final int ERROR_CODE_NETWORK_ERROR;
+  public static final int ERROR_CODE_NO_FILL;
+  public static final java.lang.String DEVICE_ID_EMULATOR;
+  public static final int BORDER_TYPE_NONE;
+  public static final int BORDER_TYPE_DASHED;
+  public static final int BORDER_TYPE_DOTTED;
+  public static final int BORDER_TYPE_SOLID;
+  public static final int CALL_BUTTON_COLOR_LIGHT;
+  public static final int CALL_BUTTON_COLOR_MEDIUM;
+  public static final int CALL_BUTTON_COLOR_DARK;
+  public int getAnchorTextColor();
+  public int getBackgroundColor();
+  public int getBackgroundGradientBottom();
+  public int getBackgroundGradientTop();
+  public int getBorderColor();
+  public int getBorderThickness();
+  public int getBorderType();
+  public int getCallButtonColor();
+  public int getDescriptionTextColor();
+  public int getHeaderTextColor();
+  public int getHeaderTextSize();
+  public android.location.Location getLocation();
+  public <T extends com.google.android.gms.ads.mediation.customevent.CustomEvent> android.os.Bundle getCustomEventExtrasBundle(java.lang.Class<T>);
+  public <T extends com.google.android.gms.ads.mediation.MediationAdapter> android.os.Bundle getNetworkExtrasBundle(java.lang.Class<T>);
+  public <T extends com.google.android.gms.ads.mediation.NetworkExtras> T getNetworkExtras(java.lang.Class<T>);
+  public java.lang.String getCustomChannels();
+  public java.lang.String getFontFace();
+  public java.lang.String getQuery();
+  public boolean isTestDevice(android.content.Context);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.search.SearchAdView extends android.view.ViewGroup {
+  public com.google.android.gms.ads.AdListener getAdListener();
+  public com.google.android.gms.ads.AdSize getAdSize();
+  public java.lang.String getAdUnitId();
+  public com.google.android.gms.ads.search.SearchAdView(android.content.Context);
+  public com.google.android.gms.ads.search.SearchAdView(android.content.Context, android.util.AttributeSet);
+  public com.google.android.gms.ads.search.SearchAdView(android.content.Context, android.util.AttributeSet, int);
+  public void destroy();
+  public void loadAd(com.google.android.gms.ads.search.DynamicHeightSearchAdRequest);
+  public void loadAd(com.google.android.gms.ads.search.SearchAdRequest);
+  public void pause();
+  public void resume();
+  public void setAdListener(com.google.android.gms.ads.AdListener);
+  public void setAdSize(com.google.android.gms.ads.AdSize);
+  public void setAdUnitId(java.lang.String);
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.search.zzb {
+  public final com.google.android.gms.ads.search.zzb zzb(java.lang.Class<? extends com.google.android.gms.ads.mediation.customevent.CustomEvent>, android.os.Bundle);
+  public final com.google.android.gms.ads.search.zzb zzc(com.google.android.gms.ads.mediation.NetworkExtras);
+  public final com.google.android.gms.ads.search.zzb zzd(java.lang.Class<? extends com.google.android.gms.ads.mediation.MediationAdapter>, android.os.Bundle);
+  public final com.google.android.gms.ads.search.zzb zze(java.lang.String);
+  public com.google.android.gms.ads.search.zzb();
+}
+Compiled from "com.google.android.gms:play-services-ads-lite@@20.6.0"
+public final class com.google.android.gms.ads.zza {
+  public static int zza(com.google.android.gms.ads.AdSize);
+  public static int zzb(com.google.android.gms.ads.AdSize);
+  public static com.google.android.gms.ads.AdSize zzc(int, int, java.lang.String);
+  public static com.google.android.gms.ads.AdSize zzd(int, int);
+  public static com.google.android.gms.ads.AdSize zze(int, int);
+  public static boolean zzf(com.google.android.gms.ads.AdSize);
+  public static boolean zzg(com.google.android.gms.ads.AdSize);
+  public static boolean zzh(com.google.android.gms.ads.AdSize);
+}

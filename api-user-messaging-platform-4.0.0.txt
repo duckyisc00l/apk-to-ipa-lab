@@ -1,0 +1,111 @@
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public class com.google.android.ump.ConsentDebugSettings$Builder {
+  public com.google.android.ump.ConsentDebugSettings$Builder addTestDeviceHashedId(java.lang.String);
+  public com.google.android.ump.ConsentDebugSettings$Builder setDebugGeography(int);
+  public com.google.android.ump.ConsentDebugSettings$Builder setForceTesting(boolean);
+  public com.google.android.ump.ConsentDebugSettings build();
+  public com.google.android.ump.ConsentDebugSettings$Builder(android.content.Context);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.ConsentDebugSettings$DebugGeography extends java.lang.annotation.Annotation {
+  public static final int DEBUG_GEOGRAPHY_DISABLED;
+  public static final int DEBUG_GEOGRAPHY_EEA;
+  public static final int DEBUG_GEOGRAPHY_NOT_EEA;
+  public static final int DEBUG_GEOGRAPHY_REGULATED_US_STATE;
+  public static final int DEBUG_GEOGRAPHY_OTHER;
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public class com.google.android.ump.ConsentDebugSettings {
+  public int getDebugGeography();
+  public boolean isTestDevice();
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.ConsentForm$OnConsentFormDismissedListener {
+  public abstract void onConsentFormDismissed(com.google.android.ump.FormError);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.ConsentForm {
+  public abstract void show(android.app.Activity, com.google.android.ump.ConsentForm$OnConsentFormDismissedListener);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.ConsentInformation$ConsentStatus extends java.lang.annotation.Annotation {
+  public static final int UNKNOWN;
+  public static final int NOT_REQUIRED;
+  public static final int REQUIRED;
+  public static final int OBTAINED;
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.ConsentInformation$OnConsentInfoUpdateFailureListener {
+  public abstract void onConsentInfoUpdateFailure(com.google.android.ump.FormError);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.ConsentInformation$OnConsentInfoUpdateSuccessListener {
+  public abstract void onConsentInfoUpdateSuccess();
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public final class com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus extends java.lang.Enum<com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus> {
+  public static final com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus UNKNOWN;
+  public static final com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus NOT_REQUIRED;
+  public static final com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus REQUIRED;
+  public static com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus valueOf(java.lang.String);
+  public static com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus[] values();
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.ConsentInformation {
+  public abstract int getConsentStatus();
+  public abstract com.google.android.ump.ConsentInformation$PrivacyOptionsRequirementStatus getPrivacyOptionsRequirementStatus();
+  public abstract void requestConsentInfoUpdate(android.app.Activity, com.google.android.ump.ConsentRequestParameters, com.google.android.ump.ConsentInformation$OnConsentInfoUpdateSuccessListener, com.google.android.ump.ConsentInformation$OnConsentInfoUpdateFailureListener);
+  public abstract void reset();
+  public abstract boolean canRequestAds();
+  public abstract boolean isConsentFormAvailable();
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public final class com.google.android.ump.ConsentRequestParameters$Builder {
+  public com.google.android.ump.ConsentRequestParameters$Builder setAdMobAppId(java.lang.String);
+  public com.google.android.ump.ConsentRequestParameters$Builder setConsentDebugSettings(com.google.android.ump.ConsentDebugSettings);
+  public com.google.android.ump.ConsentRequestParameters$Builder setConsentSyncId(java.lang.String);
+  public com.google.android.ump.ConsentRequestParameters$Builder setTagForUnderAgeOfConsent(boolean);
+  public com.google.android.ump.ConsentRequestParameters build();
+  public com.google.android.ump.ConsentRequestParameters$Builder();
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public class com.google.android.ump.ConsentRequestParameters {
+  public com.google.android.ump.ConsentDebugSettings getConsentDebugSettings();
+  public java.lang.String getConsentSyncId();
+  public boolean isTagForUnderAgeOfConsent();
+  public final java.lang.String zza();
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.FormError$ErrorCode extends java.lang.annotation.Annotation {
+  public static final int INTERNAL_ERROR;
+  public static final int INTERNET_ERROR;
+  public static final int INVALID_OPERATION;
+  public static final int TIME_OUT;
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public class com.google.android.ump.FormError {
+  public int getErrorCode();
+  public java.lang.String getMessage();
+  public com.google.android.ump.FormError(int, java.lang.String);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.UserMessagingPlatform$OnConsentFormLoadFailureListener {
+  public abstract void onConsentFormLoadFailure(com.google.android.ump.FormError);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public interface com.google.android.ump.UserMessagingPlatform$OnConsentFormLoadSuccessListener {
+  public abstract void onConsentFormLoadSuccess(com.google.android.ump.ConsentForm);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public final class com.google.android.ump.UserMessagingPlatform {
+  public static com.google.android.ump.ConsentInformation getConsentInformation(android.content.Context);
+  public static void loadAndShowConsentFormIfRequired(android.app.Activity, com.google.android.ump.ConsentForm$OnConsentFormDismissedListener);
+  public static void loadConsentForm(android.content.Context, com.google.android.ump.UserMessagingPlatform$OnConsentFormLoadSuccessListener, com.google.android.ump.UserMessagingPlatform$OnConsentFormLoadFailureListener);
+  public static void showPrivacyOptionsForm(android.app.Activity, com.google.android.ump.ConsentForm$OnConsentFormDismissedListener);
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public final class com.google.android.ump.zza {
+}
+Compiled from "com.google.android.ump:user-messaging-platform@@4.0.0"
+public final class com.google.android.ump.zzb {
+}
