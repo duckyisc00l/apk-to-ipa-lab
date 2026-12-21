@@ -475,6 +475,11 @@ def main():
                 k += 1
         # x18, the platform register on Apple: kept in a per-thread slot (see x18_uses)
         xu = x18_uses(L.path, L.exec_ranges)
+        def tref(v):   # a code address as a label, not "lxN_t+offset": a page-offset fixup's addend must stay under 8 MB (VLC)
+            if v < L.text_end:
+                rets.add(v)
+                return f"{L.tag}_r{v:x}"
+            return L.addr(v)
         if xu is None:
             L.notes.append("x18 check skipped: no LLVM objdump here")
         elif xu:
@@ -494,7 +499,7 @@ def main():
                     continue
                 if pc in psize:
                     continue
-                r = x18_stub(lab, back, mnem, ops, L.tag, rets, lines=prev, addr=L.addr)
+                r = x18_stub(lab, back, mnem, ops, L.tag, rets, lines=prev, addr=tref)
                 if isinstance(r, str):
                     skipped[r] = skipped.get(r, 0) + 1
                     continue
