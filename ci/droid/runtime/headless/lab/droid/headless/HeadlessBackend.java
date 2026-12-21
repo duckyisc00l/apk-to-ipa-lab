@@ -182,6 +182,20 @@ public final class HeadlessBackend implements Backend {
 
     // ---- output ----
     public String dump() { StringBuilder b = new StringBuilder(); if (root != null) root.dump(b, 0); return b.toString(); }
+    /** a view tree drawn on its own (a home screen widget), as the screenshot draws the screen */
+    public boolean renderView(android.view.View root, int w, int h, File out) {
+        try {
+            BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g = img.createGraphics();
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            g.clipRect(0, 0, w, h);
+            ((HNode) root.nv()).paint(g, this);
+            g.dispose();
+            out.getParentFile().mkdirs();
+            return javax.imageio.ImageIO.write(img, "png", out);
+        } catch (Throwable t) { log("bench: widget picture failed: " + t); return false; }
+    }
     public void screenshot(File out) throws IOException {
         int w = screenWidth(), h = screenHeight();
         BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);

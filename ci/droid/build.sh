@@ -378,7 +378,6 @@ PY
   BID="com.duckyisc00l.$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)"
   # an Android keyboard becomes an iPhone keyboard extension (appex.py, after the builds); the app and its extensions share an app group
   APPEX_KINDS=$(python3 -I "$HERE/appex.py" kinds "$W/bundle/res.json" 2>/dev/null || true)
-  APPEX_PLIST=$(python3 -I "$HERE/appex.py" plist "$W/bundle/res.json" "$BID" 2>/dev/null || true)
   [ -n "$APPEX_KINDS" ] && say "iPhone extensions: $APPEX_KINDS"
   cat > "$B/Info.plist.xml" <<X
 <?xml version="1.0" encoding="UTF-8"?>
@@ -409,9 +408,10 @@ $BG
 $ICONS
 $PRIV
 $EXTRA_PLIST
-$APPEX_PLIST
 </dict></plist>
 X
+  # the app group the app shares with its extensions, and the link its iPhone widgets open it with
+  [ -n "$APPEX_KINDS" ] && { python3 -I "$HERE/appex.py" plistfix "$W/bundle/res.json" "$B/Info.plist.xml" "$BID" || say "extensions: Info.plist not updated"; }
   # a very large app (REACH_ABOVE methods, default 60,000) leaves out the classes that can never run, so MobiVM compiles
   # less: reach.py keeps every class named anywhere the app or the runtime may look one up by name (manifest, layouts and
   # other resources, META-INF/services, string constants, JNI names in native libraries, generated _Impl companions)

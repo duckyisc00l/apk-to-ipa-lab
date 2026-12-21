@@ -41,8 +41,8 @@ public final class Widgets {
 
     public static synchronized List<Provider> providers() {
         if (providers != null) return providers;
+        if (Droid.res == null || Droid.app == null) return new ArrayList<Provider>();   // not started yet: asked again later
         providers = new ArrayList<Provider>();
-        if (Droid.res == null) return providers;
         int i = 0;
         for (Map.Entry<String, Object> e : Res.map(Droid.res.manifest.get("components")).entrySet()) {
             Map<String, Object> c = Res.map(e.getValue());
@@ -148,6 +148,14 @@ public final class Widgets {
         }
         Droid.log("droid: " + providers().size() + " widget provider(s) drawing their iPhone widgets");
     }
+    /** Droid.start: the app is up; its widgets are drawn once its first screen has had its turn */
+    public static void appStarted() {
+        Droid.be.post(new Runnable() { public void run() {
+            start();
+            List<int[]> waiting; synchronized (Widgets.class) { waiting = new ArrayList<int[]>(pendingClicks); pendingClicks.clear(); }
+            for (int[] c : waiting) click(c[0], c[1]);
+        } }, 1500);
+    }
 
     public static synchronized void update(int id, RemoteViews rv, boolean partial) {
         if (provider(id) == null || rv == null) return;
@@ -251,12 +259,17 @@ public final class Widgets {
 
     /** the iPhone widget was tapped at place n (or anywhere, n = -1): send that place's intent, as the launcher would */
     public static void click(final int id, final int n) {
+        if (Droid.app == null || Droid.be == null) { synchronized (Widgets.class) { pendingClicks.add(new int[] { id, n }); } return; }   // the tap started the app: after its start
         List<Object[]> places; synchronized (Widgets.class) { places = clicks.get(id); }
         if (places == null) {   // the app was started by the tap: its widget is drawn first, then the tap goes through
             synchronized (Widgets.class) { pendingClicks.add(new int[] { id, n }); }
             start(); changed(id); return;
         }
-        Object[] p = n >= 0 && n < places.size() ? places.get(n) : (places.isEmpty() ? null : places.get(0));
+        Object[] p = n >= 0 && n < places.size() ? places.get(n) : null;
+        if (p == null) {   // the whole widget (a small iPhone widget has one link): the biggest place, as a tap in its middle would hit
+            long best = -1;
+            for (Object[] q : places) { int[] b = (int[]) q[2]; long a = (long) b[2] * b[3]; if (a > best) { best = a; p = q; } }
+        }
         if (p == null) return;
         final PendingIntent pi = (PendingIntent) p[0]; final Intent fill = (Intent) p[1];
         Droid.log("droid: widget tap " + id + " place " + n);

@@ -59,6 +59,7 @@ public final class Droid {
         i.setAction(Intent.ACTION_MAIN);
         launch(i, -1, null);
         Shortcuts.ready();
+        Widgets.appStarted();
     }
 
     /** the app without a screen of its own yet: its Application, providers and extensions, and the empty screen. The

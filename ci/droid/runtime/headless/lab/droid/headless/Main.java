@@ -52,6 +52,7 @@ public final class Main {
         HeadlessBackend be = new HeadlessBackend(bundle, new File(out, "data"), 390, 844 - 47 - 34, 3);
         StringBuilder md = new StringBuilder();
         boolean ok = true;
+        lab.droid.Widgets.renderer = new lab.droid.Widgets.Renderer() { public boolean render(android.view.View root, int w, int h, File png) { return be.renderView(root, w, h, png); } };
         // a keyboard app's test starts with "ime": its keyboard over a text field instead of its launcher screen
         boolean ime = !steps.isEmpty() && steps.get(0).equals("ime");
         if (ime) steps.remove(0);
@@ -85,6 +86,8 @@ public final class Main {
                 else if (cmd.equals("tapdrawn")) { float[] at = drawnAt(be, s.substring(9)); boolean done = at != null && be.tapXY(at[0], at[1]); res = at == null ? "FAIL (no such text drawn)" : done ? "ok" : "FAIL (nothing handles a tap there)"; if (!res.equals("ok")) ok = false; be.run(150); }
                 else if (cmd.equals("field")) { String want = s.length() > 6 ? s.substring(6) : ""; String got = BenchIme.text.toString(); res = got.equals(want) ? "PASS" : "FAIL (the field has '" + got + "')"; if (!res.equals("PASS")) ok = false; }
                 else if (cmd.equals("newfield")) { BenchIme.field(Integer.parseInt(p[1]), p.length > 2 ? Integer.parseInt(p[2]) : 0); be.run(300); res = "ok (keyboard " + BenchIme.keyboardHeight + " px tall)"; }
+                else if (cmd.equals("widgets")) { be.run(2500); File[] fs = lab.droid.Widgets.folder().listFiles(); int n = 0; if (fs != null) for (File f : fs) if (f.getName().endsWith(".png")) { java.nio.file.Files.copy(f.toPath(), new File(out, p[1] + "-" + f.getName()).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING); n++; } res = n > 0 ? "ok (" + n + " widget pictures)" : "FAIL (no widget drawn)"; if (n == 0) ok = false; }
+                else if (cmd.equals("tapwidget")) { lab.droid.Widgets.click(Integer.parseInt(p[1]), p.length > 2 ? Integer.parseInt(p[2]) : -1); be.run(600); res = "ok"; }
                 else if (cmd.equals("expect")) { String sel = s.substring(7); res = be.find(sel) != null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else if (cmd.equals("expectnot")) { String sel = s.substring(10); res = be.find(sel) == null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else res = "unknown step";
