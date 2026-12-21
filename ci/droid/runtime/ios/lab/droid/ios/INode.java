@@ -150,9 +150,20 @@ final class INode extends Node {
             k.lx = k.x; k.ly = k.y; k.lw = k.w; k.lh = k.h; k.painted = true;
             if (!k.visible || k.w <= 0 || k.h <= 0 || k.x >= dr || k.y >= db || k.x + k.w <= dl || k.y + k.h <= dt) continue;
             c.save(); c.translate(k.x, k.y); c.clipRect(0, 0, k.w, k.h);
-            Painter.paint(k, c, d, false); if ((k.kind.equals("canvas") || k.kind.equals("surface") || k.ownerDraws) && k.owner != null) k.owner.lab$drawNative(c);
+            Painter.paint(k, c, d, false); if ((k.kind.equals("canvas") || k.kind.equals("surface") || k.ownerDraws) && k.owner != null) drawOwner(k, c, dirty, true);
             c.restore();
         }
+    }
+    /** the view's own onDraw; in an extension the first few are counted into the log (what reaches the screen there) */
+    static int looked;
+    static void drawOwner(INode k, CgCanvas c, CGRect dirty, boolean flatKid) {
+        if (looked >= 12 || !Ext.inExtension()) { k.owner.lab$drawNative(c); return; }
+        looked++;
+        lab.droid.TeeCanvas t = new lab.droid.TeeCanvas(c);
+        String clip = c.clipBox();
+        k.owner.lab$drawNative(t);
+        Droid.log("droid: draw " + looked + " " + k.owner.getClass().getName().replaceAll(".*\\.", "") + (flatKid ? " (painted in its parent)" : "")
+            + " at " + k.x + "," + k.y + " " + k.w + "x" + k.h + " dirty " + dirty + " clip " + clip + ": " + t.n);
     }
     private boolean hasFlatKids() { for (int i = 0; i < kids.size(); i++) if (((INode) kids.get(i)).flat) return true; return false; }
     /** the view's accessibility children, kept for one frame (VoiceOver and the Simulator checks ask element by element):
@@ -524,7 +535,7 @@ final class INode extends Node {
             boolean nativeText = n.field != null || n.area != null;
             Painter.paint(n, c, n.d(), nativeText);
             if (n.pressed && n.onTap != null && !n.isToggle()) c.rect(0, 0, n.w, n.h, n.bg != null ? n.bg.radius : 0, 0x1F000000, 0, 0);  // Android's press ripple, simplified
-            if ((n.kind.equals("canvas") || n.kind.equals("surface") || n.ownerDraws) && n.owner != null) n.owner.lab$drawNative(c);
+            if ((n.kind.equals("canvas") || n.kind.equals("surface") || n.ownerDraws) && n.owner != null) drawOwner(n, c, rect, false);
             if (FLAT) n.paintFlatKids(c, rect);
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text

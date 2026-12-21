@@ -257,5 +257,7 @@ final class CgCanvas implements NCanvas {
         img.draw(new CGRect(l, t, r - l, b - t), CGBlendMode.Normal, alpha255 / 255.0);
         UIGraphics.popContext();
     }
+    /** the clip in this canvas's own (px) coordinates, for the log */
+    String clipBox() { CGRect r = g.getClipBoundingBox(); return (int) r.getX() + "," + (int) r.getY() + " " + (int) r.getWidth() + "x" + (int) r.getHeight(); }
     public void fill(int argb) { color(argb, true); g.fillRect(new CGRect(-100000, -100000, 200000, 200000)); }
 }
