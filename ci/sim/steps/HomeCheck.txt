@@ -3,9 +3,14 @@ wait 6
 shot app
 groupfiles start
 # a tap on the iPhone widget opens the app with the widget's link: place 1 is "Add one", place 0 the whole widget
+# the Simulator asks "Open in Home Check?" for a link opened from outside (a real widget tap opens straight away)
 open com.duckyisc00l.homecheck://lab-widget?id=10&n=1
+wait 3
+trytap Open
 wait 4
 open com.duckyisc00l.homecheck://lab-widget?id=10&n=0
+wait 3
+trytap Open
 wait 4
 shot after-widget-taps
 expect Count: 1
@@ -15,7 +20,10 @@ memory app
 serve fixtures/keyboard 8766
 open http://127.0.0.1:8766/share.html
 wait 10
+trytap Open
+wait 2
 shot page
+ui page
 tapon Share
 wait 4
 shot share-sheet
