@@ -57,6 +57,7 @@ final class KeyboardVC {
                 Ime.startInput(editorInfo(), false);
                 Droid.screenChanged();
                 Droid.log("perf: keyboard shown " + (System.nanoTime() - shownAt) / 1000000 + " ms after it was asked for (app already running)");
+                be.post(new Runnable() { public void run() { look("again"); } }, 3000);
             } catch (Throwable t) { Droid.report("keyboard again", t); }
             return;
         }
@@ -70,6 +71,7 @@ final class KeyboardVC {
             Droid.log("perf: keyboard shown " + (System.nanoTime() - shownAt) / 1000000 + " ms after it was asked for");
             // start-up's garbage (the app's resources read, its views made) goes before iOS counts the keyboard's memory
             be.post(new Runnable() { public void run() { System.gc(); } }, 1500);
+            be.post(new Runnable() { public void run() { look("start"); } }, 3000);
         } catch (Throwable t) { Droid.report("keyboard start", t); }
     }
 
@@ -90,6 +92,33 @@ final class KeyboardVC {
     void didReceiveMemoryWarning() {
         Droid.lifecycle("lowmemory");
         IosBackend.trimImages();
+    }
+
+    /** what the keyboard area holds (views, sizes, drawn layers), and a picture of it beside the widget pictures, for the
+     *  Simulator test to read: the extension's screen can't be looked at from outside the way the app's can */
+    private void look(String when) {
+        try {
+            StringBuilder b = new StringBuilder();
+            walk(getView(), 0, b, new int[] { 0 });
+            Droid.log("droid: keyboard look " + when + ": " + b);
+            final UIView v = getView(); final double w = v.getBounds().getWidth(), h = v.getBounds().getHeight();
+            if (w <= 0 || h <= 0) return;
+            UIGraphicsImageRendererFormat f = UIGraphicsImageRendererFormat.preferredFormat();
+            NSData png = new UIGraphicsImageRenderer(new org.robovm.apple.coregraphics.CGSize(w, h), f).toPNG(new org.robovm.objc.block.VoidBlock1<UIGraphicsImageRendererContext>() {
+                public void invoke(UIGraphicsImageRendererContext c) { if (!v.drawViewHierarchy(v.getBounds(), true)) v.getLayer().render(c.getCGContext()); }
+            });
+            java.io.File d = new java.io.File(Ext.dataDir().getParentFile(), "droid-widgets"); d.mkdirs();
+            if (png != null) png.write(new java.io.File(d, "keyboard-" + when + ".png"), true);
+        } catch (Throwable t) { Droid.log("droid: keyboard look: " + t); }
+    }
+    private static void walk(UIView v, int depth, StringBuilder b, int[] n) {
+        if (n[0]++ > 40 || depth > 8) return;
+        CGRect r = v.getFrame();
+        b.append(" | ").append(depth).append(':').append(v.getClass().getSimpleName())
+         .append(' ').append((int) r.getX()).append(',').append((int) r.getY()).append(' ').append((int) r.getWidth()).append('x').append((int) r.getHeight());
+        if (v.isHidden()) b.append(" hidden"); if (v.getAlpha() < 1) b.append(" a=").append(v.getAlpha());
+        if (v.getLayer().getContents() != null) b.append(" drawn");
+        for (UIView c : v.getSubviews()) walk(c, depth + 1, b, n);
     }
 
     private UITextDocumentProxy proxy() { return getTextDocumentProxy(); }

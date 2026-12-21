@@ -297,7 +297,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           echo "groupfiles $a: $n widget picture(s) from $(echo "$gdir" | sed 's#.*/Containers/#Containers/#'); $(cat "$gdir"/droid-widgets/*.json 2>/dev/null | head -c 400)" >> "$OUT/sim.md";;
         extlog)   # the extensions' own log lines (they don't write to the app's console): droid lines from the system log
           timeout 120 xcrun simctl spawn "$UDID" log show --last 10m --style compact --predicate "eventMessage CONTAINS 'droid'" > "$OUT/ext-log.txt" 2>&1
-          { echo "extlog: $(grep -c . "$OUT/ext-log.txt") lines (ext-log.txt); keyboard lines:"; grep -aE "keyboard|extension|droid-crash|droid-missing|perf: keyboard" "$OUT/ext-log.txt" | grep -v "$EXE\[.*content frame" | tail -25 | cut -c1-300 | sed 's/^/  /'; } >> "$OUT/sim.md";;
+          { echo "extlog: $(grep -c . "$OUT/ext-log.txt") lines (ext-log.txt); keyboard lines:"; grep -aE "keyboard|extension|droid-crash|droid-missing|perf: keyboard" "$OUT/ext-log.txt" | grep -v "$EXE\[.*content frame" | grep -v "log run noninteractively" | tail -25 | cut -c1-1500 | sed 's/^/  /'; } >> "$OUT/sim.md";;
         ''|'#'*) ;;
         *) echo "unknown step: $line" >> "$OUT/sim.md"; SF=$((SF+1));;
       esac
