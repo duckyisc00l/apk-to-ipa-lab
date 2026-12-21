@@ -1,0 +1,12 @@
+# Ads Check on the Linux test bench: the runtime's stand-in ads kit loads everything at once (no network)
+wait 2500
+shot 01-start
+dump 01-start
+expect text:Banner loaded
+tap text:Interstitial
+wait 1200
+expect text:Interstitial closed
+tap text:Rewarded
+wait 1200
+expect text:Coins: 10
+shot 02-after
