@@ -142,14 +142,17 @@ def roles(out):
     if svc("android.view.InputMethod"):
         became.append("Keyboard: an iPhone keyboard (Settings > General > Keyboard > Keyboards > Add New Keyboard). With Full Access off it "
                       "can't read the app's own settings or make sounds; iPhone uses its own keyboard for passwords and phone numbers; it "
-                      "can't put pictures or stickers into a text box, open links, or draw key previews above its own area.")
+                      "can't put pictures or stickers into a text box, open links, or draw key previews above its own area. It carries its own "
+                      "copy of the app's program (about 45 MB more in the IPA), and iPhone stops a keyboard that uses much over about "
+                      "70 MB of memory, so a keyboard with a big dictionary may close itself.")
     if any(c.get("kind") == "receiver" and "android.appwidget.action.APPWIDGET_UPDATE" in (c.get("actions") or []) for c in comps.values()):
         became.append("Home screen widgets: iPhone widgets (small, medium, large). They show what the app last drew, refreshed when the app "
-                      "draws again or every 15 minutes; a tap opens the app at what was tapped. Moving parts (lists that scroll, flipping "
-                      "pages, clocks that tick) show as a still picture. Needs a Mac build (the widget part is Swift).")
+                      "draws again or every 15 minutes; a tap opens the app at what was tapped (a button that works quietly on Android, like "
+                      "'add one', opens the app too). Moving parts (lists that scroll, flipping pages, clocks that tick) show as a still "
+                      "picture. Needs a Mac build (the widget part is Swift).")
     if act("android.intent.action.SEND") or act("android.intent.action.SEND_MULTIPLE"):
         became.append("Share target: an entry in the iPhone share sheet, which runs the app's sharing screen. Work it starts after the sheet "
-                      "closes (a long upload) may be stopped by iPhone.")
+                      "closes (a long upload) may be stopped by iPhone. It carries its own copy of the app's program (about 45 MB more in the IPA).")
     if act("android.intent.action.MAIN", "android.intent.category.HOME"):
         stays.append("Home screen (launcher): iPhone never lets an app replace its home screen. It runs as an ordinary app.")
     if rcv("android.provider.Telephony.SMS_DELIVER") or svc("android.intent.action.RESPOND_VIA_MESSAGE"):
