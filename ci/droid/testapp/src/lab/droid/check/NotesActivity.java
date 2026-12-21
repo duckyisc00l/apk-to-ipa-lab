@@ -31,6 +31,12 @@ public class NotesActivity extends Activity {
         final EditText input = new EditText(this); input.setHint("New note"); root.addView(input);
         Button add = new Button(this); add.setText("Add note"); root.addView(add);
         count = new TextView(this); root.addView(count);
+        // Android's SQLite has REGEXP (the runtime adds it to the iPhone's and the bench's SQLite)
+        TextView rx = new TextView(this); root.addView(rx);
+        String r;
+        try { Cursor c = db.getReadableDatabase().rawQuery("SELECT text REGEXP '^Fir.t' FROM notes ORDER BY _id LIMIT 1", null); r = c.moveToFirst() ? String.valueOf(c.getInt(0)) : "no row"; c.close(); }
+        catch (RuntimeException e) { r = "error " + e.getMessage(); }
+        rx.setText("REGEXP: " + r);
         ListView list = new ListView(this); root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_2, query(), new String[] { "text", "stars" }, new int[] { android.R.id.text1, android.R.id.text2 }, 0);
         adapter.setViewBinder(new SimpleCursorAdapter.ViewBinder() {

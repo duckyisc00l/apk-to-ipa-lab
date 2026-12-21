@@ -51,6 +51,7 @@ wait 500
 expect text:First note from SQLite
 expect text:Stars: 3
 expect text:1 note, version 2
+expect text:REGEXP: 1
 type class:EditText Milk and bread
 tap text:Add note
 wait 300
