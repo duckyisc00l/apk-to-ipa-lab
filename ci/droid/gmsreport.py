@@ -23,7 +23,7 @@ MAP = [
     ("com/google/android/gms/safetynet/", "SafetyNet", "not available: the call fails", "App Attest / DeviceCheck on iPhone"),
     ("com/google/android/gms/maps/", "Google Maps", "works on Apple Maps (MapKit): camera, markers, lines, polygons, circles, taps, drags and my location; "
      "Street View, tile and ground overlays, JSON map styles and custom info windows aren't drawn", "nothing: no Google Maps API key or Maps billing (MapKit is free with the app)"),
-    ("com/google/android/gms/ads/", "Google Mobile Ads", "not available (it loads code from Play services)", "the Google Mobile Ads iOS SDK in a native app"),
+    ("com/google/android/gms/ads/", "Google Mobile Ads", "ADS", "ADS"),
     ("com/google/android/gms/wearable/", "Wear OS", "not available", ""),
     ("com/google/android/gms/cast/", "Google Cast", "not available", "AirPlay"),
     ("com/google/android/gms/fitness/", "Google Fit", "not available", "HealthKit"),
@@ -34,6 +34,25 @@ MAP = [
     ("com/google/android/play/core/appupdate/", "In-app updates", "not available: updates come from the App Store", ""),
 ]
 
+def ads_row(resjson):
+    """Google's ads: swapped for Google's iPhone ads kit when build.sh wrote lab-ads.properties beside res.json"""
+    import os
+    p = {}
+    try:
+        for l in open(os.path.join(os.path.dirname(resjson), "lab-ads.properties")):
+            if "=" in l: k, v = l.strip().split("=", 1); p[k] = v
+    except OSError:
+        return ("not swapped: the app's shrinker renamed Google's ads classes, so its ads don't show",
+                "keep com.google.android.gms.ads.** in the app's ProGuard rules and convert again")
+    if p.get("shrunk") == "1":
+        return ("not swapped: the app was shrunk (R8) and most of Google's ads classes were renamed, so its ads don't show",
+                "convert a build that keeps them: -keep class com.google.android.gms.ads.** { *; } in the app's ProGuard rules")
+    ios = "works on Google's iPhone ads kit: banners, interstitials, rewarded, app open and the consent message; native ads report no ad for now"
+    if p.get("test") == "1":
+        return (ios + ". Google's test ads show now (they earn nothing)",
+                "make an iOS app in AdMob and give its app ID and ad unit IDs in the converter's ads setting (TUTORIAL.md)")
+    return (ios, f"nothing more: the iPhone app {p.get('app', '')} and its ad units are built in; add the ads to the App Store privacy answers")
+
 def main():
     names = set()
     try:
@@ -43,7 +62,9 @@ def main():
     seen, rows = set(), []
     for pre, feat, ios, dev in MAP:
         if feat in seen or not any(n.startswith(pre) for n in names): continue
-        seen.add(feat); rows.append((feat, ios, dev))
+        seen.add(feat)
+        if ios == "ADS": ios, dev = ads_row(sys.argv[2])
+        rows.append((feat, ios, dev))
     # entitlements the developer turns on when signing (an unsigned IPA carries none)
     ent = []
     if any(n.startswith("com/google/firebase/messaging/") for n in names):

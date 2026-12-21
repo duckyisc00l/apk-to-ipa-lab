@@ -150,6 +150,30 @@ LXS(const char *, eglQueryString, void *d, int name) {
   }
   return ERR(0x300C, (const char *)NULL);
 }
+// EGL_EXT_device_query / device_enumeration: one device, Apple's GL (engines that look for a GPU device first, then
+// fall back to eglGetDisplay, link these; without them the library had unbound imports)
+static char the_device;
+LXS(unsigned, eglQueryDevicesEXT, int max, void **devs, int *num) {
+  if (!num) return ERR(0x300C, 0u);
+  if (!devs) { *num = 1; return OK(1u); }
+  *num = max > 0 ? 1 : 0; if (max > 0) devs[0] = &the_device; return OK(1u);
+}
+LXS(const char *, eglQueryDeviceStringEXT, void *dev, int name) {
+  if (dev != &the_device) return ERR(0x322B, (const char *)NULL);   // BAD_DEVICE_EXT
+  if (name == 0x3055) return OK("");                                  // EXTENSIONS
+  return ERR(0x300C, (const char *)NULL);
+}
+LXS(unsigned, eglQueryDeviceAttribEXT, void *dev, int a, intptr_t *v) {
+  (void)a; (void)v;
+  if (dev != &the_device) return ERR(0x322B, 0u);
+  return ERR(0x3004, 0u);   // BAD_ATTRIBUTE
+}
+LXS(unsigned, eglQueryDisplayAttribEXT, void *d, int a, intptr_t *v) {
+  (void)d;
+  if (a == 0x322C && v) { *v = (intptr_t)&the_device; return OK(1u); }   // DEVICE_EXT
+  return ERR(0x3004, 0u);
+}
+LXS(unsigned, eglQueryDisplayAttribKHR, void *d, int a, intptr_t *v) { return lxs_eglQueryDisplayAttribEXT(d, a, v); }
 static int attr(const int *a, int key, int dflt) { for (; a && *a != 0x3038; a += 2) if (a[0] == key) return a[1]; return dflt; }
 LXS(unsigned, eglGetConfigs, void *d, struct cfg **out, int n, int *num) {
   (void)d; int k = (int)(sizeof cfgs / sizeof *cfgs);

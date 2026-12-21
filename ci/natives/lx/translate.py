@@ -595,12 +595,12 @@ def main():
         bin_d = os.path.join(a.out, f"{L.tag}.data.bin")
         open(bin_d, "wb").write(dimg)
         asm += [f".section __DATA,__{L.tag}_d", ".p2align 14", f".globl {L.tag}_d", f"{L.tag}_d:"]
-        cur, nrel = 0, 0
+        cur, nrel, inside = 0, 0, []
         marks = sorted(set(off - L.rw_floor for off in rel_at) | {p for p in dpages if p < len(dimg)})
         for o in marks:
             if o < cur:
-                if o in dpages:   # page start falls inside a 16-byte TLSDESC pair: cannot happen (pairs are 16-aligned)
-                    L.notes.append(f"data page label {o:#x} inside a relocation")
+                if o in dpages:   # a label inside a pointer just written (code reads one byte or half of it: OpenVPN, Dec 21)
+                    inside.append(o)
                 continue
             if o > cur:
                 asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {o - cur}')
@@ -623,6 +623,10 @@ def main():
                 asm.append(f"  .quad {value_of(typ, si, add, off)}")
                 cur = o + 8
             nrel += 1
+        # labels that fall inside a pointer slot: the slot is one .quad, so the label is set from the data start instead
+        asm += [f".set {L.tag}_dp{o:x}, {L.tag}_d + {o}" for o in inside]
+        if inside:
+            L.notes.append(f"{len(inside)} data labels inside pointers, set from the data start")
         for p in sorted(x for x in dpages if x >= len(dimg)):   # ADRP to the page just past the end
             if p > cur:
                 asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}') if cur < len(dimg) else None

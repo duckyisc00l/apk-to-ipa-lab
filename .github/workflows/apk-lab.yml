@@ -19,6 +19,7 @@ on:
       name: { required: false, default: "", description: "short app name, letters and digits (blank = the app's own name)" }
       go: { default: "true", description: "build the IPA (false = only report what the app is built with)" }
       ai: { required: false, default: "off", description: "AI fill-in for untranslated parts: off, claude, claude:<model>, openai:<model>, gemini:<model>, openrouter:<model>, custom:<model>@<url> (key: secret AI_API_KEY)" }
+      ads: { required: false, default: "", description: "apps with Google ads: your iPhone ad codes from AdMob, app=ca-app-pub-...~... banner=ca-app-pub-.../... (blank = variable IOS_ADS, else Google's test ads)" }
 permissions:
   contents: write
   actions: write
@@ -145,6 +146,7 @@ jobs:
       wait: "30"
       tag: ${{ needs.detect.outputs.tag }}
       ai: ${{ inputs.ai || 'off' }}
+      ads: ${{ inputs.ads || '' }}
     secrets:
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
 

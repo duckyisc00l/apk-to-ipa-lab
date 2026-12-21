@@ -1,0 +1,36 @@
+name: ads-testapp
+# Ads Check (ci/ads/testapp): a small Android app with Google's ads and Google's own test ad units, built with Gradle.
+# Released as ads-testapp/AdsCheck.apk (debug) and AdsCheck-min.apk (R8-shrunk), for route-droid / apk-lab runs.
+on:
+  workflow_dispatch:
+    inputs:
+      ads: { default: "25.6.0", description: "play-services-ads version" }
+  push:
+    branches: [main]
+    paths: ["ci/ads/testapp/**", ".github/workflows/ads-testapp.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.13" }
+      - name: Android platform
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - name: Build
+        working-directory: ci/ads/testapp
+        run: gradle --no-daemon -q -PadsVersion=${{ inputs.ads || '25.6.0' }} assembleDebug assembleRelease
+      - name: Release
+        run: |
+          mkdir -p out
+          cp ci/ads/testapp/build/outputs/apk/debug/*.apk out/AdsCheck.apk
+          cp ci/ads/testapp/build/outputs/apk/release/*.apk out/AdsCheck-min.apk
+          ls -la out
+          gh release view ads-testapp > /dev/null 2>&1 || gh release create ads-testapp --prerelease --title "Ads Check test app" --notes "Android app with Google's ads (test units only), built from ci/ads/testapp" --target "${{ github.sha }}"
+          gh release upload ads-testapp out/*.apk --clobber

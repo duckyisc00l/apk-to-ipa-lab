@@ -1,0 +1,31 @@
+# Ads Check in the iPhone Simulator: Google's iPhone test ads (banner at the bottom, interstitial, rewarded).
+# The CI Simulator is slow and draws no web content, so the full-screen ads show black; their Close button still works.
+wait 20
+shot start
+ui start
+expect Banner loaded
+tapon Interstitial
+wait 15
+shot interstitial
+ui interstitial
+trytap Close Advertisement
+wait 5
+trytap Close Advertisement
+wait 5
+shot after-interstitial
+ui after-interstitial
+expect Interstitial closed
+tapon Rewarded
+wait 40
+shot rewarded
+ui rewarded
+trytap Close Advertisement
+wait 5
+trytap Close Advertisement
+wait 5
+# the rewarded ad's end card: its close button is at the top right
+tap 350 44
+wait 5
+shot after-rewarded
+ui end
+expect Coins: 10
