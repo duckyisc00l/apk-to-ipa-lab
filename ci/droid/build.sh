@@ -576,7 +576,8 @@ X
   if [ -n "${NOSIM:-}" ]; then   # no Mac (Linux, or Windows through WSL): there is no Simulator to build for
     rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"
   else
-  LIBRARY_PATH="$ADSLP_SIM${LIBRARY_PATH:+:$LIBRARY_PATH}" rvm_timed sim "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
+  LP0="${LIBRARY_PATH:-}"; [ -n "$ADSLP_SIM" ] && export LIBRARY_PATH="$ADSLP_SIM${LP0:+:$LP0}"
+  rvm_timed sim "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
@@ -594,7 +595,8 @@ X
   t0=$(date +%s)
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
   [ -n "$ADSLIBS" ] && ln -sfn arm64 "$W/gma/current"
-  LIBRARY_PATH="$ADSLP_IPA${LIBRARY_PATH:+:$LIBRARY_PATH}" rvm_timed ipa "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
+  [ -n "$ADSLP_IPA" ] && export LIBRARY_PATH="$ADSLP_IPA${LP0:+:$LP0}"
+  rvm_timed ipa "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done
