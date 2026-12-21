@@ -29,7 +29,8 @@ shot share-entry
 ui share-entry
 memory share
 extlog
-trytap Save
+# the share screen is drawn by the extension (no labels from outside either): SAVE sits at 15% 31%
+tap 15% 31%
 wait 4
 shot after-share
 # the app shows what was shared (its main screen reads it on resume)
