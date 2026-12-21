@@ -337,6 +337,7 @@ public final class Droid {
     public static void lifecycle(final String what) {
         if (be == null) return;
         final Activity a = top();
+        if (what.equals("start")) guard("settings saved by the app's extensions", new Runnable() { public void run() { Prefs.reloadChanged(); } });
         if (what.equals("stop") && a != null) guard("onPause/onStop", new Runnable() { public void run() { a.performPause(); } });
         else if ((what.equals("resume") || what.equals("start")) && a != null) guard("onResume", new Runnable() { public void run() { a.performResume(); } });
         else if (what.equals("lowmemory") && app != null) guard("onLowMemory", new Runnable() { public void run() { app.onLowMemory(); if (a != null) a.onLowMemory(); } });

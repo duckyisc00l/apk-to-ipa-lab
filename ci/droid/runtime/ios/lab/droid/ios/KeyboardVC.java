@@ -78,6 +78,7 @@ final class KeyboardVC {
     void viewWillAppear() {
         if (!started) return;
         if (!mine()) { started = false; viewDidLayoutSubviews(); return; }   // an older view controller shown again: take the app back
+        lab.droid.Prefs.reloadChanged();   // settings the app changed while the keyboard was away
         if (Ime.active()) Ime.startInput(editorInfo(), false);
     }
     void viewDidDisappear() {
