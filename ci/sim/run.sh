@@ -218,6 +218,14 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
             else bad="$bad$ch"; fi; sleep 0.3; done
           if [ -z "$bad" ]; then echo "softtype \"$arg\"" >> "$OUT/sim.md"; SN=$((SN+1))
           else echo "softtype \"$arg\" FAILED for: $bad (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
+        sheet)   # tap the button with this label until iPhone's share sheet (or another popup) is up: Safari can let a tap
+          # on Share go by while a page settles, and the sheet itself is drawn by another process, so only its frame shows
+          up=0; for i in 1 2 3 4; do
+            timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null
+            for j in 1 2 3 4 5; do sleep 2; UI "$OUT/ui-now.json"; python3 "$HERE/ui.py" has "$OUT/ui-now.json" "dismiss popup" && { up=1; break; }; done
+            [ $up = 1 ] && break; done
+          if [ $up = 1 ]; then echo "sheet \"$arg\": up (try $i)" >> "$OUT/sim.md"; SN=$((SN+1)); sleep 3
+          else echo "sheet \"$arg\" FAILED: no sheet came up" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
         trytap)   # tap the element with this label if it is there; no failure if not (e.g. iOS's one-time keyboard tip "Continue")
           # when AXe refuses a label that is on screen (its press point lands on a parent that takes the tap), tap its centre
           if timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "trytap \"$arg\": tapped" >> "$OUT/sim.md"
