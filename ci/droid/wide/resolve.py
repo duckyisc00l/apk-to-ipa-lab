@@ -122,11 +122,42 @@ def special(what):
     raise RuntimeError(f"unknown special source {what}")
 
 
+def itch(rest):
+    """itch:<creator>/<game>[:<file glob>]: a free game's Android file on its developer's itch.io page. The page's own
+    download button asks itch.io for a short-lived link (POST /file/<upload id> with the page's token and cookie);
+    this does the same. Only games whose downloads show on the page (free, no "name your own price" step) work."""
+    import http.cookiejar, html
+    who, _, glob = rest.partition(":")
+    creator, game = who.split("/", 1)
+    base = f"https://{creator}.itch.io/{game}"
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    op.addheaders = [("User-Agent", UA)]
+    page_html = op.open(base, timeout=60).read().decode("utf-8", "replace")
+    tok = re.search(r'name="csrf_token"\s+value="([^"]+)"', page_html)
+    ups = re.findall(r'data-upload_id="(\d+)".{0,1500}?class="name"[^>]*title="([^"]+)"', page_html, re.S)
+    if not ups:
+        ups = [(u, n) for n, u in re.findall(r'title="([^"]+\.apk)".{0,1500}?data-upload_id="(\d+)"', page_html, re.S)]
+    want = [(u, html.unescape(n)) for u, n in ups if fnmatch.fnmatch(html.unescape(n).lower(), (glob or "*.apk").lower())]
+    if not want:
+        raise RuntimeError(f"no matching download on {base} (files: {', '.join(html.unescape(n) for _, n in ups)[:200] or 'none shown'})")
+    uid, name = want[0]
+    data = urllib.parse.urlencode({"csrf_token": tok.group(1) if tok else ""}).encode()
+    req = urllib.request.Request(f"{base}/file/{uid}?source=view_game&as_props=1&after_download_lightbox=true", data=data,
+                                 headers={"X-Requested-With": "XMLHttpRequest", "Referer": base})
+    j = json.loads(op.open(req, timeout=60).read())
+    if not j.get("url", "").startswith("https://"):
+        raise RuntimeError(f"itch.io gave no download link for {name}: {str(j)[:200]}")
+    print(f"itch.io: {name} (upload {uid}) from {base}", file=sys.stderr)
+    return j["url"]
+
+
 def resolve(src):
     kind, _, rest = src.partition(":")
     if kind == "fdroid": return fdroid(rest)
     if kind == "izzy": return izzy(rest)
     if kind == "gh": return github(rest)
+    if kind == "itch": return itch(rest)
     if kind == "url": return rest
     if kind == "page": return page(rest)
     if kind == "special": return special(rest)

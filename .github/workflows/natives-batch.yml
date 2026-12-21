@@ -52,7 +52,7 @@ jobs:
           mkdir -p in
           case "$APK_IN" in
             http*) curl -sSfL -o in/app.apk "$APK_IN" ;;
-            fdroid:*|izzy:*|gh:*|page:*|special:*)   # the wide survey's source kinds (ci/droid/wide/apps.txt)
+            fdroid:*|izzy:*|gh:*|itch:*|page:*|special:*)   # the wide survey's source kinds (ci/droid/wide/apps.txt)
               U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$APK_IN")
               case "$U" in https://*) echo "APK from $U"; curl -sSfL --retry 3 -o in/app.apk "$U" ;; *) echo "not an https link: $U"; exit 1 ;; esac ;;
             */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
