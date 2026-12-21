@@ -1,0 +1,43 @@
+name: inspect-file
+# Looks inside a file someone sent (a zip, APK, XAPK or APKS) without running anything from it: list, hashes, each
+# APK's package, version and signer. No repository rights and no secrets, so nothing in the file can reach them.
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "https link to the file (a public Google Drive file: its id with gdrive:ID)", required: true }
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download
+        env: { U: "${{ inputs.url }}" }
+        run: |
+          mkdir -p /tmp/in && cd /tmp/in
+          case "$U" in
+            gdrive:*) curl -sSfL --retry 3 -o f "https://drive.usercontent.google.com/download?id=${U#gdrive:}&export=download&confirm=t" ;;
+            https://*) curl -sSfL --retry 3 -o f "$U" ;;
+            *) echo "not understood: $U"; exit 1 ;;
+          esac
+          ls -la f; file f; sha1sum f; sha256sum f
+      - name: What's inside
+        run: |
+          cd /tmp/in
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
+          look() {   # one APK: package, version, label, signer, native code, engine hints
+            echo "=== $1 ($(stat -c %s "$1") bytes, sha1 $(sha1sum "$1" | cut -c1-40))"
+            [ -n "$AAPT" ] && "$AAPT" dump badging "$1" 2>/dev/null | grep -E "^package:|^application-label:|^sdkVersion|^native-code" | head -6
+            keytool -printcert -jarfile "$1" 2>/dev/null | grep -E "Owner:|Issuer:|SHA1:|SHA256:" | head -4
+            unzip -l "$1" | awk '{print $4}' | grep -E "^lib/|libunity|libil2cpp|libUE4|libUnreal|libgodot|libflutter|assets/bin/Data|\.obb$" | head -25
+            unzip -l "$1" | awk '{print $4}' | grep -iE "mod|crack|lucky|patch|apkaward|apkmody|an1|happymod" | head -10
+          }
+          if unzip -l f > list.txt 2>/dev/null; then
+            echo "zip with $(($(wc -l < list.txt) - 5)) entries; biggest:"; sort -k1 -n -r list.txt | head -15
+            if grep -q "AndroidManifest.xml" list.txt; then look f; else
+              mkdir -p x && unzip -qo f '*.apk' '*.xapk' '*.apks' '*.obb' 'manifest.json' -d x 2>/dev/null
+              [ -f x/manifest.json ] && { echo "manifest.json:"; head -c 1500 x/manifest.json; echo; }
+              for a in $(find x -name '*.apk'); do look "$a"; done
+              for b in $(find x -name '*.xapk' -o -name '*.apks'); do mkdir -p "y/$(basename "$b")" && unzip -qo "$b" -d "y/$(basename "$b")" && for a in $(find "y/$(basename "$b")" -name '*.apk'); do look "$a"; done; done
+            fi
+          else echo "not a zip"; head -c 64 f | xxd | head -4; fi
