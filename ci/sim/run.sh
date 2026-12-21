@@ -276,7 +276,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           if [ -n "${KBH:-}" ]; then RUN "kbtap $a $b" axe tap -x "$(( SW * ${a%\%} / 100 ))" -y "$(( SH - KBH + KBH * ${b%\%} / 100 ))" --udid "$UDID"
           else echo "kbtap $a $b FAILED: the keyboard's height isn't in the log (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
         open)   # open a link in the Simulator (Safari for http): a page with a text field to type into, say
-          RUN "open $a" xcrun simctl openurl "$UDID" "$a";;
+          RUN "open $a" xcrun simctl openurl "$UDID" "$a"
+          case "$a" in http://*|https://*) ;; *)   # an app's own link: the Simulator first asks "Open in <app>?" (a real widget tap doesn't)
+            for i in 1 2 3 4 5 6; do sleep 2; UI "$OUT/ui-now.json"
+              if xy=$(python3 "$HERE/ui.py" find "$OUT/ui-now.json" "Open" exact); then
+                RUN "  answered Open (at $xy)" axe tap -x "${xy% *}" -y "${xy#* }" --udid "$UDID"; break; fi; done;; esac;;
         typed)   # what a fixtures/keyboard page's text box holds, as the page last reported it (it asks the serve step's server)
           got=$(grep -aoE "GET /typed\?v=[^& ]*" "$OUT/serve.log" 2>/dev/null | tail -1 | sed 's/.*v=//' | python3 -c "import sys,urllib.parse; print(urllib.parse.unquote(sys.stdin.read().strip()))")
           if [ "$got" = "$arg" ]; then echo "typed \"$arg\": PASS" >> "$OUT/sim.md"; EP=$((EP+1))

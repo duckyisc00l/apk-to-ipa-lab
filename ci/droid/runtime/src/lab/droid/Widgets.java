@@ -286,6 +286,12 @@ public final class Widgets {
         final PendingIntent pi = (PendingIntent) p[0]; final Intent fill = (Intent) p[1];
         Droid.log("droid: widget tap " + id + " place " + n);
         Droid.guard("widget tap", new Runnable() { public void run() { try { pi.send(Droid.app, 0, fill); } catch (Throwable t) { throw new RuntimeException(t); } } });
+        // on Android a widget button that sends a broadcast leaves the app shut; an iPhone widget tap opens it, and the
+        // screen it opens on had its onResume before the broadcast ran: show it again once the broadcast is handled
+        if (!pi.isActivity()) Droid.be.post(new Runnable() { public void run() {
+            final android.app.Activity a = Droid.top(); if (a == null) return;
+            Droid.guard("onPause/onResume after a widget tap", new Runnable() { public void run() { a.performPause(); a.performResume(); } });
+        } }, 30);
     }
     /** a widget link: scheme://lab-widget?id=ID&n=N */
     public static boolean link(String url) {
