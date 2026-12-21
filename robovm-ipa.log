@@ -1,0 +1,302 @@
+phantom-class warnings left out: 90
+RoboVM has detected that you are running on a slow HDD. Please consider mounting a RAM disk.
+To create a 2GB RAM disk, run this in your terminal:
+SIZE=2048 ; diskutil erasevolume HFS+ 'RoboVM RAM Disk' `hdiutil attach -nomount ram://$((SIZE * 2048))`
+See http://docs.robovm.com/ for more info
+ld: warning: ignoring duplicate libraries: '-lc++', '-lsqlite3', '-lz'
+Undefined symbols for architecture arm64:
+  "lx0_dp16ae3", referenced from:
+      lx0_t in liblxapp.a[23](lx.o)
+      lx0_t in liblxapp.a[23](lx.o)
+  "lx1_dp18d6c", referenced from:
+      lx1_t in liblxapp.a[23](lx.o)
+      lx1_t in liblxapp.a[23](lx.o)
+  "lx1_dp49099", referenced from:
+      lx1_t in liblxapp.a[23](lx.o)
+      lx1_t in liblxapp.a[23](lx.o)
+  "lx1_dp8cb4", referenced from:
+      lx1_t in liblxapp.a[23](lx.o)
+      lx1_t in liblxapp.a[23](lx.o)
+ld: symbol(s) not found for architecture arm64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+robovm: Command '[/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++, -o, /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/robovm8203439134251896552.tmp/OpenVPN, -Wl,-filelist,/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/robovm8203439134251896552.tmp/objects0, -L, /private/tmp/rvm/robovm-2.3.24/lib/vm/ios/arm64, -ObjC, -exported_symbols_list, /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/robovm8203439134251896552.tmp/exported_symbols, -Wl,-no_implicit_dylibs, -Wl,-dead_strip, -L/usr/lib/swift, -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos, -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.5/iphoneos, -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/iphoneos, -fPIC, --target=arm64-apple-ios14.0, -isysroot, /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk, -lrobovm-bc, -force_load, /private/tmp/rvm/robovm-2.3.24/lib/vm/ios/arm64/librobovm-rt.a, -lrobovm-core, -lgc, -lpthread, -ldl, -lm, -lz, -liconv, -lsqlite3, -framework, Foundation, -framework, UIKit, -framework, QuartzCore, -framework, CoreGraphics, -framework, CoreText, -framework, UserNotifications, -framework, AVFoundation, -framework, AudioToolbox, -framework, MediaPlayer, -framework, OpenGLES, -framework, CoreLocation, -framework, CoreMotion, -framework, SafariServices, -framework, StoreKit, -framework, MapKit, -framework, Photos, -weak_framework, PhotosUI, -weak_framework, AuthenticationServices, -lsqlite3, -lz, -lc++, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-OpenVPN/work/lx/current/liblxapp.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-OpenVPN/work/lx/current/libopenvpn.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-OpenVPN/work/lx/current/libosslspeedtest.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-OpenVPN/work/lx/current/libosslutil.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-OpenVPN/work/lx/current/libovpn3.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-OpenVPN/work/lx/current/libovpnexec.a, -force_load, /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-OpenVPN/work/lx/current/libovpnutil.a, -framework, MobileCoreServices, -Xlinker, -rpath, -Xlinker, /usr/lib/swift, -Xlinker, -rpath, -Xlinker, @executable_path/Frameworks, -Xlinker, -rpath, -Xlinker, @loader_path/Frameworks]' failed  (Exit value: 1)
+Usage: robovm [-options] class [run-args]
+   or  robovm [-options] -jar jarfile [run-args]
+Options:
+  -bootclasspath <list> 
+  -bootcp <list>        
+  -bcp <list>           : separated list of directories, JAR archives, and ZIP 
+                        archives to search for class files. Used to locate the 
+                        java.* and javax.* classes. Default is 
+                        <robovm-home>/lib/robovm-rt.jar.
+  -cp <list>            
+  -classpath <list>     : separated list of directories, JAR archives, and ZIP 
+                        archives to search for class files.
+  -cache <dir>          Directory where cached compiled class files will be placed.
+                        Default is ~/.robovm/cache
+  -clean                Compile class files even if a compiled version already 
+                        exists in the cache.
+  -d <dir>              Install the generated executable and other files in <dir>.
+                        Default is <wd>/<executableName>. Ignored if -run is specified.
+  -dump-intermediates   Dump intermediate files like assembler files and LLVM bitcode
+                        files to disk under ~/.robovm/cache/ or where the cache is.
+  -cc <path>            Path to the c compiler binary. gcc and clang are supported.
+  -home <dir>           Directory where RoboVM runtime has been installed.
+                        Default is $ROBOVM_HOME. If not set the following paths
+                        will be searched: ~/Applications/robovm/, ~/.robovm/home/,
+                        /usr/local/lib/robovm/, /opt/robovm/, /usr/lib/robovm/.
+  -tmp <dir>            Directory where temporary files will be placed during
+                        compilation. By default a new dir will be created under
+                        ${java.io.tmpdir}.
+  -jar <path>           Use main class as specified by the manifest in this JAR 
+                        archive.
+  -o <name>             The name of the target binary
+  -os <name>            The name of the OS to build for. Allowed values are 
+                        'auto', 'linux', 'macosx' and 'ios'. Default is 'auto' which
+                        means use the LLVM deafult.
+  -arch <name>          The name of the LLVM arch to compile for. Allowed values
+                        are 'auto', 'x86', 'x86_64', 'thumbv7', 'arm64'. Default is
+                        'auto' which means use the LLVM default.
+  -archs <list>         : separated list of archs. Used to build a fat binary which
+                        includes all the specified archs. Allowed values
+                        are 'x86', 'x86_64', 'thumbv7', 'arm64'.
+  -env <name>           The name platform environment. Allowed values
+                        are 'Native', 'Simulator'. Default is 'Native'
+  -target <name>        The target to build for. One of:
+                          'auto', 'console', 'ios'
+                        The default is 'auto' which means use -os to decide.
+  -forcelinkclasses <list>
+                        : separated list of class patterns matching
+                        classes that must be linked in even if not referenced
+                        (directly or indirectly) from the main class. If no main
+                        class is specified all classes will be linked in unless this
+                        option has been given. A pattern is an ANT style path pattern,
+                        e.g. com.foo.**.bar.*.Main. An alternative syntax using # is
+                        also supported, e.g. com.##.#.Main.
+  -treeshaker <mode>    The tree shaking algorithm to use. 'none', 'conservative' or
+                        'aggressive'. 'aggressive' will remove all unreachable method
+                        implementations when it's safe to do so. 'conservative' only
+                        removes unreachable methods marked as @WeaklyLinked. Methods
+                        in the main class and in force linked classes will never be
+                        stripped. Default is 'none'.
+  -threads <n>          The number of threads to use during class compilation. By
+                        default the number returned by Runtime.availableProcessors()
+                        will be used (4 on this host).
+  -run                  Run the executable directly without installing it (-d is
+                        ignored). The executable will be executed from the
+                        temporary dir specified with -tmp.
+  -archive              Archives the binary along with resources and supporting
+                        files in a format suitable for distribution (e.g. an IPA
+                        file for iOS apps). The archive will be created in the
+                        install dir specified using -d.
+  -debug                Generates debug information
+  -use-debug-libs       Links against debug versions of the RoboVM VM libraries
+  -libs <list>          : separated list of static library files (.a), object
+                        files (.o) and system libraries that should be included
+                        when linking the final executable.
+  -exportedsymbols <list>
+                        : separated list of symbols that should be exported
+                        when linking the executable. This can be used when
+                        linking in function which will be called using bro.
+                        Wildcards can be used. * matches zero or more characters,
+                        ? matches one character. [abc], [a-z] matches one character
+                        from the specified set of characters.
+  -unhidesymbols <list>
+                        : separated list of global hidden symbols in linked in static
+                        libraries or frameworks that should be unhidden to be
+                        accessible to bro @Bridge methods. Wildcards are not
+                        supported. Unhidden symbols will always be exported.
+  -frameworks <list>    : separated list of frameworks that should be included
+                        when linking the final executable.
+  -weakframeworks <list>
+                        : separated list of frameworks that should be weakly linked
+                        into the final executable.
+  -frameworkpaths <list>
+                        : separated list of framework search paths used when searching
+                        for custom frameworks.
+  -resources <list>     : separated list of files and directories that should be
+                        copied to the install dir. Accepts Ant-style patterns.
+                        If a pattern is specified the longest non-pattern path before
+                        the first wildcard will be used as base directory and will
+                        not be recreated in the install dir.
+  -strip-archives-include <list>
+                        : separated list of file patterns. Matching files will always
+                        be included when stripping archives. The default is to include
+                        all non .class files when stripping archives.
+                        -strip-archives-include and -strip-archives-exclude patterns
+                        will be evaluated in order and the first matching pattern will
+                        specify whether a specific file should be included or not.
+  -strip-archives-exclude <list>
+                        : separated list of file patterns. Matching files will always
+                        be excluded when stripping archives. The default is to include
+                        all non .class files when stripping archives.
+                        -strip-archives-include and -strip-archives-exclude patterns
+                        will be evaluated in order and the first matching pattern will
+                        specify whether a specific file should be included or not.
+  -cacerts <value>      Use the specified cacerts file. Allowed value are 'none',
+                        'full'. Default is 'full' but no cacerts will be included
+                        unless the code actually needs them.
+  -skiprt               Do not add default robovm-rt.jar to bootclasspath
+  -config <file>        Reads the specified configuration XML file. Values set in
+                        the file will override values set earlier in the command
+                        line. Later options will override values set in the XML file.
+                        Can be specified multiple times to read multiple config files.
+  -dumpconfig <file>    Dumps a configuration XML file to the specified file. Specify
+                        '-' to dump the config to stdout.
+  -properties <file>    Reads a Java properties file which will be used when resolving
+                        variables (enclosed in ${...}) in config XML files and
+                        Info.plist files. Can be specified multiple times.
+  -Pname=value          Sets a property value. See the -properties option.
+  -verbose              Output messages about what the compiler is doing
+  -version              Print the version of the compiler and exit
+... last 150 lines:
+                        Default is <wd>/<executableName>. Ignored if -run is specified.
+  -dump-intermediates   Dump intermediate files like assembler files and LLVM bitcode
+                        files to disk under ~/.robovm/cache/ or where the cache is.
+  -cc <path>            Path to the c compiler binary. gcc and clang are supported.
+  -home <dir>           Directory where RoboVM runtime has been installed.
+                        Default is $ROBOVM_HOME. If not set the following paths
+                        will be searched: ~/Applications/robovm/, ~/.robovm/home/,
+                        /usr/local/lib/robovm/, /opt/robovm/, /usr/lib/robovm/.
+  -tmp <dir>            Directory where temporary files will be placed during
+                        compilation. By default a new dir will be created under
+                        ${java.io.tmpdir}.
+  -jar <path>           Use main class as specified by the manifest in this JAR 
+                        archive.
+  -o <name>             The name of the target binary
+  -os <name>            The name of the OS to build for. Allowed values are 
+                        'auto', 'linux', 'macosx' and 'ios'. Default is 'auto' which
+                        means use the LLVM deafult.
+  -arch <name>          The name of the LLVM arch to compile for. Allowed values
+                        are 'auto', 'x86', 'x86_64', 'thumbv7', 'arm64'. Default is
+                        'auto' which means use the LLVM default.
+  -archs <list>         : separated list of archs. Used to build a fat binary which
+                        includes all the specified archs. Allowed values
+                        are 'x86', 'x86_64', 'thumbv7', 'arm64'.
+  -env <name>           The name platform environment. Allowed values
+                        are 'Native', 'Simulator'. Default is 'Native'
+  -target <name>        The target to build for. One of:
+                          'auto', 'console', 'ios'
+                        The default is 'auto' which means use -os to decide.
+  -forcelinkclasses <list>
+                        : separated list of class patterns matching
+                        classes that must be linked in even if not referenced
+                        (directly or indirectly) from the main class. If no main
+                        class is specified all classes will be linked in unless this
+                        option has been given. A pattern is an ANT style path pattern,
+                        e.g. com.foo.**.bar.*.Main. An alternative syntax using # is
+                        also supported, e.g. com.##.#.Main.
+  -treeshaker <mode>    The tree shaking algorithm to use. 'none', 'conservative' or
+                        'aggressive'. 'aggressive' will remove all unreachable method
+                        implementations when it's safe to do so. 'conservative' only
+                        removes unreachable methods marked as @WeaklyLinked. Methods
+                        in the main class and in force linked classes will never be
+                        stripped. Default is 'none'.
+  -threads <n>          The number of threads to use during class compilation. By
+                        default the number returned by Runtime.availableProcessors()
+                        will be used (4 on this host).
+  -run                  Run the executable directly without installing it (-d is
+                        ignored). The executable will be executed from the
+                        temporary dir specified with -tmp.
+  -archive              Archives the binary along with resources and supporting
+                        files in a format suitable for distribution (e.g. an IPA
+                        file for iOS apps). The archive will be created in the
+                        install dir specified using -d.
+  -debug                Generates debug information
+  -use-debug-libs       Links against debug versions of the RoboVM VM libraries
+  -libs <list>          : separated list of static library files (.a), object
+                        files (.o) and system libraries that should be included
+                        when linking the final executable.
+  -exportedsymbols <list>
+                        : separated list of symbols that should be exported
+                        when linking the executable. This can be used when
+                        linking in function which will be called using bro.
+                        Wildcards can be used. * matches zero or more characters,
+                        ? matches one character. [abc], [a-z] matches one character
+                        from the specified set of characters.
+  -unhidesymbols <list>
+                        : separated list of global hidden symbols in linked in static
+                        libraries or frameworks that should be unhidden to be
+                        accessible to bro @Bridge methods. Wildcards are not
+                        supported. Unhidden symbols will always be exported.
+  -frameworks <list>    : separated list of frameworks that should be included
+                        when linking the final executable.
+  -weakframeworks <list>
+                        : separated list of frameworks that should be weakly linked
+                        into the final executable.
+  -frameworkpaths <list>
+                        : separated list of framework search paths used when searching
+                        for custom frameworks.
+  -resources <list>     : separated list of files and directories that should be
+                        copied to the install dir. Accepts Ant-style patterns.
+                        If a pattern is specified the longest non-pattern path before
+                        the first wildcard will be used as base directory and will
+                        not be recreated in the install dir.
+  -strip-archives-include <list>
+                        : separated list of file patterns. Matching files will always
+                        be included when stripping archives. The default is to include
+                        all non .class files when stripping archives.
+                        -strip-archives-include and -strip-archives-exclude patterns
+                        will be evaluated in order and the first matching pattern will
+                        specify whether a specific file should be included or not.
+  -strip-archives-exclude <list>
+                        : separated list of file patterns. Matching files will always
+                        be excluded when stripping archives. The default is to include
+                        all non .class files when stripping archives.
+                        -strip-archives-include and -strip-archives-exclude patterns
+                        will be evaluated in order and the first matching pattern will
+                        specify whether a specific file should be included or not.
+  -cacerts <value>      Use the specified cacerts file. Allowed value are 'none',
+                        'full'. Default is 'full' but no cacerts will be included
+                        unless the code actually needs them.
+  -skiprt               Do not add default robovm-rt.jar to bootclasspath
+  -config <file>        Reads the specified configuration XML file. Values set in
+                        the file will override values set earlier in the command
+                        line. Later options will override values set in the XML file.
+                        Can be specified multiple times to read multiple config files.
+  -dumpconfig <file>    Dumps a configuration XML file to the specified file. Specify
+                        '-' to dump the config to stdout.
+  -properties <file>    Reads a Java properties file which will be used when resolving
+                        variables (enclosed in ${...}) in config XML files and
+                        Info.plist files. Can be specified multiple times.
+  -Pname=value          Sets a property value. See the -properties option.
+  -verbose              Output messages about what the compiler is doing
+  -version              Print the version of the compiler and exit
+  -help, -?             Display this information
+Target specific options:
+  -createipa            (iOS) Create a .IPA file from the app bundle and place it in
+                        the install dir specified with -d. Alias for -archive.
+  -ipaarchs             (iOS) : separated list of architectures to include in the IPA.
+                        Either thumbv7 or arm64 or both. Alias for -archs.
+  -plist <file>         (iOS/OSX) Info.plist file to be used by the app. If not specified
+                        a simple Info.plist will be generated with a CFBundleIdentifier
+                        based on the main class name or executable file name.
+  -entitlements <file>  (iOS) Property list (.plist) file containing entitlements
+                        passed to codesign when signing the app.
+  -resourcerules <file> (iOS) Property list (.plist) file containing resource rules
+                        passed to codesign when signing the app.
+  -signidentity <id>    (iOS) Sign using this identity. Default is to look for an
+                        identity starting with 'iPhone Developer' or 'iOS Development'.
+                        Enclose in '/' to search by regexp, e.g. '/foo|bar/'
+  -skipsign             (iOS) Skips signing of the compiled Application. Can be used
+                        to create unsigned packages for testing on a jailbroken device.
+  -provisioningprofile <file>
+                        (iOS) Provisioning profile to use when building for a device.
+                        Either a UUID, an app name or app id prefix. If not specified
+                        a provisioning profile matching the signing identity and bundle
+                        id from the Info.plist file will be used.
+  -sdk <version>        (iOS) Version number of the iOS SDK to build against. If not
+                        specified the latest SDK that can be found will be used.
+iOS simulator launch options:
+  -printdevicetypes     The device type ids that can be used to launch a specific
+                        simulator via the -devicetype flag.
+  -devicetype <type>    The device type to use to launch the simulator e.g. "iPhone-6, 8.0"
+                        (defaults to an iPhone simulator using the latest SDK).
+DebuggerLaunchPlugin options:
+  -debug:logconsole     Flag: enables debugger logs to console
+  -debug:sourcepath     Locations of source files
+  -debug:jdwpport       TCP port JDWP server should listen or connects to
+  -debug:clientmode     Flag: specifies that JDWP server shall connect instead of listening
+  -debug:logdir         Custom location of log directory
+BuildGarbageCollectorPlugin options:
+  -buildGC:enable=false Flag: disables releasing compilation caches as soon as not needed
