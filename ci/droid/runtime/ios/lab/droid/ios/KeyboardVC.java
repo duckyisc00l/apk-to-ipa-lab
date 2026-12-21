@@ -102,6 +102,26 @@ final class KeyboardVC {
             walk(getView(), 0, b, new int[] { 0 });
             Droid.log("droid: keyboard look " + when + ": " + b);
             Droid.log("droid: keyboard views " + when + ": " + lab.droid.DrawCount.tree(Droid.screen, 0));
+            final android.view.View leaf = biggestLeaf(Droid.screen);
+            if (leaf != null) {
+                lab.droid.NView nv = leaf.nv();
+                String kind = nv instanceof INode ? ((INode) nv).kind : String.valueOf(nv);
+                Droid.log("droid: keyboard leaf " + leaf.getClass().getName() + " kind " + kind + (nv instanceof INode ? " ownerDraws " + ((INode) nv).ownerDraws + " visible " + ((INode) nv).visible + " size " + ((INode) nv).w + "x" + ((INode) nv).h : ""));
+                final float dd = (float) UIScreen.getMainScreen().getScale();
+                final int lw = leaf.getWidth(), lh = leaf.getHeight();
+                if (lw > 0 && lh > 0) {
+                    UIGraphicsImageRendererFormat f2 = UIGraphicsImageRendererFormat.preferredFormat(); f2.setScale(dd);
+                    NSData p2 = new UIGraphicsImageRenderer(new org.robovm.apple.coregraphics.CGSize(lw / dd, lh / dd), f2).toPNG(new org.robovm.objc.block.VoidBlock1<UIGraphicsImageRendererContext>() {
+                        public void invoke(UIGraphicsImageRendererContext c) {
+                            CgCanvas cg = new CgCanvas(c.getCGContext(), dd);
+                            leaf.lab$drawNative(cg);
+                            cg.text("Hello", 20, 60, 40, 0, 0xFFFF0000, 0);
+                        }
+                    });
+                    java.io.File d2 = new java.io.File(Ext.dataDir().getParentFile(), "droid-widgets");
+                    if (p2 != null) p2.write(new java.io.File(d2, "keyboard-direct-" + when + ".png"), true);
+                }
+            }
             final UIView v = getView(); final double w = v.getBounds().getWidth(), h = v.getBounds().getHeight();
             if (w <= 0 || h <= 0) return;
             UIGraphicsImageRendererFormat f = UIGraphicsImageRendererFormat.preferredFormat();
@@ -111,6 +131,12 @@ final class KeyboardVC {
             java.io.File d = new java.io.File(Ext.dataDir().getParentFile(), "droid-widgets"); d.mkdirs();
             if (png != null) png.write(new java.io.File(d, "keyboard-" + when + ".png"), true);
         } catch (Throwable t) { Droid.log("droid: keyboard look: " + t); }
+    }
+    private static android.view.View biggestLeaf(android.view.View v) {
+        if (!(v instanceof android.view.ViewGroup)) return v.getWidth() > 0 && v.getHeight() > 0 ? v : null;
+        android.view.ViewGroup g = (android.view.ViewGroup) v; android.view.View best = null;
+        for (int i = 0; i < g.getChildCount(); i++) { android.view.View c = biggestLeaf(g.getChildAt(i)); if (c != null && (best == null || (long) c.getWidth() * c.getHeight() > (long) best.getWidth() * best.getHeight())) best = c; }
+        return best;
     }
     private static void walk(UIView v, int depth, StringBuilder b, int[] n) {
         if (n[0]++ > 40 || depth > 8) return;
