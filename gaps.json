@@ -1,0 +1,2244 @@
+{
+ "app": {
+  "package": "lab.adscheck",
+  "label": "Ads Check",
+  "version": "1.0",
+  "version_code": "1",
+  "min_sdk": "24",
+  "target_sdk": "36",
+  "name": "AdsCheck"
+ },
+ "when": "2026-12-21 17:50 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50861864663",
+ "commit": "a21460a3f5",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 98.2,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.adservices.common.AdTechIdentifier.fromString()",
+   "desc": "(Ljava/lang/String;)Landroid/adservices/common/AdTechIdentifier;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertAdTechIdentifier",
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig",
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertBuyers",
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertPerBuyerSignals"
+   ]
+  },
+  {
+   "member": "android.graphics.Region.<init>",
+   "desc": "(Landroid/graphics/Region;)V",
+   "callers": [
+    "androidx.core.graphics.RegionKt.and",
+    "androidx.core.graphics.RegionKt.minus",
+    "androidx.core.graphics.RegionKt.or",
+    "androidx.core.graphics.RegionKt.plus"
+   ]
+  },
+  {
+   "member": "android.graphics.RegionIterator.next()",
+   "desc": "(Landroid/graphics/Rect;)Z",
+   "callers": [
+    "androidx.core.graphics.RegionKt$iterator$1.<init>",
+    "androidx.core.graphics.RegionKt$iterator$1.next",
+    "androidx.core.graphics.RegionKt.forEach"
+   ]
+  },
+  {
+   "member": "android.location.GpsStatus.getSatellites()",
+   "desc": "()Ljava/lang/Iterable;",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.<init>",
+    "androidx.core.location.GpsStatusWrapper.getSatellite",
+    "androidx.core.location.GpsStatusWrapper.getSatelliteCount"
+   ]
+  },
+  {
+   "member": "android.adservices.common.AdSelectionSignals.fromString()",
+   "desc": "(Ljava/lang/String;)Landroid/adservices/common/AdSelectionSignals;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertBiddingSignals",
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionSignals"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsRequest$Builder.build()",
+   "desc": "()Landroid/adservices/topics/GetTopicsRequest;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerApi33Ext5Impl.convertRequest$ads_adservices_release",
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerImplCommon.convertRequest$ads_adservices_release"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsRequest$Builder.setAdsSdkName()",
+   "desc": "(Ljava/lang/String;)Landroid/adservices/topics/GetTopicsRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerApi33Ext5Impl.convertRequest$ads_adservices_release",
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerImplCommon.convertRequest$ads_adservices_release"
+   ]
+  },
+  {
+   "member": "android.content.ClipData.newIntent()",
+   "desc": "(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;",
+   "callers": [
+    "androidx.core.app.RemoteInput.addDataResultToIntent",
+    "androidx.core.app.RemoteInput.setResultsSource"
+   ]
+  },
+  {
+   "member": "android.content.ClipData$Item.getHtmlText()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.content.IntentSanitizer$Api16Impl$Api31Impl.checkOtherMembers",
+    "androidx.core.content.IntentSanitizer$Api16Impl.checkOtherMembers"
+   ]
+  },
+  {
+   "member": "android.content.pm.PackageManager.hasSigningCertificate()",
+   "desc": "(Ljava/lang/String;[BI)Z",
+   "callers": [
+    "androidx.browser.trusted.PackageIdentityUtils$Api28Implementation.packageMatchesToken",
+    "androidx.core.content.pm.PackageInfoCompat$Api28Impl.hasSigningCertificate"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValue()",
+   "desc": "(Ljava/lang/String;Landroid/util/TypedValue;Z)V",
+   "callers": [
+    "com.google.android.gms.common.internal.ViewUtils.getXmlAttributeString",
+    "androidx.appcompat.widget.ResourcesWrapper.getValue"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.getLong()",
+   "desc": "(II)J",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.getBoolean",
+    "com.google.android.gms.common.data.DataHolder.getLong"
+   ]
+  },
+  {
+   "member": "android.graphics.Color.convert()",
+   "desc": "(Landroid/graphics/ColorSpace;)Landroid/graphics/Color;",
+   "callers": [
+    "androidx.core.graphics.ColorKt.convertTo",
+    "androidx.core.graphics.ColorUtils$Api26Impl.compositeColors"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.isElegantTextHeight()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.text.PrecomputedTextCompat$Params.hashCode",
+    "androidx.core.text.PrecomputedTextCompat$Params.toString"
+   ]
+  },
+  {
+   "member": "android.graphics.RegionIterator.<init>",
+   "desc": "(Landroid/graphics/Region;)V",
+   "callers": [
+    "androidx.core.graphics.RegionKt$iterator$1.<init>",
+    "androidx.core.graphics.RegionKt.forEach"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getPrn()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getConstellationType",
+    "androidx.core.location.GpsStatusWrapper.getSvid"
+   ]
+  },
+  {
+   "member": "android.view.Window.removeOnFrameMetricsAvailableListener()",
+   "desc": "(Landroid/view/Window$OnFrameMetricsAvailableListener;)V",
+   "callers": [
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.remove",
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.stop"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerController.setServiceWorkerClient()",
+   "desc": "(Landroid/webkit/ServiceWorkerClient;)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.setServiceWorkerClient",
+    "androidx.webkit.internal.ApiHelperForN.setServiceWorkerClientCompat"
+   ]
+  },
+  {
+   "member": "android.widget.RemoteViews.addView()",
+   "desc": "(ILandroid/widget/RemoteViews;)V",
+   "callers": [
+    "androidx.core.app.NotificationCompat$Style.buildIntoRemoteViews",
+    "androidx.core.app.NotificationCompat$DecoratedCustomViewStyle.createRemoteViews"
+   ]
+  },
+  {
+   "member": "android.widget.RemoteViews.removeAllViews()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.core.app.NotificationCompat$Style.buildIntoRemoteViews",
+    "androidx.core.app.NotificationCompat$DecoratedCustomViewStyle.createRemoteViews"
+   ]
+  },
+  {
+   "member": "android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat.getCapabilities"
+   ]
+  },
+  {
+   "member": "android.accessibilityservice.AccessibilityServiceInfo.loadDescription()",
+   "desc": "(Landroid/content/pm/PackageManager;)Ljava/lang/String;",
+   "callers": [
+    "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat.loadDescription"
+   ]
+  },
+  {
+   "member": "android.adservices.adid.AdId.getAdId()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adid.AdIdManager$Api33Ext4Impl.convertResponse"
+   ]
+  },
+  {
+   "member": "android.adservices.adid.AdId.isLimitAdTrackingEnabled()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adid.AdIdManager$Api33Ext4Impl.convertResponse"
+   ]
+  },
+  {
+   "member": "android.adservices.adid.AdIdManager.getAdId()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adid.AdIdManager$Api33Ext4Impl.getAdIdAsyncInternal"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.build()",
+   "desc": "()Landroid/adservices/adselection/AdSelectionConfig;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.setAdSelectionSignals()",
+   "desc": "(Landroid/adservices/common/AdSelectionSignals;)Landroid/adservices/adselection/AdSelectionConfig$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.setCustomAudienceBuyers()",
+   "desc": "(Ljava/util/List;)Landroid/adservices/adselection/AdSelectionConfig$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.setDecisionLogicUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/adselection/AdSelectionConfig$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.setPerBuyerSignals()",
+   "desc": "(Ljava/util/Map;)Landroid/adservices/adselection/AdSelectionConfig$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.setSeller()",
+   "desc": "(Landroid/adservices/common/AdTechIdentifier;)Landroid/adservices/adselection/AdSelectionConfig$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.setSellerSignals()",
+   "desc": "(Landroid/adservices/common/AdSelectionSignals;)Landroid/adservices/adselection/AdSelectionConfig$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionConfig$Builder.setTrustedScoringSignalsUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/adselection/AdSelectionConfig$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertAdSelectionConfig"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionManager.reportImpression()",
+   "desc": "(Landroid/adservices/adselection/ReportImpressionRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.reportImpression"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionManager.selectAds()",
+   "desc": "(Landroid/adservices/adselection/AdSelectionConfig;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.selectAdsInternal"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionOutcome.getAdSelectionId()",
+   "desc": "()J",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertResponse"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.AdSelectionOutcome.getRenderUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertResponse"
+   ]
+  },
+  {
+   "member": "android.adservices.adselection.ReportImpressionRequest.<init>",
+   "desc": "(JLandroid/adservices/adselection/AdSelectionConfig;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.adselection.AdSelectionManager$Api33Ext4Impl.convertReportImpressionRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.appsetid.AppSetId.getId()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.appsetid.AppSetIdManager$Api33Ext4Impl.convertResponse"
+   ]
+  },
+  {
+   "member": "android.adservices.appsetid.AppSetId.getScope()",
+   "desc": "()I",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.appsetid.AppSetIdManager$Api33Ext4Impl.convertResponse"
+   ]
+  },
+  {
+   "member": "android.adservices.appsetid.AppSetIdManager.getAppSetId()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.appsetid.AppSetIdManager$Api33Ext4Impl.getAppSetIdAsyncInternal"
+   ]
+  },
+  {
+   "member": "android.adservices.common.AdData$Builder.build()",
+   "desc": "()Landroid/adservices/common/AdData;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertAdData"
+   ]
+  },
+  {
+   "member": "android.adservices.common.AdData$Builder.setMetadata()",
+   "desc": "(Ljava/lang/String;)Landroid/adservices/common/AdData$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertAdData"
+   ]
+  },
+  {
+   "member": "android.adservices.common.AdData$Builder.setRenderUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/common/AdData$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertAdData"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.build()",
+   "desc": "()Landroid/adservices/customaudience/CustomAudience;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.setAds()",
+   "desc": "(Ljava/util/List;)Landroid/adservices/customaudience/CustomAudience$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.setBiddingLogicUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/customaudience/CustomAudience$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.setBuyer()",
+   "desc": "(Landroid/adservices/common/AdTechIdentifier;)Landroid/adservices/customaudience/CustomAudience$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.setDailyUpdateUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/customaudience/CustomAudience$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.setName()",
+   "desc": "(Ljava/lang/String;)Landroid/adservices/customaudience/CustomAudience$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.setTrustedBiddingData()",
+   "desc": "(Landroid/adservices/customaudience/TrustedBiddingData;)Landroid/adservices/customaudience/CustomAudience$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudience$Builder.setUserBiddingSignals()",
+   "desc": "(Landroid/adservices/common/AdSelectionSignals;)Landroid/adservices/customaudience/CustomAudience$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudienceManager.joinCustomAudience()",
+   "desc": "(Landroid/adservices/customaudience/JoinCustomAudienceRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.joinCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.CustomAudienceManager.leaveCustomAudience()",
+   "desc": "(Landroid/adservices/customaudience/LeaveCustomAudienceRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.leaveCustomAudience"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.JoinCustomAudienceRequest$Builder.build()",
+   "desc": "()Landroid/adservices/customaudience/JoinCustomAudienceRequest;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertJoinRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.JoinCustomAudienceRequest$Builder.setCustomAudience()",
+   "desc": "(Landroid/adservices/customaudience/CustomAudience;)Landroid/adservices/customaudience/JoinCustomAudienceRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertJoinRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.LeaveCustomAudienceRequest$Builder.build()",
+   "desc": "()Landroid/adservices/customaudience/LeaveCustomAudienceRequest;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertLeaveRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.LeaveCustomAudienceRequest$Builder.setBuyer()",
+   "desc": "(Landroid/adservices/common/AdTechIdentifier;)Landroid/adservices/customaudience/LeaveCustomAudienceRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertLeaveRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.LeaveCustomAudienceRequest$Builder.setName()",
+   "desc": "(Ljava/lang/String;)Landroid/adservices/customaudience/LeaveCustomAudienceRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertLeaveRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.TrustedBiddingData$Builder.build()",
+   "desc": "()Landroid/adservices/customaudience/TrustedBiddingData;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertTrustedSignals"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.TrustedBiddingData$Builder.setTrustedBiddingKeys()",
+   "desc": "(Ljava/util/List;)Landroid/adservices/customaudience/TrustedBiddingData$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertTrustedSignals"
+   ]
+  },
+  {
+   "member": "android.adservices.customaudience.TrustedBiddingData$Builder.setTrustedBiddingUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/customaudience/TrustedBiddingData$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.customaudience.CustomAudienceManager$Api33Ext4Impl.convertTrustedSignals"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.DeletionRequest$Builder.build()",
+   "desc": "()Landroid/adservices/measurement/DeletionRequest;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertDeletionRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.DeletionRequest$Builder.setDeletionMode()",
+   "desc": "(I)Landroid/adservices/measurement/DeletionRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertDeletionRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.DeletionRequest$Builder.setDomainUris()",
+   "desc": "(Ljava/util/List;)Landroid/adservices/measurement/DeletionRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertDeletionRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.DeletionRequest$Builder.setMatchBehavior()",
+   "desc": "(I)Landroid/adservices/measurement/DeletionRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertDeletionRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.DeletionRequest$Builder.setOriginUris()",
+   "desc": "(Ljava/util/List;)Landroid/adservices/measurement/DeletionRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertDeletionRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.deleteRegistrations()",
+   "desc": "(Landroid/adservices/measurement/DeletionRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.deleteRegistrations"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.getMeasurementApiStatus()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.getMeasurementApiStatus"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.registerSource()",
+   "desc": "(Landroid/net/Uri;Landroid/view/InputEvent;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.registerSource"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.registerTrigger()",
+   "desc": "(Landroid/net/Uri;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.registerTrigger"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.registerWebSource()",
+   "desc": "(Landroid/adservices/measurement/WebSourceRegistrationRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.registerWebSource"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.registerWebTrigger()",
+   "desc": "(Landroid/adservices/measurement/WebTriggerRegistrationRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.registerWebTrigger"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceParams$Builder.<init>",
+   "desc": "(Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceParams"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceParams$Builder.build()",
+   "desc": "()Landroid/adservices/measurement/WebSourceParams;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceParams"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceParams$Builder.setDebugKeyAllowed()",
+   "desc": "(Z)Landroid/adservices/measurement/WebSourceParams$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceParams"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceRegistrationRequest$Builder.<init>",
+   "desc": "(Ljava/util/List;Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceRegistrationRequest$Builder.build()",
+   "desc": "()Landroid/adservices/measurement/WebSourceRegistrationRequest;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceRegistrationRequest$Builder.setAppDestination()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/measurement/WebSourceRegistrationRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceRegistrationRequest$Builder.setInputEvent()",
+   "desc": "(Landroid/view/InputEvent;)Landroid/adservices/measurement/WebSourceRegistrationRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceRegistrationRequest$Builder.setVerifiedDestination()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/measurement/WebSourceRegistrationRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebSourceRegistrationRequest$Builder.setWebDestination()",
+   "desc": "(Landroid/net/Uri;)Landroid/adservices/measurement/WebSourceRegistrationRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebSourceRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebTriggerParams$Builder.<init>",
+   "desc": "(Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebTriggerParams"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebTriggerParams$Builder.build()",
+   "desc": "()Landroid/adservices/measurement/WebTriggerParams;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebTriggerParams"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebTriggerParams$Builder.setDebugKeyAllowed()",
+   "desc": "(Z)Landroid/adservices/measurement/WebTriggerParams$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebTriggerParams"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebTriggerRegistrationRequest$Builder.<init>",
+   "desc": "(Ljava/util/List;Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebTriggerRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.WebTriggerRegistrationRequest$Builder.build()",
+   "desc": "()Landroid/adservices/measurement/WebTriggerRegistrationRequest;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.measurement.MeasurementManager$Api33Ext5Impl.convertWebTriggerRequest"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsRequest$Builder.setShouldRecordObservation()",
+   "desc": "(Z)Landroid/adservices/topics/GetTopicsRequest$Builder;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerApi33Ext5Impl.convertRequest$ads_adservices_release"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsResponse.getTopics()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerImplCommon.convertResponse$ads_adservices_release"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.Topic.getModelVersion()",
+   "desc": "()J",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerImplCommon.convertResponse$ads_adservices_release"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.Topic.getTaxonomyVersion()",
+   "desc": "()J",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerImplCommon.convertResponse$ads_adservices_release"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.Topic.getTopicId()",
+   "desc": "()I",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerImplCommon.convertResponse$ads_adservices_release"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.TopicsManager.getTopics()",
+   "desc": "(Landroid/adservices/topics/GetTopicsRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.privacysandbox.ads.adservices.topics.TopicsManagerImplCommon.getTopicsAsyncInternal"
+   ]
+  },
+  {
+   "member": "android.app.Activity.isLaunchedFromBubble()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api31Impl.isLaunchedFromBubble"
+   ]
+  },
+  {
+   "member": "android.app.Activity.requestDragAndDropPermissions()",
+   "desc": "(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;",
+   "callers": [
+    "androidx.core.view.DragAndDropPermissionsCompat$Api24Impl.requestDragAndDropPermissions"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setEnterSharedElementCallback()",
+   "desc": "(Landroid/app/SharedElementCallback;)V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api21Impl.setEnterSharedElementCallback"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setExitSharedElementCallback()",
+   "desc": "(Landroid/app/SharedElementCallback;)V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api21Impl.setExitSharedElementCallback"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setLocusContext()",
+   "desc": "(Landroid/content/LocusId;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api30Impl.setLocusContext"
+   ]
+  },
+  {
+   "member": "android.app.ActivityManager.getLauncherLargeIconSize()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat.addToShortcutIntent"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateActivity()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Activity;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateActivity"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateApplication()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/app/Application;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateApplication"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateProvider()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/content/ContentProvider;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateProvider"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateReceiver()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/content/BroadcastReceiver;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateReceiver"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateService()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Service;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateService"
+   ]
+  },
+  {
+   "member": "android.app.AppOpsManager.noteProxyOp()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+   "callers": [
+    "androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOp"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getReason()",
+   "desc": "()I",
+   "callers": [
+    "androidx.work.impl.utils.ForceStopRunnable.isForceStopped"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.dump()",
+   "desc": "(Ljava/lang/String;Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+   "callers": [
+    "com.google.android.gms.common.api.internal.zza.dump"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.getRetainInstance()",
+   "desc": "()Z",
+   "callers": [
+    "com.google.android.gms.dynamic.FragmentWrapper.zzg"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.getTargetFragment()",
+   "desc": "()Landroid/app/Fragment;",
+   "callers": [
+    "com.google.android.gms.dynamic.FragmentWrapper.zzi"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.getTargetRequestCode()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.dynamic.FragmentWrapper.zzj"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.getUserVisibleHint()",
+   "desc": "()Z",
+   "callers": [
+    "com.google.android.gms.dynamic.FragmentWrapper.zzk"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.unregisterForContextMenu()",
+   "desc": "(Landroid/view/View;)V",
+   "callers": [
+    "com.google.android.gms.dynamic.FragmentWrapper.zzA"
+   ]
+  },
+  {
+   "member": "android.app.Notification.getLocusId()",
+   "desc": "()Landroid/content/LocusId;",
+   "callers": [
+    "androidx.core.app.NotificationCompat$Api29Impl.getLocusId"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Builder.setLocusId()",
+   "desc": "(Landroid/content/LocusId;)Landroid/app/Notification$Builder;",
+   "callers": [
+    "androidx.core.app.NotificationCompatBuilder$Api29Impl.setLocusId"
+   ]
+  },
+  {
+   "member": "android.app.PendingIntent.readPendingIntentOrNullFromParcel()",
+   "desc": "(Landroid/os/Parcel;)Landroid/app/PendingIntent;",
+   "callers": [
+    "com.google.android.gms.common.internal.safeparcel.SafeParcelReader.readPendingIntent"
+   ]
+  },
+  {
+   "member": "android.app.PendingIntent.writePendingIntentOrNullToParcel()",
+   "desc": "(Landroid/app/PendingIntent;Landroid/os/Parcel;)V",
+   "callers": [
+    "com.google.android.gms.common.internal.safeparcel.SafeParcelWriter.writePendingIntent"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.<init>",
+   "desc": "(Landroid/graphics/drawable/Icon;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Landroid/app/PendingIntent;)V",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api26Impl.createRemoteAction"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.getActionIntent()",
+   "desc": "()Landroid/app/PendingIntent;",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api26Impl.getActionIntent"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.getContentDescription()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api26Impl.getContentDescription"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.getIcon()",
+   "desc": "()Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api26Impl.getIcon"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.getTitle()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api26Impl.getTitle"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.isEnabled()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api26Impl.isEnabled"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.setEnabled()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api26Impl.setEnabled"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.setShouldShowIcon()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api28Impl.setShouldShowIcon"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.shouldShowIcon()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.app.RemoteActionCompat$Api28Impl.shouldShowIcon"
+   ]
+  },
+  {
+   "member": "android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api23Impl.onSharedElementsReady"
+   ]
+  },
+  {
+   "member": "android.content.ClipData$Item.<init>",
+   "desc": "(Ljava/lang/CharSequence;Ljava/lang/String;Landroid/content/Intent;Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.core.app.ShareCompat$Api16Impl.migrateExtraStreamToClipData"
+   ]
+  },
+  {
+   "member": "android.content.ClipData$Item.getTextLinks()",
+   "desc": "()Landroid/view/textclassifier/TextLinks;",
+   "callers": [
+    "androidx.core.content.IntentSanitizer$Api16Impl$Api31Impl.checkOtherMembers"
+   ]
+  },
+  {
+   "member": "android.content.ClipDescription.<init>",
+   "desc": "(Landroid/content/ClipDescription;)V",
+   "callers": [
+    "androidx.core.view.ContentInfoCompat.buildClipData"
+   ]
+  },
+  {
+   "member": "android.content.Context.bindService()",
+   "desc": "(Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z",
+   "callers": [
+    "com.google.android.gms.common.stats.ConnectionTracker.zze"
+   ]
+  },
+  {
+   "member": "android.content.Intent.getIdentifier()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.content.IntentSanitizer$Api29Impl.getIdentifier"
+   ]
+  },
+  {
+   "member": "android.content.Intent.getParcelableArrayExtra()",
+   "desc": "(Ljava/lang/String;Ljava/lang/Class;)[Ljava/lang/Object;",
+   "callers": [
+    "androidx.core.content.IntentCompat$Api33Impl.getParcelableArrayExtra"
+   ]
+  },
+  {
+   "member": "android.content.Intent.getSourceBounds()",
+   "desc": "()Landroid/graphics/Rect;",
+   "callers": [
+    "androidx.core.content.IntentSanitizer.sanitize"
+   ]
+  },
+  {
+   "member": "android.content.Intent.makeMainSelectorActivity()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+   "callers": [
+    "androidx.core.content.IntentCompat$Api15Impl.makeMainSelectorActivity"
+   ]
+  },
+  {
+   "member": "android.content.Intent$ShortcutIconResource.fromContext()",
+   "desc": "(Landroid/content/Context;I)Landroid/content/Intent$ShortcutIconResource;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat.addToShortcutIntent"
+   ]
+  },
+  {
+   "member": "android.content.pm.PermissionInfo.getProtection()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.content.pm.PermissionInfoCompat$Api28Impl.getProtection"
+   ]
+  },
+  {
+   "member": "android.content.pm.PermissionInfo.getProtectionFlags()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.content.pm.PermissionInfoCompat$Api28Impl.getProtectionFlags"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getMovie()",
+   "desc": "(I)Landroid/graphics/Movie;",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getMovie"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValueForDensity()",
+   "desc": "(IILandroid/util/TypedValue;Z)V",
+   "callers": [
+    "androidx.appcompat.resources.Compatibility$Api15Impl.getValueForDensity"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtra()",
+   "desc": "(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtra"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtras()",
+   "desc": "(Landroid/content/res/XmlResourceParser;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtras"
+   ]
+  },
+  {
+   "member": "android.database.AbstractWindowedCursor.hasWindow()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.room.util.DBUtil.query"
+   ]
+  },
+  {
+   "member": "android.database.AbstractWindowedCursor.setWindow()",
+   "desc": "(Landroid/database/CursorWindow;)V",
+   "callers": [
+    "com.google.android.gms.common.sqlite.CursorWrapper.setWindow"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.allocRow()",
+   "desc": "()Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.copyStringToBuffer()",
+   "desc": "(IILandroid/database/CharArrayBuffer;)V",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zac"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.freeLastRow()",
+   "desc": "()V",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.getBlob()",
+   "desc": "(II)[B",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.getByteArray"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.getDouble()",
+   "desc": "(II)D",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaa"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.getFloat()",
+   "desc": "(II)F",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zab"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.getInt()",
+   "desc": "(II)I",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.getInteger"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.getString()",
+   "desc": "(II)Ljava/lang/String;",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.getString"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.isNull()",
+   "desc": "(II)Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.hasNull"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.putBlob()",
+   "desc": "([BII)Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.putDouble()",
+   "desc": "(DII)Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.putLong()",
+   "desc": "(JII)Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.putNull()",
+   "desc": "(II)Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.putString()",
+   "desc": "(Ljava/lang/String;II)Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.database.CursorWindow.setNumColumns()",
+   "desc": "(I)Z",
+   "callers": [
+    "com.google.android.gms.common.data.DataHolder.zaf"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.getHardwareBuffer()",
+   "desc": "()Landroid/hardware/HardwareBuffer;",
+   "callers": [
+    "androidx.core.graphics.BitmapCompat$Api31Impl.getHardwareBitmapConfig"
+   ]
+  },
+  {
+   "member": "android.graphics.Color.getModel()",
+   "desc": "()Landroid/graphics/ColorSpace$Model;",
+   "callers": [
+    "androidx.core.graphics.ColorUtils$Api26Impl.compositeColors"
+   ]
+  },
+  {
+   "member": "android.graphics.Color.valueOf()",
+   "desc": "([FLandroid/graphics/ColorSpace;)Landroid/graphics/Color;",
+   "callers": [
+    "androidx.core.graphics.ColorUtils$Api26Impl.compositeColors"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.createFromXmlInner()",
+   "desc": "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "androidx.appcompat.resources.Compatibility$Api21Impl.createFromXmlInner"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()",
+   "desc": "(I)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "androidx.core.graphics.drawable.DrawableCompat$Api19Impl.getChild"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableContainer$DrawableContainerState.getChildren()",
+   "desc": "()[Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "androidx.appcompat.widget.DrawableUtils.canSafelyMutateDrawable"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api30Impl.createWithAdaptiveBitmapContentUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getResPackage"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api23Impl.toIcon"
+   ]
+  },
+  {
+   "member": "android.hardware.HardwareBuffer.getFormat()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.graphics.BitmapCompat$Api31Impl.getHardwareBitmapConfig"
+   ]
+  },
+  {
+   "member": "android.icu.util.ULocale.addLikelySubtags()",
+   "desc": "(Landroid/icu/util/ULocale;)Landroid/icu/util/ULocale;",
+   "callers": [
+    "androidx.core.text.ICUCompat$Api24Impl.addLikelySubtags"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getAzimuthDegrees()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.getAzimuthDegrees"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getBasebandCn0DbHz()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api30Impl.getBasebandCn0DbHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getCarrierFrequencyHz()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api26Impl.getCarrierFrequencyHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getCn0DbHz()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.getCn0DbHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getConstellationType()",
+   "desc": "(I)I",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.getConstellationType"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getElevationDegrees()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.getElevationDegrees"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getSatelliteCount()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.getSatelliteCount"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getSvid()",
+   "desc": "(I)I",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.getSvid"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasAlmanacData()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.hasAlmanacData"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasBasebandCn0DbHz()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api30Impl.hasBasebandCn0DbHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasCarrierFrequencyHz()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api26Impl.hasCarrierFrequencyHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasEphemerisData()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.hasEphemerisData"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.usedInFix()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper.usedInFix"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getAzimuth()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getAzimuthDegrees"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getElevation()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getElevationDegrees"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getSnr()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getCn0DbHz"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.hasAlmanac()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.hasAlmanacData"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.hasEphemeris()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.hasEphemerisData"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.usedInFix()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.usedInFix"
+   ]
+  },
+  {
+   "member": "android.location.GpsStatus.getTimeToFirstFix()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$GpsStatusTransport.onGpsStatusChanged"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.addGpsStatusListener()",
+   "desc": "(Landroid/location/GpsStatus$Listener;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat.lambda$registerGnssStatusCallback$1"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.getGpsStatus()",
+   "desc": "(Landroid/location/GpsStatus;)Landroid/location/GpsStatus;",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$GpsStatusTransport.onGpsStatusChanged"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssMeasurementsCallback()",
+   "desc": "(Landroid/location/GnssMeasurementsEvent$Callback;Landroid/os/Handler;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.registerGnssMeasurementsCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssMeasurementsCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/location/GnssMeasurementsEvent$Callback;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api31Impl.registerGnssMeasurementsCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssStatusCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/location/GnssStatus$Callback;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api30Impl.registerGnssStatusCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssStatusCallback()",
+   "desc": "(Landroid/location/GnssStatus$Callback;Landroid/os/Handler;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.registerGnssStatusCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.unregisterGnssMeasurementsCallback()",
+   "desc": "(Landroid/location/GnssMeasurementsEvent$Callback;)V",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.unregisterGnssMeasurementsCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.unregisterGnssStatusCallback()",
+   "desc": "(Landroid/location/GnssStatus$Callback;)V",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.unregisterGnssStatusCallback"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.release()",
+   "desc": "()V",
+   "callers": [
+    "kotlin.jdk7.AutoCloseableKt$$ExternalSyntheticAutoCloseableDispatcher0.m"
+   ]
+  },
+  {
+   "member": "android.os.Environment.getStorageState()",
+   "desc": "(Ljava/io/File;)Ljava/lang/String;",
+   "callers": [
+    "androidx.core.os.EnvironmentCompat$Api19Impl.getStorageState"
+   ]
+  },
+  {
+   "member": "android.os.LocaleList.matchesLanguageAndScript()",
+   "desc": "(Ljava/util/Locale;Ljava/util/Locale;)Z",
+   "callers": [
+    "androidx.core.os.LocaleListCompat.matchesLanguageAndScript"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readArray()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)[Ljava/lang/Object;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readArray"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readArrayList()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/util/ArrayList;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readArrayList"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readHashMap()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;Ljava/lang/Class;)Ljava/util/HashMap;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readHashMap"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readMap()",
+   "desc": "(Ljava/util/Map;Ljava/lang/ClassLoader;Ljava/lang/Class;Ljava/lang/Class;)V",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readMap"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readParcelableCreator()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Landroid/os/Parcelable$Creator;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readParcelableCreator"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readParcelableList()",
+   "desc": "(Ljava/util/List;Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/util/List;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readParcelableList"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readSerializable()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/lang/Object;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readSerializable"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readSparseArray()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Landroid/util/SparseArray;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readSparseArray"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readSparseBooleanArray()",
+   "desc": "()Landroid/util/SparseBooleanArray;",
+   "callers": [
+    "com.google.android.gms.common.internal.safeparcel.SafeParcelReader.createSparseBooleanArray"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.writeSparseBooleanArray()",
+   "desc": "(Landroid/util/SparseBooleanArray;)V",
+   "callers": [
+    "com.google.android.gms.common.internal.safeparcel.SafeParcelWriter.writeSparseBooleanArray"
+   ]
+  },
+  {
+   "member": "android.os.Process.isApplicationUid()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.os.ProcessCompat$Api24Impl.isApplicationUid"
+   ]
+  },
+  {
+   "member": "android.provider.DocumentsContract.removeDocument()",
+   "desc": "(Landroid/content/ContentResolver;Landroid/net/Uri;Landroid/net/Uri;)Z",
+   "callers": [
+    "androidx.core.provider.DocumentsContractCompat$DocumentsContractApi24Impl.removeDocument"
+   ]
+  },
+  {
+   "member": "android.telephony.SubscriptionManager.getSlotIndex()",
+   "desc": "(I)I",
+   "callers": [
+    "androidx.core.telephony.SubscriptionManagerCompat$Api29Impl.getSlotIndex"
+   ]
+  },
+  {
+   "member": "android.telephony.mbms.ServiceInfo.getNameForLocale()",
+   "desc": "(Ljava/util/Locale;)Ljava/lang/CharSequence;",
+   "callers": [
+    "androidx.core.telephony.mbms.MbmsHelper$Api28Impl.getBestNameForService"
+   ]
+  },
+  {
+   "member": "android.telephony.mbms.ServiceInfo.getNamedContentLocales()",
+   "desc": "()Ljava/util/Set;",
+   "callers": [
+    "androidx.core.telephony.mbms.MbmsHelper$Api28Impl.getBestNameForService"
+   ]
+  },
+  {
+   "member": "android.util.Half.valueOf()",
+   "desc": "(Ljava/lang/String;)Landroid/util/Half;",
+   "callers": [
+    "androidx.core.util.HalfKt.toHalf"
+   ]
+  },
+  {
+   "member": "android.util.SparseLongArray.indexOfValue()",
+   "desc": "(J)I",
+   "callers": [
+    "androidx.core.util.SparseLongArrayKt.containsValue"
+   ]
+  },
+  {
+   "member": "android.view.DisplayCutout.<init>",
+   "desc": "(Landroid/graphics/Insets;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Insets;)V",
+   "callers": [
+    "androidx.core.view.DisplayCutoutCompat$Api30Impl.createDisplayCutout"
+   ]
+  },
+  {
+   "member": "android.view.DisplayCutout.<init>",
+   "desc": "(Landroid/graphics/Rect;Ljava/util/List;)V",
+   "callers": [
+    "androidx.core.view.DisplayCutoutCompat$Api28Impl.createDisplayCutout"
+   ]
+  },
+  {
+   "member": "android.view.DisplayCutout.<init>",
+   "desc": "(Landroid/graphics/Insets;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;)V",
+   "callers": [
+    "androidx.core.view.DisplayCutoutCompat$Api29Impl.createDisplayCutout"
+   ]
+  },
+  {
+   "member": "android.view.DragAndDropPermissions.release()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.DragAndDropPermissionsCompat$Api24Impl.release"
+   ]
+  },
+  {
+   "member": "android.view.FrameMetrics.getMetric()",
+   "desc": "(I)J",
+   "callers": [
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl$1.onFrameMetricsAvailable"
+   ]
+  },
+  {
+   "member": "android.view.Gravity.apply()",
+   "desc": "(IIILandroid/graphics/Rect;IILandroid/graphics/Rect;I)V",
+   "callers": [
+    "androidx.core.view.GravityCompat$Api17Impl.apply"
+   ]
+  },
+  {
+   "member": "android.view.Gravity.applyDisplay()",
+   "desc": "(ILandroid/graphics/Rect;Landroid/graphics/Rect;I)V",
+   "callers": [
+    "androidx.core.view.GravityCompat$Api17Impl.applyDisplay"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getAlphabeticModifiers()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getAlphabeticModifiers"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getIconTintList()",
+   "desc": "()Landroid/content/res/ColorStateList;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getIconTintList"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getIconTintMode()",
+   "desc": "()Landroid/graphics/PorterDuff$Mode;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getIconTintMode"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getNumericModifiers()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getNumericModifiers"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setAlphabeticShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setAlphabeticShortcut"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setNumericShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setNumericShortcut"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setShortcut()",
+   "desc": "(CCII)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setShortcut"
+   ]
+  },
+  {
+   "member": "android.view.SoundEffectConstants.getContantForFocusDirection()",
+   "desc": "(I)I",
+   "callers": [
+    "androidx.viewpager.widget.ViewPager.arrowScroll"
+   ]
+  },
+  {
+   "member": "android.view.View.addKeyboardNavigationClusters()",
+   "desc": "(Ljava/util/Collection;I)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.addKeyboardNavigationClusters"
+   ]
+  },
+  {
+   "member": "android.view.View.addTouchables()",
+   "desc": "(Ljava/util/ArrayList;)V",
+   "callers": [
+    "androidx.viewpager.widget.ViewPager.addTouchables"
+   ]
+  },
+  {
+   "member": "android.view.View.cancelDragAndDrop()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.cancelDragAndDrop"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchFinishTemporaryDetach()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.dispatchFinishTemporaryDetach"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchStartTemporaryDetach()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.dispatchStartTemporaryDetach"
+   ]
+  },
+  {
+   "member": "android.view.View.getNextClusterForwardId()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.getNextClusterForwardId"
+   ]
+  },
+  {
+   "member": "android.view.View.isImportantForAutofill()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.isImportantForAutofill"
+   ]
+  },
+  {
+   "member": "android.view.View.keyboardNavigationClusterSearch()",
+   "desc": "(Landroid/view/View;I)Landroid/view/View;",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.keyboardNavigationClusterSearch"
+   ]
+  },
+  {
+   "member": "android.view.View.postInvalidateOnAnimation()",
+   "desc": "(IIII)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api16Impl.postInvalidateOnAnimation"
+   ]
+  },
+  {
+   "member": "android.view.View.requestFitSystemWindows()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api16Impl.requestFitSystemWindows"
+   ]
+  },
+  {
+   "member": "android.view.View.restoreDefaultFocus()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.restoreDefaultFocus"
+   ]
+  },
+  {
+   "member": "android.view.View.setLayerPaint()",
+   "desc": "(Landroid/graphics/Paint;)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api17Impl.setLayerPaint"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextClusterForwardId()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.setNextClusterForwardId"
+   ]
+  },
+  {
+   "member": "android.view.View.updateDragShadow()",
+   "desc": "(Landroid/view/View$DragShadowBuilder;)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.updateDragShadow"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.getLayoutMode()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.ViewGroupCompat$Api18Impl.getLayoutMode"
+   ]
+  },
+  {
+   "member": "android.view.ViewParent.requestSendAccessibilityEvent()",
+   "desc": "(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z",
+   "callers": [
+    "androidx.core.view.ViewParentCompat.requestSendAccessibilityEvent"
+   ]
+  },
+  {
+   "member": "android.view.ViewPropertyAnimator.rotationXBy()",
+   "desc": "(F)Landroid/view/ViewPropertyAnimator;",
+   "callers": [
+    "androidx.core.view.ViewPropertyAnimatorCompat.rotationXBy"
+   ]
+  },
+  {
+   "member": "android.view.ViewPropertyAnimator.rotationYBy()",
+   "desc": "(F)Landroid/view/ViewPropertyAnimator;",
+   "callers": [
+    "androidx.core.view.ViewPropertyAnimatorCompat.rotationYBy"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.finish()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.finish"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.getCurrentAlpha()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.getCurrentAlpha"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.getCurrentFraction()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.getCurrentFraction"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.getCurrentInsets()",
+   "desc": "()Landroid/graphics/Insets;",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.getCurrentInsets"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.getHiddenStateInsets()",
+   "desc": "()Landroid/graphics/Insets;",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.getHiddenStateInsets"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.getShownStateInsets()",
+   "desc": "()Landroid/graphics/Insets;",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.getShownStateInsets"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.getTypes()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.getTypes"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.isCancelled()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.isCancelled"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.isFinished()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.isFinished"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsAnimationController.setInsetsAndAlpha()",
+   "desc": "(Landroid/graphics/Insets;FF)V",
+   "callers": [
+    "androidx.core.view.WindowInsetsAnimationControllerCompat$Impl30.setInsetsAndAlpha"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsetsController.controlWindowInsetsAnimation()",
+   "desc": "(IJLandroid/view/animation/Interpolator;Landroid/os/CancellationSignal;Landroid/view/WindowInsetsAnimationControlListener;)V",
+   "callers": [
+    "androidx.core.view.WindowInsetsControllerCompat$Impl30.controlWindowInsetsAnimation"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityManager.getInstalledAccessibilityServiceList()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.core.view.accessibility.AccessibilityManagerCompat.getInstalledAccessibilityServiceList"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityWindowInfo.getAnchor()",
+   "desc": "()Landroid/view/accessibility/AccessibilityNodeInfo;",
+   "callers": [
+    "androidx.core.view.accessibility.AccessibilityWindowInfoCompat$Api24Impl.getAnchor"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityWindowInfo.getDisplayId()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.accessibility.AccessibilityWindowInfoCompat$Api33Impl.getDisplayId"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityWindowInfo.getRegionInScreen()",
+   "desc": "(Landroid/graphics/Region;)V",
+   "callers": [
+    "androidx.core.view.accessibility.AccessibilityWindowInfoCompat$Api33Impl.getRegionInScreen"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityWindowInfo.isInPictureInPictureMode()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.accessibility.AccessibilityWindowInfoCompat$Api33Impl.isInPictureInPictureMode"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityWindowInfo.obtain()",
+   "desc": "(Landroid/view/accessibility/AccessibilityWindowInfo;)Landroid/view/accessibility/AccessibilityWindowInfo;",
+   "callers": [
+    "androidx.core.view.accessibility.AccessibilityWindowInfoCompat$Api21Impl.obtain"
+   ]
+  },
+  {
+   "member": "android.view.animation.AnticipateInterpolator.<init>",
+   "desc": "(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+   "callers": [
+    "androidx.vectordrawable.graphics.drawable.AnimationUtilsCompat.createInterpolatorFromXml"
+   ]
+  },
+  {
+   "member": "android.view.animation.AnticipateOvershootInterpolator.<init>",
+   "desc": "(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+   "callers": [
+    "androidx.vectordrawable.graphics.drawable.AnimationUtilsCompat.createInterpolatorFromXml"
+   ]
+  },
+  {
+   "member": "android.view.animation.CycleInterpolator.<init>",
+   "desc": "(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+   "callers": [
+    "androidx.vectordrawable.graphics.drawable.AnimationUtilsCompat.createInterpolatorFromXml"
+   ]
+  },
+  {
+   "member": "android.webkit.RenderProcessGoneDetail.didCrash()",
+   "desc": "()Z",
+   "callers": [
+    "com.google.android.gms.internal.consent_sdk.zzbv.onRenderProcessGone"
+   ]
+  },
+  {
+   "member": "android.webkit.RenderProcessGoneDetail.rendererPriorityAtExit()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.consent_sdk.zzbv.onRenderProcessGone"
+   ]
+  },
+  {
+   "member": "android.webkit.SafeBrowsingResponse.backToSafety()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForOMR1.backToSafety"
+   ]
+  },
+  {
+   "member": "android.webkit.SafeBrowsingResponse.proceed()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForOMR1.proceed"
+   ]
+  },
+  {
+   "member": "android.webkit.SafeBrowsingResponse.showInterstitial()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForOMR1.showInterstitial"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerController.getInstance()",
+   "desc": "()Landroid/webkit/ServiceWorkerController;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.getServiceWorkerControllerInstance"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerController.getServiceWorkerWebSettings()",
+   "desc": "()Landroid/webkit/ServiceWorkerWebSettings;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.getServiceWorkerWebSettings"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.getAllowContentAccess()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.getAllowContentAccess"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.getAllowFileAccess()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.getAllowFileAccess"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.getBlockNetworkLoads()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.getBlockNetworkLoads"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.getCacheMode()",
+   "desc": "()I",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.getCacheMode"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.setAllowContentAccess()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.setAllowContentAccess"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.setAllowFileAccess()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.setAllowFileAccess"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.setBlockNetworkLoads()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.setBlockNetworkLoads"
+   ]
+  },
+  {
+   "member": "android.webkit.ServiceWorkerWebSettings.setCacheMode()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForN.setCacheMode"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingConfig$Builder.addCategories()",
+   "desc": "([I)Landroid/webkit/TracingConfig$Builder;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.start"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingConfig$Builder.addCategories()",
+   "desc": "(Ljava/util/Collection;)Landroid/webkit/TracingConfig$Builder;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.start"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingConfig$Builder.build()",
+   "desc": "()Landroid/webkit/TracingConfig;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.start"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingConfig$Builder.setTracingMode()",
+   "desc": "(I)Landroid/webkit/TracingConfig$Builder;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.start"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingController.getInstance()",
+   "desc": "()Landroid/webkit/TracingController;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.getTracingControllerInstance"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingController.isTracing()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.isTracing"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingController.start()",
+   "desc": "(Landroid/webkit/TracingConfig;)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.start"
+   ]
+  },
+  {
+   "member": "android.webkit.TracingController.stop()",
+   "desc": "(Ljava/io/OutputStream;Ljava/util/concurrent/Executor;)Z",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForP.stop"
+   ]
+  },
+  {
+   "member": "android.webkit.WebMessage.<init>",
+   "desc": "(Ljava/lang/String;[Landroid/webkit/WebMessagePort;)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForM.createWebMessage"
+   ]
+  },
+  {
+   "member": "android.webkit.WebMessage.getData()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForM.createWebMessageCompat"
+   ]
+  },
+  {
+   "member": "android.webkit.WebMessage.getPorts()",
+   "desc": "()[Landroid/webkit/WebMessagePort;",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForM.createWebMessageCompat"
+   ]
+  },
+  {
+   "member": "android.webkit.WebMessagePort.close()",
+   "desc": "()V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForM.close"
+   ]
+  },
+  {
+   "member": "android.webkit.WebMessagePort.postMessage()",
+   "desc": "(Landroid/webkit/WebMessage;)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForM.postMessage"
+   ]
+  },
+  {
+   "member": "android.webkit.WebMessagePort.setWebMessageCallback()",
+   "desc": "(Landroid/webkit/WebMessagePort$WebMessageCallback;)V",
+   "callers": [
+    "androidx.webkit.internal.ApiHelperForM.setWebMessageCallback"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.location.GnssStatus (15)",
+  "android.view.WindowInsetsAnimationController (10)",
+  "android.adservices.adselection.AdSelectionConfig$Builder (9)",
+  "android.adservices.customaudience.CustomAudience$Builder (9)",
+  "android.app.RemoteAction (9)",
+  "android.view.FrameMetrics (9)",
+  "android.location.GpsSatellite (8)",
+  "android.webkit.ServiceWorkerWebSettings (8)",
+  "android.adservices.topics.GetTopicsRequest$Builder (7)",
+  "android.app.AppComponentFactory (7)",
+  "android.database.AbstractWindowedCursor (7)",
+  "android.adservices.measurement.DeletionRequest$Builder (6)",
+  "android.adservices.measurement.MeasurementManager (6)",
+  "android.adservices.measurement.WebSourceRegistrationRequest$Builder (6)",
+  "android.graphics.RegionIterator (5)",
+  "android.webkit.TracingConfig$Builder (5)",
+  "android.adservices.common.AdData$Builder (4)",
+  "android.adservices.common.AdTechIdentifier (4)",
+  "android.adservices.customaudience.LeaveCustomAudienceRequest$Builder (4)",
+  "android.adservices.customaudience.TrustedBiddingData$Builder (4)",
+  "android.content.pm.PermissionInfo (4)",
+  "android.location.GpsStatus (4)",
+  "android.webkit.ServiceWorkerController (4)",
+  "android.webkit.TracingController (4)",
+  "android.webkit.WebMessagePort (4)",
+  "android.adservices.appsetid.AppSetId (3)",
+  "android.adservices.customaudience.JoinCustomAudienceRequest$Builder (3)",
+  "android.adservices.measurement.WebSourceParams$Builder (3)",
+  "android.adservices.measurement.WebTriggerParams$Builder (3)",
+  "android.adservices.topics.Topic (3)",
+  "android.telephony.mbms.ServiceInfo (3)",
+  "android.webkit.SafeBrowsingResponse (3)",
+  "android.webkit.WebMessage (3)",
+  "dalvik.system.PathClassLoader (3)",
+  "android.accessibilityservice.AccessibilityServiceInfo (2)",
+  "android.adservices.adid.AdId (2)",
+  "android.adservices.adselection.AdSelectionManager (2)",
+  "android.adservices.adselection.AdSelectionOutcome (2)",
+  "android.adservices.common.AdSelectionSignals (2)",
+  "android.adservices.customaudience.CustomAudienceManager (2)",
+  "android.adservices.measurement.WebTriggerRegistrationRequest$Builder (2)",
+  "android.graphics.drawable.DrawableContainer$DrawableContainerState (2)",
+  "android.location.GnssStatus$Callback (2)",
+  "android.text.method.SingleLineTransformationMethod (2)",
+  "android.webkit.RenderProcessGoneDetail (2)",
+  "android.webkit.WebMessagePort$WebMessageCallback (2)",
+  "android.adservices.adid.AdIdManager (1)",
+  "android.adservices.adselection.ReportImpressionRequest (1)",
+  "android.adservices.appsetid.AppSetIdManager (1)",
+  "android.adservices.topics.GetTopicsResponse (1)",
+  "android.adservices.topics.TopicsManager (1)",
+  "android.app.ApplicationExitInfo (1)",
+  "android.app.SharedElementCallback (1)",
+  "android.app.SharedElementCallback$OnSharedElementsReadyListener (1)",
+  "android.content.Intent$ShortcutIconResource (1)",
+  "android.hardware.HardwareBuffer (1)",
+  "android.media.MediaDrm (1)",
+  "android.os.NetworkOnMainThreadException (1)",
+  "android.telephony.SubscriptionManager (1)",
+  "android.view.DragAndDropPermissions (1)",
+  "android.view.SoundEffectConstants (1)",
+  "android.webkit.ServiceWorkerClient (1)",
+  "android.webkit.WebView$VisualStateCallback (1)",
+  "android.webkit.WebViewRenderProcess (1)",
+  "android.webkit.WebViewRenderProcessClient (1)",
+  "dalvik.system.DelegateLastClassLoader (1)"
+ ],
+ "java_gaps": [
+  "backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)",
+  "class not in rt  java/lang/instrument/Instrumentation  x1",
+  "class not in rt  javax/annotation/MatchesPattern  x2",
+  "class not in rt  javax/annotation/MatchesPattern$Checker  x1",
+  "class not in rt  javax/annotation/Nonnegative$Checker  x1",
+  "class not in rt  javax/annotation/Nonnull$Checker  x1",
+  "class not in rt  javax/annotation/RegEx$Checker  x1",
+  "class not in rt  javax/annotation/meta/When  x4"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [
+  "| Google Sign-In | works as Sign in with Apple: the account's ID token is Apple's | Sign in with Apple capability; your server checks the token with Apple (audience = bundle id), not Google |",
+  "| Google Mobile Ads | works on Google's iPhone ads kit: banners, interstitials, rewarded, app open and the consent message; native ads report no ad for now. Google's test ads show now (they earn nothing) | make an iOS app in AdMob and give its app ID and ad unit IDs in the converter's ads setting (TUTORIAL.md) |"
+ ],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "summary": "0 Android parts called but not translated; 98.2% of Android uses covered",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Ads Check | package lab.adscheck | version 1.0 | sdk 24-36\nconverter: a21460a3f5 | 2026-12-21 17:50 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50861864663\nsummary: 0 Android parts called but not translated; 98.2% of Android uses covered\nreached-not-called:\n  android.adservices.common.AdTechIdentifier.fromString()\n  android.graphics.Region.<init>\n  android.graphics.RegionIterator.next()\n  android.location.GpsStatus.getSatellites()\n  android.adservices.common.AdSelectionSignals.fromString()\n  android.adservices.topics.GetTopicsRequest$Builder.build()\n  android.adservices.topics.GetTopicsRequest$Builder.setAdsSdkName()\n  android.content.ClipData.newIntent()\n  android.content.ClipData$Item.getHtmlText()\n  android.content.pm.PackageManager.hasSigningCertificate()\n  android.content.res.Resources.getValue()\n  android.database.CursorWindow.getLong()\n  android.graphics.Color.convert()\n  android.graphics.Paint.isElegantTextHeight()\n  android.graphics.RegionIterator.<init>\n  android.location.GpsSatellite.getPrn()\n  android.view.Window.removeOnFrameMetricsAvailableListener()\n  android.webkit.ServiceWorkerController.setServiceWorkerClient()\n  android.widget.RemoteViews.addView()\n  android.widget.RemoteViews.removeAllViews()\n  android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()\n  android.accessibilityservice.AccessibilityServiceInfo.loadDescription()\n  android.adservices.adid.AdId.getAdId()\n  android.adservices.adid.AdId.isLimitAdTrackingEnabled()\n  android.adservices.adid.AdIdManager.getAdId()\n  android.adservices.adselection.AdSelectionConfig$Builder.build()\n  android.adservices.adselection.AdSelectionConfig$Builder.setAdSelectionSignals()\n  android.adservices.adselection.AdSelectionConfig$Builder.setCustomAudienceBuyers()\n  android.adservices.adselection.AdSelectionConfig$Builder.setDecisionLogicUri()\n  android.adservices.adselection.AdSelectionConfig$Builder.setPerBuyerSignals()\n  android.adservices.adselection.AdSelectionConfig$Builder.setSeller()\n  android.adservices.adselection.AdSelectionConfig$Builder.setSellerSignals()\n  android.adservices.adselection.AdSelectionConfig$Builder.setTrustedScoringSignalsUri()\n  android.adservices.adselection.AdSelectionManager.reportImpression()\n  android.adservices.adselection.AdSelectionManager.selectAds()\n  android.adservices.adselection.AdSelectionOutcome.getAdSelectionId()\n  android.adservices.adselection.AdSelectionOutcome.getRenderUri()\n  android.adservices.adselection.ReportImpressionRequest.<init>\n  android.adservices.appsetid.AppSetId.getId()\n  android.adservices.appsetid.AppSetId.getScope()\n  ... and 260 more\nmissing-classes:\n  android.location.GnssStatus (15)\n  android.view.WindowInsetsAnimationController (10)\n  android.adservices.adselection.AdSelectionConfig$Builder (9)\n  android.adservices.customaudience.CustomAudience$Builder (9)\n  android.app.RemoteAction (9)\n  android.view.FrameMetrics (9)\n  android.location.GpsSatellite (8)\n  android.webkit.ServiceWorkerWebSettings (8)\n  android.adservices.topics.GetTopicsRequest$Builder (7)\n  android.app.AppComponentFactory (7)\n  android.database.AbstractWindowedCursor (7)\n  android.adservices.measurement.DeletionRequest$Builder (6)\n  android.adservices.measurement.MeasurementManager (6)\n  android.adservices.measurement.WebSourceRegistrationRequest$Builder (6)\n  android.graphics.RegionIterator (5)\n  android.webkit.TracingConfig$Builder (5)\n  android.adservices.common.AdData$Builder (4)\n  android.adservices.common.AdTechIdentifier (4)\n  android.adservices.customaudience.LeaveCustomAudienceRequest$Builder (4)\n  android.adservices.customaudience.TrustedBiddingData$Builder (4)\n  android.content.pm.PermissionInfo (4)\n  android.location.GpsStatus (4)\n  android.webkit.ServiceWorkerController (4)\n  android.webkit.TracingController (4)\n  android.webkit.WebMessagePort (4)\n  android.adservices.appsetid.AppSetId (3)\n  android.adservices.customaudience.JoinCustomAudienceRequest$Builder (3)\n  android.adservices.measurement.WebSourceParams$Builder (3)\n  android.adservices.measurement.WebTriggerParams$Builder (3)\n  android.adservices.topics.Topic (3)\n  ... and 36 more\njava:\n  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)\n  class not in rt  java/lang/instrument/Instrumentation  x1\n  class not in rt  javax/annotation/MatchesPattern  x2\n  class not in rt  javax/annotation/MatchesPattern$Checker  x1\n  class not in rt  javax/annotation/Nonnegative$Checker  x1\n  class not in rt  javax/annotation/Nonnull$Checker  x1\n  class not in rt  javax/annotation/RegEx$Checker  x1\n  class not in rt  javax/annotation/meta/When  x4\nend"
+}

@@ -1,0 +1,88 @@
+APK2IPA missing-parts feedback v1
+app: Ads Check | package lab.adscheck | version 1.0 | sdk 24-36
+converter: a21460a3f5 | 2026-12-21 17:50 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50861864663
+summary: 0 Android parts called but not translated; 98.2% of Android uses covered
+reached-not-called:
+  android.adservices.common.AdTechIdentifier.fromString()
+  android.graphics.Region.<init>
+  android.graphics.RegionIterator.next()
+  android.location.GpsStatus.getSatellites()
+  android.adservices.common.AdSelectionSignals.fromString()
+  android.adservices.topics.GetTopicsRequest$Builder.build()
+  android.adservices.topics.GetTopicsRequest$Builder.setAdsSdkName()
+  android.content.ClipData.newIntent()
+  android.content.ClipData$Item.getHtmlText()
+  android.content.pm.PackageManager.hasSigningCertificate()
+  android.content.res.Resources.getValue()
+  android.database.CursorWindow.getLong()
+  android.graphics.Color.convert()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.RegionIterator.<init>
+  android.location.GpsSatellite.getPrn()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.webkit.ServiceWorkerController.setServiceWorkerClient()
+  android.widget.RemoteViews.addView()
+  android.widget.RemoteViews.removeAllViews()
+  android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()
+  android.accessibilityservice.AccessibilityServiceInfo.loadDescription()
+  android.adservices.adid.AdId.getAdId()
+  android.adservices.adid.AdId.isLimitAdTrackingEnabled()
+  android.adservices.adid.AdIdManager.getAdId()
+  android.adservices.adselection.AdSelectionConfig$Builder.build()
+  android.adservices.adselection.AdSelectionConfig$Builder.setAdSelectionSignals()
+  android.adservices.adselection.AdSelectionConfig$Builder.setCustomAudienceBuyers()
+  android.adservices.adselection.AdSelectionConfig$Builder.setDecisionLogicUri()
+  android.adservices.adselection.AdSelectionConfig$Builder.setPerBuyerSignals()
+  android.adservices.adselection.AdSelectionConfig$Builder.setSeller()
+  android.adservices.adselection.AdSelectionConfig$Builder.setSellerSignals()
+  android.adservices.adselection.AdSelectionConfig$Builder.setTrustedScoringSignalsUri()
+  android.adservices.adselection.AdSelectionManager.reportImpression()
+  android.adservices.adselection.AdSelectionManager.selectAds()
+  android.adservices.adselection.AdSelectionOutcome.getAdSelectionId()
+  android.adservices.adselection.AdSelectionOutcome.getRenderUri()
+  android.adservices.adselection.ReportImpressionRequest.<init>
+  android.adservices.appsetid.AppSetId.getId()
+  android.adservices.appsetid.AppSetId.getScope()
+  ... and 260 more
+missing-classes:
+  android.location.GnssStatus (15)
+  android.view.WindowInsetsAnimationController (10)
+  android.adservices.adselection.AdSelectionConfig$Builder (9)
+  android.adservices.customaudience.CustomAudience$Builder (9)
+  android.app.RemoteAction (9)
+  android.view.FrameMetrics (9)
+  android.location.GpsSatellite (8)
+  android.webkit.ServiceWorkerWebSettings (8)
+  android.adservices.topics.GetTopicsRequest$Builder (7)
+  android.app.AppComponentFactory (7)
+  android.database.AbstractWindowedCursor (7)
+  android.adservices.measurement.DeletionRequest$Builder (6)
+  android.adservices.measurement.MeasurementManager (6)
+  android.adservices.measurement.WebSourceRegistrationRequest$Builder (6)
+  android.graphics.RegionIterator (5)
+  android.webkit.TracingConfig$Builder (5)
+  android.adservices.common.AdData$Builder (4)
+  android.adservices.common.AdTechIdentifier (4)
+  android.adservices.customaudience.LeaveCustomAudienceRequest$Builder (4)
+  android.adservices.customaudience.TrustedBiddingData$Builder (4)
+  android.content.pm.PermissionInfo (4)
+  android.location.GpsStatus (4)
+  android.webkit.ServiceWorkerController (4)
+  android.webkit.TracingController (4)
+  android.webkit.WebMessagePort (4)
+  android.adservices.appsetid.AppSetId (3)
+  android.adservices.customaudience.JoinCustomAudienceRequest$Builder (3)
+  android.adservices.measurement.WebSourceParams$Builder (3)
+  android.adservices.measurement.WebTriggerParams$Builder (3)
+  android.adservices.topics.Topic (3)
+  ... and 36 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  class not in rt  java/lang/instrument/Instrumentation  x1
+  class not in rt  javax/annotation/MatchesPattern  x2
+  class not in rt  javax/annotation/MatchesPattern$Checker  x1
+  class not in rt  javax/annotation/Nonnegative$Checker  x1
+  class not in rt  javax/annotation/Nonnull$Checker  x1
+  class not in rt  javax/annotation/RegEx$Checker  x1
+  class not in rt  javax/annotation/meta/When  x4
+end

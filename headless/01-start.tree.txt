@@ -1,0 +1,19 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LinearLayout [0,0 1170x2289]
+          label TextView [48,48 343x85] "Ads Check"
+          label TextView #status [48,133 1074x57] "Banner loaded"
+          button Button #inter [48,190 367x144] "INTERSTITIAL" bg=#ffd6d7d7
+          button Button #reward [48,334 319x144] "REWARDED" bg=#ffd6d7d7
+          label TextView #coins [48,478 151x50] "Coins: 0"
+          view View [48,528 1074x1563]
+          view AdView #banner [48,2091 1074x150]
+
+# drawn (screen position and size)
+text 'Ads Check' [48,43 341x72]
+text 'Banner loaded' [48,130 307x48]
+text 'INTERSTITIAL' [96,234 271x42]
+text 'REWARDED' [96,378 223x42]
+text 'Coins: 0' [48,475 153x42]
