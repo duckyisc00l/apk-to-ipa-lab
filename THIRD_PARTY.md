@@ -27,6 +27,9 @@ redistribute anything built with it.
 - MobiVM / RoboVM: see the project; its compiler and its runtime libraries are licensed separately
 - Butterscotch GameMaker runner (ButterscotchRunner/Butterscotch): AGPL-3.0
 - stb_image and stb_image_write (nothings/stb): public domain or MIT, your choice
+- Google Mobile Ads SDK and User Messaging Platform for iOS (Google): only for apps that use Google's ads. Google's
+  own terms apply (developers.google.com/admob/terms and the AdMob policies), and its open source parts (OpenSSL,
+  nanopb, TCMalloc, Open Measurement, CCTZ) keep their licences, which the build copies beside the SDK
 - Engine and tool routes (Godot, LÖVE, cocos2d-x, Ren'Py, AssetRipper, GDRE Tools, UEViewer, CUE4Parse and others
   named in `.github/workflows`): see each project
 
