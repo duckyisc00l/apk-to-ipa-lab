@@ -1,0 +1,53 @@
+2026-12-21 15:36:47.163 LibreOfficeViewer[41541:108329] perf: probe on
+2026-12-21 15:36:47.264 LibreOfficeViewer[41541:108411] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-21 15:36:47.264 LibreOfficeViewer[41541:108411] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-21 15:36:47.266 LibreOfficeViewer[41541:108411] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1a2cd930)
+2026-12-21 15:36:47.267 LibreOfficeViewer[41541:108411] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1a2cd510)
+2026-12-21 15:36:47.338 LibreOfficeViewer[41541:108411] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-21 15:36:47.338 LibreOfficeViewer[41541:108411] netcheck: KeyStore BKS ok (0 entries)
+2026-12-21 15:36:47.777 LibreOfficeViewer[41541:108411] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-21 15:36:49.936 LibreOfficeViewer[41541:108329] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-21 15:36:50.723 LibreOfficeViewer[41541:108329] droid: start org.documentfoundation.libreoffice density 2.0 screen 750x1294
+2026-12-21 15:36:50.842 LibreOfficeViewer[41541:108329] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-21 15:36:50.847 LibreOfficeViewer[41541:108329] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-21 15:36:51.007 LibreOfficeViewer[41541:108329] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-21 15:36:51.049 LibreOfficeViewer[41541:108329] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-21 15:36:51.086 LibreOfficeViewer[41541:108329] I/AppCompatViewInflater: app:theme is now deprecated. Please move to using android:theme instead.
+2026-12-21 15:36:51.112 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f090107 -> ic_add_24dp.png
+2026-12-21 15:36:51.113 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901bc -> writer.png
+2026-12-21 15:36:51.115 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901ba -> impress.png
+2026-12-21 15:36:51.116 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901b6 -> calc.png
+2026-12-21 15:36:51.117 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901b8 -> draw.png
+2026-12-21 15:36:51.118 LibreOfficeViewer[41541:108329] perf: image AppCompatImageView#ffffffff -> ic_launcher.png
+2026-12-21 15:36:51.120 LibreOfficeViewer[41541:108329] droid-missing: ContentResolver.query null://null
+2026-12-21 15:36:51.124 LibreOfficeViewer[41541:108329] D/LibreOfficeUIActivity: onResume
+2026-12-21 15:36:51.125 LibreOfficeViewer[41541:108329] I/AppCompatViewInflater: app:theme is now deprecated. Please move to using android:theme instead.
+2026-12-21 15:36:51.129 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f090107 -> ic_add_24dp.png
+2026-12-21 15:36:51.130 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901bc -> writer.png
+2026-12-21 15:36:51.132 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901ba -> impress.png
+2026-12-21 15:36:51.134 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901b6 -> calc.png
+2026-12-21 15:36:51.135 LibreOfficeViewer[41541:108329] perf: image FloatingActionButton#7f0901b8 -> draw.png
+2026-12-21 15:36:51.136 LibreOfficeViewer[41541:108329] perf: image AppCompatImageView#ffffffff -> ic_launcher.png
+2026-12-21 15:36:51.285 LibreOfficeViewer[41541:108329] perf: first text measure on the main thread 0 ms
+2026-12-21 15:36:51.286 LibreOfficeViewer[41541:108502] perf: warmed the main font in 654 ms (background, from main())
+2026-12-21 15:36:51.292 LibreOfficeViewer[41541:108329] perf: image image -> ic_folder_48dp.png
+2026-12-21 15:36:51.384 LibreOfficeViewer[41541:108329] perf: first frame 15140 ms after launch, 4228 ms after main()
+2026-12-21 15:36:51.384 LibreOfficeViewer[41541:108329] perf: stall 402 ms = app code (taps, posts) 307 ms (inflating 81 ms, 3 layouts), frame pass 1 ms (measure+layout 9 ms), drawing 105 ms (22 views), other 0 ms
+2026-12-21 15:36:51.386 LibreOfficeViewer[41541:108329] perf:   by view class (own ms x calls): FloatingActionButton 13 ms (measure 0.2 x10, layout 0.0 x5, create 8.6 x10, attach 4.6 x10); AppCompatTextView 10 ms (measure 2.6 x14, layout 0.0 x7, create 6.4 x12, attach 1.6 x12); MaterialToolbar 8 ms (measure 0.0 x2, layout 0.1 x1, create 7.2 x2, attach 1.1 x2); RecyclerView 7 ms (measure 2.7 x2, layout 0.0 x1, create 3.9 x2, attach 0.6 x2); LinearLayout 2 ms (measure 0.0 x12, layout 0.1 x6, create 0.6 x10, attach 1.5 x10); ConstraintLayout 2 ms (measure 2.1 x2, layout 0.2 x1); AppCompatButton 1 ms (measure 0.0 x2, layout 0.3 x1, create 0.9 x2, attach 0.3 x2); DrawerLayout 1 ms (measure 0.0 x2, layout 0.0 x1, create 1.2 x2, attach 0.3 x2)
+2026-12-21 15:36:51.386 LibreOfficeViewer[41541:108329] perf: flat views 20, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-21 15:36:51.387 LibreOfficeViewer[41541:108329] frames: display link silent, using timers at 60 Hz
+2026-12-21 15:36:51.985 LibreOfficeViewer[41541:108329] perf: 3 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 402.1 ms, runtime work 717 us avg, 1432 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 402.1 ms, work max 1432 us
+2026-12-21 15:36:52.748 LibreOfficeViewer[41541:108516] perf: warmed 82 view classes in 11 ms (background)
+2026-12-21 15:36:53.352 LibreOfficeViewer[41541:108329] ax: check ok, 6 views hold painted text, 14 elements
+2026-12-21 15:36:53.905 LibreOfficeViewer[41541:108329] perf: text input warmed in 41 ms
+2026-12-21 15:36:56.076 LibreOfficeViewer[41541:109659] D/ProfileInstaller: Installing profile for org.documentfoundation.libreoffice
+2026-12-21 15:36:56.278 LibreOfficeViewer[41541:108329] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-21 15:37:03.720 LibreOfficeViewer[41541:108329] perf: stall 74 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 74 ms
+2026-12-21 15:37:06.530 LibreOfficeViewer[41541:108502] perf: warmed fallback fonts in 12242 ms (background), each ms: 10820 390 76 14 24 47 0 4 2 266 49 66 27 18 4 0 22 0
+2026-12-21 15:37:21.561 LibreOfficeViewer[41541:108329] perf: stall 74 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 74 ms
+2026-12-21 15:37:23.626 LibreOfficeViewer[41541:108329] perf: stall 67 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 67 ms
+2026-12-21 15:37:39.143 LibreOfficeViewer[41541:108329] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-21 15:37:45.265 LibreOfficeViewer[41541:108329] perf: stall 123 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 123 ms
+2026-12-21 15:37:55.044 LibreOfficeViewer[41541:108329] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-21 15:38:10.967 LibreOfficeViewer[41541:108329] perf: stall 72 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 72 ms
+2026-12-21 15:38:15.851 LibreOfficeViewer[41541:108329] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
