@@ -276,8 +276,8 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           spid=$(pgrep -nx "$EXE"); if [ -n "$spid" ]; then
             # sample needs to attach to the app, which macOS allows a plain user only with developer tools turned on;
             # the CI Macs have password-free sudo, so try that first (before, no sample-*.txt was ever written, Dec 15)
-            { timeout $(( ${b:-5} + 60 )) sudo -n sample "$spid" "${b:-5}" -mayDie -file "$OUT/sample-$a.txt" \
-                || timeout $(( ${b:-5} + 60 )) sample "$spid" "${b:-5}" -mayDie -file "$OUT/sample-$a.txt"; } > "$OUT/sample-$a.log" 2>&1
+            { timeout $(( ${b:-5} + 240 )) sudo -n sample "$spid" "${b:-5}" -mayDie -file "$OUT/sample-$a.txt" \
+                || timeout $(( ${b:-5} + 240 )) sample "$spid" "${b:-5}" -mayDie -file "$OUT/sample-$a.txt"; } > "$OUT/sample-$a.log" 2>&1
             [ -f "$OUT/sample-$a.txt" ] && sudo -n chown "$(id -u)" "$OUT/sample-$a.txt" 2>/dev/null
             [ -s "$OUT/sample-$a.txt" ] || { echo "sample $a: no output ($(tail -1 "$OUT/sample-$a.log"))" >> "$OUT/sim.md"; continue; }
             { echo "sample $a (${b:-5}s), busiest stack tops:"; awk '/Sort by top of stack/{f=1; next} f && NF {print "  " $0; if (++n >= 25) exit}' "$OUT/sample-$a.txt"; } >> "$OUT/sim.md"
