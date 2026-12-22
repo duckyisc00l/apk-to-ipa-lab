@@ -216,7 +216,10 @@ PY2
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1 && command -v clang > /dev/null; then
     if LX_JAR="$W/app.jar" LX_ASSEMBLE_ONLY=1 "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so > "$W/lx-prep.log" 2>&1; then
       say "lx: translated and assembled on Linux ($(du -sh "$W/lx" | cut -f1) for both iPhone and Simulator)"
-    else say "lx: assembling on Linux failed (the Mac tries again): $(tail -2 "$W/lx-prep.log" | tr '\n' ' ' | cut -c1-300)"; rm -rf "$W/lx"; fi
+    else say "lx: assembling on Linux failed (the Mac tries again): $(tail -2 "$W/lx-prep.log" | tr '\n' ' ' | cut -c1-300)"
+      grep -m4 -E 'error:' "$W/lx-prep.log" | cut -c1-300 | sed 's/^/lx-error: /' | while read -r l; do say "$l"; done
+      grep -E '^lib[^ ]*\.so:|^  note:' "$W/lx/translate.txt" 2>/dev/null | cut -c1-300 | sed 's/^/lx-lib: /' | while read -r l; do say "$l"; done
+      rm -rf "$W/lx"; fi
   fi
 }
 
