@@ -1,8 +1,5 @@
-# Unity 6000.0.28 on the Simulator (Dec 22): after "Device Model" Unity shows "Error: Failed to load Il2CPP." and waits
-# in its modal dialog (libunity+0x717c4c). The code that reports it, and the callers on that thread's stack
-libunity.so str:Failed to load Il2CPP
-libmain.so str:Failed to load Il2CPP
-libgame.so str:Failed to load Il2CPP
-libunity.so 0x7205a8 0x200
-libunity.so 0x71127c 0x200
-libunity.so 0x72be1c 0x200
+# Unity 6000.0.28 on the Simulator (Dec 22): "Error: Failed to load Il2CPP." comes from libunity+0x711260, after
+# f1 = 0x6e7b30(name at 0xd7b22, &path) and f2 = 0x678938(&path) (either false -> the error). What the two check
+libunity.so 0x6e7e30 0x300
+libunity.so 0x678c38 0x300
+libunity.so 0x6e8130 0x300

@@ -27,7 +27,9 @@ def main():
             except Exception:
                 continue
             s = b.split(b"\0")[0]
-            if len(s) >= 4 and all(32 <= c < 127 for c in s):
+            if 1 <= len(s) < 4 and all(32 <= c < 127 for c in s):
+                print(f"  {at:#x}: {s.decode()!r} (short)")
+            elif len(s) >= 4 and all(32 <= c < 127 for c in s):
                 t = s.decode()
                 if t not in seen:
                     seen.append(t)
