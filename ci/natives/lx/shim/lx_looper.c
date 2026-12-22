@@ -187,3 +187,35 @@ static int lxs_ALooper_pollOnce_(int ms, int *ofd, int *oev, void **odata) {
 LXS(int, ALooper_pollAll, int ms, int *ofd, int *oev, void **odata) {
   for (;;) { int r = lxs_ALooper_pollOnce(ms, ofd, oev, odata); if (r != -2) return r; }
 }
+
+// AChoreographer (Android's frame clock, Unreal 4.26+, Swappy, Flutter): a frame callback runs on the thread's ALooper
+// about one display frame after it is posted, with the frame time in CLOCK_MONOTONIC nanoseconds
+struct choreo { struct looper *l; };
+struct fcb { struct looper *l; int r, w; void (*cb)(long, void *); void (*cb64)(int64_t, void *); void *data; };
+static int choreo_fire(int fd, int events, void *data) {
+  (void)events; struct fcb *f = data; char c; (void)!read(fd, &c, 1);
+  struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); int64_t ns = (int64_t)t.tv_sec * 1000000000 + t.tv_nsec;
+  lxs_ALooper_removeFd(f->l, f->r); close(f->r); close(f->w);   // removed here, before the fd number can be reused
+  if (f->cb64) f->cb64(ns, f->data); else if (f->cb) f->cb((long)ns, f->data);
+  free(f); return 1;
+}
+static void choreo_wake(void *p) { struct fcb *f = p; char c = 1; (void)!write(f->w, &c, 1); }
+LXS(struct choreo *, AChoreographer_getInstance, void) {
+  struct looper *l = lxs_ALooper_forThread(); if (!l) return NULL;
+  static __thread struct choreo *me; if (!me) { me = calloc(1, sizeof *me); me->l = l; }
+  return me;
+}
+static void choreo_post(struct choreo *c, void (*cb)(long, void *), void (*cb64)(int64_t, void *), void *data, long ms) {
+  if (!c) return;
+  struct fcb *f = calloc(1, sizeof *f); int p[2]; if (lx_pipe(p, 0x800 | 0x80000)) { free(f); return; }
+  f->l = c->l; f->r = p[0]; f->w = p[1]; f->cb = cb; f->cb64 = cb64; f->data = data;
+  lxs_ALooper_addFd(c->l, f->r, -2, 1, choreo_fire, f);
+  int64_t ns = (ms > 0 ? ms : 0) * 1000000 + 16666667;
+  dispatch_after_f(dispatch_time(DISPATCH_TIME_NOW, ns), dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), f, choreo_wake);
+}
+LXS(void, AChoreographer_postFrameCallback, struct choreo *c, void (*cb)(long, void *), void *data) { choreo_post(c, cb, NULL, data, 0); }
+LXS(void, AChoreographer_postFrameCallbackDelayed, struct choreo *c, void (*cb)(long, void *), void *data, long ms) { choreo_post(c, cb, NULL, data, ms); }
+LXS(void, AChoreographer_postFrameCallback64, struct choreo *c, void (*cb)(int64_t, void *), void *data) { choreo_post(c, NULL, cb, data, 0); }
+LXS(void, AChoreographer_postFrameCallbackDelayed64, struct choreo *c, void (*cb)(int64_t, void *), void *data, uint32_t ms) { choreo_post(c, NULL, cb, data, ms); }
+LXS(void, AChoreographer_registerRefreshRateCallback, struct choreo *c, void *cb, void *data) { (void)c; (void)cb; (void)data; }
+LXS(void, AChoreographer_unregisterRefreshRateCallback, struct choreo *c, void *cb, void *data) { (void)c; (void)cb; (void)data; }

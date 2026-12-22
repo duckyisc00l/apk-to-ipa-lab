@@ -194,6 +194,11 @@ static void lxfs_init(void) {
   snprintf(b, sizeof b, "MemTotal:       %llu kB\nMemFree:        %llu kB\nMemAvailable:   %llu kB\nBuffers:        0 kB\n"
            "Cached:         0 kB\nSwapTotal:      0 kB\nSwapFree:       0 kB\n", mem >> 10, mem >> 12, mem >> 11);
   put("/proc/meminfo", b);
+  // the process's own status: Unreal reads its memory use and thread count from it (a fixed picture is enough)
+  snprintf(b, sizeof b, "Name:\tapp\nUmask:\t0077\nState:\tR (running)\nTgid:\t%d\nPid:\t%d\nPPid:\t1\nTracerPid:\t0\n"
+           "VmPeak:\t4194304 kB\nVmSize:\t4194304 kB\nVmHWM:\t262144 kB\nVmRSS:\t262144 kB\nVmData:\t1048576 kB\n"
+           "VmStk:\t8192 kB\nVmSwap:\t0 kB\nThreads:\t24\n", getpid(), getpid());
+  put("/proc/self/status", b);
   b[0] = 0; strlcat(b, "cpu  100 0 100 1000 0 0 0 0 0 0\n", sizeof b);
   for (int i = 0; i < n; i++) { snprintf(line, sizeof line, "cpu%d 100 0 100 1000 0 0 0 0 0 0\n", i); strlcat(b, line, sizeof b); }
   put("/proc/stat", b);
