@@ -52,6 +52,7 @@ public class SurfaceView extends View {
     @Override void lab$attach(boolean a) { super.lab$attach(a); lab$update(); }
     @Override public void layout(int l, int t, int r, int b) { super.layout(l, t, r, b); lab$update(); }
     private int mSaid;
+    private boolean mCreateOnFrame, mFrameSeen;
     private void lab$update() {
         boolean want = isAttachedToWindow() && getWidth() > 0 && getHeight() > 0;
         int w = mFixed != null ? mFixed[0] : getWidth(), h = mFixed != null ? mFixed[1] : getHeight();
@@ -61,6 +62,10 @@ public class SurfaceView extends View {
                       + ", " + mCallbacks.size() + " callbacks: surface " + (want ? "created" : "not yet"));
         }
         if (want && !mCreated) {
+            // as Android, the surface comes with the next frame after the view is laid out, not inside the layout call:
+            // Unity hands it to its game thread's Handler, which isn't made yet during the first layout (black screen)
+            if (!mCreateOnFrame) { mCreateOnFrame = true; lab.droid.Frames.post(new Runnable() { public void run() { mCreateOnFrame = false; mFrameSeen = true; lab$update(); } }); }
+            if (!mFrameSeen) return;
             mCreated = true; mCreating = true; mW = w; mH = h;
             lab$surfaceCreated();
             for (SurfaceHolder.Callback c : new ArrayList<SurfaceHolder.Callback>(mCallbacks)) c.surfaceCreated(mHolder);
@@ -70,7 +75,7 @@ public class SurfaceView extends View {
             mW = w; mH = h;
             for (SurfaceHolder.Callback c : new ArrayList<SurfaceHolder.Callback>(mCallbacks)) c.surfaceChanged(mHolder, mFormat < 0 ? android.graphics.PixelFormat.RGBA_8888 : mFormat, w, h);
         } else if (!want && mCreated && !isAttachedToWindow()) {
-            mCreated = false;
+            mCreated = false; mFrameSeen = false;
             for (SurfaceHolder.Callback c : new ArrayList<SurfaceHolder.Callback>(mCallbacks)) c.surfaceDestroyed(mHolder);
             lab$surfaceDestroyed();
         }
