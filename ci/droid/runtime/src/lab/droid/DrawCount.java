@@ -31,7 +31,13 @@ public final class DrawCount implements NCanvas {
         if (b.length() > 3000) return;
         b.append(" || ").append(depth).append(':').append(v.getClass().getName().replaceAll(".*\\.", "")).append(' ').append(v.getWidth()).append('x').append(v.getHeight())
          .append(v.getVisibility() == 0 ? "" : " vis" + v.getVisibility())
-         .append(v.getBackground() == null ? "" : " bg " + v.getBackground().getClass().getName().replaceAll(".*\\.", ""));
+         .append(v.getBackground() == null ? "" : " bg " + v.getBackground().getClass().getName().replaceAll(".*\\.", ""))
+         .append(" (").append(v.getClass().getSuperclass() == null ? "" : v.getClass().getSuperclass().getName().replaceAll(".*\\.", ""))
+         .append(v.getId() > 0 ? " id " + Integer.toHexString(v.getId()) : "");
+        android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
+        if (lp != null) { b.append(" lp ").append(lp.width).append('x').append(lp.height);
+            if (lp instanceof android.widget.FrameLayout.LayoutParams) b.append(" g").append(Integer.toHexString(((android.widget.FrameLayout.LayoutParams) lp).gravity)); }
+        b.append(')');
         if (!(v instanceof android.view.ViewGroup) && v.getWidth() > 0 && v.getHeight() > 0) {
             try {
                 android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(v.getWidth(), v.getHeight(), android.graphics.Bitmap.Config.ARGB_8888);
