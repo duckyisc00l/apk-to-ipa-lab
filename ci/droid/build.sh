@@ -31,7 +31,20 @@ jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|war
 robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RVM=/tmp/rvm/robovm-$RVM_VERSION
   [ -d "$RVM" ] || { mkdir -p /tmp/rvm; mget "com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" /tmp/rvm/dist.tgz && tar xzf /tmp/rvm/dist.tgz -C /tmp/rvm && rm -f /tmp/rvm/dist.tgz; }
-  RL="$RVM/lib"
+  RL="$RVM/lib"; rtadd
+}
+rtadd() {   # members Android's Java library has and MobiVM's lacks, added to its classes so native code finds them by name (RtAdd.java)
+  local k t="$W/rtadd" n="$RL/lab-rtadd.txt"; k=$(cat "$HERE/RtAdd.java" $(find "$HERE/rtadd" -name '*.java' | LC_ALL=C sort) | cksum | tr ' ' '-')
+  if [ "$(cat "$n" 2>/dev/null)" != "$k" ]; then
+    asm; rm -rf "$t"; mkdir -p "$t/tool" "$t/add"
+    jc -cp "$ASM" -d "$t/tool" "$HERE/RtAdd.java"; jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$t/add" $(find "$HERE/rtadd" -name '*.java')
+    if java -cp "$ASM:$t/tool" RtAdd "$RL/robovm-rt.jar" "$t/add" > "$t/log" 2>&1; then echo "$k" > "$n"; else say "java library: left as it is"; fi
+    grep -v "^Picked up" "$t/log" | tee -a "$MD" || true
+  fi
+  # compiled copies of these classes from before that (a restored cache) are made again
+  [ -d ~/.robovm/cache ] && [ -f "$n" ] && (cd "$HERE/rtadd" && find . -name 'Lab*.java' | sed 's|^\./||; s|\.java$||') | while read -r c; do
+    find ~/.robovm/cache \( -path "*/$c.class*" -o -path "*/$(dirname "$c")/$(basename "$c" | sed 's/^Lab//').class*" \) ! -newer "$n" -delete 2>/dev/null || true; done
+  return 0
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
