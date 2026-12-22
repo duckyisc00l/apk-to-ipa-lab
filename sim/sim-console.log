@@ -1,0 +1,46 @@
+2026-12-22 04:59:27.826 UEPong[24357:296966] perf: probe on
+2026-12-22 04:59:28.329 UEPong[24357:296966] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-22 04:59:28.443 UEPong[24357:297058] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-22 04:59:28.444 UEPong[24357:297058] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-22 04:59:28.454 UEPong[24357:297058] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1141c960)
+2026-12-22 04:59:28.456 UEPong[24357:297058] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1141c540)
+lx: JNI_OnLoad libUE4.so -> 0x10006
+lx: 2 translated libraries started
+lx: libgnustl_shared.so code at 0x103a6c000, data at 0x10a1a8000
+lx: libUE4.so code at 0x103b70000, data at 0x10a1c4000
+2026-12-22 04:59:28.653 UEPong[24357:296966] droid: start br.com.nfsindustries.Pong density 3.0 screen 2250x1146
+2026-12-22 04:59:28.659 UEPong[24357:296966] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-22 04:59:28.666 UEPong[24357:296966] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-22 04:59:28.918 UEPong[24357:297058] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-22 04:59:28.919 UEPong[24357:297058] netcheck: KeyStore BKS ok (0 entries)
+2026-12-22 04:59:29.073 UEPong[24357:296966] perf: stall 148 ms = app code (taps, posts) 6 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 27 ms (1 views), other 113 ms
+I/lx-jni: native first called: Java_com_epicgames_ue4_GameActivity_nativeIsShippingBuild
+I/lx-jni: native first called: Java_com_epicgames_ue4_GameActivity_nativeSetGlobalActivity
+I/lx-jni: native first called: Java_com_epicgames_ue4_GameActivity_nativeSetWindowInfo
+I/lx-jni: native first called: Java_com_epicgames_ue4_GameActivity_nativeSetAndroidVersionInformation
+I/lx-jni: native first called: Java_com_epicgames_ue4_GameActivity_nativeSetObbInfo
+2026-12-22 04:59:29.103 UEPong[24357:296966] W/PopupManager: You have not specified a View to use as content view for popups. Falling back to the Activity content view. Note that this may not work as expected in multi-screen environments
+2026-12-22 04:59:29.105 UEPong[24357:296966] droid-missing: android.view.Window.takeSurface()
+2026-12-22 04:59:29.148 UEPong[24357:296966] perf: flat views 6, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-22 04:59:29.148 UEPong[24357:296966] perf: stall 75 ms = app code (taps, posts) 32 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (6 views), other 42 ms
+2026-12-22 04:59:29.193 UEPong[24357:296966] perf: first text measure on the main thread 0 ms
+2026-12-22 04:59:29.232 UEPong[24357:297090] perf: warmed the main font in 163 ms (background, from main())
+2026-12-22 04:59:29.289 UEPong[24357:296966] perf: first frame 6440 ms after launch, 1466 ms after main()
+2026-12-22 04:59:29.289 UEPong[24357:296966] perf: stall 140 ms = app code (taps, posts) 45 ms (inflating 2 ms, 1 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 18 ms (25 views), other 75 ms
+2026-12-22 04:59:29.435 UEPong[24357:296966] D/LVLDL: Service Bound
+2026-12-22 04:59:29.469 UEPong[24357:296966] perf: stall 179 ms = app code (taps, posts) 128 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-22 04:59:29.723 UEPong[24357:297058] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+objc[24357]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x117be4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x11590c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-22 04:59:29.973 UEPong[24357:296966] perf: stall 173 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 173 ms
+2026-12-22 04:59:29.973 UEPong[24357:296966] perf: 2 frames, main thread stalls 7 over 16.7 ms, 5 over 50 ms, longest 179.8 ms, runtime work 13 us avg, 13 us max | so far 1 s drawing, 7 stalls, 5 over 50 ms, longest 179.8 ms, work max 13 us
+2026-12-22 04:59:30.047 UEPong[24357:296966] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-22 04:59:30.894 UEPong[24357:297106] perf: warmed 7 view classes in 7 ms (background)
+2026-12-22 04:59:31.052 UEPong[24357:296966] perf: stall 86 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 86 ms
+2026-12-22 04:59:31.175 UEPong[24357:296966] ax: check ok, 2 views hold painted text, 6 elements
+2026-12-22 04:59:32.417 UEPong[24357:297096] perf: main thread busy 727 ms, at: UIControl.$m$initWithFrame$ < UIControl.init < UIControl.<init>:62 < UITextField.<init>:89 < INode$3.run:263 < RunnableAsObjCBlockMarshaler.invoked:136 < UIApplication.main < UIApplication.main:442 < Main.main:105
+2026-12-22 04:59:32.616 UEPong[24357:296966] perf: text input warmed in 922 ms
+2026-12-22 04:59:32.616 UEPong[24357:296966] perf: stall 927 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 927 ms
+2026-12-22 04:59:33.832 UEPong[24357:297090] perf: warmed fallback fonts in 1597 ms (background), each ms: 519 82 10 193 20 21 0 13 9 23 3 8 4 1 2 0 297 0
+2026-12-22 05:00:18.386 UEPong[24357:296966] ax: first ask from accessibility, 3 elements
+2026-12-22 05:00:44.694 UEPong[24357:296966] perf: stall 161 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 161 ms
+2026-12-22 05:01:12.157 UEPong[24357:296966] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
