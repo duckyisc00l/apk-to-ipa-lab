@@ -47,7 +47,7 @@ for arch in arm64 arm64-simulator; do
   T+=(-isysroot "$(xcrun --sdk "$SDK" --show-sdk-path)")
   (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE"/shim/*.c "$HERE"/shim/*.s "$OUT/names/lx_names.c")
   if [ -n "$VK" ]; then
-    case "$arch" in arm64) want='ios-arm64/';; *) want='simulator';; esac
+    case "$arch" in arm64) want='/ios-arm64/';; *) want='/ios-arm64*simulator/';; esac   # not tvOS's or visionOS's
     A=$(find "$MVK/MoltenVK" -name 'libMoltenVK.a' -path "*$want*" | head -1)
     if [ -n "$A" ]; then cp "$A" "$D/libMoltenVK.a"; (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE/vk/on.c" -o vk.o); echo "lx: $arch: Vulkan from ${A#$MVK/}" >> "$OUT/translate.txt"
     else

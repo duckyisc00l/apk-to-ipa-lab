@@ -178,8 +178,10 @@ def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
         if e is None:
             return "pc-relative outside the library"
         body = {"adrp": [f"  adrp x{S}, {e}@PAGE"], "adr": [f"  adrp x{S}, {e}@PAGE", f"  add x{S}, x{S}, {e}@PAGEOFF"],
-                "ldr": [f"  adrp x{S}, {e}@PAGE", f"  ldr {w}{S}, [x{S}, {e}@PAGEOFF]"],
-                "ldrsw": [f"  adrp x{S}, {e}@PAGE", f"  ldrsw x{S}, [x{S}, {e}@PAGEOFF]"]}[mnem]
+                # a literal load only needs its target 4-byte aligned, but ldr's page offset needs it aligned to the
+                # load's size (Unreal 5: "fixup error ... not 8-byte aligned"): add the offset, then load from [x]
+                "ldr": [f"  adrp x{S}, {e}@PAGE", f"  add x{S}, x{S}, {e}@PAGEOFF", f"  ldr {w}{S}, [x{S}]"],
+                "ldrsw": [f"  adrp x{S}, {e}@PAGE", f"  add x{S}, x{S}, {e}@PAGEOFF", f"  ldrsw x{S}, [x{S}]"]}[mnem]
         return [f"{lab}:"] + load + body + done + [f"  b {back}"]
     if mnem in ("adr", "adrp", "ldr", "ldrsw", "prfm") and re.search(r"#?-?0x[0-9a-f]+\s*<|^\S+,\s*(#)?0x[0-9a-f]+$", ops):
         return "pc-relative"
@@ -529,10 +531,11 @@ def main():
                         elif is_adr or op in (0x18, 0x58, 0x98):
                             # out-of-line: compute the address (or load from it) in a stub, then come back
                             dpages.add(tgt - L.rw_floor)
+                            # (a literal needs only 4-byte alignment: add the page offset, then load, see x18_stub)
                             body = ([f"add x{rd}, x{rd}, {lab}@PAGEOFF"] if is_adr else
-                                    [f"ldr w{rd}, [x{rd}, {lab}@PAGEOFF]"] if op == 0x18 else
-                                    [f"ldr x{rd}, [x{rd}, {lab}@PAGEOFF]"] if op == 0x58 else
-                                    [f"ldrsw x{rd}, [x{rd}, {lab}@PAGEOFF]"])
+                                    [f"add x{rd}, x{rd}, {lab}@PAGEOFF", f"ldr w{rd}, [x{rd}]"] if op == 0x18 else
+                                    [f"add x{rd}, x{rd}, {lab}@PAGEOFF", f"ldr x{rd}, [x{rd}]"] if op == 0x58 else
+                                    [f"add x{rd}, x{rd}, {lab}@PAGEOFF", f"ldrsw x{rd}, [x{rd}]"])
                             slab = f"L{L.tag}_lit{len(lit_stubs)}"
                             lit_stubs.append([f"{slab}:", f"  adrp x{rd}, {lab}@PAGE"] + ["  " + b for b in body] + [f"  b {L.tag}_r{pc + 4:x}"])
                             patches[pc] = [f"b {slab}"]
