@@ -153,7 +153,8 @@ jobs:
       - name: The IPA
         if: ${{ inputs.ipa != 'false' }}
         run: |
-          while [ ! -f /tmp/ios-build.rc ]; do sleep 3; done
+          i=0; while [ ! -f /tmp/ios-build.rc ]; do sleep 3; i=$((i+1))
+            [ $((i % 60)) = 0 ] && { echo "$(date -u +%T) still building: $(ps -eo etime,pcpu,rss,args --sort=-pcpu | sed -n 2p | cut -c1-160)"; tail -1 out/robovm-progress-ipa.txt 2>/dev/null; } || true; done
           grep -A999 -E '^Simulator build:' /tmp/ios-build.log | tail -n +2 | tee -a "$GITHUB_STEP_SUMMARY"
           ls out/ipa/*.ipa || { tail -40 out/robovm-ipa.log; exit 1; }
       - uses: actions/upload-artifact@v4
