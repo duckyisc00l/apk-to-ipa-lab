@@ -90,9 +90,14 @@ ads_on() { [ -f "$W/bundle/lab-ads.properties" ]; }
 ads_src() { ads_on && find "$HERE/runtime/ads" "$HERE/runtime/adsapi" -name '*.java' || true; }
 ads_strip() {   # $1 = compiled runtime: drop the stand-ins so the app's own copies run
   ads_on || return 0
-  local f c
+  local f c j l=""
+  for j in "$W/app.jar" "$W/app-own.jar" "$W/app-raw.jar"; do [ -f "$j" ] && { l=$(unzip -Z1 "$j" 2>/dev/null | grep '^com/google/android/gms/ads/' || true); break; }; done
   for f in $(cd "$HERE/runtime/adsapi" && find . -name '*.java'); do
-    c="${f#./}"; c="${c%.java}"; rm -f "$1/$c.class" "$1/$c"\$*.class
+    c="${f#./}"; c="${c%.java}"
+    # an older version of Google's kit lacks some of them (Jump Ball's has VersionInfo elsewhere, and Unity's plugin then
+    # couldn't read MobileAds' methods at all): the stand-in stays
+    [ -n "$l" ] && ! grep -qxF "$c.class" <<< "$l" && continue
+    rm -f "$1/$c.class" "$1/$c"\$*.class
   done
 }
 ads_prep() {   # after step 2: does the app use Google's ads, and with which iPhone ad codes ($ADS)?

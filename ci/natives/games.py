@@ -18,6 +18,9 @@ QUERIES = [("unity", q) for q in ("topic:unity topic:android", "topic:unity3d to
           [("other", q) for q in ("topic:godot topic:android", "topic:godot-game android", "topic:gamemaker android", "topic:defold android", "topic:cocos2d-x topic:android", "topic:cocos2dx android",
                                   "topic:sdl2 topic:android topic:game", "topic:monogame android", "topic:raylib android", "topic:flame-engine", "topic:love2d android", "topic:libgdx topic:android topic:game")]
 
+OTHERS = re.compile(r"\bmod(s|ded|ding|menu)?\b|mod-?menu|un-?official|неофициал|\bport(s)? (of|modular)|vr-?порт|launcher|启动器|loader|frida|cheat|hack|patch|汉化|translat|gacha|hybrid|emulat|emulador|inject|bridge|revival|brotato|plants[- ]vs|slay-the|"
+                    r"modkit|toolkit|toolsbox|extract|explorer|analyzer|decompil|disassembl|rewrite of the original|europa universalis|diabolik|umamusume|仙剑|直装", re.I)
+
 
 def get(url, headers=None, raw=False, tries=3):
     h = dict(UA); h.update(headers or {})
@@ -110,11 +113,20 @@ def main():
         lic = (x.get("license") or {}).get("spdx_id") or "none stated"
         found.append({"repo": x["full_name"], "asset": a["name"], "url": a["browser_download_url"], "mb": round(a["size"] / 1048576, 1), "engine": k, "version": v, "abi": abi, "license": lic, "stars": x["stargazers_count"], "about": (x.get("description") or "")[:100], "downloads": a["download_count"]})
         print(f"{x['full_name']}: {k} {v} {abi} {found[-1]['mb']} MB")
+    # mods, loaders, translations and ports of other people's games are not test games
+    other = [f for f in found if OTHERS.search(" ".join((f["repo"], f["asset"], f["about"])))]; found = [f for f in found if f not in other]
     order = lambda f: (f["abi"] != "arm64", f["engine"].split()[0] not in ("Unity", "Unreal"), f["engine"], f["version"], f["mb"])   # noqa: E731
     found.sort(key=order); json.dump(found, open(os.path.join(OUT, "games.json"), "w"), indent=1)
     with open(os.path.join(OUT, "games.md"), "w") as o:
         o.write(f"# Games whose makers publish the APK themselves on GitHub\n\n{len(found)} found in {looked} projects. The source column goes straight into natives-bench or natives-batch.\n\n| engine | version | 64-bit ARM | MB | source | licence | about |\n|---|---|---|---|---|---|---|\n")
         for f in found: o.write(f"| {f['engine']} | {f['version']} | {'yes' if f['abi'] == 'arm64' else f['abi']} | {f['mb']} | `gh:{f['repo']}:{f['asset']}` | {f['license']} | {f['about'].replace('|', '/')} |\n")
+        o.write("\n## Left out: mods, loaders, translations and ports of other people's games\n\n" + ", ".join(sorted(f["repo"] for f in other)) + "\n")
+    # one small game for each engine and version line, first one with a stated licence: a round of these covers them all
+    best = {}
+    for f in sorted((f for f in found if f["abi"] == "arm64" and not f["engine"].startswith("native")), key=lambda f: (f["license"] in ("none stated", "NOASSERTION"), f["mb"])):
+        best.setdefault((f["engine"].replace(" GameActivity", ""), ".".join(f["version"].split(".")[:2])), f)
+    with open(os.path.join(OUT, "picks.txt"), "w") as o:
+        for (k, v), f in sorted(best.items()): o.write(f"{re.sub(r'[^A-Za-z0-9]+', '', f['repo'].split('/')[1].title())} gh:{f['repo']}:{f['asset']}  # {f['engine']} {f['version']}, {f['mb']} MB, {f['license']}\n")
     print(collections.Counter(f["engine"] for f in found if f["abi"] == "arm64").most_common())
 
 

@@ -1,0 +1,18 @@
+# Test games for the translator, each from its maker's own GitHub release (found by games.py; the full list is on
+# branch r-natives-games). One per engine version line, small ones first. Each line goes into natives-bench or
+# natives-batch as it is:   gh workflow run natives-bench.yml -f apps="$(grep -v '^#' ci/natives/games.txt | sed 's/ *#.*//')"
+Charades          gh:feliarroyo/Charades:charadas_android_v20261202.apk                      # Unity 2021.3 il2cpp, 50 MB, GPL-3.0
+FlashWarriors     gh:sxrnumber16-crypto/flash-warriors:FLASH-WARRIORS-v4.5.apk               # Unity 2022.3 il2cpp, 15 MB, MIT
+Sandwired         gh:patyczak232323/Sandwired:Sandwired-Android-arm64.apk                    # Unity 6000.0 il2cpp, 19 MB, MIT
+CubeRunner        gh:iamakbarJahangir/Cube-Runner-Game:Cube.Runner.Game.apk                  # Unity 6000.1 il2cpp GameActivity, 26 MB
+Velocity          gh:canyetiskin/Velocity-Game:Velocity3.1.0.apk                             # Unity 6000.2 il2cpp GameActivity, 94 MB
+Turfquake         gh:nearbycoder/turfquake:Turfquake-Android-arm64.apk                       # Unity 6000.3 il2cpp GameActivity, 26 MB, MIT
+RommeCup          gh:domezos2024/RommeCupVariety:RommeCupVariety-2.2.2.apk                   # Unity 6000.3 il2cpp, 24 MB, MIT
+DuelChaos         gh:jadelasmar/DuelChaos-Open:DuelChaos_1.0.apk                             # Unity 6000.5 il2cpp GameActivity, 37 MB, MIT
+BeastHunter       gh:minh080705/BeastHunter:BeastHunter-v0.2.0.apk                           # Unity 6000.6 il2cpp GameActivity, 70 MB, MIT
+JewelForge        gh:AhmetSah13/JewelForge:JewelForge-v1.0.0-android-test.apk                # Unity 6000.7 il2cpp GameActivity, 33 MB, MIT
+UEPong            gh:maxmousee/ue_pong:Pong-Android-arm64-es2.apk                            # Unreal 4 (OpenGL ES 2), 26 MB, BSD-3-Clause
+UEUSPSAMatch      gh:JacobStephens2/unreal-uspsa-match:UnrealUSPSAMatch-v1.0.apk             # Unreal 5.7, 124 MB
+HexagonShooter    gh:KasaLahtinen/Hexagon-Shooter:hexagon-shooter-0.1.9-arm64-v8a.apk        # Godot 4, 14 MB, MIT
+Merge2048         gh:Mahiron-hq/2048:2048-Merge-v1.3.1-arm64-v8a.apk                         # Godot 4, 29 MB, Apache-2.0
+EchoesOfTheEngine gh:lya171280-cmd/echoes-of-the-engine:EchoesOfTheEngine.apk                # LOVE, 7 MB

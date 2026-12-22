@@ -84,10 +84,11 @@ F(unsigned, eglGetConfigAttrib, P d, P c, int a, int *v) { R(unsigned, eglGetCon
   if (r && a == EGL_SURFACE_TYPE) *v |= 4; if (r && a == 0x302E) *v = 1; return r; }
 static __thread int err_;   // an error of our own making, asked for once by eglGetError
 F(int, eglGetError, void) { if (err_) { int e = err_; err_ = 0; return e; } R(int, eglGetError, void); return r_ ? r_() : 0x3000; }
+// like ../lx/shim/lx_egl.c on iPhone: asked for OpenGL ES 3.1 or 3.2, it makes a 3.0 context, and the app reads the version it got
 F(P, eglCreateContext, P d, P c, P share, const int *a) { R(P, eglCreateContext, P, P, P, const int *); if (!r_) return NULL; int maj = 1, min = 0;
   for (const int *q = a; q && q[0] != 0x3038; q += 2) { if (q[0] == 0x3098) maj = q[1]; if (q[0] == 0x30FB) min = q[1]; }
-  if (maj > 3 || (maj == 3 && min > 0)) { char m[120]; snprintf(m, sizeof m, "the app asks for OpenGL ES %d.%d; iPhones stop at 3.0", maj, min); lx_log(5, "lx", m); err_ = 0x3009 /* EGL_BAD_MATCH */; return NULL; }
-  return r_(d, c, share, a); }
+  if (maj > 3 || (maj == 3 && min > 0)) { static int said; if (said++ < 3) { char m[120]; snprintf(m, sizeof m, "the app asks for OpenGL ES %d.%d; iPhones stop at 3.0", maj, min); lx_log(4, "lx", m); } }
+  int at[] = { 0x3098, maj >= 3 ? 3 : maj, 0x3038 }; return r_(d, c, share, at); }
 struct surf { P egl; struct lx_window *w; int W, H; struct surf *next; }; static struct surf *surfs; static pthread_mutex_t sm = PTHREAD_MUTEX_INITIALIZER;
 static struct surf *surf_of(P e) { pthread_mutex_lock(&sm); struct surf *s = surfs; while (s && s->egl != e) s = s->next; pthread_mutex_unlock(&sm); return s; }
 F(P, eglCreateWindowSurface, P d, P c, struct lx_window *w, const int *a) { (void)a; R(P, eglCreatePbufferSurface, P, P, const int *); if (!r_ || !w || w->magic != 0x5f776e64) return NULL;

@@ -6,6 +6,12 @@ public class ActivityManager {
     public android.content.pm.ConfigurationInfo getDeviceConfigurationInfo() { return new android.content.pm.ConfigurationInfo(); }
     public static class MemoryInfo implements android.os.Parcelable { public long availMem = 2L << 30, totalMem = 6L << 30, threshold = 256L << 20; public boolean lowMemory; public int describeContents() { return 0; } public void writeToParcel(android.os.Parcel p, int f) { p.lab$put(this); } }
     public static class RunningAppProcessInfo { public static final int IMPORTANCE_FOREGROUND = 100, IMPORTANCE_VISIBLE = 200, IMPORTANCE_BACKGROUND = 400; public String processName; public int pid, uid, importance = IMPORTANCE_FOREGROUND; public String[] pkgList; }
+    /** one figure for each process asked about: this app's own memory (Unreal's memory watcher reads it every few seconds) */
+    public android.os.Debug.MemoryInfo[] getProcessMemoryInfo(int[] pids) {
+        android.os.Debug.MemoryInfo[] r = new android.os.Debug.MemoryInfo[pids == null ? 0 : pids.length];
+        for (int i = 0; i < r.length; i++) { r[i] = new android.os.Debug.MemoryInfo(); android.os.Debug.getMemoryInfo(r[i]); }
+        return r;
+    }
     public static class RunningServiceInfo {}
     public static class RunningTaskInfo { public android.content.ComponentName baseActivity, topActivity; public int id = 1, taskId = 1, numActivities, numRunning; public boolean isRunning = true; public android.content.Intent baseIntent; }
     public static class AppTask {}

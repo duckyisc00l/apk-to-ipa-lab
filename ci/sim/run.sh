@@ -6,7 +6,7 @@
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
 #   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | moving [SECONDS] [LEAST %] (the picture must change: PASS/FAIL) |
 #   keyboard add (the app's keyboard extension, added in Settings) | kbtap X% Y% (a key of that keyboard) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
-#   memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | groupfiles NAME (the app's widget pictures) | # comment
+#   health (the phone check of a HEALTH=1 build) | memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | groupfiles NAME (the app's widget pictures) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
 # sim-sheet.png). Exit 0 only if the app is still running at the end and every step and expect passed.
@@ -310,6 +310,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         uiat) timeout 60 axe describe-ui --point "$(X "$a" "$b"),$(Y "$a" "$b")" --udid "$UDID" > "$OUT/ui-at.json" 2>> "$OUT/input.log" < /dev/null
           echo "uiat $a $b: $(python3 "$HERE/ui.py" labels "$OUT/ui-at.json")" >> "$OUT/sim.md";;
         ui) UI "$OUT/ui-$a.json"; echo "ui $a: $(python3 "$HERE/ui.py" labels "$OUT/ui-$a.json")" >> "$OUT/sim.md";;
+        health)   # the phone check of a HEALTH=1 build (droid/runtime/ios Health.java): asked for by file, as nobody can press the screenshot buttons here
+          HD="$(xcrun simctl get_app_container "$UDID" "$BID" data 2>/dev/null)/Documents"; mkdir -p "$HD"; touch "$HD/lab-health.show"
+          for i in $(seq 1 14); do sleep 1; [ -f "$HD/lab-health.show" ] || break; done; sleep 2; xcrun simctl io "$UDID" screenshot "$OUT/sim-health.png" > /dev/null 2>&1
+          if [ -f "$HD/lab-health.txt" ] && [ ! -f "$HD/lab-health.show" ]; then cp "$HD/lab-health.txt" "$OUT/"; EP=$((EP+1)); echo "health: PASS the phone check answers: $(sed -n '2,20p' "$HD/lab-health.txt" | grep -v '^$' | head -8 | tr '\n' ';')" >> "$OUT/sim.md"
+          else EF=$((EF+1)); echo "health: FAIL no phone check in this app, or it didn't answer" >> "$OUT/sim.md"; fi;;
         moving)   # "moving [SECONDS] [LEAST %]": the picture must change by itself or after the last tap: a game stuck on its logo runs and never crashes
           if WAITFOR pil.done 60 && [ -x "$PREP/pil/bin/python" ]; then MP="$PREP/pil/bin/python"; else MP=python3; fi
           xcrun simctl io "$UDID" screenshot /tmp/mv1.png > /dev/null 2>&1; sleep "${a:-4}"; xcrun simctl io "$UDID" screenshot /tmp/mv2.png > /dev/null 2>&1

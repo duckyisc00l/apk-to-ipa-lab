@@ -78,6 +78,8 @@ final class Health {
         lines.append(String.format(java.util.Locale.US, "%5ds  battery %3.0f%%  heat %-7s  processor %3.0f%%  %3.0f frames/s  room left %d MB\n",
             (now - t0) / 1000, UIDevice.getCurrentDevice().getBatteryLevel() * 100, heatName(h), load, rate, free));
         if (n % 6 == 0) save();
+        File ask = new File(System.getenv("HOME"), "Documents/lab-health.show");   // the Simulator check asks this way (ci/sim/run.sh "health")
+        if (ask.exists()) { ask.delete(); show(); }
     }
     private static float mid(List<Float> l, double at) { if (l.isEmpty()) return 0; List<Float> s = new ArrayList<Float>(l); Collections.sort(s); return s.get((int) Math.min(s.size() - 1, s.size() * at)); }
     static String summary() {

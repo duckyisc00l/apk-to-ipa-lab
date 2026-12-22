@@ -67,8 +67,13 @@ public final class MotionEvent extends InputEvent {
     public final float getTouchMajor() { return 30; }
     public final float getTouchMajor(int i) { return 30; }
     public final float getTouchMinor() { return 30; }
+    public final float getTouchMinor(int i) { return 30; }
     public final float getToolMajor() { return 30; }
+    public final float getToolMajor(int i) { return 30; }
+    public final float getToolMinor() { return 30; }
+    public final float getToolMinor(int i) { return 30; }
     public final float getOrientation() { return 0; }
+    public final float getOrientation(int i) { return 0; }
     public final float getAxisValue(int a) { return a == AXIS_X ? getX() : a == AXIS_Y ? getY() : 0; }
     public final float getAxisValue(int a, int i) { return a == AXIS_X ? getX(i) : a == AXIS_Y ? getY(i) : 0; }
     public final int getPointerCount() { return mCount; }
@@ -89,7 +94,14 @@ public final class MotionEvent extends InputEvent {
     public final float getHistoricalSize(int i, int pos) { return getSize(i); }
     public final float getHistoricalTouchMajor(int pos) { return getTouchMajor(); }
     public final float getHistoricalTouchMajor(int i, int pos) { return getTouchMajor(i); }
+    public final float getHistoricalTouchMinor(int pos) { return getTouchMinor(); }
+    public final float getHistoricalTouchMinor(int i, int pos) { return getTouchMinor(i); }
+    public final float getHistoricalToolMajor(int pos) { return getToolMajor(); }
+    public final float getHistoricalToolMajor(int i, int pos) { return getToolMajor(i); }
+    public final float getHistoricalToolMinor(int pos) { return getToolMinor(); }
+    public final float getHistoricalToolMinor(int i, int pos) { return getToolMinor(i); }
     public final float getHistoricalOrientation(int pos) { return getOrientation(); }
+    public final float getHistoricalOrientation(int i, int pos) { return getOrientation(i); }
     public final void getHistoricalPointerCoords(int i, int pos, PointerCoords out) { getPointerCoords(i, out); }
     public final float getHistoricalX(int pos) { return getX(); }
     public final float getHistoricalY(int pos) { return getY(); }
