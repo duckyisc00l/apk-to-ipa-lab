@@ -144,6 +144,7 @@ public final class HeadlessBackend implements Backend {
     private void runReal(long end) {
         long real0 = System.currentTimeMillis() - now;
         while (true) {
+            if (NativeBench.dead() != null) return;   // the app is gone: straight to the report
             Object[] t; long clock = System.currentTimeMillis() - real0;
             synchronized (this) { t = queue.peek(); if (t != null && (Long) t[0] <= clock) queue.poll(); else t = null; now = Math.max(now, clock); }
             if (t != null) {

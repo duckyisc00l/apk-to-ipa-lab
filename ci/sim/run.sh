@@ -4,7 +4,7 @@
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
 #   area app (X and Y inside the app's own area from then on) | tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
-#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) |
+#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | moving [SECONDS] [LEAST %] (the picture must change: PASS/FAIL) |
 #   keyboard add (the app's keyboard extension, added in Settings) | kbtap X% Y% (a key of that keyboard) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
 #   memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | groupfiles NAME (the app's widget pictures) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
@@ -105,7 +105,7 @@ ALIVE() { pgrep -nx "$EXE" > /dev/null && return 0; sleep 1; pgrep -nx "$EXE" > 
   timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; }
 # an app that is gone is not watched any longer and its input steps are skipped: three of six games quit in their first
 # second (Dec 22) and still took 3 to 5 minutes of the Mac each
-GONE=""; prev=0   # screenshots at 5 s, halfway and at the end
+GONE=""; ENDED=""; prev=0   # screenshots at 5 s, halfway and at the end
 for t in 5 $(( WAIT / 2 )) $WAIT; do
   [ "$t" -gt "$prev" ] || continue
   while [ "$prev" -lt "$t" ]; do n=$(( t - prev < 5 ? t - prev : 5 )); sleep "$n"; prev=$(( prev + n )); ALIVE || { GONE=$prev; break; }; done
@@ -207,7 +207,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
       line="${line%$'\r'}"; cmd="${line%% *}"; arg="${line#"$cmd"}"; arg="${arg# }"
       read -r a b c d <<< "$arg"
       # gone part way, and no later step starts it again: the rest is left out
-      case "$cmd" in tap|swipe|hold|tapon|trytap|type|softtype|key|wait|expect|uiat|ui|sample)
+      case "$cmd" in tap|swipe|hold|tapon|trytap|type|softtype|key|wait|moving|expect|uiat|ui|sample)
         if [ -z "$GONE" ] && ! ALIVE; then GONE=steps; echo "the app is gone (before: $line)" >> "$OUT/sim.md"
           xcrun simctl io "$UDID" screenshot "$OUT/sim-gone.png" > /dev/null 2>&1; fi
         if [ "$GONE" = steps ] && ! grep -qE '^relaunch' "$STEPS"; then echo "the steps from \"$line\" on are skipped" >> "$OUT/sim.md"; SF=$((SF+1)); break; fi;; esac
@@ -302,6 +302,20 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         uiat) timeout 60 axe describe-ui --point "$(X "$a" "$b"),$(Y "$a" "$b")" --udid "$UDID" > "$OUT/ui-at.json" 2>> "$OUT/input.log" < /dev/null
           echo "uiat $a $b: $(python3 "$HERE/ui.py" labels "$OUT/ui-at.json")" >> "$OUT/sim.md";;
         ui) UI "$OUT/ui-$a.json"; echo "ui $a: $(python3 "$HERE/ui.py" labels "$OUT/ui-$a.json")" >> "$OUT/sim.md";;
+        moving)   # "moving [SECONDS] [LEAST %]": the picture must change by itself or after the last tap: a game stuck on its logo runs and never crashes
+          if WAITFOR pil.done 60 && [ -x "$PREP/pil/bin/python" ]; then MP="$PREP/pil/bin/python"; else MP=python3; fi
+          xcrun simctl io "$UDID" screenshot /tmp/mv1.png > /dev/null 2>&1; sleep "${a:-4}"; xcrun simctl io "$UDID" screenshot /tmp/mv2.png > /dev/null 2>&1
+          mv_=$("$MP" - /tmp/mv1.png /tmp/mv2.png <<'PM' 2>/dev/null
+import sys
+from PIL import Image, ImageChops
+a, b = (Image.open(p).convert("L") for p in sys.argv[1:3]); w, h = a.size
+box = (0, int(h * .06), w, h) if h > w else (int(w * .06), 0, w, h)   # without the status bar's clock
+a, b = a.crop(box).resize((200, 200)), b.crop(box).resize((200, 200))
+d = ImageChops.difference(a, b).point(lambda v: 255 if v > 8 else 0); print(f"{d.histogram()[255] / 400:.1f}")
+PM
+)
+          if awk -v m="${mv_:-0}" -v l="${b:-0.3}" 'BEGIN{exit !(m + 0 >= l + 0)}'; then echo "moving: PASS (${mv_}% of the picture changed in ${a:-4} s)" >> "$OUT/sim.md"; EP=$((EP+1))
+          else echo "moving: FAIL (${mv_:-0}% of the picture changed in ${a:-4} s: it stands still)" >> "$OUT/sim.md"; EF=$((EF+1)); fi;;
         expect)   # the text must be in the accessibility tree; retried for up to ~8 s while the screen settles
           hit=1; for i in 1 2 3 4; do UI "$OUT/ui-now.json"; python3 "$HERE/ui.py" has "$OUT/ui-now.json" "$arg" && { hit=0; break; }
             [ $WEB = 1 ] && break; sleep 2; done
@@ -358,8 +372,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     PH "steps done"
     # running right after the steps? (the recording's GIF work below can take minutes and starve a 3D game of CPU:
     # SuperTuxKart was gone by the end of it in batch 26 with no crash report)
-    if timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; then echo "after the steps: still running" >> "$OUT/sim.md"
-    else echo "after the steps: NOT running" >> "$OUT/sim.md"; fi
+    if timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; then ENDED=running; echo "after the steps: still running" >> "$OUT/sim.md"
+    else ENDED=gone; echo "after the steps: NOT running" >> "$OUT/sim.md"; fi
+    # the app has shown what it does: stopped now, because a game drawing on a Mac without a graphics chip takes every
+    # core, and turning the recording into a GIF beside it took 5 minutes (Beltz, Dec 22) instead of seconds
+    [ "$ENDED" = running ] && { xcrun simctl io "$UDID" screenshot "$OUT/sim-end.png" > /dev/null 2>&1; timeout 60 xcrun simctl terminate "$UDID" "$BID" > /dev/null 2>&1; }
     # recording -> frames (AVFoundation, through a small Swift script: no ffmpeg on GitHub's Macs) -> GIF + contact sheet.
     # The full-size .mov is too big to keep (180 MB for a few minutes): a small .mp4 copy is kept instead.
     rm -rf /tmp/simframes; mkdir -p /tmp/simframes
@@ -394,7 +411,7 @@ PY
   fi
   [ "$SF" -gt 0 ] && { echo "## input errors (last lines)" >> "$OUT/sim.md"; tail -8 "$OUT/input.log" >> "$OUT/sim.md" 2>/dev/null; }
 fi
-if timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; then
+if [ "${ENDED:-}" = running ] || { [ -z "${ENDED:-}" ] && timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; }; then
   echo "RESULT: still running after ${WAIT}s" | tee -a "$OUT/sim.md"; ok=0
 else
   echo "RESULT: NOT running after ${WAIT}s (crashed or quit)" | tee -a "$OUT/sim.md"; ok=1

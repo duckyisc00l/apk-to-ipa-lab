@@ -47,9 +47,16 @@ F(int, __android_log_vprint, int p, const char *t, const char *f, va_list a) { c
 F(int, __android_log_print, int p, const char *t, const char *f, ...) { va_list a; va_start(a, f); int n = lxs___android_log_vprint(p, t, f, a); va_end(a); return n; }
 F(int, __android_log_is_loggable, int p, const char *t, int d) { (void)t; (void)d; return p >= 4; }
 F(int, __android_log_set_minimum_priority, int p) { return p; }
-void bench_backtrace(void *fp, void *pc, const char *what);
-static __attribute__((noreturn)) void gone(const char *what) {   // the app would be gone here on a phone too
-  bench_backtrace(__builtin_frame_address(0), NULL, what); fflush(NULL); _exit(134); }
+void bench_backtrace(void *fp, void *pc, const char *what); void *bench_caller(void *fp); const char *bench_where(const void *a, char *o, size_t n);
+// the app would be gone here on a phone too. On another thread than the app's main one, only this thread stops for good,
+// so the bench can still write its report (NativeBench reads bench_dead and ends the run)
+extern int bench_main_tid; char bench_dead[600];
+__attribute__((noreturn)) void bench_stop(int code, const char *why) {
+  fflush(NULL); if (!bench_dead[0]) snprintf(bench_dead, sizeof bench_dead, "%s", why);
+  if (gettid() == bench_main_tid) _exit(code);
+  for (;;) pause(); }
+static __attribute__((noreturn)) void gone(const char *what) {
+  char b[400], m[600]; bench_backtrace(__builtin_frame_address(0), NULL, what); snprintf(m, sizeof m, "%s() called from %s", what, bench_where(bench_caller(__builtin_frame_address(0)), b, sizeof b)); bench_stop(134, m); }
 F(void, abort, void) { fprintf(stderr, "lx: abort() was called\n"); gone("abort"); }
 F(void, __android_log_assert, const char *c, const char *t, const char *f, ...) {
   char b[2048] = ""; if (f) { va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); } else snprintf(b, sizeof b, "Assertion failed: %s", c ? c : "");
@@ -77,6 +84,9 @@ void bench_backtrace(void *fp, void *pc, const char *what) {
   if (!n) { void **f = fp; for (int i = 0; i < 40 && readable(f) && readable(f + 1); i++) { void *lr = f[1]; if (!lr) break; fprintf(stderr, "lx:   from %s\n", bench_where((char *)lr - 4, b, sizeof b)); void **up = f[0]; if (up <= f) break; f = up; } }
   (void)what;
 }
+void *bench_caller(void *fp) {   // the nearest call in an app library up the stack
+  for (void **p = (void **)((uintptr_t)fp & ~7UL); p < (void **)fp + 4096 && readable(p); p++) { uint32_t *v = *p; if (!bench_ours(v) || ((uintptr_t)v & 3) || !readable((void *)(((uintptr_t)v - 4) & ~7UL))) continue;
+    uint32_t i = v[-1]; if ((i & 0xfc000000) == 0x94000000 || (i & 0xfffffc1f) == 0xd63f0000) return v - 1; } return NULL; }
 static struct sigaction old_[65];
 static int touches_us(ucontext_t *u) {
   if (bench_ours((void *)u->uc_mcontext.pc) || bench_ours((void *)u->uc_mcontext.regs[30])) return 1;
@@ -85,12 +95,12 @@ static int touches_us(ucontext_t *u) {
 static struct { void (*h)(int, siginfo_t *, void *); int flags; } app_[65];   // handlers the app's libraries set
 static void on_fault(int s, siginfo_t *i, void *c) {
   ucontext_t *u = c;
-  if (touches_us(u) && app_[s].h && (void *)app_[s].h != (void *)SIG_IGN) { static __thread int in; if (!in) { in = 1; app_[s].h(s, i, c); in = 0; return; } }
+  if (touches_us(u) && app_[s].h && (void *)app_[s].h != (void *)SIG_IGN) { static __thread int in; if (!in) { in = 1; unsigned long long pc = u->uc_mcontext.pc; app_[s].h(s, i, c); in = 0; if (u->uc_mcontext.pc != pc) return; } }   // a handler that moved on (Mono's null checks) goes on
   if (touches_us(u) || !(old_[s].sa_flags & SA_SIGINFO)) {
-    char b[400]; fprintf(stderr, "lx: signal %d at %s, address %p, thread %d\n", s, bench_where((void *)u->uc_mcontext.pc, b, sizeof b), i->si_addr, gettid());
+    char b[400], m[600]; snprintf(m, sizeof m, "signal %d at %s, address %p", s, bench_where((void *)u->uc_mcontext.pc, b, sizeof b), i->si_addr); fprintf(stderr, "lx: %s, thread %d\n", m, gettid());
     for (int r = 0; r < 31; r += 4) { for (int k = r; k < r + 4 && k < 31; k++) fprintf(stderr, " x%d=%llx", k, (unsigned long long)u->uc_mcontext.regs[k]); fprintf(stderr, "\n"); }
     fprintf(stderr, "lx:   called from %s\n", bench_where((void *)(u->uc_mcontext.regs[30] - 4), b, sizeof b));
-    bench_backtrace((void *)u->uc_mcontext.sp, NULL, "signal"); fflush(NULL); _exit(139); }
+    bench_backtrace((void *)u->uc_mcontext.sp, NULL, "signal"); bench_stop(139, m); }
   old_[s].sa_sigaction(s, i, c);
 }
 void lx_fault_install(void) {

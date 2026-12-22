@@ -48,3 +48,5 @@ J(void, run0, jlong p) { struct job *j = (struct job *)(intptr_t)p; j->f(j->ctx)
 uint64_t lxs_missing_c(const char *n) { fprintf(stderr, "lx: call to missing Android function %s\n", n); return 0; }
 JNIEXPORT void JNICALL Java_lab_natives_Lx_fbo0(JNIEnv *e, jclass c, jint fbo) { (void)e; (void)c; (void)fbo; }   // framebuffer 0 is a real one here
 JNIEXPORT jlong JNICALL Java_lab_natives_Lx_frames0(JNIEnv *e, jclass c) { (void)e; (void)c; return 0; }
+extern char bench_dead[];
+J(jstring, dead0) { return bench_dead[0] ? (*e)->NewStringUTF(e, bench_dead) : NULL; }

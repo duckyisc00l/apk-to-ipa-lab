@@ -23,6 +23,10 @@ public final class NativeBench {
     private static native long window0(long w, int width, int height);
     private static native long read0(long w, int[] size, int[] out);
     private static native void run0(long job);
+    private static native String dead0();
+    private static String dead;
+    /** why the app's native code stopped (a crash, abort() or exit()), or null while it runs */
+    static String dead() { if (on && dead == null) { dead = dead0(); if (dead != null) be.log("droid-crash: native code stopped: " + dead); } return dead; }
 
     /** before the app starts, as the iPhone app does it: libraries in, constructors, each JNI_OnLoad */
     static void start(HeadlessBackend b) {
@@ -104,7 +108,7 @@ public final class NativeBench {
     /** for the report: how many frames native code has drawn, and whether the last one shows anything but one colour */
     static String report() {
         if (!on) return null;
-        StringBuilder b = new StringBuilder();
+        StringBuilder b = new StringBuilder(); if (dead() != null) b.append("STOPPED: ").append(dead).append('\n');
         for (Map.Entry<View, Long> e : new ArrayList<Map.Entry<View, Long>>(layers.entrySet())) {
             int[] size = new int[2]; long n = read0(e.getValue(), size, null); int colours = 0;
             if (size[0] > 0) { int[] px = new int[size[0] * size[1]]; read0(e.getValue(), size, px); Set<Integer> s = new HashSet<Integer>(); for (int i = 0; i < px.length && s.size() < 64; i += 97) s.add(px[i]); colours = s.size(); }
