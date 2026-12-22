@@ -41,6 +41,7 @@ tapon Notes
 wait 2
 expect First note from SQLite
 expect 1 note, version 2
+expect REGEXP: 1
 tapon New note
 type Milk and bread
 tapon Add note
