@@ -211,6 +211,21 @@ public class PackageManager {
     public boolean isAutoRevokeWhitelisted(String pkg) { return true; }
     public PackageInfo getPackageArchiveInfo(String archiveFilePath, int flags) { return null; }
     public Intent getLaunchIntentForPackage(String pkg) { if (!Droid.res.pkg.equals(pkg)) return null; Intent i = new Intent(Intent.ACTION_MAIN); i.setClassName(pkg, Res.str(Droid.res.manifest.get("launcher"))); return i; }
+    /** as Android: some filter with the action holds every category the intent names (DEFAULT is only required when
+     *  starting an activity). Without filters (an older converted app) the action alone decides. */
+    static boolean lab$categories(Intent intent, Object filters, String act) {
+        java.util.Set<String> cats = intent.getCategories();
+        if (cats == null || cats.isEmpty() || !(filters instanceof List)) return true;
+        for (Object o : (List<?>) filters) {
+            Map<String, Object> f = Res.map(o);
+            if (!(f.get("actions") instanceof List) || !((List<?>) f.get("actions")).contains(act)) continue;
+            List<?> fc = f.get("categories") instanceof List ? (List<?>) f.get("categories") : java.util.Collections.emptyList();
+            boolean all = true;
+            for (String k : cats) if (!"android.intent.category.DEFAULT".equals(k) && !fc.contains(k)) { all = false; break; }
+            if (all) return true;
+        }
+        return false;
+    }
     /** this app's own components of a kind that take the intent: the one it names, or those whose intent-filter has its action */
     List<ResolveInfo> lab$query(Intent intent, String kind, int flags) {
         List<ResolveInfo> l = new ArrayList<ResolveInfo>();
@@ -222,7 +237,7 @@ public class PackageManager {
             Map<String, Object> c = Res.map(e.getValue());
             if (!kind.equals(Res.str(c.get("kind")))) continue;
             boolean hit = intent.getComponent() != null ? e.getKey().equals(intent.getComponent().getClassName())
-                    : act != null && c.get("actions") instanceof List && ((List<?>) c.get("actions")).contains(act);
+                    : act != null && c.get("actions") instanceof List && ((List<?>) c.get("actions")).contains(act) && lab$categories(intent, c.get("filters"), act);
             if (!hit) continue;
             // a disabled component isn't offered (the manifest's enabled="false", or turned off since), unless asked for
             Integer st = mEnabled.get(e.getKey());

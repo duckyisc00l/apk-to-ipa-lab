@@ -549,7 +549,11 @@ class Builder:
                     c = {"kind": tag, "metaData": cm, "label": el.get(NS_A + "label"), "exported": el.get(NS_A + "exported"), "enabled": el.get(NS_A + "enabled"),
                          "permission": el.get(NS_A + "permission"), "authorities": el.get(NS_A + "authorities"), "process": el.get(NS_A + "process"),
                          "grantUriPermissions": el.get(NS_A + "grantUriPermissions"), "initOrder": el.get(NS_A + "initOrder"), "configChanges": el.get(NS_A + "configChanges"),
-                         "actions": [x.get(NS_A + "name") for f in el.findall("intent-filter") for x in f.findall("action")]}
+                         "actions": [x.get(NS_A + "name") for f in el.findall("intent-filter") for x in f.findall("action")],
+                         # each filter's actions and categories: an intent matches a filter only when the filter has all its
+                         # categories (Unreal asks for MAIN + com.oculus.intent.category.VR to tell a headset build)
+                         "filters": [{"actions": [x.get(NS_A + "name") for x in f.findall("action")], "categories": [x.get(NS_A + "name") for x in f.findall("category")]}
+                                     for f in el.findall("intent-filter")]}
                     components[full(nm)] = {k: v for k, v in c.items() if v not in (None, [], {}) or k in ("kind", "metaData")}
             orient = {"portrait": 1, "landscape": 0, "sensorPortrait": 7, "sensorLandscape": 6, "reverseLandscape": 8, "reversePortrait": 9, "userPortrait": 12, "userLandscape": 11}
             for a in acts.values():
