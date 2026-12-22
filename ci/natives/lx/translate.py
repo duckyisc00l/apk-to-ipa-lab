@@ -177,6 +177,29 @@ class Lib:
         return f"{self.tag}_t+{va}"
 
 
+
+CHUNK = 1 << 20
+
+
+def write_chunks(path, image):
+    """the image as 1 MB files: the assembler maps a whole file for each .incbin, and Unreal's 194 MB of code
+    with a million patches ran out of address space (Dec 22)"""
+    for i in range(0, max(len(image), 1), CHUNK):
+        open(f"{path}.{i // CHUNK}", "wb").write(image[i:i + CHUNK])
+
+
+def incbin(asm, path, image, cur, end):
+    """bytes cur..end of image: a short run inline, a longer one from the 1 MB pieces"""
+    base = os.path.basename(path)
+    while cur < end:
+        if end - cur <= 64:
+            asm.append(".byte " + ",".join(str(b) for b in image[cur:end]))
+            return
+        ce = min(end, (cur // CHUNK + 1) * CHUNK)
+        asm.append(f'.incbin "{base}.{cur // CHUNK}", {cur % CHUNK}, {ce - cur}')
+        cur = ce
+
+
 def mangle(lib, name):
     return "_" + lib.tag + "_" + re.sub(r"[^A-Za-z0-9_]", lambda m: f"${ord(m.group()):02x}", name)
 
@@ -409,7 +432,7 @@ def main():
         for p in e.loads:
             if not p["flags"] & PF_W:
                 img[p["vaddr"]:p["vaddr"] + p["filesz"]] = e.data[p["offset"]:p["offset"] + p["filesz"]]
-        open(bin_t, "wb").write(img)
+        write_chunks(bin_t, img)
         patches = {}     # vaddr -> list of asm lines replacing the 4-byte word there
         dpages = set()   # data page offsets that code reaches with ADRP (each gets a label)
         rets = set()     # code offsets that thread pointer stubs branch back to (each gets a label)
@@ -597,7 +620,7 @@ def main():
         cur = 0
         for pc in sorted(set(patches) | rets):
             if pc > cur:
-                asm.append(f'.incbin "{os.path.basename(bin_t)}", {cur}, {pc - cur}')
+                incbin(asm, bin_t, img, cur, pc)
                 cur = pc
             if pc in rets:
                 asm.append(f"{L.tag}_r{pc:x}:")
@@ -605,7 +628,7 @@ def main():
                 asm += patches[pc]
                 cur = pc + psize.get(pc, 4)
         if cur < len(img):
-            asm.append(f'.incbin "{os.path.basename(bin_t)}", {cur}, {len(img) - cur}')
+            incbin(asm, bin_t, img, cur, len(img))
         asm += [".p2align 2"] + [x for st in late for x in st]
 
         # ---------- data (__DATA) ----------
@@ -624,7 +647,7 @@ def main():
             dimg = dimg[:split]
             L.notes.append(f"{(bss_end - split) >> 20} MB of zeroed data kept out of the app (zero-fill)")
         bin_d = os.path.join(a.out, f"{L.tag}.data.bin")
-        open(bin_d, "wb").write(dimg)
+        write_chunks(bin_d, dimg)
         asm += [f".section {zseg or '__DATA'},__{L.tag}_d", ".p2align 14", f".globl {L.tag}_d", f"{L.tag}_d:"]
         cur, nrel, inside = 0, 0, []
         marks = sorted(set(off - L.rw_floor for off in rel_at) | {p for p in dpages if p < len(dimg)})
@@ -634,7 +657,7 @@ def main():
                     inside.append(o)
                 continue
             if o > cur:
-                asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {o - cur}')
+                incbin(asm, bin_d, dimg, cur, o)
                 cur = o
             if o in dpages:
                 asm.append(f"{L.tag}_dp{o:x}:")
@@ -660,7 +683,7 @@ def main():
             L.notes.append(f"{len(inside)} data labels inside pointers, set from the data start")
         if zseg:   # labels in the zero-filled part: one zero-fill piece from each label to the next, in order
             if cur < len(dimg):
-                asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}')
+                incbin(asm, bin_d, dimg, cur, len(dimg))
             cur = len(dimg)
             cuts = sorted(x for x in dpages if x >= split)
             names = [f"L{L.tag}_bss"] + [f"{L.tag}_dp{x:x}" for x in cuts]
@@ -674,12 +697,12 @@ def main():
             dpages = {x for x in dpages if x < split}
         for p in sorted(x for x in dpages if x >= len(dimg)):   # ADRP to the page just past the end
             if p > cur:
-                asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}') if cur < len(dimg) else None
+                incbin(asm, bin_d, dimg, cur, len(dimg)) if cur < len(dimg) else None
                 asm.append(f".space {p - max(cur, len(dimg))}")
                 cur = p
             asm.append(f"{L.tag}_dp{p:x}:")
         if cur < len(dimg):
-            asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}')
+            incbin(asm, bin_d, dimg, cur, len(dimg))
 
         # ---------- exports, constructors ----------
         inits = []
