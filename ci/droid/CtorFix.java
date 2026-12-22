@@ -2,6 +2,7 @@ import java.io.*;
 import java.util.*;
 import java.util.zip.*;
 import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
 
 /**
  * Puts back the constructors R8 removed. R8 deletes a subclass constructor that only calls its superclass's one with
@@ -125,6 +126,12 @@ public class CtorFix {
             n += e.getValue().size();
         }
         if (toObject > 0) System.out.println("ctorfix: " + toObject + " added constructors call Object() (their superclass is Object, which takes no arguments)");
+        // ART lets code store an object in a field typed as an interface the object's class does not implement (no check
+        // on stores to interface types); R8 drops "implements" of empty marker interfaces, and old Play Games code then
+        // stores games.internal.api.zzo into a zzcbd field (Unreal games, Dec 22). MobiVM checks it and throws
+        // ClassCastException in Games.<clinit>. Give such a class the empty interface it is stored as.
+        int ifx = ifaceFix(files);
+        if (ifx > 0) System.out.println("ctorfix: " + ifx + " classes given the empty interface they are stored as (R8 dropped it, ART does not check)");
         // locals and stack values whose kind dex2jar got wrong (int 0 vs null, one register for two kinds): see TypeFix
         for (Map.Entry<String, byte[]> f : files.entrySet()) {
             if (!f.getKey().endsWith(".class")) continue;
@@ -326,4 +333,60 @@ public class CtorFix {
         return cw.toByteArray();
     }
     static byte[] readAll(InputStream in) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[8192]; int k; while ((k = in.read(b)) > 0) o.write(b, 0, k); return o.toByteArray(); }
+
+    /** see the call: NEW C ... C.<init> straight into a field (or a return) typed as an app interface without methods */
+    static int ifaceFix(Map<String, byte[]> files) {
+        Map<String, ClassNode> nodes = new HashMap<String, ClassNode>();
+        for (Map.Entry<String, byte[]> f : files.entrySet()) {
+            if (!f.getKey().endsWith(".class")) continue;
+            try { ClassNode cn = new ClassNode(); new ClassReader(f.getValue()).accept(cn, ClassReader.SKIP_FRAMES); nodes.put(cn.name, cn); } catch (Throwable t) { }
+        }
+        Set<String> empty = new HashSet<String>();
+        for (ClassNode cn : nodes.values()) if ((cn.access & Opcodes.ACC_INTERFACE) != 0 && emptyIface(cn.name, nodes, 0)) empty.add(cn.name);
+        Map<String, Set<String>> add = new TreeMap<String, Set<String>>();
+        for (ClassNode cn : nodes.values()) for (MethodNode m : cn.methods) {
+            for (AbstractInsnNode in = m.instructions.getFirst(); in != null; in = in.getNext()) {
+                if (in.getOpcode() != Opcodes.INVOKESPECIAL) continue;
+                MethodInsnNode mi = (MethodInsnNode) in;
+                if (!mi.name.equals("<init>") || !nodes.containsKey(mi.owner)) continue;
+                AbstractInsnNode nx = in.getNext();
+                while (nx != null && nx.getOpcode() < 0) nx = nx.getNext();
+                if (nx == null) continue;
+                String want = null;
+                if (nx.getOpcode() == Opcodes.PUTSTATIC || nx.getOpcode() == Opcodes.PUTFIELD) want = ((FieldInsnNode) nx).desc;
+                else if (nx.getOpcode() == Opcodes.ARETURN) want = Type.getReturnType(m.desc).getDescriptor();
+                if (want == null || !want.startsWith("L")) continue;
+                String i = want.substring(1, want.length() - 1);
+                if (!empty.contains(i) || implementsIface(mi.owner, i, nodes, 0)) continue;
+                if ((nodes.get(mi.owner).access & Opcodes.ACC_INTERFACE) != 0) continue;
+                Set<String> s = add.get(mi.owner); if (s == null) add.put(mi.owner, s = new TreeSet<String>()); s.add(i);
+            }
+        }
+        for (Map.Entry<String, Set<String>> e : add.entrySet()) {
+            ClassNode cn = nodes.get(e.getKey());
+            for (String i : e.getValue()) if (!cn.interfaces.contains(i)) cn.interfaces.add(i);
+            ClassWriter cw = new ClassWriter(0);
+            ClassReader cr = new ClassReader(files.get(e.getKey() + ".class"));
+            ClassNode full = new ClassNode(); cr.accept(full, 0);
+            for (String i : e.getValue()) if (!full.interfaces.contains(i)) full.interfaces.add(i);
+            full.accept(cw);
+            files.put(e.getKey() + ".class", cw.toByteArray());
+            System.out.println("ctorfix:   " + e.getKey().replace('/', '.') + " implements " + e.getValue());
+        }
+        return add.size();
+    }
+    static boolean emptyIface(String i, Map<String, ClassNode> nodes, int depth) {
+        ClassNode cn = nodes.get(i);
+        if (cn == null || depth > 20) return false;
+        for (MethodNode m : cn.methods) if ((m.access & Opcodes.ACC_ABSTRACT) != 0) return false;
+        for (String s : cn.interfaces) if (!emptyIface(s, nodes, depth + 1)) return false;
+        return true;
+    }
+    static boolean implementsIface(String c, String i, Map<String, ClassNode> nodes, int depth) {
+        ClassNode cn = nodes.get(c);
+        if (cn == null || depth > 40) return true;   // outside the app: cannot tell, leave it
+        if (c.equals(i)) return true;
+        for (String s : cn.interfaces) if (implementsIface(s, i, nodes, depth + 1)) return true;
+        return cn.superName != null && !cn.superName.equals("java/lang/Object") && implementsIface(cn.superName, i, nodes, depth + 1);
+    }
 }

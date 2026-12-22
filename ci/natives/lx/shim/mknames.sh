@@ -4,7 +4,7 @@
 set -e
 here=$(dirname "$0"); out=$1; mkdir -p "$out"
 {
-  sed -n 's/^LXS([^,]*, *\([A-Za-z0-9_]*\),.*/\1/p; s/^W([^,]*, *\([A-Za-z0-9_]*\),.*/\1/p; s/^STATW(\([A-Za-z0-9_]*\),.*/\1/p; s/^LXD([^,]*, *\([A-Za-z0-9_]*\)).*/\1/p' "$here"/*.c
+  sed -n 's/^LXS([^,]*, *\([A-Za-z0-9_]*\),.*/\1/p; s/^W([^,]*, *\([A-Za-z0-9_]*\),.*/\1/p; s/^STATW(\([A-Za-z0-9_]*\),.*/\1/p; s/^STATP(\([A-Za-z0-9_]*\),.*/\1/p; s/^LXD([^,]*, *\([A-Za-z0-9_]*\)).*/\1/p' "$here"/*.c
   sed -n 's/^LXVAR \([A-Za-z0-9_]*\),.*/\1/p' "$here"/lx_va.s
   grep -v '^#' "$here/gl.txt" | tr ' ' '\n' | sed '/^$/d'
   echo __sF; echo stdin; echo stdout; echo stderr

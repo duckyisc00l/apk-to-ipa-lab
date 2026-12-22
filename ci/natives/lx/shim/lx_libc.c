@@ -59,6 +59,11 @@ void lx_open_miss(const char *p, int e) {
   static atomic_int n; if (!p || atomic_fetch_add(&n, 1) >= 40) return;
   fprintf(stderr, "lx: open %s: %s\n", p, strerror(e));
 }
+// the first paths that stat, access or realpath find missing (engines check a file is there before they load it)
+void lx_stat_miss(const char *what, const char *p, int e) {
+  static atomic_int n; if (!p || atomic_fetch_add(&n, 1) >= 40) return;
+  fprintf(stderr, "lx: %s %s: %s\n", what, p, strerror(e));
+}
 #define OPENFAIL(fd, p) do { if ((fd) == -1) { int e_ = errno; lx_open_miss(p, e_); errno = e_; lx_set_errno(); } } while (0)
 #define W(ret, name, params, args) ret lxs_##name params { ret r = name args; FAILS(r); return r; }
 #define pread64 pread
@@ -149,13 +154,13 @@ LXS(ssize_t, readlink, const char *p, char *b, size_t n) { char t[1024]; ssize_t
 W(int, chdir, (const char *p), (p))
 W(int, chmod, (const char *p, mode_t m), (p, m))
 W(int, fchmod, (int fd, mode_t m), (fd, m))
-LXS(int, access, const char *p, int m) { char t[1024]; int r = access(lx_path(p, t, sizeof t), m); FAILS(r); return r; }
-LXS(int, faccessat, int d, const char *p, int m, int f) { char t[1024]; p = lx_path(p, t, sizeof t); int r = faccessat(d == -100 ? AT_FDCWD : d, p, m, f ? AT_EACCESS : 0); FAILS(r); return r; }
+LXS(int, access, const char *p, int m) { char t[1024]; int r = access(lx_path(p, t, sizeof t), m); if (r) { int e_ = errno; lx_stat_miss("access", p, e_); errno = e_; } FAILS(r); return r; }
+LXS(int, faccessat, int d, const char *p, int m, int f) { char t[1024]; p = lx_path(p, t, sizeof t); int r = faccessat(d == -100 ? AT_FDCWD : d, p, m, f ? AT_EACCESS : 0); if (r) { int e_ = errno; lx_stat_miss("faccessat", p, e_); errno = e_; } FAILS(r); return r; }
 LXS(int, unlinkat, int d, const char *p, int f) { int r = unlinkat(d == -100 ? AT_FDCWD : d, p, (f & 0x200) ? AT_REMOVEDIR : 0); FAILS(r); return r; }
 LXS(int, mkdirat, int d, const char *p, mode_t m) { int r = mkdirat(d == -100 ? AT_FDCWD : d, p, m); FAILS(r); return r; }
 LXS(int, renameat, int a, const char *p, int b, const char *q) { int r = renameat(a == -100 ? AT_FDCWD : a, p, b == -100 ? AT_FDCWD : b, q); FAILS(r); return r; }
 LXS(char *, getcwd, char *b, size_t n) { char *r = getcwd(b, n); if (!r) lx_set_errno(); return r; }
-LXS(char *, realpath, const char *p, char *b) { char *r = (p && (!strncmp(p, "/proc/", 6) || !strncmp(p, "/sys/", 5))) ? (b ? strcpy(b, p) : strdup(p)) : realpath(p, b); if (!r) lx_set_errno(); return r; }
+LXS(char *, realpath, const char *p, char *b) { char *r = (p && (!strncmp(p, "/proc/", 6) || !strncmp(p, "/sys/", 5))) ? (b ? strcpy(b, p) : strdup(p)) : realpath(p, b); if (!r) { int e_ = errno; lx_stat_miss("realpath", p, e_); errno = e_; lx_set_errno(); } return r; }
 
 // ---------- struct stat (bionic arm64: 128 bytes) ----------
 struct lx_stat { uint64_t dev, ino; uint32_t mode, nlink, uid, gid; uint64_t rdev, pad1; int64_t size; int32_t blksize, pad2;
@@ -167,10 +172,12 @@ static void cvt_stat(const struct stat *s, struct lx_stat *o) {
   o->atim = s->st_atimespec; o->mtim = s->st_mtimespec; o->ctim = s->st_ctimespec;
 }
 #define STATW(name, params, call) int lxs_##name params { struct stat s; char t[1024]; (void)t; int r = call; if (r) { lx_set_errno(); return r; } cvt_stat(&s, o); return 0; }
-STATW(stat, (const char *p, struct lx_stat *o), stat(lx_path(p, t, sizeof t), &s))
-STATW(stat64, (const char *p, struct lx_stat *o), stat(lx_path(p, t, sizeof t), &s))
-STATW(lstat, (const char *p, struct lx_stat *o), lstat(lx_path(p, t, sizeof t), &s))
-STATW(lstat64, (const char *p, struct lx_stat *o), lstat(lx_path(p, t, sizeof t), &s))
+#define STATP(name, call) int lxs_##name(const char *p, struct lx_stat *o) { struct stat s; char t[1024]; int r = call; \
+  if (r) { int e_ = errno; lx_stat_miss(#name, p, e_); errno = e_; lx_set_errno(); return r; } cvt_stat(&s, o); return 0; }
+STATP(stat, stat(lx_path(p, t, sizeof t), &s))
+STATP(stat64, stat(lx_path(p, t, sizeof t), &s))
+STATP(lstat, lstat(lx_path(p, t, sizeof t), &s))
+STATP(lstat64, lstat(lx_path(p, t, sizeof t), &s))
 STATW(fstat, (int fd, struct lx_stat *o), fstat(fd, &s))
 STATW(fstat64, (int fd, struct lx_stat *o), fstat(fd, &s))
 STATW(fstatat, (int d, const char *p, struct lx_stat *o, int f), fstatat(d == -100 ? AT_FDCWD : d, lx_path(p, t, sizeof t), &s, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0))

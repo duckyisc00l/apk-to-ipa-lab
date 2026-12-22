@@ -102,6 +102,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         lab$start();
         if (mFinished) return;
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreResumed(this);
+        if (lifeLog()) lab.droid.Droid.log("droid: resume " + getClass().getName());
         onResume(); mResumed = true;
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityResumed(this);
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostResumed(this);
@@ -111,13 +112,18 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         lab.droid.Frames.post(new Runnable() { public void run() {
             if (!mResumed || mFinished || mFocused) return;
             mFocused = true;
+            if (lifeLog()) lab.droid.Droid.log("droid: window focus -> " + getClass().getName());
             lab.droid.Droid.guard("onWindowFocusChanged", new Runnable() { public void run() { onWindowFocusChanged(true); } });
         }});
     }
     private boolean mFocused;
+    /** lifecycle lines in the log for the lab's Simulator runs (LAB_THREADS), where a game's black screen often comes
+     *  down to one missing resume or focus step */
+    static boolean lifeLog() { return System.getenv("LAB_THREADS") != null; }
     private boolean mWasStopped;
     public final void performPause() {
         if (mResumed) {
+            if (lifeLog()) lab.droid.Droid.log("droid: pause " + getClass().getName() + (mFocused ? " (focus off)" : ""));
             if (mFocused) { mFocused = false; onWindowFocusChanged(false); }
             for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPrePaused(this);
             onPause(); mResumed = false;
