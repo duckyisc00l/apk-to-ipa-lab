@@ -1,5 +1,4 @@
 # Unity 6000.0.28 on the Simulator (Dec 22): "Error: Failed to load Il2CPP." comes from libunity+0x711260 when
-# 0x678938 fails: it loads il2cpp with 0x63a110(path, 0) (else -> 0x67b4d0), then looks up il2cpp_* with 0x63a3a0
-libunity.so 0x63a410 0x300
-libunity.so 0x63a6a0 0x300
-libunity.so 0x67b4d0 0x80
+# 0x678938 fails: it loads il2cpp with 0x63a110(path, 0), which calls the loader 0x7914e0(path, flags, &error)
+libunity.so 0x7917e0 0x300
+libunity.so 0x791ae0 0x300
