@@ -1,0 +1,2602 @@
+{
+ "app": {
+  "package": "com.vitorpamplona.amethyst",
+  "label": "Amethyst",
+  "version": "1.22.2",
+  "version_code": "469",
+  "min_sdk": "26",
+  "target_sdk": "37",
+  "name": "Amethyst"
+ },
+ "when": "2026-12-22 08:14 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/51002138910",
+ "commit": "691b4dc88b",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 97.0,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.graphics.Movie.height()",
+   "desc": "()I",
+   "callers": [
+    "no8.W",
+    "quf.b",
+    "quf.getIntrinsicHeight",
+    "wga.a"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.width()",
+   "desc": "()I",
+   "callers": [
+    "no8.W",
+    "quf.b",
+    "quf.getIntrinsicWidth",
+    "wga.a"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.Record.getMetadata()",
+   "desc": "()Landroid/health/connect/datatypes/Metadata;",
+   "callers": [
+    "kxk.f",
+    "kxk.g",
+    "kxk.h",
+    "kxk.i"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.setBluetoothScoOn()",
+   "desc": "(Z)V",
+   "callers": [
+    "rr3.a",
+    "as3.w",
+    "fs0.onReceive",
+    "aq3.d"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.release()",
+   "desc": "()V",
+   "callers": [
+    "jdp.close",
+    "jdp.k",
+    "jwn.close",
+    "nip.n"
+   ]
+  },
+  {
+   "member": "android.media.MediaMuxer.<init>",
+   "desc": "(Ljava/lang/String;I)V",
+   "callers": [
+    "no8.W",
+    "l6r.f",
+    "dvf.c",
+    "btp.d"
+   ]
+  },
+  {
+   "member": "android.media.MediaMuxer.addTrack()",
+   "desc": "(Landroid/media/MediaFormat;)I",
+   "callers": [
+    "ng8.C",
+    "ng8.m0",
+    "no8.c0",
+    "dvf.c"
+   ]
+  },
+  {
+   "member": "android.media.MediaMuxer.release()",
+   "desc": "()V",
+   "callers": [
+    "no8.W",
+    "l6r.f",
+    "dvf.c",
+    "btp.d"
+   ]
+  },
+  {
+   "member": "android.media.MediaMuxer.start()",
+   "desc": "()V",
+   "callers": [
+    "ng8.C",
+    "no8.c0",
+    "dvf.c",
+    "ejr.a"
+   ]
+  },
+  {
+   "member": "android.media.MediaMuxer.stop()",
+   "desc": "()V",
+   "callers": [
+    "no8.W",
+    "l6r.f",
+    "dvf.c",
+    "btp.d"
+   ]
+  },
+  {
+   "member": "android.media.MediaMuxer.writeSampleData()",
+   "desc": "(ILjava/nio/ByteBuffer;Landroid/media/MediaCodec$BufferInfo;)V",
+   "callers": [
+    "ng8.C",
+    "no8.c0",
+    "dvf.a",
+    "w0c.A"
+   ]
+  },
+  {
+   "member": "android.opengl.GLException.<init>",
+   "desc": "(ILjava/lang/String;)V",
+   "callers": [
+    "org.webrtc.EglBase14Impl.createEglContext",
+    "org.webrtc.EglBase14Impl.createSurfaceInternal",
+    "org.webrtc.EglBase14Impl.getEglConfig",
+    "org.webrtc.EglBase14Impl.getEglDisplay"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchGenericMotionEvent()",
+   "desc": "(Landroid/view/MotionEvent;)Z",
+   "callers": [
+    "pl8.run",
+    "tt0.dispatchGenericMotionEvent",
+    "tt0.dispatchHoverEvent",
+    "q21.c"
+   ]
+  },
+  {
+   "member": "android.view.View.getKeepScreenOn()",
+   "desc": "()Z",
+   "callers": [
+    "nja.c",
+    "sk.dispose",
+    "qzc.j",
+    "eij.j"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureParams$Builder.setActions()",
+   "desc": "(Ljava/util/List;)Landroid/app/PictureInPictureParams$Builder;",
+   "callers": [
+    "com.vitorpamplona.amethyst.ui.call.CallActivity.w",
+    "com.vitorpamplona.amethyst.ui.screen.loggedIn.nests.room.activity.NestActivity.v",
+    "cnb.M"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.<init>",
+   "desc": "(Landroid/graphics/drawable/Icon;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Landroid/app/PendingIntent;)V",
+   "callers": [
+    "com.vitorpamplona.amethyst.ui.call.CallActivity.w",
+    "com.vitorpamplona.amethyst.ui.screen.loggedIn.nests.room.activity.NestActivity.v",
+    "cnb.M"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.AcousticEchoCanceler.create()",
+   "desc": "(I)Landroid/media/audiofx/AcousticEchoCanceler;",
+   "callers": [
+    "i93.u",
+    "org.webrtc.audio.WebRtcAudioEffects.enable",
+    "org.webrtc.voiceengine.WebRtcAudioEffects.enable"
+   ]
+  },
+  {
+   "member": "android.media.audiofx.NoiseSuppressor.create()",
+   "desc": "(I)Landroid/media/audiofx/NoiseSuppressor;",
+   "callers": [
+    "i93.u",
+    "org.webrtc.audio.WebRtcAudioEffects.enable",
+    "org.webrtc.voiceengine.WebRtcAudioEffects.enable"
+   ]
+  },
+  {
+   "member": "android.view.DragEvent.getClipDescription()",
+   "desc": "()Landroid/content/ClipDescription;",
+   "callers": [
+    "bvk.W0",
+    "gpp.W0",
+    "g1n.c"
+   ]
+  },
+  {
+   "member": "android.view.View.getClipToOutline()",
+   "desc": "()Z",
+   "callers": [
+    "tcb.R",
+    "tcb.g",
+    "tcb.j"
+   ]
+  },
+  {
+   "member": "android.view.View.getRootSurfaceControl()",
+   "desc": "()Landroid/view/AttachedSurfaceControl;",
+   "callers": [
+    "ejj.w",
+    "r2n.h",
+    "d2h.l"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassification.getIntent()",
+   "desc": "()Landroid/content/Intent;",
+   "callers": [
+    "cfn.f",
+    "o11.onMenuItemClick",
+    "lfj.a"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassification.getLabel()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "p11.a",
+    "lfj.a",
+    "fzn.n"
+   ]
+  },
+  {
+   "member": "android.webkit.RenderProcessGoneDetail.didCrash()",
+   "desc": "()Z",
+   "callers": [
+    "x53.onRenderProcessGone",
+    "nqg.onRenderProcessGone",
+    "zeg.onRenderProcessGone"
+   ]
+  },
+  {
+   "member": "android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "erd.c",
+    "erd.d"
+   ]
+  },
+  {
+   "member": "android.app.Activity.requestDragAndDropPermissions()",
+   "desc": "(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;",
+   "callers": [
+    "dr9.s",
+    "m81.onDragEvent"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.addProgressPoint()",
+   "desc": "(Landroid/app/Notification$ProgressStyle$Point;)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "yvh.a",
+    "xvh.d"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.addProgressSegment()",
+   "desc": "(Landroid/app/Notification$ProgressStyle$Segment;)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "yvh.b",
+    "xvh.e"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureParams$Builder.setSourceRectHint()",
+   "desc": "(Landroid/graphics/Rect;)Landroid/app/PictureInPictureParams$Builder;",
+   "callers": [
+    "cnb.M",
+    "e0.n"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.getActionIntent()",
+   "desc": "()Landroid/app/PendingIntent;",
+   "callers": [
+    "bvp.onMenuItemClick",
+    "kmo.a"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.getTitle()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "p11.a",
+    "fzn.n"
+   ]
+  },
+  {
+   "member": "android.content.Context.sendBroadcast()",
+   "desc": "(Landroid/content/Intent;Ljava/lang/String;Landroid/os/Bundle;)V",
+   "callers": [
+    "dtl.D",
+    "dtl.y"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.duration()",
+   "desc": "()I",
+   "callers": [
+    "no8.W",
+    "quf.draw"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.isOpaque()",
+   "desc": "()Z",
+   "callers": [
+    "quf.getOpacity",
+    "wga.a"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.setTime()",
+   "desc": "(I)Z",
+   "callers": [
+    "no8.W",
+    "quf.draw"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.getTextRunCursor()",
+   "desc": "(Ljava/lang/CharSequence;IIZII)I",
+   "callers": [
+    "p34.b",
+    "p34.x"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.isElegantTextHeight()",
+   "desc": "()Z",
+   "callers": [
+    "ewj.hashCode",
+    "ewj.toString"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.DynamicRangeProfiles.getSupportedProfiles()",
+   "desc": "()Ljava/util/Set;",
+   "callers": [
+    "f5.q",
+    "ni8.a"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.Device$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/Device;",
+   "callers": [
+    "v4.q",
+    "v4.u"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.Energy.getInCalories()",
+   "desc": "()D",
+   "callers": [
+    "wxk.a",
+    "qrq.b"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.Length.getInMeters()",
+   "desc": "()D",
+   "callers": [
+    "dtl.a",
+    "dtl.z"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.Mass.getInGrams()",
+   "desc": "()D",
+   "callers": [
+    "qrq.c",
+    "dtl.b"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.Power.getInWatts()",
+   "desc": "()D",
+   "callers": [
+    "dtl.A",
+    "dtl.d"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.Pressure.getInMillimetersOfMercury()",
+   "desc": "()D",
+   "callers": [
+    "dtl.B",
+    "dtl.e"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.TemperatureDelta.getInCelsius()",
+   "desc": "()D",
+   "callers": [
+    "txk.a",
+    "txk.l"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.Velocity.getInMetersPerSecond()",
+   "desc": "()D",
+   "callers": [
+    "qrq.d",
+    "dtl.g"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.units.Volume.getInLiters()",
+   "desc": "()D",
+   "callers": [
+    "qrq.e",
+    "dtl.h"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.startBluetoothSco()",
+   "desc": "()V",
+   "callers": [
+    "rr3.a",
+    "as3.w"
+   ]
+  },
+  {
+   "member": "android.media.AudioRecordingConfiguration.getAudioDevice()",
+   "desc": "()Landroid/media/AudioDeviceInfo;",
+   "callers": [
+    "org.webrtc.audio.WebRtcAudioRecord.logActiveRecordingConfigs",
+    "org.webrtc.audio.WebRtcAudioRecord.verifyAudioConfig"
+   ]
+  },
+  {
+   "member": "android.media.AudioRecordingConfiguration.getClientAudioSessionId()",
+   "desc": "()I",
+   "callers": [
+    "org.webrtc.audio.WebRtcAudioRecord.logActiveRecordingConfigs",
+    "org.webrtc.audio.WebRtcAudioRecord.verifyAudioConfig"
+   ]
+  },
+  {
+   "member": "android.media.AudioRecordingConfiguration.getClientAudioSource()",
+   "desc": "()I",
+   "callers": [
+    "org.webrtc.audio.WebRtcAudioRecord.logActiveRecordingConfigs",
+    "org.webrtc.audio.WebRtcAudioRecord.verifyAudioConfig"
+   ]
+  },
+  {
+   "member": "android.media.AudioRecordingConfiguration.getClientFormat()",
+   "desc": "()Landroid/media/AudioFormat;",
+   "callers": [
+    "org.webrtc.audio.WebRtcAudioRecord.logActiveRecordingConfigs",
+    "org.webrtc.audio.WebRtcAudioRecord.verifyAudioConfig"
+   ]
+  },
+  {
+   "member": "android.media.AudioRecordingConfiguration.getFormat()",
+   "desc": "()Landroid/media/AudioFormat;",
+   "callers": [
+    "org.webrtc.audio.WebRtcAudioRecord.logActiveRecordingConfigs",
+    "org.webrtc.audio.WebRtcAudioRecord.verifyAudioConfig"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles.getAudioProfiles()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles.getDefaultDurationSeconds()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles.getRecommendedFileFormat()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles.getVideoProfiles()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$AudioProfile.getBitrate()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$AudioProfile.getChannels()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$AudioProfile.getCodec()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$AudioProfile.getMediaType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$AudioProfile.getProfile()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$AudioProfile.getSampleRate()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$VideoProfile.getBitrate()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$VideoProfile.getCodec()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$VideoProfile.getFrameRate()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$VideoProfile.getHeight()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$VideoProfile.getMediaType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$VideoProfile.getProfile()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.EncoderProfiles$VideoProfile.getWidth()",
+   "desc": "()I",
+   "callers": [
+    "hu0.c",
+    "j5.d"
+   ]
+  },
+  {
+   "member": "android.media.ImageWriter.getFormat()",
+   "desc": "()I",
+   "callers": [
+    "qw0.<init>",
+    "qw0.toString"
+   ]
+  },
+  {
+   "member": "android.media.ImageWriter.newInstance()",
+   "desc": "(Landroid/view/Surface;I)Landroid/media/ImageWriter;",
+   "callers": [
+    "z7p.A",
+    "m5c.g"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.detachOutputSurface()",
+   "desc": "()V",
+   "callers": [
+    "ek0.i",
+    "txk.i"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.subscribeToVendorParameters()",
+   "desc": "(Ljava/util/List;)V",
+   "callers": [
+    "rs0.B",
+    "d2h.C"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.unsubscribeFromVendorParameters()",
+   "desc": "(Ljava/util/List;)V",
+   "callers": [
+    "rs0.u",
+    "d2h.s"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.getPropertyString()",
+   "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+   "callers": [
+    "dca.q",
+    "dca.v"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$MediaDrmStateException.getDiagnosticInfo()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "uf7.k",
+    "z1f.d"
+   ]
+  },
+  {
+   "member": "android.media.MediaMuxer.setOrientationHint()",
+   "desc": "(I)V",
+   "callers": [
+    "dvf.c",
+    "btp.d"
+   ]
+  },
+  {
+   "member": "android.media.projection.MediaProjection.createVirtualDisplay()",
+   "desc": "(Ljava/lang/String;IIIILandroid/view/Surface;Landroid/hardware/display/VirtualDisplay$Callback;Landroid/os/Handler;)Landroid/hardware/display/VirtualDisplay;",
+   "callers": [
+    "q9n.b",
+    "org.webrtc.ScreenCapturerAndroid.createVirtualDisplay"
+   ]
+  },
+  {
+   "member": "android.media.projection.MediaProjection.registerCallback()",
+   "desc": "(Landroid/media/projection/MediaProjection$Callback;Landroid/os/Handler;)V",
+   "callers": [
+    "q9n.startCapture",
+    "org.webrtc.ScreenCapturerAndroid.startCapture"
+   ]
+  },
+  {
+   "member": "android.media.projection.MediaProjection.stop()",
+   "desc": "()V",
+   "callers": [
+    "o0k.run",
+    "org.webrtc.ScreenCapturerAndroid$1.run"
+   ]
+  },
+  {
+   "member": "android.media.projection.MediaProjection.unregisterCallback()",
+   "desc": "(Landroid/media/projection/MediaProjection$Callback;)V",
+   "callers": [
+    "o0k.run",
+    "org.webrtc.ScreenCapturerAndroid$1.run"
+   ]
+  },
+  {
+   "member": "android.media.projection.MediaProjectionManager.getMediaProjection()",
+   "desc": "(ILandroid/content/Intent;)Landroid/media/projection/MediaProjection;",
+   "callers": [
+    "q9n.startCapture",
+    "org.webrtc.ScreenCapturerAndroid.startCapture"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.create()",
+   "desc": "(Ljava/lang/String;I)Landroid/os/SharedMemory;",
+   "callers": [
+    "dw1.e",
+    "dw1.p"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.mapReadOnly()",
+   "desc": "()Ljava/nio/ByteBuffer;",
+   "callers": [
+    "dw1.q",
+    "dw1.t"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.mapReadWrite()",
+   "desc": "()Ljava/nio/ByteBuffer;",
+   "callers": [
+    "dw1.i",
+    "dw1.u"
+   ]
+  },
+  {
+   "member": "android.os.SharedMemory.setProtect()",
+   "desc": "(I)Z",
+   "callers": [
+    "dw1.k",
+    "dw1.r"
+   ]
+  },
+  {
+   "member": "android.view.KeyEvent.getKeyData()",
+   "desc": "(Landroid/view/KeyCharacterMap$KeyData;)Z",
+   "callers": [
+    "bbf.g",
+    "bbf.h"
+   ]
+  },
+  {
+   "member": "android.view.ScrollCaptureSession.getSurface()",
+   "desc": "()Landroid/view/Surface;",
+   "callers": [
+    "xg2.C",
+    "xg2.o"
+   ]
+  },
+  {
+   "member": "android.view.View.startActionMode()",
+   "desc": "(Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;",
+   "callers": [
+    "n.run",
+    "y9.w"
+   ]
+  },
+  {
+   "member": "android.view.ViewParent.onDescendantInvalidated()",
+   "desc": "(Landroid/view/View;Landroid/view/View;)V",
+   "callers": [
+    "ncb.d",
+    "tjh.P1"
+   ]
+  },
+  {
+   "member": "android.view.ViewStructure.setAutofillId()",
+   "desc": "(Landroid/view/autofill/AutofillId;I)V",
+   "callers": [
+    "aob.a0",
+    "tt0.A"
+   ]
+  },
+  {
+   "member": "android.view.ViewTreeObserver.registerFrameCommitCallback()",
+   "desc": "(Ljava/lang/Runnable;)V",
+   "callers": [
+    "qxe.q",
+    "ks0.s"
+   ]
+  },
+  {
+   "member": "android.view.Window.getColorMode()",
+   "desc": "()I",
+   "callers": [
+    "mkb.d",
+    "ge1.c"
+   ]
+  },
+  {
+   "member": "android.view.WindowManager$LayoutParams.setBlurBehindRadius()",
+   "desc": "(I)V",
+   "callers": [
+    "xsj.a",
+    "yq7.b"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.DeleteGesture.getDeletionArea()",
+   "desc": "()Landroid/graphics/RectF;",
+   "callers": [
+    "mib.f",
+    "ll8.g"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.DeleteGesture.getGranularity()",
+   "desc": "()I",
+   "callers": [
+    "mib.a",
+    "ll8.b"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.DeleteRangeGesture.getDeletionStartArea()",
+   "desc": "()Landroid/graphics/RectF;",
+   "callers": [
+    "ll8.h",
+    "ll8.z"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.DeleteRangeGesture.getGranularity()",
+   "desc": "()I",
+   "callers": [
+    "ll8.c",
+    "ll8.u"
+   ]
+  },
+  {
+   "member": "android.view.inputmethod.InputMethodManager.startStylusHandwriting()",
+   "desc": "(Landroid/view/View;)V",
+   "callers": [
+    "f5.D",
+    "f5.u"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassification.getText()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "cfn.f",
+    "o11.onMenuItemClick"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassificationManager.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "m81.getTextClassifier",
+    "p91.getTextClassifier"
+   ]
+  },
+  {
+   "member": "android.widget.EditText.onTextContextMenuItem()",
+   "desc": "(I)Z",
+   "callers": [
+    "m81.onTextContextMenuItem",
+    "rkl.onTextContextMenuItem"
+   ]
+  },
+  {
+   "member": "android.widget.Magnifier.<init>",
+   "desc": "(Landroid/view/View;)V",
+   "callers": [
+    "xej.b",
+    "vej.b"
+   ]
+  },
+  {
+   "member": "android.widget.Magnifier.show()",
+   "desc": "(FF)V",
+   "callers": [
+    "uej.a",
+    "wej.a"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "m81.getTextClassifier",
+    "p91.getTextClassifier"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setTextClassifier()",
+   "desc": "(Landroid/view/textclassifier/TextClassifier;)V",
+   "callers": [
+    "m81.setTextClassifier",
+    "p91.setTextClassifier"
+   ]
+  },
+  {
+   "member": "android.window.SurfaceSyncGroup.<init>",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "ejj.w",
+    "r2n.h"
+   ]
+  },
+  {
+   "member": "android.window.SurfaceSyncGroup.add()",
+   "desc": "(Landroid/view/AttachedSurfaceControl;Ljava/lang/Runnable;)Z",
+   "callers": [
+    "ejj.w",
+    "r2n.h"
+   ]
+  },
+  {
+   "member": "android.window.SurfaceSyncGroup.markSyncReady()",
+   "desc": "()V",
+   "callers": [
+    "aug.w",
+    "r2n.h"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onMultiWindowModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "nj5.onMultiWindowModeChanged"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onPictureInPictureModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "nj5.onPictureInPictureModeChanged"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onPictureInPictureUiStateChanged()",
+   "desc": "(Landroid/app/PictureInPictureUiState;)V",
+   "callers": [
+    "nj5.onPictureInPictureUiStateChanged"
+   ]
+  },
+  {
+   "member": "android.app.ActivityManager$TaskDescription$Builder.setIcon()",
+   "desc": "(Landroid/graphics/drawable/Icon;)Landroid/app/ActivityManager$TaskDescription$Builder;",
+   "callers": [
+    "dr0.f"
+   ]
+  },
+  {
+   "member": "android.app.ActivityOptions.makeLaunchIntoPip()",
+   "desc": "(Landroid/app/PictureInPictureParams;)Landroid/app/ActivityOptions;",
+   "callers": [
+    "mmd.c"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getReason()",
+   "desc": "()I",
+   "callers": [
+    "g5.b"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getTimestamp()",
+   "desc": "()J",
+   "callers": [
+    "g5.c"
+   ]
+  },
+  {
+   "member": "android.app.BroadcastOptions.makeBasic()",
+   "desc": "()Landroid/app/BroadcastOptions;",
+   "callers": [
+    "dtl.i"
+   ]
+  },
+  {
+   "member": "android.app.BroadcastOptions.setShareIdentityEnabled()",
+   "desc": "(Z)Landroid/app/BroadcastOptions;",
+   "callers": [
+    "dtl.j"
+   ]
+  },
+  {
+   "member": "android.app.BroadcastOptions.toBundle()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "dtl.s"
+   ]
+  },
+  {
+   "member": "android.app.Instrumentation.getContext()",
+   "desc": "()Landroid/content/Context;",
+   "callers": [
+    "nu0.b"
+   ]
+  },
+  {
+   "member": "android.app.Notification.getLocusId()",
+   "desc": "()Landroid/content/LocusId;",
+   "callers": [
+    "zc1.m"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Action.getEmphasisHint()",
+   "desc": "()I",
+   "callers": [
+    "ruh.a"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Action.getStyleHint()",
+   "desc": "()I",
+   "callers": [
+    "ruh.b"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Action$Builder.setEmphasisHint()",
+   "desc": "(I)Landroid/app/Notification$Action$Builder;",
+   "callers": [
+    "vt0.a"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Action$Builder.setStyleHint()",
+   "desc": "(I)Landroid/app/Notification$Action$Builder;",
+   "callers": [
+    "vt0.d"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Builder.setLocusId()",
+   "desc": "(Landroid/content/LocusId;)Landroid/app/Notification$Builder;",
+   "callers": [
+    "zc1.H"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Builder.setShortCriticalText()",
+   "desc": "(Ljava/lang/String;)Landroid/app/Notification$Builder;",
+   "callers": [
+    "k5.e"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Metric.<init>",
+   "desc": "(Landroid/app/Notification$Metric$MetricValue;Ljava/lang/CharSequence;I)V",
+   "callers": [
+    "vvh.b"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Metric$FixedFloat.<init>",
+   "desc": "(FLjava/lang/CharSequence;II)V",
+   "callers": [
+    "vvh.c"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Metric$FixedInt.<init>",
+   "desc": "(ILjava/lang/CharSequence;)V",
+   "callers": [
+    "vvh.c"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Metric$FixedText.<init>",
+   "desc": "(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V",
+   "callers": [
+    "vvh.c"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Metric$TimeDifference.forStopwatch()",
+   "desc": "(JI)Landroid/app/Notification$Metric$TimeDifference;",
+   "callers": [
+    "vvh.c"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Metric$TimeDifference.forTimer()",
+   "desc": "(JI)Landroid/app/Notification$Metric$TimeDifference;",
+   "callers": [
+    "vvh.c"
+   ]
+  },
+  {
+   "member": "android.app.Notification$MetricStyle.addMetric()",
+   "desc": "(Landroid/app/Notification$Metric;)Landroid/app/Notification$MetricStyle;",
+   "callers": [
+    "vvh.d"
+   ]
+  },
+  {
+   "member": "android.app.Notification$MetricStyle.setCriticalMetric()",
+   "desc": "(I)Landroid/app/Notification$MetricStyle;",
+   "callers": [
+    "vvh.d"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.setProgress()",
+   "desc": "(I)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "xvh.a"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.setProgressEndIcon()",
+   "desc": "(Landroid/graphics/drawable/Icon;)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "xvh.b"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.setProgressIndeterminate()",
+   "desc": "(Z)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "xvh.c"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.setProgressStartIcon()",
+   "desc": "(Landroid/graphics/drawable/Icon;)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "xvh.f"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.setProgressTrackerIcon()",
+   "desc": "(Landroid/graphics/drawable/Icon;)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "xvh.g"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle.setStyledByProgress()",
+   "desc": "(Z)Landroid/app/Notification$ProgressStyle;",
+   "callers": [
+    "xvh.h"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Point.<init>",
+   "desc": "(I)V",
+   "callers": [
+    "xvh.i"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Point.setColor()",
+   "desc": "(I)Landroid/app/Notification$ProgressStyle$Point;",
+   "callers": [
+    "xvh.i"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Point.setId()",
+   "desc": "(I)Landroid/app/Notification$ProgressStyle$Point;",
+   "callers": [
+    "xvh.i"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Point.setSemanticStyle()",
+   "desc": "(I)Landroid/app/Notification$ProgressStyle$Point;",
+   "callers": [
+    "yvh.c"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Segment.<init>",
+   "desc": "(I)V",
+   "callers": [
+    "xvh.j"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Segment.setColor()",
+   "desc": "(I)Landroid/app/Notification$ProgressStyle$Segment;",
+   "callers": [
+    "xvh.j"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Segment.setId()",
+   "desc": "(I)Landroid/app/Notification$ProgressStyle$Segment;",
+   "callers": [
+    "xvh.j"
+   ]
+  },
+  {
+   "member": "android.app.Notification$ProgressStyle$Segment.setSemanticStyle()",
+   "desc": "(I)Landroid/app/Notification$ProgressStyle$Segment;",
+   "callers": [
+    "yvh.d"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureParams$Builder.setAutoEnterEnabled()",
+   "desc": "(Z)Landroid/app/PictureInPictureParams$Builder;",
+   "callers": [
+    "d2h.p"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureUiState.isStashed()",
+   "desc": "()Z",
+   "callers": [
+    "nj5.onPictureInPictureUiStateChanged"
+   ]
+  },
+  {
+   "member": "android.app.PictureInPictureUiState.isTransitioningToPip()",
+   "desc": "()Z",
+   "callers": [
+    "rv3.t"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.getIcon()",
+   "desc": "()Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "kfj.b"
+   ]
+  },
+  {
+   "member": "android.app.RemoteAction.shouldShowIcon()",
+   "desc": "()Z",
+   "callers": [
+    "ffj.v"
+   ]
+  },
+  {
+   "member": "android.app.job.JobInfo$Builder.setTraceTag()",
+   "desc": "(Ljava/lang/String;)Landroid/app/job/JobInfo$Builder;",
+   "callers": [
+    "txk.h"
+   ]
+  },
+  {
+   "member": "android.content.ClipDescription.<init>",
+   "desc": "(Landroid/content/ClipDescription;)V",
+   "callers": [
+    "qk0.l"
+   ]
+  },
+  {
+   "member": "android.content.ClipDescription.setExtras()",
+   "desc": "(Landroid/os/PersistableBundle;)V",
+   "callers": [
+    "rf.w"
+   ]
+  },
+  {
+   "member": "android.content.ContentResolver.openTypedAssetFile()",
+   "desc": "(Landroid/net/Uri;Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/content/res/AssetFileDescriptor;",
+   "callers": [
+    "p34.c"
+   ]
+  },
+  {
+   "member": "android.content.Context.revokeUriPermission()",
+   "desc": "(Ljava/lang/String;Landroid/net/Uri;I)V",
+   "callers": [
+    "q9c.Z"
+   ]
+  },
+  {
+   "member": "android.content.Intent.createChooser()",
+   "desc": "(Landroid/content/Intent;Ljava/lang/CharSequence;Landroid/content/IntentSender;)Landroid/content/Intent;",
+   "callers": [
+    "mup.b"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.asShared()",
+   "desc": "()Landroid/graphics/Bitmap;",
+   "callers": [
+    "xg2.d"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.createBitmap()",
+   "desc": "(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;",
+   "callers": [
+    "ew1.f"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.hasGainmap()",
+   "desc": "()Z",
+   "callers": [
+    "mib.w"
+   ]
+  },
+  {
+   "member": "android.graphics.BitmapRegionDecoder.decodeRegion()",
+   "desc": "(Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;",
+   "callers": [
+    "xd0.w"
+   ]
+  },
+  {
+   "member": "android.graphics.BitmapRegionDecoder.newInstance()",
+   "desc": "(Ljava/io/InputStream;)Landroid/graphics/BitmapRegionDecoder;",
+   "callers": [
+    "rs0.e"
+   ]
+  },
+  {
+   "member": "android.graphics.BitmapRegionDecoder.newInstance()",
+   "desc": "(Ljava/io/InputStream;Z)Landroid/graphics/BitmapRegionDecoder;",
+   "callers": [
+    "xd0.w"
+   ]
+  },
+  {
+   "member": "android.graphics.BitmapRegionDecoder.recycle()",
+   "desc": "()V",
+   "callers": [
+    "xd0.w"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawBitmap()",
+   "desc": "([IIIIIIIZLandroid/graphics/Paint;)V",
+   "callers": [
+    "pmp.drawBitmap"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawColor()",
+   "desc": "(JLandroid/graphics/BlendMode;)V",
+   "callers": [
+    "p34.n"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawDoubleRoundRect()",
+   "desc": "(Landroid/graphics/RectF;[FLandroid/graphics/RectF;[FLandroid/graphics/Paint;)V",
+   "callers": [
+    "p34.p"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawGlyphs()",
+   "desc": "([II[FIILandroid/graphics/fonts/Font;Landroid/graphics/Paint;)V",
+   "callers": [
+    "xg2.u"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawPatch()",
+   "desc": "(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V",
+   "callers": [
+    "xg2.s"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawPatch()",
+   "desc": "(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V",
+   "callers": [
+    "xg2.t"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawPosText()",
+   "desc": "([CII[FLandroid/graphics/Paint;)V",
+   "callers": [
+    "pmp.drawPosText"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawTextOnPath()",
+   "desc": "([CIILandroid/graphics/Path;FFLandroid/graphics/Paint;)V",
+   "callers": [
+    "pmp.drawTextOnPath"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.drawTextRun()",
+   "desc": "(Landroid/graphics/text/MeasuredText;IIIIFFZLandroid/graphics/Paint;)V",
+   "callers": [
+    "p34.r"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.getDrawFilter()",
+   "desc": "()Landroid/graphics/DrawFilter;",
+   "callers": [
+    "pmp.getDrawFilter"
+   ]
+  },
+  {
+   "member": "android.graphics.Canvas.quickReject()",
+   "desc": "(Landroid/graphics/Path;)Z",
+   "callers": [
+    "g5.x"
+   ]
+  },
+  {
+   "member": "android.graphics.ColorMatrixColorFilter.getColorMatrix()",
+   "desc": "(Landroid/graphics/ColorMatrix;)V",
+   "callers": [
+    "sc5.a"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.decodeByteArray()",
+   "desc": "([BII)Landroid/graphics/Movie;",
+   "callers": [
+    "no8.W"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.decodeStream()",
+   "desc": "(Ljava/io/InputStream;)Landroid/graphics/Movie;",
+   "callers": [
+    "wga.a"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.draw()",
+   "desc": "(Landroid/graphics/Canvas;FF)V",
+   "callers": [
+    "no8.W"
+   ]
+  },
+  {
+   "member": "android.graphics.Movie.draw()",
+   "desc": "(Landroid/graphics/Canvas;FFLandroid/graphics/Paint;)V",
+   "callers": [
+    "quf.a"
+   ]
+  },
+  {
+   "member": "android.graphics.RenderNode.setRenderEffect()",
+   "desc": "(Landroid/graphics/RenderEffect;)Z",
+   "callers": [
+    "d2h.r"
+   ]
+  },
+  {
+   "member": "android.graphics.SweepGradient.<init>",
+   "desc": "(FF[J[F)V",
+   "callers": [
+    "p34.g"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.AnimatedImageDrawable.setRepeatCount()",
+   "desc": "(I)V",
+   "callers": [
+    "c5.q"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "i5.c"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "j61.w"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "j61.H"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "k3c.A0"
+   ]
+  },
+  {
+   "member": "android.graphics.fonts.FontVariationAxis.getTag()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "k91.a"
+   ]
+  },
+  {
+   "member": "android.graphics.pdf.PdfRenderer.<init>",
+   "desc": "(Landroid/os/ParcelFileDescriptor;)V",
+   "callers": [
+    "p4j.<init>"
+   ]
+  },
+  {
+   "member": "android.graphics.pdf.PdfRenderer.getPageCount()",
+   "desc": "()I",
+   "callers": [
+    "p4j.<init>"
+   ]
+  },
+  {
+   "member": "android.graphics.pdf.PdfRenderer.openPage()",
+   "desc": "(I)Landroid/graphics/pdf/PdfRenderer$Page;",
+   "callers": [
+    "p4j.a"
+   ]
+  },
+  {
+   "member": "android.graphics.pdf.PdfRenderer$Page.getHeight()",
+   "desc": "()I",
+   "callers": [
+    "p4j.a"
+   ]
+  },
+  {
+   "member": "android.graphics.pdf.PdfRenderer$Page.getWidth()",
+   "desc": "()I",
+   "callers": [
+    "p4j.a"
+   ]
+  },
+  {
+   "member": "android.graphics.pdf.PdfRenderer$Page.render()",
+   "desc": "(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Matrix;I)V",
+   "callers": [
+    "p4j.a"
+   ]
+  },
+  {
+   "member": "android.graphics.text.PositionedGlyphs.getFont()",
+   "desc": "(I)Landroid/graphics/fonts/Font;",
+   "callers": [
+    "d2h.h"
+   ]
+  },
+  {
+   "member": "android.graphics.text.PositionedGlyphs.glyphCount()",
+   "desc": "()I",
+   "callers": [
+    "d2h.a"
+   ]
+  },
+  {
+   "member": "android.graphics.text.TextRunShaper.shapeTextRun()",
+   "desc": "(Ljava/lang/CharSequence;IIIIFFZLandroid/graphics/Paint;)Landroid/graphics/text/PositionedGlyphs;",
+   "callers": [
+    "d2h.i"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt.authenticate()",
+   "desc": "(Landroid/hardware/biometrics/BiometricPrompt$CryptoObject;Landroid/os/CancellationSignal;Ljava/util/concurrent/Executor;Landroid/hardware/biometrics/BiometricPrompt$AuthenticationCallback;)V",
+   "callers": [
+    "cf2.a"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt.authenticate()",
+   "desc": "(Landroid/os/CancellationSignal;Ljava/util/concurrent/Executor;Landroid/hardware/biometrics/BiometricPrompt$AuthenticationCallback;)V",
+   "callers": [
+    "cf2.b"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$AuthenticationResult.getAuthenticationType()",
+   "desc": "()I",
+   "callers": [
+    "i5.e"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$AuthenticationResult.getCryptoObject()",
+   "desc": "()Landroid/hardware/biometrics/BiometricPrompt$CryptoObject;",
+   "callers": [
+    "j61.m"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.<init>",
+   "desc": "(Landroid/content/Context;)V",
+   "callers": [
+    "cf2.d"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.build()",
+   "desc": "()Landroid/hardware/biometrics/BiometricPrompt;",
+   "callers": [
+    "cf2.c"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.setAllowedAuthenticators()",
+   "desc": "(I)Landroid/hardware/biometrics/BiometricPrompt$Builder;",
+   "callers": [
+    "ef2.a"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.setConfirmationRequired()",
+   "desc": "(Z)Landroid/hardware/biometrics/BiometricPrompt$Builder;",
+   "callers": [
+    "df2.a"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.setDeviceCredentialAllowed()",
+   "desc": "(Z)Landroid/hardware/biometrics/BiometricPrompt$Builder;",
+   "callers": [
+    "df2.b"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.setNegativeButton()",
+   "desc": "(Ljava/lang/CharSequence;Ljava/util/concurrent/Executor;Landroid/content/DialogInterface$OnClickListener;)Landroid/hardware/biometrics/BiometricPrompt$Builder;",
+   "callers": [
+    "cf2.e"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.setSubtitle()",
+   "desc": "(Ljava/lang/CharSequence;)Landroid/hardware/biometrics/BiometricPrompt$Builder;",
+   "callers": [
+    "cf2.f"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$Builder.setTitle()",
+   "desc": "(Ljava/lang/CharSequence;)Landroid/hardware/biometrics/BiometricPrompt$Builder;",
+   "callers": [
+    "cf2.g"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(Landroid/security/identity/IdentityCredential;)V",
+   "callers": [
+    "i5.a"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(Landroid/security/identity/PresentationSession;)V",
+   "callers": [
+    "j5.b"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(Ljava/security/Signature;)V",
+   "callers": [
+    "j61.c"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(Ljavax/crypto/Cipher;)V",
+   "callers": [
+    "j61.d"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(Ljavax/crypto/KeyAgreement;)V",
+   "callers": [
+    "l5.a"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(Ljavax/crypto/Mac;)V",
+   "callers": [
+    "j61.e"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(J)V",
+   "callers": [
+    "vx6.a"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getCipher()",
+   "desc": "()Ljavax/crypto/Cipher;",
+   "callers": [
+    "j61.l"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getIdentityCredential()",
+   "desc": "()Landroid/security/identity/IdentityCredential;",
+   "callers": [
+    "i5.g"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getKeyAgreement()",
+   "desc": "()Ljavax/crypto/KeyAgreement;",
+   "callers": [
+    "l5.c"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getMac()",
+   "desc": "()Ljavax/crypto/Mac;",
+   "callers": [
+    "j61.r"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getOperationHandle()",
+   "desc": "()J",
+   "callers": [
+    "vx6.b"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getPresentationSession()",
+   "desc": "()Landroid/security/identity/PresentationSession;",
+   "callers": [
+    "j5.j"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getSignature()",
+   "desc": "()Ljava/security/Signature;",
+   "callers": [
+    "j61.D"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraCharacteristics.getAvailableSessionCharacteristicsKeys()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "ek0.g"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraConstrainedHighSpeedCaptureSession.createHighSpeedRequestList()",
+   "desc": "(Landroid/hardware/camera2/CaptureRequest;)Ljava/util/List;",
+   "callers": [
+    "kv3.b"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraDevice.createExtensionSession()",
+   "desc": "(Landroid/hardware/camera2/params/ExtensionSessionConfiguration;)V",
+   "callers": [
+    "rs0.q"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraDevice.createReprocessableCaptureSessionByConfigurations()",
+   "desc": "(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;Landroid/os/Handler;)V",
+   "callers": [
+    "qs0.k"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraDevice$CameraDeviceSetup.createCaptureRequest()",
+   "desc": "(I)Landroid/hardware/camera2/CaptureRequest$Builder;",
+   "callers": [
+    "rv3.e"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraDevice$CameraDeviceSetup.isSessionConfigurationSupported()",
+   "desc": "(Landroid/hardware/camera2/params/SessionConfiguration;)Z",
+   "callers": [
+    "ek0.j"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionCharacteristics.getAvailableCaptureRequestKeys()",
+   "desc": "(I)Ljava/util/Set;",
+   "callers": [
+    "f5.A"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionCharacteristics.getAvailableCaptureResultKeys()",
+   "desc": "(I)Ljava/util/Set;",
+   "callers": [
+    "f5.p"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionCharacteristics.getKeys()",
+   "desc": "(I)Ljava/util/Set;",
+   "callers": [
+    "ek0.h"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionCharacteristics.getSupportedExtensions()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "rs0.o"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionCharacteristics.isCaptureProcessProgressAvailable()",
+   "desc": "(I)Z",
+   "callers": [
+    "gk0.u"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionCharacteristics.isPostviewAvailable()",
+   "desc": "(I)Z",
+   "callers": [
+    "gk0.p"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionSession.capture()",
+   "desc": "(Landroid/hardware/camera2/CaptureRequest;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraExtensionSession$ExtensionCaptureCallback;)I",
+   "callers": [
+    "rs0.x"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionSession.setRepeatingRequest()",
+   "desc": "(Landroid/hardware/camera2/CaptureRequest;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraExtensionSession$ExtensionCaptureCallback;)I",
+   "callers": [
+    "rs0.b"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionSession.stopRepeating()",
+   "desc": "()V",
+   "callers": [
+    "rs0.r"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraExtensionSession$ExtensionCaptureCallback.onCaptureResultAvailable()",
+   "desc": "(Landroid/hardware/camera2/CameraExtensionSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/TotalCaptureResult;)V",
+   "callers": [
+    "ss0.onCaptureResultAvailable"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraManager.getCameraDeviceSetup()",
+   "desc": "(Ljava/lang/String;)Landroid/hardware/camera2/CameraDevice$CameraDeviceSetup;",
+   "callers": [
+    "rv3.d"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraManager.getCameraExtensionCharacteristics()",
+   "desc": "(Ljava/lang/String;)Landroid/hardware/camera2/CameraExtensionCharacteristics;",
+   "callers": [
+    "rs0.f"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraManager.isCameraDeviceSetupSupported()",
+   "desc": "(Ljava/lang/String;)Z",
+   "callers": [
+    "ek0.k"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.DynamicRangeProfiles.getProfileCaptureRequestConstraints()",
+   "desc": "(J)Ljava/util/Set;",
+   "callers": [
+    "ni8.c"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.ExtensionSessionConfiguration.<init>",
+   "desc": "(ILjava/util/List;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraExtensionSession$StateCallback;)V",
+   "callers": [
+    "rs0.g"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.ExtensionSessionConfiguration.setPostviewOutputConfiguration()",
+   "desc": "(Landroid/hardware/camera2/params/OutputConfiguration;)V",
+   "callers": [
+    "gk0.k"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.InputConfiguration.<init>",
+   "desc": "(Ljava/util/Collection;I)V",
+   "callers": [
+    "rs0.h"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.MultiResolutionStreamInfo.<init>",
+   "desc": "(IILjava/lang/String;)V",
+   "callers": [
+    "rs0.i"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.OutputConfiguration.<init>",
+   "desc": "(ILandroid/util/Size;)V",
+   "callers": [
+    "ek0.c"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.SessionConfiguration.<init>",
+   "desc": "(ILjava/util/List;)V",
+   "callers": [
+    "ek0.d"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.SessionConfiguration.setColorSpace()",
+   "desc": "(Landroid/graphics/ColorSpace$Named;)V",
+   "callers": [
+    "gk0.l"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.SessionConfiguration.setInputConfiguration()",
+   "desc": "(Landroid/hardware/camera2/params/InputConfiguration;)V",
+   "callers": [
+    "c5.x"
+   ]
+  },
+  {
+   "member": "android.health.connect.AggregateRecordsRequest$Builder.<init>",
+   "desc": "(Landroid/health/connect/TimeRangeFilter;)V",
+   "callers": [
+    "v4.r"
+   ]
+  },
+  {
+   "member": "android.health.connect.AggregateRecordsRequest$Builder.addAggregationType()",
+   "desc": "(Landroid/health/connect/datatypes/AggregationType;)Landroid/health/connect/AggregateRecordsRequest$Builder;",
+   "callers": [
+    "v4.r"
+   ]
+  },
+  {
+   "member": "android.health.connect.AggregateRecordsRequest$Builder.addDataOriginsFilter()",
+   "desc": "(Landroid/health/connect/datatypes/DataOrigin;)Landroid/health/connect/AggregateRecordsRequest$Builder;",
+   "callers": [
+    "v4.r"
+   ]
+  },
+  {
+   "member": "android.health.connect.AggregateRecordsRequest$Builder.build()",
+   "desc": "()Landroid/health/connect/AggregateRecordsRequest;",
+   "callers": [
+    "v4.r"
+   ]
+  },
+  {
+   "member": "android.health.connect.AggregateRecordsResponse.get()",
+   "desc": "(Landroid/health/connect/datatypes/AggregationType;)Ljava/lang/Object;",
+   "callers": [
+    "dtl.u"
+   ]
+  },
+  {
+   "member": "android.health.connect.AggregateRecordsResponse.getDataOrigins()",
+   "desc": "(Landroid/health/connect/datatypes/AggregationType;)Ljava/util/Set;",
+   "callers": [
+    "dtl.v"
+   ]
+  },
+  {
+   "member": "android.health.connect.HealthConnectException.getErrorCode()",
+   "desc": "()I",
+   "callers": [
+    "ll8.a"
+   ]
+  },
+  {
+   "member": "android.health.connect.HealthConnectManager.aggregate()",
+   "desc": "(Landroid/health/connect/AggregateRecordsRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "mib.u"
+   ]
+  },
+  {
+   "member": "android.health.connect.HealthConnectManager.readRecords()",
+   "desc": "(Landroid/health/connect/ReadRecordsRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "mib.v"
+   ]
+  },
+  {
+   "member": "android.health.connect.LocalTimeRangeFilter$Builder.build()",
+   "desc": "()Landroid/health/connect/LocalTimeRangeFilter;",
+   "callers": [
+    "v4.t"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsRequestUsingFilters$Builder.<init>",
+   "desc": "(Ljava/lang/Class;)V",
+   "callers": [
+    "v4.s"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsRequestUsingFilters$Builder.addDataOrigins()",
+   "desc": "(Landroid/health/connect/datatypes/DataOrigin;)Landroid/health/connect/ReadRecordsRequestUsingFilters$Builder;",
+   "callers": [
+    "v4.s"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsRequestUsingFilters$Builder.build()",
+   "desc": "()Landroid/health/connect/ReadRecordsRequestUsingFilters;",
+   "callers": [
+    "v4.s"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsRequestUsingFilters$Builder.setAscending()",
+   "desc": "(Z)Landroid/health/connect/ReadRecordsRequestUsingFilters$Builder;",
+   "callers": [
+    "v4.s"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsRequestUsingFilters$Builder.setPageSize()",
+   "desc": "(I)Landroid/health/connect/ReadRecordsRequestUsingFilters$Builder;",
+   "callers": [
+    "v4.s"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsRequestUsingFilters$Builder.setPageToken()",
+   "desc": "(J)Landroid/health/connect/ReadRecordsRequestUsingFilters$Builder;",
+   "callers": [
+    "v4.s"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsRequestUsingFilters$Builder.setTimeRangeFilter()",
+   "desc": "(Landroid/health/connect/TimeRangeFilter;)Landroid/health/connect/ReadRecordsRequestUsingFilters$Builder;",
+   "callers": [
+    "v4.s"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsResponse.getNextPageToken()",
+   "desc": "()J",
+   "callers": [
+    "mib.b"
+   ]
+  },
+  {
+   "member": "android.health.connect.ReadRecordsResponse.getRecords()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "mib.t"
+   ]
+  },
+  {
+   "member": "android.health.connect.TimeInstantRangeFilter$Builder.build()",
+   "desc": "()Landroid/health/connect/TimeInstantRangeFilter;",
+   "callers": [
+    "v4.t"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.ActiveCaloriesBurnedRecord.getEnergy()",
+   "desc": "()Landroid/health/connect/datatypes/units/Energy;",
+   "callers": [
+    "gxk.j"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.ActiveCaloriesBurnedRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/ActiveCaloriesBurnedRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BasalBodyTemperatureRecord.getMeasurementLocation()",
+   "desc": "()I",
+   "callers": [
+    "aug.c"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BasalBodyTemperatureRecord.getTemperature()",
+   "desc": "()Landroid/health/connect/datatypes/units/Temperature;",
+   "callers": [
+    "aug.k"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BasalBodyTemperatureRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/BasalBodyTemperatureRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BasalMetabolicRateRecord.getBasalMetabolicRate()",
+   "desc": "()Landroid/health/connect/datatypes/units/Power;",
+   "callers": [
+    "gxk.m"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BasalMetabolicRateRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/BasalMetabolicRateRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodGlucoseRecord.getLevel()",
+   "desc": "()Landroid/health/connect/datatypes/units/BloodGlucose;",
+   "callers": [
+    "uxk.n"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodGlucoseRecord.getMealType()",
+   "desc": "()I",
+   "callers": [
+    "uxk.t"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodGlucoseRecord.getRelationToMeal()",
+   "desc": "()I",
+   "callers": [
+    "uxk.v"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodGlucoseRecord.getSpecimenSource()",
+   "desc": "()I",
+   "callers": [
+    "uxk.b"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodGlucoseRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/BloodGlucoseRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodPressureRecord.getBodyPosition()",
+   "desc": "()I",
+   "callers": [
+    "ixk.a"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodPressureRecord.getDiastolic()",
+   "desc": "()Landroid/health/connect/datatypes/units/Pressure;",
+   "callers": [
+    "ixk.z"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodPressureRecord.getMeasurementLocation()",
+   "desc": "()I",
+   "callers": [
+    "ixk.y"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodPressureRecord.getSystolic()",
+   "desc": "()Landroid/health/connect/datatypes/units/Pressure;",
+   "callers": [
+    "ixk.k"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BloodPressureRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/BloodPressureRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BodyFatRecord.getPercentage()",
+   "desc": "()Landroid/health/connect/datatypes/units/Percentage;",
+   "callers": [
+    "gxk.l"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BodyFatRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/BodyFatRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BodyTemperatureRecord.getMeasurementLocation()",
+   "desc": "()I",
+   "callers": [
+    "gxk.a"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BodyTemperatureRecord.getTemperature()",
+   "desc": "()Landroid/health/connect/datatypes/units/Temperature;",
+   "callers": [
+    "gxk.n"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BodyTemperatureRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/BodyTemperatureRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BodyWaterMassRecord.getBodyWaterMass()",
+   "desc": "()Landroid/health/connect/datatypes/units/Mass;",
+   "callers": [
+    "lxk.m"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BodyWaterMassRecord$Builder.build()",
+   "desc": "()Landroid/health/connect/datatypes/BodyWaterMassRecord;",
+   "callers": [
+    "k5.i"
+   ]
+  },
+  {
+   "member": "android.health.connect.datatypes.BoneMassRecord.getMass()",
+   "desc": "()Landroid/health/connect/datatypes/units/Mass;",
+   "callers": [
+    "ixk.j"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.health.connect.datatypes.NutritionRecord (87)",
+  "android.health.connect.datatypes.NutritionRecord$Builder (45)",
+  "android.media.MediaMuxer (39)",
+  "android.media.MediaDrm (37)",
+  "android.opengl.GLException (19)",
+  "android.graphics.Movie (18)",
+  "android.media.EncoderProfiles$VideoProfile (17)",
+  "android.media.metrics.TrackChangeEvent$Builder (17)",
+  "android.media.AudioRecordingConfiguration (16)",
+  "android.hardware.biometrics.BiometricPrompt$CryptoObject (14)",
+  "android.media.metrics.PlaybackMetrics$Builder (14)",
+  "android.media.ImageWriter (13)",
+  "android.os.SharedMemory (13)",
+  "android.app.RemoteAction (12)",
+  "android.media.EncoderProfiles$AudioProfile (12)",
+  "android.view.textclassifier.TextClassification (12)",
+  "android.app.Notification$ProgressStyle (11)",
+  "android.health.connect.datatypes.BloodPressureRecord (11)",
+  "android.health.connect.datatypes.ExerciseSessionRecord (10)",
+  "android.widget.Magnifier (10)",
+  "android.hardware.biometrics.BiometricPrompt$Builder (8)",
+  "android.health.connect.datatypes.Metadata$Builder (8)",
+  "android.media.EncoderProfiles (8)",
+  "android.media.projection.MediaProjection (8)",
+  "android.health.connect.ReadRecordsRequestUsingFilters$Builder (7)",
+  "android.health.connect.datatypes.ExerciseSessionRecord$Builder (7)",
+  "android.health.connect.datatypes.PlannedExerciseSessionRecord (7)",
+  "android.health.connect.datatypes.SkinTemperatureRecord (7)",
+  "android.widget.Magnifier$Builder (7)",
+  "android.window.SurfaceSyncGroup (7)",
+  "android.hardware.camera2.CameraExtensionCharacteristics (6)",
+  "android.health.connect.datatypes.Device$Builder (6)",
+  "android.health.connect.datatypes.HeartRateRecord (6)",
+  "android.health.connect.datatypes.Metadata (6)",
+  "android.media.browse.MediaBrowser (6)",
+  "android.media.metrics.PlaybackErrorEvent$Builder (6)",
+  "android.media.metrics.PlaybackSession (6)",
+  "android.service.notification.NotificationListenerService (6)",
+  "android.view.SurfaceControlViewHost (6)",
+  "android.graphics.BitmapRegionDecoder (5)",
+  "android.graphics.pdf.PdfRenderer$Page (5)",
+  "android.health.connect.datatypes.BloodGlucoseRecord (5)",
+  "android.health.connect.datatypes.CyclingPedalingCadenceRecord (5)",
+  "android.health.connect.datatypes.ExerciseRoute$Location (5)",
+  "android.health.connect.datatypes.HeightRecord (5)",
+  "android.health.connect.datatypes.PlannedExerciseStep (5)",
+  "android.health.connect.datatypes.PowerRecord (5)",
+  "android.health.connect.datatypes.RestingHeartRateRecord (5)",
+  "android.health.connect.datatypes.SleepSessionRecord (5)",
+  "android.health.connect.datatypes.SpeedRecord (5)",
+  "android.health.connect.datatypes.StepsCadenceRecord (5)",
+  "android.health.connect.datatypes.WeightRecord (5)",
+  "android.net.http.SslCertificate (5)",
+  "android.service.media.MediaBrowserService (5)",
+  "android.service.quicksettings.TileService (5)",
+  "android.view.accessibility.AccessibilityNodeInfo$ExtraRenderingInfo$Builder (5)",
+  "android.view.inputmethod.DeleteRangeGesture (5)",
+  "android.view.textclassifier.TextClassifier (5)",
+  "android.app.Notification$ProgressStyle$Point (4)",
+  "android.app.Notification$ProgressStyle$Segment (4)",
+  "android.graphics.pdf.PdfRenderer (4)",
+  "android.hardware.camera2.CameraExtensionSession (4)",
+  "android.health.connect.AggregateRecordsRequest$Builder (4)",
+  "android.health.connect.datatypes.ExerciseRoute$Location$Builder (4)",
+  "android.health.connect.datatypes.MindfulnessSessionRecord (4)",
+  "android.health.connect.datatypes.PlannedExerciseBlock$Builder (4)",
+  "android.health.connect.datatypes.PlannedExerciseSessionRecord$Builder (4)",
+  "android.health.connect.datatypes.PlannedExerciseStep$Builder (4)",
+  "android.health.connect.datatypes.SkinTemperatureRecord$Builder (4)",
+  "android.health.connect.datatypes.SleepSessionRecord$Builder (4)",
+  "android.media.LoudnessCodecController (4)",
+  "android.media.ToneGenerator (4)",
+  "android.media.audiofx.AcousticEchoCanceler (4)",
+  "android.media.audiofx.NoiseSuppressor (4)",
+  "android.media.metrics.NetworkEvent$Builder (4)",
+  "android.media.metrics.PlaybackStateEvent$Builder (4)",
+  "android.net.http.SslCertificate$DName (4)",
+  "android.service.quicksettings.Tile (4)",
+  "android.view.inputmethod.DeleteGesture (4)",
+  "android.view.textclassifier.TextSelection$Request$Builder (4)",
+  "android.app.BroadcastOptions (3)",
+  "android.app.Notification$MetricStyle (3)",
+  "android.app.PictureInPictureUiState (3)",
+  "android.hardware.camera2.params.DynamicRangeProfiles (3)",
+  "android.health.connect.datatypes.ActiveCaloriesBurnedRecord (3)",
+  "android.health.connect.datatypes.BasalBodyTemperatureRecord (3)",
+  "android.health.connect.datatypes.BasalMetabolicRateRecord (3)",
+  "android.health.connect.datatypes.BodyTemperatureRecord (3)",
+  "android.health.connect.datatypes.CervicalMucusRecord (3)",
+  "android.health.connect.datatypes.DataOrigin$Builder (3)",
+  "android.health.connect.datatypes.Device (3)",
+  "android.health.connect.datatypes.DistanceRecord (3)",
+  "android.health.connect.datatypes.ElevationGainedRecord (3)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$CadenceGoal (3)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$HeartRateGoal (3)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$PowerGoal (3)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$SpeedGoal (3)",
+  "android.health.connect.datatypes.FloorsClimbedRecord (3)",
+  "android.health.connect.datatypes.HydrationRecord (3)",
+  "android.health.connect.datatypes.MindfulnessSessionRecord$Builder (3)",
+  "android.health.connect.datatypes.PlannedExerciseBlock (3)",
+  "android.health.connect.datatypes.StepsRecord (3)",
+  "android.health.connect.datatypes.TotalCaloriesBurnedRecord (3)",
+  "android.health.connect.datatypes.Vo2MaxRecord (3)",
+  "android.health.connect.datatypes.WheelchairPushesRecord (3)",
+  "android.health.connect.datatypes.units.Energy (3)",
+  "android.health.connect.datatypes.units.Length (3)",
+  "android.health.connect.datatypes.units.Mass (3)",
+  "android.health.connect.datatypes.units.Power (3)",
+  "android.health.connect.datatypes.units.Pressure (3)",
+  "android.health.connect.datatypes.units.TemperatureDelta (3)",
+  "android.health.connect.datatypes.units.Velocity (3)",
+  "android.health.connect.datatypes.units.Volume (3)",
+  "android.media.MediaDrm$KeyRequest (3)",
+  "android.media.VolumeProvider (3)",
+  "android.media.projection.MediaProjectionManager (3)",
+  "android.net.wifi.p2p.WifiP2pGroup (3)",
+  "android.os.TransactionTooLargeException (3)",
+  "android.service.media.MediaBrowserService$Result (3)",
+  "android.text.Annotation (3)",
+  "android.view.RoundedCorner (3)",
+  "android.view.ScrollFeedbackProvider (3)",
+  "android.view.SurfaceControlViewHost$SurfacePackage (3)",
+  "android.view.inputmethod.SelectRangeGesture (3)",
+  "android.view.textclassifier.TextClassification$Request$Builder (3)",
+  "android.view.textclassifier.TextClassificationManager (3)",
+  "android.view.textclassifier.TextSelection (3)",
+  "android.view.translation.ViewTranslationRequest$Builder (3)",
+  "android.webkit.RenderProcessGoneDetail (3)",
+  "android.accessibilityservice.AccessibilityServiceInfo (2)",
+  "android.app.ApplicationExitInfo (2)",
+  "android.app.Notification$Metric$TimeDifference (2)",
+  "android.graphics.drawable.AnimatedImageDrawable (2)",
+  "android.graphics.text.PositionedGlyphs (2)",
+  "android.hardware.biometrics.BiometricPrompt (2)",
+  "android.hardware.biometrics.BiometricPrompt$AuthenticationResult (2)",
+  "android.hardware.camera2.CameraDevice$CameraDeviceSetup (2)",
+  "android.hardware.camera2.params.ExtensionSessionConfiguration (2)",
+  "android.health.connect.AggregateRecordsResponse (2)",
+  "android.health.connect.HealthConnectManager (2)",
+  "android.health.connect.LocalTimeRangeFilter$Builder (2)",
+  "android.health.connect.ReadRecordsResponse (2)",
+  "android.health.connect.TimeInstantRangeFilter$Builder (2)",
+  "android.health.connect.datatypes.BodyFatRecord (2)",
+  "android.health.connect.datatypes.BodyWaterMassRecord (2)",
+  "android.health.connect.datatypes.BoneMassRecord (2)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$ActiveCaloriesBurnedGoal (2)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$DistanceGoal (2)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$RepetitionsGoal (2)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$StepsGoal (2)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$TotalCaloriesBurnedGoal (2)",
+  "android.health.connect.datatypes.ExerciseLap$Builder (2)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$RateOfPerceivedExertionGoal (2)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$WeightGoal (2)",
+  "android.health.connect.datatypes.ExerciseRoute (2)",
+  "android.health.connect.datatypes.ExerciseSegment (2)",
+  "android.health.connect.datatypes.ExerciseSegment$Builder (2)",
+  "android.health.connect.datatypes.HeartRateVariabilityRmssdRecord (2)",
+  "android.health.connect.datatypes.LeanBodyMassRecord (2)",
+  "android.health.connect.datatypes.MenstruationFlowRecord (2)",
+  "android.health.connect.datatypes.OvulationTestRecord (2)",
+  "android.health.connect.datatypes.OxygenSaturationRecord (2)",
+  "android.health.connect.datatypes.RespiratoryRateRecord (2)",
+  "android.health.connect.datatypes.SexualActivityRecord (2)",
+  "android.health.connect.datatypes.units.BloodGlucose (2)",
+  "android.health.connect.datatypes.units.Percentage (2)",
+  "android.health.connect.datatypes.units.Temperature (2)",
+  "android.icu.util.LocaleData$MeasurementSystem (2)",
+  "android.media.AudioDescriptor (2)",
+  "android.media.ExifInterface (2)",
+  "android.media.MediaDrm$MediaDrmStateException (2)",
+  "android.media.MediaDrm$ProvisionRequest (2)",
+  "android.media.RouteDiscoveryPreference$Builder (2)",
+  "android.media.audiofx.AutomaticGainControl (2)",
+  "android.media.browse.MediaBrowser$MediaItem (2)",
+  "android.net.ssl.EchConfigList (2)",
+  "android.net.ssl.EchConfigMismatchException (2)",
+  "android.net.wifi.p2p.WifiP2pManager (2)",
+  "android.security.keystore.KeyInfo (2)",
+  "android.view.AttachedSurfaceControl (2)",
+  "android.view.InputDevice$MotionRange (2)",
+  "android.view.ScrollCaptureSession (2)",
+  "android.view.ScrollCaptureTarget (2)",
+  "android.view.SoundEffectConstants (2)",
+  "android.view.inputmethod.InsertGesture (2)",
+  "android.view.inputmethod.RemoveSpaceGesture (2)",
+  "android.view.inputmethod.SelectGesture (2)",
+  "android.view.textclassifier.TextClassificationContext$Builder (2)",
+  "android.app.Instrumentation (1)",
+  "android.app.Notification$Metric (1)",
+  "android.app.Notification$Metric$FixedFloat (1)",
+  "android.app.Notification$Metric$FixedInt (1)",
+  "android.app.Notification$Metric$FixedText (1)",
+  "android.graphics.text.TextRunShaper (1)",
+  "android.hardware.camera2.CameraConstrainedHighSpeedCaptureSession (1)",
+  "android.hardware.camera2.params.MultiResolutionStreamInfo (1)",
+  "android.health.connect.datatypes.ActiveCaloriesBurnedRecord$Builder (1)",
+  "android.health.connect.datatypes.BasalBodyTemperatureRecord$Builder (1)",
+  "android.health.connect.datatypes.BasalMetabolicRateRecord$Builder (1)",
+  "android.health.connect.datatypes.BloodGlucoseRecord$Builder (1)",
+  "android.health.connect.datatypes.BloodPressureRecord$Builder (1)",
+  "android.health.connect.datatypes.BodyFatRecord$Builder (1)",
+  "android.health.connect.datatypes.BodyTemperatureRecord$Builder (1)",
+  "android.health.connect.datatypes.BodyWaterMassRecord$Builder (1)",
+  "android.health.connect.datatypes.BoneMassRecord$Builder (1)",
+  "android.health.connect.datatypes.CervicalMucusRecord$Builder (1)",
+  "android.health.connect.datatypes.CyclingPedalingCadenceRecord$Builder (1)",
+  "android.health.connect.datatypes.CyclingPedalingCadenceRecord$CyclingPedalingCadenceRecordSample (1)",
+  "android.health.connect.datatypes.DataOrigin (1)",
+  "android.health.connect.datatypes.DistanceRecord$Builder (1)",
+  "android.health.connect.datatypes.ElevationGainedRecord$Builder (1)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$DistanceWithVariableRestGoal (1)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$UnknownGoal (1)",
+  "android.health.connect.datatypes.ExerciseCompletionGoal$UnspecifiedGoal (1)",
+  "android.health.connect.datatypes.ExerciseLap (1)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$AmrapGoal (1)",
+  "android.health.connect.datatypes.ExercisePerformanceGoal$UnknownGoal (1)",
+  "android.health.connect.datatypes.FloorsClimbedRecord$Builder (1)",
+  "android.health.connect.datatypes.HeartRateRecord$Builder (1)",
+  "android.health.connect.datatypes.HeartRateRecord$HeartRateSample (1)",
+  "android.health.connect.datatypes.HeartRateVariabilityRmssdRecord$Builder (1)",
+  "android.health.connect.datatypes.HeightRecord$Builder (1)",
+  "android.health.connect.datatypes.HydrationRecord$Builder (1)",
+  "android.health.connect.datatypes.IntermenstrualBleedingRecord (1)",
+  "android.health.connect.datatypes.IntermenstrualBleedingRecord$Builder (1)",
+  "android.health.connect.datatypes.LeanBodyMassRecord$Builder (1)",
+  "android.health.connect.datatypes.MenstruationFlowRecord$Builder (1)",
+  "android.health.connect.datatypes.MenstruationPeriodRecord (1)",
+  "android.health.connect.datatypes.MenstruationPeriodRecord$Builder (1)",
+  "android.health.connect.datatypes.OvulationTestRecord$Builder (1)",
+  "android.health.connect.datatypes.OxygenSaturationRecord$Builder (1)",
+  "android.health.connect.datatypes.PowerRecord$Builder (1)",
+  "android.health.connect.datatypes.PowerRecord$PowerRecordSample (1)",
+  "android.health.connect.datatypes.RespiratoryRateRecord$Builder (1)",
+  "android.health.connect.datatypes.RestingHeartRateRecord$Builder (1)",
+  "android.health.connect.datatypes.SexualActivityRecord$Builder (1)",
+  "android.health.connect.datatypes.SkinTemperatureRecord$Delta (1)",
+  "android.health.connect.datatypes.SleepSessionRecord$Stage (1)",
+  "android.health.connect.datatypes.SpeedRecord$Builder (1)",
+  "android.health.connect.datatypes.SpeedRecord$SpeedRecordSample (1)",
+  "android.health.connect.datatypes.StepsCadenceRecord$Builder (1)",
+  "android.health.connect.datatypes.StepsCadenceRecord$StepsCadenceRecordSample (1)",
+  "android.health.connect.datatypes.StepsRecord$Builder (1)",
+  "android.health.connect.datatypes.TotalCaloriesBurnedRecord$Builder (1)",
+  "android.health.connect.datatypes.Vo2MaxRecord$Builder (1)",
+  "android.health.connect.datatypes.WeightRecord$Builder (1)",
+  "android.health.connect.datatypes.WheelchairPushesRecord$Builder (1)",
+  "android.icu.util.LocaleData (1)",
+  "android.media.AudioRouting (1)",
+  "android.media.MediaDrm$PlaybackComponent (1)",
+  "android.media.MediaDrmException (1)",
+  "android.media.MediaScannerConnection (1)",
+  "android.media.browse.MediaBrowser$ConnectionCallback (1)",
+  "android.media.metrics.MediaMetricsManager (1)",
+  "android.media.projection.MediaProjection$Callback (1)",
+  "android.os.NetworkOnMainThreadException (1)",
+  "android.service.media.MediaBrowserService$BrowserRoot (1)",
+  "android.telephony.TelephonyDisplayInfo (1)",
+  "android.text.GraphemeClusterSegmentFinder (1)",
+  "android.text.method.MetaKeyKeyListener (1)",
+  "android.text.style.TtsSpan$Builder (1)",
+  "android.text.style.TtsSpan$VerbatimBuilder (1)",
+  "android.view.ActionMode$Callback2 (1)",
+  "android.view.Choreographer$FrameTimeline (1)",
+  "android.view.Display$HdrCapabilities (1)",
+  "android.view.PixelCopy (1)",
+  "android.view.SurfaceControl$Transaction (1)",
+  "android.view.inputmethod.HandwritingGesture (1)",
+  "android.view.inputmethod.JoinOrSplitGesture (1)",
+  "android.view.translation.TranslationRequestValue (1)",
+  "android.view.translation.TranslationResponseValue (1)",
+  "android.view.translation.ViewTranslationResponse (1)"
+ ],
+ "java_gaps": [
+  "backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)",
+  "NO HELPER  java/nio/channels/DatagramChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/DatagramChannel;  x1",
+  "NO HELPER  java/nio/channels/DatagramChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/DatagramChannel;  x3",
+  "class not in rt  javax/microedition/khronos/egl/EGL10  x45",
+  "class not in rt  javax/microedition/khronos/egl/EGLContext  x2"
+ ],
+ "java_used_at_run_time": [
+  "java.nio.file.Files\t1 app classes, e.g. bq9"
+ ],
+ "play_services": [],
+ "native_libraries": [
+  "libandroidx.graphics.path.so",
+  "libarti_android.so",
+  "libdatastore_shared_counter.so",
+  "libimage_processing_util_jni.so",
+  "libjingle_peerconnection_so.so",
+  "libsecp256k1-jni.so",
+  "libsqliteJni.so",
+  "libsurface_util_jni.so",
+  "libzxingcpp_android.so"
+ ],
+ "native_translation": [
+  "libandroidx.graphics.path.so: code 6 KB, data 19 KB, 56 pointers, 1 exports, ADRP re-aimed 12, canary loads 0, thread pointer stubs 6, unwind table fixes 0",
+  "libarti_android.so: code 5062 KB, data 278 KB, 13593 pointers, 8 exports, ADRP re-aimed 6940, canary loads 0, thread pointer stubs 0, unwind table fixes 1",
+  "  note: x18 (cleared by Apple's kernel): 4 instructions moved to stubs that keep it per thread",
+  "libdatastore_shared_counter.so: code 23 KB, data 20 KB, 23 pointers, 11 exports, ADRP re-aimed 29, canary loads 2, thread pointer stubs 0, unwind table fixes 0",
+  "libimage_processing_util_jni.so: code 28 KB, data 17 KB, 61 pointers, 8 exports, ADRP re-aimed 96, canary loads 0, thread pointer stubs 12, unwind table fixes 0",
+  "  note: Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): 4",
+  "libjingle_peerconnection_so.so: code 11134 KB, data 704 KB, 10085 pointers, 222 exports, ADRP re-aimed 10173, canary loads 0, thread pointer stubs 1081, unwind table fixes 1",
+  "  note: x18 (cleared by Apple's kernel): 4 instructions moved to stubs that keep it per thread",
+  "  note: Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): 41",
+  "libsecp256k1-jni.so: code 1371 KB, data 8 KB, 74 pointers, 122 exports, ADRP re-aimed 74, canary loads 0, thread pointer stubs 134, unwind table fixes 0",
+  "libsqliteJni.so: code 1027 KB, data 47 KB, 1796 pointers, 291 exports, ADRP re-aimed 754, canary loads 0, thread pointer stubs 0, unwind table fixes 0",
+  "libsurface_util_jni.so: code 2 KB, data 4 KB, 12 pointers, 1 exports, ADRP re-aimed 10, canary loads 0, thread pointer stubs 1, unwind table fixes 0",
+  "libzxingcpp_android.so: code 1594 KB, data 77 KB, 2995 pointers, 2039 exports, ADRP re-aimed 1952, canary loads 0, thread pointer stubs 671, unwind table fixes 12",
+  "  note: x18 (cleared by Apple's kernel): 2 instructions moved to stubs that keep it per thread",
+  "  note: Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): 1",
+  "imports: 333 bound (194 shim), 0 missing"
+ ],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "Share target: an entry in the iPhone share sheet, which runs the app's sharing screen. Work it starts after the sheet closes (a long upload) may be stopped by iPhone. It carries its own copy of the app's program (about 45 MB more in the IPA)."
+ ],
+ "iphone_keeps_to_apple": [
+  "Reading other apps' notifications: not allowed on iPhone.",
+  "Quick settings tile: iPhone's Control Center takes no tiles from this app."
+ ],
+ "summary": "0 Android parts called but not translated; 9 native libraries; 97.0% of Android uses covered",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Amethyst | package com.vitorpamplona.amethyst | version 1.22.2 | sdk 26-37\nconverter: 691b4dc88b | 2026-12-22 08:14 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/51002138910\nsummary: 0 Android parts called but not translated; 9 native libraries; 97.0% of Android uses covered\nreached-not-called:\n  android.graphics.Movie.height()\n  android.graphics.Movie.width()\n  android.health.connect.datatypes.Record.getMetadata()\n  android.media.AudioManager.setBluetoothScoOn()\n  android.media.MediaDrm.release()\n  android.media.MediaMuxer.<init>\n  android.media.MediaMuxer.addTrack()\n  android.media.MediaMuxer.release()\n  android.media.MediaMuxer.start()\n  android.media.MediaMuxer.stop()\n  android.media.MediaMuxer.writeSampleData()\n  android.opengl.GLException.<init>\n  android.view.View.dispatchGenericMotionEvent()\n  android.view.View.getKeepScreenOn()\n  android.app.PictureInPictureParams$Builder.setActions()\n  android.app.RemoteAction.<init>\n  android.media.audiofx.AcousticEchoCanceler.create()\n  android.media.audiofx.NoiseSuppressor.create()\n  android.view.DragEvent.getClipDescription()\n  android.view.View.getClipToOutline()\n  android.view.View.getRootSurfaceControl()\n  android.view.textclassifier.TextClassification.getIntent()\n  android.view.textclassifier.TextClassification.getLabel()\n  android.webkit.RenderProcessGoneDetail.didCrash()\n  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()\n  android.app.Activity.requestDragAndDropPermissions()\n  android.app.Notification$ProgressStyle.addProgressPoint()\n  android.app.Notification$ProgressStyle.addProgressSegment()\n  android.app.PictureInPictureParams$Builder.setSourceRectHint()\n  android.app.RemoteAction.getActionIntent()\n  android.app.RemoteAction.getTitle()\n  android.content.Context.sendBroadcast()\n  android.graphics.Movie.duration()\n  android.graphics.Movie.isOpaque()\n  android.graphics.Movie.setTime()\n  android.graphics.Paint.getTextRunCursor()\n  android.graphics.Paint.isElegantTextHeight()\n  android.hardware.camera2.params.DynamicRangeProfiles.getSupportedProfiles()\n  android.health.connect.datatypes.Device$Builder.build()\n  android.health.connect.datatypes.units.Energy.getInCalories()\n  ... and 260 more\nmissing-classes:\n  android.health.connect.datatypes.NutritionRecord (87)\n  android.health.connect.datatypes.NutritionRecord$Builder (45)\n  android.media.MediaMuxer (39)\n  android.media.MediaDrm (37)\n  android.opengl.GLException (19)\n  android.graphics.Movie (18)\n  android.media.EncoderProfiles$VideoProfile (17)\n  android.media.metrics.TrackChangeEvent$Builder (17)\n  android.media.AudioRecordingConfiguration (16)\n  android.hardware.biometrics.BiometricPrompt$CryptoObject (14)\n  android.media.metrics.PlaybackMetrics$Builder (14)\n  android.media.ImageWriter (13)\n  android.os.SharedMemory (13)\n  android.app.RemoteAction (12)\n  android.media.EncoderProfiles$AudioProfile (12)\n  android.view.textclassifier.TextClassification (12)\n  android.app.Notification$ProgressStyle (11)\n  android.health.connect.datatypes.BloodPressureRecord (11)\n  android.health.connect.datatypes.ExerciseSessionRecord (10)\n  android.widget.Magnifier (10)\n  android.hardware.biometrics.BiometricPrompt$Builder (8)\n  android.health.connect.datatypes.Metadata$Builder (8)\n  android.media.EncoderProfiles (8)\n  android.media.projection.MediaProjection (8)\n  android.health.connect.ReadRecordsRequestUsingFilters$Builder (7)\n  android.health.connect.datatypes.ExerciseSessionRecord$Builder (7)\n  android.health.connect.datatypes.PlannedExerciseSessionRecord (7)\n  android.health.connect.datatypes.SkinTemperatureRecord (7)\n  android.widget.Magnifier$Builder (7)\n  android.window.SurfaceSyncGroup (7)\n  ... and 242 more\njava:\n  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)\n  NO HELPER  java/nio/channels/DatagramChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/DatagramChannel;  x1\n  NO HELPER  java/nio/channels/DatagramChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/DatagramChannel;  x3\n  class not in rt  javax/microedition/khronos/egl/EGL10  x45\n  class not in rt  javax/microedition/khronos/egl/EGLContext  x2\n  java.nio.file.Files\t1 app classes, e.g. bq9\nnative:\n  libandroidx.graphics.path.so\n  libarti_android.so\n  libdatastore_shared_counter.so\n  libimage_processing_util_jni.so\n  libjingle_peerconnection_so.so\n  libsecp256k1-jni.so\n  libsqliteJni.so\n  libsurface_util_jni.so\n  libzxingcpp_android.so\niphone-parts:\n  Share target\nkept-to-apple:\n  Reading other apps' notifications\n  Quick settings tile\nend"
+}

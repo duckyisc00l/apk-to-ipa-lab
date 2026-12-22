@@ -1,0 +1,101 @@
+APK2IPA missing-parts feedback v1
+app: Amethyst | package com.vitorpamplona.amethyst | version 1.22.2 | sdk 26-37
+converter: 691b4dc88b | 2026-12-22 08:14 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/51002138910
+summary: 0 Android parts called but not translated; 9 native libraries; 97.0% of Android uses covered
+reached-not-called:
+  android.graphics.Movie.height()
+  android.graphics.Movie.width()
+  android.health.connect.datatypes.Record.getMetadata()
+  android.media.AudioManager.setBluetoothScoOn()
+  android.media.MediaDrm.release()
+  android.media.MediaMuxer.<init>
+  android.media.MediaMuxer.addTrack()
+  android.media.MediaMuxer.release()
+  android.media.MediaMuxer.start()
+  android.media.MediaMuxer.stop()
+  android.media.MediaMuxer.writeSampleData()
+  android.opengl.GLException.<init>
+  android.view.View.dispatchGenericMotionEvent()
+  android.view.View.getKeepScreenOn()
+  android.app.PictureInPictureParams$Builder.setActions()
+  android.app.RemoteAction.<init>
+  android.media.audiofx.AcousticEchoCanceler.create()
+  android.media.audiofx.NoiseSuppressor.create()
+  android.view.DragEvent.getClipDescription()
+  android.view.View.getClipToOutline()
+  android.view.View.getRootSurfaceControl()
+  android.view.textclassifier.TextClassification.getIntent()
+  android.view.textclassifier.TextClassification.getLabel()
+  android.webkit.RenderProcessGoneDetail.didCrash()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.app.Notification$ProgressStyle.addProgressPoint()
+  android.app.Notification$ProgressStyle.addProgressSegment()
+  android.app.PictureInPictureParams$Builder.setSourceRectHint()
+  android.app.RemoteAction.getActionIntent()
+  android.app.RemoteAction.getTitle()
+  android.content.Context.sendBroadcast()
+  android.graphics.Movie.duration()
+  android.graphics.Movie.isOpaque()
+  android.graphics.Movie.setTime()
+  android.graphics.Paint.getTextRunCursor()
+  android.graphics.Paint.isElegantTextHeight()
+  android.hardware.camera2.params.DynamicRangeProfiles.getSupportedProfiles()
+  android.health.connect.datatypes.Device$Builder.build()
+  android.health.connect.datatypes.units.Energy.getInCalories()
+  ... and 260 more
+missing-classes:
+  android.health.connect.datatypes.NutritionRecord (87)
+  android.health.connect.datatypes.NutritionRecord$Builder (45)
+  android.media.MediaMuxer (39)
+  android.media.MediaDrm (37)
+  android.opengl.GLException (19)
+  android.graphics.Movie (18)
+  android.media.EncoderProfiles$VideoProfile (17)
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.media.AudioRecordingConfiguration (16)
+  android.hardware.biometrics.BiometricPrompt$CryptoObject (14)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.media.ImageWriter (13)
+  android.os.SharedMemory (13)
+  android.app.RemoteAction (12)
+  android.media.EncoderProfiles$AudioProfile (12)
+  android.view.textclassifier.TextClassification (12)
+  android.app.Notification$ProgressStyle (11)
+  android.health.connect.datatypes.BloodPressureRecord (11)
+  android.health.connect.datatypes.ExerciseSessionRecord (10)
+  android.widget.Magnifier (10)
+  android.hardware.biometrics.BiometricPrompt$Builder (8)
+  android.health.connect.datatypes.Metadata$Builder (8)
+  android.media.EncoderProfiles (8)
+  android.media.projection.MediaProjection (8)
+  android.health.connect.ReadRecordsRequestUsingFilters$Builder (7)
+  android.health.connect.datatypes.ExerciseSessionRecord$Builder (7)
+  android.health.connect.datatypes.PlannedExerciseSessionRecord (7)
+  android.health.connect.datatypes.SkinTemperatureRecord (7)
+  android.widget.Magnifier$Builder (7)
+  android.window.SurfaceSyncGroup (7)
+  ... and 242 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  NO HELPER  java/nio/channels/DatagramChannel.bind(Ljava/net/SocketAddress;)Ljava/nio/channels/DatagramChannel;  x1
+  NO HELPER  java/nio/channels/DatagramChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/DatagramChannel;  x3
+  class not in rt  javax/microedition/khronos/egl/EGL10  x45
+  class not in rt  javax/microedition/khronos/egl/EGLContext  x2
+  java.nio.file.Files	1 app classes, e.g. bq9
+native:
+  libandroidx.graphics.path.so
+  libarti_android.so
+  libdatastore_shared_counter.so
+  libimage_processing_util_jni.so
+  libjingle_peerconnection_so.so
+  libsecp256k1-jni.so
+  libsqliteJni.so
+  libsurface_util_jni.so
+  libzxingcpp_android.so
+iphone-parts:
+  Share target
+kept-to-apple:
+  Reading other apps' notifications
+  Quick settings tile
+end
