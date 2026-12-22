@@ -751,6 +751,10 @@ LXS(int, posix_openpt, int f) { int d = O_RDWR & f ? O_RDWR : O_RDONLY; if (f & 
 LXS(int, tcflush, int fd, int q) { return tcflush(fd, q == 0 ? TCIFLUSH : q == 1 ? TCOFLUSH : TCIOFLUSH); }
 LXS(char *, __getcwd_chk, char *b, size_t n, size_t bn) { (void)bn; return getcwd(b, n); }
 LXS(ssize_t, __pwrite_chk, int fd, const void *b, size_t n, off_t o, size_t bn) { (void)bn; return pwrite(fd, b, n, o); }
+// the 64-bit-offset names of the same checks (Unreal 5 reads its own APK with __pread64_chk; without it the zip read 0
+// bytes and the game found no data, Dec 22)
+LXS(ssize_t, __pread64_chk, int fd, void *b, size_t n, off_t o, size_t bn) { return lxs___pread_chk(fd, b, n, o, bn); }
+LXS(ssize_t, __pwrite64_chk, int fd, const void *b, size_t n, off_t o, size_t bn) { return lxs___pwrite_chk(fd, b, n, o, bn); }
 LXS(int, sem_close, void *s) { (void)s; return 0; }
 LXS(int, fstatvfs64, int fd, struct lx_statvfs *l) { return lxs_fstatvfs(fd, l); }
 LXS(ssize_t, lsetxattr, const char *p, const char *n, const void *v, size_t s, int f) { return setxattr(p, n, v, s, 0, (f & 3) | XATTR_NOFOLLOW); }
