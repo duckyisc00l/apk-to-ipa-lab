@@ -59,7 +59,7 @@ Signal special:signal
 Element fdroid:im.vector.app
 ElementX fdroid:io.element.android.x
 Session gh:session-foundation/session-android:*arm64*.apk
-SimpleX gh:simplex-chat/simplex-chat:simplex-aarch64.apk
+# SimpleX (left out Dec 22: its bench runner is lost each round, after about 12 minutes, with nothing uploaded; its chat core is native Haskell code, so it would stop at native code anyway) gh:simplex-chat/simplex-chat:simplex-aarch64.apk
 Briar fdroid:org.briarproject.briar.android
 Conversations fdroid:eu.siacs.conversations
 DeltaChat fdroid:com.b44t.messenger
