@@ -9,7 +9,11 @@ package lab.natives;
 public final class Natives {
     private Natives() {}
     /** library names (as passed to System.loadLibrary) whose native methods are all stood in for here */
-    private static final String[] BRIDGED = { "sqliteJni" };
+    private static final String[] BRIDGED = { "sqliteJni",
+        // Android's own system libraries, which the lx shim stands in for: games load them by name to check the phone
+        // has them (Unreal 5 loads GLESv3 and logs "Couldn't load GLESv3" when it fails)
+        "GLESv1_CM", "GLESv2", "GLESv3", "EGL", "vulkan", "android", "log", "c", "m", "dl", "z", "OpenSLES", "aaudio",
+        "mediandk", "jnigraphics", "camera2ndk", "nativewindow", "sync" };
     public static boolean bridged(String lib) {
         if (lib == null) return false;
         String n = lib; int s = n.lastIndexOf('/'); if (s >= 0) n = n.substring(s + 1);

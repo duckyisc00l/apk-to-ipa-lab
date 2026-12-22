@@ -56,13 +56,16 @@ public class NativeActivity extends Activity implements SurfaceHolder.Callback2 
         try { mHandle = nativeCreate(this, lib, func, getFilesDir().getPath(), ext == null ? null : ext.getPath(), android.os.Build.VERSION.SDK_INT, getAssets()); }
         catch (UnsatisfiedLinkError e) { mHandle = 0; }
         if (mHandle == 0) { Droid.missing("NativeActivity: " + func + " in lib" + lib + ".so (the app's native code isn't in this build)"); return; }
-        event(QUEUE, 0);
+        // the input queue is handed over after onResume, as on Android (when the window attaches): the glue waits for its
+        // game thread to take each change, and a game thread may wait for the activity's own onCreate to finish first
+        // (Unreal 5: "thread waiting for configrules to be set", which GameActivity sets after super.onCreate)
     }
+    private boolean mQueueSent;
     @Override protected void onStart() { super.onStart(); event(START, 0); }
-    @Override protected void onResume() { super.onResume(); event(RESUME, 0); }
+    @Override protected void onResume() { super.onResume(); event(RESUME, 0); if (!mQueueSent && mHandle != 0) { mQueueSent = true; event(QUEUE, 0); } }
     @Override protected void onPause() { event(PAUSE, 0); super.onPause(); }
     @Override protected void onStop() { event(STOP, 0); super.onStop(); }
-    @Override protected void onDestroy() { event(QUEUE_GONE, 0); event(DESTROY, 0); mHandle = 0; super.onDestroy(); }
+    @Override protected void onDestroy() { if (mQueueSent) event(QUEUE_GONE, 0); event(DESTROY, 0); mHandle = 0; super.onDestroy(); }
     @Override public void onWindowFocusChanged(boolean focus) { super.onWindowFocusChanged(focus); event(FOCUS, focus ? 1 : 0); }
     @Override public void onLowMemory() { super.onLowMemory(); event(LOW_MEMORY, 0); }
     @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); event(CONFIG, 0); }
