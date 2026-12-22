@@ -16,6 +16,7 @@ on:
       probe: { default: "false", description: "true = also publish the translated jar and prepared bundle to branch r-droid-NAME (probe/), for repeat runs off the runner" }
       ads: { default: "", description: "the app's iPhone ad codes from AdMob, for apps with Google ads: app=ca-app-pub-...~... banner=ca-app-pub-.../... (blank = repository variable IOS_ADS, else Google's test ads; see TUTORIAL.md)" }
       offline: { default: "false", description: "true = the app runs as a phone in airplane mode: no network, so apps and games with an offline mode use it (licence and sign-in checks still fail, as offline)" }
+      treeshaker: { default: "", description: "MobiVM tree shaker for this build: blank (conservative), aggressive or none; for size experiments" }
   workflow_call:   # apk-lab.yml calls this, so one run goes from APK to IPA
     inputs:
       apk: { type: string, default: "testapp" }
@@ -43,6 +44,7 @@ env:
   APK_IN: ${{ inputs.apk || 'testapp' }}
   NAME: ${{ inputs.name || 'LabCheck' }}
   ADS: ${{ inputs.ads || vars.IOS_ADS || '' }}   # iPhone ad codes (ci/ads/config.py)
+  TREESHAKER: ${{ inputs.treeshaker || '' }}
   OFFLINE: ${{ inputs.offline || 'false' }}   # the converter's offline setting (ci/droid/build.sh prep, runtime lab.droid.Offline)
 jobs:
   linux:

@@ -101,6 +101,11 @@ manifest_pkg = None
 SKIP = ('.png', '.jpg', '.jpeg', '.webp', '.gif', '.ttf', '.otf', '.ogg', '.mp3', '.mp4', '.wav', '.dex', '.apk', '.jar', '.zip', '.class')
 for n in z.namelist():   # the app's own Java resources: META-INF/services, properties
     if not n.endswith('/') and not n.lower().endswith(SKIP): from_text(z.read(n))
+    if n.startswith('META-INF/services/') and not n.endswith('/'):
+        # one provider class per line, which R8 may have renamed into no package at all (Aurora Store's "th")
+        for line in z.read(n).decode('utf-8', 'replace').splitlines():
+            c = line.split('#', 1)[0].strip().replace('.', '/')
+            if c in classes: why.setdefault(c, 'a service provider (META-INF/services)')
 for t in texts:
     paths = [t] if os.path.isfile(t) else [os.path.join(dp, f) for dp, _, fs in os.walk(t) for f in fs]
     for p in paths:
