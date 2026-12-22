@@ -1,6 +1,7 @@
 # Capybara Adventure (Unity 2021+ il2cpp, landscape). Dec 22: game code loads (4 libraries, JNI_OnLoad all ok) and
 # Unity gets its surface, but the screen stays black: nativeResume, nativeFocusChanged and nativeRender are never
 # called, so the UnityMain thread looks stuck. The samples show where each thread waits.
+# env: LX_TRACE_DL=1
 landscape
 area app
 wait 15
