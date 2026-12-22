@@ -11,6 +11,12 @@ public class PackageManager {
     public boolean isInstantApp(String packageName) { return false; }
     public static final int PERMISSION_GRANTED = 0, PERMISSION_DENIED = -1;
     public static final int GET_ACTIVITIES = 1, GET_META_DATA = 128, GET_SIGNATURES = 64, GET_PERMISSIONS = 4096, MATCH_DEFAULT_ONLY = 65536, GET_SIGNING_CERTIFICATES = 0x08000000, MATCH_ALL = 0x20000;
+    // the rest of Android's flag numbers: Java code has them built in, but native code reads them by name (Unity read
+    // GET_INTENT_FILTERS, and without it lost the package name: Jump Ball, Dec 22)
+    public static final int GET_RECEIVERS = 2, GET_SERVICES = 4, GET_PROVIDERS = 8, GET_INSTRUMENTATION = 16, GET_INTENT_FILTERS = 32,
+            GET_RESOLVED_FILTER = 64, GET_GIDS = 256, GET_DISABLED_COMPONENTS = 512, MATCH_DISABLED_COMPONENTS = 512, GET_SHARED_LIBRARY_FILES = 1024,
+            GET_URI_PERMISSION_PATTERNS = 2048, GET_UNINSTALLED_PACKAGES = 8192, MATCH_UNINSTALLED_PACKAGES = 8192, GET_CONFIGURATIONS = 16384,
+            GET_DISABLED_UNTIL_USED_COMPONENTS = 32768, MATCH_SYSTEM_ONLY = 0x100000, MATCH_DIRECT_BOOT_AWARE = 0x80000, MATCH_DIRECT_BOOT_UNAWARE = 0x40000;
     public static final int COMPONENT_ENABLED_STATE_DEFAULT = 0, COMPONENT_ENABLED_STATE_ENABLED = 1, COMPONENT_ENABLED_STATE_DISABLED = 2, DONT_KILL_APP = 1;
     public static final String FEATURE_AUDIO_LOW_LATENCY = "android.hardware.audio.low_latency", FEATURE_AUDIO_OUTPUT = "android.hardware.audio.output", FEATURE_AUDIO_PRO = "android.hardware.audio.pro",
             FEATURE_CAMERA = "android.hardware.camera", FEATURE_CAMERA_ANY = "android.hardware.camera.any", FEATURE_CAMERA_FRONT = "android.hardware.camera.front",
