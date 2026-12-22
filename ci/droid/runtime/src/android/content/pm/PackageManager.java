@@ -69,7 +69,11 @@ public class PackageManager {
         if (cn == null || !Droid.res.pkg.equals(cn.getPackageName())) throw new NameNotFoundException(cn == null ? "null" : cn.toString());
         Map<String, Object> c = lab$component(cn.getClassName());
         if (c == null || (kind != null && !kind.equals(Res.str(c.get("kind"))))) throw new NameNotFoundException(cn.flattenToString());
-        i.name = cn.getClassName(); i.packageName = cn.getPackageName(); i.applicationInfo = lab$appInfo(); i.processName = Droid.res.pkg;
+        i.name = cn.getClassName(); i.packageName = cn.getPackageName(); i.applicationInfo = lab$appInfo();
+        // android:process as the manifest gives it (":crash" is the app's own private process, pkg:crash): the app may
+        // check that a component runs apart from the main process (GeckoView's crash handler), though here all run in one
+        String proc = Res.str(c.get("process"));
+        i.processName = proc == null || proc.isEmpty() ? Droid.res.pkg : proc.startsWith(":") ? Droid.res.pkg + proc : proc;
         i.exported = "true".equals(Res.str(c.get("exported"))); i.enabled = !"false".equals(Res.str(c.get("enabled")));
         // a component with no label of its own takes the app's, as Android's package parser fills it in
         // (settings screens read ActivityInfo.labelRes for their title)
