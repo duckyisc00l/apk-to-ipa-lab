@@ -10,6 +10,8 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <sys/sysctl.h>
+#include <stdio.h>
 #include <unistd.h>
 
 // ---------- assets ----------
@@ -150,7 +152,59 @@ static void sys_init(void) {
 // so without it the fonts were looked for in /fonts/ and none were found (Flutter stopped on an empty font list)
 __attribute__((constructor)) static void android_env(void) { setenv("ANDROID_ROOT", "/system", 0); }
 
+// ---------- Linux's /proc and /sys files that engines read for the CPU count and memory (Unity logged "Cores = 0,
+// Memory = 0mb" and its job system waited for workers that were never made, Dec 22): written once to the temp
+// folder; a path under /proc or /sys reads the copy there when there is one ----------
+static char lxfs[PATH_MAX];
+static pthread_once_t lxfs_once = PTHREAD_ONCE_INIT;
+static void put(const char *rel, const char *text) {
+  char f[PATH_MAX]; snprintf(f, sizeof f, "%s%s", lxfs, rel);
+  for (char *q = f + strlen(lxfs) + 1; (q = strchr(q, '/')); q++) { *q = 0; mkdir(f, 0755); *q = '/'; }
+  FILE *o = fopen(f, "w"); if (o) { fputs(text, o); fclose(o); }
+}
+static void lxfs_init(void) {
+  const char *tmp = getenv("TMPDIR");
+  snprintf(lxfs, sizeof lxfs, "%s/lxfs", tmp && *tmp ? tmp : "/tmp");
+  mkdir(lxfs, 0755);
+  int n = (int)sysconf(_SC_NPROCESSORS_ONLN); if (n < 1) n = 1;
+  unsigned long long mem = 0; size_t ml = sizeof mem; sysctlbyname("hw.memsize", &mem, &ml, NULL, 0);
+  if (!mem) mem = 4ULL << 30;
+  char b[8192], line[512]; b[0] = 0;
+  snprintf(line, sizeof line, "0-%d\n", n - 1);
+  put("/sys/devices/system/cpu/possible", line); put("/sys/devices/system/cpu/present", line); put("/sys/devices/system/cpu/online", line);
+  put("/sys/devices/system/cpu/kernel_max", "255\n");
+  for (int i = 0; i < n; i++) {
+    char d[128], v[32];
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/online", i); put(d, "1\n");
+    snprintf(v, sizeof v, "%d\n", 3000000);
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", i); put(d, v);
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/cpufreq/scaling_max_freq", i); put(d, v);
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/cpufreq/scaling_cur_freq", i); put(d, v);
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_min_freq", i); put(d, "600000\n");
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/topology/core_id", i); snprintf(v, sizeof v, "%d\n", i); put(d, v);
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/topology/physical_package_id", i); put(d, "0\n");
+    snprintf(line, sizeof line, "processor\t: %d\nBogoMIPS\t: 48.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp "
+             "asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb dcpodp flagm2 frint\n"
+             "CPU implementer\t: 0x61\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0x022\nCPU revision\t: 0\n\n", i);
+    strlcat(b, line, sizeof b);
+  }
+  strlcat(b, "Hardware\t: Apple\n", sizeof b);
+  put("/proc/cpuinfo", b);
+  snprintf(b, sizeof b, "MemTotal:       %llu kB\nMemFree:        %llu kB\nMemAvailable:   %llu kB\nBuffers:        0 kB\n"
+           "Cached:         0 kB\nSwapTotal:      0 kB\nSwapFree:       0 kB\n", mem >> 10, mem >> 12, mem >> 11);
+  put("/proc/meminfo", b);
+  b[0] = 0; strlcat(b, "cpu  100 0 100 1000 0 0 0 0 0 0\n", sizeof b);
+  for (int i = 0; i < n; i++) { snprintf(line, sizeof line, "cpu%d 100 0 100 1000 0 0 0 0 0 0\n", i); strlcat(b, line, sizeof b); }
+  put("/proc/stat", b);
+}
 const char *lx_path(const char *p, char *buf, size_t n) {
+  if (p && (!strncmp(p, "/proc/", 6) || !strncmp(p, "/sys/", 5))) {
+    pthread_once(&lxfs_once, lxfs_init);
+    char f[PATH_MAX]; struct stat st;
+    snprintf(f, sizeof f, "%s%s", lxfs, p);
+    if (!stat(f, &st)) { strlcpy(buf, f, n); return buf; }
+    return p;
+  }
   if (p && !strncmp(p, "/fonts/", 7)) { snprintf(buf, n, "/system%s", p); p = buf; }   // ANDROID_ROOT read as empty
   if (!p || strncmp(p, "/system/", 8)) return p;
   pthread_once(&sys_once, sys_init);

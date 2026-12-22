@@ -139,17 +139,17 @@ W(int, mkdir, (const char *p, mode_t m), (p, m))
 W(int, rename, (const char *a, const char *b), (a, b))
 W(int, link, (const char *a, const char *b), (a, b))
 W(int, symlink, (const char *a, const char *b), (a, b))
-W(ssize_t, readlink, (const char *p, char *b, size_t n), (p, b, n))
+LXS(ssize_t, readlink, const char *p, char *b, size_t n) { char t[1024]; ssize_t r = readlink(lx_path(p, t, sizeof t), b, n); FAILS(r); return r; }
 W(int, chdir, (const char *p), (p))
 W(int, chmod, (const char *p, mode_t m), (p, m))
 W(int, fchmod, (int fd, mode_t m), (fd, m))
-W(int, access, (const char *p, int m), (p, m))
-LXS(int, faccessat, int d, const char *p, int m, int f) { int r = faccessat(d == -100 ? AT_FDCWD : d, p, m, f ? AT_EACCESS : 0); FAILS(r); return r; }
+LXS(int, access, const char *p, int m) { char t[1024]; int r = access(lx_path(p, t, sizeof t), m); FAILS(r); return r; }
+LXS(int, faccessat, int d, const char *p, int m, int f) { char t[1024]; p = lx_path(p, t, sizeof t); int r = faccessat(d == -100 ? AT_FDCWD : d, p, m, f ? AT_EACCESS : 0); FAILS(r); return r; }
 LXS(int, unlinkat, int d, const char *p, int f) { int r = unlinkat(d == -100 ? AT_FDCWD : d, p, (f & 0x200) ? AT_REMOVEDIR : 0); FAILS(r); return r; }
 LXS(int, mkdirat, int d, const char *p, mode_t m) { int r = mkdirat(d == -100 ? AT_FDCWD : d, p, m); FAILS(r); return r; }
 LXS(int, renameat, int a, const char *p, int b, const char *q) { int r = renameat(a == -100 ? AT_FDCWD : a, p, b == -100 ? AT_FDCWD : b, q); FAILS(r); return r; }
 LXS(char *, getcwd, char *b, size_t n) { char *r = getcwd(b, n); if (!r) lx_set_errno(); return r; }
-LXS(char *, realpath, const char *p, char *b) { char *r = realpath(p, b); if (!r) lx_set_errno(); return r; }
+LXS(char *, realpath, const char *p, char *b) { char *r = (p && (!strncmp(p, "/proc/", 6) || !strncmp(p, "/sys/", 5))) ? (b ? strcpy(b, p) : strdup(p)) : realpath(p, b); if (!r) lx_set_errno(); return r; }
 
 // ---------- struct stat (bionic arm64: 128 bytes) ----------
 struct lx_stat { uint64_t dev, ino; uint32_t mode, nlink, uid, gid; uint64_t rdev, pad1; int64_t size; int32_t blksize, pad2;
@@ -160,20 +160,20 @@ static void cvt_stat(const struct stat *s, struct lx_stat *o) {
   o->rdev = s->st_rdev; o->size = s->st_size; o->blksize = s->st_blksize; o->blocks = s->st_blocks;
   o->atim = s->st_atimespec; o->mtim = s->st_mtimespec; o->ctim = s->st_ctimespec;
 }
-#define STATW(name, params, call) int lxs_##name params { struct stat s; int r = call; if (r) { lx_set_errno(); return r; } cvt_stat(&s, o); return 0; }
-STATW(stat, (const char *p, struct lx_stat *o), stat(p, &s))
-STATW(stat64, (const char *p, struct lx_stat *o), stat(p, &s))
-STATW(lstat, (const char *p, struct lx_stat *o), lstat(p, &s))
-STATW(lstat64, (const char *p, struct lx_stat *o), lstat(p, &s))
+#define STATW(name, params, call) int lxs_##name params { struct stat s; char t[1024]; (void)t; int r = call; if (r) { lx_set_errno(); return r; } cvt_stat(&s, o); return 0; }
+STATW(stat, (const char *p, struct lx_stat *o), stat(lx_path(p, t, sizeof t), &s))
+STATW(stat64, (const char *p, struct lx_stat *o), stat(lx_path(p, t, sizeof t), &s))
+STATW(lstat, (const char *p, struct lx_stat *o), lstat(lx_path(p, t, sizeof t), &s))
+STATW(lstat64, (const char *p, struct lx_stat *o), lstat(lx_path(p, t, sizeof t), &s))
 STATW(fstat, (int fd, struct lx_stat *o), fstat(fd, &s))
 STATW(fstat64, (int fd, struct lx_stat *o), fstat(fd, &s))
-STATW(fstatat, (int d, const char *p, struct lx_stat *o, int f), fstatat(d == -100 ? AT_FDCWD : d, p, &s, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0))
-STATW(fstatat64, (int d, const char *p, struct lx_stat *o, int f), fstatat(d == -100 ? AT_FDCWD : d, p, &s, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0))
+STATW(fstatat, (int d, const char *p, struct lx_stat *o, int f), fstatat(d == -100 ? AT_FDCWD : d, lx_path(p, t, sizeof t), &s, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0))
+STATW(fstatat64, (int d, const char *p, struct lx_stat *o, int f), fstatat(d == -100 ? AT_FDCWD : d, lx_path(p, t, sizeof t), &s, (f & 0x100) ? AT_SYMLINK_NOFOLLOW : 0))
 
 // ---------- directories (bionic struct dirent: ino, off, reclen, type, name[256]) ----------
 struct lx_dirent { uint64_t ino; int64_t off; uint16_t reclen; uint8_t type; char name[256]; };
 static _Thread_local struct lx_dirent dent;
-LXS(DIR *, opendir, const char *p) { DIR *d = opendir(p); if (!d) lx_set_errno(); return d; }
+LXS(DIR *, opendir, const char *p) { char t[1024]; DIR *d = opendir(lx_path(p, t, sizeof t)); if (!d) lx_set_errno(); return d; }
 LXS(struct lx_dirent *, readdir, DIR *d) {
   struct dirent *e = readdir(d);
   if (!e) return NULL;
@@ -268,11 +268,80 @@ LXS(int, __system_property_get, const char *k, char *v) {
 LXS(const void *, __system_property_find, const char *k) { (void)k; return NULL; }
 LXS(pid_t, gettid, void) { uint64_t t; pthread_threadid_np(NULL, &t); return (pid_t)t; }
 LXS(int, sched_getcpu, void) { return 0; }
-LXS(long, syscall, long n, long a, long b, long c) {
+// ---------- futex: Linux's wait-on-an-address. Unity's threads wait with it and spun at full speed when it failed
+// (Dec 22). Waiters sleep on one of 256 condition variables picked by address; a wake wakes that whole group, and
+// each waiter checks its word again, as futex callers always do ----------
+static struct { pthread_mutex_t m; pthread_cond_t c; int waiters; } fx[256];
+static pthread_once_t fx_once = PTHREAD_ONCE_INIT;
+static void fx_init(void) { for (int i = 0; i < 256; i++) { pthread_mutex_init(&fx[i].m, NULL); pthread_cond_init(&fx[i].c, NULL); } }
+static int fx_wake(int *u, int n) {
+  int k = (int)(((uintptr_t)u >> 2) & 255), w;
+  pthread_mutex_lock(&fx[k].m); w = fx[k].waiters < n ? fx[k].waiters : n; if (fx[k].waiters) pthread_cond_broadcast(&fx[k].c);
+  pthread_mutex_unlock(&fx[k].m); return w;
+}
+static long lx_futex(int *u, int op, int val, const struct timespec *ts, int *u2, int val3) {
+  pthread_once(&fx_once, fx_init);
+  int cmd = op & 127;
+  if (cmd == 0 || cmd == 9) {   // FUTEX_WAIT, FUTEX_WAIT_BITSET (absolute time, CLOCK_REALTIME if flag 256)
+    int k = (int)(((uintptr_t)u >> 2) & 255), r = 0;
+    struct timespec abs;
+    if (ts) {
+      struct timespec now; clock_gettime(CLOCK_REALTIME, &now);
+      if (cmd == 0) { abs.tv_sec = now.tv_sec + ts->tv_sec; abs.tv_nsec = now.tv_nsec + ts->tv_nsec; }
+      else if (op & 256) abs = *ts;
+      else { struct timespec m; clock_gettime(CLOCK_MONOTONIC, &m);
+             abs.tv_sec = now.tv_sec + (ts->tv_sec - m.tv_sec); abs.tv_nsec = now.tv_nsec + (ts->tv_nsec - m.tv_nsec); }
+      while (abs.tv_nsec >= 1000000000) { abs.tv_nsec -= 1000000000; abs.tv_sec++; }
+      while (abs.tv_nsec < 0) { abs.tv_nsec += 1000000000; abs.tv_sec--; }
+    }
+    pthread_mutex_lock(&fx[k].m);
+    if (__atomic_load_n(u, __ATOMIC_SEQ_CST) != val) { pthread_mutex_unlock(&fx[k].m); errno = EAGAIN; return -1; }
+    fx[k].waiters++;
+    r = ts ? pthread_cond_timedwait(&fx[k].c, &fx[k].m, &abs) : pthread_cond_wait(&fx[k].c, &fx[k].m);
+    fx[k].waiters--;
+    pthread_mutex_unlock(&fx[k].m);
+    if (r == ETIMEDOUT) { errno = ETIMEDOUT; return -1; }
+    return 0;
+  }
+  if (cmd == 1 || cmd == 10) return fx_wake(u, val);   // FUTEX_WAKE, FUTEX_WAKE_BITSET
+  if (cmd == 3 || cmd == 4) {   // FUTEX_REQUEUE, FUTEX_CMP_REQUEUE: wake everyone on both words instead
+    if (cmd == 4 && __atomic_load_n(u, __ATOMIC_SEQ_CST) != val3) { errno = EAGAIN; return -1; }
+    return fx_wake(u, 0x7fffffff) + fx_wake(u2, 0x7fffffff);
+  }
+  if (cmd == 5) {   // FUTEX_WAKE_OP
+    int oparg = (val3 >> 12) & 0xfff, cmparg = val3 & 0xfff, opn = (val3 >> 28) & 7, cmp = (val3 >> 24) & 15, old;
+    if (val3 & (8 << 28)) oparg = 1 << oparg;
+    switch (opn) {
+      case 0: old = __atomic_exchange_n(u2, oparg, __ATOMIC_SEQ_CST); break;
+      case 1: old = __atomic_fetch_add(u2, oparg, __ATOMIC_SEQ_CST); break;
+      case 2: old = __atomic_fetch_or(u2, oparg, __ATOMIC_SEQ_CST); break;
+      case 3: old = __atomic_fetch_and(u2, ~oparg, __ATOMIC_SEQ_CST); break;
+      default: old = __atomic_fetch_xor(u2, oparg, __ATOMIC_SEQ_CST); break;
+    }
+    int w = fx_wake(u, val), c = cmp == 0 ? old == cmparg : cmp == 1 ? old != cmparg : cmp == 2 ? old < cmparg :
+                                 cmp == 3 ? old <= cmparg : cmp == 4 ? old > cmparg : old >= cmparg;
+    if (c) w += fx_wake(u2, (int)(intptr_t)ts);
+    return w;
+  }
+  errno = ENOSYS; return -1;
+}
+LXS(int, sched_getaffinity, int pid, size_t n, void *mask) {
+  (void)pid; int c = (int)sysconf(_SC_NPROCESSORS_ONLN); memset(mask, 0, n);
+  for (int i = 0; i < c && i / 8 < (int)n; i++) ((unsigned char *)mask)[i / 8] |= (unsigned char)(1 << (i % 8));
+  return 0;
+}
+LXS(int, sched_setaffinity, int pid, size_t n, const void *mask) { (void)pid; (void)n; (void)mask; return 0; }
+LXS(int, __sched_cpucount, size_t n, const void *mask) {
+  int c = 0; for (size_t i = 0; i < n; i++) c += __builtin_popcount(((const unsigned char *)mask)[i]); return c; }
+LXS(long, syscall, long n, long a, long b, long c, long d, long e, long f) {
   if (n == 178) return lxs_gettid();                          // __NR_gettid
   if (n == 278) { arc4random_buf((void *)a, (size_t)b); return b; }   // __NR_getrandom
-  if (n == 98) { errno = ENOSYS; return -1; }                 // futex: callers fall back
-  (void)c; errno = ENOSYS; return -1;
+  if (n == 98) return lx_futex((int *)a, (int)b, (int)c, (const struct timespec *)d, (int *)e, (int)f);   // __NR_futex
+  if (n == 123) { lxs_sched_getaffinity((int)a, (size_t)b, (void *)c); return b < 128 ? b : 128; }   // __NR_sched_getaffinity
+  if (n == 122) return 0;                                     // __NR_sched_setaffinity
+  if (n == 124) { sched_yield(); return 0; }                  // __NR_sched_yield
+  if (n == 168) { if (a) *(unsigned *)a = 0; if (b) *(unsigned *)b = 0; return 0; }   // __NR_getcpu
+  errno = ENOSYS; return -1;
 }
 LXS(ssize_t, getrandom, void *b, size_t n, unsigned f) { (void)f; arc4random_buf(b, n); return (ssize_t)n; }
 LXS(int, prctl, int op, unsigned long a) {
