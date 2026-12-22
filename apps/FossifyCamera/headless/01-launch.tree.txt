@@ -1,0 +1,45 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff141218
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #view_holder [0,0 1170x2289] bg=#ff000000
+              view PreviewView #preview_view [0,0 1170x2289] bg=#ff000000
+                surface SurfaceView [-273,0 1440x1080] transform=1.1922555/2.1194444/0.0
+                view p [0,0 1170x2289] bg=#ffffffff alpha=0.0
+              view View #shutter_animation [0,0 1170x2289] bg=#ff000000 alpha=0.0
+              view FrameLayout #top_options [0,0 1170x144]
+                view LinearLayout #layout_top [0,0 1170x144]
+                  button MaterialButton #toggle_timer [0,0 292x144] drawn
+                  button MaterialButton #toggle_flash [292,0 292x144] drawn
+                  button MaterialButton #change_resolution [584,0 293x144] drawn
+                  button MaterialButton #settings [877,0 293x144] drawn
+              view TextSwitcher #timer_text [585,642 0x633]
+                label a [0,0 0x633]
+              view View #bottom_overlay [0,1773 1170x516] bg=#2e000000
+              view RelativeLayout #camera_mode_holder [0,1773 1170x240]
+                hscroll TabLayout #camera_mode_tab [0,24 1170x144] scrolled=108,0
+                  view g [0,0 1170x144]
+                    view k [369,0 216x144]
+                      label a [53,47 109x50] "Video"
+                    view k [585,0 216x144]
+                      label a [51,47 114x50] "Photo"
+              image AppCompatImageView #last_photo_video_preview [167,2049 144x144]
+              image AppCompatImageView #shutter [477,2013 216x216] img=ic_shutter_timer_cancel.png
+              image AppCompatImageView #toggle_camera [860,2049 144x144] img=ic_flip_camera_vector.png
+              canvas a [0,0 1170x2289]
+
+# drawn (screen position and size)
+image [48,38 72x72]
+image [48,36 72x72]
+image [340,38 72x72]
+image [340,36 72x72]
+image [632,38 72x72]
+image [632,36 72x72]
+image [925,38 72x72]
+image [925,36 72x72]
+text 'Video' [314,1841 110x42]
+text 'Photo' [528,1841 114x42]
+image [477,2013 216x216]
+image [884,2073 96x96]

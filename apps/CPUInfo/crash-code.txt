@@ -1,0 +1,247 @@
+## com.kgurgul.cpuinfo.CpuInfoApp.onCreate
+# Application.onCreate: java.lang.UnsatisfiedLinkError: /tmp/wide/CPUInfo/out/headless/data/app_lib/libcpuinfo-libs.so: /tmp/wide/CPUInfo/out/headless/data/app_li
+  public final void onCreate();
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method android/app/Application.onCreate:()V
+       4: new           #24                 // class o
+       7: dup
+       8: aload_0
+       9: bipush        15
+      11: invokespecial #27                 // Method o."<init>":(Ljava/lang/Object;B)V
+      14: astore        9
+      16: getstatic     #33                 // Field z2.a0:Lz2;
+      19: astore        8
+      21: aload         8
+      23: monitorenter
+      24: new           #35                 // class j61
+      27: astore        10
+      29: aload         10
+      31: invokespecial #36                 // Method j61."<init>":()V
+      34: getstatic     #40                 // Field z2.b0:Lbj;
+      37: ifnonnull     1136
+      40: aload         10
+      42: getfield      #43                 // Field j61.a:Lbj;
+      45: putstatic     #40                 // Field z2.b0:Lbj;
+      48: aload         9
+      50: aload         10
+      52: invokevirtual #47                 // Method o.i:(Ljava/lang/Object;)Ljava/lang/Object;
+      55: pop
+      56: aload         10
+      58: getfield      #43                 // Field j61.a:Lbj;
+      61: invokevirtual #52                 // Method bj.h:()V
+      64: aload         8
+      66: monitorexit
+      67: new           #54                 // class we
+      70: dup
+      71: invokespecial #55                 // Method we."<init>":()V
+      74: getfield      #58                 // Field we.e:Li81;
+      77: invokeinterface #64,  1           // InterfaceMethod i81.getValue:()Ljava/lang/Object;
+      82: checkcast     #66                 // class kn1
+      85: astore        15
+      87: aload         15
+      89: invokevirtual #72                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      92: pop
+      93: new           #74                 // class mi1
+      96: dup
+      97: bipush        11
+      99: invokespecial #77                 // Method mi1."<init>":(B)V
+     102: astore        8
+     104: ldc           #79                 // String Beginning load of %s...
+     106: iconst_1
+     107: anewarray     #68                 // class java/lang/Object
+     110: dup
+     111: iconst_0
+     112: ldc           #81                 // String cpuinfo-libs
+     114: aastore
+     115: invokestatic  #85                 // Method mi1.u:(Ljava/lang/String;[Ljava/lang/Object;)V
+     118: aload         8
+     120: getfield      #89                 // Field mi1.f:Ljava/lang/Object;
+     123: checkcast     #91                 // class java/util/HashSet
+     126: astore        14
+     128: aload         14
+     130: ldc           #81                 // String cpuinfo-libs
+     132: invokevirtual #95                 // Method java/util/HashSet.contains:(Ljava/lang/Object;)Z
+     135: ifeq          155
+     138: ldc           #97                 // String %s already loaded previously!
+     140: iconst_1
+     141: anewarray     #68                 // class java/lang/Object
+     144: dup
+     145: iconst_0
+     146: ldc           #81                 // String cpuinfo-libs
+     148: aastore
+     149: invokestatic  #85                 // Method mi1.u:(Ljava/lang/String;[Ljava/lang/Object;)V
+     152: goto          954
+     155: aconst_null
+     156: astore        9
+     158: ldc           #81                 // String cpuinfo-libs
+     160: invokestatic  #103                // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+     163: aload         14
+     165: ldc           #81                 // String cpuinfo-libs
+     167: invokevirtual #106                // Method java/util/HashSet.add:(Ljava/lang/Object;)Z
+     170: pop
+     171: ldc           #108                // String %s (%s) was loaded normally!
+     173: iconst_2
+     174: anewarray     #68                 // class java/lang/Object
+     177: dup
+     178: iconst_0
+     179: ldc           #81                 // String cpuinfo-libs
+     181: aastore
+     182: dup
+     183: iconst_1
+     184: aconst_null
+     185: aastore
+     186: invokestatic  #85                 // Method mi1.u:(Ljava/lang/String;[Ljava/lang/Object;)V
+     189: goto          954
+     192: astore        10
+     194: ldc           #110                // String Loading the library normally failed: %s
+     196: iconst_1
+     197: anewarray     #68                 // class java/lang/Object
+     200: dup
+     201: iconst_0
+     202: aload         10
+     204: invokestatic  #116                // Method android/util/Log.getStackTraceString:(Ljava/lang/Throwable;)Ljava/lang/String;
+     207: aastore
+     208: invokestatic  #85                 // Method mi1.u:(Ljava/lang/String;[Ljava/lang/Object;)V
+     211: ldc           #118                // String %s (%s) was not loaded normally, re-linking...
+     213: iconst_2
+     214: anewarray     #68                 // class java/lang/Object
+     217: dup
+     218: iconst_0
+     219: ldc           #81                 // String cpuinfo-libs
+     221: aastore
+     222: dup
+     223: iconst_1
+     224: aconst_null
+     225: aastore
+     226: invokestatic  #85                 // Method mi1.u:(Ljava/lang/String;[Ljava/lang/Object;)V
+     229: aload         8
+     231: aload_0
+     232: invokevirtual #122                // Method mi1.s:(Lcom/kgurgul/cpuinfo/CpuInfoApp;)Ljava/io/File;
+     235: astore        16
+     237: aload         16
+     239: invokevirtual #128                // Method java/io/File.exists:()Z
+     242: ifeq          248
+     245: goto          919
+     248: aload_0
+     249: ldc           #130                // String lib
+     251: iconst_0
+     252: invokevirtual #136                // Method android/content/Context.getDir:(Ljava/lang/String;I)Ljava/io/File;
+     255: astore        10
+     257: aload         8
+     259: aload_0
+     260: invokevirtual #122                // Method mi1.s:(Lcom/kgurgul/cpuinfo/CpuInfoApp;)Ljava/io/File;
+     263: astore        8
+     265: aload         10
+     267: new           #138                // class g92
+     270: dup
+     271: ldc           #81                 // String cpuinfo-libs
+     273: invokestatic  #144                // Method java/lang/System.mapLibraryName:(Ljava/lang/String;)Ljava/lang/String;
+     276: invokespecial #146                // Method g92."<init>":(Ljava/lang/String;)V
+     279: invokevirtual #150                // Method java/io/File.listFiles:(Ljava/io/FilenameFilter;)[Ljava/io/File;
+     282: astore        10
+     284: aload         10
+     286: ifnonnull     292
+     289: goto          337
+     292: aload         10
+     294: arraylength
+     295: istore_2
+     296: iconst_0
+     297: istore_1
+     298: iload_1
+     299: iload_2
+     300: if_icmpge     337
+     303: aload         10
+     305: iload_1
+     306: aaload
+     307: astore        11
+     309: aload         11
+     311: invokevirtual #154                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     314: aload         8
+     316: invokevirtual #154                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     319: invokevirtual #159                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     322: ifne          331
+     325: aload         11
+     327: invokevirtual #162                // Method java/io/File.delete:()Z
+     330: pop
+     331: iinc          1, 1
+     334: goto          298
+     337: getstatic     #168                // Field android/os/Build.SUPPORTED_ABIS:[Ljava/lang/String;
+     340: astore        8
+     342: aload         8
+     344: arraylength
+     345: ifle          351
+     348: goto          404
+     351: getstatic     #172                // Field android/os/Build.CPU_ABI2:Ljava/lang/String;
+     354: astore        8
+     356: aload         8
+     358: ifnull        392
+     361: aload         8
+     363: invokevirtual #176                // Method java/lang/String.length:()I
+     366: ifne          372
+     369: goto          392
+     372: iconst_2
+     373: anewarray     #156                // class java/lang/String
+     376: dup
+     377: iconst_0
+     378: getstatic     #179                // Field android/os/Build.CPU_ABI:Ljava/lang/String;
+     381: aastore
+     382: dup
+     383: iconst_1
+     384: aload         8
+     386: aastore
+     387: astore        8
+     389: goto          404
+     392: iconst_1
+     393: anewarray     #156                // class java/lang/String
+     396: dup
+     397: iconst_0
+     398: getstatic     #179                // Field android/os/Build.CPU_ABI:Ljava/lang/String;
+     401: aastore
+     402: astore        8
+     404: ldc           #81                 // String cpuinfo-libs
+     406: invokestatic  #144                // Method java/lang/System.mapLibraryName:(Ljava/lang/String;)Ljava/lang/String;
+     409: astore        17
+     411: aload_0
+     412: aload         8
+     414: aload         17
+     416: invokestatic  #185                // Method ud.g:(Lcom/kgurgul/cpuinfo/CpuInfoApp;[Ljava/lang/String;Ljava/lang/String;)Lzz0;
+     419: astore        10
+     421: aload         10
+     423: ifnull        963
+     426: aload         10
+     428: getfield      #188                // Field zz0.f:Ljava/lang/Object;
+     431: checkcast     #190                // class java/util/zip/ZipFile
+     434: astore        18
+     436: iconst_0
+     437: istore_1
+     438: aload         10
+     440: astore        8
+     442: iload_1
+     443: iconst_5
+     444: if_icmpge     715
+     447: aload         8
+     449: astore        10
+     451: ldc           #192                // String Found %s! Extracting...
+     453: iconst_1
+     454: anewarray     #68                 // class java/lang/Object
+     457: dup
+     458: iconst_0
+     459: aload         17
+     461: aastore
+     462: invokestatic  #85                 // Method mi1.u:(Ljava/lang/String;[Ljava/lang/Object;)V
+     465: aload         8
+     467: astore        10
+     469: aload         16
+     471: invokevirtual #128                // Method java/io/File.exists:()Z
+     474: ifne          503
+     477: aload         8
+     479: astore        10
+     481: aload         16
+     483: invokevirtual #195                // Method java/io/File.createNewFile:()Z
+     486: istore_3
+
+## com.kgurgul.cpuinfo.data.provider.CpuDataNativeProvider.getCpuName
+# uncaught on main: java.lang.UnsatisfiedLinkError: 'java.lang.String com.kgurgul.cpuinfo.data.provider.CpuDataNativeProvider.getCpuName()'
+  public native java.lang.String getCpuName();
+  ...

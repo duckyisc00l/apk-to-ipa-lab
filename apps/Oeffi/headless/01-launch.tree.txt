@@ -1,0 +1,78 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff7f7f7
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LinearLayout #stations_layout [0,0 1170x2289]
+          view LinearLayout #network_picker_list_frame [0,0 1170x2289]
+            view MyActionBar #action_bar [0,0 1170x150] bg=#ff555555
+              view LinearLayout #action_bar_titles [0,0 1170x150]
+                label TextView #action_bar_primary_title [24,50 1140x50] "Pick Transportation Network"
+            view LinearLayout [0,150 1170x2139]
+              label TextView #network_picker_firsttime_message [0,0 1170x216] "Because you are using Offi for the first time, you need to pick a region that suits you well. You can change this later." bg=#ffcccccc
+              canvas RecyclerView [0,216 1170x1923]
+                label TextView [0,0 1170x62] "Nearby" bg=#ffdddddd
+                view FrameLayout [0,65 1170x445] bg=#fff7f7f7
+                  view RelativeLayout [0,0 1170x445]
+                    image ImageView #network_picker_entry_icon [36,18 144x144] img=network_rt_icon.png
+                    label TextView #network_picker_entry_state [36,18 0x60]
+                    label TextView #network_picker_entry_label [204,18 -168x359] "Europe"
+                    label TextView #network_picker_entry_comment [204,377 345x50] "long-distance only"
+                view FrameLayout [0,513 1170x1401] bg=#fff7f7f7
+                  view RelativeLayout [0,0 1170x1401]
+                    label TextView #network_picker_entry_state [36,18 0x60]
+                    label TextView #network_picker_entry_label [204,18 -168x1315] "England, Scotland & Wales"
+                    label TextView #network_picker_entry_comment [204,1333 840x50] "local and regional (e.g. London, Birmingham)"
+                view FrameLayout [0,1917 1170x624] bg=#fff7f7f7
+                  view RelativeLayout [0,0 1170x624]
+                    label TextView #network_picker_entry_state [36,18 101x60] "beta"
+                    label TextView #network_picker_entry_label [204,18 -168x538] "Liverpool"
+                    label TextView #network_picker_entry_comment [204,556 332x50] "local and regional"
+
+# drawn (screen position and size)
+text 'Pick Transportation Network' [24,47 539x42]
+text 'Because you are using Offi for' [36,164 1093x51]
+text 'need to pick a region that sui' [36,224 1011x51]
+text 'can change this later.' [36,284 490x51]
+text 'Nearby' [36,369 134x42]
+image [36,449 144x144]
+text 'E' [204,445 29x51]
+text 'u' [204,505 29x51]
+text 'r' [204,565 19x51]
+text 'o' [204,625 29x51]
+text 'p' [204,684 29x51]
+text 'e' [204,744 27x51]
+text 'long-distance only' [204,805 345x42]
+text 'E' [204,893 29x51]
+text 'n' [204,953 29x51]
+text 'g' [204,1013 30x51]
+text 'l' [204,1073 13x51]
+text 'a' [204,1132 28x51]
+text 'n' [204,1192 29x51]
+text 'd' [204,1252 29x51]
+text ',' [204,1312 12x51]
+text 'S' [204,1372 32x51]
+text 'c' [204,1431 27x51]
+text 'o' [204,1491 29x51]
+text 't' [204,1551 18x51]
+text 'l' [204,1611 13x51]
+text 'a' [204,1670 28x51]
+text 'n' [204,1730 29x51]
+text 'd' [204,1790 29x51]
+text '&' [204,1850 34x51]
+text 'W' [204,1909 45x51]
+text 'a' [204,1969 28x51]
+text 'l' [204,2029 13x51]
+text 'e' [204,2089 27x51]
+text 's' [204,2149 26x51]
+text 'local and regional (e.g. Londo' [204,2209 843x42]
+text 'beta' [36,2297 101x51]
+text 'L' [204,2297 28x51]
+text 'i' [204,2357 14x51]
+text 'v' [204,2417 26x51]
+text 'e' [204,2477 27x51]
+text 'r' [204,2536 19x51]
+text 'p' [204,2596 29x51]
+text 'o' [204,2656 29x51]
+text 'o' [204,2716 29x51]
+text 'l' [204,2776 13x51]
+text 'local and regional' [204,2836 332x42]

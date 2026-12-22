@@ -1,0 +1,227 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 5523 calls, 145 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  androidx/compose/runtime/external/kotlinx/collections/immutable/implementations/immutableMap/PersistentHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  androidx/compose/runtime/external/kotlinx/collections/immutable/implementations/immutableMap/PersistentHashMapBuilder.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x2932
+- fixed  com/google/common/collect/ImmutableList.spliterator()Llab/j8/Spliterator;  x4
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x7
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x92
+- fixed  java/lang/Boolean.hashCode(Z)I  x285
+- fixed  java/lang/Byte.hashCode(B)I  x2
+- fixed  java/lang/Byte.toUnsignedInt(B)I  x36
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x4
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x2
+- fixed  java/lang/Character.hashCode(C)I  x4
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x26
+- fixed  java/lang/Double.isFinite(D)Z  x19
+- fixed  java/lang/Float.isFinite(F)Z  x2
+- fixed  java/lang/Integer.compareUnsigned(II)I  x41
+- fixed  java/lang/Integer.divideUnsigned(II)I  x18
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x355
+- fixed  java/lang/Integer.max(II)I  x2
+- fixed  java/lang/Integer.remainderUnsigned(II)I  x19
+- fixed  java/lang/Integer.toUnsignedLong(I)J  x1
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x2
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x4
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x10
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x81
+- fixed  java/lang/Long.divideUnsigned(JJ)J  x15
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x325
+- fixed  java/lang/Long.remainderUnsigned(JJ)J  x15
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x3
+- fixed  java/lang/Math.addExact(II)I  x35
+- fixed  java/lang/Math.addExact(JJ)J  x17
+- fixed  java/lang/Math.floorDiv(JJ)J  x26
+- fixed  java/lang/Math.floorMod(II)I  x1
+- fixed  java/lang/Math.floorMod(JJ)J  x20
+- fixed  java/lang/Math.multiplyExact(II)I  x33
+- fixed  java/lang/Math.multiplyExact(JJ)J  x25
+- fixed  java/lang/Math.subtractExact(II)I  x8
+- fixed  java/lang/Math.subtractExact(JJ)J  x9
+- fixed  java/lang/Math.toIntExact(J)I  x78
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Short.toUnsignedInt(S)I  x3
+- fixed  java/lang/String.chars()Llab/j8/stream/IntStream;  x4
+- fixed  java/lang/String.codePoints()Llab/j8/stream/IntStream;  x3
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x18
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;  x7
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x12
+- fixed  java/lang/reflect/Method.getParameterCount()I  x2
+- fixed  java/lang/reflect/Method.getParameters()[Llab/j8/Parameter;  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x327
+- fixed  java/lang/reflect/Method.isDefault()Z  x2
+- fixed  java/lang/reflect/Type.getTypeName()Ljava/lang/String;  x3
+- fixed  java/net/URLConnection.getContentLengthLong()J  x1
+- fixed  java/net/URLConnection.getHeaderFieldLong(Ljava/lang/String;J)J  x1
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;[Llab/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x6
+- fixed  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/ArrayList.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Arrays.setAll([Ljava/lang/Object;Llab/j8/function/IntFunction;)V  x6
+- fixed  java/util/Arrays.stream([DII)Llab/j8/stream/DoubleStream;  x1
+- fixed  java/util/Arrays.stream([I)Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Arrays.stream([III)Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Arrays.stream([JII)Llab/j8/stream/LongStream;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x35
+- fixed  java/util/Calendar.toInstant()Lorg/threeten/bp/Instant;  x3
+- fixed  java/util/Collection.forEach(Llab/j8/function/Consumer;)V  x7
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x31
+- fixed  java/util/Collection.toArray(Llab/j8/function/IntFunction;)[Ljava/lang/Object;  x2
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x18
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x4
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.naturalOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.nullsFirst(Ljava/util/Comparator;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.nullsLast(Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reverseOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x5
+- fixed  java/util/Comparator.thenComparing(Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.thenComparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x9
+- fixed  java/util/Comparator.thenComparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Date.from(Lorg/threeten/bp/Instant;)Ljava/util/Date;  x3
+- fixed  java/util/Date.toInstant()Lorg/threeten/bp/Instant;  x5
+- fixed  java/util/EnumMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/EnumMap.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/Iterator.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/LinkedHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/List.forEach(Llab/j8/function/Consumer;)V  x34
+- fixed  java/util/List.parallelStream()Llab/j8/stream/Stream;  x27
+- fixed  java/util/List.removeIf(Llab/j8/function/Predicate;)Z  x14
+- fixed  java/util/List.replaceAll(Llab/j8/function/UnaryOperator;)V  x4
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x15
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x123
+- fixed  java/util/List.toArray(Llab/j8/function/IntFunction;)[Ljava/lang/Object;  x6
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x4
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x2
+- fixed  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x11
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x17
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x15
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x4
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.isNull(Ljava/lang/Object;)Z  x3
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x12
+- fixed  java/util/Objects.requireNonNull(Ljava/lang/Object;Llab/j8/function/Supplier;)Ljava/lang/Object;  x6
+- fixed  java/util/ServiceLoader.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  java/util/Set.forEach(Llab/j8/function/Consumer;)V  x8
+- fixed  java/util/Set.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x27
+- fixed  java/util/Set.toArray(Llab/j8/function/IntFunction;)[Ljava/lang/Object;  x1
+- fixed  java/util/SortedSet.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/TimeZone.observesDaylightTime()Z  x1
+- fixed  java/util/TimeZone.toZoneId()Lorg/threeten/bp/ZoneId;  x13
+- fixed  java/util/TreeMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/TreeSet.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x3
+- fixed  java/util/concurrent/ConcurrentMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x9
+- fixed  java/util/concurrent/CopyOnWriteArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/concurrent/atomic/AtomicReference.getAndUpdate(Llab/j8/function/UnaryOperator;)Ljava/lang/Object;  x1
+- fixed  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- fixed  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- fixed  javax/crypto/spec/PBEParameterSpec.getParameterSpec()Ljava/security/spec/AlgorithmParameterSpec;  x1
+- fixed  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x2
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x3
+- fixed  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- fixed  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x3
+- fixed  javax/net/ssl/SSLSocket.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- fixed  net/fortuna/ical4j/model/Date.toInstant()Lorg/threeten/bp/Instant;  x4
+- fixed  net/fortuna/ical4j/model/MonthList.stream()Llab/j8/stream/Stream;  x1
+- fixed  net/fortuna/ical4j/model/RecurrenceSet.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  net/fortuna/ical4j/model/TimeZone.toZoneId()Lorg/threeten/bp/ZoneId;  x2
+- fixed  org/apache/commons/io/function/UncheckedIOIterable.spliterator()Llab/j8/Spliterator;  x1
+- fixed  org/apache/commons/lang3/util/IterableStringTokenizer.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  org/apache/commons/lang3/util/IterableStringTokenizer.spliterator()Llab/j8/Spliterator;  x1
+- fixed  org/jsoup/nodes/Element$NodeList.stream()Llab/j8/stream/Stream;  x2
+- fixed  org/jsoup/select/Elements.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  org/jsoup/select/Elements.stream()Llab/j8/stream/Stream;  x6
+- fixed  org/jsoup/select/Nodes.stream()Llab/j8/stream/Stream;  x1
+- NO HELPER  java/lang/Long.parseUnsignedLong(Ljava/lang/String;)J  x1
+- NO HELPER  java/lang/Math.nextDown(D)D  x8
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflect(Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x1
+- NO HELPER  java/lang/ref/Reference.reachabilityFence(Ljava/lang/Object;)V  x2
+- NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/util/BitSet.stream()Llab/j8/stream/IntStream;  x1
+- NO HELPER  java/util/Calendar.getWeekYear()I  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+- class not in rt  java/beans/BeanInfo  x5
+- class not in rt  java/beans/IndexedPropertyDescriptor  x3
+- class not in rt  java/beans/Introspector  x4
+- class not in rt  java/beans/MethodDescriptor  x3
+- class not in rt  java/beans/PropertyDescriptor  x14
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  java/rmi/RemoteException  x1
+- class not in rt  java/rmi/server/RemoteObject  x1
+- class not in rt  java/rmi/server/UnicastRemoteObject  x6
+- class not in rt  java/security/cert/Extension  x5
+- class not in rt  java/security/cert/PKIXRevocationChecker  x3
+- class not in rt  javax/el/ArrayELResolver  x1
+- class not in rt  javax/el/BeanELResolver  x1
+- class not in rt  javax/el/CompositeELResolver  x11
+- class not in rt  javax/el/ELContext  x2
+- class not in rt  javax/el/ELContextEvent  x1
+- class not in rt  javax/el/ELContextListener  x1
+- class not in rt  javax/el/ExpressionFactory  x1
+- class not in rt  javax/el/ListELResolver  x1
+- class not in rt  javax/el/MapELResolver  x1
+- class not in rt  javax/el/ResourceBundleELResolver  x1
+- class not in rt  javax/el/ValueExpression  x1
+- class not in rt  javax/el/VariableMapper  x1
+- class not in rt  javax/inject/Provider  x34
+- class not in rt  javax/microedition/khronos/egl/EGL10  x6
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x1
+- class not in rt  javax/naming/NameClassPair  x1
+- class not in rt  javax/naming/NamingEnumeration  x12
+- class not in rt  javax/naming/NamingException  x1
+- class not in rt  javax/naming/directory/Attribute  x6
+- class not in rt  javax/naming/directory/Attributes  x6
+- class not in rt  javax/naming/directory/DirContext  x12
+- class not in rt  javax/naming/directory/InitialDirContext  x5
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2
+- class not in rt  javax/servlet/GenericServlet  x5
+- class not in rt  javax/servlet/RequestDispatcher  x4
+- class not in rt  javax/servlet/ServletConfig  x2
+- class not in rt  javax/servlet/ServletContext  x28
+- class not in rt  javax/servlet/ServletContextAttributeListener  x3
+- class not in rt  javax/servlet/ServletContextEvent  x1
+- class not in rt  javax/servlet/ServletContextListener  x2
+- class not in rt  javax/servlet/ServletException  x3
+- class not in rt  javax/servlet/ServletRequest  x4
+- class not in rt  javax/servlet/http/HttpServlet  x4
+- class not in rt  javax/servlet/http/HttpServletRequest  x102
+- class not in rt  javax/servlet/http/HttpServletRequestWrapper  x1
+- class not in rt  javax/servlet/http/HttpServletResponse  x60
+- class not in rt  javax/servlet/http/HttpServletResponseWrapper  x2
+- class not in rt  javax/servlet/http/HttpSession  x9
+- class not in rt  javax/servlet/http/HttpSessionAttributeListener  x3
+- class not in rt  javax/servlet/http/HttpSessionListener  x2
+- class not in rt  javax/servlet/jsp/JspEngineInfo  x1
+- class not in rt  javax/servlet/jsp/JspException  x3
+- class not in rt  javax/servlet/jsp/JspFactory  x6
+- class not in rt  javax/servlet/jsp/JspWriter  x6
+- class not in rt  javax/servlet/jsp/PageContext  x6
+- class not in rt  javax/servlet/jsp/el/ImplicitObjectELResolver  x1
+- class not in rt  javax/servlet/jsp/el/ScopedAttributeELResolver  x1
+- class not in rt  javax/servlet/jsp/tagext/BodyContent  x2
+- class not in rt  javax/servlet/jsp/tagext/BodyTag  x2
+- class not in rt  javax/servlet/jsp/tagext/IterationTag  x1
+- class not in rt  javax/servlet/jsp/tagext/JspFragment  x1
+- class not in rt  javax/servlet/jsp/tagext/SimpleTag  x5
+- class not in rt  javax/servlet/jsp/tagext/Tag  x5
+- class not in rt  javax/servlet/jsp/tagext/TryCatchFinally  x2
+- class not in rt  javax/swing/JTree  x1
+- class not in rt  javax/swing/tree/DefaultTreeModel  x1
+- class not in rt  javax/swing/tree/TreePath  x1

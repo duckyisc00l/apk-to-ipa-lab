@@ -1,0 +1,54 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289] bg=#fff6f2ee
+              canvas CoordinatorLayout #coordinator_layout_main_activity [0,0 1170x2289]
+                view AppBarLayout #appbar_layout_main_activity [0,0 1170x336] bg=#fff2e9e1
+                  view CollapsingToolbarLayout #collapsing_toolbar_layout_main_activity [0,0 1170x192]
+                    view MaterialToolbar #toolbar [0,0 1170x192] bg=#fff2e9e1
+                      canvas ActionMenuView [930,12 240x168]
+                        label ActionMenuItemView #action_search_main_activity [0,36 120x96]
+                          image [24,12 72x72] img=ic_search_toolbar_24dp.png tint=#ff352c24
+                        label ActionMenuItemView #action_sort_main_activity [120,36 120x96]
+                          image [24,12 72x72] img=ic_sort_toolbar_24dp.png tint=#ff352c24
+                        image OverflowMenuButton [240,84 0x0]
+                      label AppCompatTextView [84,28 223x78] "Eternity"
+                      image AppCompatImageButton [0,12 72x168] drawn
+                      label AppCompatTextView [84,106 95x57] "New"
+                  hscroll TabLayout #tab_layout_main_activity [0,192 1170x144] bg=#fff2e9e1
+                    view SlidingTabIndicator [0,0 1170x144]
+                      view TabView [0,0 390x144]
+                        label MaterialTextView [88,47 213x50] "Subscribed"
+                      view TabView [390,0 390x144]
+                        label MaterialTextView [143,47 103x50] "Local"
+                      view TabView [780,0 390x144]
+                        label MaterialTextView [170,47 50x50] "All"
+                view ViewPager2 #view_pager_main_activity [0,336 1170x2289]
+                  canvas RecyclerViewImpl [0,0 1170x2289]
+                    view FrameLayout [0,0 1170x2289]
+                      canvas CoordinatorLayout [0,0 1170x2289]
+                        view SwipeRefreshLayout #swipe_refresh_layout_post_fragment [0,0 1170x2289]
+                          canvas CustomToroContainer #recycler_view_post_fragment [0,0 1170x2289]
+                        view LinearLayout #fetch_post_info_linear_layout_post_fragment [0,144 1170x498]
+                          image AppCompatImageView #fetch_post_info_image_view_post_fragment [360,0 450x450] drawn
+                          label MaterialTextView #fetch_post_info_text_view_post_fragment [580,498 10x0] "No posts found"
+                image FloatingActionButton #fab_main_activity [954,2073 168x168] img=ic_filter_24dp.png tint=#fff6f2ee
+
+# drawn (screen position and size)
+image [954,60 72x72]
+image [1074,60 72x72]
+text 'Eternity' [84,23 223x66]
+path #ff352c24 [64,47 -56x0]
+path #ff352c24 [64,31 -56x0]
+path #ff352c24 [64,63 -56x0]
+text 'New' [84,103 95x48]
+text 'Subscribed' [88,236 214x42]
+text 'Local' [533,236 103x42]
+text 'All' [950,236 50x42]
+image [248,368 675x675]
+image [248,368 675x675]
+text 'No posts found' [580,978 10x0]
+image [1002,2121 72x72]

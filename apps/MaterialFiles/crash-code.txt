@@ -1,0 +1,63 @@
+## jd.a
+# provider me.zhanghai.android.files.app.AppProvider: java.lang.UnsatisfiedLinkError: no hiddenapi in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:
+  public final java.lang.Object a();
+    Code:
+       0: getstatic     #27                 // Field rd.a:Ljava/util/List;
+       3: astore_1
+       4: getstatic     #33                 // Field android/os/Build$VERSION.SDK_INT:I
+       7: bipush        28
+       9: if_icmplt     17
+      12: ldc           #35                 // String hiddenapi
+      14: invokestatic  #41                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      17: getstatic     #46                 // Field wl3.a:Lwl3;
+      20: areturn
+  ...
+
+## nx0.run
+# start me.zhanghai.android.files.filelist.FileListActivity: java.lang.Error: Must initialize with FileSystemProvider.installDefaultProvider()
+  public final java.lang.Object run();
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field a:B
+       4: tableswitch   { // 0 to 0
+                     0: 30
+               default: 24
+          }
+      24: ldc           #19                 // String line.separator
+      26: invokestatic  #25                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+      29: areturn
+      30: getstatic     #30                 // Field mx0.a:Ljava/lang/Object;
+      33: astore_1
+      34: aload_1
+      35: monitorenter
+      36: getstatic     #34                 // Field mx0.b:Ljava/util/ArrayList;
+      39: invokevirtual #40                 // Method java/util/ArrayList.isEmpty:()Z
+      42: ifne          64
+      45: getstatic     #34                 // Field mx0.b:Ljava/util/ArrayList;
+      48: iconst_0
+      49: invokevirtual #44                 // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+      52: checkcast     #27                 // class mx0
+      55: astore_2
+      56: aload_1
+      57: monitorexit
+      58: aload_2
+      59: areturn
+      60: astore_2
+      61: goto          76
+      64: new           #46                 // class java/lang/Error
+      67: astore_2
+      68: aload_2
+      69: ldc           #48                 // String Must initialize with FileSystemProvider.installDefaultProvider()
+      71: invokespecial #51                 // Method java/lang/Error."<init>":(Ljava/lang/String;)V
+      74: aload_2
+      75: athrow
+      76: aload_1
+      77: monitorexit
+      78: aload_2
+      79: athrow
+    Exception table:
+       from    to  target type
+          36    58    60   any
+          64    76    60   any
+          76    78    60   any
+}

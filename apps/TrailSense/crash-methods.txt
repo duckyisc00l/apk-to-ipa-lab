@@ -1,0 +1,101 @@
+== com.kylecorry.andromeda.bitmaps.Toolkit.<clinit>
+== lz3.a
+  public final android.graphics.Bitmap a(android.graphics.Bitmap);
+    Code:
+       0: aload_1
+       1: invokevirtual #17                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: pop
+       5: aload_0
+       6: getfield      #26                 // Field c:Z
+       9: ifeq          41
+      12: aload_1
+      13: invokevirtual #33                 // Method android/graphics/Bitmap.getWidth:()I
+      16: istore_2
+      17: iconst_1
+      18: istore        5
+      20: iload         5
+      22: istore        4
+      24: iload_2
+      25: iconst_1
+      26: if_icmpne     44
+      29: iload         5
+      31: istore        4
+      33: aload_1
+      34: invokevirtual #36                 // Method android/graphics/Bitmap.getHeight:()I
+      37: iconst_1
+      38: if_icmpne     44
+      41: iconst_0
+      42: istore        4
+      44: aload_0
+      45: getfield      #24                 // Field b:Z
+      48: istore        5
+      50: aload_0
+      51: getfield      #22                 // Field a:Landroid/util/Size;
+      54: astore        6
+      56: iload         5
+      58: ifeq          141
+      61: aload_1
+      62: invokevirtual #33                 // Method android/graphics/Bitmap.getWidth:()I
+      65: aload         6
+      67: invokevirtual #39                 // Method android/util/Size.getWidth:()I
+      70: if_icmpne     87
+      73: aload_1
+      74: invokevirtual #36                 // Method android/graphics/Bitmap.getHeight:()I
+      77: aload         6
+      79: invokevirtual #40                 // Method android/util/Size.getHeight:()I
+      82: if_icmpne     87
+      85: aload_1
+      86: areturn
+      87: iload         4
+      89: ifeq          118
+      92: aload         6
+      94: invokevirtual #39                 // Method android/util/Size.getWidth:()I
+      97: istore_2
+      98: aload         6
+     100: invokevirtual #40                 // Method android/util/Size.getHeight:()I
+     103: istore_3
+     104: getstatic     #46                 // Field com/kylecorry/andromeda/bitmaps/Toolkit.INSTANCE:Lcom/kylecorry/andromeda/bitmaps/Toolkit;
+     107: aload_1
+     108: iload_2
+     109: iload_3
+     110: aconst_null
+     111: bipush        8
+     113: aconst_null
+     114: invokestatic  #50                 // Method com/kylecorry/andromeda/bitmaps/Toolkit.resize$default:(Lcom/kylecorry/andromeda/bitmaps/Toolkit;Landroid/graphics/Bitmap;IILcom/kylecorry/andromeda/bitmaps/Range2d;ILjava/lang/Object;)Landroid/graphics/Bitmap;
+     117: areturn
+     118: aload_1
+     119: aload         6
+     121: invokevirtual #39                 // Method android/util/Size.getWidth:()I
+     124: aload         6
+     126: invokevirtual #40                 // Method android/util/Size.getHeight:()I
+     129: iconst_0
+     130: invokestatic  #54                 // Method android/graphics/Bitmap.createScaledBitmap:(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+     133: astore_1
+     134: aload_1
+     135: invokevirtual #17                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     138: pop
+     139: aload_1
+     140: areturn
+     141: aload_1
+     142: invokevirtual #33                 // Method android/graphics/Bitmap.getWidth:()I
+     145: aload         6
+     147: invokevirtual #39                 // Method android/util/Size.getWidth:()I
+     150: if_icmpgt     169
+     153: aload_1
+     154: invokevirtual #36                 // Method android/graphics/Bitmap.getHeight:()I
+     157: aload         6
+     159: invokevirtual #40                 // Method android/util/Size.getHeight:()I
+     162: if_icmpgt     169
+     165: aload_1
+     166: areturn
+     167: aload_1
+     168: areturn
+     169: aload_1
+     170: aload         6
+     172: invokevirtual #39                 // Method android/util/Size.getWidth:()I
+     175: aload         6
+     177: invokevirtual #40                 // Method android/util/Size.getHeight:()I
+     180: iload         4
+     182: invokestatic  #59                 // Method cv.j:(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+     185: areturn
+}

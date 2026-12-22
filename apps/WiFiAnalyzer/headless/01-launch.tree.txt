@@ -1,0 +1,91 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              view LinearLayout [0,0 1170x2289]
+                canvas CoordinatorLayout [0,0 1170x168]
+                  view AppBarLayout [0,0 1170x168]
+                    view Toolbar #toolbar [0,0 1170x168]
+                      label v5 [216,59 269x50] "Access Points"
+                      image p4 [0,0 72x168] drawn
+                      canvas ActionMenuView [930,0 240x168]
+                        label ActionMenuItemView #action_filter [0,36 120x96]
+                          image [24,12 72x72] img=ic_filter_list.png tint=#ff9e9e9e
+                        label ActionMenuItemView #action_scanner [120,36 120x96]
+                          image [24,12 72x72] img=ic_pause.png
+                view LinearLayout #main_connection [0,168 1170x802]
+                  view LinearLayout [0,0 1170x0]
+                  view LinearLayout [0,0 1170x120]
+                    label v5 #main_wifi_throttling [210,0 749x120] "Wi-Fi scan throttling is enabled"
+                      image [48,48 72x72] img=ic_close.png tint=#fff44336
+                  view LinearLayout #warning [0,120 1170x682]
+                    view LinearLayout [48,48 1074x192]
+                      progress ProgressBar [465,48 144x144]
+                    label v5 [48,240 1074x98] "Scanning …"
+                    view LinearLayout #no_data [48,338 1074x98]
+                      label v5 [0,0 1074x98] "No Data"
+                    view LinearLayout [48,436 1074x246]
+                      label v5 [0,0 1074x147] "Please visit frequently ask questions section on our website."
+                      label v5 [0,147 1074x99] "https://vremsoftwaredevelopment.github.io/WiFiAnalyzer/#faq"
+                view LinearLayout [0,970 1170x1151]
+                  view FrameLayout #main_fragment [48,48 1074x1055]
+                    view LinearLayout [0,0 1074x1055]
+                      view SwipeRefreshLayout #accessPointsRefresh [0,0 1074x1055]
+                        scroll ExpandableListView #accessPointsView [0,0 1074x1055]
+                view BottomNavigationView #nav_bottom [0,2121 1170x168]
+                  view y7 [0,13 1170x142]
+                    view x7 #nav_bottom_access_points [0,0 293x142]
+                      view LinearLayout #navigation_bar_item_content_container [32,24 228x118]
+                        view FrameLayout #navigation_bar_item_icon_container [78,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image r4 #navigation_bar_item_icon_view [0,0 72x72] img=ic_network_wifi.png tint=#ff9e9e9e
+                        view BaselineLayout #navigation_bar_item_labels_group [0,75 228x43]
+                          label v5 #navigation_bar_item_large_label_view [0,0 228x43] "Access Points"
+                    view x7 #nav_bottom_channel_rating [293,0 293x142]
+                      view LinearLayout #navigation_bar_item_content_container [24,24 244x118]
+                        view FrameLayout #navigation_bar_item_icon_container [86,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image r4 #navigation_bar_item_icon_view [0,0 72x72] img=ic_wifi_tethering.png tint=#ff9e9e9e
+                        view BaselineLayout #navigation_bar_item_labels_group [0,75 244x43]
+                          label v5 #navigation_bar_item_small_label_view [3,0 238x43] "Channel Rating"
+                    view x7 #nav_bottom_channel_graph [586,0 292x142]
+                      view LinearLayout #navigation_bar_item_content_container [27,24 237x118]
+                        view FrameLayout #navigation_bar_item_icon_container [82,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image r4 #navigation_bar_item_icon_view [0,0 72x72] img=ic_insert_chart.png tint=#ff9e9e9e
+                        view BaselineLayout #navigation_bar_item_labels_group [0,75 237x43]
+                          label v5 #navigation_bar_item_small_label_view [2,0 233x43] "Channel Graph"
+                    view x7 #nav_bottom_time_graph [878,0 292x142]
+                      view LinearLayout #navigation_bar_item_content_container [52,24 188x118]
+                        view FrameLayout #navigation_bar_item_icon_container [58,0 72x72]
+                          view LinearLayout #navigation_bar_item_inner_content_container [0,0 72x72]
+                            image r4 #navigation_bar_item_icon_view [0,0 72x72] img=ic_show_chart.png tint=#ff9e9e9e
+                        view BaselineLayout #navigation_bar_item_labels_group [0,75 188x43]
+                          label v5 #navigation_bar_item_small_label_view [1,0 185x43] "Time Graph"
+
+# drawn (screen position and size)
+text 'Access Points' [216,56 269x42]
+path #8a000000 [64,35 -56x0]
+path #8a000000 [64,19 -56x0]
+path #8a000000 [64,51 -56x0]
+image [954,48 72x72]
+image [1074,48 72x72]
+text 'Wi-Fi scan throttling is enabl' [330,213 585x42]
+image [258,216 72x72]
+text 'Scanning …' [479,573 213x42]
+text 'No Data' [510,671 150x42]
+text 'Please visit frequently ask qu' [100,769 968x42]
+text 'website.' [506,818 159x42]
+text 'https://vremsoftwaredevelopmen' [48,868 1075x42]
+text 'r/#faq' [526,917 119x42]
+image [110,2158 72x72]
+text 'Access Points' [32,2231 229x36]
+image [403,2158 72x72]
+text 'Channel Rating' [320,2231 238x36]
+image [695,2158 72x72]
+text 'Channel Graph' [615,2231 233x36]
+image [988,2158 72x72]
+text 'Time Graph' [931,2231 185x36]

@@ -1,0 +1,57 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff8faf0
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout #main_content [0,0 1170x2289]
+              canvas CoordinatorLayout [0,0 1170x2289]
+                view AppBarLayout #appbar_layout [0,0 1170x480]
+                  view MaterialToolbar #toolbar [0,0 1170x192]
+                    label AppCompatTextView [48,57 246x78] "Droid-ify"
+                    canvas ActionMenuView [810,12 360x168]
+                      label ActionMenuItemView #toolbar_search [0,36 120x96]
+                        image [24,12 72x72] img=ic_search.png tint=#ff49454f
+                      label ActionMenuItemView #toolbar_sync [120,36 120x96]
+                        image [24,12 72x72] img=ic_sync.png tint=#ff49454f
+                      label ActionMenuItemView [240,36 120x96]
+                        image [24,12 72x72] img=ic_sort.png tint=#ff49454f
+                      image ActionMenuPresenter$OverflowMenuButton [360,84 0x0]
+                  view FrameLayout #toolbar_extra [0,192 1170x288]
+                    view LinearLayout [0,0 1170x288]
+                      hscroll TabLayout #tabs [0,0 1170x144]
+                        view TabLayout$SlidingTabIndicator [0,0 1170x144]
+                          view TabLayout$TabView [0,0 390x144]
+                            label MaterialTextView [124,47 142x50] "Explore"
+                          view TabLayout$TabView [390,0 390x144]
+                            label MaterialTextView [114,47 162x50] "Installed"
+                          view TabLayout$TabView [780,0 390x144]
+                            label MaterialTextView [116,47 158x50] "Updates"
+                      view FrameLayout #section_layout [0,144 1170x144]
+                        view LinearLayout #section_change [0,0 1170x144]
+                          label MaterialTextView #section_name [96,43 870x57] "All apps"
+                          image ShapeableImageView #section_icon [1002,36 72x72] img=ic_arrow_down.png tint=#ff191d17
+                view FrameLayout #fragment_content [0,480 1170x1809] bg=#fff8faf0
+                  view ViewPager2 #fragment_pager [0,0 1170x1809]
+                    canvas ViewPager2$RecyclerViewImpl [0,0 1170x1809]
+                      view FrameLayout [0,0 1170x1809]
+                        view ConstraintLayout [0,0 1170x1809]
+                          canvas RecyclerView #recycler_view [0,0 1170x1809]
+                            label TextView [0,0 1170x1545] "No available apps"
+                      view FrameLayout [1170,0 1170x1809]
+                        view ConstraintLayout [0,0 1170x1809]
+                          canvas RecyclerView #recycler_view [0,0 1170x1809]
+                            label TextView [0,0 1170x1545] "No installed apps"
+
+# drawn (screen position and size)
+text 'Droid-ify' [48,52 246x66]
+image [834,60 72x72]
+image [954,60 72x72]
+image [1074,60 72x72]
+text 'Explore' [124,236 142x42]
+text 'Installed' [504,236 162x42]
+text 'Updates' [896,236 158x42]
+text 'All apps' [96,376 172x48]
+image [1002,372 72x72]
+text 'No available apps' [348,1213 474x60]
+text 'No installed apps' [1523,1213 465x60]

@@ -1,0 +1,29 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MySearchMenu #main_menu [0,0 1170x192]
+                view FrameLayout #search_bar_container [0,0 1170x192]
+                  view RelativeLayout #toolbar_container [48,24 1074x144] bg=#ff9a82db
+                    image AppCompatImageView #top_toolbar_search_icon [0,0 120x144] img=ic_search_vector.png
+                    edit eh #top_toolbar_search [120,0 894x144] hint="Search"
+                    view MaterialToolbar #top_toolbar [1014,0 48x144]
+                      canvas ActionMenuView [48,0 0x144]
+                        image q3 [0,72 0x0]
+              view RelativeLayout #main_nested_scrollview [0,192 1170x2097]
+                canvas CoordinatorLayout #main_coordinator_wrapper [0,0 1170x2097]
+                  view RelativeLayout #main_holder [0,0 1170x2097]
+                    view RecyclerViewFastScroller #conversations_fastscroller [0,0 1170x2097]
+                      canvas MyRecyclerView #conversations_list [0,0 1170x2097]
+                      label gu1 #fastscrollPopupTV [996,0 96x129] bg=#ffef5451 transform=0.0/0.0/0.0
+                      view LinearLayout #trackView [1092,0 78x2097]
+                        image AppCompatImageView #thumbIV [0,0 78x120] bg=#ffef5451 transform=0.0/0.0/0.0
+              image MyFloatingActionButton #conversations_fab [954,2073 168x168] img=ic_plus_vector.png tint=#ff21005d
+
+# drawn (screen position and size)
+image [96,60 72x72]
+text 'Search' [180,60 167x54]
+image [1002,2121 72x72]

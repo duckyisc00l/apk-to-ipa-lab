@@ -1,0 +1,81 @@
+COVERAGE: 99.8% of the app's 35186 uses of the Android framework are provided by the runtime
+
+## Missing Android classes (uses)
+- android.app.AppComponentFactory (6)
+- android.graphics.drawable.DrawableContainer$DrawableContainerState (3)
+- android.view.ActionMode$Callback2 (1)
+- android.view.SoundEffectConstants (1)
+- android.view.textclassifier.TextClassificationManager (1)
+- android.view.textclassifier.TextClassifier (1)
+
+## Missing methods and fields in classes the runtime has (uses)
+- android.view.View.showContextMenu()Z (4)
+- android.text.TextPaint.isElegantTextHeight()Z (3)
+- android.app.Activity.requestDragAndDropPermissions(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions; (2)
+- android.content.pm.ResolveInfo.specificIndex:I (2)
+- android.content.res.Resources.parseBundleExtra(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V (2)
+- android.graphics.drawable.Drawable.createFromXmlInner(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;)Landroid/graphics/drawable/Drawable; (2)
+- android.graphics.drawable.Drawable.createFromXmlInner(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable; (2)
+- android.view.ActionMode.hide(J)V (2)
+- android.view.KeyEvent.getKeyData(Landroid/view/KeyCharacterMap$KeyData;)Z (2)
+- android.view.View.dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z (2)
+- android.view.ViewParent.getChildVisibleRect(Landroid/view/View;Landroid/graphics/Rect;Landroid/graphics/Point;)Z (2)
+- android.view.inputmethod.EditorInfo.contentMimeTypes:[Ljava/lang/String; (2)
+- android.widget.LinearLayout.dispatchProvideAutofillStructure(Landroid/view/ViewStructure;I)V (2)
+- android.widget.PopupWindow.setEnterTransition(Landroid/transition/Transition;)V (2)
+- android.widget.PopupWindow.setExitTransition(Landroid/transition/Transition;)V (2)
+- android.app.Activity.onContextMenuClosed(Landroid/view/Menu;)V (1)
+- android.content.pm.ActivityInfo.getIconResource()I (1)
+- android.content.res.Resources.getMovie(I)Landroid/graphics/Movie; (1)
+- android.content.res.Resources.getValue(Ljava/lang/String;Landroid/util/TypedValue;Z)V (1)
+- android.content.res.Resources.getValueForDensity(IILandroid/util/TypedValue;Z)V (1)
+- android.content.res.Resources.parseBundleExtras(Landroid/content/res/XmlResourceParser;Landroid/os/Bundle;)V (1)
+- android.graphics.Bitmap.createBitmap(Landroid/graphics/Picture;)Landroid/graphics/Bitmap; (1)
+- android.graphics.drawable.Drawable.onLayoutDirectionChanged(I)Z (1)
+- android.view.InputDevice.getKeyboardType()I (1)
+- android.view.KeyEvent.isFunctionPressed()Z (1)
+- android.view.KeyEvent.isNumLockOn()Z (1)
+- android.view.MenuItem.setAlphabeticShortcut(CI)Landroid/view/MenuItem; (1)
+- android.view.MenuItem.setNumericShortcut(CI)Landroid/view/MenuItem; (1)
+- android.view.View.addTouchables(Ljava/util/ArrayList;)V (1)
+- android.view.View.dispatchProvideAutofillStructure(Landroid/view/ViewStructure;I)V (1)
+- android.view.View.getKeepScreenOn()Z (1)
+- android.view.View.requestFitSystemWindows()V (1)
+- android.view.View.startActionMode(Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode; (1)
+- android.view.ViewGroup.dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z (1)
+- android.view.ViewParent.requestSendAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z (1)
+- android.view.Window$Callback.onPointerCaptureChanged(Z)V (1)
+- android.view.Window$Callback.onProvideKeyboardShortcuts(Ljava/util/List;Landroid/view/Menu;I)V (1)
+- android.view.animation.AnticipateInterpolator.<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V (1)
+- android.view.animation.AnticipateOvershootInterpolator.<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V (1)
+- android.view.animation.CycleInterpolator.<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V (1)
+- android.webkit.WebView.findAddress(Ljava/lang/String;)Ljava/lang/String; (1)
+- android.widget.AutoCompleteTextView.setPrivateImeOptions(Ljava/lang/String;)V (1)
+- android.widget.EditText.getTextClassifier()Landroid/view/textclassifier/TextClassifier; (1)
+- android.widget.EditText.onDragEvent(Landroid/view/DragEvent;)Z (1)
+- android.widget.EditText.onTextContextMenuItem(I)Z (1)
+- android.widget.EditText.setImeHintLocales(Landroid/os/LocaleList;)V (1)
+- android.widget.EditText.setTextClassifier(Landroid/view/textclassifier/TextClassifier;)V (1)
+- android.widget.FrameLayout.startActionModeForChild(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode; (1)
+- android.widget.GridView.setNextFocusLeftId(I)V (1)
+- android.widget.GridView.setNextFocusRightId(I)V (1)
+- android.widget.ImageView.getImageTintMode()Landroid/graphics/PorterDuff$Mode; (1)
+- android.widget.LinearLayout.onProvideAutofillStructure(Landroid/view/ViewStructure;I)V (1)
+- android.widget.LinearLayout.onProvideAutofillVirtualStructure(Landroid/view/ViewStructure;I)V (1)
+- android.widget.ListView.layoutChildren()V (1)
+- android.widget.TextView.getTextClassifier()Landroid/view/textclassifier/TextClassifier; (1)
+- android.widget.TextView.setTextClassifier(Landroid/view/textclassifier/TextClassifier;)V (1)
+
+## Missing uses by package
+- android.view: 28
+- android.widget: 21
+- android.app: 9
+- android.graphics.drawable: 8
+- android.content.res: 6
+- android.content.pm: 3
+- android.text: 3
+- android.view.animation: 3
+- android.view.inputmethod: 2
+- android.view.textclassifier: 2
+- android.graphics: 1
+- android.webkit: 1

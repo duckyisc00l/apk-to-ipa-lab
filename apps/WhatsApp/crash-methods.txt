@@ -1,0 +1,250 @@
+== X.PH4.run
+  public final void run();
+    Code:
+       0: aload_0
+       1: getfield      #14                 // Field $t:I
+       4: tableswitch   { // 0 to 49
+                     0: 3873
+                     1: 3862
+                     2: 3873
+                     3: 2240
+                     4: 3834
+                     5: 2188
+                     6: 2122
+                     7: 2026
+                     8: 3804
+                     9: 3800
+                    10: 3753
+                    11: 1991
+                    12: 3613
+                    13: 3579
+                    14: 3552
+                    15: 2076
+                    16: 1940
+                    17: 2332
+                    18: 3515
+                    19: 3503
+                    20: 3383
+                    21: 3377
+                    22: 3230
+                    23: 3179
+                    24: 1765
+                    25: 1121
+                    26: 3162
+                    27: 3107
+                    28: 922
+                    29: 3075
+                    30: 3075
+                    31: 2966
+                    32: 2910
+                    33: 2894
+                    34: 760
+                    35: 2778
+                    36: 2763
+                    37: 2539
+                    38: 2528
+                    39: 2504
+                    40: 698
+                    41: 2489
+                    42: 2478
+                    43: 220
+                    44: 2445
+                    45: 2425
+                    46: 220
+                    47: 249
+                    48: 2356
+                    49: 2344
+               default: 220
+          }
+     220: aload_0
+     221: getfield      #19                 // Field A00:Ljava/lang/Object;
+     224: checkcast     #48                 // class X/OP0
+     227: astore        13
+     229: getstatic     #52                 // Field X/OP0.A0R:LX/00J;
+     232: astore        14
+     234: aload         13
+     236: getfield      #56                 // Field X/OP0.A0F:LX/041;
+     239: invokestatic  #62                 // Method "X/00D".A06:(LX/00T;)Ljava/lang/Object;
+     242: checkcast     #64                 // class X/OD3
+     245: invokevirtual #67                 // Method X/OD3.A02:()V
+     248: return
+     249: aload_0
+     250: getfield      #19                 // Field A00:Ljava/lang/Object;
+     253: checkcast     #48                 // class X/OP0
+     256: astore        15
+     258: getstatic     #52                 // Field X/OP0.A0R:LX/00J;
+     261: astore        13
+     263: aload         15
+     265: getfield      #70                 // Field X/OP0.A01:I
+     268: ifne          248
+     271: aload         15
+     273: getfield      #56                 // Field X/OP0.A0F:LX/041;
+     276: astore        17
+     278: aload         17
+     280: invokestatic  #62                 // Method "X/00D".A06:(LX/00T;)Ljava/lang/Object;
+     283: checkcast     #64                 // class X/OD3
+     286: astore        13
+     288: aload         13
+     290: monitorenter
+     291: aload         13
+     293: getfield      #72                 // Field X/OD3.A01:LX/041;
+     296: invokestatic  #77                 // Method "X/2Hz".A02:(LX/00T;)J
+     299: lstore        7
+     301: aload         13
+     303: getfield      #79                 // Field X/OD3.A02:LX/00J;
+     306: astore        14
+     308: lload         7
+     310: aload         14
+     312: invokestatic  #85                 // Method "X/1iY".A0C:(LX/00J;)Landroid/content/SharedPreferences;
+     315: ldc           #87                 // String pending_outcome_saved_at_ms
+     317: lconst_0
+     318: invokeinterface #93,  4           // InterfaceMethod android/content/SharedPreferences.getLong:(Ljava/lang/String;J)J
+     323: lsub
+     324: lstore        7
+     326: lload         7
+     328: lconst_0
+     329: lcmp
+     330: iflt          3893
+     333: lload         7
+     335: ldc2_w        #94                 // long 86400000l
+     338: lcmp
+     339: ifgt          3893
+     342: aload         14
+     344: invokestatic  #85                 // Method "X/1iY".A0C:(LX/00J;)Landroid/content/SharedPreferences;
+     347: ldc           #97                 // String pending_outcome_source
+     349: iconst_0
+     350: invokeinterface #101,  3          // InterfaceMethod android/content/SharedPreferences.getInt:(Ljava/lang/String;I)I
+     355: istore_2
+     356: aload         14
+     358: invokestatic  #85                 // Method "X/1iY".A0C:(LX/00J;)Landroid/content/SharedPreferences;
+     361: ldc           #103                // String pending_outcome_action
+     363: iconst_0
+== X.3mk.A1H
+  public static void A1H(java.lang.Object);
+    Code:
+       0: aload_0
+       1: checkcast     #592                // class java/lang/Runnable
+       4: invokeinterface #595,  1          // InterfaceMethod java/lang/Runnable.run:()V
+       9: return
+
+== X.Uen.run
+  public final void run();
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field $t:I
+       4: tableswitch   { // 0 to 49
+                     0: 3095
+                     1: 3060
+                     2: 3025
+                     3: 2997
+                     4: 2966
+                     5: 2938
+                     6: 2901
+                     7: 2881
+                     8: 781
+                     9: 696
+                    10: 2848
+                    11: 667
+                    12: 228
+                    13: 547
+                    14: 2830
+                    15: 2769
+                    16: 509
+                    17: 1176
+                    18: 2751
+                    19: 410
+                    20: 1097
+                    21: 227
+                    22: 1324
+                    23: 2733
+                    24: 1156
+                    25: 2702
+                    26: 2649
+                    27: 2618
+                    28: 2595
+                    29: 2572
+                    30: 2549
+                    31: 2527
+                    32: 220
+                    33: 2471
+                    34: 2395
+                    35: 2338
+                    36: 2288
+                    37: 220
+                    38: 2228
+                    39: 327
+                    40: 2210
+                    41: 999
+                    42: 906
+                    43: 1867
+                    44: 817
+                    45: 1838
+                    46: 1798
+                    47: 240
+                    48: 1408
+                    49: 1357
+               default: 220
+          }
+     220: aload_0
+     221: getfield      #17                 // Field A01:Ljava/lang/Object;
+     224: invokestatic  #55                 // Method "X/3mk".A1H:(Ljava/lang/Object;)V
+     227: return
+     228: aload_0
+     229: getfield      #17                 // Field A01:Ljava/lang/Object;
+     232: checkcast     #57                 // class X/Uyy
+     235: astore        4
+     237: goto          681
+     240: aload_0
+     241: getfield      #19                 // Field A00:Ljava/lang/Object;
+     244: checkcast     #59                 // class X/SfK
+     247: astore        4
+     249: aload_0
+     250: getfield      #17                 // Field A01:Ljava/lang/Object;
+     253: astore        5
+     255: iconst_0
+     256: istore_1
+     257: aload         4
+     259: getfield      #65                 // Field X/TtQ.A08:Z
+     262: ifeq          292
+     265: aload         5
+     267: ifnull        227
+     270: aload         4
+     272: getfield      #69                 // Field X/SfK.A0C:LX/0Lb;
+     275: astore        4
+     277: bipush        29
+     279: istore_1
+     280: aload         4
+     282: aload         5
+     284: iload_1
+     285: invokestatic  #74                 // Method X/Ueg.A00:(Ljava/lang/Object;I)LX/Ueg;
+     288: invokevirtual #79                 // Method "X/0Lb".Cmd:(Ljava/lang/Runnable;)V
+     291: return
+     292: ldc2_w        #80                 // long 1000l
+     295: invokestatic  #87                 // Method java/lang/Thread.sleep:(J)V
+     298: iload_1
+     299: iconst_1
+     300: iadd
+     301: istore_2
+     302: iload_2
+     303: istore_1
+     304: iload_2
+     305: iconst_5
+     306: if_icmplt     257
+     309: aload         5
+     311: ifnull        227
+     314: aload         4
+     316: getfield      #69                 // Field X/SfK.A0C:LX/0Lb;
+     319: astore        4
+     321: bipush        30
+     323: istore_1
+     324: goto          280
+     327: aload_0
+     328: getfield      #17                 // Field A01:Ljava/lang/Object;
+     331: checkcast     #89                 // class X/TUU
+     334: astore        4
+     336: aload         4
+     338: getfield      #93                 // Field X/TUU.A03:Ljava/util/concurrent/atomic/AtomicInteger;
+     341: invokevirtual #99                 // Method java/util/concurrent/atomic/AtomicInteger.decrementAndGet:()I
+     344: pop
+     345: aload         4
+     347: getfield      #103                // Field X/TUU.A05:Ljava/util/concurrent/atomic/AtomicLong;

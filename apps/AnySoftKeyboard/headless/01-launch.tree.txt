@@ -1,0 +1,71 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ViewPager2 #wizard_pages_pager [0,0 1170x2289]
+              canvas RecyclerViewImpl [48,48 1074x2193]
+                view FrameLayout [0,0 1074x2193]
+                  view NestedScrollView [0,0 1074x2193]
+                    view LinearLayout [0,0 1074x1672]
+                      label AppCompatTextView [0,0 1074x97] "Welcome!"
+                      view FrameLayout [237,97 600x600]
+                        view LinearLayout #demo_keyboard_view_background [24,102 552x396]
+                          view FrameLayout [0,0 552x396]
+                            canvas DemoAnyKeyboardView #demo_keyboard_view [0,0 1170x396] bg=#ff000000
+                      label AppCompatTextView [0,697 1074x69] "Thank you for giving AnySoftKeyboard a try!"
+                      label AppCompatTextView [0,766 1074x209] "As with any other Android keyboard, you are required to enable AnySoftKeyboard in Android Settings pages. This is required by Android to ensure that your typing data is not stolen by evil keyboards*."
+                      label AppCompatTextView [0,975 1074x111] "Okay, ready? click below to start, I'll guide you through this."
+                      label AppCompatTextView #go_to_start_setup [385,1086 303x64] "Start setup…"
+                      label AppCompatTextView [0,1234 1074x259] "* Of course, AnySoftKeyboard is not evil. You are encouraged to look at our source code and verify that. Plus, we do not have NETWORK  permissions, so we can not send any data off the device.  permissions, so we can not send any data off the device."
+                      label AppCompatTextView #setup_wizard_welcome_privacy_action [280,1493 513x64] "Go to Privacy Policy…"
+                      label AppCompatTextView #skip_setup_wizard [1008,1629 66x43] "Skip"
+
+# drawn (screen position and size)
+text 'Welcome!' [426,43 319x72]
+image [309,247 552x396]
+text '1' [328,270 17x30]
+text '2' [383,270 17x30]
+text '3' [438,270 17x30]
+text '4' [493,270 17x30]
+text '5' [549,270 17x30]
+text '6' [604,270 17x30]
+text '7' [659,270 17x30]
+text '8' [714,270 17x30]
+text '9' [769,270 17x30]
+text '0' [825,270 17x30]
+text 'q' [328,345 16x30]
+text 'w' [380,345 22x30]
+text 'e' [439,345 15x30]
+text 'r' [497,345 10x30]
+text 't' [552,345 11x30]
+text 'y' [605,345 14x30]
+text 'u' [659,345 17x30]
+text 'i' [719,345 7x30]
+text 'o' [770,345 16x30]
+text 'p' [825,345 16x30]
+text 'a' [355,420 17x30]
+text 's' [411,420 15x30]
+text 'd' [466,420 16x30]
+text 'f' [524,420 11x30]
+text 'g' [577,420 16x30]
+text 'h' [632,420 16x30]
+text 'j' [691,420 7x30]
+text 'k' [743,420 15x30]
+text 'l' [802,420 7x30]
+text 'Thank you for giving AnySoftKe' [101,742 964x48]
+text 'As with any other Android keyb' [65,811 1037x42]
+text 'enable AnySoftKeyboard in Andr' [54,860 1061x42]
+text 'is required by Android to ensu' [65,909 1042x42]
+text 'not stolen by evil keyboards*.' [309,959 550x42]
+text 'Okay, ready? click below to st' [78,1020 1010x42]
+text 'this.' [545,1069 83x42]
+text 'Start setup…' [433,1130 303x54]
+text '* Of course, AnySoftKeyboard i' [72,1303 1013x36]
+text 'look at our source code and ve' [72,1346 961x36]
+text 'NETWORK  permissions, so we ca' [72,1388 969x36]
+text 'device.  permissions, so we ca' [72,1430 914x36]
+text 'device.' [72,1472 113x36]
+text 'Go to Privacy Policy…' [328,1537 513x54]
+text 'Skip' [1056,1675 67x36]

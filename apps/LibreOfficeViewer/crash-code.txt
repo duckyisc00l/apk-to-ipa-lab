@@ -1,0 +1,171 @@
+## org.libreoffice.kit.NativeLibLoader.load
+# start org.libreoffice.LibreOfficeMainActivity: java.lang.UnsatisfiedLinkError: no nspr4 in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr
+  protected static void load();
+    Code:
+       0: ldc           #2                  // class org/libreoffice/kit/NativeLibLoader
+       2: monitorenter
+       3: getstatic     #15                 // Field done:Z
+       6: istore_0
+       7: iload_0
+       8: ifeq          15
+      11: ldc           #2                  // class org/libreoffice/kit/NativeLibLoader
+      13: monitorexit
+      14: return
+      15: ldc           #17                 // String nspr4
+      17: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      20: ldc           #25                 // String plds4
+      22: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      25: ldc           #27                 // String plc4
+      27: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      30: ldc           #29                 // String nssutil3
+      32: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      35: ldc           #31                 // String freebl3
+      37: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      40: ldc           #33                 // String sqlite3
+      42: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      45: ldc           #35                 // String softokn3
+      47: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      50: ldc           #37                 // String nss3
+      52: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      55: ldc           #39                 // String nssckbi
+      57: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      60: ldc           #41                 // String nssdbm3
+      62: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      65: ldc           #43                 // String smime3
+      67: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      70: ldc           #45                 // String ssl3
+      72: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      75: ldc           #47                 // String c++_shared
+      77: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      80: ldc           #49                 // String lo-native-code
+      82: invokestatic  #23                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      85: iconst_1
+      86: putstatic     #15                 // Field done:Z
+      89: ldc           #2                  // class org/libreoffice/kit/NativeLibLoader
+      91: monitorexit
+      92: return
+      93: astore_1
+      94: ldc           #2                  // class org/libreoffice/kit/NativeLibLoader
+      96: monitorexit
+      97: aload_1
+      98: athrow
+    Exception table:
+       from    to  target type
+           3     7    93   any
+          15    89    93   any
+          94    97    93   any
+}
+
+## org.mozilla.gecko.gfx.LayerView.onLayout
+# layout: java.lang.NullPointerException: Cannot invoke "org.mozilla.gecko.gfx.GeckoLayerClient.setViewportSize(org.mozilla.gecko.gfx.FloatSize, boolean)" because
+  protected void onLayout(boolean, int, int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: iload_3
+       4: iload         4
+       6: iload         5
+       8: invokespecial #314                // Method android/widget/FrameLayout.onLayout:(ZIIII)V
+      11: iload_1
+      12: ifeq          40
+      15: aload_0
+      16: getfield      #101                // Field mLayerClient:Lorg/mozilla/gecko/gfx/GeckoLayerClient;
+      19: new           #103                // class org/mozilla/gecko/gfx/FloatSize
+      22: dup
+      23: iload         4
+      25: iload_2
+      26: isub
+      27: i2f
+      28: iload         5
+      30: iload_3
+      31: isub
+      32: i2f
+      33: invokespecial #106                // Method org/mozilla/gecko/gfx/FloatSize."<init>":(FF)V
+      36: iconst_1
+      37: invokevirtual #112                // Method org/mozilla/gecko/gfx/GeckoLayerClient.setViewportSize:(Lorg/mozilla/gecko/gfx/FloatSize;Z)V
+      40: return
+  ...
+
+## org.libreoffice.LibreOfficeMainActivity$12.run
+# Handler: java.lang.NullPointerException: Cannot invoke "com.google.android.material.bottomsheet.BottomSheetBehavior.setState(int)" because "this.this$0.bottomTo
+  public void run();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+       4: getfield      #24                 // Field org/libreoffice/LibreOfficeMainActivity.bottomToolbarSheetBehavior:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
+       7: iconst_4
+       8: invokevirtual #30                 // Method com/google/android/material/bottomsheet/BottomSheetBehavior.setState:(I)V
+      11: aload_0
+      12: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+      15: getfield      #33                 // Field org/libreoffice/LibreOfficeMainActivity.toolbarColorPickerBottomSheetBehavior:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
+      18: iconst_4
+      19: invokevirtual #30                 // Method com/google/android/material/bottomsheet/BottomSheetBehavior.setState:(I)V
+      22: aload_0
+      23: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+      26: getfield      #36                 // Field org/libreoffice/LibreOfficeMainActivity.toolbarBackColorPickerBottomSheetBehavior:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
+      29: iconst_4
+      30: invokevirtual #30                 // Method com/google/android/material/bottomsheet/BottomSheetBehavior.setState:(I)V
+      33: aload_0
+      34: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+      37: ldc           #37                 // int 2131296800
+      39: invokevirtual #41                 // Method org/libreoffice/LibreOfficeMainActivity.findViewById:(I)Landroid/view/View;
+      42: bipush        8
+      44: invokevirtual #46                 // Method android/view/View.setVisibility:(I)V
+      47: aload_0
+      48: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+      51: ldc           #47                 // int 2131296274
+      53: invokevirtual #41                 // Method org/libreoffice/LibreOfficeMainActivity.findViewById:(I)Landroid/view/View;
+      56: bipush        8
+      58: invokevirtual #46                 // Method android/view/View.setVisibility:(I)V
+      61: aload_0
+      62: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+      65: iconst_0
+      66: invokestatic  #51                 // Method org/libreoffice/LibreOfficeMainActivity._$$Nest$fputisFormattingToolbarOpen:(Lorg/libreoffice/LibreOfficeMainActivity;Z)V
+      69: aload_0
+      70: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+      73: iconst_0
+      74: invokestatic  #54                 // Method org/libreoffice/LibreOfficeMainActivity._$$Nest$fputisSearchToolbarOpen:(Lorg/libreoffice/LibreOfficeMainActivity;Z)V
+      77: aload_0
+      78: getfield      #17                 // Field this$0:Lorg/libreoffice/LibreOfficeMainActivity;
+      81: iconst_0
+      82: invokestatic  #57                 // Method org/libreoffice/LibreOfficeMainActivity._$$Nest$fputisUNOCommandsToolbarOpen:(Lorg/libreoffice/LibreOfficeMainActivity;Z)V
+      85: return
+}
+
+## org.mozilla.gecko.gfx.LayerView.onSizeChanged
+# frame: java.lang.NullPointerException: Cannot invoke "org.mozilla.gecko.gfx.GeckoLayerClient.setViewportSize(org.mozilla.gecko.gfx.FloatSize, boolean)" because 
+  private void onSizeChanged(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #88                 // Field mGLController:Lorg/mozilla/gecko/gfx/GLController;
+       4: iload_1
+       5: iload_2
+       6: invokevirtual #99                 // Method org/mozilla/gecko/gfx/GLController.surfaceChanged:(II)V
+       9: aload_0
+      10: getfield      #101                // Field mLayerClient:Lorg/mozilla/gecko/gfx/GeckoLayerClient;
+      13: new           #103                // class org/mozilla/gecko/gfx/FloatSize
+      16: dup
+      17: iload_1
+      18: i2f
+      19: iload_2
+      20: i2f
+      21: invokespecial #106                // Method org/mozilla/gecko/gfx/FloatSize."<init>":(FF)V
+      24: iconst_0
+      25: invokevirtual #112                // Method org/mozilla/gecko/gfx/GeckoLayerClient.setViewportSize:(Lorg/mozilla/gecko/gfx/FloatSize;Z)V
+      28: aload_0
+      29: getfield      #93                 // Field mListener:Lorg/mozilla/gecko/gfx/LayerView$Listener;
+      32: astore_3
+      33: aload_3
+      34: ifnull        45
+      37: aload_3
+      38: iload_1
+      39: iload_2
+      40: invokeinterface #113,  3          // InterfaceMethod org/mozilla/gecko/gfx/LayerView$Listener.surfaceChanged:(II)V
+      45: new           #115                // class org/libreoffice/LOEvent
+      48: dup
+      49: bipush        19
+      51: invokespecial #117                // Method org/libreoffice/LOEvent."<init>":(I)V
+      54: invokestatic  #123                // Method org/libreoffice/LOKitShell.sendEvent:(Lorg/libreoffice/LOEvent;)V
+      57: return
+  ...

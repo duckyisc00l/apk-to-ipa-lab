@@ -1,0 +1,57 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 2211 calls, 46 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x148
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x6
+- fixed  java/lang/Boolean.hashCode(Z)I  x469
+- fixed  java/lang/Byte.hashCode(B)I  x7
+- fixed  java/lang/Byte.toUnsignedInt(B)I  x16
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x3
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x28
+- fixed  java/lang/Integer.compareUnsigned(II)I  x7
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x351
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x23
+- fixed  java/lang/Long.divideUnsigned(JJ)J  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x885
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Process.isAlive()Z  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x6
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;  x2
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x8
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x4
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x163
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x2
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/Date.toInstant()Lorg/threeten/bp/Instant;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x14
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x33
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x4
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/atomic/AtomicInteger.updateAndGet(Llab/j8/function/IntUnaryOperator;)I  x1
+- class not in rt  java/awt/Component  x3
+- class not in rt  java/awt/GraphicsEnvironment  x1
+- class not in rt  java/awt/HeadlessException  x1
+- class not in rt  java/beans/BeanInfo  x1
+- class not in rt  java/beans/FeatureDescriptor  x1
+- class not in rt  java/beans/Introspector  x1
+- class not in rt  java/beans/PropertyDescriptor  x9
+- class not in rt  javax/inject/Provider  x22

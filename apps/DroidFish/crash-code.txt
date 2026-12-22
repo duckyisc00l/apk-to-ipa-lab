@@ -1,0 +1,94 @@
+## org.petero.droidfish.engine.EngineUtil.<clinit>
+# start org.petero.droidfish.DroidFish: java.lang.UnsatisfiedLinkError: no nativeutil in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+
+
+## org.petero.droidfish.gamelogic.DroidChessController.undoMove
+# onClick: java.lang.NullPointerException: Cannot invoke "org.petero.droidfish.gamelogic.Game.getLastMove()" because "this.game" is null
+  public final void undoMove();
+    Code:
+       0: aload_0
+       1: monitorenter
+       2: aload_0
+       3: getfield      #58                 // Field game:Lorg/petero/droidfish/gamelogic/Game;
+       6: invokevirtual #315                // Method org/petero/droidfish/gamelogic/Game.getLastMove:()Lorg/petero/droidfish/gamelogic/Move;
+       9: ifnull        57
+      12: aload_0
+      13: invokespecial #337                // Method abortSearch:()Z
+      16: pop
+      17: aload_0
+      18: invokespecial #824                // Method undoMoveNoUpdate:()Z
+      21: istore_1
+      22: aload_0
+      23: invokespecial #308                // Method updateComputeThreads:()V
+      26: aload_0
+      27: invokespecial #311                // Method setSelection:()V
+      30: iload_1
+      31: ifeq          53
+      34: aload_0
+      35: aload_0
+      36: getfield      #58                 // Field game:Lorg/petero/droidfish/gamelogic/Game;
+      39: invokevirtual #164                // Method org/petero/droidfish/gamelogic/Game.currPos:()Lorg/petero/droidfish/gamelogic/Position;
+      42: aload_0
+      43: getfield      #58                 // Field game:Lorg/petero/droidfish/gamelogic/Game;
+      46: invokevirtual #1014               // Method org/petero/droidfish/gamelogic/Game.getNextMove:()Lorg/petero/droidfish/gamelogic/Move;
+      49: iconst_0
+      50: invokespecial #318                // Method setAnimMove:(Lorg/petero/droidfish/gamelogic/Position;Lorg/petero/droidfish/gamelogic/Move;Z)V
+      53: aload_0
+      54: invokespecial #321                // Method updateGUI:()V
+      57: aload_0
+      58: monitorexit
+      59: return
+      60: astore_2
+      61: aload_0
+      62: monitorexit
+      63: aload_2
+      64: athrow
+    Exception table:
+       from    to  target type
+           2    30    60   any
+          34    53    60   any
+          53    57    60   any
+  ...
+
+## org.petero.droidfish.gamelogic.DroidChessController.redoMove
+# onClick: java.lang.NullPointerException: Cannot invoke "org.petero.droidfish.gamelogic.Game.canRedoMove()" because "this.game" is null
+  public final void redoMove();
+    Code:
+       0: aload_0
+       1: monitorenter
+       2: aload_0
+       3: getfield      #58                 // Field game:Lorg/petero/droidfish/gamelogic/Game;
+       6: invokevirtual #325                // Method org/petero/droidfish/gamelogic/Game.canRedoMove:()Z
+       9: ifeq          52
+      12: aload_0
+      13: invokespecial #337                // Method abortSearch:()Z
+      16: pop
+      17: aload_0
+      18: invokespecial #826                // Method redoMoveNoUpdate:()V
+      21: aload_0
+      22: invokespecial #308                // Method updateComputeThreads:()V
+      25: aload_0
+      26: invokespecial #311                // Method setSelection:()V
+      29: aload_0
+      30: aload_0
+      31: getfield      #58                 // Field game:Lorg/petero/droidfish/gamelogic/Game;
+      34: invokevirtual #215                // Method org/petero/droidfish/gamelogic/Game.prevPos:()Lorg/petero/droidfish/gamelogic/Position;
+      37: aload_0
+      38: getfield      #58                 // Field game:Lorg/petero/droidfish/gamelogic/Game;
+      41: invokevirtual #315                // Method org/petero/droidfish/gamelogic/Game.getLastMove:()Lorg/petero/droidfish/gamelogic/Move;
+      44: iconst_1
+      45: invokespecial #318                // Method setAnimMove:(Lorg/petero/droidfish/gamelogic/Position;Lorg/petero/droidfish/gamelogic/Move;Z)V
+      48: aload_0
+      49: invokespecial #321                // Method updateGUI:()V
+      52: aload_0
+      53: monitorexit
+      54: return
+      55: astore_1
+      56: aload_0
+      57: monitorexit
+      58: aload_1
+      59: athrow
+    Exception table:
+       from    to  target type
+           2    52    55   any
+  ...

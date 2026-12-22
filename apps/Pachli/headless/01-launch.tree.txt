@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289] bg=#fff6fafe
+            view ConstraintLayout [0,0 1170x2289]
+              view NestedScrollView #scrollView [0,0 1170x2289]
+                view LinearLayout [0,552 1170x1185]
+                  image ShapeableImageView #loginLogo [345,48 480x480] drawn
+                  view LinearLayout #loginInputLayout [210,678 750x459]
+                    view TextInputLayout #domainTextInputLayout [0,0 750x215]
+                      view FrameLayout [0,16 750x144]
+                        edit TextInputEditText #domainEditText [0,0 750x144]
+                      view LinearLayout [0,160 750x55]
+                        view FrameLayout [12,12 726x43]
+                    button MaterialButton #loginButton [0,239 750x146] "LOGIN WITH PACHLI"
+                    label MaterialTextView #whatsAnInstanceTextView [0,385 750x74] "What's an instance?"
+              view AppBarLayout #appBar [0,0 1170x192]
+                view MaterialToolbar #toolbar [0,0 1170x192]
+                  canvas ActionMenuView [1170,12 0x168]
+                    image OverflowMenuButton [0,84 0x0]
+
+# drawn (screen position and size)
+image [225,480 720x720]
+path #ffffffff [345,600 480x480]
+text 'LOGIN WITH PACHLI' [390,1514 390x42]
+text 'What's an instance?' [210,1636 378x42]

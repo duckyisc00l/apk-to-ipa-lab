@@ -1,0 +1,246 @@
+## de.markusfisch.android.zxingcpp.ZxingCpp.<clinit>
+# uncaught on pool-3-thread-1: java.lang.UnsatisfiedLinkError: no zxingcpp_android in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+
+
+## li0.run
+# uncaught on pool-3-thread-2: java.lang.NoClassDefFoundError: Could not initialize class de.markusfisch.android.zxingcpp.ZxingCpp
+  public final void run();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field X:Lmi0;
+       4: astore        10
+       6: aload_0
+       7: getfield      #28                 // Field Y:Lfj0;
+      10: astore        13
+      12: aload_0
+      13: getfield      #30                 // Field Z:Landroid/graphics/Matrix;
+      16: astore        11
+      18: aload_0
+      19: getfield      #32                 // Field x0:Lfj0;
+      22: astore        9
+      24: aload_0
+      25: getfield      #34                 // Field y0:Landroid/graphics/Rect;
+      28: astore        7
+      30: aload_0
+      31: getfield      #36                 // Field z0:Lzg0;
+      34: astore        6
+      36: aload_0
+      37: getfield      #38                 // Field A0:Lgi;
+      40: astore        8
+      42: aload         10
+      44: getfield      #46                 // Field mi0.M0:Z
+      47: ifeq          927
+      50: aload         13
+      52: invokeinterface #52,  1           // InterfaceMethod fj0.e:()Lyi0;
+      57: invokeinterface #58,  1           // InterfaceMethod yi0.a:()Lxl1;
+      62: astore        12
+      64: aload         13
+      66: invokeinterface #52,  1           // InterfaceMethod fj0.e:()Lyi0;
+      71: invokeinterface #62,  1           // InterfaceMethod yi0.b:()J
+      76: lstore        4
+      78: aload         10
+      80: getfield      #64                 // Field mi0.y0:Z
+      83: ifeq          91
+      86: iconst_0
+      87: istore_1
+      88: goto          97
+      91: aload         10
+      93: getfield      #67                 // Field mi0.Y:I
+      96: istore_1
+      97: new           #69                 // class qg1
+     100: dup
+     101: aload         9
+     103: aconst_null
+     104: new           #71                 // class ra
+     107: dup
+     108: aload         12
+     110: lload         4
+     112: iload_1
+     113: aload         11
+     115: invokespecial #74                 // Method ra."<init>":(Lxl1;JILandroid/graphics/Matrix;)V
+     118: invokespecial #77                 // Method qg1."<init>":(Lfj0;Landroid/util/Size;Lyi0;)V
+     121: astore        9
+     123: aload         7
+     125: invokevirtual #83                 // Method android/graphics/Rect.isEmpty:()Z
+     128: ifne          194
+     131: new           #79                 // class android/graphics/Rect
+     134: dup
+     135: aload         7
+     137: invokespecial #86                 // Method android/graphics/Rect."<init>":(Landroid/graphics/Rect;)V
+     140: astore        7
+     142: aload         7
+     144: iconst_0
+     145: iconst_0
+     146: aload         9
+     148: getfield      #88                 // Field qg1.z0:I
+     151: aload         9
+     153: getfield      #90                 // Field qg1.A0:I
+     156: invokevirtual #94                 // Method android/graphics/Rect.intersect:(IIII)Z
+     159: ifne          167
+     162: aload         7
+     164: invokevirtual #97                 // Method android/graphics/Rect.setEmpty:()V
+     167: aload         9
+     169: getfield      #100                // Field qg1.x0:Ljava/lang/Object;
+     172: astore        7
+     174: aload         7
+     176: monitorenter
+     177: aload         7
+     179: monitorexit
+     180: goto          194
+     183: aload         7
+     185: monitorexit
+     186: aload         6
+     188: athrow
+     189: astore        6
+     191: goto          183
+     194: aload         6
+     196: getfield      #104                // Field zg0.Y:Ljava/lang/Object;
+     199: checkcast     #106                // class ej
+     202: astore        6
+     204: aload         6
+     206: getfield      #107                // Field ej.Y:Ljava/lang/Object;
+     209: checkcast     #109                // class de/markusfisch/android/binaryeye/activity/CameraActivity
+     212: astore        10
+     214: aload         6
+     216: getfield      #111                // Field ej.Z:Ljava/lang/Object;
+     219: checkcast     #113                // class ki0
+     222: astore        11
+     224: getstatic     #116                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.E1:I
+     227: istore_1
+     228: aload         10
+     230: getfield      #119                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.i1:Z
+     233: ifeq          904
+     236: aload         10
+     238: getfield      #123                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.o1:Lls;
+     241: astore        6
+     243: aload         6
+     245: ifnull        896
+     248: aload         6
+     250: getfield      #128                // Field ls.k:Z
+     253: ifne          904
+     256: aload         10
+     258: getfield      #131                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.q1:Z
+     261: ifne          904
+     264: aload         10
+     266: getfield      #135                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.j1:Ljava/util/concurrent/atomic/AtomicBoolean;
+     269: invokevirtual #140                // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+     272: ifne          904
+     275: new           #142                // class id0
+     278: astore        6
+     280: aload         9
+     282: getfield      #88                 // Field qg1.z0:I
+     285: istore_3
+     286: aload         9
+     288: getfield      #90                 // Field qg1.A0:I
+     291: istore_1
+     292: aload         9
+     294: getfield      #145                // Field qg1.y0:Lyi0;
+     297: invokeinterface #149,  1          // InterfaceMethod yi0.c:()I
+     302: istore_2
+     303: aload         6
+     305: invokespecial #24                 // Method java/lang/Object."<init>":()V
+     308: aload         6
+     310: iload_3
+     311: putfield      #151                // Field id0.a:I
+     314: aload         6
+     316: iload_1
+     317: putfield      #153                // Field id0.b:I
+     320: aload         6
+     322: iload_2
+     323: putfield      #155                // Field id0.c:I
+     326: aload         10
+     328: aload         6
+     330: invokevirtual #159                // Method de/markusfisch/android/binaryeye/activity/CameraActivity.B:(Lid0;)Lsk;
+     333: astore        12
+     335: aload         12
+     337: ifnull        904
+     340: aload         10
+     342: aload         10
+     344: getfield      #162                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.A1:Z
+     347: iconst_1
+     348: ixor
+     349: putfield      #162                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.A1:Z
+     352: aload         9
+     354: getfield      #165                // Field yb0.Y:Lfj0;
+     357: invokeinterface #169,  1          // InterfaceMethod fj0.d:()[Le0;
+     362: iconst_0
+     363: aaload
+     364: astore        7
+     366: aload         10
+     368: getfield      #173                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.U0:Lde/markusfisch/android/zxingcpp/ZxingCpp$ReaderOptions;
+     371: astore        13
+     373: aload         10
+     375: getfield      #162                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.A1:Z
+     378: ifeq          389
+     381: getstatic     #179                // Field de/markusfisch/android/zxingcpp/ZxingCpp$Binarizer.LOCAL_AVERAGE:Lde/markusfisch/android/zxingcpp/ZxingCpp$Binarizer;
+     384: astore        6
+     386: goto          394
+     389: getstatic     #182                // Field de/markusfisch/android/zxingcpp/ZxingCpp$Binarizer.GLOBAL_HISTOGRAM:Lde/markusfisch/android/zxingcpp/ZxingCpp$Binarizer;
+     392: astore        6
+     394: aload         13
+     396: aload         6
+     398: invokevirtual #188                // Method de/markusfisch/android/zxingcpp/ZxingCpp$ReaderOptions.setBinarizer:(Lde/markusfisch/android/zxingcpp/ZxingCpp$Binarizer;)V
+     401: aload         13
+     403: aload         10
+     405: getfield      #192                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.h1:Ljava/util/Set;
+     408: invokevirtual #196                // Method de/markusfisch/android/zxingcpp/ZxingCpp$ReaderOptions.setFormats:(Ljava/util/Set;)V
+     411: getstatic     #201                // Field kg.b:Lo31;
+     414: astore        6
+     416: aload         13
+     418: aload         6
+     420: getfield      #206                // Field o31.j:Z
+     423: invokevirtual #210                // Method de/markusfisch/android/zxingcpp/ZxingCpp$ReaderOptions.setTryHarder:(Z)V
+     426: aload         13
+     428: aload         6
+     430: getfield      #213                // Field o31.i:Z
+     433: invokevirtual #216                // Method de/markusfisch/android/zxingcpp/ZxingCpp$ReaderOptions.setTryRotate:(Z)V
+     436: aload         10
+     438: getfield      #220                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.x1:Lx8;
+     441: ifnonnull     481
+     444: aload         10
+     446: getfield      #224                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.w1:Lc81;
+     449: ifnonnull     481
+     452: aload         6
+     454: getfield      #227                // Field o31.g:Z
+     457: ifne          481
+     460: aload         10
+     462: getfield      #231                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.B1:Lfc1;
+     465: ifnonnull     481
+     468: aload         10
+     470: getfield      #234                // Field de/markusfisch/android/binaryeye/activity/CameraActivity.C1:Lfc1;
+     473: ifnonnull     481
+     476: iconst_1
+     477: istore_1
+     478: goto          484
+     481: bipush        32
+     483: istore_1
+     484: aload         13
+     486: iload_1
+     487: invokevirtual #238                // Method de/markusfisch/android/zxingcpp/ZxingCpp$ReaderOptions.setMaxNumberOfSymbols:(I)V
+     490: getstatic     #244                // Field de/markusfisch/android/zxingcpp/ZxingCpp.INSTANCE:Lde/markusfisch/android/zxingcpp/ZxingCpp;
+     493: astore        6
+     495: aload         7
+     497: invokevirtual #249                // Method e0.Y:()Ljava/nio/ByteBuffer;
+     500: astore        14
+     502: aload         14
+     504: invokevirtual #253                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     507: pop
+     508: aload         6
+     510: aload         14
+     512: aload         7
+     514: invokevirtual #256                // Method e0.f0:()I
+     517: aload         12
+     519: getfield      #260                // Field sk.a:Landroid/graphics/Rect;
+     522: iload_2
+     523: aload         13
+     525: invokevirtual #264                // Method de/markusfisch/android/zxingcpp/ZxingCpp.readYBuffer:(Ljava/nio/ByteBuffer;ILandroid/graphics/Rect;ILde/markusfisch/android/zxingcpp/ZxingCpp$ReaderOptions;)Ljava/util/List;
+     528: astore        6
+     530: goto          574
+     533: astore        7
+     535: new           #266                // class java/lang/StringBuilder
+     538: astore        6
+     540: aload         6
+     542: ldc_w         #268                // String Decoding failed:
+     545: invokespecial #271                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     548: aload         6
+     550: aload         7

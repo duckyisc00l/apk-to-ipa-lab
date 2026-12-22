@@ -1,0 +1,64 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view RelativeLayout [0,0 1170x2289]
+          view RelativeLayout #title_bg [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              image ImageView #title_bg_top [0,0 1170x2289] img=ts_sky_top.png
+            view CloudsAnimatorView #ts_clouds_animator_back [0,0 1170x2289]
+              view RelativeLayout #ts_clouds_layer [0,0 1170x2289]
+            image ImageView [-150,0 1620x2289] img=ts_background.png
+            view CloudsAnimatorView #ts_clouds_animator_mid [0,0 1170x2289]
+              view RelativeLayout #ts_clouds_layer [0,0 1170x2289]
+            image ImageView [-150,0 1620x2289] img=ts_midground.png
+            view CloudsAnimatorView #ts_clouds_animator_front [0,0 1170x2289]
+              view RelativeLayout #ts_clouds_layer [0,0 1170x2289]
+            image ImageView #ts_foreground [-150,0 1620x2289] img=ts_foreground.png
+            view LinearLayout [0,0 1170x2289]
+              label TextView #title_logo_placeholder_above [0,0 1170x0]
+              view LinearLayout [0,0 1170x915]
+                label TextView #title_logo_placeholder_left [0,0 105x915]
+                image ImageView #title_logo [165,60 840x780] img=logo_anim_shine_00.png
+                label TextView #title_logo_placeholder_right [1065,0 105x915]
+              label TextView #title_logo_placeholder_below [0,915 1170x1374]
+          view LinearLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+            view FrameLayout #startscreen_fragment_container [0,2289 1170x0]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,657 1002x975]
+      view LinearLayout [0,0 1002x975]
+        view FrameLayout [0,0 1002x975]
+          view LinearLayout #dialog_hitrect [0,0 1002x975]
+            label TextView #dialog_title [0,0 1002x101] "Welcome"
+            view LinearLayout #dialog_description_container [0,101 1002x700]
+              label TextView #dialog_description [30,30 942x640] "Thank you for downloading Andor's Trail! \n\nPlease note that Andor's Trail is a WORK IN PROGRESS, which means that some maps and quests are not yet complete. \n\nVisit our Discord or Forums to discuss the game with other players and to help make the game even better! (see About) \n\nThanks for all the feedback! \n\n— The Andor's Trail Development Team "
+            view LinearLayout [0,801 1002x174]
+              view LinearLayout #dialog_button_container [0,0 1002x174]
+                button Button [15,15 972x144] "OK"
+
+# drawn (screen position and size)
+image [0,0 1170x2289]
+image [-150,1474 1620x815]
+image [-150,1474 1620x815]
+image [-150,1474 1620x815]
+image [165,310 840x279]
+image [84,657 1002x101]
+text 'Welcome' [84,653 252x60]
+image [84,758 1002x700]
+text 'Thank you for downloading Ando' [114,785 778x42]
+text '' [114,834 0x42]
+text 'Please note that Andor's Trail' [114,883 806x42]
+text 'PROGRESS, which means that som' [114,933 878x42]
+text 'quests are not yet complete. ' [114,982 546x42]
+text '' [114,1031 0x42]
+text 'Visit our Discord or Forums to' [114,1080 909x42]
+text 'with other players and to help' [114,1130 858x42]
+text 'even better! (see About) ' [114,1179 461x42]
+text '' [114,1228 0x42]
+text 'Thanks for all the feedback! ' [114,1277 530x42]
+text '' [114,1326 0x42]
+text '— The Andor's Trail Developmen' [114,1376 744x42]
+image [84,1458 1002x174]
+image [99,1473 972x144]
+text 'OK' [557,1517 56x42]

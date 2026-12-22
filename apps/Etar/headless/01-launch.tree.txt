@@ -1,0 +1,57 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              canvas CoordinatorLayout #coordinator_layout [0,0 1170x2289]
+                view RelativeLayout #include [0,0 1170x2289]
+                  view LinearLayout [0,0 1170x2289]
+                    view FrameLayout #main_pane [0,0 1170x2289]
+                      view FrameLayout [0,0 1170x2289] bg=#22dddddd
+                        view ViewSwitcher #switcher [0,3 1170x2286]
+                          canvas DayView [0,0 1170x2286]
+                view AppBarLayout [0,0 1170x192]
+                  view Toolbar #toolbar [0,0 1170x192] bg=#fffef7ff
+                    image AppCompatImageButton [0,12 72x168] img=ic_menu_navigator.png tint=#ff49454f
+                    canvas ActionMenuView [1038,12 132x168]
+                      label ActionMenuItemView #action_today [0,24 132x120] drawn
+                      image OverflowMenuButton [132,84 0x0]
+                    label AppCompatTextView [84,57 464x78] "December 2026"
+                image FloatingActionButton #floating_action_button [954,2073 168x168] img=ic_add_event.png tint=#ffffffff
+
+# drawn (screen position and size)
+image [414,576 173x36]
+text '20' [139,87 54x48]
+text 'Sun' [139,54 55x33]
+text '21' [288,87 54x48]
+text 'Mon' [288,54 65x33]
+text '22' [437,87 56x48]
+text 'Tue' [437,54 55x33]
+text '23' [586,87 54x48]
+text 'Wed' [586,54 65x33]
+text '24' [735,87 54x48]
+text 'Thu' [735,54 56x33]
+text '25' [884,87 54x48]
+text 'Fri' [884,54 36x33]
+text '26' [1033,87 54x48]
+text 'Sat' [1033,54 48x33]
+text '11 AM' [12,126 103x36]
+text '12 PM' [12,319 103x36]
+text '1 PM' [12,512 83x36]
+text '2 PM' [12,705 83x36]
+text '3 PM' [12,898 83x36]
+text '4 PM' [12,1091 83x36]
+text '5 PM' [12,1284 83x36]
+text '6 PM' [12,1477 83x36]
+text '7 PM' [12,1670 83x36]
+text '8 PM' [12,1863 83x36]
+text '9 PM' [12,2056 83x36]
+text '10 PM' [12,2249 103x36]
+text '11 PM' [12,2442 103x36]
+image [0,60 72x72]
+image [1062,48 84x84]
+text '22' [1071,75 42x36]
+text 'December 2026' [84,52 464x66]
+image [1002,2121 72x72]

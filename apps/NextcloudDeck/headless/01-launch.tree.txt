@@ -1,0 +1,18 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView #scrollView [0,0 1170x2289]
+              view ConstraintLayout [0,0 1170x2289]
+                image AppCompatImageView #image [441,953 288x288] drawn
+                label MaterialTextView #welcome_text [132,1313 907x85] "Welcome to Nextcloud Deck"
+                button MaterialButton #add_button [352,1494 466x144] "CHOOSE ACCOUNT"
+                label MaterialTextView #progress_text [585,1939 0x50]
+
+# drawn (screen position and size)
+image [369,881 432x432]
+image [369,881 432x432]
+text 'Welcome to Nextcloud Deck' [132,1308 906x72]
+text 'CHOOSE ACCOUNT' [400,1538 370x42]

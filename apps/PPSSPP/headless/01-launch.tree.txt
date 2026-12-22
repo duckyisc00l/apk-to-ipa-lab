@@ -1,0 +1,30 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,924 1002x440] bg=#ffffffff
+      view LinearLayout [0,0 1002x440]
+        view FrameLayout [0,0 1002x440]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x440]
+            view ContentFrameLayout [0,0 1002x440]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x440]
+                view LinearLayout #topPanel [0,0 1002x128]
+                  view LinearLayout #title_template [0,0 1002x104]
+                    label DialogTitle #alertTitle [72,54 858x50] "Error starting PPSSPP"
+                  view Space #titleDividerNoCustom [0,104 1002x24]
+                view FrameLayout #contentPanel [0,128 1002x144]
+                  view NestedScrollView #scrollView [0,0 1002x99]
+                    view LinearLayout [0,0 1002x99]
+                      label AppCompatTextView [0,0 1002x99] "The native part of PPSSPP for ABI arm64-v8a is missing. Try downloading an official build?"
+                scroll ScrollView #buttonPanel [0,272 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button AppCompatButton [774,12 192x144] "OK" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'Error starting PPSSPP' [156,975 412x42]
+text 'The native part of PPSSPP for ' [156,1049 844x42]
+text 'is missing. Try downloading an' [156,1098 850x42]
+text 'OK' [926,1252 56x42]

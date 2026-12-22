@@ -1,0 +1,58 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view f [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #drawer_layout [0,0 1170x2289]
+              view FrameLayout #container [0,0 1170x2289]
+                view FrameLayout [0,0 1170x2289]
+                  canvas RecyclerView [0,0 1170x2289]
+                  label dc [489,30 191x64] "No data"
+                  image FloatingActionButton #floating_action_button [954,2073 168x168] img=ic_add_white.png
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label dc [48,59 247x50] "J2ME Loader"
+              canvas ActionMenuView [858,0 312x168]
+                canvas SearchView #action_search [0,48 72x72]
+                  view LinearLayout #search_bar [0,0 72x72]
+                    image nb #search_button [0,0 72x72] img=abc_ic_search_api_material.png tint=#ffffffff
+                label ActionMenuItemView #action_view [72,36 120x96]
+                  image [24,12 72x72] img=ic_action_apps_view_list.png
+                label ActionMenuItemView #action_sort [192,36 120x96]
+                  image [24,12 72x72] img=ic_action_sort.png
+                image d [312,84 0x0]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,873 1002x543] bg=#ffffffff
+      view LinearLayout [0,0 1002x543]
+        view FrameLayout [0,0 1002x543]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x543]
+            view ContentFrameLayout [0,0 1002x543]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x543]
+                view LinearLayout #topPanel [0,0 1002x128]
+                  view LinearLayout #title_template [0,0 1002x104]
+                    label DialogTitle #alertTitle [72,54 858x50] "Warning"
+                  view Space #titleDividerNoCustom [0,104 1002x24]
+                view FrameLayout #contentPanel [0,128 1002x247]
+                  view NestedScrollView #scrollView [0,0 1002x247]
+                    view LinearLayout [0,0 1002x247]
+                      label dc [0,0 1002x247] "Your user data is stored in a location which will be deleted" when you uninstall the app:\n"" when you uninstall the app:\n"/tmp/wide/J2MELoader/out/headless/data/external/files"
+                scroll ScrollView #buttonPanel [0,375 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button ea [774,12 192x144] "OK" bg=#ff2e2e2e
+
+# drawn (screen position and size)
+text 'No data' [489,26 190x54]
+image [1002,2121 72x72]
+text 'J2ME Loader' [48,56 246x42]
+image [858,48 72x72]
+image [954,48 72x72]
+image [1074,48 72x72]
+text 'Warning' [156,924 157x42]
+text 'Your user data is stored in a ' [156,998 812x42]
+text 'will be deleted" when you unin' [156,1047 807x42]
+text '"" when you uninstall the app:' [156,1096 552x42]
+text '"/tmp/wide/J2MELoader/out/head' [156,1146 851x42]
+text 'external/files' [156,1195 248x42]
+text 'OK' [926,1304 56x42]

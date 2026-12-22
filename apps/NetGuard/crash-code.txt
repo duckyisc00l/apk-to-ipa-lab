@@ -1,0 +1,242 @@
+## eu.faircode.netguard.ActivityMain.onCreate
+# start eu.faircode.netguard.ActivityMain: java.lang.NoClassDefFoundError: Could not initialize class eu.faircode.netguard.Util
+  protected void onCreate(android.os.Bundle);
+    Code:
+       0: new           #147                // class java/lang/StringBuilder
+       3: dup
+       4: ldc_w         #770                // String Create version=
+       7: invokespecial #151                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      10: astore        7
+      12: aload         7
+      14: aload_0
+      15: invokestatic  #438                // Method eu/faircode/netguard/Util.getSelfVersionName:(Landroid/content/Context;)Ljava/lang/String;
+      18: invokevirtual #161                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      21: pop
+      22: aload         7
+      24: ldc_w         #772                // String /
+      27: invokevirtual #161                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      30: pop
+      31: aload         7
+      33: aload_0
+      34: invokestatic  #453                // Method eu/faircode/netguard/Util.getSelfVersionCode:(Landroid/content/Context;)I
+      37: invokevirtual #719                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      40: pop
+      41: ldc_w         #288                // String NetGuard.Main
+      44: aload         7
+      46: invokevirtual #168                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      49: invokestatic  #326                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      52: pop
+      53: aload_0
+      54: invokevirtual #777                // Method android/app/Activity.getIntent:()Landroid/content/Intent;
+      57: invokestatic  #729                // Method eu/faircode/netguard/Util.logExtras:(Landroid/content/Intent;)V
+      60: getstatic     #145                // Field android/os/Build$VERSION.SDK_INT:I
+      63: istore        4
+      65: aload_0
+      66: invokestatic  #766                // Method eu/faircode/netguard/Util.hasXposed:(Landroid/content/Context;)Z
+      69: ifeq          95
+      72: ldc_w         #288                // String NetGuard.Main
+      75: ldc_w         #779                // String Xposed running
+      78: invokestatic  #326                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      81: pop
+      82: aload_0
+      83: aload_1
+      84: invokespecial #781                // Method androidx/fragment/app/w.onCreate:(Landroid/os/Bundle;)V
+      87: aload_0
+      88: ldc_w         #782                // int 2131492951
+      91: invokevirtual #785                // Method androidx/appcompat/app/o.setContentView:(I)V
+      94: return
+      95: aload_0
+      96: invokestatic  #788                // Method eu/faircode/netguard/Util.setTheme:(Landroid/content/Context;)V
+      99: aload_0
+     100: aload_1
+     101: invokespecial #781                // Method androidx/fragment/app/w.onCreate:(Landroid/os/Bundle;)V
+     104: aload_0
+     105: ldc_w         #789                // int 2131492916
+     108: invokevirtual #785                // Method androidx/appcompat/app/o.setContentView:(I)V
+     111: aload_0
+     112: iconst_1
+     113: putfield      #40                 // Field running:Z
+     116: aload_0
+     117: invokestatic  #199                // Method A/c.j:(Landroid/content/Context;)Landroid/content/SharedPreferences;
+     120: astore_1
+     121: aload_1
+     122: ldc_w         #731                // String enabled
+     125: iconst_0
+     126: invokeinterface #207,  3          // InterfaceMethod android/content/SharedPreferences.getBoolean:(Ljava/lang/String;Z)Z
+     131: istore        6
+     133: aload_1
+     134: ldc_w         #791                // String initialized
+     137: iconst_0
+     138: invokeinterface #207,  3          // InterfaceMethod android/content/SharedPreferences.getBoolean:(Ljava/lang/String;Z)Z
+     143: istore        5
+     145: iload         5
+     147: aload_0
+     148: invokestatic  #797                // Method eu/faircode/netguard/ReceiverAutostart.upgrade:(ZLandroid/content/Context;)V
+     151: aload_0
+     152: invokevirtual #777                // Method android/app/Activity.getIntent:()Landroid/content/Intent;
+     155: ldc_w         #317                // String Approve
+     158: invokevirtual #321                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+     161: ifne          187
+     164: iload         6
+     166: ifeq          179
+     169: ldc_w         #799                // String UI
+     172: aload_0
+     173: invokestatic  #737                // Method eu/faircode/netguard/ServiceSinkhole.start:(Ljava/lang/String;Landroid/content/Context;)V
+     176: goto          187
+     179: ldc_w         #799                // String UI
+     182: aload_0
+     183: iconst_0
+     184: invokestatic  #802                // Method eu/faircode/netguard/ServiceSinkhole.stop:(Ljava/lang/String;Landroid/content/Context;Z)V
+     187: aload_0
+     188: invokevirtual #806                // Method android/app/Activity.getLayoutInflater:()Landroid/view/LayoutInflater;
+     191: ldc_w         #807                // int 2131492895
+     194: aconst_null
+     195: iconst_0
+     196: invokevirtual #218                // Method android/view/LayoutInflater.inflate:(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+     199: astore        7
+     201: aload_0
+     202: aload         7
+     204: ldc_w         #808                // int 2131296405
+     207: invokevirtual #225                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     210: checkcast     #506                // class android/widget/ImageView
+     213: putfield      #91                 // Field ivIcon:Landroid/widget/ImageView;
+     216: aload_0
+     217: aload         7
+     219: ldc_w         #809                // int 2131296415
+     222: invokevirtual #225                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     225: checkcast     #506                // class android/widget/ImageView
+     228: putfield      #86                 // Field ivQueue:Landroid/widget/ImageView;
+     231: aload_0
+     232: aload         7
+     234: ldc_w         #810                // int 2131296556
+     237: invokevirtual #225                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     240: checkcast     #328                // class androidx/appcompat/widget/SwitchCompat
+     243: putfield      #118                // Field swEnabled:Landroidx/appcompat/widget/SwitchCompat;
+     246: aload_0
+     247: aload         7
+     249: ldc_w         #811                // int 2131296411
+     252: invokevirtual #225                // Method android/view/View.findViewById:(I)Landroid/view/View;
+     255: checkcast     #506                // class android/widget/ImageView
+     258: putfield      #126                // Field ivMetered:Landroid/widget/ImageView;
+     261: aload_0
+     262: getfield      #91                 // Field ivIcon:Landroid/widget/ImageView;
+     265: new           #813                // class eu/faircode/netguard/ActivityMain$1
+     268: dup
+     269: aload_0
+     270: invokespecial #814                // Method eu/faircode/netguard/ActivityMain$1."<init>":(Leu/faircode/netguard/ActivityMain;)V
+     273: invokevirtual #818                // Method android/view/View.setOnLongClickListener:(Landroid/view/View$OnLongClickListener;)V
+     276: aload_0
+     277: invokevirtual #822                // Method androidx/appcompat/app/o.getSupportActionBar:()Landroidx/appcompat/app/d;
+     280: aconst_null
+     281: invokevirtual #827                // Method androidx/appcompat/app/d.f:(Ljava/lang/String;)V
+     284: aload_0
+     285: getfield      #86                 // Field ivQueue:Landroid/widget/ImageView;
+     288: new           #829                // class eu/faircode/netguard/ActivityMain$2
+     291: dup
+     292: aload_0
+     293: aload         7
+     295: invokespecial #832                // Method eu/faircode/netguard/ActivityMain$2."<init>":(Leu/faircode/netguard/ActivityMain;Landroid/view/View;)V
+     298: invokevirtual #818                // Method android/view/View.setOnLongClickListener:(Landroid/view/View$OnLongClickListener;)V
+     301: aload_0
+     302: getfield      #118                // Field swEnabled:Landroidx/appcompat/widget/SwitchCompat;
+     305: iload         6
+     307: invokevirtual #834                // Method androidx/appcompat/widget/SwitchCompat.setChecked:(Z)V
+     310: aload_0
+     311: getfield      #118                // Field swEnabled:Landroidx/appcompat/widget/SwitchCompat;
+     314: new           #836                // class eu/faircode/netguard/ActivityMain$3
+     317: dup
+     318: aload_0
+     319: aload_1
+     320: invokespecial #837                // Method eu/faircode/netguard/ActivityMain$3."<init>":(Leu/faircode/netguard/ActivityMain;Landroid/content/SharedPreferences;)V
+     323: invokevirtual #843                // Method android/widget/CompoundButton.setOnCheckedChangeListener:(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
+     326: iload         6
+     328: ifeq          335
+     331: aload_0
+     332: invokespecial #747                // Method checkDoze:()V
+     335: aload_0
+     336: getfield      #126                // Field ivMetered:Landroid/widget/ImageView;
+     339: new           #845                // class eu/faircode/netguard/ActivityMain$4
+     342: dup
+     343: aload_0
+     344: aload         7
+     346: invokespecial #846                // Method eu/faircode/netguard/ActivityMain$4."<init>":(Leu/faircode/netguard/ActivityMain;Landroid/view/View;)V
+     349: invokevirtual #818                // Method android/view/View.setOnLongClickListener:(Landroid/view/View$OnLongClickListener;)V
+     352: aload_0
+     353: invokevirtual #822                // Method androidx/appcompat/app/o.getSupportActionBar:()Landroidx/appcompat/app/d;
+     356: invokevirtual #848                // Method androidx/appcompat/app/d.d:()V
+     359: aload_0
+     360: invokevirtual #822                // Method androidx/appcompat/app/o.getSupportActionBar:()Landroidx/appcompat/app/d;
+     363: aload         7
+     365: invokevirtual #851                // Method androidx/appcompat/app/d.b:(Landroid/view/View;)V
+     368: aload_0
+     369: ldc_w         #852                // int 2131296602
+     372: invokevirtual #643                // Method androidx/appcompat/app/o.findViewById:(I)Landroid/view/View;
+     375: checkcast     #428                // class android/widget/TextView
+     378: astore        7
+     380: bipush        8
+     382: istore_3
+     383: iload         6
+     385: ifeq          394
+     388: bipush        8
+     390: istore_2
+     391: goto          396
+     394: iconst_0
+     395: istore_2
+     396: aload         7
+     398: iload_2
+     399: invokevirtual #470                // Method android/view/View.setVisibility:(I)V
+     402: aload_0
+     403: ldc_w         #853                // int 2131296622
+     406: invokevirtual #643                // Method androidx/appcompat/app/o.findViewById:(I)Landroid/view/View;
+     409: checkcast     #428                // class android/widget/TextView
+     412: astore        7
+     414: aload         7
+     416: bipush        8
+     418: invokevirtual #470                // Method android/view/View.setVisibility:(I)V
+     421: iload         4
+     423: bipush        33
+     425: if_icmplt     441
+     428: aload         7
+     430: new           #855                // class eu/faircode/netguard/ActivityMain$5
+     433: dup
+     434: aload_0
+     435: invokespecial #856                // Method eu/faircode/netguard/ActivityMain$5."<init>":(Leu/faircode/netguard/ActivityMain;)V
+     438: invokevirtual #477                // Method android/view/View.setOnClickListener:(Landroid/view/View$OnClickListener;)V
+     441: aload_0
+     442: ldc_w         #857                // int 2131296521
+     445: invokevirtual #643                // Method androidx/appcompat/app/o.findViewById:(I)Landroid/view/View;
+     448: checkcast     #859                // class androidx/recyclerview/widget/RecyclerView
+     451: astore        7
+     453: aload         7
+     455: invokevirtual #862                // Method androidx/recyclerview/widget/RecyclerView.n0:()V
+     458: new           #864                // class androidx/recyclerview/widget/LinearLayoutManager
+     461: dup
+     462: invokespecial #865                // Method androidx/recyclerview/widget/LinearLayoutManager."<init>":()V
+     465: astore        8
+     467: aload         8
+     469: invokevirtual #870                // Method androidx/recyclerview/widget/E.u0:()V
+     472: aload         7
+     474: aload         8
+     476: invokevirtual #874                // Method androidx/recyclerview/widget/RecyclerView.o0:(Landroidx/recyclerview/widget/E;)V
+     479: new           #690                // class eu/faircode/netguard/AdapterRule
+     482: dup
+     483: aload_0
+     484: aload_0
+     485: ldc_w         #875                // int 2131296664
+     488: invokevirtual #643                // Method androidx/appcompat/app/o.findViewById:(I)Landroid/view/View;
+     491: invokespecial #878                // Method eu/faircode/netguard/AdapterRule."<init>":(Landroid/content/Context;Landroid/view/View;)V
+     494: astore        8
+     496: aload_0
+     497: aload         8
+     499: putfield      #42                 // Field adapter:Leu/faircode/netguard/AdapterRule;
+     502: aload         7
+     504: aload         8
+     506: invokevirtual #882                // Method androidx/recyclerview/widget/RecyclerView.m0:(Leu/faircode/netguard/AdapterRule;)V
+     509: new           #489                // class android/util/TypedValue
+     512: dup
+     513: invokespecial #490                // Method android/util/TypedValue."<init>":()V
+     516: astore        7
+     518: aload_0
+     519: invokevirtual #494                // Method android/content/Context.getTheme:()Landroid/content/res/Resources$Theme;
+     522: ldc_w         #883                // int 2130968675
+     525: aload         7

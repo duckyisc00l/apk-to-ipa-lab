@@ -1,0 +1,122 @@
+== u6.<clinit>
+== com.foobnix.LibreraApp.onCreate
+  public final void onCreate();
+    Code:
+       0: aload_0
+       1: invokespecial #73                 // Method android/app/Application.onCreate:()V
+       4: aload_0
+       5: invokevirtual #79                 // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+       8: putstatic     #81                 // Field d:Landroid/content/Context;
+      11: aload_0
+      12: new           #83                 // class xi0
+      15: dup
+      16: invokespecial #84                 // Method xi0."<init>":()V
+      19: invokevirtual #88                 // Method android/app/Application.registerActivityLifecycleCallbacks:(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+      22: ldc           #90                 // String :djvu
+      24: invokestatic  #92                 // Method a:(Ljava/lang/String;)Z
+      27: ifeq          31
+      30: return
+      31: ldc           #94                 // String :covers
+      33: invokestatic  #92                 // Method a:(Ljava/lang/String;)Z
+      36: ifeq          338
+      39: aload_0
+      40: invokestatic  #99                 // Method u6.a:(Lcom/foobnix/LibreraApp;)V
+      43: getstatic     #103                // Field com/foobnix/sys/CoverRenderService.e:I
+      46: istore_1
+      47: aload_0
+      48: putstatic     #109                // Field bu.w:Lcom/foobnix/LibreraApp;
+      51: aload_0
+      52: invokestatic  #113                // Method be.j:(Lcom/foobnix/LibreraApp;)V
+      55: invokestatic  #116                // Method be.b:()V
+      58: getstatic     #121                // Field p6.a:Ljava/io/File;
+      61: astore_2
+      62: ldc           #118                // class p6
+      64: monitorenter
+      65: getstatic     #126                // Field s6.a:Ls6;
+      68: astore_2
+      69: aload_2
+      70: aload_0
+      71: invokevirtual #129                // Method s6.b:(Landroid/content/Context;)V
+      74: aload_2
+      75: getfield      #133                // Field s6.currentProfile:Ljava/lang/String;
+      78: putstatic     #136                // Field p6.u:Ljava/lang/String;
+      81: aload_2
+      82: aload_0
+      83: invokevirtual #139                // Method s6.a:(Landroid/content/Context;)Ljava/lang/String;
+      86: putstatic     #142                // Field p6.v:Ljava/lang/String;
+      89: new           #144                // class java/io/File
+      92: astore_3
+      93: aload_3
+      94: getstatic     #142                // Field p6.v:Ljava/lang/String;
+      97: invokespecial #145                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     100: aload_3
+     101: putstatic     #148                // Field p6.c:Ljava/io/File;
+     104: new           #144                // class java/io/File
+     107: astore_3
+     108: aload_3
+     109: getstatic     #148                // Field p6.c:Ljava/io/File;
+     112: ldc           #150                // String Books
+     114: invokespecial #153                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     117: aload_3
+     118: putstatic     #155                // Field p6.d:Ljava/io/File;
+     121: new           #144                // class java/io/File
+     124: getstatic     #148                // Field p6.c:Ljava/io/File;
+     127: ldc           #157                // String dict
+     129: invokespecial #153                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     132: new           #144                // class java/io/File
+     135: astore_3
+     136: aload_3
+     137: getstatic     #148                // Field p6.c:Ljava/io/File;
+     140: ldc           #159                // String fonts.zip.pack
+     142: invokespecial #153                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     145: aload_3
+     146: putstatic     #162                // Field p6.t:Ljava/io/File;
+     149: new           #144                // class java/io/File
+     152: astore_3
+     153: aload_3
+     154: getstatic     #148                // Field p6.c:Ljava/io/File;
+     157: ldc           #164                // String Fonts
+     159: invokespecial #153                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     162: aload_3
+     163: putstatic     #167                // Field p6.r:Ljava/io/File;
+     166: new           #144                // class java/io/File
+     169: astore_3
+     170: aload_3
+     171: getstatic     #148                // Field p6.c:Ljava/io/File;
+     174: ldc           #169                // String Test
+     176: invokespecial #153                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     179: aload_3
+     180: putstatic     #172                // Field p6.s:Ljava/io/File;
+     183: new           #144                // class java/io/File
+     186: astore        5
+     188: getstatic     #148                // Field p6.c:Ljava/io/File;
+     191: astore_3
+     192: new           #174                // class java/lang/StringBuilder
+     195: astore        4
+     197: aload         4
+     199: ldc           #176                // String profile.
+     201: invokespecial #177                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     204: aload         4
+     206: aload_2
+     207: getfield      #133                // Field s6.currentProfile:Ljava/lang/String;
+     210: invokevirtual #181                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     213: pop
+     214: aload         5
+     216: aload_3
+     217: aload         4
+     219: invokevirtual #184                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     222: invokespecial #153                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     225: aload         5
+     227: putstatic     #186                // Field p6.e:Ljava/io/File;
+     230: new           #144                // class java/io/File
+     233: astore_2
+     234: aload_2
+     235: getstatic     #186                // Field p6.e:Ljava/io/File;
+     238: getstatic     #188                // Field p6.b:Ljava/lang/String;
+     241: invokespecial #153                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     244: aload_2
+     245: putstatic     #191                // Field p6.f:Ljava/io/File;
+     248: new           #144                // class java/io/File
+     251: astore_2
+     252: aload_2
+     253: getstatic     #191                // Field p6.f:Ljava/io/File;

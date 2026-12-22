@@ -1,0 +1,87 @@
+COVERAGE: 99.3% of the app's 13027 uses of the Android framework are provided by the runtime
+
+## Missing Android classes (uses)
+- android.hardware.biometrics.BiometricPrompt$Builder (9)
+- android.hardware.biometrics.BiometricPrompt$CryptoObject (8)
+- android.view.ScrollFeedbackProvider (3)
+- android.webkit.WebMessage (3)
+- android.content.AbstractThreadedSyncAdapter (2)
+- android.graphics.text.PositionedGlyphs (2)
+- android.hardware.biometrics.BiometricPrompt (2)
+- android.hardware.biometrics.BiometricPrompt$AuthenticationResult (2)
+- android.print.PrintAttributes$Builder (2)
+- android.webkit.WebMessagePort (2)
+- android.graphics.text.TextRunShaper (1)
+- android.media.MediaDrm (1)
+- android.net.MailTo (1)
+- android.print.PrintManager (1)
+- android.security.keystore.KeyPermanentlyInvalidatedException (1)
+- android.text.method.MetaKeyKeyListener (1)
+- android.util.EventLog (1)
+- android.view.textclassifier.TextClassificationManager (1)
+- android.view.textclassifier.TextClassifier (1)
+- android.webkit.WebMessagePort$WebMessageCallback (1)
+
+## Missing methods and fields in classes the runtime has (uses)
+- android.app.Activity.requestDragAndDropPermissions(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions; (2)
+- android.content.pm.ResolveInfo.specificIndex:I (2)
+- android.graphics.Paint.isElegantTextHeight()Z (2)
+- android.view.KeyEvent.getKeyData(Landroid/view/KeyCharacterMap$KeyData;)Z (2)
+- android.view.View.dispatchConfigurationChanged(Landroid/content/res/Configuration;)V (2)
+- android.widget.TextView.getTextClassifier()Landroid/view/textclassifier/TextClassifier; (2)
+- android.widget.TextView.setTextClassifier(Landroid/view/textclassifier/TextClassifier;)V (2)
+- android.app.Activity.onMultiWindowModeChanged(ZLandroid/content/res/Configuration;)V (1)
+- android.app.Activity.onPictureInPictureModeChanged(ZLandroid/content/res/Configuration;)V (1)
+- android.app.ActivityOptions.setAllowPassThroughOnTouchOutside(Z)V (1)
+- android.app.Notification$Builder.setShortCriticalText(Ljava/lang/String;)Landroid/app/Notification$Builder; (1)
+- android.content.ClipData$Item.getHtmlText()Ljava/lang/String; (1)
+- android.content.ContentResolver.setSyncAutomatically(Landroid/accounts/Account;Ljava/lang/String;Z)V (1)
+- android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri(Landroid/net/Uri;)Landroid/graphics/drawable/Icon; (1)
+- android.graphics.drawable.Icon.getResPackage()Ljava/lang/String; (1)
+- android.graphics.drawable.Icon.getUri()Landroid/net/Uri; (1)
+- android.graphics.drawable.Icon.setTintMode(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon; (1)
+- android.graphics.fonts.FontVariationAxis.getTag()Ljava/lang/String; (1)
+- android.text.method.KeyListener.clearMetaKeyState(Landroid/view/View;Landroid/text/Editable;I)V (1)
+- android.text.method.KeyListener.onKeyDown(Landroid/view/View;Landroid/text/Editable;ILandroid/view/KeyEvent;)Z (1)
+- android.text.method.KeyListener.onKeyOther(Landroid/view/View;Landroid/text/Editable;Landroid/view/KeyEvent;)Z (1)
+- android.text.method.KeyListener.onKeyUp(Landroid/view/View;Landroid/text/Editable;ILandroid/view/KeyEvent;)Z (1)
+- android.view.InputDevice.getMotionRange(II)Landroid/view/InputDevice$MotionRange; (1)
+- android.view.MenuItem.setAlphabeticShortcut(CI)Landroid/view/MenuItem; (1)
+- android.view.MenuItem.setNumericShortcut(CI)Landroid/view/MenuItem; (1)
+- android.view.View.onDragEvent(Landroid/view/DragEvent;)Z (1)
+- android.view.ViewGroup.startActionModeForChild(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode; (1)
+- android.view.Window$Callback.onPointerCaptureChanged(Z)V (1)
+- android.view.Window$Callback.onProvideKeyboardShortcuts(Ljava/util/List;Landroid/view/Menu;I)V (1)
+- android.view.accessibility.AccessibilityNodeInfo.getExpandedState()I (1)
+- android.view.accessibility.AccessibilityNodeInfo.getSupplementalDescription()Ljava/lang/CharSequence; (1)
+- android.view.inputmethod.EditorInfo.contentMimeTypes:[Ljava/lang/String; (1)
+- android.webkit.WebView.createPrintDocumentAdapter(Ljava/lang/String;)Landroid/print/PrintDocumentAdapter; (1)
+- android.webkit.WebView.createWebMessageChannel()[Landroid/webkit/WebMessagePort; (1)
+- android.webkit.WebView.postWebMessage(Landroid/webkit/WebMessage;Landroid/net/Uri;)V (1)
+- android.widget.AbsListView.layoutChildren()V (1)
+- android.widget.EditText.onTextContextMenuItem(I)Z (1)
+- android.widget.ImageView.getImageTintMode()Landroid/graphics/PorterDuff$Mode; (1)
+- android.widget.PopupWindow.setEnterTransition(Landroid/transition/Transition;)V (1)
+- android.widget.PopupWindow.setExitTransition(Landroid/transition/Transition;)V (1)
+
+## Missing uses by package
+- android.hardware.biometrics: 21
+- android.view: 14
+- android.webkit: 9
+- android.widget: 9
+- android.app: 6
+- android.text.method: 5
+- android.content: 4
+- android.graphics.drawable: 4
+- android.graphics.text: 3
+- android.print: 3
+- android.content.pm: 2
+- android.graphics: 2
+- android.view.accessibility: 2
+- android.view.textclassifier: 2
+- android.graphics.fonts: 1
+- android.media: 1
+- android.net: 1
+- android.security.keystore: 1
+- android.util: 1
+- android.view.inputmethod: 1

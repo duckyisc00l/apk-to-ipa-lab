@@ -1,0 +1,40 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 370 calls, 26 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x66
+- fixed  java/lang/Boolean.hashCode(Z)I  x10
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x15
+- fixed  java/lang/Integer.compareUnsigned(II)I  x37
+- fixed  java/lang/Integer.divideUnsigned(II)I  x18
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x39
+- fixed  java/lang/Integer.remainderUnsigned(II)I  x19
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x44
+- fixed  java/lang/Long.divideUnsigned(JJ)J  x14
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x9
+- fixed  java/lang/Long.remainderUnsigned(JJ)J  x15
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x70
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- fixed  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- class not in rt  java/awt/BasicStroke  x1
+- class not in rt  java/awt/Color  x3
+- class not in rt  java/awt/Font  x5
+- class not in rt  java/awt/FontMetrics  x1
+- class not in rt  java/awt/Graphics2D  x18
+- class not in rt  java/awt/font/FontRenderContext  x1
+- class not in rt  java/awt/geom/Rectangle2D  x4
+- class not in rt  java/awt/geom/RoundRectangle2D$Double  x1
+- class not in rt  java/awt/image/BufferedImage  x7
+- class not in rt  javax/imageio/ImageIO  x2
+- class not in rt  javax/inject/Provider  x179

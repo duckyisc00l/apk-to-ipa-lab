@@ -1,0 +1,62 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1323 calls, 52 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x678
+- fixed  de/dennisguse/opentracks/data/MarkerIterator.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/Collection.toArray(Llab/j8/function/IntFunction;)[Ljava/lang/Object;  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x14
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x35
+- fixed  java/lang/Double.isFinite(D)Z  x1
+- fixed  java/lang/Double.sum(DD)D  x1
+- fixed  java/lang/Integer.compareUnsigned(II)I  x36
+- fixed  java/lang/Integer.divideUnsigned(II)I  x18
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x66
+- fixed  java/lang/Integer.remainderUnsigned(II)I  x19
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x63
+- fixed  java/lang/Long.divideUnsigned(JJ)J  x14
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x73
+- fixed  java/lang/Long.remainderUnsigned(JJ)J  x15
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x163
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/ArrayList.stream()Llab/j8/stream/Stream;  x3
+- fixed  java/util/Arrays.stream([J)Llab/j8/stream/LongStream;  x2
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x12
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/List.forEach(Llab/j8/function/Consumer;)V  x7
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x55
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x1
+- fixed  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x3
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x6
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.isNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x3
+- fixed  java/util/Set.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x3
+- fixed  java/util/TimeZone.toZoneId()Lorg/threeten/bp/ZoneId;  x2
+- fixed  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- fixed  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- fixed  java/util/zip/ZipInputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4

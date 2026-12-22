@@ -1,0 +1,54 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 862 calls, 47 methods
+- fixed  b4.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x164
+- fixed  java/lang/Boolean.hashCode(Z)I  x82
+- fixed  java/lang/Byte.hashCode(B)I  x3
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x8
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x144
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x4
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x2
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x150
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x13
+- fixed  java/lang/Math.floorDiv(JJ)J  x16
+- fixed  java/lang/Math.floorMod(JJ)J  x17
+- fixed  java/lang/Math.multiplyExact(JJ)J  x22
+- fixed  java/lang/Math.subtractExact(JJ)J  x2
+- fixed  java/lang/Math.toIntExact(J)I  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/String.chars()Llab/j8/stream/IntStream;  x2
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x151
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/ArrayList.replaceAll(Llab/j8/function/UnaryOperator;)V  x2
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x3
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/Collection.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x6
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x3
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x16
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x12
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x5
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  java/security/Principal.implies(Ljavax/security/auth/Subject;)Z  x3
+- class not in rt  java/nio/channels/AsynchronousChannel  x1
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1
+- class not in rt  javax/microedition/khronos/egl/EGL10  x6
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x1

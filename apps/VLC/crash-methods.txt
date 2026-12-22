@@ -1,0 +1,128 @@
+== org.videolan.libvlc.LibVLC.nativeNew
+  private native void nativeNew(java.lang.String[], java.lang.String);
+
+== org.videolan.libvlc.LibVLC.<init>
+  public org.videolan.libvlc.LibVLC(android.content.Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: invokespecial #26                 // Method "<init>":(Landroid/content/Context;Ljava/util/List;)V
+       6: return
+
+  public org.videolan.libvlc.LibVLC(android.content.Context, java.util.List<java.lang.String>);
+    Code:
+       0: aload_0
+       1: invokespecial #29                 // Method org/videolan/libvlc/VLCObject."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: invokevirtual #35                 // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+       9: putfield      #37                 // Field mAppContext:Landroid/content/Context;
+      12: invokestatic  #40                 // Method loadLibraries:()V
+      15: aload_2
+      16: astore        7
+      18: aload_2
+      19: ifnonnull     31
+      22: new           #42                 // class java/util/ArrayList
+      25: dup
+      26: invokespecial #43                 // Method java/util/ArrayList."<init>":()V
+      29: astore        7
+      31: aload         7
+      33: invokeinterface #49,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      38: astore        8
+      40: iconst_1
+      41: istore        4
+      43: iconst_1
+      44: istore_3
+      45: iload         4
+      47: istore        5
+      49: iload_3
+      50: istore        6
+      52: aload         8
+      54: invokeinterface #55,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      59: ifeq          128
+      62: aload         8
+      64: invokeinterface #59,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      69: checkcast     #61                 // class java/lang/String
+      72: astore_2
+      73: iload         4
+      75: istore        5
+      77: aload_2
+      78: ldc           #63                 // String --aout=
+      80: invokevirtual #67                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      83: ifeq          89
+      86: iconst_0
+      87: istore        5
+      89: iload_3
+      90: istore        6
+      92: aload_2
+      93: ldc           #69                 // String --android-display-chroma
+      95: invokevirtual #67                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      98: ifeq          104
+     101: iconst_0
+     102: istore        6
+     104: iload         5
+     106: istore        4
+     108: iload         6
+     110: istore_3
+     111: iload         5
+     113: ifne          45
+     116: iload         5
+     118: istore        4
+     120: iload         6
+     122: istore_3
+     123: iload         6
+     125: ifne          45
+     128: iload         5
+     130: ifne          138
+     133: iload         6
+     135: ifeq          200
+     138: iload         5
+     140: ifeq          175
+     143: invokestatic  #75                 // Method org/videolan/libvlc/util/HWDecoderUtil.getAudioOutputFromDevice:()Lorg/videolan/libvlc/util/HWDecoderUtil$AudioOutput;
+     146: getstatic     #81                 // Field org/videolan/libvlc/util/HWDecoderUtil$AudioOutput.OPENSLES:Lorg/videolan/libvlc/util/HWDecoderUtil$AudioOutput;
+     149: if_acmpne     165
+     152: aload         7
+     154: ldc           #83                 // String --aout=opensles
+     156: invokeinterface #87,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     161: pop
+     162: goto          175
+     165: aload         7
+     167: ldc           #89                 // String --aout=android_audiotrack
+     169: invokeinterface #87,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     174: pop
+     175: iload         6
+     177: ifeq          200
+     180: aload         7
+     182: ldc           #69                 // String --android-display-chroma
+     184: invokeinterface #87,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     189: pop
+     190: aload         7
+     192: ldc           #91                 // String RV16
+     194: invokeinterface #87,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     199: pop
+     200: aload_0
+     201: aload         7
+     203: aload         7
+     205: invokeinterface #95,  1           // InterfaceMethod java/util/List.size:()I
+     210: anewarray     #61                 // class java/lang/String
+     213: invokeinterface #99,  2           // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     218: checkcast     #101                // class "[Ljava/lang/String;"
+     221: aload_1
+     222: ldc           #103                // String vlc
+     224: iconst_0
+     225: invokevirtual #107                // Method android/content/Context.getDir:(Ljava/lang/String;I)Ljava/io/File;
+     228: invokevirtual #113                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     231: invokespecial #117                // Method nativeNew:([Ljava/lang/String;Ljava/lang/String;)V
+     234: return
+
+== org.videolan.libvlc.LibVLCFactory.getFromOptions
+  public org.videolan.libvlc.interfaces.ILibVLC getFromOptions(android.content.Context, java.util.List<java.lang.String>);
+    Code:
+       0: new           #26                 // class org/videolan/libvlc/LibVLC
+       3: dup
+       4: aload_1
+       5: aload_2
+       6: invokespecial #29                 // Method org/videolan/libvlc/LibVLC."<init>":(Landroid/content/Context;Ljava/util/List;)V
+       9: areturn
+}

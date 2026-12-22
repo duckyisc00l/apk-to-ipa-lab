@@ -1,0 +1,198 @@
+## org.thoughtcrime.securesms.ApplicationContext.onCreate
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no sqlcipher in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public final void onCreate();
+    Code:
+       0: ldc           #99                 // String sqlcipher
+       2: invokestatic  #104                // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+       5: getstatic     #109                // Field org/session/libsession/messaging/MessagingModuleConfiguration.Companion:Lorg/session/libsession/messaging/MessagingModuleConfiguration$Companion;
+       8: invokevirtual #56                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      11: pop
+      12: aload_0
+      13: invokestatic  #113                // Method org/session/libsession/messaging/MessagingModuleConfiguration.access$setContext$cp:(Lorg/thoughtcrime/securesms/ApplicationContext;)V
+      16: aload_0
+      17: invokespecial #115                // Method org/thoughtcrime/securesms/Hilt_ApplicationContext.onCreate:()V
+      20: invokestatic  #121                // Method org/conscrypt/Conscrypt.newProvider:()Ljava/security/Provider;
+      23: iconst_0
+      24: invokestatic  #127                // Method java/security/Security.insertProviderAt:(Ljava/security/Provider;I)I
+      27: istore_1
+      28: new           #129                // class java/lang/StringBuilder
+      31: dup
+      32: ldc           #131                // String Installed Conscrypt provider:
+      34: invokespecial #133                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      37: astore_2
+      38: aload_2
+      39: iload_1
+      40: invokevirtual #137                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      43: pop
+      44: ldc           #139                // String ApplicationContext
+      46: aload_2
+      47: invokevirtual #143                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      50: invokestatic  #149                // Method org/session/libsignal/utilities/Log.i:(Ljava/lang/String;Ljava/lang/String;)V
+      53: iload_1
+      54: ifge          65
+      57: ldc           #139                // String ApplicationContext
+      59: ldc           #151                // String Did not install Conscrypt provider. May already be present.
+      61: aconst_null
+      62: invokestatic  #155                // Method org/session/libsignal/utilities/Log.w:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+      65: new           #157                // class org/thoughtcrime/securesms/logging/AndroidLogger
+      68: dup
+      69: aconst_null
+      70: invokespecial #158                // Method org/thoughtcrime/securesms/logging/AndroidLogger."<init>":(Llab/r8/java_slang_sObject;)V
+      73: astore_2
+      74: aload_0
+      75: getfield      #160                // Field persistentLogger:Ldagger/Lazy;
+      78: astore_3
+      79: aload_3
+      80: ifnull        295
+      83: aload_3
+      84: checkcast     #66                 // class dagger/internal/DoubleCheck
+      87: invokevirtual #70                 // Method dagger/internal/DoubleCheck.get:()Ljava/lang/Object;
+      90: astore_3
+      91: aload_0
+      92: getfield      #162                // Field debugLogger:Ldagger/Lazy;
+      95: astore        4
+      97: aload         4
+      99: ifnull        287
+     102: iconst_3
+     103: anewarray     #164                // class org/session/libsignal/utilities/Base64
+     106: dup
+     107: iconst_0
+     108: aload_2
+     109: aastore
+     110: dup
+     111: iconst_1
+     112: aload_3
+     113: aastore
+     114: dup
+     115: iconst_2
+     116: aload         4
+     118: checkcast     #66                 // class dagger/internal/DoubleCheck
+     121: invokevirtual #70                 // Method dagger/internal/DoubleCheck.get:()Ljava/lang/Object;
+     124: aastore
+     125: invokestatic  #168                // Method org/session/libsignal/utilities/Log.initialize:([Lorg/session/libsignal/utilities/Base64;)V
+     128: getstatic     #173                // Field network/loki/messenger/libsession_util/util/Logger.Companion:Lnetwork/loki/messenger/libsession_util/util/Logger$Companion;
+     131: new           #175                // class org/thoughtcrime/securesms/ApplicationContext$initializeLogging$1
+     134: dup
+     135: aconst_null
+     136: invokespecial #176                // Method org/thoughtcrime/securesms/ApplicationContext$initializeLogging$1."<init>":(Llab/r8/java_slang_sObject;)V
+     139: invokevirtual #182                // Method network/loki/messenger/libsession_util/util/Logger$Companion.addLogger:(Lnetwork/loki/messenger/libsession_util/util/Logger;)V
+     142: invokestatic  #188                // Method java/lang/Thread.getDefaultUncaughtExceptionHandler:()Ljava/lang/Thread$UncaughtExceptionHandler;
+     145: astore_2
+     146: aload_2
+     147: invokevirtual #56                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     150: pop
+     151: new           #190                // class org/thoughtcrime/securesms/logging/UncaughtExceptionLogger
+     154: dup
+     155: aload_2
+     156: invokespecial #193                // Method org/thoughtcrime/securesms/logging/UncaughtExceptionLogger."<init>":(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+     159: invokestatic  #196                // Method java/lang/Thread.setDefaultUncaughtExceptionHandler:(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+     162: getstatic     #201                // Field re5.Companion:Lpe5;
+     165: invokevirtual #56                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     168: pop
+     169: getstatic     #205                // Field re5.y:Lre5;
+     172: getfield      #209                // Field re5.s:Lsn3;
+     175: aload_0
+     176: invokevirtual #215                // Method sn3.a:(Lon3;)V
+     179: aload_0
+     180: invokestatic  #221                // Method org/webrtc/PeerConnectionFactory$InitializationOptions.builder:(Landroid/content/Context;)Lorg/webrtc/PeerConnectionFactory$InitializationOptions$Builder;
+     183: invokevirtual #227                // Method org/webrtc/PeerConnectionFactory$InitializationOptions$Builder.createInitializationOptions:()Lorg/webrtc/PeerConnectionFactory$InitializationOptions;
+     186: invokestatic  #232                // Method org/webrtc/PeerConnectionFactory.initialize:(Lorg/webrtc/PeerConnectionFactory$InitializationOptions;)V
+     189: goto          200
+     192: astore_2
+     193: ldc           #139                // String ApplicationContext
+     195: aconst_null
+     196: aload_2
+     197: invokestatic  #155                // Method org/session/libsignal/utilities/Log.w:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+     200: getstatic     #237                // Field kotlinx/coroutines/Dispatchers.a:I
+     203: istore_1
+     204: getstatic     #243                // Field kotlinx/coroutines/scheduling/DefaultIoScheduler.INSTANCE:Lkotlinx/coroutines/scheduling/DefaultIoScheduler;
+     207: astore_3
+     208: new           #245                // class org/thoughtcrime/securesms/ApplicationContext$initializeBlobProvider$1
+     211: dup
+     212: aload_0
+     213: aconst_null
+     214: invokespecial #248                // Method org/thoughtcrime/securesms/ApplicationContext$initializeBlobProvider$1."<init>":(Lorg/thoughtcrime/securesms/ApplicationContext;Lkotlin/coroutines/Continuation;)V
+     217: astore        4
+     219: getstatic     #253                // Field kotlinx/coroutines/GlobalScope.INSTANCE:Lkotlinx/coroutines/GlobalScope;
+     222: astore_2
+     223: aload_2
+     224: aload_3
+     225: aconst_null
+     226: aload         4
+     228: iconst_2
+     229: invokestatic  #259                // Method kotlinx/coroutines/BuildersKt.launch$default:(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;I)Lkotlinx/coroutines/Job;
+     232: pop
+     233: getstatic     #264                // Field org/thoughtcrime/securesms/emoji/EmojiSource.Companion:Lorg/thoughtcrime/securesms/emoji/EmojiSource$Companion;
+     236: invokevirtual #56                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     239: pop
+     240: aload_0
+     241: invokestatic  #269                // Method org/thoughtcrime/securesms/emoji/EmojiSource$Companion.refresh:(Lorg/thoughtcrime/securesms/ApplicationContext;)V
+     244: aload_0
+     245: getfield      #271                // Field workerFactory:Ldagger/Lazy;
+     248: astore_3
+     249: aload_3
+     250: ifnull        279
+     253: aload_3
+     254: checkcast     #66                 // class dagger/internal/DoubleCheck
+     257: invokevirtual #70                 // Method dagger/internal/DoubleCheck.get:()Ljava/lang/Object;
+     260: pop
+     261: aload_2
+     262: aconst_null
+     263: aconst_null
+     264: new           #273                // class org/thoughtcrime/securesms/ApplicationContext$onCreate$1
+     267: dup
+     268: aload_0
+     269: aconst_null
+     270: invokespecial #274                // Method org/thoughtcrime/securesms/ApplicationContext$onCreate$1."<init>":(Lorg/thoughtcrime/securesms/ApplicationContext;Lkotlin/coroutines/Continuation;)V
+     273: iconst_3
+     274: invokestatic  #259                // Method kotlinx/coroutines/BuildersKt.launch$default:(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;I)Lkotlinx/coroutines/Job;
+     277: pop
+     278: return
+     279: ldc_w         #275                // String workerFactory
+     282: invokestatic  #77                 // Method kotlin/UnsignedKt.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+     285: aconst_null
+     286: athrow
+     287: ldc_w         #276                // String debugLogger
+     290: invokestatic  #77                 // Method kotlin/UnsignedKt.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+     293: aconst_null
+     294: athrow
+     295: ldc_w         #277                // String persistentLogger
+     298: invokestatic  #77                 // Method kotlin/UnsignedKt.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+     301: aconst_null
+     302: athrow
+    Exception table:
+       from    to  target type
+         179   189   192   Class java/lang/UnsatisfiedLinkError
+  ...
+
+## org.thoughtcrime.securesms.BaseActionBarActivity.getPreferences
+# start org.thoughtcrime.securesms.home.HomeActivity: kb2: lateinit property textSecurePreferences has not been initialized
+  private final org.session.libsession.utilities.TextSecurePreferences getPreferences();
+    Code:
+       0: aload_0
+       1: invokevirtual #28                 // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+       4: astore_1
+       5: aload_1
+       6: invokevirtual #34                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       9: pop
+      10: aload_1
+      11: checkcast     #36                 // class org/thoughtcrime/securesms/ApplicationContext
+      14: getfield      #40                 // Field org/thoughtcrime/securesms/ApplicationContext.textSecurePreferences:Ldagger/Lazy;
+      17: astore_1
+      18: aload_1
+      19: ifnull        40
+      22: aload_1
+      23: checkcast     #42                 // class dagger/internal/DoubleCheck
+      26: invokevirtual #46                 // Method dagger/internal/DoubleCheck.get:()Ljava/lang/Object;
+      29: astore_1
+      30: aload_1
+      31: invokevirtual #34                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      34: pop
+      35: aload_1
+      36: checkcast     #48                 // class org/session/libsession/utilities/TextSecurePreferences
+      39: areturn
+      40: ldc           #49                 // String textSecurePreferences
+      42: invokestatic  #55                 // Method kotlin/UnsignedKt.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      45: aconst_null
+      46: athrow
+  ...

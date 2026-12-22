@@ -1,0 +1,72 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 975 calls, 55 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  X/0bc.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x39
+- fixed  X/CCs.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  X/CLe.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  X/CLk.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  X/MhO.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  X/MhO.stream()Llab/j8/stream/Stream;  x1
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x249
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x21
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x312
+- fixed  java/security/Provider.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/security/Provider.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/security/Provider.computeIfPresent(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/security/Provider.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/security/Provider.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/security/Provider.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/security/Provider.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/security/Provider.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/security/Provider.replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/security/Provider.replace(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/security/Provider.replaceAll(Llab/j8/function/BiFunction;)V  x1
+- fixed  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x4
+- fixed  java/time/Duration.toSeconds (newer than the backport)  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/AbstractMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Date.toInstant()Lorg/threeten/bp/Instant;  x2
+- fixed  java/util/HashMap.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/HashMap.computeIfPresent(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x18
+- fixed  java/util/HashMap.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x18
+- fixed  java/util/HashMap.replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.replace(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/LinkedHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x67
+- fixed  java/util/LinkedHashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x68
+- fixed  java/util/List.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x49
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x60
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x3
+- fixed  java/util/concurrent/ConcurrentHashMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x11
+- fixed  java/util/concurrent/atomic/AtomicLong.updateAndGet(Llab/j8/function/LongUnaryOperator;)J  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflect(Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;  x2
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x2
+- NO HELPER  java/security/Provider.storeToXML(Ljava/io/OutputStream;Ljava/lang/String;Ljava/nio/charset/Charset;)V  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- class not in rt  java/lang/Character$UnicodeScript  x1
+- class not in rt  java/security/cert/Extension  x6
+- class not in rt  java/security/cert/PKIXRevocationChecker  x1
+- class not in rt  javax/microedition/khronos/egl/EGL10  x47
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x5
+- class not in rt  javax/microedition/khronos/opengles/GL10  x1
+- class not in rt  javax/naming/directory/Attribute  x1
+- class not in rt  javax/naming/directory/Attributes  x1
+- class not in rt  javax/naming/directory/DirContext  x1
+- class not in rt  javax/naming/directory/InitialDirContext  x1

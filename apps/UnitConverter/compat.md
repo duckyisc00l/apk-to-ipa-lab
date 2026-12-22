@@ -1,0 +1,36 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 131 calls, 6 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x14
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x6
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x106
+- fixed  java/lang/reflect/Method.isDefault()Z  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+- class not in rt  javax/xml/stream/EventFilter  x1
+- class not in rt  javax/xml/stream/Location  x3
+- class not in rt  javax/xml/stream/StreamFilter  x1
+- class not in rt  javax/xml/stream/XMLEventFactory  x17
+- class not in rt  javax/xml/stream/XMLEventReader  x18
+- class not in rt  javax/xml/stream/XMLEventWriter  x2
+- class not in rt  javax/xml/stream/XMLInputFactory  x33
+- class not in rt  javax/xml/stream/XMLOutputFactory  x10
+- class not in rt  javax/xml/stream/XMLStreamException  x158
+- class not in rt  javax/xml/stream/XMLStreamReader  x200
+- class not in rt  javax/xml/stream/XMLStreamWriter  x52
+- class not in rt  javax/xml/stream/events/Attribute  x27
+- class not in rt  javax/xml/stream/events/Characters  x8
+- class not in rt  javax/xml/stream/events/Comment  x1
+- class not in rt  javax/xml/stream/events/DTD  x1
+- class not in rt  javax/xml/stream/events/EndElement  x4
+- class not in rt  javax/xml/stream/events/EntityDeclaration  x1
+- class not in rt  javax/xml/stream/events/EntityReference  x1
+- class not in rt  javax/xml/stream/events/Namespace  x13
+- class not in rt  javax/xml/stream/events/ProcessingInstruction  x2
+- class not in rt  javax/xml/stream/events/StartDocument  x3
+- class not in rt  javax/xml/stream/events/StartElement  x15
+- class not in rt  javax/xml/stream/events/XMLEvent  x31
+- class not in rt  javax/xml/stream/util/XMLEventAllocator  x6
+- class not in rt  javax/xml/stream/util/XMLEventConsumer  x2

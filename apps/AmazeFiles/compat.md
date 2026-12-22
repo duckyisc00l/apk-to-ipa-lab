@@ -1,0 +1,40 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 173 calls, 21 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x49
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x101
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/Comparator.comparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/List.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x1
+- fixed  javax/crypto/spec/PBEParameterSpec.getParameterSpec()Ljava/security/spec/AlgorithmParameterSpec;  x1
+- fixed  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  java/nio/channels/ServerSocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/ServerSocketChannel;  x2
+- NO HELPER  java/nio/channels/ServerSocketChannel.supportedOptions()Ljava/util/Set;  x2
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- NO HELPER  java/util/zip/ZipEntry.setCreationTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x1
+- NO HELPER  java/util/zip/ZipEntry.setLastAccessTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x1
+- NO HELPER  java/util/zip/ZipEntry.setLastModifiedTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x1
+- class not in rt  java/security/cert/Extension  x3
+- class not in rt  java/security/cert/PKIXRevocationChecker  x6
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1
+- class not in rt  javax/naming/NamingEnumeration  x10
+- class not in rt  javax/naming/directory/Attribute  x3
+- class not in rt  javax/naming/directory/Attributes  x3
+- class not in rt  javax/naming/directory/DirContext  x8
+- class not in rt  javax/naming/directory/InitialDirContext  x3
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2

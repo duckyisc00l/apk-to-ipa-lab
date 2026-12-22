@@ -1,0 +1,47 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #root_layout [0,0 1170x2289]
+              view FragmentContainerView #fragment_container [0,0 1170x2289]
+                view FrameLayout [0,0 1170x2289] bg=#ffffffff
+                  view ConstraintLayout #intro_content [0,0 1170x2289]
+                    image AppCompatImageView #top_gradient [0,0 1170x1034] bg=#ff03a9f4
+                    image AppCompatImageView #ankidroid_logo [360,809 450x450]
+                    label FixedTextView #study_less [348,1259 474x144] "Study less"
+                    view View #title_divider [435,1403 300x6] bg=#ffdddddd
+                    label FixedTextView #remember_more [200,1409 770x144] "Remember more"
+                    label FixedTextView #subtitle [0,1553 1170x190] "Anki's card scheduler saves time by strengthening your weakest memories and preserving your strongest"
+                    button MaterialButton #get_started [431,1779 308x144] "Get started"
+                    button MaterialButton #sync_profile [352,1959 467x144] "Sync from AnkiWeb"
+  label TextView [0,0 1170x2289] "The app hit an error (Application.onCreate):\n\njava.lang.UnsatisfiedLinkError: no rsdroid in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib\n	at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2434)\n	at java.base/java.lang.Runtime.loadLibrary0(Runtime.java:818)\n	at java.base/java.lang.System.loadLibrary(System.java:2006)\n	at lab.natives.Natives.loadLibrary(Natives.java:21)\n	at at1.L(Unknown Source)\n	at com.ichi2.anki.AnkiDroidApp.onCreate(Unknown Source)\n	at lab.droid.Droid$6.run(Droid.java:120)\n	at lab.droid.Droid.guard(Droid.java:355)\n	at lab.droid.Droid.boot(Droid.java:120)\n	at lab.droid.Droid.start(Droid.java:58)\n	at lab.droid.headless.Main.main(Main.java:63)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+image [414,863 342x342]
+text 'Study less' [348,1252 475x102]
+text 'Remember more' [200,1402 768x102]
+text 'Anki's card scheduler saves ti' [90,1549 857x54]
+text 'strengthening your weakest mem' [90,1612 922x54]
+text 'and preserving your strongest' [90,1676 720x54]
+text 'Get started' [479,1823 212x42]
+text 'Sync from AnkiWeb' [400,2003 372x42]
+text 'The app hit an error (Applicat' [48,142 626x33]
+text '' [48,180 0x33]
+text 'java.lang.UnsatisfiedLinkError' [48,219 881x33]
+text '/usr/java/packages/lib:/usr/li' [48,258 760x33]
+text '	at java.base/java.lang.ClassL' [48,296 1047x33]
+text '	at java.base/java.lang.Runtim' [48,335 919x33]
+text '	at java.base/java.lang.System' [48,374 897x33]
+text '	at lab.natives.Natives.loadLi' [48,412 735x33]
+text '	at at1.L(Unknown Source)' [48,451 376x33]
+text '	at com.ichi2.anki.AnkiDroidAp' [48,490 859x33]
+text '	at lab.droid.Droid$6.run(Droi' [48,528 577x33]
+text '	at lab.droid.Droid.guard(Droi' [48,567 577x33]
+text '	at lab.droid.Droid.boot(Droid' [48,606 557x33]
+text '	at lab.droid.Droid.start(Droi' [48,644 542x33]
+text '	at lab.droid.headless.Main.ma' [48,683 678x33]
+text '' [48,722 0x33]
+text '' [48,760 0x33]
+text 'Tap to dismiss.' [48,799 227x33]

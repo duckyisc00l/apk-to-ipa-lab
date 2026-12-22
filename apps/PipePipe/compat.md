@@ -1,0 +1,121 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1607 calls, 107 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x513
+- fixed  com/google/common/collect/ImmutableCollection.spliterator()Llab/j8/Spliterator;  x2
+- fixed  com/google/common/collect/ImmutableList.forEach(Llab/j8/function/Consumer;)V  x3
+- fixed  com/google/common/collect/ImmutableList.spliterator()Llab/j8/Spliterator;  x1
+- fixed  com/google/common/collect/Sets$FilteredSet.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  j$/util/DesugarCollections$UnmodifiableMap$UnmodifiableEntrySet.spliterator()Llab/j8/Spliterator;  x2
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x1
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x2
+- fixed  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x42
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x2
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/Float.isFinite(F)Z  x8
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x113
+- fixed  java/lang/Integer.sum(II)I  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x18
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x2
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x161
+- fixed  java/lang/Math.addExact(II)I  x9
+- fixed  java/lang/Math.addExact(JJ)J  x36
+- fixed  java/lang/Math.floorDiv(II)I  x2
+- fixed  java/lang/Math.floorDiv(JJ)J  x10
+- fixed  java/lang/Math.floorMod(II)I  x5
+- fixed  java/lang/Math.floorMod(JJ)J  x14
+- fixed  java/lang/Math.multiplyExact(II)I  x9
+- fixed  java/lang/Math.multiplyExact(JJ)J  x16
+- fixed  java/lang/Math.subtractExact(II)I  x6
+- fixed  java/lang/Math.subtractExact(JJ)J  x37
+- fixed  java/lang/Math.toIntExact(J)I  x15
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.halt(I)V (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/String.codePoints()Llab/j8/stream/IntStream;  x3
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/AccessibleObject.getParameterTypes()[Ljava/lang/Class;  x1
+- fixed  java/lang/reflect/AccessibleObject.isVarArgs()Z  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x142
+- fixed  java/lang/reflect/Type.getTypeName()Ljava/lang/String;  x1
+- fixed  java/net/URLConnection.getContentLengthLong()J  x6
+- fixed  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- fixed  java/util/AbstractCollection.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/AbstractCollection.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x9
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x4
+- fixed  java/util/Arrays.setAll([Ljava/lang/Object;Llab/j8/function/IntFunction;)V  x2
+- fixed  java/util/Arrays.stream([DII)Llab/j8/stream/DoubleStream;  x1
+- fixed  java/util/Arrays.stream([I)Llab/j8/stream/IntStream;  x3
+- fixed  java/util/Arrays.stream([III)Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Arrays.stream([JII)Llab/j8/stream/LongStream;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x5
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;II)Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.forEach(Llab/j8/function/Consumer;)V  x4
+- fixed  java/util/Collection.parallelStream()Llab/j8/stream/Stream;  x4
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x6
+- fixed  java/util/Collection.spliterator()Llab/j8/Spliterator;  x9
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x165
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x8
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x11
+- fixed  java/util/Comparator.comparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x7
+- fixed  java/util/Comparator.nullsLast(Ljava/util/Comparator;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reverseOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x8
+- fixed  java/util/Comparator.thenComparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x3
+- fixed  java/util/Comparator.thenComparingDouble(Llab/j8/function/ToDoubleFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.thenComparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/HashMap.forEach(Llab/j8/function/BiConsumer;)V  x5
+- fixed  java/util/HashMap.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x2
+- fixed  java/util/HashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x3
+- fixed  java/util/Iterator.forEachRemaining(Llab/j8/function/Consumer;)V  x5
+- fixed  java/util/LinkedHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/List.replaceAll(Llab/j8/function/UnaryOperator;)V  x2
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x6
+- fixed  java/util/ListIterator.forEachRemaining(Llab/j8/function/Consumer;)V  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x5
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- fixed  java/util/Map.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x16
+- fixed  java/util/Map.computeIfPresent(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x12
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x9
+- fixed  java/util/Map.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x3
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/Map.replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.replace(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/Map.replaceAll(Llab/j8/function/BiFunction;)V  x2
+- fixed  java/util/Objects.isNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x11
+- fixed  java/util/Objects.requireNonNull(Ljava/lang/Object;Llab/j8/function/Supplier;)Ljava/lang/Object;  x6
+- fixed  java/util/Set.spliterator()Llab/j8/Spliterator;  x6
+- fixed  java/util/TimeZone.observesDaylightTime()Z  x1
+- fixed  java/util/TreeMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/concurrent/ConcurrentMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x7
+- fixed  java/util/concurrent/atomic/AtomicInteger.accumulateAndGet(ILlab/j8/function/IntBinaryOperator;)I  x1
+- fixed  java/util/concurrent/atomic/AtomicReference.getAndUpdate(Llab/j8/function/UnaryOperator;)Ljava/lang/Object;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflect(Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x1
+- NO HELPER  java/util/Arrays.spliterator([DII)Llab/j8/Spliterator$OfDouble;  x1
+- NO HELPER  java/util/Arrays.spliterator([III)Llab/j8/Spliterator$OfInt;  x1
+- NO HELPER  java/util/Arrays.spliterator([JII)Llab/j8/Spliterator$OfLong;  x1
+- NO HELPER  java/util/Arrays.spliterator([Ljava/lang/Object;II)Llab/j8/Spliterator;  x1
+- NO HELPER  java/util/BitSet.stream()Llab/j8/stream/IntStream;  x1
+- NO HELPER  java/util/Calendar.getWeekYear()I  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x1
+- class not in rt  java/util/SplittableRandom  x5
+- class not in rt  javax/annotation/processing/AbstractProcessor  x1

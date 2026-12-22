@@ -1,0 +1,68 @@
+## io.element.android.x.ElementXApplication.onCreate
+# Application.onCreate: androidx.startup.StartupException: java.lang.UnsatisfiedLinkError: no matrix_sdk_ffi in java.library.path: /usr/java/packages/lib:/usr/lib
+  public final void onCreate();
+    Code:
+       0: aload_0
+       1: invokespecial #134                // Method android/app/Application.onCreate:()V
+       4: new           #136                // class android/os/StrictMode$ThreadPolicy$Builder
+       7: dup
+       8: invokespecial #137                // Method android/os/StrictMode$ThreadPolicy$Builder."<init>":()V
+      11: invokevirtual #141                // Method android/os/StrictMode$ThreadPolicy$Builder.detectNetwork:()Landroid/os/StrictMode$ThreadPolicy$Builder;
+      14: invokevirtual #144                // Method android/os/StrictMode$ThreadPolicy$Builder.penaltyLog:()Landroid/os/StrictMode$ThreadPolicy$Builder;
+      17: invokevirtual #148                // Method android/os/StrictMode$ThreadPolicy$Builder.build:()Landroid/os/StrictMode$ThreadPolicy;
+      20: invokestatic  #154                // Method android/os/StrictMode.setThreadPolicy:(Landroid/os/StrictMode$ThreadPolicy;)V
+      23: aload_0
+      24: invokestatic  #160                // Method androidx/startup/AppInitializer.getInstance:(Landroid/content/Context;)Landroidx/startup/AppInitializer;
+      27: astore_1
+      28: aload_1
+      29: ldc           #162                // class io/element/android/x/initializer/CrashInitializer
+      31: invokevirtual #166                // Method androidx/startup/AppInitializer.doInitialize:(Ljava/lang/Class;)Ljava/lang/Object;
+      34: pop
+      35: aload_1
+      36: ldc           #168                // class io/element/android/x/initializer/PlatformInitializer
+      38: invokevirtual #166                // Method androidx/startup/AppInitializer.doInitialize:(Ljava/lang/Class;)Ljava/lang/Object;
+      41: pop
+      42: aload_1
+      43: ldc           #170                // class io/element/android/x/initializer/CacheCleanerInitializer
+      45: invokevirtual #166                // Method androidx/startup/AppInitializer.doInitialize:(Ljava/lang/Class;)Ljava/lang/Object;
+      48: pop
+      49: aload_0
+      50: ldc           #33                 // class io/element/android/x/di/AppGraph$Impl
+      52: invokestatic  #176                // Method coil3/decode/DecodeUtils.bindings:(Landroid/content/Context;Ljava/lang/Class;)Ljava/lang/Object;
+      55: checkcast     #33                 // class io/element/android/x/di/AppGraph$Impl
+      58: aload_0
+      59: invokevirtual #179                // Method io/element/android/x/di/AppGraph$Impl.inject:(Lio/element/android/x/ElementXApplication;)V
+      62: new           #181                // class okio/internal/ResourceFileSystem$$ExternalSyntheticLambda0
+      65: dup
+      66: bipush        6
+      68: aload_0
+      69: invokespecial #184                // Method okio/internal/ResourceFileSystem$$ExternalSyntheticLambda0."<init>":(ILjava/lang/Object;)V
+      72: astore_2
+      73: aload_0
+      74: getfield      #31                 // Field elementCallActivityHost:Lio/element/android/x/call/ElementCallActivityHostDelegate;
+      77: astore_1
+      78: aload_1
+      79: invokevirtual #114                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      82: pop
+      83: aload_1
+      84: aload_2
+      85: putfield      #188                // Field io/element/android/x/call/ElementCallActivityHostDelegate.provider:Lokio/internal/ResourceFileSystem$$ExternalSyntheticLambda0;
+      88: aload_0
+      89: getfield      #190                // Field applicationInfoLogger:Lio/element/android/x/info/DefaultApplicationInfoLogger;
+      92: astore_1
+      93: aload_1
+      94: ifnull        106
+      97: aload_1
+      98: invokevirtual #195                // Method io/element/android/x/info/DefaultApplicationInfoLogger.log:()V
+     101: iconst_0
+     102: putstatic     #201                // Field androidx/compose/material3/BadgeKt.isAnchoredDraggableComponentsStrictOffsetCheckEnabled:Z
+     105: return
+     106: ldc           #202                // String applicationInfoLogger
+     108: invokestatic  #208                // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+     111: aconst_null
+     112: athrow
+}
+
+## io.element.encrypteddb.SqlCipherDriverFactory.<clinit>
+# start io.element.android.x.MainActivity: java.lang.UnsatisfiedLinkError: no sqlcipher in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/l
+

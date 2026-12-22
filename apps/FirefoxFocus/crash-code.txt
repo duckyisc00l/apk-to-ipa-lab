@@ -1,0 +1,136 @@
+## com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath
+# Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-x86-64/libjnidispatch.so) not found in resource path (/tmp/wide/FirefoxF
+  private static void loadNativeDispatchLibraryFromClasspath();
+    Code:
+       0: ldc_w         #522                // String jnidispatch
+       3: invokestatic  #1397               // Method java/lang/System.mapLibraryName:(Ljava/lang/String;)Ljava/lang/String;
+       6: ldc_w         #1399               // String .dylib
+       9: ldc_w         #1401               // String .jnilib
+      12: invokevirtual #1404               // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      15: astore_0
+      16: invokestatic  #369                // Method com/sun/jna/Platform.isAIX:()Z
+      19: ifeq          26
+      22: ldc_w         #1454               // String libjnidispatch.a
+      25: astore_0
+      26: new           #269                // class java/lang/StringBuilder
+      29: astore_1
+      30: aload_1
+      31: ldc_w         #1456               // String /com/sun/jna/
+      34: invokespecial #285                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      37: aload_1
+      38: getstatic     #551                // Field com/sun/jna/Platform.RESOURCE_PREFIX:Ljava/lang/String;
+      41: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      44: pop
+      45: aload_1
+      46: ldc_w         #542                // String /
+      49: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      52: pop
+      53: aload_1
+      54: aload_0
+      55: invokevirtual #274                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      58: pop
+      59: aload_1
+      60: invokevirtual #316                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      63: ldc           #2                  // class com/sun/jna/Native
+      65: invokevirtual #535                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      68: invokestatic  #516                // Method extractFromResourcePath:(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/io/File;
+      71: astore_2
+      72: aload_2
+      73: ifnonnull     93
+      76: aload_2
+      77: ifnonnull     93
+      80: new           #1373               // class java/lang/UnsatisfiedLinkError
+      83: astore_0
+      84: aload_0
+      85: ldc_w         #1458               // String Could not find JNA native support
+      88: invokespecial #1452               // Method java/lang/UnsatisfiedLinkError."<init>":(Ljava/lang/String;)V
+      91: aload_0
+      92: athrow
+      93: getstatic     #164                // Field LOG:Ljava/util/logging/Logger;
+      96: astore_0
+      97: getstatic     #230                // Field DEBUG_JNA_LOAD_LEVEL:Ljava/util/logging/Level;
+     100: astore_1
+     101: aload_0
+     102: aload_1
+     103: ldc_w         #1406               // String Trying {0}
+     106: aload_2
+     107: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     110: invokevirtual #613                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     113: ldc_w         #1408               // String jnidispatch.path
+     116: aload_2
+     117: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     120: invokestatic  #390                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     123: pop
+     124: aload_2
+     125: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     128: invokestatic  #1412               // Method lab/natives/Natives.load:(Ljava/lang/String;)V
+     131: aload_2
+     132: invokevirtual #642                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+     135: astore_3
+     136: aload_3
+     137: putstatic     #232                // Field jnidispatchPath:Ljava/lang/String;
+     140: aload_0
+     141: aload_1
+     142: ldc_w         #1414               // String Found jnidispatch at {0}
+     145: aload_3
+     146: invokevirtual #613                // Method java/util/logging/Logger.log:(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Object;)V
+     149: aload_2
+     150: invokestatic  #1460               // Method isUnpacked:(Ljava/io/File;)Z
+     153: ifeq          170
+     156: ldc_w         #671                // String jnidispatch.preserve
+     159: invokestatic  #216                // Method java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+     162: ifne          170
+     165: aload_2
+     166: invokestatic  #1462               // Method deleteLibrary:(Ljava/io/File;)Z
+     169: pop
+     170: return
+     171: astore_0
+     172: new           #1373               // class java/lang/UnsatisfiedLinkError
+     175: dup
+     176: aload_0
+     177: invokevirtual #702                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+     180: invokespecial #1452               // Method java/lang/UnsatisfiedLinkError."<init>":(Ljava/lang/String;)V
+     183: athrow
+    Exception table:
+       from    to  target type
+           0    16   171   Class java/io/IOException
+          16    22   171   Class java/io/IOException
+          26    72   171   Class java/io/IOException
+          80    93   171   Class java/io/IOException
+          93   170   171   Class java/io/IOException
+  ...
+
+## org.mozilla.gecko.mozglue.GeckoLoader.b
+# uncaught on Gecko: java.lang.ClassCastException: class jdk.internal.loader.ClassLoaders$AppClassLoader cannot be cast to class dalvik.system.BaseDexClassLoader 
+  public static java.lang.String b(java.lang.String);
+    Code:
+       0: ldc           #93                 // class org/mozilla/gecko/GeckoAppShell
+       2: invokevirtual #99                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+       5: checkcast     #101                // class dalvik/system/BaseDexClassLoader
+       8: aload_0
+       9: invokevirtual #104                // Method dalvik/system/BaseDexClassLoader.findLibrary:(Ljava/lang/String;)Ljava/lang/String;
+      12: astore_1
+      13: aload_1
+      14: ifnull        19
+      17: aload_1
+      18: areturn
+      19: invokestatic  #108                // Method org/mozilla/gecko/GeckoAppShell.getApplicationContext:()Landroid/content/Context;
+      22: invokevirtual #111                // Method android/content/Context.getClassLoader:()Ljava/lang/ClassLoader;
+      25: astore_1
+      26: aload_1
+      27: instanceof    #101                // class dalvik/system/BaseDexClassLoader
+      30: ifeq          48
+      33: aload_1
+      34: checkcast     #101                // class dalvik/system/BaseDexClassLoader
+      37: aload_0
+      38: invokevirtual #104                // Method dalvik/system/BaseDexClassLoader.findLibrary:(Ljava/lang/String;)Ljava/lang/String;
+      41: astore_0
+      42: aload_0
+      43: ifnull        48
+      46: aload_0
+      47: areturn
+      48: ldc           #113                // String Could not find mozglue path.
+      50: invokestatic  #117                // Method fw0.c:(Ljava/lang/String;)V
+      53: aconst_null
+      54: areturn
+  ...

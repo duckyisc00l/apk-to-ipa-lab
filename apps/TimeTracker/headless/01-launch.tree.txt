@@ -1,0 +1,316 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289]
+              view FragmentContainerView #container [0,0 1170x2289]
+                view ConstraintLayout #containerMain [0,0 1170x2289]
+                  hscroll TabLayout #mainTabs [0,2121 1170x168]
+                    view SlidingTabIndicator [0,0 1170x168]
+                      view TabView [0,0 292x168]
+                        image AppCompatImageView [110,48 72x72] img=tab_running_records.png tint=#99000000
+                      view TabView [292,0 292x168]
+                        image AppCompatImageView [110,48 72x72] img=tab_records.png tint=#ffbdbdbd
+                      view TabView [584,0 293x168]
+                        image AppCompatImageView [110,48 72x72] img=tab_statistics.png tint=#ffbdbdbd
+                      view TabView [877,0 293x168]
+                        image AppCompatImageView [110,48 72x72] img=tab_settings.png tint=#ffbdbdbd
+                  view View #mainTabsDivider [0,2121 1170x6] bg=#ffeceff1
+                  view ViewPager2 #mainPager [0,0 1170x2121]
+                    canvas RecyclerViewImpl [0,0 1170x2121]
+                      view FrameLayout [0,0 1170x2121]
+                        canvas RecyclerView #rvRunningRecordsList [0,0 1170x2121]
+                          view HintBigView #itemHintBig [48,48 1074x328]
+                            image AppCompatImageView [0,0 1074x328] bg=#ff455a64
+                            image AppCompatImageView #ivHintBigIcon [501,48 72x72] img=info.png tint=#ff1e88e5
+                            label AppCompatTextView #tvHintBigText [72,132 930x148] "To start tracking, add activities by clicking on Add button or use default presets by clicking on Default button"
+                          view DividerView #viewDividerItem [0,424 1170x48]
+                            view View [24,24 1122x6] bg=#ffeceff1
+                          view RecordTypeView #viewRecordTypeItem [248,472 225x282]
+                            view CardView #containerRecordTypeItem [0,0 225x282]
+                              view ConstraintLayout #container [12,18 201x246]
+                                view IconView #ivRecordTypeItemIcon [47,36 107x107]
+                                  image AppCompatImageView #ivIconViewImage [0,0 107x107]
+                                label AppCompatTextView #tvRecordTypeItemName [6,155 189x67] "Pomodoro"
+                            image AppCompatImageView #viewRecordTypeItemComplete [76,105 72x72] img=check_mark_positive.png alpha=0.0
+                          view RecordTypeView #viewRecordTypeItem [473,472 225x282]
+                            view CardView #containerRecordTypeItem [0,0 225x282]
+                              view ConstraintLayout #container [12,18 201x246]
+                                view IconView #ivRecordTypeItemIcon [47,36 107x107]
+                                  image AppCompatImageView #ivIconViewImage [0,0 107x107]
+                                label AppCompatTextView #tvRecordTypeItemName [6,155 189x67] "Add"
+                            image AppCompatImageView #viewRecordTypeItemComplete [76,105 72x72] img=check_mark_positive.png alpha=0.0
+                          view RecordTypeView #viewRecordTypeItem [698,472 225x282]
+                            view CardView #containerRecordTypeItem [0,0 225x282]
+                              view ConstraintLayout #container [12,18 201x246]
+                                view IconView #ivRecordTypeItemIcon [47,36 107x107]
+                                  image AppCompatImageView #ivIconViewImage [0,0 107x107]
+                                label AppCompatTextView #tvRecordTypeItemName [6,155 189x67] "Default"
+                            image AppCompatImageView #viewRecordTypeItemComplete [76,105 72x72] img=check_mark_positive.png alpha=0.0
+                      view FrameLayout [1170,0 1170x2121]
+                        canvas CoordinatorLayout #coordinatorRecords [0,0 1170x2121]
+                          view ConstraintLayout [0,0 1170x2121]
+                            view ViewPager2 #pagerRecordsContainer [0,0 1170x0]
+                              canvas RecyclerViewImpl [0,0 1170x0]
+                                view FrameLayout [-1170,0 1170x0]
+                                  view ConstraintLayout [0,0 1170x0]
+                                view FrameLayout [0,0 1170x0]
+                                  view ConstraintLayout [0,0 1170x0]
+                                view FrameLayout [1170,0 1170x0]
+                                  view ConstraintLayout [0,0 1170x0]
+                            view ConstraintLayout #containerDatesSelector [0,0 1170x198]
+                              view View #dividerDateSelectorDates [0,0 1170x6] bg=#ffeceff1
+                              canvas DateSelectorRecycler #rvDatesContainer [0,6 846x192]
+                                view ConstraintLayout #containerDateSelectorDay [-57,0 192x192]
+                                  view View #viewDateSelectorClickable [12,12 168x168]
+                                  label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Sat"
+                                  label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "19"
+                                view ConstraintLayout #containerDateSelectorDay [135,0 192x192]
+                                  view View #viewDateSelectorClickable [12,12 168x168]
+                                  label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Sun"
+                                  label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "20"
+                                view ConstraintLayout #containerDateSelectorDay [327,0 192x192]
+                                  view View #viewDateSelectorClickable [12,12 168x168]
+                                  view View #viewDateSelectorBackgroundSelected [12,12 168x168] bg=#ff000000 alpha=0.05
+                                  label AppCompatTextView #tvDateSelectorTopText [12,39 168x50] "Mon"
+                                  label AppCompatTextView #tvDateSelectorBottomText [12,89 168x64] "21"
+                                  label AppCompatTextView #tvDateSelectorAdditionalHint [56,0 80x39] "Dec"
+                                view ConstraintLayout #containerDateSelectorDay [519,0 192x192]
+                                  view View #viewDateSelectorClickable [12,12 168x168]
+                                  view View #viewDateSelectorBackgroundToday [90,168 12x12] bg=#ffff4081
+                                  label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Tue"
+                                  label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "22"
+                                view ConstraintLayout #containerDateSelectorDay [711,0 192x192]
+                                  view View #viewDateSelectorClickable [12,12 168x168]
+                                  label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Wed" alpha=0.4
+                                  label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "23" alpha=0.4
+                              view View #viewRecordsContainerBorderShadowEnd [774,6 72x192] bg=#ffffffff transform=1.0/1.0/180.0
+                              view View #viewRecordsContainerBorderShadowStart [0,6 72x192] bg=#ffffffff
+                              button MaterialButton #btnRecordsContainerOptions [1002,0 144x198]
+                                image [48,63 72x72] img=more.png tint=#ffffffff
+                              button MaterialButton #btnRecordsContainerAdd [846,0 144x198]
+                                image [48,63 72x72] img=plus.png tint=#ffffffff
+                      view FrameLayout [2340,0 1170x2121]
+                        view ConstraintLayout [0,0 1170x2121]
+                          view ViewPager2 #pagerStatisticsContainer [0,0 1170x0]
+                            canvas RecyclerViewImpl [0,0 1170x0]
+                              view FrameLayout [-1170,0 1170x0]
+                                canvas RecyclerView #rvStatisticsList [0,0 1170x0]
+                              view FrameLayout [0,0 1170x0]
+                                canvas RecyclerView #rvStatisticsList [0,0 1170x0]
+                              view FrameLayout [1170,0 1170x0]
+                                canvas RecyclerView #rvStatisticsList [0,0 1170x0]
+                          view ConstraintLayout #containerDatesSelector [0,0 1170x198]
+                            view View #dividerDateSelectorDates [0,0 1170x6] bg=#ffeceff1
+                            canvas DateSelectorRecycler #rvDatesContainer [0,6 1002x192]
+                              view ConstraintLayout #containerDateSelectorDay [-171,0 192x192]
+                                view View #viewDateSelectorClickable [12,12 168x168]
+                                label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Sat"
+                                label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "19"
+                              view ConstraintLayout #containerDateSelectorDay [21,0 192x192]
+                                view View #viewDateSelectorClickable [12,12 168x168]
+                                label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Sun"
+                                label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "20"
+                              view ConstraintLayout #containerDateSelectorDay [213,0 192x192]
+                                view View #viewDateSelectorClickable [12,12 168x168]
+                                label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Mon"
+                                label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "21"
+                              view ConstraintLayout #containerDateSelectorDay [405,0 192x192]
+                                view View #viewDateSelectorClickable [12,12 168x168]
+                                view View #viewDateSelectorBackgroundSelected [12,12 168x168] bg=#ff000000 alpha=0.05
+                                view View #viewDateSelectorBackgroundToday [90,168 12x12] bg=#ffff4081
+                                label AppCompatTextView #tvDateSelectorTopText [12,39 168x50] "Tue"
+                                label AppCompatTextView #tvDateSelectorBottomText [12,89 168x64] "22"
+                                label AppCompatTextView #tvDateSelectorAdditionalHint [56,0 80x39] "Dec"
+                              view ConstraintLayout #containerDateSelectorDay [597,0 192x192]
+                                view View #viewDateSelectorClickable [12,12 168x168]
+                                label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Wed" alpha=0.4
+                                label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "23" alpha=0.4
+                              view ConstraintLayout #containerDateSelectorDay [789,0 192x192]
+                                view View #viewDateSelectorClickable [12,12 168x168]
+                                label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Thu" alpha=0.4
+                                label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "24" alpha=0.4
+                              view ConstraintLayout #containerDateSelectorDay [981,0 192x192]
+                                view View #viewDateSelectorClickable [12,12 168x168]
+                                label AppCompatTextView #tvDateSelectorTopText [12,50 168x43] "Fri" alpha=0.4
+                                label AppCompatTextView #tvDateSelectorBottomText [12,93 168x50] "25" alpha=0.4
+                            view View #viewRecordsContainerBorderShadowEnd [930,6 72x192] bg=#ffffffff transform=1.0/1.0/180.0
+                            view View #viewRecordsContainerBorderShadowStart [0,6 72x192] bg=#ffffffff
+                            button MaterialButton #btnRecordsContainerOptions [1002,0 144x198]
+                              image [48,63 72x72] img=more.png tint=#ffffffff
+                      view FrameLayout [3510,0 1170x2121]
+                        canvas RecyclerView #rvSettingsContent [0,0 1170x2121]
+                          view FrameLayout [24,0 1122x42]
+                            view MaterialCardView [0,0 1122x84]
+                          view ConstraintLayout [24,42 1122x234]
+                            view MaterialCardView #backgroundItemSettings [0,0 1122x234] transform=1.0/5.0/0.0
+                            view Space #spaceItemSettingsTop [0,0 1122x36]
+                            label AppCompatTextView #tvItemSettingsTitle [12,36 954x57] "Allow multitasking"
+                            label AppCompatTextView #tvItemSettingsSubtitle [12,93 954x99] "If disabled, starting new timer will automatically stop other activities."
+                            check AppCompatCheckBox #checkboxItemSettings [966,36 144x57] (on)
+                            view Space #spaceItemSettingsBottom [0,192 1122x36]
+                            view View #viewItemSettingsDivider [36,228 1050x6] bg=#ffeceff1
+                          view ConstraintLayout [24,276 1122x135]
+                            view MaterialCardView [0,0 1122x135] transform=1.0/5.0/0.0
+                            view Space #spaceItemSettingsTop [0,0 1122x36]
+                            label AppCompatTextView #tvItemSettingsTitle [12,36 786x57] "Dark mode"
+                            label AppCompatTextView #tvItemSettingsValue [798,36 192x57] "System"
+                            view CustomSpinner #spinnerItemSettings [822,36 264x57]
+                              view ConstraintLayout #layoutCustomSpinner [0,0 264x57]
+                                image AppCompatImageView #arrowCustomSpinner [168,-6 72x72] img=arrow.png
+                            view Space #spaceItemSettingsBottom [0,93 1122x36]
+                            view View #viewItemSettingsDivider [36,129 1050x6] bg=#ffeceff1
+                          view ConstraintLayout [24,411 1122x129]
+                            view MaterialCardView [0,0 1122x129] transform=1.0/5.0/0.0
+                            label AppCompatTextView #tvItemSettingsTitle [12,0 786x129] "Language"
+                            label AppCompatTextView #tvItemSettingsValue [798,0 192x129] "System"
+                            view CustomSpinner #spinnerItemSettings [822,0 264x129]
+                              view ConstraintLayout #layoutCustomSpinner [0,0 264x129]
+                                image AppCompatImageView #arrowCustomSpinner [168,29 72x72] img=arrow.png
+                            view View #viewItemSettingsDivider [36,123 1050x6] bg=#ffeceff1
+                          view ConstraintLayout [24,540 1122x185]
+                            view MaterialCardView [0,0 1122x185] transform=1.0/5.0/0.0
+                            view LinearLayout #layoutItemSettingsText [12,0 1098x179]
+                              view Space #spaceItemSettingsTop [0,0 1098x36]
+                              label AppCompatTextView #tvItemSettingsTitle [0,36 1098x57] "Edit categories and tags"
+                              label AppCompatTextView #tvItemSettingsSubtitle [0,93 1098x50] "Assign categories to activities and tags to records."
+                              view Space #spaceItemSettingsBottom [0,143 1098x36]
+                            view View #viewItemSettingsDivider [36,179 1050x6] bg=#ffeceff1
+                          view ConstraintLayout [24,725 1122x129]
+                            view MaterialCardView [0,0 1122x129] transform=1.0/5.0/0.0
+                            view LinearLayout #layoutItemSettingsText [12,0 1098x129]
+                              view Space #spaceItemSettingsTop [0,0 1098x36]
+                              label AppCompatTextView #tvItemSettingsTitle [0,36 1098x57] "Archive"
+                              view Space #spaceItemSettingsBottom [0,93 1098x36]
+                          view FrameLayout [24,854 1122x42]
+                            view MaterialCardView [0,-42 1122x84]
+                          view FrameLayout [24,896 1122x42]
+                            view MaterialCardView [0,0 1122x84]
+                          view ConstraintLayout [24,938 1122x212]
+                            view MaterialCardView [0,0 1122x212] transform=1.0/5.0/0.0
+                            view LinearLayout #layoutItemSettingsText [12,0 1098x206]
+                              view Space #spaceItemSettingsTop [0,0 1098x36]
+                              view ConstraintLayout [0,36 1098x84]
+                                view CardView #cardItemSettingsIcon [48,0 84x84]
+                                  image AppCompatImageView #ivItemSettingsIcon [18,18 48x48] img=star_border.png
+                                label AppCompatTextView #tvItemSettingsTitle [132,14 966x57] "Rate us"
+                              label AppCompatTextView #tvItemSettingsSubtitle [0,120 1098x50] "Rate the app and leave a review."
+                              view Space #spaceItemSettingsBottom [0,170 1098x36]
+                            view View #viewItemSettingsDivider [36,206 1050x6] bg=#ffeceff1
+                          view ConstraintLayout [24,1150 1122x261]
+                            view MaterialCardView [0,0 1122x261] transform=1.0/5.0/0.0
+                            view LinearLayout #layoutItemSettingsText [12,0 1098x255]
+                              view Space #spaceItemSettingsTop [0,0 1098x36]
+                              view ConstraintLayout [0,36 1098x84]
+                                view CardView #cardItemSettingsIcon [48,0 84x84]
+                                  image AppCompatImageView #ivItemSettingsIcon [18,18 48x48] img=favorite_border.png
+                                label AppCompatTextView #tvItemSettingsTitle [132,14 966x57] "Support development"
+                              label AppCompatTextView #tvItemSettingsSubtitle [0,120 1098x99] "Does not grant access to any digital content or services."
+                              view Space #spaceItemSettingsBottom [0,219 1098x36]
+                            view View #viewItemSettingsDivider [36,255 1050x6] bg=#ffeceff1
+                          view ConstraintLayout [24,1411 1122x234]
+                            view MaterialCardView [0,0 1122x234] transform=1.0/5.0/0.0
+                            view LinearLayout #layoutItemSettingsText [12,0 1098x228]
+                              view Space #spaceItemSettingsTop [0,0 1098x36]
+                              label AppCompatTextView #tvItemSettingsTitle [0,36 1098x57] "Feedback"
+                              label AppCompatTextView #tvItemSettingsSubtitle [0,93 1098x99] "Have a suggestion? Found a bug? Want to talk? Write us!"
+                              view Space #spaceItemSettingsBottom [0,192 1098x36]
+                            view View #viewItemSettingsDivider [36,228 1050x6] bg=#ffeceff1
+                          view ConstraintLayout [24,1645 1122x179]
+                            view MaterialCardView [0,0 1122x179] transform=1.0/5.0/0.0
+                            view LinearLayout #layoutItemSettingsText [12,0 1098x179]
+                              view Space #spaceItemSettingsTop [0,0 1098x36]
+                              label AppCompatTextView #tvItemSettingsTitle [0,36 1098x57] "Version"
+                              label AppCompatTextView #tvItemSettingsSubtitle [0,93 1098x50] "1.62"
+                              view Space #spaceItemSettingsBottom [0,143 1098x36]
+                          view FrameLayout [24,1824 1122x42]
+                            view MaterialCardView [0,-42 1122x84]
+                          view FrameLayout [24,1866 1122x42]
+                            view MaterialCardView [0,0 1122x84]
+                          view ConstraintLayout [24,1908 1122x129]
+                            view MaterialCardView [0,0 1122x129] transform=1.0/5.0/0.0
+                            view ConstraintLayout #layoutItemSettingsCollapseTitle [12,0 1098x129]
+                              view CardView #cardItemSettingsIcon [48,23 84x84]
+                                image AppCompatImageView #ivItemSettingsIcon [18,18 48x48] img=notifications.png
+                              label AppCompatTextView #tvItemSettingsCollapseTitle [132,0 846x129] "Notification settings"
+                              image AppCompatImageView #arrowItemSettingsCollapse [978,29 72x72] img=arrow.png
+                          view FrameLayout [24,2037 1122x42]
+                            view MaterialCardView [0,-42 1122x84]
+                          view FrameLayout [24,2079 1122x42]
+                            view MaterialCardView [0,0 1122x84]
+
+# drawn (screen position and size)
+image [110,2169 72x72]
+image [402,2169 72x72]
+image [694,2169 72x72]
+image [987,2169 72x72]
+image [549,96 72x72]
+text 'To start tracking, add activit' [161,177 851x42]
+text 'Add button or use default pres' [135,226 898x42]
+text 'Default button' [449,276 272x42]
+image [307,526 107x107]
+text 'Pomodor' [275,626 170x42]
+text 'o' [349,675 23x42]
+image [532,526 107x107]
+text 'Add' [549,651 74x42]
+image [757,526 107x107]
+text 'Default' [741,651 139x42]
+text 'Sat' [1183,54 53x36]
+text '19' [1185,96 48x42]
+text 'Sun' [1372,54 59x36]
+text '20' [1377,96 48x42]
+text 'Mon' [1551,42 84x42]
+text '21' [1562,91 62x54]
+text 'Dec' [1565,4 56x33]
+text 'Tue' [1755,54 60x36]
+text '22' [1761,96 48x42]
+text 'Wed' [1941,54 72x36]
+text '23' [1953,96 48x42]
+image [2220,63 72x72]
+image [2064,63 72x72]
+text 'Sat' [2239,54 53x36]
+text '19' [2241,96 48x42]
+text 'Sun' [2428,54 59x36]
+text '20' [2433,96 48x42]
+text 'Mon' [2614,54 71x36]
+text '21' [2625,96 48x42]
+text 'Tue' [2805,42 71x42]
+text '22' [2810,91 62x54]
+text 'Dec' [2813,4 56x33]
+text 'Wed' [2997,54 72x36]
+text '23' [3009,96 48x42]
+text 'Thu' [3195,54 60x36]
+text '24' [3201,96 48x42]
+text 'Fri' [3397,54 40x36]
+text '25' [3393,96 48x42]
+image [3390,63 72x72]
+text 'Allow multitasking' [3594,75 408x48]
+text 'If disabled, starting new time' [3594,132 635x42]
+text 'automatically stop other activ' [3594,181 655x42]
+path #ffffffff [4544,96 32x24]
+text 'Dark mode' [3594,309 236x48]
+text 'System' [4356,313 142x42]
+image [4524,306 72x72]
+text 'Language' [3594,444 213x48]
+text 'System' [4356,448 142x42]
+image [4524,440 72x72]
+text 'Edit categories and tags' [3594,573 530x48]
+text 'Assign categories to activitie' [3594,630 957x42]
+text 'Archive' [3594,758 167x48]
+image [3612,992 48x48]
+text 'Rate us' [3702,985 163x48]
+text 'Rate the app and leave a revie' [3594,1055 600x42]
+image [3612,1204 48x48]
+text 'Support development' [3702,1197 468x48]
+text 'Does not grant access to any d' [3594,1267 879x42]
+text 'services.' [3594,1316 166x42]
+text 'Feedback' [3594,1444 211x48]
+text 'Have a suggestion? Found a bug' [3594,1501 890x42]
+text 'Write us!' [3594,1550 166x42]
+text 'Version' [3594,1678 168x48]
+text '1.62' [3594,1735 83x42]
+image [3612,1949 48x48]
+text 'Notification settings' [3702,1941 452x48]
+image [4524,1937 72x72]

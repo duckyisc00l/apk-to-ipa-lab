@@ -1,0 +1,71 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 726 calls, 42 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x442
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x2
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x3
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x2
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x3
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x4
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x185
+- fixed  java/net/URLConnection.getContentLengthLong()J  x1
+- fixed  java/net/URLConnection.getHeaderFieldLong(Ljava/lang/String;J)J  x1
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;[Llab/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x2
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x4
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x9
+- fixed  java/util/ArrayList.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x2
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x7
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x1
+- fixed  java/util/Date.toInstant()Lorg/threeten/bp/Instant;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x8
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/List.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/List.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x3
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x3
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x4
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getScript()Ljava/lang/String;  x2
+- fixed  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x4
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x5
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/concurrent/CopyOnWriteArrayList.forEach(Llab/j8/function/Consumer;)V  x6
+- fixed  java/util/concurrent/CopyOnWriteArrayList.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- fixed  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- class not in rt  java/awt/BasicStroke  x8
+- class not in rt  java/awt/Color  x46
+- class not in rt  java/awt/Container  x3
+- class not in rt  java/awt/Font  x2
+- class not in rt  java/awt/Graphics  x2
+- class not in rt  java/awt/Graphics2D  x75
+- class not in rt  java/awt/Image  x2
+- class not in rt  java/awt/Toolkit  x4
+- class not in rt  java/awt/datatransfer/Clipboard  x1
+- class not in rt  java/awt/datatransfer/Transferable  x2
+- class not in rt  java/awt/datatransfer/UnsupportedFlavorException  x1
+- class not in rt  java/awt/geom/AffineTransform  x1
+- class not in rt  java/awt/geom/RoundRectangle2D$Float  x1
+- class not in rt  java/awt/image/AffineTransformOp  x2
+- class not in rt  java/awt/image/BufferedImage  x54
+- class not in rt  java/awt/image/FilteredImageSource  x1
+- class not in rt  java/awt/image/RGBImageFilter  x1
+- class not in rt  java/beans/BeanInfo  x1
+- class not in rt  java/beans/IntrospectionException  x1
+- class not in rt  java/beans/Introspector  x1
+- class not in rt  java/beans/PropertyDescriptor  x11
+- class not in rt  java/beans/PropertyEditor  x2
+- class not in rt  java/beans/PropertyEditorManager  x1
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  javax/imageio/ImageIO  x8
+- class not in rt  javax/swing/JTextPane  x5

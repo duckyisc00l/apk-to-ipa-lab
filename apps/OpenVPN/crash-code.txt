@@ -1,0 +1,135 @@
+## de.blinkt.openvpn.fragments.AboutFragment.onCreateView
+# posted: java.lang.NoClassDefFoundError: Could not initialize class de.blinkt.openvpn.core.NativeUtils
+  public android.view.View onCreateView(android.view.LayoutInflater, android.view.ViewGroup, android.os.Bundle);
+    Code:
+       0: aload_1
+       1: getstatic     #73                 // Field de/blinkt/openvpn/R$layout.about:I
+       4: aload_2
+       5: iconst_0
+       6: invokevirtual #79                 // Method android/view/LayoutInflater.inflate:(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+       9: astore_3
+      10: aload_3
+      11: getstatic     #84                 // Field de/blinkt/openvpn/R$id.version:I
+      14: invokevirtual #88                 // Method android/view/View.findViewById:(I)Landroid/view/View;
+      17: checkcast     #90                 // class android/widget/TextView
+      20: astore        4
+      22: aload_0
+      23: invokevirtual #94                 // Method getActivity:()Landroidx/fragment/app/FragmentActivity;
+      26: invokevirtual #100                // Method androidx/fragment/app/FragmentActivity.getPackageManager:()Landroid/content/pm/PackageManager;
+      29: aload_0
+      30: invokevirtual #94                 // Method getActivity:()Landroidx/fragment/app/FragmentActivity;
+      33: invokevirtual #104                // Method androidx/fragment/app/FragmentActivity.getPackageName:()Ljava/lang/String;
+      36: iconst_0
+      37: invokevirtual #110                // Method android/content/pm/PackageManager.getPackageInfo:(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+      40: getfield      #115                // Field android/content/pm/PackageInfo.versionName:Ljava/lang/String;
+      43: astore_1
+      44: aload_0
+      45: getstatic     #120                // Field de/blinkt/openvpn/R$string.app:I
+      48: invokevirtual #124                // Method getString:(I)Ljava/lang/String;
+      51: astore_2
+      52: goto          62
+      55: astore_1
+      56: ldc           #126                // String Openvpn
+      58: astore_2
+      59: ldc           #128                // String error fetching version
+      61: astore_1
+      62: aload         4
+      64: aload_0
+      65: getstatic     #131                // Field de/blinkt/openvpn/R$string.version_info:I
+      68: iconst_2
+      69: anewarray     #133                // class java/lang/Object
+      72: dup
+      73: iconst_0
+      74: aload_2
+      75: aastore
+      76: dup
+      77: iconst_1
+      78: aload_1
+      79: aastore
+      80: invokevirtual #136                // Method getString:(I[Ljava/lang/Object;)Ljava/lang/String;
+      83: invokevirtual #140                // Method android/widget/TextView.setText:(Ljava/lang/CharSequence;)V
+      86: aload_3
+      87: getstatic     #143                // Field de/blinkt/openvpn/R$id.version_ovpn2:I
+      90: invokevirtual #88                 // Method android/view/View.findViewById:(I)Landroid/view/View;
+      93: checkcast     #90                 // class android/widget/TextView
+      96: astore        4
+      98: aload_3
+      99: getstatic     #146                // Field de/blinkt/openvpn/R$id.version_ovpn3:I
+     102: invokevirtual #88                 // Method android/view/View.findViewById:(I)Landroid/view/View;
+     105: checkcast     #90                 // class android/widget/TextView
+     108: astore_2
+     109: aload_3
+     110: getstatic     #149                // Field de/blinkt/openvpn/R$id.openssl_version:I
+     113: invokevirtual #88                 // Method android/view/View.findViewById:(I)Landroid/view/View;
+     116: checkcast     #90                 // class android/widget/TextView
+     119: astore_1
+     120: aload         4
+     122: getstatic     #155                // Field java/util/Locale.US:Ljava/util/Locale;
+     125: ldc           #157                // String OpenVPN version: %s
+     127: iconst_1
+     128: anewarray     #133                // class java/lang/Object
+     131: dup
+     132: iconst_0
+     133: invokestatic  #162                // Method de/blinkt/openvpn/core/NativeUtils.getOpenVPN2GitVersion:()Ljava/lang/String;
+     136: aastore
+     137: invokestatic  #168                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     140: invokevirtual #140                // Method android/widget/TextView.setText:(Ljava/lang/CharSequence;)V
+     143: aload_2
+     144: getstatic     #155                // Field java/util/Locale.US:Ljava/util/Locale;
+     147: ldc           #170                // String OpenVPN3 core version: %s
+     149: iconst_1
+     150: anewarray     #133                // class java/lang/Object
+     153: dup
+     154: iconst_0
+     155: invokestatic  #173                // Method de/blinkt/openvpn/core/NativeUtils.getOpenVPN3GitVersion:()Ljava/lang/String;
+     158: aastore
+     159: invokestatic  #168                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     162: invokevirtual #140                // Method android/widget/TextView.setText:(Ljava/lang/CharSequence;)V
+     165: aload_1
+     166: getstatic     #155                // Field java/util/Locale.US:Ljava/util/Locale;
+     169: ldc           #175                // String OpenSSL version: %s
+     171: iconst_1
+     172: anewarray     #133                // class java/lang/Object
+     175: dup
+     176: iconst_0
+     177: invokestatic  #178                // Method de/blinkt/openvpn/core/NativeUtils.getOpenSSLVersion:()Ljava/lang/String;
+     180: aastore
+     181: invokestatic  #168                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     184: invokevirtual #140                // Method android/widget/TextView.setText:(Ljava/lang/CharSequence;)V
+     187: aload_3
+     188: getstatic     #181                // Field de/blinkt/openvpn/R$id.translation:I
+     191: invokevirtual #88                 // Method android/view/View.findViewById:(I)Landroid/view/View;
+     194: checkcast     #90                 // class android/widget/TextView
+     197: astore_1
+     198: aload_0
+     199: getstatic     #184                // Field de/blinkt/openvpn/R$string.translationby:I
+     202: invokevirtual #124                // Method getString:(I)Ljava/lang/String;
+     205: ldc           #186                // String Arne Schwabe
+     207: invokevirtual #190                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     210: ifeq          222
+     213: aload_1
+     214: ldc           #192                // String
+     216: invokevirtual #140                // Method android/widget/TextView.setText:(Ljava/lang/CharSequence;)V
+     219: goto          229
+     222: aload_1
+     223: getstatic     #184                // Field de/blinkt/openvpn/R$string.translationby:I
+     226: invokevirtual #195                // Method android/widget/TextView.setText:(I)V
+     229: aload_3
+     230: getstatic     #198                // Field de/blinkt/openvpn/R$id.full_licenses:I
+     233: invokevirtual #88                 // Method android/view/View.findViewById:(I)Landroid/view/View;
+     236: checkcast     #90                 // class android/widget/TextView
+     239: aload_0
+     240: invokevirtual #201                // Method readHtmlFromAssets:()Ljava/lang/String;
+     243: invokestatic  #207                // Method android/text/Html.fromHtml:(Ljava/lang/String;)Landroid/text/Spanned;
+     246: invokevirtual #140                // Method android/widget/TextView.setText:(Ljava/lang/CharSequence;)V
+     249: aload_3
+     250: new           #209                // class de/blinkt/openvpn/fragments/AboutFragment$$ExternalSyntheticLambda0
+     253: dup
+     254: invokespecial #210                // Method de/blinkt/openvpn/fragments/AboutFragment$$ExternalSyntheticLambda0."<init>":()V
+     257: invokestatic  #216                // Method androidx/core/view/ViewCompat.setOnApplyWindowInsetsListener:(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
+     260: aload_3
+     261: areturn
+    Exception table:
+       from    to  target type
+          22    52    55   Class android/content/pm/PackageManager$NameNotFoundException
+  ...

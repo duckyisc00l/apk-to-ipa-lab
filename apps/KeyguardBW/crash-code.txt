@@ -1,0 +1,30 @@
+## jdc.k
+# Application com.artemchep.keyguard.Main: l3f: Native crypto failed: operation=bootstrap.abi, code=LIBRARY_UNAVAILABLE
+  public static void k(java.lang.String, k3f);
+    Code:
+       0: new           #74                 // class l3f
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #76                 // Method l3f."<init>":(Ljava/lang/String;Lk3f;)V
+       9: athrow
+  ...
+
+## c3o.M
+# start com.artemchep.keyguard.android.MainActivity: java.lang.ClassCastException: class android.app.Application cannot be cast to class j8d (android.app.Applicat
+  public static final fmj M(android.content.Context);
+    Code:
+       0: aload_0
+       1: invokevirtual #83                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: pop
+       5: aload_0
+       6: invokevirtual #303                // Method android/content/Context.getApplicationContext:()Landroid/content/Context;
+       9: astore_0
+      10: aload_0
+      11: invokevirtual #83                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      14: pop
+      15: aload_0
+      16: checkcast     #305                // class j8d
+      19: invokeinterface #308,  1          // InterfaceMethod j8d.j:()Lfmj;
+      24: areturn
+  ...

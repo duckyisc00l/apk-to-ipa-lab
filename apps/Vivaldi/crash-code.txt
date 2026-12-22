@@ -1,0 +1,201 @@
+## g67.d
+# Application.attachBaseContext: java.lang.UnsatisfiedLinkError: no chrome in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public final void d(android.content.pm.ApplicationInfo);
+    Code:
+       0: getstatic     #199                // Field tg8.a:[Ljava/lang/String;
+       3: astore        10
+       5: ldc           #201                // String LibraryLoader.loadAlreadyLocked
+       7: aconst_null
+       8: invokestatic  #207                // Method org/chromium/base/TraceEvent.M:(Ljava/lang/String;Ljava/lang/String;)Lorg/chromium/base/TraceEvent;
+      11: astore        11
+      13: aload_0
+      14: getfield      #192                // Field b:Z
+      17: istore_3
+      18: iload_3
+      19: ifeq          52
+      22: aload         11
+      24: ifnull        274
+      27: aload         11
+      29: invokevirtual #210                // Method org/chromium/base/TraceEvent.close:()V
+      32: return
+      33: astore_1
+      34: getstatic     #212                // Field h:Lbyc;
+      37: astore        10
+      39: aload         10
+      41: ifnull        294
+      44: aload         10
+      46: aload_1
+      47: invokevirtual #218                // Method byc.onResult:(Ljava/lang/Object;)V
+      50: aconst_null
+      51: athrow
+      52: invokestatic  #224                // Method android/os/SystemClock.uptimeMillis:()J
+      55: lstore        6
+      57: invokestatic  #227                // Method android/os/SystemClock.currentThreadTimeMillis:()J
+      60: lstore        4
+      62: aload_1
+      63: getfield      #233                // Field android/content/pm/ApplicationInfo.packageName:Ljava/lang/String;
+      66: astore_1
+      67: ldc           #235                // String LibraryLoader.preloadAlreadyLocked
+      69: aconst_null
+      70: invokestatic  #207                // Method org/chromium/base/TraceEvent.M:(Ljava/lang/String;Ljava/lang/String;)Lorg/chromium/base/TraceEvent;
+      73: astore_1
+      74: aload_1
+      75: ifnull        82
+      78: aload_1
+      79: invokevirtual #210                // Method org/chromium/base/TraceEvent.close:()V
+      82: aload         10
+      84: iconst_0
+      85: aaload
+      86: invokestatic  #241                // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      89: invokestatic  #224                // Method android/os/SystemClock.uptimeMillis:()J
+      92: lstore        8
+      94: aload_0
+      95: iconst_1
+      96: putfield      #192                // Field b:Z
+      99: aload_0
+     100: getfield      #34                 // Field d:Lf67;
+     103: getfield      #32                 // Field f67.b:B
+     106: istore_2
+     107: ldc           #243                // String Browser
+     109: astore        10
+     111: iload_2
+     112: ifeq          143
+     115: iload_2
+     116: iconst_1
+     117: if_icmpeq     137
+     120: iload_2
+     121: iconst_2
+     122: if_icmpeq     131
+     125: ldc           #245                // String
+     127: astore_1
+     128: goto          146
+     131: ldc           #247                // String Child
+     133: astore_1
+     134: goto          146
+     137: ldc           #249                // String Zygote
+     139: astore_1
+     140: goto          146
+     143: ldc           #243                // String Browser
+     145: astore_1
+     146: new           #251                // class java/lang/StringBuilder
+     149: astore        12
+     151: aload         12
+     153: ldc           #253                // String ChromiumAndroidLinker.
+     155: invokespecial #255                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     158: aload         12
+     160: aload_1
+     161: invokevirtual #259                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     164: pop
+     165: aload         12
+     167: ldc_w         #261                // String LoadTime2
+     170: invokevirtual #259                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     173: pop
+     174: lload         8
+     176: lload         6
+     178: lsub
+     179: aload         12
+     181: invokevirtual #265                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     184: invokestatic  #271                // Method u4b.p:(JLjava/lang/String;)V
+     187: aload_0
+     188: getfield      #34                 // Field d:Lf67;
+     191: astore_1
+     192: invokestatic  #227                // Method android/os/SystemClock.currentThreadTimeMillis:()J
+     195: lstore        6
+     197: aload_1
+     198: getfield      #32                 // Field f67.b:B
+     201: istore_2
+     202: aload         10
+     204: astore_1
+     205: iload_2
+     206: ifeq          228
+     209: iload_2
+     210: iconst_1
+     211: if_icmpeq     225
+     214: iload_2
+     215: iconst_2
+     216: if_icmpeq     275
+     219: ldc           #245                // String
+     221: astore_1
+     222: goto          228
+     225: ldc           #249                // String Zygote
+     227: astore_1
+     228: new           #251                // class java/lang/StringBuilder
+     231: astore        10
+     233: aload         10
+     235: ldc           #253                // String ChromiumAndroidLinker.
+     237: invokespecial #255                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     240: aload         10
+     242: aload_1
+     243: invokevirtual #259                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     246: pop
+     247: aload         10
+     249: ldc_w         #273                // String ThreadLoadTime
+     252: invokevirtual #259                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     255: pop
+     256: lload         6
+     258: lload         4
+     260: lsub
+     261: aload         10
+     263: invokevirtual #265                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     266: invokestatic  #271                // Method u4b.p:(JLjava/lang/String;)V
+     269: aload         11
+     271: ifnonnull     27
+     274: return
+     275: ldc           #247                // String Child
+     277: astore_1
+     278: goto          228
+     281: astore_1
+     282: aload         11
+     284: ifnull        292
+     287: aload         11
+     289: invokevirtual #210                // Method org/chromium/base/TraceEvent.close:()V
+     292: aload_1
+     293: athrow
+     294: new           #189                // class org/chromium/base/library_loader/ProcessInitException
+     297: dup
+     298: iconst_2
+     299: aload_1
+     300: invokespecial #276                // Method org/chromium/base/library_loader/ProcessInitException."<init>":(ILjava/lang/Throwable;)V
+     303: athrow
+     304: astore        10
+     306: goto          292
+    Exception table:
+       from    to  target type
+           5    13    33   Class java/lang/UnsatisfiedLinkError
+          13    18   281   any
+          27    32    33   Class java/lang/UnsatisfiedLinkError
+          52    74   281   any
+          78    82   281   any
+          82   107   281   any
+         146   202   281   any
+         228   269   281   any
+         287   292   304   any
+         292   294    33   Class java/lang/UnsatisfiedLinkError
+  ...
+
+## org.chromium.base.BundleUtils.f
+# start org.chromium.chrome.browser.firstrun.FirstRunActivity: java.lang.NoSuchFieldException: mClassLoader
+  public static void f(android.content.Context, java.lang.ClassLoader);
+    Code:
+       0: aload_0
+       1: instanceof    #123                // class android/content/ContextWrapper
+       4: ifeq          18
+       7: aload_0
+       8: checkcast     #123                // class android/content/ContextWrapper
+      11: invokevirtual #127                // Method android/content/ContextWrapper.getBaseContext:()Landroid/content/Context;
+      14: astore_0
+      15: goto          0
+      18: aload_0
+      19: invokevirtual #131                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      22: ldc           #133                // String mClassLoader
+      24: invokevirtual #137                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+      27: astore_2
+      28: aload_2
+      29: iconst_1
+      30: invokevirtual #143                // Method java/lang/reflect/AccessibleObject.setAccessible:(Z)V
+      33: aload_2
+      34: aload_0
+      35: aload_1
+      36: invokevirtual #149                // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+      39: return
+  ...

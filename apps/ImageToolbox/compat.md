@@ -1,0 +1,64 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 2693 calls, 44 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x110
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x2
+- fixed  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x136
+- fixed  java/lang/Byte.hashCode(B)I  x3
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x3
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x36
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x469
+- fixed  java/lang/Integer.max(II)I  x1
+- fixed  java/lang/Integer.min(II)I  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x1600
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x19
+- fixed  java/lang/Math.floorDiv(JJ)J  x18
+- fixed  java/lang/Math.floorMod(II)I  x4
+- fixed  java/lang/Math.floorMod(JJ)J  x17
+- fixed  java/lang/Math.multiplyExact(JJ)J  x28
+- fixed  java/lang/Math.subtractExact(JJ)J  x33
+- fixed  java/lang/Math.toIntExact(J)I  x4
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x142
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/AbstractMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x2
+- fixed  java/util/Arrays.stream([D)Llab/j8/stream/DoubleStream;  x1
+- fixed  java/util/Arrays.stream([J)Llab/j8/stream/LongStream;  x2
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x6
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/List.replaceAll(Llab/j8/function/UnaryOperator;)V  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x6
+- fixed  java/util/Locale.getUnicodeLocaleType(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x13
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x7
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x1
+- fixed  java/util/concurrent/atomic/AtomicLong.updateAndGet(Llab/j8/function/LongUnaryOperator;)J  x1
+- NO HELPER  java/lang/Float.max(FF)F  x2
+- NO HELPER  java/net/URLDecoder.decode(Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/lang/String;  x2
+- NO HELPER  java/net/URLEncoder.encode(Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/lang/String;  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- class not in rt  java/awt/Component  x3
+- class not in rt  java/awt/GraphicsEnvironment  x1
+- class not in rt  java/awt/HeadlessException  x1
+- class not in rt  java/security/cert/Extension  x5
+- class not in rt  java/security/cert/PKIXRevocationChecker  x9
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/microedition/khronos/egl/EGL10  x29
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x4
+- class not in rt  javax/microedition/khronos/opengles/GL10  x1
+- class not in rt  javax/naming/directory/Attribute  x1
+- class not in rt  javax/naming/directory/Attributes  x1
+- class not in rt  javax/naming/directory/DirContext  x3
+- class not in rt  javax/naming/directory/InitialDirContext  x1
+- class not in rt  javax/naming/directory/SearchControls  x4

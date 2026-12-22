@@ -1,0 +1,186 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #rootView [0,0 1170x2289]
+              view FragmentContainerView #container [0,0 1170x2289]
+                canvas CoordinatorLayout [0,0 1170x2289] bg=#fffffbfe
+                  view AppBarLayout #appbarlayout [0,0 1170x480]
+                    view CollapsingToolbarLayout #collapsingtoolbar [0,0 1170x336]
+                      view MaterialToolbar #topAppBar [0,0 1170x192]
+                        canvas ActionMenuView [954,12 216x168]
+                          label ActionMenuItemView #search [0,36 120x96]
+                            image [24,12 72x72] img=ic_search.png tint=#ff1c1b1f
+                          image ActionMenuPresenter$OverflowMenuButton [120,36 96x96] img=ic_more_vert_alt_topappbar.png tint=#ff1c1b1f
+                        view View [48,0 906x192]
+                    hscroll TabLayout #tab_layout [0,336 1170x144]
+                      view TabLayout$SlidingTabIndicator [0,0 1929x144]
+                        view TabLayout$TabView [72,0 200x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 128x53] "Songs"
+                        view TabLayout$TabView [272,0 228x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 156x53] "Albums"
+                        view TabLayout$TabView [500,0 206x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 134x53] "Artists"
+                        view TabLayout$TabView [706,0 212x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 140x53] "Genres"
+                        view TabLayout$TabView [918,0 186x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 114x53] "Dates"
+                        view TabLayout$TabView [1104,0 222x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 150x53] "Folders"
+                        view TabLayout$TabView [1326,0 289x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 217x53] "Filesystem"
+                        view TabLayout$TabView [1615,0 242x144]
+                          label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView [36,45 170x53] "Playlists"
+                  view ViewPager2 #fragment_viewpager [0,480 1170x1953]
+                    canvas ViewPager2$RecyclerViewImpl [0,0 1170x1953]
+                      view FrameLayout [0,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 162x53] "0 Songs"
+                            view LinearLayout [711,0 432x144]
+                              button MaterialButton #play_all [0,0 144x144]
+                                image [48,33 78x78] img=ic_play_arrow.png tint=#ff6750a4
+                              button MaterialButton #shuffle_all [144,0 144x144]
+                                image [48,39 66x66] img=ic_shuffle.png tint=#ff6750a4
+                              button MaterialButton #sort [288,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                      view FrameLayout [1170,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 188x53] "0 Albums"
+                            view LinearLayout [711,0 432x144]
+                              button MaterialButton #play_all [0,0 144x144]
+                                image [48,33 78x78] img=ic_play_arrow.png tint=#ff6750a4
+                              button MaterialButton #shuffle_all [144,0 144x144]
+                                image [48,39 66x66] img=ic_shuffle.png tint=#ff6750a4
+                              button MaterialButton #sort [288,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                      view FrameLayout [2340,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 172x53] "0 Artists"
+                            view LinearLayout [999,0 144x144]
+                              button MaterialButton #sort [0,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                      view FrameLayout [3510,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 150x53] "0 Items"
+                            view LinearLayout [999,0 144x144]
+                              button MaterialButton #sort [0,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                      view FrameLayout [4680,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 150x53] "0 Items"
+                            view LinearLayout [999,0 144x144]
+                              button MaterialButton #sort [0,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                      view FrameLayout [5850,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 186x53] "0 Folders"
+                            view LinearLayout [855,0 288x144]
+                              button MaterialButton #sort [0,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                              button MaterialButton #jumpDown [144,0 144x144]
+                                image [48,36 72x72] img=baseline_arrow_downward_24.png tint=#ff6750a4
+                          view FrameLayout [0,144 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 162x53] "0 Songs"
+                            view LinearLayout [567,0 576x144]
+                              button MaterialButton #play_all [0,0 144x144]
+                                image [48,33 78x78] img=ic_play_arrow.png tint=#ff6750a4
+                              button MaterialButton #shuffle_all [144,0 144x144]
+                                image [48,39 66x66] img=ic_shuffle.png tint=#ff6750a4
+                              button MaterialButton #sort [288,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                              button MaterialButton #jumpUp [432,0 144x144]
+                                image [48,36 72x72] img=baseline_arrow_upward_24.png tint=#ff6750a4
+                      view FrameLayout [7020,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 186x53] "0 Folders"
+                            view LinearLayout [855,0 288x144]
+                              button MaterialButton #sort [0,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                              button MaterialButton #jumpDown [144,0 144x144]
+                                image [48,36 72x72] img=baseline_arrow_downward_24.png tint=#ff6750a4
+                          view FrameLayout [0,144 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 162x53] "0 Songs"
+                            view LinearLayout [567,0 576x144]
+                              button MaterialButton #play_all [0,0 144x144]
+                                image [48,33 78x78] img=ic_play_arrow.png tint=#ff6750a4
+                              button MaterialButton #shuffle_all [144,0 144x144]
+                                image [48,39 66x66] img=ic_shuffle.png tint=#ff6750a4
+                              button MaterialButton #sort [288,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                              button MaterialButton #jumpUp [432,0 144x144]
+                                image [48,36 72x72] img=baseline_arrow_upward_24.png tint=#ff6750a4
+                      view FrameLayout [8190,0 1170x1953]
+                        canvas MyRecyclerView #recyclerview [0,0 1170x1953] bg=#fffffbfe
+                          view FrameLayout [0,0 1170x144]
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #song_counter [72,45 127x53] "1 Item"
+                            view LinearLayout [855,0 288x144]
+                              button MaterialButton #create_playlist [0,0 144x144]
+                                image [48,33 78x78] img=outline_add_24.png tint=#ff6750a4
+                              button MaterialButton #sort [144,0 144x144]
+                                image [48,36 72x72] img=ic_sort.png tint=#ff6750a4
+                          view ConstraintLayout [0,144 1170x234]
+                            view MaterialCardView #coverCardView [72,36 162x162]
+                              image AppCompatImageView #cover [0,0 162x162] bg=#fff1ecf1 drawn
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #title [282,61 726x60] "Recently added"
+                            label ViewCompatInflater$ViewCompatInflaterImpl$TypefaceCompatTextView #artist [282,121 726x53] "0 Songs"
+                            button MaterialButton #more [1008,45 144x144]
+                              image [48,36 72x72] img=ic_more_vert_alt.png tint=#ff1c1b1f
+              view PlayerBottomSheet #player_layout [0,2289 1170x2289]
+
+# drawn (screen position and size)
+image [978,60 72x72]
+image [1074,48 96x96]
+text 'Songs' [108,378 128x45]
+text 'Albums' [308,378 156x45]
+text 'Artists' [536,378 134x45]
+text 'Genres' [742,378 142x45]
+text 'Dates' [954,378 115x45]
+text 'Folders' [1140,378 151x45]
+text 'Filesystem' [1362,378 219x45]
+text 'Playlists' [1651,378 170x45]
+text '0 Songs' [72,522 164x45]
+image [759,513 78x78]
+image [903,519 66x66]
+image [1047,516 72x72]
+text '0 Albums' [1242,522 191x45]
+image [1929,513 78x78]
+image [2073,519 66x66]
+image [2217,516 72x72]
+text '0 Artists' [2412,522 172x45]
+image [3387,516 72x72]
+text '0 Items' [3582,522 152x45]
+image [4557,516 72x72]
+text '0 Items' [4752,522 152x45]
+image [5727,516 72x72]
+text '0 Folders' [5922,522 187x45]
+image [6753,516 72x72]
+image [6897,516 72x72]
+text '0 Songs' [5922,666 164x45]
+image [6465,657 78x78]
+image [6609,663 66x66]
+image [6753,660 72x72]
+image [6897,660 72x72]
+text '0 Folders' [7092,522 187x45]
+image [7923,516 72x72]
+image [8067,516 72x72]
+text '0 Songs' [7092,666 164x45]
+image [7635,657 78x78]
+image [7779,663 66x66]
+image [7923,660 72x72]
+image [8067,660 72x72]
+text '1 Item' [8262,522 129x45]
+image [9093,513 78x78]
+image [9237,516 72x72]
+image [8298,696 90x90]
+text 'Recently added' [8472,681 347x51]
+text '0 Songs' [8472,742 162x45]
+image [9246,705 72x72]

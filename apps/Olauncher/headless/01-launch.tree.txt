@@ -1,0 +1,29 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout #mainActivityLayout [0,0 1170x2289]
+              view FragmentContainerView #nav_host_fragment [0,0 1170x2289]
+                view FrameLayout #mainLayout [0,0 1170x2289]
+                  view FrameLayout #lock [0,0 1170x3]
+                  view LinearLayout #dateTimeLayout [72,168 1026x297]
+                    label TextClock #clock [0,0 381x233] "1:55"
+                    label AppCompatTextView #date [0,233 419x64] "Tue, 22 Dec, 80%"
+                  view LinearLayout #homeAppsLayout [0,0 1170x2289]
+                    label AppCompatTextView #homeApp1 [72,846 171x197] hint="App"
+                    label AppCompatTextView #homeApp2 [72,1043 171x197] hint="App"
+                    label AppCompatTextView #homeApp3 [72,1240 171x197] hint="App"
+                    label AppCompatTextView #homeApp4 [72,1437 171x197] hint="App"
+                  label AppCompatTextView #firstRunTips [72,1994 859x127] "1. Swipe up for all apps\n2. Long press anywhere for settings"
+
+# drawn (screen position and size)
+text '1:55' [72,154 381x198]
+text 'Tue, 22 Dec, 80%' [81,397 401x54]
+text 'App' [72,881 171x96]
+text 'App' [72,1078 171x96]
+text 'App' [72,1275 171x96]
+text 'App' [72,1472 171x96]
+text '1. Swipe up for all apps' [72,1990 562x54]
+text '2. Long press anywhere for set' [72,2053 859x54]

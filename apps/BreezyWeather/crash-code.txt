@@ -1,0 +1,246 @@
+## io.requery.android.database.sqlite.SQLiteDatabase.<clinit>
+# start org.breezyweather.ui.main.MainActivity: java.lang.UnsatisfiedLinkError: no sqlite3x in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/u
+
+
+## io.requery.android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked
+# uncaught on DefaultDispatcher-worker-3: java.lang.NoClassDefFoundError: Could not initialize class io.requery.android.database.sqlite.SQLiteDatabase
+  private io.requery.android.database.sqlite.SQLiteDatabase getDatabaseLocked(boolean);
+    Code:
+       0: aload_0
+       1: getfield      #63                 // Field mDatabase:Lio/requery/android/database/sqlite/SQLiteDatabase;
+       4: astore        4
+       6: aload         4
+       8: ifnull        46
+      11: aload         4
+      13: invokevirtual #69                 // Method io/requery/android/database/sqlite/SQLiteDatabase.isOpen:()Z
+      16: ifne          27
+      19: aload_0
+      20: aconst_null
+      21: putfield      #63                 // Field mDatabase:Lio/requery/android/database/sqlite/SQLiteDatabase;
+      24: goto          46
+      27: iload_1
+      28: ifeq          41
+      31: aload_0
+      32: getfield      #63                 // Field mDatabase:Lio/requery/android/database/sqlite/SQLiteDatabase;
+      35: invokevirtual #72                 // Method io/requery/android/database/sqlite/SQLiteDatabase.isReadOnly:()Z
+      38: ifne          46
+      41: aload_0
+      42: getfield      #63                 // Field mDatabase:Lio/requery/android/database/sqlite/SQLiteDatabase;
+      45: areturn
+      46: aload_0
+      47: getfield      #74                 // Field mIsInitializing:Z
+      50: ifne          572
+      53: aload_0
+      54: getfield      #63                 // Field mDatabase:Lio/requery/android/database/sqlite/SQLiteDatabase;
+      57: astore        6
+      59: aload         6
+      61: astore        5
+      63: aload_0
+      64: iconst_1
+      65: putfield      #74                 // Field mIsInitializing:Z
+      68: aload         6
+      70: ifnull        105
+      73: aload         6
+      75: astore        4
+      77: aload         6
+      79: astore        5
+      81: aload         6
+      83: invokevirtual #72                 // Method io/requery/android/database/sqlite/SQLiteDatabase.isReadOnly:()Z
+      86: ifeq          242
+      89: aload         6
+      91: astore        5
+      93: aload         6
+      95: invokevirtual #77                 // Method io/requery/android/database/sqlite/SQLiteDatabase.reopenReadWrite:()V
+      98: aload         6
+     100: astore        4
+     102: goto          242
+     105: aload         6
+     107: astore        5
+     109: aload_0
+     110: getfield      #38                 // Field mName:Ljava/lang/String;
+     113: astore        4
+     115: aload         4
+     117: ifnonnull     133
+     120: aload         6
+     122: astore        5
+     124: aconst_null
+     125: invokestatic  #81                 // Method io/requery/android/database/sqlite/SQLiteDatabase.create:(Lio/requery/android/database/sqlite/SQLiteDatabase$CursorFactory;)Lio/requery/android/database/sqlite/SQLiteDatabase;
+     128: astore        4
+     130: goto          242
+     133: aload         6
+     135: astore        5
+     137: aload_0
+     138: getfield      #36                 // Field mContext:Landroid/content/Context;
+     141: aload         4
+     143: invokevirtual #87                 // Method android/content/Context.getDatabasePath:(Ljava/lang/String;)Ljava/io/File;
+     146: invokevirtual #93                 // Method java/io/File.getPath:()Ljava/lang/String;
+     149: astore        4
+     151: aload         6
+     153: astore        5
+     155: aload_0
+     156: getfield      #95                 // Field mEnableWriteAheadLogging:Z
+     159: ifeq          168
+     162: ldc           #96                 // int 536870912
+     164: istore_2
+     165: goto          170
+     168: iconst_0
+     169: istore_2
+     170: aload         6
+     172: astore        5
+     174: aload_0
+     175: aload         4
+     177: iload_2
+     178: bipush        6
+     180: ior
+     181: invokevirtual #100                // Method createConfiguration:(Ljava/lang/String;I)Lio/requery/android/database/sqlite/SQLiteDatabaseConfiguration;
+     184: aload_0
+     185: getfield      #40                 // Field mFactory:Lio/requery/android/database/sqlite/SQLiteDatabase$CursorFactory;
+     188: aload_0
+     189: getfield      #44                 // Field mErrorHandler:Lio/requery/android/database/DatabaseErrorHandler;
+     192: invokestatic  #104                // Method io/requery/android/database/sqlite/SQLiteDatabase.openDatabase:(Lio/requery/android/database/sqlite/SQLiteDatabaseConfiguration;Lio/requery/android/database/sqlite/SQLiteDatabase$CursorFactory;Lio/requery/android/database/DatabaseErrorHandler;)Lio/requery/android/database/sqlite/SQLiteDatabase;
+     195: astore        4
+     197: goto          242
+     200: astore        4
+     202: iload_1
+     203: ifne          536
+     206: aload         6
+     208: astore        5
+     210: aload_0
+     211: aload_0
+     212: getfield      #36                 // Field mContext:Landroid/content/Context;
+     215: aload_0
+     216: getfield      #38                 // Field mName:Ljava/lang/String;
+     219: invokevirtual #87                 // Method android/content/Context.getDatabasePath:(Ljava/lang/String;)Ljava/io/File;
+     222: invokevirtual #93                 // Method java/io/File.getPath:()Ljava/lang/String;
+     225: iconst_1
+     226: invokevirtual #100                // Method createConfiguration:(Ljava/lang/String;I)Lio/requery/android/database/sqlite/SQLiteDatabaseConfiguration;
+     229: aload_0
+     230: getfield      #40                 // Field mFactory:Lio/requery/android/database/sqlite/SQLiteDatabase$CursorFactory;
+     233: aload_0
+     234: getfield      #44                 // Field mErrorHandler:Lio/requery/android/database/DatabaseErrorHandler;
+     237: invokestatic  #104                // Method io/requery/android/database/sqlite/SQLiteDatabase.openDatabase:(Lio/requery/android/database/sqlite/SQLiteDatabaseConfiguration;Lio/requery/android/database/sqlite/SQLiteDatabase$CursorFactory;Lio/requery/android/database/DatabaseErrorHandler;)Lio/requery/android/database/sqlite/SQLiteDatabase;
+     240: astore        4
+     242: aload         4
+     244: astore        5
+     246: aload_0
+     247: aload         4
+     249: invokevirtual #108                // Method onConfigure:(Lio/requery/android/database/sqlite/SQLiteDatabase;)V
+     252: aload         4
+     254: astore        5
+     256: aload         4
+     258: invokevirtual #112                // Method io/requery/android/database/sqlite/SQLiteDatabase.getVersion:()I
+     261: istore_2
+     262: aload         4
+     264: astore        5
+     266: iload_2
+     267: aload_0
+     268: getfield      #42                 // Field mNewVersion:I
+     271: if_icmpeq     498
+     274: aload         4
+     276: astore        5
+     278: aload         4
+     280: invokevirtual #72                 // Method io/requery/android/database/sqlite/SQLiteDatabase.isReadOnly:()Z
+     283: ifne          381
+     286: aload         4
+     288: astore        5
+     290: aload         4
+     292: invokevirtual #115                // Method io/requery/android/database/sqlite/SQLiteDatabase.beginTransaction:()V
+     295: iload_2
+     296: ifne          308
+     299: aload_0
+     300: aload         4
+     302: invokevirtual #118                // Method onCreate:(Lio/requery/android/database/sqlite/SQLiteDatabase;)V
+     305: goto          337
+     308: aload_0
+     309: getfield      #42                 // Field mNewVersion:I
+     312: istore_3
+     313: iload_2
+     314: iload_3
+     315: if_icmple     329
+     318: aload_0
+     319: aload         4
+     321: iload_2
+     322: iload_3
+     323: invokevirtual #122                // Method onDowngrade:(Lio/requery/android/database/sqlite/SQLiteDatabase;II)V
+     326: goto          337
+     329: aload_0
+     330: aload         4
+     332: iload_2
+     333: iload_3
+     334: invokevirtual #125                // Method onUpgrade:(Lio/requery/android/database/sqlite/SQLiteDatabase;II)V
+     337: aload         4
+     339: aload_0
+     340: getfield      #42                 // Field mNewVersion:I
+     343: invokevirtual #129                // Method io/requery/android/database/sqlite/SQLiteDatabase.setVersion:(I)V
+     346: aload         4
+     348: invokevirtual #132                // Method io/requery/android/database/sqlite/SQLiteDatabase.setTransactionSuccessful:()V
+     351: aload         4
+     353: astore        5
+     355: aload         4
+     357: invokevirtual #135                // Method io/requery/android/database/sqlite/SQLiteDatabase.endTransaction:()V
+     360: goto          498
+     363: astore        6
+     365: aload         4
+     367: astore        5
+     369: aload         4
+     371: invokevirtual #135                // Method io/requery/android/database/sqlite/SQLiteDatabase.endTransaction:()V
+     374: aload         4
+     376: astore        5
+     378: aload         6
+     380: athrow
+     381: aload         4
+     383: astore        5
+     385: new           #61                 // class android/database/sqlite/SQLiteException
+     388: astore        6
+     390: aload         4
+     392: astore        5
+     394: new           #137                // class java/lang/StringBuilder
+     397: astore        7
+     399: aload         4
+     401: astore        5
+     403: aload         7
+     405: ldc           #139                // String Can\'t upgrade read-only database from version
+     407: invokespecial #141                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     410: aload         4
+     412: astore        5
+     414: aload         7
+     416: aload         4
+     418: invokevirtual #112                // Method io/requery/android/database/sqlite/SQLiteDatabase.getVersion:()I
+     421: invokevirtual #145                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     424: pop
+     425: aload         4
+     427: astore        5
+     429: aload         7
+     431: ldc           #147                // String  to
+     433: invokevirtual #150                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     436: pop
+     437: aload         4
+     439: astore        5
+     441: aload         7
+     443: aload_0
+     444: getfield      #42                 // Field mNewVersion:I
+     447: invokevirtual #145                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     450: pop
+     451: aload         4
+     453: astore        5
+     455: aload         7
+     457: ldc           #152                // String :
+     459: invokevirtual #150                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     462: pop
+     463: aload         4
+     465: astore        5
+     467: aload         7
+     469: aload_0
+     470: getfield      #38                 // Field mName:Ljava/lang/String;
+     473: invokevirtual #150                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     476: pop
+     477: aload         4
+     479: astore        5
+     481: aload         6
+     483: aload         7
+     485: invokevirtual #155                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     488: invokespecial #156                // Method android/database/sqlite/SQLiteException."<init>":(Ljava/lang/String;)V
+     491: aload         4
+     493: astore        5
+     495: aload         6
+     497: athrow

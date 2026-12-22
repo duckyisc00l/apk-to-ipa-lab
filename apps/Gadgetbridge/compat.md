@@ -1,0 +1,35 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 783 calls, 20 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x596
+- fixed  j$/util/f0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/j0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/n0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/Thread.threadId()J  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x158
+- fixed  java/security/SecureRandom.getInstanceStrong()Ljava/security/SecureRandom;  x1
+- fixed  java/util/Arrays.setAll([Ljava/lang/Object;Llab/j8/function/IntFunction;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x5
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- fixed  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- fixed  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- NO HELPER  java/lang/Math.fma(DDD)D  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x2
+- class not in rt  javax/inject/Provider  x264
+- class not in rt  javax/mail/Authenticator  x1
+- class not in rt  javax/mail/Multipart  x1
+- class not in rt  javax/mail/PasswordAuthentication  x1
+- class not in rt  javax/mail/Session  x1
+- class not in rt  javax/mail/Transport  x1
+- class not in rt  javax/mail/internet/InternetAddress  x2
+- class not in rt  javax/mail/internet/MimeBodyPart  x3
+- class not in rt  javax/mail/internet/MimeMessage  x7
+- class not in rt  javax/mail/internet/MimeMultipart  x1

@@ -1,0 +1,33 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff0082c9
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view LinearLayout [0,48 1170x1671]
+                view ViewPager2 #contentPanel [0,0 1170x1569]
+                  canvas RecyclerViewImpl [0,0 1170x1569]
+                    view FrameLayout [0,0 1170x1569]
+                      view LinearLayout [0,0 1170x1569]
+                        image AppCompatImageView #whatsNewImage [315,266 540x799] img=logo.png tint=#ffffffff
+                        label MaterialTextView #whatsNewTitle [119,1095 931x183] "Keep your data secure and under your control"
+                view ProgressIndicator #progressIndicator [0,1617 1170x54]
+                  view LinearLayout [0,0 1170x54]
+                    image ImageView [477,0 54x54] drawn
+                    image ImageView [531,0 54x54] drawn
+                    image ImageView [585,0 54x54] drawn
+                    image ImageView [639,0 54x54] drawn
+              view LinearLayout #bottomLayout [0,1767 1170x522]
+                view LinearLayout #buttonLayout [327,0 515x318]
+                  button MaterialButton #login [153,0 208x144] "Log in"
+                  button MaterialButton #signup [15,159 485x144] "Sign up with provider"
+                label MaterialTextView #host_own_server [0,348 1170x144] "Host your own server"
+
+# drawn (screen position and size)
+image [315,579 540x270]
+text 'Keep your data secure and' [119,1137 931x78]
+text 'under your control' [261,1229 647x78]
+text 'Log in' [528,1811 113x42]
+text 'Sign up with provider' [390,1970 392x42]
+text 'Host your own server' [386,2112 396x42]

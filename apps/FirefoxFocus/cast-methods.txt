@@ -1,0 +1,159 @@
+== org.mozilla.gecko.mozglue.GeckoLoader.a
+  public static void a(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #22                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+       4: return
+       5: astore_1
+       6: aload_0
+       7: invokestatic  #25                 // Method b:(Ljava/lang/String;)Ljava/lang/String;
+      10: astore_2
+      11: new           #27                 // class java/io/File
+      14: dup
+      15: aload_2
+      16: invokespecial #29                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+      19: invokevirtual #33                 // Method java/io/File.exists:()Z
+      22: ifeq          114
+      25: aload_2
+      26: invokestatic  #22                 // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      29: return
+      30: astore        4
+      32: new           #35                 // class java/lang/StringBuilder
+      35: dup
+      36: ldc           #37                 // String Couldn\'t load
+      38: invokespecial #38                 // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      41: astore_3
+      42: aload_3
+      43: aload_2
+      44: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      47: pop
+      48: aload_3
+      49: ldc           #44                 // String :
+      51: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      54: pop
+      55: aload_3
+      56: aload         4
+      58: invokevirtual #47                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      61: pop
+      62: ldc           #49                 // String GeckoLoader
+      64: aload_3
+      65: invokevirtual #53                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      68: invokestatic  #59                 // Method android/util/Log.wtf:(Ljava/lang/String;Ljava/lang/String;)I
+      71: pop
+      72: new           #35                 // class java/lang/StringBuilder
+      75: dup
+      76: ldc           #61                 // String Library exists but couldn\'t load.Path:
+      78: invokespecial #38                 // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      81: astore_3
+      82: aload_3
+      83: aload_2
+      84: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      87: pop
+      88: aload_3
+      89: ldc           #63                 // String  lib:
+      91: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      94: pop
+      95: aload_3
+      96: aload_0
+      97: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     100: pop
+     101: new           #65                 // class java/lang/RuntimeException
+     104: dup
+     105: aload_3
+     106: invokevirtual #53                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     109: aload_1
+     110: invokespecial #68                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     113: athrow
+     114: new           #35                 // class java/lang/StringBuilder
+     117: dup
+     118: ldc           #70                 // String Library doesn\'t exist when it should.Path:
+     120: invokespecial #38                 // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     123: astore_3
+     124: aload_3
+     125: aload_2
+     126: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     129: pop
+     130: aload_3
+     131: ldc           #63                 // String  lib:
+     133: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     136: pop
+     137: aload_3
+     138: aload_0
+     139: invokevirtual #42                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     142: pop
+     143: new           #65                 // class java/lang/RuntimeException
+     146: dup
+     147: aload_3
+     148: invokevirtual #53                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     151: aload_1
+     152: invokespecial #68                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     155: athrow
+    Exception table:
+       from    to  target type
+           0     4     5   any
+          25    29    30   any
+
+== org.mozilla.gecko.mozglue.GeckoLoader.b
+  public static java.lang.String b(java.lang.String);
+    Code:
+       0: ldc           #93                 // class org/mozilla/gecko/GeckoAppShell
+       2: invokevirtual #99                 // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+       5: checkcast     #101                // class dalvik/system/BaseDexClassLoader
+       8: aload_0
+       9: invokevirtual #104                // Method dalvik/system/BaseDexClassLoader.findLibrary:(Ljava/lang/String;)Ljava/lang/String;
+      12: astore_1
+      13: aload_1
+      14: ifnull        19
+      17: aload_1
+      18: areturn
+      19: invokestatic  #108                // Method org/mozilla/gecko/GeckoAppShell.getApplicationContext:()Landroid/content/Context;
+      22: invokevirtual #111                // Method android/content/Context.getClassLoader:()Ljava/lang/ClassLoader;
+      25: astore_1
+      26: aload_1
+      27: instanceof    #101                // class dalvik/system/BaseDexClassLoader
+      30: ifeq          48
+      33: aload_1
+      34: checkcast     #101                // class dalvik/system/BaseDexClassLoader
+      37: aload_0
+      38: invokevirtual #104                // Method dalvik/system/BaseDexClassLoader.findLibrary:(Ljava/lang/String;)Ljava/lang/String;
+      41: astore_0
+      42: aload_0
+      43: ifnull        48
+      46: aload_0
+      47: areturn
+      48: ldc           #113                // String Could not find mozglue path.
+      50: invokestatic  #117                // Method fw0.c:(Ljava/lang/String;)V
+      53: aconst_null
+      54: areturn
+
+== org.mozilla.gecko.mozglue.GeckoLoader.e
+  public static void e();
+    Code:
+       0: ldc           #2                  // class org/mozilla/gecko/mozglue/GeckoLoader
+       2: monitorenter
+       3: getstatic     #169                // Field d:Z
+       6: istore_0
+       7: iload_0
+       8: ifeq          15
+      11: ldc           #2                  // class org/mozilla/gecko/mozglue/GeckoLoader
+      13: monitorexit
+      14: return
+      15: ldc           #145                // String mozglue
+      17: invokestatic  #171                // Method a:(Ljava/lang/String;)V
+      20: iconst_1
+      21: putstatic     #169                // Field d:Z
+      24: ldc           #2                  // class org/mozilla/gecko/mozglue/GeckoLoader
+      26: monitorexit
+      27: return
+      28: ldc           #2                  // class org/mozilla/gecko/mozglue/GeckoLoader
+      30: monitorexit
+      31: aload_1
+      32: athrow
+      33: astore_1
+      34: goto          28
+    Exception table:
+       from    to  target type
+           3     7    33   any
+          15    24    33   any
+          28    31    33   any
+

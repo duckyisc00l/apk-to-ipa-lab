@@ -1,0 +1,83 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 708 calls, 31 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x76
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x1
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x8
+- fixed  java/lang/Boolean.hashCode(Z)I  x43
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x6
+- fixed  java/lang/Double.isFinite(D)Z  x5
+- fixed  java/lang/Float.isFinite(F)Z  x2
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x102
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x23
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x244
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x2
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/AccessibleObject.getParameters()[Llab/j8/Parameter;  x1
+- fixed  java/lang/reflect/Constructor.getParameterCount()I  x8
+- fixed  java/lang/reflect/Method.getParameterCount()I  x21
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x137
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x1
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x3
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x2
+- fixed  java/util/HashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x8
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.asType(Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x7
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(I)Ljava/lang/Object;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(J)Ljava/lang/Object;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Object;)I  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Object;)J  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Object;)Ljava/lang/Object;  x7
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Object;)Ljava/lang/String;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/Object;)Ljava/util/UUID;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/lang/String;)Ljava/lang/Object;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.invokeExact(Ljava/util/UUID;)Ljava/lang/Object;  x3
+- NO HELPER  java/lang/invoke/MethodHandle.type()Ljava/lang/invoke/MethodType;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.findStatic(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflect(Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandles.filterReturnValue(Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodHandle;)Ljava/lang/invoke/MethodHandle;  x6
+- NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x2
+- NO HELPER  java/lang/invoke/MethodType.changeParameterType(ILjava/lang/Class;)Ljava/lang/invoke/MethodType;  x1
+- NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x10
+- class not in rt  javax/xml/bind/DatatypeConverter  x1
+- class not in rt  javax/xml/stream/EventFilter  x3
+- class not in rt  javax/xml/stream/FactoryConfigurationError  x9
+- class not in rt  javax/xml/stream/FactoryFinder  x18
+- class not in rt  javax/xml/stream/FactoryFinder$ClassLoaderFinder  x3
+- class not in rt  javax/xml/stream/Location  x27
+- class not in rt  javax/xml/stream/StreamFilter  x3
+- class not in rt  javax/xml/stream/XMLEventFactory  x1
+- class not in rt  javax/xml/stream/XMLEventReader  x23
+- class not in rt  javax/xml/stream/XMLInputFactory  x10
+- class not in rt  javax/xml/stream/XMLOutputFactory  x7
+- class not in rt  javax/xml/stream/XMLReporter  x4
+- class not in rt  javax/xml/stream/XMLResolver  x2
+- class not in rt  javax/xml/stream/XMLStreamException  x56
+- class not in rt  javax/xml/stream/XMLStreamReader  x143
+- class not in rt  javax/xml/stream/XMLStreamWriter  x200
+- class not in rt  javax/xml/stream/events/Attribute  x20
+- class not in rt  javax/xml/stream/events/Characters  x13
+- class not in rt  javax/xml/stream/events/Comment  x2
+- class not in rt  javax/xml/stream/events/DTD  x2
+- class not in rt  javax/xml/stream/events/EndElement  x1
+- class not in rt  javax/xml/stream/events/EntityDeclaration  x7
+- class not in rt  javax/xml/stream/events/EntityReference  x2
+- class not in rt  javax/xml/stream/events/Namespace  x21
+- class not in rt  javax/xml/stream/events/NotationDeclaration  x6
+- class not in rt  javax/xml/stream/events/ProcessingInstruction  x4
+- class not in rt  javax/xml/stream/events/StartDocument  x14
+- class not in rt  javax/xml/stream/events/StartElement  x14
+- class not in rt  javax/xml/stream/events/XMLEvent  x13
+- class not in rt  javax/xml/stream/util/StreamReaderDelegate  x18
+- class not in rt  javax/xml/stream/util/XMLEventAllocator  x3
+- class not in rt  javax/xml/stream/util/XMLEventConsumer  x1

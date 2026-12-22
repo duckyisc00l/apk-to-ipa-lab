@@ -1,0 +1,29 @@
+== org.thoughtcrime.securesms.dependencies.AppDependencies.getApplication
+  public static final android.app.Application getApplication();
+    Code:
+       0: getstatic     #894                // Field _application:Landroid/app/Application;
+       3: astore_0
+       4: aload_0
+       5: ifnull        10
+       8: aload_0
+       9: areturn
+      10: ldc_w         #895                // String _application
+      13: invokestatic  #804                // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      16: aconst_null
+      17: athrow
+
+== org.thoughtcrime.securesms.service.webrtc.AndroidTelecomUtil.<clinit>
+== org.thoughtcrime.securesms.dependencies.AppDependencies.getApplication
+  public static final android.app.Application getApplication();
+    Code:
+       0: getstatic     #894                // Field _application:Landroid/app/Application;
+       3: astore_0
+       4: aload_0
+       5: ifnull        10
+       8: aload_0
+       9: areturn
+      10: ldc_w         #895                // String _application
+      13: invokestatic  #804                // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      16: aconst_null
+      17: athrow
+

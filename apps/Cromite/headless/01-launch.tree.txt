@@ -1,0 +1,53 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,959 1002x370] bg=#ffffffff
+      view LinearLayout [0,0 1002x370]
+        view FrameLayout [0,0 1002x370]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x370]
+            view ContentFrameLayout [0,0 1002x370]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x370]
+                view FrameLayout #contentPanel [0,0 1002x202]
+                  view NestedScrollView #scrollView [0,0 1002x202]
+                    view LinearLayout [0,0 1002x202]
+                      view Space #textSpacerNoTitle [0,0 1002x54]
+                      label mt7 [0,54 1002x148] "Your device couldn’t open Cromite. To fix the issue, download the latest Cromite update from your app store."
+                scroll ScrollView #buttonPanel [0,202 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button MaterialButton [774,12 192x144] "OK"
+  label TextView [0,0 1170x2289] "The app hit an error (start org.chromium.chrome.browser.ChromeTabbedActivity):\n\njava.lang.IllegalStateException: ClassLoader mismatch detected.\nA: jdk.internal.loader.ClassLoaders$AppClassLoader@5ffd2b27\nB: dalvik.system.PathClassLoader[app]\nC: jdk.internal.loader.ClassLoaders$PlatformClassLoader@2ab4bc72\nD: jdk.internal.loader.ClassLoaders$AppClassLoader@5ffd2b27\nE: org.chromium.chrome.browser.base.SplitChromeApplication@3571b748\n	at zxa.i(Unknown Source)\n	at r62.attachBaseContext(Unknown Source)\n	at org.chromium.chrome.browser.ChromeTabbedActivity.attachBaseContext(Unknown Source)\n	at android.app.Activity.attach(Activity.java:39)\n	at lab.droid.Droid$11.run(Droid.java:203)\n	at lab.droid.Droid.guard(Droid.java:355)\n	at lab.droid.Droid.create(Droid.java:193)\n	at lab.droid.Droid$10.run(Droid.java:187)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:133)\n	at lab.droid.headless.Main.main(Main.java:63)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'Your device couldn’t open Crom' [156,1010 842x42]
+text 'issue, download the latest Cro' [156,1059 796x42]
+text 'from your app store.' [156,1108 382x42]
+text 'OK' [926,1217 56x42]
+text 'The app hit an error (start' [48,142 371x33]
+text 'org.chromium.chrome.browser.Ch' [48,180 809x33]
+text '' [48,219 0x33]
+text 'java.lang.IllegalStateExceptio' [48,258 950x33]
+text 'A: jdk.internal.loader.ClassLo' [48,296 942x33]
+text 'B: dalvik.system.PathClassLoad' [48,335 576x33]
+text 'C: jdk.internal.loader.ClassLo' [48,374 1020x33]
+text 'D: jdk.internal.loader.ClassLo' [48,412 942x33]
+text 'E:' [48,451 27x33]
+text 'org.chromium.chrome.browser.ba' [48,490 1064x33]
+text '	at zxa.i(Unknown Source)' [48,528 368x33]
+text '	at r62.attachBaseContext(Unkn' [48,567 638x33]
+text '	at' [48,606 29x33]
+text 'org.chromium.chrome.browser.Ch' [48,644 1067x33]
+text 't(Unknown Source)' [48,683 275x33]
+text '	at android.app.Activity.attac' [48,722 673x33]
+text '	at lab.droid.Droid$11.run(Dro' [48,760 596x33]
+text '	at lab.droid.Droid.guard(Droi' [48,799 577x33]
+text '	at lab.droid.Droid.create(Dro' [48,838 583x33]
+text '	at lab.droid.Droid$10.run(Dro' [48,876 596x33]
+text '	at lab.droid.headless.Headles' [48,915 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,954 678x33]
+text '' [48,992 0x33]
+text '' [48,1031 0x33]
+text 'Tap to dismiss.' [48,1070 227x33]

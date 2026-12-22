@@ -1,0 +1,28 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1061 calls, 14 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x907
+- fixed  j$/util/I.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/M.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/Q.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Class.getTypeName()Ljava/lang/String;  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/Constructor.getParameterCount()I  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x140
+- fixed  java/lang/reflect/Type.getTypeName()Ljava/lang/String;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  java/lang/Class.toGenericString()Ljava/lang/String;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/util/jar/JarFile.stream()Llab/j8/stream/Stream;  x1
+- class not in rt  java/beans/BeanInfo  x1
+- class not in rt  java/beans/ConstructorProperties  x1
+- class not in rt  java/beans/Introspector  x1
+- class not in rt  java/beans/PropertyDescriptor  x4
+- class not in rt  java/beans/Transient  x1
+- class not in rt  java/lang/management/ManagementFactory  x2
+- class not in rt  javax/management/MBeanServer  x2
+- class not in rt  javax/management/ObjectName  x1
+- class not in rt  javax/management/StandardMBean  x1

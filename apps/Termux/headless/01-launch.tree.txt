@@ -1,0 +1,62 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view TermuxActivityRootView #activity_termux_root_view [0,0 1170x2289]
+          view RelativeLayout #activity_termux_root_relative_layout [9,0 1152x2286]
+            canvas DrawerLayout #drawer_layout [0,0 1152x2060]
+              canvas TerminalView #terminal_view [0,0 1152x2060]
+            canvas ViewPager #terminal_toolbar_view_pager [0,2060 1152x226] bg=#ff000000
+              view ExtraKeysView #terminal_toolbar_extra_keys [0,0 1152x226]
+                button Button [0,0 192x144] "ESC" bg=#ffd6d7d7
+                button Button [192,0 192x144] "/" bg=#ffd6d7d7
+                button Button [384,0 192x144] "―" bg=#ffd6d7d7
+                button Button [576,0 192x144] "HOME" bg=#ffd6d7d7
+                button Button [768,0 192x144] "↑" bg=#ffd6d7d7
+                button Button [960,0 192x144] "END" bg=#ffd6d7d7
+                button Button [1152,0 192x144] "PGUP" bg=#ffd6d7d7
+                button Button [0,144 192x144] "↹" bg=#ffd6d7d7
+                button Button [192,144 192x144] "CTRL" bg=#ffd6d7d7
+                button Button [384,144 192x144] "ALT" bg=#ffd6d7d7
+                button Button [576,144 192x144] "←" bg=#ffd6d7d7
+                button Button [768,144 192x144] "↓" bg=#ffd6d7d7
+                button Button [960,144 192x144] "→" bg=#ffd6d7d7
+                button Button [1152,144 192x144] "PGDN" bg=#ffd6d7d7
+              edit EditText #terminal_toolbar_text_input [1152,0 1152x226]
+          view View #activity_termux_bottom_space_view [0,2286 1170x3]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,774 1002x741] bg=#ffffffff
+      view LinearLayout [0,0 1002x741]
+        view FrameLayout [0,0 1002x741]
+          view LinearLayout [0,0 1002x741]
+            view LinearLayout [0,60 1002x489]
+              view LinearLayout [0,0 1002x146] bg=#ffff0000
+                label TextView #dialog_title [72,48 500x50] "Unable to install bootstrap"
+              scroll ScrollView [0,146 834x343]
+                view LinearLayout [0,0 834x343]
+                  label TextView #dialog_message [72,48 690x247] "(150) FileUtils Error: The termux files directory not found at path "/data/data/com.termux/files".\nTERMUX_FILES_DIR: `/data/data/com.termux/files`"
+            view LinearLayout [0,549 1002x168]
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+text 'ESC' [67,2104 77x42]
+text '/' [289,2104 16x42]
+text '―' [474,2104 31x42]
+text 'HOME' [621,2104 120x42]
+text '↑' [856,2104 35x42]
+text 'END' [1024,2104 82x42]
+text 'PGUP' [1202,2104 109x42]
+text '↹' [88,2248 35x42]
+text 'CTRL' [245,2248 104x42]
+text 'ALT' [451,2248 77x42]
+text '←' [664,2248 35x42]
+text '↓' [856,2248 35x42]
+text '→' [1048,2248 35x42]
+text 'PGDN' [1200,2248 113x42]
+text 'Unable to install bootstrap' [156,879 500x42]
+text '(150) FileUtils Error: The ter' [156,1025 690x42]
+text 'directory not found at path' [156,1074 504x42]
+text '"/data/data/com.termux/files".' [156,1123 584x42]
+text 'TERMUX_FILES_DIR:' [156,1173 387x42]
+text '`/data/data/com.termux/files`' [156,1222 573x42]
+text 'OK' [938,1391 56x42]

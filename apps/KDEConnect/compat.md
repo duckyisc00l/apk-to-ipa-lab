@@ -1,0 +1,46 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 908 calls, 19 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x748
+- fixed  j$/util/e0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/i0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/m0.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/lang/Process.isAlive()Z  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x127
+- fixed  java/net/HttpURLConnection.getContentLengthLong()J  x1
+- fixed  java/net/HttpURLConnection.getHeaderFieldLong(Ljava/lang/String;J)J  x1
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;Ljava/util/Set;[Llab/nio/file/attribute/FileAttribute;)Ljava/nio/channels/FileChannel;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;  x3
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String;  x9
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- NO HELPER  java/nio/channels/FileLock.acquiredBy()Ljava/nio/channels/Channel;  x1
+- NO HELPER  java/nio/channels/ServerSocketChannel.setOption(Ljava/net/SocketOption;Ljava/lang/Object;)Ljava/nio/channels/ServerSocketChannel;  x2
+- NO HELPER  java/nio/channels/ServerSocketChannel.supportedOptions()Ljava/util/Set;  x2
+- NO HELPER  java/security/Principal.implies(Ljavax/security/auth/Subject;)Z  x4
+- NO HELPER  java/util/Collections.emptyNavigableSet()Ljava/util/NavigableSet;  x7
+- NO HELPER  java/util/Collections.emptySortedMap()Ljava/util/SortedMap;  x2
+- NO HELPER  java/util/Collections.unmodifiableNavigableMap(Ljava/util/NavigableMap;)Ljava/util/NavigableMap;  x1
+- NO HELPER  java/util/Collections.unmodifiableNavigableSet(Ljava/util/NavigableSet;)Ljava/util/NavigableSet;  x1
+- class not in rt  java/net/SocketOption  x1
+- class not in rt  java/nio/channels/AsynchronousChannel  x1
+- class not in rt  java/nio/channels/AsynchronousChannelGroup  x4
+- class not in rt  java/nio/channels/AsynchronousFileChannel  x11
+- class not in rt  java/nio/channels/AsynchronousServerSocketChannel  x11
+- class not in rt  java/nio/channels/AsynchronousSocketChannel  x26
+- class not in rt  java/nio/channels/CompletionHandler  x2
+- class not in rt  java/nio/channels/NetworkChannel  x3
+- class not in rt  java/rmi/RemoteException  x4
+- class not in rt  java/rmi/ServerException  x3
+- class not in rt  javax/security/auth/callback/NameCallback  x1
+- class not in rt  javax/security/auth/login/AppConfigurationEntry  x1
+- class not in rt  javax/security/auth/login/Configuration  x1
+- class not in rt  javax/security/auth/login/CredentialException  x3
+- class not in rt  javax/security/auth/login/FailedLoginException  x2
+- class not in rt  javax/security/auth/login/LoginContext  x6

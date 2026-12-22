@@ -1,0 +1,242 @@
+## oa2.a
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no sqlcipher in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+  public final java.lang.Object a();
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field s:I
+       4: istore_2
+       5: getstatic     #31                 // Field y57.s:Ly57;
+       8: astore        9
+      10: iconst_0
+      11: istore        4
+      13: aconst_null
+      14: astore        13
+      16: aconst_null
+      17: astore        15
+      19: aconst_null
+      20: astore        12
+      22: aconst_null
+      23: astore        14
+      25: aconst_null
+      26: astore        11
+      28: aconst_null
+      29: astore        10
+      31: getstatic     #36                 // Field a8l.a:La8l;
+      34: astore        8
+      36: aload_0
+      37: getfield      #19                 // Field U:Ljava/lang/Object;
+      40: astore        16
+      42: aload_0
+      43: getfield      #17                 // Field T:Ljava/lang/Object;
+      46: astore        17
+      48: iload_2
+      49: tableswitch   { // 0 to 28
+                     0: 2754
+                     1: 2735
+                     2: 2710
+                     3: 2689
+                     4: 2306
+                     5: 2230
+                     6: 2177
+                     7: 2124
+                     8: 2078
+                     9: 2064
+                    10: 2037
+                    11: 2010
+                    12: 1943
+                    13: 1837
+                    14: 1795
+                    15: 1773
+                    16: 1417
+                    17: 1353
+                    18: 1306
+                    19: 1053
+                    20: 1037
+                    21: 1015
+                    22: 967
+                    23: 949
+                    24: 418
+                    25: 371
+                    26: 317
+                    27: 277
+                    28: 222
+               default: 180
+          }
+     180: aload         17
+     182: checkcast     #38                 // class uf5
+     185: astore        9
+     187: aload         16
+     189: checkcast     #6                  // class vs8
+     192: astore        10
+     194: aload         9
+     196: invokevirtual #42                 // Method uf5.n1:()Lvf5;
+     199: getfield      #48                 // Field vf5.c:Z
+     202: ifeq          208
+     205: aload         8
+     207: areturn
+     208: aload         10
+     210: invokeinterface #50,  1           // InterfaceMethod vs8.a:()Ljava/lang/Object;
+     215: pop
+     216: aload         8
+     218: areturn
+     219: aload         8
+     221: areturn
+     222: aload         17
+     224: checkcast     #52                 // class xs8
+     227: astore        9
+     229: aload         16
+     231: checkcast     #54                 // class af5
+     234: astore        10
+     236: aload         10
+     238: getfield      #57                 // Field af5.U:Ljni;
+     241: astore        11
+     243: aload         9
+     245: new           #59                 // class ad5
+     248: dup
+     249: new           #61                 // class uxl
+     252: dup
+     253: aload         10
+     255: getfield      #65                 // Field af5.V:Ljava/lang/String;
+     258: bipush        126
+     260: invokespecial #68                 // Method uxl."<init>":(Ljava/lang/String;I)V
+     263: aload         11
+     265: invokespecial #71                 // Method ad5."<init>":(Luxl;Ljni;)V
+     268: invokeinterface #74,  2           // InterfaceMethod xs8.c:(Ljava/lang/Object;)Ljava/lang/Object;
+     273: pop
+     274: aload         8
+     276: areturn
+     277: aload         17
+     279: checkcast     #76                 // class cu0
+     282: astore        9
+     284: aload         16
+     286: checkcast     #78                 // class kf5
+     289: astore        10
+     291: aload         9
+     293: aload         10
+     295: invokestatic  #84                 // Method g41.r0:(Lhvm;)Ljava/lang/String;
+     298: new           #86                 // class mt0
+     301: dup
+     302: aload         10
+     304: getfield      #89                 // Field kf5.a:Lvvm;
+     307: invokespecial #92                 // Method mt0."<init>":(Lvvm;)V
+     310: invokevirtual #95                 // Method cu0.a:(Ljava/lang/String;Lot0;)Z
+     313: pop
+     314: aload         8
+     316: areturn
+     317: aload         17
+     319: checkcast     #76                 // class cu0
+     322: astore        9
+     324: aload         16
+     326: checkcast     #97                 // class ef5
+     329: astore        10
+     331: new           #78                 // class kf5
+     334: dup
+     335: aload         10
+     337: getfield      #100                // Field ef5.b:Lvvm;
+     340: aload         10
+     342: getfield      #102                // Field ef5.c:Ljava/lang/String;
+     345: invokespecial #105                // Method kf5."<init>":(Lvvm;Ljava/lang/String;)V
+     348: astore        11
+     350: getstatic     #110                // Field dom.T:Ldom;
+     353: astore        10
+     355: aload         9
+     357: getstatic     #116                // Field du0.l0:Ldu0;
+     360: aload         11
+     362: aload         10
+     364: invokevirtual #120                // Method cu0.g:(Ldu0;Lhvm;Ldom;)Z
+     367: pop
+     368: aload         8
+     370: areturn
+     371: aload         17
+     373: checkcast     #76                 // class cu0
+     376: astore        9
+     378: new           #122                // class esb
+     381: dup
+     382: aconst_null
+     383: aload         16
+     385: checkcast     #124                // class qd5
+     388: getfield      #127                // Field qd5.d:Ljava/lang/String;
+     391: iconst_3
+     392: invokespecial #130                // Method esb."<init>":(Ljt0;Ljava/lang/String;I)V
+     395: astore        10
+     397: getstatic     #132                // Field dom.s:Ldom;
+     400: astore        11
+     402: aload         9
+     404: getstatic     #135                // Field du0.h0:Ldu0;
+     407: aload         10
+     409: aload         11
+     411: invokevirtual #120                // Method cu0.g:(Ldu0;Lhvm;Ldom;)Z
+     414: pop
+     415: aload         8
+     417: areturn
+     418: aload         17
+     420: checkcast     #137                // class xta
+     423: astore        8
+     425: aload         16
+     427: checkcast     #139                // class s85
+     430: astore        12
+     432: aload         12
+     434: getfield      #143                // Field s85.i:Landroid/content/Context;
+     437: astore        11
+     439: aload         8
+     441: getfield      #146                // Field xta.c:Lvs8;
+     444: invokeinterface #50,  1           // InterfaceMethod vs8.a:()Ljava/lang/Object;
+     449: checkcast     #148                // class java/lang/Boolean
+     452: invokevirtual #152                // Method java/lang/Boolean.booleanValue:()Z
+     455: ifeq          555
+     458: aload         12
+     460: getfield      #156                // Field s85.l:Lz8i;
+     463: astore        8
+     465: aload         11
+     467: ldc           #158                // String global-db
+     469: invokevirtual #164                // Method android/content/Context.getDatabasePath:(Ljava/lang/String;)Ljava/io/File;
+     472: invokevirtual #169                // Method java/io/File.exists:()Z
+     475: istore        7
+     477: aload         8
+     479: aload         8
+     481: aload         8
+     483: getfield      #173                // Field z8i.c:I
+     486: ldc           #175                // String global_db_passphrase_alias_v2
+     488: invokevirtual #178                // Method z8i.a:(ILjava/lang/String;)Ljava/lang/String;
+     491: invokestatic  #181                // Method z8i.b:(Ljava/lang/String;)[B
+     494: invokevirtual #185                // Method z8i.e:([B)[B
+     497: astore        9
+     499: iload         7
+     501: ifeq          534
+     504: aload         8
+     506: getfield      #188                // Field z8i.a:Lcsf;
+     509: getfield      #193                // Field csf.a:Liu8;
+     512: ldc           #195                // String global_db_passphrase_alias
+     514: invokevirtual #201                // Method iu8.p:(Ljava/lang/String;)Ljava/lang/String;
+     517: astore        8
+     519: aload         8
+     521: ifnull        534
+     524: aload         8
+     526: invokestatic  #181                // Method z8i.b:(Ljava/lang/String;)[B
+     529: astore        8
+     531: goto          537
+     534: aconst_null
+     535: astore        8
+     537: new           #203                // class x88
+     540: dup
+     541: bipush        9
+     543: aload         9
+     545: aload         8
+     547: invokespecial #205                // Method x88."<init>":(ILjava/lang/Object;Ljava/lang/Object;)V
+     550: astore        9
+     552: goto          558
+     555: aconst_null
+     556: astore        9
+     558: aload         9
+     560: ifnull        576
+     563: aload         9
+     565: getfield      #206                // Field x88.U:Ljava/lang/Object;
+     568: checkcast     #208                // class "[B"
+     571: astore        8
+     573: goto          579
+     576: aconst_null
+     577: astore        8
+     579: new           #210                // class ar4
+     582: dup
+     583: iconst_0
+     584: aload         12

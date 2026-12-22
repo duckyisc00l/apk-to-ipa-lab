@@ -1,0 +1,35 @@
+## org.mozilla.gecko.mozglue.GeckoLoader.getLibraryPath
+# uncaught on Gecko: java.lang.ClassCastException: class jdk.internal.loader.ClassLoaders$AppClassLoader cannot be cast to class dalvik.system.BaseDexClassLoader 
+  public static java.lang.String getLibraryPath(java.lang.String);
+    Code:
+       0: ldc           #102                // class org/mozilla/gecko/GeckoAppShell
+       2: invokevirtual #108                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+       5: checkcast     #110                // class dalvik/system/BaseDexClassLoader
+       8: aload_0
+       9: invokevirtual #113                // Method dalvik/system/BaseDexClassLoader.findLibrary:(Ljava/lang/String;)Ljava/lang/String;
+      12: astore_1
+      13: aload_1
+      14: ifnull        19
+      17: aload_1
+      18: areturn
+      19: invokestatic  #117                // Method org/mozilla/gecko/GeckoAppShell.getApplicationContext:()Landroid/content/Context;
+      22: invokevirtual #120                // Method android/content/Context.getClassLoader:()Ljava/lang/ClassLoader;
+      25: astore_1
+      26: aload_1
+      27: instanceof    #110                // class dalvik/system/BaseDexClassLoader
+      30: ifeq          48
+      33: aload_1
+      34: checkcast     #110                // class dalvik/system/BaseDexClassLoader
+      37: aload_0
+      38: invokevirtual #113                // Method dalvik/system/BaseDexClassLoader.findLibrary:(Ljava/lang/String;)Ljava/lang/String;
+      41: astore_0
+      42: aload_0
+      43: ifnull        48
+      46: aload_0
+      47: areturn
+      48: new           #85                 // class java/lang/RuntimeException
+      51: dup
+      52: ldc           #122                // String Could not find mozglue path.
+      54: invokespecial #123                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      57: athrow
+  ...

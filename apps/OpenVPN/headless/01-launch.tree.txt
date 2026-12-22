@@ -1,0 +1,67 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289]
+              view LinearLayout #root_linear_layout [0,0 1170x2289]
+                hscroll TabLayout #tab_layout [0,0 1170x144]
+                  view SlidingTabIndicator [0,0 1179x144]
+                    view TabView [0,0 263x144]
+                      label AppCompatTextView [36,47 191x50] "PROFILES"
+                    view TabView [263,0 216x144]
+                      label AppCompatTextView [37,47 141x50] "GRAPH"
+                    view TabView [479,0 268x144]
+                      label AppCompatTextView [36,47 196x50] "SETTINGS"
+                    view TabView [747,0 216x144]
+                      label AppCompatTextView [68,47 80x50] "FAQ"
+                    view TabView [963,0 216x144]
+                      label AppCompatTextView [39,47 137x50] "ABOUT"
+                view ViewPager2 #pager [0,144 1170x2145]
+                  canvas RecyclerViewImpl [0,0 1170x2145]
+                    view FrameLayout [0,0 1170x2145]
+                      view FrameLayout [0,0 1170x2145]
+                        view LinearLayout [0,0 1170x2145]
+                          scroll ListView [24,0 1122x2145]
+                          view LinearLayout [24,2145 1122x0]
+                            label AppCompatTextView [0,-54 1122x0] "No VPN profiles defined."
+                            view Space [0,-54 1122x36]
+                            label AppCompatTextView [0,-18 1122x0] "To use this app you need a VPN provider/VPN gateway supporting OpenVPN (often provided by your employer). Check out https://community.openvpn.net/ for more information on OpenVPN and how to setup your own OpenVPN server."
+                            view Space [0,-18 1122x36]
+                            label AppCompatTextView #add_new_vpn_hint [0,18 1122x0] "Use the ￼ icon to add a new VPN"
+                            label AppCompatTextView #import_vpn_hint [0,18 1122x0] "Use the ￼ icon to import an existing (.ovpn or .conf) profile from your sdcard."
+                            view Space [0,18 1122x36]
+                            label AppCompatTextView [0,54 1122x0] "Be sure to also check out the FAQ. There is a quick start guide."
+              view View #statusbar_background [0,0 1170x0] bg=#ff303f9f
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [48,59 402x50] "OpenVPN for Android"
+              canvas ActionMenuView [930,0 240x168]
+                label ActionMenuItemView [0,36 120x96]
+                  image [24,12 72x72] img=ic_baseline_add_circle_outline_24.png tint=#ffffffff
+                label ActionMenuItemView [120,36 120x96]
+                  image [24,12 72x72] img=ic_baseline_archive_24.png tint=#ffffffff
+                image OverflowMenuButton [240,84 0x0]
+
+# drawn (screen position and size)
+text 'PROFILES' [36,44 190x42]
+text 'GRAPH' [300,44 140x42]
+text 'SETTINGS' [515,44 196x42]
+text 'FAQ' [815,44 80x42]
+text 'ABOUT' [1002,44 137x42]
+text 'No VPN profiles defined.' [24,2232 462x42]
+text 'To use this app you need a VPN' [24,2268 1028x42]
+text 'supporting OpenVPN (often prov' [24,2317 1051x42]
+text 'Check out https://community.op' [24,2366 993x42]
+text 'information on OpenVPN and how' [24,2416 991x42]
+text 'OpenVPN server.' [24,2465 316x42]
+text 'Use the ￼ icon to add a new VP' [24,2304 631x42]
+text 'Use the ￼ icon to import an ex' [24,2304 1116x42]
+text 'from your sdcard.' [24,2353 333x42]
+text 'Be sure to also check out the ' [24,2340 1046x42]
+text 'guide.' [24,2389 116x42]
+text 'OpenVPN for Android' [48,56 402x42]
+image [954,48 72x72]
+image [1074,48 72x72]

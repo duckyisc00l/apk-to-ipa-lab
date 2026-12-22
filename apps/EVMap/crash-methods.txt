@@ -1,0 +1,174 @@
+== org.acra.collector.LogCatCollector.collectLogCat
+  private java.lang.String collectLogCat(org.acra.config.CoreConfiguration, java.lang.String) throws java.io.IOException;
+    Code:
+       0: invokestatic  #84                 // Method android/os/Process.myPid:()I
+       3: pop
+       4: new           #86                 // class java/util/ArrayList
+       7: dup
+       8: invokespecial #88                 // Method java/util/ArrayList."<init>":()V
+      11: checkcast     #90                 // class java/util/List
+      14: astore        7
+      16: aload         7
+      18: ldc           #92                 // String logcat
+      20: invokeinterface #96,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      25: pop
+      26: aload_2
+      27: ifnull        49
+      30: aload         7
+      32: ldc           #98                 // String -b
+      34: invokeinterface #96,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      39: pop
+      40: aload         7
+      42: aload_2
+      43: invokeinterface #96,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      48: pop
+      49: aload_1
+      50: invokevirtual #104                // Method org/acra/config/CoreConfiguration.getLogcatArguments:()Ljava/util/List;
+      53: checkcast     #106                // class java/lang/Iterable
+      56: invokestatic  #112                // Method kotlin/collections/CollectionsKt.toList:(Ljava/lang/Iterable;)Ljava/util/List;
+      59: astore        6
+      61: aload         6
+      63: ldc           #114                // String -t
+      65: invokeinterface #118,  2          // InterfaceMethod java/util/List.indexOf:(Ljava/lang/Object;)I
+      70: istore        5
+      72: iconst_m1
+      73: istore        4
+      75: iload         4
+      77: istore_3
+      78: iload         5
+      80: iconst_m1
+      81: if_icmple     117
+      84: iload         4
+      86: istore_3
+      87: iload         5
+      89: aload         6
+      91: invokeinterface #121,  1          // InterfaceMethod java/util/List.size:()I
+      96: if_icmpge     117
+      99: aload         6
+     101: iload         5
+     103: iconst_1
+     104: iadd
+     105: invokeinterface #125,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     110: checkcast     #127                // class java/lang/String
+     113: invokestatic  #133                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+     116: istore_3
+     117: aload         7
+     119: aload         6
+     121: checkcast     #135                // class java/util/Collection
+     124: invokeinterface #139,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+     129: pop
+     130: new           #141                // class java/lang/ProcessBuilder
+     133: dup
+     134: iconst_0
+     135: anewarray     #127                // class java/lang/String
+     138: invokespecial #144                // Method java/lang/ProcessBuilder."<init>":([Ljava/lang/String;)V
+     141: aload         7
+     143: invokevirtual #148                // Method java/lang/ProcessBuilder.command:(Ljava/util/List;)Ljava/lang/ProcessBuilder;
+     146: iconst_1
+     147: invokevirtual #152                // Method java/lang/ProcessBuilder.redirectErrorStream:(Z)Ljava/lang/ProcessBuilder;
+     150: invokestatic  #158                // Method lab/Compat.java_lang_ProcessBuilder__start:(Ljava/lang/ProcessBuilder;)Ljava/lang/Process;
+     153: astore        7
+     155: getstatic     #164                // Field org/acra/ACRA.DEV_LOGGING:Z
+     158: ifeq          220
+     161: getstatic     #168                // Field org/acra/ACRA.log:Lorg/acra/log/ACRALog;
+     164: astore        8
+     166: getstatic     #172                // Field org/acra/ACRA.LOG_TAG:Ljava/lang/String;
+     169: astore        9
+     171: aload_2
+     172: astore        6
+     174: aload_2
+     175: ifnonnull     182
+     178: ldc           #174                // String default
+     180: astore        6
+     182: new           #176                // class java/lang/StringBuilder
+     185: dup
+     186: ldc           #178                // String Retrieving logcat output (buffer:
+     188: invokespecial #181                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     191: astore_2
+     192: aload_2
+     193: aload         6
+     195: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     198: pop
+     199: aload_2
+     200: ldc           #187                // String )...
+     202: invokevirtual #185                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     205: pop
+     206: aload         8
+     208: aload         9
+     210: aload_2
+     211: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     214: invokeinterface #197,  3          // InterfaceMethod org/acra/log/ACRALog.d:(Ljava/lang/String;Ljava/lang/String;)I
+     219: pop
+     220: aload         7
+     222: invokevirtual #203                // Method java/lang/Process.getInputStream:()Ljava/io/InputStream;
+     225: astore_2
+     226: aload_2
+     227: ldc           #205                // String getInputStream(...)
+     229: invokestatic  #211                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     232: aload_0
+     233: aload_1
+     234: aload_2
+     235: aconst_null
+     236: iload_3
+     237: invokespecial #214                // Method streamToString:(Lorg/acra/config/CoreConfiguration;Ljava/io/InputStream;Lkotlin/jvm/functions/Function1;I)Ljava/lang/String;
+     240: astore_1
+     241: aload         7
+     243: invokevirtual #217                // Method java/lang/Process.destroy:()V
+     246: aload_1
+     247: areturn
+     248: astore_1
+     249: aload         7
+     251: invokevirtual #217                // Method java/lang/Process.destroy:()V
+== org.acra.collector.LogCatCollector.collect
+  public void collect(org.acra.ReportField, android.content.Context, org.acra.config.CoreConfiguration, org.acra.builder.ReportBuilder, org.acra.data.CrashReportData) throws java.io.IOException;
+    Code:
+       0: aload_1
+       1: ldc_w         #258                // String reportField
+       4: invokestatic  #224                // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: aload_2
+       8: ldc_w         #259                // String context
+      11: invokestatic  #224                // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      14: aload_3
+      15: ldc_w         #260                // String config
+      18: invokestatic  #224                // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      21: aload         4
+      23: ldc_w         #261                // String reportBuilder
+      26: invokestatic  #224                // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      29: aload         5
+      31: ldc_w         #262                // String target
+      34: invokestatic  #224                // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      37: getstatic     #266                // Field org/acra/collector/LogCatCollector$WhenMappings.$EnumSwitchMapping$0:[I
+      40: aload_1
+      41: invokevirtual #269                // Method org/acra/ReportField.ordinal:()I
+      44: iaload
+      45: istore        6
+      47: iload         6
+      49: iconst_1
+      50: if_icmpeq     87
+      53: iload         6
+      55: iconst_2
+      56: if_icmpeq     80
+      59: iload         6
+      61: iconst_3
+      62: if_icmpne     72
+      65: ldc_w         #271                // String radio
+      68: astore_2
+      69: goto          89
+      72: new           #273                // class java/lang/IllegalArgumentException
+      75: dup
+      76: invokespecial #274                // Method java/lang/IllegalArgumentException."<init>":()V
+      79: athrow
+      80: ldc_w         #276                // String events
+      83: astore_2
+      84: goto          89
+      87: aconst_null
+      88: astore_2
+      89: aload         5
+      91: aload_1
+      92: aload_0
+      93: aload_3
+      94: aload_2
+      95: invokespecial #278                // Method collectLogCat:(Lorg/acra/config/CoreConfiguration;Ljava/lang/String;)Ljava/lang/String;
+      98: invokevirtual #284                // Method org/acra/data/CrashReportData.put:(Lorg/acra/ReportField;Ljava/lang/String;)V
+     101: return
+

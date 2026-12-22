@@ -1,0 +1,77 @@
+## u6.<clinit>
+# Application.onCreate: java.lang.UnsatisfiedLinkError: no mupdf in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+
+
+## sd.k
+# start com.foobnix.ui2.MainTabs2: java.lang.NoClassDefFoundError: Could not initialize class u6
+  public static void k(java.lang.Object, java.lang.Object...);
+    Code:
+       0: getstatic     #780                // Field u6.h:Z
+       3: ifeq          133
+       6: aload_1
+       7: arraylength
+       8: ifne          23
+      11: ldc_w         #782                // String DEBUG
+      14: aload_0
+      15: invokevirtual #1044               // Method java/lang/Object.toString:()Ljava/lang/String;
+      18: invokestatic  #1046               // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      21: pop
+      22: return
+      23: ldc_w         #784                // String |
+      26: iconst_1
+      27: aload_1
+      28: invokestatic  #789                // Method f32.B:(Ljava/lang/String;Z[Ljava/lang/Object;)Ljava/lang/String;
+      31: ldc_w         #784                // String |
+      34: invokevirtual #793                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+      37: astore_1
+      38: aload_1
+      39: invokevirtual #1049               // Method java/lang/String.length:()I
+      42: sipush        4000
+      45: if_icmple     124
+      48: new           #73                 // class java/lang/StringBuilder
+      51: dup
+      52: invokespecial #626                // Method java/lang/StringBuilder."<init>":()V
+      55: astore_2
+      56: aload_2
+      57: aload_0
+      58: invokevirtual #228                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      61: pop
+      62: aload_2
+      63: ldc_w         #1051               // String [part1]
+      66: invokevirtual #100                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      69: pop
+      70: aload_2
+      71: invokevirtual #110                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      74: aload_1
+      75: iconst_0
+      76: sipush        4000
+      79: invokevirtual #1055               // Method java/lang/String.substring:(II)Ljava/lang/String;
+      82: invokestatic  #1046               // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+      85: pop
+      86: new           #73                 // class java/lang/StringBuilder
+      89: dup
+      90: invokespecial #626                // Method java/lang/StringBuilder."<init>":()V
+      93: astore_2
+      94: aload_2
+      95: aload_0
+      96: invokevirtual #228                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      99: pop
+     100: aload_2
+     101: ldc_w         #1057               // String [part2]
+     104: invokevirtual #100                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     107: pop
+     108: aload_2
+     109: invokevirtual #110                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     112: aload_1
+     113: sipush        4000
+     116: invokevirtual #1059               // Method java/lang/String.substring:(I)Ljava/lang/String;
+     119: invokestatic  #1046               // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+     122: pop
+     123: return
+     124: aload_0
+     125: invokevirtual #1044               // Method java/lang/Object.toString:()Ljava/lang/String;
+     128: aload_1
+     129: invokestatic  #1046               // Method android/util/Log.d:(Ljava/lang/String;Ljava/lang/String;)I
+     132: pop
+     133: return
+  ...

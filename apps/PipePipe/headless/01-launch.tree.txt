@@ -1,0 +1,261 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas FocusAwareDrawerLayout [0,0 1170x2289]
+              canvas FocusAwareCoordinator [0,0 1170x2289]
+                view FragmentContainerView #fragment_holder [0,168 1170x2121]
+                  view RelativeLayout [0,0 1170x2121]
+                    hscroll ScrollableTabLayout #main_tab_layout [0,0 1170x144] bg=#ffe53935
+                      view TabLayout$SlidingTabIndicator [0,0 1170x144]
+                        view TabLayout$TabView [0,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_live_tv.png tint=#ffffffff
+                        view TabLayout$TabView [390,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_tv.png tint=#ffffffff
+                        view TabLayout$TabView [780,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_bookmark.png tint=#ffffffff
+                    canvas ViewPager #pager [0,144 1170x1977]
+                      view RelativeLayout [0,0 1170x1977]
+                        canvas NewPipeRecyclerView #items_list [0,0 1170x1977]
+                          view ConstraintLayout #itemRoot [0,0 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "The Legend of Zelda (Movie) Direct – 22/12/2026"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "Nintendo UK"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "6.6K watching"
+                          view ConstraintLayout #itemRoot [585,0 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "Catching Hackers on My Minecraft Server!"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "Painful"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "2.7K watching"
+                          view ConstraintLayout #itemRoot [0,540 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "SpaceX Starship Flight 16 - Coast Phase Part 2 - LIVE"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "NASASpaceflight"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "8.8K watching"
+                          view ConstraintLayout #itemRoot [585,540 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "Roblox Climb Keyboard Dumpling Tower"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "Ash Berry"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "1.7K watching"
+                          view ConstraintLayout #itemRoot [0,1080 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "DAY 8 Part 1 - Can't stop playing this gem, i mean game #satisfying #asmr"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "Hernandaadis"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "6.9K watching"
+                          view ConstraintLayout #itemRoot [585,1080 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "WATCH LIVE | BetVictor Championship League Snooker Invitational | Table One"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "World Nineball Tour"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "5K watching"
+                          view ConstraintLayout #itemRoot [0,1620 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "GB News: Watch GB News LIVE and FREE 24/7"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "GBNews"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "3.2K watching"
+                          view ConstraintLayout #itemRoot [585,1620 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "WORST PART 3 REVEAL INCOMING?!?! 1M SUBS TODAY!!!"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "PlayBox"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "5.6K watching"
+                        view View [0,0 1170x12] bg=#5a000000
+                      view RelativeLayout [1170,0 1170x1977]
+                        canvas RecyclerView #items_list [0,0 1170x1977]
+                          view LinearLayout [0,0 1170x144]
+                            label NewPipeTextView #header_title [48,36 1074x72] "Channel groups"
+                          canvas RecyclerView #recycler_view [36,144 1134x180]
+                            view CardView [12,24 192x144]
+                              view LinearLayout [0,0 192x144]
+                                image AppCompatImageView #icon [69,6 54x90] img=ic_rss_feed.png
+                                label NewPipeTextView #title [0,96 192x48] "All" bg=#ffe9e9e9
+                              view View [0,0 192x144]
+                            view CardView [295,24 192x144]
+                              view LinearLayout [0,0 192x144]
+                                image AppCompatImageView #icon [75,30 42x42] img=ic_add.png
+                                label NewPipeTextView #title [12,78 168x36] "NEW"
+                          view LinearLayout [0,372 1170x762]
+                            view FrameLayout [0,0 1170x42] bg=#1fa6a6a6
+                              view View [0,0 1170x15] bg=#5a000000
+                            view View [0,42 1170x3] bg=#32000000
+                            view LinearLayout #import_export [0,45 1170x105]
+                              label NewPipeTextView [0,0 353x105] "Subscriptions"
+                              canvas SearchView #subscription_search [353,22 697x60]
+                                view LinearLayout #search_bar [0,0 697x60]
+                                  image AppCompatImageView #search_button [0,0 72x60] img=abc_ic_search_api_material.png tint=#8a000000
+                              image AppCompatImageView #import_export_expand_icon [1050,16 72x72] img=ic_expand_more.png transform=1.0/1.0/180.0
+                            view CollapsibleView #import_export_options [0,150 1170x612]
+                              label NewPipeTextView [0,0 1170x96] "Import from"
+                              view LinearLayout #import_from_options [108,96 1062x252]
+                                view LinearLayout [0,0 1062x126]
+                                  image AppCompatImageView [0,27 144x72] img=ic_backup.png
+                                  label NewPipeTextView [144,0 918x126] "Previous export"
+                                view LinearLayout [0,126 1062x126]
+                                  image AppCompatImageView [0,27 144x72] img=ic_youtube.png tint=#ff000000
+                                  label NewPipeTextView [144,0 918x126] "YouTube"
+                              label NewPipeTextView [0,348 1170x96] "Export to"
+                              view LinearLayout #export_to_options [108,444 1062x126]
+                                view LinearLayout [0,0 1062x126]
+                                  image AppCompatImageView [0,27 144x72] img=ic_save.png
+                                  label NewPipeTextView [144,0 918x126] "File"
+                              view View [24,588 1122x6] bg=#32000000
+                          view LinearLayout [0,1134 1170x384]
+                            label NewPipeTextView [493,133 183x50] "¯\\_(ツ)_/¯"
+                            label NewPipeTextView [346,201 478x50] "Nothing here but crickets"
+                        view View [0,0 1170x12] bg=#5a000000
+                      view RelativeLayout [2340,0 1170x1977]
+                        canvas RecyclerView #items_list [0,0 1170x1977] alpha=0.0
+                        view LinearLayout #empty_state_view [346,796 478x384]
+                          label NewPipeTextView [147,133 183x50] "¯\\_(ツ)_/¯"
+                          label NewPipeTextView [0,201 478x50] "Nothing here but crickets"
+                        view View [0,0 1170x12] bg=#5a000000
+                view LinearLayout #toolbar_layout [0,0 1170x168]
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ffe53935
+                    label AppCompatTextView [216,59 395x50] "Recommended Lives"
+                    image AppCompatImageButton [0,0 72x168] drawn
+                    canvas ActionMenuView [930,0 240x168]
+                      label ActionMenuItemView #action_search [0,36 120x96]
+                        image [24,12 72x72] img=ic_search.png
+                      label ActionMenuItemView #action_search_local [120,36 120x96]
+                        image [24,12 72x72] img=ic_filter_alt.png
+                      image ActionMenuPresenter$OverflowMenuButton [240,84 0x0]
+                view FragmentContainerView #fragment_player_holder [0,2289 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,778 1002x733] bg=#ffffffff
+      view LinearLayout [0,0 1002x733]
+        view FrameLayout [0,0 1002x733]
+          view LinearLayout [0,0 1002x733]
+            label TextView [0,60 1002x107] "What's New"
+            scroll ScrollView [0,167 1002x374]
+              label TextView [0,0 1002x374] "### What's New\n\n- Fixed an issue where videos failed to load under certain conditions (YouTube)\n- Slightly improved video loading speed (YouTube)"
+            view LinearLayout [0,541 1002x168]
+              button Button [786,24 192x144] "OK"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,890 1002x508] bg=#ffffffff
+      view LinearLayout [0,0 1002x508]
+        view FrameLayout [0,0 1002x508]
+          view LinearLayout [0,0 1002x508]
+            label TextView [0,60 1002x107] "Enable update checker"
+            scroll ScrollView [0,167 1002x149]
+              label TextView [0,0 1002x149] "Do you want to enable update checker? You can disable it in settings."
+            view LinearLayout [0,316 1002x168]
+              button Button [594,24 192x144] "NO"
+              button Button [786,24 192x144] "OK"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,778 1002x733] bg=#ffffffff
+      view LinearLayout [0,0 1002x733]
+        view FrameLayout [0,0 1002x733]
+          view LinearLayout [0,0 1002x733]
+            label TextView [0,60 1002x107] "Announcement"
+            scroll ScrollView [0,167 1002x374]
+              label TextView [0,0 1002x374] "## 261221\nWe identified an issue causing unexpected content in the feed. It has been fixed in 5.7.1. Please update to the latest version.\n"
+            view LinearLayout [0,541 1002x168]
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+image [159,204 72x72]
+image [549,204 72x72]
+image [939,204 72x72]
+image [36,347 513x289]
+text 'LIVE' [461,585 67x33]
+text 'The Legend of Zelda' [36,644 383x42]
+text '(Movie) Direct –…' [36,693 330x42]
+text 'Nintendo UK' [36,744 182x33]
+text '6.6K watching' [36,782 225x36]
+image [621,347 513x289]
+text 'LIVE' [1046,585 67x33]
+text 'Catching Hackers on My' [621,644 457x42]
+text 'Minecraft Server!' [621,693 320x42]
+text 'Painful' [621,744 103x33]
+text '2.7K watching' [621,782 225x36]
+image [36,887 513x289]
+text 'LIVE' [461,1125 67x33]
+text 'SpaceX Starship Flight 16 -' [36,1184 507x42]
+text 'Coast Phase Part 2 - LIVE' [36,1233 477x42]
+text 'NASASpaceflight' [36,1284 253x33]
+text '8.8K watching' [36,1322 225x36]
+image [621,887 513x289]
+text 'LIVE' [1046,1125 67x33]
+text 'Roblox Climb Keyboard' [621,1184 435x42]
+text 'Dumpling Tower' [621,1233 309x42]
+text 'Ash Berry' [621,1284 142x33]
+text '1.7K watching' [621,1322 225x36]
+image [36,1427 513x289]
+text 'LIVE' [461,1665 67x33]
+text 'DAY 8 Part 1 - Can't stop' [36,1724 458x42]
+text 'playing this gem, i mean…' [36,1773 487x42]
+text 'Hernandaadis' [36,1824 205x33]
+text '6.9K watching' [36,1862 225x36]
+image [621,1427 513x289]
+text 'LIVE' [1046,1665 67x33]
+text 'WATCH LIVE | BetVictor' [621,1724 446x42]
+text 'Championship League…' [621,1773 451x42]
+text 'World Nineball Tour' [621,1824 289x33]
+text '5K watching' [621,1862 195x36]
+image [36,1967 513x289]
+text 'LIVE' [461,2205 67x33]
+text 'GB News: Watch GB News' [36,2264 490x42]
+text 'LIVE and FREE 24/7' [36,2313 371x42]
+text 'GBNews' [36,2364 127x33]
+text '3.2K watching' [36,2402 225x36]
+image [621,1967 513x289]
+text 'LIVE' [1046,2205 67x33]
+text 'WORST PART 3 REVEAL' [621,2264 446x42]
+text 'INCOMING?!?! 1M SUBS…' [621,2313 476x42]
+text 'PlayBox' [621,2364 119x33]
+text '5.6K watching' [621,2402 225x36]
+text 'Channel groups' [1218,352 340x48]
+image [1287,504 54x54]
+text 'All' [1296,580 36x30]
+image [1576,510 42x42]
+text 'NEW' [1565,556 64x30]
+text 'Subscriptions' [1218,750 304x48]
+image [1529,751 60x60]
+image [2292,817 -72x-72]
+text 'Import from' [1278,856 209x39]
+image [1314,957 72x72]
+text 'Previous export' [1440,967 274x39]
+image [1314,1083 72x72]
+text 'YouTube' [1440,1093 155x39]
+text 'Export to' [1278,1204 157x39]
+image [1314,1305 72x72]
+text 'File' [1440,1315 61x39]
+text '¯\\_(ツ)_/¯' [1663,1576 183x42]
+text 'Nothing here but crickets' [1516,1644 476x42]
+text '¯\\_(ツ)_/¯' [2833,1238 183x42]
+text 'Nothing here but crickets' [2686,1306 476x42]
+text 'Recommended Lives' [216,56 392x42]
+path #8a000000 [64,35 -56x0]
+path #8a000000 [64,19 -56x0]
+path #8a000000 [64,51 -56x0]
+image [954,48 72x72]
+image [1074,48 72x72]
+text 'What's New' [156,834 315x60]
+text '### What's New' [156,942 354x48]
+text '' [156,998 0x48]
+text '- Fixed an issue where videos ' [156,1054 801x48]
+text 'load under certain conditions ' [156,1110 850x48]
+text '- Slightly improved video load' [156,1167 825x48]
+text '(YouTube)' [156,1223 221x48]
+text 'OK' [938,1387 56x42]
+text 'Enable update checker' [156,946 617x60]
+text 'Do you want to enable update c' [156,1054 836x48]
+text 'You can disable it in settings' [156,1110 621x48]
+text 'NO' [745,1274 59x42]
+text 'OK' [938,1274 56x42]
+text 'Announcement' [156,834 415x60]
+text '## 261221' [156,942 234x48]
+text 'We identified an issue causing' [156,998 642x48]
+text 'unexpected content in the feed' [156,1054 800x48]
+text 'been fixed in 5.7.1. Please up' [156,1110 849x48]
+text 'latest version.' [156,1167 298x48]
+text '' [156,1223 0x48]
+text 'OK' [938,1387 56x42]
