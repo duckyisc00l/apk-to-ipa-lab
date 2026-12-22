@@ -755,3 +755,22 @@ LXS(int, setns, int fd, int t) { (void)fd; (void)t; errno = EPERM; return -1; }
 LXS(int, unshare, int f) { (void)f; errno = EPERM; return -1; }
 LXS(int, sigwaitinfo, const uint64_t *set, void *info) { sigset_t d = set_in(set); int s; if (sigwait(&d, &s)) return -1; if (info) memset(info, 0, 128), ((int *)info)[0] = sig_out(s); return sig_out(s); }
 LXS(int, sigtimedwait, const uint64_t *set, void *info, const struct timespec *t) { (void)t; return lxs_sigwaitinfo(set, info); }   // waits without the timeout
+
+// ---------- struct timeval: bionic's tv_usec is a long, Apple's an int, so a call that writes one through to iOS left
+// the top half of tv_usec as stack garbage (Unreal's FDateTime::Now saw a millisecond out of range and stopped, Dec 22) ----------
+struct lx_tv { int64_t sec, usec; };
+static void tv_out(const struct timeval *t, struct lx_tv *o) { o->sec = t->tv_sec; o->usec = t->tv_usec; }
+LXS(int, gettimeofday, struct lx_tv *o, void *tz) {
+  struct timeval t; int r = gettimeofday(&t, tz); if (r) { lx_set_errno(); return r; } if (o) tv_out(&t, o); return 0; }
+struct lx_rusage { struct lx_tv utime, stime; long rest[14]; };
+LXS(int, getrusage, int who, struct lx_rusage *o) {
+  struct rusage u; int r = getrusage(who == -1 ? RUSAGE_CHILDREN : RUSAGE_SELF, &u); if (r) { lx_set_errno(); return r; }
+  tv_out(&u.ru_utime, &o->utime); tv_out(&u.ru_stime, &o->stime);
+  long *src = &u.ru_maxrss; for (int i = 0; i < 14; i++) o->rest[i] = src[i];
+  o->rest[0] = u.ru_maxrss / 1024;   // Linux counts maxrss in KB, Apple in bytes
+  return 0;
+}
+struct lx_itv { struct lx_tv interval, value; };
+LXS(int, getitimer, int which, struct lx_itv *o) {
+  struct itimerval v; int r = getitimer(which, &v); if (r) { lx_set_errno(); return r; }
+  tv_out(&v.it_interval, &o->interval); tv_out(&v.it_value, &o->value); return 0; }

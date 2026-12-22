@@ -161,7 +161,6 @@ mkdtemp
 mktemp
 # time (struct tm, timeval and timespec match)
 time
-gettimeofday
 settimeofday
 localtime
 localtime_r
@@ -337,7 +336,6 @@ mlockall
 munlockall
 setsid
 getsid
-getrusage
 writev
 readv
 select
@@ -448,7 +446,6 @@ tcgetpgrp
 tcsetpgrp
 getlogin
 ttyname_r
-getitimer
 setitimer
 times
 sync
