@@ -9,11 +9,14 @@ public class Environment {
     public static String DIRECTORY_MUSIC = "Music", DIRECTORY_PODCASTS = "Podcasts", DIRECTORY_RINGTONES = "Ringtones", DIRECTORY_ALARMS = "Alarms", DIRECTORY_NOTIFICATIONS = "Notifications",
             DIRECTORY_PICTURES = "Pictures", DIRECTORY_MOVIES = "Movies", DIRECTORY_DOWNLOADS = "Download", DIRECTORY_DCIM = "DCIM", DIRECTORY_DOCUMENTS = "Documents",
             DIRECTORY_SCREENSHOTS = "Screenshots", DIRECTORY_AUDIOBOOKS = "Audiobooks", DIRECTORY_RECORDINGS = "Recordings";
-    private static File d(String n) { File f = new File(Droid.be.dataDir(), n); f.mkdirs(); return f; }
+    /** the app's data folder; before the iPhone side has started (a native library's JNI_OnLoad, Unreal) it is the
+     *  same folder worked out from the home folder */
+    private static File data() { return Droid.be != null ? Droid.be.dataDir() : new File(System.getProperty("user.home", "/tmp"), "Documents/droid-data"); }
+    private static File d(String n) { File f = new File(data(), n); f.mkdirs(); return f; }
     public static File getExternalStorageDirectory() { return d("external"); }
     public static File getExternalStoragePublicDirectory(String type) { return d("external/" + type); }
-    public static File getDataDirectory() { return Droid.be.dataDir(); }
-    public static File getRootDirectory() { return Droid.be.bundleDir(); }
+    public static File getDataDirectory() { return data(); }
+    public static File getRootDirectory() { return Droid.be != null ? Droid.be.bundleDir() : new File("/system"); }
     public static File getDownloadCacheDirectory() { return d("cache"); }
     public static File getStorageDirectory() { return d("external"); }
     public static String getExternalStorageState() { return MEDIA_MOUNTED; }
