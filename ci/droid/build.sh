@@ -541,7 +541,9 @@ P
   # passing every Simulator step; TREESHAKER=conservative (route-droid input treeshaker) keeps more code
   # but conservative for apps with translated native code: that code finds Java classes, methods and fields by name
   # (JNI FindClass / GetMethodID), which the aggressive shaker can't see (Unity lost java.util.Scanner, Dec 22)
-  TS="${TREESHAKER:-aggressive}"; if [ -z "${TREESHAKER:-}" ] && [ -n "$LXLIBS" ]; then TS=conservative; say "tree shaker: conservative (native code looks Java up by name)"; fi
+  TS="${TREESHAKER:-aggressive}"; if [ -z "${TREESHAKER:-}" ] && [ -n "$LXLIBS" ]; then TS=none; say "tree shaker: off (native code looks Java up by name)"; fi
+  # (conservative wasn't enough: it still drops methods nothing in Java calls, and Unity's C# reached
+  # Locale.toLanguageTag and Locale.getScript by name through JNI, Dec 22; force-linking a class keeps the class only)
   # native code (Unity's C# through AndroidJavaObject) also calls everyday Java classes by name, so for those apps they
   # are kept whole (Capybara, Dec 22: Locale.toLanguageTag was gone, and the game's language lookup failed)
   JKEEP=""; [ -n "$LXLIBS" ] && JKEEP="<pattern>java.lang.*</pattern><pattern>java.util.*</pattern><pattern>java.io.*</pattern><pattern>java.text.*</pattern><pattern>java.nio.*</pattern><pattern>java.net.*</pattern>"
