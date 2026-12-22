@@ -147,6 +147,21 @@ PYAPK
   fi
   # 2. the app's own Java, back from classes*.dex
   D2J_PATCH="$HERE/d2j/NewTransformer.java" "$ROOT/ci/libgdx/dex2jar.sh" "$W/dec" "$W/app-d2j.jar" | tee -a "$MD"
+  # classes the runtime stands in for, which an app may carry only as a shell its shrinker emptied (Unity 2022 keeps
+  # Swappy's display helper with no methods; Swappy then found none and stopped drawing after one frame, Beltz Dec 22)
+  python3 - "$W/app-d2j.jar" <<'PYDROP' | tee -a "$MD"
+import sys, zipfile, os
+jar = sys.argv[1]; drop = ("com/google/androidgamesdk/SwappyDisplayManager",)
+with zipfile.ZipFile(jar) as z: names = z.namelist()
+gone = [n for n in names if n.endswith(".class") and n.split("$")[0].removesuffix(".class") in drop]
+if gone:
+    tmp = jar + ".tmp"
+    with zipfile.ZipFile(jar) as a, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as b:
+        for i in a.infolist():
+            if i.filename not in gone: b.writestr(i, a.read(i))
+    os.replace(tmp, jar)
+    print(f"app classes the runtime stands in for, left out: {len(gone)} ({', '.join(gone)})")
+PYDROP
   # libGDX inside an ordinary Android app (a game board, effects): on iPhone its native code comes from libGDX's own
   # iOS libraries, linked in at the same version (ios stage); the note says which
   rm -f "$W/gdx.txt"
