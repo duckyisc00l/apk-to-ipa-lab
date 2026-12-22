@@ -1,0 +1,62 @@
+-rw-r--r--@ 1 runner  staff  8413716 Dec 22 13:32 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/sim/sim-steps.mov
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+second 35: 1 new frames
+second 66: 1 new frames
+second 70: 1 new frames
+second 73: 1 new frames
+second 74: 1 new frames
+second 81: 1 new frames
+second 95: 1 new frames
+second 100: 3 new frames
+second 118: 2 new frames
+second 128: 5 new frames
+second 129: 14 new frames
+second 130: 10 new frames
+second 131: 10 new frames
+second 132: 9 new frames
+second 133: 7 new frames
+second 134: 4 new frames
+second 142: 3 new frames
+second 152: 3 new frames
+second 155: 1 new frames
+second 161: 1 new frames
+second 162: 2 new frames
+second 165: 1 new frames
+second 189: 1 new frames
+second 190: 1 new frames
+second 213: 15 new frames
+second 214: 17 new frames
+second 215: 4 new frames
+second 243: 1 new frames
+second 263: 1 new frames
+second 268: 3 new frames
+second 269: 4 new frames
+second 270: 4 new frames
+second 271: 4 new frames
+second 272: 3 new frames
+second 273: 5 new frames
+second 274: 5 new frames
+second 275: 6 new frames
+second 276: 5 new frames
+second 277: 5 new frames
+second 278: 5 new frames
+second 279: 6 new frames
+second 280: 6 new frames
+second 281: 6 new frames
+second 282: 4 new frames
+second 283: 6 new frames
+second 284: 6 new frames
+second 285: 6 new frames
+second 286: 6 new frames
+second 287: 6 new frames
+second 288: 6 new frames
+second 289: 6 new frames
+second 290: 2 new frames
+fps: median 6, p10 3, best 17 over 35 seconds of motion (422 frames decoded)
+fps.swift exit 0

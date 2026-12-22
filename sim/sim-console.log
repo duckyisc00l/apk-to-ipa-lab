@@ -1,0 +1,308 @@
+2026-12-22 13:21:23.655 LabCheck[23495:66745] perf: probe on
+2026-12-22 13:21:23.806 LabCheck[23495:66831] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-22 13:21:23.807 LabCheck[23495:66831] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-22 13:21:23.895 LabCheck[23495:66831] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@166bb540)
+2026-12-22 13:21:23.898 LabCheck[23495:66831] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@166bb120)
+2026-12-22 13:21:23.924 LabCheck[23495:66745] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-22 13:21:24.278 LabCheck[23495:66745] droid: data in this app's own folder
+2026-12-22 13:21:24.468 LabCheck[23495:66831] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-22 13:21:24.469 LabCheck[23495:66831] netcheck: KeyStore BKS ok (0 entries)
+2026-12-22 13:21:24.574 LabCheck[23495:66745] droid: start lab.droid.check density 2.0 screen 750x1294
+2026-12-22 13:21:24.583 LabCheck[23495:66745] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-22 13:21:24.593 LabCheck[23495:66745] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-22 13:21:24.986 LabCheck[23495:66745] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-22 13:21:25.003 LabCheck[23495:66745] I/LabCheck: obb dir /Users/runner/Library/Developer/CoreSimulator/Devices/E72ADCE3-924A-4B15-95BB-653A8DB412F5/data/Containers/Data/Application/B81D3EA9-50DE-454D-A0C7-A8FC2DD653A9/Documents/droid-data/external/Android/obb/lab.droid.check: []
+2026-12-22 13:21:25.012 LabCheck[23495:66745] droid: resume lab.droid.check.MainActivity
+2026-12-22 13:21:25.023 LabCheck[23495:66745] perf: first text measure on the main thread 0 ms
+2026-12-22 13:21:25.067 LabCheck[23495:66838] perf: warmed the main font in 521 ms (background, from main())
+2026-12-22 13:21:25.534 LabCheck[23495:66831] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-22 13:21:25.452 LabCheck[23495:66745] perf: slow draw 144 ms in android.widget.FrameLayout#ffffffff 750x1294
+2026-12-22 13:21:25.859 LabCheck[23495:66844] perf: main thread busy 777 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:21:26.111 LabCheck[23495:66745] perf: slow draw 194 ms in android.widget.LinearLayout#ffffffff 686x80
+2026-12-22 13:21:26.162 LabCheck[23495:66745] perf: flat views 14, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-22 13:21:26.163 LabCheck[23495:66745] perf: first frame 45671 ms after launch, 2508 ms after main()
+2026-12-22 13:21:26.164 LabCheck[23495:66745] perf: stall 1184 ms = app code (taps, posts) 73 ms (inflating 18 ms, 1 layouts), frame pass 0 ms (measure+layout 29 ms), drawing 352 ms (35 views), other 758 ms
+2026-12-22 13:21:26.172 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 1184.4 ms, runtime work 0 us avg, 0 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 1184.4 ms, work max 0 us
+2026-12-22 13:21:26.175 LabCheck[23495:66745] frames: display link silent, using timers at 60 Hz
+2026-12-22 13:21:26.181 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:21:26.306 LabCheck[23495:66745] perf: stall 115 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 115 ms
+2026-12-22 13:21:27.100 LabCheck[23495:66745] ax: check ok, 5 views hold painted text, 22 elements
+2026-12-22 13:21:27.168 LabCheck[23495:66745] perf: 1 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 115.7 ms, runtime work 748 us avg, 748 us max | so far 2 s drawing, 4 stalls, 2 over 50 ms, longest 1184.4 ms, work max 748 us
+2026-12-22 13:21:27.217 LabCheck[23495:66863] perf: audio session ready in 756 ms (off the main thread)
+2026-12-22 13:21:27.898 LabCheck[23495:66745] perf: text input warmed in 238 ms
+2026-12-22 13:21:27.922 LabCheck[23495:66745] perf: stall 262 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 262 ms
+2026-12-22 13:21:28.271 LabCheck[23495:66850] I/LabCheck: audiotrack played 11025 of 11025 frames
+2026-12-22 13:21:28.347 LabCheck[23495:66850] droid: decoding audio/mpeg 44100 Hz x1 on iOS
+2026-12-22 13:21:28.347 LabCheck[23495:66850] I/LabCheck: mediacodec output {sample-rate=44100, channel-count=1, pcm-encoding=2, mime=audio/raw}
+2026-12-22 13:21:28.355 LabCheck[23495:66850] I/LabCheck: mediacodec decoded 21 mp3 frames to 23663 samples, peak 3899
+2026-12-22 13:21:28.363 LabCheck[23495:66745] perf: stall 75 ms = app code (taps, posts) 70 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4 ms
+2026-12-22 13:21:28.974 LabCheck[23495:66849] perf: warmed 13 view classes in 1 ms (background)
+2026-12-22 13:21:29.325 LabCheck[23495:66745] I/LabCheck: mediaplayer ready, duration 250 ms
+2026-12-22 13:21:29.995 LabCheck[23495:66745] I/LabCheck: mediaplayer finished
+2026-12-22 13:21:33.987 LabCheck[23495:66838] perf: warmed fallback fonts in 5914 ms (background), each ms: 2889 2324 35 163 10 28 0 3 1 12 6 6 4 3 6 1 11 0
+2026-12-22 13:21:38.933 LabCheck[23495:66745] perf: stall 76 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 76 ms
+2026-12-22 13:21:40.441 LabCheck[23495:66745] perf: stall 137 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 137 ms
+2026-12-22 13:21:41.037 LabCheck[23495:66745] perf: stall 101 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 101 ms
+2026-12-22 13:21:41.065 LabCheck[23495:66745] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-22 13:21:41.232 LabCheck[23495:66745] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 57 ms
+2026-12-22 13:21:44.609 LabCheck[23495:66845] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-22 13:21:44.609 LabCheck[23495:66845] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:21:44.609 LabCheck[23495:66845] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:21:44.610 LabCheck[23495:66845] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:77)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:21:44.611 LabCheck[23495:66845] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:21:44.611 LabCheck[23495:66845] droid-thread: Thread-13 RUNNABLE
+2026-12-22 13:21:44.612 LabCheck[23495:66845] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:21:46.516 LabCheck[23495:66745] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-22 13:22:00.748 LabCheck[23495:66745] perf: stall 79 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 79 ms
+2026-12-22 13:22:14.631 LabCheck[23495:66845] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-22 13:22:14.632 LabCheck[23495:66845] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:22:14.633 LabCheck[23495:66845] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:22:14.633 LabCheck[23495:66845] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:77)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:22:14.634 LabCheck[23495:66845] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:22:14.634 LabCheck[23495:66845] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-22 13:22:50.265 LabCheck[23495:66745] perf: stall 83 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 83 ms
+2026-12-22 13:22:50.489 LabCheck[23495:66745] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-22 13:23:00.187 LabCheck[23495:66745] perf: stall 80 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 80 ms
+2026-12-22 13:23:00.324 LabCheck[23495:66745] perf: stall 139 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 139 ms
+2026-12-22 13:23:24.438 LabCheck[23495:66745] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-22 13:23:35.127 LabCheck[23495:66745] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-22 13:23:35.151 LabCheck[23495:66745] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-22 13:23:41.688 LabCheck[23495:66844] perf: main thread busy 750 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:23:42.446 LabCheck[23495:66844] perf: main thread busy 1506 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:23:42.751 LabCheck[23495:66745] perf: stall 1812 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1812 ms
+2026-12-22 13:23:43.230 LabCheck[23495:66745] perf: stall 479 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 479 ms
+2026-12-22 13:23:43.287 LabCheck[23495:66745] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-22 13:23:45.452 LabCheck[23495:66745] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 60 ms
+2026-12-22 13:23:45.516 LabCheck[23495:66745] perf: stall 63 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 63 ms
+2026-12-22 13:23:47.045 LabCheck[23495:66745] perf: stall 496 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 496 ms
+2026-12-22 13:23:47.150 LabCheck[23495:66745] perf: stall 106 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 106 ms
+2026-12-22 13:23:49.928 LabCheck[23495:66745] perf: stall 128 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 128 ms
+2026-12-22 13:23:52.057 LabCheck[23495:66745] perf: stall 72 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 72 ms
+2026-12-22 13:24:08.433 LabCheck[23495:66745] perf: stall 76 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 76 ms
+2026-12-22 13:24:12.058 LabCheck[23495:66745] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 57 ms
+2026-12-22 13:24:17.556 LabCheck[23495:66745] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-22 13:24:25.542 LabCheck[23495:66745] perf: stall 81 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 81 ms
+2026-12-22 13:24:27.570 LabCheck[23495:66745] perf: stall 84 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 84 ms
+2026-12-22 13:24:27.750 LabCheck[23495:66745] perf: stall 178 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 178 ms
+2026-12-22 13:24:29.031 LabCheck[23495:66745] perf: stall 65 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 65 ms
+2026-12-22 13:24:36.887 LabCheck[23495:66745] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-22 13:24:43.541 LabCheck[23495:66745] perf: stall 75 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 75 ms
+2026-12-22 13:24:45.914 LabCheck[23495:66745] ax: first ask from accessibility, 4 elements
+2026-12-22 13:24:46.102 LabCheck[23495:66745] perf: stall 83 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 83 ms
+2026-12-22 13:24:52.287 LabCheck[23495:66844] perf: main thread busy 701 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:24:52.995 LabCheck[23495:66844] perf: main thread busy 1458 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:24:53.702 LabCheck[23495:66844] perf: main thread busy 2165 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:24:54.075 LabCheck[23495:66745] perf: stall 2538 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 2538 ms
+2026-12-22 13:25:05.292 LabCheck[23495:66844] perf: main thread busy 741 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:25:05.897 LabCheck[23495:66844] perf: main thread busy 8274 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:25:09.400 LabCheck[23495:66844] perf: main thread busy 8979 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:25:09.411 LabCheck[23495:66745] perf: stall 12289 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 12289 ms
+2026-12-22 13:25:12.507 LabCheck[23495:66745] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-22 13:25:12.938 LabCheck[23495:66745] perf: stall 128 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 128 ms
+2026-12-22 13:25:26.157 LabCheck[23495:66745] perf: stall 170 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 170 ms
+2026-12-22 13:25:27.893 LabCheck[23495:66745] perf: stall 95 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 95 ms
+2026-12-22 13:25:31.104 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:25:31.188 LabCheck[23495:66745] perf: stall 169 ms = app code (taps, posts) 42 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 8 ms (2 views), other 118 ms
+2026-12-22 13:25:31.194 LabCheck[23495:66745] perf: tap to frame 72.1 ms (+1)
+2026-12-22 13:25:31.482 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 169.5 ms, runtime work 4200 us avg, 4200 us max | so far 3 s drawing, 285 stalls, 44 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:25:35.600 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:25:35.612 LabCheck[23495:66745] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 3 ms (1 views), other 50 ms
+2026-12-22 13:25:35.645 LabCheck[23495:66745] perf: tap to frame 27.8 ms (+1)
+2026-12-22 13:25:36.496 LabCheck[23495:66745] perf: 1 frames, main thread stalls 4 over 16.7 ms, 1 over 50 ms, longest 53.3 ms, runtime work 527 us avg, 527 us max | so far 4 s drawing, 302 stalls, 45 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:25:38.941 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:25:38.962 LabCheck[23495:66745] perf: tap to frame 8.2 ms (+1)
+2026-12-22 13:25:39.503 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.3 ms, runtime work 211 us avg, 211 us max | so far 5 s drawing, 304 stalls, 45 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:25:46.217 LabCheck[23495:66745] perf: touch on android.widget.CheckBox, which has no touch handler
+2026-12-22 13:25:46.525 LabCheck[23495:66745] perf: tap redrew nothing in the runtime within 300 ms (Dark card: a native control, or nothing to change)
+2026-12-22 13:26:03.984 LabCheck[23495:66745] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-22 13:26:04.034 LabCheck[23495:66745] perf: stall 92 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 92 ms
+2026-12-22 13:26:05.663 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:26:05.706 LabCheck[23495:66745] perf: flat views 16, turned real: children 3, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-22 13:26:05.716 LabCheck[23495:66745] perf: tap to frame 47.0 ms (Reset)
+2026-12-22 13:26:06.578 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 41.9 ms, runtime work 1993 us avg, 1993 us max | so far 6 s drawing, 324 stalls, 47 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:26:09.855 LabCheck[23495:66745] perf: stall 94 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 94 ms
+2026-12-22 13:26:22.982 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:26:23.002 LabCheck[23495:66745] perf: tap to frame 9.7 ms (OK)
+2026-12-22 13:26:23.619 LabCheck[23495:66745] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 303 us avg, 303 us max | so far 7 s drawing, 332 stalls, 48 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:26:33.507 LabCheck[23495:66745] perf: touch on android.widget.RadioButton, which has no touch handler
+2026-12-22 13:26:38.008 LabCheck[23495:66745] perf: stall 103 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 103 ms
+2026-12-22 13:26:38.521 LabCheck[23495:66745] perf: stall 155 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 155 ms
+2026-12-22 13:26:47.456 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:26:47.478 LabCheck[23495:66745] droid: pause lab.droid.check.MainActivity (focus off)
+2026-12-22 13:26:47.494 LabCheck[23495:66745] droid: resume lab.droid.check.PickActivity
+2026-12-22 13:26:47.505 LabCheck[23495:66745] perf: flat views 29, turned real: children 4, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-22 13:26:47.506 LabCheck[23495:66745] perf: tap to frame 35.3 ms (Open list)
+2026-12-22 13:26:47.656 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:26:47.705 LabCheck[23495:66745] perf: 11 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 29.3 ms, runtime work 74 us avg, 384 us max | so far 8 s drawing, 357 stalls, 50 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:26:57.446 LabCheck[23495:66745] perf: touch on android.widget.FrameLayout, which has no touch handler
+2026-12-22 13:26:57.462 LabCheck[23495:66745] droid: pause lab.droid.check.PickActivity (focus off)
+2026-12-22 13:26:57.471 LabCheck[23495:66745] droid: resume lab.droid.check.MainActivity
+2026-12-22 13:26:57.481 LabCheck[23495:66745] perf: tap to frame 22.0 ms (Banana)
+2026-12-22 13:26:57.622 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:26:57.732 LabCheck[23495:66745] perf: 10 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.7 ms, runtime work 173 us avg, 970 us max | so far 9 s drawing, 357 stalls, 50 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:27:00.106 LabCheck[23495:66745] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-22 13:27:07.000 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:27:07.021 LabCheck[23495:66745] droid: pause lab.droid.check.MainActivity (focus off)
+2026-12-22 13:27:07.023 LabCheck[23495:66745] droid: resume lab.droid.check.DrawActivity
+2026-12-22 13:27:07.026 LabCheck[23495:66745] perf: flat views 35, turned real: children 5, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-22 13:27:07.026 LabCheck[23495:66745] perf: tap to frame 11.9 ms (Draw dots)
+2026-12-22 13:27:07.179 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:27:07.764 LabCheck[23495:66745] perf: 11 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.3 ms, runtime work 99 us avg, 426 us max | so far 10 s drawing, 360 stalls, 51 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:27:10.750 LabCheck[23495:66745] perf: touch on lab.droid.check.DrawActivity$DotView, which took it
+2026-12-22 13:27:11.093 LabCheck[23495:66745] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-22 13:27:33.766 LabCheck[23495:66745] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-22 13:27:34.952 LabCheck[23495:66745] perf: touch on lab.droid.check.DrawActivity$DotView, which took it
+2026-12-22 13:27:35.654 LabCheck[23495:66745] droid: pause lab.droid.check.DrawActivity (focus off)
+2026-12-22 13:27:35.658 LabCheck[23495:66745] droid: resume lab.droid.check.MainActivity
+2026-12-22 13:27:35.820 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:27:35.841 LabCheck[23495:66745] perf: 10 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.3 ms, runtime work 97 us avg, 434 us max | so far 11 s drawing, 404 stalls, 52 over 50 ms, longest 1184.4 ms, work max 4200 us
+2026-12-22 13:27:58.158 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:28:26.918 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:28:26.925 LabCheck[23495:66745] droid: pause lab.droid.check.MainActivity (focus off)
+2026-12-22 13:28:28.920 LabCheck[23495:66844] perf: main thread busy 780 ms, at: Posix.access < ForwardingOs.access:39 < File.doAccess:283 < File.exists:363 < Runtime.getHandle:267 < Runtime.loadLibrary:195 < Bro.bind:60 < NativeSql.<clinit>:18 < IosBackend.sql:197 < SQLiteDatabase.sql:49 < SQLiteDatabase.open:54 < SQLiteDatabase.openDatabase:60 < SQLiteOpenHelper.getDatabaseLocked:52 < SQLiteOpenHelper.getReadableDatabase:37 < NotesActivity.onCreate < Activity.performCreate:82 < Droid$11.run:209 < Droid.guard:355 < Droid.create:193 < Droid$10.run:187 < IosBackend.guard:130 < IosBackend$1.run:55 < RunnableAsObjCBlockMarshaler.invoked:136 < UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:28:28.939 LabCheck[23495:66745] droid: resume lab.droid.check.NotesActivity
+2026-12-22 13:28:28.943 LabCheck[23495:66745] perf: tap to frame 2019.7 ms (Notes)
+2026-12-22 13:28:28.943 LabCheck[23495:66745] perf: stall 2022 ms = app code (taps, posts) 2018 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 0 ms (1 views), other 3 ms
+2026-12-22 13:28:28.943 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 2022.3 ms, runtime work 0 us avg, 0 us max | so far 12 s drawing, 406 stalls, 53 over 50 ms, longest 2022.3 ms, work max 4200 us
+2026-12-22 13:28:28.952 LabCheck[23495:66745] perf: flat views 47, turned real: children 6, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-22 13:28:29.102 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:28:29.944 LabCheck[23495:66745] perf: 10 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 90 us avg, 397 us max | so far 13 s drawing, 406 stalls, 53 over 50 ms, longest 2022.3 ms, work max 4200 us
+2026-12-22 13:28:37.946 LabCheck[23495:66745] perf: touch on android.widget.EditText, which has no touch handler
+2026-12-22 13:28:38.012 LabCheck[23495:66745] perf: native text field made in 30 ms
+2026-12-22 13:28:45.654 LabCheck[23495:66844] perf: main thread busy 720 ms, at: $M.boolean_objc_msgSend < $M.boolean_objc_msgSend_instance:246 < UIResponder.becomeFirstResponder < INode.focus:417 < INode.ended0:506 < INode.ended:495 < INode$Paint.touchesEnded:577 < INode$Paint.$cb$touchesEnded$withEvent$ < UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:28:45.772 LabCheck[23495:66844] perf: main thread busy 7783 ms, at: $M.boolean_objc_msgSend < $M.boolean_objc_msgSend_instance:246 < UIResponder.becomeFirstResponder < INode.focus:417 < INode.ended0:506 < INode.ended:495 < INode$Paint.touchesEnded:577 < INode$Paint.$cb$touchesEnded$withEvent$ < UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:28:46.484 LabCheck[23495:66844] perf: main thread busy 8509 ms, at: $M.boolean_objc_msgSend < $M.boolean_objc_msgSend_instance:246 < UIResponder.becomeFirstResponder < INode.focus:417 < INode.ended0:506 < INode.ended:495 < INode$Paint.touchesEnded:577 < INode$Paint.$cb$touchesEnded$withEvent$ < UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:28:47.191 LabCheck[23495:66844] perf: main thread busy 9217 ms, at: $M.boolean_objc_msgSend < $M.boolean_objc_msgSend_instance:246 < UIResponder.becomeFirstResponder < INode.focus:417 < INode.ended0:506 < INode.ended:495 < INode$Paint.touchesEnded:577 < INode$Paint.$cb$touchesEnded$withEvent$ < UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:28:47.575 LabCheck[23495:66745] perf: keyboard focus took 9562 ms
+2026-12-22 13:28:47.612 LabCheck[23495:66745] perf: tap redrew nothing in the runtime within 300 ms (Add note: a native control, or nothing to change)
+2026-12-22 13:28:47.612 LabCheck[23495:66745] perf: stall 9637 ms = app code (taps, posts) 9598 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 39 ms
+2026-12-22 13:28:48.200 LabCheck[23495:66745] droid: content frame 0,20 375x387 of 375x667 points
+2026-12-22 13:28:48.204 LabCheck[23495:66745] perf: stall 592 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 2 ms), drawing 0 ms (0 views), other 592 ms
+2026-12-22 13:28:48.949 LabCheck[23495:66844] perf: main thread busy 736 ms, at: $M.objc_msgSend_string < $M.objc_msgSend_string_instance:478 < UITextField.setText < INode.styleField:392 < INode.onInput:345 < Node.setText:59 < TextView.lab$pushText:138 < TextView.setText:151 < TextView.setText:143 < SpannableStringBuilder.changed:18 < SpannableStringBuilder.replace:36 < SpannableStringBuilder.replace:39 < SpannableStringBuilder.replace:4 < EditText.lab$put:48 < EditText.onKeyDown:67 < KeyEvent.dispatch:94 < View.dispatchKeyEvent:723 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < Window.superDispatchKeyEvent:340 < Activity.dispatchKeyEvent:413 < Controller$4.run:74 < Droid.guard:355 < Controller.keys:74 < Controller.pressesBegan:54 < Controller.$cb$pressesBegan$withEvent$
+2026-12-22 13:28:49.658 LabCheck[23495:66844] perf: main thread busy 1453 ms, at: $M.objc_msgSend_string < $M.objc_msgSend_string_instance:478 < UITextField.setText < INode.styleField:392 < INode.onInput:345 < Node.setText:59 < TextView.lab$pushText:138 < TextView.setText:151 < TextView.setText:143 < SpannableStringBuilder.changed:18 < SpannableStringBuilder.replace:36 < SpannableStringBuilder.replace:39 < SpannableStringBuilder.replace:4 < EditText.lab$put:48 < EditText.onKeyDown:67 < KeyEvent.dispatch:94 < View.dispatchKeyEvent:723 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < Window.superDispatchKeyEvent:340 < Activity.dispatchKeyEvent:413 < Controller$4.run:74 < Droid.guard:355 < Controller.keys:74 < Controller.pressesBegan:54 < Controller.$cb$pressesBegan$withEvent$
+2026-12-22 13:28:50.369 LabCheck[23495:66844] perf: main thread busy 2165 ms, at: $M.objc_msgSend_string < $M.objc_msgSend_string_instance:478 < UITextField.setText < INode.styleField:392 < INode.onInput:345 < Node.setText:59 < TextView.lab$pushText:138 < TextView.setText:151 < TextView.setText:143 < SpannableStringBuilder.changed:18 < SpannableStringBuilder.replace:36 < SpannableStringBuilder.replace:39 < SpannableStringBuilder.replace:4 < EditText.lab$put:48 < EditText.onKeyDown:67 < KeyEvent.dispatch:94 < View.dispatchKeyEvent:723 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < Window.superDispatchKeyEvent:340 < Activity.dispatchKeyEvent:413 < Controller$4.run:74 < Droid.guard:355 < Controller.keys:74 < Controller.pressesBegan:54 < Controller.$cb$pressesBegan$withEvent$
+2026-12-22 13:28:51.093 LabCheck[23495:66844] perf: main thread busy 2889 ms, at: $M.objc_msgSend_string < $M.objc_msgSend_string_instance:478 < UITextField.setText < INode.styleField:392 < INode.onInput:345 < Node.setText:59 < TextView.lab$pushText:138 < TextView.setText:151 < TextView.setText:143 < SpannableStringBuilder.changed:18 < SpannableStringBuilder.replace:36 < SpannableStringBuilder.replace:39 < SpannableStringBuilder.replace:4 < EditText.lab$put:48 < EditText.onKeyDown:67 < KeyEvent.dispatch:94 < View.dispatchKeyEvent:723 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < Window.superDispatchKeyEvent:340 < Activity.dispatchKeyEvent:413 < Controller$4.run:74 < Droid.guard:355 < Controller.keys:74 < Controller.pressesBegan:54 < Controller.$cb$pressesBegan$withEvent$
+2026-12-22 13:28:51.804 LabCheck[23495:66844] perf: main thread busy 3596 ms, at: $M.objc_msgSend_string < $M.objc_msgSend_string_instance:478 < UITextField.setText < INode.styleField:392 < INode.onInput:345 < Node.setText:59 < TextView.lab$pushText:138 < TextView.setText:151 < TextView.setText:143 < SpannableStringBuilder.changed:18 < SpannableStringBuilder.replace:36 < SpannableStringBuilder.replace:39 < SpannableStringBuilder.replace:4 < EditText.lab$put:48 < EditText.onKeyDown:67 < KeyEvent.dispatch:94 < View.dispatchKeyEvent:723 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < Window.superDispatchKeyEvent:340 < Activity.dispatchKeyEvent:413 < Controller$4.run:74 < Droid.guard:355 < Controller.keys:74 < Controller.pressesBegan:54 < Controller.$cb$pressesBegan$withEvent$
+2026-12-22 13:28:52.513 LabCheck[23495:66844] perf: main thread busy 4308 ms, at: $M.objc_msgSend_string < $M.objc_msgSend_string_instance:478 < UITextField.setText < INode.styleField:392 < INode.onInput:345 < Node.setText:59 < TextView.lab$pushText:138 < TextView.setText:151 < TextView.setText:143 < SpannableStringBuilder.changed:18 < SpannableStringBuilder.replace:36 < SpannableStringBuilder.replace:39 < SpannableStringBuilder.replace:4 < EditText.lab$put:48 < EditText.onKeyDown:67 < KeyEvent.dispatch:94 < View.dispatchKeyEvent:723 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < ViewGroup.dispatchKeyEvent:190 < Window.superDispatchKeyEvent:340 < Activity.dispatchKeyEvent:413 < Controller$4.run:74 < Droid.guard:355 < Controller.keys:74 < Controller.pressesBegan:54 < Controller.$cb$pressesBegan$withEvent$
+2026-12-22 13:28:53.119 LabCheck[23495:66745] perf: stall 4915 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (6 views), other 4914 ms
+2026-12-22 13:28:53.417 LabCheck[23495:66745] perf: stall 298 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 298 ms
+2026-12-22 13:28:53.700 LabCheck[23495:66745] perf: stall 282 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 282 ms
+2026-12-22 13:29:06.577 LabCheck[23495:66745] perf: stall 108 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 108 ms
+2026-12-22 13:29:29.687 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:29:29.756 LabCheck[23495:66745] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-22 13:29:29.825 LabCheck[23495:66745] perf: stall 135 ms = app code (taps, posts) 120 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 1 ms (11 views), other 13 ms
+2026-12-22 13:29:29.830 LabCheck[23495:66745] perf: tap to frame 140.0 ms (Add note)
+2026-12-22 13:29:30.213 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 135.5 ms, runtime work 794 us avg, 794 us max | so far 14 s drawing, 433 stalls, 60 over 50 ms, longest 2022.3 ms, work max 4200 us
+2026-12-22 13:29:57.840 LabCheck[23495:66745] droid: pause lab.droid.check.NotesActivity (focus off)
+2026-12-22 13:29:57.843 LabCheck[23495:66745] droid: resume lab.droid.check.MainActivity
+2026-12-22 13:29:57.994 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:29:58.282 LabCheck[23495:66745] perf: 10 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 95 us avg, 449 us max | so far 15 s drawing, 440 stalls, 60 over 50 ms, longest 2022.3 ms, work max 4200 us
+2026-12-22 13:30:01.372 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:30:07.523 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:30:07.527 LabCheck[23495:66745] droid: pause lab.droid.check.MainActivity (focus off)
+2026-12-22 13:30:07.534 LabCheck[23495:66745] droid: resume lab.droid.check.GlActivity
+2026-12-22 13:30:07.537 LabCheck[23495:66745] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-22 13:30:07.543 LabCheck[23495:66745] droid: SurfaceView 750x1075 attached, 1 callbacks: surface created
+2026-12-22 13:30:07.551 LabCheck[23495:66745] perf: flat views 60, turned real: children 7, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-22 13:30:07.551 LabCheck[23495:66745] perf: tap to frame 26.0 ms (3D)
+2026-12-22 13:30:07.651 LabCheck[23495:66745] droid: SurfaceView 750x1075 attached, 1 callbacks: surface created
+2026-12-22 13:30:07.700 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:30:08.297 LabCheck[23495:66745] perf: 14 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 27.1 ms, runtime work 105 us avg, 462 us max | so far 16 s drawing, 441 stalls, 60 over 50 ms, longest 2022.3 ms, work max 4200 us
+2026-12-22 13:30:15.670 LabCheck[23495:66745] perf: flat views 60, turned real: children 7, touches 1, fade or turn 0, moving 0, overlap 0, used directly 1
+2026-12-22 13:30:15.803 LabCheck[23495:109373] perf: GL frames shown 1, first one (750x1075)
+2026-12-22 13:30:15.991 LabCheck[23495:109373] frames: display link gave no tick in 100 ms, render threads use their own timer
+2026-12-22 13:30:16.317 LabCheck[23495:66745] perf: 1 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 115.3 ms, runtime work 6462 us avg, 6462 us max | so far 17 s drawing, 444 stalls, 61 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:30:18.049 LabCheck[23495:109373] perf: GL frames shown 10, 4.1 fps since the first (750x1075)
+2026-12-22 13:30:21.323 LabCheck[23495:66745] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 54 us avg, 54 us max | so far 18 s drawing, 445 stalls, 61 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:30:29.218 LabCheck[23495:109373] perf: GL frames shown 100, 7.4 fps since the first (750x1075)
+2026-12-22 13:30:57.188 LabCheck[23495:109373] perf: GL frames shown 1000, 24.1 fps since the first (750x1075)
+2026-12-22 13:31:01.916 LabCheck[23495:66745] droid: pause lab.droid.check.GlActivity (focus off)
+2026-12-22 13:31:01.916 LabCheck[23495:66745] droid: SurfaceView 750x1075 not attached, 1 callbacks: surface not yet
+2026-12-22 13:31:01.919 LabCheck[23495:66745] droid: resume lab.droid.check.MainActivity
+2026-12-22 13:31:02.071 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:31:02.415 LabCheck[23495:66745] perf: 10 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 84 us avg, 459 us max | so far 19 s drawing, 447 stalls, 61 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:31:10.527 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:31:10.534 LabCheck[23495:66745] droid: pause lab.droid.check.MainActivity (focus off)
+2026-12-22 13:31:10.544 LabCheck[23495:66745] droid: resume lab.droid.check.TypingActivity
+2026-12-22 13:31:10.564 LabCheck[23495:66745] perf: flat views 67, turned real: children 8, touches 1, fade or turn 0, moving 0, overlap 0, used directly 1
+2026-12-22 13:31:10.564 LabCheck[23495:66745] perf: tap to frame 35.0 ms (Typing)
+2026-12-22 13:31:10.703 LabCheck[23495:66745] droid: window focus -> android.app.Activity$1
+2026-12-22 13:31:11.444 LabCheck[23495:66745] perf: 10 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 31.1 ms, runtime work 109 us avg, 615 us max | so far 20 s drawing, 451 stalls, 61 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:31:20.390 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:31:20.473 LabCheck[23495:66745] perf: keyboard focus took 69 ms
+2026-12-22 13:31:20.579 LabCheck[23495:66745] droid: content frame 0,20 375x431 of 375x667 points
+2026-12-22 13:31:20.695 LabCheck[23495:66745] perf: tap redrew nothing in the runtime within 300 ms (Open terminal: a native control, or nothing to change)
+2026-12-22 13:31:38.761 LabCheck[23495:66844] perf: main thread busy 773 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:31:43.878 LabCheck[23495:66844] perf: main thread busy 2761 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:113
+2026-12-22 13:31:44.947 LabCheck[23495:66745] perf: 3 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 43.9 ms, runtime work 95 us avg, 108 us max | so far 21 s drawing, 461 stalls, 66 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:31:56.586 LabCheck[23495:66745] perf: touch on android.widget.Button, which has no touch handler
+2026-12-22 13:31:56.643 LabCheck[23495:66745] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-22 13:31:56.708 LabCheck[23495:66745] perf: keyboard focus took 63 ms
+2026-12-22 13:31:56.897 LabCheck[23495:66745] perf: tap redrew nothing in the runtime within 300 ms (Open search: a native control, or nothing to change)
+2026-12-22 13:31:57.064 LabCheck[23495:66745] droid: content frame 0,20 375x431 of 375x667 points
+2026-12-22 13:32:01.072 LabCheck[23495:66745] perf: 1 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 64.3 ms, runtime work 264 us avg, 264 us max | so far 22 s drawing, 468 stalls, 70 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:32:04.078 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.0 ms, runtime work 243 us avg, 243 us max | so far 23 s drawing, 469 stalls, 70 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:32:06.081 LabCheck[23495:66745] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.0 ms, runtime work 240 us avg, 240 us max | so far 24 s drawing, 470 stalls, 70 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:32:10.085 LabCheck[23495:66745] perf: 2 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 32.4 ms, runtime work 379 us avg, 520 us max | so far 25 s drawing, 472 stalls, 70 over 50 ms, longest 2022.3 ms, work max 6462 us
+2026-12-22 13:32:11.751 LabCheck[23495:66745] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-22 13:32:12.259 LabCheck[23495:66745] perf: 1 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 329.3 ms, runtime work 240 us avg, 240 us max | so far 26 s drawing, 474 stalls, 72 over 50 ms, longest 2022.3 ms, work max 6462 us
