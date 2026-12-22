@@ -70,6 +70,16 @@ public final class Droid {
      *  app this size). */
     static void dumpLater() {
         if (System.getenv("LAB_THREADS") == null && !new java.io.File(be.bundleDir(), "lab-threads.txt").isFile()) return;
+        // what Unity's C# looks up in java.util.Locale by reflection (Capybara, Dec 22: toLanguageTag "not found")
+        try {
+            StringBuilder sb = new StringBuilder("droid-check: Locale methods:");
+            for (java.lang.reflect.Method m : java.util.Locale.class.getDeclaredMethods()) {
+                String n = m.getName(); if (n.contains("Tag") || n.equals("getScript")) sb.append(' ').append(n);
+            }
+            sb.append(" | of ").append(java.util.Locale.class.getDeclaredMethods().length).append(" | ");
+            try { sb.append("toLanguageTag() = ").append(java.util.Locale.getDefault().toLanguageTag()); } catch (Throwable x) { sb.append("toLanguageTag() threw ").append(x); }
+            log(sb.toString());
+        } catch (Throwable x) { log("droid-check: Locale reflection threw " + x); }
         Thread t = new Thread(new Runnable() { public void run() {
             for (int s : new int[] { 20, 30 }) {
                 try { Thread.sleep(s * 1000L); } catch (InterruptedException e) { return; }

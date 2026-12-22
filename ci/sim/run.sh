@@ -199,7 +199,15 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
       line="${line%$'\r'}"; cmd="${line%% *}"; arg="${line#"$cmd"}"; arg="${arg# }"
       read -r a b c d <<< "$arg"
       case "$cmd" in
-        tap) RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID";;
+        tap) RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"
+          # AXe can switch between upright and sideways points for a sideways game during a run (Capybara, Dec 22:
+          # measured 402x874, then "outside the 874x402 screen"): take the size it names and try once more
+          o=$(tail -1 "$OUT/input.log" | sed -nE 's/.*outside the ([0-9]+)x([0-9]+) screen.*/\1 \2/p')
+          if [ -n "$o" ]; then read -r OW OH <<< "$o"; NR=$ROT
+            if [ "$OW" -gt "$OH" ] && [ $ROT = 1 ]; then NR=0; elif [ "$OW" -lt "$OH" ] && [ $ROT = 0 ] && [ "$SW" -gt "$SH" ]; then NR=1; fi
+            if [ $NR != $ROT ]; then ROT=$NR; SF=$((SF-1)); echo "  (the screen is now ${OW}x${OH} points: taps from here on go that way)" >> "$OUT/sim.md"
+              RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"; fi
+          fi;;
         swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(X "$a" "$b")" --start-y "$(Y "$a" "$b")" \
                  --end-x "$(X "$c" "$d")" --end-y "$(Y "$c" "$d")" --duration 0.2 --udid "$UDID";;
         hold) RUN "hold $a $b ${c:-0.3}s" axe touch -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --down --up --delay "${c:-0.3}" --udid "$UDID";;   # touch down, wait, up (for buttons that miss quick taps)
