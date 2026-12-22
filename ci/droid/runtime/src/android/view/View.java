@@ -138,9 +138,10 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public View(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         mContext = context;
         Attrs at = Attrs.of(attrs);
+        if (at != null) at = at.forView(this);   // not another view's default style (made from the same element's attributes)
         if (defStyleAttr != 0 || defStyleRes != 0) {
             String ds = Attrs.defStyle(context, defStyleAttr, defStyleRes);
-            if (ds != null) { if (at != null) at.addDefaults(ds); else at = lab$defAttrs = Attrs.ofStyle(ds); }
+            if (ds != null) { if (at != null) at.addDefaults(ds, this); else at = lab$defAttrs = Attrs.ofStyle(ds); }
         }
         if (at != null) lab$apply(at);
     }
