@@ -524,7 +524,7 @@ P
   LXLIBS=""; SIMARCH=x86_64-simulator; SIMLX=""; [ "$(uname -m)" = arm64 ] && SIMARCH=arm64-simulator
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
     if LX_JAR="$W/app.jar" "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so 2>&1 | tail -3 | tee -a "$MD"; then
-      LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
+      LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; if [ -f "$W/lx/frameworks.xml" ]; then LXFW=$(tr -d '\n' < "$W/lx/frameworks.xml"); echo "Vulkan 1.2 on MoltenVK" > "$B/res/droid/lab-vulkan.txt"; cp "$W/lx/MoltenVK-LICENSE.txt" "$B/res/droid/" 2>/dev/null || true; fi; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
       if [ "$SIMARCH" = arm64-simulator ]; then SIMLX=1; else say "native libraries: in the iPhone build only (this Mac's Simulator is Intel)"; fi
     else say "native libraries: translation failed, the app is built without them"; fi
   fi
@@ -570,7 +570,7 @@ P
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
     <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>MediaPlayer</framework>
-    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>$ADSFW
+    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>$ADSFW${LXFW:-}
   </frameworks>
   <weakFrameworks><framework>PhotosUI</framework><framework>AuthenticationServices</framework>$ADSWEAK</weakFrameworks>
   <libs><lib>sqlite3</lib><!--lx-->$ADSLIBS</libs>
