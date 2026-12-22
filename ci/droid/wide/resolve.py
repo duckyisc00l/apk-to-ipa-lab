@@ -185,15 +185,35 @@ def main():
             continue
         rows.append((name, src))
     ok, bad = [], []
-    for name, src in rows:
+
+    def one(row):
+        name, src = row
+        t0 = time.time()
         try:
             u = resolve(src)
             if not u.startswith("https://"):
                 raise RuntimeError(f"not an https link: {u}")
-            ok.append({"name": name, "src": src, "url": u})
+            r = ("ok", {"name": name, "src": src, "url": u})
         except Exception as e:  # noqa: BLE001 - one app's failure is a result, not a stop
-            bad.append({"name": name, "src": src, "why": str(e)[:300]})
+            r = ("bad", {"name": name, "src": src, "why": str(e)[:300]})
+        print(f"resolve: {name} {r[0]} in {time.time() - t0:.0f} s", file=sys.stderr, flush=True)
+        return r
+
+    # a few at a time (one by one took 21 minutes for 206 apps, Dec 21, and longer when F-Droid's API was slow);
+    # the results keep the list's order. Itch.io and IzzyOnDroid lookups share state, so they stay one by one.
+    import concurrent.futures
+    par = [r for r in rows if r[1].split(":", 1)[0] in ("fdroid", "gh", "url", "page")]
+    seq = [r for r in rows if r not in par]
+    done = {}
+    with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("RESOLVE_THREADS", "6"))) as ex:
+        for row, r in zip(par, ex.map(one, par)):
+            done[row] = r
+    for row in seq:
+        done[row] = one(row)
         time.sleep(0.3)
+    for row in rows:
+        kind, item = done[row]
+        (ok if kind == "ok" else bad).append(item)
     json.dump({"ok": ok, "bad": bad}, open(out, "w"), indent=1)
     L = [f"# Wide survey: {len(ok)} of {len(rows)} apps found", ""]
     if bad:
