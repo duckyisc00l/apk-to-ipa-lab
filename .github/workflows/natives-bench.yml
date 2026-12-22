@@ -1,0 +1,80 @@
+name: natives-bench
+# The app's own native code (Unity, Unreal and other engines) running on an arm64 Linux machine: no Mac, a few minutes
+# a round. The same .so files, the same Java runtime and the same NDK and JNI shim as the iPhone app; Linux's libc and a
+# processor-drawn OpenGL ES stand in for iPhone's (ci/natives/bench). Faults between a game and the runtime (missing
+# Java methods, start-up order, window and input handling, files) show here first; graphics speed, Apple's Metal and
+# what MobiVM leaves out only show in the Simulator (natives-batch). Results: branch r-bench-NAME.
+on:
+  workflow_dispatch:
+    inputs:
+      apps: { description: "one app per line, or separated by ';': NAME URL (as natives-batch takes them)", required: true }
+      steps: { default: "", description: "bench steps for all apps, separated by ';' (blank: from ci/droid/steps/NAME.txt or ci/sim/steps/NAME.txt)" }
+permissions:
+  contents: write
+concurrency: { group: "natives-bench-${{ github.ref }}-${{ inputs.apps }}", cancel-in-progress: true }
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { apps: "${{ steps.p.outputs.apps }}" }
+    steps:
+      - id: p
+        env: { APPS: "${{ inputs.apps }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          out = []
+          for line in re.split(r"[;\n]", os.environ["APPS"]):
+              f = line.split()
+              if len(f) >= 2 and re.fullmatch(r"[A-Za-z0-9_-]+", f[0]): out.append({"name": f[0], "apk": f[1]})
+          print("apps=" + json.dumps(out))
+          PY
+  bench:
+    name: bench ${{ matrix.app.name }}
+    needs: plan
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { app: "${{ fromJSON(needs.plan.outputs.apps) }}" }
+    env: { NAME: "${{ matrix.app.name }}", APK_IN: "${{ matrix.app.apk }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: Get the APK
+        run: |
+          mkdir -p in
+          case "$APK_IN" in
+            http*) curl -sSfL --retry 3 -o in/app.apk "$APK_IN" ;;
+            fdroid:*|izzy:*|gh:*|itch:*|page:*|special:*)
+              U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$APK_IN")
+              case "$U" in https://*) curl -sSfL --retry 3 -o in/app.apk "$U" ;; *) echo "not an https link: $U"; exit 1 ;; esac ;;
+            */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
+          esac; ls -la in
+      - name: Software OpenGL ES
+        run: |
+          (sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1) > /dev/null 2>&1
+          pip install --quiet --break-system-packages cairosvg pillow || true
+      - name: Decode, convert resources, recover the Java
+        env: { PREP_BENCH: "1" }
+        run: ci/droid/build.sh in/app.apk "$NAME" out prep
+      - name: Run it
+        env: { STEPS: "${{ inputs.steps }}", BENCH_LIMIT: "420" }
+        run: |
+          S=/tmp/steps.txt
+          if [ -n "$STEPS" ]; then echo "$STEPS" | tr ';' '\n' > $S
+          elif [ -f "ci/droid/steps/$NAME.txt" ]; then cp "ci/droid/steps/$NAME.txt" $S
+          elif [ -f "ci/sim/steps/$NAME.txt" ]; then python3 ci/natives/bench/steps.py "ci/sim/steps/$NAME.txt" $S
+          else printf 'wait 8000\nshot 00-early\nwait 15000\nshot 01-later\ntapxy 50%% 50%%\nwait 5000\nshot 02-after-tap\nwait 10000\nshot 99-end\n' > $S; fi
+          cat $S; LIBGL_ALWAYS_SOFTWARE=1 ci/droid/build.sh in/app.apk "$NAME" out headless $S || true
+          grep -aE '^(lx|bench|E/|F/|D/Unity|I/Unity|droid-crash|droid-missing)' out/headless-console.log | head -120 || true
+      - name: Publish to branch r-bench-${{ matrix.app.name }}
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp out/*.md out/*.log out/hang-*.txt out/threads-*.txt /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true; rm -rf /tmp/r/headless/data
+          find /tmp/r -size +20M -delete; cat out/headless/headless.md 2>/dev/null | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+          cd /tmp/r && git init -q && git checkout -q --orphan r-bench-$NAME && git add -A
+          git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "native bench $NAME ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-bench-$NAME
