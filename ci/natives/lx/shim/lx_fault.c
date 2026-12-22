@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include <unistd.h>
 #include <dlfcn.h>
+#include <pthread.h>
 
 struct lx_lib { const char *name; long ninits; void (**inits)(int, char **, char **); long nexps; void *exps; char *text; char *data; };
 extern struct { long n; struct lx_lib *lib[]; } __lx_libs __asm__("___lx_libs");
@@ -40,6 +41,21 @@ static void where(const char *what, uintptr_t a) {
     else snprintf(b, sizeof b, "lx:   %s 0x%lx (not translated code)\n", what, (unsigned long)a);
   }
   say(b);
+}
+
+// a thread's calls, read from the frame-pointer chain (translated Android code and Apple's keep one): for a wait that
+// never ends, which a thread sample can't name because the translated code has no symbols (Unity, Dec 22)
+void lx_backtrace(const char *why) {
+  char b[160]; snprintf(b, sizeof b, "lx: %s; thread %p calls:\n", why, (void *)pthread_self()); say(b);
+  uintptr_t lo = (uintptr_t)pthread_get_stackaddr_np(pthread_self()) - pthread_get_stacksize_np(pthread_self());
+  uintptr_t hi = (uintptr_t)pthread_get_stackaddr_np(pthread_self());
+  uintptr_t fp = (uintptr_t)__builtin_frame_address(0);
+  for (int i = 0; i < 24 && fp >= lo && fp + 16 <= hi && !(fp & 7); i++) {
+    uintptr_t next = ((uintptr_t *)fp)[0], lr = ((uintptr_t *)fp)[1] & 0x0000000fffffffffULL;
+    if (lr) where("at", lr);
+    if (next <= fp) break;
+    fp = next;
+  }
 }
 
 static struct sigaction prev[32];

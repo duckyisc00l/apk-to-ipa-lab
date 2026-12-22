@@ -75,7 +75,20 @@ LXS(int, pthread_cond_init, struct lx_cond *x, const struct lx_condattr *a) { (v
 LXS(int, pthread_cond_destroy, struct lx_cond *x) { pthread_cond_t *c = atomic_exchange(cslot(x), NULL); if (c) { pthread_cond_destroy(c); free(c); } return 0; }
 LXS(int, pthread_cond_signal, struct lx_cond *x) { return err(pthread_cond_signal(cnd(x))); }
 LXS(int, pthread_cond_broadcast, struct lx_cond *x) { return err(pthread_cond_broadcast(cnd(x))); }
-LXS(int, pthread_cond_wait, struct lx_cond *x, struct lx_mutex *m) { return err(pthread_cond_wait(cnd(x), mtx(m))); }
+// a wait over 10 s is told once for each place that waits, with its calls (a game that stops starting shows where);
+// the wait then returns as a spurious wake-up, which POSIX allows: the caller checks its condition and waits again
+void lx_backtrace(const char *why);
+LXS(int, pthread_cond_wait, struct lx_cond *x, struct lx_mutex *m) {
+  struct timespec rel = { 10, 0 };
+  int r = pthread_cond_timedwait_relative_np(cnd(x), mtx(m), &rel);
+  if (r == ETIMEDOUT) {
+    static uintptr_t told[64]; static int nt; uintptr_t at = (uintptr_t)__builtin_return_address(0); int seen = 0;
+    for (int i = 0; i < nt; i++) if (told[i] == at) seen = 1;
+    if (!seen && nt < 64) { told[nt++] = at; lx_backtrace("a condition wait has lasted 10 s"); }
+    return 0;
+  }
+  return err(r);
+}
 static int timedwait_rel(struct lx_cond *x, struct lx_mutex *m, const struct timespec *t, int monotonic) {
   struct timespec now, rel;
   clock_gettime(monotonic ? CLOCK_MONOTONIC : CLOCK_REALTIME, &now);
