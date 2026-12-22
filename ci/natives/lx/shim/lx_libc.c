@@ -54,6 +54,12 @@ LXS(int *, __errno, void) {
   return &e_slot;
 }
 #define FAILS(r) do { if ((r) == -1) lx_set_errno(); } while (0)
+// the first files the translated code fails to open, so a game that stops starting shows what it looked for
+void lx_open_miss(const char *p, int e) {
+  static atomic_int n; if (!p || atomic_fetch_add(&n, 1) >= 40) return;
+  fprintf(stderr, "lx: open %s: %s\n", p, strerror(e));
+}
+#define OPENFAIL(fd, p) do { if ((fd) == -1) { int e_ = errno; lx_open_miss(p, e_); errno = e_; lx_set_errno(); } } while (0)
 #define W(ret, name, params, args) ret lxs_##name params { ret r = name args; FAILS(r); return r; }
 #define pread64 pread
 #define pwrite64 pwrite
@@ -84,11 +90,11 @@ static int oflags_back(int d) {
   if (d & O_NONBLOCK) f |= 0x800; if (d & O_APPEND) f |= 0x400; if (d & O_CREAT) f |= 0x40;
   if (d & O_TRUNC) f |= 0x200;    if (d & O_EXCL) f |= 0x80;     return f;
 }
-int lxv_open(uint64_t *r, struct lx_va *ap) { (void)ap; char b[1024]; int fd = open(lx_path((const char *)r[0], b, sizeof b), oflags((int)r[1]), (int)r[2]); FAILS(fd); return fd; }
+int lxv_open(uint64_t *r, struct lx_va *ap) { (void)ap; char b[1024]; int fd = open(lx_path((const char *)r[0], b, sizeof b), oflags((int)r[1]), (int)r[2]); OPENFAIL(fd, (const char *)r[0]); return fd; }
 int lxv_openat(uint64_t *r, struct lx_va *ap) {
   (void)ap; int dfd = (int)r[0] == -100 ? AT_FDCWD : (int)r[0];
-  char b[1024]; int fd = openat(dfd, lx_path((const char *)r[1], b, sizeof b), oflags((int)r[2]), (int)r[3]); FAILS(fd); return fd; }
-LXS(int, __open_2, const char *p, int f) { char b[1024]; int fd = open(lx_path(p, b, sizeof b), oflags(f)); FAILS(fd); return fd; }
+  char b[1024]; int fd = openat(dfd, lx_path((const char *)r[1], b, sizeof b), oflags((int)r[2]), (int)r[3]); OPENFAIL(fd, (const char *)r[1]); return fd; }
+LXS(int, __open_2, const char *p, int f) { char b[1024]; int fd = open(lx_path(p, b, sizeof b), oflags(f)); OPENFAIL(fd, p); return fd; }
 LXS(int, __openat_2, int dfd, const char *p, int f) { char b[1024]; int fd = openat(dfd == -100 ? AT_FDCWD : dfd, lx_path(p, b, sizeof b), oflags(f)); FAILS(fd); return fd; }
 LXS(int, creat, const char *p, mode_t m) { int fd = creat(p, m); FAILS(fd); return fd; }
 int lxv_fcntl(uint64_t *r, struct lx_va *ap) {

@@ -63,7 +63,7 @@ LXS(void *, dlsym, void *h, const char *n) {
   if (h && h != (void *)&__lx_libs && h != (void *)-1L) p = lib_sym(h, n);
   else { for (long i = 0; i < __lx_libs.n && !p; i++) p = lib_sym(__lx_libs.lib[i], n); }
   if (!p) p = lx_shim_sym(n);
-  if (!p) dl_err = "symbol not found";
+  if (!p) { dl_err = "symbol not found"; static int said; if (said++ < 24) fprintf(stderr, "lx: dlsym %s: not found\n", n ? n : "?"); }
   return p;
 }
 LXS(void *, dlvsym, void *h, const char *n, const char *v) { (void)v; return lxs_dlsym(h, n); }
