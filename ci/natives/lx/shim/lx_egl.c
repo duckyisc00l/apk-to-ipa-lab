@@ -255,11 +255,24 @@ static void drop_buffers(struct surf *s) {
   if (s->ds) glDeleteRenderbuffers_get()(1, &s->ds);
   s->fbo = s->color = s->ds = 0;
 }
+// a window's layer feeds one renderbuffer at a time: before a surface's buffers are made again on another context, or
+// the surface goes, its old ones are deleted on the context that owns them (Beltz, Unity 2022, Dec 22: a second
+// context's renderbufferStorage:fromDrawable failed, and the screen stayed black)
+static void release_buffers(struct surf *s) {
+  if (!s->eagl || !s->fbo) return;
+  if (cur_ctx && cur_ctx->eagl == s->eagl) { drop_buffers(s); return; }
+  id_ cls = (id_)objc_getClass("EAGLContext");
+  id_ prev = MSG(id_, id_, SEL)(cls, SEL_("currentContext"));
+  if (MSG(char, id_, SEL, id_)(cls, SEL_("setCurrentContext:"), s->eagl)) drop_buffers(s);
+  else s->fbo = s->color = s->ds = 0;
+  MSG(char, id_, SEL, id_)(cls, SEL_("setCurrentContext:"), prev);
+}
 LXS(unsigned, eglDestroySurface, void *d, struct surf *s) {
   (void)d; if (!s) return ERR(EGL_BAD_SURFACE, 0);
   if (cur_draw == s) cur_draw = NULL;
   if (cur_read == s) cur_read = NULL;
-  if (s->eagl && cur_ctx && cur_ctx->eagl == s->eagl) drop_buffers(s);
+  release_buffers(s);
+  if (s->eagl) MSG(void, id_, SEL)(s->eagl, SEL_("release"));
   if (s->win) lxs_ANativeWindow_release(s->win);
   free(s); return OK(1);
 }
@@ -291,7 +304,11 @@ static int storage(struct surf *s) {   // colour from the layer (or a plain rend
   return 1;
 }
 static int attach(struct surf *s) {
-  if (s->eagl != cur_ctx->eagl) { s->eagl = cur_ctx->eagl; s->fbo = 0; }
+  if (s->eagl != cur_ctx->eagl) {
+    release_buffers(s);
+    if (s->eagl) MSG(void, id_, SEL)(s->eagl, SEL_("release"));
+    s->eagl = MSG(id_, id_, SEL)(cur_ctx->eagl, SEL_("retain")); s->fbo = 0;
+  }
   int fresh = 0;
   if (!s->fbo) {
     glGenFramebuffers_get()(1, &s->fbo); glGenRenderbuffers_get()(1, &s->color);

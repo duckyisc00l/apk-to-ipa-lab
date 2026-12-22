@@ -28,6 +28,9 @@ public final class Display {
     public int getRotation() { return Droid.be.isLandscape() ? Surface.ROTATION_90 : Surface.ROTATION_0; }
     @Deprecated public int getOrientation() { return getRotation(); }
     public float getRefreshRate() { return Droid.be.refreshRate(); }
+    /** frame pacing (Swappy, Unity 2022+): no offset from the screen's refresh, and the frame must be ready one refresh ahead */
+    public long getAppVsyncOffsetNanos() { return 0; }
+    public long getPresentationDeadlineNanos() { return (long) (1e9 / Math.max(1f, getRefreshRate())); }
     public float[] getSupportedRefreshRates() { float r = Droid.be.refreshRate(); return r > 60 ? new float[] { 60, r } : new float[] { r }; }
     public Mode getMode() { return new Mode(); }
     public Mode[] getSupportedModes() { return new Mode[] { new Mode() }; }
