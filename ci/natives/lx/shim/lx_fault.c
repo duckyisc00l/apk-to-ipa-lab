@@ -56,6 +56,15 @@ void lx_backtrace(const char *why) {
     if (next <= fp) break;
     fp = next;
   }
+  // code built without frame pointers breaks that chain: also name the return addresses into translated code that sit
+  // on the stack (a word whose instruction before it is a call), nearest first
+  uintptr_t sp = (uintptr_t)__builtin_frame_address(0); int shown = 0;
+  for (uintptr_t p = sp; p + 8 <= hi && p < sp + 16384 && shown < 24; p += 8) {
+    uintptr_t v = *(uintptr_t *)p & 0x0000000fffffffffULL;
+    if ((v & 3) || !lib_at(v)) continue;
+    uint32_t insn = *(uint32_t *)(v - 4);
+    if ((insn & 0xFC000000u) == 0x94000000u || (insn & 0xFFFFFC1Fu) == 0xD63F0000u) { where("stack", v); shown++; }
+  }
 }
 
 static struct sigaction prev[32];
