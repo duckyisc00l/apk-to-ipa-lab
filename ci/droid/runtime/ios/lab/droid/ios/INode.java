@@ -20,7 +20,7 @@ final class INode extends Node {
     INode(IosBackend be, String kind, View owner) {
         super(kind, owner);
         this.be = be;
-        if (isScroll()) { Scroll s = new Scroll(this); view = s; content = s; } else { view = new Paint(this); content = view; }
+        if (isScroll()) { Scroll s = new Scroll(this); view = s; content = s; } else { view = Ext.isKeyboard() ? new KPaint(this) : new Paint(this); content = view; }
         if (!FLAT) setupView();   // flat views: set up only when the node first goes on screen as a view of its own
         if (kind.equals("web")) web = new IWeb(be, real());   // a WKWebView fills the view: always a view of its own
         // a text box is painted like a label until it is first tapped; only then does it get UIKit's text field.
@@ -513,8 +513,30 @@ final class INode extends Node {
         if (v != progress) { progress = v; onLook(); if (onChange != null) be.guard(onChange); }
     }
 
+    /** a keyboard extension's painted view: it draws itself into a picture and hands the layer that picture, instead of
+     *  UIKit's drawRect backing store, whose drawing never reached the keyboard on screen (only colours did: Dec 21) */
+    static final class KPaint extends Paint {
+        KPaint(INode n) { super(n); }
+        private static int shown;
+        @org.robovm.objc.annotation.Method(selector = "displayLayer:")
+        public void lab$displayLayer(org.robovm.apple.coreanimation.CALayer l) {
+            try {
+                final CGRect b = getBounds();
+                if (b.getWidth() <= 0 || b.getHeight() <= 0) { l.setContents(null); return; }
+                UIGraphicsImageRendererFormat f = UIGraphicsImageRendererFormat.preferredFormat();
+                f.setScale(UIScreen.getMainScreen().getScale()); f.setOpaque(false);
+                UIImage img = new UIGraphicsImageRenderer(b.getSize(), f).toImage(new VoidBlock1<UIGraphicsImageRendererContext>() {
+                    public void invoke(UIGraphicsImageRendererContext c) { draw(b); }
+                });
+                CGImage cg = img == null ? null : img.getCGImage();
+                l.setContentsScale(f.getScale());
+                l.setContents(cg == null ? null : org.robovm.objc.ObjCObject.toObjCObject(NSObject.class, cg.getHandle(), 0));
+                if (shown++ < 3) Droid.log("droid: keyboard view drawn into a picture " + (int) b.getWidth() + "x" + (int) b.getHeight());
+            } catch (Throwable t) { Droid.report("keyboard view picture", t); }
+        }
+    }
     /** the painted view */
-    static final class Paint extends UIView {
+    static class Paint extends UIView {
         final INode n;
         Paint(INode n) { super(new CGRect(0, 0, 1, 1)); this.n = n; }
         @Override public void draw(CGRect rect) {

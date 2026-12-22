@@ -13,9 +13,9 @@ import org.robovm.apple.uikit.*;
 /** android.graphics.Canvas onto Core Graphics. The context is scaled so all coordinates are Android pixels. */
 final class CgCanvas implements NCanvas {
     private final CGContext g; private final float d;
-    /** a keyboard extension draws text and images with Core Graphics and CoreText alone: UIKit's own drawing (through
-     *  UIGraphicsPushContext) put nothing on its screen, while the same calls drew in the app (Simple Keyboard, Dec 21) */
-    static final boolean CG_ONLY = Ext.isKeyboard();
+    /** text and images with Core Graphics and CoreText alone, not UIKit's drawing: off (tried for the keyboard extension's
+     *  blank keys, Dec 21, which turned out to be its drawRect backing stores not reaching the screen: KPaint) */
+    static final boolean CG_ONLY = false;
     private final float[] alphaStack = new float[64]; private int depth; private float alpha = 1;
 
     CgCanvas(CGContext g, float density) { this.g = g; this.d = density; g.scaleCTM(1 / density, 1 / density); }
