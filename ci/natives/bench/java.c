@@ -50,3 +50,5 @@ JNIEXPORT void JNICALL Java_lab_natives_Lx_fbo0(JNIEnv *e, jclass c, jint fbo) {
 JNIEXPORT jlong JNICALL Java_lab_natives_Lx_frames0(JNIEnv *e, jclass c) { (void)e; (void)c; return 0; }
 extern char bench_dead[];
 J(jstring, dead0) { return bench_dead[0] ? (*e)->NewStringUTF(e, bench_dead) : NULL; }
+void bench_threads(const char *why);
+J(void, threads0, jstring why) { const char *w = (*e)->GetStringUTFChars(e, why, NULL); bench_threads(w); (*e)->ReleaseStringUTFChars(e, why, w); }

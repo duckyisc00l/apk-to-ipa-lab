@@ -12,8 +12,8 @@ has() { printf '%s\n' "$C" | grep -qx "$1"; }
 TAG="$RUN-$(date +%s)"; T0=$(date +%s); asked=0; dropped=0; waited=0
 ask() {   # one more Mac request, the next kind in turn
   local k="${KINDS[$(( asked % ${#KINDS[@]} ))]}"; asked=$((asked + 1))
-  gh workflow run mac-helper.yml -R "$R" --ref "${GITHUB_REF_NAME:-main}" -f run="$RUN" -f apps="$APPS" -f wait="$WAIT" -f runner="$k" -f tag="$TAG-$asked" 2>&1 | grep -iE 'error|HTTP' \
-    && note "couldn't ask for a $k Mac" || note "asked for a $k Mac (request $asked)"
+  local o; if o=$(gh workflow run mac-helper.yml -R "$R" --ref "${GITHUB_REF_NAME:-main}" -f run="$RUN" -f apps="$APPS" -f wait="$WAIT" -f runner="$k" -f tag="$TAG-$asked" 2>&1); then note "asked for a $k Mac (request $asked)"
+  else note "couldn't ask for a $k Mac: $(echo "$o" | tail -1)"; fi
 }
 mine() { gh api "repos/$R/actions/workflows/mac-helper.yml/runs?per_page=30" --jq ".workflow_runs[]|select(.display_title|contains(\"$TAG-\"))|\"\(.id) \(.status) \(.conclusion) \(.display_title)\"" 2>/dev/null; }
 quit() { mine | awk '$2!="completed" {print $1}' | while read -r id; do gh api -X POST "repos/$R/actions/runs/$id/cancel" > /dev/null 2>&1; done; }

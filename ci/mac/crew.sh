@@ -24,6 +24,7 @@ check() {   # one app: download, run, publish
   mkdir -p "$D/app" && ditto -x -k "$D/dl/$N.app.zip" "$D/app" 2>/dev/null || unzip -q "$D/dl/$N.app.zip" -d "$D/app"
   local A; A=$(find "$D/app" -maxdepth 2 -name '*.app' -type d | head -1); rm -f "$D/dl/$N.app.zip"
   local S="no Simulator app" ST AX
+  if [ -n "$A" ] && [ ! -f "$A/Info.plist" ]; then S="the Simulator app is empty (its Linux build failed)"; A=""; mkdir -p "$D/sim"; echo "SUMMARY: FAIL. $S" > "$D/sim/sim.md"; fi
   if [ -n "$A" ]; then
     ST=ci/sim/steps/$N.txt; [ -f "$ST" ] || ST=""
     AX=""; [ -n "$ST" ] && AX=$(grep -m1 -oE '^# axe: v[0-9.]+' "$ST" | cut -d' ' -f3)

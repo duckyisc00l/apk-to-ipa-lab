@@ -24,6 +24,7 @@ public final class NativeBench {
     private static native long read0(long w, int[] size, int[] out);
     private static native void run0(long job);
     private static native String dead0();
+    private static native void threads0(String why);
     private static String dead;
     /** why the app's native code stopped (a crash, abort() or exit()), or null while it runs */
     static String dead() { if (on && dead == null) { dead = dead0(); if (dead != null) be.log("droid-crash: native code stopped: " + dead); } return dead; }
@@ -116,6 +117,15 @@ public final class NativeBench {
         }
         return b.length() == 0 ? "native frames: none (no window was asked for)\n" : b.toString();
     }
+    private static long frames = -1;
+    /** after each screenshot: when native code has drawn nothing since the last one, the console gets every thread's place in the app's libraries (three times at most) */
+    static void stuck() {
+        if (!on || dead() != null || dumps >= 3) return;
+        long n = 0; for (Long q : new ArrayList<Long>(layers.values())) { int[] size = new int[2]; n += read0(q, size, null); }
+        if (n == frames) { dumps++; threads0("no new frame since the last screenshot (" + n + " so far)"); }
+        frames = n;
+    }
+    private static int dumps;
 
     /** called by native threads: run a job on the app's main thread */
     @SuppressWarnings("unused") private static void post(final long job, long unused) { be.post(new Runnable() { public void run() { run0(job); } }, 0); }

@@ -291,7 +291,7 @@ headless() {
   if [ "$(uname)-$(uname -m)" = Linux-aarch64 ] && ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
     if "$ROOT/ci/natives/bench/build.sh" "$W/bench" > "$OUT/bench-build.log" 2>&1; then
       mkdir -p "$W/bb"; ln -sfn "$W/bundle" "$W/bb/droid"; cp "$HERE/runtime/fonts/"*.ttf "$W/bb/"
-      export BENCH_BUNDLE="$W/bb"; NBP="$W/bench/libbenchtls.so"; NB="-Dlab.bench.so=$W/bench/libbench.so -Dlab.bench.libs=$W/dec/lib/arm64-v8a"
+      export BENCH_BUNDLE="$W/bb"; NBP="$W/bench/libbenchtls.so"; NB="-Dlab.bench.so=$W/bench/libbench.so -Dlab.bench.libs=$W/dec/lib/arm64-v8a -Djava.system.class.loader=lab.droid.headless.BenchLoader"
     else say "the app's native code isn't run here: the bench didn't compile"; tail -20 "$OUT/bench-build.log" | tee -a "$MD"; fi
   fi
   ( sleep 200; p=$(pgrep -f "lab.droid.headless.Main $W/bundle" | head -1); [ -n "$p" ] && timeout 30 jcmd "$p" Thread.print > "$OUT/threads-at-200s.txt" 2>&1; [ -n "$p" ] && timeout 20 jcmd "$p" GC.heap_info >> "$OUT/threads-at-200s.txt" 2>&1 ) &
@@ -666,6 +666,8 @@ X
       find "$RVMCACHE" -type f -mmin -4 -delete 2>/dev/null ) &
     local w=$!; wait "$p"; local r=$?; kill "$w" "$pg" 2>/dev/null; wait "$w" "$pg" 2>/dev/null; return $r
   }
+  # without a Mac, a class newer than the SDK stubs here (iOS 16.5) stops the link: name it in the stubs and link again
+  newer() { [ "$(uname)" = Linux ] && grep -q 'undefined symbol: _\?OBJC_CLASS_' "$2" && python3 -I "$ROOT/ci/nomac/newer.py" "$(xcrun -sdk "$1" --show-sdk-path)" "$2" | tee -a "$MD"; return ${PIPESTATUS[0]}; }
   set +e
   t0=$(date +%s)
   sed "s|<!--lx-->|${SIMLX:+$LXLIBS}|" robovm.xml > robovm-sim.xml; sed "s|<!--lx-->|$LXLIBS|" robovm.xml > robovm-ipa.xml
@@ -684,7 +686,9 @@ X
   LP0="${LIBRARY_PATH:-}"; [ -n "$ADSLP_SIM" ] && export LIBRARY_PATH="$ADSLP_SIM${LP0:+:$LP0}"
   python3 -I "$HERE/keepclasses.py" before "$RVMCACHE" "$SIMARCH" classes "$AJAR" | tee -a "$MD" || true
   rvm_timed sim "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
-  rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
+  rc=$?
+  if [ $rc != 0 ] && newer iphonesimulator "$OUT/robovm-sim.log"; then rvm_timed sim "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1; rc=$?; fi
+  say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   [ $rc = 0 ] && ! grep -q "^Usage: robovm" "$OUT/robovm-sim.log" && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" "$SIMARCH" classes "$AJAR"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
@@ -711,7 +715,9 @@ X
   [ -n "$ADSLP_IPA" ] && export LIBRARY_PATH="$ADSLP_IPA${LP0:+:$LP0}"
   python3 -I "$HERE/keepclasses.py" before "$RVMCACHE" arm64 classes "$AJAR" | tee -a "$MD" || true
   rvm_timed ipa "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
-  rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
+  rc2=$?
+  if [ $rc2 != 0 ] && newer iphoneos "$OUT/robovm-ipa.log"; then rvm_timed ipa "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1; rc2=$?; fi
+  say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
   [ $rc2 = 0 ] && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" arm64 classes "$AJAR"
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done

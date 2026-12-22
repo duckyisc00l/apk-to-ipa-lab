@@ -143,7 +143,7 @@ jobs:
           (nohup ci/droid/build.sh "" "$NAME" out ios > /tmp/ios-build.log 2>&1; echo $? > /tmp/ios-build.rc) &
           while [ ! -f out/sim-build.done ] && [ ! -f /tmp/ios-build.rc ]; do sleep 2; done
           cat /tmp/ios-build.log
-          [ -d "out/sim-app/$NAME.app" ] || { echo "no Simulator app"; tail -30 out/robovm-sim.log; exit 1; }
+          [ -f "out/sim-app/$NAME.app/$NAME" ] || { echo "no Simulator app"; grep -vE "phantom class|^\[DEBUG" out/robovm-sim.log | tail -40 | cut -c1-400; exit 1; }
           mkdir -p simout && (cd out/sim-app && zip -qry "$GITHUB_WORKSPACE/simout/$NAME.app.zip" "$NAME.app")
           cp out/*.md simout/ 2>/dev/null || true
           { grep -vE "^\[DEBUG\]|is a phantom class" out/robovm-sim.log | head -150; echo "... last 100 lines:"; grep -vE "^\[DEBUG\]|is a phantom class" out/robovm-sim.log | tail -100; } > simout/robovm-sim.log

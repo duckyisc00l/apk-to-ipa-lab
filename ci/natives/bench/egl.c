@@ -128,4 +128,10 @@ F(const unsigned char *, glGetString, unsigned n) { if (n == 0x1F03) { pthread_o
   if (n == 0x1F02) return (const unsigned char *)"OpenGL ES 3.0 Apple (test bench)"; if (n == 0x8B8C) return (const unsigned char *)"OpenGL ES GLSL ES 3.00";
   if (n == 0x1F00) return (const unsigned char *)"Apple Inc."; if (n == 0x1F01) return (const unsigned char *)"Apple GPU (test bench)"; return r_ ? r_(n) : NULL; }
 F(void, glGetIntegerv, unsigned n, int *v) { R(void, glGetIntegerv, unsigned, int *); if (r_) r_(n, v); if (n == 0x821B) *v = 3; if (n == 0x821C) *v = 0; if (n == 0x821D) { pthread_once(&exto, ext_init); *v = extn; } }
+// Apple's debugging names, which Mesa names as an extension too: nothing to do here
+F(void, glLabelObjectEXT, unsigned t, unsigned o, int l, const char *s) { (void)t; (void)o; (void)l; (void)s; }
+F(void, glGetObjectLabelEXT, unsigned t, unsigned o, int n, int *l, char *s) { (void)t; (void)o; if (l) *l = 0; if (s && n > 0) *s = 0; }
+F(void, glInsertEventMarkerEXT, int l, const char *s) { (void)l; (void)s; }
+F(void, glPushGroupMarkerEXT, int l, const char *s) { (void)l; (void)s; }
+F(void, glPopGroupMarkerEXT, void) {}
 F(P, eglGetProcAddress, const char *n) { P p = lx_shim_sym(n); if (!p) p = bench_gl(n); static int said; if (!p && said++ < 40) fprintf(stderr, "lx: eglGetProcAddress %s: not on iPhone\n", n); return p; }

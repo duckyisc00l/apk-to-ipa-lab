@@ -9,6 +9,7 @@
 #include <fcntl.h>
 #include <limits.h>
 #include <locale.h>
+#include <pthread.h>
 #include <netdb.h>
 #include <semaphore.h>
 #include <signal.h>
@@ -23,7 +24,9 @@
 #include <sys/statfs.h>
 #include <sys/statvfs.h>
 #include <sys/time.h>
+#include <sys/syscall.h>
 #include <sys/ucontext.h>
+#include <sys/uio.h>
 #include <time.h>
 #include <unistd.h>
 #include <wchar.h>
@@ -71,13 +74,14 @@ F(void, _exit, int c) { fprintf(stderr, "lx: _exit(%d) was called\n", c); gone("
 
 // ---------- faults: the JVM uses SIGSEGV itself, so only a fault in (or called from) the app's own code is reported ----------
 const char *bench_where(const void *a, char *o, size_t n); int bench_ours(const void *a);
-static int readable(const void *p) { unsigned char v; return !((uintptr_t)p & 7) && (uintptr_t)p > 4096 && mincore((void *)((uintptr_t)p & ~4095UL), 1, &v) == 0; }
+// asked of the kernel, so a guard page (mapped, but not to be read) says no too
+static int readable(const void *p) { uint64_t v; struct iovec l = { &v, 8 }, r = { (void *)p, 8 }; return !((uintptr_t)p & 7) && (uintptr_t)p > 4096 && process_vm_readv(getpid(), &l, 1, &r, 1, 0) == 8; }
 // who called whom. Many Android libraries are built without frame pointers, so instead of following them the stack is read
 // upward for addresses that sit right after a call instruction in an app library (a few may be left over from earlier calls)
 void bench_backtrace(void *fp, void *pc, const char *what) {
   char b[400]; if (pc) fprintf(stderr, "lx:   at %s\n", bench_where(pc, b, sizeof b));
   int n = 0; void *last = NULL;
-  for (void **p = (void **)((uintptr_t)fp & ~7UL); n < 48 && p < (void **)fp + 4096 && readable(p); p++) {
+  for (void **p = (void **)((uintptr_t)fp & ~7UL), **s0 = p; n < 48 && p < s0 + 4096 && ((p != s0 && ((uintptr_t)p & 4095)) || readable(p)); p++) {
     uint32_t *v = *p; if (v == last || !bench_ours(v) || ((uintptr_t)v & 3) || !readable((void *)(((uintptr_t)v - 4) & ~7UL))) continue;
     uint32_t i = v[-1]; if ((i & 0xfc000000) != 0x94000000 && (i & 0xfffffc1f) != 0xd63f0000) continue;
     last = v; n++; fprintf(stderr, "lx:   from %s\n", bench_where(v - 1, b, sizeof b)); }
@@ -85,8 +89,20 @@ void bench_backtrace(void *fp, void *pc, const char *what) {
   (void)what;
 }
 void *bench_caller(void *fp) {   // the nearest call in an app library up the stack
-  for (void **p = (void **)((uintptr_t)fp & ~7UL); p < (void **)fp + 4096 && readable(p); p++) { uint32_t *v = *p; if (!bench_ours(v) || ((uintptr_t)v & 3) || !readable((void *)(((uintptr_t)v - 4) & ~7UL))) continue;
+  for (void **p = (void **)((uintptr_t)fp & ~7UL), **s0 = p; p < s0 + 4096 && ((p != s0 && ((uintptr_t)p & 4095)) || readable(p)); p++) { uint32_t *v = *p; if (!bench_ours(v) || ((uintptr_t)v & 3) || !readable((void *)(((uintptr_t)v - 4) & ~7UL))) continue;
     uint32_t i = v[-1]; if ((i & 0xfc000000) == 0x94000000 || (i & 0xfffffc1f) == 0xd63f0000) return v - 1; } return NULL; }
+// every thread that is inside the app's libraries, and where: each is interrupted in turn and writes its own list
+static volatile int dumped; static int dump_sig;
+static int in_app(void *sp) { for (void **p = (void **)((uintptr_t)sp & ~7UL), **s0 = p; p < s0 + 4096 && ((p != s0 && ((uintptr_t)p & 4095)) || readable(p)); p++) { uint32_t *v = *p; if (bench_ours(v) && !((uintptr_t)v & 3) && readable((void *)(((uintptr_t)v - 4) & ~7UL)) && ((v[-1] & 0xfc000000) == 0x94000000 || (v[-1] & 0xfffffc1f) == 0xd63f0000)) return 1; } return 0; }
+static void on_dump(int s, siginfo_t *i, void *c) { (void)s; (void)i; ucontext_t *u = c; int e = errno; void *sp = (void *)u->uc_mcontext.sp, *pc = (void *)u->uc_mcontext.pc;
+  if (bench_ours(pc) || in_app(sp)) { char n[17] = "", b[400]; prctl(PR_GET_NAME, n, 0, 0, 0); fprintf(stderr, "lx: thread %d \"%s\" is at %s\n", gettid(), n, bench_where(pc, b, sizeof b)); bench_backtrace(sp, NULL, ""); }
+  errno = e; dumped = 1; }
+void bench_threads(const char *why) {
+  static pthread_mutex_t one = PTHREAD_MUTEX_INITIALIZER; if (pthread_mutex_trylock(&one)) return;
+  if (!dump_sig) { dump_sig = SIGRTMIN + 6; struct sigaction a = { 0 }; a.sa_sigaction = on_dump; a.sa_flags = SA_SIGINFO | SA_RESTART; sigfillset(&a.sa_mask); sigaction(dump_sig, &a, NULL); }
+  fprintf(stderr, "lx: %s; the threads inside the app's libraries:\n", why); DIR *d = opendir("/proc/self/task"); struct dirent *t;
+  while (d && (t = readdir(d))) { int id = atoi(t->d_name); if (id <= 0 || id == gettid()) continue; dumped = 0; if (syscall(SYS_tgkill, getpid(), id, dump_sig)) continue; for (int k = 0; k < 200 && !dumped; k++) usleep(1000); }
+  if (d) closedir(d); fflush(stderr); pthread_mutex_unlock(&one); }
 static struct sigaction old_[65];
 static int touches_us(ucontext_t *u) {
   if (bench_ours((void *)u->uc_mcontext.pc) || bench_ours((void *)u->uc_mcontext.regs[30])) return 1;
@@ -271,7 +287,7 @@ static void *stack_(pthread_t t, size_t *n) { pthread_attr_t a; void *b = NULL; 
 void *pthread_get_stackaddr_np(pthread_t t) { size_t n; char *b = stack_(t, &n); return b + n; }
 size_t pthread_get_stacksize_np(pthread_t t) { size_t n; stack_(t, &n); return n; }
 int lx_sig_in(int s) { return s; }
-void lx_backtrace(const char *why) { fprintf(stderr, "lx: %s\n", why ? why : ""); bench_backtrace(__builtin_frame_address(0), NULL, ""); }
+void lx_backtrace(const char *why) { char n[17] = ""; prctl(PR_GET_NAME, n, 0, 0, 0); fprintf(stderr, "lx: %s (thread %d \"%s\")\n", why ? why : "", gettid(), n); bench_backtrace(__builtin_frame_address(0), NULL, ""); }
 void *lx_vk_sym(const char *n) { (void)n; return NULL; }
 F(int, clock_gettime, int c, struct timespec *t) { return clock_gettime(c, t); }
 F(ssize_t, recvfrom, int s, void *b, size_t n, int f, void *a, void *l) { return recvfrom(s, b, n, f, a, l); }

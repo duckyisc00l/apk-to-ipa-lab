@@ -81,7 +81,7 @@ public final class Main {
                 else if (cmd.equals("push")) { res = HeadlessExtras.testPush(s.substring(5)) ? "ok" : "FAIL (the app never registered for push)"; if (!res.equals("ok")) ok = false; be.run(400); }
                 else if (cmd.equals("back")) { be.back(); be.run(400); res = "ok"; }
                 else if (cmd.equals("rotate")) { be.setOrientation(p[1]); Droid.requestLayout(); be.run(200); res = "ok"; }
-                else if (cmd.equals("shot")) { be.run(50); be.screenshot(new File(out, p[1] + ".png")); res = "saved " + p[1] + ".png"; }
+                else if (cmd.equals("shot")) { be.run(50); be.screenshot(new File(out, p[1] + ".png")); res = "saved " + p[1] + ".png"; NativeBench.stuck(); }
                 else if (cmd.equals("dump")) {
                     be.run(50);
                     AwtCanvas.trace = new StringBuilder(); AwtCanvas.traced = 0;
