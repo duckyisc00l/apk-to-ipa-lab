@@ -15,6 +15,10 @@ public class Calendar implements java.io.Serializable, Cloneable, Comparable<Cal
     public static Calendar getInstance(Locale l) { return new Calendar(java.util.Calendar.getInstance(l)); }
     public static Calendar getInstance(TimeZone z) { return new Calendar(java.util.Calendar.getInstance(z.j)); }
     public static Calendar getInstance(TimeZone z, Locale l) { return new Calendar(java.util.Calendar.getInstance(z.j, l)); }
+    public static Calendar getInstance(ULocale l) { return getInstance(l.toLocale()); }
+    public static Calendar getInstance(TimeZone z, ULocale l) { return getInstance(z, l.toLocale()); }   // Simple Time Tracker, Dec 22
+    /** the java.util.Calendar behind it (for android.icu.text.DateFormat.setCalendar) */
+    public java.util.Calendar lab$java() { return j; }
     public final Date getTime() { return j.getTime(); }
     public final void setTime(Date d) { j.setTime(d); }
     public long getTimeInMillis() { return j.getTimeInMillis(); }

@@ -26,7 +26,7 @@ public class AppWidgetManager {
     AppWidgetManager() {}
     public static synchronized AppWidgetManager getInstance(Context c) { if (sInstance == null) sInstance = new AppWidgetManager(); return sInstance; }
 
-    public int[] getAppWidgetIds(ComponentName provider) { return provider == null ? new int[0] : Widgets.ids(provider.getClassName()); }
+    public int[] getAppWidgetIds(ComponentName provider) { return provider == null ? new int[0] : Widgets.placedIds(provider.getClassName()); }
     public List<AppWidgetProviderInfo> getInstalledProviders() { return Widgets.infos(); }
     public List<AppWidgetProviderInfo> getInstalledProviders(int category) { return Widgets.infos(); }
     public List<AppWidgetProviderInfo> getInstalledProvidersForProfile(android.os.UserHandle user) { return Widgets.infos(); }

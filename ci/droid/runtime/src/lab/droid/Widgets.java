@@ -101,6 +101,26 @@ public final class Widgets {
         for (Provider p : providers()) if (p.cls.equals(cls)) return new int[] { (p.index + 1) * 10, (p.index + 1) * 10 + 1, (p.index + 1) * 10 + 2 };
         return new int[0];
     }
+    /** the ids the app sees from AppWidgetManager: the sizes the phone has shown this app's widgets at (sizes.json,
+     *  written by the widget extension), as Android lists only placed widgets. Before any is shown, the drawing pass
+     *  and the app's background work (Glance draws from a worker) see all three sizes, so a widget shows the app's
+     *  picture the moment it is placed; the app's screens see none, as on a phone with no widget placed (Catima
+     *  divides by its card count for each placed widget when its list opens, and has no cards yet: Dec 22). */
+    static volatile boolean drawing;
+    public static int[] placedIds(String cls) {
+        int[] all = ids(cls);
+        if (all.length == 0) return all;
+        try {
+            File f = new File(folder(), "sizes.json");
+            if (!f.isFile()) return drawing || (Droid.be != null && !Droid.be.isMainThread()) ? all : new int[0];
+            Map<String, Object> m = Res.map(Json.parse(new String(readAll(f), "UTF-8")));
+            int n = 0; int[] out = new int[all.length];
+            for (int id : all) if (m.containsKey(FAMILIES[id % 10])) out[n++] = id;
+            return java.util.Arrays.copyOf(out, n);
+        } catch (Throwable t) { return all; }
+    }
+    /** set on the drawing pass's APPWIDGET_UPDATE while no widget has been placed: an error there is logged, not shown */
+    public static final String lab$PREVIEW = "lab.widgets.preview";
     static Provider provider(int id) { int i = id / 10 - 1; List<Provider> l = providers(); return i >= 0 && i < l.size() && id % 10 < 3 ? l.get(i) : null; }
     public static AppWidgetProviderInfo info(int id) { Provider p = provider(id); return p == null ? null : p.info; }
     public static List<AppWidgetProviderInfo> infos() { List<AppWidgetProviderInfo> l = new ArrayList<AppWidgetProviderInfo>(); for (Provider p : providers()) l.add(p.info); return l; }
@@ -141,6 +161,7 @@ public final class Widgets {
             final Runnable up = new Runnable() { public void run() {
                 Intent u = new Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE); u.setComponent(cn);
                 u.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids(p.cls));
+                if (placedIds(p.cls).length == 0) u.putExtra(lab$PREVIEW, true);
                 Broadcasts.send(Droid.app, u);
                 if (p.period > 0) Droid.be.post(this, p.period);
             } };
@@ -235,14 +256,24 @@ public final class Widgets {
             final List<RemoteViews> items = new ArrayList<RemoteViews>();
             if (a instanceof RemoteViews.RemoteCollectionItems) { RemoteViews.RemoteCollectionItems c = (RemoteViews.RemoteCollectionItems) a; for (int i = 0; i < c.getItemCount(); i++) items.add(c.getItemView(i)); }
             else if (a instanceof Intent && ((Intent) a).getComponent() != null) {
-                try {
-                    RemoteViewsService s = (RemoteViewsService) Class.forName(((Intent) a).getComponent().getClassName()).newInstance();
-                    s.lab$attach(Droid.app); s.onCreate();
-                    RemoteViewsService.RemoteViewsFactory f = s.onGetViewFactory((Intent) a);
-                    f.onCreate(); f.onDataSetChanged();
-                    for (int i = 0, n = Math.min(f.getCount(), 30); i < n; i++) { RemoteViews it = f.getViewAt(i); if (it != null) items.add(it); }
-                    f.onDestroy(); s.onDestroy();
-                } catch (Throwable t) { Droid.report("widget list " + ((Intent) a).getComponent().getClassName(), t); }
+                // Android asks a list widget's factory for its items on a binder thread, not the main one: apps read their
+                // database there, and Room refuses to on the main thread (Fossify Calendar, Nextcloud Deck, Dec 22)
+                final Intent in = (Intent) a; final Throwable[] err = new Throwable[1]; final List<RemoteViews> got = new ArrayList<RemoteViews>();
+                Thread th = new Thread(new Runnable() { public void run() {
+                    try {
+                        RemoteViewsService s = (RemoteViewsService) Class.forName(in.getComponent().getClassName()).newInstance();
+                        s.lab$attach(Droid.app); s.onCreate();
+                        RemoteViewsService.RemoteViewsFactory f = s.onGetViewFactory(in);
+                        f.onCreate(); f.onDataSetChanged();
+                        for (int i = 0, n = Math.min(f.getCount(), 30); i < n; i++) { RemoteViews it = f.getViewAt(i); if (it != null) synchronized (got) { got.add(it); } }
+                        f.onDestroy(); s.onDestroy();
+                    } catch (Throwable t) { err[0] = t; }
+                } }, "widget-list");
+                th.setDaemon(true); th.start();
+                try { th.join(10000); } catch (InterruptedException e) { }
+                synchronized (got) { items.addAll(got); }
+                if (th.isAlive()) Droid.log("droid: widget list " + in.getComponent().getClassName() + " still loading after 10 s; drawn with " + items.size() + " item(s)");
+                else if (err[0] != null) Droid.log("droid: widget list " + in.getComponent().getClassName() + ": " + err[0]);
             }
             Object empty = v.getTag(RemoteViews.lab$EMPTY_TAG);
             if (items.isEmpty() && empty instanceof Integer) { View e = v.getRootView().findViewById((Integer) empty); if (e != null) { e.setVisibility(View.VISIBLE); v.setVisibility(View.GONE); } }

@@ -9,7 +9,16 @@ import lab.droid.*;
 /** The framework Toolbar: navigation button, title and menu items in a row. */
 public class Toolbar extends ViewGroup {
     public interface OnMenuItemClickListener { boolean onMenuItemClick(MenuItem item); }
-    public static class LayoutParams extends ActionBar_LayoutParams { public LayoutParams(int w, int h) { super(w, h); } public LayoutParams(Context c, AttributeSet a) { super(c, a); } public LayoutParams(ViewGroup.LayoutParams p) { super(p); } }
+    public static class LayoutParams extends ActionBar_LayoutParams {
+        public LayoutParams(int w, int h) { super(w, h); }
+        public LayoutParams(int w, int h, int g) { super(w, h); gravity = g; }
+        public LayoutParams(int g) { super(-2, -1); gravity = g; }   // as Android: wrap width, full height (Moshidon's toolbar logo, Dec 22)
+        public LayoutParams(Context c, AttributeSet a) { super(c, a); }
+        public LayoutParams(ViewGroup.LayoutParams p) { super(p); }
+        public LayoutParams(ViewGroup.MarginLayoutParams p) { super(p); }
+        public LayoutParams(LayoutParams p) { super(p); gravity = p.gravity; }
+        public LayoutParams(android.app.ActionBar.LayoutParams p) { super(p); gravity = p.gravity; }
+    }
     public static class ActionBar_LayoutParams extends ViewGroup.MarginLayoutParams { public int gravity; public ActionBar_LayoutParams(int w, int h) { super(w, h); } public ActionBar_LayoutParams(Context c, AttributeSet a) { super(c, a); } public ActionBar_LayoutParams(ViewGroup.LayoutParams p) { super(p); } }
     private final LinearLayout mRow;
     private final TextView mTitle, mNav;

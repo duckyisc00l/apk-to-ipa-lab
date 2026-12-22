@@ -12,6 +12,39 @@ public final class Framework {
     /** android resource id -> "type/name" (from android.jar on the build machine, in res.json "android") */
     public static String name(int id) { String n = LOCAL.get(id); return n != null ? n : Res.str(Res.map(Droid.res.xml.get("android")).get(String.valueOf(id))); }
     private static final java.util.Map<Integer, String> LOCAL = new java.util.HashMap<Integer, String>();
+    /** Android's own interpolator files (android.R.anim.*_interpolator, android.R.interpolator.*), as the XML tree
+     *  an app's code parses (Compose's animated vectors read @android:anim/accelerate_interpolator: Kvaesitso, Dec 22);
+     *  null for anything else */
+    public static java.util.Map<String, Object> interpolator(String typeName) {
+        if (typeName == null) return null;
+        String n = typeName.startsWith("anim/") && typeName.endsWith("_interpolator") ? typeName.substring(5, typeName.length() - 13)
+                 : typeName.startsWith("interpolator/") ? typeName.substring(13) : null;
+        if (n == null) return null;
+        String tag; String[] a = {};
+        switch (n) {
+            case "accelerate": case "accelerate_quad": tag = "accelerateInterpolator"; break;
+            case "decelerate": case "decelerate_quad": tag = "decelerateInterpolator"; break;
+            case "accelerate_cubic": tag = "accelerateInterpolator"; a = new String[] { "android:factor", "1.5" }; break;
+            case "decelerate_cubic": tag = "decelerateInterpolator"; a = new String[] { "android:factor", "1.5" }; break;
+            case "accelerate_quint": tag = "accelerateInterpolator"; a = new String[] { "android:factor", "2.5" }; break;
+            case "decelerate_quint": tag = "decelerateInterpolator"; a = new String[] { "android:factor", "2.5" }; break;
+            case "accelerate_decelerate": tag = "accelerateDecelerateInterpolator"; break;
+            case "anticipate": tag = "anticipateInterpolator"; break;
+            case "overshoot": tag = "overshootInterpolator"; break;
+            case "anticipate_overshoot": tag = "anticipateOvershootInterpolator"; break;
+            case "bounce": tag = "bounceInterpolator"; break;
+            case "linear": tag = "linearInterpolator"; break;
+            case "cycle": tag = "cycleInterpolator"; a = new String[] { "android:cycles", "1" }; break;
+            case "fast_out_slow_in": tag = "pathInterpolator"; a = new String[] { "android:controlX1", "0.4", "android:controlY1", "0", "android:controlX2", "0.2", "android:controlY2", "1" }; break;
+            case "linear_out_slow_in": tag = "pathInterpolator"; a = new String[] { "android:controlX1", "0", "android:controlY1", "0", "android:controlX2", "0.2", "android:controlY2", "1" }; break;
+            case "fast_out_linear_in": tag = "pathInterpolator"; a = new String[] { "android:controlX1", "0.4", "android:controlY1", "0", "android:controlX2", "1", "android:controlY2", "1" }; break;
+            default: return null;
+        }
+        java.util.Map<String, Object> t = new java.util.HashMap<String, Object>(), attrs = new java.util.HashMap<String, Object>();
+        for (int i = 0; i < a.length; i += 2) attrs.put(a[i], a[i + 1]);
+        t.put("tag", tag); t.put("attrs", attrs);
+        return t;
+    }
     /** the id of android.R.layout.<name> (made up when the APK's android.jar table lacks it) */
     public static int layoutId(String name) {
         for (java.util.Map.Entry<String, Object> e : Res.map(Droid.res.xml.get("android")).entrySet()) if (("layout/" + name).equals(e.getValue())) return Integer.parseInt(e.getKey());

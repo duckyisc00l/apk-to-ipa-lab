@@ -171,6 +171,10 @@ public class Resources {
     /** a pull parser over a bundled XML resource (layout, menu, xml, anim, animator, transition...) */
     private XmlResourceParser lab$parser(int id, String what) {
         String[] n = Droid.res.name(id);
+        if (n == null && (id >>> 24) == 0x01) {   // Android's own interpolators, which apps read by number
+            java.util.Map<String, Object> f = lab.droid.Framework.interpolator(lab.droid.Framework.name(id));
+            if (f != null) return new lab.droid.TreeParser(f, lab.droid.Framework.name(id));
+        }
         if (n == null) throw new NotFoundException(what + " #0x" + Integer.toHexString(id));
         Object t = n[0].equals("layout") ? Droid.res.layouts.get(n[1]) : Droid.res.xml.get(n[0] + "/" + n[1]);
         if (t == null && (n[0].equals("drawable") || n[0].equals("color") || n[0].equals("mipmap"))) t = Droid.res.drawable(n[0], n[1]);

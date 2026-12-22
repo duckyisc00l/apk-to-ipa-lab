@@ -66,6 +66,12 @@ public final class Broadcasts {
     private static void receive(Context c, final Intent intent, final BroadcastReceiver r, BroadcastReceiver.PendingResult pr) {
         final Context ctx = c.getApplicationContext() == null ? c : c.getApplicationContext();
         r.lab$setPending(pr);
+        if (intent.getBooleanExtra(Widgets.lab$PREVIEW, false)) {   // our own widget drawing before any is placed: Android never sends this
+            Widgets.drawing = true;
+            try { r.onReceive(ctx, intent); } catch (AppQuit q) { throw q; } catch (Throwable t) { Droid.log("droid: widget drawing (no widget placed yet) " + r.getClass().getName() + ": " + t); }
+            finally { Widgets.drawing = false; }
+            return;
+        }
         Droid.guard("onReceive", new Runnable() { public void run() { r.onReceive(ctx, intent); } });
     }
     /** ordered: the next receiver runs once this one is done (at once, or when its goAsync result is finished) */

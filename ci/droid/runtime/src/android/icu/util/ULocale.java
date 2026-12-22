@@ -17,6 +17,10 @@ public final class ULocale implements java.io.Serializable, Comparable<ULocale> 
     public static ULocale forLocale(Locale l) { return new ULocale(l); }
     public static ULocale forLanguageTag(String t) { return new ULocale(parse(t)); }
     public Locale toLocale() { return l; }
+    public static ULocale addLikelySubtags(ULocale l) { return l; }
+    public static ULocale minimizeSubtags(ULocale l) { return l; }
+    public ULocale setKeywordValue(String k, String v) { return this; }   // keywords (calendar=, numbers=) are not kept
+    public String getKeywordValue(String k) { return null; }
     public String getLanguage() { return l.getLanguage(); }
     public String getCountry() { return l.getCountry(); }
     public String getScript() { return ""; }

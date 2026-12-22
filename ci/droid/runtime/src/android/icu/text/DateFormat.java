@@ -73,6 +73,8 @@ public class DateFormat extends java.text.Format {
     public void setTimeZone(android.icu.util.TimeZone z) { j.setTimeZone(z.j); }
     public android.icu.util.TimeZone getTimeZone() { return new android.icu.util.TimeZone(j.getTimeZone()); }
     public void setLenient(boolean b) { j.setLenient(b); }
+    public void setCalendar(android.icu.util.Calendar c) { j.setCalendar((java.util.Calendar) c.lab$java().clone()); }
+    public android.icu.util.Calendar getCalendar() { android.icu.util.Calendar c = android.icu.util.Calendar.getInstance(); c.lab$java().setTimeZone(j.getTimeZone()); c.lab$java().setTime(j.getCalendar().getTime()); return c; }
     public boolean isLenient() { return j.isLenient(); }
     public void setContext(DisplayContext c) {}
     public DisplayContext getContext(DisplayContext.Type t) { return t == DisplayContext.Type.CAPITALIZATION ? DisplayContext.CAPITALIZATION_NONE : DisplayContext.STANDARD_NAMES; }
