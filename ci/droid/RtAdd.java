@@ -22,12 +22,12 @@ public class RtAdd {
                 @Override public MethodVisitor visitMethod(int acc, String n, String d, String sig, String[] ex) { if ((acc & 9) == 9) m.add(new String[] { n, d, h }); return null; }
             }, ClassReader.SKIP_CODE);
         }
-        File tmp = new File(jar.getPath() + ".tmp"); int added = 0; Set<String> seen = new HashSet<String>();
+        File tmp = new File(jar.getPath() + ".tmp"); int added = 0, same = 0; Set<String> seen = new HashSet<String>();
         ZipFile z = new ZipFile(jar); ZipOutputStream out = new ZipOutputStream(new FileOutputStream(tmp));
         for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) {
             ZipEntry en = e.nextElement(); String n = en.getName(), c = n.endsWith(".class") ? n.substring(0, n.length() - 6) : null;
-            if (c != null && help.containsKey(c)) continue;
             byte[] b = read(z.getInputStream(en));
+            if (c != null && help.containsKey(c)) { if (Arrays.equals(b, help.get(c))) same++; continue; }
             if (c != null && add.containsKey(c)) { int[] k = new int[1]; b = patch(b, c, add.get(c), k); added += k[0]; seen.add(c); }
             ZipEntry ne = new ZipEntry(n); ne.setTime(en.getTime()); out.putNextEntry(ne); out.write(b); out.closeEntry();
         }
@@ -35,10 +35,10 @@ public class RtAdd {
         for (Map.Entry<String, byte[]> e : help.entrySet()) { ZipEntry ne = new ZipEntry(e.getKey() + ".class"); ne.setTime(t); out.putNextEntry(ne); out.write(e.getValue()); out.closeEntry(); }
         out.close(); z.close();
         for (String c : add.keySet()) if (!seen.contains(c)) System.out.println("java library: no class " + c + " to add to");
-        if (added == 0) { tmp.delete(); return; }
+        if (added == 0 && same == help.size()) { tmp.delete(); return; }
         if (!tmp.renameTo(jar)) throw new IOException("could not replace " + jar);
         jar.setLastModified(t);   // the other classes' compiled copies stay valid
-        System.out.println("java library: " + added + " newer members added to " + add.keySet());
+        System.out.println("java library: " + added + " newer members added to " + String.join(", ", add.keySet()));
     }
     static byte[] patch(byte[] in, final String cls, final List<String[]> want, final int[] k) {
         ClassReader r = new ClassReader(in); ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS); final Set<String> have = new HashSet<String>();

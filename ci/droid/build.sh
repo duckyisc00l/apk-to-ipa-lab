@@ -34,10 +34,17 @@ robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RL="$RVM/lib"; rtadd
 }
 rtadd() {   # members Android's Java library has and MobiVM's lacks, added to its classes so native code finds them by name (RtAdd.java)
-  asm; local t="$W/rtadd" f; rm -rf "$t"; mkdir -p "$t/tool" "$t/add"
-  if jc -cp "$ASM" -d "$t/tool" "$HERE/RtAdd.java" && jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$t/add" $(find "$HERE/rtadd" -name '*.java') && java -cp "$ASM:$t/tool" RtAdd "$RL/robovm-rt.jar" "$t/add" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; then :; fi
-  # a compiled copy of such a class from before is dropped (it says which methods it holds)
-  { find ~/.robovm/cache -path '*/java/util/Locale.class.info' 2>/dev/null || true; } | while read -r f; do grep -q toLanguageTag "$f" || rm -f "${f%.info}"*; done
+  local k t="$W/rtadd" n="$RL/lab-rtadd.txt"; k=$(cat "$HERE/RtAdd.java" $(find "$HERE/rtadd" -name '*.java' | LC_ALL=C sort) | cksum | tr ' ' '-')
+  if [ "$(cat "$n" 2>/dev/null)" != "$k" ]; then
+    asm; rm -rf "$t"; mkdir -p "$t/tool" "$t/add"
+    jc -cp "$ASM" -d "$t/tool" "$HERE/RtAdd.java"; jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$t/add" $(find "$HERE/rtadd" -name '*.java')
+    if java -cp "$ASM:$t/tool" RtAdd "$RL/robovm-rt.jar" "$t/add" > "$t/log" 2>&1; then echo "$k" > "$n"; else say "java library: left as it is"; fi
+    grep -v "^Picked up" "$t/log" | tee -a "$MD" || true
+  fi
+  # compiled copies of these classes from before that (a restored cache) are made again
+  [ -d ~/.robovm/cache ] && [ -f "$n" ] && (cd "$HERE/rtadd" && find . -name 'Lab*.java' | sed 's|^\./||; s|\.java$||') | while read -r c; do
+    find ~/.robovm/cache \( -path "*/$c.class*" -o -path "*/$(dirname "$c")/$(basename "$c" | sed 's/^Lab//').class*" \) ! -newer "$n" -delete 2>/dev/null || true; done
+  return 0
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar

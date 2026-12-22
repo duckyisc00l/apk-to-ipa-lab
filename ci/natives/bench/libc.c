@@ -105,6 +105,7 @@ void bench_threads(const char *why) {
   if (d) closedir(d); fflush(stderr); pthread_mutex_unlock(&one); }
 static struct sigaction old_[65];
 static int touches_us(ucontext_t *u) {
+  Dl_info d; if (!bench_ours((void *)u->uc_mcontext.pc) && !dladdr((void *)u->uc_mcontext.pc, &d)) return 0;   // code the JVM made: it uses faults for its own null checks
   if (bench_ours((void *)u->uc_mcontext.pc) || bench_ours((void *)u->uc_mcontext.regs[30])) return 1;
   void **f = (void **)u->uc_mcontext.regs[29]; for (int i = 0; i < 6 && readable(f) && readable(f + 1); i++) { if (bench_ours(f[1])) return 1; void **up = f[0]; if (up <= f) break; f = up; }
   return 0; }
