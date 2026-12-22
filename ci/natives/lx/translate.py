@@ -99,6 +99,42 @@ NEWER = re.compile(r"(irg|gmi|addg|subg|subps?|stz?2?g|stgp|ldgm?|stz?gm|cpyf?[p
                    r"rcw[a-z]*|gcs[a-z]*)$")
 
 
+def clang_rejects(L, xu, patches, lit_stubs, psize):
+    """the x18 sites whose stub clang won't assemble for iOS (Unreal 5 has Armv9 paths chosen at run time: MTE,
+    MOPS, LSUI, CMPBR...): all stubs assembled once in a scratch file, and the sites with an error left alone"""
+    import shutil, subprocess, tempfile
+    cc = os.environ.get("LX_CLANG") or shutil.which("clang")
+    if not cc:
+        return set()
+    out, owner = [".text"], {}
+    lab_of = lambda v: f"{L.tag}_r{v:x}" if v < L.text_end else (f"{L.tag}_dp{v - L.rw_floor:x}" if L.rw_floor <= v < L.rw_end + PAGE else None)
+    for pc, mnem, ops in xu:
+        prev = patches.get(pc)
+        if prev and len(prev) == 1 and prev[0].startswith("b L"):
+            slab = prev[0][2:]
+            st = next((t for t in lit_stubs if t[0] == f"{slab}:"), None)
+            r = x18_stub(slab, "Lback", mnem, ops, L.tag, set(), lines=st[1:-1]) if st else None
+        elif pc in psize:
+            r = None
+        else:
+            r = x18_stub(f"Lx{pc:x}", "Lback", mnem, ops, L.tag, set(), lines=prev, addr=lab_of)
+        if isinstance(r, list):
+            for x in r:
+                out.append(x if not x.startswith("1:") else x)
+                owner[len(out)] = pc
+    out.append("Lback: ret")
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, "x18check.s")
+        open(f, "w").write("\n".join(out) + "\n")
+        p = subprocess.run([cc, "-target", "arm64-apple-ios14.0", "-c", f, "-o", os.path.join(d, "x.o"), "-ferror-limit=0"],
+                           capture_output=True, text=True)
+    bad = set()
+    for m in re.finditer(r"x18check\.s:(\d+):\d+: error", p.stderr):
+        if int(m.group(1)) in owner:
+            bad.add(owner[int(m.group(1))])
+    return bad
+
+
 def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
     """the stub for one x18 instruction (or the lines that replace it), or a reason it can't be done"""
     n = lambda r: re.compile(rf"\b[xw]{r}\b")
@@ -537,8 +573,13 @@ def main():
             L.notes.append("x18 check skipped: no LLVM objdump here")
         elif xu:
             skipped = {}
+            bad = clang_rejects(L, xu, patches, lit_stubs, psize)
             for pc, mnem, ops in xu:
                 lab, back = f"L{L.tag}_x18_{pc:x}", f"{L.tag}_r{pc + 4:x}"
+                if pc in bad:
+                    skipped["an instruction clang won't assemble for iOS (newer Arm extension)"] = skipped.get(
+                        "an instruction clang won't assemble for iOS (newer Arm extension)", 0) + 1
+                    continue
                 prev = patches.get(pc)
                 if prev and len(prev) == 1 and prev[0].startswith("b L"):   # a literal-load stub: rewrite that stub
                     slab = prev[0][2:]
