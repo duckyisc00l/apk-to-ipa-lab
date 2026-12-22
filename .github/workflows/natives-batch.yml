@@ -91,9 +91,9 @@ jobs:
           OD=$(ls /usr/bin/llvm-objdump* /usr/lib/llvm-*/bin/llvm-objdump 2>/dev/null | sort -V | tail -1); NM=$(dirname "${OD:-/usr/bin/x}")/llvm-nm
           [ -x "$NM" ] || NM=$(ls /usr/bin/llvm-nm* /usr/lib/llvm-*/bin/llvm-nm 2>/dev/null | sort -V | tail -1)
           echo "disassembler: ${OD:-none}"
-          grep -vE '^\s*(#|$)' "$P" | while read -r lib off; do
+          grep -vE '^\s*(#|$)' "$P" | while read -r lib off back; do   # back: how far before the address to start (default 0x60)
             f=out/work/dec/lib/arm64-v8a/$lib; [ -f "$f" ] || { echo "$lib: not in the APK" >> out/droid.md; continue; }
-            a=$((off)); s=$((a - 0x60)); e=$((a + 0x20))
+            a=$((off)); s=$((a - ${back:-0x60})); e=$((a + 0x20))
             { echo; echo "### $lib $off"; echo '```'; "$OD" -d --no-show-raw-insn --start-address=$s --stop-address=$e "$f" | tail -n +6
               echo "strings the code before it uses:"; OD="$OD" python3 -I ci/natives/peekstr.py "$f" "$off"
               echo "symbols around it:"; { "$NM" -D --defined-only -n "$f"; "$NM" --defined-only -n "$f"; } | sort -u 2>/dev/null | python3 -c "import sys; a=$a; l=[x for x in sys.stdin if x[:1].isalnum() and int(x.split()[0],16)<=a]; print(l[-1].strip() if l else '(none)')"; echo '```'; } >> out/droid.md 2>&1
