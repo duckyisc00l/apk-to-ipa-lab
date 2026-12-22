@@ -546,7 +546,7 @@ P
   # Locale.toLanguageTag and Locale.getScript by name through JNI, Dec 22; force-linking a class keeps the class only)
   # native code (Unity's C# through AndroidJavaObject) also calls everyday Java classes by name, so for those apps they
   # are kept whole (Capybara, Dec 22: Locale.toLanguageTag was gone, and the game's language lookup failed)
-  JKEEP=""; [ -n "$LXLIBS" ] && JKEEP="<pattern>java.lang.*</pattern><pattern>java.util.*</pattern><pattern>java.io.*</pattern><pattern>java.text.*</pattern><pattern>java.nio.*</pattern><pattern>java.net.*</pattern>"
+  JKEEP=""; [ -n "$LXLIBS" ] && JKEEP="<pattern>java.lang.*</pattern><pattern>java.util.*</pattern><pattern>java.io.*</pattern><pattern>java.text.*</pattern><pattern>java.nio.*</pattern><pattern>java.net.*</pattern><pattern>com.google.androidgamesdk.SwappyDisplayManager</pattern>"
   cat > "$B/robovm.xml" <<X
 <config>
   <executableName>\${app.executable}</executableName>

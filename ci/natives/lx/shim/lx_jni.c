@@ -57,6 +57,9 @@ static int args_from_va(const char *s, struct lx_va *ap, jvalue *out, int max) {
   }
   return n;
 }
+// a call with no method (the lookup failed and the library didn't check: Swappy without its display helper class,
+// Beltz, Dec 22) returns zero instead of crashing inside the Java runtime
+#define null_mid(z) (lx_log(5, "lx-jni", "JNI call with a null method ID (a failed lookup): skipped, returns 0"), (z))
 static void missing_sig(const void *mid) {
   char b[96]; snprintf(b, sizeof b, "JNI call with a method ID %p this library did not look up itself; arguments dropped", mid);
   lx_log(5, "lx-jni", b);
@@ -89,16 +92,19 @@ static void *post_object(void *env, void *mid, const jvalue *a, void *r) {
 #define post_void(e, m, a, r) (r)
 #define DEFV(T, tname, base)                                                                                   \
   T lxj_call_##tname##_v(void *env, void *obj, void *mid, struct lx_va *ap) {                                 \
+    if (!mid) return null_mid((T)0);                                                                        \
     jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
     if (s) args_from_va(s, &c, a, 64);                                                                        \
     return post_##tname(env, mid, a, ((T (*)(JNIEnvR, void *, void *, const jvalue *))A_FN(base + 2))(REAL(env), obj, mid, a)); } \
   T lxv_call_##tname(uint64_t *r, struct lx_va *ap) { return lxj_call_##tname##_v((void *)r[0], (void *)r[1], (void *)r[2], ap); } \
   T lxj_nv_##tname##_v(void *env, void *obj, void *cls, void *mid, struct lx_va *ap) {                       \
+    if (!mid) return null_mid((T)0);                                                                        \
     jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
     if (s) args_from_va(s, &c, a, 64);                                                                        \
     return ((T (*)(JNIEnvR, void *, void *, void *, const jvalue *))A_FN(base + 32))(REAL(env), obj, cls, mid, a); } \
   T lxv_nv_##tname(uint64_t *r, struct lx_va *ap) { return lxj_nv_##tname##_v((void *)r[0], (void *)r[1], (void *)r[2], (void *)r[3], ap); } \
   T lxj_st_##tname##_v(void *env, void *cls, void *mid, struct lx_va *ap) {                                   \
+    if (!mid) return null_mid((T)0);                                                                        \
     jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
     if (s) args_from_va(s, &c, a, 64);                                                                        \
     return ((T (*)(JNIEnvR, void *, void *, const jvalue *))A_FN(base + 82))(REAL(env), cls, mid, a); }       \
