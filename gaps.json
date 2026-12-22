@@ -1,0 +1,43 @@
+{
+ "app": {
+  "package": "lab.homecheck",
+  "label": "Home Check",
+  "version": "1.0",
+  "version_code": "1",
+  "min_sdk": "21",
+  "target_sdk": "34",
+  "name": "HomeCheck"
+ },
+ "when": "2026-12-22 02:49 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50957265053",
+ "commit": "d2466501ce",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 100.0,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [],
+ "missing_classes": [],
+ "java_gaps": [],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "Home screen widgets: iPhone widgets (small, medium, large). They show what the app last drew, refreshed when the app draws again or every 15 minutes; a tap opens the app at what was tapped (a button that works quietly on Android, like 'add one', opens the app too). Moving parts (lists that scroll, flipping pages, clocks that tick) show as a still picture. Needs a Mac build (the widget part is Swift).",
+  "Share target: an entry in the iPhone share sheet, which runs the app's sharing screen. Work it starts after the sheet closes (a long upload) may be stopped by iPhone. It carries its own copy of the app's program (about 45 MB more in the IPA)."
+ ],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 100.0% of Android uses covered",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Home Check | package lab.homecheck | version 1.0 | sdk 21-34\nconverter: d2466501ce | 2026-12-22 02:49 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50957265053\nsummary: 0 Android parts called but not translated; 100.0% of Android uses covered\niphone-parts:\n  Home screen widgets\n  Share target\nend"
+}
