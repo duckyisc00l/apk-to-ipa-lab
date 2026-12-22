@@ -39,6 +39,8 @@ public class SensorManager {
                 l.add(new Sensor(20, "iPhone geomagnetic rotation vector", Sensor.STRING_TYPE_GEOMAGNETIC_ROTATION_VECTOR, 1f, 1e-6f));
                 l.add(new Sensor(3, "iPhone orientation", Sensor.STRING_TYPE_ORIENTATION, 360f, 0.01f));
             }
+            if (have.contains(6)) l.add(new Sensor(6, "iPhone barometer", Sensor.STRING_TYPE_PRESSURE, 1100f, 0.01f));   // hPa (Trail Sense's weather tools, Dec 22)
+            if (have.contains(19)) l.add(new Sensor(19, "iPhone step counter", Sensor.STRING_TYPE_STEP_COUNTER, 1e7f, 1f));
         }
         return sAll = Collections.unmodifiableList(l);
     }

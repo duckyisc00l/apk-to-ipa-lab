@@ -42,6 +42,14 @@ final class FrameworkSymbols {
         def("breakStrategy", "simple", 0, "high_quality", 1, "balanced", 2);
         def("hyphenationFrequency", "none", 0, "normal", 1, "full", 2);
         def("autoSizeTextType", "none", 0, "uniform", 1);
+        // animators and vectors (Compose's animated vectors read these with getInt: Kvaesitso's path morphs, Dec 22)
+        def("valueType", "floatType", 0, "intType", 1, "pathType", 2, "colorType", 3);
+        def("repeatMode", "restart", 1, "reverse", 2);
+        def("repeatCount", "infinite", -1);
+        def("ordering", "together", 0, "sequentially", 1);
+        def("fillType", "nonZero", 0, "evenOdd", 1);
+        def("strokeLineCap", "butt", 0, "round", 1, "square", 2);
+        def("strokeLineJoin", "miter", 0, "round", 1, "bevel", 2);
         def("imeOptions", "normal", 0, "actionUnspecified", 0, "actionNone", 1, "actionGo", 2, "actionSearch", 3, "actionSend", 4,
             "actionNext", 5, "actionDone", 6, "actionPrevious", 7, "flagNoPersonalizedLearning", 0x1000000, "flagNoFullscreen", 0x2000000,
             "flagNavigatePrevious", 0x4000000, "flagNavigateNext", 0x8000000, "flagNoExtractUi", 0x10000000,

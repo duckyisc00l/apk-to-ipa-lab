@@ -29,6 +29,13 @@ public class DateFormat extends java.text.Format {
     public static DateFormat getInstanceForSkeleton(String skeleton) { return getInstanceForSkeleton(skeleton, Locale.getDefault()); }
     public static DateFormat getInstanceForSkeleton(String skeleton, Locale l) { return new SimpleDateFormat(pattern(skeleton, l), l); }
     public static DateFormat getPatternInstance(String skeleton) { return getInstanceForSkeleton(skeleton); }
+    // the ULocale and Calendar forms (Kvaesitso's clock, Dec 22)
+    public static DateFormat getInstanceForSkeleton(String skeleton, android.icu.util.ULocale l) { return getInstanceForSkeleton(skeleton, l.toLocale()); }
+    public static DateFormat getInstanceForSkeleton(android.icu.util.Calendar c, String skeleton, Locale l) { DateFormat f = getInstanceForSkeleton(skeleton, l); if (c != null) f.setCalendar(c); return f; }
+    public static DateFormat getInstanceForSkeleton(android.icu.util.Calendar c, String skeleton, android.icu.util.ULocale l) { return getInstanceForSkeleton(c, skeleton, l.toLocale()); }
+    public static DateFormat getDateInstance(int style, android.icu.util.ULocale l) { return getDateInstance(style, l.toLocale()); }
+    public static DateFormat getTimeInstance(int style, android.icu.util.ULocale l) { return getTimeInstance(style, l.toLocale()); }
+    public static DateFormat getDateTimeInstance(int ds, int ts, android.icu.util.ULocale l) { return getDateTimeInstance(ds, ts, l.toLocale()); }
     public static DateFormat getPatternInstance(String skeleton, Locale l) { return getInstanceForSkeleton(skeleton, l); }
     private static int s(int style) { return Math.max(0, Math.min(3, style & ~RELATIVE)); }
     /** a skeleton's fields in the locale's usual order: day before month where the locale's short date puts it first */

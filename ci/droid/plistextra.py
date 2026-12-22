@@ -33,6 +33,7 @@ def main():
     key("NSPhotoLibraryAddUsageDescription", f"{label} saves photos and videos to your library.")
     key("NSMicrophoneUsageDescription", f"{label} records audio for the features that need it.")
     key("NSContactsUsageDescription", f"{label} reads contacts you choose.")
+    key("NSMotionUsageDescription", f"{label} reads air pressure and your step count for the features that need them, as it does on Android.")
     # Firebase Cloud Messaging (APNs on iPhone): data-only pushes wake the app in the background
     acts = {a for c in (man.get("components") or {}).values() for a in (c.get("actions") or [])}
     if acts & {"com.google.firebase.MESSAGING_EVENT", "com.google.android.c2dm.intent.RECEIVE"}:

@@ -2,7 +2,7 @@ package android.hardware;
 
 /**
  * A device sensor. The runtime offers the ones the iPhone has (lab.droid.Sensors): accelerometer, gyroscope, magnetic
- * field, gravity, linear acceleration, and the rotation vector and compass angles worked out from them.
+ * field, gravity, linear acceleration, barometer, step counter, and the rotation vector and compass angles worked out from them.
  */
 public final class Sensor {
     public static final int TYPE_ALL = -1, TYPE_ACCELEROMETER = 1, TYPE_MAGNETIC_FIELD = 2, TYPE_ORIENTATION = 3, TYPE_GYROSCOPE = 4, TYPE_LIGHT = 5, TYPE_PRESSURE = 6,
@@ -12,7 +12,8 @@ public final class Sensor {
     public static final String STRING_TYPE_ACCELEROMETER = "android.sensor.accelerometer", STRING_TYPE_MAGNETIC_FIELD = "android.sensor.magnetic_field",
         STRING_TYPE_ORIENTATION = "android.sensor.orientation", STRING_TYPE_GYROSCOPE = "android.sensor.gyroscope", STRING_TYPE_GRAVITY = "android.sensor.gravity",
         STRING_TYPE_LINEAR_ACCELERATION = "android.sensor.linear_acceleration", STRING_TYPE_ROTATION_VECTOR = "android.sensor.rotation_vector",
-        STRING_TYPE_GEOMAGNETIC_ROTATION_VECTOR = "android.sensor.geomagnetic_rotation_vector";
+        STRING_TYPE_GEOMAGNETIC_ROTATION_VECTOR = "android.sensor.geomagnetic_rotation_vector", STRING_TYPE_PRESSURE = "android.sensor.pressure",
+        STRING_TYPE_STEP_COUNTER = "android.sensor.step_counter";
     public static final int REPORTING_MODE_CONTINUOUS = 0, REPORTING_MODE_ON_CHANGE = 1, REPORTING_MODE_ONE_SHOT = 2, REPORTING_MODE_SPECIAL_TRIGGER = 3;
     private final int type; private final String name, stringType; private final float range, resolution;
     Sensor(int type, String name) { this(type, name, "android.sensor." + type, 0, 0); }
@@ -29,7 +30,7 @@ public final class Sensor {
     /** Core Motion reads at most 100 times a second */
     public int getMinDelay() { return 10000; }
     public int getMaxDelay() { return 1000000; }
-    public int getReportingMode() { return REPORTING_MODE_CONTINUOUS; }
+    public int getReportingMode() { return type == TYPE_STEP_COUNTER ? REPORTING_MODE_ON_CHANGE : REPORTING_MODE_CONTINUOUS; }
     public boolean isWakeUpSensor() { return false; }
     public boolean isDynamicSensor() { return false; }
     public boolean isAdditionalInfoSupported() { return false; }

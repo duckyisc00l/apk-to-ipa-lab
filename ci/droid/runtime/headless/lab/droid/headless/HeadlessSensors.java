@@ -22,8 +22,10 @@ public final class HeadlessSensors implements Sensors {
         READINGS.put(4, new float[] { 0, 0, 0 });              // not turning
         READINGS.put(9, new float[] { 0, 0, 9.80665f });
         READINGS.put(10, new float[] { 0, 0, 0 });
+        READINGS.put(6, new float[] { 1013.25f });             // hPa: sea-level air
+        READINGS.put(19, new float[] { 0 });                   // no steps: it lies on the table
     }
-    public int[] types() { return new int[] { 1, 2, 4, 9, 10 }; }
+    public int[] types() { return new int[] { 1, 2, 4, 9, 10, 6, 19 }; }
     private static final class H { final int type; final Sink sink; final long ms; volatile boolean live = true; H(int t, Sink s, long ms) { type = t; sink = s; this.ms = ms; } }
     public Object start(int type, int periodUs, Sink sink) {
         final H h = new H(type, sink, Math.max(10, periodUs / 1000));

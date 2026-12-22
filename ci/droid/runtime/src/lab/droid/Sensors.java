@@ -12,7 +12,7 @@ public interface Sensors {
         /** one reading on the main thread; accuracy is one of SensorManager's SENSOR_STATUS_ values */
         void reading(float[] values, int accuracy);
     }
-    /** the Android sensor types the phone measures directly (accelerometer 1, magnetic field 2, gyroscope 4, gravity 9, linear acceleration 10) */
+    /** the Android sensor types the phone measures directly (accelerometer 1, magnetic field 2, gyroscope 4, gravity 9, linear acceleration 10, pressure 6, step counter 19) */
     int[] types();
     /** start readings about every periodUs microseconds; returns the handle for stop */
     Object start(int type, int periodUs, Sink sink);

@@ -40,7 +40,38 @@ public final class IosSensors implements Sensors {
             t.add(4); t.add(9); t.add(10);
             if (m.isMagnetometerAvailable() && CMMotionManager.getAvailableAttitudeReferenceFrames().contains(CMAttitudeReferenceFrame.XMagneticNorthZVertical)) t.add(2);
         }
+        if (CMAltimeter.isRelativeAltitudeAvailable()) t.add(6);   // barometer
+        if (CMPedometer.isStepCountingAvailable()) t.add(19);       // step counter
         int[] a = new int[t.size()]; for (int i = 0; i < a.length; i++) a[i] = t.get(i); return a;
+    }
+    // ---- barometer (CMAltimeter, kPa -> hPa) and step counter (CMPedometer, steps since midnight,
+    //      starting again at midnight as Android's since-boot count does after a restart). Both need the Motion & Fitness
+    //      permission, which iOS asks for. ----
+    private CMAltimeter alt; private CMPedometer ped;
+    private void others() {
+        boolean wantP = false, wantS = false;
+        for (Sub s : snapshot()) { if (s.type == 6) wantP = true; if (s.type == 19) wantS = true; }
+        if (wantP && alt == null) {
+            alt = new CMAltimeter();
+            alt.startRelativeAltitudeUpdates(NSOperationQueue.getMainQueue(), new VoidBlock2<CMAltitudeData, NSError>() {
+                public void invoke(CMAltitudeData d, NSError e) {
+                    if (d == null || d.getPressure() == null) return;
+                    float[] v = { (float) (d.getPressure().doubleValue() * 10.0) };
+                    for (Sub s : snapshot()) if (s.type == 6) s.sink.reading(v.clone(), 3);
+                }
+            });
+        } else if (!wantP && alt != null) { alt.stopRelativeAltitudeUpdates(); alt = null; }
+        if (wantS && ped == null) {
+            ped = new CMPedometer();
+            Calendar c = Calendar.getInstance(); c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
+            ped.startPedometerUpdates(new org.robovm.apple.foundation.NSDate(c.getTime()), new VoidBlock2<CMPedometerData, NSError>() {
+                public void invoke(final CMPedometerData d, NSError e) {
+                    if (d == null || d.getNumberOfSteps() == null) return;
+                    final float[] v = { d.getNumberOfSteps().floatValue() };
+                    Droid.be.post(new Runnable() { public void run() { for (Sub s : snapshot()) if (s.type == 19) s.sink.reading(v.clone(), 3); } }, 0);
+                }
+            });
+        } else if (!wantS && ped != null) { ped.stopPedometerUpdates(); ped = null; }
     }
     public Object start(int type, int periodUs, Sink sink) {
         Sub s = new Sub(type, Math.max(10000, periodUs), sink);
@@ -60,8 +91,9 @@ public final class IosSensors implements Sensors {
         int accelUs = 0, motionUs = 0; boolean field = false;
         for (Sub s : snapshot()) {
             if (s.type == 1) accelUs = accelUs == 0 ? s.periodUs : Math.min(accelUs, s.periodUs);
-            else { motionUs = motionUs == 0 ? s.periodUs : Math.min(motionUs, s.periodUs); if (s.type == 2) field = true; }
+            else if (s.type != 6 && s.type != 19) { motionUs = motionUs == 0 ? s.periodUs : Math.min(motionUs, s.periodUs); if (s.type == 2) field = true; }
         }
+        others();
         // ---- accelerometer ----
         if (accelUs == 0) { if (m.isAccelerometerActive()) m.stopAccelerometerUpdates(); }
         else {
