@@ -6,7 +6,7 @@ import lab.droid.Droid;
 public class FragmentTransaction {
     public static final int TRANSIT_NONE = 0, TRANSIT_FRAGMENT_OPEN = 4097, TRANSIT_FRAGMENT_CLOSE = 8194, TRANSIT_FRAGMENT_FADE = 4099;
     private final FragmentManager mFm;
-    private final List<Object[]> mOps = new ArrayList<Object[]>();
+    final List<Object[]> mOps = new ArrayList<Object[]>();
     private boolean mBack;
     FragmentTransaction(FragmentManager fm) { mFm = fm; }
     public FragmentTransaction add(Fragment f, String tag) { mOps.add(new Object[]{"add", f, 0, tag}); return this; }

@@ -46,7 +46,14 @@ public class FragmentManager {
         return any;
     }
     public Fragment findFragmentById(int id) { for (int i = mAdded.size() - 1; i >= 0; i--) if (mAdded.get(i).mContainerId == id) return mAdded.get(i); return null; }
-    public Fragment findFragmentByTag(String tag) { for (Fragment f : mAdded) if (tag != null && tag.equals(f.mTag)) return f; return null; }
+    /** also finds a fragment whose add is still waiting for the activity to start (on Android executePendingTransactions
+     *  would have added it already: androidx's ProcessLifecycleOwner looks up its ReportFragment straight after, Unreal) */
+    public Fragment findFragmentByTag(String tag) {
+        if (tag == null) return null;
+        for (Fragment f : mAdded) if (tag.equals(f.mTag)) return f;
+        for (FragmentTransaction t : mPending) for (Object[] op : t.mOps) if ("add".equals(op[0]) && tag.equals(op[3])) return (Fragment) op[1];
+        return null;
+    }
     public List<Fragment> getFragments() { return new ArrayList<Fragment>(mAdded); }
     public int getBackStackEntryCount() { return mBack.size(); }
     public BackStackEntry getBackStackEntryAt(final int i) { return new BackStackEntry() { public int getId() { return i; } public String getName() { return null; } }; }

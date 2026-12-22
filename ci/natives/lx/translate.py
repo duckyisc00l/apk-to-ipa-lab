@@ -491,6 +491,9 @@ def main():
             if v < L.text_end:
                 rets.add(v)
                 return f"{L.tag}_r{v:x}"
+            if L.rw_floor <= v < L.rw_end + PAGE:   # data too: a label of its own (Unreal: 1.1 GB into the data)
+                dpages.add(v - L.rw_floor)
+                return f"{L.tag}_dp{v - L.rw_floor:x}"
             return L.addr(v)
         if xu is None:
             L.notes.append("x18 check skipped: no LLVM objdump here")
@@ -609,9 +612,18 @@ def main():
             if p["flags"] & PF_W:
                 o = p["vaddr"] - L.rw_floor
                 dimg[o:o + p["filesz"]] = e.data[p["offset"]:p["offset"] + p["filesz"]]
+        # a big zero-filled tail (Unreal keeps over 1 GB there) goes in a zero-fill section right after the data,
+        # in a segment of the library's own, so it takes no space in the app; the split is on a 16 KB page
+        fend = max([p["vaddr"] + p["filesz"] - L.rw_floor for p in e.loads if p["flags"] & PF_W] + [0])
+        split = (fend + 0x3FFF) & ~0x3FFF
+        bss_end = len(dimg)
+        zseg = f"__{L.tag.upper()}D" if bss_end - split > (32 << 20) else None
+        if zseg:
+            dimg = dimg[:split]
+            L.notes.append(f"{(bss_end - split) >> 20} MB of zeroed data kept out of the app (zero-fill)")
         bin_d = os.path.join(a.out, f"{L.tag}.data.bin")
         open(bin_d, "wb").write(dimg)
-        asm += [f".section __DATA,__{L.tag}_d", ".p2align 14", f".globl {L.tag}_d", f"{L.tag}_d:"]
+        asm += [f".section {zseg or '__DATA'},__{L.tag}_d", ".p2align 14", f".globl {L.tag}_d", f"{L.tag}_d:"]
         cur, nrel, inside = 0, 0, []
         marks = sorted(set(off - L.rw_floor for off in rel_at) | {p for p in dpages if p < len(dimg)})
         for o in marks:
@@ -644,6 +656,20 @@ def main():
         asm += [f".set {L.tag}_dp{o:x}, {L.tag}_d + {o}" for o in inside]
         if inside:
             L.notes.append(f"{len(inside)} data labels inside pointers, set from the data start")
+        if zseg:   # labels in the zero-filled part: one zero-fill piece from each label to the next, in order
+            if cur < len(dimg):
+                asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}')
+            cur = len(dimg)
+            cuts = sorted(x for x in dpages if x >= split)
+            names = [f"L{L.tag}_bss"] + [f"{L.tag}_dp{x:x}" for x in cuts]
+            starts = [split] + cuts
+            ends = cuts + [max(bss_end, (cuts[-1] if cuts else 0) + 16)]
+            for k, (nm, st, en) in enumerate(zip(names, starts, ends)):
+                if en > st or k == len(names) - 1:
+                    asm.append(f".zerofill {zseg},__{L.tag}_b,{nm},{max(en - st, 1)},{14 if k == 0 else 0}")
+                else:   # two labels at the same place
+                    asm.append(f".set {nm}, {names[k + 1]}")
+            dpages = {x for x in dpages if x < split}
         for p in sorted(x for x in dpages if x >= len(dimg)):   # ADRP to the page just past the end
             if p > cur:
                 asm.append(f'.incbin "{os.path.basename(bin_d)}", {cur}, {len(dimg) - cur}') if cur < len(dimg) else None
