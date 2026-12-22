@@ -130,6 +130,8 @@ def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
     m = re.match(r"([xw]18),\s*(?:#)?(?:0x)?([0-9a-f]+)\s*(<.*>)?$", ops)
     if mnem in ("adr", "adrp", "ldr", "ldrsw") and m and addr:   # pc-relative into x18: worked out from the label
         e, w = addr(int(m.group(2), 16)), m.group(1)[0]
+        if e is None:
+            return "pc-relative outside the library"
         body = {"adrp": [f"  adrp x{S}, {e}@PAGE"], "adr": [f"  adrp x{S}, {e}@PAGE", f"  add x{S}, x{S}, {e}@PAGEOFF"],
                 "ldr": [f"  adrp x{S}, {e}@PAGE", f"  ldr {w}{S}, [x{S}, {e}@PAGEOFF]"],
                 "ldrsw": [f"  adrp x{S}, {e}@PAGE", f"  ldrsw x{S}, [x{S}, {e}@PAGEOFF]"]}[mnem]
@@ -494,7 +496,7 @@ def main():
             if L.rw_floor <= v < L.rw_end + PAGE:   # data too: a label of its own (Unreal: 1.1 GB into the data)
                 dpages.add(v - L.rw_floor)
                 return f"{L.tag}_dp{v - L.rw_floor:x}"
-            return L.addr(v)
+            return None   # outside the library: bytes in the code that only look like an instruction
         if xu is None:
             L.notes.append("x18 check skipped: no LLVM objdump here")
         elif xu:
