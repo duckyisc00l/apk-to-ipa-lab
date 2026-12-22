@@ -91,6 +91,9 @@ public final class Droid {
     public static void boot(Backend b) {
         be = b;
         if (b.isMainThread()) android.os.Looper.lab$main(Thread.currentThread());
+        // as on Android, a thread's context class loader is the app's PathClassLoader (threads made later inherit it):
+        // native code saves it in JNI_OnLoad and casts it to BaseDexClassLoader (Unity's library lookup)
+        try { Thread.currentThread().setContextClassLoader(dalvik.system.PathClassLoader.app()); } catch (Throwable t) { }
         res = Res.load(new File(b.bundleDir(), "res.json"));
         res.density = b.density();
         KeyStoreProvider.install();   // "AndroidKeyStore" for apps that keep their keys there
