@@ -227,6 +227,12 @@ const char *lx_path(const char *p, char *buf, size_t n) {
   }
   // Unity (IL2CPP) reads its managed data (Metadata/global-metadata.dat, Resources/*.dat) from files/il2cpp/, which it
   // fills from the APK's assets/bin/Data/Managed/ on Android; a file not there yet is read from the app's own copy
+  // a path inside the app's own APK (".../base.apk/assets/bin/Data/data.unity3d"): Android engines read those
+  // through their own zip reader; here the same file is an ordinary one in the app's assets
+  { const char *k = p ? strstr(p, "/base.apk/assets/") : NULL; struct stat st;
+    if (k) { char a[PATH_MAX]; pthread_once(&assets_once, find_assets);
+      snprintf(a, sizeof a, "%s/%s", assets_dir, k + 17);
+      if (!stat(a, &st)) { strlcpy(buf, a, n); return buf; } } }
   { const char *k = p ? strstr(p, "/files/il2cpp/") : NULL; struct stat st;
     if (k && k[14] && strcmp(k + 14, "unity.ver") && stat(p, &st)) {
       char a[PATH_MAX]; pthread_once(&assets_once, find_assets);
