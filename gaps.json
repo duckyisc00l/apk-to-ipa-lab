@@ -1,0 +1,72 @@
+{
+ "app": {
+  "package": "rkr.simplekeyboard.inputmethod",
+  "label": "Simple Keyboard",
+  "version": "6.9",
+  "version_code": "150",
+  "min_sdk": "24",
+  "target_sdk": "37",
+  "name": "SimpleKeyboard"
+ },
+ "when": "2026-12-22 03:38 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50964769503",
+ "commit": "e8b62f59be",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 100.0,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.inputmethodservice.InputMethodService.dump()",
+   "desc": "(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+   "callers": [
+    "rkr.simplekeyboard.inputmethod.latin.LatinIME.dump"
+   ]
+  }
+ ],
+ "missing_classes": [],
+ "java_gaps": [],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": {
+  "ipa_built": true,
+  "simulator_build_errors": [],
+  "ipa_build_errors": [],
+  "simulator_summary": [
+   "SUMMARY: PASS. launched, still running, crash reports 0, steps 4 ok / 0 failed, expects 1 passed / 0 failed",
+   "app: com.duckyisc00l.simplekeyboard (SimpleKeyboard)",
+   "simulator: iPhone SE E72ADCE3-924A-4B15-95BB-653A8DB412F5",
+   "Mach-O 64-bit executable x86_64",
+   "com.duckyisc00l.simplekeyboard: 64049",
+   "launched (try 1)",
+   "## input steps",
+   "input tool: axe v2.3.0-dirty",
+   "screen: 375x667 points (steps may give X and Y in points or as 50%)",
+   "shot app",
+   "keyboard add: com.duckyisc00l.simplekeyboard.keyboard",
+   "  keyboard extensions iOS knows:  com.duckyisc00l.simplekeyboard.keyboard(6.9) ",
+   "serve fixtures/keyboard on port 8766",
+   "open http://127.0.0.1:8766/index.html",
+   "shot page"
+  ],
+  "called_missing_on_simulator": []
+ },
+ "became_iphone_parts": [
+  "Keyboard: an iPhone keyboard (Settings > General > Keyboard > Keyboards > Add New Keyboard). With Full Access off it can't read the app's own settings or make sounds; iPhone uses its own keyboard for passwords and phone numbers; it can't put pictures or stickers into a text box, open links, or draw key previews above its own area. It carries its own copy of the app's program (about 45 MB more in the IPA), and iPhone stops a keyboard that uses much over about 70 MB of memory, so a keyboard with a big dictionary may close itself."
+ ],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 100.0% of Android uses covered; IPA built",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Simple Keyboard | package rkr.simplekeyboard.inputmethod | version 6.9 | sdk 24-37\nconverter: e8b62f59be | 2026-12-22 03:38 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50964769503\nsummary: 0 Android parts called but not translated; 100.0% of Android uses covered; IPA built\nreached-not-called:\n  android.inputmethodservice.InputMethodService.dump()\niphone-parts:\n  Keyboard\nend"
+}
