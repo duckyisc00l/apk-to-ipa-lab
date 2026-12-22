@@ -1,10 +1,15 @@
-# Pendulum: first look on the Simulator (Dec 22), with thread samples.
-landscape
+# Pendulum (Unity 6000.0 il2cpp, portrait). Dec 22 run 26: the title screen draws (three balls, PLAY at about 85%
+# down in the app's area). Now: press PLAY, then tap to play.
 area app
-wait 15
+wait 20
 shot 0-start
-wait 15
-shot 1-later
+tap 50% 85%
+wait 6
+shot 1-after-play
 tap 50% 50%
-wait 5
-shot 2-after-tap
+wait 2
+tap 50% 50%
+wait 3
+shot 2-playing
+wait 8
+shot 3-later
