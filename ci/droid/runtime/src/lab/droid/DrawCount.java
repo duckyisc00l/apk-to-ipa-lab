@@ -30,7 +30,8 @@ public final class DrawCount implements NCanvas {
     private static void walk(android.view.View v, int depth, StringBuilder b) {
         if (b.length() > 3000) return;
         b.append(" || ").append(depth).append(':').append(v.getClass().getName().replaceAll(".*\\.", "")).append(' ').append(v.getWidth()).append('x').append(v.getHeight())
-         .append(v.getVisibility() == 0 ? "" : " vis" + v.getVisibility());
+         .append(v.getVisibility() == 0 ? "" : " vis" + v.getVisibility())
+         .append(v.getBackground() == null ? "" : " bg " + v.getBackground().getClass().getName().replaceAll(".*\\.", ""));
         if (!(v instanceof android.view.ViewGroup) && v.getWidth() > 0 && v.getHeight() > 0) {
             try {
                 android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(v.getWidth(), v.getHeight(), android.graphics.Bitmap.Config.ARGB_8888);

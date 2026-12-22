@@ -142,12 +142,17 @@ final class KeyboardVC {
         return best;
     }
     private static void walk(UIView v, int depth, StringBuilder b, int[] n) {
-        if (n[0]++ > 40 || depth > 8) return;
+        if (n[0]++ > 60 || depth > 14) return;
         CGRect r = v.getFrame();
         b.append(" | ").append(depth).append(':').append(v.getClass().getSimpleName())
          .append(' ').append((int) r.getX()).append(',').append((int) r.getY()).append(' ').append((int) r.getWidth()).append('x').append((int) r.getHeight());
         if (v.isHidden()) b.append(" hidden"); if (v.getAlpha() < 1) b.append(" a=").append(v.getAlpha());
         if (v.getLayer().getContents() != null) b.append(" drawn");
+        if (v instanceof INode.Paint) { INode in = ((INode.Paint) v).n;
+            b.append(" [").append(in.owner == null ? in.kind : in.owner.getClass().getName().replaceAll(".*\\.", ""));
+            if (in.bg != null) b.append(" bg #").append(Integer.toHexString(in.bg.color)).append(in.bg.image != null ? " img" : "");
+            b.append(']'); }
+        try { org.robovm.apple.coregraphics.CGColor c = v.getLayer().getBackgroundColor(); if (c != null && c.getAlpha() > 0) b.append(" layerbg"); } catch (Throwable t) { }
         for (UIView c : v.getSubviews()) walk(c, depth + 1, b, n);
     }
 
