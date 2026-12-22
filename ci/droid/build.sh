@@ -31,7 +31,13 @@ jc() { javac -nowarn -encoding UTF-8 "$@" 2>&1 | grep -vE "^Picked up|^Note:|war
 robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RVM=/tmp/rvm/robovm-$RVM_VERSION
   [ -d "$RVM" ] || { mkdir -p /tmp/rvm; mget "com/mobidevelop/robovm/robovm-dist/$RVM_VERSION/robovm-dist-$RVM_VERSION.tar.gz" /tmp/rvm/dist.tgz && tar xzf /tmp/rvm/dist.tgz -C /tmp/rvm && rm -f /tmp/rvm/dist.tgz; }
-  RL="$RVM/lib"
+  RL="$RVM/lib"; rtadd
+}
+rtadd() {   # members Android's Java library has and MobiVM's lacks, added to its classes so native code finds them by name (RtAdd.java)
+  asm; local t="$W/rtadd" f; rm -rf "$t"; mkdir -p "$t/tool" "$t/add"
+  if jc -cp "$ASM" -d "$t/tool" "$HERE/RtAdd.java" && jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$t/add" $(find "$HERE/rtadd" -name '*.java') && java -cp "$ASM:$t/tool" RtAdd "$RL/robovm-rt.jar" "$t/add" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; then :; fi
+  # a compiled copy of such a class from before is dropped (it says which methods it holds)
+  { find ~/.robovm/cache -path '*/java/util/Locale.class.info' 2>/dev/null || true; } | while read -r f; do grep -q toLanguageTag "$f" || rm -f "${f%.info}"*; done
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)
   SQLJ=/tmp/sqlite-jdbc-3.47.1.0.jar; SLF=/tmp/slf4j-api-2.0.16.jar
