@@ -1,0 +1,186 @@
+name: natives-fast
+# Several apps with native code (games, engines, Flutter) through the Android-lite route, built without a Mac.
+# build NAME (Linux, one job per app, side by side): decode, convert resources, recover the Java, headless run, then the
+#   Simulator app and the unsigned IPA with ci/nomac's tools (16 GB machines, so big Unity and Unreal games fit).
+# checks (Linux, small): asks for Macs while the apps are still building, on several kinds of Mac at once, and asks
+#   again when GitHub drops a request for want of a free one (ci/mac/README.md). A Mac only runs finished apps.
+# Results go to the same branches as route-droid (r-droid-NAME and r-droid-NAME-ios); each IPA is an artifact of this run.
+# A new run cancels the older one of the same group, and its Macs with it.
+on:
+  workflow_dispatch:
+    inputs:
+      apps: { description: "one app per line, or separated by ';': NAME URL (URL = APK address, release tag/file, or fdroid:PKG and the other kinds in ci/droid/wide/apps.txt)", required: true }
+      wait: { default: "45", description: "seconds to watch each app in the Simulator" }
+      mac: { default: "arm", description: "arm (check on Apple-chip Macs, where translated native code runs too), or none (Linux part and builds only)" }
+      runner: { default: "", description: "kinds of Mac to ask for, in turn, separated by spaces (blank: macos-26 xcode-27 macos-15)" }
+      macs: { default: "3", description: "how many Macs to use at once at most" }
+      ipa: { default: "true", description: "also build each unsigned IPA" }
+      group: { default: "", description: "a name of your own keeps this run apart from other chats' runs (blank: one shared group, a new run cancels the older)" }
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: "natives-fast-${{ inputs.group || (inputs.mac == 'none' && 'linux' || 'mac') }}", cancel-in-progress: true }   # a Linux-only run (mac=none) leaves a Mac run alone
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { apps: "${{ steps.p.outputs.apps }}", names: "${{ steps.p.outputs.names }}" }
+    steps:
+      - id: p
+        env: { APPS: "${{ inputs.apps }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          out = []
+          for line in re.split(r"[;\n]", os.environ["APPS"]):
+              f = line.split()
+              if len(f) >= 2 and re.fullmatch(r"[A-Za-z0-9_-]+", f[0]): out.append({"name": f[0], "apk": f[1]})
+          print("apps=" + json.dumps(out)); print("names=" + " ".join(a["name"] for a in out))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  build:
+    name: build ${{ matrix.app.name }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { app: "${{ fromJSON(needs.plan.outputs.apps) }}" }
+    env: { NAME: "${{ matrix.app.name }}", APK_IN: "${{ matrix.app.apk }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: Get the APK
+        run: |
+          mkdir -p in
+          case "$APK_IN" in
+            http*) curl -sSfL -o in/app.apk "$APK_IN" ;;
+            fdroid:*|izzy:*|gh:*|itch:*|page:*|special:*)   # the wide survey's source kinds (ci/droid/wide/apps.txt)
+              U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$APK_IN")
+              case "$U" in https://*) echo "APK from $U"; curl -sSfL --retry 3 -o in/app.apk "$U" ;; *) echo "not an https link: $U"; exit 1 ;; esac ;;
+            */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
+            *) echo "apk input not understood: $APK_IN"; exit 1 ;;
+          esac
+          ls -la in
+          # where the file came from: its hashes and who signed it (for an XAPK/APKS, the base APK inside), so a copy
+          # from a mirror can be checked against the developer's own release
+          { echo "download sha1 $(sha1sum in/app.apk | cut -c1-40), sha256 $(sha256sum in/app.apk | cut -c1-64)"
+            B=in/app.apk
+            if unzip -l in/app.apk 2>/dev/null | grep -qE ' [^/]+\.apk$'; then
+              mkdir -p in/x && unzip -qo in/app.apk '*.apk' -d in/x && B=$(ls -S in/x/*.apk | head -1); echo "bundle: base APK $(basename "$B")"; fi
+            keytool -printcert -jarfile "$B" 2>/dev/null | grep -E "Owner:|SHA1:|SHA256:" | sed 's/^\s*/signer /'
+          } > in/origin.txt 2>&1 || true
+          cat in/origin.txt
+      - run: pip install --quiet cairosvg pillow
+      - name: Decode, convert resources, recover the Java, coverage
+        run: ci/droid/build.sh in/app.apk "$NAME" out prep
+      - name: Headless run
+        run: |
+          S=""; [ -f "ci/droid/steps/$NAME.txt" ] && S="ci/droid/steps/$NAME.txt"
+          ci/droid/build.sh in/app.apk "$NAME" out headless $S
+          cat out/droid.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Which processors the APK's native code is built for
+        if: always()
+        run: |
+          d=out/work/dec/lib; l=$( [ -d "$d" ] && for a in "$d"/*/; do echo "$(basename "$a") ($(ls "$a" | wc -l) files)"; done | paste -sd, - )
+          echo "native code folders in the APK: ${l:-none}" | tee -a out/droid.md
+          [ -f in/origin.txt ] && cat in/origin.txt >> out/droid.md
+          [ -d "$d" ] && [ ! -d "$d/arm64-v8a" ] && echo "no arm64-v8a: this APK's native code is for other processors only, so it can't be translated (look for the APK built for 64-bit ARM)" | tee -a out/droid.md || true
+      - name: Look at the machine code around addresses a crash report named (ci/natives/peek/NAME.txt, "lib.so 0xOFFSET" lines)
+        if: always()
+        run: |
+          P=ci/natives/peek/$NAME.txt; [ -f "$P" ] || exit 0
+          { echo; echo "## machine code at the reported addresses"; } >> out/droid.md
+          OD=$(ls /usr/bin/llvm-objdump* /usr/lib/llvm-*/bin/llvm-objdump 2>/dev/null | sort -V | tail -1); NM=$(dirname "${OD:-/usr/bin/x}")/llvm-nm
+          [ -x "$NM" ] || NM=$(ls /usr/bin/llvm-nm* /usr/lib/llvm-*/bin/llvm-nm 2>/dev/null | sort -V | tail -1)
+          echo "disassembler: ${OD:-none}"
+          # "lib.so str:TEXT" lines: the code that uses the string holding TEXT, then the machine code there
+          grep -E '^\S+ str:' "$P" | while read -r lib txt; do
+            f=out/work/dec/lib/arm64-v8a/$lib; [ -f "$f" ] || continue
+            { echo; echo "### $lib uses of \"${txt#str:}\""; echo '```'; python3 -I ci/natives/peekxref.py "$f" "${txt#str:}" | tee /tmp/xref.txt; echo '```'; } >> out/droid.md 2>&1
+            grep -E '^\S+\.so 0x' /tmp/xref.txt | head -4 | while read -r l o; do echo "$l $o 0x300"; done >> /tmp/peek-more.txt
+          done
+          { grep -vE '^\s*(#|$)' "$P" | grep -vE '^\S+ str:'; cat /tmp/peek-more.txt 2>/dev/null; } | while read -r lib off back; do   # back: how far before the address to start (default 0x60)
+            f=out/work/dec/lib/arm64-v8a/$lib; [ -f "$f" ] || { echo "$lib: not in the APK" >> out/droid.md; continue; }
+            a=$((off)); s=$((a - ${back:-0x60})); e=$((a + 0x20))
+            { echo; echo "### $lib $off"; echo '```'; "$OD" -d --no-show-raw-insn --start-address=$s --stop-address=$e "$f" | tail -n +6
+              echo "strings the code before it uses:"; OD="$OD" python3 -I ci/natives/peekstr.py "$f" "$off"
+              echo "symbols around it:"; { "$NM" -D --defined-only -n "$f"; "$NM" --defined-only -n "$f"; } | sort -u 2>/dev/null | python3 -c "import sys; a=$a; l=[x for x in sys.stdin if x[:1].isalnum() and int(x.split()[0],16)<=a]; print(l[-1].strip() if l else '(none)')"; echo '```'; } >> out/droid.md 2>&1
+          done
+          tail -60 out/droid.md
+      - name: Publish to branch r-droid-${{ matrix.app.name }}
+        if: always()
+        run: |
+          mkdir -p /tmp/r; cp out/*.md out/*.png out/*.log /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
+          cd /tmp/r && git init -q && git checkout -q --orphan r-droid-$NAME && git add -A
+          git -c user.name=lab-bot -c user.email=lab-bot@users.noreply.github.com commit -qm "droid linux $NAME (batch ${{ github.run_number }})"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" r-droid-$NAME
+
+      # ---- the iPhone builds, here on Linux ----
+      - name: Apple tools for Linux
+        run: |
+          sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends clang-18 lld-18 llvm-18 > /dev/null
+          NOMAC_LLVM=/usr/lib/llvm-18/bin ci/nomac/setup.sh "$HOME/.nomac" && echo "$HOME/.nomac/bin" >> "$GITHUB_PATH"
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - name: Restore MobiVM's compiled classes (this app's last build, else the newest of any app)
+        id: aot
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: rvm-lx-${{ matrix.app.name }}-${{ github.run_id }}
+          restore-keys: |
+            rvm-lx-${{ matrix.app.name }}-
+            rvm-lx-
+      - name: Simulator app (the IPA build carries on in the background)
+        env: { NOIPA: "${{ inputs.ipa == 'false' && '1' || '' }}" }
+        run: |
+          T0=$(date +%s); rm -f out/sim-build.done
+          (nohup ci/droid/build.sh "" "$NAME" out ios > /tmp/ios-build.log 2>&1; echo $? > /tmp/ios-build.rc) &
+          while [ ! -f out/sim-build.done ] && [ ! -f /tmp/ios-build.rc ]; do sleep 2; done
+          cat /tmp/ios-build.log
+          [ -d "out/sim-app/$NAME.app" ] || { echo "no Simulator app"; tail -30 out/robovm-sim.log; exit 1; }
+          mkdir -p simout && (cd out/sim-app && zip -qry "$GITHUB_WORKSPACE/simout/$NAME.app.zip" "$NAME.app")
+          cp out/*.md simout/ 2>/dev/null || true
+          { grep -vE "^\[DEBUG\]|is a phantom class" out/robovm-sim.log | head -150; echo "... last 100 lines:"; grep -vE "^\[DEBUG\]|is a phantom class" out/robovm-sim.log | tail -100; } > simout/robovm-sim.log
+          echo "Simulator app: $(du -h "simout/$NAME.app.zip" | cut -f1), $(( $(date +%s) - T0 )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: "sim-${{ matrix.app.name }}", path: simout, retention-days: 3, compression-level: 0 }
+      - name: The IPA
+        if: ${{ inputs.ipa != 'false' }}
+        run: |
+          while [ ! -f /tmp/ios-build.rc ]; do sleep 3; done
+          grep -A999 -E '^Simulator build:' /tmp/ios-build.log | tail -n +2 | tee -a "$GITHUB_STEP_SUMMARY"
+          ls out/ipa/*.ipa || { tail -40 out/robovm-ipa.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.ipa != 'false' }}
+        with: { name: "ipa-${{ matrix.app.name }}", path: "out/ipa/*.ipa", retention-days: 7, compression-level: 0 }
+      - name: Keep the compiled classes for the next build
+        if: ${{ !cancelled() && steps.aot.outcome == 'success' }}
+        run: |
+          # only the newest copy per app stays (0.1 to 0.3 GB each, and a repository has 10 GB for all its caches)
+          gh cache list -R "${{ github.repository }}" --key "rvm-lx-$NAME-" --limit 20 --json id --jq '.[].id' | while read -r id; do gh cache delete "$id" -R "${{ github.repository }}" > /dev/null 2>&1 || true; done
+          du -sh ~/.robovm/cache
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.aot.outcome == 'success' }}
+        with:
+          path: |
+            ~/.robovm/cache
+            /tmp/rvm
+          key: rvm-lx-${{ matrix.app.name }}-${{ github.run_id }}
+
+  checks:
+    needs: plan
+    if: ${{ needs.plan.outputs.apps != '[]' && inputs.mac != 'none' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/mac }
+      - name: Get Macs and have every app checked
+        env: { NAMES: "${{ needs.plan.outputs.names }}", WAIT: "${{ inputs.wait || 45 }}", MACS: "${{ inputs.macs || 3 }}", KINDS: "${{ inputs.runner }}" }
+        run: exec ci/mac/boss.sh "$GITHUB_RUN_ID" "$NAMES" "$WAIT" "$MACS" "${KINDS:-macos-26 xcode-27 macos-15}"

@@ -1,0 +1,30 @@
+name: mac-helper
+# One Mac for a batch's Simulator checks. Not sent by hand: ci/mac/boss.sh asks for it (several at once, on different
+# kinds of Mac) and asks again when GitHub drops the request for want of a free one. See ci/mac/README.md.
+run-name: "Mac for batch ${{ inputs.tag }} (${{ inputs.runner }})"
+on:
+  workflow_dispatch:
+    inputs:
+      run: { required: true, description: "the batch run whose apps to check" }
+      apps: { required: true, description: "the batch's app names, separated by spaces" }
+      wait: { default: "45", description: "seconds to watch each app" }
+      runner: { default: "macos-26", description: "kind of Mac: macos-26, xcode-27, macos-15" }
+      tag: { default: "", description: "the request's name (boss.sh finds it by this)" }
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  mac:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ci/sim\nci/mac" }
+      - name: Boot the iPhone Simulator in the background
+        env: { SIM_PREP_BOOT: "1" }
+        run: (nohup ci/sim/prep.sh > /dev/null 2>&1 &)
+      - name: Check finished apps until none are left
+        env: { RUN: "${{ inputs.run }}", APPS: "${{ inputs.apps }}", WAIT: "${{ inputs.wait }}" }
+        run: ci/mac/crew.sh "$RUN" "$APPS" "$WAIT"
