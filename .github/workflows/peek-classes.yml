@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Get the APK and jadx
-        env: { S: "${{ inputs.src }}" }
+        env: { S: "${{ inputs.src }}", GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p /tmp/in
           case "$S" in
@@ -24,7 +24,7 @@ jobs:
             *) U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$S") ;;
           esac
           case "$U" in https://*) curl -sSfL --retry 3 -o /tmp/in/app.apk "$U" ;; *) echo "not https: $U"; exit 1 ;; esac
-          curl -sSfL --retry 3 -o /tmp/jadx.zip https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
+          gh release download -R skylot/jadx -p "jadx-[0-9]*.zip" -O /tmp/jadx.zip
           mkdir -p /tmp/jadx && unzip -q /tmp/jadx.zip -d /tmp/jadx
       - name: Decompile
         env: { C: "${{ inputs.classes }}" }
