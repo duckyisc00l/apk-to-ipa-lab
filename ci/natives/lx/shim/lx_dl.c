@@ -74,7 +74,10 @@ LXS(int, dladdr, const void *a, struct lx_dl_info *o) {
   for (long i = 0; i < __lx_libs.n; i++) {
     struct lx_lib *L = __lx_libs.lib[i];
     if ((char *)a >= L->text && (char *)a < L->data) {
-      o->fname = L->name; o->fbase = L->text; o->sname = NULL; o->saddr = NULL;
+      static char *full[512]; const char *lx_libdir(void);   // the full path, as Android gives it: engines take its folder
+      if (i < 512 && !full[i]) { const char *b = strrchr(L->name, '/'); b = b ? b + 1 : L->name; char t[1024];
+        snprintf(t, sizeof t, "%s/%s", lx_libdir(), b); full[i] = strdup(t); }
+      o->fname = i < 512 ? full[i] : L->name; o->fbase = L->text; o->sname = NULL; o->saddr = NULL;
       for (long j = 0; j < L->nexps; j++) if (L->exps[j].addr <= a && (!o->saddr || L->exps[j].addr > o->saddr)) { o->saddr = L->exps[j].addr; o->sname = L->exps[j].name; }
       return 1;
     }
@@ -123,4 +126,16 @@ int32_t Java_lab_natives_Lx_start0(void *env, void *cls) {
   for (long i = 0; i < __lx_libs.n; i++)
     fprintf(stderr, "lx: %s code at %p, data at %p\n", __lx_libs.lib[i]->name, (void *)__lx_libs.lib[i]->text, (void *)__lx_libs.lib[i]->data);
   return n;
+}
+
+// /proc/self/maps as Android would show it for the translated libraries: engines find their own folder (and so their
+// other libraries) by looking up their code's address there (Unity 6: "Failed to load Il2CPP" without it, Dec 22)
+void lx_write_maps(FILE *f, const char *libdir) {
+  for (long i = 0; i < __lx_libs.n; i++) {
+    struct lx_lib *L = __lx_libs.lib[i]; uintptr_t lo = (uintptr_t)L->text, hi = (uintptr_t)L->data;
+    for (long j = 0; j < __lx_libs.n; j++) { uintptr_t t = (uintptr_t)__lx_libs.lib[j]->text; if (t > lo && t < hi) hi = t; }
+    const char *b = strrchr(L->name, '/'); b = b ? b + 1 : L->name;
+    fprintf(f, "%012lx-%012lx r-xp 00000000 fd:00 %ld %s/%s\n", (unsigned long)lo, (unsigned long)hi, 1000 + i, libdir, b);
+    fprintf(f, "%012lx-%012lx rw-p 00000000 fd:00 %ld %s/%s\n", (unsigned long)L->data, (unsigned long)L->data + 4096, 1000 + i, libdir, b);
+  }
 }

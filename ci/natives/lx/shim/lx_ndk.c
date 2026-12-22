@@ -183,6 +183,7 @@ static void lxfs_init(void) {
     snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_min_freq", i); put(d, "600000\n");
     snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/topology/core_id", i); snprintf(v, sizeof v, "%d\n", i); put(d, v);
     snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/topology/physical_package_id", i); put(d, "0\n");
+    snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/cpu_capacity", i); put(d, "1024\n");
     snprintf(line, sizeof line, "processor\t: %d\nBogoMIPS\t: 48.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp "
              "asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb dcpodp flagm2 frint\n"
              "CPU implementer\t: 0x61\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0x022\nCPU revision\t: 0\n\n", i);
@@ -197,7 +198,21 @@ static void lxfs_init(void) {
   for (int i = 0; i < n; i++) { snprintf(line, sizeof line, "cpu%d 100 0 100 1000 0 0 0 0 0 0\n", i); strlcat(b, line, sizeof b); }
   put("/proc/stat", b);
 }
+void lx_write_maps(FILE *f, const char *libdir);
+const char *lx_libdir(void) {   // the app's nativeLibraryDir, where each library's ELF head sits
+  static char d[PATH_MAX]; pthread_once(&sys_once, sys_init);
+  if (!d[0]) snprintf(d, sizeof d, "%s/droid", bundle_dir);
+  return d;
+}
 const char *lx_path(const char *p, char *buf, size_t n) {
+  if (p && (!strcmp(p, "/proc/self/maps") || (!strncmp(p, "/proc/", 6) && strstr(p, "/maps") && atoi(p + 6) == getpid()))) {
+    pthread_once(&lxfs_once, lxfs_init); pthread_once(&sys_once, sys_init);
+    const char *dir = lx_libdir();
+    snprintf(buf, n, "%s/proc/self/maps.%lx", lxfs, (unsigned long)(uintptr_t)pthread_self());   // written fresh for each reader
+    { char d[PATH_MAX]; snprintf(d, sizeof d, "%s/proc", lxfs); mkdir(d, 0755); snprintf(d, sizeof d, "%s/proc/self", lxfs); mkdir(d, 0755); }
+    FILE *f = fopen(buf, "w"); if (f) { lx_write_maps(f, dir); fclose(f); }
+    return buf;
+  }
   if (p && (!strncmp(p, "/proc/", 6) || !strncmp(p, "/sys/", 5))) {
     pthread_once(&lxfs_once, lxfs_init);
     char f[PATH_MAX]; struct stat st;

@@ -62,6 +62,28 @@ public final class Droid {
         launch(i, -1, null);
         Shortcuts.ready();
         Widgets.appStarted();
+        dumpLater();
+    }
+
+    /** With LAB_THREADS set (the lab's Simulator runs), every Java thread's stack goes to the log 20 and 50 seconds in:
+     *  a game that sits on a black screen shows which thread waits where (the system sampler is far too slow on an
+     *  app this size). */
+    static void dumpLater() {
+        if (System.getenv("LAB_THREADS") == null && !new java.io.File(be.bundleDir(), "lab-threads.txt").isFile()) return;
+        Thread t = new Thread(new Runnable() { public void run() {
+            for (int s : new int[] { 20, 30 }) {
+                try { Thread.sleep(s * 1000L); } catch (InterruptedException e) { return; }
+                try {
+                    for (java.util.Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) {
+                        StringBuilder sb = new StringBuilder("droid-thread: " + e.getKey().getName() + " " + e.getKey().getState());
+                        StackTraceElement[] st = e.getValue();
+                        for (int k = 0; k < st.length && k < 14; k++) sb.append("\n    at ").append(st[k]);
+                        log(sb.toString());
+                    }
+                } catch (Throwable x) { log("droid-thread: no dump (" + x + ")"); }
+            }
+        } }, "lab-threads");
+        t.setDaemon(true); t.start();
     }
 
     /** the app without a screen of its own yet: its Application, providers and extensions, and the empty screen. The

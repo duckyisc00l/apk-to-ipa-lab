@@ -7,7 +7,9 @@ package dalvik.system;
 public class BaseDexClassLoader extends ClassLoader {
     public BaseDexClassLoader(String dexPath, java.io.File optimizedDirectory, String librarySearchPath, ClassLoader parent) { super(parent); }
     public BaseDexClassLoader(String dexPath, String librarySearchPath, ClassLoader parent) { super(parent); }
-    public String findLibrary(String name) { return "/data/app/lib/arm64/" + System.mapLibraryName(name).replace(".dylib", ".so"); }
-    public String getLdLibraryPath() { return "/data/app/lib/arm64"; }
+    // the app's nativeLibraryDir, where each library's ELF head sits (engines open the file before they load it)
+    static String dir() { return lab.droid.Droid.be != null ? lab.droid.Droid.be.bundleDir().getPath() : "/data/app/lib/arm64"; }
+    public String findLibrary(String name) { return dir() + "/" + System.mapLibraryName(name).replace(".dylib", ".so"); }
+    public String getLdLibraryPath() { return dir(); }
     @Override public String toString() { return getClass().getName() + "[app]"; }
 }

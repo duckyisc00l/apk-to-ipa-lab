@@ -54,6 +54,7 @@ for dom in com.apple.keyboard.ContinuousPath com.apple.Preferences; do
 fi
 export SIMCTL_CHILD_NSUnbufferedIO=YES   # passed to the app: Foundation output not held back
 export SIMCTL_CHILD_DROID_PERF=1   # Android-lite apps log frame rate, missed frames, launch and tap times (perf: lines)
+export SIMCTL_CHILD_LAB_THREADS=1   # Android-lite apps log every Java thread's stack 20 and 50 s in (droid-thread: lines)
 # "# env: LX_NAME=value" lines in the steps file reach the app (debug switches of the translated-code layer)
 if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
   while IFS= read -r kv; do k="${kv%%=*}"; export "SIMCTL_CHILD_$k=${kv#*=}"; echo "env for the app: $kv" >> "$OUT/sim.md"
