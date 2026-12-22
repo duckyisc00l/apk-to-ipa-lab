@@ -118,5 +118,8 @@ int32_t Java_lab_natives_Lx_start0(void *env, void *cls) {
     }
   }
   fprintf(stderr, "lx: %ld translated libraries started\n", __lx_libs.n);
+  // where each library's code sits, so an address in a thread sample or crash report reads as library + offset
+  for (long i = 0; i < __lx_libs.n; i++)
+    fprintf(stderr, "lx: %s code at %p, data at %p\n", __lx_libs.lib[i]->name, (void *)__lx_libs.lib[i]->text, (void *)__lx_libs.lib[i]->data);
   return n;
 }
