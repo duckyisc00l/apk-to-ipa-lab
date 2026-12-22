@@ -13,11 +13,15 @@ on:
       sim: { type: boolean, default: true, description: "also run it in the iPhone Simulator (prebuilt Simulator shell)" }
       sim_steps: { type: string, default: "" }
       tag: { type: string, default: "", description: "release name for the IPA (blank = <name>-godotfast-<run id>)" }
+      offline: { type: string, default: "false", description: "true = the game runs as a phone in airplane mode (ci/offline-shim)" }
     outputs:
       release: { value: "${{ jobs.pack.outputs.release }}" }
 permissions:
   contents: write
 jobs:
+  shim:
+    if: inputs.offline == 'true'
+    uses: ./.github/workflows/offline-shim.yml
   pck:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -135,12 +139,13 @@ jobs:
           (cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/godot-$V-sim.zip" "$(basename "$app")")
           ci/fast/shells.sh put "godot-$V-sim.zip"
   pack:
-    needs: [pck, shell, simshell]
-    if: always() && needs.pck.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure'
+    needs: [pck, shell, simshell, shim]
+    if: always() && needs.pck.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure' && needs.shim.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       V: ${{ needs.pck.outputs.v }}
+      SHIM: ${{ needs.shim.outputs.key }}
       GH_TOKEN: ${{ github.token }}
       NAME: ${{ inputs.name }}
       BID: ${{ inputs.bundle_id }}
@@ -157,13 +162,20 @@ jobs:
           ci/fast/shells.sh get "godot-$V.zip" shell
           O=$(cat g/orient.json); ICON=(); [ -f g/icon.png ] && ICON=(--icon g/icon.png)
           F=$(echo "$NAME" | tr -cd 'A-Za-z0-9'); F=${F:-Game}
+          OFF=(); OFFS=()   # the offline switch: the game runs as a phone in airplane mode
+          if [ "${{ inputs.offline }}" = true ] && [ -n "$SHIM" ]; then
+            ci/fast/shells.sh get "$SHIM.dylib" shim && ci/fast/shells.sh get "$SHIM-sim.dylib" shim
+            mkdir -p shim/p shim/s && cp "shim/$SHIM.dylib" shim/p/LabOffline.dylib && cp "shim/$SHIM-sim.dylib" shim/s/LabOffline.dylib
+            OFF=(--dylib shim/p/LabOffline.dylib --set LabOffline=true); OFFS=(--dylib shim/s/LabOffline.dylib --set LabOffline=true)
+            echo "- offline: no network (airplane mode)" | tee -a g/out/godot.md
+          fi
           python3 ci/fast/pack.py --shell "shell/godot-$V.zip" --out "$F.ipa" --name "$NAME" --bundle-id "$BID" \
             --replace '*.pck=g/game.pck' --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" \
-            "${ICON[@]}" | tee -a g/out/godot.md
+            "${ICON[@]}" "${OFF[@]}" | tee -a g/out/godot.md
           if [ "${{ inputs.sim }}" = true ] && ci/fast/shells.sh has "godot-$V-sim.zip"; then   # same .pck in the Simulator shell
             ci/fast/shells.sh get "godot-$V-sim.zip" shell
             python3 ci/fast/pack.py --shell "shell/godot-$V-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "$BID" \
-              --replace '*.pck=g/game.pck' --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" > /dev/null
+              --replace '*.pck=g/game.pck' --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" "${OFFS[@]}" > /dev/null
           fi
           . g/start.env; echo "- IPA step total: $(( $(date +%s) - START ))s" | tee -a g/out/godot.md
           cat g/out/godot.md >> "$GITHUB_STEP_SUMMARY"

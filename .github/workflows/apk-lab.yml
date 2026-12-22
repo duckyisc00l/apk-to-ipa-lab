@@ -176,6 +176,7 @@ jobs:
       name: ${{ needs.detect.outputs.n }}
       tag: ${{ needs.detect.outputs.tag }}
       sim: true
+      offline: ${{ inputs.offline || 'false' }}
 
   gamemaker:
     needs: detect
@@ -188,6 +189,7 @@ jobs:
       name: ${{ needs.detect.outputs.n }}
       tag: ${{ needs.detect.outputs.tag }}
       sim: true
+      offline: ${{ inputs.offline || 'false' }}
 
   love:
     needs: detect
@@ -200,6 +202,7 @@ jobs:
       name: ${{ needs.detect.outputs.n }}
       tag: ${{ needs.detect.outputs.tag }}
       sim: true
+      offline: ${{ inputs.offline || 'false' }}
 
   deliver:
     needs: [detect, droid, web, godot, gamemaker, love]

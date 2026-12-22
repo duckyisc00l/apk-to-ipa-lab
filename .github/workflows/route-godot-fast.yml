@@ -13,12 +13,14 @@ on:
       tag: { type: string, default: "", description: "release to publish the IPA as" }
       sim: { type: boolean, default: true }
       sim_steps: { type: string, default: "" }
+      offline: { type: string, default: "false" }
   workflow_dispatch:
     inputs:
       repo: { default: "HarmonyHoney/ROTA" }
       name: { default: "ROTA" }
       sim: { description: "run it in the iPhone Simulator (prebuilt Simulator shell, no compile)", type: boolean, default: true }
       sim_steps: { description: "optional ci/sim steps file", default: "" }
+      offline: { description: "true = the game runs as a phone in airplane mode (no network)", default: "false" }
 permissions:
   contents: write
 concurrency:
@@ -80,3 +82,4 @@ jobs:
       sim: ${{ inputs.sim != false }}
       sim_steps: ${{ inputs.sim_steps }}
       tag: ${{ inputs.tag || '' }}
+      offline: ${{ inputs.offline || 'false' }}

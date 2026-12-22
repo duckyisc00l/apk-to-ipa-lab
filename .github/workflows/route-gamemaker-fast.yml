@@ -12,6 +12,7 @@ on:
       tag: { type: string, default: "", description: "release to publish the IPA as" }
       sim: { type: boolean, default: true }
       sim_steps: { type: string, default: "" }
+      offline: { type: string, default: "false" }
   workflow_dispatch:
     inputs:
       repo: { default: "Ahmadrezadl/legendary-chess" }
@@ -175,6 +176,8 @@ jobs:
             python3 ci/fast/pack.py --shell "shell/$KEY-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
               --put g/game=game --set "UISupportedInterfaceOrientations=$O" --set "UISupportedInterfaceOrientations~ipad=$O" > /dev/null
           fi
+          # the offline switch: the Butterscotch runner has no network functions, so a GameMaker game never goes online here
+          [ "${{ inputs.offline }}" = true ] && echo "- offline: nothing to switch off (this runner has no network functions; the game always runs with no network)" | tee -a g/out/gm.md
           . g/start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/gm.md
           cat g/out/gm.md >> "$GITHUB_STEP_SUMMARY"
           gh release create "${TAG_OUT:-$NAME-gmfast-${{ github.run_number }}}" "$NAME.ipa" -R "${{ github.repository }}" --prerelease \

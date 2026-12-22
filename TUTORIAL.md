@@ -146,8 +146,10 @@ It doesn't get round anything. An app that needs its server, a sign-in, Google's
 still won't get past that step, as on any phone with no connection.
 
 What it covers: Android apps and games written in Java or Kotlin (their network status, connections, web pages and
-Google's ads) and web games (nothing from the internet loads, and the page reads as offline). Godot, GameMaker and
-LOVE games, and an Android game's own native code that opens its own connections, are not covered yet.
+Google's ads), web games (nothing from the internet loads, and the page reads as offline), and Godot and LÖVE games
+(a small library added to the app stops host names resolving and connections leaving the phone). GameMaker games need
+nothing: the runner they use has no network functions, so they never go online. An Android game's own native code
+that opens its own connections is not covered yet.
 
 ---
 

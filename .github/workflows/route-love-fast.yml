@@ -11,6 +11,7 @@ on:
       runner: { type: string, default: "macos-15-intel" }
       sim: { type: boolean, default: true }
       sim_steps: { type: string, default: "" }
+      offline: { type: string, default: "false" }
   workflow_dispatch:
     inputs:
       repo: { default: "LIKO-12/LIKO-12" }
@@ -18,6 +19,7 @@ on:
       runner: { description: "Mac for a first-time shell build", default: "macos-15-intel" }
       sim: { description: "run it in the iPhone Simulator (prebuilt Simulator shell, no compile)", type: boolean, default: true }
       sim_steps: { description: "optional ci/sim steps file", default: "" }
+      offline: { description: "true = the game runs as a phone in airplane mode (no network)", default: "false" }
 permissions:
   contents: write
 concurrency:
@@ -31,6 +33,9 @@ env:
   TAG_OUT: ${{ inputs.tag || '' }}
   GH_TOKEN: ${{ github.token }}
 jobs:
+  shim:
+    if: inputs.offline == 'true'
+    uses: ./.github/workflows/offline-shim.yml
   prep:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -135,8 +140,8 @@ jobs:
           cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/love-$TAG-sim.zip" "$(basename "$app")"
       - run: ci/fast/shells.sh put "love-$TAG-sim.zip"
   pack:
-    needs: [prep, shell, simshell]
-    if: always() && needs.prep.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure'
+    needs: [prep, shell, simshell, shim]
+    if: always() && needs.prep.result == 'success' && (needs.shell.result == 'success' || needs.shell.result == 'skipped') && needs.simshell.result != 'failure' && needs.shim.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -151,12 +156,19 @@ jobs:
           ci/fast/shells.sh get "love-$TAG.zip" shell
           ID=$(echo "$NAME" | tr -cd 'A-Za-z0-9' | tr A-Z a-z)
           ICON=(); [ -f g/icon.png ] && ICON=(--icon g/icon.png)
+          OFF=(); OFFS=(); SHIM="${{ needs.shim.outputs.key }}"   # the offline switch: airplane mode for the game
+          if [ "${{ inputs.offline }}" = true ] && [ -n "$SHIM" ]; then
+            ci/fast/shells.sh get "$SHIM.dylib" shim && ci/fast/shells.sh get "$SHIM-sim.dylib" shim
+            mkdir -p shim/p shim/s && cp "shim/$SHIM.dylib" shim/p/LabOffline.dylib && cp "shim/$SHIM-sim.dylib" shim/s/LabOffline.dylib
+            OFF=(--dylib shim/p/LabOffline.dylib --set LabOffline=true); OFFS=(--dylib shim/s/LabOffline.dylib --set LabOffline=true)
+            echo "- offline: no network (airplane mode)" | tee -a g/out/love.md
+          fi
           python3 ci/fast/pack.py --shell "shell/love-$TAG.zip" --out "$NAME.ipa" --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
-            --put g/game-shim.love=game.love "${ICON[@]}" | tee -a g/out/love.md
+            --put g/game-shim.love=game.love "${ICON[@]}" "${OFF[@]}" | tee -a g/out/love.md
           if [ "${{ inputs.sim }}" != false ] && ci/fast/shells.sh has "love-$TAG-sim.zip"; then   # same game in the Simulator shell
             ci/fast/shells.sh get "love-$TAG-sim.zip" shell
             python3 ci/fast/pack.py --shell "shell/love-$TAG-sim.zip" --out sim/app.zip --name "$NAME" --bundle-id "com.duckyisc00l.$ID" \
-              --put g/game-shim.love=game.love > /dev/null
+              --put g/game-shim.love=game.love "${OFFS[@]}" > /dev/null
           fi
           . g/out-start.env; echo "- total: $(( $(date +%s) - START ))s" | tee -a g/out/love.md
           cat g/out/love.md >> "$GITHUB_STEP_SUMMARY"

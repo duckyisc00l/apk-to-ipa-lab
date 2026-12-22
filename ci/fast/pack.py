@@ -52,6 +52,8 @@ def main():
     ap.add_argument("--replace", action="append", default=[])
     ap.add_argument("--rmtree", action="append", default=[])
     ap.add_argument("--set", action="append", default=[])
+    ap.add_argument("--dylib", action="append", default=[], type=Path,
+                    help="put a library in Frameworks/ and have the app load it at start (a weak load command; macho.py)")
     a = ap.parse_args()
 
     with tempfile.TemporaryDirectory() as t:
@@ -116,6 +118,13 @@ def main():
         (app / "embedded.mobileprovision").unlink(missing_ok=True)
 
         exe = app / info["CFBundleExecutable"]
+        for lib in a.dylib:
+            sys.path.insert(0, str(Path(__file__).parent))
+            import macho
+            (app / "Frameworks").mkdir(exist_ok=True)
+            shutil.copyfile(lib, app / "Frameworks" / lib.name)
+            macho.add_dylib(str(exe), "@executable_path/Frameworks/" + lib.name)
+            print(f"- {lib.name} added and loaded at start")
         a.out.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for p in sorted((work / "Payload").rglob("*")):

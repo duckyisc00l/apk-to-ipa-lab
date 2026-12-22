@@ -1,0 +1,37 @@
+name: offline-shim
+# The offline switch's library for prebuilt engine apps (Godot, LÖVE): ci/offline-shim, built once on a Mac per
+# version of its source and kept as laboffline-<hash>.dylib (+ -sim.dylib) in the engine-shells release.
+on:
+  workflow_call:
+    outputs:
+      key: { value: "${{ jobs.check.outputs.key }}" }
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      key: ${{ steps.k.outputs.key }}
+      have: ${{ steps.k.outputs.have }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: k
+        run: |
+          key="laboffline-$(cat ci/offline-shim/* | sha256sum | cut -c1-10)"; echo "key=$key" >> "$GITHUB_OUTPUT"
+          if ci/fast/shells.sh has "$key.dylib" && ci/fast/shells.sh has "$key-sim.dylib"; then echo "have=true" >> "$GITHUB_OUTPUT"; else echo "have=false" >> "$GITHUB_OUTPUT"; fi
+  build:
+    needs: check
+    if: needs.check.outputs.have != 'true'
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build LabOffline.dylib (iPhone, and Simulator)
+        run: |
+          ci/offline-shim/build.sh out
+          cp out/LabOffline.dylib "${{ needs.check.outputs.key }}.dylib"; cp out/LabOffline-sim.dylib "${{ needs.check.outputs.key }}-sim.dylib"
+          ci/fast/shells.sh put "${{ needs.check.outputs.key }}.dylib"; ci/fast/shells.sh put "${{ needs.check.outputs.key }}-sim.dylib"
