@@ -43,8 +43,16 @@ void *lx_sym(const char *lib, const char *n) {   // for the app side (RoboVM): f
   }
   return NULL;
 }
+// LX_TRACE_DL=1 (a steps file's "# env:" line): every dlopen and the first 400 dlsym calls with what they answered
+static int dl_trace(void) { static int t = -1; if (t < 0) t = getenv("LX_TRACE_DL") != NULL; return t; }
+static void *dlopen_(const char *name);
 LXS(void *, dlopen, const char *name, int flags) {
-  (void)flags; lx_start();
+  void *h = dlopen_(name);
+  if (dl_trace()) fprintf(stderr, "lx: dlopen(%s, 0x%x) -> %p\n", name ? name : "NULL", flags, h);
+  return h;
+}
+static void *dlopen_(const char *name) {
+  lx_start();
   if (!name) return (void *)&__lx_libs;
   const char *b = strrchr(name, '/'); b = b ? b + 1 : name;
   for (long i = 0; i < __lx_libs.n; i++) {
@@ -63,6 +71,7 @@ LXS(void *, dlsym, void *h, const char *n) {
   if (h && h != (void *)&__lx_libs && h != (void *)-1L) p = lib_sym(h, n);
   else { for (long i = 0; i < __lx_libs.n && !p; i++) p = lib_sym(__lx_libs.lib[i], n); }
   if (!p) p = lx_shim_sym(n);
+  if (dl_trace()) { static int k; if (k++ < 400) fprintf(stderr, "lx: dlsym(%p, %s) -> %p\n", h, n ? n : "?", p); }
   if (!p) { dl_err = "symbol not found"; static int said; if (said++ < 24) fprintf(stderr, "lx: dlsym %s: not found\n", n ? n : "?"); }
   return p;
 }
