@@ -109,8 +109,13 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         onPostResume();
         // as Android, the window gets focus a little after onResume, once it is on screen: Unity starts its game thread
         // in onCreate and drops the focus message if that thread has no handler yet (black screen, Dec 22)
+        final long t0 = System.currentTimeMillis();
         lab.droid.Frames.post(new Runnable() { public void run() {
             if (!mResumed || mFinished || mFocused) return;
+            // and once threads the activity started have their loopers running (up to 2 s): Unity's game thread is
+            // started in onCreate and loses focus and resume sent before its handler exists (iPhone SE Simulator, Dec 22)
+            long waited = System.currentTimeMillis() - t0;
+            if (waited < 2000 && (waited < 150 || android.os.Looper.lab$preparing.get() > 0)) { lab.droid.Frames.post(this); return; }
             mFocused = true;
             if (lifeLog()) lab.droid.Droid.log("droid: window focus -> " + getClass().getName());
             lab.droid.Droid.guard("onWindowFocusChanged", new Runnable() { public void run() { onWindowFocusChanged(true); } });
