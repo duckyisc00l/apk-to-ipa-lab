@@ -1,3 +1,8 @@
-# Unity 6000.0.28 on the Simulator (Dec 22): the main thread waits here forever after "Device Model"
-# the loop prints "[Wait for debugger to attach]": what sets w21 before it
-libunity.so 0x717bec 0x400
+# Unity 6000.0.28 on the Simulator (Dec 22): after "Device Model" Unity shows "Error: Failed to load Il2CPP." and waits
+# in its modal dialog (libunity+0x717c4c). The code that reports it, and the callers on that thread's stack
+libunity.so str:Failed to load Il2CPP
+libmain.so str:Failed to load Il2CPP
+libgame.so str:Failed to load Il2CPP
+libunity.so 0x7205a8 0x200
+libunity.so 0x71127c 0x200
+libunity.so 0x72be1c 0x200

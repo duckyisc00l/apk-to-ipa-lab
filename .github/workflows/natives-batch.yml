@@ -91,7 +91,13 @@ jobs:
           OD=$(ls /usr/bin/llvm-objdump* /usr/lib/llvm-*/bin/llvm-objdump 2>/dev/null | sort -V | tail -1); NM=$(dirname "${OD:-/usr/bin/x}")/llvm-nm
           [ -x "$NM" ] || NM=$(ls /usr/bin/llvm-nm* /usr/lib/llvm-*/bin/llvm-nm 2>/dev/null | sort -V | tail -1)
           echo "disassembler: ${OD:-none}"
-          grep -vE '^\s*(#|$)' "$P" | while read -r lib off back; do   # back: how far before the address to start (default 0x60)
+          # "lib.so str:TEXT" lines: the code that uses the string holding TEXT, then the machine code there
+          grep -E '^\S+ str:' "$P" | while read -r lib txt; do
+            f=out/work/dec/lib/arm64-v8a/$lib; [ -f "$f" ] || continue
+            { echo; echo "### $lib uses of \"${txt#str:}\""; echo '```'; python3 -I ci/natives/peekxref.py "$f" "${txt#str:}" | tee /tmp/xref.txt; echo '```'; } >> out/droid.md 2>&1
+            grep -E '^\S+\.so 0x' /tmp/xref.txt | head -4 | while read -r l o; do echo "$l $o 0x300"; done >> /tmp/peek-more.txt
+          done
+          { grep -vE '^\s*(#|$)' "$P" | grep -vE '^\S+ str:'; cat /tmp/peek-more.txt 2>/dev/null; } | while read -r lib off back; do   # back: how far before the address to start (default 0x60)
             f=out/work/dec/lib/arm64-v8a/$lib; [ -f "$f" ] || { echo "$lib: not in the APK" >> out/droid.md; continue; }
             a=$((off)); s=$((a - ${back:-0x60})); e=$((a + 0x20))
             { echo; echo "### $lib $off"; echo '```'; "$OD" -d --no-show-raw-insn --start-address=$s --stop-address=$e "$f" | tail -n +6
