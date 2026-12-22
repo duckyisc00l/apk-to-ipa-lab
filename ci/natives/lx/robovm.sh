@@ -21,11 +21,18 @@ if [ "$PRE" = 0 ]; then
 fi
 # Vulkan (Unreal 5, Godot 4, Unity's Vulkan builds): when a library names libvulkan or Vulkan's loader entry, MoltenVK
 # (Vulkan over Metal, Apache-2.0, Khronos's release) is linked in and shim/lx_vulkan.c hands it Vulkan's calls
-VK=""; if [ -z "${LX_ASSEMBLE_ONLY:-}" ] && grep -lqa -e 'libvulkan.so' -e 'vkGetInstanceProcAddr' "$@" 2>/dev/null; then
+# For now only for the engines that need it (Unreal 5 has no OpenGL ES 3.0 path; Godot 4); Unity keeps its OpenGL ES
+# renderer, which runs, until Vulkan on MoltenVK is proven. LX_VULKAN=1 turns it on for any app, LX_VULKAN=0 off.
+VKENG=""; for so in "$@"; do case "$(basename "$so")" in libUnreal.so|libUE4.so|libgodot_android.so) VKENG=1;; esac; done
+[ "${LX_VULKAN:-}" = 1 ] && VKENG=1; [ "${LX_VULKAN:-}" = 0 ] && VKENG=""
+VK=""; if [ -z "${LX_ASSEMBLE_ONLY:-}" ] && [ -n "$VKENG" ] && grep -lqa -e 'libvulkan.so' -e 'vkGetInstanceProcAddr' "$@" 2>/dev/null; then
   MVK="${LX_MOLTENVK:-$HOME/.cache/lx-moltenvk}"
   if [ ! -d "$MVK/MoltenVK" ]; then
-    mkdir -p "$MVK" && curl -sSfL --retry 3 -o "$MVK/mvk.tar" "https://github.com/KhronosGroup/MoltenVK/releases/latest/download/MoltenVK-ios.tar" \
-      && tar -xf "$MVK/mvk.tar" -C "$MVK" && rm -f "$MVK/mvk.tar" || echo "lx: MoltenVK could not be fetched; Vulkan stays off (engines use OpenGL ES)"
+    # MoltenVK-all.tar has the iPhone and the Simulator libraries (the -ios one had no Simulator library, Dec 22)
+    mkdir -p "$MVK"; for t in MoltenVK-all.tar MoltenVK-ios.tar; do
+      curl -sSfL --retry 3 -o "$MVK/mvk.tar" "https://github.com/KhronosGroup/MoltenVK/releases/latest/download/$t" && tar -xf "$MVK/mvk.tar" -C "$MVK" && rm -f "$MVK/mvk.tar" && break
+    done
+    [ -d "$MVK/MoltenVK" ] || echo "lx: MoltenVK could not be fetched; Vulkan stays off (engines use OpenGL ES)"
   fi
   [ -d "$MVK/MoltenVK" ] && VK=1
 fi
@@ -42,8 +49,12 @@ for arch in arm64 arm64-simulator; do
   if [ -n "$VK" ]; then
     case "$arch" in arm64) want='ios-arm64/';; *) want='simulator';; esac
     A=$(find "$MVK/MoltenVK" -name 'libMoltenVK.a' -path "*$want*" | head -1)
-    if [ -n "$A" ]; then cp "$A" "$D/libMoltenVK.a"; (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE/vk/on.c" -o vk.o)
-    else echo "lx: no MoltenVK library for $arch; Vulkan stays off there"; (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE/vk/off.c" -o vk.o); fi
+    if [ -n "$A" ]; then cp "$A" "$D/libMoltenVK.a"; (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE/vk/on.c" -o vk.o); echo "lx: $arch: Vulkan from ${A#$MVK/}" >> "$OUT/translate.txt"
+    else
+      echo "lx: $arch: no MoltenVK library ($(find "$MVK/MoltenVK" -name 'libMoltenVK.a' | sed "s|$MVK/||" | tr '\n' ' ')); Vulkan stays off there" | tee -a "$OUT/translate.txt"
+      (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE/vk/off.c" -o vk.o)
+      echo "char lx_no_moltenvk;" > "$D/stub/nomvk.c"; clang "${T[@]}" -c "$D/stub/nomvk.c" -o "$D/stub/nomvk.o"; libtool -static -o "$D/libMoltenVK.a" "$D/stub/nomvk.o" 2>/dev/null   # same link line for both targets
+    fi
   else (cd "$D/o" && clang "${T[@]}" -O2 -w -c "$HERE/vk/off.c" -o vk.o); fi
   libtool -static -o "$D/liblxapp.a" "$D"/o/*.o 2>/dev/null
   for n in $NAMES; do
