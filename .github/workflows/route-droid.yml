@@ -123,7 +123,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/r; cp out/*.md out/*.png out/*.log /tmp/r/ 2>/dev/null || true; cp -R out/headless /tmp/r/ 2>/dev/null || true
-          cp out/work/res.json.txt out/gaps.json out/gaps-feedback.txt out/ai-fill.json /tmp/r/ 2>/dev/null || true; cp -R out/ai-fill /tmp/r/ 2>/dev/null || true
+          cp out/work/res.json.txt out/gaps.json out/gaps-feedback.txt out/ai-fill.json out/prep-times.txt out/sootcheck.md /tmp/r/ 2>/dev/null || true; cp -R out/ai-fill /tmp/r/ 2>/dev/null || true
           if [ "${{ inputs.probe }}" = true ] && [ -f out/work/app.jar ] && [ -d out/work/bundle ]; then
             mkdir -p /tmp/r/probe; cp out/work/app.jar /tmp/r/probe/; (cd out/work && zip -qr /tmp/r/probe/bundle.zip bundle) || true
             [ -f out/work/gdx.txt ] && cp out/work/gdx.txt /tmp/r/probe/ || true

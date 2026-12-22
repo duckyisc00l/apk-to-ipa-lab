@@ -87,13 +87,16 @@ ads_prep() {   # after step 2: does the app use Google's ads, and with which iPh
   python3 -I "$ROOT/ci/ads/config.py" "$W/app-raw.jar" "$W/dec/AndroidManifest.xml" "${ADS:-}" "$W/bundle/lab-ads.properties" 2>&1 | tee -a "$MD" || true
 }
 
+lap() {   # how long each prep step took, in prep-times.txt (a big app's prep can run past the survey's 25 minutes)
+  local now; now=$(date +%s); echo "$1 $((now - ${LAP:-$now}))s" >> "$OUT/prep-times.txt"; LAP=$now; }
 prep() {
   : > "$MD"; say "# Android-lite: $NAME"; say ""
+  mkdir -p "$OUT"; : > "$OUT/prep-times.txt"; LAP=$(date +%s)
   # 1. resources and manifest, back to source XML (apktool), then the runtime's bundle
   AT=/tmp/apktool.jar
   [ -f $AT ] || gh release download -R iBotPeaches/Apktool -p 'apktool_*.jar' -O $AT --clobber
   rm -rf "$W/dec"; java -jar $AT d -s -f -o "$W/dec" "$APK" 2>&1 | grep -v "^Picked up" | tail -3
-  AJ=$(android_jar); say "android.jar: ${AJ:-none}"
+  lap apktool; AJ=$(android_jar); say "android.jar: ${AJ:-none}"
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
   mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
   # the converter's offline setting (OFFLINE=1): the app runs as a phone in airplane mode (runtime: lab.droid.Offline)
@@ -155,7 +158,8 @@ PYAPK
     echo "$GV $GLIBS" > "$W/gdx.txt"; say "libGDX natives: $GLIBS(iOS libraries $GV linked in the iPhone build)"
   fi
   # constructors R8 removed (subclass ctors that only called super): put back
-  tools; java -cp "$ASM:$W/tools" CtorFix "$W/app-d2j.jar" "$W/app-raw.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
+  lap resources-and-dex2jar
+  tools; java -cp "$ASM:$W/tools" CtorFix "$W/app-d2j.jar" "$W/app-raw.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; lap ctorfix
   # 3. drop classes the runtime itself provides (some apps bundle copies of framework classes)
   robovm; asm
   ads_prep
@@ -201,7 +205,8 @@ with zipfile.ZipFile(apk) as z, zipfile.ZipFile(jar, "a", zipfile.ZIP_DEFLATED) 
 print(f"java resources: {n} files from the APK added to app.jar")
 PY2
   # 5. coverage: which Android features the app uses that the runtime lacks
-  java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"
+  lap runtime-compile-nativefix-compat
+  java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; lap coverage
   # 5a. methods MobiVM's compiler (Soot) can't read: MobiVM stops the whole build on the first one, printing only its
   #     usage text (CPU Info, Dec 15), so find them here, on any OS, with their bytecode (sootcheck.md)
   asmx; mkdir -p "$W/sootcheck"
@@ -209,6 +214,7 @@ PY2
   java -Xss16m -Xmx4g -cp "$ASMX:$RL/robovm-dist-compiler.jar:$W/sootcheck" SootCheck "$W/app.jar" \
     "$RL/robovm-rt.jar:$W/rt-plain:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" "$OUT/sootcheck.md" 2>&1 \
     | grep -vE "^Picked up|phantom class" | tail -3 | tee -a "$MD" || true
+  lap sootcheck
   sed -n '3,25p' "$OUT/coverage.md" | sed "s/^## Missing Android classes (uses)/## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)/" >> "$MD"
   python3 "$HERE/gmsreport.py" "$W/app.jar" "$W/bundle/res.json" > "$OUT/gms.md" 2>/dev/null && cat "$OUT/gms.md" >> "$MD" || true   # Play services -> Apple services
   # Android key store: say plainly where the app's keys live on iPhone
@@ -218,7 +224,7 @@ PY2
   fi
   # 6. bytecode check: methods the JVM's reference map (garbage collection) would reject; the bench runs unverified
   asmx; { [ -f "$W/tools/Verify.class" ] && [ "$W/tools/Verify.class" -nt "$HERE/Verify.java" ]; } || jc -cp "$ASMX" -d "$W/tools" "$HERE/Verify.java"
-  java -cp "$ASMX:$W/tools" Verify "$W/app.jar" "$OUT/verify.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD" || true
+  java -cp "$ASMX:$W/tools" Verify "$W/app.jar" "$OUT/verify.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD" || true; lap verify
   # 7. the app's native code (lib/arm64-v8a/*.so) translated and assembled here, on Linux, where there is memory to
   # spare: a Unity game's 60 MB il2cpp took 3 GB to assemble, more than a 7 GB Apple-chip Mac can give beside MobiVM
   # (Dec 21). The Mac (ci/natives/lx/robovm.sh) then compiles only the small shim and links.
@@ -231,6 +237,7 @@ PY2
       grep -m4 -E 'error:' "$W/lx-prep.log" | cut -c1-300 | sed 's/^/lx-error: /' | while read -r l; do say "$l"; done
       grep -E '^lib[^ ]*\.so:|^  note:' "$W/lx/translate.txt" 2>/dev/null | cut -c1-300 | sed 's/^/lx-lib: /' | while read -r l; do say "$l"; done
       rm -rf "$W/lx"; fi
+    lap lx-native-code
   fi
 }
 
