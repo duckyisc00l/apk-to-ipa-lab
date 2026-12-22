@@ -51,9 +51,15 @@ public class SurfaceView extends View {
     protected void lab$surfaceDestroyed() {}
     @Override void lab$attach(boolean a) { super.lab$attach(a); lab$update(); }
     @Override public void layout(int l, int t, int r, int b) { super.layout(l, t, r, b); lab$update(); }
+    private int mSaid;
     private void lab$update() {
         boolean want = isAttachedToWindow() && getWidth() > 0 && getHeight() > 0;
         int w = mFixed != null ? mFixed[0] : getWidth(), h = mFixed != null ? mFixed[1] : getHeight();
+        if (mSaid < 4 && (want != mCreated || !want)) {   // a game's drawing surface that never comes is a black screen: say why
+            mSaid++;
+            Droid.log("droid: SurfaceView " + getWidth() + "x" + getHeight() + (isAttachedToWindow() ? " attached" : " not attached")
+                      + ", " + mCallbacks.size() + " callbacks: surface " + (want ? "created" : "not yet"));
+        }
         if (want && !mCreated) {
             mCreated = true; mCreating = true; mW = w; mH = h;
             lab$surfaceCreated();
