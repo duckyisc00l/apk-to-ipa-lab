@@ -65,11 +65,33 @@ static void missing_sig(const void *mid) {
 // ---- wrappers for the variadic calls. One C function per (kind, return type).
 #define REAL(w) (((struct wenv *)(w))->real)
 #define A_FN(idx) (realtab(REAL(env))[idx])
+// ClassLoader.findLibrary: Unity asks it of getClass().getClassLoader() (Unity 2021 and 6, "Failed to load Il2CPP").
+// Here that loader is the iOS runtime's, whose findLibrary answers null, so a null answer is replaced with the path
+// Android would give: the app's nativeLibraryDir, where each library's ELF head is.
+static void *findlib_mid;
+const char *lx_libdir(void);
+static void *post_object(void *env, void *mid, const jvalue *a, void *r) {
+  if (r || !mid || mid != findlib_mid || !a || !a[0].l) return r;
+  const char *n = ((const char *(*)(JNIEnvR, void *, uint8_t *))A_FN(169))(REAL(env), a[0].l, NULL);
+  if (!n) return r;
+  char p[1024]; snprintf(p, sizeof p, "%s/lib%s.so", lx_libdir(), n);
+  ((void (*)(JNIEnvR, void *, const char *))A_FN(170))(REAL(env), a[0].l, n);
+  return ((void *(*)(JNIEnvR, const char *))A_FN(167))(REAL(env), p);
+}
+#define post_boolean(e, m, a, r) (r)
+#define post_byte(e, m, a, r) (r)
+#define post_char(e, m, a, r) (r)
+#define post_short(e, m, a, r) (r)
+#define post_int(e, m, a, r) (r)
+#define post_long(e, m, a, r) (r)
+#define post_float(e, m, a, r) (r)
+#define post_double(e, m, a, r) (r)
+#define post_void(e, m, a, r) (r)
 #define DEFV(T, tname, base)                                                                                   \
   T lxj_call_##tname##_v(void *env, void *obj, void *mid, struct lx_va *ap) {                                 \
     jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
     if (s) args_from_va(s, &c, a, 64);                                                                        \
-    return ((T (*)(JNIEnvR, void *, void *, const jvalue *))A_FN(base + 2))(REAL(env), obj, mid, a); }        \
+    return post_##tname(env, mid, a, ((T (*)(JNIEnvR, void *, void *, const jvalue *))A_FN(base + 2))(REAL(env), obj, mid, a)); } \
   T lxv_call_##tname(uint64_t *r, struct lx_va *ap) { return lxj_call_##tname##_v((void *)r[0], (void *)r[1], (void *)r[2], ap); } \
   T lxj_nv_##tname##_v(void *env, void *obj, void *cls, void *mid, struct lx_va *ap) {                       \
     jvalue a[64]; struct lx_va c = *ap; const char *s = lookup(mid); if (!s) missing_sig(mid);                \
@@ -153,7 +175,11 @@ static void *w_GetFieldID(void *env, void *cls, const char *n, const char *s) {
 static void *w_GetStaticFieldID(void *env, void *cls, const char *n, const char *s) {
   void *f = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(144))(REAL(env), cls, n, s); if (!f) jmiss("static field", n, s); return f; }
 static void *w_GetMethodID(void *env, void *cls, const char *n, const char *s) {
-  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cls, n, s); if (!m) jmiss("method", n, s); else jlog(env, "GetMethodID", cls, n, s, m); remember(m, s); return m; }
+  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cls, n, s); if (!m) jmiss("method", n, s); else jlog(env, "GetMethodID", cls, n, s, m);
+  if (m && n && s && !strcmp(n, "findLibrary") && !strcmp(s, "(Ljava/lang/String;)Ljava/lang/String;")) findlib_mid = m;
+  remember(m, s); return m; }
+static void *w_CallObjectMethodA(void *env, void *obj, void *mid, const jvalue *a) {
+  return post_object(env, mid, a, ((void *(*)(JNIEnvR, void *, void *, const jvalue *))A_FN(36))(REAL(env), obj, mid, a)); }
 static void *w_GetStaticMethodID(void *env, void *cls, const char *n, const char *s) {
   void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), cls, n, s); if (!m) jmiss("static method", n, s); else jlog(env, "GetStaticMethodID", cls, n, s, m); remember(m, s); return m; }
 static void *w_FromReflectedMethod(void *env, void *meth) {
@@ -355,7 +381,7 @@ static void build(void) {
   wtable[28] = lxjv_newobject; wtable[29] = lxj_newobject_v;
   wtable[7] = w_FromReflectedMethod; wtable[33] = w_GetMethodID; wtable[113] = w_GetStaticMethodID;
   wtable[6] = w_FindClass; wtable[94] = w_GetFieldID; wtable[144] = w_GetStaticFieldID;
-  wtable[228] = w_ExceptionCheck; wtable[15] = w_ExceptionOccurred;
+  wtable[228] = w_ExceptionCheck; wtable[15] = w_ExceptionOccurred; wtable[36] = w_CallObjectMethodA;
   wtable[105] = w_SetBooleanField; wtable[106] = w_SetByteField; wtable[107] = w_SetCharField; wtable[108] = w_SetShortField;
   wtable[155] = w_SetStaticBooleanField; wtable[156] = w_SetStaticByteField; wtable[157] = w_SetStaticCharField; wtable[158] = w_SetStaticShortField;
   wtable[215] = w_RegisterNatives; wtable[219] = w_GetJavaVM;
