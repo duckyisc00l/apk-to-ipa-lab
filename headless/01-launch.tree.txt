@@ -1,0 +1,29 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#fffafafa
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+  label TextView [0,0 2289x1170] "The app hit an error (start com.epicgames.ue4.GameActivity):\n\njava.lang.RuntimeException: can't create activity com.epicgames.ue4.GameActivity\n	at lab.droid.Droid$10.run(Droid.java:165)\n	at lab.droid.Droid.guard(Droid.java:322)\n	at lab.droid.Droid.create(Droid.java:162)\n	at lab.droid.Droid$9.run(Droid.java:156)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:131)\n	at lab.droid.headless.Main.main(Main.java:45)\nCaused by: java.lang.UnsatisfiedLinkError: no gnustl_shared in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib\n	at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2434)\n	at java.base/java.lang.Runtime.loadLibrary0(Runtime.java:818)\n	at java.base/java.lang.System.loadLibrary(System.java:2006)\n	at lab.natives.Natives.loadLibrary(Natives.java:21)\n	at com.epicgames.ue4.GameActivity.<clinit>(Unknown Source)\n	at java.base/java.lang.Class.forName0(Native Method)\n	at java.base/java.lang.Class.forName(Class.java:377)\n	at lab.droid.Droid$10.run(Droid.java:164)\n	... 5 more\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (start co' [48,142 897x33]
+text '' [48,180 0x33]
+text 'java.lang.RuntimeException: ca' [48,219 1207x33]
+text '	at lab.droid.Droid$10.run(Dro' [48,258 596x33]
+text '	at lab.droid.Droid.guard(Droi' [48,296 577x33]
+text '	at lab.droid.Droid.create(Dro' [48,335 583x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,374 577x33]
+text '	at lab.droid.headless.Headles' [48,412 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,451 678x33]
+text 'Caused by: java.lang.Unsatisfi' [48,490 1926x33]
+text '	at java.base/java.lang.ClassL' [48,528 1047x33]
+text '	at java.base/java.lang.Runtim' [48,567 919x33]
+text '	at java.base/java.lang.System' [48,606 897x33]
+text '	at lab.natives.Natives.loadLi' [48,644 735x33]
+text '	at com.epicgames.ue4.GameActi' [48,683 911x33]
+text '	at java.base/java.lang.Class.' [48,722 807x33]
+text '	at java.base/java.lang.Class.' [48,760 792x33]
+text '	at lab.droid.Droid$10.run(Dro' [48,799 596x33]
+text '	... 5 more' [48,838 137x33]
+text '' [48,876 0x33]
+text '' [48,915 0x33]
+text 'Tap to dismiss.' [48,954 227x33]

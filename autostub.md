@@ -1,0 +1,67 @@
+AUTOSTUB: 12 classes generated from android.jar (256 members, 7 overrides left to the runtime superclass), 50 members added to runtime classes
+
+## Generated classes
+- android.app.SharedElementCallback
+- android.media.MediaPlayer$TrackInfo
+- android.net.http.SslError
+- android.renderscript.Allocation
+- android.renderscript.BaseObj
+- android.renderscript.Element
+- android.renderscript.RenderScript
+- android.renderscript.Script
+- android.renderscript.ScriptIntrinsic
+- android.renderscript.ScriptIntrinsicBlur
+- android.webkit.SslErrorHandler
+- android.webkit.WebStorage$QuotaUpdater
+
+## Added members
+- android.app.Activity.setEnterSharedElementCallback(Landroid/app/SharedElementCallback;)V
+- android.app.Activity.setExitSharedElementCallback(Landroid/app/SharedElementCallback;)V
+- android.app.Fragment.getRetainInstance()Z
+- android.app.Fragment.getTargetRequestCode()I
+- android.app.Fragment.getUserVisibleHint()Z
+- android.app.Fragment.unregisterForContextMenu(Landroid/view/View;)V
+- android.app.Fragment.getTargetFragment()Landroid/app/Fragment;
+- android.app.Fragment.dump(Ljava/lang/String;Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V
+- android.content.ContentResolver.validateSyncExtrasBundle(Landroid/os/Bundle;)V
+- android.content.pm.ApplicationInfo.CREATOR:Landroid/os/Parcelable$Creator;
+- android.content.res.Resources.getValue(Ljava/lang/String;Landroid/util/TypedValue;Z)V
+- android.database.CursorWindow.setNumColumns(I)Z
+- android.database.CursorWindow.allocRow()Z
+- android.database.CursorWindow.putNull(II)Z
+- android.database.CursorWindow.putString(Ljava/lang/String;II)Z
+- android.database.CursorWindow.putLong(JII)Z
+- android.database.CursorWindow.putBlob([BII)Z
+- android.database.CursorWindow.putDouble(DII)Z
+- android.database.CursorWindow.freeLastRow()V
+- android.database.CursorWindow.copyStringToBuffer(IILandroid/database/CharArrayBuffer;)V
+- android.database.CursorWindow.getLong(II)J
+- android.database.CursorWindow.getInt(II)I
+- android.database.CursorWindow.getString(II)Ljava/lang/String;
+- android.database.CursorWindow.getFloat(II)F
+- android.database.CursorWindow.getBlob(II)[B
+- android.database.CursorWindow.isNull(II)Z
+- android.media.MediaPlayer.getTrackInfo()[Landroid/media/MediaPlayer$TrackInfo;
+- android.os.Debug.startMethodTracing(Ljava/lang/String;I)V
+- android.os.Debug$MemoryInfo.dalvikPrivateDirty:I
+- android.os.Debug$MemoryInfo.dalvikSharedDirty:I
+- android.os.Debug$MemoryInfo.nativePrivateDirty:I
+- android.os.Debug$MemoryInfo.nativeSharedDirty:I
+- android.os.Debug$MemoryInfo.otherPrivateDirty:I
+- android.os.Debug$MemoryInfo.otherSharedDirty:I
+- android.os.ParcelFileDescriptor.createPipe()[Landroid/os/ParcelFileDescriptor;
+- android.view.InputDevice.getId()I
+- android.view.InputDevice.getDescriptor()Ljava/lang/String;
+- android.view.InputDevice.getVendorId()I
+- android.view.InputDevice.getProductId()I
+- android.view.InputDevice.getControllerNumber()I
+- android.view.View.getDrawingCache()Landroid/graphics/Bitmap;
+- android.view.View.isHorizontalScrollBarEnabled()Z
+- android.view.View.isVerticalScrollBarEnabled()Z
+- android.view.Window.takeSurface(Landroid/view/SurfaceHolder$Callback2;)V
+- android.webkit.WebSettings.setLightTouchEnabled(Z)V
+- android.webkit.WebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V
+- com.google.android.gms.ads.AdLoader$Builder.forAppInstallAd(Lcom/google/android/gms/ads/formats/NativeAppInstallAd$OnAppInstallAdLoadedListener;)Lcom/google/android/gms/ads/AdLoader$Builder;
+- com.google.android.gms.ads.AdLoader$Builder.forContentAd(Lcom/google/android/gms/ads/formats/NativeContentAd$OnContentAdLoadedListener;)Lcom/google/android/gms/ads/AdLoader$Builder;
+- com.google.android.gms.ads.InterstitialAd.zzd(Z)V
+- com.google.android.gms.ads.InterstitialAd.setRewardedVideoAdListener(Lcom/google/android/gms/ads/reward/RewardedVideoAdListener;)V
