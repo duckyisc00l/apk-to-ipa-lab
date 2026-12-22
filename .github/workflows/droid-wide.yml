@@ -117,7 +117,9 @@ jobs:
         run: |
           mkdir -p /tmp/s
           for d in /tmp/a/wide-*/; do [ "$d" = /tmp/a/wide-resolve/ ] || cp -r "$d". /tmp/s/; done
-          python3 ci/droid/wide/rank.py /tmp/s /tmp/a/wide-resolve/resolve.md /tmp/wide.md
+          # last round's results, to flag apps that got slower
+          git fetch -q origin r-droid-wide 2>/dev/null && mkdir -p /tmp/prev && git archive FETCH_HEAD apps | tar x -C /tmp/prev 2>/dev/null || true
+          PREV_DIR=/tmp/prev/apps python3 ci/droid/wide/rank.py /tmp/s /tmp/a/wide-resolve/resolve.md /tmp/wide.md
           cat /tmp/wide.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish to branch r-droid-wide
         run: |

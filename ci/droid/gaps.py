@@ -94,6 +94,15 @@ def linux(out, name):
     gms = [l for l in rd(out, "gms.md").splitlines() if l.startswith("| ") and not l.startswith("| Feature") and not l.startswith("|---")]
     natives = sorted({os.path.basename(p) for p in _ls(os.path.join(out, "work", "dec", "lib", "arm64-v8a")) if p.endswith(".so")})
     hang = rd(out, "hang-main.txt").splitlines()[:12]
+    first = ""
+    ls = con.splitlines()
+    for i, l in enumerate(ls):
+        if "droid-crash: " in l:
+            first = l[l.find("droid-crash: ") + 13:].strip()[:300]
+            causes = [x.strip()[:200] for x in ls[i + 1:i + 120] if x.startswith("Caused by")]
+            if causes:
+                first += " | " + " | ".join(causes[-2:])
+            break
     verify = md_list(rd(out, "verify.md"), "")[:LIMIT]
     g = {
         "app": dict(app_info(out), name=name),
@@ -112,6 +121,7 @@ def linux(out, name):
         "native_translation": [l.rstrip() for l in rd(out, "work", "lx", "translate.txt").splitlines() if l.strip()][:120],
         "native_methods_hit": [l for l in rd(out, "native-methods.txt").splitlines() if l.strip()][:60],
         "errors_caught": [{"error": k, "times": n} for k, n in crashes.most_common(60)],
+        "first_error": first,
         "hung": hang,
         "bytecode_problems": verify,
         "ai": {k: ai.get(k) for k in ("enabled", "status", "provider", "model", "reason", "filled", "asked", "requests",
@@ -210,6 +220,37 @@ def ios(out, g):
     return g
 
 
+NATIVE = re.compile(r"UnsatisfiedLinkError|java\.library\.path|LIBRARY_UNAVAILABLE|Failed to load native|load native librar|load shared librar|Could not find .lib\S*\.so")
+LIB = re.compile(r"\bno ([\w.+-]+) in java\.library\.path|lib([\w.+-]+)\.so|'([\w.+-]+)'")
+
+
+def verdict(g):
+    """one plain line: what stopped the app, and whether that can be fixed"""
+    i = g.get("ios")
+    if i is not None and not i.get("ipa_built"):
+        e = (i.get("simulator_build_errors") or i.get("ipa_build_errors") or ["no error text"])[0]
+        return f"Stopped by: the iPhone build failed ({e[:120]}). Fixable: yes, in the translator."
+    first = g.get("first_error") or ""
+    gms = " ".join(g.get("play_services") or [])
+    if NATIVE.search(first):
+        m = LIB.search(first); lib = next((x for x in (m.groups() if m else ()) if x), "")
+        return (f"Stopped by: native code{(' (' + lib + ')') if lib else ''} that the Linux test run can't load. "
+                "Fixable: yes on iPhone where the native-code translation covers that library.")
+    if "asked to quit" in first or "closed its first screen" in first:
+        why = "it asked to quit" if "asked to quit" in first else "it kept closing its first screen"
+        return f"Stopped by: the app closed itself at start ({why}). Fixable: usually, once the check that made it quit is found."
+    if first:
+        return f"Stopped by: an error the runtime caught ({first[:140]}). Fixable: yes, in the translator's Android runtime."
+    if g.get("hung"):
+        return "Stopped by: the app waited forever at start on the test run. Fixable: usually; it often waits on native code."
+    if re.search(r"Play Integrity|[Ll]icen[cs]e|SafetyNet", gms):
+        return "Stopped by: nothing in the translator; Google's integrity or licence check is flagged, not faked, so that check fails on iPhone. Fixable: no, by design."
+    n = len(g.get("called_missing") or [])
+    if n:
+        return f"Stopped by: nothing; it runs, and {n} Android part{'s' if n != 1 else ''} it used still do nothing. Fixable: yes, in the translator's Android runtime."
+    return "Stopped by: nothing; it ran with no errors and no missing parts on the test run."
+
+
 def summary(g):
     n = len(g["called_missing"]); f = len(g["ai_filled_called"])
     bits = [f"{n} Android part{'s' if n != 1 else ''} called but not translated"]
@@ -235,6 +276,7 @@ def feedback(g):
     L.append(f"app: {a.get('label') or a.get('name')} | package {a.get('package') or '?'} | version {a.get('version') or '?'} | sdk {a.get('min_sdk') or '?'}-{a.get('target_sdk') or '?'}")
     L.append(f"converter: {g.get('commit') or 'local'} | {g['when']}" + (f" | {g['run']}" if g["run"] else ""))
     L.append(f"summary: {summary(g)}")
+    L.append(f"verdict: {verdict(g)}")
     if g["ai"].get("enabled"):
         L.append(f"ai: {g['ai'].get('provider')} {g['ai'].get('model')} {g['ai'].get('status')}"
                  + (f" ({g['ai'].get('reason')})" if g["ai"].get("reason") else ""))
@@ -264,7 +306,7 @@ def feedback(g):
 
 def render(g):
     a = g["app"]; title = a.get("label") or a.get("name") or "app"
-    M = [f"# Missing parts: {title}", "",
+    M = [f"# Missing parts: {title}", "", verdict(g), "",
          f"{a.get('package', '')} {a.get('version', '')}".strip() + f" · converted {g['when']}" + (f" · [run]({g['run']})" if g["run"] else ""), "",
          f"**{summary(g)}**", "",
          "These are the parts of the app the translator could not turn into working iPhone code. To get them covered, copy the "
@@ -338,6 +380,7 @@ def main():
     else:
         g = linux(out, name)
     g["summary"] = summary(g)
+    g["verdict"] = verdict(g)
     g["feedback"] = feedback(g)
     json.dump(g, open(jf, "w"), indent=1)
     open(os.path.join(out, "gaps.md"), "w").write(render(g))

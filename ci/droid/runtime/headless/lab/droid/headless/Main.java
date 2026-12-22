@@ -123,7 +123,7 @@ public final class Main {
             head.append("- errors after taps: ").append(seen.size()).append('\n');
             if (!seen.isEmpty()) { head.append("\n## Errors after taps (first line of each)\n"); int n = 0; for (String f : seen) { if (++n > 20) break; head.append("- ").append(f).append('\n'); } }
         }
-        head.append(smooth);
+        head.append(smooth).append(speed());
         head.append("\n## Notes (system actions)\n"); for (String n : be.notes) head.append("- ").append(n).append('\n');
         head.append("\n## Log (last 200 lines)\n```\n");
         for (String l : be.log.subList(Math.max(0, be.log.size() - 200), be.log.size())) head.append(l).append('\n');
@@ -138,6 +138,15 @@ public final class Main {
     /** in the console: what follows came from the exploring taps, not the launch (the survey ranker cuts there) */
     static final String EXPLORE_MARK = "== bench: exploring past the first screen ==";
     static final StringBuilder exploreLog = new StringBuilder();
+    static final java.util.List<Double> tapMs = new java.util.ArrayList<Double>(); static long tapDropped;
+    /** tap response and frame rate over the exploring taps (the bench's JVM, not an iPhone: for comparing rounds) */
+    static String speed() {
+        if (tapMs.isEmpty()) return "";
+        java.util.List<Double> s = new java.util.ArrayList<Double>(tapMs); java.util.Collections.sort(s);
+        double frames = 90.0 * s.size(), fps = 60.0 * Math.max(0, frames - tapDropped) / frames;
+        return String.format(java.util.Locale.ROOT, "%n## Speed on the bench (taps)%n- tap response: median %.1f ms, worst %.1f ms over %d taps%n- frame rate after taps: %.1f fps (%d of %.0f frames dropped)%n",
+            s.get(s.size() / 2), s.get(s.size() - 1), s.size(), fps, tapDropped, frames);
+    }
     /** words on things a tap must never press in a survey: paying, sending, deleting, signing in or up, reporting,
      *  calling, installing, leaving; and going back or closing, which the explorer does itself */
     static final java.util.regex.Pattern RISKY = java.util.regex.Pattern.compile(
@@ -200,12 +209,21 @@ public final class Main {
             String l = (String) t[0]; done.add(l.toLowerCase());
             step = "explore: tap '" + l + "'"; stepAt = System.currentTimeMillis();
             int mark = be.log.size(), depth = Droid.stack.size(), ov = overlays(), shows = be.keyboardShows; String before = be.dump();
-            boolean hit;
-            if ((Float) t[1] < 0) { HNode n = be.find("text:" + l); if (n == null) for (HNode h : all(be)) if (l.equals(label(h))) { n = h; break; } hit = n != null && be.tapAt(n); }
+            boolean hit; HNode tn = null;
+            if ((Float) t[1] < 0) { tn = be.find("text:" + l); if (tn == null) for (HNode h : all(be)) if (l.equals(label(h))) { tn = h; break; } }
+            long tap0 = System.nanoTime();
+            if ((Float) t[1] < 0) hit = tn != null && be.tapAt(tn);
             else hit = be.tapXY((Float) t[1], (Float) t[2]);
+            long tapNs = System.nanoTime() - tap0;
             if (!hit) continue;
             taps++;
-            be.run(1500);
+            // tap response: the tap's own handling plus the main-thread work in the next 100 ms (what has to finish
+            // before the screen can show the result); frame rate: 60 Hz frames lost over the 1.5 s after the tap
+            long b0 = be.busyNs, d0 = be.droppedFrames;
+            be.run(100);
+            tapMs.add((tapNs + be.busyNs - b0) / 1e6);
+            be.run(1400);
+            tapDropped += be.droppedFrames - d0;
             String err = null;
             for (String x : be.log.subList(mark, be.log.size())) if (isError(x)) { err = x.split("\n", 2)[0]; if (err.length() > 200) err = err.substring(0, 200); break; }
             // a tap that brought up the keyboard for a text box the app draws itself (Compose): type a few keys and

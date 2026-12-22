@@ -85,9 +85,20 @@ def explored(d):
     return {"taps": len(taps), "opened": opened, "hit": hit, "errs": errs, "kb": len(kb), "typed": typed}
 
 
+def speed(d):
+    """tap response (median ms) and frame rate after taps from the bench's speed section, or None"""
+    h = read(os.path.join(d, "headless", "headless.md"))
+    m = re.search(r"tap response: median ([\d.]+) ms, worst ([\d.]+) ms over (\d+) taps", h)
+    f = re.search(r"frame rate after taps: ([\d.]+) fps", h)
+    return {"tap": float(m.group(1)), "worst": float(m.group(2)), "fps": float(f.group(1)) if f else None} if m else None
+
+
+PREV = os.environ.get("PREV_DIR", "")   # the previous round's apps/, to flag slowdowns
 for a in apps:
     d = os.path.join(root, a["name"])
     a["explore"] = explored(d) if os.path.isdir(d) and a["engine"] in DROID else None
+    a["speed"] = speed(d) if os.path.isdir(d) and a["engine"] in DROID else None
+    a["prev_speed"] = speed(os.path.join(PREV, a["name"])) if PREV and a["speed"] else None
 
 
 def bucket(st):
@@ -134,6 +145,23 @@ if ex:
     if KB:
         L += [f"**{KB}** of those taps brought up the keyboard for a text box the app draws itself (Compose and the like); "
               f"typed letters showed on screen after **{TY}** of them.", ""]
+sp = [a for a in apps if a.get("speed")]
+if sp:
+    taps_ms = sorted(a["speed"]["tap"] for a in sp); fpss = sorted(a["speed"]["fps"] for a in sp if a["speed"]["fps"] is not None)
+    L += ["## Speed on the bench", "",
+          f"Across **{len(sp)}** apps the bench tapped: median tap response **{taps_ms[len(taps_ms) // 2]:.0f} ms** "
+          f"(slowest app {taps_ms[-1]:.0f} ms); frame rate after taps **{fpss[len(fpss) // 2]:.1f} fps** median, lowest {fpss[0]:.1f} fps. "
+          "These are the Linux bench's own numbers (its JVM, not an iPhone), kept to compare rounds.", ""]
+    slow = []
+    for a in sp:
+        p = a.get("prev_speed")
+        if not p: continue
+        t, pt = a["speed"]["tap"], p["tap"]
+        if t >= 1.5 * pt and t - pt >= 20: slow.append(f"- **{a['name']}**: tap response {pt:.0f} ms -> {t:.0f} ms")
+        if a["speed"]["fps"] is not None and p.get("fps") is not None and p["fps"] - a["speed"]["fps"] >= 5:
+            slow.append(f"- **{a['name']}**: frame rate {p['fps']:.1f} -> {a['speed']['fps']:.1f} fps")
+    if any(a.get("prev_speed") for a in sp):
+        L += (["Slower than last round:", ""] + slow + [""]) if slow else ["Nothing slower than last round.", ""]
 L += ["## Where apps stop", "", "| Stage | Apps |", "|---|---|"]
 order = ["screen shown, clean", "screen shown, errors logged", "ran", "crashed, nothing on screen", "runtime failed to start",
          "headless didn't run", "prep failed", "other engine (not this runtime)", "couldn't make one APK", "download failed"]
