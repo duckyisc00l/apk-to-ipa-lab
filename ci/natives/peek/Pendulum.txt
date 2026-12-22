@@ -1,4 +1,4 @@
-# Unity 6000.0.28 on the Simulator (Dec 22): "Error: Failed to load Il2CPP." comes from libunity+0x711260 when
-# 0x678938 fails: it loads il2cpp with 0x63a110(path, 0), which calls the loader 0x7914e0(path, flags, &error)
-libunity.so 0x7917e0 0x300
-libunity.so 0x791ae0 0x300
+# Unity 6000.0.28 on the Simulator (Dec 22): il2cpp load = dlopen(path) then 0xed87c0(handle, 1, &error); symbols with
+# 0x63a3a0 -> 0xed824c. What those two do with the handle dlopen gave
+libunity.so 0xed8ac0 0x300
+libunity.so 0xed854c 0x300
