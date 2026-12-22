@@ -6,7 +6,11 @@ public class ApplicationInfo extends PackageItemInfo {
     /** the internal storage volume (StorageManager.UUID_DEFAULT); device-protected storage is the same folder here, as iPhone has one data folder per app */
     public java.util.UUID storageUuid = java.util.UUID.fromString("41217664-9172-527a-b3d5-edabb50a7d69");
     public String deviceProtectedDataDir, credentialProtectedDataDir;
-    public String[] splitSourceDirs, sharedLibraryFiles;
+    // Unity reads splitPublicSourceDirs over JNI (a missing field stops it from finding its data)
+    public String[] splitSourceDirs, splitPublicSourceDirs, splitNames, resourceDirs, overlayPaths, sharedLibraryFiles;
+    public String nativeLibraryRootDir, primaryCpuAbi = "arm64-v8a", seInfo, scanSourceDir, scanPublicSourceDir, appComponentFactory, zygotePreloadName, backupAgentName, manageSpaceActivityName, classLoaderName;
+    public int largestWidthLimitDp, requiresSmallestWidthDp, descriptionRes, uiOptions, compileSdkVersion = 34, networkSecurityConfigRes;
+    public String compileSdkVersionCodename;
     public int flags, targetSdkVersion = 34, minSdkVersion = 21, uid = 10000, theme, category = -1, compatibleWidthLimitDp;
     public boolean enabled = true;
     public boolean isProfileableByShell() { return false; }

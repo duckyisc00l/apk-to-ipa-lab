@@ -118,7 +118,13 @@ static void jexc(void *env) {
     void *str = m ? ((void *(*)(JNIEnvR, void *, void *, const jvalue *))A_FN(36))(REAL(env), t, m, NULL) : NULL;
     if (((uint8_t (*)(JNIEnvR))A_FN(228))(REAL(env))) ((void (*)(JNIEnvR))A_FN(17))(REAL(env));
     const char *u = str ? ((const char *(*)(JNIEnvR, void *, uint8_t *))A_FN(169))(REAL(env), str, NULL) : NULL;
-    if (atomic_fetch_add(&k, 1) < 20) fprintf(stderr, "lx-jni: Java exception seen by native code: %s\n", u ? u : "?");
+    // each different message once (a library may check the same exception many times), 20 in all
+    static char seen[20][96]; static int ns; static pthread_mutex_t sm = PTHREAD_MUTEX_INITIALIZER;
+    pthread_mutex_lock(&sm);
+    int dup = 0; for (int i = 0; i < ns; i++) if (!strncmp(seen[i], u ? u : "?", 95)) { dup = 1; break; }
+    if (!dup && ns < 20) { strncpy(seen[ns], u ? u : "?", 95); seen[ns][95] = 0; ns++; atomic_fetch_add(&k, 1);
+      fprintf(stderr, "lx-jni: Java exception seen by native code: %s\n", u ? u : "?"); }
+    pthread_mutex_unlock(&sm);
     if (u) ((void (*)(JNIEnvR, void *, const char *))A_FN(170))(REAL(env), str, u);
     ((int32_t (*)(JNIEnvR, void *))A_FN(13))(REAL(env), t);
   }
