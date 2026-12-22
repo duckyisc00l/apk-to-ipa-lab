@@ -176,7 +176,8 @@ LXS(int, pthread_join, pthread_t t, void **v) { return err(pthread_join(t, v)); 
 LXS(int, pthread_detach, pthread_t t) { return err(pthread_detach(t)); }
 LXS(int, pthread_setname_np, pthread_t t, const char *n) { if (pthread_equal(t, pthread_self())) pthread_setname_np(n); return 0; }
 LXS(int, pthread_getname_np, pthread_t t, char *n, size_t len) { return err(pthread_getname_np(t, n, len)); }
-LXS(int, pthread_kill, pthread_t t, int s) { return err(pthread_kill(t, s)); }
+int lx_sig_in(int s);   // signal numbers are Linux's: 30 (SIGPWR) unmapped was iOS's SIGUSR1, a Java runtime signal
+LXS(int, pthread_kill, pthread_t t, int s) { int d = s ? lx_sig_in(s) : 0; if (s && !d) return 22; return err(pthread_kill(t, d)); }
 LXS(pid_t, pthread_gettid_np, pthread_t t) { uint64_t id; pthread_threadid_np(t, &id); return (pid_t)id; }
 LXS(int, pthread_setschedparam, pthread_t t, int p, const struct sched_param *s) { (void)t; (void)p; (void)s; return 0; }
 LXS(int, pthread_getschedparam, pthread_t t, int *p, struct sched_param *s) { (void)t; *p = 0; s->sched_priority = 0; return 0; }

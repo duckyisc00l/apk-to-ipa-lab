@@ -280,9 +280,13 @@ LXS(int, epoll_pwait, int epfd, struct lx_epoll_event *out, int max, int ms, con
 // {int flags; handler; sigset_t mask; restorer}. Fatal signals are recorded but not installed: the Java runtime
 // (MobiVM) owns SIGSEGV/SIGBUS for its null-pointer checks, and a crash reporter's handler would take that over. ----------
 static const signed char l2d[65] = { 0, SIGHUP, SIGINT, SIGQUIT, SIGILL, SIGTRAP, SIGABRT, SIGBUS, SIGFPE, SIGKILL, SIGUSR1, SIGSEGV,
-  SIGUSR2, SIGPIPE, SIGALRM, SIGTERM, 0, SIGCHLD, SIGCONT, SIGSTOP, SIGTSTP, SIGTTIN, SIGTTOU, SIGURG, SIGXCPU, SIGXFSZ, SIGVTALRM,
-  SIGPROF, SIGWINCH, SIGIO, 0, SIGSYS };
+  SIGUSR2, SIGPIPE, SIGALRM, SIGTERM, SIGEMT, SIGCHLD, SIGCONT, SIGSTOP, SIGTSTP, SIGTTIN, SIGTTOU, SIGURG, SIGXCPU, SIGXFSZ, SIGVTALRM,
+  SIGPROF, SIGWINCH, SIGIO, SIGINFO, SIGSYS };
+// Linux SIGSTKFLT (16) and SIGPWR (30) have no iOS twin, so they borrow iOS's unused SIGEMT and SIGINFO: a Linux-built
+// garbage collector (il2cpp's) stops threads with SIGPWR, which must not land on the Java runtime's own signals
+int lx_sig_in(int s);
 static int sig_in(int s) { return s > 0 && s < 32 ? l2d[s] : 0; }
+int lx_sig_in(int s) { return sig_in(s); }
 static int sig_out(int d) { for (int s = 1; s < 32; s++) if (l2d[s] == d) return s; return d; }
 static sigset_t set_in(const uint64_t *l) { sigset_t d; sigemptyset(&d); if (l) for (int s = 1; s < 32; s++) if ((*l >> (s - 1)) & 1) { int x = sig_in(s); if (x) sigaddset(&d, x); } return d; }
 static uint64_t set_out(const sigset_t *d) { uint64_t l = 0; for (int s = 1; s < 32; s++) { int x = sig_in(s); if (x && sigismember(d, x)) l |= 1ull << (s - 1); } return l; }

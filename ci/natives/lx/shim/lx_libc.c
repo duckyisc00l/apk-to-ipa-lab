@@ -143,16 +143,16 @@ W(int, fsync, (int fd), (fd))
 LXS(int, fdatasync, int fd) { return lxs_fsync(fd); }
 W(int, ftruncate, (int fd, off_t l), (fd, l))
 W(int, ftruncate64, (int fd, off_t l), (fd, l))
-W(int, truncate, (const char *p, off_t l), (p, l))
-W(int, unlink, (const char *p), (p))
-W(int, rmdir, (const char *p), (p))
-W(int, mkdir, (const char *p, mode_t m), (p, m))
-W(int, rename, (const char *a, const char *b), (a, b))
+LXS(int, truncate, const char *p, off_t l) { char t[1024]; int r = truncate(lx_path(p, t, sizeof t), l); if (r) { int e_ = errno; lx_stat_miss("truncate", p, e_); errno = e_; } FAILS(r); return r; }
+LXS(int, unlink, const char *p) { char t[1024]; int r = unlink(lx_path(p, t, sizeof t)); if (r && errno != ENOENT) { int e_ = errno; lx_stat_miss("unlink", p, e_); errno = e_; } FAILS(r); return r; }
+LXS(int, rmdir, const char *p) { char t[1024]; int r = rmdir(lx_path(p, t, sizeof t)); if (r) { int e_ = errno; lx_stat_miss("rmdir", p, e_); errno = e_; } FAILS(r); return r; }
+LXS(int, mkdir, const char *p, mode_t m) { char t[1024]; int r = mkdir(lx_path(p, t, sizeof t), m); if (r && errno != EEXIST) { int e_ = errno; lx_stat_miss("mkdir", p, e_); errno = e_; } FAILS(r); return r; }
+LXS(int, rename, const char *a, const char *b) { int r = rename(a, b); if (r) { int e_ = errno; lx_stat_miss("rename", a, e_); errno = e_; } FAILS(r); return r; }
 W(int, link, (const char *a, const char *b), (a, b))
 W(int, symlink, (const char *a, const char *b), (a, b))
 LXS(ssize_t, readlink, const char *p, char *b, size_t n) { char t[1024]; ssize_t r = readlink(lx_path(p, t, sizeof t), b, n); FAILS(r); return r; }
 W(int, chdir, (const char *p), (p))
-W(int, chmod, (const char *p, mode_t m), (p, m))
+LXS(int, chmod, const char *p, mode_t m) { char t[1024]; int r = chmod(lx_path(p, t, sizeof t), m); if (r) { int e_ = errno; lx_stat_miss("chmod", p, e_); errno = e_; } FAILS(r); return r; }
 W(int, fchmod, (int fd, mode_t m), (fd, m))
 LXS(int, access, const char *p, int m) { char t[1024]; int r = access(lx_path(p, t, sizeof t), m); if (r) { int e_ = errno; lx_stat_miss("access", p, e_); errno = e_; } FAILS(r); return r; }
 LXS(int, faccessat, int d, const char *p, int m, int f) { char t[1024]; p = lx_path(p, t, sizeof t); int r = faccessat(d == -100 ? AT_FDCWD : d, p, m, f ? AT_EACCESS : 0); if (r) { int e_ = errno; lx_stat_miss("faccessat", p, e_); errno = e_; } FAILS(r); return r; }
