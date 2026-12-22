@@ -205,7 +205,14 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           else
             UI "$OUT/ui-now.json"
             python3 "$HERE/ui.py" find "$OUT/ui-now.json" "$arg" > /dev/null || { SCAN "$OUT/ui-now.json"; WEB=1; }
-            if xy=$(python3 "$HERE/ui.py" find "$OUT/ui-now.json" "$arg"); then
+            xy=$(python3 "$HERE/ui.py" find "$OUT/ui-now.json" "$arg") || xy=""
+            # below the bottom of a small screen (an iPhone SE's 667 points): scroll it up into view, at most 3 times
+            for sc in 1 2 3; do
+              [ -n "$xy" ] && [ "${SH:-0}" -gt 0 ] && [ "${xy#* }" -ge $((SH - 4)) ] || break
+              timeout 30 axe swipe --start-x $((SW/2)) --start-y $((SH*75/100)) --end-x $((SW/2)) --end-y $((SH*35/100)) --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null; sleep 1
+              UI "$OUT/ui-now.json"; xy=$(python3 "$HERE/ui.py" find "$OUT/ui-now.json" "$arg") || xy=""
+            done
+            if [ -n "$xy" ]; then
               RUN "tapon \"$arg\" (at $xy)" axe tap -x "${xy% *}" -y "${xy#* }" --udid "$UDID"
             else echo "tapon \"$arg\" FAILED: not on screen. On screen: $(python3 "$HERE/ui.py" labels "$OUT/ui-now.json")" >> "$OUT/sim.md"; SF=$((SF+1)); fi
           fi;;
