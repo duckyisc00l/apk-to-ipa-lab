@@ -26,6 +26,7 @@ public final class IosBackend implements Backend {
         bundle = new File(Ext.appBundle(), "droid");   // an extension reads the app's own files
         data = Ext.dataDir();
         IosPerf.start();
+        if (!keyboard) org.robovm.apple.foundation.NSOperationQueue.getMainQueue().addOperation(new Runnable() { public void run() { Health.start(IosBackend.this); } });   // test builds only (droid/lab-health.txt)
     }
     static void trimImages() { IMAGES.clear(); }
     /** a keyboard extension: iOS makes a new view controller each time the keyboard comes back; the running app moves into it */

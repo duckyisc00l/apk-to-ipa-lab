@@ -65,11 +65,16 @@ F(void, _exit, int c) { fprintf(stderr, "lx: _exit(%d) was called\n", c); gone("
 // ---------- faults: the JVM uses SIGSEGV itself, so only a fault in (or called from) the app's own code is reported ----------
 const char *bench_where(const void *a, char *o, size_t n); int bench_ours(const void *a);
 static int readable(const void *p) { unsigned char v; return !((uintptr_t)p & 7) && (uintptr_t)p > 4096 && mincore((void *)((uintptr_t)p & ~4095UL), 1, &v) == 0; }
+// who called whom. Many Android libraries are built without frame pointers, so instead of following them the stack is read
+// upward for addresses that sit right after a call instruction in an app library (a few may be left over from earlier calls)
 void bench_backtrace(void *fp, void *pc, const char *what) {
   char b[400]; if (pc) fprintf(stderr, "lx:   at %s\n", bench_where(pc, b, sizeof b));
-  void **f = fp; for (int i = 0; i < 40 && readable(f) && readable(f + 1); i++) {
-    void *lr = f[1]; if (!lr) break; fprintf(stderr, "lx:   from %s\n", bench_where((char *)lr - 4, b, sizeof b));
-    void **up = f[0]; if (up <= f) break; f = up; }
+  int n = 0; void *last = NULL;
+  for (void **p = (void **)((uintptr_t)fp & ~7UL); n < 48 && p < (void **)fp + 4096 && readable(p); p++) {
+    uint32_t *v = *p; if (v == last || !bench_ours(v) || ((uintptr_t)v & 3) || !readable((void *)(((uintptr_t)v - 4) & ~7UL))) continue;
+    uint32_t i = v[-1]; if ((i & 0xfc000000) != 0x94000000 && (i & 0xfffffc1f) != 0xd63f0000) continue;
+    last = v; n++; fprintf(stderr, "lx:   from %s\n", bench_where(v - 1, b, sizeof b)); }
+  if (!n) { void **f = fp; for (int i = 0; i < 40 && readable(f) && readable(f + 1); i++) { void *lr = f[1]; if (!lr) break; fprintf(stderr, "lx:   from %s\n", bench_where((char *)lr - 4, b, sizeof b)); void **up = f[0]; if (up <= f) break; f = up; } }
   (void)what;
 }
 static struct sigaction old_[65];
@@ -85,7 +90,7 @@ static void on_fault(int s, siginfo_t *i, void *c) {
     char b[400]; fprintf(stderr, "lx: signal %d at %s, address %p, thread %d\n", s, bench_where((void *)u->uc_mcontext.pc, b, sizeof b), i->si_addr, gettid());
     for (int r = 0; r < 31; r += 4) { for (int k = r; k < r + 4 && k < 31; k++) fprintf(stderr, " x%d=%llx", k, (unsigned long long)u->uc_mcontext.regs[k]); fprintf(stderr, "\n"); }
     fprintf(stderr, "lx:   called from %s\n", bench_where((void *)(u->uc_mcontext.regs[30] - 4), b, sizeof b));
-    bench_backtrace((void *)u->uc_mcontext.regs[29], NULL, "signal"); fflush(NULL); _exit(139); }
+    bench_backtrace((void *)u->uc_mcontext.sp, NULL, "signal"); fflush(NULL); _exit(139); }
   old_[s].sa_sigaction(s, i, c);
 }
 void lx_fault_install(void) {
@@ -167,6 +172,11 @@ F(int, fstatat, int d, const char *p, struct stat *s, int fl) { P(p); return fst
 F(int, fstatat64, int d, const char *p, struct stat *s, int fl) { P(p); return fstatat(d, q_, s, fl); }
 F(DIR *, opendir, const char *p) { P(p); return opendir(q_); }
 F(char *, realpath, const char *p, char *o) { P(p); char *r = realpath(q_, o); return r; }
+
+// Android's kernel lets a program reserve far more than it uses (Unreal 5's allocator asks for 48 GB at once); Linux
+// machines refuse that unless told the space is only reserved
+F(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) { return mmap(a, n, p, (f & MAP_ANONYMOUS) ? f | MAP_NORESERVE : f, fd, o); }
+F(void *, mmap64, void *a, size_t n, int p, int f, int fd, off_t o) { return lxs_mmap(a, n, p, f, fd, o); }
 
 // ---------- numbers with other names ----------
 F(long, sysconf, int n) {   // Android's _SC_ numbers, answered as ../lx/shim/lx_libc.c does on iPhone

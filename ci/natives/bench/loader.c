@@ -36,6 +36,7 @@ static char *missing_said[4096]; static int nmissing;
 void *lx_shim_sym(const char *n);
 
 static void die(const char *f, const char *w) { fprintf(stderr, "bench: %s: %s\n", f, w); }
+int bench_ours(const void *a);
 static struct so *so_named(const char *n) { for (int i = 0; i < nso; i++) if (!strcmp(sos[i].L.name, n)) return &sos[i]; return NULL; }
 
 static int map_one(struct so *s, const char *path) {
@@ -117,6 +118,19 @@ static void *missing_stub(const char *n) {
   *(const char **)(c + 4) = strdup(n); *(void **)(c + 6) = (void *)bench_missing_asm;
   __builtin___clear_cache((char *)c, (char *)c + 32); return c;
 }
+// BENCH_TRACE=1 (or a list of names, or part of a library's name with a colon: "libunity.so:"): every call the libraries
+// make to Android functions, with its first arguments and who made it
+struct tr { const char *n; void *f; };
+extern void bench_trace_asm(void); const char *bench_where(const void *a, char *o, size_t n);
+__attribute__((visibility("hidden"))) void bench_trace_c(struct tr *t, uint64_t *x, void *lr) {
+  static __thread int in; if (in) return; in = 1; int e = errno; char b[300];
+  fprintf(stderr, "call %s(%llx, %llx, %llx, %llx) from %s\n", t->n, (unsigned long long)x[0], (unsigned long long)x[1], (unsigned long long)x[2], (unsigned long long)x[3], bench_where((char *)lr - 4, b, sizeof b)); errno = e; in = 0; }
+static void *traced(struct so *s, const char *n, void *f) {
+  static const char *w; static int got; if (!got) { w = getenv("BENCH_TRACE"); got = 1; } if (!w || !*w || !f || bench_ours(f)) return f;
+  if (strcmp(w, "1")) { size_t l = strlen(s->L.name); const char *p = strstr(w, s->L.name); if (!(p && p[l] == ':')) { l = strlen(n); for (p = w; (p = strstr(p, n)); p += l) if ((p == w || p[-1] == ',') && (!p[l] || p[l] == ',')) break; if (!p) return f; } }
+  static uint8_t *pg; static size_t used = 1 << 18; if (used + 32 > 1 << 18) { pg = mmap(NULL, 1 << 18, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0); used = 0; }
+  struct tr *t = malloc(sizeof *t); t->n = strdup(n); t->f = f; uint32_t *c = (uint32_t *)(pg + used); used += 32;
+  c[0] = 0x58000090; c[1] = 0x580000b1; c[2] = 0xd61f0220; c[3] = 0xd503201f; *(void **)(c + 4) = t; *(void **)(c + 6) = (void *)bench_trace_asm; __builtin___clear_cache((char *)c, (char *)c + 32); return c; }
 void *bench_gl(const char *n); void *bench_sys(const char *n); void *lx_sys_sym(const char *n);
 static void *resolve(struct so *s, const char *n, int weak) {
   // Android's order: the library itself, then its own dependencies breadth first, then whatever else is loaded
@@ -161,7 +175,7 @@ static void rel1(struct so *s, uint64_t off, uint64_t info, int64_t add) {
   switch (ty) {
     case R_AARCH64_NONE: break;
     case R_AARCH64_RELATIVE: *w = (uint64_t)(s->b + add); break;
-    case R_AARCH64_GLOB_DAT: case R_AARCH64_JUMP_SLOT: case R_AARCH64_ABS64: { uint8_t *t = TARGET(); *w = t || add ? (uint64_t)(t + add) : 0; break; }
+    case R_AARCH64_GLOB_DAT: case R_AARCH64_JUMP_SLOT: case R_AARCH64_ABS64: { uint8_t *t = TARGET(); if (ty == R_AARCH64_JUMP_SLOT) t = traced(s, n, t); *w = t || add ? (uint64_t)(t + add) : 0; break; }
     case R_AARCH64_IRELATIVE: *w = ((uint64_t (*)(uint64_t))(s->b + add))(getauxval(AT_HWCAP)); break;
     case R_AARCH64_TLSDESC: { struct desc *d = calloc(1, sizeof *d); d->m = s->tls < 0 ? 0 : s->tls; d->off = add + (y ? (long)y->st_value : 0);
       if (y && y->st_shndx == SHN_UNDEF) for (int i = 0; i < nso; i++) { struct so *x = &sos[i]; if (x->tls < 0) continue;   // another library's variable

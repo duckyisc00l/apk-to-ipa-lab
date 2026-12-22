@@ -349,9 +349,12 @@ LXS(unsigned, eglQuerySurface, void *d, struct surf *s, int a, int *v) {
 }
 LXS(unsigned, eglSurfaceAttrib, void *d, struct surf *s, int a, int v) { (void)d; (void)s; (void)a; (void)v; return OK(1); }
 LXS(unsigned, eglSwapInterval, void *d, int n) { (void)d; (void)n; return OK(1); }   // presenting waits for the display anyway
+static long shown;   // for the phone check (lab.droid.ios.Health): frames a second
+int64_t Java_lab_natives_Lx_frames0(void *env, void *cls) { (void)env; (void)cls; return shown; }
 LXS(unsigned, eglSwapBuffers, void *d, struct surf *s) {
   (void)d; if (!s || !cur_ctx) return ERR(EGL_BAD_SURFACE, 0);
   if (!s->win) { glFlush_get()(); return OK(1); }
+  shown++;
   if (++s->frames == 1 || s->frames == 30 || s->frames == 300 || s->frames % 3000 == 0) {   // what reaches the screen
     int was = 0; glGetIntegerv_get()(FB_BINDING, &was);
     unsigned char px[4] = {0}; glBindFramebuffer_get()(FB, s->fbo); glReadPixels_get()(s->w / 2, s->h / 2, 1, 1, 0x1908, 0x1401, px);

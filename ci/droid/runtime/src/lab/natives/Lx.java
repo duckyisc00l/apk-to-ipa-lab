@@ -10,6 +10,9 @@ public final class Lx {
     private Lx() {}
     private static native int start0();
     private static native void fbo0(int fbo);
+    private static native long frames0();
+    /** how many frames translated code has put on the screen (0 when the app has none) */
+    public static long framesShown() { if (started < 0) return 0; try { return frames0(); } catch (UnsatisfiedLinkError e) { return 0; } }
     /**
      * the framebuffer that stands for "framebuffer 0" on this thread, for translated code: the runtime's EGL (an app's
      * GLSurfaceView, Godot's renderer) makes the surface current on the Java side, and the engine then binds 0 to draw

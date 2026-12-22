@@ -406,6 +406,8 @@ ios() {
   # app files: the bundle (res.json, images, assets) under droid/, Roboto at the top (UIAppFonts)
   mkdir -p "$B/res/droid"; cp -R "$W/bundle/." "$B/res/droid/"; cp "$HERE/runtime/fonts/"*.ttf "$B/res/"
   cp "$W/jdkrefs.txt" "$B/res/droid/lab-jdkrefs.txt" 2>/dev/null || true
+  # HEALTH=1: a test build with the phone check (heat, battery, smoothness, touch delay; Health.java), shown on a screenshot
+  case "${HEALTH:-}" in 1|true|on|yes) echo on > "$B/res/droid/lab-health.txt"; say "phone check: on (play, then take a screenshot to see the report)";; esac
   python3 "$HERE/appinfo.py" "$W/bundle/res.json" > "$W/appinfo.txt"
   IFS=$'\t' read -r LABEL VNAME VCODE ORIENT ICON USES < "$W/appinfo.txt"
   # iOS stops an app that opens the camera or microphone without saying why in Info.plist

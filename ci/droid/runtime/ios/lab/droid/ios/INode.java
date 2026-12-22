@@ -433,7 +433,7 @@ final class INode extends Node {
     private static final java.util.List<INode> DECLINED = new java.util.ArrayList<INode>();
     private static int beganDepth;
     void began(NSSet<UITouch> touches) {
-        if (beganDepth == 0) DECLINED.clear();
+        if (beganDepth == 0) { DECLINED.clear(); if (Health.on) Health.touch(touches.any()); }
         beganDepth++;
         try { began0(touches); } finally { beganDepth--; }
     }

@@ -14,6 +14,41 @@ bench_missing_asm:
   mov x0, #0
   ldp x29, x30, [sp], #16
   ret
+// BENCH_TRACE: x16 = {name, function}; says the call with its first four values, then makes it
+.hidden bench_trace_c
+.globl bench_trace_asm
+.hidden bench_trace_asm
+.p2align 2
+bench_trace_asm:
+  sub sp, sp, #224
+  stp x0, x1, [sp, #0]
+  stp x2, x3, [sp, #16]
+  stp x4, x5, [sp, #32]
+  stp x6, x7, [sp, #48]
+  stp x8, x30, [sp, #64]
+  stp x16, x29, [sp, #80]
+  stp q0, q1, [sp, #96]
+  stp q2, q3, [sp, #128]
+  stp q4, q5, [sp, #160]
+  stp q6, q7, [sp, #192]
+  add x29, sp, #80
+  mov x0, x16
+  mov x1, sp
+  mov x2, x30
+  bl bench_trace_c
+  ldp q0, q1, [sp, #96]
+  ldp q2, q3, [sp, #128]
+  ldp q4, q5, [sp, #160]
+  ldp q6, q7, [sp, #192]
+  ldp x16, x29, [sp, #80]
+  ldp x8, x30, [sp, #64]
+  ldp x6, x7, [sp, #48]
+  ldp x4, x5, [sp, #32]
+  ldp x2, x3, [sp, #16]
+  ldp x0, x1, [sp, #0]
+  add sp, sp, #224
+  ldr x17, [x16, #8]
+  br x17
 // thread-local access through a descriptor: x0 = descriptor in, offset from the thread pointer out, and no other
 // register may change
 .globl bench_tlsdesc_asm
