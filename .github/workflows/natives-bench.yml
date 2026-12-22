@@ -7,11 +7,10 @@ name: natives-bench
 on:
   workflow_dispatch:
     inputs:
-      apps: { description: "one app per line, or separated by ';': NAME URL (as natives-batch takes them)", required: true }
+      apps: { default: "", description: "one app per line, or separated by ';': NAME URL (as natives-batch takes them); blank: the test games of ci/natives/games.txt" }
       steps: { default: "", description: "bench steps for all apps, separated by ';' (blank: from ci/droid/steps/NAME.txt or ci/sim/steps/NAME.txt)" }
 permissions:
   contents: write
-concurrency: { group: "natives-bench-${{ github.ref }}-${{ inputs.apps }}", cancel-in-progress: true }
 env:
   GH_TOKEN: ${{ github.token }}
 jobs:
@@ -19,14 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     outputs: { apps: "${{ steps.p.outputs.apps }}" }
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/natives }
       - id: p
         env: { APPS: "${{ inputs.apps }}" }
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, re
           out = []
-          for line in re.split(r"[;\n]", os.environ["APPS"]):
-              f = line.split()
+          for line in re.split(r"[;\n]", os.environ["APPS"].strip() or open("ci/natives/games.txt", encoding="utf-8").read()):
+              f = line.split("#")[0].split()
               if len(f) >= 2 and re.fullmatch(r"[A-Za-z0-9_-]+", f[0]): out.append({"name": f[0], "apk": f[1]})
           print("apps=" + json.dumps(out))
           PY

@@ -67,7 +67,7 @@ a=(); arch=arm64; min=14.0; rt="$N/lib/librt-ios.a"
 while [ \$# -gt 0 ]; do case "\$1" in
   -c|-E|-S|-fsyntax-only) rt=""; a+=("\$1") ;; --target=*simulator|*-ios*-simulator) [ -n "\$rt" ] && rt="$N/lib/librt-sim.a"; a+=("\$1") ;;
   -arch) arch="\$2"; shift ;; -miphoneos-version-min=*|-mios-version-min=*) min="\${1#*=}" ;; *) a+=("\$1") ;; esac; shift; done
-exec "$(command -v $c || echo "$L/$c")" -target \$arch-apple-ios\$min -fuse-ld=lld -Wno-unused-command-line-argument "\${a[@]}" \${rt:+-Wl,\$rt -Wl,-adhoc_codesign}
+exec "$(command -v $c || echo "$L/$c")" -target \$arch-apple-ios\$min -fuse-ld=lld -Wno-unused-command-line-argument "\${a[@]}" \${rt:+-Wl,\$rt -Wl,-adhoc_codesign -Wl,-rename_section,__TEXT,__textcoal_nt,__TEXT,__text}
 E
 done
 # clang's own run-time helpers for Apple systems come with Xcode only: the ones apps use (the "is this iOS version new
