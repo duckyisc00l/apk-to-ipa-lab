@@ -67,6 +67,9 @@ public class Window {
         mContext = context;
         mDecor = new FrameLayout(context) {
             @Override public boolean dispatchTouchEvent(MotionEvent e) { return mCallback != null ? mCallback.dispatchTouchEvent(e) : super.dispatchTouchEvent(e); }
+            // an activity that handles touches itself (GameActivity: Unity 6, the Android Game Development Kit) gets the
+            // touches no view under it takes, as on Android (Pendulum's PLAY press reached nothing, Dec 22)
+            @Override protected boolean lab$wantsTouch() { return lab$activityTouches(mCallback); }
         };
         mDecor.setId(0x01020002 + 0x10);
         lab$themeBackground();
@@ -267,7 +270,15 @@ public class Window {
     public View peekDecorView() { return mDecor; }
     public LayoutInflater getLayoutInflater() { if (mInflater == null) mInflater = LayoutInflater.from(mContext); return mInflater; }
     public final Context getContext() { return mContext; }
-    public void setCallback(Callback cb) { mCallback = cb; }
+    public void setCallback(Callback cb) { mCallback = cb; if (mDecor != null) mDecor.lab$wireTouch(); }
+    private static boolean lab$activityTouches(Object cb) {
+        if (!(cb instanceof android.app.Activity)) return false;
+        for (Class<?> k = cb.getClass(); k != null && k != android.app.Activity.class && !k.getName().startsWith("android."); k = k.getSuperclass()) {
+            try { k.getDeclaredMethod("onTouchEvent", MotionEvent.class); return true; } catch (NoSuchMethodException e) { /* keep looking */ } catch (Throwable t) { return false; }
+            try { k.getDeclaredMethod("dispatchTouchEvent", MotionEvent.class); return true; } catch (NoSuchMethodException e) { /* keep looking */ } catch (Throwable t) { return false; }
+        }
+        return false;
+    }
     public final Callback getCallback() { return mCallback; }
     public void setTitle(CharSequence title) { if (mTitleView != null) mTitleView.setText(title); }
     public void setTitleColor(int c) { if (mTitleView != null) mTitleView.setTextColor(c); }
