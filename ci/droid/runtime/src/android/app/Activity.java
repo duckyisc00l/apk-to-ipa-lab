@@ -106,12 +106,19 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityResumed(this);
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostResumed(this);
         onPostResume();
-        onWindowFocusChanged(true);
+        // as Android, the window gets focus a little after onResume, once it is on screen: Unity starts its game thread
+        // in onCreate and drops the focus message if that thread has no handler yet (black screen, Dec 22)
+        lab.droid.Frames.post(new Runnable() { public void run() {
+            if (!mResumed || mFinished || mFocused) return;
+            mFocused = true;
+            lab.droid.Droid.guard("onWindowFocusChanged", new Runnable() { public void run() { onWindowFocusChanged(true); } });
+        }});
     }
+    private boolean mFocused;
     private boolean mWasStopped;
     public final void performPause() {
         if (mResumed) {
-            onWindowFocusChanged(false);
+            if (mFocused) { mFocused = false; onWindowFocusChanged(false); }
             for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPrePaused(this);
             onPause(); mResumed = false;
             for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPaused(this);
