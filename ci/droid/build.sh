@@ -537,6 +537,8 @@ P
   # the app's own native code (lib/arm64-v8a/*.so): translated by ci/natives/lx and linked in, for the iPhone build
   # and, on an Apple-silicon Mac, the Simulator build. lab.natives.Lx runs their JNI_OnLoad before the app starts.
   LXLIBS=""; SIMARCH=x86_64-simulator; SIMLX=""; [ "$(uname -m)" = arm64 ] && SIMARCH=arm64-simulator
+  # on Linux (ci/nomac's tools) the Simulator app is made for Apple-chip Macs, where the translated code runs too; SIM_ARCH picks another
+  [ "$(uname)" = Linux ] && SIMARCH=arm64-simulator; [ -n "${SIM_ARCH:-}" ] && SIMARCH=$SIM_ARCH
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
     if LX_JAR="$W/app.jar" "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so 2>&1 | tail -3 | tee -a "$MD"; then
       LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; if [ -f "$W/lx/frameworks.xml" ]; then LXFW=$(tr -d '\n' < "$W/lx/frameworks.xml"); echo "Vulkan 1.2 on MoltenVK" > "$B/res/droid/lab-vulkan.txt"; cp "$W/lx/MoltenVK-LICENSE.txt" "$B/res/droid/" 2>/dev/null || true; fi; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
@@ -669,8 +671,10 @@ X
     rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"
   else
   LP0="${LIBRARY_PATH:-}"; [ -n "$ADSLP_SIM" ] && export LIBRARY_PATH="$ADSLP_SIM${LP0:+:$LP0}"
+  python3 -I "$HERE/keepclasses.py" before "$RVMCACHE" "$SIMARCH" classes "$AJAR" | tee -a "$MD" || true
   rvm_timed sim "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
+  [ $rc = 0 ] && ! grep -q "^Usage: robovm" "$OUT/robovm-sim.log" && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" "$SIMARCH" classes "$AJAR"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
   [ -n "$APPEX_KINDS" ] && [ -d "$OUT/sim-app/$NAME.app" ] && python3 -I "$HERE/appex.py" inject "$W/bundle/res.json" "$OUT/sim-app/$NAME.app" "$BID" "$W/appex.entitlements" 2>&1 | tee -a "$MD" \
@@ -686,13 +690,19 @@ X
     grep -F -A12 -e ": $(sed -n 's/^robovm: //p' "$OUT/robovm-sim.log" | head -1)>" "$OUT/robovm-sim-exceptions.log" 2>/dev/null | head -40 | tee -a "$MD"
     grep -q "^robovm: " "$OUT/robovm-sim.log" || { echo "exceptions MobiVM threw while setting up (last 3, no message given):"; grep -E "^\[.*Exception <" "$OUT/robovm-sim-exceptions.log" | grep -E "NullPointer|IllegalArgument|IllegalState|ClassCast|IndexOutOf" | tail -3; } 2>/dev/null | tee -a "$MD"
   fi
+  if [ -n "${NOIPA:-}" ]; then   # the Simulator app only (a Linux job of its own makes the IPA beside it)
+    [ -d "$OUT/sim-app/$NAME.app" ] && [ "$rc" = 0 ]; return
+  fi
+  touch "$OUT/sim-build.done"   # a job that hands the Simulator app on doesn't have to wait for the IPA
   t0=$(date +%s)
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
   [ -n "$ADSLIBS" ] && ln -sfn arm64 "$W/gma/current"
   [ -n "$ADSLP_IPA" ] && export LIBRARY_PATH="$ADSLP_IPA${LP0:+:$LP0}"
+  python3 -I "$HERE/keepclasses.py" before "$RVMCACHE" arm64 classes "$AJAR" | tee -a "$MD" || true
   rvm_timed ipa "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
+  [ $rc2 = 0 ] && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" arm64 classes "$AJAR"
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done
   if [ -n "$APPEX_KINDS" ]; then for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && APPEX_SIGN="$HERE/appex-sign.sh" python3 -I "$HERE/appex.py" inject "$W/bundle/res.json" "$f" "$BID" "$W/appex.entitlements" 2>&1 | tee -a "$MD"; done; fi
   # MobiVM puts the binary's debug symbols in the IPA (Symbols/, for App Store crash reports): a quarter of the

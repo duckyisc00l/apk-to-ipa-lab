@@ -61,6 +61,7 @@ for rt in (rts if order=='oldest' else list(reversed(rts))):
 # 3. the recording's frame grabber, compiled once
 (
   timeout 300 xcrun -sdk macosx swiftc -O "$HERE/frames.swift" -o "$P/frames" > "$P/frames.log" 2>&1 && log "frames.swift compiled" || log "frames.swift compile failed (run.sh uses 'swift' instead)"
+  timeout 300 xcrun -sdk macosx swiftc -O "$HERE/fps.swift" -o "$P/fps" >> "$P/frames.log" 2>&1 && log "fps.swift compiled"
   touch "$P/frames.done"
 ) &
 

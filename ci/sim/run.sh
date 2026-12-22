@@ -100,13 +100,21 @@ for try in 1 2 3; do
   fi
 done
 PH "launched"
-prev=0   # screenshots at 5 s, halfway and at the end
+# is the app still there? (a Simulator app is a Mac process of its own; asked twice, a second apart, before it counts as gone)
+ALIVE() { pgrep -nx "$EXE" > /dev/null && return 0; sleep 1; pgrep -nx "$EXE" > /dev/null && return 0
+  timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; }
+# an app that is gone is not watched any longer and its input steps are skipped: three of six games quit in their first
+# second (Dec 22) and still took 3 to 5 minutes of the Mac each
+GONE=""; prev=0   # screenshots at 5 s, halfway and at the end
 for t in 5 $(( WAIT / 2 )) $WAIT; do
-  [ "$t" -gt "$prev" ] || continue; sleep $(( t - prev )); prev=$t
+  [ "$t" -gt "$prev" ] || continue
+  while [ "$prev" -lt "$t" ]; do n=$(( t - prev < 5 ? t - prev : 5 )); sleep "$n"; prev=$(( prev + n )); ALIVE || { GONE=$prev; break; }; done
   timeout 60 xcrun simctl io "$UDID" screenshot "$OUT/sim-${t}s.png" > /dev/null 2>&1   # a busy app can slow the Mac; never wait forever
+  [ -n "$GONE" ] && { echo "the app was gone within ${GONE}s of its launch: not watched further" | tee -a "$OUT/sim.md"; break; }
 done
-PH "watched ${WAIT}s"
+PH "watched ${GONE:-$WAIT}s"
 SN=0; SF=0; EP=0; EF=0   # steps done / failed, expects passed / failed
+if [ -n "$GONE" ] && [ -n "$STEPS" ] && ! grep -qE '^relaunch' "$STEPS"; then echo "input steps skipped: the app isn't running" >> "$OUT/sim.md"; STEPS=""; fi
 if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
   # input: AXe (cameroncooke/AXe, one ready-built program). Meta's idb is not used: no build for older Macs.
   # SIM_AXE_VERSION=v1.6.0: a landscape-only game is drawn turned on the portrait screen, and AXe 1.7+ then fails
@@ -198,6 +206,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     while IFS= read -r line <&3 || [ -n "$line" ]; do
       line="${line%$'\r'}"; cmd="${line%% *}"; arg="${line#"$cmd"}"; arg="${arg# }"
       read -r a b c d <<< "$arg"
+      # gone part way, and no later step starts it again: the rest is left out
+      case "$cmd" in tap|swipe|hold|tapon|trytap|type|softtype|key|wait|expect|uiat|ui|sample)
+        if [ -z "$GONE" ] && ! ALIVE; then GONE=steps; echo "the app is gone (before: $line)" >> "$OUT/sim.md"
+          xcrun simctl io "$UDID" screenshot "$OUT/sim-gone.png" > /dev/null 2>&1; fi
+        if [ "$GONE" = steps ] && ! grep -qE '^relaunch' "$STEPS"; then echo "the steps from \"$line\" on are skipped" >> "$OUT/sim.md"; SF=$((SF+1)); break; fi;; esac
       case "$cmd" in
         tap) RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID";;
         swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(X "$a" "$b")" --start-y "$(Y "$a" "$b")" \
@@ -353,7 +366,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     if WAITFOR frames.done 120 && [ -x "$PREP/frames" ]; then FR=("$PREP/frames"); else FR=(swift "$HERE/frames.swift"); fi   # compiled by prep.sh
     [ -s "$OUT/sim-steps.mov" ] && timeout 240 "${FR[@]}" "$OUT/sim-steps.mov" /tmp/simframes 24 >> "$OUT/record.log" 2>&1
     # on-screen frame rate for any engine: frames per second in which the picture changed (fps.swift)
-    { ls -l "$OUT/sim-steps.mov"; [ -s "$OUT/sim-steps.mov" ] && timeout 300 swift "$HERE/fps.swift" "$OUT/sim-steps.mov"; echo "fps.swift exit $?"; } > "$OUT/fps.txt" 2>&1
+    { ls -l "$OUT/sim-steps.mov"; [ -s "$OUT/sim-steps.mov" ] && if [ -x "$PREP/fps" ]; then timeout 300 "$PREP/fps" "$OUT/sim-steps.mov"; else timeout 300 swift "$HERE/fps.swift" "$OUT/sim-steps.mov"; fi; echo "fps.swift exit $?"; } > "$OUT/fps.txt" 2>&1
     grep "^fps:" "$OUT/fps.txt" | tee -a "$OUT/sim.md"
     [ -s "$OUT/sim-steps.mov" ] && timeout 240 avconvert --preset PresetLowQuality --source "$OUT/sim-steps.mov" --output "$OUT/sim-steps.mp4" >> "$OUT/record.log" 2>&1
     rm -f "$OUT/sim-steps.mov"
