@@ -11,5 +11,7 @@ public class BaseDexClassLoader extends ClassLoader {
     static String dir() { return lab.droid.Droid.be != null ? lab.droid.Droid.be.bundleDir().getPath() : "/data/app/lib/arm64"; }
     public String findLibrary(String name) { return dir() + "/" + System.mapLibraryName(name).replace(".dylib", ".so"); }
     public String getLdLibraryPath() { return dir(); }
+    /** native code asks by JNI's spelling ("com/unity3d/player/UnityPlayer"), which Android's loader takes; Java's own may refuse it */
+    @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException { return super.loadClass(name.indexOf('/') < 0 ? name : name.replace('/', '.'), resolve); }
     @Override public String toString() { return getClass().getName() + "[app]"; }
 }

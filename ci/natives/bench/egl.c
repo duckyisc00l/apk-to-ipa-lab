@@ -82,9 +82,11 @@ F(unsigned, eglChooseConfig, P d, const int *a, P *c, int n, int *out) { R(unsig
   if (!st) { b[k++] = EGL_SURFACE_TYPE; b[k++] = 1; } b[k] = 0x3038; return r_(d, b, c, n, out); }
 F(unsigned, eglGetConfigAttrib, P d, P c, int a, int *v) { R(unsigned, eglGetConfigAttrib, P, P, int, int *); if (!r_) return 0; unsigned r = r_(d, c, a, v);
   if (r && a == EGL_SURFACE_TYPE) *v |= 4; if (r && a == 0x302E) *v = 1; return r; }
+static __thread int err_;   // an error of our own making, asked for once by eglGetError
+F(int, eglGetError, void) { if (err_) { int e = err_; err_ = 0; return e; } R(int, eglGetError, void); return r_ ? r_() : 0x3000; }
 F(P, eglCreateContext, P d, P c, P share, const int *a) { R(P, eglCreateContext, P, P, P, const int *); if (!r_) return NULL; int maj = 1, min = 0;
   for (const int *q = a; q && q[0] != 0x3038; q += 2) { if (q[0] == 0x3098) maj = q[1]; if (q[0] == 0x30FB) min = q[1]; }
-  if (maj > 3 || (maj == 3 && min > 0)) { char m[120]; snprintf(m, sizeof m, "the app asks for OpenGL ES %d.%d; iPhones stop at 3.0", maj, min); lx_log(5, "lx", m); return NULL; }
+  if (maj > 3 || (maj == 3 && min > 0)) { char m[120]; snprintf(m, sizeof m, "the app asks for OpenGL ES %d.%d; iPhones stop at 3.0", maj, min); lx_log(5, "lx", m); err_ = 0x3009 /* EGL_BAD_MATCH */; return NULL; }
   return r_(d, c, share, a); }
 struct surf { P egl; struct lx_window *w; int W, H; struct surf *next; }; static struct surf *surfs; static pthread_mutex_t sm = PTHREAD_MUTEX_INITIALIZER;
 static struct surf *surf_of(P e) { pthread_mutex_lock(&sm); struct surf *s = surfs; while (s && s->egl != e) s = s->next; pthread_mutex_unlock(&sm); return s; }
@@ -115,8 +117,15 @@ F(unsigned, eglSwapBuffersWithDamageEXT, P d, P e, const int *r, int n) { (void)
 F(unsigned, eglPresentationTimeANDROID, P d, P e, int64_t t) { (void)d; (void)e; (void)t; return 1; }
 F(unsigned, eglSurfaceAttrib, P d, P e, int a, int v) { (void)d; (void)e; (void)a; (void)v; return 1; }
 F(const char *, eglQueryString, P d, int n) { R(const char *, eglQueryString, P, int); if (n == 0x3055) return "EGL_KHR_create_context EGL_KHR_surfaceless_context EGL_KHR_fence_sync EGL_KHR_image_base EGL_KHR_gl_texture_2D_image EGL_ANDROID_presentation_time EGL_KHR_swap_buffers_with_damage "; return r_ ? r_(d, n) : ""; }
-F(const unsigned char *, glGetString, unsigned n) { R(const unsigned char *, glGetString, unsigned);
+// only the extensions an iPhone names (from its Simulator, iOS 18 and 26) and Mesa has too: engines call an extension's
+// functions as soon as they see its name
+static const char apple[] = " GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_pvrtc_sRGB GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_texture_lod GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic GL_APPLE_clip_distance GL_APPLE_color_buffer_packed_float GL_APPLE_copy_texture_levels GL_APPLE_rgb_422 GL_APPLE_texture_format_BGRA8888 GL_IMG_read_format GL_IMG_texture_compression_pvrtc ";
+static char exts[4096]; static const char *extv[64]; static int extn; static pthread_once_t exto = PTHREAD_ONCE_INIT;
+static void ext_init(void) { R(const char *, glGetString, unsigned); const char *m = r_ ? r_(0x1F03) : NULL; if (!m) m = ""; char *c = strdup(apple), *sv = NULL; size_t k = 0;
+  for (char *t = strtok_r(c, " ", &sv); t; t = strtok_r(NULL, " ", &sv)) { const char *q = strstr(m, t); size_t l = strlen(t); if (!q || (q[l] && q[l] != ' ')) continue; extv[extn++] = strdup(t); k += (size_t)snprintf(exts + k, sizeof exts - k, "%s ", t); } }
+F(const unsigned char *, glGetStringi, unsigned n, unsigned i) { if (n == 0x1F03) { pthread_once(&exto, ext_init); return i < (unsigned)extn ? (const unsigned char *)extv[i] : NULL; } R(const unsigned char *, glGetStringi, unsigned, unsigned); return r_ ? r_(n, i) : NULL; }
+F(const unsigned char *, glGetString, unsigned n) { if (n == 0x1F03) { pthread_once(&exto, ext_init); return (const unsigned char *)exts; } R(const unsigned char *, glGetString, unsigned);
   if (n == 0x1F02) return (const unsigned char *)"OpenGL ES 3.0 Apple (test bench)"; if (n == 0x8B8C) return (const unsigned char *)"OpenGL ES GLSL ES 3.00";
   if (n == 0x1F00) return (const unsigned char *)"Apple Inc."; if (n == 0x1F01) return (const unsigned char *)"Apple GPU (test bench)"; return r_ ? r_(n) : NULL; }
-F(void, glGetIntegerv, unsigned n, int *v) { R(void, glGetIntegerv, unsigned, int *); if (r_) r_(n, v); if (n == 0x821B) *v = 3; if (n == 0x821C) *v = 0; }
+F(void, glGetIntegerv, unsigned n, int *v) { R(void, glGetIntegerv, unsigned, int *); if (r_) r_(n, v); if (n == 0x821B) *v = 3; if (n == 0x821C) *v = 0; if (n == 0x821D) { pthread_once(&exto, ext_init); *v = extn; } }
 F(P, eglGetProcAddress, const char *n) { P p = lx_shim_sym(n); if (!p) p = bench_gl(n); static int said; if (!p && said++ < 40) fprintf(stderr, "lx: eglGetProcAddress %s: not on iPhone\n", n); return p; }
