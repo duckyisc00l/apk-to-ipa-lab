@@ -94,6 +94,11 @@ def tp_stub(lab, n, back):
             "  add sp, sp, #64", f"  b {back}"]
 
 
+NEWER = re.compile(r"(irg|gmi|addg|subg|subps?|stz?2?g|stgp|ldgm?|stz?gm|cpyf?[pme][a-z]*|setg?[pme][a-z]*|ldtp|sttp|"
+                   r"ldt(add|clr|set|swp)[a-z]*|stt(add|clr|set)[a-z]*|ldclrp[a-z]*|ldsetp[a-z]*|swpp[a-z]*|ldiapp|stilp|"
+                   r"rcw[a-z]*|gcs[a-z]*)$")
+
+
 def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
     """the stub for one x18 instruction (or the lines that replace it), or a reason it can't be done"""
     n = lambda r: re.compile(rf"\b[xw]{r}\b")
@@ -106,6 +111,10 @@ def x18_stub(lab, back, mnem, ops, tag, rets, lines=None, addr=None):
         # SVE or SME (OpenSSL's ChaCha/Poly paths, chosen at run time): Apple's assembler takes neither, and Apple's
         # chips run neither, so the code is never reached there; left as it was rather than failing the whole library
         return "SVE/SME, never run on Apple chips"
+    if NEWER.match(mnem) or any(NEWER.match(x.split()[0]) for x in (lines or []) if x.strip() and not x.strip().endswith(":")):
+        # memory tagging, memory-copy (MOPS), unprivileged atomics and 128-bit atomics: chosen at run time by the
+        # library (Unreal's memcpy), never on Apple chips, and clang won't assemble them for iOS
+        return "newer Arm extension, never run on Apple chips"
     if re.match(r"sp\b|wsp\b", ops) or re.search(r"\[sp[^\]]*\]!|\[sp\],", ops):
         return "it moves the stack pointer"
     free = [r for r in range(9, 16) if r not in used]
