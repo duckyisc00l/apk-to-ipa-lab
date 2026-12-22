@@ -132,16 +132,30 @@ static void jexc(void *env) {
 }
 static uint8_t w_ExceptionCheck(void *env) { uint8_t r = ((uint8_t (*)(JNIEnvR))A_FN(228))(REAL(env)); if (r) jexc(env); return r; }
 static void *w_ExceptionOccurred(void *env) { void *t = ((void *(*)(JNIEnvR))A_FN(15))(REAL(env)); if (t) jexc(env); return t; }
+// LX_TRACE_JNI=1 (a steps file's "# env:" line): the first 400 lookups, found or not, with the class a method is asked of
+static int jtrace(void) { static int t = -1; if (t < 0) t = getenv("LX_TRACE_JNI") != NULL; return t; }
+static void jlog(void *env, const char *what, void *cls, const char *n, const char *s, void *r) {
+  static atomic_int k; if (!jtrace() || atomic_fetch_add(&k, 1) >= 400) return;
+  char cn[160] = "";
+  if (cls) {   // the class's name, through Class.getName (pending exceptions are left alone: none while looking up)
+    void *cc = ((void *(*)(JNIEnvR, void *))A_FN(31))(REAL(env), cls);
+    void *m = cc ? ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cc, "getName", "()Ljava/lang/String;") : NULL;
+    void *str = m ? ((void *(*)(JNIEnvR, void *, void *, const jvalue *))A_FN(36))(REAL(env), cls, m, NULL) : NULL;
+    const char *u = str ? ((const char *(*)(JNIEnvR, void *, uint8_t *))A_FN(169))(REAL(env), str, NULL) : NULL;
+    if (u) { snprintf(cn, sizeof cn, "%s.", u); ((void (*)(JNIEnvR, void *, const char *))A_FN(170))(REAL(env), str, u); }
+  }
+  fprintf(stderr, "lx-jni: %s %s%s %s -> %s\n", what, cn, n ? n : "?", s ? s : "", r ? "ok" : "NOT FOUND");
+}
 static void *w_FindClass(void *env, const char *n) {
-  void *c = ((void *(*)(JNIEnvR, const char *))A_FN(6))(REAL(env), n); if (!c) jmiss("class", n, NULL); return c; }
+  void *c = ((void *(*)(JNIEnvR, const char *))A_FN(6))(REAL(env), n); if (!c) jmiss("class", n, NULL); jlog(env, "FindClass", NULL, n, NULL, c); return c; }
 static void *w_GetFieldID(void *env, void *cls, const char *n, const char *s) {
   void *f = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(94))(REAL(env), cls, n, s); if (!f) jmiss("field", n, s); return f; }
 static void *w_GetStaticFieldID(void *env, void *cls, const char *n, const char *s) {
   void *f = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(144))(REAL(env), cls, n, s); if (!f) jmiss("static field", n, s); return f; }
 static void *w_GetMethodID(void *env, void *cls, const char *n, const char *s) {
-  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cls, n, s); if (!m) jmiss("method", n, s); remember(m, s); return m; }
+  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cls, n, s); if (!m) jmiss("method", n, s); else jlog(env, "GetMethodID", cls, n, s, m); remember(m, s); return m; }
 static void *w_GetStaticMethodID(void *env, void *cls, const char *n, const char *s) {
-  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), cls, n, s); if (!m) jmiss("static method", n, s); remember(m, s); return m; }
+  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), cls, n, s); if (!m) jmiss("static method", n, s); else jlog(env, "GetStaticMethodID", cls, n, s, m); remember(m, s); return m; }
 static void *w_FromReflectedMethod(void *env, void *meth) {
   return ((void *(*)(JNIEnvR, void *))A_FN(7))(REAL(env), meth); }   // no signature known: calls through it log once
 static int32_t w_GetJavaVM(void *env, void **vm) { (void)env; *vm = &the_vm; return 0; }

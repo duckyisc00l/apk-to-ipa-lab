@@ -2,6 +2,7 @@
 # Unity gets its surface, but the screen stays black: nativeResume, nativeFocusChanged and nativeRender are never
 # called, so the UnityMain thread looks stuck. The samples show where each thread waits.
 # env: LX_TRACE_DL=1
+# env: LX_TRACE_JNI=1
 landscape
 area app
 wait 15
