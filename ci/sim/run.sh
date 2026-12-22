@@ -180,7 +180,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     UNQ() { find "${TMPDIR:-/tmp}" /tmp -maxdepth 2 -path '*axe-hid*' -name '*quarantine*' -delete 2>/dev/null; }
     UNQ
     RUN() { local what="$1" t; shift
-      for t in 1 2 3 4 5 6; do
+      for t in 1 2 3 4 5 6 7 8 9 10; do
         if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what$([ $t -gt 1 ] && echo " (try $t)")" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         if tail -1 "$OUT/input.log" | grep -q "quarantined"; then UNQ; sleep 1; continue; fi
         if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
