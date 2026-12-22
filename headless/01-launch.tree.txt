@@ -1,0 +1,42 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view UnityPlayer [0,0 1170x2289]
+          view l [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,890 1002x508] bg=#ffffffff
+      view LinearLayout [0,0 1002x508]
+        view FrameLayout [0,0 1002x508]
+          view LinearLayout [0,0 1002x508]
+            label TextView [0,60 1002x107] "Failure to initialize!"
+            scroll ScrollView [0,167 1002x149]
+              label TextView [0,0 1002x149] "Your hardware does not support this application, sorry!"
+            view LinearLayout [0,316 1002x168]
+              button Button [786,24 192x144] "OK"
+  label TextView [0,0 1170x2289] "The app hit an error (start com.unity3d.player.UnityPlayerActivity):\n\njava.lang.UnsatisfiedLinkError: 'void com.unity3d.player.UnityPlayer.nativeRestartActivityIndicator()'\n	at com.unity3d.player.UnityPlayer.nativeRestartActivityIndicator(Native Method)\n	at com.unity3d.player.UnityPlayer.resume(Unknown Source)\n	at com.unity3d.player.UnityPlayerActivity.onResume(Unknown Source)\n	at android.app.Activity.performResume(Activity.java:105)\n	at android.app.Activity.performCreate(Activity.java:89)\n	at lab.droid.Droid$10.run(Droid.java:178)\n	at lab.droid.Droid.guard(Droid.java:322)\n	at lab.droid.Droid.create(Droid.java:162)\n	at lab.droid.Droid$9.run(Droid.java:156)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:131)\n	at lab.droid.headless.Main.main(Main.java:45)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'Failure to initialize!' [156,946 517x60]
+text 'Your hardware does not support' [156,1054 773x48]
+text 'application, sorry!' [156,1110 377x48]
+text 'OK' [938,1274 56x42]
+text 'The app hit an error (start co' [48,142 959x33]
+text '' [48,180 0x33]
+text 'java.lang.UnsatisfiedLinkError' [48,219 518x33]
+text 'com.unity3d.player.UnityPlayer' [48,258 920x33]
+text '	at com.unity3d.player.UnityPl' [48,296 1033x33]
+text 'Method)' [48,335 123x33]
+text '	at com.unity3d.player.UnityPl' [48,374 874x33]
+text '	at com.unity3d.player.UnityPl' [48,412 1027x33]
+text '	at android.app.Activity.perfo' [48,451 836x33]
+text '	at android.app.Activity.perfo' [48,490 792x33]
+text '	at lab.droid.Droid$10.run(Dro' [48,528 596x33]
+text '	at lab.droid.Droid.guard(Droi' [48,567 577x33]
+text '	at lab.droid.Droid.create(Dro' [48,606 583x33]
+text '	at lab.droid.Droid$9.run(Droi' [48,644 577x33]
+text '	at lab.droid.headless.Headles' [48,683 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,722 678x33]
+text '' [48,760 0x33]
+text '' [48,799 0x33]
+text 'Tap to dismiss.' [48,838 227x33]
