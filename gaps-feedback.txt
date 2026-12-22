@@ -1,0 +1,102 @@
+APK2IPA missing-parts feedback v1
+app: AntennaPod | package de.danoeh.antennapod | version 3.13.0 | sdk 23-36
+converter: 6a77b3ce4c | 2026-12-22 09:28 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/51021805273
+summary: 1 Android part called but not translated; 1 native libraries; 99.6% of Android uses covered; IPA built
+verdict: Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.
+called-missing:
+  android.view.Window.getNavigationBarDividerColor() x1
+reached-not-called:
+  android.service.media.MediaBrowserService$Result.detach()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.content.Context.checkCallingOrSelfUriPermission()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.drawable.Drawable.createFromXmlInner()
+  android.media.MediaDrm.getPropertyString()
+  android.media.MediaDrm.release()
+  android.media.MediaDrm$MediaDrmStateException.getDiagnosticInfo()
+  android.media.browse.MediaBrowser.getSessionToken()
+  android.media.metrics.TrackChangeEvent$Builder.setTrackState()
+  android.service.media.MediaBrowserService.setSessionToken()
+  android.service.media.MediaBrowserService$BrowserRoot.<init>
+  android.service.media.MediaBrowserService$Result.sendResult()
+  android.service.quicksettings.TileService.requestListeningState()
+  android.view.KeyEvent.getKeyData()
+  android.view.View.dispatchGenericMotionEvent()
+  android.view.ViewGroup.getLayoutMode()
+  android.view.WindowInsets.getRoundedCorner()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.app.Activity.onMultiWindowModeChanged()
+  android.app.Activity.onPictureInPictureModeChanged()
+  android.app.Activity.onPictureInPictureUiStateChanged()
+  android.app.Activity.setEnterSharedElementCallback()
+  android.app.Activity.setExitSharedElementCallback()
+  android.app.ApplicationExitInfo.getReason()
+  android.app.ApplicationExitInfo.getTimestamp()
+  android.app.PictureInPictureParams$Builder.setAutoEnterEnabled()
+  android.app.PictureInPictureParams$Builder.setSourceRectHint()
+  android.app.PictureInPictureUiState.isTransitioningToPip()
+  android.app.job.JobInfo$Builder.setTraceTag()
+  android.content.ClipData$Item.<init>
+  android.content.Intent.fillIn()
+  android.content.Intent$ShortcutIconResource.fromContext()
+  android.content.pm.ComponentInfo.getIconResource()
+  android.content.res.Resources.parseBundleExtra()
+  android.database.AbstractWindowedCursor.hasWindow()
+  android.database.DatabaseUtils.dumpCurrentRowToString()
+  android.drm.DrmManagerClient.release()
+  ... and 183 more
+missing-classes:
+  android.media.MediaDrm (18)
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.service.media.MediaBrowserService (14)
+  android.service.media.MediaBrowserService$Result (12)
+  android.os.SharedMemory (7)
+  android.media.browse.MediaBrowser (6)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.graphics.drawable.AnimatedImageDrawable (4)
+  android.media.LoudnessCodecController (4)
+  android.media.browse.MediaBrowser$MediaItem (4)
+  android.media.metrics.NetworkEvent$Builder (4)
+  android.media.metrics.PlaybackStateEvent$Builder (4)
+  android.media.MediaDrm$KeyRequest (3)
+  android.media.VolumeProvider (3)
+  android.view.ScrollFeedbackProvider (3)
+  android.window.SurfaceSyncGroup (3)
+  android.accessibilityservice.AccessibilityServiceInfo (2)
+  android.app.ApplicationExitInfo (2)
+  android.database.AbstractWindowedCursor (2)
+  android.graphics.drawable.AnimatedStateListDrawable (2)
+  android.media.AudioDescriptor (2)
+  android.media.MediaDrm$MediaDrmStateException (2)
+  android.media.MediaDrm$ProvisionRequest (2)
+  android.media.RouteDiscoveryPreference$Builder (2)
+  android.service.media.MediaBrowserService$BrowserRoot (2)
+  android.service.quicksettings.Tile (2)
+  android.text.BidiFormatter (2)
+  android.app.PictureInPictureUiState (1)
+  ... and 17 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1
+  NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+  class not in rt  java/security/cert/PKIXRevocationChecker  x2
+native:
+  libconscrypt_jni.so
+iphone-parts:
+  Home screen widgets
+  Share target
+kept-to-apple:
+  Quick settings tile
+ios-called-missing:
+  android.view.Window.getNavigationBarDividerColor() x2
+  android.content.Context.registerDeviceIdChangeListener() x2
+  audio effects (Loudness Enhancer): AudioTrack sound is filtered; MediaPlayer (AVPlayer) sound is not changed yet x2
+  android.media.AudioManager.getAudioDevicesForAttributes() x2
+  android.media.AudioManager.getDirectPlaybackSupport() x2
+  android.media.AudioTrack.addOnRoutingChangedListener() x2
+  android.media.AudioTrack.removeOnRoutingChangedListener() x2
+end
