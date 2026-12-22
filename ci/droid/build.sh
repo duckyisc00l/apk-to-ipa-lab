@@ -224,13 +224,14 @@ PY2
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; lap coverage
   # 5a. methods MobiVM's compiler (Soot) can't read: MobiVM stops the whole build on the first one, printing only its
   #     usage text (CPU Info, Dec 15), so find them here, on any OS, with their bytecode (sootcheck.md)
+  if [ -z "${PREP_BENCH:-}" ]; then   # (PREP_BENCH=1: only what a test bench run needs)
   typelimit   # the read check uses MobiVM's compiler as the iPhone build will
   asmx; mkdir -p "$W/sootcheck"
   jc -cp "$ASMX:$RL/robovm-dist-compiler.jar" -d "$W/sootcheck" "$HERE/SootCheck.java"
   java -Xss16m -Xmx4g -cp "$ASMX:$RL/robovm-dist-compiler.jar:$W/sootcheck" SootCheck "$W/app.jar" \
     "$RL/robovm-rt.jar:$W/rt-plain:$W/app.jar:$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" "$OUT/sootcheck.md" 2>&1 \
     | grep -vE "^Picked up|phantom class" | tail -3 | tee -a "$MD" || true
-  lap sootcheck
+  fi; lap sootcheck
   sed -n '3,25p' "$OUT/coverage.md" | sed "s/^## Missing Android classes (uses)/## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)/" >> "$MD"
   python3 "$HERE/gmsreport.py" "$W/app.jar" "$W/bundle/res.json" > "$OUT/gms.md" 2>/dev/null && cat "$OUT/gms.md" >> "$MD" || true   # Play services -> Apple services
   # Android key store: say plainly where the app's keys live on iPhone
@@ -244,7 +245,7 @@ PY2
   # 7. the app's native code (lib/arm64-v8a/*.so) translated and assembled here, on Linux, where there is memory to
   # spare: a Unity game's 60 MB il2cpp took 3 GB to assemble, more than a 7 GB Apple-chip Mac can give beside MobiVM
   # (Dec 21). The Mac (ci/natives/lx/robovm.sh) then compiles only the small shim and links.
-  if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1 && command -v clang > /dev/null; then
+  if [ -z "${PREP_BENCH:-}" ] && ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1 && command -v clang > /dev/null; then
     # each .incbin keeps a file mapping open: a big engine has hundreds of thousands
     [ "$(uname)" = Linux ] && sudo -n sysctl -qw vm.max_map_count=4194304 2>/dev/null || true
     if LX_JAR="$W/app.jar" LX_ASSEMBLE_ONLY=1 "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so > "$W/lx-prep.log" 2>&1; then
@@ -285,9 +286,17 @@ headless() {
   # On a hang the JVM gets SIGQUIT at 290 s (it prints every thread's stack into the console log), then SIGKILL 10 s later.
   # A watcher asks for thread stacks at 200 s, in case the run hangs (jcmd answers even where SIGQUIT output is lost).
   rm -f "$OUT/threads-stuck.txt"
+  # on an arm64 Linux machine the app's own native code runs too (ci/natives/bench): real game code, no Mac
+  NB=""; NBP=""
+  if [ "$(uname)-$(uname -m)" = Linux-aarch64 ] && ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
+    if "$ROOT/ci/natives/bench/build.sh" "$W/bench" > "$OUT/bench-build.log" 2>&1; then
+      mkdir -p "$W/bb"; ln -sfn "$W/bundle" "$W/bb/droid"; cp "$HERE/runtime/fonts/"*.ttf "$W/bb/"
+      export BENCH_BUNDLE="$W/bb"; NBP="$W/bench/libbenchtls.so"; NB="-Dlab.bench.so=$W/bench/libbench.so -Dlab.bench.libs=$W/dec/lib/arm64-v8a"
+    else say "the app's native code isn't run here: the bench didn't compile"; tail -20 "$OUT/bench-build.log" | tee -a "$MD"; fi
+  fi
   ( sleep 200; p=$(pgrep -f "lab.droid.headless.Main $W/bundle" | head -1); [ -n "$p" ] && timeout 30 jcmd "$p" Thread.print > "$OUT/threads-at-200s.txt" 2>&1; [ -n "$p" ] && timeout 20 jcmd "$p" GC.heap_info >> "$OUT/threads-at-200s.txt" 2>&1 ) &
   WATCH=$!
-  timeout --signal=QUIT --kill-after=15 300 java $OPENS -Xmx2g -Xlog:gc,safepoint:file="$OUT/jvm.log":uptime -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -Dlab.bcprov="$BCP" -cp "$W/rt-headless:$W/app.jar$GCP" \
+  timeout --signal=QUIT --kill-after=15 ${BENCH_LIMIT:-300} env ${NBP:+LD_PRELOAD=$NBP} java $NB $OPENS -Xmx2g -Xlog:gc,safepoint:file="$OUT/jvm.log":uptime -XX:+UnlockDiagnosticVMOptions -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=20000 -XX:+AbortVMOnSafepointTimeout -XX:-BytecodeVerificationRemote -XX:-BytecodeVerificationLocal -XX:ErrorFile="$OUT/hs_err.log" -Xlog:class+resolve=debug:file="$W/resolve.log":tags:filecount=0 -Djava.awt.headless=true -Dlab.fonts="$HERE/runtime/fonts" -Dlab.sqljdbc="$SQLJ:$SLF" -Dlab.bcprov="$BCP" -cp "$W/rt-headless:$W/app.jar$GCP" \
     lab.droid.headless.Main "$W/bundle" "$OUT/headless" "$S" > "$OUT/headless-console.log" 2>&1
   rc=$?; kill $WATCH 2>/dev/null; set -e
   # the bench runs on a full JDK: list the Java classes the app's own code used that the iPhone's runtime lacks

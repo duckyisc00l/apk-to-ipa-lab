@@ -45,6 +45,7 @@ final class HNode extends Node {
         if (scaleX != 1 || scaleY != 1 || rot != 0) { g.translate(w / 2.0, h / 2.0); g.rotate(Math.toRadians(rot)); g.scale(scaleX, scaleY); g.translate(-w / 2.0, -h / 2.0); }
         Painter.paint(this, new AwtCanvas(g, be), be.density(), false);
         if ((kind.equals("canvas") || kind.equals("surface") || ownerDraws) && owner != null) owner.lab$drawNative(new AwtCanvas(g, be));
+        if (NativeBench.on && owner != null) NativeBench.draw(g, owner, w, h);   // what the app's native code drew here
         Shape clip = g.getClip();
         if (kind.equals("scroll") || kind.equals("hscroll")) g.clipRect(0, 0, w, h);
         g.translate(-sx, -sy);

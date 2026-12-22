@@ -219,6 +219,9 @@ static const char *sig_skip(const char *p) {     // past one type in a JNI signa
   return p;
 }
 static struct lxj_plan *plan_for(const char *sig) {
+#ifdef __linux__   // ci/natives/bench: caller and library use the same argument layout, nothing to repack
+  (void)sig; return NULL;
+#endif
   if (!sig || *sig != '(') return NULL;
   char t[256]; int n = 0, ngr = 2, nfp = 0, small = 0;   // x0 = env, x1 = this or class
   const char *p = sig + 1;

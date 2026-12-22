@@ -28,6 +28,8 @@ public final class Main {
         } catch (Throwable t) { System.err.println("bench: Bouncy Castle not loaded: " + t); }
     }
 
+    /** a step's X or Y: pixels, or a percentage of the screen */
+    static float at(String s, int full) { return s.endsWith("%") ? Float.parseFloat(s.substring(0, s.length() - 1)) * full / 100f : Float.parseFloat(s); }
     /** the middle of a text drawn on screen (keys drawn on a canvas have no views to name) */
     static float[] drawnAt(HeadlessBackend be, String want) {
         AwtCanvas.trace = new StringBuilder(); AwtCanvas.traced = 0;
@@ -56,6 +58,7 @@ public final class Main {
         HeadlessBackend be = new HeadlessBackend(bundle, new File(out, "data"), 390, 844 - 47 - 34, 3);
         StringBuilder md = new StringBuilder();
         boolean ok = true;
+        try { NativeBench.start(be); } catch (Throwable t) { System.out.println("bench: native libraries not started: " + t); t.printStackTrace(); }
         lab.droid.Widgets.renderer = new lab.droid.Widgets.Renderer() { public boolean render(android.view.View root, int w, int h, File png) { return be.renderView(root, w, h, png); } };
         // a keyboard app's test starts with "ime": its keyboard over a text field instead of its launcher screen
         boolean ime = !steps.isEmpty() && steps.get(0).equals("ime");
@@ -72,7 +75,7 @@ public final class Main {
                 else if (cmd.equals("waitfor")) { long lim = System.currentTimeMillis() + Long.parseLong(p[1]); String sel = s.substring(s.indexOf(' ', 8) + 1); while (be.find(sel) == null && System.currentTimeMillis() < lim) be.run(100); res = be.find(sel) != null ? "ok" : "gave up after " + p[1] + " ms"; }   // up to that many real ms
                 else if (PERF && cmd.equals("tap")) { long b0 = be.busyNs, t0 = System.nanoTime(); Droid.perfSelfTop(0); HNode n = be.find(s.substring(4)); boolean done = n != null && be.tapAt(n); long tap = System.nanoTime() - t0; be.run(400); res = (done ? "ok" : "FAIL") + " (tap " + tap / 1000000 + " ms, then " + (be.busyNs - b0) / 1000000 + " ms of main-thread work; " + Droid.perfSelfTop(6) + ")"; if (!done) ok = false; }
                 else if (cmd.equals("tap") || cmd.equals("long")) { String sel = s.substring(cmd.length() + 1); HNode n = be.find(sel); if (n == null) { res = "FAIL (not found)"; ok = false; } else { HNode ln = n; while (ln != null && ln.onLong == null) ln = ln.up(); boolean done = cmd.equals("long") ? (ln != null && run(ln.onLong)) : be.tapAt(n); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; } be.run(400); }
-                else if (cmd.equals("tapxy")) { boolean done = be.tapXY(Float.parseFloat(p[1]), Float.parseFloat(p[2])); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; be.run(400); }
+                else if (cmd.equals("tapxy")) { boolean done = be.tapXY(at(p[1], be.screenWidth()), at(p[2], be.screenHeight())); res = done ? "ok" : "FAIL (nothing handles a tap there)"; if (!done) ok = false; be.run(400); }
                 else if (cmd.equals("type")) { HNode n = be.find(p[1]); res = n != null && be.type(n, p.length > 2 ? p[2] : "") ? "ok" : "FAIL"; if (!res.equals("ok")) ok = false; be.run(200); }
                 else if (cmd.equals("keys")) { res = keys(be, s.length() > 5 ? s.substring(5) : ""); if (!res.startsWith("ok")) ok = false; be.run(300); }
                 else if (cmd.equals("push")) { res = HeadlessExtras.testPush(s.substring(5)) ? "ok" : "FAIL (the app never registered for push)"; if (!res.equals("ok")) ok = false; be.run(400); }
@@ -107,6 +110,7 @@ public final class Main {
         for (String l : be.log.subList(0, launchEnd)) if (isError(l)) crashed = true;
         if (crashed) ok = false;
         StringBuilder head = new StringBuilder("SUMMARY: ").append(ok ? "PASS" : "FAIL").append(crashed ? " (app errors logged)" : "").append("\n\n## Steps\n").append(md);
+        String nat = NativeBench.report(); if (nat != null) { head.append("\n## The app's native code\n").append(nat); System.out.print(nat); }
         head.append("\n## Missing Android features hit\n");
         for (String l : be.log) if (l.startsWith("droid-missing")) head.append("- ").append(l.substring(15)).append('\n');
         // every error's first line, even when it scrolled out of the log tail below (DuckDuckGo's did)

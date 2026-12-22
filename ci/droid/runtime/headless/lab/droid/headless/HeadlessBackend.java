@@ -124,6 +124,7 @@ public final class HeadlessBackend implements Backend {
         // background threads (database, network, WorkManager) gets to post its results back while we wait,
         // as it would on a phone; one long wait then behaves like several short ones
         long end = now + ms;
+        if (NativeBench.on) { runReal(end); return; }
         while (true) {
             long slice = Math.min(end, now + 50);
             while (true) {
@@ -136,6 +137,23 @@ public final class HeadlessBackend implements Backend {
             now = slice;
             try { Thread.sleep(slice >= end ? 1 : 12); } catch (InterruptedException e) {}
             if (slice >= end) break;
+        }
+    }
+
+    /** with the app's native code running, time is real: its threads and this loop go by the same clock */
+    private void runReal(long end) {
+        long real0 = System.currentTimeMillis() - now;
+        while (true) {
+            Object[] t; long clock = System.currentTimeMillis() - real0;
+            synchronized (this) { t = queue.peek(); if (t != null && (Long) t[0] <= clock) queue.poll(); else t = null; now = Math.max(now, clock); }
+            if (t != null) {
+                long t0 = System.nanoTime();
+                try { ((Runnable) t[2]).run(); } catch (Throwable e) { log("headless: uncaught " + e); e.printStackTrace(); }
+                long dt = System.nanoTime() - t0; busyNs += dt; tasks++; if (dt > maxTaskNs) maxTaskNs = dt; if (dt > 16000000L) slowTasks++; if (dt > 16666667L) droppedFrames += dt / 16666667L;
+                continue;
+            }
+            if (clock >= end) break;
+            try { Thread.sleep(2); } catch (InterruptedException e) {}
         }
     }
 

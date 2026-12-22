@@ -14,12 +14,15 @@ public final class Natives {
         // has them (Unreal 5 loads GLESv3 and logs "Couldn't load GLESv3" when it fails)
         "GLESv1_CM", "GLESv2", "GLESv3", "EGL", "vulkan", "android", "log", "c", "m", "dl", "z", "OpenSLES", "aaudio",
         "mediandk", "jnigraphics", "camera2ndk", "nativewindow", "sync" };
+    /** the app's own libraries that are already running (the Linux bench's native mode); null on iPhone, where they are linked in */
+    public static java.util.Set<String> linked;
     public static boolean bridged(String lib) {
         if (lib == null) return false;
         String n = lib; int s = n.lastIndexOf('/'); if (s >= 0) n = n.substring(s + 1);
         if (n.startsWith("lib")) n = n.substring(3);
         int d = n.indexOf('.'); if (d >= 0) n = n.substring(0, d);
         for (String b : BRIDGED) if (b.equals(n)) return true;
+        if (linked != null && linked.contains(n)) return true;
         return false;
     }
     public static void loadLibrary(String lib) { if (!bridged(lib)) System.loadLibrary(lib); }

@@ -117,7 +117,7 @@ public final class HeadlessExtras implements Extras {
     public long waitVsync() { return -1; }   // the bench has no display: render threads pace themselves
     public MapSurface map(android.view.View owner, MapSink sink) { return new HeadlessMap(be, owner, sink); }
     public int refreshRate() { return 60; }
-    public long nativeLayer(android.view.View owner) { return 0; }   // no translated native code runs on the bench
+    public long nativeLayer(android.view.View owner) { return NativeBench.layer(owner); }   // 0 unless the app's native code runs here (arm64 Linux)
     public int[] pixels(android.graphics.Bitmap b) {
         int w = b.getWidth(), h = b.getHeight();
         if (w <= 0 || h <= 0) return null;

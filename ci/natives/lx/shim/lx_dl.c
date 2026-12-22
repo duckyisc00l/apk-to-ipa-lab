@@ -72,6 +72,9 @@ LXS(void *, dlsym, void *h, const char *n) {
   if (h && h != (void *)&__lx_libs && h != (void *)-1L) p = lib_sym(h, n);
   else { for (long i = 0; i < __lx_libs.n && !p; i++) p = lib_sym(__lx_libs.lib[i], n); }
   if (!p) p = lx_shim_sym(n);
+#ifdef __linux__   // ci/natives/bench: the rest of Android's libc and GL is Linux's own
+  if (!p && n) { void *lx_sys_sym(const char *); p = lx_sys_sym(n); }
+#endif
   if (!p && n && n[0] == 'v' && n[1] == 'k') { void *lx_vk_sym(const char *); p = lx_vk_sym(n); }
   if (dl_trace()) { static int k; if (k++ < 400) fprintf(stderr, "lx: dlsym(%p, %s) -> %p\n", h, n ? n : "?", p); }
   if (!p) { dl_err = "symbol not found"; static int said; if (said++ < 24) fprintf(stderr, "lx: dlsym %s: not found\n", n ? n : "?"); }
