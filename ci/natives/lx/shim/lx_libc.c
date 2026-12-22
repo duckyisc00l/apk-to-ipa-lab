@@ -325,19 +325,11 @@ static long lx_futex(int *u, int op, int val, const struct timespec *ts, int *u2
   }
   errno = ENOSYS; return -1;
 }
-LXS(int, sched_getaffinity, int pid, size_t n, void *mask) {
-  (void)pid; int c = (int)sysconf(_SC_NPROCESSORS_ONLN); memset(mask, 0, n);
-  for (int i = 0; i < c && i / 8 < (int)n; i++) ((unsigned char *)mask)[i / 8] |= (unsigned char)(1 << (i % 8));
-  return 0;
-}
-LXS(int, sched_setaffinity, int pid, size_t n, const void *mask) { (void)pid; (void)n; (void)mask; return 0; }
-LXS(int, __sched_cpucount, size_t n, const void *mask) {
-  int c = 0; for (size_t i = 0; i < n; i++) c += __builtin_popcount(((const unsigned char *)mask)[i]); return c; }
 LXS(long, syscall, long n, long a, long b, long c, long d, long e, long f) {
   if (n == 178) return lxs_gettid();                          // __NR_gettid
   if (n == 278) { arc4random_buf((void *)a, (size_t)b); return b; }   // __NR_getrandom
   if (n == 98) return lx_futex((int *)a, (int)b, (int)c, (const struct timespec *)d, (int *)e, (int)f);   // __NR_futex
-  if (n == 123) { lxs_sched_getaffinity((int)a, (size_t)b, (void *)c); return b < 128 ? b : 128; }   // __NR_sched_getaffinity
+  if (n == 123) { int lxs_sched_getaffinity(pid_t, size_t, void *); lxs_sched_getaffinity((pid_t)a, (size_t)b, (void *)c); return b < 128 ? b : 128; }   // __NR_sched_getaffinity
   if (n == 122) return 0;                                     // __NR_sched_setaffinity
   if (n == 124) { sched_yield(); return 0; }                  // __NR_sched_yield
   if (n == 168) { if (a) *(unsigned *)a = 0; if (b) *(unsigned *)b = 0; return 0; }   // __NR_getcpu
