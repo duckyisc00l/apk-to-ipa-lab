@@ -79,14 +79,20 @@ LXS(void *, dlvsym, void *h, const char *n, const char *v) { (void)v; return lxs
 LXS(int, dlclose, void *h) { (void)h; return 0; }
 LXS(char *, dlerror, void) { const char *e = dl_err; dl_err = NULL; return (char *)e; }
 struct lx_dl_info { const char *fname; void *fbase; const char *sname; void *saddr; };
+// a library's full path, as Android gives it in dladdr and dl_iterate_phdr: engines take its folder, or open the file
+// (Unreal 5 opened a bare "libUnreal.so" six times)
+static const char *full_name(long i) {
+  static char *full[512]; const char *lx_libdir(void); struct lx_lib *L = __lx_libs.lib[i];
+  if (i >= 512) return L->name;
+  if (!full[i]) { const char *b = strrchr(L->name, '/'); b = b ? b + 1 : L->name; char t[1024];
+    snprintf(t, sizeof t, "%s/%s", lx_libdir(), b); full[i] = strdup(t); }
+  return full[i];
+}
 LXS(int, dladdr, const void *a, struct lx_dl_info *o) {
   for (long i = 0; i < __lx_libs.n; i++) {
     struct lx_lib *L = __lx_libs.lib[i];
     if ((char *)a >= L->text && (char *)a < L->data) {
-      static char *full[512]; const char *lx_libdir(void);   // the full path, as Android gives it: engines take its folder
-      if (i < 512 && !full[i]) { const char *b = strrchr(L->name, '/'); b = b ? b + 1 : L->name; char t[1024];
-        snprintf(t, sizeof t, "%s/%s", lx_libdir(), b); full[i] = strdup(t); }
-      o->fname = i < 512 ? full[i] : L->name; o->fbase = L->text; o->sname = NULL; o->saddr = NULL;
+      o->fname = full_name(i); o->fbase = L->text; o->sname = NULL; o->saddr = NULL;
       for (long j = 0; j < L->nexps; j++) if (L->exps[j].addr <= a && (!o->saddr || L->exps[j].addr > o->saddr)) { o->saddr = L->exps[j].addr; o->sname = L->exps[j].name; }
       return 1;
     }
@@ -100,7 +106,7 @@ LXS(int, dl_iterate_phdr, int (*cb)(struct lx_phdr_info *, size_t, void *), void
   for (long i = 0; i < __lx_libs.n; i++) {
     if (trace) fprintf(stderr, "lx: dl_iterate_phdr -> %s at %p, %u headers\n", __lx_libs.lib[i]->name, (void *)__lx_libs.lib[i]->text, *(uint16_t *)(__lx_libs.lib[i]->text + 56));
     struct lx_lib *L = __lx_libs.lib[i];
-    struct lx_phdr_info in = { L->text, L->name, L->text + *(uint64_t *)(L->text + 32), *(uint16_t *)(L->text + 56), 1, 0, 0, 0 };
+    struct lx_phdr_info in = { L->text, full_name(i), L->text + *(uint64_t *)(L->text + 32), *(uint16_t *)(L->text + 56), 1, 0, 0, 0 };
     int r = cb(&in, sizeof in, arg); if (r) return r;
   }
   return 0;
