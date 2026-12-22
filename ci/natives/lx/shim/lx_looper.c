@@ -98,7 +98,13 @@ struct reg { int fd, ident, events; lx_cb cb; void *data; };
 struct looper { int kq, wr, ww, refs; pthread_mutex_t mu; struct reg *r; int n, cap; };
 static pthread_key_t lkey; static pthread_once_t lonce = PTHREAD_ONCE_INIT;
 static void lkey_make(void) { pthread_key_create(&lkey, NULL); }
-LXS(struct looper *, ALooper_forThread, void) { pthread_once(&lonce, lkey_make); return pthread_getspecific(lkey); }
+LXS(struct looper *, ALooper_prepare, int opts);
+// on Android the main thread always has one (its Java Looper's): Unity 2022 and GameActivity look it up and stop
+// without it ("Couldn't retrieve native ALooper for UI thread", then a crash in ALooper_release, Dec 22)
+LXS(struct looper *, ALooper_forThread, void) {
+  pthread_once(&lonce, lkey_make); struct looper *l = pthread_getspecific(lkey);
+  return l || !pthread_main_np() ? l : lxs_ALooper_prepare(0);
+}
 // On Android the main thread's Java Looper also serves its ALooper's fds (Flutter's platform tasks, Unity, NativeActivity).
 // Here the main thread runs iOS's run loop, so the main thread's ALooper is drained from the main queue whenever its
 // kqueue has something ready (a timer, a wake, an added fd).
@@ -115,7 +121,7 @@ static void main_pump(struct looper *l) {
   lx_log(4, "lx", "ALooper: main thread loop runs on the iOS main queue");
 }
 LXS(struct looper *, ALooper_prepare, int opts) {
-  (void)opts; struct looper *l = lxs_ALooper_forThread();
+  (void)opts; pthread_once(&lonce, lkey_make); struct looper *l = pthread_getspecific(lkey);
   if (l) return l;
   l = calloc(1, sizeof *l); l->kq = kqueue(); l->refs = 1; pthread_mutex_init(&l->mu, NULL);
   int p[2]; lx_pipe(p, 0x800 | 0x80000); l->wr = p[0]; l->ww = p[1];
@@ -124,9 +130,9 @@ LXS(struct looper *, ALooper_prepare, int opts) {
   if (pthread_main_np()) main_pump(l);
   return l;
 }
-LXS(void, ALooper_acquire, struct looper *l) { pthread_mutex_lock(&l->mu); l->refs++; pthread_mutex_unlock(&l->mu); }
-LXS(void, ALooper_release, struct looper *l) { pthread_mutex_lock(&l->mu); l->refs--; pthread_mutex_unlock(&l->mu); }   // kept: callbacks may still name it
-LXS(void, ALooper_wake, struct looper *l) { char c = 1; (void)!write(l->ww, &c, 1); }
+LXS(void, ALooper_acquire, struct looper *l) { if (!l) return; pthread_mutex_lock(&l->mu); l->refs++; pthread_mutex_unlock(&l->mu); }
+LXS(void, ALooper_release, struct looper *l) { if (!l) return; pthread_mutex_lock(&l->mu); l->refs--; pthread_mutex_unlock(&l->mu); }   // kept: callbacks may still name it
+LXS(void, ALooper_wake, struct looper *l) { if (!l) return; char c = 1; (void)!write(l->ww, &c, 1); }
 static void filters(struct looper *l, int fd, int events, int add) {
   struct kevent k[2];
   EV_SET(&k[0], fd, EVFILT_READ, add && (events & 1) ? EV_ADD : EV_DELETE, 0, 0, NULL);
