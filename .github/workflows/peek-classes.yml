@@ -1,0 +1,42 @@
+name: peek-classes
+# Decompiles a few named classes of a public APK (jadx, which only reads the file) and saves the Java source to the
+# branch peek-NAME, to see how an engine's Java side drives its native code. Nothing from the APK runs.
+on:
+  workflow_dispatch:
+    inputs:
+      name: { required: true, description: "short name, used for the branch" }
+      src: { required: true, description: "https link, or fdroid:/gh:/itch: source as in natives-batch" }
+      classes: { required: true, description: "regex of class names, e.g. com\\.unity3d\\.player\\.UnityPlayer.*" }
+permissions:
+  contents: write
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the APK and jadx
+        env: { S: "${{ inputs.src }}" }
+        run: |
+          mkdir -p /tmp/in
+          case "$S" in
+            http*) U="$S" ;;
+            *) U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$S") ;;
+          esac
+          case "$U" in https://*) curl -sSfL --retry 3 -o /tmp/in/app.apk "$U" ;; *) echo "not https: $U"; exit 1 ;; esac
+          curl -sSfL --retry 3 -o /tmp/jadx.zip https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
+          mkdir -p /tmp/jadx && unzip -q /tmp/jadx.zip -d /tmp/jadx
+      - name: Decompile
+        env: { C: "${{ inputs.classes }}" }
+        run: |
+          /tmp/jadx/bin/jadx -q --no-res --no-imports -d /tmp/j /tmp/in/app.apk || true
+          mkdir -p /tmp/o && cd /tmp/j/sources
+          find . -name '*.java' | sed 's|^\./||; s|\.java$||; s|/|.|g' | grep -E "^($C)$" | head -200 > /tmp/o/list.txt || true
+          while read -r c; do f="${c//.//}.java"; mkdir -p "/tmp/o/$(dirname "$f")"; cp "$f" "/tmp/o/$f"; done < /tmp/o/list.txt
+          wc -l /tmp/o/list.txt
+      - name: Save
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ inputs.name }}" }
+        run: |
+          cd /tmp/o && git init -q && git checkout -q -b "peek-$N" && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "peek $N"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "peek-$N"
