@@ -524,7 +524,7 @@ P
   LXLIBS=""; SIMARCH=x86_64-simulator; SIMLX=""; [ "$(uname -m)" = arm64 ] && SIMARCH=arm64-simulator
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
     if LX_JAR="$W/app.jar" "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so 2>&1 | tail -3 | tee -a "$MD"; then
-      LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
+      LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; if [ -f "$W/lx/frameworks.xml" ]; then LXFW=$(tr -d '\n' < "$W/lx/frameworks.xml"); echo "Vulkan 1.2 on MoltenVK" > "$B/res/droid/lab-vulkan.txt"; cp "$W/lx/MoltenVK-LICENSE.txt" "$B/res/droid/" 2>/dev/null || true; fi; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
       if [ "$SIMARCH" = arm64-simulator ]; then SIMLX=1; else say "native libraries: in the iPhone build only (this Mac's Simulator is Intel)"; fi
     else say "native libraries: translation failed, the app is built without them"; fi
   fi
@@ -539,16 +539,19 @@ P
   fi
   # aggressive tree shaker by default (Dec 22): the test app 23.2 -> 17.5 MB and AntennaPod 48.2 -> 42.4 MB, both
   # passing every Simulator step; TREESHAKER=conservative (route-droid input treeshaker) keeps more code
+  # but conservative for apps with translated native code: that code finds Java classes, methods and fields by name
+  # (JNI FindClass / GetMethodID), which the aggressive shaker can't see (Unity lost java.util.Scanner, Dec 22)
+  TS="${TREESHAKER:-aggressive}"; if [ -z "${TREESHAKER:-}" ] && [ -n "$LXLIBS" ]; then TS=conservative; say "tree shaker: conservative (native code looks Java up by name)"; fi
   cat > "$B/robovm.xml" <<X
 <config>
   <executableName>\${app.executable}</executableName>
   <mainClass>lab.droid.ios.Main</mainClass>
   <os>ios</os><target>ios</target>
   <iosInfoPList>Info.plist.xml</iosInfoPList>
-  <treeShaker>${TREESHAKER:-aggressive}</treeShaker>
+  <treeShaker>$TS</treeShaker>
   <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
   <forceLinkClasses>
-    <pattern>android.**</pattern><pattern>dalvik.**</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
+    <pattern>android.**</pattern><pattern>dalvik.**</pattern><pattern>java.util.Scanner</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
     $PKGS
     <!-- Android's XML pull parser and writer are found by name (android.util.Xml) -->
     <pattern>org.kxml2.io.**</pattern>
@@ -567,7 +570,7 @@ P
   <frameworks>
     <framework>UIKit</framework><framework>QuartzCore</framework><framework>CoreGraphics</framework><framework>CoreText</framework>
     <framework>UserNotifications</framework><framework>AVFoundation</framework><framework>AudioToolbox</framework><framework>MediaPlayer</framework>
-    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>$ADSFW
+    <framework>OpenGLES</framework><framework>CoreLocation</framework><framework>CoreMotion</framework><framework>SafariServices</framework><framework>StoreKit</framework><framework>MapKit</framework><framework>Photos</framework>$ADSFW${LXFW:-}
   </frameworks>
   <weakFrameworks><framework>PhotosUI</framework><framework>AuthenticationServices</framework>$ADSWEAK</weakFrameworks>
   <libs><lib>sqlite3</lib><!--lx-->$ADSLIBS</libs>

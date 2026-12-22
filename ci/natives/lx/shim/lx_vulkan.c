@@ -1,0 +1,98 @@
+// lx shim: Vulkan for translated code, on MoltenVK (Vulkan over Apple's Metal, Apache-2.0), linked in only when an
+// app's libraries use Vulkan (robovm.sh: vk/on.c, else vk/off.c, where lx_vk_entry gives NULL and Vulkan looks absent,
+// so engines fall back to OpenGL ES). Vulkan's calls have the same C layout on Android and iOS, so almost every
+// function goes straight to MoltenVK; this file only changes what is Android's own:
+//   VK_KHR_android_surface -> VK_EXT_metal_surface (a CAMetalLayer on the window's layer), and layers (none here).
+// Unreal Engine 5 uses Vulkan on Android by default (Horse Poker, Dec 22), so do Godot 4 and Unity's Vulkan builds.
+#include "lx_shim.h"
+#include <CoreGraphics/CoreGraphics.h>
+#include <dispatch/dispatch.h>
+#include <objc/message.h>
+#include <objc/runtime.h>
+#include <pthread.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MSG(R, ...) ((R (*)(__VA_ARGS__))objc_msgSend)
+#define SEL_(s) sel_registerName(s)
+typedef void *id_;
+typedef void *(*gipa_t)(void *, const char *);
+void *lx_vk_entry(void);   // vk/on.c: MoltenVK's vkGetInstanceProcAddr; vk/off.c: NULL
+void *lx_window_layer(void *w);
+
+struct vk_ext { char name[256]; uint32_t spec; };
+struct vk_inst_ci { uint32_t sType; const void *pNext; uint32_t flags; const void *app; uint32_t nlayers; const char *const *layers;
+                    uint32_t nexts; const char *const *exts; };
+struct vk_android_ci { uint32_t sType; const void *pNext; uint32_t flags; void *window; };
+struct vk_metal_ci { uint32_t sType; const void *pNext; uint32_t flags; const void *layer; };
+enum { VK_SUCCESS = 0, VK_INCOMPLETE = 5, VK_ERROR_INITIALIZATION_FAILED = -3, VK_ERROR_EXTENSION_NOT_PRESENT = -7,
+       ST_METAL_SURFACE = 1000217000 };
+
+static gipa_t real(void) { static gipa_t g; static int done; if (!done) { g = (gipa_t)lx_vk_entry(); done = 1;
+  if (!g) lx_log(4, "lx", "Vulkan: not in this app (no library asked for it), so engines use OpenGL ES"); else lx_log(4, "lx", "Vulkan: on MoltenVK (Metal)"); } return g; }
+static void *rfn(void *inst, const char *n) { gipa_t g = real(); return g ? g(inst, n) : NULL; }
+
+LXS(void *, vkGetInstanceProcAddr, void *inst, const char *n);
+LXS(int32_t, vkEnumerateInstanceExtensionProperties, const char *layer, uint32_t *count, struct vk_ext *props) {
+  int32_t (*f)(const char *, uint32_t *, struct vk_ext *) = rfn(NULL, "vkEnumerateInstanceExtensionProperties");
+  if (!f) { *count = 0; return VK_SUCCESS; }
+  if (layer) return f(layer, count, props);
+  uint32_t n = 0; int32_t r = f(NULL, &n, NULL); if (r) return r;
+  struct vk_ext *all = calloc(n + 1, sizeof *all); r = f(NULL, &n, all);
+  strcpy(all[n].name, "VK_KHR_android_surface"); all[n].spec = 6; n++;   // the Android surface this file makes from a Metal one
+  int32_t res = VK_SUCCESS;
+  if (!props) *count = n;
+  else { uint32_t k = *count < n ? *count : n; memcpy(props, all, k * sizeof *all); if (k < n) res = VK_INCOMPLETE; *count = k; }
+  free(all); return res;
+}
+LXS(int32_t, vkEnumerateInstanceLayerProperties, uint32_t *count, void *props) { (void)props; *count = 0; return VK_SUCCESS; }   // no layers without Android's loader
+LXS(int32_t, vkEnumerateInstanceVersion, uint32_t *v) {
+  int32_t (*f)(uint32_t *) = rfn(NULL, "vkEnumerateInstanceVersion"); if (f) return f(v); *v = (1u << 22) | (2u << 12); return VK_SUCCESS; }
+LXS(int32_t, vkCreateInstance, const struct vk_inst_ci *ci, const void *alloc, void **inst) {
+  int32_t (*f)(const struct vk_inst_ci *, const void *, void **) = rfn(NULL, "vkCreateInstance");
+  if (!f) return VK_ERROR_INITIALIZATION_FAILED;
+  struct vk_inst_ci c = *ci; const char *exts[64]; uint32_t n = 0; int metal = 0;
+  for (uint32_t i = 0; i < ci->nexts && n < 63; i++) {
+    const char *e = ci->exts[i];
+    if (!strcmp(e, "VK_KHR_android_surface") || !strcmp(e, "VK_EXT_metal_surface")) { if (!metal) { exts[n++] = "VK_EXT_metal_surface"; metal = 1; } continue; }
+    exts[n++] = e;
+  }
+  if (ci->nlayers) { char m[96]; snprintf(m, sizeof m, "Vulkan: %u layers asked for (validation and the like), left out", ci->nlayers); lx_log(4, "lx", m); }
+  c.nexts = n; c.exts = exts; c.nlayers = 0; c.layers = NULL;
+  int32_t r = f(&c, alloc, inst);
+  if (r) { char m[64]; snprintf(m, sizeof m, "Vulkan: vkCreateInstance failed (%d)", r); lx_log(5, "lx", m); }
+  return r;
+}
+// a CAMetalLayer the size of the window's layer, on top of it, made on the main thread
+struct mk { id_ host, metal; };
+static void make_metal(void *p) {
+  struct mk *m = p; Class cls = objc_getClass("CAMetalLayer"); if (!cls) return;
+  id_ l = MSG(id_, Class, SEL)(cls, SEL_("layer"));
+  CGRect b = MSG(CGRect, id_, SEL)(m->host, SEL_("bounds")); double s = MSG(double, id_, SEL)(m->host, SEL_("contentsScale")); if (s <= 0) s = 1;
+  MSG(void, id_, SEL, CGRect)(l, SEL_("setFrame:"), b);
+  MSG(void, id_, SEL, double)(l, SEL_("setContentsScale:"), s);
+  MSG(void, id_, SEL, CGSize)(l, SEL_("setDrawableSize:"), CGSizeMake(b.size.width * s, b.size.height * s));
+  MSG(void, id_, SEL, id_)(m->host, SEL_("addSublayer:"), l);
+  m->metal = MSG(id_, id_, SEL)(l, SEL_("retain"));
+}
+LXS(int32_t, vkCreateAndroidSurfaceKHR, void *inst, const struct vk_android_ci *ci, const void *alloc, void **surface) {
+  int32_t (*f)(void *, const struct vk_metal_ci *, const void *, void **) = rfn(inst, "vkCreateMetalSurfaceEXT");
+  id_ host = ci ? lx_window_layer(ci->window) : NULL;
+  if (!f || !host) { lx_log(5, "lx", "Vulkan: no Metal surface for this window"); return VK_ERROR_INITIALIZATION_FAILED; }
+  struct mk m = { host, NULL };
+  if (pthread_main_np()) make_metal(&m); else dispatch_sync_f(dispatch_get_main_queue(), &m, make_metal);
+  if (!m.metal) return VK_ERROR_INITIALIZATION_FAILED;
+  struct vk_metal_ci mc = { ST_METAL_SURFACE, NULL, 0, m.metal };
+  int32_t r = f(inst, &mc, alloc, surface);
+  char msg[96]; snprintf(msg, sizeof msg, "Vulkan: Metal surface for the window (%d)", r); lx_log(4, "lx", msg);
+  return r;
+}
+LXS(void *, vkGetInstanceProcAddr, void *inst, const char *n) {
+  if (!n || !real()) return NULL;
+  if (!strcmp(n, "vkGetInstanceProcAddr")) return (void *)lxs_vkGetInstanceProcAddr;
+  if (!strcmp(n, "vkCreateInstance")) return (void *)lxs_vkCreateInstance;
+  if (!strcmp(n, "vkEnumerateInstanceExtensionProperties")) return (void *)lxs_vkEnumerateInstanceExtensionProperties;
+  if (!strcmp(n, "vkEnumerateInstanceLayerProperties")) return (void *)lxs_vkEnumerateInstanceLayerProperties;
+  if (!strcmp(n, "vkCreateAndroidSurfaceKHR")) return (void *)lxs_vkCreateAndroidSurfaceKHR;
+  return rfn(inst, n);
+}

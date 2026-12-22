@@ -295,15 +295,38 @@ public class PackageManager {
     public boolean hasSystemFeature(String name) {
         // every iPhone screen takes five or more fingers: games pick their touch controls from the multitouch features
         // (Pixel Wheels said "Player #1: Disconnected" without them, Dec 15)
+        if (name.startsWith("android.hardware.vulkan.")) return lab$vulkan();
         return name.startsWith(FEATURE_TOUCHSCREEN) || name.startsWith("android.hardware.faketouch") || name.equals("android.hardware.screen.landscape")
                 || name.startsWith("android.hardware.camera") || name.startsWith("android.hardware.location") || name.equals(FEATURE_MICROPHONE)
                 || name.equals(FEATURE_WIFI) || name.equals(FEATURE_BLUETOOTH) || name.startsWith("android.hardware.sensor.") || name.equals("android.hardware.faketouch") || name.equals("android.hardware.screen.portrait");
     }
-    public boolean hasSystemFeature(String name, int version) { return hasSystemFeature(name); }
+    public boolean hasSystemFeature(String name, int version) {
+        if (name.equals("android.hardware.vulkan.version")) return lab$vulkan() && version <= 0x402000;
+        if (name.equals("android.hardware.vulkan.level") || name.equals("android.hardware.vulkan.compute")) return lab$vulkan() && version <= 0;
+        return hasSystemFeature(name);
+    }
+    /** Vulkan 1.2 on MoltenVK, when the converter linked it in because the app's native code uses Vulkan (lab-vulkan.txt) */
+    static Boolean sVulkan;
+    static boolean lab$vulkan() {
+        if (sVulkan == null) sVulkan = Droid.be != null && new java.io.File(Droid.be.bundleDir(), "lab-vulkan.txt").isFile();
+        return sVulkan;
+    }
     public FeatureInfo[] getSystemAvailableFeatures() {
         String[] names = { FEATURE_TOUCHSCREEN, "android.hardware.touchscreen.multitouch", "android.hardware.touchscreen.multitouch.distinct",
             "android.hardware.touchscreen.multitouch.jazzhand", "android.hardware.faketouch", "android.hardware.screen.landscape", "android.hardware.camera", "android.hardware.camera.any", "android.hardware.location",
             FEATURE_MICROPHONE, FEATURE_WIFI, FEATURE_BLUETOOTH, "android.hardware.screen.portrait" };
+        if (lab$vulkan()) {
+            FeatureInfo[] vk = new FeatureInfo[3]; String[] vn = { "android.hardware.vulkan.version", "android.hardware.vulkan.level", "android.hardware.vulkan.compute" };
+            int[] vv = { 0x402000, 0, 0 };
+            for (int i = 0; i < 3; i++) { vk[i] = new FeatureInfo(); vk[i].name = vn[i]; vk[i].version = vv[i]; }
+            FeatureInfo[] base = lab$features(names);
+            FeatureInfo[] all = new FeatureInfo[base.length + 3];
+            System.arraycopy(base, 0, all, 0, base.length); System.arraycopy(vk, 0, all, base.length, 3);
+            return all;
+        }
+        return lab$features(names);
+    }
+    FeatureInfo[] lab$features(String[] names) {
         FeatureInfo[] out = new FeatureInfo[names.length + 1];
         for (int i = 0; i < names.length; i++) { out[i] = new FeatureInfo(); out[i].name = names[i]; }
         out[names.length] = new FeatureInfo(); out[names.length].reqGlEsVersion = 0x30002;   // OpenGL ES 3.2, as an entry with no name
