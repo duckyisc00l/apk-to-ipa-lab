@@ -79,7 +79,7 @@ public abstract class Context {
     public ContentResolver getContentResolver() { return ContentResolver.lab$get(); }
     public AttributionSource getAttributionSource() { return new AttributionSource(android.os.Process.myUid(), getPackageName(), getAttributionTag()); }
     public Looper getMainLooper() { return Looper.getMainLooper(); }
-    public ClassLoader getClassLoader() { return Context.class.getClassLoader(); }
+    public ClassLoader getClassLoader() { return dalvik.system.PathClassLoader.app(); }   // an Android loader, as apps cast it so (GameActivity)
     public java.util.concurrent.Executor getMainExecutor() { return new java.util.concurrent.Executor() { public void execute(Runnable r) { Droid.be.post(r, 0); } }; }
     public boolean isRestricted() { return false; }
     public boolean isDeviceProtectedStorage() { return false; }

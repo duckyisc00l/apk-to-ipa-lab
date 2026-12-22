@@ -1,0 +1,13 @@
+package dalvik.system;
+
+/** Android's class loader for an app's own code. Here every class is already compiled into the app, so it only hands
+ *  each request to the loader that holds them. findLibrary gives the place Android would unpack a native library:
+ *  GameActivity (Unity 2022+, the Android Game Development Kit) asks it before System.loadLibrary and stops when
+ *  it answers null. */
+public class BaseDexClassLoader extends ClassLoader {
+    public BaseDexClassLoader(String dexPath, java.io.File optimizedDirectory, String librarySearchPath, ClassLoader parent) { super(parent); }
+    public BaseDexClassLoader(String dexPath, String librarySearchPath, ClassLoader parent) { super(parent); }
+    public String findLibrary(String name) { return "/data/app/lib/arm64/" + System.mapLibraryName(name).replace(".dylib", ".so"); }
+    public String getLdLibraryPath() { return "/data/app/lib/arm64"; }
+    @Override public String toString() { return getClass().getName() + "[app]"; }
+}
