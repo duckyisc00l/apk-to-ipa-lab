@@ -100,10 +100,42 @@ void *lxj_newobject_v(void *env, void *cls, void *mid, struct lx_va *ap) {
 void *lxv_newobject(uint64_t *r, struct lx_va *ap) { return lxj_newobject_v((void *)r[0], (void *)r[1], (void *)r[2], ap); }
 
 // ---- calls that hand out IDs, envs or VMs, or take small integer arguments iOS expects widened
+// lookups the runtime cannot answer: the first ones go to the log, since the library usually just gives up quietly
+// (Unity: "Failed to load Il2CPP" when its library-path lookup through Java fails)
+static void jmiss(const char *what, const char *n, const char *s) {
+  static atomic_int k; if (atomic_fetch_add(&k, 1) < 40) fprintf(stderr, "lx-jni: %s %s%s%s: not found\n", what, n ? n : "?", s ? " " : "", s ? s : "");
+}
+// a Java exception the library notices (ExceptionCheck / ExceptionOccurred): logged with its message, first 20, then
+// thrown again so the library sees exactly what it would have
+static void jexc(void *env) {
+  static atomic_int k; if (atomic_load(&k) >= 20) return;
+  static _Thread_local int busy; if (busy) return; busy = 1;
+  void *t = ((void *(*)(JNIEnvR))A_FN(15))(REAL(env));
+  if (t) {
+    ((void (*)(JNIEnvR))A_FN(17))(REAL(env));
+    void *c = ((void *(*)(JNIEnvR, void *))A_FN(31))(REAL(env), t);
+    void *m = c ? ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), c, "toString", "()Ljava/lang/String;") : NULL;
+    void *str = m ? ((void *(*)(JNIEnvR, void *, void *, const jvalue *))A_FN(36))(REAL(env), t, m, NULL) : NULL;
+    if (((uint8_t (*)(JNIEnvR))A_FN(228))(REAL(env))) ((void (*)(JNIEnvR))A_FN(17))(REAL(env));
+    const char *u = str ? ((const char *(*)(JNIEnvR, void *, uint8_t *))A_FN(169))(REAL(env), str, NULL) : NULL;
+    if (atomic_fetch_add(&k, 1) < 20) fprintf(stderr, "lx-jni: Java exception seen by native code: %s\n", u ? u : "?");
+    if (u) ((void (*)(JNIEnvR, void *, const char *))A_FN(170))(REAL(env), str, u);
+    ((int32_t (*)(JNIEnvR, void *))A_FN(13))(REAL(env), t);
+  }
+  busy = 0;
+}
+static uint8_t w_ExceptionCheck(void *env) { uint8_t r = ((uint8_t (*)(JNIEnvR))A_FN(228))(REAL(env)); if (r) jexc(env); return r; }
+static void *w_ExceptionOccurred(void *env) { void *t = ((void *(*)(JNIEnvR))A_FN(15))(REAL(env)); if (t) jexc(env); return t; }
+static void *w_FindClass(void *env, const char *n) {
+  void *c = ((void *(*)(JNIEnvR, const char *))A_FN(6))(REAL(env), n); if (!c) jmiss("class", n, NULL); return c; }
+static void *w_GetFieldID(void *env, void *cls, const char *n, const char *s) {
+  void *f = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(94))(REAL(env), cls, n, s); if (!f) jmiss("field", n, s); return f; }
+static void *w_GetStaticFieldID(void *env, void *cls, const char *n, const char *s) {
+  void *f = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(144))(REAL(env), cls, n, s); if (!f) jmiss("static field", n, s); return f; }
 static void *w_GetMethodID(void *env, void *cls, const char *n, const char *s) {
-  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cls, n, s); remember(m, s); return m; }
+  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(33))(REAL(env), cls, n, s); if (!m) jmiss("method", n, s); remember(m, s); return m; }
 static void *w_GetStaticMethodID(void *env, void *cls, const char *n, const char *s) {
-  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), cls, n, s); remember(m, s); return m; }
+  void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), cls, n, s); if (!m) jmiss("static method", n, s); remember(m, s); return m; }
 static void *w_FromReflectedMethod(void *env, void *meth) {
   return ((void *(*)(JNIEnvR, void *))A_FN(7))(REAL(env), meth); }   // no signature known: calls through it log once
 static int32_t w_GetJavaVM(void *env, void **vm) { (void)env; *vm = &the_vm; return 0; }
@@ -302,6 +334,8 @@ static void build(void) {
   }
   wtable[28] = lxjv_newobject; wtable[29] = lxj_newobject_v;
   wtable[7] = w_FromReflectedMethod; wtable[33] = w_GetMethodID; wtable[113] = w_GetStaticMethodID;
+  wtable[6] = w_FindClass; wtable[94] = w_GetFieldID; wtable[144] = w_GetStaticFieldID;
+  wtable[228] = w_ExceptionCheck; wtable[15] = w_ExceptionOccurred;
   wtable[105] = w_SetBooleanField; wtable[106] = w_SetByteField; wtable[107] = w_SetCharField; wtable[108] = w_SetShortField;
   wtable[155] = w_SetStaticBooleanField; wtable[156] = w_SetStaticByteField; wtable[157] = w_SetStaticCharField; wtable[158] = w_SetStaticShortField;
   wtable[215] = w_RegisterNatives; wtable[219] = w_GetJavaVM;
