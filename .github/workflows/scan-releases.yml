@@ -1,0 +1,27 @@
+name: scan-releases
+# Reads the release lists of public repos and the table of contents of each APK
+# found there, to find free game builds by engine and CPU type. No secrets used.
+on:
+  workflow_dispatch:
+    inputs:
+      list: { default: "ci/scan/unity-repos.txt", description: "file of owner/repo lines" }
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: scan
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: python3 ci/scan/releases.py "${{ inputs.list }}" scan.tsv
+      - name: save
+        if: always()
+        run: |
+          mkdir -p /tmp/o && cp scan.tsv /tmp/o/ 2>/dev/null || true
+          awk -F'\t' 'NR>1 && $2!="other"' scan.tsv | sort -t$'\t' -k2,2 > /tmp/o/games.tsv || true
+          cd /tmp/o && git init -q && git checkout -q -b scan-results && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "scan ${{ inputs.list }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" scan-results
+        env: { GH_TOKEN: "${{ github.token }}" }
