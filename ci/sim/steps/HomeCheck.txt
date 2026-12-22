@@ -1,0 +1,43 @@
+# Home Check (ci/droid/homecheck): its widget as an iPhone widget (pictures and taps), and its share sheet entry
+wait 6
+shot app
+groupfiles start
+# a tap on the iPhone widget opens the app with the widget's link: place 1 is "Add one", place 0 the whole widget
+# (the open step answers the Simulator's "Open in Home Check?" question; a real widget tap opens straight away)
+open com.duckyisc00l.homecheck://lab-widget?id=10&n=1
+wait 4
+open com.duckyisc00l.homecheck://lab-widget?id=10&n=0
+wait 4
+shot after-widget-taps
+expect Count: 1
+groupfiles after
+memory app
+# share a web page from Safari to "Save to Home Check"
+serve fixtures/keyboard 8766
+open http://127.0.0.1:8766/share.html
+wait 10
+shot page
+ui page
+sheet Share
+shot share-sheet
+ui share-sheet
+# the sheet's app row is drawn by another process (no labels to find): Home Check is the third icon, at 58% 73%
+tap 58% 73%
+wait 8
+# again, in case the sheet was still sliding up (on the share screen this spot is empty)
+tap 58% 73%
+wait 10
+shot share-entry
+ui share-entry
+memory share
+extlog
+# the share screen is drawn by the extension (no labels from outside either): SAVE sits at 15% 31%
+tap 15% 31%
+wait 4
+shot after-share
+# the app shows what was shared (its main screen reads it on resume)
+open com.duckyisc00l.homecheck://lab-widget?id=10&n=0
+wait 4
+expect Shared:
+shot app-after-share
+extlog

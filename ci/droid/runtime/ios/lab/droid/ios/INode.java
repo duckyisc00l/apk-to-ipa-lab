@@ -150,9 +150,20 @@ final class INode extends Node {
             k.lx = k.x; k.ly = k.y; k.lw = k.w; k.lh = k.h; k.painted = true;
             if (!k.visible || k.w <= 0 || k.h <= 0 || k.x >= dr || k.y >= db || k.x + k.w <= dl || k.y + k.h <= dt) continue;
             c.save(); c.translate(k.x, k.y); c.clipRect(0, 0, k.w, k.h);
-            Painter.paint(k, c, d, false); if ((k.kind.equals("canvas") || k.kind.equals("surface") || k.ownerDraws) && k.owner != null) k.owner.lab$drawNative(c);
+            Painter.paint(k, c, d, false); if ((k.kind.equals("canvas") || k.kind.equals("surface") || k.ownerDraws) && k.owner != null) drawOwner(k, c, dirty, true);
             c.restore();
         }
+    }
+    /** the view's own onDraw; in an extension's lab run the first few are counted into the log (what reaches its screen) */
+    static int looked;
+    static void drawOwner(INode k, CgCanvas c, CGRect dirty, boolean flatKid) {
+        if (looked >= 12 || !Ext.inExtension() || !Droid.perf) { k.owner.lab$drawNative(c); return; }
+        looked++;
+        lab.droid.TeeCanvas t = new lab.droid.TeeCanvas(c);
+        String clip = c.clipBox();
+        k.owner.lab$drawNative(t);
+        Droid.log("droid: draw " + looked + " " + k.owner.getClass().getName().replaceAll(".*\\.", "") + (flatKid ? " (painted in its parent)" : "")
+            + " at " + k.x + "," + k.y + " " + k.w + "x" + k.h + " dirty " + dirty + " clip " + clip + ": " + t.n);
     }
     private boolean hasFlatKids() { for (int i = 0; i < kids.size(); i++) if (((INode) kids.get(i)).flat) return true; return false; }
     /** the view's accessibility children, kept for one frame (VoiceOver and the Simulator checks ask element by element):
@@ -419,13 +430,40 @@ final class INode extends Node {
 
     private INode fwd;   // the ancestor that took a gesture this view turned down
 
+    private static final java.util.List<INode> DECLINED = new java.util.ArrayList<INode>();
+    private static int beganDepth;
     void began(NSSet<UITouch> touches) {
+        if (beganDepth == 0) DECLINED.clear();
+        beganDepth++;
+        try { began0(touches); } finally { beganDepth--; }
+    }
+    /** the view under this one at the touch (a drawing overlay that turned the touch down, over the keys of a keyboard):
+     *  as Android offers a touch to the views below before the parent */
+    private INode below(NSSet<UITouch> touches) {
+        UIWindow w = view.getWindow(); if (w == null) return null;
+        DECLINED.add(this);
+        for (INode d : DECLINED) d.view.setUserInteractionEnabled(false);
+        UIView h;
+        try { h = w.hitTest(touches.getValues().iterator().next().getLocationInView(w), null); }
+        finally { for (INode d : DECLINED) d.view.setUserInteractionEnabled(true); }
+        for (UIView v = h; v != null; v = v.getSuperview()) {
+            INode n = v instanceof Paint ? ((Paint) v).n : v instanceof Scroll ? ((Scroll) v).n : null;
+            if (n == null) continue;
+            for (Node a = parent; a != null; a = a.parent) if (a == n) return null;   // an ancestor: the parents' turn, below
+            return n.wantsTouches() && n.enabled && !DECLINED.contains(n) ? n : null;
+        }
+        return null;
+    }
+    private void began0(NSSet<UITouch> touches) {
         fwd = null;
+        if (beganDepth == 1) { long now = System.nanoTime(); lab.droid.Widgets.touchedAt = now; if (Ext.inExtension()) lab.droid.Ime.touchedAt = now; }
         if (!enabled) return;
         float[] p = loc(touches);
         boolean took = sink != null && sink.touch(0, p[0], p[1]);
         if (Droid.perf) Droid.log("perf: touch on " + (owner == null ? "?" : owner.getClass().getName()) + (sink == null ? ", which has no touch handler" : took ? ", which took it" : ", which turned it down"));
         if (sink != null && !took && onTap == null && onLong == null && !isToggle() && !kind.equals("seek") && !lazyEdit()) {
+            INode under = below(touches);
+            if (under != null) { fwd = under; under.began(touches); return; }
             // Android: a view that doesn't take the press passes it to its parent (a progress ring over a button, say)
             for (Node a = parent; a != null; a = a.parent) {
                 INode n = (INode) a;
@@ -487,13 +525,17 @@ final class INode extends Node {
             else draw0(rect);
         }
         private void draw0(CGRect rect) {
+            // a Java error inside drawRect goes nowhere (UIKit drops it and the rest of the view stays undrawn): report it
+            try { draw1(rect); } catch (Throwable t) { Droid.report("drawing " + (n.owner == null ? n.kind : n.owner.getClass().getName()), t); }
+        }
+        private void draw1(CGRect rect) {
             CGContext g = UIGraphics.getCurrentContext();
             if (g == null || !n.visible) return;
             CgCanvas c = new CgCanvas(g, n.d());
             boolean nativeText = n.field != null || n.area != null;
             Painter.paint(n, c, n.d(), nativeText);
             if (n.pressed && n.onTap != null && !n.isToggle()) c.rect(0, 0, n.w, n.h, n.bg != null ? n.bg.radius : 0, 0x1F000000, 0, 0);  // Android's press ripple, simplified
-            if ((n.kind.equals("canvas") || n.kind.equals("surface") || n.ownerDraws) && n.owner != null) n.owner.lab$drawNative(c);
+            if ((n.kind.equals("canvas") || n.kind.equals("surface") || n.ownerDraws) && n.owner != null) drawOwner(n, c, rect, false);
             if (FLAT) n.paintFlatKids(c, rect);
         }
         // accessibility: VoiceOver, and the lab's Simulator checks (AXe reads these), see the Android text
@@ -531,8 +573,8 @@ final class INode extends Node {
             return v;
         }
         @Override public void touchesBegan(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.began(t); else super.touchesBegan(t, e); }
-        @Override public void touchesMoved(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.moved(t); else super.touchesMoved(t, e); }
-        @Override public void touchesEnded(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.ended(t, false); else super.touchesEnded(t, e); }
+        @Override public void touchesMoved(NSSet<UITouch> t, UIEvent e) { lab.droid.Widgets.touchedAt = System.nanoTime(); if (n.wantsTouches()) n.moved(t); else super.touchesMoved(t, e); }
+        @Override public void touchesEnded(NSSet<UITouch> t, UIEvent e) { lab.droid.Widgets.touchedAt = System.nanoTime(); if (n.wantsTouches()) n.ended(t, false); else super.touchesEnded(t, e); }
         @Override public void touchesCancelled(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.ended(t, true); else super.touchesCancelled(t, e); }
     }
 

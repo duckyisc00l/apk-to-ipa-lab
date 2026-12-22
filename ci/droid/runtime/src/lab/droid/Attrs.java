@@ -37,14 +37,28 @@ public final class Attrs implements android.util.AttributeSet {
     }
 
     /** a widget's default style (its defStyleAttr from the theme, or defStyleRes) under the element's own values and style */
-    public void addDefaults(String style) {
+    public void addDefaults(String style) { addDefaults(style, null); }
+    /** the widget's default style added for one view (owner): another view made later from the same attributes (as
+     *  LatinIME's key preview layer is, from its keyboard view's) gets them without that view's default style, as on
+     *  Android, where a widget's default style is never part of its layout element's attributes */
+    public void addDefaults(String style, Object owner) {
         if (style == null || Droid.res == null) return;
         Map<String, Object> items = new LinkedHashMap<String, Object>();
         Droid.res.styleItems(style, items, 0);
         for (Map.Entry<String, Object> e : items.entrySet()) {
             String k = e.getKey(); if (!k.contains(":")) k = "app:" + k;
-            if (!map.containsKey(k)) map.put(k, String.valueOf(e.getValue()));
+            if (!map.containsKey(k)) { map.put(k, String.valueOf(e.getValue())); if (owner != null) defaulted.add(k); }
         }
+        if (owner != null) defaultsFor = owner;
+    }
+    private final Set<String> defaulted = new HashSet<String>();
+    private Object defaultsFor;
+    /** these attributes as a view other than the one whose default style was added sees them */
+    public Attrs forView(Object view) {
+        if (defaultsFor == null || defaultsFor == view || defaulted.isEmpty()) return this;
+        Attrs c = new Attrs(tag, null);
+        for (Map.Entry<String, String> e : map.entrySet()) if (!defaulted.contains(e.getKey())) c.map.put(e.getKey(), e.getValue());
+        return c;
     }
     public static Attrs ofStyle(String style) { Attrs a = new Attrs("", null); a.addDefaults(style); return a; }
     /** the style a widget's constructor asks for: defStyleRes, or the theme's value for defStyleAttr */

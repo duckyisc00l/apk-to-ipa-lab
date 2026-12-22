@@ -191,6 +191,8 @@ final class CgCanvas implements NCanvas {
                 for (boolean bold : new boolean[] { false, true }) new NSAttributedString("Ag 0123", attrs(14 * density, bold ? lab.droid.Fonts.BOLD : 0, 0xFF000000, density)).getSize();
             } catch (Throwable e) { return; }
             final long mainFontMs = (System.nanoTime() - tb) / 1000000;
+            // an extension (a keyboard: about 70 MB before iOS stops it) loads other scripts' fonts only when its text needs them
+            if (Ext.inExtension()) return;
             // the other scripts' fonts (CJK, Arabic, emoji: tens of MB) only once the first screen is laid out, and a few
             // seconds after: loading them holds the font system, and on a slow disk the first screen's text measure waited
             // seconds behind them (7 s on a busy Mac)
@@ -255,5 +257,7 @@ final class CgCanvas implements NCanvas {
         img.draw(new CGRect(l, t, r - l, b - t), CGBlendMode.Normal, alpha255 / 255.0);
         UIGraphics.popContext();
     }
+    /** the clip in this canvas's own (px) coordinates, for the log */
+    String clipBox() { CGRect r = g.getClipBoundingBox(); return (int) r.getX() + "," + (int) r.getY() + " " + (int) r.getWidth() + "x" + (int) r.getHeight(); }
     public void fill(int argb) { color(argb, true); g.fillRect(new CGRect(-100000, -100000, 200000, 200000)); }
 }

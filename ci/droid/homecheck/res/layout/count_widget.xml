@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/widget_bg" android:padding="12dp" android:gravity="center">
+    <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Tap counter" android:textColor="#FFB0C4DE" android:textSize="14sp" />
+    <TextView android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="0" android:textColor="#FFFFFFFF" android:textSize="40sp" android:textStyle="bold" />
+    <TextView android:id="@+id/add" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="Add one" android:textColor="#FF1E3A5F" android:textSize="16sp"
+        android:background="#FFFFD54F" android:paddingLeft="16dp" android:paddingRight="16dp" android:paddingTop="6dp" android:paddingBottom="6dp" />
+</LinearLayout>

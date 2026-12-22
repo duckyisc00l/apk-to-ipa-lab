@@ -43,7 +43,7 @@ public final class Main extends UIApplicationDelegateAdapter {
     @Override public void willEnterForeground(UIApplication app) { Droid.lifecycle("start"); }
     @Override public void didReceiveMemoryWarning(UIApplication app) { Droid.lifecycle("lowmemory"); }
     // links into the app (its own URL schemes and https links) and push registration: lab.droid.links and IosExtras
-    @Override public boolean openURL(UIApplication app, NSURL url, UIApplicationOpenURLOptions o) { lab.droid.links.Links.inbound(url.getAbsoluteString()); return true; }
+    @Override public boolean openURL(UIApplication app, NSURL url, UIApplicationOpenURLOptions o) { if (!lab.droid.Widgets.link(url.getAbsoluteString())) lab.droid.links.Links.inbound(url.getAbsoluteString()); return true; }
     @Override public boolean continueUserActivity(UIApplication app, NSUserActivity a, org.robovm.objc.block.VoidBlock1<NSArray<UIResponder>> restore) {
         if (a.getWebpageURL() == null) return false;
         lab.droid.links.Links.inbound(a.getWebpageURL().getAbsoluteString()); return true;
@@ -56,6 +56,12 @@ public final class Main extends UIApplicationDelegateAdapter {
         if (done != null) done.invoke(UIBackgroundFetchResult.NewData);
     }
 
+    /** whether the person added this app's keyboard in Settings > General > Keyboard (the app's own setup screens ask) */
+    static boolean keyboardAdded() {
+        java.util.List<String> l = NSUserDefaults.getStandardUserDefaults().getStringArray("AppleKeyboards");
+        String id = NSBundle.getMainBundle().getBundleIdentifier() + ".keyboard";
+        return l != null && l.contains(id);
+    }
     /** Lab runs only: says whether the pieces Java's TLS needs made it into the build, and why not. */
     static void netCheck() {
         String[][] checks = {{"CertPathValidator", "PKIX"}, {"CertificateFactory", "X509"}, {"KeyStore", "AndroidCAStore"}, {"KeyStore", "BKS"}};
@@ -95,6 +101,8 @@ public final class Main extends UIApplicationDelegateAdapter {
     }
 
     public static void main(String[] args) {
+        if (Ext.inExtension()) { try (NSAutoreleasePool pool = new NSAutoreleasePool()) { Ext.main(args); } return; }   // the app's keyboard or share sheet entry
+        lab.droid.Ime.status = new lab.droid.Ime.Status() { public boolean added() { return keyboardAdded(); } };
         if (IosPerf.ON) {
             Foundation.log("perf: probe on");   // also starts its clock here, at main()
             Thread t = new Thread(Main::netCheck, "netcheck");

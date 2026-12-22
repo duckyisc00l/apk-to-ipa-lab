@@ -1,0 +1,12 @@
+# Home Check (ci/droid/homecheck): its widget drawn as an iPhone widget picture, and taps on it
+wait 1500
+shot 01-app
+widgets 02-widget
+# place 1 is "Add one" (place 0 is the whole widget, which opens the app)
+tapwidget 10 1
+wait 800
+widgets 03-after-add
+tapwidget 10 0
+wait 800
+shot 04-opened
+expect text:Count: 1

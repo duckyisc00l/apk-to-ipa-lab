@@ -140,8 +140,9 @@ final class Controller extends UIViewController {
         content.setFrame(r);
         if (!started) {
             started = true;
-            be = new IosBackend(this);
+            be = new IosBackend(this, content);
             Droid.start(be);
+            IosWidgets.install(be);   // the app's home screen widgets, drawn for its iPhone widget
             int bar = Droid.statusBarColor();
             statusBar.setBackgroundColor(CgCanvas.ui(bar));
             navBar.setBackgroundColor(CgCanvas.ui(Droid.windowBackground()));

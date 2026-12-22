@@ -25,6 +25,8 @@ public final class Droid {
         return sAccent;
     }
     public static Backend be;
+    /** set by an extension (the share sheet): what to do when its last activity closes, instead of starting the launcher */
+    public static Runnable onLastClosed;
     public static Res res;
     public static Application app;
     public static final List<Activity> stack = new ArrayList<Activity>();
@@ -53,6 +55,18 @@ public final class Droid {
 
     @SuppressWarnings("unchecked")
     public static void start(Backend b) {
+        boot(b);
+        Intent i = new Intent();
+        i.setComponent(new ComponentName(res.pkg, Res.str(res.manifest.get("launcher"))));
+        i.setAction(Intent.ACTION_MAIN);
+        launch(i, -1, null);
+        Shortcuts.ready();
+        Widgets.appStarted();
+    }
+
+    /** the app without a screen of its own yet: its Application, providers and extensions, and the empty screen. The
+     *  iPhone app then starts the launcher activity; a keyboard or share extension starts its own component (lab.droid.Ime). */
+    public static void boot(Backend b) {
         be = b;
         if (b.isMainThread()) android.os.Looper.lab$main(Thread.currentThread());
         res = Res.load(new File(b.bundleDir(), "res.json"));
@@ -82,11 +96,6 @@ public final class Droid {
         screen.lab$attachRoot(true);   // the display: a window is attached when it is added (an activity after onResume, a dialog at show) and detached when taken off
         be.setOnBack(new Runnable() { public void run() { back(); } });
         guard("Application.onCreate", new Runnable() { public void run() { app.onCreate(); } });
-        Intent i = new Intent();
-        i.setComponent(new ComponentName(res.pkg, Res.str(res.manifest.get("launcher"))));
-        i.setAction(Intent.ACTION_MAIN);
-        launch(i, -1, null);
-        Shortcuts.ready();
     }
 
     /** the manifest's content providers, created and attached before Application.onCreate as Android does (AndroidX App Startup runs from one) */
@@ -198,6 +207,7 @@ public final class Droid {
         guard("destroy", new Runnable() { public void run() { a.performDestroy(); } });
         if (!wasTop) return;
         final Activity under = top();
+        if (under == null && onLastClosed != null) { onLastClosed.run(); return; }   // a share sheet: its activity closing ends the share
         if (under == null) {   // iPhone apps don't quit: start again from the launcher
             if (pendingLaunches > 0 || gaveUp) return;   // the next screen is already on its way
             long now = System.currentTimeMillis();
@@ -294,6 +304,7 @@ public final class Droid {
         layoutPending = false; layouts++;
         if (screen == null) return;
         int w = be.screenWidth(), h = be.screenHeight();
+        if (Ime.active()) h = Ime.measure(w, h);   // a keyboard is as tall as its views (the screen's height stays the phone's, for its sums)
         long t0 = System.nanoTime();
         inLayoutPass++;
         try {
@@ -327,6 +338,7 @@ public final class Droid {
     public static void lifecycle(final String what) {
         if (be == null) return;
         final Activity a = top();
+        if (what.equals("start")) guard("settings saved by the app's extensions", new Runnable() { public void run() { Prefs.reloadChanged(); } });
         if (what.equals("stop") && a != null) guard("onPause/onStop", new Runnable() { public void run() { a.performPause(); } });
         else if ((what.equals("resume") || what.equals("start")) && a != null) guard("onResume", new Runnable() { public void run() { a.performResume(); } });
         else if (what.equals("lowmemory") && app != null) guard("onLowMemory", new Runnable() { public void run() { app.onLowMemory(); if (a != null) a.onLowMemory(); } });

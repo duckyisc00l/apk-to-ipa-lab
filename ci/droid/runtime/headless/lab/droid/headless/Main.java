@@ -28,6 +28,20 @@ public final class Main {
         } catch (Throwable t) { System.err.println("bench: Bouncy Castle not loaded: " + t); }
     }
 
+    /** the middle of a text drawn on screen (keys drawn on a canvas have no views to name) */
+    static float[] drawnAt(HeadlessBackend be, String want) {
+        AwtCanvas.trace = new StringBuilder(); AwtCanvas.traced = 0;
+        try { File tmp = File.createTempFile("trace", ".png"); be.screenshot(tmp); tmp.delete(); } catch (Throwable t) { /* no trace */ }
+        String d = AwtCanvas.trace.toString(); AwtCanvas.trace = null;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?m)^text '(.*)' \\[(-?\\d+),(-?\\d+) (\\d+)x(\\d+)\\]$").matcher(d);
+        float[] best = null;
+        float[] loose = null;   // a key may show its letter in the other case (shift on or off)
+        while (m.find()) {
+            float[] at = { Integer.parseInt(m.group(2)) + Integer.parseInt(m.group(4)) / 2f, Integer.parseInt(m.group(3)) + Integer.parseInt(m.group(5)) / 2f };
+            if (m.group(1).equals(want)) best = at; else if (m.group(1).equalsIgnoreCase(want)) loose = at;
+        }
+        return best != null ? best : loose;
+    }
     /** LAB_PERF=1: time each tap and name the view classes that took longest (local profiling) */
     static final boolean PERF = System.getenv("LAB_PERF") != null;
     public static void main(String[] a) throws Exception {
@@ -42,7 +56,11 @@ public final class Main {
         HeadlessBackend be = new HeadlessBackend(bundle, new File(out, "data"), 390, 844 - 47 - 34, 3);
         StringBuilder md = new StringBuilder();
         boolean ok = true;
-        try { Droid.start(be); be.run(300); }
+        lab.droid.Widgets.renderer = new lab.droid.Widgets.Renderer() { public boolean render(android.view.View root, int w, int h, File png) { return be.renderView(root, w, h, png); } };
+        // a keyboard app's test starts with "ime": its keyboard over a text field instead of its launcher screen
+        boolean ime = !steps.isEmpty() && steps.get(0).equals("ime");
+        if (ime) steps.remove(0);
+        try { if (ime) BenchIme.start(be); else Droid.start(be); be.run(300); if (ime) System.out.println("keyboard views:" + lab.droid.DrawCount.tree(Droid.screen, 0)); }
         catch (Throwable t) { StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw)); md.append("## start failed\n```\n").append(sw).append("```\n"); ok = false; }
         for (String s : steps) {
             if (!ok && !s.startsWith("shot") && !s.startsWith("dump")) break;
@@ -69,6 +87,11 @@ public final class Main {
                     write(new File(out, p[1] + ".tree.txt"), be.dump() + (drawn.isEmpty() ? "" : "\n# drawn (screen position and size)\n" + drawn));
                     res = "saved " + p[1] + ".tree.txt"; }
                 else if (cmd.equals("explore")) { if (exploreMark < 0) { smoothFirst = smoothness(be); exploreMark = be.log.size(); System.out.println(EXPLORE_MARK); System.out.flush(); } res = explore(be, Integer.parseInt(p[1])); }
+                else if (cmd.equals("tapdrawn")) { float[] at = drawnAt(be, s.substring(9)); boolean done = at != null && be.tapXY(at[0], at[1]); res = at == null ? "FAIL (no such text drawn)" : done ? "ok" : "FAIL (nothing handles a tap there)"; if (!res.equals("ok")) ok = false; be.run(150); }
+                else if (cmd.equals("field")) { String want = s.length() > 6 ? s.substring(6) : ""; String got = BenchIme.text.toString(); res = got.equals(want) ? "PASS" : "FAIL (the field has '" + got + "')"; if (!res.equals("PASS")) ok = false; }
+                else if (cmd.equals("newfield")) { BenchIme.field(Integer.parseInt(p[1]), p.length > 2 ? Integer.parseInt(p[2]) : 0); be.run(300); res = "ok (keyboard " + BenchIme.keyboardHeight + " px tall)"; }
+                else if (cmd.equals("widgets")) { be.run(2500); File[] fs = lab.droid.Widgets.folder().listFiles(); int n = 0; if (fs != null) for (File f : fs) if (f.getName().endsWith(".png")) { java.nio.file.Files.copy(f.toPath(), new File(out, p[1] + "-" + f.getName()).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING); n++; } res = n > 0 ? "ok (" + n + " widget pictures)" : "FAIL (no widget drawn)"; if (n == 0) ok = false; }
+                else if (cmd.equals("tapwidget")) { lab.droid.Widgets.click(Integer.parseInt(p[1]), p.length > 2 ? Integer.parseInt(p[2]) : -1); be.run(600); res = "ok"; }
                 else if (cmd.equals("expect")) { String sel = s.substring(7); res = be.find(sel) != null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else if (cmd.equals("expectnot")) { String sel = s.substring(10); res = be.find(sel) == null ? "PASS" : "FAIL"; if (res.equals("FAIL")) ok = false; }
                 else res = "unknown step";

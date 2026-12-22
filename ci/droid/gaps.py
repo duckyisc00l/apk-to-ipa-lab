@@ -119,7 +119,61 @@ def linux(out, name):
         "ai_classes": ai.get("classes", []) if ai else [],
         "ios": None,
     }
+    g["became_iphone_parts"], g["iphone_keeps_to_apple"] = roles(out)
     return g
+
+
+def roles(out):
+    """what the app does for the whole phone on Android: what became part of iPhone itself, and what iPhone keeps to Apple"""
+    try:
+        m = json.load(open(os.path.join(out, "work", "bundle", "res.json"))).get("manifest", {})
+    except (OSError, ValueError):
+        return [], []
+    comps = m.get("components") or {}
+    links = m.get("links") or []
+    def svc(action):
+        return any(c.get("kind") == "service" and action in (c.get("actions") or []) for c in comps.values())
+    def rcv(action):
+        return any(c.get("kind") == "receiver" and action in (c.get("actions") or []) for c in comps.values())
+    def act(action, category=None, scheme=None):
+        return any(action in (l.get("actions") or []) and (category is None or category in (l.get("categories") or []))
+                   and (scheme is None or any(d.get("scheme") == scheme for d in l.get("data") or [])) for l in links)
+    became, stays = [], []
+    if svc("android.view.InputMethod"):
+        became.append("Keyboard: an iPhone keyboard (Settings > General > Keyboard > Keyboards > Add New Keyboard). With Full Access off it "
+                      "can't read the app's own settings or make sounds; iPhone uses its own keyboard for passwords and phone numbers; it "
+                      "can't put pictures or stickers into a text box, open links, or draw key previews above its own area. It carries its own "
+                      "copy of the app's program (about 45 MB more in the IPA), and iPhone stops a keyboard that uses much over about "
+                      "70 MB of memory, so a keyboard with a big dictionary may close itself.")
+    if any(c.get("kind") == "receiver" and "android.appwidget.action.APPWIDGET_UPDATE" in (c.get("actions") or []) for c in comps.values()):
+        became.append("Home screen widgets: iPhone widgets (small, medium, large). They show what the app last drew, refreshed when the app "
+                      "draws again or every 15 minutes; a tap opens the app at what was tapped (a button that works quietly on Android, like "
+                      "'add one', opens the app too). Moving parts (lists that scroll, flipping pages, clocks that tick) show as a still "
+                      "picture. Needs a Mac build (the widget part is Swift).")
+    if act("android.intent.action.SEND") or act("android.intent.action.SEND_MULTIPLE"):
+        became.append("Share target: an entry in the iPhone share sheet, which runs the app's sharing screen. Work it starts after the sheet "
+                      "closes (a long upload) may be stopped by iPhone. It carries its own copy of the app's program (about 45 MB more in the IPA).")
+    if act("android.intent.action.MAIN", "android.intent.category.HOME"):
+        stays.append("Home screen (launcher): iPhone never lets an app replace its home screen. It runs as an ordinary app.")
+    if rcv("android.provider.Telephony.SMS_DELIVER") or svc("android.intent.action.RESPOND_VIA_MESSAGE"):
+        stays.append("Texting app (default SMS): iPhone keeps texting to Messages. The app can't read or send texts.")
+    if svc("android.telecom.InCallService") or act("android.intent.action.DIAL", scheme="tel") or svc("android.telecom.CallScreeningService"):
+        stays.append("Phone (dialler, call screen): iPhone keeps calls to its own Phone app. Links to phone numbers open Phone.")
+    if svc("android.accessibilityservice.AccessibilityService"):
+        stays.append("Accessibility helper: iPhone doesn't let apps read or control other apps' screens.")
+    if svc("android.service.notification.NotificationListenerService"):
+        stays.append("Reading other apps' notifications: not allowed on iPhone.")
+    if svc("android.service.wallpaper.WallpaperService"):
+        stays.append("Live wallpaper: iPhone wallpapers are pictures; the app's moving wallpaper stays inside the app.")
+    if rcv("android.app.action.DEVICE_ADMIN_ENABLED"):
+        stays.append("Device admin: iPhone leaves device management to Apple's MDM.")
+    if svc("android.service.autofill.AutofillService"):
+        stays.append("Autofill service: iPhone's password autofill needs a credential provider extension, which isn't made yet.")
+    if svc("android.net.VpnService"):
+        stays.append("VPN: iPhone VPNs need Apple's Network Extension and its entitlement from Apple; the VPN stays off.")
+    if svc("android.service.quicksettings.action.QS_TILE"):
+        stays.append("Quick settings tile: iPhone's Control Center takes no tiles from this app.")
+    return became, stays
 
 
 def _ls(d):
@@ -199,6 +253,8 @@ def feedback(g):
     sec("java", g["java_gaps"] + g["java_used_at_run_time"], 25)
     sec("native", g["native_libraries"] + g["native_methods_hit"], 25)
     sec("bytecode", g["bytecode_problems"], 15)
+    sec("iphone-parts", [x.split(":")[0] for x in g.get("became_iphone_parts") or []], 10)
+    sec("kept-to-apple", [x.split(":")[0] for x in g.get("iphone_keeps_to_apple") or []], 10)
     if g["ios"] is not None:
         sec("ios-build-errors", g["ios"]["simulator_build_errors"] + g["ios"]["ipa_build_errors"], 20)
         sec("ios-called-missing", [f"{m['member']} x{m['times']}" for m in g["ios"]["called_missing_on_simulator"]], 40)
@@ -236,6 +292,9 @@ def render(g):
         if len(items) > LIMIT:
             M.append(f"- ... and {len(items) - LIMIT} more (all in gaps.json)")
         M.append("")
+    lst("Phone-wide jobs that became part of iPhone", g.get("became_iphone_parts") or [], str)
+    lst("Phone-wide jobs iPhone keeps to Apple", g.get("iphone_keeps_to_apple") or [], str,
+        "The app keeps its other features; these jobs can't be done by any iPhone app.")
     lst("Called while running, not translated", g["called_missing"], lambda m: f"`{m['member']}` ({m['times']}x)",
         "The app really used these on the Linux test run; each one did nothing and returned an empty value.")
     lst("Filled in by AI and used", g["ai_filled_called"], lambda m: f"`{m['member']}` ({m['times']}x)")

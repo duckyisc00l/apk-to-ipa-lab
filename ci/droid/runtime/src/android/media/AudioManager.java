@@ -50,8 +50,9 @@ public class AudioManager {
     public AudioDeviceInfo[] getDevices(int flags) { return (flags & GET_DEVICES_OUTPUTS) != 0 ? new AudioDeviceInfo[] { new AudioDeviceInfo(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) } : new AudioDeviceInfo[0]; }
     public void registerAudioDeviceCallback(AudioDeviceCallback cb, android.os.Handler h) {}
     public void unregisterAudioDeviceCallback(AudioDeviceCallback cb) {}
-    public void playSoundEffect(int effect) {}
-    public void playSoundEffect(int effect, float volume) {}
+    /** a keyboard's key sound: the iPhone keyboard click (the person's keyboard clicks setting decides) */
+    public void playSoundEffect(int effect) { if (lab.droid.Ime.active() && effect >= 0 && effect <= 8) lab.droid.Ime.click(); }
+    public void playSoundEffect(int effect, float volume) { playSoundEffect(effect); }
     public void loadSoundEffects() {}
     public void unloadSoundEffects() {}
     public void registerMediaButtonEventReceiver(android.content.ComponentName c) {}

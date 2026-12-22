@@ -24,7 +24,9 @@ public class Canvas {
         mWidth = b.getWidth(); mHeight = b.getHeight();
     }
     public NCanvas lab$native() { return mNc; }
-    public boolean isHardwareAccelerated() { return false; }
+    /** as Android: the canvas a view draws on is hardware accelerated, a bitmap's is not (a keyboard view then draws its
+     *  keys straight onto the view, not through a bitmap of its own that it patches one key at a time) */
+    public boolean isHardwareAccelerated() { return mBitmap == null && !(mNc instanceof Recorder); }
     public boolean isOpaque() { return false; }
     public int getWidth() { return mWidth; }
     public int getHeight() { return mHeight; }
@@ -34,7 +36,9 @@ public class Canvas {
     public int getMaximumBitmapHeight() { return 8192; }
 
     // ---- state ----
-    public int save() { mNc.save(); mStack.add(new Matrix(mMatrix)); return mSaves++; }
+    public int save() { mNc.save(); mStack.add(new Matrix(mMatrix)); mClipStack.add(mClipped); return mSaves++; }
+    /** a clip smaller than the bitmap is in effect: an erase then clears only that part, which a recording can't do */
+    private boolean mClipped; private final java.util.ArrayList<Boolean> mClipStack = new java.util.ArrayList<Boolean>();
     public int save(int flags) { return save(); }
     public int saveLayer(RectF b, Paint p) { int r = save(); if (p != null && p.getAlpha() < 255) mNc.setAlpha(p.getAlpha() / 255f); return r; }
     public int saveLayer(RectF b, Paint p, int flags) { return saveLayer(b, p); }
@@ -44,7 +48,7 @@ public class Canvas {
     public int saveLayerAlpha(RectF b, int alpha, int flags) { return saveLayerAlpha(b, alpha); }
     public int saveLayerAlpha(float l, float t, float r, float b, int alpha) { return saveLayerAlpha(null, alpha); }
     public int saveLayerAlpha(float l, float t, float r, float b, int alpha, int flags) { return saveLayerAlpha(null, alpha); }
-    public void restore() { if (mSaves <= 1) throw new IllegalStateException("Underflow in restore - more restores than saves"); mNc.restore(); mMatrix = mStack.remove(mStack.size() - 1); mSaves--; }
+    public void restore() { if (mSaves <= 1) throw new IllegalStateException("Underflow in restore - more restores than saves"); mNc.restore(); mMatrix = mStack.remove(mStack.size() - 1); if (!mClipStack.isEmpty()) mClipped = mClipStack.remove(mClipStack.size() - 1); mSaves--; }
     public int getSaveCount() { return mSaves; }
     public void restoreToCount(int count) { while (mSaves > Math.max(1, count)) restore(); }
     public void translate(float dx, float dy) { if (dx == 0 && dy == 0) return; mNc.translate(dx, dy); mMatrix.preTranslate(dx, dy); }
@@ -63,7 +67,7 @@ public class Canvas {
     @Deprecated public void getMatrix(Matrix out) { out.set(mMatrix); }
 
     // ---- clip ----
-    public boolean clipRect(float l, float t, float r, float b) { mNc.clipRect(l, t, r, b); return r > l && b > t; }
+    public boolean clipRect(float l, float t, float r, float b) { mNc.clipRect(l, t, r, b); if (mBitmap != null && (l > 0 || t > 0 || r < mWidth || b < mHeight || !mMatrix.isIdentity())) mClipped = true; return r > l && b > t; }
     public boolean clipRect(int l, int t, int r, int b) { return clipRect((float) l, (float) t, (float) r, (float) b); }
     public boolean clipRect(RectF r) { return clipRect(r.left, r.top, r.right, r.bottom); }
     public boolean clipRect(Rect r) { return clipRect(r.left, r.top, r.right, r.bottom); }
@@ -127,7 +131,14 @@ public class Canvas {
     }
     public void drawColor(int c) { mNc.fill(c); }
     public void drawColor(long c) { drawColor(Color.toArgb(c)); }
-    public void drawColor(int c, PorterDuff.Mode m) { if (m == PorterDuff.Mode.CLEAR) { if (mNc instanceof Recorder && mBitmap != null) ((Recorder) mNc).clear(); else mNc.fill(0); } else mNc.fill(c); }
+    public void drawColor(int c, PorterDuff.Mode m) {
+        if (m == PorterDuff.Mode.CLEAR) {
+            // a bitmap's recording can only be erased whole: under a smaller clip (one key of a keyboard redrawn) the erase is
+            // left out, and what is drawn next covers that part
+            if (mNc instanceof Recorder && mBitmap != null) { if (!mClipped) ((Recorder) mNc).clear(); }
+            else mNc.fill(0);
+        } else mNc.fill(c);
+    }
     public void drawColor(int c, BlendMode m) { if (m == BlendMode.CLEAR) drawColor(c, PorterDuff.Mode.CLEAR); else drawColor(c); }
     public void drawRGB(int r, int g, int b) { drawColor(Color.rgb(r, g, b)); }
     public void drawARGB(int a, int r, int g, int b) { drawColor(Color.argb(a, r, g, b)); }

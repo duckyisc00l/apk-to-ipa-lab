@@ -16,9 +16,12 @@ public final class Prefs implements SharedPreferences {
         if (p == null) { p = new Prefs(new File(new File(Droid.be.dataDir(), "shared_prefs"), name.replace('/', '_') + ".json")); open.put(name, p); }
         return p;
     }
+    private Prefs(File f) { file = f; data.putAll(read(f)); stamp = stamp(f); }
+    private long stamp;   // the file as last read or written here: another process (the app's keyboard or share entry) changed it if it differs
+    private static long stamp(File f) { return f.lastModified() * 31 + f.length(); }
     @SuppressWarnings("unchecked")
-    private Prefs(File f) {
-        file = f;
+    private static Map<String, Object> read(File f) {
+        Map<String, Object> out = new LinkedHashMap<String, Object>();
         if (f.exists()) try {
             BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), "UTF-8"));
             StringBuilder b = new StringBuilder(); String l; while ((l = r.readLine()) != null) b.append(l); r.close();
@@ -28,9 +31,29 @@ public final class Prefs implements SharedPreferences {
                 if (t.equals("i")) v = ((Double) v).intValue(); else if (t.equals("l")) v = Long.parseLong(v.toString());
                 else if (t.equals("f")) v = ((Double) v).floatValue();
                 else if (t.equals("set")) v = new HashSet<String>((List<String>) (List<?>) v);
-                data.put(e.getKey(), v);
+                out.put(e.getKey(), v);
             }
         } catch (Exception e) { Droid.log("prefs: can't read " + f + ": " + e); }
+        return out;
+    }
+    /** the app came back to the front, or its keyboard came up: settings another of its processes saved since (an iPhone
+     *  keyboard and share entry run apart from the app, over the same files) are read again, and listeners hear them */
+    public static void reloadChanged() {
+        List<Prefs> all; synchronized (Prefs.class) { all = new ArrayList<Prefs>(open.values()); }
+        for (Prefs p : all) p.reload();
+    }
+    private void reload() {
+        final List<String> changed = new ArrayList<String>();
+        synchronized (this) {
+            long now = stamp(file);
+            if (now == stamp) return;
+            stamp = now;
+            Map<String, Object> fresh = read(file);
+            for (String k : new ArrayList<String>(data.keySet())) if (!fresh.containsKey(k)) { data.remove(k); changed.add(k); }
+            for (Map.Entry<String, Object> e : fresh.entrySet()) { Object was = data.get(e.getKey()); if (was == null || !was.equals(e.getValue())) { data.put(e.getKey(), e.getValue()); changed.add(e.getKey()); } }
+        }
+        if (changed.isEmpty() || listeners.isEmpty()) return;
+        for (String k : changed) for (OnSharedPreferenceChangeListener l : new ArrayList<OnSharedPreferenceChangeListener>(listeners)) l.onSharedPreferenceChanged(this, k);
     }
     private synchronized void save() {
         StringBuilder b = new StringBuilder("{");
@@ -50,6 +73,7 @@ public final class Prefs implements SharedPreferences {
             file.getParentFile().mkdirs(); File tmp = new File(file.getPath() + ".tmp");
             Writer w = new OutputStreamWriter(new FileOutputStream(tmp), "UTF-8"); w.write(b.toString()); w.close();
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file); }
+            stamp = stamp(file);
         } catch (IOException e) { Droid.log("prefs: can't save " + file + ": " + e); }
     }
 

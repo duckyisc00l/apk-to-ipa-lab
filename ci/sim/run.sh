@@ -4,7 +4,9 @@
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
 #   area app (X and Y inside the app's own area from then on) | tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
-#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | # comment
+#   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) |
+#   keyboard add (the app's keyboard extension, added in Settings) | kbtap X% Y% (a key of that keyboard) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
+#   memory NAME (the app's and its extensions' memory) | extlog (the extensions' log lines) | groupfiles NAME (the app's widget pictures) | # comment
 # Writes <out>/sim.md (a summary line first; then launched? still running? crash? each step), <out>/sim-<n>s.png
 # screenshots, sim-console.log, sim-applog.log, crash reports, and for steps a recording (sim-steps.mp4/.gif,
 # sim-sheet.png). Exit 0 only if the app is still running at the end and every step and expect passed.
@@ -39,8 +41,9 @@ NAME=$(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/ (.*//' | xar
 { echo "app: $BID ($EXE)"; echo "simulator: $NAME $UDID"; file "$APP/$EXE" | sed 's/.*: //'; } | tee "$OUT/sim.md"
 # The simulator refuses to open a completely unsigned app ("denied by service delegate (SBMainWorkspace)"):
 # give it a free local ad-hoc signature (frameworks first, then the app). This changes nothing on a phone build.
-find "$APP" -depth \( -name '*.framework' -o -name '*.dylib' -o -name '*.appex' \) -exec codesign --force --sign - --timestamp=none {} \; 2>/dev/null
-codesign --force --sign - --timestamp=none "$APP" 2>&1 | tail -1
+# (an app with extensions was signed with its app group by ci/droid/appex.py: that stays)
+find "$APP" -depth \( -name '*.framework' -o -name '*.dylib' -o -name '*.appex' \) -exec codesign --force --sign - --timestamp=none --preserve-metadata=entitlements {} \; 2>/dev/null
+codesign --force --sign - --timestamp=none --preserve-metadata=entitlements "$APP" 2>&1 | tail -1
 PH "signed"
 if [ "$PREPBOOT" = 0 ]; then
 xcrun simctl boot "$UDID" 2>/dev/null; xcrun simctl bootstatus "$UDID" -b > /dev/null
@@ -236,6 +239,14 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
             else bad="$bad$ch"; fi; sleep 0.3; done
           if [ -z "$bad" ]; then echo "softtype \"$arg\"" >> "$OUT/sim.md"; SN=$((SN+1))
           else echo "softtype \"$arg\" FAILED for: $bad (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
+        sheet)   # tap the button with this label until iPhone's share sheet (or another popup) is up: Safari can let a tap
+          # on Share go by while a page settles, and the sheet itself is drawn by another process, so only its frame shows
+          up=0; for i in 1 2 3 4; do
+            timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null
+            for j in 1 2 3 4 5; do sleep 2; UI "$OUT/ui-now.json"; python3 "$HERE/ui.py" has "$OUT/ui-now.json" "dismiss popup" && { up=1; break; }; done
+            [ $up = 1 ] && break; done
+          if [ $up = 1 ]; then echo "sheet \"$arg\": up (try $i)" >> "$OUT/sim.md"; SN=$((SN+1)); sleep 3
+          else echo "sheet \"$arg\" FAILED: no sheet came up" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
         trytap)   # tap the element with this label if it is there; no failure if not (e.g. iOS's one-time keyboard tip "Continue")
           # when AXe refuses a label that is on screen (its press point lands on a parent that takes the tap), tap its centre
           if timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "trytap \"$arg\": tapped" >> "$OUT/sim.md"
@@ -281,6 +292,46 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
             SCAN "$OUT/ui-now.json"; python3 "$HERE/ui.py" has "$OUT/ui-now.json" "$arg" && { hit=0; WEB=1; } || sleep 3; done
           if [ $hit = 0 ]; then echo "expect \"$arg\": PASS" >> "$OUT/sim.md"; EP=$((EP+1))
           else echo "expect \"$arg\": FAIL. On screen: $(python3 "$HERE/ui.py" labels "$OUT/ui-now.json")" >> "$OUT/sim.md"; EF=$((EF+1)); fi;;
+        keyboard)   # "keyboard add": the app's own keyboard extension added in Settings > Keyboards, first in the list
+          KB="$BID.keyboard"
+          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array "$KB" "en_US@sw=QWERTY;hw=Automatic" >> "$OUT/input.log" 2>&1
+          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboardsExpanded -int 1 >> "$OUT/input.log" 2>&1
+          xcrun simctl spawn "$UDID" defaults write com.apple.Preferences KeyboardLastUsed -string "$KB" >> "$OUT/input.log" 2>&1
+          # the test taps come in through a pretend hardware keyboard and mouse, and iPhone then hides its on-screen keyboard:
+          # keep it showing (iPhone's own setting for that), and tell the Simulator app there is no Mac keyboard attached
+          xcrun simctl spawn "$UDID" defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool NO >> "$OUT/input.log" 2>&1
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false >> "$OUT/input.log" 2>&1
+          xcrun simctl spawn "$UDID" launchctl stop com.apple.kbd >> "$OUT/input.log" 2>&1
+          { echo "keyboard add: $KB"; echo "  keyboard extensions iOS knows: $(xcrun simctl spawn "$UDID" pluginkit -m -p com.apple.keyboard-service 2>&1 | tr -s ' \n' ' ' | cut -c1-300)"; } >> "$OUT/sim.md";;
+        kbtap)   # tap the app's own keyboard at X% Y% of its area (it lies at the bottom, as tall as its log says)
+          if [ -z "${KBH:-}" ]; then
+            # (the system log is slow to read on GitHub's Macs: a minute or more. The extlog step's copy is read first.)
+            KBH=$(grep -aoE 'keyboard height [0-9]+' "$OUT/ext-log.txt" 2>/dev/null | tail -1 | grep -oE '[0-9]+$')
+            [ -n "$KBH" ] || KBH=$(timeout 180 xcrun simctl spawn "$UDID" log show --last 15m --style compact --predicate "eventMessage CONTAINS 'droid: keyboard height'" 2>/dev/null | grep -oE 'keyboard height [0-9]+' | tail -1 | grep -oE '[0-9]+$')
+            echo "kbtap: the keyboard is ${KBH:-unknown} points tall" >> "$OUT/sim.md"; fi
+          if [ -n "${KBH:-}" ]; then RUN "kbtap $a $b" axe tap -x "$(( SW * ${a%\%} / 100 ))" -y "$(( SH - KBH + KBH * ${b%\%} / 100 ))" --udid "$UDID"
+          else echo "kbtap $a $b FAILED: the keyboard's height isn't in the log (keyboard not up?)" >> "$OUT/sim.md"; SF=$((SF+1)); fi;;
+        open)   # open a link in the Simulator (Safari for http): a page with a text field to type into, say
+          RUN "open $a" xcrun simctl openurl "$UDID" "$a"
+          case "$a" in http://*|https://*) ;; *)   # an app's own link: the Simulator first asks "Open in <app>?" (a real widget tap doesn't)
+            for i in 1 2 3 4 5 6; do sleep 2; UI "$OUT/ui-now.json"
+              if xy=$(python3 "$HERE/ui.py" find "$OUT/ui-now.json" "Open" exact); then
+                RUN "  answered Open (at $xy)" axe tap -x "${xy% *}" -y "${xy#* }" --udid "$UDID"; break; fi; done;; esac;;
+        typed)   # what a fixtures/keyboard page's text box holds, as the page last reported it (it asks the serve step's server)
+          got=$(grep -aoE "GET /typed\?v=[^& ]*" "$OUT/serve.log" 2>/dev/null | tail -1 | sed 's/.*v=//' | python3 -c "import sys,urllib.parse; print(urllib.parse.unquote(sys.stdin.read().strip()))")
+          if [ "$got" = "$arg" ]; then echo "typed \"$arg\": PASS" >> "$OUT/sim.md"; EP=$((EP+1))
+          else echo "typed \"$arg\": FAIL (the text box holds \"$got\")" >> "$OUT/sim.md"; EF=$((EF+1)); fi;;
+        memory)   # memory of the app and of its extensions (a keyboard has about 48-70 MB before iOS stops it): macOS footprint
+          { echo "memory $a:"; for mp in $(pgrep -f "/$EXE\$" ; pgrep -f "\.appex/$EXE"); do
+              pth=$(ps -o command= -p "$mp" 2>/dev/null | cut -c1-200); fp=$(footprint -p "$mp" 2>/dev/null | grep -m1 -iE "^ *(phys_footprint|Footprint):|footprint" | tr -s ' ')
+              echo "  pid $mp ${pth##*/Bundle/Application/} : ${fp:-$(ps -o rss= -p "$mp" | awk '{printf "rss %d MB", $1/1024}')}"; done | sort -u; } >> "$OUT/sim.md";;
+        groupfiles)   # the pictures the app drew for its iPhone widgets (droid-widgets/ in its app group, or its own folder without one)
+          gdir=$(xcrun simctl get_app_container "$UDID" "$BID" "group.$BID" 2>/dev/null); [ -d "$gdir/droid-widgets" ] || gdir="$(xcrun simctl get_app_container "$UDID" "$BID" data 2>/dev/null)/Documents/.."
+          n=0; for f in "$gdir"/droid-widgets/*.png; do [ -f "$f" ] && cp "$f" "$OUT/widget-$a-$(basename "$f")" && n=$((n+1)); done
+          echo "groupfiles $a: $n widget picture(s) from $(echo "$gdir" | sed 's#.*/Containers/#Containers/#'); $(cat "$gdir"/droid-widgets/*.json 2>/dev/null | head -c 400)" >> "$OUT/sim.md";;
+        extlog)   # the extensions' own log lines (they don't write to the app's console): droid lines from the system log
+          timeout 120 xcrun simctl spawn "$UDID" log show --last 10m --style compact --predicate "eventMessage CONTAINS 'droid'" > "$OUT/ext-log.txt" 2>&1
+          { echo "extlog: $(grep -c . "$OUT/ext-log.txt") lines (ext-log.txt); keyboard lines:"; grep -aE "keyboard|extension|droid-crash|droid-missing|perf: keyboard" "$OUT/ext-log.txt" | grep -v "$EXE\[.*content frame" | grep -v "log run noninteractively" | tail -25 | cut -c1-1500 | sed 's/^/  /'; } >> "$OUT/sim.md";;
         ''|'#'*) ;;
         *) echo "unknown step: $line" >> "$OUT/sim.md"; SF=$((SF+1));;
       esac

@@ -5,10 +5,11 @@ import android.content.Context;
 import android.os.Bundle;
 import android.widget.RemoteViews;
 import java.util.*;
+import lab.droid.Widgets;
 
 /**
- * Home-screen widgets. An iPhone app has no Android widget host, so there are never any placed widgets: apps that
- * refresh theirs on start see none and carry on.
+ * Home screen widgets, as iPhone widgets (lab.droid.Widgets): each of the app's widget providers has one widget per
+ * iPhone size (small, medium, large), and what the app draws into them shows in the app's iPhone widget.
  */
 public class AppWidgetManager {
     public static final String ACTION_APPWIDGET_UPDATE = "android.appwidget.action.APPWIDGET_UPDATE", ACTION_APPWIDGET_DELETED = "android.appwidget.action.APPWIDGET_DELETED",
@@ -25,19 +26,24 @@ public class AppWidgetManager {
     AppWidgetManager() {}
     public static synchronized AppWidgetManager getInstance(Context c) { if (sInstance == null) sInstance = new AppWidgetManager(); return sInstance; }
 
-    public int[] getAppWidgetIds(ComponentName provider) { return new int[0]; }
-    public List<AppWidgetProviderInfo> getInstalledProviders() { return new ArrayList<AppWidgetProviderInfo>(); }
-    public List<AppWidgetProviderInfo> getInstalledProvidersForPackage(String pkg, android.os.UserHandle user) { return new ArrayList<AppWidgetProviderInfo>(); }
-    public AppWidgetProviderInfo getAppWidgetInfo(int id) { return null; }
-    public Bundle getAppWidgetOptions(int id) { return new Bundle(); }
+    public int[] getAppWidgetIds(ComponentName provider) { return provider == null ? new int[0] : Widgets.ids(provider.getClassName()); }
+    public List<AppWidgetProviderInfo> getInstalledProviders() { return Widgets.infos(); }
+    public List<AppWidgetProviderInfo> getInstalledProviders(int category) { return Widgets.infos(); }
+    public List<AppWidgetProviderInfo> getInstalledProvidersForProfile(android.os.UserHandle user) { return Widgets.infos(); }
+    public List<AppWidgetProviderInfo> getInstalledProvidersForPackage(String pkg, android.os.UserHandle user) { return Widgets.infos(); }
+    public AppWidgetProviderInfo getAppWidgetInfo(int id) { return Widgets.info(id); }
+    public Bundle getAppWidgetOptions(int id) { return Widgets.options(id); }
     public void updateAppWidgetOptions(int id, Bundle options) {}
-    public void updateAppWidget(int id, RemoteViews views) {}
-    public void updateAppWidget(int[] ids, RemoteViews views) {}
-    public void updateAppWidget(ComponentName provider, RemoteViews views) {}
-    public void partiallyUpdateAppWidget(int id, RemoteViews views) {}
-    public void partiallyUpdateAppWidget(int[] ids, RemoteViews views) {}
-    public void notifyAppWidgetViewDataChanged(int id, int viewId) {}
-    public void notifyAppWidgetViewDataChanged(int[] ids, int viewId) {}
+    public void updateAppWidget(int id, RemoteViews views) { Widgets.update(id, views, false); }
+    public void updateAppWidget(int[] ids, RemoteViews views) { if (ids != null) for (int id : ids) updateAppWidget(id, views); }
+    public void updateAppWidget(ComponentName provider, RemoteViews views) { updateAppWidget(getAppWidgetIds(provider), views); }
+    public void partiallyUpdateAppWidget(int id, RemoteViews views) { Widgets.update(id, views, true); }
+    public void partiallyUpdateAppWidget(int[] ids, RemoteViews views) { if (ids != null) for (int id : ids) partiallyUpdateAppWidget(id, views); }
+    public void notifyAppWidgetViewDataChanged(int id, int viewId) { Widgets.changed(id); }
+    public void notifyAppWidgetViewDataChanged(int[] ids, int viewId) { if (ids != null) for (int id : ids) Widgets.changed(id); }
+    public void updateAppWidgetProviderInfo(ComponentName provider, String metaDataKey) {}
+    public boolean bindAppWidgetIdIfAllowed(int id, ComponentName provider) { return false; }
+    /** an iPhone widget is added from the home screen, not by the app */
     public boolean isRequestPinAppWidgetSupported() { return false; }
     public boolean requestPinAppWidget(ComponentName provider, Bundle extras, android.app.PendingIntent success) { return false; }
 }

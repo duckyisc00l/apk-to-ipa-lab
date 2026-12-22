@@ -175,6 +175,7 @@ public final class IosExtras implements Extras {
     public void openSettings() { open(UIApplication.getOpenSettingsURLString(), null); }
     public void open(String url, final Done<Boolean> done) {
         NSURL u; try { u = new NSURL(url); } catch (Throwable t) { if (done != null) done.done(false); return; }
+        if (Ext.inExtension()) { Droid.missing("opening a link from a keyboard or share sheet (iPhone extensions can't open other apps): " + url); if (done != null) done.done(false); return; }
         UIApplication.getSharedApplication().openURL(u, new UIApplicationOpenURLOptions(), new VoidBooleanBlock() {
             public void invoke(boolean ok) { if (done != null) done.done(ok); }
         });
@@ -305,7 +306,7 @@ public final class IosExtras implements Extras {
                     new VoidBlock2<Boolean, NSError>() { public void invoke(Boolean ok, NSError e) { Droid.log("droid-extras: notifications " + (ok ? "allowed" : "not allowed")); } });
             } catch (Throwable t) { Droid.log("droid-extras: notification permission " + t); }
             // a token comes even if alerts are refused (silent data pushes still arrive)
-            UIApplication.getSharedApplication().registerForRemoteNotifications();
+            if (!Ext.inExtension()) UIApplication.getSharedApplication().registerForRemoteNotifications();   // the app registers; its extensions can't
         }}, 0);
     }
     /** from Main: APNs gave a token (or failed) */

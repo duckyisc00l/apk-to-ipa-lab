@@ -58,6 +58,7 @@ jobs:
           case "$APK_IN" in
             testapp) ci/droid/testapp/build-apk.sh in/app.apk ;;
             mediacheck) ci/droid/mediacheck/build-apk.sh in/app.apk ;;
+            homecheck) ci/droid/homecheck/build-apk.sh in/app.apk ;;
             http*) curl -sSfL -o in/app.apk "$APK_IN" ;;
             */*) gh release download "${APK_IN%%/*}" -p "${APK_IN#*/}" -O in/app.apk -R "${{ github.repository }}" ;;
             *) echo "apk input not understood: $APK_IN"; exit 1 ;;
