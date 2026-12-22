@@ -13,6 +13,7 @@ public class BitmapFactory {
         public String outMimeType;
         public byte[] inTempStorage;
         public boolean mCancel;
+        public ColorSpace inPreferredColorSpace, outColorSpace; // API 26; images decode as sRGB (Amethyst)
         public void requestCancelDecode() {}
     }
     private static int sTemp;

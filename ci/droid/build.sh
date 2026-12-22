@@ -209,6 +209,7 @@ PY2
   java -cp "$ASM:$W/tools" Coverage "$W/rt-plain" "$W/app.jar" "$OUT/coverage.md" "${AJ:-none}" "$RL/robovm-rt.jar" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; lap coverage
   # 5a. methods MobiVM's compiler (Soot) can't read: MobiVM stops the whole build on the first one, printing only its
   #     usage text (CPU Info, Dec 15), so find them here, on any OS, with their bytecode (sootcheck.md)
+  typelimit   # the read check uses MobiVM's compiler as the iPhone build will
   asmx; mkdir -p "$W/sootcheck"
   jc -cp "$ASMX:$RL/robovm-dist-compiler.jar" -d "$W/sootcheck" "$HERE/SootCheck.java"
   java -Xss16m -Xmx4g -cp "$ASMX:$RL/robovm-dist-compiler.jar:$W/sootcheck" SootCheck "$W/app.jar" \
@@ -363,8 +364,14 @@ abclimit() {   # MobiVM's array-bounds analysis skips methods too big for it (Ab
      && java -cp "$ASM:$W/abc" AbcLimit "$RL/robovm-dist-compiler.jar" "$W/abc/soot/jimple/toolkits/annotation/arraycheck/LabAbcGuard.class" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; then :
   else say "abc limit: not added (MobiVM's compiler left as it is)"; fi
 }
+typelimit() {   # big methods are typed with Soot's older type assigner when it can (TypeLimit.java: the newer one ran 20+ minutes on some)
+  asm; mkdir -p "$W/typing"
+  if jc -cp "$ASM" -d "$W/typing" "$HERE/AbcLimit.java" "$HERE/TypeLimit.java" && jc -source 8 -target 8 -cp "$RL/robovm-dist-compiler.jar" -d "$W/typing" "$HERE/typing/LabTypeGuard.java" \
+     && java -cp "$ASM:$W/typing" TypeLimit "$RL/robovm-dist-compiler.jar" "$W/typing/soot/jimple/toolkits/typing/LabTypeGuard.class" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; then :
+  else say "type limit: not added (MobiVM's compiler left as it is)"; fi
+}
 ios() {
-  robovm; abclimit
+  robovm; abclimit; typelimit
   B="$W/ios"; rm -rf "$B"; mkdir -p "$B/classes" "$B/res"
   jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
      $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java') $(ads_src)

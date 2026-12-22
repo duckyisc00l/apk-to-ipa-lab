@@ -18,6 +18,7 @@ import org.objectweb.asm.util.*;
  * invokedynamic.
  */
 public class SootCheck {
+    static volatile String current; static volatile long currentAt;
     public static void main(String[] a) throws Exception {
         String appJar = a[0], cp = a[1], out = a[2]; boolean all = !(a.length > 3 && a[3].equals("indy"));
         long limit = Long.parseLong(System.getenv().getOrDefault("SOOTCHECK_SECONDS", "600")) * 1000; int done = 0; boolean cut = false;
@@ -38,10 +39,22 @@ public class SootCheck {
         o.set_soot_classpath(cp);
         o.setPhaseOption("jb.dae", "enabled:false");
         o.setPhaseOption("jb.uce", "enabled:false");
+        // as MobiVM types big methods (ci/droid/TypeLimit.java): with Soot's older type assigner
+        if (System.getenv("SOOTCHECK_OLDER") != null) o.setPhaseOption("jb.tr", "use-older-type-assigner:true");
         soot.Scene.v().loadBasicClasses();   // java.lang.Object, Throwable and the runtime exceptions the throw analysis needs
-        int methods = 0; List<String> bad = new ArrayList<String>();
+        int methods = 0; List<String> bad = new ArrayList<String>(), slow = new ArrayList<String>();
         StringBuilder detail = new StringBuilder();
         long t0 = System.currentTimeMillis();
+        // names a method that is still being read after a minute (the log then says which one a stall is in)
+        Thread watch = new Thread() { public void run() {
+            String told = null;
+            while (true) {
+                try { Thread.sleep(15000); } catch (InterruptedException e) { return; }
+                String c = current; long at = currentAt;
+                if (c != null && !c.equals(told) && System.currentTimeMillis() - at > 60000) { System.err.println("sootcheck: still reading " + c + " after " + (System.currentTimeMillis() - at) / 1000 + " s"); told = c; }
+            }
+        }};
+        watch.setDaemon(true); watch.start();
         for (Map.Entry<String, byte[]> c : classes.entrySet()) {
             if (System.currentTimeMillis() - t0 > limit) { cut = true; break; }
             done++;
@@ -51,18 +64,28 @@ public class SootCheck {
             for (soot.SootMethod m : new ArrayList<soot.SootMethod>(sc.getMethods())) {
                 if (!m.isConcrete()) continue;
                 methods++;
+                long m0 = System.currentTimeMillis(); current = c.getKey() + " " + m.getName(); currentAt = m0;
                 try { m.retrieveActiveBody(); m.releaseActiveBody(); }
                 catch (Throwable t) {
                     String what = c.getKey() + m.getSignature().replaceAll("^<[^:]*: ", " ").replaceAll(">$", "");
                     bad.add(what + ": " + t);
                     if (bad.size() <= 6) detail.append("\n### ").append(what).append("\n\n").append(t).append(stack(t)).append("\n\n```\n").append(dump(c.getValue(), m.getName())).append("```\n");
                 }
+                // a method that takes long here takes as long in MobiVM's compiler (the same Soot steps): name it
+                long took = System.currentTimeMillis() - m0;
+                if (took > 10000) { slow.add(c.getKey() + m.getSignature().replaceAll("^<[^:]*: ", " ").replaceAll(">$", "") + ": " + took / 1000 + " s"); System.err.println("sootcheck: slow " + slow.get(slow.size() - 1)); }
             }
         }
         StringBuilder r = new StringBuilder("# MobiVM read check (Soot)\n\n");
         r.append(cut ? done + " of " : "").append(classes.size()).append(all ? " classes" : " classes with invokedynamic").append(", ").append(methods).append(" methods read in ")
          .append((System.currentTimeMillis() - t0) / 1000).append(" s: ").append(bad.size()).append(" MobiVM can't read").append(cut ? " (stopped at the time limit)" : "").append("\n\n");
         for (String b : bad.subList(0, Math.min(bad.size(), 60))) r.append("- ").append(b).append("\n");
+        if (!slow.isEmpty()) { r.append("\n## Slow to read (over 10 s each; as slow in the iPhone build)\n\n"); for (String x : slow) r.append("- ").append(x).append("\n"); }
+        try {   // methods TypeLimit handed to the older type step (only when MobiVM's compiler carries it)
+            Class<?> g = Class.forName("soot.jimple.toolkits.typing.LabTypeGuard");
+            int used = g.getField("used").getInt(null);
+            if (used > 0) r.append("\n").append(used).append(" big method(s) typed by Soot's older type step (the newer one ran over its time limit)\n");
+        } catch (Throwable t) {}
         r.append(detail);
         try (Writer w = new FileWriter(out)) { w.write(r.toString()); }
         System.out.println("sootcheck: " + (cut ? done + " of " + classes.size() + " classes (time limit), " : classes.size() + " classes, ") + methods + " methods read, " + bad.size() + " MobiVM can't read" + (bad.isEmpty() ? "" : " (first: " + bad.get(0) + ")"));
