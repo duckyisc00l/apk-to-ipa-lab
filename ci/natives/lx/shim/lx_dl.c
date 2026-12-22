@@ -54,6 +54,7 @@ LXS(void *, dlopen, const char *name, int flags) {
   static const char *sys[] = { "libc.so", "libm.so", "libdl.so", "liblog.so", "libandroid.so", "libGLESv2.so", "libGLESv3.so",
                                "libEGL.so", "libOpenSLES.so", "libaaudio.so", "libvulkan.so", "libz.so", "libjnigraphics.so", "libstdc++.so" };
   for (size_t i = 0; i < sizeof sys / sizeof *sys; i++) if (!strcmp(b, sys[i])) return (void *)&__lx_libs;
+  static int said; if (said++ < 12) fprintf(stderr, "lx: dlopen %s: not a translated library\n", name);
   dl_err = "library not translated into this app"; return NULL;
 }
 LXS(void *, android_dlopen_ext, const char *name, int flags, const void *info) { (void)info; return lxs_dlopen(name, flags); }

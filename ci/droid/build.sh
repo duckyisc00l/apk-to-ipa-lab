@@ -127,8 +127,17 @@ PYAS
     python3 - "$APK" "$W/bundle/base.apk" <<'PYAPK' && say "own APK kept for native code: $(du -h "$W/bundle/base.apk" | cut -f1)"
 import sys, zipfile
 src, dst = sys.argv[1:3]
+import os
 with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, "w") as b:
     for i in a.infolist():
+        if i.filename.startswith("lib/arm64-v8a/") and i.filename.endswith(".so"):
+            # the library's first 4 KB (its ELF header): engines check the file is there before they load it (Unity 6:
+            # "Failed to load Il2CPP"); the code itself is translated into the app. Also beside base.apk, where the
+            # app's nativeLibraryDir points
+            head = a.read(i)[:4096]
+            b.writestr(zipfile.ZipInfo(i.filename, i.date_time), head, compress_type=zipfile.ZIP_STORED)
+            open(os.path.join(os.path.dirname(dst), os.path.basename(i.filename)), "wb").write(head)
+            continue
         if i.filename.startswith(("lib/", "META-INF/")) or (i.filename.endswith(".dex") and "/" not in i.filename): continue
         b.writestr(i, a.read(i), compress_type=i.compress_type)
 PYAPK
