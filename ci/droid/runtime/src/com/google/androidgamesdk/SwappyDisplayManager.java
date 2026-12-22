@@ -20,7 +20,7 @@ public class SwappyDisplayManager {
             @Override public void run() {
                 try { Thread.sleep(50); } catch (InterruptedException e) { return; }
                 if (mDone) return;
-                try { nOnSetSupportedRefreshPeriods(mCookie, new long[] { period }, new int[] { 1 }); } catch (Throwable e) { /* not registered */ }
+                try { nSetSupportedRefreshPeriods(mCookie, new long[] { period }, new int[] { 1 }); } catch (Throwable e) { /* not registered */ }
                 try { nOnRefreshPeriodChanged(mCookie, period, 0, 0); } catch (Throwable e) { /* not registered */ }
             }
         };
@@ -30,5 +30,5 @@ public class SwappyDisplayManager {
     public void terminate() { mDone = true; }
 
     private native void nOnRefreshPeriodChanged(long cookie, long refreshPeriod, long appOffset, long sfOffset);
-    private native void nOnSetSupportedRefreshPeriods(long cookie, long[] refreshPeriods, int[] modeIds);
+    private native void nSetSupportedRefreshPeriods(long cookie, long[] refreshPeriods, int[] modeIds);
 }

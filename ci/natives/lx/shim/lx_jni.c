@@ -325,7 +325,22 @@ static void *thunk_for(void *fn, const char *name, const char *sig) {
 static int32_t w_RegisterNatives(void *env, void *cls, const struct native *m, int32_t n) {
   struct native *c = malloc(sizeof *c * (n > 0 ? n : 1));
   for (int i = 0; i < n; i++) { c[i] = m[i]; c[i].fn = thunk_for(m[i].fn, m[i].name, m[i].sig); }
-  int32_t r = ((int32_t (*)(JNIEnvR, void *, const struct native *, int32_t))A_FN(215))(REAL(env), cls, c, n);
+  int32_t (*reg)(JNIEnvR, void *, const struct native *, int32_t) = (int32_t (*)(JNIEnvR, void *, const struct native *, int32_t))A_FN(215);
+  int32_t r = reg(REAL(env), cls, c, n);
+  if (r != 0 && n > 1) {
+    // one method the runtime's class lacks fails the whole call, and engines abort on that (Unity 2021, Dec 22, on a
+    // stand-in class): register what fits one by one, name the rest, and report success
+    ((void (*)(JNIEnvR))A_FN(17))(REAL(env));   // ExceptionClear
+    r = 0;
+    for (int i = 0; i < n; i++) if (reg(REAL(env), cls, &c[i], 1) != 0) {
+      ((void (*)(JNIEnvR))A_FN(17))(REAL(env));
+      char b[300]; snprintf(b, sizeof b, "RegisterNatives: %.120s%.160s isn't in the runtime's class; left out", c[i].name, c[i].sig); lx_log(5, "lx-jni", b);
+    }
+  } else if (r != 0 && n == 1) {
+    ((void (*)(JNIEnvR))A_FN(17))(REAL(env));
+    char b[300]; snprintf(b, sizeof b, "RegisterNatives: %.120s%.160s isn't in the runtime's class; left out", c[0].name, c[0].sig); lx_log(5, "lx-jni", b);
+    r = 0;
+  }
   free(c); return r;
 }
 
