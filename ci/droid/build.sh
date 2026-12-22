@@ -539,13 +539,16 @@ P
   fi
   # aggressive tree shaker by default (Dec 22): the test app 23.2 -> 17.5 MB and AntennaPod 48.2 -> 42.4 MB, both
   # passing every Simulator step; TREESHAKER=conservative (route-droid input treeshaker) keeps more code
+  # but conservative for apps with translated native code: that code finds Java classes, methods and fields by name
+  # (JNI FindClass / GetMethodID), which the aggressive shaker can't see (Unity lost java.util.Scanner, Dec 22)
+  TS="${TREESHAKER:-aggressive}"; if [ -z "${TREESHAKER:-}" ] && [ -n "$LXLIBS" ]; then TS=conservative; say "tree shaker: conservative (native code looks Java up by name)"; fi
   cat > "$B/robovm.xml" <<X
 <config>
   <executableName>\${app.executable}</executableName>
   <mainClass>lab.droid.ios.Main</mainClass>
   <os>ios</os><target>ios</target>
   <iosInfoPList>Info.plist.xml</iosInfoPList>
-  <treeShaker>${TREESHAKER:-aggressive}</treeShaker>
+  <treeShaker>$TS</treeShaker>
   <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
   <forceLinkClasses>
     <pattern>android.**</pattern><pattern>dalvik.**</pattern><pattern>java.util.Scanner</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
