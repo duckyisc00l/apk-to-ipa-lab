@@ -96,3 +96,21 @@ LXS(void *, vkGetInstanceProcAddr, void *inst, const char *n) {
   if (!strcmp(n, "vkCreateAndroidSurfaceKHR")) return (void *)lxs_vkCreateAndroidSurfaceKHR;
   return rfn(inst, n);
 }
+
+// a vk* function looked up by name with dlsym (Unreal 5 checks for a Vulkan driver that way: vkEnumeratePhysicalDevices
+// and the rest straight from libvulkan.so, and found none, Dec 22). MoltenVK hands out the same entry points for every
+// instance, so they are asked of a small instance of its own, made the first time one is wanted.
+void *lx_vk_sym(const char *n) {
+  if (!n || strncmp(n, "vk", 2) || !real()) return NULL;
+  void *p = lxs_vkGetInstanceProcAddr(NULL, n);
+  if (p) return p;
+  static void *inst; static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
+  pthread_mutex_lock(&mu);
+  if (!inst) {
+    int32_t (*f)(const struct vk_inst_ci *, const void *, void **) = rfn(NULL, "vkCreateInstance");
+    struct vk_inst_ci ci; memset(&ci, 0, sizeof ci); ci.sType = 1;   // VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO
+    if (!f || f(&ci, NULL, &inst)) { inst = NULL; lx_log(5, "lx", "Vulkan: no instance for looking functions up"); }
+  }
+  pthread_mutex_unlock(&mu);
+  return inst ? lxs_vkGetInstanceProcAddr(inst, n) : NULL;
+}

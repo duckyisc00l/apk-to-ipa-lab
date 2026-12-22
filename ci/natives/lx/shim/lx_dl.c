@@ -60,7 +60,8 @@ static void *dlopen_(const char *name) {
     if (!strcmp(b, c)) return __lx_libs.lib[i];
   }
   static const char *sys[] = { "libc.so", "libm.so", "libdl.so", "liblog.so", "libandroid.so", "libGLESv2.so", "libGLESv3.so",
-                               "libEGL.so", "libOpenSLES.so", "libaaudio.so", "libvulkan.so", "libz.so", "libjnigraphics.so", "libstdc++.so" };
+                               "libEGL.so", "libOpenSLES.so", "libaaudio.so", "libvulkan.so", "libz.so", "libjnigraphics.so", "libstdc++.so",
+                               "libnativewindow.so", "libmediandk.so", "libcamera2ndk.so", "libsync.so", "libGLESv1_CM.so" };
   for (size_t i = 0; i < sizeof sys / sizeof *sys; i++) if (!strcmp(b, sys[i])) return (void *)&__lx_libs;
   static int said; if (said++ < 12) fprintf(stderr, "lx: dlopen %s: not a translated library\n", name);
   dl_err = "library not translated into this app"; return NULL;
@@ -71,6 +72,7 @@ LXS(void *, dlsym, void *h, const char *n) {
   if (h && h != (void *)&__lx_libs && h != (void *)-1L) p = lib_sym(h, n);
   else { for (long i = 0; i < __lx_libs.n && !p; i++) p = lib_sym(__lx_libs.lib[i], n); }
   if (!p) p = lx_shim_sym(n);
+  if (!p && n && n[0] == 'v' && n[1] == 'k') { void *lx_vk_sym(const char *); p = lx_vk_sym(n); }
   if (dl_trace()) { static int k; if (k++ < 400) fprintf(stderr, "lx: dlsym(%p, %s) -> %p\n", h, n ? n : "?", p); }
   if (!p) { dl_err = "symbol not found"; static int said; if (said++ < 24) fprintf(stderr, "lx: dlsym %s: not found\n", n ? n : "?"); }
   return p;
