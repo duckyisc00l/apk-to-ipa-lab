@@ -667,6 +667,21 @@ X
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done
   if [ -n "$APPEX_KINDS" ]; then for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && APPEX_SIGN="$HERE/appex-sign.sh" python3 -I "$HERE/appex.py" inject "$W/bundle/res.json" "$f" "$BID" "$W/appex.entitlements" 2>&1 | tee -a "$MD"; done; fi
+  # MobiVM puts the binary's debug symbols in the IPA (Symbols/, for App Store crash reports): a quarter of the
+  # download that installing never uses. They go next to it as NAME-symbols.zip instead (AntennaPod: 14 of 57 MB, Dec 22)
+  for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && python3 -I - "$f" "$OUT/ipa/$NAME-symbols.zip" <<'PY2' | tee -a "$MD"; done
+import sys, zipfile, os
+ipa, sym = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(ipa) as z: names = z.namelist()
+moved = [n for n in names if n.startswith("Symbols/")]
+if moved:
+    tmp = ipa + ".tmp"
+    with zipfile.ZipFile(ipa) as z, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as o, zipfile.ZipFile(sym, "w", zipfile.ZIP_DEFLATED) as s:
+        for i in z.infolist():
+            (s if i.filename.startswith("Symbols/") else o).writestr(i, z.read(i.filename))
+    before = os.path.getsize(ipa); os.replace(tmp, ipa)
+    print(f"IPA: debug symbols moved out to {os.path.basename(sym)} ({before/1e6:.1f} MB -> {os.path.getsize(ipa)/1e6:.1f} MB)")
+PY2
   grep -E "ERROR|error:" "$OUT/robovm-ipa.log" | head -20 | tee -a "$MD"
   set -e
   ls -la "$OUT/ipa" 2>/dev/null | tee -a "$MD" || true

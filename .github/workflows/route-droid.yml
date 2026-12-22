@@ -216,7 +216,7 @@ jobs:
           ipa=$(ls out/ipa/*.ipa | head -1); ls -la "$ipa"
           TAG="${{ inputs.tag }}"; [ -n "$TAG" ] || TAG="$NAME-droid-${{ github.run_number }}"
           cp out/gaps.md "out/$NAME-missing-parts.md" 2>/dev/null || true
-          gh release create "$TAG" "$ipa" $(ls "out/$NAME-missing-parts.md" 2>/dev/null) -R "${{ github.repository }}" --prerelease \
+          gh release create "$TAG" "$ipa" $(ls "out/$NAME-missing-parts.md" out/ipa/*-symbols.zip 2>/dev/null) -R "${{ github.repository }}" --prerelease \
             --notes "Unsigned IPA from the Android-lite route (the app's own Java on the lab's Android runtime for iPhone)."
       - name: Publish to branch r-droid-${{ env.NAME }}-ios
         if: always()
