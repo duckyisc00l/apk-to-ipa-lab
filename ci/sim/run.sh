@@ -260,7 +260,10 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         wait) sleep "$a";;
         landscape)   # the game turns sideways after the screen was measured (SuperTuxKart, Dec 15): X and Y are then
           # landscape percentages of the wide screen
-          [ "$SW" -lt "$SH" ] && { LSW=$SW; SW=$SH; SH=$LSW; }; ROT=1; echo "landscape: ${SW}x${SH} points on the sideways game (turned to upright points for taps)" >> "$OUT/sim.md";;
+          # when the screen was already measured wide (AXe 2 reads a landscape app's tree in landscape points, Capybara
+          # Dec 22: "874x402"), taps go in those points as they are; turning them again put them off the screen
+          if [ "$SW" -lt "$SH" ]; then LSW=$SW; SW=$SH; SH=$LSW; ROT=1; echo "landscape: ${SW}x${SH} points on the sideways game (turned to upright points for taps)" >> "$OUT/sim.md"
+          else ROT=0; echo "landscape: the screen was measured sideways already (${SW}x${SH} points), taps go as they are" >> "$OUT/sim.md"; fi;;
         area)   # "area app": X and Y from here on are inside the app's own area (see CF above)
           AREA=1; CF; echo "area app: ${CW}x${CH} points at ${CX},${CY}" >> "$OUT/sim.md";;
         serve)   # serve a folder of ci/sim (test fixtures, e.g. a podcast feed) on 127.0.0.1:PORT; the Simulator shares the Mac's network

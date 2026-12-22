@@ -542,6 +542,9 @@ P
   # but conservative for apps with translated native code: that code finds Java classes, methods and fields by name
   # (JNI FindClass / GetMethodID), which the aggressive shaker can't see (Unity lost java.util.Scanner, Dec 22)
   TS="${TREESHAKER:-aggressive}"; if [ -z "${TREESHAKER:-}" ] && [ -n "$LXLIBS" ]; then TS=conservative; say "tree shaker: conservative (native code looks Java up by name)"; fi
+  # native code (Unity's C# through AndroidJavaObject) also calls everyday Java classes by name, so for those apps they
+  # are kept whole (Capybara, Dec 22: Locale.toLanguageTag was gone, and the game's language lookup failed)
+  JKEEP=""; [ -n "$LXLIBS" ] && JKEEP="<pattern>java.lang.*</pattern><pattern>java.util.*</pattern><pattern>java.io.*</pattern><pattern>java.text.*</pattern><pattern>java.nio.*</pattern><pattern>java.net.*</pattern>"
   cat > "$B/robovm.xml" <<X
 <config>
   <executableName>\${app.executable}</executableName>
@@ -552,7 +555,7 @@ P
   <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
   <forceLinkClasses>
     <pattern>android.**</pattern><pattern>dalvik.**</pattern><pattern>java.util.Scanner</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
-    $PKGS
+    $PKGS $JKEEP
     <!-- Android's XML pull parser and writer are found by name (android.util.Xml) -->
     <pattern>org.kxml2.io.**</pattern>
     <!-- AndroidX WebKit finds the web view's support hook by name -->

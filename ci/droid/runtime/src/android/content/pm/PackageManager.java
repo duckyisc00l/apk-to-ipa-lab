@@ -12,7 +12,8 @@ public class PackageManager {
     public static final int PERMISSION_GRANTED = 0, PERMISSION_DENIED = -1;
     public static final int GET_ACTIVITIES = 1, GET_META_DATA = 128, GET_SIGNATURES = 64, GET_PERMISSIONS = 4096, MATCH_DEFAULT_ONLY = 65536, GET_SIGNING_CERTIFICATES = 0x08000000, MATCH_ALL = 0x20000;
     public static final int COMPONENT_ENABLED_STATE_DEFAULT = 0, COMPONENT_ENABLED_STATE_ENABLED = 1, COMPONENT_ENABLED_STATE_DISABLED = 2, DONT_KILL_APP = 1;
-    public static final String FEATURE_CAMERA = "android.hardware.camera", FEATURE_CAMERA_ANY = "android.hardware.camera.any", FEATURE_CAMERA_FRONT = "android.hardware.camera.front",
+    public static final String FEATURE_AUDIO_LOW_LATENCY = "android.hardware.audio.low_latency", FEATURE_AUDIO_OUTPUT = "android.hardware.audio.output", FEATURE_AUDIO_PRO = "android.hardware.audio.pro",
+            FEATURE_CAMERA = "android.hardware.camera", FEATURE_CAMERA_ANY = "android.hardware.camera.any", FEATURE_CAMERA_FRONT = "android.hardware.camera.front",
             FEATURE_TOUCHSCREEN = "android.hardware.touchscreen", FEATURE_TELEPHONY = "android.hardware.telephony", FEATURE_BLUETOOTH = "android.hardware.bluetooth",
             FEATURE_LOCATION = "android.hardware.location", FEATURE_LOCATION_GPS = "android.hardware.location.gps", FEATURE_MICROPHONE = "android.hardware.microphone",
             FEATURE_WIFI = "android.hardware.wifi", FEATURE_NFC = "android.hardware.nfc", FEATURE_SENSOR_ACCELEROMETER = "android.hardware.sensor.accelerometer",
