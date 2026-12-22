@@ -561,6 +561,9 @@ P
   # Locale.toLanguageTag and Locale.getScript by name through JNI, Dec 22; force-linking a class keeps the class only)
   # native code (Unity's C# through AndroidJavaObject) also calls everyday Java classes by name, so for those apps they
   # are kept whole (Capybara, Dec 22: Locale.toLanguageTag was gone, and the game's language lookup failed)
+  # each tree-shaker mode gets its own compiled-class cache: a class compiled while the shaker cut methods from it
+  # came back from the cache without them when the shaker was off (Bouncing Orb, Dec 22: Locale.getScript missing)
+  RVMCACHE="$HOME/.robovm/cache"; [ "$TS" != aggressive ] && RVMCACHE="$HOME/.robovm/cache/ts-$TS"; mkdir -p "$RVMCACHE"
   JKEEP=""; [ -n "$LXLIBS" ] && JKEEP="<pattern>java.lang.*</pattern><pattern>java.util.*</pattern><pattern>java.io.*</pattern><pattern>java.text.*</pattern><pattern>java.nio.*</pattern><pattern>java.net.*</pattern><pattern>com.google.androidgamesdk.SwappyDisplayManager</pattern>"
   cat > "$B/robovm.xml" <<X
 <config>
@@ -637,7 +640,7 @@ X
     ( while sleep 600; do
         # what MobiVM's main thread is doing (its top frames), for a build that runs long with nothing compiling
         jp=$(pgrep -P "$p" java 2>/dev/null | head -1); [ -n "$jp" ] && { echo "== $(date -u +%H:%M) main thread"; jcmd "$jp" Thread.print 2>/dev/null | awk '/^"main"/{f=1} f&&/^$/{exit} f' | head -14; } >> "$OUT/robovm-progress-$which.txt"
-        echo "$(date -u +%H:%M) $(find "$HOME/.robovm/cache" -name '*.class.o' -newer "$W/rvm-start-$which" 2>/dev/null | wc -l | tr -d ' ') classes compiled; java heap after the last collection: $(tail -1 "$OUT/robovm-gc-$which.log" 2>/dev/null | grep -oE '[0-9]+M->[0-9]+M\([0-9]+M\)' | tail -1)"; done >> "$OUT/robovm-progress-$which.txt" ) & local pg=$!
+        echo "$(date -u +%H:%M) $(find "$RVMCACHE" -name '*.class.o' -newer "$W/rvm-start-$which" 2>/dev/null | wc -l | tr -d ' ') classes compiled; java heap after the last collection: $(tail -1 "$OUT/robovm-gc-$which.log" 2>/dev/null | grep -oE '[0-9]+M->[0-9]+M\([0-9]+M\)' | tail -1)"; done >> "$OUT/robovm-progress-$which.txt" ) & local pg=$!
     ( sleep "$lim"; { date; ps -axo pid,ppid,etime,pcpu,rss,command | grep -E 'ld|clang|dsymutil|llc|opt|java|lipo|ar ' | grep -v grep | cut -c1-260
         b=$(ps -axo pid,pcpu,command | grep -E '/ld |ld64|dsymutil|clang|llc' | grep -v grep | sort -k2 -nr | awk 'NR==1{print $1}')
         [ -n "$b" ] && sample "$b" 5 -mayDie 2>/dev/null | awk '/Sort by top of stack/{f=1} f' | head -30
@@ -647,7 +650,7 @@ X
       pkill -KILL -P "$p" 2>/dev/null; kill -KILL "$p" 2>/dev/null; pkill -KILL -x dsymutil 2>/dev/null; pkill -KILL -x ld 2>/dev/null
       # files MobiVM was writing when stopped may be cut short: drop the last few minutes' worth, so a later run (which
       # gets this cache back) compiles those classes again and keeps the rest
-      find "$HOME/.robovm/cache" -type f -mmin -4 -delete 2>/dev/null ) &
+      find "$RVMCACHE" -type f -mmin -4 -delete 2>/dev/null ) &
     local w=$!; wait "$p"; local r=$?; kill "$w" "$pg" 2>/dev/null; wait "$w" "$pg" 2>/dev/null; return $r
   }
   set +e
@@ -666,7 +669,7 @@ X
     rc=0; : > "$OUT/robovm-sim.log"; say "Simulator build: skipped (no Mac here; the iPhone build is the one that matters)"
   else
   LP0="${LIBRARY_PATH:-}"; [ -n "$ADSLP_SIM" ] && export LIBRARY_PATH="$ADSLP_SIM${LP0:+:$LP0}"
-  rvm_timed sim "$RVM/bin/robovm" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
+  rvm_timed sim "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1
   rc=$?; say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
@@ -678,7 +681,7 @@ X
   if grep -q "^Usage: robovm" "$OUT/robovm-sim.log"; then
     [ $rc -eq 0 ] && { rc=1; say "Simulator build: MobiVM stopped while setting up (usage text, no app)"; }
     # every exception the JVM throws is logged (an IllegalArgumentException prints no stack trace even with -verbose)
-    JVM_OPTS="-Xlog:exceptions=info:file=$OUT/robovm-sim-exceptions.log" "$RVM/bin/robovm" -verbose -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
+    JVM_OPTS="-Xlog:exceptions=info:file=$OUT/robovm-sim-exceptions.log" "$RVM/bin/robovm" -verbose -cache "$RVMCACHE" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim-verbose.log" 2>&1
     grep -vE "phantom|^\[DEBUG\]" "$OUT/robovm-sim-verbose.log" | grep -B2 -A14 -E "Exception|Error" | head -40 | tee -a "$MD"
     grep -F -A12 -e ": $(sed -n 's/^robovm: //p' "$OUT/robovm-sim.log" | head -1)>" "$OUT/robovm-sim-exceptions.log" 2>/dev/null | head -40 | tee -a "$MD"
     grep -q "^robovm: " "$OUT/robovm-sim.log" || { echo "exceptions MobiVM threw while setting up (last 3, no message given):"; grep -E "^\[.*Exception <" "$OUT/robovm-sim-exceptions.log" | grep -E "NullPointer|IllegalArgument|IllegalState|ClassCast|IndexOutOf" | tail -3; } 2>/dev/null | tee -a "$MD"
@@ -687,7 +690,7 @@ X
   [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
   [ -n "$ADSLIBS" ] && ln -sfn arm64 "$W/gma/current"
   [ -n "$ADSLP_IPA" ] && export LIBRARY_PATH="$ADSLP_IPA${LP0:+:$LP0}"
-  rvm_timed ipa "$RVM/bin/robovm" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
+  rvm_timed ipa "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1
   rc2=$?; say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done
