@@ -537,13 +537,15 @@ P
     else say "ads: Google's iPhone ads kit couldn't be prepared, so the app is built without it (its ads won't show)"
       grep -E "error|Error|fatal" "$OUT/ads-ios.log" | head -15 | tee -a "$MD"; fi
   fi
+  # aggressive tree shaker by default (Dec 22): the test app 23.2 -> 17.5 MB and AntennaPod 48.2 -> 42.4 MB, both
+  # passing every Simulator step; TREESHAKER=conservative (route-droid input treeshaker) keeps more code
   cat > "$B/robovm.xml" <<X
 <config>
   <executableName>\${app.executable}</executableName>
   <mainClass>lab.droid.ios.Main</mainClass>
   <os>ios</os><target>ios</target>
   <iosInfoPList>Info.plist.xml</iosInfoPList>
-  <treeShaker>${TREESHAKER:-conservative}</treeShaker>
+  <treeShaker>${TREESHAKER:-aggressive}</treeShaker>
   <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
   <forceLinkClasses>
     <pattern>android.**</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
