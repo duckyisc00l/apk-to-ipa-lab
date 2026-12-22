@@ -548,7 +548,7 @@ P
   <treeShaker>${TREESHAKER:-aggressive}</treeShaker>
   <resources><resource><directory>res</directory><skipPngCrush>true</skipPngCrush></resource></resources>
   <forceLinkClasses>
-    <pattern>android.**</pattern><pattern>dalvik.**</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
+    <pattern>android.**</pattern><pattern>dalvik.**</pattern><pattern>java.util.Scanner</pattern><pattern>javax.microedition.khronos.**</pattern><pattern>lab.droid.**</pattern><pattern>lab.Compat</pattern>
     $PKGS
     <!-- Android's XML pull parser and writer are found by name (android.util.Xml) -->
     <pattern>org.kxml2.io.**</pattern>

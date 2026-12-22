@@ -64,7 +64,14 @@ public class SurfaceView extends View {
         if (want && !mCreated) {
             // as Android, the surface comes with the next frame after the view is laid out, not inside the layout call:
             // Unity hands it to its game thread's Handler, which isn't made yet during the first layout (black screen)
-            if (!mCreateOnFrame) { mCreateOnFrame = true; lab.droid.Frames.post(new Runnable() { public void run() { mCreateOnFrame = false; mFrameSeen = true; lab$update(); } }); }
+            // and once threads that prepared a Looper are looping (up to 2 s), so their Handlers exist (iPhone SE Simulator)
+            if (!mCreateOnFrame) {
+                mCreateOnFrame = true; final long t0 = System.currentTimeMillis();
+                lab.droid.Frames.post(new Runnable() { public void run() {
+                    long waited = System.currentTimeMillis() - t0;   // 100 ms floor: a thread started in onCreate may not have reached Looper.prepare yet
+                    if (waited < 2000 && (waited < 100 || android.os.Looper.lab$preparing.get() > 0)) { lab.droid.Frames.post(this); return; }
+                    mCreateOnFrame = false; mFrameSeen = true; lab$update(); } });
+            }
             if (!mFrameSeen) return;
             mCreated = true; mCreating = true; mW = w; mH = h;
             lab$surfaceCreated();
