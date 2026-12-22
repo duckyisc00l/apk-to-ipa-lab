@@ -178,23 +178,27 @@ class Lib:
 
 
 
-CHUNK = 1 << 20
+CHUNK = 1 << 16
+ESC = [chr(b) if 32 <= b < 127 and b not in (34, 92) else f"\\{b:03o}" for b in range(256)]
 
 
 def write_chunks(path, image):
-    """the image as 1 MB files: the assembler maps a whole file for each .incbin, and Unreal's 194 MB of code
-    with a million patches ran out of address space (Dec 22)"""
+    """the image as 64 KB files for the long runs between patches. The assembler reads the whole file into memory
+    for every .incbin and keeps it to the end: Unreal's 194 MB of code with a million patches ran out of memory
+    and address space (Dec 22). Each piece has one spare byte at the end (a file of whole pages is copied, not mapped)."""
     for i in range(0, max(len(image), 1), CHUNK):
-        open(f"{path}.{i // CHUNK}", "wb").write(image[i:i + CHUNK])
+        open(f"{path}.{i // CHUNK}", "wb").write(bytes(image[i:i + CHUNK]) + b"\0")
 
 
 def incbin(asm, path, image, cur, end):
-    """bytes cur..end of image: a short run inline, a longer one from the 1 MB pieces"""
+    """bytes cur..end of image: a run under 16 KB written out as a string (cheap for the assembler), a longer one
+    from the 64 KB pieces"""
+    if end - cur < (16 << 10):
+        for a in range(cur, end, 4096):
+            asm.append('.ascii "' + "".join(map(ESC.__getitem__, image[a:min(end, a + 4096)])) + '"')
+        return
     base = os.path.basename(path)
     while cur < end:
-        if end - cur <= 64:
-            asm.append(".byte " + ",".join(str(b) for b in image[cur:end]))
-            return
         ce = min(end, (cur // CHUNK + 1) * CHUNK)
         asm.append(f'.incbin "{base}.{cur // CHUNK}", {cur % CHUNK}, {ce - cur}')
         cur = ce

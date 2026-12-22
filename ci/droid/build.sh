@@ -214,6 +214,8 @@ PY2
   # spare: a Unity game's 60 MB il2cpp took 3 GB to assemble, more than a 7 GB Apple-chip Mac can give beside MobiVM
   # (Dec 21). The Mac (ci/natives/lx/robovm.sh) then compiles only the small shim and links.
   if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1 && command -v clang > /dev/null; then
+    # each .incbin keeps a file mapping open: a big engine has hundreds of thousands
+    [ "$(uname)" = Linux ] && sudo -n sysctl -qw vm.max_map_count=4194304 2>/dev/null || true
     if LX_JAR="$W/app.jar" LX_ASSEMBLE_ONLY=1 "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" "$W/dec/lib/arm64-v8a/"*.so > "$W/lx-prep.log" 2>&1; then
       say "lx: translated and assembled on Linux ($(du -sh "$W/lx" | cut -f1) for both iPhone and Simulator)"
     else say "lx: assembling on Linux failed (the Mac tries again): $(tail -2 "$W/lx-prep.log" | tr '\n' ' ' | cut -c1-300)"
