@@ -1,0 +1,50 @@
+{
+ "app": {
+  "package": "rkr.simplekeyboard.inputmethod",
+  "label": "Simple Keyboard",
+  "version": "6.9",
+  "version_code": "150",
+  "min_sdk": "24",
+  "target_sdk": "37",
+  "name": "SimpleKeyboard"
+ },
+ "when": "2026-12-22 03:38 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50964769503",
+ "commit": "e8b62f59be",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 100.0,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.inputmethodservice.InputMethodService.dump()",
+   "desc": "(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+   "callers": [
+    "rkr.simplekeyboard.inputmethod.latin.LatinIME.dump"
+   ]
+  }
+ ],
+ "missing_classes": [],
+ "java_gaps": [],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "Keyboard: an iPhone keyboard (Settings > General > Keyboard > Keyboards > Add New Keyboard). With Full Access off it can't read the app's own settings or make sounds; iPhone uses its own keyboard for passwords and phone numbers; it can't put pictures or stickers into a text box, open links, or draw key previews above its own area. It carries its own copy of the app's program (about 45 MB more in the IPA), and iPhone stops a keyboard that uses much over about 70 MB of memory, so a keyboard with a big dictionary may close itself."
+ ],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 100.0% of Android uses covered",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Simple Keyboard | package rkr.simplekeyboard.inputmethod | version 6.9 | sdk 24-37\nconverter: e8b62f59be | 2026-12-22 03:38 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/50964769503\nsummary: 0 Android parts called but not translated; 100.0% of Android uses covered\nreached-not-called:\n  android.inputmethodservice.InputMethodService.dump()\niphone-parts:\n  Keyboard\nend"
+}
