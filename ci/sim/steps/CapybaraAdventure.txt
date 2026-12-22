@@ -1,14 +1,11 @@
-# Capybara Adventure (Unity 2021+ il2cpp, landscape). Dec 22: game code loads (4 libraries, JNI_OnLoad all ok) and
-# Unity gets its surface, but the screen stays black: nativeResume, nativeFocusChanged and nativeRender are never
-# called, so the UnityMain thread looks stuck. The samples show where each thread waits.
-# env: LX_TRACE_DL=1
-# env: LX_TRACE_JNI=1
+# Capybara Adventure (Unity 2021.3 il2cpp, landscape). Dec 22: the lifecycle and il2cpp load; run 25 stopped when
+# il2cpp's collector stopped its threads with a Linux signal that landed on the Java runtime's handler (fixed in lx).
 landscape
 area app
-wait 15
+wait 20
 shot 0-start
-wait 15
+wait 20
 shot 1-later
 tap 50% 50%
-wait 5
+wait 8
 shot 2-after-tap
