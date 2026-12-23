@@ -707,7 +707,8 @@ X
   rc=$?
   if [ $rc != 0 ] && newer iphonesimulator "$OUT/robovm-sim.log"; then rvm_timed sim "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-sim.xml -os ios -arch $SIMARCH -cp "$RCP" -d "$OUT/sim-app/$NAME.app" > "$OUT/robovm-sim.log" 2>&1; rc=$?; fi
   say "Simulator build: exit $rc in $(( $(date +%s) - t0 )) s"
-  [ $rc = 0 ] && ! grep -q "^Usage: robovm" "$OUT/robovm-sim.log" && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" "$SIMARCH" classes "$AJAR"
+  # (a link that failed comes after all the compiling, so the next try needn't compile again)
+  { [ $rc = 0 ] || grep -q "linker command failed" "$OUT/robovm-sim.log"; } && ! grep -q "^Usage: robovm" "$OUT/robovm-sim.log" && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" "$SIMARCH" classes "$AJAR"
   fi
   [ -d "$OUT/sim-app/$NAME.app" ] && dotfiles "$OUT/sim-app/$NAME.app"
   [ -n "$APPEX_KINDS" ] && [ -d "$OUT/sim-app/$NAME.app" ] && python3 -I "$HERE/appex.py" inject "$W/bundle/res.json" "$OUT/sim-app/$NAME.app" "$BID" "$W/appex.entitlements" 2>&1 | tee -a "$MD" \
@@ -737,7 +738,7 @@ X
   if [ $rc2 != 0 ] && newer iphoneos "$OUT/robovm-ipa.log"; then rvm_timed ipa "$RVM/bin/robovm" -cache "$RVMCACHE" -properties robovm.properties -config robovm-ipa.xml -os ios -arch arm64 -skipsign -createipa -cp "$RCP" -d "$OUT/ipa" > "$OUT/robovm-ipa.log" 2>&1; rc2=$?; fi
   say "iPhone build: exit $rc2 in $(( $(date +%s) - t0 )) s"
   grep -q "^Usage: robovm" "$OUT/robovm-ipa.log" && [ $rc2 -eq 0 ] && { rc2=1; say "iPhone build: MobiVM stopped while setting up (usage text, no IPA)"; }
-  [ $rc2 = 0 ] && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" arm64 classes "$AJAR"
+  { [ $rc2 = 0 ] || grep -q "linker command failed" "$OUT/robovm-ipa.log"; } && python3 -I "$HERE/keepclasses.py" after "$RVMCACHE" arm64 classes "$AJAR"
   for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && dotfiles "$f"; done
   if [ -n "$APPEX_KINDS" ]; then for f in "$OUT"/ipa/*.ipa; do [ -f "$f" ] && APPEX_SIGN="$HERE/appex-sign.sh" python3 -I "$HERE/appex.py" inject "$W/bundle/res.json" "$f" "$BID" "$W/appex.entitlements" 2>&1 | tee -a "$MD"; done; fi
   # MobiVM puts the binary's debug symbols in the IPA (Symbols/, for App Store crash reports): a quarter of the

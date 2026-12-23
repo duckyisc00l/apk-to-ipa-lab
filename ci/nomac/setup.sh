@@ -60,6 +60,9 @@ t="$1"; shift; p="$T/$t"; [ -x "$p" ] || p=$(command -v "$t" || true)
 if [ -n "$find" ]; then [ -n "$p" ] && { echo "$p"; exit 0; }; echo "xcrun: error: unable to find utility \"$t\"" >&2; exit 1; fi
 exec "$p" "$@"
 E
+# (the -rename_section options: lld puts each section after the last in the order it meets them, and a big engine's 200 MB of
+#  code then sits between MobiVM's functions and what they call, further than a branch reaches; Apple's linker keeps
+#  the small code sections beside __text)
 for c in clang clang++; do cat > "$T/$c" <<E
 #!/bin/bash
 # $c for iPhone: -arch X becomes an iOS target, linking goes through lld's Mach-O linker
@@ -67,7 +70,7 @@ a=(); arch=arm64; min=14.0; rt="$N/lib/librt-ios.a"
 while [ \$# -gt 0 ]; do case "\$1" in
   -c|-E|-S|-fsyntax-only) rt=""; a+=("\$1") ;; --target=*simulator|*-ios*-simulator) [ -n "\$rt" ] && rt="$N/lib/librt-sim.a"; a+=("\$1") ;;
   -arch) arch="\$2"; shift ;; -miphoneos-version-min=*|-mios-version-min=*) min="\${1#*=}" ;; *) a+=("\$1") ;; esac; shift; done
-exec "$(command -v $c || echo "$L/$c")" -target \$arch-apple-ios\$min -fuse-ld=lld -Wno-unused-command-line-argument "\${a[@]}" \${rt:+-Wl,\$rt -Wl,-adhoc_codesign -Wl,-rename_section,__TEXT,__textcoal_nt,__TEXT,__text}
+exec "$(command -v $c || echo "$L/$c")" -target \$arch-apple-ios\$min -fuse-ld=lld -Wno-unused-command-line-argument "\${a[@]}" \${rt:+-Wl,\$rt -Wl,-adhoc_codesign -Wl,-rename_section,__TEXT,__textcoal_nt,__TEXT,__text -Wl,-rename_section,__TEXT,__lx_jni,__TEXT,__text -Wl,-rename_section,__TEXT,__lx_stubs,__TEXT,__text -Wl,-rename_section,__TEXT,__lx_missing,__TEXT,__text}
 E
 done
 # clang's own run-time helpers for Apple systems come with Xcode only: the ones apps use (the "is this iOS version new
