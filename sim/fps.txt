@@ -1,0 +1,49 @@
+-rw-r--r--@ 1 runner  staff  14399694 Dec 23 01:33 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out-Pendulum/sim/sim-steps.mov
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+second 0: 7 new frames
+second 1: 9 new frames
+second 2: 8 new frames
+second 3: 9 new frames
+second 4: 8 new frames
+second 5: 8 new frames
+second 6: 7 new frames
+second 7: 6 new frames
+second 8: 6 new frames
+second 9: 8 new frames
+second 10: 7 new frames
+second 11: 7 new frames
+second 12: 7 new frames
+second 13: 7 new frames
+second 14: 8 new frames
+second 15: 6 new frames
+second 16: 7 new frames
+second 17: 8 new frames
+second 18: 6 new frames
+second 19: 6 new frames
+second 20: 5 new frames
+second 21: 7 new frames
+second 22: 8 new frames
+second 23: 5 new frames
+second 24: 7 new frames
+second 25: 7 new frames
+second 26: 6 new frames
+second 27: 7 new frames
+second 28: 6 new frames
+second 29: 7 new frames
+second 30: 5 new frames
+second 31: 7 new frames
+second 32: 8 new frames
+second 33: 6 new frames
+second 34: 7 new frames
+second 35: 5 new frames
+fps: median 7, p10 5, best 9 over 36 seconds of motion (377 frames decoded)
+fps.swift exit 0
