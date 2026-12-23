@@ -198,6 +198,21 @@ public final class HeadlessBackend implements Backend {
         }
         return false;
     }
+    /** two fingers on the view under the first one: they land one after the other, hold (drifting a little), and the first
+     *  lifts before the second */
+    public boolean twoXY(float X1, float Y1, float X2, float Y2, long hold) {
+        if (root == null) return false;
+        List<Object[]> hits = new ArrayList<Object[]>(); hitAll(root, 0, 0, X1, Y1, hits);
+        for (int i = hits.size() - 1; i >= 0; i--) {
+            HNode n = (HNode) hits.get(i)[0]; float x = (Float) hits.get(i)[1], y = (Float) hits.get(i)[2], x2 = x + X2 - X1, y2 = y + Y2 - Y1;
+            lab.droid.Fingers f = new lab.droid.Fingers(); f.down(1, x, y);
+            if (!f.send(n.sink, lab.droid.Fingers.DOWN, 0) && i > 0) continue;
+            run(80); f.send(n.sink, lab.droid.Fingers.POINTER_DOWN, f.down(2, x2, y2));
+            for (int k = 1; k <= 10; k++) { run(hold / 10); f.move(1, x, y - 4 * k); f.move(2, x2 + 4 * k, y2); f.send(n.sink, lab.droid.Fingers.MOVE, 0); }
+            f.send(n.sink, lab.droid.Fingers.POINTER_UP, f.index(1)); f.lift(1); run(60); f.send(n.sink, lab.droid.Fingers.UP, 0); return true;
+        }
+        return false;
+    }
     private static void hitAll(HNode n, float ox, float oy, float X, float Y, List<Object[]> hits) {
         if (!n.visible) return;
         float ax = ox + n.x, ay = oy + n.y;

@@ -231,12 +231,18 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         if (mOnClick != null || mClickable) lab$native.setOnTap(new Runnable() { public void run() { if (mEnabled) performClick(); } });
         else lab$native.setOnTap(null);
         if (mOnLongClick != null) lab$native.setOnLongPress(new Runnable() { public void run() { if (mEnabled) performLongClick(); } });
-        if (lab$touches() || lab$wantsTouch() || "canvas".equals(lab$kind())) lab$native.setTouchSink(new NView.TouchSink() {
-            public boolean touch(int action, float x, float y) {
-                final MotionEvent e = MotionEvent.obtain(android.os.SystemClock.uptimeMillis(), android.os.SystemClock.uptimeMillis(), action, x, y, 0);
+        if (lab$touches() || lab$wantsTouch() || "canvas".equals(lab$kind())) lab$native.setTouchSink(new lab.droid.Fingers.Sink() {
+            private long down;   // when the gesture's first finger landed, in every event of it (as Android's getDownTime)
+            private boolean send(final MotionEvent e) {
                 final boolean[] res = new boolean[1];
                 Droid.guard("touch", new Runnable() { public void run() { res[0] = dispatchTouchEvent(e); } });
                 return res[0];
+            }
+            private long now(int action) { long t = android.os.SystemClock.uptimeMillis(); if (action == MotionEvent.ACTION_DOWN || down == 0) down = t; return t; }
+            public boolean touch(int action, float x, float y) { long t = now(action); return send(MotionEvent.obtain(down, t, action, x, y, 0)); }
+            public boolean fingers(int action, int index, int count, int[] ids, float[] xs, float[] ys) {
+                long t = now(action); boolean one = action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_POINTER_UP;
+                return send(MotionEvent.lab$multi(down, t, one ? action | index << MotionEvent.ACTION_POINTER_INDEX_SHIFT : action, xs, ys, ids, count));
             }
         });
     }

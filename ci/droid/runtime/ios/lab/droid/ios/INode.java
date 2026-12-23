@@ -430,6 +430,34 @@ final class INode extends Node {
 
     private INode fwd;   // the ancestor that took a gesture this view turned down
 
+    // several fingers on one view: Android's events carry all of them (Fingers), UIKit reports each on its own. A finger on
+    // another view is that view's own gesture, on both (Android splits them too).
+    private lab.droid.Fingers fg;
+    boolean busy() { return fg != null && fg.count() > 0; }
+    /** touchesBegan: the first finger starts a gesture, any other joins it */
+    void began(NSSet<UITouch> touches, UIEvent e) {
+        INode has = fwd != null ? fwd : this;
+        if (has.busy()) has.stillDown(e);
+        if (has.busy()) { has.more(touches); return; }
+        began(touches);
+        if (touches.size() > 1) { has = fwd != null ? fwd : this; if (has.busy()) has.more(touches); }
+    }
+    /** a finger whose end was never reported mustn't make the next tap look like a second finger */
+    private void stillDown(UIEvent e) {
+        NSSet<UITouch> all = e == null ? null : e.getAllTouches(); if (all == null) return;
+        long[] k = new long[all.size()]; int n = 0;
+        for (UITouch t : all.getValues()) { UITouchPhase ph = t.getPhase(); if (n < k.length && ph != UITouchPhase.Ended && ph != UITouchPhase.Cancelled) k[n++] = t.getHandle(); }
+        fg.keep(java.util.Arrays.copyOf(k, n));
+    }
+    private void more(NSSet<UITouch> touches) {
+        if (!enabled) return;
+        float d = d();
+        for (UITouch t : touches.getValues()) {
+            CGPoint p = t.getLocationInView(view); int i = fg.down(t.getHandle(), (float) p.getX() * d, (float) p.getY() * d);
+            if (i >= 0) { cancelLong(); fg.send(sink, lab.droid.Fingers.POINTER_DOWN, i); }
+        }
+    }
+
     private static final java.util.List<INode> DECLINED = new java.util.ArrayList<INode>();
     private static int beganDepth;
     void began(NSSet<UITouch> touches) {
@@ -459,9 +487,11 @@ final class INode extends Node {
         if (beganDepth == 1) { long now = System.nanoTime(); lab.droid.Widgets.touchedAt = now; if (Ext.inExtension()) lab.droid.Ime.touchedAt = now; }
         if (!enabled) return;
         float[] p = loc(touches);
+        if (sink != null || fg != null) { if (fg == null) fg = new lab.droid.Fingers(); fg.clear(); fg.down(touches.getValues().iterator().next().getHandle(), p[0], p[1]); }
         boolean took = sink != null && sink.touch(0, p[0], p[1]);
         if (Droid.perf) Droid.log("perf: touch on " + (owner == null ? "?" : owner.getClass().getName()) + (sink == null ? ", which has no touch handler" : took ? ", which took it" : ", which turned it down"));
         if (sink != null && !took && onTap == null && onLong == null && !isToggle() && !kind.equals("seek") && !lazyEdit()) {
+            fg.clear();   // not this view's gesture
             INode under = below(touches);
             if (under != null) { fwd = under; under.began(touches); return; }
             // Android: a view that doesn't take the press passes it to its parent (a progress ring over a button, say)
@@ -484,21 +514,43 @@ final class INode extends Node {
         if (fwd != null) { fwd.moved(touches); return; }
         if (!enabled) return;
         float[] p = loc(touches);
-        if (sink != null) sink.touch(2, p[0], p[1]);
+        if (sink != null) {
+            if (!busy()) sink.touch(2, p[0], p[1]);
+            else {
+                if (fg.count() == 1) fg.move(touches.getValues().iterator().next().getHandle(), p[0], p[1]);
+                else for (UITouch t : touches.getValues()) { CGPoint q = t.getLocationInView(view); fg.move(t.getHandle(), (float) q.getX() * d(), (float) q.getY() * d()); }
+                fg.send(sink, 2, 0);
+            }
+        }
         if (kind.equals("seek")) seekTo(p[0]);
         if (pressed && (p[0] < -8 * d() || p[1] < -8 * d() || p[0] > w + 8 * d() || p[1] > h + 8 * d())) { pressed = false; cancelLong(); onLook(); }
     }
     void ended(NSSet<UITouch> touches, boolean cancelled) {
-        if (fwd != null) { INode f = fwd; fwd = null; f.ended(touches, cancelled); return; }
+        if (fwd != null) { INode f = fwd; f.ended(touches, cancelled); if (!f.busy()) fwd = null; return; }
+        if (busy() && fg.count() > 1 && !cancelled) {   // a finger lifts while others stay: POINTER_UP
+            float d = d(); boolean last = false;
+            for (UITouch t : touches.getValues()) {
+                CGPoint q = t.getLocationInView(view); long k = t.getHandle();
+                if (!fg.move(k, (float) q.getX() * d, (float) q.getY() * d)) continue;
+                if (fg.count() == 1) { last = true; break; }
+                if (enabled) fg.send(sink, lab.droid.Fingers.POINTER_UP, fg.index(k));
+                fg.lift(k);
+            }
+            if (!last) return;
+        }
         if (!Droid.perf) { ended0(touches, cancelled); return; }
         if (!cancelled) IosPerf.tap(IosPerf.label(owner));
         long t = System.nanoTime(); ended0(touches, cancelled); Droid.perfPosted += System.nanoTime() - t;   // the tap's own app code
     }
     private void ended0(NSSet<UITouch> touches, boolean cancelled) {
         boolean wasPressed = pressed; pressed = false; cancelLong(); onLook();
-        if (!enabled) return;
+        if (!enabled) { if (fg != null) fg.clear(); return; }
         float[] p = loc(touches);
-        if (sink != null) sink.touch(cancelled ? 3 : 1, p[0], p[1]);
+        if (sink != null) {
+            if (!busy()) sink.touch(cancelled ? 3 : 1, p[0], p[1]);
+            else { if (fg.count() == 1) fg.move(touches.getValues().iterator().next().getHandle(), p[0], p[1]); fg.send(sink, cancelled ? 3 : 1, 0); }
+        }
+        if (fg != null) fg.clear();
         if (cancelled || !wasPressed || longFired) return;
         be.hideKeyboardUnlessField(this);
         if (isToggle()) { userToggle(); return; }
@@ -572,7 +624,7 @@ final class INode extends Node {
             if (v == this && !n.wantsTouches() && n.field == null && n.area == null) return null;
             return v;
         }
-        @Override public void touchesBegan(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.began(t); else super.touchesBegan(t, e); }
+        @Override public void touchesBegan(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.began(t, e); else super.touchesBegan(t, e); }
         @Override public void touchesMoved(NSSet<UITouch> t, UIEvent e) { lab.droid.Widgets.touchedAt = System.nanoTime(); if (n.wantsTouches()) n.moved(t); else super.touchesMoved(t, e); }
         @Override public void touchesEnded(NSSet<UITouch> t, UIEvent e) { lab.droid.Widgets.touchedAt = System.nanoTime(); if (n.wantsTouches()) n.ended(t, false); else super.touchesEnded(t, e); }
         @Override public void touchesCancelled(NSSet<UITouch> t, UIEvent e) { if (n.wantsTouches()) n.ended(t, true); else super.touchesCancelled(t, e); }

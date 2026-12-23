@@ -1,10 +1,14 @@
-# Unreal HORSE (UE 5.7, Vulkan only, portrait): what draws, and does it move? (Dec 23)
+# Unreal HORSE (UE 5.7, Vulkan only, portrait). Dec 23 on the bench: it deals straight away ("Pre-flop, your move") with
+# Fold, Check and Bet $20 in one row about 66.5% down, at 26%, 47% and 71% across. Check, twice, moves the hand on.
 area app
 wait 45
 shot 0-start
-tap 50% 50%
-wait 10
-shot 1-after-tap
-moving 4
-wait 10
-shot 2-later
+tap 47% 66.5%
+wait 6
+shot 1-checked
+tap 47% 66.5%
+wait 6
+shot 2-checked-again
+tap 71% 66.5%
+wait 6
+shot 3-bet

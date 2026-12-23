@@ -75,6 +75,19 @@ public class NativeActivity extends Activity implements SurfaceHolder.Callback2 
     public void surfaceRedrawNeeded(SurfaceHolder h) { event(REDRAW, 0); }
     public void surfaceDestroyed(SurfaceHolder h) { event(WINDOW_GONE, 0); }
 
+    // Android hands every touch on the window to the native code's input queue, whatever views the activity shows. Unreal's
+    // activity puts views of its own in place of this one's (Dec 23: it drew, and no tap arrived), so what it shows passes
+    // on the touches that none of its own controls take
+    @Override public void setContentView(View v) { super.setContentView(v); queueTouches(v); }
+    @Override public void setContentView(View v, android.view.ViewGroup.LayoutParams p) { super.setContentView(v, p); queueTouches(v); }
+    @Override public void setContentView(int layout) {
+        super.setContentView(layout); View c = findViewById(0x01020002);   // android.R.id.content
+        if (c instanceof android.view.ViewGroup && ((android.view.ViewGroup) c).getChildCount() > 0) queueTouches(((android.view.ViewGroup) c).getChildAt(0));
+    }
+    private void queueTouches(View v) {
+        if (v == null || v == mView) return;
+        v.setOnTouchListener(new View.OnTouchListener() { public boolean onTouch(View w, MotionEvent e) { motion(e); return mHandle != 0; } });
+    }
     private void motion(MotionEvent e) {
         if (mHandle == 0) return;
         int n = e.getPointerCount(); int[] ids = new int[n]; float[] xy = new float[n * 2];

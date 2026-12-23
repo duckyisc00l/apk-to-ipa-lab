@@ -146,6 +146,28 @@ public class MediaPlayer {
     private void tick(boolean on) { mTicking = on; if (mSurface != null) mSurface.lab$tick(on); }
     public void setSurface(android.view.Surface s) { if (mSurface != null && mSurface != s) mSurface.lab$tick(false); mSurface = s; if (s != null && mTicking) s.lab$tick(true); mSink = s == null ? null : s.lab$sink(); if (mP != null) mP.setVideo(mSink); if (mSink != null && mVw > 0) mSink.setContentSize(mVw, mVh); }
     public void setNextMediaPlayer(MediaPlayer next) {}
+    /** a track of what is playing. iPhone's player picks among a file's tracks itself, so there is one of each kind here
+     *  (Unreal looks selectTrack up as it starts, and logs a critical error without it) */
+    public static class TrackInfo implements android.os.Parcelable {
+        public static final int MEDIA_TRACK_TYPE_UNKNOWN = 0, MEDIA_TRACK_TYPE_VIDEO = 1, MEDIA_TRACK_TYPE_AUDIO = 2, MEDIA_TRACK_TYPE_TIMEDTEXT = 3, MEDIA_TRACK_TYPE_SUBTITLE = 4, MEDIA_TRACK_TYPE_METADATA = 5;
+        private final int mType; private final MediaFormat mFormat;
+        TrackInfo(int type, MediaFormat f) { mType = type; mFormat = f; }
+        public int getTrackType() { return mType; }
+        public String getLanguage() { return "und"; }
+        public MediaFormat getFormat() { return mFormat; }
+        public boolean hasHapticChannels() { return false; }
+        public int describeContents() { return 0; }
+        public void writeToParcel(android.os.Parcel out, int flags) { out.writeInt(mType); out.writeString(getLanguage()); }
+        public String toString() { return "TrackInfo{" + (mType == MEDIA_TRACK_TYPE_VIDEO ? "VIDEO" : "AUDIO") + "}"; }
+    }
+    public TrackInfo[] getTrackInfo() {
+        if (mP == null) return new TrackInfo[0];
+        TrackInfo sound = new TrackInfo(TrackInfo.MEDIA_TRACK_TYPE_AUDIO, null);
+        return getVideoWidth() <= 0 ? new TrackInfo[] { sound } : new TrackInfo[] { new TrackInfo(TrackInfo.MEDIA_TRACK_TYPE_VIDEO, null), sound };
+    }
+    public int getSelectedTrack(int type) { TrackInfo[] t = getTrackInfo(); for (int i = 0; i < t.length; i++) if (t[i].mType == type) return i; return -1; }
+    public void selectTrack(int index) {}
+    public void deselectTrack(int index) {}
     public void setAuxEffectSendLevel(float l) {}
     public void attachAuxEffect(int id) {}
     public int getVideoWidth() { if (mVw == 0 && mP != null) videoReady(); return mVw; }
