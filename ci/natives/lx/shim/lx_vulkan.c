@@ -95,8 +95,13 @@ LXS(int32_t, vkCreateAndroidSurfaceKHR, void *inst, const struct vk_android_ci *
   char msg[96]; snprintf(msg, sizeof msg, "Vulkan: Metal surface for the window (%d)", r); lx_log(4, "lx", msg);
   return r;
 }
+// Android's shared picture buffers (AHardwareBuffer) in Vulkan: there are none here, and no app is told of the extension.
+// Unreal 5 still wants the function to exist and stops at "Failed to find all required Vulkan entry points!" without it
+// (Dec 23), so it does, and says what a driver says of a buffer it can't use.
+static int32_t no_ahb(void) { return -1000072003; }   // VK_ERROR_INVALID_EXTERNAL_HANDLE
 LXS(void *, vkGetInstanceProcAddr, void *inst, const char *n) {
   if (!n || !real()) return NULL;
+  if (!strcmp(n, "vkGetAndroidHardwareBufferPropertiesANDROID") || !strcmp(n, "vkGetMemoryAndroidHardwareBufferANDROID")) return (void *)no_ahb;
   if (!strcmp(n, "vkGetInstanceProcAddr")) return (void *)lxs_vkGetInstanceProcAddr;
   if (!strcmp(n, "vkCreateInstance")) return (void *)lxs_vkCreateInstance;
   if (!strcmp(n, "vkEnumerateInstanceExtensionProperties")) return (void *)lxs_vkEnumerateInstanceExtensionProperties;
