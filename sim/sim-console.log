@@ -1,0 +1,789 @@
+2026-12-23 01:46:49.516 JumpBall[23235:295609] perf: probe on
+2026-12-23 01:46:49.634 JumpBall[23235:295647] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-23 01:46:49.635 JumpBall[23235:295647] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-23 01:46:49.641 JumpBall[23235:295647] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1105e450)
+2026-12-23 01:46:49.641 JumpBall[23235:295647] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1105e030)
+2026-12-23 01:46:49.787 JumpBall[23235:295647] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-23 01:46:49.789 JumpBall[23235:295647] netcheck: KeyStore BKS ok (0 entries)
+2026-12-23 01:46:49.930 JumpBall[23235:295609] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-23 01:46:49.937 JumpBall[23235:295647] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 3 translated libraries started
+lx: libil2cpp.so code at 0x106e08000, data at 0x109ee4000
+lx: libmain.so code at 0x107b78000, data at 0x10a200000
+lx: libunity.so code at 0x107b7c000, data at 0x10a204000
+2026-12-23 01:46:50.180 JumpBall[23235:295609] droid: data in this app's own folder
+2026-12-23 01:46:50.201 JumpBall[23235:295609] droid: start fr.solodesign.jumpball density 3.0 screen 1206x2334
+2026-12-23 01:46:50.228 JumpBall[23235:295609] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-23 01:46:50.234 JumpBall[23235:295609] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-23 01:46:50.237 JumpBall[23235:295609] droid: content frame 0,62 402x778 of 402x874 points
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-23 01:46:50.631 JumpBall[23235:295609] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+2026-12-23 01:46:50.635 JumpBall[23235:295609] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-23 01:46:50.635 JumpBall[23235:295609] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-23 01:46:50.655 JumpBall[23235:295665] perf: warmed the main font in 200 ms (background, from main())
+2026-12-23 01:46:50.868 JumpBall[23235:295609] perf: first frame 6120 ms after launch, 1352 ms after main()
+2026-12-23 01:46:50.869 JumpBall[23235:295609] perf: stall 278 ms = app code (taps, posts) 44 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 106 ms (7 views), other 126 ms
+2026-12-23 01:46:50.869 JumpBall[23235:295609] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-23 01:46:50.880 JumpBall[23235:295609] droid: window focus -> android.app.Activity$1
+2026-12-23 01:46:50.880 JumpBall[23235:295609] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+2026-12-23 01:46:50.941 JumpBall[23235:295609] perf: stall 72 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 70 ms
+I/lx: ANativeWindow from a Surface: 1206x2334
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+lx: open /proc/self/statm: No such file or directory
+2026-12-23 01:46:51.005 JumpBall[23235:295609] frames: display link silent, using timers at 60 Hz
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+2026-12-23 01:46:51.016 JumpBall[23235:295609] perf: stall 74 ms = app code (taps, posts) 29 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 45 ms
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/e069fff4cdc828a7396403a56b9ed78a: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/Android/obb/fr.solodesign.jumpball/main.2.fr.solodesign.jumpball.obb: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/Android/obb/fr.solodesign.jumpball/patch.2.fr.solodesign.jumpball.obb: No such file or directory
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+
+I/Unity: ApplicationInfo fr.solodesign.jumpball version 1.0 build 3dfadf57-4341-45c6-b405-4cffa1f2bb9b
+
+
+I/Unity: Built from '2020.3/staging' branch, Version '2020.3.11f1 (99c7afb366b3)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/config: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/2.0: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/2.0/web.config: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/2.0/machine.config: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/2.0/Browsers: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/2.0/Browsers/Compat.browser: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/2.0/settings.map: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.5: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.5/web.config: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.5/machine.config: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.5/Browsers: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.5/Browsers/Compat.browser: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.5/settings.map: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/browscap.ini: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/mconfig: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/mconfig/config.xml: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.0: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.0/web.config: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.0/machine.config: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.0/Browsers: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.0/Browsers/Compat.browser: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono/4.0/settings.map: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/files/il2cpp/etc/mono: No such file or directory
+objc[23235]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x116404310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x114ed0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+I/Unity: Company Name: SoloDesigns
+I/Unity: Product Name: Jump Ball
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+2026-12-23 01:46:51.635 JumpBall[23235:295609] perf: stall 224 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 224 ms
+2026-12-23 01:46:51.635 JumpBall[23235:295609] perf: 3 frames, main thread stalls 5 over 16.7 ms, 4 over 50 ms, longest 278.0 ms, runtime work 391 us avg, 775 us max | so far 1 s drawing, 5 stalls, 4 over 50 ms, longest 278.0 ms, work max 775 us
+I/lx: EGL: window surface 1206x2334, framebuffer complete (0x8cd5)
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glDebugMessageControl isn't on this device
+W/lx: GL function glDebugMessageCallback isn't on this device
+W/lx: GL function glDebugMessageInsert isn't on this device
+W/lx: GL function glObjectLabel isn't on this device
+W/lx: GL function glGetObjectLabel isn't on this device
+W/lx: GL function glPushDebugGroup isn't on this device
+W/lx: GL function glPopDebugGroup isn't on this device
+W/lx: GL function glTexBuffer isn't on this device
+W/lx: GL function glTexImage2DMultisample isn't on this device
+W/lx: GL function glTexStorage2DMultisample isn't on this device
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_pvrtc_sRGB GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_texture_lod GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic GL_APPLE_clip_distance GL_APPLE_color_buffer_packed_float GL_APPLE_copy_texture_levels GL_APPLE_rgb_422 GL_APPLE_texture_format_BGRA8888 GL_IMG_read_format GL_IMG_texture_compression_pvrtc
+W/lx: GL function eglGetSyncAttribKHR isn't on this device
+W/lx: GL function eglGetNextFrameIdANDROID isn't on this device
+W/lx: GL function eglGetFrameTimestampsANDROID isn't on this device
+2026-12-23 01:46:52.089 JumpBall[23235:295686] droid-missing: android.media.AudioManager.startBluetoothSco()
+I/lx-jni: native first called: fmodGetInfo(I)I
+I/lx-jni: native first called: nSetSupportedRefreshRates(J[J[I)V
+I/lx-jni: native first called: nOnRefreshRateChanged(JJJJ)V
+2026-12-23 01:46:52.381 JumpBall[23235:295609] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+I/IL2CPP: Locale en-US
+2026-12-23 01:46:52.831 JumpBall[23235:295805] perf: audio session ready in 370 ms (off the main thread)
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+2026-12-23 01:46:53.342 JumpBall[23235:295609] perf: text input warmed in 84 ms
+2026-12-23 01:46:53.344 JumpBall[23235:295609] perf: stall 86 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 86 ms
+2026-12-23 01:46:53.476 JumpBall[23235:295609] perf: stall 109 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 109 ms
+I/lx: EGL: frame 1 shown (1206x2334), middle pixel 0,0,0,255
+2026-12-23 01:46:54.124 JumpBall[23235:295609] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-23 01:46:54.625 JumpBall[23235:295665] perf: warmed fallback fonts in 965 ms (background), each ms: 182 214 17 23 6 15 1 10 37 11 13 4 5 4 2 1 3 0
+2026-12-23 01:46:54.643 JumpBall[23235:295609] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 752 us avg, 752 us max | so far 2 s drawing, 12 stalls, 7 over 50 ms, longest 278.0 ms, work max 775 us
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/Android/obb/fr.solodesign.jumpball/main.2.fr.solodesign.jumpball.obb: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/E23C63D3-4630-4972-BD91-0F4D9D345ED4/Documents/droid-data/external/Android/obb/fr.solodesign.jumpball/patch.2.fr.solodesign.jumpball.obb: No such file or directory
+2026-12-23 01:46:55.259 JumpBall[23235:295686] droid-gms: ads: no iPhone ad codes were given to the converter, so Google's test ads show (they earn nothing)
+2026-12-23 01:46:55.262 JumpBall[23235:295686] droid-ads: starting Google's iPhone ads kit (app ca-app-pub-3940256099942544~1458002511)
+2026-12-23 01:46:55.675 JumpBall[23235:295609] perf: stall 366 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 365 ms
+2026-12-23 01:46:55.676 JumpBall[23235:295609] perf: 4 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 366.3 ms, runtime work 2596 us avg, 10111 us max | so far 3 s drawing, 14 stalls, 8 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:46:56.678 JumpBall[23235:295609] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 35.5 ms, runtime work 104 us avg, 1543 us max | so far 4 s drawing, 16 stalls, 8 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:46:57.736 JumpBall[23235:295609] perf: stall 66 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 66 ms
+2026-12-23 01:46:57.736 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 66.3 ms, runtime work 94 us avg, 358 us max | so far 5 s drawing, 17 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:46:58.737 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 79 us avg, 168 us max | so far 6 s drawing, 17 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:46:59.739 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 78 us avg, 233 us max | so far 7 s drawing, 17 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:00.744 JumpBall[23235:295609] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.7 ms, runtime work 92 us avg, 232 us max | so far 8 s drawing, 18 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:01.745 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 80 us avg, 226 us max | so far 9 s drawing, 18 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:02.749 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.9 ms, runtime work 139 us avg, 3721 us max | so far 10 s drawing, 19 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:03.754 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 73 us avg, 141 us max | so far 11 s drawing, 19 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:04.423 JumpBall[23235:295609] droid-ads: iPhone ads kit started
+I/lx-jni: native first called: nativeProxyInvoke(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+2026-12-23 01:47:04.436 JumpBall[23235:295609] droid-ads: interstitial ca-app-pub-6517994178251080/2372633151 -> ca-app-pub-3940256099942544/4411468910
+2026-12-23 01:47:04.437 JumpBall[23235:295609] droid-ads: rewarded ca-app-pub-6517994178251080/9721807424 -> ca-app-pub-3940256099942544/1712485313
+2026-12-23 01:47:04.757 JumpBall[23235:295609] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 29.9 ms, runtime work 76 us avg, 208 us max | so far 12 s drawing, 21 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+lx: a condition wait has lasted 10 s; thread 0x16c4df000 calls:
+lx:   at 0x1047b2f6c (not translated code: lxs_pthread_cond_wait+0x25c in JumpBall)
+lx:   at libil2cpp.so+0x2f7014
+lx:   at libil2cpp.so+0x364f08
+lx:   at libil2cpp.so+0x2fbcbc
+lx:   at libil2cpp.so+0x2facb0
+lx:   at 0x10eeee63c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10eee9a34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libil2cpp.so+0x2f7014
+lx:   stack libil2cpp.so+0x364f08
+lx:   stack libil2cpp.so+0x364e9c
+lx:   stack libil2cpp.so+0x2fbcbc
+lx:   stack libil2cpp.so+0x2facb0
+2026-12-23 01:47:05.761 JumpBall[23235:295609] perf: 55 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 45.0 ms, runtime work 102 us avg, 898 us max | so far 13 s drawing, 24 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:06.325 JumpBall[23235:295609] droid-ads: interstitial loaded
+2026-12-23 01:47:06.764 JumpBall[23235:295609] perf: 54 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 45.4 ms, runtime work 80 us avg, 188 us max | so far 14 s drawing, 27 stalls, 9 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:07.679 JumpBall[23235:295609] perf: stall 129 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 129 ms
+2026-12-23 01:47:07.770 JumpBall[23235:295609] perf: 47 frames, main thread stalls 5 over 16.7 ms, 1 over 50 ms, longest 129.2 ms, runtime work 84 us avg, 210 us max | so far 15 s drawing, 32 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:07.996 JumpBall[23235:295609] droid-ads: rewarded loaded
+2026-12-23 01:47:08.774 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 28.2 ms, runtime work 94 us avg, 321 us max | so far 16 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:09.774 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 87 us avg, 426 us max | so far 17 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:10.291 JumpBall[23235:295678] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:87)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: Thread-62 RUNNABLE
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: Thread-18 RUNNABLE
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:182)
+    at android.os.Looper.loop(Looper.java:45)
+    at android.os.HandlerThread.run(HandlerThread.java:14)
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: Thread-60 RUNNABLE
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: Thread-61 RUNNABLE
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: Thread-17 RUNNABLE
+2026-12-23 01:47:10.292 JumpBall[23235:295678] droid-thread: Thread-21 RUNNABLE
+2026-12-23 01:47:10.293 JumpBall[23235:295678] droid-thread: Thread-57 RUNNABLE
+2026-12-23 01:47:10.293 JumpBall[23235:295678] droid-thread: pool-2-thread-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.293 JumpBall[23235:295678] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.293 JumpBall[23235:295678] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:303)
+    at android.media.AudioTrack.out(AudioTrack.java:113)
+    at android.media.AudioTrack.write(AudioTrack.java:125)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.293 JumpBall[23235:295678] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.293 JumpBall[23235:295678] droid-thread: Thread-16 RUNNABLE
+2026-12-23 01:47:10.294 JumpBall[23235:295678] droid-thread: Thread-20 RUNNABLE
+2026-12-23 01:47:10.294 JumpBall[23235:295678] droid-thread: Thread-64 RUNNABLE
+2026-12-23 01:47:10.294 JumpBall[23235:295678] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:83)
+    at android.os.Handler$Task.run(Handler.java:38)
+    at android.os.Looper.loop(Looper.java:45)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-23 01:47:10.294 JumpBall[23235:295678] droid-thread: pool-2-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.294 JumpBall[23235:295678] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:10.295 JumpBall[23235:295678] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-23 01:47:10.775 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 92 us avg, 761 us max | so far 18 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:11.777 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 73 us avg, 155 us max | so far 19 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:12.782 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 81 us avg, 167 us max | so far 20 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:13.785 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 83 us avg, 184 us max | so far 21 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:14.786 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 91 us avg, 354 us max | so far 22 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:15.789 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 74 us avg, 161 us max | so far 23 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+I/lx: EGL: frame 30 shown (1206x2334), middle pixel 254,254,254,255
+2026-12-23 01:47:16.789 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 95 us avg, 1490 us max | so far 24 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:17.789 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 72 us avg, 140 us max | so far 25 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:18.792 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 76 us avg, 169 us max | so far 26 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:19.794 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 92 us avg, 276 us max | so far 27 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:20.289 JumpBall[23235:295609] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-23 01:47:20.795 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 71 us avg, 269 us max | so far 28 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:21.799 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 62 us avg, 166 us max | so far 29 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:22.800 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 61 us avg, 210 us max | so far 30 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:23.803 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.1 ms, runtime work 74 us avg, 216 us max | so far 31 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:24.805 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 79 us avg, 235 us max | so far 32 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:25.806 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 83 us avg, 312 us max | so far 33 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:26.809 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 91 us avg, 224 us max | so far 34 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:27.811 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 82 us avg, 509 us max | so far 35 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:28.815 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 73 us avg, 150 us max | so far 36 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:29.821 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 68 us avg, 129 us max | so far 37 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:30.822 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 79 us avg, 204 us max | so far 38 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 10111 us
+2026-12-23 01:47:31.825 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.7 ms, runtime work 300 us avg, 12669 us max | so far 39 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:32.828 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 82 us avg, 436 us max | so far 40 s drawing, 33 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:33.830 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.8 ms, runtime work 74 us avg, 180 us max | so far 41 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:34.834 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 78 us avg, 160 us max | so far 42 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:35.837 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 88 us avg, 651 us max | so far 43 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:36.840 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 74 us avg, 306 us max | so far 44 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:37.844 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 82 us avg, 246 us max | so far 45 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:38.844 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 86 us avg, 260 us max | so far 46 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:39.848 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 119 us avg, 2153 us max | so far 47 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:40.297 JumpBall[23235:295678] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:87)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.298 JumpBall[23235:295678] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:182)
+    at android.os.Looper.loop(Looper.java:45)
+    at android.os.HandlerThread.run(HandlerThread.java:14)
+2026-12-23 01:47:40.298 JumpBall[23235:295678] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.299 JumpBall[23235:295678] droid-thread: Thread-60 RUNNABLE
+2026-12-23 01:47:40.299 JumpBall[23235:295678] droid-thread: Thread-21 RUNNABLE
+2026-12-23 01:47:40.299 JumpBall[23235:295678] droid-thread: Thread-57 RUNNABLE
+2026-12-23 01:47:40.299 JumpBall[23235:295678] droid-thread: pool-2-thread-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.299 JumpBall[23235:295678] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.300 JumpBall[23235:295678] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:303)
+    at android.media.AudioTrack.out(AudioTrack.java:113)
+    at android.media.AudioTrack.write(AudioTrack.java:125)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.300 JumpBall[23235:295678] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.300 JumpBall[23235:295678] droid-thread: Thread-16 RUNNABLE
+2026-12-23 01:47:40.300 JumpBall[23235:295678] droid-thread: Thread-64 RUNNABLE
+2026-12-23 01:47:40.300 JumpBall[23235:295678] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:83)
+    at android.os.Handler$Task.run(Handler.java:38)
+    at android.os.Looper.loop(Looper.java:45)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-23 01:47:40.300 JumpBall[23235:295678] droid-thread: pool-2-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.301 JumpBall[23235:295678] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-23 01:47:40.301 JumpBall[23235:295678] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-23 01:47:40.849 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 82 us avg, 234 us max | so far 48 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:41.852 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 74 us avg, 147 us max | so far 49 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:42.854 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 72 us avg, 161 us max | so far 50 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:43.854 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 72 us avg, 163 us max | so far 51 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:44.856 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 73 us avg, 160 us max | so far 52 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:45.859 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.6 ms, runtime work 126 us avg, 2356 us max | so far 53 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:46.859 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 80 us avg, 230 us max | so far 54 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:47.863 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 83 us avg, 262 us max | so far 55 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:48.863 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 84 us avg, 210 us max | so far 56 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:49.864 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 92 us avg, 368 us max | so far 57 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:50.865 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 79 us avg, 255 us max | so far 58 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:51.869 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 92 us avg, 326 us max | so far 59 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:52.871 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 84 us avg, 148 us max | so far 60 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:53.871 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 66 us avg, 162 us max | so far 61 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:54.872 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 81 us avg, 179 us max | so far 62 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:55.874 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 89 us avg, 221 us max | so far 63 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:56.879 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 81 us avg, 219 us max | so far 64 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:57.881 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 71 us avg, 206 us max | so far 65 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:58.881 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 76 us avg, 156 us max | so far 66 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:47:59.882 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 74 us avg, 508 us max | so far 67 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:00.883 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 89 us avg, 510 us max | so far 68 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:01.885 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 93 us avg, 301 us max | so far 69 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:02.888 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 96 us avg, 323 us max | so far 70 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:03.889 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 83 us avg, 167 us max | so far 71 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:04.893 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 100 us avg, 801 us max | so far 72 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:05.895 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.4 ms, runtime work 86 us avg, 209 us max | so far 73 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:06.896 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.4 ms, runtime work 80 us avg, 306 us max | so far 74 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:07.901 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 69 us avg, 173 us max | so far 75 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:08.904 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 86 us avg, 178 us max | so far 76 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:09.909 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 88 us avg, 274 us max | so far 77 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:10.909 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 87 us avg, 400 us max | so far 78 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:11.913 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 67 us avg, 160 us max | so far 79 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:12.916 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 63 us avg, 178 us max | so far 80 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:13.918 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 77 us avg, 365 us max | so far 81 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:14.921 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 79 us avg, 299 us max | so far 82 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:15.924 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 72 us avg, 268 us max | so far 83 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:16.926 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 65 us avg, 151 us max | so far 84 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:17.928 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 60 us avg, 134 us max | so far 85 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:18.932 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 67 us avg, 210 us max | so far 86 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:19.937 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 66 us avg, 151 us max | so far 87 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:20.939 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 71 us avg, 178 us max | so far 88 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:21.941 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 65 us avg, 188 us max | so far 89 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:22.945 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 74 us avg, 150 us max | so far 90 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:23.946 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 74 us avg, 343 us max | so far 91 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:24.947 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 87 us avg, 411 us max | so far 92 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:25.948 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 71 us avg, 150 us max | so far 93 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:26.953 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 88 us avg, 1083 us max | so far 94 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:27.957 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 74 us avg, 218 us max | so far 95 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:28.958 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 86 us avg, 457 us max | so far 96 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:29.958 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 73 us avg, 147 us max | so far 97 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:30.962 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 160 us avg, 2349 us max | so far 98 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:31.965 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 74 us avg, 219 us max | so far 99 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:32.968 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 71 us avg, 139 us max | so far 100 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:33.970 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 71 us avg, 170 us max | so far 101 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:34.974 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 72 us avg, 172 us max | so far 102 s drawing, 34 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:35.974 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.8 ms, runtime work 74 us avg, 291 us max | so far 103 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:36.977 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 78 us avg, 207 us max | so far 104 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:37.982 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 87 us avg, 293 us max | so far 105 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:38.986 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 79 us avg, 321 us max | so far 106 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:39.989 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 77 us avg, 267 us max | so far 107 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:40.994 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 87 us avg, 316 us max | so far 108 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:41.994 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 85 us avg, 196 us max | so far 109 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:42.997 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 91 us avg, 228 us max | so far 110 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:43.997 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 86 us avg, 319 us max | so far 111 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:45.000 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 91 us avg, 246 us max | so far 112 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 12669 us
+2026-12-23 01:48:46.004 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.9 ms, runtime work 327 us avg, 13859 us max | so far 113 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:47.005 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 94 us avg, 361 us max | so far 114 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:48.009 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 85 us avg, 197 us max | so far 115 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:49.011 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 84 us avg, 343 us max | so far 116 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:50.012 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 105 us avg, 1713 us max | so far 117 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:51.016 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 104 us avg, 1131 us max | so far 118 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:52.019 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 64 us avg, 231 us max | so far 119 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:53.024 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 87 us avg, 315 us max | so far 120 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:54.028 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 74 us avg, 166 us max | so far 121 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:55.032 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 79 us avg, 162 us max | so far 122 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:56.035 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 78 us avg, 173 us max | so far 123 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:57.039 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 71 us avg, 173 us max | so far 124 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:58.040 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 83 us avg, 338 us max | so far 125 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:48:59.044 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 76 us avg, 254 us max | so far 126 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:00.045 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 93 us avg, 328 us max | so far 127 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:01.048 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 77 us avg, 139 us max | so far 128 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:02.049 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 76 us avg, 192 us max | so far 129 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:03.050 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 83 us avg, 394 us max | so far 130 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:04.052 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 81 us avg, 220 us max | so far 131 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:05.052 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 73 us avg, 195 us max | so far 132 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:06.054 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 70 us avg, 149 us max | so far 133 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:07.057 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 83 us avg, 175 us max | so far 134 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:08.062 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 77 us avg, 196 us max | so far 135 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:09.066 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 77 us avg, 150 us max | so far 136 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:10.067 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 93 us avg, 808 us max | so far 137 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:11.068 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 94 us avg, 510 us max | so far 138 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:12.072 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 84 us avg, 222 us max | so far 139 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:13.074 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.8 ms, runtime work 93 us avg, 225 us max | so far 140 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:14.076 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 78 us avg, 196 us max | so far 141 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:15.079 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 95 us avg, 821 us max | so far 142 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:16.079 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 111 us avg, 2143 us max | so far 143 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:17.084 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 91 us avg, 254 us max | so far 144 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:18.086 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 78 us avg, 296 us max | so far 145 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:19.088 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 87 us avg, 216 us max | so far 146 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:20.088 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 98 us avg, 476 us max | so far 147 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:21.092 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 88 us avg, 253 us max | so far 148 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:22.095 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 82 us avg, 170 us max | so far 149 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:23.098 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 86 us avg, 209 us max | so far 150 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:24.099 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 79 us avg, 194 us max | so far 151 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:25.106 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 77 us avg, 189 us max | so far 152 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:26.104 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 88 us avg, 279 us max | so far 153 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:27.106 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 90 us avg, 218 us max | so far 154 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:28.114 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 89 us avg, 519 us max | so far 155 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:29.109 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.6 ms, runtime work 94 us avg, 207 us max | so far 156 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:30.111 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 85 us avg, 227 us max | so far 157 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:31.114 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 86 us avg, 246 us max | so far 158 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:32.117 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.0 ms, runtime work 141 us avg, 3450 us max | so far 159 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:33.118 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 103 us avg, 348 us max | so far 160 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:34.118 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.6 ms, runtime work 107 us avg, 333 us max | so far 161 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:35.119 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 132 us avg, 851 us max | so far 162 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:36.119 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 123 us avg, 1025 us max | so far 163 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:37.122 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 189 us avg, 5978 us max | so far 164 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:38.125 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 81 us avg, 167 us max | so far 165 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:39.129 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 86 us avg, 177 us max | so far 166 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:40.131 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 92 us avg, 262 us max | so far 167 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:41.133 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 84 us avg, 224 us max | so far 168 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:42.133 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 88 us avg, 369 us max | so far 169 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:43.134 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 106 us avg, 763 us max | so far 170 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:44.137 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 92 us avg, 240 us max | so far 171 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:45.141 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 92 us avg, 283 us max | so far 172 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:46.144 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 113 us avg, 694 us max | so far 173 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:47.147 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.4 ms, runtime work 116 us avg, 2004 us max | so far 174 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:48.152 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 78 us avg, 177 us max | so far 175 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:49.153 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 81 us avg, 797 us max | so far 176 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:50.154 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 78 us avg, 298 us max | so far 177 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:51.155 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 72 us avg, 146 us max | so far 178 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:52.155 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 81 us avg, 266 us max | so far 179 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:53.159 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 72 us avg, 223 us max | so far 180 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:54.164 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 77 us avg, 204 us max | so far 181 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:55.167 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 88 us avg, 171 us max | so far 182 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:56.171 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 87 us avg, 203 us max | so far 183 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:57.172 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 79 us avg, 165 us max | so far 184 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:58.175 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 85 us avg, 250 us max | so far 185 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:49:59.179 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 92 us avg, 195 us max | so far 186 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:00.180 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 107 us avg, 291 us max | so far 187 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:01.184 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 101 us avg, 260 us max | so far 188 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:02.185 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 262 us avg, 9406 us max | so far 189 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:03.189 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 88 us avg, 196 us max | so far 190 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:04.190 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 100 us avg, 292 us max | so far 191 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:05.190 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 101 us avg, 228 us max | so far 192 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:06.195 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.6 ms, runtime work 102 us avg, 337 us max | so far 193 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:07.199 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 99 us avg, 327 us max | so far 194 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:08.201 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 100 us avg, 259 us max | so far 195 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:09.203 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 115 us avg, 339 us max | so far 196 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:10.204 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 125 us avg, 1207 us max | so far 197 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:11.209 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 94 us avg, 283 us max | so far 198 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:12.210 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 86 us avg, 170 us max | so far 199 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:13.214 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 102 us avg, 252 us max | so far 200 s drawing, 35 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:14.217 JumpBall[23235:295609] perf: 60 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 81 us avg, 310 us max | so far 201 s drawing, 36 stalls, 10 over 50 ms, longest 366.3 ms, work max 13859 us
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+2026-12-23 01:50:14.998 JumpBall[23235:295609] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-23 01:50:15.005 JumpBall[23235:295609] perf: stall 69 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (1 views), other 68 ms
+2026-12-23 01:50:15.219 JumpBall[23235:295609] perf: 55 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 69.9 ms, runtime work 91 us avg, 746 us max | so far 202 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+lx-jni: method getTouchMinor (I)F: not found
+lx-jni: Java exception seen by native code: java.lang.NoSuchMethodError: getTouchMinor
+2026-12-23 01:50:16.157 JumpBall[23235:295609] perf: tap to frame 2.8 ms (#ffffffff)
+2026-12-23 01:50:16.221 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 78 us avg, 162 us max | so far 203 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:17.223 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 80 us avg, 269 us max | so far 204 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:18.228 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 74 us avg, 383 us max | so far 205 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:19.229 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 75 us avg, 127 us max | so far 206 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:20.229 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 89 us avg, 236 us max | so far 207 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:21.231 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 98 us avg, 187 us max | so far 208 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:22.235 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 116 us avg, 1044 us max | so far 209 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:23.238 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 98 us avg, 372 us max | so far 210 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:24.239 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 103 us avg, 258 us max | so far 211 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:25.243 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 94 us avg, 241 us max | so far 212 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:26.244 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 104 us avg, 234 us max | so far 213 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:27.246 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 102 us avg, 950 us max | so far 214 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:28.251 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 82 us avg, 227 us max | so far 215 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:29.255 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 91 us avg, 187 us max | so far 216 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:30.255 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 64 us avg, 179 us max | so far 217 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:31.256 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 68 us avg, 260 us max | so far 218 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:32.259 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 67 us avg, 194 us max | so far 219 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:33.263 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 87 us avg, 233 us max | so far 220 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:34.265 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 89 us avg, 258 us max | so far 221 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:35.265 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 80 us avg, 297 us max | so far 222 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:36.269 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 85 us avg, 214 us max | so far 223 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:37.270 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 87 us avg, 245 us max | so far 224 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:38.270 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 95 us avg, 662 us max | so far 225 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:39.271 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 84 us avg, 210 us max | so far 226 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:40.274 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 95 us avg, 223 us max | so far 227 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:41.276 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 84 us avg, 267 us max | so far 228 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+I/lx: EGL: frame 300 shown (1206x2334), middle pixel 146,160,173,255
+2026-12-23 01:50:42.280 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 75 us avg, 199 us max | so far 229 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:43.282 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 91 us avg, 531 us max | so far 230 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:44.283 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 111 us avg, 1482 us max | so far 231 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:45.283 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 76 us avg, 204 us max | so far 232 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:46.287 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 132 us avg, 1382 us max | so far 233 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:47.291 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 97 us avg, 369 us max | so far 234 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:48.292 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 93 us avg, 210 us max | so far 235 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:49.293 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 95 us avg, 233 us max | so far 236 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:50.295 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 89 us avg, 255 us max | so far 237 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:51.298 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 75 us avg, 282 us max | so far 238 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:52.299 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 73 us avg, 225 us max | so far 239 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:53.302 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 70 us avg, 168 us max | so far 240 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:54.307 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 72 us avg, 165 us max | so far 241 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:55.309 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 75 us avg, 169 us max | so far 242 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:56.314 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 97 us avg, 388 us max | so far 243 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:57.315 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 92 us avg, 376 us max | so far 244 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:58.319 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 93 us avg, 545 us max | so far 245 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:50:59.321 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 84 us avg, 259 us max | so far 246 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:00.325 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.0 ms, runtime work 110 us avg, 254 us max | so far 247 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:01.324 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 84 us avg, 276 us max | so far 248 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:02.325 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 89 us avg, 232 us max | so far 249 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:03.329 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 70 us avg, 148 us max | so far 250 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:04.330 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 72 us avg, 145 us max | so far 251 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:05.333 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 57 us avg, 145 us max | so far 252 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:06.334 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 65 us avg, 360 us max | so far 253 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:07.338 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 77 us avg, 240 us max | so far 254 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:08.342 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 89 us avg, 293 us max | so far 255 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:09.343 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 77 us avg, 314 us max | so far 256 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:10.346 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 78 us avg, 163 us max | so far 257 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:11.347 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 105 us avg, 358 us max | so far 258 s drawing, 37 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:12.348 JumpBall[23235:295609] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 22.4 ms, runtime work 105 us avg, 887 us max | so far 259 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:13.349 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 112 us avg, 490 us max | so far 260 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:14.350 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 93 us avg, 519 us max | so far 261 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:15.221 JumpBall[23235:295609] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-23 01:51:15.228 JumpBall[23235:295609] perf: tap to frame 3.5 ms (#ffffffff)
+2026-12-23 01:51:15.353 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.1 ms, runtime work 89 us avg, 265 us max | so far 262 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:16.356 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 68 us avg, 214 us max | so far 263 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:17.361 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 71 us avg, 201 us max | so far 264 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:18.363 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 73 us avg, 138 us max | so far 265 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:19.364 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 74 us avg, 194 us max | so far 266 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:20.369 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 100 us avg, 838 us max | so far 267 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:21.369 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 93 us avg, 275 us max | so far 268 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:22.374 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 82 us avg, 224 us max | so far 269 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:23.376 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 87 us avg, 273 us max | so far 270 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:24.380 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 84 us avg, 302 us max | so far 271 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:25.384 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 89 us avg, 256 us max | so far 272 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:26.388 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 69 us avg, 137 us max | so far 273 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:27.388 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 76 us avg, 173 us max | so far 274 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:28.392 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 79 us avg, 253 us max | so far 275 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:29.395 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 73 us avg, 157 us max | so far 276 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:30.399 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 80 us avg, 175 us max | so far 277 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:31.401 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 114 us avg, 292 us max | so far 278 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:32.401 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 83 us avg, 229 us max | so far 279 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:33.403 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 86 us avg, 182 us max | so far 280 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:34.406 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 99 us avg, 649 us max | so far 281 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:35.406 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 138 us avg, 2769 us max | so far 282 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:36.407 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 96 us avg, 200 us max | so far 283 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:37.407 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 105 us avg, 407 us max | so far 284 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:38.410 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 75 us avg, 181 us max | so far 285 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:39.413 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 65 us avg, 122 us max | so far 286 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:40.416 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 60 us avg, 133 us max | so far 287 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:41.420 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 64 us avg, 131 us max | so far 288 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:42.421 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 85 us avg, 231 us max | so far 289 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:43.424 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 89 us avg, 329 us max | so far 290 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:44.428 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 99 us avg, 537 us max | so far 291 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:45.428 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 103 us avg, 259 us max | so far 292 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:46.429 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 75 us avg, 155 us max | so far 293 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:47.430 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 80 us avg, 268 us max | so far 294 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:48.431 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 88 us avg, 235 us max | so far 295 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:49.432 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 99 us avg, 180 us max | so far 296 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:50.437 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 105 us avg, 1440 us max | so far 297 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:51.438 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 72 us avg, 177 us max | so far 298 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:52.441 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 73 us avg, 195 us max | so far 299 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:53.441 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 79 us avg, 395 us max | so far 300 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:54.445 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 70 us avg, 174 us max | so far 301 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:55.449 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.9 ms, runtime work 132 us avg, 3155 us max | so far 302 s drawing, 38 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:55.765 JumpBall[23235:295609] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-23 01:51:55.788 JumpBall[23235:295609] perf: tap to frame 19.0 ms (#ffffffff)
+2026-12-23 01:51:56.451 JumpBall[23235:295609] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 26.4 ms, runtime work 93 us avg, 258 us max | so far 303 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:57.452 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 89 us avg, 255 us max | so far 304 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:58.457 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 88 us avg, 203 us max | so far 305 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:51:59.459 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 72 us avg, 128 us max | so far 306 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:00.463 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 102 us avg, 598 us max | so far 307 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:01.464 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 106 us avg, 301 us max | so far 308 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:02.465 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 96 us avg, 476 us max | so far 309 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:03.467 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 100 us avg, 343 us max | so far 310 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:04.469 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 98 us avg, 460 us max | so far 311 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:05.470 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 78 us avg, 315 us max | so far 312 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:06.473 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 87 us avg, 387 us max | so far 313 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:07.476 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 65 us avg, 152 us max | so far 314 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:08.479 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 75 us avg, 158 us max | so far 315 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:09.483 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 99 us avg, 282 us max | so far 316 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:10.484 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.3 ms, runtime work 96 us avg, 523 us max | so far 317 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:11.487 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 111 us avg, 1296 us max | so far 318 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:12.489 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 97 us avg, 298 us max | so far 319 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:13.492 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 90 us avg, 220 us max | so far 320 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:14.497 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 81 us avg, 152 us max | so far 321 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:15.499 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 99 us avg, 229 us max | so far 322 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:16.500 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 100 us avg, 473 us max | so far 323 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:17.503 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 77 us avg, 380 us max | so far 324 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:18.505 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 62 us avg, 122 us max | so far 325 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:19.507 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 53 us avg, 103 us max | so far 326 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:20.512 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 66 us avg, 178 us max | so far 327 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:21.516 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 69 us avg, 129 us max | so far 328 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:22.518 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 95 us avg, 275 us max | so far 329 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:23.523 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 94 us avg, 251 us max | so far 330 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:24.524 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.9 ms, runtime work 91 us avg, 321 us max | so far 331 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:25.529 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 80 us avg, 266 us max | so far 332 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:26.530 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 86 us avg, 198 us max | so far 333 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:27.532 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 108 us avg, 335 us max | so far 334 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:28.533 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 95 us avg, 240 us max | so far 335 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:29.535 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 91 us avg, 636 us max | so far 336 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:30.538 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 124 us avg, 2829 us max | so far 337 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:31.542 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 89 us avg, 186 us max | so far 338 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:32.545 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 104 us avg, 241 us max | so far 339 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:33.545 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 100 us avg, 215 us max | so far 340 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:34.550 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 110 us avg, 232 us max | so far 341 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:35.553 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 108 us avg, 255 us max | so far 342 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:36.555 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 108 us avg, 367 us max | so far 343 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:37.555 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 87 us avg, 284 us max | so far 344 s drawing, 39 stalls, 11 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:38.285 JumpBall[23235:295609] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-23 01:52:38.555 JumpBall[23235:295609] perf: 56 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 58.1 ms, runtime work 132 us avg, 517 us max | so far 345 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:39.560 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 114 us avg, 287 us max | so far 346 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:40.562 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 107 us avg, 319 us max | so far 347 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:41.564 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 107 us avg, 239 us max | so far 348 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:42.566 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 108 us avg, 301 us max | so far 349 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:43.570 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 104 us avg, 318 us max | so far 350 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:44.573 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 102 us avg, 343 us max | so far 351 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:45.581 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 146 us avg, 1475 us max | so far 352 s drawing, 40 stalls, 12 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:45.808 JumpBall[23235:295609] perf: stall 74 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 74 ms
+2026-12-23 01:52:46.587 JumpBall[23235:295609] perf: 55 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 74.1 ms, runtime work 202 us avg, 2926 us max | so far 353 s drawing, 41 stalls, 13 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:47.587 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 133 us avg, 853 us max | so far 354 s drawing, 41 stalls, 13 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:48.597 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.9 ms, runtime work 108 us avg, 1004 us max | so far 355 s drawing, 41 stalls, 13 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:49.596 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 106 us avg, 418 us max | so far 356 s drawing, 41 stalls, 13 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:50.594 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.3 ms, runtime work 78 us avg, 169 us max | so far 357 s drawing, 41 stalls, 13 over 50 ms, longest 366.3 ms, work max 13859 us
+2026-12-23 01:52:51.006 JumpBall[23235:295609] perf: stall 399 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 399 ms
+2026-12-23 01:52:51.596 JumpBall[23235:295609] perf: 36 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 399.8 ms, runtime work 89 us avg, 222 us max | so far 358 s drawing, 43 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:52.599 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 101 us avg, 1097 us max | so far 359 s drawing, 43 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:53.604 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 114 us avg, 786 us max | so far 360 s drawing, 43 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:54.611 JumpBall[23235:295609] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.2 ms, runtime work 328 us avg, 13602 us max | so far 361 s drawing, 44 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:55.612 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 161 us avg, 3005 us max | so far 362 s drawing, 44 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:56.615 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 37.2 ms, runtime work 125 us avg, 1515 us max | so far 363 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:57.614 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 111 us avg, 1049 us max | so far 364 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:58.615 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 74 us avg, 172 us max | so far 365 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:52:59.615 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 73 us avg, 176 us max | so far 366 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:00.615 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 86 us avg, 219 us max | so far 367 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:01.617 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 72 us avg, 159 us max | so far 368 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:02.620 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 76 us avg, 204 us max | so far 369 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:03.623 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 73 us avg, 174 us max | so far 370 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:04.624 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 79 us avg, 153 us max | so far 371 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:05.628 JumpBall[23235:295609] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 84 us avg, 336 us max | so far 372 s drawing, 45 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:06.630 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 27.5 ms, runtime work 74 us avg, 292 us max | so far 373 s drawing, 46 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:07.635 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 89 us avg, 385 us max | so far 374 s drawing, 46 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:08.637 JumpBall[23235:295609] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 23.7 ms, runtime work 68 us avg, 217 us max | so far 375 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:09.637 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 67 us avg, 152 us max | so far 376 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:10.641 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 71 us avg, 150 us max | so far 377 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:11.641 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 77 us avg, 186 us max | so far 378 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:12.645 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 95 us avg, 194 us max | so far 379 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:13.649 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 91 us avg, 599 us max | so far 380 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:14.652 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 106 us avg, 915 us max | so far 381 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:15.655 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 113 us avg, 1821 us max | so far 382 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:16.655 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 104 us avg, 814 us max | so far 383 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:17.658 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 106 us avg, 404 us max | so far 384 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:18.662 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.8 ms, runtime work 101 us avg, 347 us max | so far 385 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:19.663 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 93 us avg, 278 us max | so far 386 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:20.664 JumpBall[23235:295609] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 91 us avg, 189 us max | so far 387 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:21.665 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 90 us avg, 186 us max | so far 388 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:22.668 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 106 us avg, 1080 us max | so far 389 s drawing, 47 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:23.672 JumpBall[23235:295609] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.2 ms, runtime work 152 us avg, 3547 us max | so far 390 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:24.674 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 87 us avg, 202 us max | so far 391 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:25.677 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 82 us avg, 148 us max | so far 392 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:26.679 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 89 us avg, 263 us max | so far 393 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:27.682 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 91 us avg, 362 us max | so far 394 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:28.685 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 94 us avg, 303 us max | so far 395 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:29.687 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 93 us avg, 354 us max | so far 396 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:30.692 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 84 us avg, 270 us max | so far 397 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:31.695 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 83 us avg, 216 us max | so far 398 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:32.697 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 89 us avg, 237 us max | so far 399 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
+2026-12-23 01:53:33.699 JumpBall[23235:295609] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 85 us avg, 195 us max | so far 400 s drawing, 48 stalls, 14 over 50 ms, longest 399.8 ms, work max 13859 us
