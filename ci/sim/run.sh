@@ -177,7 +177,10 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     # A game that keeps the (GPU-less) simulator busy gets many refusals, and after an "Input stopped" AXe quarantines
     # the device so every later input fails, the next app's too (SuperTuxKart then Tux Rider, Dec 15): a quarantine is
     # lifted (its file deleted, as AXe's message says) and the input tried again, and a refusal gets up to 6 tries.
-    UNQ() { find "${TMPDIR:-/tmp}" /tmp -maxdepth 2 -path '*axe-hid*' -name '*quarantine*' -delete 2>/dev/null; }
+    # AXe names the file in its message (under the user's own /var/folders temp folder, which TMPDIR may not point at:
+    # Jump Ball's first tap failed 10 times on a quarantine that stayed, Dec 23): delete that one too
+    UNQ() { local q; q=$(tail -1 "$OUT/input.log" 2>/dev/null | grep -o '/[^ ]*quarantine\.json'); [ -n "$q" ] && rm -f "$q"
+      find "${TMPDIR:-/tmp}" /tmp "$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || echo /tmp)" -maxdepth 2 -path '*axe-hid*' -name '*quarantine*' -delete 2>/dev/null; true; }
     UNQ
     RUN() { local what="$1" t; shift
       for t in 1 2 3 4 5 6 7 8 9 10; do
