@@ -34,11 +34,12 @@ robovm() {   # MobiVM compiler + runtime jars (cached in /tmp)
   RL="$RVM/lib"; rtadd
 }
 rtadd() {   # members Android's Java library has and MobiVM's lacks, added to its classes so native code finds them by name (RtAdd.java)
-  local k t="$W/rtadd" n="$RL/lab-rtadd.txt"; k=$(cat "$HERE/RtAdd.java" $(find "$HERE/rtadd" -name '*.java' | LC_ALL=C sort) | cksum | tr ' ' '-')
-  if [ "$(cat "$n" 2>/dev/null)" != "$k" ]; then
+  # (the note names the patched jar's own checksum: a restored cache can put an older jar back beside a newer note)
+  local k j="$RL/robovm-rt.jar" t="$W/rtadd" n="$RL/lab-rtadd.txt"; k=$(cat "$HERE/RtAdd.java" $(find "$HERE/rtadd" -name '*.java' | LC_ALL=C sort) | cksum | tr ' ' '-')
+  if [ "$(cat "$n" 2>/dev/null)" != "$k $(cksum < "$j" | tr ' ' '-')" ]; then
     asm; rm -rf "$t"; mkdir -p "$t/tool" "$t/add"
     jc -cp "$ASM" -d "$t/tool" "$HERE/RtAdd.java"; jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -d "$t/add" $(find "$HERE/rtadd" -name '*.java')
-    if java -cp "$ASM:$t/tool" RtAdd "$RL/robovm-rt.jar" "$t/add" > "$t/log" 2>&1; then echo "$k" > "$n"; else say "java library: left as it is"; fi
+    if java -cp "$ASM:$t/tool" RtAdd "$j" "$t/add" > "$t/log" 2>&1; then echo "$k $(cksum < "$j" | tr ' ' '-')" > "$n"; else say "java library: left as it is"; fi
     grep -v "^Picked up" "$t/log" | tee -a "$MD" || true
   fi
   # compiled copies of these classes from before that (a restored cache) are made again
