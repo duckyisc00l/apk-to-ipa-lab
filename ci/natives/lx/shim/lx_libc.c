@@ -123,7 +123,10 @@ int lxv_ioctl(uint64_t *r, struct lx_va *ap) {
   FAILS(res); return (int)res;
 }
 W(ssize_t, read, (int fd, void *b, size_t n), (fd, b, n))
-W(ssize_t, write, (int fd, const void *b, size_t n), (fd, b, n))
+// an eventfd here is a pipe whose reading end the app holds: a plain write() to it (libcurl's wake-up, Unreal 5 Dec 22:
+// "Wakeup is unavailable or failed") goes to the writing end
+int lx_efd_w(int r);
+LXS(ssize_t, write, int fd, const void *b, size_t n) { int w = lx_efd_w(fd); ssize_t r = write(w >= 0 ? w : fd, b, n); FAILS(r); return r; }
 W(ssize_t, pread64, (int fd, void *b, size_t n, off_t o), (fd, b, n, o))
 W(ssize_t, pwrite64, (int fd, const void *b, size_t n, off_t o), (fd, b, n, o))
 W(ssize_t, pread, (int fd, void *b, size_t n, off_t o), (fd, b, n, o))
