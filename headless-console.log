@@ -1,0 +1,201 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 4 of the app's libraries in memory
+bench: 2 Android functions they import aren't there: _ctype_ __get_h_errno
+bench: 4 native libraries; 53 native methods bound by name, 0 without a Java side here
+lx: JNI_OnLoad liblove.so -> 0x10004
+lx: 4 translated libraries started
+lx: libc++_shared.so code at 0xfff8e60a5000, data at 0xfff8e6197000
+lx: libopenal.so code at 0xfff8e5e6e000, data at 0xfff8e5f3e000
+lx: libmpg123.so code at 0xfff8e6260000, data at 0xfff8e628e000
+lx: liblove.so code at 0xfff8e52d0000, data at 0xfff8e590f000
+bench: 1 libraries had a JNI_OnLoad
+droid: start org.love2d.android density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/GameActivity: started
+D/GameActivity: new gamePath: 
+V/SDL: Device: iphone
+V/SDL: Model: iPhone
+V/SDL: onCreate()
+I/lx-jni: native first called: nativeGetVersion()Ljava/lang/String;
+I/lx-jni: native first called: nativeSetupJNI()I
+V/SDL: nativeSetupJNI()
+I/lx-jni: native first called: nativeSetupJNI()I
+V/SDL: AUDIO nativeSetupJNI()
+I/lx-jni: native first called: nativeSetupJNI()I
+V/SDL: CONTROLLER nativeSetupJNI()
+I/lx-jni: native first called: HIDDeviceRegisterCallback()V
+I/lx-jni: native first called: onNativeOrientationChanged(I)V
+I/lx-jni: native first called: nativeSetDefaultStreamValues(II)V
+V/SDL: onStart()
+V/SDL: onResume()
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/SDL: onConfigurationChanged()
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/SDL: surfaceCreated()
+I/lx-jni: native first called: onNativeSurfaceCreated()V
+V/SDL: surfaceChanged()
+V/SDL: Window size: 2289x1170
+V/SDL: Device size: 2289x1170
+I/lx-jni: native first called: nativeSetScreenResolution(IIIIF)V
+I/lx-jni: native first called: onNativeResize()V
+I/lx-jni: native first called: onNativeSurfaceChanged()V
+V/SDL: Running main function SDL_main from library liblove.so
+I/lx-jni: native first called: nativeRunMain(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)I
+V/SDL: nativeRunMain()
+D/GameActivity: called getGamePath(), game path = 
+D/GameActivity: fallback to lovegame folder
+D/GameActivity: lovegame directory: 
+I/SDL/APP: Mounting  did not work. Loading to memory.
+INFO: Mounting  did not work. Loading to memory.
+I/SDL/APP: Could not find 
+INFO: Could not find 
+I/SDL/APP: Failure memory loading archive 
+INFO: Failure memory loading archive 
+I/lx-jni: native first called: onNativeAccel(FFF)V
+V/SDL: onWindowFocusChanged(): true
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+V/SDL: setOrientation() requestedOrientation=10 width=800 height=600 resizable=true hint=
+I/lx: ANativeWindow from a Surface: 2289x1170
+V/SDL: surfaceChanged()
+V/SDL: Window size: 1170x2289
+V/SDL: Device size: 1170x2289
+V/SDL: onConfigurationChanged()
+V/SDL: setOrientation() requestedOrientation=10 width=800 height=600 resizable=true hint=
+I/lx: ANativeWindow from a Surface: 1170x2289
+I/SDL/APP: pixel format wanted SDL_PIXELFORMAT_RGBA8888 (1), got SDL_PIXELFORMAT_RGBA8888 (1)
+INFO: pixel format wanted SDL_PIXELFORMAT_RGBA8888 (1), got SDL_PIXELFORMAT_RGBA8888 (1)
+lx: dlsym glUseShaderProgramEXT: not found
+lx: eglGetProcAddress glUseShaderProgramEXT: not on iPhone
+lx: dlsym glUseShaderProgramEXT: not found
+lx: dlsym _glUseShaderProgramEXT: not found
+lx: dlsym glActiveProgramEXT: not found
+lx: eglGetProcAddress glActiveProgramEXT: not on iPhone
+lx: dlsym glActiveProgramEXT: not found
+lx: dlsym _glActiveProgramEXT: not found
+lx: dlsym glCreateShaderProgramEXT: not found
+lx: eglGetProcAddress glCreateShaderProgramEXT: not on iPhone
+lx: dlsym glCreateShaderProgramEXT: not found
+lx: dlsym _glCreateShaderProgramEXT: not found
+lx: dlsym glActiveShaderProgramEXT: not found
+lx: eglGetProcAddress glActiveShaderProgramEXT: not on iPhone
+lx: dlsym glActiveShaderProgramEXT: not found
+lx: dlsym _glActiveShaderProgramEXT: not found
+lx: dlsym glBindProgramPipelineEXT: not found
+lx: eglGetProcAddress glBindProgramPipelineEXT: not on iPhone
+lx: dlsym glBindProgramPipelineEXT: not found
+lx: dlsym _glBindProgramPipelineEXT: not found
+lx: dlsym glCreateShaderProgramvEXT: not found
+lx: eglGetProcAddress glCreateShaderProgramvEXT: not on iPhone
+lx: dlsym glCreateShaderProgramvEXT: not found
+lx: dlsym _glCreateShaderProgramvEXT: not found
+lx: dlsym glDeleteProgramPipelinesEXT: not found
+lx: eglGetProcAddress glDeleteProgramPipelinesEXT: not on iPhone
+lx: dlsym glDeleteProgramPipelinesEXT: not found
+lx: dlsym _glDeleteProgramPipelinesEXT: not found
+lx: dlsym glGenProgramPipelinesEXT: not found
+lx: eglGetProcAddress glGenProgramPipelinesEXT: not on iPhone
+lx: dlsym glGenProgramPipelinesEXT: not found
+lx: dlsym _glGenProgramPipelinesEXT: not found
+lx: eglGetProcAddress glGetProgramPipelineInfoLogEXT: not on iPhone
+lx: eglGetProcAddress glGetProgramPipelineivEXT: not on iPhone
+lx: eglGetProcAddress glIsProgramPipelineEXT: not on iPhone
+lx: eglGetProcAddress glProgramParameteriEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform1fEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform1fvEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform1iEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform1ivEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform2fEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform2fvEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform2iEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform2ivEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform3fEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform3fvEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform3iEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform3ivEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform4fEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform4fvEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform4iEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform4ivEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniformMatrix2fvEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniformMatrix3fvEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniformMatrix4fvEXT: not on iPhone
+lx: eglGetProcAddress glUseProgramStagesEXT: not on iPhone
+lx: eglGetProcAddress glValidateProgramPipelineEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform1uiEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform2uiEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform3uiEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform4uiEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform1uivEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform2uivEXT: not on iPhone
+lx: eglGetProcAddress glProgramUniform3uivEXT: not on iPhone
+bench: first frame, 1170x2289
+lx: a condition wait has lasted 10 s (thread 3949 "SDLThread")
+lx:   from liblove.so+0x5bb1e0 (SDL_CondWait+0xc)
+lx:   from liblove.so+0x31c940 (luaopen_love_thread+0x604)
+lx:   from liblove.so+0x31fd90 (_ZN4love5video19luaopen_videostreamEP9lua_State+0x1ab8)
+lx:   from liblove.so+0x31c6c4 (luaopen_love_thread+0x388)
+lx:   from liblove.so+0x31c694 (luaopen_love_thread+0x358)
+lx:   from liblove.so+0x5bacbc (SDL_RunThread+0x2c)
+lx:   from liblove.so+0x5bb6ec (SDL_SYS_CreateThread+0xb8)
+lx:   from liblove.so+0x5bb6d0 (SDL_SYS_CreateThread+0x9c)
+I/lx-jni: native first called: onNativeTouch(IIIFFF)V
+native frames: 1501 in SDLSurface 1170x2289, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 15000` -> ok
+- `shot 01-later` -> saved 01-later.png
+- `tapxy 50% 50%` -> ok
+- `wait 5000` -> ok
+- `shot 02-after-tap` -> saved 02-after-tap.png
+- `wait 10000` -> ok
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 1501 in SDLSurface 1170x2289, 64 or more colours on screen
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 6 views measured
+- one-view relayout: 0.03 ms, 6 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start org.love2d.android density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/GameActivity: started
+D/GameActivity: new gamePath: 
+V/SDL: Device: iphone
+V/SDL: Model: iPhone
+V/SDL: onCreate()
+V/SDL: onStart()
+V/SDL: onResume()
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/SDL: onConfigurationChanged()
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/SDL: surfaceCreated()
+V/SDL: surfaceChanged()
+V/SDL: Window size: 2289x1170
+V/SDL: Device size: 2289x1170
+V/SDL: Running main function SDL_main from library liblove.so
+D/GameActivity: called getGamePath(), game path = 
+D/GameActivity: fallback to lovegame folder
+D/GameActivity: lovegame directory: 
+V/SDL: onWindowFocusChanged(): true
+V/SDL: setOrientation() requestedOrientation=10 width=800 height=600 resizable=true hint=
+V/SDL: surfaceChanged()
+V/SDL: Window size: 1170x2289
+V/SDL: Device size: 1170x2289
+V/SDL: onConfigurationChanged()
+V/SDL: setOrientation() requestedOrientation=10 width=800 height=600 resizable=true hint=
+```
+
