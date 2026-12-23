@@ -1,0 +1,121 @@
+--- the app's last log lines before the hang
+lx:   from libUnreal.so+0x30ec348
+lx:   from libUnreal.so+0x2ec8990
+lx:   from libUnreal.so+0x2ec8944
+lx: thread 4403 "Thread-2" is at ? in libc.so.6
+lx:   from libUnreal.so+0x378b8d4
+lx:   from libUnreal.so+0x3ab21f0
+lx:   from libUnreal.so+0x3abdf28
+lx:   from libUnreal.so+0x3b38454
+lx:   from libUnreal.so+0x3b49428
+lx:   from libUnreal.so+0x3bce888
+lx:   from libUnreal.so+0x3c9181c
+lx:   from libUnreal.so+0x3ccdc9c
+lx:   from libUnreal.so+0x3d72edc
+lx:   from libUnreal.so+0x3dba62c
+lx:   from libUnreal.so+0x4212bd4
+lx:   from libUnreal.so+0x42a5e18
+lx:   from libUnreal.so+0x4376f14
+lx:   from libUnreal.so+0x4379aa4
+lx:   from libUnreal.so+0x43b57c8
+lx:   from libUnreal.so+0x43ca1d8
+lx:   from libUnreal.so+0x43ea3b0
+lx:   from libUnreal.so+0x445d5cc
+lx:   from libUnreal.so+0x445f844
+lx:   from libUnreal.so+0x49b0e5c
+lx:   from libUnreal.so+0x4bb9af4
+lx:   from libUnreal.so+0x509b114
+lx:   from libUnreal.so+0x50a0edc
+lx:   from libUnreal.so+0x561eda4
+lx:   from libUnreal.so+0x56231ac
+lx:   from libUnreal.so+0x5625244
+lx:   from libUnreal.so+0x56565fc
+lx:   from libUnreal.so+0x56629f8
+lx:   from libUnreal.so+0x5793d74
+lx:   from libUnreal.so+0x5797b18
+lx:   from libUnreal.so+0x57af158
+lx:   from libUnreal.so+0x57c9900
+lx:   from libUnreal.so+0x57cead8
+native frames: 0 in SurfaceView 0x0, 0 colours on screen
+SUMMARY: FAIL
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 40000` -> ok
+- `shot 01` -> saved 01.png
+- `wait 60000` -> ok
+- `shot 02` -> saved 02.png
+- `tapxy 50% 50%` -> FAIL (nothing handles a tap there)
+
+## The app's native code
+native frames: 0 in SurfaceView 0x0, 0 colours on screen
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 21 views measured
+- one-view relayout: 0.04 ms, 8 views measured
+
+## Notes (system actions)
+- GL context ES 2
+- GL surface released after 0 frames
+
+## Log (last 200 lines)
+```
+droid: start com.vagabondtours.cardgame density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+V/UE: [NetworkChangedManager] Network Available: 100
+V/UE: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+V/UE: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+V/UE: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+V/UE: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@37271612
+droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+D/UE: [GameActivity] Found ProjectName = CardGame
+D/UE: [GameActivity] Found AppType = 
+D/UE: [GameActivity] UI hiding set to true
+D/UE: [GameActivity] BuildConfiguration set to Development
+D/UE: [GameActivity] UseExternalFilesDir set to true
+D/UE: [GameActivity] SupportsVulkan set to true
+D/UE: [GameActivity] Using APK commandline
+D/UE: [GameActivity] Parsing commandline: -project="../../../CardGame/CardGame.uproject"
+W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+D/PermissionHelper: checkPermission: android.permission.CHANGE_WIFI_MULTICAST_STATE has granted
+headless: GL context ES 2
+D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@37271612
+D/UE: [GameActivity] Target SDK is 34.  This may cause issues if permissions are denied by the user.
+E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+D/PermissionHelper: checkPermission: android.permission.WRITE_EXTERNAL_STORAGE has granted
+D/UE: [GameActivity] Vulkan version: 1.2.0
+D/UE: [GameActivity] Vulkan level: 1
+D/UE: [GameActivity] Found DepthBufferPreference = 0
+D/UE: [GameActivity] Found PropagateAlpha = 0
+D/UE: [GameActivity] Found bPackageDataInsideApk = 1
+D/UE: [GameActivity] Found bHasOBBFiles = 1
+D/UE: [GameActivity] Found bVerifyOBBOnStartUp = false
+D/UE: [GameActivity] RoundedEdgeSafeZone set to None
+D/UE: [GameActivity] PublicLogFiles set to false
+D/UE: [GameActivity] AllowIMU set to false
+D/UE: [GameActivity] --- memstats: 
+memstat: Used memory:  (updated): 100000
+memstat: VmSize:	57193868 kB
+memstat: VmHWM:	  511624 kB
+memstat: VmRSS:	  407012 kB
+memstat: VmData:	51403736 kB
+memstat: VmSwap:	       0 kB
+
+headless: GL surface released after 0 frames
+D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+D/UE: [GameActivity] $$$ configrules: run config rules
+D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+D/UE: [GameActivity] configrulesversion: no data
+D/UE: [GameActivity] configrulesversion: no data
+D/UE: [GameActivity] configrulesversion: no data
+D/UE: [GameActivity] $$$ configrules: start parsing
+D/UE: [GameActivity] $$$ configrules: run completed
+D/UE: [GameActivity] $$$ configrules: apply config rules
+D/UE: [GameActivity]
