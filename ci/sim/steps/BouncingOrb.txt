@@ -1,9 +1,18 @@
-# BouncingOrb (Unity il2cpp, GitHub release): first look on the Simulator (Dec 22).
+# The Bouncing Orb (Unity il2cpp, landscape). Dec 23 run 33: the menu draws (title, rules, an orange Play button about
+# 50% across and 71% down in the app's area). Press Play; the game says phones get on-screen buttons, so tap the
+# lower corners (roll) and the lower right (jump) and look.
+landscape
 area app
 wait 20
 shot 0-start
-wait 20
-shot 1-later
-tap 50% 50%
-wait 8
-shot 2-after-tap
+tap 50% 71%
+wait 6
+shot 1-after-play
+tap 90% 85%
+wait 2
+tap 90% 85%
+wait 2
+shot 2-playing
+tap 10% 85%
+wait 4
+shot 3-later
