@@ -1,5 +1,6 @@
 name: natives-fast
 # Several apps with native code (games, engines, Flutter) through the Android-lite route, built without a Mac.
+# bench NAME (arm64 Linux): the app's own native code runs for real, a few minutes in (natives-bench.yml).
 # build NAME (Linux, one job per app, side by side): decode, convert resources, recover the Java, headless run, then the
 #   Simulator app and the unsigned IPA with ci/nomac's tools (16 GB machines, so big Unity and Unreal games fit).
 # checks (Linux, small): asks for Macs while the apps are still building, on several kinds of Mac at once, and asks
@@ -15,6 +16,8 @@ on:
       runner: { default: "", description: "kinds of Mac to ask for, in turn, separated by spaces (blank: macos-26 xcode-27 macos-15)" }
       macs: { default: "3", description: "how many Macs to use at once at most" }
       ipa: { default: "true", description: "also build each unsigned IPA" }
+      bench: { default: "true", description: "also run each app's own native code on Linux first (natives-bench: a few minutes, results on r-bench-NAME)" }
+      health: { default: "true", description: "the phone check in the apps: take a screenshot while playing and it shows heat, battery, frames and touch delay" }
       group: { default: "", description: "a name of your own keeps this run apart from other chats' runs (blank: one shared group, a new run cancels the older)" }
 permissions:
   contents: write
@@ -39,6 +42,13 @@ jobs:
           print("apps=" + json.dumps(out)); print("names=" + " ".join(a["name"] for a in out))
           PY
           cat "$GITHUB_OUTPUT"
+
+  bench:
+    needs: plan
+    if: ${{ inputs.bench != 'false' }}
+    permissions: { contents: write }
+    uses: ./.github/workflows/natives-bench.yml
+    with: { apps: "${{ inputs.apps }}" }
 
   build:
     name: build ${{ matrix.app.name }}
@@ -137,7 +147,7 @@ jobs:
             rvm-lx-${{ matrix.app.name }}-
             rvm-lx-
       - name: Simulator app (the IPA build carries on in the background)
-        env: { NOIPA: "${{ inputs.ipa == 'false' && '1' || '' }}" }
+        env: { NOIPA: "${{ inputs.ipa == 'false' && '1' || '' }}", HEALTH: "${{ inputs.health != 'false' && '1' || '' }}" }
         run: |
           T0=$(date +%s); rm -f out/sim-build.done
           # (set +e: the step's shell stops at the first failure, and a failed build must still say it ended)

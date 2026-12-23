@@ -9,6 +9,10 @@ on:
     inputs:
       apps: { default: "", description: "one app per line, or separated by ';': NAME URL (as natives-batch takes them), then settings for its native code if any: | LX_GPU=Mali-G715, BENCH_VULKAN=0; blank: the test games of ci/natives/games.txt" }
       steps: { default: "", description: "bench steps for all apps, separated by ';' (blank: from ci/droid/steps/NAME.txt or ci/sim/steps/NAME.txt)" }
+  workflow_call:   # natives-fast runs it beside its builds
+    inputs:
+      apps: { type: string, default: "" }
+      steps: { type: string, default: "" }
 permissions:
   contents: write
 env:

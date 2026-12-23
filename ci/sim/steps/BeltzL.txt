@@ -1,0 +1,16 @@
+# Beltz (Unity 2022 il2cpp, Swappy frame pacing, portrait). Dec 22 run 32: the menu draws (BELTZ, a round play
+# button at about 59% down in the app's area). Now: press play (twice, in case the test tool refuses the first).
+area app
+wait 20
+shot 0-start
+tap 50% 59%
+wait 3
+tap 50% 59%
+wait 6
+shot 1-after-play
+tap 50% 50%
+wait 3
+shot 2-playing
+wait 8
+shot 3-later
+health
