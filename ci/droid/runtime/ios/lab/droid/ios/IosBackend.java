@@ -25,8 +25,14 @@ public final class IosBackend implements Backend {
         density = (float) UIScreen.getMainScreen().getScale();
         bundle = new File(Ext.appBundle(), "droid");   // an extension reads the app's own files
         data = Ext.dataDir();
-        IosPerf.start();
+        IosPerf.start(); heat();
+        NSNotificationCenter.getDefaultCenter().addObserver(new NSString("NSProcessInfoThermalStateDidChangeNotification"), null, NSOperationQueue.getMainQueue(), new org.robovm.objc.block.VoidBlock1<NSNotification>() { public void invoke(NSNotification n) { heat(); } });
         if (!keyboard) org.robovm.apple.foundation.NSOperationQueue.getMainQueue().addOperation(new Runnable() { public void run() { Health.start(IosBackend.this); } });   // test builds only (droid/lab-health.txt)
+    }
+    /** how hot the iPhone is, for games that turn their quality down by it (android.os.PowerManager) */
+    static void heat() {
+        try { NSProcessInfoThermalState t = NSProcessInfo.getSharedProcessInfo().getThermalState(); int v = t == null ? 0 : (int) t.value(); android.os.PowerManager.lab$thermal(v <= 1 ? v : v + 1); }
+        catch (Throwable e) { /* stays at none */ }
     }
     static void trimImages() { IMAGES.clear(); }
     /** a keyboard extension: iOS makes a new view controller each time the keyboard comes back; the running app moves into it */

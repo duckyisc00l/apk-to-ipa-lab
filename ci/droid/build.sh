@@ -116,7 +116,7 @@ prep() {
   rm -rf "$W/dec"; java -jar $AT d -s -f -o "$W/dec" "$APK" 2>&1 | grep -v "^Picked up" | tail -3
   lap apktool; AJ=$(android_jar); say "android.jar: ${AJ:-none}"
   python3 "$HERE/res.py" "$W/dec" "$W/bundle" ${AJ:+--android-jar "$AJ"} | tee "$W/res.json.txt" | head -12
-  mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$W/bundle/fonts/"
+  mkdir -p "$W/bundle/fonts"; cp "$HERE/runtime/fonts/"*.ttf "$HERE/runtime/fonts/fonts.xml" "$W/bundle/fonts/"
   # the converter's offline setting (OFFLINE=1): the app runs as a phone in airplane mode (runtime: lab.droid.Offline)
   rm -f "$W/bundle/lab-offline.txt"
   case "${OFFLINE:-}" in 1|true|on|yes) echo "on" > "$W/bundle/lab-offline.txt"; say "offline: on (no network, as in airplane mode; licence and sign-in checks still fail as they would offline)";; esac
@@ -313,6 +313,7 @@ headless() {
   if [ "$(uname)-$(uname -m)" = Linux-aarch64 ] && ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
     if "$ROOT/ci/natives/bench/build.sh" "$W/bench" > "$OUT/bench-build.log" 2>&1; then
       mkdir -p "$W/bb"; ln -sfn "$W/bundle" "$W/bb/droid"; cp "$HERE/runtime/fonts/"*.ttf "$W/bb/"
+      if sh "$ROOT/ci/natives/lx/wants-vulkan.sh" "$W/dec/lib/arm64-v8a/"*.so; then echo "Vulkan 1.2 on MoltenVK" > "$W/bundle/lab-vulkan.txt"; else rm -f "$W/bundle/lab-vulkan.txt"; export BENCH_VULKAN=0; fi
       export BENCH_BUNDLE="$W/bb"; NBP="$W/bench/libbenchtls.so"; NB="-Dlab.bench.so=$W/bench/libbench.so -Dlab.bench.libs=$W/dec/lib/arm64-v8a -Djava.system.class.loader=lab.droid.headless.BenchLoader -Djava.library.path=$W/bench/jl"
       # System.loadLibrary called through reflection (Unity's C#) looks here: an empty library by each name, since the real ones run already
       rm -rf "$W/bench/jl"; mkdir -p "$W/bench/jl"; echo > "$W/bench/none.c"; gcc -shared -o "$W/bench/none.so" "$W/bench/none.c" && for l in "$W/dec/lib/arm64-v8a/"*.so; do cp "$W/bench/none.so" "$W/bench/jl/$(basename "$l")"; done

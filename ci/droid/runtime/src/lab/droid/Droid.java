@@ -99,6 +99,7 @@ public final class Droid {
     /** the app without a screen of its own yet: its Application, providers and extensions, and the empty screen. The
      *  iPhone app then starts the launcher activity; a keyboard or share extension starts its own component (lab.droid.Ime). */
     public static void boot(Backend b) {
+        System.setProperty("lab.fonts", new java.io.File(b.bundleDir(), "fonts").getPath());   // /system/fonts for Java code (ci/droid/rtadd/libcore/io)
         be = b;
         if (b.isMainThread()) android.os.Looper.lab$main(Thread.currentThread());
         // as on Android, a thread's context class loader is the app's PathClassLoader (threads made later inherit it):

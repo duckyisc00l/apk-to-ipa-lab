@@ -21,11 +21,8 @@ if [ "$PRE" = 0 ]; then
 fi
 # Vulkan (Unreal 5, Godot 4, Unity's Vulkan builds): when a library names libvulkan or Vulkan's loader entry, MoltenVK
 # (Vulkan over Metal, Apache-2.0, Khronos's release) is linked in and shim/lx_vulkan.c hands it Vulkan's calls
-# For now only for the engines that need it (Unreal 5 has no OpenGL ES 3.0 path; Godot 4); Unity keeps its OpenGL ES
-# renderer, which runs, until Vulkan on MoltenVK is proven. LX_VULKAN=1 turns it on for any app, LX_VULKAN=0 off.
-VKENG=""; for so in "$@"; do case "$(basename "$so")" in libUnreal.so|libUE4.so|libgodot_android.so) VKENG=1;; esac; done
-[ "${LX_VULKAN:-}" = 1 ] && VKENG=1; [ "${LX_VULKAN:-}" = 0 ] && VKENG=""
-VK=""; if [ -z "${LX_ASSEMBLE_ONLY:-}" ] && [ -n "$VKENG" ] && grep -lqa -e 'libvulkan.so' -e 'vkGetInstanceProcAddr' "$@" 2>/dev/null; then
+# (which apps: wants-vulkan.sh)
+VK=""; if [ -z "${LX_ASSEMBLE_ONLY:-}" ] && sh "$HERE/wants-vulkan.sh" "$@"; then
   MVK="${LX_MOLTENVK:-$HOME/.cache/lx-moltenvk}"
   if [ ! -d "$MVK/MoltenVK" ]; then
     # MoltenVK-all.tar has the iPhone and the Simulator libraries (the -ios one had no Simulator library, Dec 22)

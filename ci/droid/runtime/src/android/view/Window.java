@@ -331,6 +331,13 @@ public class Window {
     public void setBackgroundDrawableResource(int resId) { mBgByApp = true; mDecor.setBackground(resId == 0 ? null : mContext.getResources().getDrawable(resId)); }
     public void setLocalFocus(boolean has, boolean inTouch) {}
     public void takeKeyEvents(boolean get) {}
+    /** the window's own surface for native code (Android's NativeActivity); null gives it back. The runtime's NativeActivity
+     *  has a SurfaceView instead, and Unreal calls this with null before it adds its own */
+    public void takeSurface(SurfaceHolder.Callback2 cb) {
+        if (cb == null) return;
+        SurfaceView v = new SurfaceView(mContext); v.getHolder().addCallback(cb); setContentView(v);
+    }
+    public void takeInputQueue(InputQueue.Callback cb) {}
     public void setAllowEnterTransitionOverlap(boolean a) {}
     public void setAllowReturnTransitionOverlap(boolean a) {}
     public void setSharedElementsUseOverlay(boolean s) {}

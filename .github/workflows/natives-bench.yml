@@ -59,6 +59,8 @@ jobs:
         run: |
           (sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 libvulkan-dev) > /dev/null 2>&1
           pip install --quiet --break-system-packages cairosvg pillow || true
+          # Android's system fonts, for code that reads them by path
+          sudo mkdir -p /system/etc /system/fonts && sudo cp ci/droid/runtime/fonts/*.ttf /system/fonts/ && sudo cp ci/droid/runtime/fonts/fonts.xml /system/etc/
       - name: Decode, convert resources, recover the Java
         env: { PREP_BENCH: "1" }
         run: ci/droid/build.sh in/app.apk "$NAME" out prep

@@ -309,7 +309,7 @@ public class PackageManager {
     }
     public boolean hasSystemFeature(String name, int version) {
         if (name.equals("android.hardware.vulkan.version")) return lab$vulkan() && version <= 0x402000;
-        if (name.equals("android.hardware.vulkan.level") || name.equals("android.hardware.vulkan.compute")) return lab$vulkan() && version <= 0;
+        if (name.equals("android.hardware.vulkan.level") || name.equals("android.hardware.vulkan.compute")) return lab$vulkan() && version <= (name.endsWith("level") ? 1 : 0);   // Apple's GPUs have all of level 1
         return hasSystemFeature(name);
     }
     /** Vulkan 1.2 on MoltenVK, when the converter linked it in because the app's native code uses Vulkan (lab-vulkan.txt) */
@@ -324,7 +324,7 @@ public class PackageManager {
             FEATURE_MICROPHONE, FEATURE_WIFI, FEATURE_BLUETOOTH, "android.hardware.screen.portrait" };
         if (lab$vulkan()) {
             FeatureInfo[] vk = new FeatureInfo[3]; String[] vn = { "android.hardware.vulkan.version", "android.hardware.vulkan.level", "android.hardware.vulkan.compute" };
-            int[] vv = { 0x402000, 0, 0 };
+            int[] vv = { 0x402000, 1, 0 };
             for (int i = 0; i < 3; i++) { vk[i] = new FeatureInfo(); vk[i].name = vn[i]; vk[i].version = vv[i]; }
             FeatureInfo[] base = lab$features(names);
             FeatureInfo[] all = new FeatureInfo[base.length + 3];

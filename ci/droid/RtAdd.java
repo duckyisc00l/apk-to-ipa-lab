@@ -8,6 +8,7 @@ import org.objectweb.asm.*;
  * (../libgdx/compat), but native code looks members up by name, in the class itself. This adds them there: for a
  * compiled helper DIR/java/util/LabLocale.class, each of its public static methods is added to java/util/Locale (one
  * whose first parameter is a Locale as an instance method), unless Locale has it already; the helper goes in beside it.
+ * A helper method named open$over takes the place of the class's own open.
  *
  *   java -cp ASM:. RtAdd robovm-rt.jar DIR     (rewrites the jar in place, keeping its date; a second run is harmless)
  */
@@ -43,13 +44,17 @@ public class RtAdd {
     static byte[] patch(byte[] in, final String cls, final List<String[]> want, final int[] k) {
         ClassReader r = new ClassReader(in); ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS); final Set<String> have = new HashSet<String>();
         r.accept(new ClassVisitor(Opcodes.ASM9, w) {
-            @Override public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) { have.add(n + d); return super.visitMethod(acc, n, d, s, ex); }
+            @Override public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
+                for (String[] m : want) if (m[0].equals(n + "$over") && added(m).equals(d)) return null;   // replaced below
+                have.add(n + d); return super.visitMethod(acc, n, d, s, ex); }
+            private String added(String[] m) { Type[] p = Type.getArgumentTypes(m[1]); return p.length > 0 && p[0].getSort() == Type.OBJECT && p[0].getInternalName().equals(cls) ? Type.getMethodDescriptor(Type.getReturnType(m[1]), Arrays.copyOfRange(p, 1, p.length)) : m[1]; }
             @Override public void visitEnd() {
                 for (String[] m : want) {
                     Type[] p = Type.getArgumentTypes(m[1]); boolean inst = p.length > 0 && p[0].getSort() == Type.OBJECT && p[0].getInternalName().equals(cls);
                     String d = inst ? Type.getMethodDescriptor(Type.getReturnType(m[1]), Arrays.copyOfRange(p, 1, p.length)) : m[1];
-                    if (!have.add(m[0] + d)) continue;
-                    MethodVisitor v = super.visitMethod(Opcodes.ACC_PUBLIC | (inst ? 0 : Opcodes.ACC_STATIC), m[0], d, null, null); v.visitCode(); int at = 0;
+                    String name = m[0].endsWith("$over") ? m[0].substring(0, m[0].length() - 5) : m[0];
+                    if (!have.add(name + d)) continue;
+                    MethodVisitor v = super.visitMethod(Opcodes.ACC_PUBLIC | (inst ? 0 : Opcodes.ACC_STATIC), name, d, null, null); v.visitCode(); int at = 0;
                     for (Type q : p) { v.visitVarInsn(q.getOpcode(Opcodes.ILOAD), at); at += q.getSize(); }
                     v.visitMethodInsn(Opcodes.INVOKESTATIC, m[2], m[0], m[1], false); v.visitInsn(Type.getReturnType(m[1]).getOpcode(Opcodes.IRETURN)); v.visitMaxs(0, 0); v.visitEnd(); k[0]++;
                 }
