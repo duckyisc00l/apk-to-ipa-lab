@@ -34,6 +34,7 @@ static void efd_set(int r, int w) {
   pthread_mutex_unlock(&fd_mu);
 }
 static int efd_w(int r) { return r >= 0 && r < nefds ? efds[r].w - 1 : -1; }
+int lx_efd_w(int r) { return efd_w(r); }   // lx_libc: a plain write() to an eventfd goes to its pipe's writing end
 LXS(int, eventfd, unsigned init, int flags) {
   int p[2]; if (lx_pipe(p, flags)) return -1;
   efd_set(p[0], p[1]);

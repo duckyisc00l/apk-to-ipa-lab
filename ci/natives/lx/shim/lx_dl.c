@@ -46,6 +46,7 @@ void *lx_sym(const char *lib, const char *n) {   // for the app side (RoboVM): f
 // LX_TRACE_DL=1 (a steps file's "# env:" line): every dlopen and the first 400 dlsym calls with what they answered
 static int dl_trace(void) { static int t = -1; if (t < 0) t = getenv("LX_TRACE_DL") != NULL; return t; }
 static void *dlopen_(const char *name);
+static char vk_handle;   // what dlopen("libvulkan.so") hands back
 LXS(void *, dlopen, const char *name, int flags) {
   void *h = dlopen_(name);
   if (dl_trace()) fprintf(stderr, "lx: dlopen(%s, 0x%x) -> %p\n", name ? name : "NULL", flags, h);
@@ -62,6 +63,9 @@ static void *dlopen_(const char *name) {
   static const char *sys[] = { "libc.so", "libm.so", "libdl.so", "liblog.so", "libandroid.so", "libGLESv2.so", "libGLESv3.so",
                                "libEGL.so", "libOpenSLES.so", "libaaudio.so", "libvulkan.so", "libz.so", "libjnigraphics.so", "libstdc++.so",
                                "libnativewindow.so", "libmediandk.so", "libcamera2ndk.so", "libsync.so", "libGLESv1_CM.so" };
+  // libvulkan.so gets a handle of its own: dlsym on it gives the Vulkan bridge, not a same-named function inside one of
+  // the app's libraries (Unreal 5 found a copy in another of its libraries first and reported no Vulkan driver, Dec 22)
+  if (!strcmp(b, "libvulkan.so") || !strcmp(b, "libvulkan.so.1")) return (void *)&vk_handle;
   for (size_t i = 0; i < sizeof sys / sizeof *sys; i++) if (!strcmp(b, sys[i])) return (void *)&__lx_libs;
   static int said; if (said++ < 12) fprintf(stderr, "lx: dlopen %s: not a translated library\n", name);
   dl_err = "library not translated into this app"; return NULL;
@@ -69,6 +73,13 @@ static void *dlopen_(const char *name) {
 LXS(void *, android_dlopen_ext, const char *name, int flags, const void *info) { (void)info; return lxs_dlopen(name, flags); }
 LXS(void *, dlsym, void *h, const char *n) {
   void *p = NULL;
+  if (h == (void *)&vk_handle) {
+    void *lx_vk_sym(const char *);
+    p = lx_shim_sym(n); if (!p) p = lx_vk_sym(n);
+    if (dl_trace()) fprintf(stderr, "lx: dlsym(libvulkan.so, %s) -> %p\n", n ? n : "?", p);
+    if (!p) dl_err = "symbol not found";
+    return p;
+  }
   if (h && h != (void *)&__lx_libs && h != (void *)-1L) p = lib_sym(h, n);
   else { for (long i = 0; i < __lx_libs.n && !p; i++) p = lib_sym(__lx_libs.lib[i], n); }
   if (!p) p = lx_shim_sym(n);

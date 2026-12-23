@@ -172,6 +172,10 @@ import sys, zipfile, os
 jar = sys.argv[1]; drop = ("com/google/androidgamesdk/SwappyDisplayManager",)
 with zipfile.ZipFile(jar) as z: names = z.namelist()
 gone = [n for n in names if n.endswith(".class") and n.split("$")[0].removesuffix(".class") in drop]
+# only an emptied shell: a copy that still has Swappy's natives is the real helper (Unity 2020 and 2021 carry it whole)
+with zipfile.ZipFile(jar) as z:
+    whole = any(z.read(n).find(k) >= 0 for n in gone if "$" not in n for k in (b"nSetSupportedRefresh", b"nOnRefresh"))
+if whole: gone = []
 if gone:
     tmp = jar + ".tmp"
     with zipfile.ZipFile(jar) as a, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as b:
