@@ -140,7 +140,8 @@ jobs:
         env: { NOIPA: "${{ inputs.ipa == 'false' && '1' || '' }}" }
         run: |
           T0=$(date +%s); rm -f out/sim-build.done
-          (nohup ci/droid/build.sh "" "$NAME" out ios > /tmp/ios-build.log 2>&1; echo $? > /tmp/ios-build.rc) &
+          # (set +e: the step's shell stops at the first failure, and a failed build must still say it ended)
+          (set +e; nohup ci/droid/build.sh "" "$NAME" out ios > /tmp/ios-build.log 2>&1; echo $? > /tmp/ios-build.rc) &
           while [ ! -f out/sim-build.done ] && [ ! -f /tmp/ios-build.rc ]; do sleep 2; done
           cat /tmp/ios-build.log
           [ -f "out/sim-app/$NAME.app/$NAME" ] || { echo "no Simulator app"; grep -vE "phantom class|^\[DEBUG" out/robovm-sim.log | tail -40 | cut -c1-400; exit 1; }
@@ -153,7 +154,7 @@ jobs:
       - name: The IPA
         if: ${{ inputs.ipa != 'false' }}
         run: |
-          i=0; while [ ! -f /tmp/ios-build.rc ]; do sleep 3; i=$((i+1))
+          i=0; while [ ! -f /tmp/ios-build.rc ] && pgrep -f droid/build.sh > /dev/null; do sleep 3; i=$((i+1))
             [ $((i % 60)) = 0 ] && { echo "$(date -u +%T) still building: $(ps -eo etime,pcpu,rss,args --sort=-pcpu | sed -n 2p | cut -c1-160)"; tail -1 out/robovm-progress-ipa.txt 2>/dev/null; } || true; done
           grep -A999 -E '^Simulator build:' /tmp/ios-build.log | tail -n +2 | tee -a "$GITHUB_STEP_SUMMARY"
           ls out/ipa/*.ipa || { tail -40 out/robovm-ipa.log; exit 1; }

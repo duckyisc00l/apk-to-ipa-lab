@@ -289,6 +289,5 @@ void *pthread_get_stackaddr_np(pthread_t t) { size_t n; char *b = stack_(t, &n);
 size_t pthread_get_stacksize_np(pthread_t t) { size_t n; stack_(t, &n); return n; }
 int lx_sig_in(int s) { return s; }
 void lx_backtrace(const char *why) { char n[17] = ""; prctl(PR_GET_NAME, n, 0, 0, 0); fprintf(stderr, "lx: %s (thread %d \"%s\")\n", why ? why : "", gettid(), n); bench_backtrace(__builtin_frame_address(0), NULL, ""); }
-void *lx_vk_sym(const char *n) { (void)n; return NULL; }
 F(int, clock_gettime, int c, struct timespec *t) { return clock_gettime(c, t); }
 F(ssize_t, recvfrom, int s, void *b, size_t n, int f, void *a, void *l) { return recvfrom(s, b, n, f, a, l); }

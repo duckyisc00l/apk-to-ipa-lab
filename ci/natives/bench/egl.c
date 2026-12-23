@@ -13,7 +13,7 @@
 #include "../lx/shim/lx_shim.h"
 #define V __attribute__((visibility("default")))
 #define F(ret, name, ...) V ret lxs_##name(__VA_ARGS__)
-void *lx_shim_sym(const char *n);
+void *lx_shim_sym(const char *n); const char *lx_gpu_name(void);
 extern const char *const bench_gl_names[]; extern const long bench_gl_count;   // gl.txt, made by build.sh
 
 // ---------- windows ----------
@@ -31,6 +31,7 @@ static void show(struct lx_window *w, const uint8_t *rgba, int W, int H, int fli
     for (int x = 0; x < W; x++, s += 4) d[x] = 0xff000000u | (uint32_t)s[0] << 16 | (uint32_t)s[1] << 8 | s[2]; }
   if (!w->frames++) fprintf(stderr, "bench: first frame, %dx%d\n", W, H);
   pthread_mutex_unlock(&wm); }
+void bench_show(struct lx_window *w, const uint8_t *rgba, int W, int H, int flip) { show(w, rgba, W, H, flip); }   // vulkan.c
 struct wenv { void **table; void *real; };
 F(struct lx_window *, ANativeWindow_fromSurface, struct wenv *env, void *surface) {
   if (!surface) return NULL; void *real = env->real; void **t = *(void ***)real;
@@ -45,6 +46,8 @@ F(void, ANativeWindow_acquire, struct lx_window *w) { if (w) __atomic_add_fetch(
 F(void, ANativeWindow_release, struct lx_window *w) { if (w && w->refs > 0) __atomic_sub_fetch(&w->refs, 1, __ATOMIC_SEQ_CST); }
 F(int, ANativeWindow_getWidth, struct lx_window *w) { return w->w ? w->w : w->lw; }
 F(int, ANativeWindow_getHeight, struct lx_window *w) { return w->h ? w->h : w->lh; }
+void bench_window_size(struct lx_window *w, int *W, int *H) { *W = lxs_ANativeWindow_getWidth(w); *H = lxs_ANativeWindow_getHeight(w); }
+void *lx_window_layer(void *w) { return w; }   // the Metal layer lx_vulkan.c asks for: here the window itself
 F(int, ANativeWindow_getFormat, struct lx_window *w) { return w->fmt; }
 F(int, ANativeWindow_setBuffersGeometry, struct lx_window *w, int a, int b, int f) { w->w = a; w->h = b; if (f) w->fmt = f; return 0; }
 F(int, ANativeWindow_setBuffersTransform, struct lx_window *w, int t) { (void)w; (void)t; return 0; }
@@ -65,6 +68,7 @@ static void open_(void) {
   if (!LE || !LG) fprintf(stderr, "bench: no Mesa GL here (%s): nothing is drawn\n", dlerror());
   if (LE) getproc = (P (*)(const char *))dlsym(LE, "eglGetProcAddress"); }
 static P real_(const char *n) { pthread_once(&once, open_); P p = NULL; if (n[0] == 'g' && LG) p = dlsym(LG, n); if (!p && LE) p = dlsym(LE, n); if (!p && getproc) p = getproc(n); return p; }
+void *bench_real(const char *n) { return real_(n); }   // vulkan.c
 #define R(ret, name, ...) static ret (*r_)(__VA_ARGS__); if (!r_) r_ = (ret (*)(__VA_ARGS__))real_(#name)
 static int name_cmp(const void *a, const void *b) { return strcmp((const char *)a, *(const char *const *)b); }
 void *bench_gl(const char *n) {
@@ -127,7 +131,7 @@ static void ext_init(void) { R(const char *, glGetString, unsigned); const char 
 F(const unsigned char *, glGetStringi, unsigned n, unsigned i) { if (n == 0x1F03) { pthread_once(&exto, ext_init); return i < (unsigned)extn ? (const unsigned char *)extv[i] : NULL; } R(const unsigned char *, glGetStringi, unsigned, unsigned); return r_ ? r_(n, i) : NULL; }
 F(const unsigned char *, glGetString, unsigned n) { if (n == 0x1F03) { pthread_once(&exto, ext_init); return (const unsigned char *)exts; } R(const unsigned char *, glGetString, unsigned);
   if (n == 0x1F02) return (const unsigned char *)"OpenGL ES 3.0 Apple (test bench)"; if (n == 0x8B8C) return (const unsigned char *)"OpenGL ES GLSL ES 3.00";
-  if (n == 0x1F00) return (const unsigned char *)"Apple Inc."; if (n == 0x1F01) return (const unsigned char *)"Apple GPU (test bench)"; return r_ ? r_(n) : NULL; }
+  if (n == 0x1F00) return (const unsigned char *)"Apple Inc."; if (n == 0x1F01) { const char *g = lx_gpu_name(); return (const unsigned char *)(g ? g : "Apple GPU (test bench)"); } return r_ ? r_(n) : NULL; }
 F(void, glGetIntegerv, unsigned n, int *v) { R(void, glGetIntegerv, unsigned, int *); if (r_) r_(n, v); if (n == 0x821B) *v = 3; if (n == 0x821C) *v = 0; if (n == 0x821D) { pthread_once(&exto, ext_init); *v = extn; } }
 // Apple's debugging names, which Mesa names as an extension too: nothing to do here
 F(void, glLabelObjectEXT, unsigned t, unsigned o, int l, const char *s) { (void)t; (void)o; (void)l; (void)s; }
@@ -136,3 +140,13 @@ F(void, glInsertEventMarkerEXT, int l, const char *s) { (void)l; (void)s; }
 F(void, glPushGroupMarkerEXT, int l, const char *s) { (void)l; (void)s; }
 F(void, glPopGroupMarkerEXT, void) {}
 F(P, eglGetProcAddress, const char *n) { P p = lx_shim_sym(n); if (!p) p = bench_gl(n); static int said; if (!p && said++ < 40) fprintf(stderr, "lx: eglGetProcAddress %s: not on iPhone\n", n); return p; }
+
+// ---------- the runtime's own EGL (NativeBench.java ctx0 to free0) ----------
+static P jd, jcfg; static pthread_once_t jo = PTHREAD_ONCE_INIT;
+static void java_up(void) { P d = lxs_eglGetDisplay(NULL); unsigned (*up)(P, int *, int *) = (unsigned (*)(P, int *, int *))real_("eglInitialize"); int n = 0, a[] = { 0x3040, 0x40, 0x3024, 8, 0x3023, 8, 0x3022, 8, 0x3021, 8, 0x3025, 24, 0x3026, 8, 0x3038 };
+  if (d && up && up(d, NULL, NULL) && lxs_eglChooseConfig(d, a, &jcfg, 1, &n) && n) jd = d; else fprintf(stderr, "bench: no OpenGL ES for a GLSurfaceView\n"); }
+P bench_ctx(int version, P share) { pthread_once(&jo, java_up); if (!jd) return NULL; int a[] = { 0x3098, version, 0x3038 }; return lxs_eglCreateContext(jd, jcfg, share, a); }
+P bench_surf(struct lx_window *w, int W, int H) { pthread_once(&jo, java_up); if (!jd) return NULL; if (w) return lxs_eglCreateWindowSurface(jd, jcfg, w, NULL); R(P, eglCreatePbufferSurface, P, P, const int *); int a[] = { 0x3057, W, 0x3056, H, 0x3038 }; return r_ ? r_(jd, jcfg, a) : NULL; }
+int bench_cur(P s, P c) { pthread_once(&jo, java_up); R(unsigned, eglMakeCurrent, P, P, P, P); return jd && r_ && r_(jd, s, s, c); }
+void bench_swap(P s) { if (jd && s) lxs_eglSwapBuffers(jd, s); }
+void bench_free(P s, P c) { if (!jd) return; if (s) { unsigned (*f)(P, P) = (unsigned (*)(P, P))lx_shim_sym("eglDestroySurface"); if (!f) f = (unsigned (*)(P, P))real_("eglDestroySurface"); if (f) f(jd, s); } if (c) { R(unsigned, eglDestroyContext, P, P); if (r_) r_(jd, c); } }

@@ -43,6 +43,8 @@ void *lx_sym(const char *lib, const char *n) {   // for the app side (RoboVM): f
   }
   return NULL;
 }
+int lx_has_lib(const char *name) {   // is this one of the app's own libraries? (its file name, "libUnreal.so")
+  for (long i = 0; i < __lx_libs.n; i++) { const char *b = strrchr(__lx_libs.lib[i]->name, '/'); if (!strcmp(b ? b + 1 : __lx_libs.lib[i]->name, name)) return 1; } return 0; }
 // LX_TRACE_DL=1 (a steps file's "# env:" line): every dlopen and the first 400 dlsym calls with what they answered
 static int dl_trace(void) { static int t = -1; if (t < 0) t = getenv("LX_TRACE_DL") != NULL; return t; }
 static void *dlopen_(const char *name);

@@ -52,3 +52,9 @@ extern char bench_dead[];
 J(jstring, dead0) { return bench_dead[0] ? (*e)->NewStringUTF(e, bench_dead) : NULL; }
 void bench_threads(const char *why);
 J(void, threads0, jstring why) { const char *w = (*e)->GetStringUTFChars(e, why, NULL); bench_threads(w); (*e)->ReleaseStringUTFChars(e, why, w); }
+void *bench_ctx(int version, void *share); void *bench_surf(struct lx_window *w, int W, int H); int bench_cur(void *s, void *c); void bench_swap(void *s); void bench_free(void *s, void *c);
+J(jlong, ctx0, jint version, jlong share) { return (jlong)(intptr_t)bench_ctx(version, (void *)(intptr_t)share); }
+J(jlong, surf0, jlong window, jint w, jint h) { return (jlong)(intptr_t)bench_surf((struct lx_window *)(intptr_t)window, w, h); }
+J(jboolean, cur0, jlong sf, jlong cx) { return bench_cur((void *)(intptr_t)sf, (void *)(intptr_t)cx) != 0; }
+J(void, swap0, jlong s) { bench_swap((void *)(intptr_t)s); }
+J(void, free0, jlong sf, jlong cx) { bench_free((void *)(intptr_t)sf, (void *)(intptr_t)cx); }

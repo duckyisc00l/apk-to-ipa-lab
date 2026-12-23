@@ -186,7 +186,18 @@ static void *w_GetMethodID(void *env, void *cls, const char *n, const char *s) {
   remember(m, s); return m; }
 static void *w_CallObjectMethodA(void *env, void *obj, void *mid, const jvalue *a) {
   return post_object(env, mid, a, ((void *(*)(JNIEnvR, void *, void *, const jvalue *))A_FN(36))(REAL(env), obj, mid, a)); }
+// java.lang.System's load and loadLibrary, asked for by native code (Unity 2021 loads lib_burst_generated.so by its path):
+// the runtime's lab.natives.Natives has both, and knows the app's libraries are in the app already
+static void *natives_loader(void *env, void *cls, const char *n, const char *s) {
+  if (!cls || !n || !s || strcmp(s, "(Ljava/lang/String;)V") || (strcmp(n, "load") && strcmp(n, "loadLibrary"))) return NULL;
+  void *(*find)(JNIEnvR, const char *) = (void *(*)(JNIEnvR, const char *))A_FN(6); void (*clear)(JNIEnvR) = (void (*)(JNIEnvR))A_FN(17), (*unref)(JNIEnvR, void *) = (void (*)(JNIEnvR, void *))A_FN(23);
+  void *sys = find(REAL(env), "java/lang/System"), *m = NULL; int same = sys && ((uint8_t (*)(JNIEnvR, void *, void *))A_FN(24))(REAL(env), sys, cls); if (sys) unref(REAL(env), sys);
+  if (!same) return NULL;
+  void *nat = find(REAL(env), "lab/natives/Natives"); if (nat) { m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), nat, n, s); unref(REAL(env), nat); }
+  if (!m) clear(REAL(env));
+  return m; }
 static void *w_GetStaticMethodID(void *env, void *cls, const char *n, const char *s) {
+  void *l = natives_loader(env, cls, n, s); if (l) { remember(l, s); return l; }
   void *m = ((void *(*)(JNIEnvR, void *, const char *, const char *))A_FN(113))(REAL(env), cls, n, s); if (!m) jmiss("static method", n, s); else jlog(env, "GetStaticMethodID", cls, n, s, m); remember(m, s); return m; }
 static void *w_FromReflectedMethod(void *env, void *meth) {
   return ((void *(*)(JNIEnvR, void *))A_FN(7))(REAL(env), meth); }   // no signature known: calls through it log once

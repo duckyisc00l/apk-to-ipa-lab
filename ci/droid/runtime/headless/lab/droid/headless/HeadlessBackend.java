@@ -96,7 +96,10 @@ public final class HeadlessBackend implements Backend {
     public void vibrate(long ms) { notes.add("vibrate " + ms); }
     public String clipboard() { return clip; }
     public void setClipboard(String t) { clip = t; }
-    public void setOrientation(String o) { orientation = o; }
+    public void setOrientation(String o) {   // asked from any thread; a turned screen is laid out again, as on iPhone (Controller.layout)
+        boolean was = isLandscape(); orientation = o == null ? "any" : o;
+        if (was != isLandscape() && Droid.screen != null) post(new Runnable() { public void run() { Droid.screenChanged(); } }, 0);
+    }
     public boolean isLandscape() { return orientation.equals("landscape"); }
     public void notify(int id, String title, String text, long delayMs) { notes.add("notify " + title + ": " + text); log("headless: notification " + title + " / " + text); }
     public void cancelNotification(int id) {}

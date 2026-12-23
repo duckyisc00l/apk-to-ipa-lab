@@ -97,10 +97,35 @@ public final class HeadlessExtras implements Extras {
         return out;
     }
 
-    public Object glContext(int version, Object share) { note("GL context ES " + version); return new Object(); }
-    public void glDestroyContext(Object c) {}
+    public Object glContext(int version, Object share) {
+        note("GL context ES " + version); if (!NativeBench.on) return new Object();
+        long c = NativeBench.ctx0(version, share instanceof Long ? (Long) share : 0L); return c == 0 ? null : (Object) c;
+    }
+    public void glDestroyContext(Object c) { if (c instanceof Long) NativeBench.free0(0, (Long) c); }
+    private static final ThreadLocal<Long> CTX = new ThreadLocal<Long>();
+    /** a surface native code draws into: the view's window picture, or an off-screen one; made again when the view's size changes */
+    private final class RealSurface implements GlSurface {
+        final View view; final int pw, ph; long surf; int w, h, frames;
+        RealSurface(View v, int w, int h) { view = v; pw = w; ph = h; }
+        public int width() { return view == null ? pw : Math.max(1, view.getWidth()); }
+        public int height() { return view == null ? ph : Math.max(1, view.getHeight()); }
+        long get() {
+            if (surf == 0 || w != width() || h != height()) {
+                if (surf != 0) { NativeBench.cur0(0, 0); NativeBench.free0(surf, 0); }
+                w = width(); h = height(); long win = view == null ? 0 : NativeBench.layer(view); surf = view != null && win == 0 ? 0 : NativeBench.surf0(win, w, h);
+            }
+            return surf;
+        }
+        public void swap() {
+            if (surf == 0) return;
+            NativeBench.swap0(surf); if (++frames == 1) be.log("headless: GL frame 1, " + w + "x" + h);
+            if (w != width() || h != height()) { Long c = CTX.get(); if (c != null) NativeBench.cur0(get(), c); }
+        }
+        public void release() { note("GL surface released after " + frames + " frames"); if (surf != 0) NativeBench.free0(surf, 0); surf = 0; }
+    }
     public GlSurface glWindow(final View owner, int depth, int stencil, int samples) {
         note("GL surface in " + owner.getClass().getSimpleName() + " (depth " + depth + ", stencil " + stencil + ")");
+        if (NativeBench.on) return new RealSurface(owner, 0, 0);
         return new GlSurface() {
             int frames;
             public int width() { return Math.max(1, owner.getWidth()); }
@@ -110,9 +135,14 @@ public final class HeadlessExtras implements Extras {
         };
     }
     public GlSurface glOffscreen(final int w, final int h, int depth, int stencil) {
+        if (NativeBench.on) return new RealSurface(null, w, h);
         return new GlSurface() { public int width() { return w; } public int height() { return h; } public void swap() {} public void release() {} };
     }
-    public boolean glMakeCurrent(Object context, GlSurface surface) { return true; }
+    public boolean glMakeCurrent(Object context, GlSurface surface) {
+        if (!NativeBench.on) return true;
+        long c = context instanceof Long ? (Long) context : 0L; if (c == 0) CTX.remove(); else CTX.set(c);
+        return NativeBench.cur0(surface instanceof RealSurface ? ((RealSurface) surface).get() : 0L, c) || c == 0;
+    }
     public Gl gl() { return gl; }
     public long waitVsync() { return -1; }   // the bench has no display: render threads pace themselves
     public MapSurface map(android.view.View owner, MapSink sink) { return new HeadlessMap(be, owner, sink); }

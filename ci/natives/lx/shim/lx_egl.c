@@ -34,6 +34,7 @@ void *lxg_find(const char *name) {
 #define GLF(ret, name, ...) static ret (*name##_p)(__VA_ARGS__); \
   static ret (*name##_get(void))(__VA_ARGS__) { if (!name##_p) name##_p = (ret (*)(__VA_ARGS__))lxg_find(#name); return name##_p; }
 GLF(void, glBindFramebuffer, unsigned, unsigned)
+GLF(const unsigned char *, glGetString, unsigned)
 GLF(void, glBindRenderbuffer, unsigned, unsigned)
 GLF(void, glGenFramebuffers, int, unsigned *)
 GLF(void, glGenRenderbuffers, int, unsigned *)
@@ -387,6 +388,8 @@ void Java_lab_natives_Lx_fbo0(void *env, void *cls, int32_t fbo) {
   default_fbo = (unsigned)fbo;
 }
 // framebuffer 0 means the current surface's framebuffer; asking which is bound says 0 for it, as on Android
+const char *lx_gpu_name(void);   // lx_gpu.c: some engines need a GPU name they know
+LXS(const unsigned char *, glGetString, unsigned what) { const char *g = what == 0x1F01 ? lx_gpu_name() : NULL; return g ? (const unsigned char *)g : glGetString_get()(what); }
 LXS(void, glBindFramebuffer, unsigned target, unsigned fb) { glBindFramebuffer_get()(target, fb ? fb : default_fbo); }
 GLF(void, glBindFramebufferOES, unsigned, unsigned)
 LXS(void, glBindFramebufferOES, unsigned target, unsigned fb) { glBindFramebufferOES_get()(target, fb ? fb : default_fbo); }

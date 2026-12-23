@@ -313,7 +313,9 @@ headless() {
   if [ "$(uname)-$(uname -m)" = Linux-aarch64 ] && ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
     if "$ROOT/ci/natives/bench/build.sh" "$W/bench" > "$OUT/bench-build.log" 2>&1; then
       mkdir -p "$W/bb"; ln -sfn "$W/bundle" "$W/bb/droid"; cp "$HERE/runtime/fonts/"*.ttf "$W/bb/"
-      export BENCH_BUNDLE="$W/bb"; NBP="$W/bench/libbenchtls.so"; NB="-Dlab.bench.so=$W/bench/libbench.so -Dlab.bench.libs=$W/dec/lib/arm64-v8a -Djava.system.class.loader=lab.droid.headless.BenchLoader"
+      export BENCH_BUNDLE="$W/bb"; NBP="$W/bench/libbenchtls.so"; NB="-Dlab.bench.so=$W/bench/libbench.so -Dlab.bench.libs=$W/dec/lib/arm64-v8a -Djava.system.class.loader=lab.droid.headless.BenchLoader -Djava.library.path=$W/bench/jl"
+      # System.loadLibrary called through reflection (Unity's C#) looks here: an empty library by each name, since the real ones run already
+      rm -rf "$W/bench/jl"; mkdir -p "$W/bench/jl"; echo > "$W/bench/none.c"; gcc -shared -o "$W/bench/none.so" "$W/bench/none.c" && for l in "$W/dec/lib/arm64-v8a/"*.so; do cp "$W/bench/none.so" "$W/bench/jl/$(basename "$l")"; done
     else say "the app's native code isn't run here: the bench didn't compile"; tail -20 "$OUT/bench-build.log" | tee -a "$MD"; fi
   fi
   ( sleep 200; p=$(pgrep -f "lab.droid.headless.Main $W/bundle" | head -1); [ -n "$p" ] && timeout 30 jcmd "$p" Thread.print > "$OUT/threads-at-200s.txt" 2>&1; [ -n "$p" ] && timeout 20 jcmd "$p" GC.heap_info >> "$OUT/threads-at-200s.txt" 2>&1 ) &

@@ -25,6 +25,9 @@ public final class NativeBench {
     private static native void run0(long job);
     private static native String dead0();
     private static native void threads0(String why);
+    /** the runtime's own EGL (an app's GLSurfaceView: Godot, libGDX) on the bench's OpenGL ES, for native code that draws into it */
+    static native long ctx0(int version, long share); static native long surf0(long window, int w, int h);
+    static native boolean cur0(long surf, long ctx); static native void swap0(long surf); static native void free0(long surf, long ctx);
     private static String dead;
     /** why the app's native code stopped (a crash, abort() or exit()), or null while it runs */
     static String dead() { if (on && dead == null) { dead = dead0(); if (dead != null) be.log("droid-crash: native code stopped: " + dead); } return dead; }

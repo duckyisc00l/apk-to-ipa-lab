@@ -11,8 +11,8 @@ elf() { sed -E 's/@PAGEOFF//; s/@PAGE\b//; s/(\[x[0-9]+, )(L?_?lx[A-Za-z0-9_]*)\
 elf "$S/lx_va.s" | grep -vE '^LXVAR ' > "$OUT/o/va.s"; elf "$S/lx_jnitramp.s" > "$OUT/o/jnitramp.s"
 for f in va jnitramp; do $CC -c "$OUT/o/$f.s" -o "$OUT/o/$f.o"; done
 $CC -c "$H/stubs.S" -o "$OUT/o/stubs.o"
-for f in loader libc egl ndk java compat audio; do $CC $C -I"$H/compat" -I"$JH/include" -I"$JH/include/linux" -c "$H/$f.c" -o "$OUT/o/$f.o"; done
-for f in lx_dl lx_jni lx_nativeact lx_ndk lx_misc lx_config lx_looper lx_media lx_aaudio lx_sles; do $CC $C -I"$H/compat" -include "$H/compat/bench_compat.h" -c "$S/$f.c" -o "$OUT/o/$f.o"; done
+for f in loader libc egl ndk java compat audio vulkan; do $CC $C -I"$H/compat" -I"$JH/include" -I"$JH/include/linux" -c "$H/$f.c" -o "$OUT/o/$f.o"; done
+for f in lx_dl lx_jni lx_nativeact lx_ndk lx_misc lx_config lx_looper lx_media lx_aaudio lx_sles lx_vulkan lx_gpu; do $CC $C -I"$H/compat" -include "$H/compat/bench_compat.h" -c "$S/$f.c" -o "$OUT/o/$f.o"; done
 $CC $C -I"$H/compat" -include "$H/compat/bench_compat.h" -DBENCH_APPLE_SETNAME -c "$S/lx_pthread.c" -o "$OUT/o/lx_pthread.o"
 # the table of Android names answered by this library (all lxs_ functions), except those Linux has itself
 $NM "$OUT"/o/*.o | awk '$2 ~ /^[TDBR]$/ && $3 ~ /^lxs_/ {print substr($3, 5)}' | grep -vxE 'eventfd|eventfd_write|eventfd_read|timerfd_.*|missing|missing_c' | LC_ALL=C sort -u > "$OUT/names.txt"

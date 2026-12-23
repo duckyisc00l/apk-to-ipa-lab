@@ -5,10 +5,12 @@
 //   VK_KHR_android_surface -> VK_EXT_metal_surface (a CAMetalLayer on the window's layer), and layers (none here).
 // Unreal Engine 5 uses Vulkan on Android by default (Horse Poker, Dec 22), so do Godot 4 and Unity's Vulkan builds.
 #include "lx_shim.h"
+#ifndef __linux__   // ci/natives/bench: no Metal there, its window stands for the layer
 #include <CoreGraphics/CoreGraphics.h>
 #include <dispatch/dispatch.h>
 #include <objc/message.h>
 #include <objc/runtime.h>
+#endif
 #include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
@@ -65,6 +67,11 @@ LXS(int32_t, vkCreateInstance, const struct vk_inst_ci *ci, const void *alloc, v
 }
 // a CAMetalLayer the size of the window's layer, on top of it, made on the main thread
 struct mk { id_ host, metal; };
+#ifdef __linux__
+static void make_metal(void *p) { struct mk *m = p; m->metal = m->host; }
+#define pthread_main_np() 1
+#define dispatch_sync_f(q, p, f) f(p)
+#else
 static void make_metal(void *p) {
   struct mk *m = p; Class cls = objc_getClass("CAMetalLayer"); if (!cls) return;
   id_ l = MSG(id_, Class, SEL)(cls, SEL_("layer"));
@@ -75,6 +82,7 @@ static void make_metal(void *p) {
   MSG(void, id_, SEL, id_)(m->host, SEL_("addSublayer:"), l);
   m->metal = MSG(id_, id_, SEL)(l, SEL_("retain"));
 }
+#endif
 LXS(int32_t, vkCreateAndroidSurfaceKHR, void *inst, const struct vk_android_ci *ci, const void *alloc, void **surface) {
   int32_t (*f)(void *, const struct vk_metal_ci *, const void *, void **) = rfn(inst, "vkCreateMetalSurfaceEXT");
   id_ host = ci ? lx_window_layer(ci->window) : NULL;

@@ -2601,23 +2601,6 @@ Lp_glGetShaderiv: .quad 0
 .section __TEXT,__cstring
 Ln_glGetShaderiv: .asciz "glGetShaderiv"
 .text
-.globl _lxs_glGetString
-.p2align 2
-_lxs_glGetString:
-  adrp x16, Lp_glGetString@PAGE
-  ldr x17, [x16, Lp_glGetString@PAGEOFF]
-  cbz x17, 1f
-  br x17
-1: add x16, x16, Lp_glGetString@PAGEOFF
-  adrp x17, Ln_glGetString@PAGE
-  add x17, x17, Ln_glGetString@PAGEOFF
-  b _lxg_slow
-.data
-.p2align 3
-Lp_glGetString: .quad 0
-.section __TEXT,__cstring
-Ln_glGetString: .asciz "glGetString"
-.text
 .globl _lxs_glGetStringi
 .p2align 2
 _lxs_glGetStringi:

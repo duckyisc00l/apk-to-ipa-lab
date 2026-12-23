@@ -26,5 +26,11 @@ public final class Natives {
         return false;
     }
     public static void loadLibrary(String lib) { if (!bridged(lib)) System.loadLibrary(lib); }
-    public static void load(String path) { if (!bridged(path)) System.load(path); }
+    /** by its path (Unity's native code loads its Burst library so): on iPhone the app's libraries are linked in, which only loadLibrary knows */
+    public static void load(String path) {
+        if (bridged(path)) return;
+        String n = path.substring(path.lastIndexOf('/') + 1);
+        if (n.startsWith("lib") && n.endsWith(".so")) { try { System.loadLibrary(n.substring(3, n.length() - 3)); return; } catch (UnsatisfiedLinkError e) { /* not one of the app's own */ } }
+        System.load(path);
+    }
 }
