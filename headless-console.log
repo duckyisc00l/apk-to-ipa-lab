@@ -1,0 +1,473 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 6 of the app's libraries in memory
+bench: 8 Android functions they import aren't there: glVertexAttribFormat glVertexAttribBinding glVertexAttribIFormat glBindVertexBuffer glVertexBindingDivisor glDrawArraysIndirect glDrawElementsIndirect glDispatchComputeIndirect
+bench: 6 native libraries; 58 native methods bound by name, 9 without a Java side here
+D/OVRPlugin: JNI_OnLoad
+lx: JNI_OnLoad libOVRPlugin.so -> 0x10006
+lx: JNI_OnLoad libUE4.so -> 0x10006
+lx: 6 translated libraries started
+lx: libvrapi.so code at 0xff4226d22000, data at 0xff4226d6f000
+lx: libOVRPlugin.so code at 0xff422743e000, data at 0xff42274d9000
+lx: libc++_shared.so code at 0xff4226bb3000, data at 0xff4226c8a000
+lx: libplaycore.so code at 0xff4270010000, data at 0xff4270030000
+lx: libUE4.so code at 0xff41f5a40000, data at 0xff420026f000
+lx: libtry-alloc-lib.so code at 0xff42a1000000, data at 0xff42a1001000
+bench: 2 libraries had a JNI_OnLoad
+droid: start com.Raushan.indian_runner5 density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+V/UE4: [NetworkChangedManager] Network Available: 100
+V/UE4: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+V/UE4: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+V/UE4: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+V/UE4: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+V/UE4: [GameApp] App in foreground
+I/lx-jni: native first called: nativeIsShippingBuild()Z
+D/UE4: [GameActivity] Target SDK is 29.  This may cause issues if permissions are denied by the user.
+headless: GL context ES 2
+I/lx-jni: native first called: nativeSetMemoryAdvisorState(III)V
+headless: GL surface released after 0 frames
+I/lx-jni: native first called: nativeSetAffinityInfo(ZII)V
+I/lx-jni: native first called: nativeSetConfigRulesVariables([Ljava/lang/String;)V
+I/lx-jni: native first called: nativeSetGlobalActivity(ZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+I/lx-jni: native first called: nativeSetWindowInfo(ZI)V
+I/lx-jni: native first called: nativeSetAndroidStartupState(Z)V
+I/lx-jni: native first called: nativeSetAndroidVersionInformation(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: nativeSetObbInfo(Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V
+droid-missing: android.view.Window.takeSurface()
+droid-missing: android.os.PowerManager.addThermalStatusListener()
+W/PopupManager: You have not specified a View to use as content view for popups. Falling back to the Activity content view. Note that this may not work as expected in multi-screen environments
+I/lx-jni: native first called: nativeResumeMainInit()V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: the app is told the GPU is "Adreno (TM) 740"
+lx: a condition wait has lasted 10 s (thread 4287 "TaskGraphHP 3")
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4264 "main" is at ? in libc.so.6
+lx:   from libUE4.so+0x6ae0104 (_ZN14AndroidJavaEnv10GetJavaEnvEb+0x64)
+lx:   from libUE4.so+0x6ae0aa8 (_ZN16FJavaClassObject10CallMethodIiEET_16FJavaClassMethodz+0x94)
+lx:   from libUE4.so+0x6ae88ac (_ZN12FAndroidMisc13MessageBoxExtEN11EAppMsgType4TypeEPKDsS3_+0x14c0)
+lx:   from libUE4.so+0x9aa5458 (_Z18PlatformInitOpenGLv+0x408)
+lx:   from libUE4.so+0x9ab3538 (_ZN17FOpenGLDynamicRHIC1Ev+0x404)
+lx:   from libUE4.so+0x6b77d3c (_ZN14FMallocBinned24FreeEPv+0x2c)
+lx:   from libUE4.so+0x6d06450 (_ZN13FRemoteConfig10FindConfigEPKDs+0xcc)
+lx:   from libUE4.so+0x6d1abb8 (_ZN14FModuleManager10FindModuleE5FName+0x30)
+lx:   from libUE4.so+0x6b6d2bc (_ZN14FMallocBinned27Private19GetOrCreatePoolInfoERS_PvNS_9FPoolInfo7ECanaryEb+0x150)
+lx:   from libUE4.so+0x9ab3120 (_ZN23FOpenGLDynamicRHIModule9CreateRHIEN16ERHIFeatureLevel4TypeE+0x28)
+lx:   from libUE4.so+0x74cd41c (_Z24PlatformCreateDynamicRHIv+0x25c)
+lx:   from libUE4.so+0x74cedd4 (_Z7RHIInitb+0xec)
+lx:   from libUE4.so+0x5e44db8 (_ZN11FEngineLoop23PreInitPreStartupScreenEPKDs+0x2718)
+lx:   from libUE4.so+0x6b02618 (_ZN20FAndroidPlatformFile10InitializeEP13IPlatformFilePKDs+0x3244)
+lx:   from libUE4.so+0x5e3d628 (_ZN11FEngineLoop7PreInitEiPPDsPKDs+0x50)
+lx:   from libUE4.so+0x5e3d3c0 (_Z11AndroidMainP11android_app+0xb44)
+lx:   from libUE4.so+0x5e40c04 (android_main+0xb8)
+lx:   from libUE4.so+0x5e40be0 (android_main+0x94)
+lx:   from libUE4.so+0x5e587f0 (ANativeActivity_onCreate+0xb04)
+lx: thread 4265 "EventWorker" is at epoll_pwait in libc.so.6
+lx:   from libUE4.so+0x5e4e644 (_ZN14FChoreographer18SetupChoreographerEv+0x298)
+lx:   from libUE4.so+0x5e4d6ac (_ZNK19UE4Function_Private16TFunctionRefBaseINS_16TFunctionStorageILb0EEEFxxEE13CheckCallableEv+0x6f4)
+lx:   from libUE4.so+0x5e40d10 (android_main+0x1c4)
+lx:   from libUE4.so+0x5e40c04 (android_main+0xb8)
+lx: thread 4284 "TaskGraphNP 0" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b6e814 (_ZN14FMallocBinned212FreeExternalEPv+0x2a0)
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4285 "TaskGraphNP 1" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4286 "TaskGraphNP 2" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4287 "TaskGraphHP 3" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4288 "TaskGraphHP 4" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4289 "TaskGraphHP 5" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4290 "TaskGraphBP 6" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4291 "TaskGraphBP 7" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4292 "TaskGraphBP 8" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4293 "PoolThread 0" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4294 "PoolThread 1" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4295 "PoolThread 2" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4296 "PoolThread 3" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4297 "PoolThread 4" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4298 "HttpManager" is at clock_nanosleep in libc.so.6
+lx:   from libUE4.so+0x8445364 (_ZN11FHttpThread7ProcessER6TArrayIP20IHttpThreadedRequest22TSizedDefaultAllocatorILi32EEES6_S6_+0x3f4)
+lx:   from libUE4.so+0x8444e58 (_ZN11FHttpThread3RunEv+0x7c)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4299 "OnlineA-ance(1)" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a194 (_ZN13FPThreadEvent4WaitEjb+0x174)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x66a7084 (_ZN23FOnlineAsyncTaskManager3RunEv+0x58)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4300 "PoolThread 5" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4301 "PoolThread 6" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4302 "PoolThread 7" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4303 "PoolThread 8" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4264 "main" is at ? in libc.so.6
+lx:   from libUE4.so+0x6ae0104 (_ZN14AndroidJavaEnv10GetJavaEnvEb+0x64)
+lx:   from libUE4.so+0x6ae0aa8 (_ZN16FJavaClassObject10CallMethodIiEET_16FJavaClassMethodz+0x94)
+lx:   from libUE4.so+0x6ae88ac (_ZN12FAndroidMisc13MessageBoxExtEN11EAppMsgType4TypeEPKDsS3_+0x14c0)
+lx:   from libUE4.so+0x9aa5458 (_Z18PlatformInitOpenGLv+0x408)
+lx:   from libUE4.so+0x9ab3538 (_ZN17FOpenGLDynamicRHIC1Ev+0x404)
+lx:   from libUE4.so+0x6b77d3c (_ZN14FMallocBinned24FreeEPv+0x2c)
+lx:   from libUE4.so+0x6d06450 (_ZN13FRemoteConfig10FindConfigEPKDs+0xcc)
+lx:   from libUE4.so+0x6d1abb8 (_ZN14FModuleManager10FindModuleE5FName+0x30)
+lx:   from libUE4.so+0x6b6d2bc (_ZN14FMallocBinned27Private19GetOrCreatePoolInfoERS_PvNS_9FPoolInfo7ECanaryEb+0x150)
+lx:   from libUE4.so+0x9ab3120 (_ZN23FOpenGLDynamicRHIModule9CreateRHIEN16ERHIFeatureLevel4TypeE+0x28)
+lx:   from libUE4.so+0x74cd41c (_Z24PlatformCreateDynamicRHIv+0x25c)
+lx:   from libUE4.so+0x74cedd4 (_Z7RHIInitb+0xec)
+lx:   from libUE4.so+0x5e44db8 (_ZN11FEngineLoop23PreInitPreStartupScreenEPKDs+0x2718)
+lx:   from libUE4.so+0x6b02618 (_ZN20FAndroidPlatformFile10InitializeEP13IPlatformFilePKDs+0x3244)
+lx:   from libUE4.so+0x5e3d628 (_ZN11FEngineLoop7PreInitEiPPDsPKDs+0x50)
+lx:   from libUE4.so+0x5e3d3c0 (_Z11AndroidMainP11android_app+0xb44)
+lx:   from libUE4.so+0x5e40c04 (android_main+0xb8)
+lx:   from libUE4.so+0x5e40be0 (android_main+0x94)
+lx:   from libUE4.so+0x5e587f0 (ANativeActivity_onCreate+0xb04)
+lx: thread 4265 "EventWorker" is at epoll_pwait in libc.so.6
+lx:   from libUE4.so+0x5e4e644 (_ZN14FChoreographer18SetupChoreographerEv+0x298)
+lx:   from libUE4.so+0x5e4d6ac (_ZNK19UE4Function_Private16TFunctionRefBaseINS_16TFunctionStorageILb0EEEFxxEE13CheckCallableEv+0x6f4)
+lx:   from libUE4.so+0x5e40d10 (android_main+0x1c4)
+lx:   from libUE4.so+0x5e40c04 (android_main+0xb8)
+lx: thread 4284 "TaskGraphNP 0" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b6e814 (_ZN14FMallocBinned212FreeExternalEPv+0x2a0)
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4285 "TaskGraphNP 1" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4286 "TaskGraphNP 2" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4287 "TaskGraphHP 3" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4288 "TaskGraphHP 4" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4289 "TaskGraphHP 5" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4290 "TaskGraphBP 6" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4291 "TaskGraphBP 7" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4292 "TaskGraphBP 8" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b0e98c (_ZN20FTaskThreadAnyThread12ProcessTasksEv+0x64)
+lx:   from libUE4.so+0x6b0e6e4 (_ZN20FTaskThreadAnyThread21ProcessTasksUntilQuitEi+0x44)
+lx:   from libUE4.so+0x6b0e57c (_ZN15FTaskThreadBase3RunEv+0x14)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4293 "PoolThread 0" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4294 "PoolThread 1" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4295 "PoolThread 2" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4296 "PoolThread 3" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4297 "PoolThread 4" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4298 "HttpManager" is at clock_nanosleep in libc.so.6
+lx:   from libUE4.so+0x8445364 (_ZN11FHttpThread7ProcessER6TArrayIP20IHttpThreadedRequest22TSizedDefaultAllocatorILi32EEES6_S6_+0x3f4)
+lx:   from libUE4.so+0x8444e58 (_ZN11FHttpThread3RunEv+0x7c)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4299 "OnlineA-ance(1)" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a194 (_ZN13FPThreadEvent4WaitEjb+0x174)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x66a7084 (_ZN23FOnlineAsyncTaskManager3RunEv+0x58)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4300 "PoolThread 5" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4301 "PoolThread 6" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4302 "PoolThread 7" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+lx: thread 4303 "PoolThread 8" is at ? in libc.so.6
+lx:   from libUE4.so+0x6b4a10c (_ZN13FPThreadEvent4WaitEjb+0xec)
+lx:   from libUE4.so+0x6b4a0e8 (_ZN13FPThreadEvent4WaitEjb+0xc8)
+lx:   from libUE4.so+0x6b89188 (_ZN13FQueuedThread3RunEv+0x38)
+lx:   from libUE4.so+0x6b84068 (_ZN22FRunnableThreadPThread3RunEv+0x60)
+lx:   from libUE4.so+0x6b0d6ec (_ZN22FRunnableThreadPThread11_ThreadProcEPv+0x44)
+lx:   from libUE4.so+0x6b0d6a4 (_ZN22FRunnableThreadPThread11SpinPthreadEPlPbPFPvS2_Ej18EThreadCreateFlagsS2_+0x3ec)
+native frames: 0 in SurfaceView 0x0, 0 colours on screen
+SUMMARY: FAIL
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 15000` -> ok
+- `shot 0-start` -> saved 0-start.png
+- `wait 15000` -> ok
+- `shot 1-later` -> saved 1-later.png
+- `tapxy 50% 50%` -> FAIL (nothing handles a tap there)
+
+## The app's native code
+native frames: 0 in SurfaceView 0x0, 0 colours on screen
+
+## Missing Android features hit
+- android.view.Window.takeSurface()
+- android.os.PowerManager.addThermalStatusListener()
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 21 views measured
+- one-view relayout: 0.03 ms, 8 views measured
+
+## Notes (system actions)
+- GL context ES 2
+- GL surface released after 0 frames
+
+## Log (last 200 lines)
+```
+droid: start com.Raushan.indian_runner5 density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+V/UE4: [NetworkChangedManager] Network Available: 100
+V/UE4: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+V/UE4: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+V/UE4: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+V/UE4: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+V/UE4: [GameApp] App in foreground
+D/UE4: [GameActivity] Target SDK is 29.  This may cause issues if permissions are denied by the user.
+headless: GL context ES 2
+headless: GL surface released after 0 frames
+droid-missing: android.view.Window.takeSurface()
+droid-missing: android.os.PowerManager.addThermalStatusListener()
+W/PopupManager: You have not specified a View to use as content view for popups. Falling back to the Activity content view. Note that this may not work as expected in multi-screen environments
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+```
+
