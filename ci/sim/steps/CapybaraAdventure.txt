@@ -1,16 +1,18 @@
-# Capybara Adventure (Unity 2021.3 il2cpp, landscape). Dec 22 run 26: the title screen draws (two PLAY buttons, at
-# about 31% and 69% across, 80% down). Now: press PLAY, then tap to jump.
+# Capybara Adventure (Unity 2021.3 il2cpp, landscape). The title screen has HERO at about 31% across and PLAY at
+# about 69%, both 80% down (Dec 23 run 33: the tap at 31% opened HERO UPGRADE). Press PLAY, then tap to jump.
 landscape
 area app
 wait 20
 shot 0-start
-tap 31% 80%
+tap 69% 80%
 wait 6
 shot 1-after-play
 tap 50% 50%
-wait 1
+wait 2
 tap 50% 50%
-wait 3
+wait 2
+tap 50% 50%
+wait 2
 shot 2-jumping
 wait 8
 shot 3-later
