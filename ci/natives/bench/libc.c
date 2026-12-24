@@ -200,15 +200,16 @@ F(int, fstatat64, int d, const char *p, struct stat *s, int fl) { P(p); return f
 F(DIR *, opendir, const char *p) { P(p); return opendir(q_); }
 F(char *, realpath, const char *p, char *o) { P(p); char *r = realpath(q_, o); return r; }
 
-// Android's kernel lets a program reserve far more than it uses (Unreal 5's allocator asks for 48 GB at once). An iPhone
-// gives an app about 15 GB of addresses in all, and the longest free piece is under 5 GB (XNU, for phones with more than
-// 3 GB of memory); the Simulator, a Mac program, has no such limit, so a game can pass there and close at launch on the
-// phone. Here the phone's answer is given: BENCH_VA_GB is the longest piece (4.8), 0 for no limit
+// Android's kernel lets a program reserve far more addresses than it uses (Unreal 5's allocator asks for 48 GB at once,
+// Unity takes 256 MB for each of its heaps). An iPhone gives an app about 50 GB from iPhone 12 on, and before that about 7,
+// under 5 of them in one piece; the Simulator, a Mac program, has no such limit, so a game can pass there and close on a
+// phone. Here a phone's answer is given: BENCH_VA_GB is how much in all (50; 7 = an older iPhone; 0 = no limit)
 static struct { char *p; size_t n; } big[512]; static size_t big_sum; static pthread_mutex_t bigm = PTHREAD_MUTEX_INITIALIZER;
 static int va_ok(size_t n) {
-  static double most = -1; if (most < 0) { const char *e = getenv("BENCH_VA_GB"); most = (e && *e ? atof(e) : 4.8) * (1 << 30); }
-  if (!most || (n <= most && n + big_sum <= most * 1.4)) return 1;
-  static int said; if (said++ < 8) { char m[240]; snprintf(m, sizeof m, "mmap: %.1f GB of addresses in one piece refused (%.1f GB reserved so far): an iPhone gives an app less than 5 GB in one piece and 7 in all", (double)n / (1 << 30), (double)big_sum / (1 << 30)); lx_log(6, "lx", m); }
+  static double most = -1; if (most < 0) { const char *e = getenv("BENCH_VA_GB"); most = (e && *e ? atof(e) : 50) * (1 << 30); }
+  static int old; if (!old && (n > 4.8 * (1 << 30) || n + big_sum > 6.8 * (1 << 30))) { old = 1; char m[200]; snprintf(m, sizeof m, "mmap: %.1f GB of addresses in one piece, %.1f GB in all: more than iPhones before the 12 give an app", (double)n / (1 << 30), (double)(n + big_sum) / (1 << 30)); lx_log(5, "lx", m); }
+  if (!most || (n + big_sum <= most && (most > 20.0 * (1 << 30) || n <= most * 0.7))) return 1;
+  static int said; if (said++ < 8) { char m[200]; snprintf(m, sizeof m, "mmap: %.2f GB of addresses in one piece refused, %.1f GB are reserved already: an iPhone would refuse it too", (double)n / (1 << 30), (double)big_sum / (1 << 30)); lx_log(6, "lx", m); }
   return 0; }
 F(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) {
   int large = n >= (size_t)32 << 20 && !(f & MAP_FIXED);

@@ -265,8 +265,8 @@ PY2
   # 6. bytecode check: methods the JVM's reference map (garbage collection) would reject; the bench runs unverified
   asmx; { [ -f "$W/tools/Verify.class" ] && [ "$W/tools/Verify.class" -nt "$HERE/Verify.java" ]; } || jc -cp "$ASMX" -d "$W/tools" "$HERE/Verify.java"
   java -cp "$ASMX:$W/tools" Verify "$W/app.jar" "$OUT/verify.md" 2>&1 | grep -v "^Picked up" | tee -a "$MD" || true; lap verify
-  # Unreal's memory allocator reserves 48 GB of addresses at once, more than an iPhone gives any app: made to fit, before
-  # the library is translated and before the bench runs it
+  # Unreal's memory allocator reserves 48 GB of addresses at once, nearly all a new iPhone gives an app and far more than an
+  # older one does: made to fit, before the library is translated and before the bench runs it
   for l in "$W/dec/lib/arm64-v8a/libUnreal.so" "$W/dec/lib/arm64-v8a/libUE4.so"; do
     [ ! -f "$l" ] || python3 -I "$ROOT/ci/natives/lx/unreal.py" "$l" 2>&1 | tee -a "$MD" || true
   done

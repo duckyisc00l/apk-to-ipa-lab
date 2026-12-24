@@ -209,9 +209,10 @@ static int mflags(int f) {
 LXS(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) {
   void *r = mmap(a, n, p, mflags(f), (f & 0x20) ? -1 : fd, o); if (r != MAP_FAILED) return r;
   int e = errno;
-  // an iPhone app has about 15 GB of addresses in all and under 5 GB in one piece; an engine that reserves more ahead (as
-  // Unreal 5 does, see unreal.py) usually gives up here, and this line is then the only trace of why
-  if (n >= (size_t)1 << 30) { char m[200]; snprintf(m, sizeof m, "mmap: %.1f GB of addresses in one piece refused (%s): an iPhone gives an app less than 5 GB, unless it's signed with extended-virtual-addressing", (double)n / (1 << 30), strerror(e)); lx_log(6, "lx", m); }
+  // engines reserve addresses far ahead of use (Unreal 5: 48 GB at once, see unreal.py; Unity: 256 MB for each of its
+  // heaps). An iPhone gives an app about 50 GB from iPhone 12 on and a few GB before that. An engine that is refused
+  // usually ends right here, and this line is then the only trace of why
+  if (n >= (size_t)128 << 20) { char m[220]; snprintf(m, sizeof m, "mmap: %.2f GB of addresses in one piece refused (%s): this iPhone has no more to give the app, unless it's signed with extended-virtual-addressing", (double)n / (1 << 30), strerror(e)); lx_log(6, "lx", m); }
   errno = e; lx_set_errno(); return r; }
 LXS(void *, mmap64, void *a, size_t n, int p, int f, int fd, off_t o) { return lxs_mmap(a, n, p, f, fd, o); }
 W(int, munmap, (void *a, size_t n), (a, n))

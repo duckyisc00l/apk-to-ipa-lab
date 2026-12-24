@@ -2,11 +2,13 @@
 """unreal.py LIB.so [MB]: Unreal's memory allocator, made to fit an iPhone (changes LIB.so in place).
 
 Unreal 5's allocator (MallocBinned3) starts by reserving 1 GB of addresses for each of its 48 sizes of block, 48 GB in one
-piece, and quits when it can't have them. An iPhone app has about 15 GB of addresses in all, and the longest free piece is
-under 5 GB, unless it is signed with Apple's extended-virtual-addressing entitlement; so on a phone every Unreal 5 game
-would close as it starts. The Simulator can't show it (a Mac program has all the addresses it wants); natives-bench can
-(BENCH_VA_GB). Here the 1 GB becomes 64 MB (3 GB in all) in the few places the engine's code uses it. A size whose piece is
-full borrows from the next size up and in the end from separate memory, so nothing fails for being smaller.
+piece, and quits when it can't have them. How many addresses an iPhone gives an app depends on the phone: a game maker
+measured a little over 50 GB on iPhone 12 and 13, and only a few GB on older ones unless the app is signed with Apple's
+extended-virtual-addressing entitlement (developer.apple.com/forums/thread/695885). So Unreal 5 would close as it starts on
+an older iPhone and just about fit on a newer one. The Simulator can't show it (a Mac program has all the addresses it
+wants); natives-bench can (BENCH_VA_GB=5). Here the 1 GB becomes 64 MB (3 GB in all) in the few places the engine's code uses
+it. A size whose piece is full borrows from the next size up and in the end from separate memory, so nothing fails for
+being smaller.
 
 The places are found from the code itself: the reservation, the global that keeps its address, every function that reads
 that global. If anything isn't as expected the library stays as it was, and a line says so.
@@ -313,7 +315,7 @@ def main():
     for a, (w, _) in changes.items():
         c.put(a, w)
     open(path, "wb").write(c.d)
-    print(f"unreal: {name}: the engine reserved {pools} x 1 GB of addresses at once, more than an iPhone gives an app; now "
+    print(f"unreal: {name}: the engine reserved {pools} x 1 GB of addresses at once, too much for an iPhone; now "
           f"{pools} x {mb} MB = {total / (1 << 30):.4g} GB ({len(changes)} instructions in {len(funcs)} functions)")
     if "-v" in sys.argv or os.environ.get("LX_UE_VERBOSE"):
         print(f"  its address is kept at {G:#x} (pointers to that: {', '.join(hex(a) for a in sorted(slots)) or 'none'})")
