@@ -1,0 +1,204 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 3 of the app's libraries in memory
+bench: 3 native libraries; 0 native methods bound by name, 0 without a Java side here
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 3 translated libraries started
+lx: libil2cpp.so code at 0xffb2f2f70000, data at 0xffb2f3ce2000
+lx: libmain.so code at 0xffb377ef0000, data at 0xffb377f01000
+lx: libunity.so code at 0xffb34c090000, data at 0xffb34cf30000
+bench: 3 libraries had a JNI_OnLoad
+droid: start fr.solodesign.jumpball density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1170x2289
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 4, Memory = 15941mb
+
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf), 0 little (mask: 0x0)
+
+
+I/Unity: ApplicationInfo fr.solodesign.jumpball version 1.0 build 3dfadf57-4341-45c6-b405-4cffa1f2bb9b
+
+
+I/Unity: Built from '2020.3/staging' branch, Version '2020.3.11f1 (99c7afb366b3)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/Unity: Company Name: SoloDesigns
+I/Unity: Product Name: Jump Ball
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+lx: eglGetProcAddress glDebugMessageControl: not on iPhone
+lx: eglGetProcAddress glDebugMessageCallback: not on iPhone
+lx: eglGetProcAddress glDebugMessageInsert: not on iPhone
+lx: eglGetProcAddress glObjectLabel: not on iPhone
+lx: eglGetProcAddress glGetObjectLabel: not on iPhone
+lx: eglGetProcAddress glPushDebugGroup: not on iPhone
+lx: eglGetProcAddress glPopDebugGroup: not on iPhone
+lx: eglGetProcAddress glTexBuffer: not on iPhone
+lx: eglGetProcAddress glTexImage2DMultisample: not on iPhone
+lx: eglGetProcAddress glTexStorage2DMultisample: not on iPhone
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic
+lx: eglGetProcAddress eglGetNextFrameIdANDROID: not on iPhone
+lx: eglGetProcAddress eglGetFrameTimestampsANDROID: not on iPhone
+droid-missing: android.media.AudioManager.startBluetoothSco()
+I/lx-jni: native first called: fmodGetInfo(I)I
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+audio: pcm peak 0.0 after 3 writes
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+I/lx-jni: native first called: nSetSupportedRefreshRates(J[J[I)V
+I/lx-jni: native first called: nOnRefreshRateChanged(JJJJ)V
+I/IL2CPP: Locale en
+I/lx: mmap: 0.50 GB of addresses reserved in one piece
+audio: pcm peak 0.0 after 30 writes
+bench: first frame, 1170x2289
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+droid-gms: ads: no iPhone ad codes were given to the converter, so Google's test ads show (they earn nothing)
+droid-ads: starting Google's iPhone ads kit (app ca-app-pub-3940256099942544~1458002511)
+headless: ads start (test devices , child -1, under age -1, rating , consent false, tracking prompt false)
+droid-ads: iPhone ads kit started
+I/lx-jni: native first called: nativeProxyInvoke(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+droid-ads: interstitial ca-app-pub-6517994178251080/2372633151 -> ca-app-pub-3940256099942544/4411468910
+headless: ads load interstitial 1 ca-app-pub-3940256099942544/4411468910
+droid-ads: rewarded ca-app-pub-6517994178251080/9721807424 -> ca-app-pub-3940256099942544/1712485313
+headless: ads load rewarded 2 ca-app-pub-3940256099942544/1712485313
+droid-ads: interstitial loaded
+droid-ads: rewarded loaded
+audio: pcm peak 0.08 after 300 writes
+lx: a condition wait has lasted 10 s (thread 3908 "GC Finalizer")
+lx:   from libil2cpp.so+0x2f7010 (JNI_OnUnload+0x14ac)
+lx:   from libil2cpp.so+0x2f6e94 (JNI_OnUnload+0x1330)
+lx:   from libil2cpp.so+0x364f04
+lx:   from libil2cpp.so+0x364e98
+lx:   from libil2cpp.so+0x2fbcb8
+lx:   from libil2cpp.so+0x2facac
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+native frames: 264 in SurfaceView 1170x2289, 57 colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 20000` -> ok
+- `shot 0-start` -> saved 0-start.png
+- `tapxy 50% 61%` -> ok
+- `wait 4000` -> ok
+- `shot 1-menu` -> saved 1-menu.png
+- `tapxy 50% 45%` -> ok
+- `wait 2000` -> ok
+- `tapxy 50% 45%` -> ok
+- `wait 2000` -> ok
+- `shot 2-playing` -> saved 2-playing.png
+- `wait 3000` -> ok
+- `shot 3-later` -> saved 3-later.png
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 264 in SurfaceView 1170x2289, 57 colours on screen
+
+## Missing Android features hit
+- android.media.AudioManager.startBluetoothSco()
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 6 views measured
+- one-view relayout: 0.02 ms, 6 views measured
+
+## Notes (system actions)
+- ads start (test devices , child -1, under age -1, rating , consent false, tracking prompt false)
+- ads load interstitial 1 ca-app-pub-3940256099942544/4411468910
+- ads load rewarded 2 ca-app-pub-3940256099942544/1712485313
+
+## Log (last 200 lines)
+```
+droid: start fr.solodesign.jumpball density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid-missing: android.media.AudioManager.startBluetoothSco()
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+audio: pcm peak 0.0 after 3 writes
+audio: pcm peak 0.0 after 30 writes
+droid-gms: ads: no iPhone ad codes were given to the converter, so Google's test ads show (they earn nothing)
+droid-ads: starting Google's iPhone ads kit (app ca-app-pub-3940256099942544~1458002511)
+headless: ads start (test devices , child -1, under age -1, rating , consent false, tracking prompt false)
+droid-ads: iPhone ads kit started
+droid-ads: interstitial ca-app-pub-6517994178251080/2372633151 -> ca-app-pub-3940256099942544/4411468910
+headless: ads load interstitial 1 ca-app-pub-3940256099942544/4411468910
+droid-ads: rewarded ca-app-pub-6517994178251080/9721807424 -> ca-app-pub-3940256099942544/1712485313
+headless: ads load rewarded 2 ca-app-pub-3940256099942544/1712485313
+droid-ads: interstitial loaded
+droid-ads: rewarded loaded
+audio: pcm peak 0.08 after 300 writes
+```
+
