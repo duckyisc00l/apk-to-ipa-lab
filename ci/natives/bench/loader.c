@@ -118,8 +118,8 @@ static void *missing_stub(const char *n) {
   *(const char **)(c + 4) = strdup(n); *(void **)(c + 6) = (void *)bench_missing_asm;
   __builtin___clear_cache((char *)c, (char *)c + 32); return c;
 }
-// BENCH_TRACE=1 (or a list of names, or part of a library's name with a colon: "libunity.so:"): every call the libraries
-// make to Android functions, with its first arguments and who made it
+// BENCH_TRACE=1 (or names joined by "+": eglMakeCurrent+eglSwapBuffers, or a library's name with a colon: "libunity.so:"):
+// every call the libraries make to Android functions, with its first arguments and who made it
 struct tr { const char *n; void *f; };
 extern void bench_trace_asm(void); const char *bench_where(const void *a, char *o, size_t n);
 __attribute__((visibility("hidden"))) void bench_trace_c(struct tr *t, uint64_t *x, void *lr) {
@@ -127,7 +127,7 @@ __attribute__((visibility("hidden"))) void bench_trace_c(struct tr *t, uint64_t 
   fprintf(stderr, "call %s(%llx, %llx, %llx, %llx) from %s\n", t->n, (unsigned long long)x[0], (unsigned long long)x[1], (unsigned long long)x[2], (unsigned long long)x[3], bench_where((char *)lr - 4, b, sizeof b)); errno = e; in = 0; }
 static void *traced(struct so *s, const char *n, void *f) {
   static const char *w; static int got; if (!got) { w = getenv("BENCH_TRACE"); got = 1; } if (!w || !*w || !f || bench_ours(f)) return f;
-  if (strcmp(w, "1")) { size_t l = strlen(s->L.name); const char *p = strstr(w, s->L.name); if (!(p && p[l] == ':')) { l = strlen(n); for (p = w; (p = strstr(p, n)); p += l) if ((p == w || p[-1] == ',') && (!p[l] || p[l] == ',')) break; if (!p) return f; } }
+  if (strcmp(w, "1")) { size_t l = strlen(s->L.name); const char *p = strstr(w, s->L.name); if (!(p && p[l] == ':')) { l = strlen(n); for (p = w; (p = strstr(p, n)); p += l) if ((p == w || p[-1] == ',' || p[-1] == '+') && (!p[l] || p[l] == ',' || p[l] == '+')) break; if (!p) return f; } }
   static uint8_t *pg; static size_t used = 1 << 18; if (used + 32 > 1 << 18) { pg = mmap(NULL, 1 << 18, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0); used = 0; }
   struct tr *t = malloc(sizeof *t); t->n = strdup(n); t->f = f; uint32_t *c = (uint32_t *)(pg + used); used += 32;
   c[0] = 0x58000090; c[1] = 0x580000b1; c[2] = 0xd61f0220; c[3] = 0xd503201f; *(void **)(c + 4) = t; *(void **)(c + 6) = (void *)bench_trace_asm; __builtin___clear_cache((char *)c, (char *)c + 32); return c; }

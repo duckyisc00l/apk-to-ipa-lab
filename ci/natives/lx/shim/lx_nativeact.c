@@ -40,6 +40,7 @@ static void queue_push(struct lxqueue *q, struct lxev *e) {
   if (q->tail) q->tail->next = e; else q->head = e;
   q->tail = e;
   pthread_mutex_unlock(&q->mu);
+  static int said; if (!q->looper && !said) { said = 1; lx_log(5, "lx", "input: a touch or key arrived and the app's native code isn't listening to its input queue"); }
   char one = 1; (void)!write(q->fds[1], &one, 1);
 }
 LXS(void, AInputQueue_attachLooper, struct lxqueue *q, struct looper *l, int ident, lx_cb cb, void *data) {
@@ -53,6 +54,7 @@ LXS(int32_t, AInputQueue_getEvent, struct lxqueue *q, struct lxev **out) {
   struct lxev *e = q->head;
   if (e) { q->head = e->next; if (!q->head) q->tail = NULL; e->next = NULL; }
   pthread_mutex_unlock(&q->mu);
+  static int said; if (e && e->type == 2 && !said) { said = 1; char m[120]; snprintf(m, sizeof m, "input: the app's native code read its first touch (%.0f, %.0f)", e->xy[0], e->xy[1]); lx_log(4, "lx", m); }
   *out = e; return e ? 0 : -11;   // -EAGAIN
 }
 LXS(int32_t, AInputQueue_preDispatchEvent, struct lxqueue *q, struct lxev *e) { (void)q; (void)e; return 0; }   // no IME in front

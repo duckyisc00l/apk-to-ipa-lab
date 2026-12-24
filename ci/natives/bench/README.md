@@ -38,5 +38,6 @@ heat and touch.
   how many an app gets depends on the phone: about 50 GB from iPhone 12 on, about 7 before (under 5 in one piece). The
   Simulator has no such limit, so only the bench and a real phone show it. `BENCH_VA_GB=7` plays an older iPhone, `=0` lifts
   the limit. Unreal 5's 48 GB are cut to 3 before the library is translated (`../lx/unreal.py`).
-* Settings after a `|`: `NAME URL | LX_TRACE_DL=1, LX_GPU=Mali-G715, BENCH_TRACE=names, BENCH_VULKAN=0, LX_TRACE_JNI=1`.
-* `BENCH_TRACE=names` counts each function the libraries call, `BENCH_TRACE=lib.so:` follows one library's calls.
+* Settings after a `|`: `NAME URL | LX_TRACE_DL=1, LX_GPU=Mali-G715, BENCH_VULKAN=0, LX_TRACE_JNI=1`.
+* `BENCH_TRACE=AInputQueue_getEvent+AMotionEvent_getX` writes down every call of those functions (first arguments, caller),
+  `BENCH_TRACE=lib.so:` everything one library calls, `BENCH_TRACE=1` everything (slow in a big engine).
