@@ -215,7 +215,7 @@ F(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) {
   if (large) { pthread_mutex_lock(&bigm); if (!va_ok(n)) { pthread_mutex_unlock(&bigm); errno = ENOMEM; return MAP_FAILED; } }
   void *r = mmap(a, n, p, (f & MAP_ANONYMOUS) ? f | MAP_NORESERVE : f, fd, o);
   if (large) { if (r != MAP_FAILED) for (int i = 0; i < 512; i++) if (!big[i].n) { big[i].p = r; big[i].n = n; big_sum += n; break; }
-    if (n >= (size_t)256 << 20 && r != MAP_FAILED) { char m[96]; snprintf(m, sizeof m, "mmap: %.2f GB of addresses reserved in one piece", (double)n / (1 << 30)); lx_log(4, "lx", m); }
+    if (n >= (size_t)256 << 20 && r != MAP_FAILED) { char m[400], w[200]; snprintf(m, sizeof m, "mmap: %.2f GB of addresses reserved in one piece (protection %d, flags 0x%x, near %p) by %s; %.2f GB in all", (double)n / (1 << 30), p, f, a, bench_where(__builtin_return_address(0), w, sizeof w), (double)big_sum / (1 << 30)); lx_log(4, "lx", m); }
     pthread_mutex_unlock(&bigm); }
   return r; }
 F(int, munmap, void *a, size_t n) {
