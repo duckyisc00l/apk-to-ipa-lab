@@ -62,7 +62,9 @@ LXS(void, AInputQueue_finishEvent, struct lxqueue *q, struct lxev *e, int handle
 
 LXS(int32_t, AInputEvent_getType, const struct lxev *e) { return e->type; }
 LXS(int32_t, AInputEvent_getSource, const struct lxev *e) { return e->source; }
-LXS(int32_t, AInputEvent_getDeviceId, const struct lxev *e) { (void)e; return 1; }
+// 0, as for the touches Android's own "input tap" makes. Unreal 5.7 throws away touches of a numbered device that Java
+// hasn't told it about (Dec 24: it read every tap and did nothing)
+LXS(int32_t, AInputEvent_getDeviceId, const struct lxev *e) { (void)e; return 0; }
 LXS(void, AInputEvent_release, const struct lxev *e) { (void)e; }
 
 static int pidx(const struct lxev *e, size_t i) { return i < (size_t)e->count ? (int)i : 0; }
