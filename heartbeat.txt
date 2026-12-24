@@ -1,0 +1,63 @@
+Thu Dec 24 23:46:39 UTC 2026
+## memory
+Pageouts: 44447 
+
+System-wide memory free percentage: 53%
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3963.
+Pages active:                                 120548.
+Pages inactive:                               114225.
+Pages speculative:                              5896.
+Pages throttled:                                   0.
+Pages wired down:                             120102.
+Pages purgeable:                                  44.
+total = 3072.00M  used = 1646.31M  free = 1425.69M  (encrypted)
+## busiest
+  PID  %CPU    RSS ELAPSED COMM
+82417 135.8 1883664   03:46 java
+87824  25.0  24464   01:47 /opt/homebrew/bin/gtar
+92490  10.9  14416   00:01 (diskutil)
+  117   8.0   4128   45:01 /usr/libexec/diskarbitrationd
+    1   7.2  11248   45:05 /sbin/launchd
+  187   4.3   5456   44:59 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
+16789   2.9   5936   34:00 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+87827   2.8  45056   01:47 zstdmt
+  165   2.2   7792   45:00 /usr/libexec/trustd
+  156   1.5   4192   45:00 /usr/sbin/cfprefsd
+ 1728   1.3   1424   42:56 /bin/bash
+ps: stdout: Broken pipe
+## disk
+/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  881M    0%   /
+## newest log lines
+== out-BouncingOrb/robovm-gc-ipa.log
+[202.337s] GC(113) Pause Young (Normal) (G1 Evacuation Pause) 818M->403M(940M) 49.096ms
+[203.189s] GC(114) Pause Young (Normal) (G1 Evacuation Pause) 811M->421M(940M) 50.686ms
+[203.943s] GC(115) Pause Young (Normal) (G1 Evacuation Pause) 799M->455M(1032M) 108.310ms
+[205.010s] GC(116) Pause Young (Normal) (G1 Evacuation Pause) 899M->485M(1032M) 64.765ms
+[205.692s] GC(117) Pause Young (Concurrent Start) (G1 Humongous Allocation) 718M->491M(1032M) 13.885ms
+[205.692s] GC(118) Concurrent Mark Cycle
+[206.986s] GC(118) Pause Remark 798M->714M(1198M) 24.876ms
+[207.587s] GC(118) Pause Cleanup 811M->811M(1198M) 0.314ms
+[207.627s] GC(119) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 811M->409M(1198M) 21.560ms
+[207.631s] GC(118) Concurrent Mark Cycle 1938.128ms
+[207.756s] GC(120) Pause Young (Mixed) (G1 Evacuation Pause) 453M->394M(1198M) 43.240ms
+[209.301s] GC(121) Pause Young (Normal) (G1 Evacuation Pause) 1006M->410M(1862M) 14.527ms
+[214.555s] GC(122) Pause Young (Normal) (G1 Evacuation Pause) 1638M->413M(1862M) 129.446ms
+[219.721s] GC(123) Pause Young (Normal) (GCLocker Initiated GC) 1515M->417M(1862M) 60.794ms
+[223.419s] GC(124) Pause Young (Normal) (G1 Evacuation Pause) 1521M->425M(1862M) 76.102ms
+== out-BouncingOrb/robovm-ipa.log
+Warning: android.view.textservice.SpellCheckerSession$SpellCheckerSessionParams is a phantom class!
+Warning: android.view.ViewDebug$CapturedViewProperty is a phantom class!
+Warning: android.view.ViewDebug$ExportedProperty is a phantom class!
+Warning: com.google.android.gms.tasks.OnCompleteListener is a phantom class!
+Warning: com.google.android.play.core.assetpacks.AssetPackStateUpdateListener is a phantom class!
+Warning: com.google.android.play.core.assetpacks.AssetPackManager is a phantom class!
+Warning: com.google.android.gms.tasks.Task is a phantom class!
+Warning: com.google.android.play.core.assetpacks.AssetPackLocation is a phantom class!
+Warning: com.google.android.gms.tasks.OnSuccessListener is a phantom class!
+Warning: com.google.android.play.core.assetpacks.AssetPackStates is a phantom class!
+Warning: com.google.android.play.core.assetpacks.AssetPackState is a phantom class!
+Warning: com.google.android.play.core.assetpacks.AssetPackManagerFactory is a phantom class!
+Warning: com.google.android.gms.tasks.RuntimeExecutionException is a phantom class!
+Warning: com.google.android.play.core.assetpacks.AssetPackException is a phantom class!
+Warning: java.lang.annotation.Repeatable is a phantom class!
