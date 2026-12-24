@@ -9,7 +9,7 @@ on:
     inputs:
       apps: { default: "", description: "one app per line, or separated by ';': NAME URL (as natives-batch takes them), then settings for its native code if any: | LX_GPU=Mali-G715, BENCH_VULKAN=0; blank: the test games of ci/natives/games.txt" }
       steps: { default: "", description: "bench steps for all apps, separated by ';' (blank: from ci/droid/steps/NAME.txt or ci/sim/steps/NAME.txt)" }
-  workflow_call:   # natives-fast runs it beside its builds
+  workflow_call:   # natives-batch runs it beside its builds
     inputs:
       apps: { type: string, default: "" }
       steps: { type: string, default: "" }
@@ -73,8 +73,10 @@ jobs:
           # Android's system fonts, for code that reads them by path
           sudo mkdir -p /system/etc /system/fonts && sudo cp ci/droid/runtime/fonts/*.ttf /system/fonts/ && sudo cp ci/droid/runtime/fonts/fonts.xml /system/etc/
       - name: Decode, convert resources, recover the Java
-        env: { PREP_BENCH: "1" }
-        run: ci/droid/build.sh in/app.apk "$NAME" out prep
+        env: { PREP_BENCH: "1", SET: "${{ matrix.app.env }}" }
+        run: |
+          IFS=, read -ra kv <<< "$SET"; for e in "${kv[@]}"; do e="${e# }"; case "$e" in *=*) export "$e" ;; esac; done
+          ci/droid/build.sh in/app.apk "$NAME" out prep
       - name: Run it
         env: { STEPS: "${{ inputs.steps }}", BENCH_LIMIT: "420", SET: "${{ matrix.app.env }}" }
         run: |
