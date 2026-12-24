@@ -35,6 +35,8 @@ rts=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in re.findal
 order=os.environ.get('SIM_RUNTIME') or ('oldest' if os.uname().machine=='x86_64' else 'newest')
 for rt in (rts if order=='oldest' else list(reversed(rts))):
     ph=[x for x in d[rt] if x['name'].startswith('iPhone') and want in x['name']]
+    # not the folding iPhone (Xcode 27's list ends with \"iPhone Duo\"): with two screens, screenshots and recordings fail (Dec 24)
+    ph=[x for x in ph if want or not re.search('Duo|Fold',x['name'])] or ph
     if ph: print(ph[-1]['udid']); break")
   echo "$UDID" > "$P/udid"; echo "${SIM_DEVICE:-}" > "$P/device"; log "simulator $UDID: booting"
   xcrun simctl boot "$UDID" 2>/dev/null; timeout 900 xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1

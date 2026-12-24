@@ -35,6 +35,8 @@ rts=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in re.findal
 order=os.environ.get('SIM_RUNTIME') or ('oldest' if os.uname().machine=='x86_64' else 'newest')
 for rt in (rts if order=='oldest' else list(reversed(rts))):
     ph=[x for x in d[rt] if x['name'].startswith('iPhone') and want in x['name']]
+    # not the folding iPhone (Xcode 27's list ends with \"iPhone Duo\"): with two screens, screenshots and recordings fail (Dec 24)
+    ph=[x for x in ph if want or not re.search('Duo|Fold',x['name'])] or ph
     if ph: print(ph[-1]['udid']); break")
 fi
 NAME=$(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/ (.*//' | xargs)
@@ -100,7 +102,8 @@ for try in 1 2 3; do
   fi
 done
 PH "launched"
-# is the app still there? (a Simulator app is a Mac process of its own; asked twice, a second apart, before it counts as gone)
+# is the app still there? (a Simulator app is a Mac process of its own; asked twice, a second apart, before it counts as gone.
+# Asking the Simulator instead took over a minute beside Unreal, and a game that ran for ten was called gone, Dec 24)
 ALIVE() { pgrep -nx "$EXE" > /dev/null && return 0; sleep 1; pgrep -nx "$EXE" > /dev/null && return 0
   timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; }
 # an app that is gone is not watched any longer and its input steps are skipped: three of six games quit in their first
@@ -195,7 +198,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what$([ $t -gt 1 ] && echo " (try $t)")" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         if tail -1 "$OUT/input.log" | grep -q "quarantined"; then UNQ; sleep 1; continue; fi
         if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
-        tail -1 "$OUT/input.log" | grep -q "refused" || break; sleep 2
+        tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break; sleep 2   # nothing went through: safe to repeat
       done
       echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); }
     KEY() { case "$(echo "$1" | tr A-Z a-z)" in
@@ -388,7 +391,7 @@ PM
     PH "steps done"
     # running right after the steps? (the recording's GIF work below can take minutes and starve a 3D game of CPU:
     # SuperTuxKart was gone by the end of it in batch 26 with no crash report)
-    if timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; then ENDED=running; echo "after the steps: still running" >> "$OUT/sim.md"
+    if ALIVE; then ENDED=running; echo "after the steps: still running" >> "$OUT/sim.md"
     else ENDED=gone; echo "after the steps: NOT running" >> "$OUT/sim.md"; fi
     # the app has shown what it does: stopped now, because a game drawing on a Mac without a graphics chip takes every
     # core, and turning the recording into a GIF beside it took 5 minutes (Beltz, Dec 22) instead of seconds
@@ -427,7 +430,7 @@ PY
   fi
   [ "$SF" -gt 0 ] && { echo "## input errors (last lines)" >> "$OUT/sim.md"; tail -8 "$OUT/input.log" >> "$OUT/sim.md" 2>/dev/null; }
 fi
-if [ "${ENDED:-}" = running ] || { [ -z "${ENDED:-}" ] && timeout 60 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "UIKitApplication:$BID"; }; then
+if [ "${ENDED:-}" = running ] || { [ -z "${ENDED:-}" ] && ALIVE; }; then
   echo "RESULT: still running after ${WAIT}s" | tee -a "$OUT/sim.md"; ok=0
 else
   echo "RESULT: NOT running after ${WAIT}s (crashed or quit)" | tee -a "$OUT/sim.md"; ok=1
