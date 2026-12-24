@@ -1,0 +1,878 @@
+2026-12-24 23:01:49.906 Df BeltzL[4196:4733] [com.apple.xpc:connection] [0x10e8ce3c0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-24 23:01:50.206 Df BeltzL[4196:4733] perf: probe on
+2026-12-24 23:01:50.256 A  BeltzL[4196:4791] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-24 23:01:50.259 Df BeltzL[4196:4733] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-24 23:01:50.263 Df BeltzL[4196:4791] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-24 23:01:50.264 Df BeltzL[4196:4791] [com.apple.xpc:connection] [0x10f1e4140] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-24 23:01:50.281 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-24 23:01:50.281 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-24 23:01:50.281 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x10e8d61f0>
+2026-12-24 23:01:50.281 Df BeltzL[4196:4778] [com.apple.runningboard:connection] Initializing connection
+2026-12-24 23:01:50.282 Df BeltzL[4196:4778] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-24 23:01:50.282 Df BeltzL[4196:4778] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-24 23:01:50.282 Df BeltzL[4196:4778] [com.apple.xpc:connection] [0x10f1e4280] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-24 23:01:50.282 Df BeltzL[4196:4792] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-24 23:01:50.283 A  BeltzL[4196:4794] (RunningBoardServices) didChangeInheritances
+2026-12-24 23:01:50.284 Df BeltzL[4196:4792] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-24 23:01:50.284 Df BeltzL[4196:4792] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.beltzl((null))>
+2026-12-24 23:01:50.285 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10e8d61f0>
+2026-12-24 23:01:50.286 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10f0ccb00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 329 (elapsed = 0).
+2026-12-24 23:01:50.286 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-24 23:01:50.287 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-24 23:01:50.287 Df BeltzL[4196:4733] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-24 23:01:50.296 Df BeltzL[4196:4733] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-24 23:01:50.297 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-24 23:01:50.297 Df BeltzL[4196:4733] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-24 23:01:50.299 Df BeltzL[4196:4733] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x10f1c89a0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-24 23:01:50.300 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-24 23:01:50.300 Df BeltzL[4196:4733] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10f0f45a0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-24 23:01:50.300 Df BeltzL[4196:4733] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10f0f45a0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-24 23:01:50.301 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-24 23:01:50.301 Df BeltzL[4196:4733] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x10f1c8e20>
+2026-12-24 23:01:50.302 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-24 23:01:50.303 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-24 23:01:50.305 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-24 23:01:50.305 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-24 23:01:50.306 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-24 23:01:50.307 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-24 23:01:50.307 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-24 23:01:50.307 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-24 23:01:50.308 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-24 23:01:50.308 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-24 23:01:50.308 Df BeltzL[4196:4733] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10f1e4500> for initial
+2026-12-24 23:01:50.308 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-24 23:01:50.308 Df BeltzL[4196:4733] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10f1e4500> for CADisplay KVO
+2026-12-24 23:01:50.309 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-24 23:01:50.309 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-24 23:01:50.311 Df BeltzL[4196:4733] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-24 23:01:50.312 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-24 23:01:50.312 Df BeltzL[4196:4733] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-24 23:01:50.314 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-24 23:01:50.315 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-24 23:01:50.316 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-24 23:01:50.317 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-24 23:01:50.317 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-24 23:01:50.318 Df BeltzL[4196:4778] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-24 23:01:50.318 Df BeltzL[4196:4791] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-24 23:01:50.319 Df BeltzL[4196:4791] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-24 23:01:50.326 Df BeltzL[4196:4791] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-24 23:01:50.326 Df BeltzL[4196:4791] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-24 23:01:50.327 Df BeltzL[4196:4791] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-24 23:01:50.327 Df BeltzL[4196:4733] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-24 23:01:50.327 Df BeltzL[4196:4733] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-24 23:01:50.328 Df BeltzL[4196:4733] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-24 23:01:50.328 Df BeltzL[4196:4733] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-24 23:01:50.329 Df BeltzL[4196:4733] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-24 23:01:50.333 Df BeltzL[4196:4733] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-24 23:01:50.334 Df BeltzL[4196:4733] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-24 23:01:50.334 Df BeltzL[4196:4733] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x10e8d61f0>
+2026-12-24 23:01:50.335 Df BeltzL[4196:4733] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10e8d61f0>
+2026-12-24 23:01:50.335 Df BeltzL[4196:4733] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10f2e4c40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 329 (elapsed = 0).
+2026-12-24 23:01:50.335 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-24 23:01:50.336 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.336 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.338 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.338 Df BeltzL[4196:4733] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x10f2e0fc0>; with scene: <UIWindowScene: 0x10e8d73e0>
+2026-12-24 23:01:50.338 Df BeltzL[4196:4733] [com.apple.BacklightServices:scenes] 0x10f2a9950 setDelegate:<0x10f2a9d40 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.beltzl-default
+2026-12-24 23:01:50.339 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.339 Df BeltzL[4196:4733] [com.apple.UIKit:EventDeferring] [0x10f2e1180] Initialized with scene: <UIWindowScene: 0x10e8d73e0>; behavior: <_UIEventDeferringBehavior_iOS: 0x10f1cba60>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-24 23:01:50.339 Df BeltzL[4196:4733] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-24 23:01:50.340 Df BeltzL[4196:4733] [com.apple.xpc:connection] [0x10f1e4dc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-24 23:01:50.343 Df BeltzL[4196:4791] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-24 23:01:50.343 Df BeltzL[4196:4733] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10f085f20; process scope; status: target> was:none
+2026-12-24 23:01:50.343 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-24 23:01:50.343 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10e8d73e0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.beltzl-default
+2026-12-24 23:01:50.343 Df BeltzL[4196:4733] [com.apple.UIKit:EventDeferring] [0x10f2e1180] Scene target of event deferring environments did update: scene: 0x10e8d73e0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-24 23:01:50.344 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10e8d73e0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.beltzl-default
+2026-12-24 23:01:50.344 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10f2aa250: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-24 23:01:50.344 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-24 23:01:50.344 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10e8d73e0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10e8d73e0: Window scene became target of keyboard environment
+2026-12-24 23:01:50.344 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.345 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.347 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.348 F  BeltzL[4196:4733] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-24 23:01:50.348 A  BeltzL[4196:4733] (libsystem_trace.dylib) Activity for state dumps
+2026-12-24 23:01:50.348 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.349 Df BeltzL[4196:4733] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.beltzl-default  persistentID: 05720615-385B-4216-A31C-8B484240E2A0
+2026-12-24 23:01:50.349 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-24 23:01:50.349 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-24 23:01:50.350 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-24 23:01:50.351 Df BeltzL[4196:4733] [com.apple.xpc:connection] [0x10f1e5680] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-24 23:01:50.353 Df BeltzL[4196:4733] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-24 23:01:50.392 Df BeltzL[4196:479a] [com.apple.xpc:connection] [0x10f1e5f40] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-24 23:01:50.420 Df BeltzL[4196:478f] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-24 23:01:50.420 Df BeltzL[4196:478f] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-24 23:01:50.424 Df BeltzL[4196:478f] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1064ca80)
+2026-12-24 23:01:50.425 Df BeltzL[4196:478f] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1064c660)
+2026-12-24 23:01:50.546 Df BeltzL[4196:478f] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-24 23:01:50.547 Df BeltzL[4196:478f] netcheck: KeyStore BKS ok (0 entries)
+2026-12-24 23:01:50.635 Df BeltzL[4196:478f] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-24 23:01:50.656 Df BeltzL[4196:4733] droid: data in this app's own folder
+2026-12-24 23:01:50.678 Df BeltzL[4196:4733] droid: start com.carapacik.beltz density 3.0 screen 1206x2334
+2026-12-24 23:01:50.691 Df BeltzL[4196:4733] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-24 23:01:50.704 Df BeltzL[4196:4733] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-24 23:01:50.706 Df BeltzL[4196:4733] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-24 23:01:50.707 Df BeltzL[4196:4733] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0) Scene updated orientation preferences: none -> ( Pu )
+2026-12-24 23:01:50.725 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-24 23:01:50.725 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10e8d73e0: Window became key in scene: UIWindow: 0x10f210000; contextId: 0x5F9532A5: reason: UIWindowScene: 0x10e8d73e0: Window requested to become key in scene: 0x10f210000
+2026-12-24 23:01:50.725 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10e8d73e0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10f210000; reason: UIWindowScene: 0x10e8d73e0: Window requested to become key in scene: 0x10f210000
+2026-12-24 23:01:50.725 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10f210000; contextId: 0x5F9532A5; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.beltzl-default
+2026-12-24 23:01:50.725 Df BeltzL[4196:4733] [com.apple.UIKit:EventDeferring] [0x10f2e1180] Begin local event deferring requested for token: 0x10f085380; environments: 1; reason: UIWindowScene: 0x10e8d73e0: Begin event deferring in keyboardFocus for window: 0x10f210000
+2026-12-24 23:01:50.726 Df BeltzL[4196:479b] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-24 23:01:50.729 Df BeltzL[4196:479b] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10f085f20; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.beltzl-default; status: ancestor> was:target
+2026-12-24 23:01:50.731 Df BeltzL[4196:4733] [com.apple.UserNotifications:Connections] [com.duckyisc00l.beltzl] Creating a user notification center
+2026-12-24 23:01:50.732 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-24 23:01:50.732 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-24 23:01:50.732 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-24 23:01:50.733 Df BeltzL[4196:4733] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-24 23:01:50.736 Df BeltzL[4196:479a] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-24 23:01:50.737 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.737 Df BeltzL[4196:479a] [com.apple.xpc:session] [0x10f22c190] Session created.
+2026-12-24 23:01:50.737 Df BeltzL[4196:479a] [com.apple.xpc:session] [0x10f22c190] Session created from connection [0x1135812c0]
+2026-12-24 23:01:50.737 Df BeltzL[4196:479a] [com.apple.xpc:connection] [0x1135812c0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-24 23:01:50.737 Df BeltzL[4196:479a] [com.apple.xpc:session] [0x10f22c190] Session activated
+2026-12-24 23:01:50.788 Df BeltzL[4196:4733] [com.apple.xpc:connection] [0x113580280] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-24 23:01:50.789 A  BeltzL[4196:479b] (RunningBoardServices) didChangeInheritances
+2026-12-24 23:01:50.795 A  BeltzL[4196:479a] (RunningBoardServices) didChangeInheritances
+2026-12-24 23:01:50.817 Df BeltzL[4196:4733] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [E61D42DE-358E-4FA9-AD9A-9216CD2BFDAC] (reporting strategy default)>
+2026-12-24 23:01:50.817 Df BeltzL[4196:4733] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [ECDBEAA2-EC99-4366-9EB6-32B604AF835C] (reporting strategy default)>
+2026-12-24 23:01:50.817 Df BeltzL[4196:4733] [com.apple.network:activity] Set activity <nw_activity 50:1 [E61D42DE-358E-4FA9-AD9A-9216CD2BFDAC] (reporting strategy default)> as the global parent
+2026-12-24 23:01:50.817 Df BeltzL[4196:4733] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-24 23:01:50.817 Df BeltzL[4196:4733] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10f0ccb00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 329 (elapsed = 1), _expireHandler: (null)
+2026-12-24 23:01:50.817 Df BeltzL[4196:4733] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10e8d61f0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10f0ccb00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 329 (elapsed = 1))
+2026-12-24 23:01:50.817 Sd BeltzL[4196:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-24 23:01:50.832 Df BeltzL[4196:4733] health: phone check on (take a screenshot to see the report)
+2026-12-24 23:01:50.841 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-24 23:01:50.841 Df BeltzL[4196:4733] droid: resume com.unity3d.player.UnityPlayerActivity
+2026-12-24 23:01:50.841 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x10f2e4c40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 329 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-24 23:01:50.841 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10e8d61f0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x10f2e4c40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 329 (elapsed = 1))
+2026-12-24 23:01:50.841 Df BeltzL[4196:4778] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x10e8d61f0> for task identifier: 2
+2026-12-24 23:01:50.843 Df BeltzL[4196:4733] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-24 23:01:50.843 Df BeltzL[4196:4733] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-24 23:01:50.844 Df BeltzL[4196:4733] [com.apple.UIKit:EventDeferring] [0x10f2e1180] Scene target of event deferring environments did update: scene: 0x10e8d73e0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-24 23:01:50.844 Df BeltzL[4196:4733] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10e8d73e0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.beltzl-default
+2026-12-24 23:01:50.845 Df BeltzL[4196:4733] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-24 23:01:50.845 Df BeltzL[4196:4733] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-24 23:01:50.845 Df BeltzL[4196:4733] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.beltzl-default  persistentID: 05720615-385B-4216-A31C-8B484240E2A0
+2026-12-24 23:01:50.846 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.846 Df BeltzL[4196:4733] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-24 23:01:50.846 Df BeltzL[4196:4733] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-24 23:01:50.850 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.851 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:01:50.851 Df BeltzL[4196:4733] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.beltzl-default  persistentID: 05720615-385B-4216-A31C-8B484240E2A0
+2026-12-24 23:01:50.852 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-24 23:01:50.852 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-24 23:01:50.852 Df BeltzL[4196:4733] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-24 23:01:50.853 Df BeltzL[4196:4733] perf: first frame 5228 ms after launch, 649 ms after main()
+2026-12-24 23:01:50.853 Df BeltzL[4196:4733] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-24 23:01:50.854 Df BeltzL[4196:4733] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-24 23:01:50.878 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-24 23:01:50.879 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-24 23:01:50.895 Df BeltzL[4196:4733] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-24 23:01:50.895 Df BeltzL[4196:4733] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-24 23:01:50.897 Df BeltzL[4196:4733] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-24 23:01:50.903 A  BeltzL[4196:4791] (RunningBoardServices) didChangeInheritances
+2026-12-24 23:01:50.925 Df BeltzL[4196:479d] perf: warmed the main font in 138 ms (background, from main())
+2026-12-24 23:01:50.942 Df BeltzL[4196:4733] [com.apple.network:activity] <nw_activity 50:1 [E61D42DE-358E-4FA9-AD9A-9216CD2BFDAC] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3338ms
+2026-12-24 23:01:50.943 Df BeltzL[4196:4733] [com.apple.network:activity] <nw_activity 50:2 [ECDBEAA2-EC99-4366-9EB6-32B604AF835C] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3339ms
+2026-12-24 23:01:50.943 Df BeltzL[4196:4733] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [E61D42DE-358E-4FA9-AD9A-9216CD2BFDAC] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-24 23:01:50.943 Df BeltzL[4196:4733] [com.apple.network:activity] Unset the global parent activity
+2026-12-24 23:01:50.943 Df BeltzL[4196:4733] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-24 23:01:50.945 Df BeltzL[4196:4733] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-24 23:01:51.013 Df BeltzL[4196:4733] droid: window focus -> android.app.Activity$1
+2026-12-24 23:01:51.022 Df BeltzL[4196:47a7] E/Unity: java.lang.ClassNotFoundException: com.google.android.play.core.assetpacks.AssetPackManager
+2026-12-24 23:01:51.460 A  BeltzL[4196:479a] (RunningBoardServices) didChangeInheritances
+2026-12-24 23:01:51.605 Df BeltzL[4196:4791] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-24 23:01:51.612 Df BeltzL[4196:47a7] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.beltzl: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-24 23:01:51.617 Df BeltzL[4196:47a7] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-24 23:01:51.620 Df BeltzL[4196:47a7] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x10f26f330, from  2 ch,  24000 Hz, Float32, interleaved to  2 ch,  24000 Hz, Float32, deinterleaved
+2026-12-24 23:01:51.621 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:488   AudioQueueObject: aq@0x113629e00: New output; format  2 ch,  24000 Hz, Float32, interleaved (passthrough? no)
+2026-12-24 23:01:51.807 Df BeltzL[4196:4791] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-24 23:01:51.809 E  BeltzL[4196:4791] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x10f271b80> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-24 23:01:51.818 Df BeltzL[4196:4733] perf: 7 frames, main thread stalls 4 over 16.7 ms, 0 over 50 ms, longest 35.6 ms, runtime work 233 us avg, 757 us max | so far 1 s drawing, 4 stalls, 0 over 50 ms, longest 35.6 ms, work max 757 us
+2026-12-24 23:01:51.907 Df BeltzL[4196:4791] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-24 23:01:52.002 Df BeltzL[4196:4791] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 109
+2026-12-24 23:01:52.019 Df BeltzL[4196:4791] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:735   AQMEDevice (0x1136df358) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-24 23:01:52.129 Df BeltzL[4196:4791] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-24 23:01:52.129 Df BeltzL[4196:4791] [com.apple.xpc:connection] [0x113580140] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-24 23:01:52.130 A  BeltzL[4196:4791] (PlugInKit) continuous-discovery
+2026-12-24 23:01:52.130 Df BeltzL[4196:4791] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086fa0> created discovery driver
+2026-12-24 23:01:52.130 Df BeltzL[4196:4791] [com.apple.PlugInKit:discovery] [d 542EE1CB-329E-4AE9-ACCA-4EFC39D8BB6A] <PKHost:0x10f2e7a40> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-24 23:01:52.134 Df BeltzL[4196:4778] [com.apple.PlugInKit:discovery] [d 542EE1CB-329E-4AE9-ACCA-4EFC39D8BB6A] <PKHost:0x10f2e7a40> Completed discovery. Final # of matches: 0
+2026-12-24 23:01:52.135 Df BeltzL[4196:4778] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086fa0> delivering update to host (0 plugins)
+2026-12-24 23:01:52.135 A  BeltzL[4196:4778] (ExtensionFoundation) discovering extensions
+2026-12-24 23:01:52.135 Df BeltzL[4196:4778] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-24 23:01:52.135 Df BeltzL[4196:4778] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086fa0> installing watchers for continuous discovery
+2026-12-24 23:01:52.135 Df BeltzL[4196:4778] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-24 23:01:52.135 Df BeltzL[4196:4778] [com.apple.xpc:connection] [0x113580a00] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-24 23:01:52.135 A  BeltzL[4196:4791] (PlugInKit) continuous-discovery
+2026-12-24 23:01:52.135 Df BeltzL[4196:4791] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086b80> created discovery driver
+2026-12-24 23:01:52.135 Df BeltzL[4196:4791] [com.apple.PlugInKit:discovery] [d 3990C371-5450-464D-B470-C35F7D9DD6D0] <PKHost:0x10f2e7a40> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-24 23:01:52.135 Df BeltzL[4196:4778] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-24 23:01:52.137 Df BeltzL[4196:479a] [com.apple.PlugInKit:discovery] [d 3990C371-5450-464D-B470-C35F7D9DD6D0] <PKHost:0x10f2e7a40> Completed discovery. Final # of matches: 0
+2026-12-24 23:01:52.137 Df BeltzL[4196:4778] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-24 23:01:52.137 Df BeltzL[4196:479a] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086b80> delivering update to host (0 plugins)
+2026-12-24 23:01:52.137 A  BeltzL[4196:479a] (ExtensionFoundation) discovering extensions
+2026-12-24 23:01:52.137 Df BeltzL[4196:4778] [com.apple.xpc:connection] [0x1135803c0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-24 23:01:52.137 Df BeltzL[4196:479a] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-24 23:01:52.137 Df BeltzL[4196:479a] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086b80> installing watchers for continuous discovery
+2026-12-24 23:01:52.137 A  BeltzL[4196:4791] (PlugInKit) continuous-discovery
+2026-12-24 23:01:52.139 Df BeltzL[4196:479a] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-24 23:01:52.139 Df BeltzL[4196:4791] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086880> created discovery driver
+2026-12-24 23:01:52.139 Df BeltzL[4196:4791] [com.apple.PlugInKit:discovery] [d 1105978A-32B2-4B14-9AAF-B582C99E3A38] <PKHost:0x10f2e7a40> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-24 23:01:52.143 Df BeltzL[4196:479a] [com.apple.PlugInKit:discovery] [d 1105978A-32B2-4B14-9AAF-B582C99E3A38] <PKHost:0x10f2e7a40> Completed discovery. Final # of matches: 4
+2026-12-24 23:01:52.144 Df BeltzL[4196:479a] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086880> delivering update to host (4 plugins)
+2026-12-24 23:01:52.144 A  BeltzL[4196:479a] (ExtensionFoundation) discovering extensions
+2026-12-24 23:01:52.148 Df BeltzL[4196:479a] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x11812c000> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x11812c0e0> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x11812c1c0> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x11812c2a0> {id = com.apple.ax.MauiTTSSupport.MauiAUSP}
+)}
+2026-12-24 23:01:52.148 Df BeltzL[4196:4778] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f086880> installing watchers for continuous discovery
+2026-12-24 23:01:52.160 Df BeltzL[4196:4791] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-24 23:01:52.161 Df BeltzL[4196:4791] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-24 23:01:52.161 Df BeltzL[4196:4791] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x113422700, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-24 23:01:52.168 Df BeltzL[4196:4778] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1461  Could not load preset file, invalid model/product name!
+2026-12-24 23:01:52.168 Df BeltzL[4196:4778] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3273  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-24 23:01:52.169 Df BeltzL[4196:47a7] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x113629e00; ; [4196]; play> is NOT Now Playing eligible
+2026-12-24 23:01:52.169 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3224  CheckSpatialization: aq@0x113629e00 automatic spatialization check: spatialize=0
+2026-12-24 23:01:52.169 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3252  CheckSpatialization: aq@0x113629e00 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 1
+2026-12-24 23:01:52.169 Df BeltzL[4196:4778] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x1136db640>; running count now 1
+2026-12-24 23:01:52.169 Df BeltzL[4196:4778] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2857  FetchAndLogFrameSize starting IO deviceID=109, frame size is 512
+2026-12-24 23:01:52.387 Df BeltzL[4196:4778] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2826  aqmeio@0x118044618, device 109 (iOSSimulatorAudioDevice-4196-0), AudioDeviceStart (err 0)
+2026-12-24 23:01:52.394 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10030 SetLoudnessFromLM: -> aq@0x113629e00:
+2026-12-24 23:01:52.404 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10148 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-24 23:01:52.433 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10151 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-24 23:01:52.434 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10154 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-24 23:01:52.435 E  BeltzL[4196:47a7] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-24 23:01:52.436 E  BeltzL[4196:47a7] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-24 23:01:52.436 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2026-12-24 23:01:52.436 E  BeltzL[4196:47a7] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-24 23:01:52.436 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10157 SetLoudnessFromLM: is hardware supported? no
+2026-12-24 23:01:52.436 E  BeltzL[4196:47a7] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-24 23:01:52.436 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10167 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2026-12-24 23:01:52.440 Df BeltzL[4196:47a7] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x113422850, from  2 ch,  24000 Hz, Float32, interleaved to  2 ch,  24000 Hz, Float32, deinterleaved
+2026-12-24 23:01:52.441 Df BeltzL[4196:47a7] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x113629e00; ; [4196]; play> is NOT Now Playing eligible
+2026-12-24 23:01:52.444 Df BeltzL[4196:47a7] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5764  ApplyParameters: aq@0x113629e00 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2026-12-24 23:01:52.447 Df BeltzL[4196:47a7] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x113629e00; ; [4196]; play>; running count now 2
+2026-12-24 23:01:52.467 Df BeltzL[4196:47d9] [com.apple.coreaudio:default] AQSTL aq(0x113629e00) start time resolved to: 5360 ioTS st: 5360 ht: 332.017752
+2026-12-24 23:01:52.833 E  BeltzL[4196:4827] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x1135ede00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-24 23:01:52.835 A  BeltzL[4196:4827] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-24 23:01:52.843 A  BeltzL[4196:4778] (LocationSupport) CL: Sending cached messages to daemon
+2026-12-24 23:01:52.844 Df BeltzL[4196:4778] [com.apple.LocationSupport:Connection] {"msg":"Sending cached messages to daemon", "event":activity}
+2026-12-24 23:01:52.844 Df BeltzL[4196:4778] [com.apple.xpc:connection] [0x113581680] activating connection: mach=true listener=false peer=false name=com.apple.locationd.registration
+2026-12-24 23:01:52.872 Df BeltzL[4196:47a7] W/Unity: Orientation Listener cannot detect orientation.
+2026-12-24 23:01:53.796 Df BeltzL[4196:4733] perf: text input warmed in 61 ms
+2026-12-24 23:01:53.799 Df BeltzL[4196:4733] perf: stall 67 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 67 ms
+2026-12-24 23:01:54.370 Df BeltzL[4196:4733] frames: display link silent, using timers at 60 Hz
+2026-12-24 23:01:54.371 Df BeltzL[4196:4733] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-24 23:01:54.779 Df BeltzL[4196:479d] perf: warmed fallback fonts in 849 ms (background), each ms: 138 143 13 25 7 17 0 5 45 12 1 3 4 2 7 0 1 0
+2026-12-24 23:01:54.826 Df BeltzL[4196:4733] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 273 us avg, 273 us max | so far 2 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 757 us
+2026-12-24 23:01:55.831 Df BeltzL[4196:4733] perf: 22 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.7 ms, runtime work 525 us avg, 10309 us max | so far 3 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:01:56.837 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 70 us avg, 214 us max | so far 4 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:01:57.841 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 69 us avg, 219 us max | so far 5 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:01:58.845 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 80 us avg, 851 us max | so far 6 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:01:59.846 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 126 us avg, 2067 us max | so far 7 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:00.850 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 90 us avg, 654 us max | so far 8 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:01.851 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.6 ms, runtime work 87 us avg, 228 us max | so far 9 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:02.856 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 99 us avg, 599 us max | so far 10 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:03.861 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 90 us avg, 357 us max | so far 11 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:04.865 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 85 us avg, 470 us max | so far 12 s drawing, 5 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:05.868 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.7 ms, runtime work 111 us avg, 926 us max | so far 13 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:06.871 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 126 us avg, 2615 us max | so far 14 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:07.876 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 74 us avg, 176 us max | so far 15 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:08.877 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 87 us avg, 487 us max | so far 16 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:09.880 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 79 us avg, 424 us max | so far 17 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:10.712 Df BeltzL[4196:47a1] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:2275)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:61808)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:10.713 Df BeltzL[4196:47a1] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:10.714 Df BeltzL[4196:47a1] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.D_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12370)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java)
+    at com.unity3d.player.F_.run(Unknown Source)
+2026-12-24 23:02:10.714 Df BeltzL[4196:47a1] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:165)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-24 23:02:10.716 Df BeltzL[4196:47a1] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-24 23:02:10.717 Df BeltzL[4196:47a1] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:10.717 Df BeltzL[4196:47a1] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:10.717 Df BeltzL[4196:47a1] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:10.881 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 107 us avg, 1755 us max | so far 18 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:11.883 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 61 us avg, 148 us max | so far 19 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:12.888 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 74 us avg, 279 us max | so far 20 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:13.891 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 70 us avg, 306 us max | so far 21 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:14.896 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 79 us avg, 351 us max | so far 22 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:15.900 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 89 us avg, 616 us max | so far 23 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:16.904 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 76 us avg, 227 us max | so far 24 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:17.904 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 74 us avg, 151 us max | so far 25 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:18.908 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.6 ms, runtime work 73 us avg, 262 us max | so far 26 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:19.909 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.3 ms, runtime work 71 us avg, 179 us max | so far 27 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:20.729 Df BeltzL[4196:4733] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-24 23:02:20.913 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 81 us avg, 426 us max | so far 28 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:21.918 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 83 us avg, 338 us max | so far 29 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:22.919 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 72 us avg, 126 us max | so far 30 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:23.920 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 71 us avg, 273 us max | so far 31 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:24.921 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 81 us avg, 244 us max | so far 32 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:25.925 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 69 us avg, 254 us max | so far 33 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:26.927 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 68 us avg, 190 us max | so far 34 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:27.930 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 78 us avg, 370 us max | so far 35 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:28.933 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 91 us avg, 765 us max | so far 36 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:29.934 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.0 ms, runtime work 74 us avg, 214 us max | so far 37 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:30.938 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 87 us avg, 551 us max | so far 38 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:31.942 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 70 us avg, 208 us max | so far 39 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:32.944 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 85 us avg, 571 us max | so far 40 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:33.948 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 72 us avg, 181 us max | so far 41 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:34.951 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 76 us avg, 171 us max | so far 42 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:35.953 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 78 us avg, 131 us max | so far 43 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:36.956 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.8 ms, runtime work 80 us avg, 207 us max | so far 44 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:37.959 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 74 us avg, 229 us max | so far 45 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:38.963 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 86 us avg, 525 us max | so far 46 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:39.965 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 80 us avg, 305 us max | so far 47 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:40.722 Df BeltzL[4196:47a1] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:2275)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:61808)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:40.722 Df BeltzL[4196:47a1] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:40.723 Df BeltzL[4196:47a1] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.D_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12370)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java)
+    at com.unity3d.player.F_.run(Unknown Source)
+2026-12-24 23:02:40.723 Df BeltzL[4196:47a1] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:165)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-24 23:02:40.724 Df BeltzL[4196:47a1] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-24 23:02:40.724 Df BeltzL[4196:47a1] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:40.725 Df BeltzL[4196:47a1] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:40.725 Df BeltzL[4196:47a1] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-24 23:02:40.969 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 75 us avg, 203 us max | so far 48 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:41.971 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 68 us avg, 155 us max | so far 49 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:42.972 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 71 us avg, 345 us max | so far 50 s drawing, 6 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:43.975 Df BeltzL[4196:4733] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 30.3 ms, runtime work 80 us avg, 207 us max | so far 51 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:44.976 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 92 us avg, 341 us max | so far 52 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:45.979 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 97 us avg, 520 us max | so far 53 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:46.983 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.9 ms, runtime work 85 us avg, 283 us max | so far 54 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:47.984 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 100 us avg, 555 us max | so far 55 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:48.987 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 90 us avg, 1001 us max | so far 56 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:49.989 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 79 us avg, 847 us max | so far 57 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:50.992 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.4 ms, runtime work 87 us avg, 270 us max | so far 58 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:51.997 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 74 us avg, 174 us max | so far 59 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:52.999 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 91 us avg, 541 us max | so far 60 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:54.003 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 79 us avg, 189 us max | so far 61 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:55.003 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 80 us avg, 248 us max | so far 62 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:56.006 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 74 us avg, 191 us max | so far 63 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:57.009 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 94 us avg, 357 us max | so far 64 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:58.012 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 78 us avg, 301 us max | so far 65 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:59.013 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 82 us avg, 183 us max | so far 66 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:02:59.297 Df BeltzL[4196:4791] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-24 23:03:00.018 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 102 us avg, 542 us max | so far 67 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:01.019 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 107 us avg, 477 us max | so far 68 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:02.023 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 83 us avg, 230 us max | so far 69 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:03.026 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 89 us avg, 419 us max | so far 70 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:04.029 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 68 us avg, 293 us max | so far 71 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:05.033 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 66 us avg, 199 us max | so far 72 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:06.034 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 80 us avg, 252 us max | so far 73 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:07.036 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 80 us avg, 254 us max | so far 74 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:08.036 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 102 us avg, 614 us max | so far 75 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:09.039 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 84 us avg, 361 us max | so far 76 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:10.040 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 77 us avg, 323 us max | so far 77 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:11.043 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 75 us avg, 244 us max | so far 78 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:12.046 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 68 us avg, 227 us max | so far 79 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:13.050 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 73 us avg, 201 us max | so far 80 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:14.055 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 73 us avg, 180 us max | so far 81 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:15.057 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 89 us avg, 530 us max | so far 82 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:16.062 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 71 us avg, 246 us max | so far 83 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:17.063 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 114 us avg, 1961 us max | so far 84 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:18.065 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 66 us avg, 239 us max | so far 85 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:19.066 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 88 us avg, 1067 us max | so far 86 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:20.066 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 77 us avg, 498 us max | so far 87 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:21.070 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 67 us avg, 174 us max | so far 88 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:22.075 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 75 us avg, 261 us max | so far 89 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:23.078 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 80 us avg, 195 us max | so far 90 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:24.078 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 73 us avg, 148 us max | so far 91 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:25.081 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 79 us avg, 322 us max | so far 92 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:26.081 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 85 us avg, 386 us max | so far 93 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:27.083 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 71 us avg, 168 us max | so far 94 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:28.086 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 75 us avg, 183 us max | so far 95 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:29.087 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 94 us avg, 1214 us max | so far 96 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:29.957 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:03:30.089 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 177 us avg, 5603 us max | so far 97 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:31.092 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 74 us avg, 216 us max | so far 98 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:32.095 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.6 ms, runtime work 78 us avg, 467 us max | so far 99 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:33.099 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 79 us avg, 236 us max | so far 100 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:34.100 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 89 us avg, 741 us max | so far 101 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:35.103 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 75 us avg, 172 us max | so far 102 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:36.103 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 75 us avg, 336 us max | so far 103 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:37.108 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 69 us avg, 177 us max | so far 104 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:38.110 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 63 us avg, 130 us max | so far 105 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:39.114 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.0 ms, runtime work 176 us avg, 3773 us max | so far 106 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:40.115 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 68 us avg, 222 us max | so far 107 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:41.118 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 71 us avg, 224 us max | so far 108 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:42.120 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 74 us avg, 223 us max | so far 109 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:43.120 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 103 us avg, 1402 us max | so far 110 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:44.123 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 79 us avg, 676 us max | so far 111 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:45.126 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 89 us avg, 814 us max | so far 112 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:46.126 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 78 us avg, 179 us max | so far 113 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:47.131 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 72 us avg, 165 us max | so far 114 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:48.135 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.1 ms, runtime work 75 us avg, 165 us max | so far 115 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:49.138 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 66 us avg, 205 us max | so far 116 s drawing, 7 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:50.139 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.3 ms, runtime work 70 us avg, 323 us max | so far 117 s drawing, 8 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:51.143 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 103 us avg, 1135 us max | so far 118 s drawing, 8 stalls, 1 over 50 ms, longest 35.6 ms, work max 10309 us
+2026-12-24 23:03:51.681 Df BeltzL[4196:4733] perf: stall 71 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 71 ms
+2026-12-24 23:03:52.147 Df BeltzL[4196:4733] perf: 55 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 71.6 ms, runtime work 634 us avg, 27537 us max | so far 119 s drawing, 10 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:03:53.151 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 90 us avg, 1016 us max | so far 120 s drawing, 10 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:03:54.151 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.5 ms, runtime work 82 us avg, 213 us max | so far 121 s drawing, 10 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:03:55.153 Df BeltzL[4196:4733] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.0 ms, runtime work 87 us avg, 440 us max | so far 122 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:03:56.157 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 78 us avg, 271 us max | so far 123 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:03:57.160 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 83 us avg, 392 us max | so far 124 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:03:58.162 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 86 us avg, 711 us max | so far 125 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:03:59.167 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 85 us avg, 815 us max | so far 126 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:00.168 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.6 ms, runtime work 76 us avg, 331 us max | so far 127 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:01.170 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.5 ms, runtime work 76 us avg, 190 us max | so far 128 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:02.175 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 92 us avg, 531 us max | so far 129 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:02.555 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:04:02.835 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:04:02.835 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:04:03.178 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 98 us avg, 560 us max | so far 130 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:04.178 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 81 us avg, 394 us max | so far 131 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:05.179 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.5 ms, runtime work 85 us avg, 859 us max | so far 132 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:06.183 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 81 us avg, 283 us max | so far 133 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:07.188 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 86 us avg, 240 us max | so far 134 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:08.193 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.9 ms, runtime work 73 us avg, 301 us max | so far 135 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:09.196 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 73 us avg, 286 us max | so far 136 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:10.197 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 76 us avg, 511 us max | so far 137 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:11.202 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 74 us avg, 218 us max | so far 138 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:12.202 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 71 us avg, 191 us max | so far 139 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:13.203 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 78 us avg, 349 us max | so far 140 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:14.205 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 63 us avg, 152 us max | so far 141 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:15.208 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 69 us avg, 188 us max | so far 142 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:16.211 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 108 us avg, 2255 us max | so far 143 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:17.212 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 64 us avg, 117 us max | so far 144 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:18.214 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 64 us avg, 155 us max | so far 145 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:19.217 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 82 us avg, 391 us max | so far 146 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:20.218 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 74 us avg, 297 us max | so far 147 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:21.218 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 72 us avg, 199 us max | so far 148 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:22.219 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 90 us avg, 884 us max | so far 149 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:23.221 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.7 ms, runtime work 72 us avg, 160 us max | so far 150 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:24.223 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 82 us avg, 311 us max | so far 151 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:25.224 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 76 us avg, 401 us max | so far 152 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:26.228 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 74 us avg, 355 us max | so far 153 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:27.231 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 63 us avg, 110 us max | so far 154 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:28.233 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 71 us avg, 253 us max | so far 155 s drawing, 11 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:29.237 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.2 ms, runtime work 67 us avg, 182 us max | so far 156 s drawing, 12 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:30.237 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 77 us avg, 167 us max | so far 157 s drawing, 12 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:31.239 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.4 ms, runtime work 91 us avg, 758 us max | so far 158 s drawing, 13 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:32.240 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 72 us avg, 212 us max | so far 159 s drawing, 13 stalls, 2 over 50 ms, longest 71.6 ms, work max 27537 us
+2026-12-24 23:04:33.042 A  BeltzL[4196:4792] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-24 23:04:33.128 Df BeltzL[4196:4733] perf: stall 348 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 348 ms
+2026-12-24 23:04:33.403 Df BeltzL[4196:4733] perf: stall 274 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 274 ms
+2026-12-24 23:04:33.403 Df BeltzL[4196:4733] perf: 32 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 348.1 ms, runtime work 90 us avg, 201 us max | so far 160 s drawing, 15 stalls, 4 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:34.404 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 90 us avg, 436 us max | so far 161 s drawing, 17 stalls, 4 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:35.408 Df BeltzL[4196:4733] perf: 57 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 22.8 ms, runtime work 78 us avg, 342 us max | so far 162 s drawing, 19 stalls, 4 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:35.802 Df BeltzL[4196:4733] perf: stall 168 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 168 ms
+2026-12-24 23:04:35.994 Df BeltzL[4196:4733] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-24 23:04:36.409 Df BeltzL[4196:4733] perf: 47 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 168.9 ms, runtime work 70 us avg, 199 us max | so far 163 s drawing, 21 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:36.914 Df BeltzL[4196:4733] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x10f188900; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-24 23:04:37.409 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.9 ms, runtime work 73 us avg, 185 us max | so far 164 s drawing, 22 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:38.412 Df BeltzL[4196:4733] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 33.0 ms, runtime work 94 us avg, 1143 us max | so far 165 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:39.413 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.3 ms, runtime work 81 us avg, 368 us max | so far 166 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:40.414 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 71 us avg, 158 us max | so far 167 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:41.414 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 77 us avg, 379 us max | so far 168 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:42.416 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 70 us avg, 163 us max | so far 169 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:43.419 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 65 us avg, 137 us max | so far 170 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:44.420 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.9 ms, runtime work 79 us avg, 571 us max | so far 171 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:45.421 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 79 us avg, 539 us max | so far 172 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:46.424 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 65 us avg, 132 us max | so far 173 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:47.427 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 83 us avg, 862 us max | so far 174 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:48.430 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 68 us avg, 262 us max | so far 175 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:49.432 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 75 us avg, 385 us max | so far 176 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:50.436 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 68 us avg, 172 us max | so far 177 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:51.439 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 65 us avg, 120 us max | so far 178 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:52.441 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 65 us avg, 175 us max | so far 179 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:53.443 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 69 us avg, 159 us max | so far 180 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:54.446 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 80 us avg, 369 us max | so far 181 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:55.449 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 76 us avg, 201 us max | so far 182 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:56.450 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 66 us avg, 132 us max | so far 183 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:57.454 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 73 us avg, 163 us max | so far 184 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:58.455 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 69 us avg, 284 us max | so far 185 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:04:59.458 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.2 ms, runtime work 73 us avg, 357 us max | so far 186 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:00.462 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 200 us avg, 7217 us max | so far 187 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:01.465 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 71 us avg, 143 us max | so far 188 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:02.466 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 92 us avg, 487 us max | so far 189 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:03.469 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 76 us avg, 540 us max | so far 190 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:04.471 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 77 us avg, 379 us max | so far 191 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:05.475 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 64 us avg, 146 us max | so far 192 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:06.476 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 136 us avg, 4144 us max | so far 193 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:07.477 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.3 ms, runtime work 124 us avg, 1849 us max | so far 194 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:08.476 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 72 us avg, 322 us max | so far 195 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:09.481 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 85 us avg, 517 us max | so far 196 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:10.483 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.7 ms, runtime work 79 us avg, 378 us max | so far 197 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:11.486 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 72 us avg, 249 us max | so far 198 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:12.491 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 73 us avg, 186 us max | so far 199 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:13.492 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 72 us avg, 159 us max | so far 200 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:14.496 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 70 us avg, 203 us max | so far 201 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:15.497 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 70 us avg, 246 us max | so far 202 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:16.498 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 65 us avg, 138 us max | so far 203 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:17.500 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 86 us avg, 848 us max | so far 204 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:18.501 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 76 us avg, 208 us max | so far 205 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:19.501 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 82 us avg, 831 us max | so far 206 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:20.501 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 74 us avg, 364 us max | so far 207 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:21.505 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 83 us avg, 688 us max | so far 208 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:22.508 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 99 us avg, 1337 us max | so far 209 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:23.513 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 68 us avg, 290 us max | so far 210 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:24.515 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 69 us avg, 216 us max | so far 211 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:25.515 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 66 us avg, 163 us max | so far 212 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:26.516 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 73 us avg, 340 us max | so far 213 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:27.516 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 66 us avg, 149 us max | so far 214 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:28.519 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 88 us avg, 1147 us max | so far 215 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:29.521 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 65 us avg, 144 us max | so far 216 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:30.523 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 108 us avg, 2081 us max | so far 217 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:31.526 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 65 us avg, 139 us max | so far 218 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:32.529 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 133 us avg, 4019 us max | so far 219 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:33.531 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 77 us avg, 576 us max | so far 220 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:34.531 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 73 us avg, 538 us max | so far 221 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:35.533 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 70 us avg, 148 us max | so far 222 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:36.537 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 68 us avg, 177 us max | so far 223 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:37.538 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 99 us avg, 1775 us max | so far 224 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:38.539 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 85 us avg, 631 us max | so far 225 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:39.541 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 86 us avg, 815 us max | so far 226 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:40.546 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.0 ms, runtime work 122 us avg, 1184 us max | so far 227 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:41.550 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 69 us avg, 157 us max | so far 228 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:42.550 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 73 us avg, 268 us max | so far 229 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:43.551 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 69 us avg, 144 us max | so far 230 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:44.556 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 77 us avg, 357 us max | so far 231 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:45.561 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 73 us avg, 400 us max | so far 232 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:46.564 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 68 us avg, 150 us max | so far 233 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:47.566 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 84 us avg, 267 us max | so far 234 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:48.569 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 78 us avg, 208 us max | so far 235 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:49.572 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 97 us avg, 1289 us max | so far 236 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:50.573 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 92 us avg, 279 us max | so far 237 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:51.577 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 164 us avg, 4273 us max | so far 238 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:52.580 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 86 us avg, 251 us max | so far 239 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:53.582 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 81 us avg, 187 us max | so far 240 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:54.585 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 66 us avg, 209 us max | so far 241 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:55.586 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 73 us avg, 285 us max | so far 242 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:56.588 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 69 us avg, 282 us max | so far 243 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:57.590 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 66 us avg, 210 us max | so far 244 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:58.592 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 67 us avg, 141 us max | so far 245 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:05:59.593 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 94 us avg, 457 us max | so far 246 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:00.593 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 78 us avg, 203 us max | so far 247 s drawing, 23 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:01.593 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.0 ms, runtime work 72 us avg, 376 us max | so far 248 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:02.594 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 75 us avg, 182 us max | so far 249 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:03.598 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 78 us avg, 204 us max | so far 250 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:04.601 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 132 us avg, 3148 us max | so far 251 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:05.605 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 87 us avg, 265 us max | so far 252 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:06.607 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 90 us avg, 680 us max | so far 253 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:07.612 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 76 us avg, 211 us max | so far 254 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:08.614 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 71 us avg, 343 us max | so far 255 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:09.615 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 73 us avg, 160 us max | so far 256 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:10.619 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 92 us avg, 368 us max | so far 257 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:11.620 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 85 us avg, 196 us max | so far 258 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:12.623 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 86 us avg, 198 us max | so far 259 s drawing, 24 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:13.632 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.9 ms, runtime work 68 us avg, 130 us max | so far 260 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:13.672 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:06:14.633 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 73 us avg, 189 us max | so far 261 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:15.637 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 78 us avg, 398 us max | so far 262 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:16.638 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 89 us avg, 234 us max | so far 263 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:17.642 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 82 us avg, 262 us max | so far 264 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:18.644 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 97 us avg, 584 us max | so far 265 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:19.645 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 88 us avg, 409 us max | so far 266 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:20.646 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 99 us avg, 926 us max | so far 267 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:21.650 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 82 us avg, 370 us max | so far 268 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:22.652 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 71 us avg, 142 us max | so far 269 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:23.653 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 76 us avg, 196 us max | so far 270 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:24.654 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 79 us avg, 337 us max | so far 271 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:25.654 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 74 us avg, 179 us max | so far 272 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:26.656 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 87 us avg, 443 us max | so far 273 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:27.661 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 82 us avg, 198 us max | so far 274 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:28.666 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 66 us avg, 136 us max | so far 275 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:29.671 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 87 us avg, 256 us max | so far 276 s drawing, 25 stalls, 6 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:30.475 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.beltzl-default
+2026-12-24 23:06:30.480 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:06:30.481 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:06:30.482 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:06:30.584 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.d, which turned it down
+2026-12-24 23:06:30.611 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.m, which took it
+2026-12-24 23:06:30.617 Df BeltzL[4196:4733] perf: stall 217 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 3 ms (1 views), other 214 ms
+2026-12-24 23:06:30.619 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:06:30.619 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:06:30.619 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:06:30.637 Df BeltzL[4196:4733] perf: tap to frame 13.7 ms (#ffffffff)
+2026-12-24 23:06:30.674 Df BeltzL[4196:4733] perf: 47 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 217.5 ms, runtime work 109 us avg, 1179 us max | so far 277 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:30.865 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-24 23:06:31.674 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 109 us avg, 630 us max | so far 278 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:32.675 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 76 us avg, 202 us max | so far 279 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:33.677 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 71 us avg, 173 us max | so far 280 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:34.681 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 99 us avg, 1551 us max | so far 281 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:35.683 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 86 us avg, 897 us max | so far 282 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:36.685 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 69 us avg, 149 us max | so far 283 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:37.685 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 60 us avg, 115 us max | so far 284 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:38.686 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 95 us avg, 1529 us max | so far 285 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:39.690 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 64 us avg, 131 us max | so far 286 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:40.695 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 62 us avg, 225 us max | so far 287 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:41.696 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 65 us avg, 360 us max | so far 288 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:42.696 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 70 us avg, 170 us max | so far 289 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:43.700 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 64 us avg, 467 us max | so far 290 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:44.701 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 66 us avg, 223 us max | so far 291 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:45.705 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 72 us avg, 272 us max | so far 292 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:46.707 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 74 us avg, 404 us max | so far 293 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:47.710 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 65 us avg, 140 us max | so far 294 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:48.713 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 70 us avg, 161 us max | so far 295 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:49.717 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 110 us avg, 2364 us max | so far 296 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:50.719 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 76 us avg, 374 us max | so far 297 s drawing, 26 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:51.719 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.1 ms, runtime work 73 us avg, 316 us max | so far 298 s drawing, 27 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:52.724 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 73 us avg, 271 us max | so far 299 s drawing, 27 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:53.724 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 84 us avg, 276 us max | so far 300 s drawing, 27 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:54.725 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 89 us avg, 275 us max | so far 301 s drawing, 27 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:55.726 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.9 ms, runtime work 147 us avg, 3887 us max | so far 302 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:56.731 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 105 us avg, 438 us max | so far 303 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:57.733 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 127 us avg, 2369 us max | so far 304 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:58.459 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:06:58.733 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 105 us avg, 700 us max | so far 305 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:06:59.736 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 78 us avg, 190 us max | so far 306 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:00.737 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 172 us avg, 3634 us max | so far 307 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:01.739 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 94 us avg, 436 us max | so far 308 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:02.743 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 83 us avg, 342 us max | so far 309 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:03.746 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 106 us avg, 909 us max | so far 310 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:04.747 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 78 us avg, 254 us max | so far 311 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:05.747 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 83 us avg, 274 us max | so far 312 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:06.748 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 72 us avg, 142 us max | so far 313 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:07.748 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 70 us avg, 153 us max | so far 314 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:08.753 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 74 us avg, 152 us max | so far 315 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:09.754 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 82 us avg, 1140 us max | so far 316 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:10.757 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 74 us avg, 251 us max | so far 317 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:11.760 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 67 us avg, 140 us max | so far 318 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:12.762 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 65 us avg, 150 us max | so far 319 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:13.762 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 72 us avg, 232 us max | so far 320 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:14.767 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 70 us avg, 158 us max | so far 321 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:15.770 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 69 us avg, 402 us max | so far 322 s drawing, 28 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:16.318 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:07:16.772 Df BeltzL[4196:4733] perf: 56 frames, main thread stalls 4 over 16.7 ms, 0 over 50 ms, longest 22.1 ms, runtime work 81 us avg, 536 us max | so far 323 s drawing, 32 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:17.775 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 66 us avg, 149 us max | so far 324 s drawing, 32 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:18.778 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 70 us avg, 286 us max | so far 325 s drawing, 32 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:19.781 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 72 us avg, 333 us max | so far 326 s drawing, 32 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:20.784 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 71 us avg, 277 us max | so far 327 s drawing, 32 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:21.788 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 65 us avg, 255 us max | so far 328 s drawing, 32 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:22.789 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 79 us avg, 614 us max | so far 329 s drawing, 32 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:23.138 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.beltzl-default
+2026-12-24 23:07:23.141 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:07:23.141 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:07:23.142 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:07:23.146 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.d, which turned it down
+2026-12-24 23:07:23.149 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.m, which took it
+2026-12-24 23:07:23.149 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:07:23.149 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:07:23.149 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:07:23.151 Df BeltzL[4196:4733] perf: tap to frame 1.2 ms (#ffffffff)
+2026-12-24 23:07:23.153 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-24 23:07:23.793 Df BeltzL[4196:4733] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 31.7 ms, runtime work 85 us avg, 329 us max | so far 330 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:24.795 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 80 us avg, 348 us max | so far 331 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:25.797 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 74 us avg, 230 us max | so far 332 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:26.805 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 80 us avg, 290 us max | so far 333 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:27.810 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 93 us avg, 298 us max | so far 334 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:28.810 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 94 us avg, 1163 us max | so far 335 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:29.810 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 77 us avg, 245 us max | so far 336 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:30.812 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 72 us avg, 138 us max | so far 337 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:31.817 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 98 us avg, 394 us max | so far 338 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:32.816 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 78 us avg, 158 us max | so far 339 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:33.821 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 79 us avg, 151 us max | so far 340 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:34.826 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 70 us avg, 218 us max | so far 341 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:35.829 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 72 us avg, 126 us max | so far 342 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:36.832 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 84 us avg, 510 us max | so far 343 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:37.835 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 86 us avg, 883 us max | so far 344 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:38.839 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 117 us avg, 2563 us max | so far 345 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:39.842 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 82 us avg, 769 us max | so far 346 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:40.846 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 86 us avg, 261 us max | so far 347 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:41.847 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 77 us avg, 176 us max | so far 348 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:42.432 E  BeltzL[4196:47da] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-24 23:07:42.847 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.6 ms, runtime work 99 us avg, 550 us max | so far 349 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:43.851 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 98 us avg, 353 us max | so far 350 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:44.855 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 87 us avg, 249 us max | so far 351 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:45.856 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 87 us avg, 178 us max | so far 352 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:46.857 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 85 us avg, 305 us max | so far 353 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:47.859 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 89 us avg, 478 us max | so far 354 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:48.861 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 74 us avg, 171 us max | so far 355 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:49.861 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 71 us avg, 238 us max | so far 356 s drawing, 33 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:50.854 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.beltzl-default
+2026-12-24 23:07:50.855 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:07:50.855 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:07:50.855 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:07:50.859 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.d, which turned it down
+2026-12-24 23:07:50.861 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.m, which took it
+2026-12-24 23:07:50.862 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:07:50.862 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:07:50.862 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:07:50.864 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.5 ms, runtime work 73 us avg, 205 us max | so far 357 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:50.866 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-24 23:07:50.870 Df BeltzL[4196:4733] perf: tap to frame 7.3 ms (#ffffffff)
+2026-12-24 23:07:51.869 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 67 us avg, 134 us max | so far 358 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:52.873 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 66 us avg, 151 us max | so far 359 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:53.874 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 69 us avg, 580 us max | so far 360 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:54.879 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 63 us avg, 168 us max | so far 361 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:55.882 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 61 us avg, 203 us max | so far 362 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:56.886 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 64 us avg, 170 us max | so far 363 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:57.888 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 69 us avg, 167 us max | so far 364 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:58.893 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 68 us avg, 124 us max | so far 365 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:07:59.895 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 89 us avg, 578 us max | so far 366 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:00.900 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 76 us avg, 471 us max | so far 367 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:01.901 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 73 us avg, 187 us max | so far 368 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:02.901 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 69 us avg, 240 us max | so far 369 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:03.903 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 66 us avg, 148 us max | so far 370 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:04.905 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 64 us avg, 163 us max | so far 371 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:05.908 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 78 us avg, 193 us max | so far 372 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:06.912 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 67 us avg, 148 us max | so far 373 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:07.916 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 69 us avg, 224 us max | so far 374 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:08.920 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 58 us avg, 104 us max | so far 375 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:09.925 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 67 us avg, 137 us max | so far 376 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:10.926 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 79 us avg, 479 us max | so far 377 s drawing, 34 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:11.929 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.4 ms, runtime work 76 us avg, 197 us max | so far 378 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:12.930 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 103 us avg, 953 us max | so far 379 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:13.934 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 100 us avg, 517 us max | so far 380 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:14.938 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 100 us avg, 1045 us max | so far 381 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:15.941 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 78 us avg, 120 us max | so far 382 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:16.942 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 81 us avg, 147 us max | so far 383 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:17.942 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 66 us avg, 119 us max | so far 384 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:18.943 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 68 us avg, 239 us max | so far 385 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:19.948 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.8 ms, runtime work 74 us avg, 171 us max | so far 386 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:20.948 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 89 us avg, 723 us max | so far 387 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:21.951 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 88 us avg, 901 us max | so far 388 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:22.954 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 68 us avg, 134 us max | so far 389 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:23.957 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 72 us avg, 155 us max | so far 390 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:24.961 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 78 us avg, 315 us max | so far 391 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:25.962 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 84 us avg, 560 us max | so far 392 s drawing, 35 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:26.642 Df BeltzL[4196:4733] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.beltzl-default
+2026-12-24 23:08:26.644 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:08:26.644 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:08:26.644 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:08:26.648 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.d, which turned it down
+2026-12-24 23:08:26.661 Df BeltzL[4196:4733] perf: touch on com.unity3d.player.a.m, which took it
+2026-12-24 23:08:26.665 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-24 23:08:26.666 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-24 23:08:26.666 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10f210000>; contextId: 0x5F9532A5
+2026-12-24 23:08:26.672 Df BeltzL[4196:4733] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f188a00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-24 23:08:26.676 Df BeltzL[4196:4733] perf: tap to frame 8.9 ms (#ffffffff)
+2026-12-24 23:08:26.964 Df BeltzL[4196:4733] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 36.1 ms, runtime work 83 us avg, 242 us max | so far 393 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:27.967 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 80 us avg, 355 us max | so far 394 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:28.971 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 73 us avg, 190 us max | so far 395 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:29.976 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 80 us avg, 205 us max | so far 396 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:30.980 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 66 us avg, 216 us max | so far 397 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:31.982 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 67 us avg, 156 us max | so far 398 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:32.986 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 104 us avg, 1332 us max | so far 399 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:33.989 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 80 us avg, 329 us max | so far 400 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:34.989 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 73 us avg, 182 us max | so far 401 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:35.989 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 129 us avg, 3161 us max | so far 402 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:36.993 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 82 us avg, 665 us max | so far 403 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:37.997 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 92 us avg, 1316 us max | so far 404 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:38.999 Df BeltzL[4196:4733] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 67 us avg, 135 us max | so far 405 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:40.001 Df BeltzL[4196:4733] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 78 us avg, 170 us max | so far 406 s drawing, 36 stalls, 7 over 50 ms, longest 348.1 ms, work max 27537 us
+2026-12-24 23:08:41.774 Df BeltzL[4196:47a0] perf: main thread busy 757 ms, at: UIAlertController.$m$alertControllerWithTitle$message$preferredStyle$ < UIAlertController.create < UIAlertController.<init>:85 < Health.show:106 < Health.sample:418487952 < Health.access$200:69 < Health$3.run:48 < IosBackend.guard:137 < IosBackend$3.run:85 < RunnableAsObjCBlockMarshaler.invoked:6 < UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-24 23:08:42.189 Df BeltzL[4196:4733] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-24 23:08:42.673 Df BeltzL[4196:47a0] perf: main thread busy 1493 ms, at: UIViewController.$m$super$presentViewController$animated$completion$ < UIViewController.presentViewController < Health.show:109 < Health.sample:418487952 < Health.access$200:69 < Health$3.run:48 < IosBackend.guard:137 < IosBackend$3.run:85 < RunnableAsObjCBlockMarshaler.invoked:6 < UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-24 23:08:43.642 Df BeltzL[4196:47a0] perf: main thread busy 2289 ms, at: UIViewController.$m$super$presentViewController$animated$completion$ < UIViewController.presentViewController < Health.show:109 < Health.sample:418487952 < Health.access$200:69 < Health$3.run:48 < IosBackend.guard:137 < IosBackend$3.run:85 < RunnableAsObjCBlockMarshaler.invoked:6 < UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-24 23:08:43.685 Df BeltzL[4196:4733] perf: stall 2686 ms = app code (taps, posts) 2681 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 5 ms
+2026-12-24 23:08:43.685 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 2686.9 ms, runtime work 77 us avg, 281 us max | so far 407 s drawing, 37 stalls, 8 over 50 ms, longest 2686.9 ms, work max 27537 us
+2026-12-24 23:08:44.062 Df BeltzL[4196:4733] [com.apple.UIKit:UIFocusSystemSceneComponent] Override focusSystemState: (ENABLED) for reason(s): {(
+    "<_UIAlertControllerPhoneTVMacView 0x10f209400>"
+)}
+2026-12-24 23:08:44.083 Df BeltzL[4196:4733] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10e8d73e0> (05720615-385B-4216-A31C-8B484240E2A0)
+2026-12-24 23:08:44.132 Df BeltzL[4196:4733] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x10f0f6800; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2026-12-24 23:08:44.478 Df BeltzL[4196:47a0] perf: main thread busy 776 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-24 23:08:44.589 Df BeltzL[4196:4733] [com.apple.UIKit:UIAlertControllerStackManager] _willShowAlertController: <UIAlertController: 0x10f20c000>
+2026-12-24 23:08:44.591 Df BeltzL[4196:4733] [com.apple.UIKit:UIAlertControllerStackManager] _addAlertControllerToStack: Adding Alert to stack : <UIAlertController: 0x10f20c000>
+2026-12-24 23:08:44.704 Df BeltzL[4196:4733] [com.apple.UIKit:UIFocus] Deferring focus update to item <_UIInterfaceActionCustomViewRepresentationView: 0x164335200>. No additional info available.
+2026-12-24 23:08:44.715 Df BeltzL[4196:4733] perf: stall 1030 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1030 ms
+2026-12-24 23:08:44.716 Df BeltzL[4196:4733] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 1030.6 ms, runtime work 114 us avg, 114 us max | so far 408 s drawing, 38 stalls, 9 over 50 ms, longest 2686.9 ms, work max 27537 us
+2026-12-24 23:08:45.104 Df BeltzL[4196:4733] [com.apple.UIKit:UIFocus] Deferring focus update to item <_UIInterfaceActionCustomViewRepresentationView: 0x164335200>. No additional info available.
+2026-12-24 23:08:45.468 Df BeltzL[4196:4733] perf: stall 167 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 167 ms
+2026-12-24 23:08:45.720 Df BeltzL[4196:4733] perf: 49 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 167.1 ms, runtime work 121 us avg, 619 us max | so far 409 s drawing, 39 stalls, 10 over 50 ms, longest 2686.9 ms, work max 27537 us
+2026-12-24 23:08:46.724 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 78 us avg, 232 us max | so far 410 s drawing, 39 stalls, 10 over 50 ms, longest 2686.9 ms, work max 27537 us
+2026-12-24 23:08:47.729 Df BeltzL[4196:4733] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.3 ms, runtime work 79 us avg, 438 us max | so far 411 s drawing, 39 stalls, 10 over 50 ms, longest 2686.9 ms, work max 27537 us
