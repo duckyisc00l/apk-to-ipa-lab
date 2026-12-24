@@ -60,6 +60,7 @@ LXS(int32_t, vkCreateInstance, const struct vk_inst_ci *ci, const void *alloc, v
   if (ci->nlayers) { char m[96]; snprintf(m, sizeof m, "Vulkan: %u layers asked for (validation and the like), left out", ci->nlayers); lx_log(4, "lx", m); }
   c.nexts = n; c.exts = exts; c.nlayers = 0; c.layers = NULL;
   int32_t r = f(&c, alloc, inst);
+  { char m[96]; snprintf(m, sizeof m, "Vulkan: vkCreateInstance (%u extensions) -> %d", n, r); lx_log(4, "lx", m); }
   if (r) { char m[64]; snprintf(m, sizeof m, "Vulkan: vkCreateInstance failed (%d)", r); lx_log(5, "lx", m); }
   return r;
 }

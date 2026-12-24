@@ -65,7 +65,7 @@ static void *dlopen_(const char *name) {
                                "libnativewindow.so", "libmediandk.so", "libcamera2ndk.so", "libsync.so", "libGLESv1_CM.so" };
   // libvulkan.so gets a handle of its own: dlsym on it gives the Vulkan bridge, not a same-named function inside one of
   // the app's libraries (Unreal 5 found a copy in another of its libraries first and reported no Vulkan driver, Dec 22)
-  if (!strcmp(b, "libvulkan.so") || !strcmp(b, "libvulkan.so.1")) return (void *)&vk_handle;
+  if (!strcmp(b, "libvulkan.so") || !strcmp(b, "libvulkan.so.1")) { lx_log(4, "lx", "Vulkan: the app opened libvulkan.so"); return (void *)&vk_handle; }
   for (size_t i = 0; i < sizeof sys / sizeof *sys; i++) if (!strcmp(b, sys[i])) return (void *)&__lx_libs;
   static int said; if (said++ < 12) fprintf(stderr, "lx: dlopen %s: not a translated library\n", name);
   dl_err = "library not translated into this app"; return NULL;
@@ -76,7 +76,7 @@ LXS(void *, dlsym, void *h, const char *n) {
   if (h == (void *)&vk_handle) {
     void *lx_vk_sym(const char *);
     p = lx_shim_sym(n); if (!p) p = lx_vk_sym(n);
-    if (dl_trace()) fprintf(stderr, "lx: dlsym(libvulkan.so, %s) -> %p\n", n ? n : "?", p);
+    static int said; if (dl_trace() || said++ < 40) fprintf(stderr, "lx: dlsym(libvulkan.so, %s) -> %s\n", n ? n : "?", p ? "found" : "NOT FOUND");
     if (!p) dl_err = "symbol not found";
     return p;
   }
