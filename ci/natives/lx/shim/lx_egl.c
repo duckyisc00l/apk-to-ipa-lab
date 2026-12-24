@@ -84,8 +84,11 @@ LXS(struct lx_window *, ANativeWindow_fromSurface, struct wenv *env, void *surfa
 }
 LXS(void, ANativeWindow_acquire, struct lx_window *w) { if (w) { pthread_mutex_lock(&win_mu); w->refs++; pthread_mutex_unlock(&win_mu); } }
 LXS(void, ANativeWindow_release, struct lx_window *w) { if (w) { pthread_mutex_lock(&win_mu); if (w->refs > 0) w->refs--; pthread_mutex_unlock(&win_mu); } }   // kept: the layer outlives it
-LXS(int, ANativeWindow_getWidth, struct lx_window *w) { int a, b; if (w->w) return w->w; layer_size(w->layer, &a, &b); return a; }
-LXS(int, ANativeWindow_getHeight, struct lx_window *w) { int a, b; if (w->h) return w->h; layer_size(w->layer, &a, &b); return b; }
+// the window's own size, whatever size its buffers were given: that is what Android answers, and Unreal divides touches by
+// it (it draws at 648x1280 in a 1170x2289 window; told 648x1280, every tap landed far from the finger, Dec 23)
+LXS(int, ANativeWindow_getWidth, struct lx_window *w) { int a, b; layer_size(w->layer, &a, &b); return a; }
+LXS(int, ANativeWindow_getHeight, struct lx_window *w) { int a, b; layer_size(w->layer, &a, &b); return b; }
+static void buffer_size(struct lx_window *w, int *W, int *H) { layer_size(w->layer, W, H); if (w->w > 0) *W = w->w; if (w->h > 0) *H = w->h; }
 LXS(int, ANativeWindow_getFormat, struct lx_window *w) { return w->fmt; }
 LXS(int, ANativeWindow_setBuffersGeometry, struct lx_window *w, int width, int height, int fmt) { w->w = width; w->h = height; if (fmt) w->fmt = fmt; return 0; }
 LXS(int, ANativeWindow_setBuffersTransform, struct lx_window *w, int t) { (void)w; (void)t; return 0; }
@@ -94,7 +97,7 @@ LXS(int, ANativeWindow_setFrameRateWithChangeStrategy, struct lx_window *w, floa
 LXS(int, ANativeWindow_setBuffersDataSpace, struct lx_window *w, int d) { (void)w; (void)d; return 0; }
 struct lx_wbuf { int32_t width, height, stride, format; void *bits; uint32_t reserved[6]; };
 LXS(int, ANativeWindow_lock, struct lx_window *w, struct lx_wbuf *out, void *dirty) {
-  (void)dirty; int ww = lxs_ANativeWindow_getWidth(w), hh = lxs_ANativeWindow_getHeight(w);
+  (void)dirty; int ww, hh; buffer_size(w, &ww, &hh);
   if (ww <= 0 || hh <= 0) return -22;
   if (!w->cpu || w->cpu_w != ww || w->cpu_h != hh) { free(w->cpu); w->cpu = calloc((size_t)ww * hh, 4); w->cpu_w = ww; w->cpu_h = hh; }
   out->width = ww; out->height = hh; out->stride = ww; out->format = w->fmt == 4 ? 4 : 1; out->bits = w->cpu;

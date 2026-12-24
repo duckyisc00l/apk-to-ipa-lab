@@ -6,6 +6,7 @@
 // Unreal Engine 5 uses Vulkan on Android by default (Horse Poker, Dec 22), so do Godot 4 and Unity's Vulkan builds.
 #include "lx_shim.h"
 #ifndef __linux__   // ci/natives/bench: no Metal there, its window stands for the layer
+#include <TargetConditionals.h>
 #include <CoreGraphics/CoreGraphics.h>
 #include <dispatch/dispatch.h>
 #include <objc/message.h>
@@ -30,6 +31,11 @@ struct vk_metal_ci { uint32_t sType; const void *pNext; uint32_t flags; const vo
 enum { VK_SUCCESS = 0, VK_INCOMPLETE = 5, VK_ERROR_INITIALIZATION_FAILED = -3, VK_ERROR_EXTENSION_NOT_PRESENT = -7,
        ST_METAL_SURFACE = 1000217000 };
 
+#if defined(__APPLE__) && TARGET_OS_SIMULATOR
+// the Simulator's Metal can't do argument buffers the way MoltenVK 1.4 uses them: the first descriptor set ends the app in
+// MTLSimDriver ("abort_with_payload", Unreal 5, Dec 23). A real iPhone keeps them: they are faster there
+__attribute__((constructor)) static void sim_env(void) { setenv("MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS", "0", 0); }
+#endif
 static gipa_t real(void) { static gipa_t g; static int done; if (!done) { g = (gipa_t)lx_vk_entry(); done = 1;
   if (!g) lx_log(4, "lx", "Vulkan: not in this app (no library asked for it), so engines use OpenGL ES"); else lx_log(4, "lx", "Vulkan: on MoltenVK (Metal)"); } return g; }
 static void *rfn(void *inst, const char *n) { gipa_t g = real(); return g ? g(inst, n) : NULL; }

@@ -34,5 +34,8 @@ heat and touch.
 * `lx: a condition wait has lasted 10 s`: often harmless (a worker with nothing to do); suspicious on the main or
   render thread.
 * a crash prints the library, the offset and the chain of calls; `hs_err.log` has the JVM's side.
+* `mmap: ... of addresses in one piece refused`: the game reserves more than an iPhone gives an app (under 5 GB in one
+  piece, about 7 in all). The Simulator has no such limit, so only the bench and a real phone show it. `BENCH_VA_GB=0`
+  lifts it. Unreal 5's 48 GB are cut to 3 before the library is translated (`../lx/unreal.py`).
 * Settings after a `|`: `NAME URL | LX_TRACE_DL=1, LX_GPU=Mali-G715, BENCH_TRACE=names, BENCH_VULKAN=0, LX_TRACE_JNI=1`.
 * `BENCH_TRACE=names` counts each function the libraries call, `BENCH_TRACE=lib.so:` follows one library's calls.

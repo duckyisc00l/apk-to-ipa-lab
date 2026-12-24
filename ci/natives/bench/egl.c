@@ -44,9 +44,10 @@ F(struct lx_window *, ANativeWindow_fromSurface, struct wenv *env, void *surface
   return w; }
 F(void, ANativeWindow_acquire, struct lx_window *w) { if (w) __atomic_add_fetch(&w->refs, 1, __ATOMIC_SEQ_CST); }
 F(void, ANativeWindow_release, struct lx_window *w) { if (w && w->refs > 0) __atomic_sub_fetch(&w->refs, 1, __ATOMIC_SEQ_CST); }
-F(int, ANativeWindow_getWidth, struct lx_window *w) { return w->w ? w->w : w->lw; }
-F(int, ANativeWindow_getHeight, struct lx_window *w) { return w->h ? w->h : w->lh; }
-void bench_window_size(struct lx_window *w, int *W, int *H) { *W = lxs_ANativeWindow_getWidth(w); *H = lxs_ANativeWindow_getHeight(w); }
+// the window's own size, as Android answers it; its buffers can have another (setBuffersGeometry)
+F(int, ANativeWindow_getWidth, struct lx_window *w) { return w->lw; }
+F(int, ANativeWindow_getHeight, struct lx_window *w) { return w->lh; }
+void bench_window_size(struct lx_window *w, int *W, int *H) { *W = w->w > 0 ? w->w : w->lw; *H = w->h > 0 ? w->h : w->lh; }
 void *lx_window_layer(void *w) { return w; }   // the Metal layer lx_vulkan.c asks for: here the window itself
 F(int, ANativeWindow_getFormat, struct lx_window *w) { return w->fmt; }
 F(int, ANativeWindow_setBuffersGeometry, struct lx_window *w, int a, int b, int f) { w->w = a; w->h = b; if (f) w->fmt = f; return 0; }
@@ -55,7 +56,7 @@ F(int, ANativeWindow_setFrameRate, struct lx_window *w, float r, int c) { (void)
 F(int, ANativeWindow_setFrameRateWithChangeStrategy, struct lx_window *w, float r, int c, int s) { (void)w; (void)r; (void)c; (void)s; return 0; }
 F(int, ANativeWindow_setBuffersDataSpace, struct lx_window *w, int d) { (void)w; (void)d; return 0; }
 struct wbuf { int32_t width, height, stride, format; void *bits; uint32_t reserved[6]; };
-F(int, ANativeWindow_lock, struct lx_window *w, struct wbuf *o, void *dirty) { (void)dirty; int a = lxs_ANativeWindow_getWidth(w), b = lxs_ANativeWindow_getHeight(w); if (a <= 0 || b <= 0) return -22;
+F(int, ANativeWindow_lock, struct lx_window *w, struct wbuf *o, void *dirty) { (void)dirty; int a, b; bench_window_size(w, &a, &b); if (a <= 0 || b <= 0) return -22;
   if (!w->cpu || w->cw != a || w->ch != b) { free(w->cpu); w->cpu = calloc((size_t)a * b, 4); w->cw = a; w->ch = b; }
   o->width = a; o->height = b; o->stride = a; o->format = w->fmt == 4 ? 4 : 1; o->bits = w->cpu; return 0; }
 F(int, ANativeWindow_unlockAndPost, struct lx_window *w) { if (!w->cpu) return -22; if (w->fmt != 4) show(w, (uint8_t *)w->cpu, w->cw, w->ch, 0); return 0; }
@@ -96,7 +97,7 @@ F(P, eglCreateContext, P d, P c, P share, const int *a) { R(P, eglCreateContext,
 struct surf { P egl; struct lx_window *w; int W, H; struct surf *next; }; static struct surf *surfs; static pthread_mutex_t sm = PTHREAD_MUTEX_INITIALIZER;
 static struct surf *surf_of(P e) { pthread_mutex_lock(&sm); struct surf *s = surfs; while (s && s->egl != e) s = s->next; pthread_mutex_unlock(&sm); return s; }
 F(P, eglCreateWindowSurface, P d, P c, struct lx_window *w, const int *a) { (void)a; R(P, eglCreatePbufferSurface, P, P, const int *); if (!r_ || !w || w->magic != 0x5f776e64) return NULL;
-  int W = lxs_ANativeWindow_getWidth(w), H = lxs_ANativeWindow_getHeight(w), at[] = { 0x3057, W > 0 ? W : 1, 0x3056, H > 0 ? H : 1, 0x3038 };
+  int W, H; bench_window_size(w, &W, &H); int at[] = { 0x3057, W > 0 ? W : 1, 0x3056, H > 0 ? H : 1, 0x3038 };
   P e = r_(d, c, at); if (!e) { fprintf(stderr, "bench: Mesa wouldn't make a %dx%d surface\n", W, H); return NULL; }
   struct surf *s = calloc(1, sizeof *s); s->egl = e; s->w = w; s->W = at[1]; s->H = at[3]; lxs_ANativeWindow_acquire(w); pthread_mutex_lock(&sm); s->next = surfs; surfs = s; pthread_mutex_unlock(&sm); return e; }
 F(P, eglCreatePlatformWindowSurface, P d, P c, struct lx_window *w, const intptr_t *a) { (void)a; return lxs_eglCreateWindowSurface(d, c, w, NULL); }

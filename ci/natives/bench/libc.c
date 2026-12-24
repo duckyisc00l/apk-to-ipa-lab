@@ -200,9 +200,30 @@ F(int, fstatat64, int d, const char *p, struct stat *s, int fl) { P(p); return f
 F(DIR *, opendir, const char *p) { P(p); return opendir(q_); }
 F(char *, realpath, const char *p, char *o) { P(p); char *r = realpath(q_, o); return r; }
 
-// Android's kernel lets a program reserve far more than it uses (Unreal 5's allocator asks for 48 GB at once); Linux
-// machines refuse that unless told the space is only reserved
-F(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) { return mmap(a, n, p, (f & MAP_ANONYMOUS) ? f | MAP_NORESERVE : f, fd, o); }
+// Android's kernel lets a program reserve far more than it uses (Unreal 5's allocator asks for 48 GB at once). An iPhone
+// gives an app about 15 GB of addresses in all, and the longest free piece is under 5 GB (XNU, for phones with more than
+// 3 GB of memory); the Simulator, a Mac program, has no such limit, so a game can pass there and close at launch on the
+// phone. Here the phone's answer is given: BENCH_VA_GB is the longest piece (4.8), 0 for no limit
+static struct { char *p; size_t n; } big[512]; static size_t big_sum; static pthread_mutex_t bigm = PTHREAD_MUTEX_INITIALIZER;
+static int va_ok(size_t n) {
+  static double most = -1; if (most < 0) { const char *e = getenv("BENCH_VA_GB"); most = (e && *e ? atof(e) : 4.8) * (1 << 30); }
+  if (!most || (n <= most && n + big_sum <= most * 1.4)) return 1;
+  static int said; if (said++ < 8) { char m[240]; snprintf(m, sizeof m, "mmap: %.1f GB of addresses in one piece refused (%.1f GB reserved so far): an iPhone gives an app less than 5 GB in one piece and 7 in all", (double)n / (1 << 30), (double)big_sum / (1 << 30)); lx_log(6, "lx", m); }
+  return 0; }
+F(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) {
+  int large = n >= (size_t)32 << 20 && !(f & MAP_FIXED);
+  if (large) { pthread_mutex_lock(&bigm); if (!va_ok(n)) { pthread_mutex_unlock(&bigm); errno = ENOMEM; return MAP_FAILED; } }
+  void *r = mmap(a, n, p, (f & MAP_ANONYMOUS) ? f | MAP_NORESERVE : f, fd, o);
+  if (large) { if (r != MAP_FAILED) for (int i = 0; i < 512; i++) if (!big[i].n) { big[i].p = r; big[i].n = n; big_sum += n; break; }
+    if (n >= (size_t)256 << 20 && r != MAP_FAILED) { char m[96]; snprintf(m, sizeof m, "mmap: %.2f GB of addresses reserved in one piece", (double)n / (1 << 30)); lx_log(4, "lx", m); }
+    pthread_mutex_unlock(&bigm); }
+  return r; }
+F(int, munmap, void *a, size_t n) {
+  char *s = a, *e = s + n;
+  if (n >= 1 << 16) { pthread_mutex_lock(&bigm); for (int i = 0; i < 512; i++) if (big[i].n && s < big[i].p + big[i].n && e > big[i].p) {   // often the ends, trimmed off for alignment
+      char *x = s > big[i].p ? s : big[i].p, *y = e < big[i].p + big[i].n ? e : big[i].p + big[i].n; size_t k = (size_t)(y - x);
+      if (x == big[i].p) big[i].p = y; big[i].n -= k; big_sum -= k; } pthread_mutex_unlock(&bigm); }
+  return munmap(a, n); }
 F(void *, mmap64, void *a, size_t n, int p, int f, int fd, off_t o) { return lxs_mmap(a, n, p, f, fd, o); }
 
 // ---------- numbers with other names ----------

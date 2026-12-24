@@ -4,6 +4,7 @@
 #include "lx_shim.h"
 #include <ctype.h>
 #include <errno.h>
+#include <mach/mach.h>
 #include <malloc/malloc.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -206,12 +207,41 @@ static int mflags(int f) {
   return d;
 }
 LXS(void *, mmap, void *a, size_t n, int p, int f, int fd, off_t o) {
-  void *r = mmap(a, n, p, mflags(f), (f & 0x20) ? -1 : fd, o); if (r == MAP_FAILED) lx_set_errno(); return r; }
+  void *r = mmap(a, n, p, mflags(f), (f & 0x20) ? -1 : fd, o); if (r != MAP_FAILED) return r;
+  int e = errno;
+  // an iPhone app has about 15 GB of addresses in all and under 5 GB in one piece; an engine that reserves more ahead (as
+  // Unreal 5 does, see unreal.py) usually gives up here, and this line is then the only trace of why
+  if (n >= (size_t)1 << 30) { char m[200]; snprintf(m, sizeof m, "mmap: %.1f GB of addresses in one piece refused (%s): an iPhone gives an app less than 5 GB, unless it's signed with extended-virtual-addressing", (double)n / (1 << 30), strerror(e)); lx_log(6, "lx", m); }
+  errno = e; lx_set_errno(); return r; }
 LXS(void *, mmap64, void *a, size_t n, int p, int f, int fd, off_t o) { return lxs_mmap(a, n, p, f, fd, o); }
 W(int, munmap, (void *a, size_t n), (a, n))
 W(int, mprotect, (void *a, size_t n, int p), (a, n, p))
-LXS(int, madvise, void *a, size_t n, int adv) { (void)a; (void)n; (void)adv; return 0; }
-W(int, msync, (void *a, size_t n, int f), (a, n, (f & 4) ? MS_SYNC : MS_ASYNC))
+// Linux's madvise. DONTNEED (4) gives pages back at once, and they read as zeros from then on: allocators count on both (a
+// "clean" block isn't cleared again). FREE (8) gives them back when memory runs short. A mapped file's pages stay, and so
+// does everything else, which is only advice.
+static int own_memory(uintptr_t a, uintptr_t *end, int *prot) {   // memory the app made itself, not a file or shared
+  vm_address_t at = a; vm_size_t size = 0; vm_region_extended_info_data_t i; mach_msg_type_number_t c = VM_REGION_EXTENDED_INFO_COUNT; mach_port_t obj = MACH_PORT_NULL;
+  if (vm_region_64(mach_task_self(), &at, &size, VM_REGION_EXTENDED_INFO, (vm_region_info_t)&i, &c, &obj) != KERN_SUCCESS || at > a) return 0;
+  *end = at + size; *prot = i.protection;
+  return !i.external_pager && i.share_mode != SM_SHARED && i.share_mode != SM_TRUESHARED && i.share_mode != SM_SHARED_ALIASED;
+}
+static void clear_part(uintptr_t a, uintptr_t e) { uintptr_t end = 0; int p = 0; if (a < e && own_memory(a, &end, &p) && (p & 3) == 3 && end >= e) memset((void *)a, 0, e - a); }
+LXS(int, madvise, void *a, size_t n, int adv) {
+  uintptr_t pg = (uintptr_t)getpagesize() - 1, from = (uintptr_t)a, to = from + n, s = (from + pg) & ~pg, e = to & ~pg;
+  if (adv == 8) { if (s < e) (void)madvise((void *)s, e - s, MADV_FREE_REUSABLE); return 0; }
+  if (adv != 4 || !n) return 0;
+  // Android's pages are 4 KB and iPhone's 16: what sticks out of whole pages is cleared by hand
+  if (s > e) { clear_part(from, to); return 0; }
+  clear_part(from, s); clear_part(e, to);
+  while (s < e) {
+    uintptr_t end = 0; int p = 0, own = own_memory(s, &end, &p);
+    if (end <= s) break;
+    if (end > e) end = e;
+    if (own) (void)mmap((void *)s, end - s, p, MAP_FIXED | MAP_PRIVATE | MAP_ANON, -1, 0);
+    s = end;
+  }
+  return 0;
+}
 LXS(void *, memalign, size_t al, size_t n) { void *p = NULL; if (al < sizeof(void *)) al = sizeof(void *); return posix_memalign(&p, al, n) ? NULL : p; }
 LXS(void *, pvalloc, size_t n) { return valloc((n + 16383) & ~(size_t)16383); }
 LXS(size_t, malloc_usable_size, const void *p) { return malloc_size(p); }
