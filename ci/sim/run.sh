@@ -193,15 +193,22 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     UNQ() { local q; q=$(tail -1 "$OUT/input.log" 2>/dev/null | grep -o '/[^ ]*quarantine\.json'); [ -n "$q" ] && rm -f "$q"
       find "${TMPDIR:-/tmp}" /tmp "$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || echo /tmp)" -maxdepth 2 -path '*axe-hid*' -name '*quarantine*' -delete 2>/dev/null; true; }
     UNQ
+    # the broken link outlived the app it broke in (Beltz's taps after Capybara's all failed, Dec 24): end AXe and its
+    # input helper, and take away their socket files, so the next input starts a fresh link
+    AXRESET() { pkill -x axe 2>/dev/null; pkill -f 'axe-hid' 2>/dev/null; sleep 1
+      find "${TMPDIR:-/tmp}" /tmp "$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || echo /tmp)" -maxdepth 2 -path '*axe-hid*' \( -name '*.sock' -o -name '*quarantine*' \) -delete 2>/dev/null
+      echo "input: AXe restarted" >> "$OUT/input.log"; sleep 4; }
+    # an earlier app's broken link would fail this one's first taps: start each app's steps on a fresh one
+    pgrep -f 'axe-hid' > /dev/null 2>&1 && AXRESET
     RUN() { local what="$1" t; shift
       for t in 1 2 3 4 5 6 7 8 9 10; do
         if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what$([ $t -gt 1 ] && echo " (try $t)")" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         if tail -1 "$OUT/input.log" | grep -q "quarantined"; then UNQ; sleep 1; continue; fi
         # a tap that ran past its 60 s went through but left AXe's link to the simulator broken, and every later input
         # said "could not establish simulator input" (Capybara, Dec 24): end any AXe left over, wait, and go on
-        if tail -1 "$OUT/input.log" | grep -q "Alarm clock"; then pkill -x axe 2>/dev/null; UNQ; sleep 5
+        if tail -1 "$OUT/input.log" | grep -q "Alarm clock"; then AXRESET
           echo "$what (took over 60 s: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
-        if tail -1 "$OUT/input.log" | grep -q "could not establish simulator input"; then pkill -x axe 2>/dev/null; UNQ; sleep 5; continue; fi
+        if tail -1 "$OUT/input.log" | grep -q "could not establish simulator input"; then AXRESET; continue; fi
         if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break; sleep 2   # nothing went through: safe to repeat
       done
