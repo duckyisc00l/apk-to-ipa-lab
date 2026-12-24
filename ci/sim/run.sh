@@ -197,6 +197,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
       for t in 1 2 3 4 5 6 7 8 9 10; do
         if timeout 60 "$@" >> "$OUT/input.log" 2>&1 < /dev/null; then echo "$what$([ $t -gt 1 ] && echo " (try $t)")" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         if tail -1 "$OUT/input.log" | grep -q "quarantined"; then UNQ; sleep 1; continue; fi
+        # a tap that ran past its 60 s went through but left AXe's link to the simulator broken, and every later input
+        # said "could not establish simulator input" (Capybara, Dec 24): end any AXe left over, wait, and go on
+        if tail -1 "$OUT/input.log" | grep -q "Alarm clock"; then pkill -x axe 2>/dev/null; UNQ; sleep 5
+          echo "$what (took over 60 s: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
+        if tail -1 "$OUT/input.log" | grep -q "could not establish simulator input"; then pkill -x axe 2>/dev/null; UNQ; sleep 5; continue; fi
         if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break; sleep 2   # nothing went through: safe to repeat
       done
