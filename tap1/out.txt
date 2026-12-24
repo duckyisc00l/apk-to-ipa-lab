@@ -1,0 +1,185 @@
+23:44:26
+v2.3.0
+OVERVIEW: Automate iOS simulators and connected iPhones and iPads.
+
+Every command needs --udid; AXe never picks a device. Coordinates are points in
+the current orientation, the units axe displays reports. A failure prints
+Error: <message> to stderr and exits nonzero.
+
+Put --output json before the command for one JSON result object; agent mode
+prints JSON by default. After screenshot and record-video, --output is the file
+path.
+
+Examples:
+  axe list-simulators
+  axe describe-ui --udid <UDID>
+  axe tap --label Continue --udid <UDID>
+  axe --output json screenshot --udid <UDID> --output screen.png
+
+USAGE: axe <subcommand>
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+
+SUBCOMMANDS:
+  describe-ui             Print the accessibility tree as JSON.
+  list-simulators         List every simulator with its UDID and state.
+  displays                Show a simulator's or device's screens, their sizes
+                          in points, the active one and the hinge angle.
+  settings                Read and change device settings, the simulated
+                          location and the status bar.
+  list-devices            List the physical iPhones and iPads that Xcode knows,
+                          with any readiness problems.
+  doctor                  Check whether a simulator or physical device is ready
+                          for AXe.
+  device-port             Save a physical device's service directory port when
+                          AXe cannot find it.
+  shutdown                Shut down one simulator and confirm that it stopped.
+  clipboard               Copy text to a simulator's clipboard.
+  init                    Install the AXe skill for AI clients.
+  agent                   Reach a natural-language goal on a simulator with
+                          TypeSafe AI.
+  tap                     Tap a point, or an element found by accessibility.
+  slider                  Set a slider to a percentage and confirm the new
+                          value.
+  hinge                   Read or set the iPhone Duo hinge angle.
+  rotate                  Rotate a simulator or a physical device left or right.
+  split-view              Arrange two apps side by side on an iPhone Duo's
+                          inner screen or an iPad.
+  type                    Type text on the simulator's keyboard layout.
+  swipe                   Swipe in a straight line from one point to another.
+  drag                    Drag from one point to another with explicit touch
+                          moves.
+  draw                    Move one finger through a list of points to draw a
+                          line or shape.
+  button                  Press a hardware button.
+  key                     Press one key by HID keycode.
+  key-sequence            Press several keys in order by HID keycode.
+  key-combo               Press a key while holding modifier keys.
+  touch                   Send a touch down, a touch up, or both, at one point.
+  gesture                 Perform a preset swipe, a pinch or another
+                          multi-touch gesture.
+OVERVIEW: Perform a preset swipe, a pinch or another multi-touch gesture.
+
+Presets: scroll-up, scroll-down, scroll-left, scroll-right,
+swipe-from-left-edge, swipe-from-right-edge, swipe-from-top-edge,
+swipe-from-bottom-edge and swipe-from-top-right-corner (Control Centre). A
+scroll preset moves 200 points, or the fraction of the screen given by
+--distance. With --until-id or --until-label it repeats until that element is
+on screen, and stops early when the content reaches its end; --inside-id or
+--inside-label scrolls inside one element instead of the screen. Physical
+devices do not support swipe-from-right-edge.
+
+Coordinate gestures take points in the current orientation:
+  pinch             --scale, and optionally -x/-y and --radius
+  double-tap        -x/-y
+  rotate            -x/-y, --radius, --degrees
+  two-finger-tap    -x/-y, --x2/--y2
+  two-finger-hold   -x/-y, --x2/--y2, --hold
+  two-finger-swipe  -x/-y, --x2/--y2, --end-x/--end-y, --end-x2/--end-y2
+
+A pinch without -x/-y uses the centre of the screen, and without --radius a
+quarter of its shorter side, or less so that both ends stay 16 points inside
+the screen. With --agent, double-tap and pinch act on --ref instead of
+coordinates.
+
+Examples:
+  axe gesture scroll-up --udid <UDID>
+  axe gesture pinch --scale 2 --udid <UDID>
+  axe gesture rotate -x 200 -y 400 --radius 80 --degrees 90 --udid <UDID>
+  axe gesture swipe-from-left-edge --udid <UDID>
+
+USAGE: axe gesture [<options>] <gesture> --udid <udid>
+
+ARGUMENTS:
+  <gesture>               A preset or a coordinate gesture, listed above.
+
+OPTIONS:
+  -x <x>                  Centre or first contact X in points.
+  -y <y>                  Centre or first contact Y in points.
+  --radius <radius>       pinch, rotate: start radius in points; required for
+                          rotate and agent pinch.
+  --scale <scale>         pinch: end radius divided by start radius, not 1;
+                          above 1 zooms in.
+  --degrees <degrees>     rotate: clockwise angle in degrees, -360 to 360, not
+                          0.
+  --x2 <x2>               Two-finger gestures: second contact X in points.
+  --y2 <y2>               Two-finger gestures: second contact Y in points.
+  --end-x <end-x>         two-finger-swipe: end X of the first contact.
+  --end-y <end-y>         two-finger-swipe: end Y of the first contact.
+  --end-x2 <end-x2>       two-finger-swipe: end X of the second contact.
+  --end-y2 <end-y2>       two-finger-swipe: end Y of the second contact.
+OVERVIEW: Send a touch down, a touch up, or both, at one point.
+
+--down with --up makes one press held for --delay seconds, such as a long
+press; a standalone physical-device touch needs both. With --input-mode
+selected, --down prints a contact token: pass it as --contact-token to move the
+contact (--down) or lift it (--up). With --agent, --ref replaces -x and -y.
+
+Examples:
+  axe touch -x 100 -y 200 --down --up --udid <UDID>
+  axe touch -x 100 -y 200 --down --up --delay 1.0 --udid <UDID>    # long press
+  axe touch -x 100 -y 200 --down --udid <UDID>
+  axe touch -x 100 -y 200 --up --udid <UDID>
+
+USAGE: axe touch [<options>] --udid <udid>
+
+OPTIONS:
+  -x <x>                  X coordinate in points.
+  -y <y>                  Y coordinate in points.
+  --down                  Touch down.
+  --up                    Touch up.
+  --delay <delay>         Seconds between down and up, 0 to 10 (default 0.1);
+                          needs --down and --up.
+  --udid <udid>           UDID of the simulator or physical device.
+  --device-set <path>     Simulators: the directory of the CoreSimulator device
+                          set to use, as in xcrun simctl --set. Overrides
+                          AXE_DEVICE_SET_PATH; the default set without either.
+  --input-mode <input-mode>
+                          Input route: legacy, or selected to bind one screen
+                          and check the target before input. (default: legacy)
+  --screen-id <screen-id> Selected input: refuse unless this screen is active.
+  --screen-uuid <screen-uuid>
+                          Selected input: that screen's UUID from axe displays;
+                          pass both.
+  --verbose               Print the full input receipt as JSON where available.
+  --agent                 Agent mode: act on snapshot refs, check the target is
+                          unchanged before input, and print the new screen as
+                          JSON.
+  --view <view>           Agent only: result detail; reading by default.
+                          (values: navigation, reading, full)
+  --snapshot-id <snapshot-id>
+papp/PendulumL.app: replacing existing signature
+com.duckyisc00l.penduluml: 26919
+pid 26919
+PID    COMMAND          %CPU
+26919  PendulumL        71.9
+232    storagekitd      12.3
+6836   diagnosticd      10.6
+1050   provjobd10872009 8.7 
+6871   apsd             7.6 
+28281  top              6.8 
+--- as now
+✓ Tap at (201.0, 723.0) completed successfully   (3.5 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.7 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.9 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.7 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.9 s)
+--- game paused for the tap
+✓ Tap at (201.0, 723.0) completed successfully   (0.5 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.5 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.7 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.4 s)
+✓ Tap at (201.0, 723.0) completed successfully   (0.7 s)
+--- lower priority for the game
+✓ Tap at (201.0, 723.0) completed successfully   (0.7 s)
+✓ Tap at (201.0, 723.0) completed successfully   (1.1 s)
+✓ Tap at (201.0, 723.0) completed successfully   (1.0 s)
+✓ Tap at (201.0, 723.0) completed successfully   (1.1 s)
+✓ Tap at (201.0, 723.0) completed successfully   (1.1 s)
+I/Unity: Handle cmd APP_CMD_TOUCH_EVENT(20)
+I/Unity: Handle cmd APP_CMD_TOUCH_EVENT(20)
+I/lx: EGL: frame 300 shown (1206x2334), middle pixel 255,255,255,0
+23:45:58
+exit 0
