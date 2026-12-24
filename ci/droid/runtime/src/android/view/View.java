@@ -483,9 +483,13 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void setSoundEffectsEnabled(boolean e) {}
     public void playSoundEffect(int s) {}
     public void setKeepScreenOn(boolean k) {}
-    public void setSystemUiVisibility(int v) {}
-    public int getSystemUiVisibility() { return 0; }
-    public int getWindowSystemUiVisibility() { return 0; }
+    private int lab$systemUi;
+    public void setSystemUiVisibility(int v) {
+        if (v == lab$systemUi) return;
+        lab$systemUi = v; Window w = lab.droid.FullScreen.of(this); if (w != null) w.lab$systemUi(this, v);
+    }
+    public int getSystemUiVisibility() { return lab$systemUi; }
+    public int getWindowSystemUiVisibility() { Window w = lab.droid.FullScreen.of(this); return w == null ? 0 : w.lab$systemUi(); }
     public void setOnSystemUiVisibilityChangeListener(OnSystemUiVisibilityChangeListener l) {}
     public void setLayerType(int t, android.graphics.Paint p) {}
     public int getLayerType() { return LAYER_TYPE_NONE; }

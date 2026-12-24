@@ -309,7 +309,7 @@ public class Window {
     public void addFlags(int flags) { setFlags(flags, flags); }
     public void clearFlags(int flags) { setFlags(0, flags); }
     public void addPrivateFlags(int f) {}
-    void lab$applyAttrs() {}
+    void lab$applyAttrs() { FullScreen.look(); }
     public void setLayout(int width, int height) { mAttrs.width = width; mAttrs.height = height; lab$applyAttrs(); }
     public void setGravity(int gravity) { mAttrs.gravity = gravity; lab$applyAttrs(); }
     public void setType(int type) { mAttrs.type = type; }
@@ -352,6 +352,18 @@ public class Window {
     public void setSustainedPerformanceMode(boolean e) {}
     public void setHideOverlayWindows(boolean h) {}
     public void setNavigationBarContrastEnforced() {}
+    // ---- full-screen mode (lab.droid.FullScreen) ----
+    private final Map<View, Integer> mUi = new WeakHashMap<View, Integer>();
+    private boolean mThemeFull;
+    void lab$systemUi(View v, int flags) { if (flags == 0) mUi.remove(v); else mUi.put(v, flags); FullScreen.look(); }
+    int lab$systemUi() { int r = 0; for (int f : mUi.values()) r |= f; return r; }
+    public void lab$themeFullScreen(boolean f) { mThemeFull = f; FullScreen.look(); }
+    /** the app has the status bar hidden: by the window's flag, a view's flags, the insets controller or the theme */
+    public boolean lab$fullScreen() {
+        if ((mAttrs.flags & WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN) != 0) return false;
+        return mThemeFull || (mAttrs.flags & WindowManager.LayoutParams.FLAG_FULLSCREEN) != 0 || (lab$systemUi() & View.SYSTEM_UI_FLAG_FULLSCREEN) != 0
+            || (mInsetsController instanceof WindowInsetsController.Lab && (((WindowInsetsController.Lab) mInsetsController).hidden & 1) != 0);
+    }
     private WindowInsetsController mInsetsController;
     public WindowInsetsController getInsetsController() { if (mInsetsController == null) mInsetsController = new WindowInsetsController.Lab(); return mInsetsController; }
     public boolean superDispatchTouchEvent(MotionEvent e) { return mDecor.dispatchTouchEvent(e); }

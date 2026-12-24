@@ -1,6 +1,7 @@
 package lab.droid.ios;
 
 import lab.droid.Droid;
+import lab.droid.FullScreen;
 import org.robovm.apple.coregraphics.*;
 import org.robovm.apple.foundation.*;
 import org.robovm.objc.block.*;
@@ -141,13 +142,10 @@ final class Controller extends UIViewController {
         if (!started) {
             started = true;
             be = new IosBackend(this, content);
+            FullScreen.changed = new Runnable() { public void run() { strips(); } };
             Droid.start(be);
             IosWidgets.install(be);   // the app's home screen widgets, drawn for its iPhone widget
-            int bar = Droid.statusBarColor();
-            statusBar.setBackgroundColor(CgCanvas.ui(bar));
-            navBar.setBackgroundColor(CgCanvas.ui(Droid.windowBackground()));
-            light = brightness(bar) < 0.6;
-            setNeedsStatusBarAppearanceUpdate();
+            strips();
         } else if (last == null || !last.equalsTo(r)) {
             Droid.screenChanged();
         }
@@ -156,10 +154,21 @@ final class Controller extends UIViewController {
                     + Math.round(r.getHeight()) + " of " + Math.round(b.getWidth()) + "x" + Math.round(b.getHeight()) + " points");
         last = r;
     }
-    boolean light = true;
+    /** what lies beside the app's area: the theme's colours, or black in Android's full-screen mode, where the status bar
+     *  goes too. Only on phones with a notch: elsewhere the bar's strip would go with it and the app's area change size */
+    private void strips() {
+        boolean full = FullScreen.on(); int bar = full ? 0xFF000000 : Droid.statusBarColor();
+        getView().setBackgroundColor(full ? UIColor.black() : UIColor.white());
+        statusBar.setBackgroundColor(CgCanvas.ui(bar));
+        navBar.setBackgroundColor(CgCanvas.ui(full ? 0xFF000000 : Droid.windowBackground()));
+        light = brightness(bar) < 0.6; hidden = full && getView().getSafeAreaInsets().getTop() > 30; homeHidden = full;
+        setNeedsStatusBarAppearanceUpdate(); setNeedsUpdateOfHomeIndicatorAutoHidden();
+    }
+    boolean light = true, hidden, homeHidden;
     static double brightness(int c) { return (((c >> 16) & 255) * 0.299 + ((c >> 8) & 255) * 0.587 + (c & 255) * 0.114) / 255; }
     @Override public UIStatusBarStyle getPreferredStatusBarStyle() { return light ? UIStatusBarStyle.LightContent : UIStatusBarStyle.DarkContent; }
-    @Override public boolean prefersHomeIndicatorAutoHidden() { return false; }
+    @Override public boolean prefersStatusBarHidden() { return hidden; }
+    @Override public boolean prefersHomeIndicatorAutoHidden() { return homeHidden; }
 
     @Override public UIInterfaceOrientationMask getSupportedInterfaceOrientations() {
         String o = be == null ? "any" : be.orientation;

@@ -47,13 +47,22 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         mWindow = new Window(this);
         mWindow.setCallback(this);
         mWindow.lab$setActionBarVisible(lab$wantsActionBar(theme));
+        mWindow.lab$themeFullScreen(lab$themeFull(theme));
+    }
+    /** a theme with windowFullscreen, or one of the framework's own full-screen themes (known by name only) */
+    boolean lab$themeFull(String theme) {
+        if (theme == null) return false;
+        String n = theme.replace("@style/", "").replace("@android:style/", ""); Object full = Droid.res.styleItem(n, "windowFullscreen", 0);
+        if (full != null) return "true".equals(String.valueOf(full));
+        for (String k : (n + " " + Droid.res.styleChain(n)).split("[^A-Za-z0-9_.]+")) if (k.startsWith("Theme.") && k.endsWith(".Fullscreen")) return true;
+        return false;
     }
     /** a theme set in code before the content view (as apps switching from a splash theme do) decides the title bar too */
     @Override public void setTheme(int resid) {
         super.setTheme(resid);
         { String[] tn = Droid.res.name(resid); if (tn != null) Droid.res.activityTheme = tn[1]; }
         String[] n = Droid.res.name(resid);
-        if (mWindow != null && n != null && !lab$contentSet) { mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1])); mWindow.lab$themeChanged(); }
+        if (mWindow != null && n != null && !lab$contentSet) { mWindow.lab$setActionBarVisible(lab$wantsActionBar("@style/" + n[1])); mWindow.lab$themeFullScreen(lab$themeFull("@style/" + n[1])); mWindow.lab$themeChanged(); }
     }
     Map<String, Object> lab$info() { return Res.map(Res.map(Droid.res.manifest.get("activities")).get(getClass().getName())); }
     boolean lab$wantsActionBar(String theme) {
@@ -104,6 +113,7 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreResumed(this);
         if (lifeLog()) lab.droid.Droid.log("droid: resume " + getClass().getName());
         onResume(); mResumed = true;
+        lab.droid.FullScreen.look();   // this activity's window is the one in front now
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityResumed(this);
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostResumed(this);
         onPostResume();
