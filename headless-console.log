@@ -1,0 +1,152 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 2 of the app's libraries in memory
+bench: 2 native libraries; 77 native methods bound by name, 0 without a Java side here
+lx: 2 translated libraries started
+lx: libc++_shared.so code at 0xffd2f11c0000, data at 0xffd2f1308000
+lx: libgodot_android.so code at 0xffd2a82e0000, data at 0xffd2a9f5b000
+bench: 0 libraries had a JNI_OnLoad
+droid: start eu.nekrodomos.hexagonshooter density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=eu.nekrodomos.hexagonshooter/com.godot.game.GodotApp } with parameters []
+V/GodotActivity: Creating new Godot fragment instance.
+V/Godot: Initializing Godot plugin registry
+I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+I/lx-jni: native first called: initialize(Lorg/godotengine/godot/nativeapi/GodotNativeBridge;Landroid/content/res/AssetManager;Lorg/godotengine/godot/GodotIO;Lorg/godotengine/godot/utils/GodotNetUtils;Lorg/godotengine/godot/io/directory/DirectoryAccessHandler;Lorg/godotengine/godot/io/file/FileAccessHandler;Z)Z
+lx: dlsym libiconv_open: not found
+lx: dlsym libiconv: not found
+lx: dlsym libiconv_close: not found
+lx: dlsym locale_charset: not found
+lx: dlopen libcharset.1.so: not a translated library
+lx: dlopen libcharset.so: not a translated library
+V/Godot: Godot native layer initialization completed: true
+V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen]
+I/lx-jni: native first called: setup([Ljava/lang/String;Lorg/godotengine/godot/tts/GodotTTS;)Z
+V/Godot: Godot native layer setup completed
+V/Godot: OnInitRenderView: GodotFragment{3f6f6701} (b0a56e71-54d5-41d5-8d59-fe714b2a775b id=0x7f07002c)
+I/lx-jni: native first called: getGlobal(Ljava/lang/String;)Ljava/lang/String;
+D/Godot: Render view should be transparent: false
+W/Godot: The vulkan hardware level does not meet the minimum requirement: 1
+I/lx-jni: native first called: getRendererInfo(Z)[Ljava/lang/String;
+D/Godot: renderingDevice: opengl3 (ProjectSettings)
+			renderer: gl_compatibility (ProjectSettings)
+I/lx-jni: native first called: createAccessKitAdapter(J)Z
+I/lx-jni: native first called: nativeRegisterSingleton(Ljava/lang/String;Ljava/lang/Object;)Z
+I/lx-jni: native first called: nativeRegisterMethod(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+V/Godot: OnStart: GodotFragment{3f6f6701} (b0a56e71-54d5-41d5-8d59-fe714b2a775b id=0x7f07002c)
+V/Godot: OnResume: GodotFragment{3f6f6701} (b0a56e71-54d5-41d5-8d59-fe714b2a775b id=0x7f07002c)
+I/lx-jni: native first called: focusin()V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: full screen on
+I/lx-jni: native first called: setVirtualKeyboardHeight(I)V
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+W/RegularContextFactory: creating OpenGL ES 3.0 context :
+headless: GL context ES 3
+headless: GL surface in GodotGLRenderView (depth 24, stencil 0)
+I/lx-jni: native first called: newcontext(Landroid/view/Surface;)V
+I/lx-jni: native first called: resize(Landroid/view/Surface;II)V
+I/lx-jni: native first called: onRendererResumed()V
+I/lx-jni: native first called: step()Z
+I/godot: Godot Engine v4.8.stable.custom_build.6b1d9928d (2026-12-10 10:22:37 UTC) - https://godotengine.org
+
+I/godot: OpenGL API OpenGL ES 3.0 Apple (test bench) - Compatibility - Using Device: Apple Inc. - Apple GPU (test bench)
+
+I/godot: 
+
+bench: first frame, 1170x2289
+headless: GL frame 1, 1170x2289
+V/Godot: OnGodotSetupCompleted
+V/Godot: OnGodotMainLoopStarted
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+bench: sound: the app plays (44100 Hz, 2 channels)
+D/ProfileInstaller: Installing profile for eu.nekrodomos.hexagonshooter
+I/lx-jni: native first called: onNightModeChanged()V
+I/lx-jni: native first called: onOrientationChange(I)V
+lx: a condition wait has lasted 10 s (thread 3918 "java")
+lx:   from libc++_shared.so+0xe95a8 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from libc++_shared.so+0xeac68 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libgodot_android.so+0x18d5c60
+lx:   from libgodot_android.so+0x17bdc90
+lx:   from libgodot_android.so+0x18d5bf4
+lx:   from libgodot_android.so+0x17be2d0
+I/lx-jni: native first called: shouldDispatchInputToRenderThread()Z
+I/lx-jni: native first called: dispatchTouchEvent(III[FZZ)V
+native frames: 199 in GodotGLRenderView 1170x2289, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 15000` -> ok
+- `shot 01-later` -> saved 01-later.png
+- `tapxy 50% 50%` -> ok
+- `wait 5000` -> ok
+- `shot 02-after-tap` -> saved 02-after-tap.png
+- `wait 10000` -> ok
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 199 in GodotGLRenderView 1170x2289, 64 or more colours on screen
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 8 views measured
+- one-view relayout: 0.04 ms, 7 views measured
+
+## Notes (system actions)
+- GL context ES 3
+- GL surface in GodotGLRenderView (depth 24, stencil 0)
+
+## Log (last 200 lines)
+```
+droid: start eu.nekrodomos.hexagonshooter density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=eu.nekrodomos.hexagonshooter/com.godot.game.GodotApp } with parameters []
+V/GodotActivity: Creating new Godot fragment instance.
+V/Godot: Initializing Godot plugin registry
+I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+V/Godot: Godot native layer initialization completed: true
+V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen]
+V/Godot: Godot native layer setup completed
+V/Godot: OnInitRenderView: GodotFragment{3f6f6701} (b0a56e71-54d5-41d5-8d59-fe714b2a775b id=0x7f07002c)
+D/Godot: Render view should be transparent: false
+W/Godot: The vulkan hardware level does not meet the minimum requirement: 1
+D/Godot: renderingDevice: opengl3 (ProjectSettings)
+			renderer: gl_compatibility (ProjectSettings)
+V/Godot: OnStart: GodotFragment{3f6f6701} (b0a56e71-54d5-41d5-8d59-fe714b2a775b id=0x7f07002c)
+V/Godot: OnResume: GodotFragment{3f6f6701} (b0a56e71-54d5-41d5-8d59-fe714b2a775b id=0x7f07002c)
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: full screen on
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+W/RegularContextFactory: creating OpenGL ES 3.0 context :
+headless: GL context ES 3
+headless: GL surface in GodotGLRenderView (depth 24, stencil 0)
+headless: GL frame 1, 1170x2289
+V/Godot: OnGodotSetupCompleted
+V/Godot: OnGodotMainLoopStarted
+D/ProfileInstaller: Installing profile for eu.nekrodomos.hexagonshooter
+```
+
