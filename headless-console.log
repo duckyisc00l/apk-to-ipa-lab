@@ -1,0 +1,32 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 6 of the app's libraries in memory
+bench: 30 Android functions they import aren't there: glBindVertexBuffer glVertexAttribFormat glVertexAttribBinding glVertexAttribIFormat glVertexBindingDivisor glDrawArraysIndirect glDrawElementsIndirect glDispatchComputeIndirect glGetProgramResourceIndex glTexStorage2DMultisample vkDestroyPipelineCache vkDestroyDevice vkDestroyInstance vkGetPipelineCacheData vkCreateDescriptorSetLayout vkCreatePipelineLayout vkCreateRenderPass vkCreateShaderModule vkCreatePipelineCache vkCreateGraphicsPipelines vkDestroyDescriptorSetLayout vkDestroyShaderModule vkDestroyRenderPass vkDestroyPipelineLayout vkDestroyPipeline vkEnumeratePhysicalDevices vkGetPhysicalDeviceQueueFamilyProperties vkGetPhysicalDeviceFeatures vkCreateDevice vkGetDeviceProcAddr
+bench: 6 native libraries; 8 native methods bound by name, 10 without a Java side here
+E/lx: mmap: 48.0 GB of addresses in one piece refused (0.0 GB reserved so far): an iPhone gives an app less than 5 GB in one piece and 7 in all
+libc++abi: __cxa_guard_acquire detected recursive initialization: do you have a function-local static variable whose initialization depends on that function?
+lx: abort message: __cxa_guard_acquire detected recursive initialization: do you have a function-local static variable whose initialization depends on that function?
+lx: abort() was called
+lx:   from libUnreal.so+0xbd8b1d4
+lx:   from libUnreal.so+0x9497940 (_Znwm+0xbc)
+lx:   from libUnreal.so+0x3292a24
+lx:   from libUnreal.so+0x32780f0
+lx:   from libUnreal.so+0x3046c4c
+lx:   from libUnreal.so+0x3046c10
+lx:   from libUnreal.so+0x2e9a0d8
+lx:   from libUnreal.so+0x30c7914
+lx:   from libUnreal.so+0x2e99574
+lx:   from libUnreal.so+0x30e9b24
+lx:   from libUnreal.so+0x2e99c54
+lx:   from libUnreal.so+0x30f4d40
+lx:   from libUnreal.so+0x30f5064
+lx:   from libUnreal.so+0x311ed40
+lx:   from libUnreal.so+0x30e999c
+lx:   from libUnreal.so+0x3407970
+lx:   from libUnreal.so+0x33e915c
+lx:   from libUnreal.so+0x3407df4
+lx:   from libUnreal.so+0xbd8a9d8
+lx:   from libUnreal.so+0xbd8529c
+lx:   from libUnreal.so+0xbd852f0
+lx:   from libUnreal.so+0x33ee834
+lx:   from libUnreal.so+0x2ea55dc
+lx:   from libUnreal.so+0xbd8a9d8
