@@ -1,0 +1,4 @@
+# MobiVM read check (Soot)
+
+8160 classes, 50877 methods read in 21 s: 0 MobiVM can't read
+
