@@ -1,0 +1,48 @@
+PROGRESS 2 Reading LabCheckXAPK.xapk
+== Reading LabCheckXAPK.xapk
+- **Package format:** XAPK
+- **Splits merged:** 10: base, arm64_v8a (abi), hdpi (density), ldpi (density), mdpi (density), tvdpi (density), xhdpi (density), xxhdpi (density), xxxhdpi (density), fr (language)
+- **Splits left out:** armeabi_v7a (native code for another CPU)
+- **Merge:** APKEditor (resource tables and manifests joined)
+- **OBB game data:** main.3.lab.droid.check.obb (0.3 MB)
+PROGRESS 6 Working out what the app is built with
+== Working out what the app is built with
+|---|---|---|---|---|---|---|---|---|---|---|
+| LabCheckXAPK | LabCheckXAPK.apk | 1 APK(s) | native (Java/Kotlin only) |  |  | arm64-v8a |  | Java (Views), helper libs: liblabcheck.so | run unchanged (step D) | none |
+| LabCheckXAPK | main.3.lab.droid.check.obb | OBB main.3.lab.droid.check.obb: not a zip (raw game data; engine-specific); PROTECTED/ENCRYPTED: packed: no classes.dex, no native libraries, no assets (everything is packed, or not an app) | native (Java/Kotlin only) |  |  | arm64-v8a |  | Java (Views), helper libs: liblabcheck.so | run unchanged (step D) | none |
+Built with: native
+PROGRESS 10 Decoding the app and translating its code (Java/Kotlin on the Android-lite runtime)
+== Decoding the app and translating its code (Java/Kotlin on the Android-lite runtime)
+# Android-lite: LabCheckXAPK
+
+I: Copying assets...
+I: Copying lib...
+I: Copying unknown files...
+android.jar: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+{
+ "package": "lab.droid.check",
+ "launcher": "lab.droid.check.MainActivity",
+ "ids": 54,
+ "layouts": 1,
+ "drawables": 3,
+ "styles": 2,
+ "public.xml": true,
+ "notes": [
+  "app icon: @drawable/ic_dot (drawable/ic_dot.xml)"
+ ]
+}
+assets: 1 files in the APK, 0 under names that start with a dot
+own APK kept for native code: 12K
+dex2jar: 1 dex files -> 29 classes
+ctorfix: 0 methods with mixed-up value kinds repaired, 0 with too small a max stack, 0 new arrays given a slot of their own
+ctorfix: 0 constructors put back in 0 classes
+app classes: 29 (dropped 0 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 0
+compat: 0 missing methods rewritten, 0 without helper, 0 classes absent from the rt
+java resources: 0 files from the APK added to app.jar
+coverage: 100.0% (227 of 227 framework uses), 0 missing classes, 0 missing members
+type limit: already in MobiVM's compiler
+sootcheck: 466 classes, 2337 methods read, 0 MobiVM can't read
+verify: 0 of 2337 app methods have code the JVM cannot map
+lx: assembling on Linux failed (the Mac tries again): lx: left out liblabcheck.so (not an arm64 shared library) lx: no arm64 shared libraries to translate 
+FAILED: the app's code could not be translated (see the log)
