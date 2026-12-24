@@ -680,7 +680,7 @@ X
   rvm_timed() {
     local which=$1 lim=${RVM_LIMIT:-2400}; shift
     touch "$W/rvm-start-$which"
-    JVM_OPTS="${JVM_OPTS:-} -Xlog:gc:file=$OUT/robovm-gc-$which.log:uptime" "$@" & local p=$!
+    JVM_OPTS="${JVM_OPTS:-} -XX:-CreateCoredumpOnCrash -Xlog:gc:file=$OUT/robovm-gc-$which.log:uptime" "$@" & local p=$!
     ( while sleep 600; do
         # what MobiVM's main thread is doing (its top frames), for a build that runs long with nothing compiling
         jp=$(pgrep -P "$p" java 2>/dev/null | head -1); [ -n "$jp" ] && { echo "== $(date -u +%H:%M) main thread"; jcmd "$jp" Thread.print 2>/dev/null | awk '/^"main"/{f=1} f&&/^$/{exit} f' | head -14; } >> "$OUT/robovm-progress-$which.txt"
@@ -695,7 +695,15 @@ X
       # files MobiVM was writing when stopped may be cut short: drop the last few minutes' worth, so a later run (which
       # gets this cache back) compiles those classes again and keeps the rest
       find "$RVMCACHE" -type f -mmin -4 -delete 2>/dev/null ) &
-    local w=$!; wait "$p"; local r=$?; kill "$w" "$pg" 2>/dev/null; wait "$w" "$pg" 2>/dev/null; return $r
+    local w=$!; wait "$p"; local r=$?; kill "$w" "$pg" 2>/dev/null; wait "$w" "$pg" 2>/dev/null
+    # once in a while MobiVM's own native library brings its Java down (LLVMJNI.LongArray_get, Unity Horse Poker's IPA, Dec 24):
+    # nothing to do with the app, so go on from the classes compiled so far (without the last minute's, which may be cut short)
+    if { [ $r = 134 ] || [ $r = 139 ]; } && [ "${RVM_AGAIN:-0}" -lt 2 ]; then
+      say "MobiVM $which build: its compiler crashed by itself (exit $r), going on from what is compiled"
+      find "$RVMCACHE" -type f -mmin -1 -delete 2>/dev/null
+      local again=$(( ${RVM_AGAIN:-0} + 1 )); RVM_AGAIN=$again rvm_timed "$which" "$@"; r=$?
+    fi
+    return $r
   }
   # without a Mac, a class newer than the SDK stubs here (iOS 16.5) stops the link: name it in the stubs and link again
   newer() { [ "$(uname)" = Linux ] && grep -q 'undefined symbol: _\?OBJC_CLASS_' "$2" && python3 -I "$ROOT/ci/nomac/newer.py" "$(xcrun -sdk "$1" --show-sdk-path)" "$2" | tee -a "$MD"; return ${PIPESTATUS[0]}; }
