@@ -1,14 +1,11 @@
 name: mac-session
 # A Mac that stays on and does what it is told (ci/mac/session.sh), for a fault that only shows in the Simulator.
-# Asks for a Mac on three kinds of machine at once; the first one stays and the others go home.
+# Asks for a Mac on three kinds of machine at once; the first one stays and the others go home. ci/mac/README.md says how.
 run-name: "Mac session (${{ inputs.minutes || '50' }} min)"
 on:
   workflow_dispatch:
     inputs:
       minutes: { default: "50", description: "how long it stays on (at most 100)" }
-  push:
-    branches: [fast-natives]
-    paths: [ci/mac/session.want]
 permissions:
   contents: write
   actions: read

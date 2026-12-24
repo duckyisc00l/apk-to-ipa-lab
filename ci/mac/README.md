@@ -23,3 +23,18 @@ So a Mac is now asked for the way a taxi is hailed on a busy night:
 | `claims.sh` | the shared claim helpers |
 
 An app is ready when the batch run has an artifact `sim-NAME` holding `NAME.app.zip` and the build's report files.
+
+## A Mac that takes commands (`mac-session`)
+
+For a fault that only shows in the Simulator, a round per try is too slow. This keeps one Mac on and sends it small
+scripts, each answered in seconds or minutes:
+
+    gh workflow run mac-session.yml -f minutes=50          # asks for three kinds of Mac, the first one stays
+    ci/mac/say.sh look1 look.sh some-file                  # runs look.sh there, prints its output, fetches what it put in $OUT
+    ci/mac/say.sh quit                                     # let the Mac go when done
+
+The script finds the files sent along in `$SAY`, the lab's own files in `$LAB`, and a booted iPhone in `/tmp/simprep/udid`.
+Finished Simulator apps of any batch are there for the taking (`gh api repos/.../actions/artifacts/ID/zip`), and a change to
+the native layer can be tried on one without rebuilding it: compile it as a dylib and load it with
+`SIMCTL_CHILD_DYLD_INSERT_LIBRARIES` (`lx_simtex.c` was found and fixed that way in 40 minutes, Dec 24). One session at a
+time (its commands and answers are the branches `mac-say` and `mac-said`).
