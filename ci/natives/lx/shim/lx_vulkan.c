@@ -35,6 +35,9 @@ enum { VK_SUCCESS = 0, VK_INCOMPLETE = 5, VK_ERROR_INITIALIZATION_FAILED = -3, V
 // the Simulator's Metal can't do argument buffers the way MoltenVK 1.4 uses them: the first descriptor set ends the app in
 // MTLSimDriver ("abort_with_payload", Unreal 5, Dec 23). A real iPhone keeps them: they are faster there
 __attribute__((constructor)) static void sim_env(void) { setenv("MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS", "0", 0); }
+void lx_simtex_on(void);   // lx_simtex.c: textures over buffers
+#else
+#define lx_simtex_on()
 #endif
 static gipa_t real(void) { static gipa_t g; static int done; if (!done) { g = (gipa_t)lx_vk_entry(); done = 1;
   if (!g) lx_log(4, "lx", "Vulkan: not in this app (no library asked for it), so engines use OpenGL ES"); else lx_log(4, "lx", "Vulkan: on MoltenVK (Metal)"); } return g; }
@@ -68,6 +71,7 @@ LXS(int32_t, vkCreateInstance, const struct vk_inst_ci *ci, const void *alloc, v
   if (ci->nlayers) { char m[96]; snprintf(m, sizeof m, "Vulkan: %u layers asked for (validation and the like), left out", ci->nlayers); lx_log(4, "lx", m); }
   c.nexts = n; c.exts = exts; c.nlayers = 0; c.layers = NULL;
   int32_t r = f(&c, alloc, inst);
+  if (!r) lx_simtex_on();
   { char m[96]; snprintf(m, sizeof m, "Vulkan: vkCreateInstance (%u extensions) -> %d", n, r); lx_log(4, "lx", m); }
   if (r) { char m[64]; snprintf(m, sizeof m, "Vulkan: vkCreateInstance failed (%d)", r); lx_log(5, "lx", m); }
   return r;
