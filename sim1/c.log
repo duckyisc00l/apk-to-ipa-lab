@@ -1,0 +1,2070 @@
+lx: Simulator: textures over buffers go by way of private copies (MTLSimBuffer, MTLSimCommandBuffer)
+2026-12-24 23:18:37.603 UEUSPSAMatchL[3903:18155] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: open /proc/3903/cmdline: No such file or directory
+perfetto: client_api_factory_standalone.cc:85 Failed to get cmdline.
+perfetto: client_api_factory_standalone.cc:102 fork (errno: 2, No such file or directory)
+D/UE: getenv("UEEnableMemoryTracing") == "nullptr"
+D/UE: Used memory before allocating anything was 0.00MB
+D/UE: Hardware CRC support detected!
+D/UE: In the JNI_OnLoad function
+lx-jni: Java exception seen by native code: java.lang.ClassNotFoundException: com.epicgames.unreal.GooglePlayGamesWrapper
+lx-jni: Java exception seen by native code: java.lang.ClassNotFoundException: com.epicgames.unreal.GooglePlayStoreHelper
+lx-jni: method AndroidThunkJava_IsOculusMobileApplication ()Z: not found
+lx-jni: method AndroidThunkJava_ShowAdBanner (Ljava/lang/String;Z)V: not found
+lx-jni: method AndroidThunkJava_HideAdBanner ()V: not found
+lx-jni: method AndroidThunkJava_CloseAdBanner ()V: not found
+lx-jni: method AndroidThunkJava_LoadInterstitialAd (Ljava/lang/String;)V: not found
+lx-jni: method AndroidThunkJava_IsInterstitialAdAvailable ()Z: not found
+lx-jni: method AndroidThunkJava_IsInterstitialAdRequested ()Z: not found
+lx-jni: method AndroidThunkJava_ShowInterstitialAd ()V: not found
+lx-jni: method AndroidThunkJava_GetAdvertisingId ()Ljava/lang/String;: not found
+D/UE: [JNI] - Failed to determine if app purchasing is enabled!
+lx-jni: method AndroidThunkJava_IapBeginPurchase ([Ljava/lang/String;Ljava/lang/String;)Z: not found
+D/UE: Path found as '/Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external'
+D/UE: Font Path found as 'null/'
+D/UE: In the JNI_OnLoad function 5
+lx: JNI_OnLoad libUnreal.so -> 0x10006
+lx: 6 translated libraries started
+lx: libGPUCounters.so code at 0x106be8000, data at 0x115124000
+lx: libUnreal.so code at 0x106fe4000, data at 0x115130000
+lx: libheapprofd_standalone_client.so code at 0x1135b8000, data at 0x116500000
+lx: libpsoservice.so code at 0x113684000, data at 0x11651c000
+lx: libswappy.so code at 0x1136c4000, data at 0x116528000
+lx: libvkquality.so code at 0x113748000, data at 0x116538000
+2026-12-24 23:18:39.132 UEUSPSAMatchL[3903:18155] droid: data in this app's own folder
+2026-12-24 23:18:39.185 UEUSPSAMatchL[3903:18155] droid: start com.vagabondtours.shooter3d density 3.0 screen 1881x1065
+2026-12-24 23:18:39.237 UEUSPSAMatchL[3903:18155] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-24 23:18:39.249 UEUSPSAMatchL[3903:18155] droid: content frame 20,0 627x355 of 667x375 points
+2026-12-24 23:18:39.491 UEUSPSAMatchL[3903:18155] health: phone check on (take a screenshot to see the report)
+2026-12-24 23:18:39.492 UEUSPSAMatchL[3903:18155] V/UE: [NetworkChangedManager] Network Available: 100
+2026-12-24 23:18:39.493 UEUSPSAMatchL[3903:18155] V/UE: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+2026-12-24 23:18:39.493 UEUSPSAMatchL[3903:18155] V/UE: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+2026-12-24 23:18:39.494 UEUSPSAMatchL[3903:18155] V/UE: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+2026-12-24 23:18:39.494 UEUSPSAMatchL[3903:18879] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+2026-12-24 23:18:39.528 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@43d41a80
+2026-12-24 23:18:39.529 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Found ProjectName = Shooter3D
+2026-12-24 23:18:39.529 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Found AppType = 
+2026-12-24 23:18:39.530 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] UI hiding set to true
+2026-12-24 23:18:39.530 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] BuildConfiguration set to Development
+2026-12-24 23:18:39.531 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] UseExternalFilesDir set to true
+2026-12-24 23:18:39.531 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] SupportsVulkan set to true
+D/UE: Created event thread
+D/UE: Entering event processing thread engine entry point
+D/UE: Prepared looper for event thread
+D/UE: Passed callback initialization
+D/UE: Passed sensor initialization
+D/UE: Entered AndroidMain()
+D/UE: Controller interface supported
+D/UE: thread waiting for configrules to be set
+2026-12-24 23:18:39.519 UEUSPSAMatchL[3903:18882] droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+2026-12-24 23:18:39.576 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] Using APK commandline
+2026-12-24 23:18:39.577 UEUSPSAMatchL[3903:18882] W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+2026-12-24 23:18:39.577 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] Parsing commandline: -project="../../../Shooter3D/Shooter3D.uproject"
+2026-12-24 23:18:39.578 UEUSPSAMatchL[3903:18879] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-24 23:18:39.579 UEUSPSAMatchL[3903:18879] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-24 23:18:39.625 UEUSPSAMatchL[3903:18155] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-24 23:18:39.630 UEUSPSAMatchL[3903:18155] D/PermissionHelper: checkPermission: android.permission.CHANGE_WIFI_MULTICAST_STATE has granted
+2026-12-24 23:18:39.630 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@43d41a80
+2026-12-24 23:18:39.638 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Target SDK is 34.  This may cause issues if permissions are denied by the user.
+2026-12-24 23:18:39.638 UEUSPSAMatchL[3903:18155] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-24 23:18:39.639 UEUSPSAMatchL[3903:18155] D/PermissionHelper: checkPermission: android.permission.WRITE_EXTERNAL_STORAGE has granted
+2026-12-24 23:18:39.651 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Vulkan version: 1.2.0
+2026-12-24 23:18:39.651 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Vulkan level: 1
+2026-12-24 23:18:39.652 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Found DepthBufferPreference = 0
+2026-12-24 23:18:39.652 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Found PropagateAlpha = 0
+2026-12-24 23:18:39.653 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Found bPackageDataInsideApk = 1
+2026-12-24 23:18:39.653 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Found bHasOBBFiles = 1
+2026-12-24 23:18:39.653 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Found bVerifyOBBOnStartUp = false
+2026-12-24 23:18:39.653 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] RoundedEdgeSafeZone set to None
+2026-12-24 23:18:39.655 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] PublicLogFiles set to false
+2026-12-24 23:18:39.655 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] AllowIMU set to false
+2026-12-24 23:18:39.660 UEUSPSAMatchL[3903:18890] droid-crash: Handler: java.lang.NullPointerException
+	at com.epicgames.unreal.GameActivity$2.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:36)
+	at android.os.Looper.loop(Looper.java:43)
+	at android.os.HandlerThread.run(HandlerThread.java:12)
+I/lx: EGL: drawing to a window the app's Java side set up
+2026-12-24 23:18:39.912 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-24 23:18:39.913 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] $$$ configrules: run config rules
+2026-12-24 23:18:39.913 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-24 23:18:39.913 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] configrulesversion: no data
+2026-12-24 23:18:39.913 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] configrulesversion: no data
+2026-12-24 23:18:39.913 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] configrulesversion: no data
+2026-12-24 23:18:39.913 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] $$$ configrules: start parsing
+2026-12-24 23:18:39.916 UEUSPSAMatchL[3903:18884] D/UE: [GameActivity] $$$ configrules: run completed
+2026-12-24 23:18:39.916 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] $$$ configrules: apply config rules
+2026-12-24 23:18:39.916 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] failed to open /proc/cpuinfo!
+2026-12-24 23:18:39.917 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] ro.hardware: apple
+2026-12-24 23:18:39.917 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Hardware: apple
+2026-12-24 23:18:39.917 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Memory: -1 MB
+2026-12-24 23:18:39.917 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] UseAffinity: false
+2026-12-24 23:18:39.917 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] BigCoreMask: 0xffff
+2026-12-24 23:18:39.917 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] LittleCoreMask: 0x0
+I/lx-jni: native first called: nativeSetAffinityInfo(ZII)V
+I/lx-jni: native first called: nativeSetConfigRulesVariables([Ljava/lang/String;)V
+D/UE: done thread waiting for configrules to be set
+2026-12-24 23:18:39.917 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] $$$ configrules: finish config rules
+2026-12-24 23:18:39.918 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] APK path: /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Bundle/Application/11761E8D-5109-4182-940F-BF0469D78445/UEUSPSAMatchL.app/droid/base.apk
+2026-12-24 23:18:39.918 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] OBB in APK: true
+I/lx-jni: native first called: nativeSetGlobalActivity(ZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+D/UE: nativeSetGlobalActivity(unreal): GFilePathBase Path override to'/Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files'
+D/UE: nativeSetGlobalActivity(unreal): InternalFilePath found as '/Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/files'
+D/UE: nativeSetGlobalActivity(unreal): ExternalFilePath found as '/Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files'
+I/lx-jni: native first called: nativeSetWindowInfo(ZII)V
+D/UE: App is running in Landscape
+D/UE: AndroidPropagateAlpha =  0
+I/lx-jni: native first called: nativeSetAndroidStartupState(Z)V
+2026-12-24 23:18:39.919 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Android version is 14
+2026-12-24 23:18:39.919 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Android manufacturer is Apple
+2026-12-24 23:18:39.919 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Android model is iPhone
+2026-12-24 23:18:39.919 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Android build number is android-lite
+2026-12-24 23:18:39.919 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] OS language is set to en_US
+2026-12-24 23:18:39.919 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Product name is [not set]
+2026-12-24 23:18:39.920 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Debugger attached is false
+I/lx-jni: native first called: nativeSetAndroidVersionInformation(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: nativeSetObbInfo(Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V
+2026-12-24 23:18:39.933 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] === Setting initial thermal status to 0
+I/lx-jni: native first called: nativeOnThermalStatusChangedListener(I)V
+2026-12-24 23:18:39.934 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] ==============> GameActive.onCreate complete!
+2026-12-24 23:18:39.934 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] Creating console command broadcast listener
+2026-12-24 23:18:39.935 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] ==================================> Inside onStart function in GameActivity
+2026-12-24 23:18:39.935 UEUSPSAMatchL[3903:18155] V/UE: [GameApp] App in foreground
+2026-12-24 23:18:39.935 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-24 23:18:39.936 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_KeepScreenOn(false) - Enabled screen saver
+2026-12-24 23:18:39.936 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_DisableScreenCapture(false) - Enabled screen captures
+D/UE: App is running in Landscape
+D/UE: AndroidPropagateAlpha =  0
+2026-12-24 23:18:39.936 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-24 23:18:39.937 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] ==============> Resuming main init
+I/lx-jni: native first called: nativeResumeMainInit()V
+D/UE: APK Commandline: -project="../../../Shooter3D/Shooter3D.uproject"
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/UECommandLine.txt: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/uecommandline.txt: No such file or directory
+D/UE: Final commandline: -project="../../../Shooter3D/Shooter3D.uproject" (len 48)
+D/UE: Created sync event
+2026-12-24 23:18:39.947 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] ==============> GameActive.onResume complete!
+2026-12-24 23:18:39.949 UEUSPSAMatchL[3903:18155] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+I/lx-jni: native first called: nativeSetSafezoneInfo(ZFFFF)V
+2026-12-24 23:18:39.951 UEUSPSAMatchL[3903:18155] droid: SurfaceView 1881x1065 attached, 1 callbacks: surface created
+D/UE: Mounted main OBB in APK: /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Bundle/Application/11761E8D-5109-4182-940F-BF0469D78445/UEUSPSAMatchL.app/droid/base.apk
+2026-12-24 23:18:39.981 UEUSPSAMatchL[3903:18882] droid-gms: Play services API 1 (com.google.android.gms.games.internal.connect.service.START): not available on iPhone, the app's call fails cleanly
+2026-12-24 23:18:39.998 UEUSPSAMatchL[3903:18155] frames: display link silent, using timers at 60 Hz
+2026-12-24 23:18:39.998 UEUSPSAMatchL[3903:18155] D/UE: [GameActivity] === Thermal status changed to 0
+2026-12-24 23:18:40.067 UEUSPSAMatchL[3903:18155] droid: SurfaceView 1881x1065 attached, 1 callbacks: surface created
+D/UE: After GAndroidWindowLock in AndroidMain
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/files/login-identifier.txt: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/login-identifier.txt: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Shooter3D.uproject: No such file or directory
+D/UE: Project file not found: ../../../Shooter3D/Shooter3D.uproject
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Config/CommandLineAliases.ini: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/ue.projectstore: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Saved/Cooked/Android/ue.projectstore: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/ue.projectstore: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Saved/Paks/: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Content/Paks/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/global.utoc: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/global.utoc: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/global.utoc: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/global.ucas: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/global.ucas: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Saved/Paks/: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Content/Paks/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.pak: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.pak: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.pak: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.utoc: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.utoc: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.utoc: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.ucas: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.ucas: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Paks/Shooter3D-Android_ASTC.ucas: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Shaders: No such file or directory
+2026-12-24 23:18:40.247 UEUSPSAMatchL[3903:18879] V/UE: [NetworkChangedManager] Unable to connect to: https://example.com/
+2026-12-24 23:18:40.247 UEUSPSAMatchL[3903:18879] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Plugins/: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Mods/: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Enterprise/Plugins/: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Content/Internationalization: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Content/Internationalization/icudt64l/res_index.res: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Content/Internationalization/icudt64l/lang/en_US_POSIX.res: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Content/Internationalization/icudt64l/lang/en_US.res: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Content/Internationalization/icudt64l/region/en_US_POSIX.res: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Content/Internationalization/icudt64l/region/en_US.res: No such file or directory
+lx: mkdir /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/files/Engine/Saved/Crashes: No such file or directory
+lx: mkdir /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/files/Engine/Saved: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Restricted/NotForLicensees/Build/EpicInternal.txt: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Build/PerforceBuild.txt: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Build/SourceDistribution.txt: No such file or directory
+D/UE: ANativeWindow_setBuffersTransform is supported on this device
+D/UE: FAndroidGPUInfo
+D/UE: AndroidEGL::InitRenderSurface 0, 1
+D/UE: ***** RequestedContentScaleFactor different 1.000000 != -1.000000, not using res cache (0)
+D/UE: ***** RequestedMobileResX different 0 != -1, not using res cache (0)
+D/UE: ***** RequestedMobileResY different 0 != -1, not using res cache (0)
+D/UE: ***** WindowDPI is 0, not using res cache (0)
+D/UE: ***** SceneMaxDesiredPixelCount is 0, not using res cache (0)
+D/UE: ***** SceneMinDPI is 0, not using res cache (0)
+D/UE: ***** WindowWidth is -1, not using res cache (0)
+D/UE: AndroidEGL::InitRenderSurface, Using width: 1272, height 720 
+2026-12-24 23:18:40.376 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] [JAVA] - SetDesiredViewSize width=1272 and height=720
+D/UE: AndroidEGL::InitRenderSurface, setting wnd: 0x11e265180, width: 1881->1272, height 1065->720 
+I/lx: EGL: window surface 1881x1065, framebuffer complete (0x8cd5)
+I/lx: the app is told the GPU is "Adreno (TM) 740"
+lx: open /dev/mali0: No such file or directory
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+I/lx: Vulkan: on MoltenVK (Metal)
+[mvk-info] MoltenVK version 1.4.2, supporting Vulkan version 1.4.357.
+	The following 153 Vulkan extensions are supported:
+	VK_KHR_16bit_storage v1
+	VK_KHR_8bit_storage v1
+	VK_KHR_bind_memory2 v1
+	VK_KHR_buffer_device_address v1
+	VK_KHR_calibrated_timestamps v1
+	VK_KHR_copy_commands2 v1
+	VK_KHR_create_renderpass2 v1
+	VK_KHR_dedicated_allocation v3
+	VK_KHR_deferred_host_operations v4
+	VK_KHR_depth_stencil_resolve v1
+	VK_KHR_descriptor_update_template v1
+	VK_KHR_device_group v4
+	VK_KHR_device_group_creation v1
+	VK_KHR_driver_properties v1
+	VK_KHR_dynamic_rendering v1
+	VK_KHR_dynamic_rendering_local_read v1
+	VK_KHR_external_fence v1
+	VK_KHR_external_fence_capabilities v1
+	VK_KHR_external_memory v1
+	VK_KHR_external_memory_capabilities v1
+	VK_KHR_external_semaphore v1
+	VK_KHR_external_semaphore_capabilities v1
+	VK_KHR_format_feature_flags2 v2
+	VK_KHR_fragment_shader_barycentric v1
+	VK_KHR_get_memory_requirements2 v1
+	VK_KHR_get_physical_device_properties2 v2
+	VK_KHR_get_surface_capabilities2 v1
+	VK_KHR_global_priority v1
+	VK_KHR_image_format_list v1
+	VK_KHR_imageless_framebuffer v1
+	VK_KHR_incremental_present v2
+	VK_KHR_index_type_uint8 v1
+	VK_KHR_line_rasterization v1
+	VK_KHR_load_store_op_none v1
+	VK_KHR_maintenance1 v2
+	VK_KHR_maintenance2 v1
+	VK_KHR_maintenance3 v1
+	VK_KHR_maintenance4 v2
+	VK_KHR_maintenance5 v1
+	VK_KHR_maintenance6 v1
+	VK_KHR_maintenance7 v1
+	VK_KHR_maintenance8 v1
+	VK_KHR_maintenance9 v1
+	VK_KHR_map_memory2 v1
+	VK_KHR_multiview v1
+	VK_KHR_portability_subset v1
+	VK_KHR_present_id v1
+	VK_KHR_present_id2 v1
+	VK_KHR_present_wait v1
+	VK_KHR_present_wait2 v1
+	VK_KHR_push_descriptor v2
+	VK_KHR_relaxed_block_layout v1
+	VK_KHR_robustness2 v1
+	VK_KHR_sampler_mirror_clamp_to_edge v3
+	VK_KHR_sampler_ycbcr_conversion v14
+	VK_KHR_separate_depth_stencil_layouts v1
+	VK_KHR_shader_draw_parameters v1
+	VK_KHR_shader_expect_assume v1
+	VK_KHR_shader_float_controls v4
+	VK_KHR_shader_float_controls2 v1
+	VK_KHR_shader_float16_int8 v1
+	VK_KHR_shader_fma v1
+	VK_KHR_shader_integer_dot_product v1
+	VK_KHR_shader_maximal_reconvergence v1
+	VK_KHR_shader_non_semantic_info v1
+	VK_KHR_shader_quad_control v1
+	VK_KHR_shader_relaxed_extended_instruction v1
+	VK_KHR_shader_subgroup_extended_types v1
+	VK_KHR_shader_subgroup_rotate v2
+	VK_KHR_shader_subgroup_uniform_control_flow v1
+	VK_KHR_shader_terminate_invocation v1
+	VK_KHR_spirv_1_4 v1
+	VK_KHR_storage_buffer_storage_class v1
+	VK_KHR_surface v25
+	VK_KHR_surface_maintenance1 v1
+	VK_KHR_surface_protected_capabilities v1
+	VK_KHR_swapchain v70
+	VK_KHR_swapchain_maintenance1 v1
+	VK_KHR_swapchain_mutable_format v1
+	VK_KHR_synchronization2 v1
+	VK_KHR_timeline_semaphore v2
+	VK_KHR_uniform_buffer_standard_layout v1
+	VK_KHR_variable_pointers v1
+	VK_KHR_vertex_attribute_divisor v1
+	VK_KHR_vulkan_memory_model v3
+	VK_KHR_zero_initialize_workgroup_memory v1
+	VK_EXT_4444_formats v1
+	VK_EXT_buffer_device_address v2
+	VK_EXT_calibrated_timestamps v2
+	VK_EXT_debug_marker v4
+	VK_EXT_debug_report v10
+	VK_EXT_debug_utils v2
+	VK_EXT_depth_clip_control v1
+	VK_EXT_descriptor_indexing v2
+	VK_EXT_extended_dynamic_state v1
+	VK_EXT_extended_dynamic_state2 v1
+	VK_EXT_extended_dynamic_state3 v2
+	VK_EXT_external_memory_host v1
+	VK_EXT_external_memory_metal v1
+	VK_EXT_fragment_shader_interlock v1
+	VK_EXT_global_priority v2
+	VK_EXT_global_priority_query v1
+	VK_EXT_headless_surface v1
+	VK_EXT_host_image_copy v1
+	VK_EXT_host_query_reset v1
+	VK_EXT_image_2d_view_of_3d v1
+	VK_EXT_image_robustness v1
+	VK_EXT_index_type_uint8 v1
+	VK_EXT_inline_uniform_block v1
+	VK_EXT_layer_settings v2
+	VK_EXT_legacy_dithering v2
+	VK_EXT_line_rasterization v1
+	VK_EXT_load_store_op_none v1
+	VK_EXT_memory_budget v1
+	VK_EXT_metal_objects v2
+	VK_EXT_metal_surface v1
+	VK_EXT_non_seamless_cube_map v1
+	VK_EXT_pipeline_creation_cache_control v3
+	VK_EXT_pipeline_creation_feedback v1
+	VK_EXT_pipeline_robustness v1
+	VK_EXT_post_depth_coverage v1
+	VK_EXT_primitive_topology_list_restart v1
+	VK_EXT_private_data v1
+	VK_EXT_provoking_vertex v1
+	VK_EXT_robustness2 v1
+	VK_EXT_sample_locations v1
+	VK_EXT_sampler_filter_minmax v2
+	VK_EXT_scalar_block_layout v1
+	VK_EXT_separate_stencil_usage v1
+	VK_EXT_shader_atomic_float v1
+	VK_EXT_shader_demote_to_helper_invocation v1
+	VK_EXT_shader_stencil_export v1
+	VK_EXT_shader_subgroup_ballot v1
+	VK_EXT_shader_subgroup_vote v1
+	VK_EXT_shader_viewport_index_layer v1
+	VK_EXT_subgroup_size_control v2
+	VK_EXT_surface_maintenance1 v1
+	VK_EXT_swapchain_colorspace v5
+	VK_EXT_swapchain_maintenance1 v1
+	VK_EXT_texel_buffer_alignment v1
+	VK_EXT_texture_compression_astc_hdr v1
+	VK_EXT_tooling_info v1
+	VK_EXT_vertex_attribute_divisor v3
+	VK_AMD_gpu_shader_half_float v2
+	VK_AMD_negative_viewport_height v1
+	VK_AMD_shader_image_load_store_lod v1
+	VK_AMD_shader_trinary_minmax v1
+	VK_GOOGLE_display_timing v1
+	VK_IMG_format_pvrtc v1
+	VK_INTEL_shader_integer_functions2 v1
+	VK_MVK_ios_surface v3
+	VK_MVK_moltenvk v37
+	VK_NV_fragment_shader_barycentric v1
+[mvk-info] GPU device:
+	model: Apple iOS simulator GPU
+	type: Integrated
+	vendorID: 0x106b
+	deviceID: 0x1b020002
+	pipelineCacheUUID: DB660224-1B02-0002-0000-000100000000
+	GPU memory available: 0 MB
+	GPU memory used: 0 MB
+	Metal Shading Language 4.0
+	supports the following GPU Features:
+		GPU Family Apple 2
+		Read-Write Texture Tier 1
+[mvk-info] Created VkInstance for Vulkan version 1.0.357, as requested by app, with the following 0 Vulkan extensions enabled:
+lx: dlsym(libvulkan.so, vkDestroyInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumeratePhysicalDevices) -> found
+lx: dlsym(libvulkan.so, vkGetPhysicalDeviceProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateDeviceExtensionProperties) -> found
+[mvk-info] MoltenVK version 1.4.2, supporting Vulkan version 1.4.357.
+	The following 153 Vulkan extensions are supported:
+	VK_KHR_16bit_storage v1
+	VK_KHR_8bit_storage v1
+	VK_KHR_bind_memory2 v1
+	VK_KHR_buffer_device_address v1
+	VK_KHR_calibrated_timestamps v1
+	VK_KHR_copy_commands2 v1
+	VK_KHR_create_renderpass2 v1
+	VK_KHR_dedicated_allocation v3
+	VK_KHR_deferred_host_operations v4
+	VK_KHR_depth_stencil_resolve v1
+	VK_KHR_descriptor_update_template v1
+	VK_KHR_device_group v4
+	VK_KHR_device_group_creation v1
+	VK_KHR_driver_properties v1
+	VK_KHR_dynamic_rendering v1
+	VK_KHR_dynamic_rendering_local_read v1
+	VK_KHR_external_fence v1
+	VK_KHR_external_fence_capabilities v1
+	VK_KHR_external_memory v1
+	VK_KHR_external_memory_capabilities v1
+	VK_KHR_external_semaphore v1
+	VK_KHR_external_semaphore_capabilities v1
+	VK_KHR_format_feature_flags2 v2
+	VK_KHR_fragment_shader_barycentric v1
+	VK_KHR_get_memory_requirements2 v1
+	VK_KHR_get_physical_device_properties2 v2
+	VK_KHR_get_surface_capabilities2 v1
+	VK_KHR_global_priority v1
+	VK_KHR_image_format_list v1
+	VK_KHR_imageless_framebuffer v1
+	VK_KHR_incremental_present v2
+	VK_KHR_index_type_uint8 v1
+	VK_KHR_line_rasterization v1
+	VK_KHR_load_store_op_none v1
+	VK_KHR_maintenance1 v2
+	VK_KHR_maintenance2 v1
+	VK_KHR_maintenance3 v1
+	VK_KHR_maintenance4 v2
+	VK_KHR_maintenance5 v1
+	VK_KHR_maintenance6 v1
+	VK_KHR_maintenance7 v1
+	VK_KHR_maintenance8 v1
+	VK_KHR_maintenance9 v1
+	VK_KHR_map_memory2 v1
+	VK_KHR_multiview v1
+	VK_KHR_portability_subset v1
+	VK_KHR_present_id v1
+	VK_KHR_present_id2 v1
+	VK_KHR_present_wait v1
+	VK_KHR_present_wait2 v1
+	VK_KHR_push_descriptor v2
+	VK_KHR_relaxed_block_layout v1
+	VK_KHR_robustness2 v1
+	VK_KHR_sampler_mirror_clamp_to_edge v3
+	VK_KHR_sampler_ycbcr_conversion v14
+	VK_KHR_separate_depth_stencil_layouts v1
+	VK_KHR_shader_draw_parameters v1
+	VK_KHR_shader_expect_assume v1
+	VK_KHR_shader_float_controls v4
+	VK_KHR_shader_float_controls2 v1
+	VK_KHR_shader_float16_int8 v1
+	VK_KHR_shader_fma v1
+	VK_KHR_shader_integer_dot_product v1
+	VK_KHR_shader_maximal_reconvergence v1
+	VK_KHR_shader_non_semantic_info v1
+	VK_KHR_shader_quad_control v1
+	VK_KHR_shader_relaxed_extended_instruction v1
+	VK_KHR_shader_subgroup_extended_types v1
+	VK_KHR_shader_subgroup_rotate v2
+	VK_KHR_shader_subgroup_uniform_control_flow v1
+	VK_KHR_shader_terminate_invocation v1
+	VK_KHR_spirv_1_4 v1
+	VK_KHR_storage_buffer_storage_class v1
+	VK_KHR_surface v25
+	VK_KHR_surface_maintenance1 v1
+	VK_KHR_surface_protected_capabilities v1
+	VK_KHR_swapchain v70
+	VK_KHR_swapchain_maintenance1 v1
+	VK_KHR_swapchain_mutable_format v1
+	VK_KHR_synchronization2 v1
+	VK_KHR_timeline_semaphore v2
+	VK_KHR_uniform_buffer_standard_layout v1
+	VK_KHR_variable_pointers v1
+	VK_KHR_vertex_attribute_divisor v1
+	VK_KHR_vulkan_memory_model v3
+	VK_KHR_zero_initialize_workgroup_memory v1
+	VK_EXT_4444_formats v1
+	VK_EXT_buffer_device_address v2
+	VK_EXT_calibrated_timestamps v2
+	VK_EXT_debug_marker v4
+	VK_EXT_debug_report v10
+	VK_EXT_debug_utils v2
+	VK_EXT_depth_clip_control v1
+	VK_EXT_descriptor_indexing v2
+	VK_EXT_extended_dynamic_state v1
+	VK_EXT_extended_dynamic_state2 v1
+	VK_EXT_extended_dynamic_state3 v2
+	VK_EXT_external_memory_host v1
+	VK_EXT_external_memory_metal v1
+	VK_EXT_fragment_shader_interlock v1
+	VK_EXT_global_priority v2
+	VK_EXT_global_priority_query v1
+	VK_EXT_headless_surface v1
+	VK_EXT_host_image_copy v1
+	VK_EXT_host_query_reset v1
+	VK_EXT_image_2d_view_of_3d v1
+	VK_EXT_image_robustness v1
+	VK_EXT_index_type_uint8 v1
+	VK_EXT_inline_uniform_block v1
+	VK_EXT_layer_settings v2
+	VK_EXT_legacy_dithering v2
+	VK_EXT_line_rasterization v1
+	VK_EXT_load_store_op_none v1
+	VK_EXT_memory_budget v1
+	VK_EXT_metal_objects v2
+	VK_EXT_metal_surface v1
+	VK_EXT_non_seamless_cube_map v1
+	VK_EXT_pipeline_creation_cache_control v3
+	VK_EXT_pipeline_creation_feedback v1
+	VK_EXT_pipeline_robustness v1
+	VK_EXT_post_depth_coverage v1
+	VK_EXT_primitive_topology_list_restart v1
+	VK_EXT_private_data v1
+	VK_EXT_provoking_vertex v1
+	VK_EXT_robustness2 v1
+	VK_EXT_sample_locations v1
+	VK_EXT_sampler_filter_minmax v2
+	VK_EXT_scalar_block_layout v1
+	VK_EXT_separate_stencil_usage v1
+	VK_EXT_shader_atomic_float v1
+	VK_EXT_shader_demote_to_helper_invocation v1
+	VK_EXT_shader_stencil_export v1
+	VK_EXT_shader_subgroup_ballot v1
+	VK_EXT_shader_subgroup_vote v1
+	VK_EXT_shader_viewport_index_layer v1
+	VK_EXT_subgroup_size_control v2
+	VK_EXT_surface_maintenance1 v1
+	VK_EXT_swapchain_colorspace v5
+	VK_EXT_swapchain_maintenance1 v1
+	VK_EXT_texel_buffer_alignment v1
+	VK_EXT_texture_compression_astc_hdr v1
+	VK_EXT_tooling_info v1
+	VK_EXT_vertex_attribute_divisor v3
+	VK_AMD_gpu_shader_half_float v2
+	VK_AMD_negative_viewport_height v1
+	VK_AMD_shader_image_load_store_lod v1
+	VK_AMD_shader_trinary_minmax v1
+	VK_GOOGLE_display_timing v1
+	VK_IMG_format_pvrtc v1
+	VK_INTEL_shader_integer_functions2 v1
+	VK_MVK_ios_surface v3
+	VK_MVK_moltenvk v37
+	VK_NV_fragment_shader_barycentric v1
+[mvk-info] GPU device:
+	model: Apple iOS simulator GPU
+	type: Integrated
+	vendorID: 0x106b
+	deviceID: 0x1b020002
+	pipelineCacheUUID: DB660224-1B02-0002-0000-000100000000
+	GPU memory available: 0 MB
+	GPU memory used: 0 MB
+	Metal Shading Language 4.0
+	supports the following GPU Features:
+		GPU Family Apple 2
+		Read-Write Texture Tier 1
+[mvk-info] Created VkInstance for Vulkan version 1.1.357, as requested by app, with the following 0 Vulkan extensions enabled:
+I/lx: Vulkan: vkCreateInstance (0 extensions) -> 0
+[mvk-info] Destroyed VkPhysicalDevice for GPU Apple iOS simulator GPU with 0 MB of GPU memory still allocated.
+[mvk-info] Destroying VkInstance for Vulkan version 1.1.357 with 0 Vulkan extensions enabled.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Manifest_NonUFSFiles_Android.txt: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Manifest_UFSFiles_Android.txt: No such file or directory
+D/UE: LogAndroid: Display: Choreographer set up.
+D/UE: LogAndroid: AndroidEventThreadWorker, Initial HW window lock.
+D/UE: LogAndroid: Display: Android Version: 14, Make: Apple, Model: iPhone, BuildNumber: android-lite, Language: en_US, Product name: [not set]
+D/UE: LogAndroid: Case APP_CMD_START
+D/UE: LogAndroid: Case APP_CMD_RESUME
+D/UE: LogAndroid: Case APP_CMD_INPUT_CHANGED
+D/UE: LogAndroid: nativeSetSafezoneInfo bIsPortrait=0, left=0.000000, top=0.000000, right=0.000000, bottom=0.000000
+D/UE: LogAndroid: PreInit android HW window lock. bAppIsActive_EventThread=0
+D/UE: LogAndroid: Case APP_CMD_INIT_WINDOW
+D/UE: LogAndroid: Case APP_CMD_INIT_WINDOW: bHasWindow=1, bHasFocus=1, bIsResumed=1
+D/UE: LogAndroid: event thread, activate app, unlocking HW window
+D/UE: LogAndroid: Case APP_CMD_WINDOW_RESIZED
+D/UE: LogTrace: Initializing trace...
+D/UE: LogTrace: Finished trace initialization.
+D/UE: LogCsvProfiler: Display: Metadata set : platform="Android"
+D/UE: LogCsvProfiler: Display: Metadata set : config="Development"
+D/UE: LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.7-CL-51494982"
+D/UE: LogCsvProfiler: Display: Metadata set : engineversion="5.7.4-51494982+++UE5+Release-5.7"
+D/UE: LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.7.4"
+D/UE: LogCsvProfiler: Display: Metadata set : os="Android 14"
+D/UE: LogCsvProfiler: Display: Metadata set : cpu="Apple|iPhone|apple"
+D/UE: LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+D/UE: LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+D/UE: LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+D/UE: LogCsvProfiler: Display: Metadata set : asan="0"
+D/UE: LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+D/UE: LogCsvProfiler: Display: Metadata set : commandline="" -project="../../../Shooter3D/Shooter3D.uproject"""
+D/UE: LogCsvProfiler: Display: Metadata set : loginid="A7FC6F0371744933839CC55A4C1FCE5C"
+D/UE: LogCsvProfiler: Display: Metadata set : deviceid="bc8601da8f7e4ee3"
+D/UE: LogCsvProfiler: Display: Metadata set : llm="0"
+D/UE: LogAndroid: Case APP_CMD_GAINED_FOCUS
+D/UE: LogInit: Display: Project file not found: ../../../Shooter3D/Shooter3D.uproject
+D/UE: LogInit: Display: 	Attempting to find via project info helper.
+D/UE: LogTemp: 3 cores and 3 assignable cores
+D/UE: LogPakFile: Initializing PakPlatformFile
+D/UE: LogIoDispatcher: Display: Reading toc: ../../../Shooter3D/Content/Paks/global.utoc
+D/UE: LogIoDispatcher: Display: Toc loaded : ../../../Shooter3D/Content/Paks/global.utoc, Id=ffffffffffffffff, Order=0, EntryCount=1, SignatureHash=0000000000000000000000000000000000000000
+D/UE: LogIoDispatcher: Display: Mounting container '../../../Shooter3D/Content/Paks/global.utoc' in location slot 0
+D/UE: LogPakFile: Display: Initialized I/O dispatcher file backend. Mounted the global container: ../../../Shooter3D/Content/Paks/global.utoc
+D/UE: LogPakFile: Display: Found Pak file Shooter3D/Content/Paks/Shooter3D-Android_ASTC.pak attempting to mount.
+D/UE: LogPakFile: Display: Mounting pak file Shooter3D/Content/Paks/Shooter3D-Android_ASTC.pak.
+D/UE: LogIoDispatcher: Display: Reading toc: Shooter3D/Content/Paks/Shooter3D-Android_ASTC.utoc
+D/UE: LogIoDispatcher: Display: Toc loaded : Shooter3D/Content/Paks/Shooter3D-Android_ASTC.utoc, Id=1bc11b873799aa1, Order=0, EntryCount=1126, SignatureHash=0000000000000000000000000000000000000000
+D/UE: LogIoDispatcher: Display: Mounting container 'Shooter3D/Content/Paks/Shooter3D-Android_ASTC.utoc' in location slot 0
+D/UE: LogFilePackageStore: Mounting container: Id=1bc11b873799aa1, Order=0, NumPackages=406
+D/UE: LogPakFile: Display: Mounted IoStore container "Shooter3D/Content/Paks/Shooter3D-Android_ASTC.utoc"
+D/UE: LogPakFile: Display: Mounted Pak file 'Shooter3D/Content/Paks/Shooter3D-Android_ASTC.pak', mount point: '../../../'
+D/UE: LogStats: Stats thread started at 2.406739
+D/UE: LogAssetRegistry: Premade AssetRegistry loaded from '../../../Shooter3D/AssetRegistry.bin'
+D/UE: LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+D/UE: LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+D/UE: LogICUInternationalization: OS requested locale 'en_US' is not supported. Using the OS requested language of 'en-US' as the locale.
+D/UE: LogICUInternationalization: ICU TimeZone Detection - Raw Offset: +0:00, Platform Override: ''
+D/UE: LogAndroid: EGL Extensions: 
+D/UE: EGL_KHR_create_context EGL_KHR_surfaceless_context EGL_KHR_no_config_context EGL_ANDROID_presentation_time
+D/UE: LogAndroid: Mobile HDR: YES
+D/UE: LogAndroidWindowUtils: Setting Width=1272 and Height=720 (requested scale = 1.000000)
+D/UE: LogAndroid: ***** Cached WindowRect 1272, 720 (0)
+D/UE: LogInit: Session CrashGUID >====================================================
+D/UE:          Session CrashGUID >   UECC-Android-45DD2279A249478A94BAAAABD4DDDB23
+D/UE:          Session CrashGUID >====================================================
+D/UE: LogAndroid: Vulkan library detected, checking for available driver
+D/UE: LogAndroid: VulkanRHI is available, Vulkan capable device detected.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Engine/Saved/Config/Android/Manifest.ini: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/UnrealGame/Shooter3D/Shooter3D/Saved/Config/CrashReportCli: No such file or directory
+D/UE: LogConfig: No local boot hotfix file found at: [/Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/HotfixForNextBoot.txt]
+D/UE: LogAudio: Display: Pre-Initializing Audio Device Manager...
+D/UE: LogAudio: Display: AudioInfo: 'OPUS' Registered
+D/UE: LogAudio: Display: AudioInfo: 'OGG' Registered
+D/UE: LogAudio: Display: AudioInfo: 'ADPCM' Registered
+D/UE: LogAudio: Display: AudioInfo: 'PCM' Registered
+D/UE: LogAudio: Display: AudioInfo: 'BINKA' Registered
+D/UE: LogAudio: Display: AudioInfo: 'RADA' Registered
+D/UE: LogAudio: Display: Audio Device Manager Pre-Initialized
+D/UE: LogPluginManager: Mounting Engine plugin Paper2D
+D/UE: LogPluginManager: Mounting Engine plugin AISupport
+D/UE: LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+D/UE: LogPluginManager: Mounting Engine plugin ACLPlugin
+D/UE: LogPluginManager: Mounting Engine plugin AnimationData
+D/UE: LogPluginManager: Mounting Engine plugin ControlRig
+D/UE: LogPluginManager: Mounting Engine plugin ControlRigModules
+D/UE: LogPluginManager: Mounting Engine plugin ControlRigSpline
+D/UE: LogPluginManager: Mounting Engine plugin DeformerGraph
+D/UE: LogPluginManager: Mounting Engine plugin EaseCurveTool
+D/UE: LogPluginManager: Mounting Engine plugin IKRig
+D/UE: LogPluginManager: Mounting Engine plugin RigLogic
+D/UE: LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+D/UE: LogPluginManager: Mounting Engine plugin TweeningUtils
+D/UE: LogPluginManager: Mounting Engine plugin AudioInsights
+D/UE: LogPluginManager: Mounting Engine plugin BaseMaterial
+D/UE: LogPluginManager: Mounting Engine plugin Bridge
+D/UE: LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+D/UE: LogPluginManager: Mounting Engine plugin EngineCameras
+D/UE: LogPluginManager: Mounting Engine plugin GameplayCameras
+D/UE: LogPluginManager: Mounting Engine plugin ChaosCloth
+D/UE: LogPluginManager: Mounting Engine plugin ChaosVD
+D/UE: LogPluginManager: Mounting Engine plugin CompositeCore
+D/UE: LogPluginManager: Mounting Engine plugin OodleNetwork
+D/UE: LogPluginManager: Mounting Engine plugin AnimationSharing
+D/UE: LogPluginManager: Mounting Engine plugin DumpGPUServices
+D/UE: LogPluginManager: Mounting Engine plugin NamingTokens
+D/UE: LogPluginManager: Mounting Engine plugin PluginUtils
+D/UE: LogPluginManager: Mounting Engine plugin UObjectPlugin
+D/UE: LogPluginManager: Mounting Engine plugin AssetManagerEditor
+D/UE: LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+D/UE: LogPluginManager: Mounting Engine plugin ColorGrading
+D/UE: LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+D/UE: LogPluginManager: Mounting Engine plugin CurveEditorTools
+D/UE: LogPluginManager: Mounting Engine plugin DataValidation
+D/UE: LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+D/UE: LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+D/UE: LogPluginManager: Mounting Engine plugin FacialAnimation
+D/UE: LogPluginManager: Mounting Engine plugin GeometryMode
+D/UE: LogPluginManager: Mounting Engine plugin LightMixer
+D/UE: LogPluginManager: Mounting Engine plugin ObjectMixer
+D/UE: LogPluginManager: Mounting Engine plugin SequencerAnimTools
+D/UE: LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+D/UE: LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+D/UE: LogPluginManager: Mounting Engine plugin UVEditor
+D/UE: LogPluginManager: Mounting Engine plugin EnhancedInput
+D/UE: LogPluginManager: Mounting Engine plugin DatasmithContent
+D/UE: LogPluginManager: Mounting Engine plugin GLTFExporter
+D/UE: LogPluginManager: Mounting Engine plugin VariantManagerContent
+D/UE: LogPluginManager: Mounting Engine plugin AutomationUtils
+D/UE: LogPluginManager: Mounting Engine plugin BackChannel
+D/UE: LogPluginManager: Mounting Engine plugin ChaosCaching
+D/UE: LogPluginManager: Mounting Engine plugin ChaosEditor
+D/UE: LogPluginManager: Mounting Engine plugin ChaosNiagara
+D/UE: LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+D/UE: LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+D/UE: LogPluginManager: Mounting Engine plugin CharacterAI
+D/UE: LogPluginManager: Mounting Engine plugin Dataflow
+D/UE: LogPluginManager: Mounting Engine plugin EditorDataStorage
+D/UE: LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+D/UE: LogPluginManager: Mounting Engine plugin Fracture
+D/UE: LogPluginManager: Mounting Engine plugin FullBodyIK
+D/UE: LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+D/UE: LogPluginManager: Mounting Engine plugin GeometryDataflow
+D/UE: LogPluginManager: Mounting Engine plugin GlobalConfigurationData
+D/UE: LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+D/UE: LogPluginManager: Mounting Engine plugin LocalizableMessage
+D/UE: LogPluginManager: Mounting Engine plugin PlatformCrypto
+D/UE: LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+D/UE: LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+D/UE: LogPluginManager: Mounting Engine plugin ToolPresets
+D/UE: LogPluginManager: Mounting Engine plugin Cascade
+D/UE: LogPluginManager: Mounting Engine plugin Niagara
+D/UE: LogPluginManager: Mounting Engine plugin NiagaraPreviewContent
+D/UE: LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+D/UE: LogPluginManager: Mounting Engine plugin Fab
+D/UE: LogPluginManager: Mounting Engine plugin AlembicImporter
+D/UE: LogPluginManager: Mounting Engine plugin InterchangeAssets
+D/UE: LogPluginManager: Mounting Engine plugin AndroidMedia
+D/UE: LogPluginManager: Mounting Engine plugin ImgMedia
+D/UE: LogPluginManager: Mounting Engine plugin MediaCompositing
+D/UE: LogPluginManager: Mounting Engine plugin MediaPlate
+D/UE: LogPluginManager: Mounting Engine plugin MeshPainting
+D/UE: LogPluginManager: Mounting Engine plugin TcpMessaging
+D/UE: LogPluginManager: Mounting Engine plugin UdpMessaging
+D/UE: LogPluginManager: Mounting Engine plugin MetaHumanSDK
+D/UE: LogPluginManager: Mounting Engine plugin ActorSequence
+D/UE: LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+D/UE: LogPluginManager: Mounting Engine plugin SequenceValidator
+D/UE: LogPluginManager: Mounting Engine plugin SequencerScripting
+D/UE: LogPluginManager: Mounting Engine plugin TemplateSequence
+D/UE: LogPluginManager: Mounting Engine plugin OnlineSubsystemGooglePlay
+D/UE: LogPluginManager: Mounting Engine plugin OnlineBase
+D/UE: LogPluginManager: Mounting Engine plugin OnlineServices
+D/UE: LogPluginManager: Mounting Engine plugin OnlineSubsystem
+D/UE: LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+D/UE: LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+D/UE: LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+D/UE: LogPluginManager: Mounting Engine plugin AndroidDeviceProfileSelector
+D/UE: LogPluginManager: Mounting Engine plugin AndroidFileServer
+D/UE: LogPluginManager: Mounting Engine plugin AndroidMoviePlayer
+D/UE: LogPluginManager: Mounting Engine plugin AndroidPermission
+D/UE: LogPluginManager: Mounting Engine plugin AppleImageUtils
+D/UE: LogPluginManager: Mounting Engine plugin ArchVisCharacter
+D/UE: LogPluginManager: Mounting Engine plugin AssetTags
+D/UE: LogPluginManager: Mounting Engine plugin AudioCapture
+D/UE: LogPluginManager: Mounting Engine plugin AudioSynesthesia
+D/UE: LogPluginManager: Mounting Engine plugin AudioWidgets
+D/UE: LogPluginManager: Mounting Engine plugin CableComponent
+D/UE: LogPluginManager: Mounting Engine plugin ChunkDownloader
+D/UE: LogPluginManager: Mounting Engine plugin ComputeFramework
+D/UE: LogPluginManager: Mounting Engine plugin CustomMeshComponent
+D/UE: LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+D/UE: LogPluginManager: Mounting Engine plugin GeometryCache
+D/UE: LogPluginManager: Mounting Engine plugin GeometryProcessing
+D/UE: LogPluginManager: Mounting Engine plugin GoogleCloudMessaging
+D/UE: LogPluginManager: Mounting Engine plugin GooglePAD
+D/UE: LogPluginManager: Mounting Engine plugin HairStrands
+D/UE: LogPluginManager: Mounting Engine plugin InputDebugging
+D/UE: LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+D/UE: LogPluginManager: Mounting Engine plugin Metasound
+D/UE: LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+D/UE: LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+D/UE: LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+D/UE: LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+D/UE: LogPluginManager: Mounting Engine plugin ResonanceAudio
+D/UE: LogPluginManager: Mounting Engine plugin RigVM
+D/UE: LogPluginManager: Mounting Engine plugin SignificanceManager
+D/UE: LogPluginManager: Mounting Engine plugin SoundFields
+D/UE: LogPluginManager: Mounting Engine plugin StateTree
+D/UE: LogPluginManager: Mounting Engine plugin Synthesis
+D/UE: LogPluginManager: Mounting Engine plugin WaveTable
+D/UE: LogPluginManager: Mounting Engine plugin InterchangeTests
+D/UE: LogPluginManager: Mounting Engine plugin TraceUtilities
+D/UE: LogPluginManager: Mounting Engine plugin Takes
+D/UE: LogPluginManager: Mounting Engine plugin WorldMetrics
+D/UE: LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+D/UE: LogStudioTelemetry: Started StudioTelemetry Session
+D/UE: LogInit: Using libcurl 8.12.1
+D/UE: LogInit:  - built for aarch64-none-linux-android21
+D/UE: LogInit:  - supports SSL with OpenSSL/1.1.1t
+D/UE: LogInit:  - supports HTTP deflate (compression) using libz 1.2.12
+D/UE: LogInit:  - other features:
+D/UE: LogInit:      CURL_VERSION_SSL
+D/UE: LogInit:      CURL_VERSION_LIBZ
+D/UE: LogInit:      CURL_VERSION_IPV6
+D/UE: LogInit:      CURL_VERSION_ASYNCHDNS
+D/UE: LogInit:      CURL_VERSION_LARGEFILE
+D/UE: LogInit:      CURL_VERSION_HTTP2
+D/UE: LogInit:  CurlRequestOptions (configurable via config and command line):
+D/UE: LogInit:  - bVerifyPeer = false  - Libcurl will NOT verify peer certificate
+D/UE: LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+D/UE: LogInit:  - CVarHttpCurlReuseConnectionEnabled = true  - Libcurl will reuse connections
+D/UE: LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+D/UE: LogInit:  - LocalHostAddr = Default
+D/UE: LogInit:  - BufferSize = 65536
+D/UE: LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+D/UE: LogInit: Creating http thread with maximum 256 concurrent requests
+D/UE: LogOnline: Display: OSS: OnlineSubsystemGooglePlayModule::StartupModule()
+D/UE: LogOnline: Warning: OSS: FOnlineSubsystemGooglePlayModule was disabled
+D/UE: LogOnline: OSS: Unable to create OnlineSubsystem instance GOOGLEPLAY
+D/UE: LogOnline: OSS: Created online subsystem instance for: NULL
+D/UE: LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+D/UE: LogOnline: Warning: OSS: FOnlineSubsystemGooglePlayModule was disabled
+D/UE: LogInit: ExecutableName: Shooter3D
+D/UE: LogInit: Build: ++UE5+Release-5.7-CL-51494982
+D/UE: LogInit: Platform=Android
+D/UE: LogInit: MachineId=A7FC6F0371744933839CC55A4C1FCE5C
+D/UE: LogInit: DeviceId=bc8601da8f7e4ee3
+D/UE: LogInit: Engine Version: 5.7.4-51494982+++UE5+Release-5.7
+D/UE: LogInit: Compatible Engine Version: 5.7.0-47537391+++UE5+Release-5.7
+D/UE: LogInit: Net CL: 47537391
+D/UE: LogInit: OS: Android (14), CPU: iPhone, GPU: Adreno (TM) 740
+D/UE: LogInit: CPU Model ID: 0, microcode revision: 0
+D/UE: LogInit: Compiled (64-bit): Mar  6 2026 12:58:32
+D/UE: LogInit: Architecture: arm64
+D/UE: LogInit: Compiled with Clang: 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+D/UE: LogInit: Build Configuration: Development
+D/UE: LogInit: Branch Name: ++UE5+Release-5.7
+D/UE: LogInit: Command Line:  -project="../../../Shooter3D/Shooter3D.uproject"
+D/UE: LogInit: Base Directory: 
+D/UE: LogInit: Allocator: Binned3
+D/UE: LogInit: Installed Engine Build: 0
+D/UE: LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+D/UE: LogDevObjectVersion: Number of dev versions registered: 40
+D/UE: LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+D/UE: LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+D/UE: LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+D/UE: LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+D/UE: LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+D/UE: LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+D/UE: LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+D/UE: LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+D/UE: LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+D/UE: LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+D/UE: LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+D/UE: LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+D/UE: LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+D/UE: LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+D/UE: LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+D/UE: LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+D/UE: LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+D/UE: LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+D/UE: LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+D/UE: LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 225
+D/UE: LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+D/UE: LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+D/UE: LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 17
+D/UE: LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+D/UE: LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+D/UE: LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+D/UE: LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+D/UE: LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+D/UE: LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+D/UE: LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+D/UE: LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 121
+D/UE: LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 61
+D/UE: LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+D/UE: LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+D/UE: LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+D/UE: LogDevObjectVersion:   Dev-RigVM (DC49959B-53C0-4DE7-9156-EA885E7C5D39): 19
+D/UE: LogDevObjectVersion:   Dev-ControlRig (A7820CFB-20A7-4359-8C54-2C149623CF50): 40
+D/UE: LogDevObjectVersion:   Dev-IKRig (F6DFBB78-BB50-A0E4-4018-B84D60CBAF23): 11
+D/UE: LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+D/UE: LogDevObjectVersion:   Dev-Optimus (93EDE1AA-10CA-7375-4DF9-8A2849B157A0): 14
+D/UE: LogInit: Presizing for max 131072 objects, including 1 objects not considered by GC.
+D/UE: LogInit: Object subsystem initialized
+D/UE: LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+D/UE: LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+D/UE: LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+D/UE: LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+D/UE: LogConfig: CVar [[QualityLevelMapping:low]] deferred - dummy variable created
+D/UE: LogConfig: Set CVar [[fx.Niagara.QualityLevel.Min:0]]
+D/UE: LogConfig: Set CVar [[fx.Niagara.QualityLevel.Max:1]]
+D/UE: [2026.12.24-23.18.40:594][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:594][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:594][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: CVar [[QualityLevelMapping:low]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: Set CVar [[r.DistanceFields:1]]
+D/UE: [2026.12.24-23.18.40:595][  0]LogConfig: Set CVar [[r.TemporalAA.Mobile.UseCompute:0]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Set CVar [[r.Visibility.DynamicMeshElements.Parallel:0]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Set CVar [[r.VolumetricCloud.Support:0]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Set CVar [[r.OIT.SortedTriangles:0]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Set CVar [[r.Mobile.ShadingPath:0]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Set CVar [[r.MobileHDR:0]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Set CVar [[r.Mobile.AntiAliasing:1]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Set CVar [[r.Mobile.AllowDistanceFieldShadows:0]]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+D/UE: [2026.12.24-23.18.40:597][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:598][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+D/UE: [2026.12.24-23.18.40:599][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:599][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:599][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:599][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+D/UE: [2026.12.24-23.18.40:599][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.FlushStreamingOnGC:0]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+D/UE: [2026.12.24-23.18.40:600][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Set CVar [[gc.GarbageEliminationEnabled:1]]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Set CVar [[gc.MaxObjectsInGame:131072]]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="BufferBloat",ToolTip="Simulates a connection affected by buffer bloat (in and out)")]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:601][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.NeverOcclusionTestDistance:200]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.FXAA.Quality:0]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+D/UE: [2026.12.24-23.18.40:602][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConsoleManager: Warning: Setting the console variable 'r.Mobile.AntiAliasing' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByProjectSetting'. Value remains '1'
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.ShadowQuality:2]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:3]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.06]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.VolumetricFog:0]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+D/UE: [2026.12.24-23.18.40:603][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:1]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.ContactShadows:0]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.DFShadowQuality:2]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.Mobile.SupportInsetShadows:1]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+D/UE: [2026.12.24-23.18.40:604][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+D/UE: [2026.12.24-23.18.40:606][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+D/UE: [2026.12.24-23.18.40:607][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+D/UE: [2026.12.24-23.18.40:607][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+D/UE: [2026.12.24-23.18.40:607][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+D/UE: [2026.12.24-23.18.40:607][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+D/UE: [2026.12.24-23.18.40:607][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+D/UE: [2026.12.24-23.18.40:607][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+D/UE: [2026.12.24-23.18.40:607][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:100]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.HZB:0]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.ForegroundSampleRejectPower:1]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+D/UE: [2026.12.24-23.18.40:608][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:70]]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:1]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Set CVar [[r.SSR.Quality:2]]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+D/UE: [2026.12.24-23.18.40:609][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+D/UE: [2026.12.24-23.18.40:610][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+D/UE: [2026.12.24-23.18.40:612][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+D/UE: [2026.12.24-23.18.40:613][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:1]]
+D/UE: [2026.12.24-23.18.40:613][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+D/UE: [2026.12.24-23.18.40:613][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+D/UE: [2026.12.24-23.18.40:613][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+D/UE: [2026.12.24-23.18.40:613][  0]LogConfig: Set CVar [[r.EyeAdaptationQuality:1]]
+D/UE: [2026.12.24-23.18.40:613][  0]LogConfig: Set CVar [[r.BloomQuality:3]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:3]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+D/UE: [2026.12.24-23.18.40:614][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+D/UE: [2026.12.24-23.18.40:615][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+D/UE: [2026.12.24-23.18.40:615][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+D/UE: [2026.12.24-23.18.40:615][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+D/UE: [2026.12.24-23.18.40:615][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+D/UE: [2026.12.24-23.18.40:615][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+D/UE: [2026.12.24-23.18.40:616][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+D/UE: [2026.12.24-23.18.40:616][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+D/UE: [2026.12.24-23.18.40:616][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+D/UE: [2026.12.24-23.18.40:616][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.Mobile.AmbientOcclusionQuality:3]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.MaxAnisotropy:4]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+D/UE: [2026.12.24-23.18.40:617][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:64]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.RefractionQuality:1]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Blur:1]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+D/UE: [2026.12.24-23.18.40:618][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:1]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:4]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+D/UE: [2026.12.24-23.18.40:619][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:1.0]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:8.0]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:1]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:1]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+D/UE: [2026.12.24-23.18.40:620][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+D/UE: [2026.12.24-23.18.40:621][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+D/UE: [2026.12.24-23.18.40:621][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:512]]
+D/UE: [2026.12.24-23.18.40:621][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Precision:0]]
+D/UE: [2026.12.24-23.18.40:621][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+D/UE: [2026.12.24-23.18.40:621][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.Width:96]]
+D/UE: [2026.12.24-23.18.40:621][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.Height:50]]
+D/UE: [2026.12.24-23.18.40:621][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Set CVar [[grass.CullDistanceScale:1.0]]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+D/UE: [2026.12.24-23.18.40:622][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/vkqcache.bin: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/vkqualitydata.vkq: No such file or directory
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid: Checking 59 rules from DeviceProfile ini file.
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   Default profile: Android_Default
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   Android selector params: 
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   SRC_GPUFamily: Adreno (TM) 740
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   SRC_GLVersion: OpenGL ES 3.0 APPLE-24.0.2
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   SRC_VulkanAvailable: true
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   SRC_VulkanVersion: 1.1.357
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   SRC_AndroidVersion: 14
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   SRC_DeviceMake: Apple
+D/UE: [2026.12.24-23.18.40:631][  0]LogAndroid:   SRC_DeviceModel: iPhone
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_DeviceBuildNumber: android-lite
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_UsingHoudini: false
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_Hardware: apple
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_Chipset: unknown
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_HMDSystemName: 
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_TotalPhysicalGB: 7
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_SM5Available: false
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_VKQuality: GLESBecauseNoDeviceMatch
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_GpuFamily]: Apple Software Renderer
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[screenHeight]: 1065
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[hardware]: apple
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[navigationBarHeight]: 0
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[littleCoreMask]: 0x0
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[processorCount]: 1
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[supportsFloatingPointRenderTargets]: true
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_AndroidVersion]: 14
+D/UE: [2026.12.24-23.18.40:632][  0]LogAndroid:   SRC_ConfigRuleVar[versionCode]: 1
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_GlVersion]: OpenGL ES 2.0 APPLE-24.0.2
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[useAffinity]: false
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[TextureFormats]: PVRTC,ETC1
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[ro.hardware]: apple
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_VulkanVersion]: 0.0.0
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_SDKLevel]: 34
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_BuildConfig]: Development
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[OverrideProfile]: true
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[targetSdkVersion]: 34
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_UsingHoudini]: false
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[ro.soc.model]: 
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[hasNEON]: false
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_DeviceBuildNumber]: android-lite
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[processor]: 
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[statusBarHeight]: 0
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_HMDSystemName]: 
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_GpuVendor]: Apple Inc.
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_DeviceModel]: iPhone
+D/UE: [2026.12.24-23.18.40:633][  0]LogAndroid:   SRC_ConfigRuleVar[bigCoreMask]: 0xffff
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_DeviceMake]: Apple
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[versionName]: 1.0
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[memory]: -1
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[SRC_VulkanAvailable]: false
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[unsupportedDevice]: false
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[screenWidth]: 1881
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[earlyrestart]: true
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[configRulesVersion]: 0
+D/UE: [2026.12.24-23.18.40:634][  0]LogAndroid:   SRC_ConfigRuleVar[isARM64]: false
+D/UE: [2026.12.24-23.18.40:643][  0]LogAndroid: Selected Device Profile: [Android_Adreno7xx_Vulkan]
+D/UE: [2026.12.24-23.18.40:643][  0]LogInit: Selected Device Profile: [Android_Adreno7xx_Vulkan]
+D/UE: [2026.12.24-23.18.40:643][  0]LogHAL: Display: Platform has ~ 7 GB [7516192768 / 8589934592 / 7], which maps to Larger [LargestMinGB=8, LargerMinGB=6, DefaultMinGB=4, SmallerMinGB=3, SmallestMinGB=0)
+D/UE: [2026.12.24-23.18.40:644][  0]LogDeviceProfileManager: Going up to parent DeviceProfile [Android_Adreno7xx]
+D/UE: [2026.12.24-23.18.40:644][  0]LogDeviceProfileManager: Going up to parent DeviceProfile [Android_Epic]
+D/UE: [2026.12.24-23.18.40:644][  0]LogDeviceProfileManager: Going up to parent DeviceProfile [Android]
+D/UE: [2026.12.24-23.18.40:644][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+D/UE: [2026.12.24-23.18.40:644][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.Android.DisableVulkanSupport:0 -> 0]]
+D/UE: [2026.12.24-23.18.40:644][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.ViewDistanceQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:645][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:645][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.AntiAliasingQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:645][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:645][  0]LogConsoleManager: Warning: Setting the console variable 'r.Mobile.AntiAliasing' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByProjectSetting'. Value remains '1'
+D/UE: [2026.12.24-23.18.40:645][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.ShadowQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:645][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:645][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.GlobalIlluminationQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:645][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:645][  0]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:1]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:646][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.ReflectionQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:646][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:646][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.PostProcessQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:646][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:646][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.TextureQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:646][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:646][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.EffectsQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:646][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:646][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.FoliageQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:646][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:646][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[sg.LandscapeQuality:3 -> 3]]
+D/UE: [2026.12.24-23.18.40:646][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.MobileContentScaleFactor:1 -> 1.0]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.Vulkan.RobustBufferAccess:1 -> 1]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.Android.DisableVulkanSM5Support:0 -> 1]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.DefaultBackBufferPixelFormat:4 -> 0]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.Forward.LightLinkedListCulling:1 -> 0]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.SkylightCapture.LODDistanceScale:1 -> 2]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.OcclusionFeedback.Enable:0 -> 1]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[fx.GPUSimulationTextureSizeX:1024 -> 512]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[fx.GPUSimulationTextureSizeY:1024 -> 512]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[r.Streaming.MaxTempMemoryAllowed:50 -> 25]]
+D/UE: [2026.12.24-23.18.40:647][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[AsyncTraceDelegateHitchThresholdMS:-1 -> 1.5]]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Set CVar [[r.DumpShaderDebugInfo:2]]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Applying CVar settings from Section [Startup_Android] File [../../../Engine/Config/ConsoleVariables.ini]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: CVar [[Slate.CacheRenderData:0]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Set CVar [[r.VSync:1]]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: CVar [[TaskGraph.EnablePowerSavingThreadPriorityReduction:1]] deferred - dummy variable created
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Set CVar [[r.Vulkan.Depth24Bit:1]]
+D/UE: [2026.12.24-23.18.40:648][  0]LogConfig: Set CVar [[r.Forward.LightGridSizeZ:8]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.Forward.MaxCulledLightsPerCell:8]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.HairStrands.Simulation:0]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.HairStrands.Strands:0]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.HairStrands.Binding:0]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.TemporalAA.R11G11B10History:0]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.Vulkan.MemoryBacktrace:0]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.Vulkan.Submission.AllowTimelineSemaphores:0]]
+D/UE: [2026.12.24-23.18.40:649][  0]LogConfig: Set CVar [[r.Vulkan.Submission.UseInterruptThread:0]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.Submission.UseSubmissionThread:0]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.RHIThread:1]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.UseMinimalSubmits:1]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.AllowAsyncCompute:0]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.AllowSplitBarriers:0]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.DiagnosticBuffer:1]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.EnableTransientResourceAllocator:0]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[r.Vulkan.AllowSparseResidency:0]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[s.StreamableStripDebugName:1]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogConfig: Set CVar [[s.StreamableStripDebugNameInShipping:1]]
+D/UE: [2026.12.24-23.18.40:650][  0]LogAndroid: InitializeJavaEventReceivers
+lx: open /sys/devices/virtual/thermal/thermal_zone0/type: No such file or directory
+D/UE: [2026.12.24-23.18.40:650][  0]LogAndroid: Display: No CPU thermal sensor was detected. To manually override the sensor path set android.CPUThermalSensorFilePath CVar.
+D/UE: [2026.12.24-23.18.40:650][  0]LogInit: Memory total: Physical=7168.00MB (7GB approx) Available=3584.00MB PageSize=16.0KB
+D/UE: [2026.12.24-23.18.40:651][  0]LogInit:  - VirtualMemoryAllocator pools will grow at scale 1
+D/UE: [2026.12.24-23.18.40:651][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+D/UE: [2026.12.24-23.18.40:653][  0]LogSpline: Registered spline type: TypeId=0x54E3AD22, Impl=MultiSpline, Value=Vector
+D/UE: [2026.12.24-23.18.40:656][  0]LogChaosDD: Chaos Debug Draw Startup
+D/UE: [2026.12.24-23.18.40:656][  0]LogInit: Physics initialised using underlying interface: Chaos
+D/UE: [2026.12.24-23.18.40:657][  0]LogInit: Using OS detected language (en-US).
+D/UE: [2026.12.24-23.18.40:657][  0]LogInit: Using OS detected locale (en-US).
+D/UE: [2026.12.24-23.18.40:657][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+2026-12-24 23:18:40.757 UEUSPSAMatchL[3903:18885] D/UE: [GameControllerManager] scanDevices stage 1, listDeviceId size: 0
+2026-12-24 23:18:40.757 UEUSPSAMatchL[3903:18885] D/UE: [GameControllerManager] scanDevices stage 2, listDeviceId size: 0
+D/UE: [2026.12.24-23.18.40:771][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+D/UE: [2026.12.24-23.18.40:777][  0]LogAndroid: Display: ComputePhysicalScreenDimensions : NativeScreenResolution: X=1881 Y=1065, ScreenDensity: 480, OutScreenDimensions (inches): X=3.919 Y=2.219, OutScreenSize (inches): 4.503272
+D/UE: [2026.12.24-23.18.40:779][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+D/UE: [2026.12.24-23.18.40:780][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+2026-12-24 23:18:40.859 UEUSPSAMatchL[3903:18879] V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+2026-12-24 23:18:40.859 UEUSPSAMatchL[3903:18879] V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+D/UE: [2026.12.24-23.18.40:953][  0]LogAndroid: VulkanRHI will be used!
+D/UE: AndroidEGL:: Terminate! tid: 18885
+D/UE: AndroidEGL::ResetDisplay()
+D/UE: AndroidEGL::DestroyRenderSurface()
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetDeviceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+lx: dlsym(libvulkan.so, vkGetPhysicalDeviceDisplayPropertiesKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetPhysicalDeviceDisplayPlanePropertiesKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetDisplayPlaneSupportedDisplaysKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetDisplayModePropertiesKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkCreateDisplayModeKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetDisplayPlaneCapabilitiesKHR) -> NOT FOUND
+D/UE: Device supports the following refresh rates 60 
+D/UE: [2026.12.24-23.18.40:956][  0]LogAndroid: Vulkan SM5 is available but disabled for this device.
+D/UE: [2026.12.24-23.18.40:956][  0]LogVulkanRHI: Display: Vulkan RHI ShaderPlatform for ES3_1: VULKAN_ES3_1_ANDROID.
+D/UE: [2026.12.24-23.18.40:957][  0]LogVulkanRHI: Vulkan PSO Precaching = 1, PipelineFileCache = 0
+D/UE: [2026.12.24-23.18.40:957][  0]LogVulkanRHI: Display: Built with Vulkan header version 1.4.321
+D/UE: [2026.12.24-23.18.40:957][  0]LogVulkanRHI: Starting Vulkan Profile check for VP_UE_Vulkan_ES3_1_Android_RT:
+D/UE: [2026.12.24-23.18.40:958][  0]LogVulkanRHI: Vulkan Profile check complete.
+D/UE: [2026.12.24-23.18.40:958][  0]LogVulkanRHI: Display: Vulkan RayTracing disabled because SM6 shader platform is required.
+D/UE: [2026.12.24-23.18.40:958][  0]LogVulkanRHI: Using API Version 1.1.
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display: Found 19 available instance extensions :
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_EXT_debug_report
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   + VK_EXT_debug_utils
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_EXT_headless_surface
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_EXT_layer_settings
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_EXT_metal_surface
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_EXT_surface_maintenance1
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   + VK_EXT_swapchain_colorspace
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   + VK_KHR_android_surface
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_device_group_creation
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_external_fence_capabilities
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_external_memory_capabilities
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_external_semaphore_capabilities
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_get_physical_device_properties2
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_get_surface_capabilities2
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   + VK_KHR_surface
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_surface_maintenance1
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_KHR_surface_protected_capabilities
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_MVK_ios_surface
+D/UE: [2026.12.24-23.18.40:959][  0]LogVulkanRHI: Display:   - VK_MVK_moltenvk
+D/UE: [2026.12.24-23.18.40:960][  0]LogVulkanRHI: Display: Found 0 available instance layers !
+[mvk-info] MoltenVK version 1.4.2, supporting Vulkan version 1.4.357.
+	The following 153 Vulkan extensions are supported:
+	VK_KHR_16bit_storage v1
+	VK_KHR_8bit_storage v1
+	VK_KHR_bind_memory2 v1
+	VK_KHR_buffer_device_address v1
+	VK_KHR_calibrated_timestamps v1
+	VK_KHR_copy_commands2 v1
+	VK_KHR_create_renderpass2 v1
+	VK_KHR_dedicated_allocation v3
+	VK_KHR_deferred_host_operations v4
+	VK_KHR_depth_stencil_resolve v1
+	VK_KHR_descriptor_update_template v1
+	VK_KHR_device_group v4
+	VK_KHR_device_group_creation v1
+	VK_KHR_driver_properties v1
+	VK_KHR_dynamic_rendering v1
+	VK_KHR_dynamic_rendering_local_read v1
+	VK_KHR_external_fence v1
+	VK_KHR_external_fence_capabilities v1
+	VK_KHR_external_memory v1
+	VK_KHR_external_memory_capabilities v1
+	VK_KHR_external_semaphore v1
+	VK_KHR_external_semaphore_capabilities v1
+	VK_KHR_format_feature_flags2 v2
+	VK_KHR_fragment_shader_barycentric v1
+	VK_KHR_get_memory_requirements2 v1
+	VK_KHR_get_physical_device_properties2 v2
+	VK_KHR_get_surface_capabilities2 v1
+	VK_KHR_global_priority v1
+	VK_KHR_image_format_list v1
+	VK_KHR_imageless_framebuffer v1
+	VK_KHR_incremental_present v2
+	VK_KHR_index_type_uint8 v1
+	VK_KHR_line_rasterization v1
+	VK_KHR_load_store_op_none v1
+	VK_KHR_maintenance1 v2
+	VK_KHR_maintenance2 v1
+	VK_KHR_maintenance3 v1
+	VK_KHR_maintenance4 v2
+	VK_KHR_maintenance5 v1
+	VK_KHR_maintenance6 v1
+	VK_KHR_maintenance7 v1
+	VK_KHR_maintenance8 v1
+	VK_KHR_maintenance9 v1
+	VK_KHR_map_memory2 v1
+	VK_KHR_multiview v1
+	VK_KHR_portability_subset v1
+	VK_KHR_present_id v1
+	VK_KHR_present_id2 v1
+	VK_KHR_present_wait v1
+	VK_KHR_present_wait2 v1
+	VK_KHR_push_descriptor v2
+	VK_KHR_relaxed_block_layout v1
+	VK_KHR_robustness2 v1
+	VK_KHR_sampler_mirror_clamp_to_edge v3
+	VK_KHR_sampler_ycbcr_conversion v14
+	VK_KHR_separate_depth_stencil_layouts v1
+	VK_KHR_shader_draw_parameters v1
+	VK_KHR_shader_expect_assume v1
+	VK_KHR_shader_float_controls v4
+	VK_KHR_shader_float_controls2 v1
+	VK_KHR_shader_float16_int8 v1
+	VK_KHR_shader_fma v1
+	VK_KHR_shader_integer_dot_product v1
+	VK_KHR_shader_maximal_reconvergence v1
+	VK_KHR_shader_non_semantic_info v1
+	VK_KHR_shader_quad_control v1
+	VK_KHR_shader_relaxed_extended_instruction v1
+	VK_KHR_shader_subgroup_extended_types v1
+	VK_KHR_shader_subgroup_rotate v2
+	VK_KHR_shader_subgroup_uniform_control_flow v1
+	VK_KHR_shader_terminate_invocation v1
+	VK_KHR_spirv_1_4 v1
+	VK_KHR_storage_buffer_storage_class v1
+	VK_KHR_surface v25
+	VK_KHR_surface_maintenance1 v1
+	VK_KHR_surface_protected_capabilities v1
+	VK_KHR_swapchain v70
+	VK_KHR_swapchain_maintenance1 v1
+	VK_KHR_swapchain_mutable_format v1
+	VK_KHR_synchronization2 v1
+	VK_KHR_timeline_semaphore v2
+	VK_KHR_uniform_buffer_standard_layout v1
+	VK_KHR_variable_pointers v1
+	VK_KHR_vertex_attribute_divisor v1
+	VK_KHR_vulkan_memory_model v3
+	VK_KHR_zero_initialize_workgroup_memory v1
+	VK_EXT_4444_formats v1
+	VK_EXT_buffer_device_address v2
+	VK_EXT_calibrated_timestamps v2
+	VK_EXT_debug_marker v4
+	VK_EXT_debug_report v10
+	VK_EXT_debug_utils v2
+	VK_EXT_depth_clip_control v1
+	VK_EXT_descriptor_indexing v2
+	VK_EXT_extended_dynamic_state v1
+	VK_EXT_extended_dynamic_state2 v1
+	VK_EXT_extended_dynamic_state3 v2
+	VK_EXT_external_memory_host v1
+	VK_EXT_external_memory_metal v1
+	VK_EXT_fragment_shader_interlock v1
+	VK_EXT_global_priority v2
+	VK_EXT_global_priority_query v1
+	VK_EXT_headless_surface v1
+	VK_EXT_host_image_copy v1
+	VK_EXT_host_query_reset v1
+	VK_EXT_image_2d_view_of_3d v1
+	VK_EXT_image_robustness v1
+	VK_EXT_index_type_uint8 v1
+	VK_EXT_inline_uniform_block v1
+	VK_EXT_layer_settings v2
+	VK_EXT_legacy_dithering v2
+	VK_EXT_line_rasterization v1
+	VK_EXT_load_store_op_none v1
+	VK_EXT_memory_budget v1
+	VK_EXT_metal_objects v2
+	VK_EXT_metal_surface v1
+	VK_EXT_non_seamless_cube_map v1
+	VK_EXT_pipeline_creation_cache_control v3
+	VK_EXT_pipeline_creation_feedback v1
+	VK_EXT_pipeline_robustness v1
+	VK_EXT_post_depth_coverage v1
+	VK_EXT_primitive_topology_list_restart v1
+	VK_EXT_private_data v1
+	VK_EXT_provoking_vertex v1
+	VK_EXT_robustness2 v1
+	VK_EXT_sample_locations v1
+	VK_EXT_sampler_filter_minmax v2
+	VK_EXT_scalar_block_layout v1
+	VK_EXT_separate_stencil_usage v1
+	VK_EXT_shader_atomic_float v1
+	VK_EXT_shader_demote_to_helper_invocation v1
+	VK_EXT_shader_stencil_export v1
+	VK_EXT_shader_subgroup_ballot v1
+	VK_EXT_shader_subgroup_vote v1
+	VK_EXT_shader_viewport_index_layer v1
+	VK_EXT_subgroup_size_control v2
+	VK_EXT_surface_maintenance1 v1
+	VK_EXT_swapchain_colorspace v5
+	VK_EXT_swapchain_maintenance1 v1
+	VK_EXT_texel_buffer_alignment v1
+	VK_EXT_texture_compression_astc_hdr v1
+	VK_EXT_tooling_info v1
+	VK_EXT_vertex_attribute_divisor v3
+	VK_AMD_gpu_shader_half_float v2
+	VK_AMD_negative_viewport_height v1
+	VK_AMD_shader_image_load_store_lod v1
+	VK_AMD_shader_trinary_minmax v1
+	VK_GOOGLE_display_timing v1
+	VK_IMG_format_pvrtc v1
+	VK_INTEL_shader_integer_functions2 v1
+	VK_MVK_ios_surface v3
+	VK_MVK_moltenvk v37
+	VK_NV_fragment_shader_barycentric v1
+[mvk-info] GPU device:
+	model: Apple iOS simulator GPU
+	type: Integrated
+	vendorID: 0x106b
+	deviceID: 0x1b020002
+	pipelineCacheUUID: DB660224-1B02-0002-0000-000100000000
+	GPU memory available: 0 MB
+	GPU memory used: 0 MB
+	Metal Shading Language 4.0
+	supports the following GPU Features:
+		GPU Family Apple 2
+		Read-Write Texture Tier 1
+[mvk-info] Created VkInstance for Vulkan version 1.1.357, as requested by app, with the following 4 Vulkan extensions enabled:
+	VK_KHR_surface v25
+	VK_EXT_debug_utils v2
+	VK_EXT_metal_surface v1
+	VK_EXT_swapchain_colorspace v5
+I/lx: Vulkan: vkCreateInstance (4 extensions) -> 0
+D/UE: [2026.12.24-23.18.40:965][  0]LogVulkanRHI: Creating Vulkan Device using VkPhysicalDevice 0x1e36c018.
+D/UE: [2026.12.24-23.18.40:965][  0]LogVulkanRHI: Display: - DeviceName: Apple iOS simulator GPU
+D/UE: [2026.12.24-23.18.40:966][  0]LogVulkanRHI: Display: - API=1.1.357 (0x401165) Driver=0x28a2 VendorId=0x106b
+D/UE: [2026.12.24-23.18.40:966][  0]LogVulkanRHI: Display: - DeviceID=0x1b020002 Type=VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+D/UE: [2026.12.24-23.18.40:966][  0]LogVulkanRHI: Display: - Max Descriptor Sets Bound 8
+D/UE: [2026.12.24-23.18.40:966][  0]LogVulkanRHI: Display: - Timestamps:  ComputeAndGraphics=1  Domain=VK_TIME_DOMAIN_CLOCK_MONOTONIC_KHR  Period=1.000000
+D/UE: [2026.12.24-23.18.40:966][  0]LogVulkanRHI: API Version: 1.1.357|OpenGL ES 3.0 APPLE-24.0.2
+D/UE: [2026.12.24-23.18.40:967][  0]LogVulkanRHI: Display: Found 114 available device extensions :
+D/UE: [2026.12.24-23.18.40:967][  0]LogVulkanRHI: Display:   - VK_AMD_gpu_shader_half_float
+D/UE: [2026.12.24-23.18.40:967][  0]LogVulkanRHI: Display:   - VK_AMD_negative_viewport_height
+D/UE: [2026.12.24-23.18.40:967][  0]LogVulkanRHI: Display:   - VK_AMD_shader_image_load_store_lod
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   - VK_AMD_shader_trinary_minmax
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   - VK_EXT_4444_formats
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   + VK_EXT_calibrated_timestamps
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   + VK_EXT_debug_marker
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   - VK_EXT_depth_clip_control
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   + VK_EXT_extended_dynamic_state
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   + VK_EXT_extended_dynamic_state2
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   + VK_EXT_extended_dynamic_state3
+D/UE: [2026.12.24-23.18.40:968][  0]LogVulkanRHI: Display:   - VK_EXT_external_memory_host
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_external_memory_metal
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_global_priority
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_global_priority_query
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   + VK_EXT_host_image_copy
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   + VK_EXT_host_query_reset
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_image_2d_view_of_3d
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_image_robustness
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_index_type_uint8
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_inline_uniform_block
+D/UE: [2026.12.24-23.18.40:969][  0]LogVulkanRHI: Display:   - VK_EXT_line_rasterization
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   + VK_EXT_load_store_op_none
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   + VK_EXT_memory_budget
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   - VK_EXT_metal_objects
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   + VK_EXT_pipeline_creation_cache_control
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   - VK_EXT_pipeline_creation_feedback
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   - VK_EXT_pipeline_robustness
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   - VK_EXT_private_data
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   - VK_EXT_robustness2
+D/UE: [2026.12.24-23.18.40:970][  0]LogVulkanRHI: Display:   + VK_EXT_scalar_block_layout
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   - VK_EXT_separate_stencil_usage
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   - VK_EXT_shader_atomic_float
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   + VK_EXT_shader_demote_to_helper_invocation
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   + VK_EXT_shader_viewport_index_layer
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   + VK_EXT_subgroup_size_control
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   - VK_EXT_swapchain_maintenance1
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   - VK_EXT_texel_buffer_alignment
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   + VK_EXT_tooling_info
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   - VK_EXT_vertex_attribute_divisor
+D/UE: [2026.12.24-23.18.40:971][  0]LogVulkanRHI: Display:   + VK_GOOGLE_display_timing
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_IMG_format_pvrtc
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_INTEL_shader_integer_functions2
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   + VK_KHR_16bit_storage
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_KHR_8bit_storage
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_KHR_bind_memory2
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_KHR_calibrated_timestamps
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_KHR_copy_commands2
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   + VK_KHR_create_renderpass2
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_KHR_dedicated_allocation
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   + VK_KHR_deferred_host_operations
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   + VK_KHR_depth_stencil_resolve
+D/UE: [2026.12.24-23.18.40:972][  0]LogVulkanRHI: Display:   - VK_KHR_descriptor_update_template
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   - VK_KHR_device_group
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   + VK_KHR_driver_properties
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   + VK_KHR_dynamic_rendering
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   + VK_KHR_dynamic_rendering_local_read
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   - VK_KHR_external_fence
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   - VK_KHR_external_memory
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   - VK_KHR_external_semaphore
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   - VK_KHR_format_feature_flags2
+D/UE: [2026.12.24-23.18.40:973][  0]LogVulkanRHI: Display:   * VK_KHR_get_memory_requirements2
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_global_priority
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   + VK_KHR_image_format_list
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_imageless_framebuffer
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_incremental_present
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_index_type_uint8
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_line_rasterization
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_load_store_op_none
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance1
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance2
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance3
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   + VK_KHR_maintenance4
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   + VK_KHR_maintenance5
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance6
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   + VK_KHR_maintenance7
+D/UE: [2026.12.24-23.18.40:974][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance8
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance9
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_map_memory2
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   * VK_KHR_multiview
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_portability_subset
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_present_id
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_present_id2
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_present_wait
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_present_wait2
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_push_descriptor
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_relaxed_block_layout
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   - VK_KHR_robustness2
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   * VK_KHR_sampler_ycbcr_conversion
+D/UE: [2026.12.24-23.18.40:975][  0]LogVulkanRHI: Display:   + VK_KHR_separate_depth_stencil_layouts
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_draw_parameters
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_expect_assume
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   + VK_KHR_shader_float16_int8
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   + VK_KHR_shader_float_controls
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_float_controls2
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_fma
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_integer_dot_product
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_maximal_reconvergence
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_non_semantic_info
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_relaxed_extended_instruction
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_subgroup_uniform_control_flow
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   - VK_KHR_shader_terminate_invocation
+D/UE: [2026.12.24-23.18.40:976][  0]LogVulkanRHI: Display:   + VK_KHR_spirv_1_4
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_storage_buffer_storage_class
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   + VK_KHR_swapchain
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_swapchain_maintenance1
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_swapchain_mutable_format
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   + VK_KHR_synchronization2
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   + VK_KHR_timeline_semaphore
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_uniform_buffer_standard_layout
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_variable_pointers
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_vertex_attribute_divisor
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_vulkan_memory_model
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   - VK_KHR_zero_initialize_workgroup_memory
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display: Device Layer MoltenVK provides 114 extensions:
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   VK_AMD_gpu_shader_half_float
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   VK_AMD_negative_viewport_height
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   VK_AMD_shader_image_load_store_lod
+D/UE: [2026.12.24-23.18.40:977][  0]LogVulkanRHI: Display:   VK_AMD_shader_trinary_minmax
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_4444_formats
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_calibrated_timestamps
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_debug_marker
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_depth_clip_control
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_extended_dynamic_state
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_extended_dynamic_state2
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_extended_dynamic_state3
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_external_memory_host
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_external_memory_metal
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_global_priority
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_global_priority_query
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_host_image_copy
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_host_query_reset
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_image_2d_view_of_3d
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_image_robustness
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_index_type_uint8
+D/UE: [2026.12.24-23.18.40:978][  0]LogVulkanRHI: Display:   VK_EXT_inline_uniform_block
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_line_rasterization
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_load_store_op_none
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_memory_budget
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_metal_objects
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_pipeline_creation_cache_control
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_pipeline_creation_feedback
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_pipeline_robustness
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_private_data
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_robustness2
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_scalar_block_layout
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_separate_stencil_usage
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_shader_atomic_float
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_shader_demote_to_helper_invocation
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_shader_viewport_index_layer
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_subgroup_size_control
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_swapchain_maintenance1
+D/UE: [2026.12.24-23.18.40:979][  0]LogVulkanRHI: Display:   VK_EXT_texel_buffer_alignment
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_EXT_tooling_info
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_EXT_vertex_attribute_divisor
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_GOOGLE_display_timing
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_IMG_format_pvrtc
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_INTEL_shader_integer_functions2
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_KHR_16bit_storage
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_KHR_8bit_storage
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_KHR_bind_memory2
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_KHR_calibrated_timestamps
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_KHR_copy_commands2
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_KHR_create_renderpass2
+D/UE: [2026.12.24-23.18.40:980][  0]LogVulkanRHI: Display:   VK_KHR_dedicated_allocation
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_deferred_host_operations
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_depth_stencil_resolve
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_descriptor_update_template
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_device_group
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_driver_properties
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_dynamic_rendering
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_dynamic_rendering_local_read
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_external_fence
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_external_memory
+D/UE: [2026.12.24-23.18.40:981][  0]LogVulkanRHI: Display:   VK_KHR_external_semaphore
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_format_feature_flags2
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_get_memory_requirements2
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_global_priority
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_image_format_list
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_imageless_framebuffer
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_incremental_present
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_index_type_uint8
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_line_rasterization
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_load_store_op_none
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_maintenance1
+D/UE: [2026.12.24-23.18.40:982][  0]LogVulkanRHI: Display:   VK_KHR_maintenance2
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_maintenance3
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_maintenance4
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_maintenance5
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_maintenance6
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_maintenance7
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_maintenance8
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_maintenance9
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_map_memory2
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_multiview
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_portability_subset
+D/UE: [2026.12.24-23.18.40:983][  0]LogVulkanRHI: Display:   VK_KHR_present_id
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_present_id2
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_present_wait
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_present_wait2
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_push_descriptor
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_relaxed_block_layout
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_robustness2
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_sampler_ycbcr_conversion
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_separate_depth_stencil_layouts
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_draw_parameters
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_expect_assume
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_float16_int8
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_float_controls
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_float_controls2
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_fma
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_integer_dot_product
+D/UE: [2026.12.24-23.18.40:984][  0]LogVulkanRHI: Display:   VK_KHR_shader_maximal_reconvergence
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_shader_non_semantic_info
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_shader_relaxed_extended_instruction
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_shader_subgroup_uniform_control_flow
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_shader_terminate_invocation
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_spirv_1_4
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_storage_buffer_storage_class
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_swapchain
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_swapchain_maintenance1
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_swapchain_mutable_format
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_synchronization2
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_timeline_semaphore
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_uniform_buffer_standard_layout
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_variable_pointers
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_vertex_attribute_divisor
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_vulkan_memory_model
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   VK_KHR_zero_initialize_workgroup_memory
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display: Found 1 available device layers :
+D/UE: [2026.12.24-23.18.40:985][  0]LogVulkanRHI: Display:   * MoltenVK
+D/UE: [2026.12.24-23.18.40:986][  0]LogVulkanRHI: Display: Vulkan Variable Rate Shading choice: 0.
+D/UE: [2026.12.24-23.18.40:987][  0]LogVulkanRHI: Display: Device properties: Geometry 0 BufferAtomic64 0 ImageAtomic64 0
+D/UE: [2026.12.24-23.18.40:987][  0]LogVulkanRHI: Display: Found 4 Queue Families
+D/UE: [2026.12.24-23.18.40:987][  0]LogVulkanRHI: Display: Initializing Queue Family 0: 1 queues Gfx Compute Xfer
+D/UE: [2026.12.24-23.18.40:987][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 1: 1 queues Gfx Compute Xfer
+D/UE: [2026.12.24-23.18.40:987][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 2: 1 queues Gfx Compute Xfer
+D/UE: [2026.12.24-23.18.40:987][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 3: 1 queues Gfx Compute Xfer
+[mvk-info] Vulkan semaphores using MTLEvent.
+[mvk-info] Descriptor sets binding resources using discrete resource indexes.
+[mvk-info] Created VkDevice to run on GPU Apple iOS simulator GPU with the following 30 Vulkan extensions enabled:
+	VK_KHR_16bit_storage v1
+	VK_KHR_create_renderpass2 v1
+	VK_KHR_deferred_host_operations v4
+	VK_KHR_depth_stencil_resolve v1
+	VK_KHR_dynamic_rendering v1
+	VK_KHR_get_memory_requirements2 v1
+	VK_KHR_image_format_list v1
+	VK_KHR_maintenance4 v2
+	VK_KHR_maintenance5 v1
+	VK_KHR_maintenance7 v1
+	VK_KHR_multiview v1
+	VK_KHR_sampler_ycbcr_conversion v14
+	VK_KHR_separate_depth_stencil_layouts v1
+	VK_KHR_shader_float_controls v4
+	VK_KHR_shader_float16_int8 v1
+	VK_KHR_spirv_1_4 v1
+	VK_KHR_swapchain v70
+	VK_KHR_synchronization2 v1
+	VK_KHR_timeline_semaphore v2
+	VK_EXT_calibrated_timestamps v2
+	VK_EXT_host_query_reset v1
+	VK_EXT_load_store_op_none v1
+	VK_EXT_memory_budget v1
+	VK_EXT_pipeline_creation_cache_control v3
+	VK_EXT_scalar_block_layout v1
+	VK_EXT_shader_demote_to_helper_invocation v1
+	VK_EXT_shader_viewport_index_layer v1
+	VK_EXT_subgroup_size_control v2
+	VK_EXT_tooling_info v1
+	VK_GOOGLE_display_timing v1
+D/UE: [2026.12.24-23.18.44:266][  0]LogVulkanRHI: Swappy requires 1 extensions:
+D/UE:   VK_GOOGLE_display_timing
+D/UE: [2026.12.24-23.18.44:266][  0]LogVulkanRHI: bHasGoogleDisplayTiming = 1
+D/UE: [2026.12.24-23.18.44:266][  0]LogVulkanRHI: Display: TimestampValidBits=64
+D/UE: [2026.12.24-23.18.44:267][  0]LogVulkanRHI: Display: Using 0 device layers.
+D/UE: [2026.12.24-23.18.44:267][  0]LogVulkanRHI: Display: Using 30 device extensions:
+D/UE: [2026.12.24-23.18.44:267][  0]LogVulkanRHI: Display: * VK_KHR_swapchain
+D/UE: [2026.12.24-23.18.44:267][  0]LogVulkanRHI: Display: * VK_EXT_memory_budget
+D/UE: [2026.12.24-23.18.44:267][  0]LogVulkanRHI: Display: * VK_KHR_create_renderpass2
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_KHR_deferred_host_operations
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_KHR_spirv_1_4
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_KHR_shader_float_controls
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_KHR_image_format_list
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_EXT_load_store_op_none
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_EXT_tooling_info
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_KHR_maintenance4
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_KHR_maintenance5
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_KHR_maintenance7
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_EXT_scalar_block_layout
+D/UE: [2026.12.24-23.18.44:268][  0]LogVulkanRHI: Display: * VK_EXT_shader_viewport_index_layer
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_separate_depth_stencil_layouts
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_synchronization2
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_multiview
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_get_memory_requirements2
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_EXT_host_query_reset
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_EXT_subgroup_size_control
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_EXT_calibrated_timestamps
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_EXT_shader_demote_to_helper_invocation
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_16bit_storage
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_shader_float16_int8
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_depth_stencil_resolve
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_EXT_pipeline_creation_cache_control
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_sampler_ycbcr_conversion
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_timeline_semaphore
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_KHR_dynamic_rendering
+D/UE: [2026.12.24-23.18.44:269][  0]LogVulkanRHI: Display: * VK_GOOGLE_display_timing
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Display: Vulkan debug markers support: resource names disabled, begin/end labels disabled.
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Display: MapImageFormatSupport: D24 is not supported with VkFormat 125, falling back to VkFormat 126
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Error: MapFormatSupport: R5G6B5_UNORM is not supported with VkFormat 4
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Display: MapImageFormatSupport: B5G5R5A1_UNORM is not supported with VkFormat 8, falling back to VkFormat 44
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Display: MapImageFormatSupport: DepthStencil is not supported with VkFormat 129, falling back to VkFormat 130
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Display: MapImageFormatSupport: X24_G8 is not supported with VkFormat 129, falling back to VkFormat 130
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Display: Max memory allocations 1073741824.
+D/UE: [2026.12.24-23.18.44:270][  0]LogVulkanRHI: Display: 1 Device Memory Heaps:
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display:   0: Flags 0x1 - Size 7516192768 (7168.00 MB) - Used 0 (0.00%) - DeviceLocal
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display: 3 Device Memory Types (unified):
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display:   0: Flags 0x00001 - Heap  0 - 1
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display:   1: Flags 0x0000f - Heap  0 - 15
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display:   2: Flags 0x00011 - Heap  0 - 17
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display: Memory Budget Extension:
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display: 	         | Usage                     | Budget          | Size            |
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+D/UE: [2026.12.24-23.18.44:271][  0]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+D/UE: [2026.12.24-23.18.44:283][  0]LogVulkanRHI: FVulkanChunkedPipelineCacheManager: Cache file could not open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/RHICache/Vulkan/SF_VULKAN_ES31_ANDROID.e6d9c0a2.106b.1b020002android-lite/VulkanPSOChunks for reading
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/RHICache/Vulkan/SF_VULKAN_ES31_ANDROID.e6d9c0a2.106b.1b020002android-lite/VulkanPSOChunks: No such file or directory
+D/UE: [2026.12.24-23.18.44:284][  0]LogRHI: Opened binary cache for write (/Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/618021CA-030D-4F81-87FB-A8F13A30A827/Documents/droid-data/external/files/RHICache/Vulkan/SF_VULKAN_ES31_ANDROID.e6d9c0a2.106b.1b020002android-lite/VulkanPSOChunks)
+D/UE: [2026.12.24-23.18.44:285][  0]LogVulkanRHI: FVulkanPipelineStateCacheManager will check for loading, etc when ShaderPipelineCache opens its file
+D/UE: [2026.12.24-23.18.44:311][  0]LogRHI: External PSO compilers = disabled
+D/UE: [2026.12.24-23.18.44:312][  0]LogVulkanRHI: Display: Vulkan Async Compute has been DISABLED.
+D/UE: [2026.12.24-23.18.44:312][  0]LogVulkanRHI: Display: Wave Operations have been DISABLED (missing stages=0x0 operations=0x1e).
+D/UE: [2026.12.24-23.18.44:354][  0]LogVRS: Current RHI does not support Variable Rate Shading
+D/UE: [2026.12.24-23.18.44:366][  0]LogRHI: Texture pool is 1000 MB (of 7168 MB total graphics mem)
+D/UE: [2026.12.24-23.18.44:367][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Vulkan"
+D/UE: [2026.12.24-23.18.44:367][  0]LogCsvProfiler: Display: Metadata set : rhiname="Vulkan_ES31"
+D/UE: [2026.12.24-23.18.44:367][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="ES3_1"
+D/UE: [2026.12.24-23.18.44:367][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="VULKAN_ES3_1_ANDROID"
+D/UE: [2026.12.24-23.18.44:367][  0]LogInit: Initializing FReadOnlyCVARCache
+D/UE: [2026.12.24-23.18.44:374][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+D/UE: [2026.12.24-23.18.44:375][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Global. Total 1949 unique shaders.
+D/UE: [2026.12.24-23.18.44:375][  0]LogShaderLibrary: Display: Cooked Context: Using Shared Shader Library Global
+D/UE: [2026.12.24-23.18.44:375][  0]LogShaderLibrary: Display: Logical shader library 'Global' has been created as a monolithic library
+D/UE: [2026.12.24-23.18.44:376][  0]LogTemp: Display: Clearing the OS Cache
+D/UE: [2026.12.24-23.18.44:388][  0]LogInit: FStereoShaderAspects: --- StereoAspects begin ---
+D/UE: [2026.12.24-23.18.44:390][  0]LogInit: FStereoShaderAspects: Platform=VULKAN_ES3_1_ANDROID (21)
+D/UE: [2026.12.24-23.18.44:391][  0]LogInit: FStereoShaderAspects: bInstancedStereo = 0
+D/UE: [2026.12.24-23.18.44:392][  0]LogInit: FStereoShaderAspects: bMobilePlatform = 1
+D/UE: [2026.12.24-23.18.44:392][  0]LogInit: FStereoShaderAspects: bMobilePostprocessing = 0
+D/UE: [2026.12.24-23.18.44:392][  0]LogInit: FStereoShaderAspects: bMobileMultiView = 0
+D/UE: [2026.12.24-23.18.44:392][  0]LogInit: FStereoShaderAspects: bMultiViewportCapable = 0
+D/UE: [2026.12.24-23.18.44:392][  0]LogInit: FStereoShaderAspects: bInstancedStereoNative = 0
+D/UE: [2026.12.24-23.18.44:392][  0]LogInit: FStereoShaderAspects: ---
+D/UE: [2026.12.24-23.18.44:392][  0]LogInit: FStereoShaderAspects: bMobileMultiViewCoreSupport = 0
+D/UE: [2026.12.24-23.18.44:393][  0]LogInit: FStereoShaderAspects: bMobileMultiViewNative = 0
+D/UE: [2026.12.24-23.18.44:393][  0]LogInit: FStereoShaderAspects: bMobileMultiViewFallback = 0
+D/UE: [2026.12.24-23.18.44:393][  0]LogInit: FStereoShaderAspects: ---
+D/UE: [2026.12.24-23.18.44:393][  0]LogInit: FStereoShaderAspects: bInstancedMultiViewportEnabled = 0
+D/UE: [2026.12.24-23.18.44:393][  0]LogInit: FStereoShaderAspects: bInstancedStereoEnabled = 0
+D/UE: [2026.12.24-23.18.44:393][  0]LogInit: FStereoShaderAspects: bMobileMultiViewEnabled = 0
+D/UE: [2026.12.24-23.18.44:393][  0]LogInit: FStereoShaderAspects: --- StereoAspects end ---
+D/UE: [2026.12.24-23.18.44:399][  0]LogAndroid: Unlocking android HW window during preinit. bAppIsActive_EventThread=1
+D/UE: [2026.12.24-23.18.44:400][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+D/UE: [2026.12.24-23.18.44:400][  0]LogInit: XR: MultiViewport is Disabled
+D/UE: [2026.12.24-23.18.44:401][  0]LogInit: XR: Mobile Multiview is Disabled
+D/UE: [2026.12.24-23.18.44:441][  0]LogSlate: Using FreeType 2.10.4
+D/UE: [2026.12.24-23.18.44:448][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+D/UE: [2026.12.24-23.18.44:475][  0]LogConsoleManager: Display: Trying to Replace Cvar=r.SetRes Set By Constructor Value implicitly by calling SetWithCurrentPriority or ReplaceCurrentPriorityAndTag.
+D/UE: This is not allowed, possible solutions:
+D/UE: 1. Use SetWithCurrentPriority or ReplaceCurrentPriorityAndTag with explicit MinPriority and MaxPriority values, with MinPriority >= ECVF_SetByScalability.
+D/UE: 2. Use explicit Set, Cvar->Set(<Value>, <SetByPriority>)
+D/UE: [2026.12.24-23.18.44:475][  0]LogConsoleManager: Display: Trying to Replace Cvar=r.SetRes Set By Constructor Value implicitly by calling SetWithCurrentPriority or ReplaceCurrentPriorityAndTag.
+D/UE: This is not allowed, possible solutions:
+D/UE: 1. Use SetWithCurrentPriority or ReplaceCurrentPriorityAndTag with explicit MinPriority and MaxPriority values, with MinPriority >= ECVF_SetByScalability.
+D/UE: 2. Use explicit Set, Cvar->Set(<Value>, <SetByPriority>)
+D/UE: [2026.12.24-23.18.44:476][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1272"
+I/lx: Vulkan: Metal surface for the window (0)
+D/UE: [2026.12.24-23.18.44:506][  0]LogVulkanRHI: Display: Queue Family 0: Supports Present
+D/UE: [2026.12.24-23.18.44:506][  0]LogVulkanRHI: Creating new VK swapchain with VK_PRESENT_MODE_FIFO_KHR, VK_FORMAT_B8G8R8A8_UNORM, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, num images 3
+[mvk-info] Created 3 swapchain images with size (1272, 720) and contents scale 3.0 in layer (null) (0x147cde080) on screen Main Screen.
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkCreateCommandPool) -> found
+lx: dlsym(libvulkan.so, vkDestroyCommandPool) -> found
+lx: dlsym(libvulkan.so, vkCreateFence) -> found
+lx: dlsym(libvulkan.so, vkDestroyFence) -> found
+lx: dlsym(libvulkan.so, vkWaitForFences) -> found
+lx: dlsym(libvulkan.so, vkGetFenceStatus) -> found
+lx: dlsym(libvulkan.so, vkResetFences) -> found
+lx: dlsym(libvulkan.so, vkCreateSemaphore) -> found
+lx: dlsym(libvulkan.so, vkDestroySemaphore) -> found
+lx: dlsym(libvulkan.so, vkCreateEvent) -> found
+lx: dlsym(libvulkan.so, vkDestroyEvent) -> found
+lx: dlsym(libvulkan.so, vkCmdSetEvent) -> found
+lx: dlsym(libvulkan.so, vkAllocateCommandBuffers) -> found
+lx: dlsym(libvulkan.so, vkFreeCommandBuffers) -> found
+lx: dlsym(libvulkan.so, vkBeginCommandBuffer) -> found
+lx: dlsym(libvulkan.so, vkEndCommandBuffer) -> found
+lx: dlsym(libvulkan.so, vkQueueSubmit) -> found
+lx: dlsym AChoreographer_postVsyncCallback: not found
+lx: dlsym AChoreographerFrameCallbackData_getPreferredFrameTimelineIndex: not found
+lx: dlsym AChoreographerFrameCallbackData_getFrameTimelineExpectedPresentationTimeNanos: not found
+lx: dlsym AChoreographerFrameCallbackData_getFrameTimelineDeadlineNanos: not found
+lx: dlsym(libvulkan.so, vkGetDeviceProcAddr) -> found
+D/UE: [2026.12.24-23.18.44:510][  0]LogVulkanRHI: SwappyVk_initAndGetRefreshCycleDuration: 16666667ll
+I/lx-jni: native first called: Java_com_google_androidgamesdk_SwappyDisplayManager_nSetSupportedRefreshPeriods
+2026-12-24 23:18:44.620 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] ==============> GetDeviceOrientation new orientation : 3
+I/lx-jni: native first called: nativeOnOrientationChanged(I)V
+D/UE: [2026.12.24-23.18.44:621][  0]LogAndroid: Window orientation changed: Landscape, GDeviceScreenOrientation=3
+D/UE: [2026.12.24-23.18.44:627][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Shooter3D. Total 942 unique shaders.
+D/UE: [2026.12.24-23.18.44:628][  0]LogShaderLibrary: Display: Cooked Context: Using Shared Shader Library Shooter3D
+D/UE: [2026.12.24-23.18.44:628][  0]LogShaderLibrary: Display: Logical shader library 'Shooter3D' has been created as a monolithic library
+D/UE: [2026.12.24-23.18.44:629][  0]LogShaderLibrary: Display: Tried to open again shader library 'Shooter3D', but could not find new components for it (existing components: 1).
+D/UE: [2026.12.24-23.18.44:630][  0]LogInit: Using OS detected language (en-US).
+D/UE: [2026.12.24-23.18.44:631][  0]LogInit: Using OS detected locale (en-US).
+D/UE: [2026.12.24-23.18.44:631][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the language.
+D/UE: [2026.12.24-23.18.44:631][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the locale.
+D/UE: [2026.12.24-23.18.44:632][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+D/UE: [2026.12.24-23.18.44:632][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+D/UE: [2026.12.24-23.18.44:635][  0]LogAssetRegistry: FAssetRegistry took 0.0012 seconds to start up
+D/UE: [2026.12.24-23.18.44:968][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+D/UE: [2026.12.24-23.18.44:968][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+D/UE: [2026.12.24-23.18.44:973][  0]LogDeviceProfileManager: Active device profile: [0x1233cf6a8][0x70b01a4000 82] Android_Adreno7xx_Vulkan
+D/UE: [2026.12.24-23.18.44:974][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="Android_Adreno7xx_Vulkan"
+D/UE: [2026.12.24-23.18.44:980][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+D/UE: [2026.12.24-23.18.44:985][  0]LogFilePackageStore: Updated: NewPackages=406, OldPackages=0, TotalPackages=406
+I/lx-jni: native first called: Java_com_google_androidgamesdk_SwappyDisplayManager_nOnRefreshPeriodChanged
+D/UE: [2026.12.24-23.18.45:052][  0]LogRHI: FAndroidVulkanFramePacer -> Supported Refresh Rates: 60
+D/UE: [2026.12.24-23.18.45:052][  0]LogRHI: Supports 60 using refresh rate 60 and sync interval 1
+D/UE: [2026.12.24-23.18.45:327][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+D/UE: [2026.12.24-23.18.45:332][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+D/UE: [2026.12.24-23.18.45:338][  0]LogPackageLocalizationCache: Processed 63 localized package path(s) for 1 prioritized culture(s) in 0.001681 seconds
+D/UE: [2026.12.24-23.18.45:350][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.000 s
+D/UE: [2026.12.24-23.18.45:365][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+D/UE: [2026.12.24-23.18.45:391][  0]LogMoviePlayer: Initializing movie player
+D/UE: [2026.12.24-23.18.45:416][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: 4D423F0BE78F4D26800000000000AD00 | Instance: 3C63DAA0B54840BC8DA18A2087238549 (iPhone-3903).
+2026-12-24 23:18:45.433 UEUSPSAMatchL[3903:19143] D/ProfileInstaller: Installing profile for com.vagabondtours.shooter3d
+D/UE: [2026.12.24-23.18.45:521][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+D/UE: [2026.12.24-23.18.45:546][  0]LogMetaSound: MetaSound Engine Initialized
+D/UE: [2026.12.24-23.18.45:595][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+D/UE: [2026.12.24-23.18.45:596][  0]LogGooglePAD: Display: GooglePAD disabled.
+D/UE: [2026.12.24-23.18.45:608][  0]LogUObjectArray: 26439 objects as part of root set at end of initial load.
+D/UE: [2026.12.24-23.18.45:608][  0]LogUObjectArray: 4 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
+D/UE: [2026.12.24-23.18.45:608][  0]LogUObjectArray: CloseDisregardForGC: 26439/26439 objects in disregard for GC pool
+D/UE: [2026.12.24-23.18.45:622][  0]LogAndroid: Display: Passed PreInit()
+D/UE: [2026.12.24-23.18.45:624][  0]LogEngine: Initializing Engine...
+D/UE: [2026.12.24-23.18.45:666][  0]LogNetVersion: Set ProjectVersion to 1.0.0. Version Checksum will be recalculated on next use.
+D/UE: [2026.12.24-23.18.45:667][  0]LogInit: Texture streaming: Enabled
+D/UE: [2026.12.24-23.18.45:669][  0]LogAudio: Display: Initializing Audio Device Manager...
+D/UE: [2026.12.24-23.18.45:670][  0]LogAudio: Display: Loading Default Audio Settings Objects...
+D/UE: [2026.12.24-23.18.45:673][  0]LogAudio: Display: No default SoundConcurrencyObject specified (or failed to load).
+D/UE: [2026.12.24-23.18.45:674][  0]LogAudio: Display: Audio Device Manager Initialized
+D/UE: [2026.12.24-23.18.45:675][  0]LogAudio: Display: Creating Audio Device:                 Id: 1, Scope: Shared, Realtime: True
+2026-12-24 23:18:45.677 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudioMixer: Display: Audio Mixer Platform Settings:
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudioMixer: Display: 	Sample Rate:						  48000
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  2
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudioMixer: Display: 	Max Channels (voices):				  32
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudioMixer: Display: 	Number of Async Source Workers:		  0
+D/UE: [2026.12.24-23.18.45:678][  0]LogAudio: Display: AudioDevice MaxSources: 32
+D/UE: [2026.12.24-23.18.45:680][  0]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+D/UE: [2026.12.24-23.18.45:680][  0]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+D/UE: [2026.12.24-23.18.45:680][  0]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+D/UE: [2026.12.24-23.18.45:680][  0]LogAudioMixer: Display: Initializing audio mixer using platform API: 'OpenSLES'
+2026-12-24 23:18:45.681 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] [JAVA] audiomanager.optimalSampleRate = 48000
+2026-12-24 23:18:45.681 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+D/UE: [2026.12.24-23.18.45:778][  0]LogAudioMixer: Display: Using Audio Hardware Device Android Audio Device
+D/UE: [2026.12.24-23.18.45:781][  0]LogAudioMixer: Display: Initializing Sound Submixes...
+D/UE: [2026.12.24-23.18.45:782][  0]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+D/UE: [2026.12.24-23.18.45:783][  0]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+D/UE: [2026.12.24-23.18.45:784][  0]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=1
+D/UE: [2026.12.24-23.18.45:785][  0]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=1
+D/UE: [2026.12.24-23.18.46:408][  0]LogInit: FAudioDevice initialized with ID 1.
+D/UE: [2026.12.24-23.18.46:414][  0]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 1
+D/UE: [2026.12.24-23.18.46:425][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+D/UE: [2026.12.24-23.18.46:529][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+D/UE: [2026.12.24-23.18.46:621][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Untitled'.
+D/UE: [2026.12.24-23.18.46:625][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+D/UE: [2026.12.24-23.18.46:628][  0]LogInit: Display: Game Engine Initialized.
+D/UE: [2026.12.24-23.18.46:658][  0]LogInit: Display: Starting Game.
+D/UE: [2026.12.24-23.18.46:661][  0]LogGlobalStatus: Browse Started Browse: "/Game/Maps/Main?Name=Player"
+D/UE: [2026.12.24-23.18.46:662][  0]LogNet: Browse: /Game/Maps/Main?Name=Player
+D/UE: [2026.12.24-23.18.46:663][  0]LogLoad: LoadMap: /Game/Maps/Main?Name=Player
+D/UE: [2026.12.24-23.18.46:663][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+D/UE: [2026.12.24-23.18.46:664][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+D/UE: [2026.12.24-23.18.46:666][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+D/UE: [2026.12.24-23.18.46:681][  0]LogAudio: Display: Audio Device unregistered from world 'None'.
+D/UE: [2026.12.24-23.18.46:692][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.65ms
+D/UE: [2026.12.24-23.18.46:703][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Main'.
+D/UE: [2026.12.24-23.18.46:703][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Main
+D/UE: [2026.12.24-23.18.46:709][  0]LogLoad: Game class is 'ShooterGameMode'
+D/UE: [2026.12.24-23.18.46:710][  0]LogWorld: Bringing World /Game/Maps/Main.Main up for play (max tick rate 0) at 2026.12.24-23.18.46
+D/UE: [2026.12.24-23.18.46:711][  0]LogWorld: Bringing up level for play took: 0.001954
+D/UE: [2026.12.24-23.18.46:713][  0]LogOnline: Warning: OSS: FOnlineSubsystemGooglePlayModule was disabled
+D/UE: [2026.12.24-23.18.46:744][  0]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+D/UE: [2026.12.24-23.18.46:744][  0]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+D/UE: [2026.12.24-23.18.46:764][  0]LogLoad: Took 0.101437 seconds to LoadMap(/Game/Maps/Main)
+D/UE: [2026.12.24-23.18.46:765][  0]LogGlobalStatus: LoadMap Load map complete /Game/Maps/Main
+D/UE: [2026.12.24-23.18.46:770][  0]LogSlate: Took 0.000984 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Bold.ttf' (160K)
+D/UE: [2026.12.24-23.18.46:774][  0]LogSlate: Took 0.001661 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+D/UE: [2026.12.24-23.18.46:814][  0]LogRenderer: Forcing update for all mesh draw commands: Add directional light
+D/UE: [2026.12.24-23.18.46:814][  0]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
+D/UE: [2026.12.24-23.18.46:815][  0]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=32768, DirTreeIndexSize=145344, TotalSize=178160
+D/UE: [2026.12.24-23.18.46:815][  0]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
+D/UE: [2026.12.24-23.18.46:815][  0]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
+D/UE: [2026.12.24-23.18.46:974][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+D/UE: [2026.12.24-23.18.46:974][  0]LogAndroid: Passed GEngineLoop.Init()
+D/UE: [2026.12.24-23.18.46:974][  0]LogLoad: (Engine Initialization) Total time: 9.22 seconds
+D/UE: [2026.12.24-23.18.46:975][  0]LogAndroidStats: HWCPipe: GAndroidHWCPipeStatsEnabled=1 (set on commandline)
+lx: open /dev/mali0: No such file or directory
+D/UE: [2026.12.24-23.18.46:977][  0]LogAndroidStats: HWCPipe: GPU 0 not valid
+D/UE: [2026.12.24-23.18.46:979][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 9, [width=-1, height=-1], APP_EVENT_STATE_ON_START
+D/UE: [2026.12.24-23.18.46:979][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 7, [width=-1, height=-1], APP_EVENT_STATE_ON_RESUME
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 11, [width=-1, height=-1], APP_EVENT_STATE_WINDOW_GAINED_FOCUS
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 15, [width=-1, height=-1], APP_EVENT_STATE_SAFE_ZONE_UPDATED
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 0, [width=1881, height=1065], APP_EVENT_STATE_WINDOW_CREATED
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroidEvents: Display: ExecWindowCreated (using new behavior 0)
+D/UE: [2026.12.24-23.18.46:980][  0]LogConsoleManager: Display: Trying to Replace Cvar=r.SetRes Set By Constructor Value implicitly by calling SetWithCurrentPriority or ReplaceCurrentPriorityAndTag.
+D/UE: This is not allowed, possible solutions:
+D/UE: 1. Use SetWithCurrentPriority or ReplaceCurrentPriorityAndTag with explicit MinPriority and MaxPriority values, with MinPriority >= ECVF_SetByScalability.
+D/UE: 2. Use explicit Set, Cvar->Set(<Value>, <SetByPriority>)
+D/UE: AndroidEGL::ReInitWindow()
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 14, [width=-1, height=-1], APP_EVENT_STATE_APP_ACTIVATED
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 16, [width=-1, height=-1], APP_EVENT_RUN_CALLBACK
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroidEvents: Display: Event thread callback running.
+D/UE: [2026.12.24-23.18.46:980][  0]LogAndroid: performing app foregrounding callback.
+2026-12-24 23:18:46.982 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] Registering volume receiver
+2026-12-24 23:18:46.983 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] startVolumeReceiver: 10
+I/lx-jni: native first called: volumeChanged(I)V
+D/UE: nativeVolumeEvent(10)
+2026-12-24 23:18:46.983 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] Registering battery receiver
+2026-12-24 23:18:46.986 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] Registering headset receiver
+2026-12-24 23:18:46.987 UEUSPSAMatchL[3903:18885] D/UE: [GameActivity] startHeadsetReceiver: 0
+I/lx-jni: native first called: stateChanged(I)V
+D/UE: nativeHeadsetEvent(0)
+D/UE: [2026.12.24-23.18.46:987][  0]LogCore: Display: AppLifetime: Application has entered foreground
+D/UE: [2026.12.24-23.18.46:987][  0]LogCore: Display: AppLifetime: Application has reactivated
+D/UE: [2026.12.24-23.18.46:987][  0]LogAndroidEvents: Android resume audio
+D/UE: [2026.12.24-23.18.46:987][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 1, [width=1881, height=1065], APP_EVENT_STATE_WINDOW_RESIZED
+[mvk-warn] VK_ERROR_FEATURE_NOT_PRESENT: Metal does not support disabling primitive restart.
+lx: a condition wait has lasted 10 s; thread 0x16c68f000 calls:
+lx:   at 0x10470ed14 (not translated code: lxs_pthread_cond_wait+0x1f4 in UEUSPSAMatchL)
+lx:   at libUnreal.so+0x304eba4
+lx:   at libUnreal.so+0x2eae2f0
+lx:   at libUnreal.so+0x2eadd28
+lx:   at libUnreal.so+0x2eaf4d0
+lx:   at libUnreal.so+0x3125ac0
+lx:   at libUnreal.so+0x30ef34c
+lx:   at libUnreal.so+0x2ecb994
+lx:   at 0x11d066680 (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x11d061a88 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libUnreal.so+0x304eba4
+lx:   stack libUnreal.so+0x2ed2cc4
+lx:   stack libUnreal.so+0x2eae2f0
+lx:   stack libUnreal.so+0x2eadd28
+lx:   stack libUnreal.so+0x2eaf4d0
+lx:   stack libUnreal.so+0x3125ac0
+lx:   stack libUnreal.so+0x2ed9d80
+lx:   stack libUnreal.so+0x30ef34c
+lx:   stack libUnreal.so+0x2ecb994
+D/UE: AndroidEGL::ReInitWindow()
+D/UE: [2026.12.24-23.18.50:581][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 2, [width=-1, height=-1], APP_EVENT_STATE_WINDOW_CHANGED
+D/UE: AndroidEGL::ReInitWindow()
+D/UE: [2026.12.24-23.18.50:582][  0]LogAndroidEvents: Display: LogAndroidEvents::DequeueAppEvent : 15, [width=-1, height=-1], APP_EVENT_STATE_SAFE_ZONE_UPDATED
+D/UE: ***** RequestedContentScaleFactor different 1.000000 != -1.000000, not using res cache (0)
+D/UE: ***** RequestedMobileResX different 0 != -1, not using res cache (0)
+D/UE: ***** RequestedMobileResY different 0 != -1, not using res cache (0)
+D/UE: ***** WindowDPI is 0, not using res cache (0)
+D/UE: ***** SceneMaxDesiredPixelCount is 0, not using res cache (0)
+D/UE: ***** SceneMinDPI is 0, not using res cache (0)
+D/UE: ***** WindowWidth is -1, not using res cache (0)
+D/UE: [2026.12.24-23.18.50:582][  0]LogAndroid: Mobile HDR: no
+D/UE: [2026.12.24-23.18.50:582][  0]LogAndroidWindowUtils: Setting Width=1272 and Height=720 (requested scale = 1.000000)
+D/UE: [2026.12.24-23.18.50:582][  0]LogAndroid: ***** Cached WindowRect 1272, 720 (0)
+D/UE: Resizing viewport due to setres change, 1272 x 720
+D/UE: [2026.12.24-23.18.50:584][  0]LogConsoleManager: Display: Trying to Replace Cvar=r.SetRes Set By Constructor Value implicitly by calling SetWithCurrentPriority or ReplaceCurrentPriorityAndTag.
+D/UE: This is not allowed, possible solutions:
+D/UE: 1. Use SetWithCurrentPriority or ReplaceCurrentPriorityAndTag with explicit MinPriority and MaxPriority values, with MinPriority >= ECVF_SetByScalability.
+D/UE: 2. Use explicit Set, Cvar->Set(<Value>, <SetByPriority>)
+D/UE: [2026.12.24-23.18.50:617][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+D/UE: [2026.12.24-23.18.50:733][  0]LogAudio: Warning: Detected orphaned sound which is not a one-shot 'music'. Sounds which are not one-shots need to have audio components or they risk being orphaned.
+lx: Simulator: a texture over a buffer, by way of a private copy (1 so far, this one 65536 bytes, written by the graphics chip)
+D/UE: [2026.12.24-23.18.53:340][  0]LogSlate: Slate font cache was flushed
+D/UE: [2026.12.24-23.18.53:342][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+D/UE: [2026.12.24-23.18.53:344][  0]LogTrace: Display: Control listening on port 1985
+D/UE: [2026.12.24-23.18.53:416][  1]LogSlate: Took 0.004894 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K)
+D/UE: [2026.12.24-23.18.53:427][  1]LogSlate: Took 0.001588 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Bold.ttf' (160K)
+lx: open /proc/self/smaps: No such file or directory
+2026-12-24 23:19:09.309 UEUSPSAMatchL[3903:18155] ax: check ok, 0 views hold painted text, 0 elements
+lx: open /proc/self/smaps: No such file or directory
+lx: open /proc/self/smaps: No such file or directory
