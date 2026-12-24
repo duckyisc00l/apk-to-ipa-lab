@@ -12,7 +12,8 @@ So a Mac is now asked for the way a taxi is hailed on a busy night:
 * **`boss.sh`** (a small Linux job in the batch) asks for Macs at the start of the batch, while the apps are still being
   built, on several kinds of Mac at once (`macos-26`, `xcode-27`, `macos-15` are separate queues). When GitHub drops a
   request it sends a new one by itself; when the work is done it withdraws the ones still queued.
-* **`crew.sh`** (on each Mac that turns up, workflow `mac-helper`) takes finished apps one at a time until none are left.
+* **`crew.sh`** (on each Mac that turns up, workflow `mac-helper`) takes finished apps one at a time, the smallest first,
+  until none are left.
   Two Macs never take the same app: a claim is a git ref (`refs/claims/RUN/NAME`), and only one push can create it.
 
 | file | what it does |

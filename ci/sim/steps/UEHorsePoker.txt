@@ -1,14 +1,15 @@
-# Unreal HORSE (UE 5.7, Vulkan only, portrait). Dec 23 on the bench: it deals straight away ("Pre-flop, your move") with
-# Fold, Check and Bet $20 in one row about 66.5% down, at 26%, 47% and 71% across. Check, twice, moves the hand on.
+# Unreal HORSE (UE 5.7, Vulkan only, portrait). Dec 24 on the bench: it deals straight away ("Pre-flop, your move") with
+# Fold, Check and Bet $20 in one row about 66.5% down, at 26%, 47% and 71% across. Check deals the flop, and with cards on
+# the table the row sits at about 70.5%.
 area app
 wait 45
 shot 0-start
 tap 47% 66.5%
 wait 6
 shot 1-checked
-tap 47% 66.5%
+tap 47% 70.5%
 wait 6
 shot 2-checked-again
-tap 71% 66.5%
+tap 71% 70.5%
 wait 6
 shot 3-bet

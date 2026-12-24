@@ -46,13 +46,18 @@ echo "| app | Simulator | time |
 |---|---|---|" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 T0=$(date +%s); n=0; idle=0
 while :; do
-  C=$(claims); arts=$(gh api "repos/$R/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|"\(.name) \(.id)"' 2>/dev/null)
-  took=0; wait_=0
+  C=$(claims); arts=$(gh api "repos/$R/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|"\(.name) \(.id) \(.size_in_bytes)"' 2>/dev/null) || note "GitHub didn't list the finished apps this time"
+  took=0; wait_=0; ready=""
   for N in $APPS; do
     has "take/$N" && continue; has "done/$N" && continue; has "none/$N" && continue
-    id=$(printf '%s\n' "$arts" | awk -v n="sim-$N" '$1==n {print $2}' | sort -n | tail -1)
-    if [ -n "$id" ]; then claim "take/$N" || continue; claim "by/$N/${GITHUB_RUN_ID:-0}"; check "$N" "$id"; n=$((n + 1)); took=1; break; fi
-    wait_=1
+    l=$(printf '%s\n' "$arts" | awk -v n="sim-$N" '$1==n {print $3 ":" $2 ":" n}' | sort -t: -k2n | tail -1)
+    if [ -n "$l" ]; then ready="$ready $l"; else wait_=1; fi
+  done
+  # the smallest finished app first: small games are checked in 2 to 5 minutes, a big one can hold a Mac for 15
+  for l in $(printf '%s\n' $ready | sort -t: -k1n); do
+    N="${l##*:sim-}"; id="${l#*:}"; id="${id%%:*}"
+    claim "take/$N" || continue
+    claim "by/$N/${GITHUB_RUN_ID:-0}"; check "$N" "$id"; n=$((n + 1)); took=1; break
   done
   [ "$took" = 1 ] && { idle=0; continue; }
   [ "$wait_" = 0 ] && break
