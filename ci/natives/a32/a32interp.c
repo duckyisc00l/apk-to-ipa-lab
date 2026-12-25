@@ -111,6 +111,14 @@ static void where(char *b, size_t n, uint32_t a) {
     if (l >= 0) snprintf(b, n, "%s+%#x", a32_lib((uint32_t)l)->name, (a & ~1u) - a32_lib((uint32_t)l)->lo); else snprintf(b, n, "%#x", a);
 }
 static __thread struct st *interp_cur;   // the run-time code this thread is interpreting, for crash reports
+// for a signal that lands while this thread interprets: the guest registers the interpreter holds (ctx->r is stale
+// then: its sp sat above the interpreted code's live frames, so a guest handler's frame went over them)
+int a32_interp_state(uint32_t *gr, uint32_t *gpc) {
+    struct st *s = interp_cur;
+    if (!s) return 0;
+    memcpy(gr, s->r, 15 * 4); *gpc = s->r[15] - 8;
+    return 1;
+}
 uint32_t a32_interp(struct a32ctx *c, uint32_t pc) {
     struct st S, *s = &S;
     struct st *outer = interp_cur;

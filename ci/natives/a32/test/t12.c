@@ -25,8 +25,14 @@ __asm__(".pushsection .text.jit, \"ax\"\n .p2align 2\n .arm\n .syntax unified\n 
         " vcmp.f64 d0, d1\n vmrs APSR_nzcv, fpscr\n movgt r2, #1\n movle r2, #2\n vmov.f64 d5, #0.5\n vsqrt.f64 d6, d5\n"
         " vstr d6, [r0, #32]\n vneg.f64 d7, d0\n vabs.f64 d7, d7\n vsub.f64 d7, d7, d0\n vmov r3, s15\n"
         " vmov s12, r1\n vcvt.f64.s32 d6, s12\n vstr d6, [r0, #40]\n add r0, r1, r2\n add r0, r0, r3\n bx lr\n"
+        // j_spin(flag): fills a 1 KB frame with a canary, spins until *flag, then counts the canary words that changed
+        "j_spin:\n push {r4-r6, lr}\n sub sp, sp, #1024\n movw r4, #0xbeef\n movt r4, #0xdead\n mov r5, #0\n"
+        "2: str r4, [sp, r5]\n add r5, r5, #4\n cmp r5, #1024\n blt 2b\n"
+        "1: ldr r1, [r0]\n cmp r1, #0\n beq 1b\n"
+        " mov r0, #0\n mov r5, #0\n3: ldr r1, [sp, r5]\n cmp r1, r4\n addne r0, r0, #1\n add r5, r5, #4\n cmp r5, #1024\n blt 3b\n"
+        " add sp, sp, #1024\n pop {r4-r6, pc}\n"
         ".globl jit_end\njit_end:\n .popsection\n");
-extern char jit_start[], jit_end[], j_arith[], j_mem[], j_call[], j_fp[];
+extern char jit_start[], jit_end[], j_arith[], j_mem[], j_call[], j_fp[], j_spin[];
 static char *buf;
 static char *at(char *f) {
     if (!buf) { buf = mmap(0, 4096, 7, 0x22, -1, 0); memcpy(buf, jit_start, (u32)(jit_end - jit_start)); }
@@ -37,6 +43,34 @@ int run_arith(int a, int b) { return ((int (*)(int, int))at(j_arith))(a, b); }
 int run_mem(int *p) { return ((int (*)(int *))at(j_mem))(p); }
 int run_call(int x) { return ((int (*)(int (*)(int), int))at(j_call))(twice, x); }
 int run_fp(double *p) { return ((int (*)(double *))at(j_fp))(p); }
+// a signal that lands while run-time code runs (Mono's collector stopping a thread in JIT code): the handler's ucontext
+// shows that code's pc and sp, and the handler's frame doesn't go over that code's live stack
+typedef unsigned long pthread_t;
+int pthread_create(pthread_t *, const void *, void *(*)(void *), void *); int pthread_join(pthread_t, void **);
+int pthread_kill(pthread_t, int); int sched_yield(void); int usleep(unsigned);
+struct sigact { void (*h)(int, void *, void *); unsigned long mask; int flags; void (*restorer)(void); };
+int sigaction(int, const struct sigact *, struct sigact *);
+static volatile int spin_flag, spin_ready, pc_in_copy, sp_low;
+static volatile unsigned spun_sp;
+static void on_sig(int s, void *info, void *uc) {
+    (void)s; (void)info; volatile char big[2048]; for (int k = 0; k < 2048; k++) big[k] = 0x55;
+    unsigned *mc = (unsigned *)((char *)uc + 20), pc = mc[18], sp = mc[16];
+    pc_in_copy = pc >= (unsigned)buf && pc < (unsigned)buf + 4096;
+    sp_low = sp > (unsigned)&big[2047];
+    spun_sp = sp; spin_flag = 1;
+}
+static void *spin_thread(void *a) { (void)a; spin_ready = 1; return (void *)(long)((int (*)(volatile int *))at(j_spin))(&spin_flag); }
+int run_spin_sig(void) {
+    at(j_spin);
+    struct sigact a = { on_sig, 0, 4, 0 }; sigaction(30, &a, 0);
+    pthread_t t; void *r = 0;
+    pthread_create(&t, 0, spin_thread, 0); while (!spin_ready) sched_yield();
+    for (volatile int k = 0; k < 200000; k++) ;
+    for (int k = 0; k < 3000 && !spin_flag; k++) { if (k % 300 == 0) pthread_kill(t, 30); usleep(1000); }
+    if (!spin_flag) { spin_flag = 1; pthread_join(t, &r); return -1; }
+    pthread_join(t, &r);
+    return (int)(long)r * 100 + pc_in_copy * 10 + sp_low;   // 11: no canary changed, pc in the copy, handler below
+}
 #else
-int run_arith(int a, int b) { return 0; } int run_mem(int *p) { return 0; } int run_call(int x) { return 0; } int run_fp(double *p) { return 0; }
+int run_arith(int a, int b) { return 0; } int run_mem(int *p) { return 0; } int run_call(int x) { return 0; } int run_fp(double *p) { return 0; } int run_spin_sig(void) { return 11; }
 #endif

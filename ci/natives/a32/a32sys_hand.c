@@ -628,6 +628,7 @@ static uint32_t sig_handlers[65][4];      // bionic's 32-bit struct sigaction: h
 static uint64_t sig_pending[4096], sig_blocked[4096]; static int sig_waiting[4096];
 int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n);
 uint32_t a32_guest_of_host(const void *pc); struct a32ctx *a32_thread_ctx_if_any(void);
+int a32_interp_state(uint32_t *gr, uint32_t *gpc);
 static void run_guest_handler(struct a32ctx *c, uint32_t id, int s, const uint32_t *gr, uint32_t gpc) {
     uint32_t h = sig_handlers[s][0], mask = sig_handlers[s][1], fl = sig_handlers[s][2];
     if (h <= 1) return;                                           // SIG_DFL, SIG_IGN: nothing runs
@@ -677,7 +678,11 @@ static void host_sig(int hs, siginfo_t *si, void *ucv) {
     if (where == 2) {                                             // in recompiled code: guest r0-r14 are host w0-w14
         for (int k = 0; k < 15; k++) gr[k] = (uint32_t)regs[k];
         deliver_pending(c, id, gr, a32_guest_of_host(pc));
-    } else if (where == 1) deliver_pending(c, id, NULL, c->r[14]);   // in host code called from guest code
+    } else if (where == 1) {                                      // in host code called from guest code
+        uint32_t gpc;                                              // the interpreter (run-time code): its own registers
+        if (a32_interp_state(gr, &gpc)) deliver_pending(c, id, gr, gpc);
+        else deliver_pending(c, id, NULL, c->r[14]);
+    }
     errno = e;
 }
 static pthread_once_t sig_once = PTHREAD_ONCE_INIT;

@@ -42,6 +42,7 @@ int main(void) {
         float f; memcpy(&f, (uint8_t *)d + 24, 4);
         check("double result", d[2] == d4, 1); check("single result", f == (float)d4, 1); check("square root", d[4] == sqrt(0.5), 1); check("int to double", d[5] == (double)i4, 1);
     }
+    check("a signal in run-time code: its registers, and its stack left alone", (int32_t)a32_callx(c, a32_sym("run_spin_sig"), NULL, 0), 11);
     printf("a32 test12: %d of %d checks agree\n", runs - fails, runs);
     return fails != 0;
 }
