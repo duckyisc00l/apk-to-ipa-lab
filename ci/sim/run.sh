@@ -214,9 +214,10 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         # outside the screen: the caller turns the point the other way (AXe swapped upright and sideways points)
         tail -1 "$OUT/input.log" | grep -q "outside the" && break
         tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break
-        # a sideways game: after 3 refusals hand back to the caller, which turns the point the other way, before AXe
-        # gives up with "Input stopped" (Turbo Race, Dec 25: 9 refusals, then stopped, and the turned point went through)
-        [ -n "$LANDSCAPE" ] && [ "$t" -ge 3 ] && [ -z "${TURNED:-}" ] && break
+        # many refusals in a row (a game drawing every frame): a fresh link to the simulator before AXe gives up with
+        # "Input stopped" (Turbo Race, Dec 25: 9 refusals, then stopped). Turning the point instead was wrong there: the
+        # later "outside the 874x402 screen" showed AXe was using sideways points all along.
+        [ "$t" = 4 ] && AXRESET
         sleep 2   # nothing went through: safe to repeat
       done
       echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); }
@@ -245,12 +246,6 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
             if [ "$OW" -gt "$OH" ] && [ $ROT = 1 ]; then NR=0; elif [ "$OW" -lt "$OH" ] && [ $ROT = 0 ] && [ "$SW" -gt "$SH" ]; then NR=1; fi
             if [ $NR != $ROT ]; then ROT=$NR; SF=$((SF-1)); echo "  (the screen is now ${OW}x${OH} points: taps from here on go that way)" >> "$OUT/sim.md"
               RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"; fi
-          # a sideways game whose taps are all refused (Turbo Race, Dec 25: AXe took sideways points without saying
-          # "outside"): turn the point the other way once, and keep that way if it goes through
-          elif [ -n "$LANDSCAPE" ] && tail -1 "$OUT/input.log" | grep -q "refused"; then
-            ROT=$((1 - ROT)); SF=$((SF-1)); echo "  (refused: trying the point turned the other way)" >> "$OUT/sim.md"
-            TURNED=1 RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"
-            tail -1 "$OUT/sim.md" | grep -q FAILED && ROT=$((1 - ROT))
           fi;;
         swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(X "$a" "$b")" --start-y "$(Y "$a" "$b")" \
                  --end-x "$(X "$c" "$d")" --end-y "$(Y "$c" "$d")" --duration 0.2 --udid "$UDID";;
