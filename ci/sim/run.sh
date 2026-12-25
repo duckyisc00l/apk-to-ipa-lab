@@ -208,7 +208,8 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         # said "could not establish simulator input" (Capybara, Dec 24): end any AXe left over, wait, and go on
         if tail -1 "$OUT/input.log" | grep -q "Alarm clock"; then AXRESET
           echo "$what (took over 60 s: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
-        if tail -1 "$OUT/input.log" | grep -q "could not establish simulator input"; then AXRESET; continue; fi
+        # "Display discovery timed out" (Turbo Race, Dec 25): AXe never found the screen, so nothing was sent
+        if tail -1 "$OUT/input.log" | grep -qE "could not establish simulator input|Display discovery timed out"; then AXRESET; continue; fi
         if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break; sleep 2   # nothing went through: safe to repeat
       done
