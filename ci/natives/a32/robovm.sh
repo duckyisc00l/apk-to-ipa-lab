@@ -18,12 +18,12 @@ NAMES=""; for so in "$@"; do n="$(basename "$so" .so)"; NAMES="$NAMES ${n#lib}";
 PRE=0; [ -f "$OUT/arm64/o/a32.o" ] && [ -f "$OUT/arm64-simulator/o/a32.o" ] && [ -z "${A32_ASSEMBLE_ONLY:-}" ] && PRE=1
 if [ "$PRE" = 0 ]; then
   # the recompiler reads ARM code with capstone (the version a32-scan.yml checks)
-  python3 -I -c "import capstone" 2>/dev/null || python3 -m pip install --quiet capstone==5.0.7 2>/dev/null || python3 -m pip install --quiet --break-system-packages capstone==5.0.7 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages capstone==5.0.7
+  . "$HERE/py.sh"
   rm -rf "$OUT/tr"; mkdir -p "$OUT/tr"
-  python3 -I "$HERE/a32.py" "$OUT/tr/a32.S" "$@" | tee "$OUT/a32.txt"
+  $PYA "$HERE/a32.py" "$OUT/tr/a32.S" "$@" | tee "$OUT/a32.txt"
   cp "$OUT/tr/a32.report.txt" "$OUT/a32.report.txt" 2>/dev/null || true   # kept: which instructions were left out, and where
   grep -m1 '^not translated, by instruction' "$OUT/a32.report.txt" | cut -c1-400 >> "$OUT/a32.txt" || true
-  python3 -I "$HERE/a32java.py" "$OUT/tr/a32java.S" ${A32_JAR:+--jar "$A32_JAR"} "$@" | tee -a "$OUT/a32.txt"
+  $PYA "$HERE/a32java.py" "$OUT/tr/a32java.S" ${A32_JAR:+--jar "$A32_JAR"} "$@" | tee -a "$OUT/a32.txt"
 fi
 for arch in arm64 arm64-simulator; do
   case "$arch" in

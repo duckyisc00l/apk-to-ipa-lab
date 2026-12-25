@@ -10,9 +10,9 @@ set -euo pipefail
 OUT="$1"; BENCH="$(cd "$2" && pwd)"; shift 2
 HERE="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$OUT/o"; OUT="$(cd "$OUT" && pwd)"; CC="${CC:-gcc}"; NM="${NM:-$($CC -print-prog-name=nm)}"
-python3 -I -c "import capstone" 2>/dev/null || python3 -m pip install --quiet capstone==5.0.7 2>/dev/null || python3 -m pip install --quiet --break-system-packages capstone==5.0.7 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages capstone==5.0.7
-python3 -I "$HERE/a32.py" "$OUT/o/a32.S" "$@" | tee "$OUT/a32.txt"
-python3 -I "$HERE/a32java.py" "$OUT/o/a32java.S" ${A32_JAR:+--jar "$A32_JAR"} "$@" | tee -a "$OUT/a32.txt"
+. "$HERE/py.sh"
+$PYA "$HERE/a32.py" "$OUT/o/a32.S" "$@" | tee "$OUT/a32.txt"
+$PYA "$HERE/a32java.py" "$OUT/o/a32java.S" ${A32_JAR:+--jar "$A32_JAR"} "$@" | tee -a "$OUT/a32.txt"
 C="-O1 -g0 -fPIC -w"
 for f in a32rt a32libc a32jni a32sys a32sys_hand a32sys_more a32gl a32gl_hand a32ndk a32sles a32lx a32interp; do
   $CC $C ${A32_CFLAGS:-} -I"$HERE" -c "$HERE/$f.c" -o "$OUT/o/$f.o"; done
