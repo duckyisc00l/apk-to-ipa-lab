@@ -82,8 +82,9 @@ class Translator(Neon):
         self.report = []
         self.imports = []          # symbol names, index = thunk number
         self.import_ix = {}
-        self.insns = {}            # (lib, va) -> capstone insn
-        self.mode = {}             # (lib, va) -> "t" or "a"
+        self.marks = {}            # lib -> bytearray over [lo, hi): 1 = Thumb instruction starts here, 2 = ARM
+        self.it_pending = {}       # (lib, va) -> instruction decoded together with its IT instruction
+        self.n_insns = 0
         self.out = []
         self.cs_t = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
         self.cs_a = Cs(CS_ARCH_ARM, CS_MODE_ARM)
@@ -157,9 +158,11 @@ class Translator(Neon):
         return out
 
     def decode(self, lib, va, thumb):
+        """the instruction at va. Instructions inside an IT block come from decoding the block in one go (decoded
+        one by one, capstone forgets the block: no condition, and 16-bit forms look flag-setting)"""
         key = (lib, va)
-        if key in self.insns:
-            return self.insns[key]
+        if key in self.it_pending:
+            return self.it_pending.pop(key)
         try:
             b = lib.elf.bytes_at(va, 4)
         except ValueError:
@@ -168,31 +171,30 @@ class Translator(Neon):
         i = next(cs.disasm(b, va, 1), None)
         if i is None:
             return None
-        self.insns[key] = i
-        self.mode[key] = "t" if thumb else "a"
         if thumb and i.id == A.ARM_INS_IT:
-            # decoded one by one, capstone forgets the IT block: decode the block in one go, so each of the next
-            # 1-4 instructions gets its condition (and 16-bit forms inside it set no flags)
             n = len(i.mnemonic.split()[0]) - 1
             blk = list(cs.disasm(lib.elf.bytes_at(va, 2 + 4 * n), va, n + 1))
             for j in blk[1:]:
-                self.insns[(lib, j.address)] = j
-                self.mode[(lib, j.address)] = "t"
+                self.it_pending[(lib, j.address)] = j
         return i
+
+    def is_thumb(self, lib, va):
+        return self.marks[lib][va - lib.lo] == 1
 
     def explore(self, lib, starts):
         work = list(starts)
-        seen = set()
+        mk = self.marks.setdefault(lib, bytearray(lib.hi - lib.lo))
         while work:
             va, thumb = work.pop()
             while True:
-                if (va, thumb) in seen or not lib.elf.is_exec(va):
+                if not lib.lo <= va < lib.hi or mk[va - lib.lo] or not lib.elf.is_exec(va):
                     break
-                seen.add((va, thumb))
                 i = self.decode(lib, va, thumb)
                 if i is None:
                     self.report.append("%s: can't decode at %#x (%s)" % (lib.name, va, "thumb" if thumb else "arm"))
                     break
+                mk[va - lib.lo] = 1 if thumb else 2
+                self.n_insns += 1
                 nxt, ends = va + i.size, False
                 m = i.id
                 if m in (A.ARM_INS_B, A.ARM_INS_CBZ, A.ARM_INS_CBNZ, A.ARM_INS_BL, A.ARM_INS_BLX):
@@ -209,15 +211,14 @@ class Translator(Neon):
                     for t in self.table_targets(lib, i):
                         work.append((t, True))
                     ends = True
-                elif self.is_indirect_jump(i) and i.cc == A.ARM_CC_AL and not self.in_it(lib, va):
+                elif self.is_indirect_jump(i) and i.cc == A.ARM_CC_AL:
                     ends = True
-                elif m in (A.ARM_INS_IT,):
-                    pass
                 for t in self.code_consts(lib, i, thumb):
                     work.append(t)
                 if ends:
                     break
                 va = nxt
+        self.it_pending.clear()
 
     def in_it(self, lib, va):
         return False   # IT blocks: the last instruction of an IT block may be a conditional return; cc says so
@@ -257,8 +258,8 @@ class Translator(Neon):
             return []
         n = None
         for back in range(2, 24, 2):
-            j = self.insns.get((lib, i.address - back))
-            if j is None:
+            j = None
+            if True:
                 try:
                     j = next(self.cs_t.disasm(lib.elf.bytes_at(i.address - back, 4), i.address - back, 1), None)
                 except ValueError:
@@ -296,7 +297,7 @@ class Translator(Neon):
         return "La32_t%d" % self.n_lbl
 
     def pcval(self, lib, i):
-        thumb = self.mode[(lib, i.address)] == "t"
+        thumb = self.is_thumb(lib, i.address)
         return lib.g(i.address + (4 if thumb else 8))
 
     def rd(self, lib, i, o, scratch="w17"):
@@ -401,7 +402,7 @@ class Translator(Neon):
         """(lines, address register, writeback lines) for a memory operand"""
         L = []
         if mem.base == A.ARM_REG_PC:
-            thumb = self.mode[(lib, i.address)] == "t"
+            thumb = self.is_thumb(lib, i.address)
             pc = (i.address + 4) & ~3 if thumb else i.address + 8
             if mem.index:
                 raise Unsupported("pc-relative register offset")
@@ -444,7 +445,7 @@ class Translator(Neon):
         m, ops = i.id, i.operands
         cc = CC.get(i.cc)
         nxt = lib.g(i.address + i.size)
-        thumb = self.mode[(lib, i.address)] == "t"
+        thumb = self.is_thumb(lib, i.address)
         L = []
 
         def dispatch(src):
@@ -653,7 +654,7 @@ class Translator(Neon):
         if m == A.ARM_INS_MOVT:
             return finish(["movk {D}, #%d, lsl #16" % (ops[1].imm & 0xFFFF)], dst())
         if m == A.ARM_INS_ADR:
-            thumb = self.mode[(lib, i.address)] == "t"
+            thumb = self.is_thumb(lib, i.address)
             pc = (i.address + 4) & ~3 if thumb else i.address + 8
             return finish(imm_to("{D}", lib.g(pc + ops[1].imm)), dst())
         # shifts written as instructions (lsl r0, r1, #2 / lsls r0, r1, r2)
@@ -834,70 +835,89 @@ class Translator(Neon):
         return L + ["mov %s, %s" % (d, res)]
 
     # ---------- whole output ----------
-    def run(self):
+    def run(self, out_path):
+        """writes the assembly to out_path as it goes (a big engine has millions of instructions), the guest images
+        to out_path's folder as .bin files; gives the number of instructions not translated"""
         self.switch_n = {}
         imgs = {}
         for lib in self.libs:
             imgs[lib] = self.image(lib)
         for lib in self.libs:
             self.explore(lib, self.entries(lib, imgs[lib]))
-        o = self.out
-        o += ["// a32: recompiled from 32-bit ARM by ci/natives/a32/a32.py. Do not edit.",
-              "#ifdef __APPLE__", "#define SYM(x) _##x", "#else", "#define SYM(x) x", "#endif",
-              ".text", ".p2align 2", ".globl SYM(a32_code_base)", "SYM(a32_code_base):"]
-        table = []
+        outdir = os.path.dirname(os.path.abspath(out_path))
+        stem = os.path.splitext(os.path.basename(out_path))[0]
+        f = open(out_path, "w", buffering=1 << 20)
+        tf_path = out_path + ".table.tmp"
+        tf = open(tf_path, "w", buffering=1 << 20)
+        w = f.write
+        w("\n".join(["// a32: recompiled from 32-bit ARM by ci/natives/a32/a32.py. Do not edit.",
+                     "#ifdef __APPLE__", "#define SYM(x) _##x", "#define RODATA .section __TEXT,__const",
+                     "#else", "#define SYM(x) x", "#define RODATA .section .rodata", "#endif",
+                     ".text", ".p2align 2", ".globl SYM(a32_code_base)", "SYM(a32_code_base):"]) + "\n")
         bad = 0
+        n_table = 0
         for lib in self.libs:
-            keys = sorted(va for (l, va) in self.insns if l is lib)
-            for va in keys:
-                i = self.insns[(lib, va)]
+            mk = self.marks.get(lib) or bytearray()
+            import re
+            for mo in re.finditer(b"[\x01\x02]", mk):
+                off = mo.start()
+                va = lib.lo + off
+                thumb = mk[off] == 1
+                i = self.decode(lib, va, thumb)
                 lb = self.lbl(lib, va)
-                o.append("%s:   // %s %s" % (lb, i.mnemonic, i.op_str))
-                table.append((lib.g(va), lb))
+                w("%s:   // %s %s\n" % (lb, i.mnemonic, i.op_str))
+                tf.write(".word %d, %s - SYM(a32_code_base)\n" % (lib.g(va), lb))
+                n_table += 1
                 try:
                     lines = self.tr(lib, i)
                 except (Unsupported, KeyError, IndexError, TypeError, AttributeError, ValueError) as ex:
                     bad += 1
                     self.report.append("%s: %#x %s %s: %s" % (lib.name, va, i.mnemonic, i.op_str, ex))
                     lines = imm_to("w16", lib.g(va)) + ["b a32_untranslated"]
-                o += ["    " + x if not x.endswith(":") else x for x in lines]
-                # fall through to the next instruction only if it was translated; else stop here
+                for x in lines:
+                    w(x + "\n" if x.endswith(":") else "    " + x + "\n")
                 nx = va + i.size
-                if (lib, nx) not in self.insns:
-                    o += imm_to("    w16", lib.g(nx)) if False else ["    " + x for x in imm_to("w16", lib.g(nx))]
-                    o.append("    b a32_dispatch")
-        table.sort()
-        o += [".section .rodata" if True else "", ".p2align 3", ".globl SYM(a32_table)", "SYM(a32_table):"]
-        o += [".word %d, %s - SYM(a32_code_base)" % (g, lb) for g, lb in table]
-        o += [".globl SYM(a32_table_n)", "SYM(a32_table_n): .word %d" % len(table)]
-        # imports: names, for the runtime to bind
-        o += [".globl SYM(a32_imports_n)", "SYM(a32_imports_n): .word %d" % len(self.imports),
-              ".globl SYM(a32_imports)", ".p2align 3", "SYM(a32_imports):"]
-        o += [".quad Lstr_imp%d" % k for k in range(len(self.imports))]
-        for k, n in enumerate(self.imports):
-            o.append("Lstr_imp%d: .asciz \"%s\"" % (k, n))
-        # images
-        o += [".data", ".p2align 4", ".globl SYM(a32_libs_n)", "SYM(a32_libs_n): .word %d" % len(self.libs),
-              ".p2align 3", ".globl SYM(a32_libs)", "SYM(a32_libs):"]
-        for lib in self.libs:
-            o.append(".quad La32_img_%s, %d, %d" % (lib.tag, lib.g(lib.lo), len(imgs[lib])))
-        for lib in self.libs:
-            o += [".p2align 4", "La32_img_%s:" % lib.tag]
-            b = imgs[lib]
-            for k in range(0, len(b), 64):
-                o.append(".byte " + ",".join(str(x) for x in b[k:k + 64]))
-        # exported symbols (name -> guest address), for hosts that call in by name
+                if not (lib.lo <= nx < lib.hi and mk[nx - lib.lo]):
+                    for x in imm_to("w16", lib.g(nx)):
+                        w("    " + x + "\n")
+                    w("    b a32_dispatch\n")
+            self.it_pending.clear()
+        tf.close()
+        # dispatch table: guest addresses ascending (libraries are placed in ascending order, addresses ascending)
+        w("RODATA\n.p2align 3\n.globl SYM(a32_table)\nSYM(a32_table):\n")
+        with open(tf_path) as t:
+            for line in t:
+                w(line)
+        os.unlink(tf_path)
+        w(".globl SYM(a32_table_n)\nSYM(a32_table_n): .word %d\n" % n_table)
+        w(".globl SYM(a32_imports_n)\nSYM(a32_imports_n): .word %d\n" % len(self.imports))
+        w(".p2align 3\n.globl SYM(a32_imports)\nSYM(a32_imports):\n")
+        for k in range(len(self.imports)):
+            w(".quad Lstr_imp%d\n" % k)
+        for k, nm in enumerate(self.imports):
+            w("Lstr_imp%d: .asciz \"%s\"\n" % (k, nm))
         exps = []
         for lib in self.libs:
-            for s in lib.elf.syms:
-                if s.defined and s.name and s.bind in (1, 2):
-                    exps.append((s.name, lib.g(s.value)))
-        o += [".section .rodata", ".p2align 3", ".globl SYM(a32_exports_n)", "SYM(a32_exports_n): .word %d" % len(exps),
-              ".p2align 3", ".globl SYM(a32_exports)", "SYM(a32_exports):"]
-        for k, (n, v) in enumerate(exps):
-            o.append(".quad Lstr_exp%d, %d" % (k, v))
-        for k, (n, v) in enumerate(exps):
-            o.append("Lstr_exp%d: .asciz \"%s\"" % (k, n))
+            for sy in lib.elf.syms:
+                if sy.defined and sy.name and sy.bind in (1, 2):
+                    exps.append((sy.name, lib.g(sy.value)))
+        w(".p2align 3\n.globl SYM(a32_exports_n)\nSYM(a32_exports_n): .word %d\n" % len(exps))
+        w(".p2align 3\n.globl SYM(a32_exports)\nSYM(a32_exports):\n")
+        for k, (nm, v) in enumerate(exps):
+            w(".quad Lstr_exp%d, %d\n" % (k, v))
+        for k, (nm, v) in enumerate(exps):
+            w("Lstr_exp%d: .asciz \"%s\"\n" % (k, nm))
+        # guest images, as raw files beside the assembly
+        w(".data\n.p2align 4\n.globl SYM(a32_libs_n)\nSYM(a32_libs_n): .word %d\n" % len(self.libs))
+        w(".p2align 3\n.globl SYM(a32_libs)\nSYM(a32_libs):\n")
+        for lib in self.libs:
+            w(".quad La32_img_%s, %d, %d\n" % (lib.tag, lib.g(lib.lo), len(imgs[lib])))
+        for lib in self.libs:
+            bn = "%s.%s.bin" % (stem, lib.tag)
+            with open(os.path.join(outdir, bn), "wb") as bf:
+                bf.write(imgs[lib])
+            w(".p2align 4\nLa32_img_%s:\n.incbin \"%s\"\n" % (lib.tag, os.path.join(outdir, bn)))
+        f.close()
         return bad
 
 
@@ -912,9 +932,8 @@ def main():
         libs.append(lib)
         base = (base + lib.hi + 0xFFFFF) & ~0xFFFFF
     t = Translator(libs)
-    bad = t.run()
-    open(a.out, "w").write("\n".join(t.out) + "\n")
-    n = len(t.insns)
+    bad = t.run(a.out)
+    n = t.n_insns
     with open(os.path.splitext(a.out)[0] + ".report.txt", "w") as f:
         f.write("a32: %d instructions found, %d not translated, %d imports\n" % (n, bad, len(t.imports)))
         f.write("imports: %s\n" % " ".join(t.imports))
