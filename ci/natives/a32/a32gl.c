@@ -2253,6 +2253,476 @@ static void g_glBlitFramebuffer(struct a32ctx *c) {
     if (!lxs_glBlitFramebuffer) { a32gl_missing("glBlitFramebuffer"); return; }
     lxs_glBlitFramebuffer(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
 }
+void lxs_glLabelObjectEXT(unsigned, unsigned, int, void *) __attribute__((weak));
+static void g_glLabelObjectEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    unsigned a1 = a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glLabelObjectEXT) { a32gl_missing("glLabelObjectEXT"); return; }
+    lxs_glLabelObjectEXT(a0, a1, a2, a3);
+}
+void lxs_glGetObjectLabelEXT(unsigned, unsigned, int, void *, void *) __attribute__((weak));
+static void g_glGetObjectLabelEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    unsigned a1 = a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glGetObjectLabelEXT) { a32gl_missing("glGetObjectLabelEXT"); return; }
+    lxs_glGetObjectLabelEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glInsertEventMarkerEXT(int, void *) __attribute__((weak));
+static void g_glInsertEventMarkerEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int a0 = (int)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    if (!lxs_glInsertEventMarkerEXT) { a32gl_missing("glInsertEventMarkerEXT"); return; }
+    lxs_glInsertEventMarkerEXT(a0, a1);
+}
+void lxs_glPushGroupMarkerEXT(int, void *) __attribute__((weak));
+static void g_glPushGroupMarkerEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int a0 = (int)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    if (!lxs_glPushGroupMarkerEXT) { a32gl_missing("glPushGroupMarkerEXT"); return; }
+    lxs_glPushGroupMarkerEXT(a0, a1);
+}
+void lxs_glPopGroupMarkerEXT(void) __attribute__((weak));
+static void g_glPopGroupMarkerEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    if (!lxs_glPopGroupMarkerEXT) { a32gl_missing("glPopGroupMarkerEXT"); return; }
+    lxs_glPopGroupMarkerEXT();
+}
+void lxs_glActiveShaderProgramEXT(unsigned, unsigned) __attribute__((weak));
+static void g_glActiveShaderProgramEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    unsigned a1 = a32cur_w(&k);
+    if (!lxs_glActiveShaderProgramEXT) { a32gl_missing("glActiveShaderProgramEXT"); return; }
+    lxs_glActiveShaderProgramEXT(a0, a1);
+}
+void lxs_glBindProgramPipelineEXT(unsigned) __attribute__((weak));
+static void g_glBindProgramPipelineEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    if (!lxs_glBindProgramPipelineEXT) { a32gl_missing("glBindProgramPipelineEXT"); return; }
+    lxs_glBindProgramPipelineEXT(a0);
+}
+void lxs_glDeleteProgramPipelinesEXT(int, void *) __attribute__((weak));
+static void g_glDeleteProgramPipelinesEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int a0 = (int)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    if (!lxs_glDeleteProgramPipelinesEXT) { a32gl_missing("glDeleteProgramPipelinesEXT"); return; }
+    lxs_glDeleteProgramPipelinesEXT(a0, a1);
+}
+void lxs_glGenProgramPipelinesEXT(int, void *) __attribute__((weak));
+static void g_glGenProgramPipelinesEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int a0 = (int)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    if (!lxs_glGenProgramPipelinesEXT) { a32gl_missing("glGenProgramPipelinesEXT"); return; }
+    lxs_glGenProgramPipelinesEXT(a0, a1);
+}
+void lxs_glGetProgramPipelineInfoLogEXT(unsigned, int, void *, void *) __attribute__((weak));
+static void g_glGetProgramPipelineInfoLogEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glGetProgramPipelineInfoLogEXT) { a32gl_missing("glGetProgramPipelineInfoLogEXT"); return; }
+    lxs_glGetProgramPipelineInfoLogEXT(a0, a1, a2, a3);
+}
+void lxs_glGetProgramPipelineivEXT(unsigned, unsigned, void *) __attribute__((weak));
+static void g_glGetProgramPipelineivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    unsigned a1 = a32cur_w(&k);
+    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    if (!lxs_glGetProgramPipelineivEXT) { a32gl_missing("glGetProgramPipelineivEXT"); return; }
+    lxs_glGetProgramPipelineivEXT(a0, a1, a2);
+}
+unsigned lxs_glIsProgramPipelineEXT(unsigned) __attribute__((weak));
+static void g_glIsProgramPipelineEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    if (!lxs_glIsProgramPipelineEXT) { a32gl_missing("glIsProgramPipelineEXT"); return; }
+    c->r[0] = (uint32_t)lxs_glIsProgramPipelineEXT(a0);
+}
+void lxs_glProgramParameteriEXT(unsigned, unsigned, int) __attribute__((weak));
+static void g_glProgramParameteriEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    unsigned a1 = a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    if (!lxs_glProgramParameteriEXT) { a32gl_missing("glProgramParameteriEXT"); return; }
+    lxs_glProgramParameteriEXT(a0, a1, a2);
+}
+void lxs_glUseProgramStagesEXT(unsigned, unsigned, unsigned) __attribute__((weak));
+static void g_glUseProgramStagesEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    unsigned a1 = a32cur_w(&k);
+    unsigned a2 = a32cur_w(&k);
+    if (!lxs_glUseProgramStagesEXT) { a32gl_missing("glUseProgramStagesEXT"); return; }
+    lxs_glUseProgramStagesEXT(a0, a1, a2);
+}
+void lxs_glValidateProgramPipelineEXT(unsigned) __attribute__((weak));
+static void g_glValidateProgramPipelineEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    if (!lxs_glValidateProgramPipelineEXT) { a32gl_missing("glValidateProgramPipelineEXT"); return; }
+    lxs_glValidateProgramPipelineEXT(a0);
+}
+void lxs_glProgramUniform1fEXT(unsigned, int, float) __attribute__((weak));
+static void g_glProgramUniform1fEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    float a2; { uint32_t b = a32cur_w(&k); memcpy(&a2, &b, 4); }
+    if (!lxs_glProgramUniform1fEXT) { a32gl_missing("glProgramUniform1fEXT"); return; }
+    lxs_glProgramUniform1fEXT(a0, a1, a2);
+}
+void lxs_glProgramUniform1iEXT(unsigned, int, int) __attribute__((weak));
+static void g_glProgramUniform1iEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    if (!lxs_glProgramUniform1iEXT) { a32gl_missing("glProgramUniform1iEXT"); return; }
+    lxs_glProgramUniform1iEXT(a0, a1, a2);
+}
+void lxs_glProgramUniform1uiEXT(unsigned, int, unsigned) __attribute__((weak));
+static void g_glProgramUniform1uiEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    unsigned a2 = a32cur_w(&k);
+    if (!lxs_glProgramUniform1uiEXT) { a32gl_missing("glProgramUniform1uiEXT"); return; }
+    lxs_glProgramUniform1uiEXT(a0, a1, a2);
+}
+void lxs_glProgramUniform1fvEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform1fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform1fvEXT) { a32gl_missing("glProgramUniform1fvEXT"); return; }
+    lxs_glProgramUniform1fvEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform1ivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform1ivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform1ivEXT) { a32gl_missing("glProgramUniform1ivEXT"); return; }
+    lxs_glProgramUniform1ivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform1uivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform1uivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform1uivEXT) { a32gl_missing("glProgramUniform1uivEXT"); return; }
+    lxs_glProgramUniform1uivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform2fEXT(unsigned, int, float, float) __attribute__((weak));
+static void g_glProgramUniform2fEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    float a2; { uint32_t b = a32cur_w(&k); memcpy(&a2, &b, 4); }
+    float a3; { uint32_t b = a32cur_w(&k); memcpy(&a3, &b, 4); }
+    if (!lxs_glProgramUniform2fEXT) { a32gl_missing("glProgramUniform2fEXT"); return; }
+    lxs_glProgramUniform2fEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform2iEXT(unsigned, int, int, int) __attribute__((weak));
+static void g_glProgramUniform2iEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    int a3 = (int)a32cur_w(&k);
+    if (!lxs_glProgramUniform2iEXT) { a32gl_missing("glProgramUniform2iEXT"); return; }
+    lxs_glProgramUniform2iEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform2uiEXT(unsigned, int, unsigned, unsigned) __attribute__((weak));
+static void g_glProgramUniform2uiEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    unsigned a2 = a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    if (!lxs_glProgramUniform2uiEXT) { a32gl_missing("glProgramUniform2uiEXT"); return; }
+    lxs_glProgramUniform2uiEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform2fvEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform2fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform2fvEXT) { a32gl_missing("glProgramUniform2fvEXT"); return; }
+    lxs_glProgramUniform2fvEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform2ivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform2ivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform2ivEXT) { a32gl_missing("glProgramUniform2ivEXT"); return; }
+    lxs_glProgramUniform2ivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform2uivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform2uivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform2uivEXT) { a32gl_missing("glProgramUniform2uivEXT"); return; }
+    lxs_glProgramUniform2uivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform3fEXT(unsigned, int, float, float, float) __attribute__((weak));
+static void g_glProgramUniform3fEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    float a2; { uint32_t b = a32cur_w(&k); memcpy(&a2, &b, 4); }
+    float a3; { uint32_t b = a32cur_w(&k); memcpy(&a3, &b, 4); }
+    float a4; { uint32_t b = a32cur_w(&k); memcpy(&a4, &b, 4); }
+    if (!lxs_glProgramUniform3fEXT) { a32gl_missing("glProgramUniform3fEXT"); return; }
+    lxs_glProgramUniform3fEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniform3iEXT(unsigned, int, int, int, int) __attribute__((weak));
+static void g_glProgramUniform3iEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    int a3 = (int)a32cur_w(&k);
+    int a4 = (int)a32cur_w(&k);
+    if (!lxs_glProgramUniform3iEXT) { a32gl_missing("glProgramUniform3iEXT"); return; }
+    lxs_glProgramUniform3iEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniform3uiEXT(unsigned, int, unsigned, unsigned, unsigned) __attribute__((weak));
+static void g_glProgramUniform3uiEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    unsigned a2 = a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    unsigned a4 = a32cur_w(&k);
+    if (!lxs_glProgramUniform3uiEXT) { a32gl_missing("glProgramUniform3uiEXT"); return; }
+    lxs_glProgramUniform3uiEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniform3fvEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform3fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform3fvEXT) { a32gl_missing("glProgramUniform3fvEXT"); return; }
+    lxs_glProgramUniform3fvEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform3ivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform3ivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform3ivEXT) { a32gl_missing("glProgramUniform3ivEXT"); return; }
+    lxs_glProgramUniform3ivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform3uivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform3uivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform3uivEXT) { a32gl_missing("glProgramUniform3uivEXT"); return; }
+    lxs_glProgramUniform3uivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform4fEXT(unsigned, int, float, float, float, float) __attribute__((weak));
+static void g_glProgramUniform4fEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    float a2; { uint32_t b = a32cur_w(&k); memcpy(&a2, &b, 4); }
+    float a3; { uint32_t b = a32cur_w(&k); memcpy(&a3, &b, 4); }
+    float a4; { uint32_t b = a32cur_w(&k); memcpy(&a4, &b, 4); }
+    float a5; { uint32_t b = a32cur_w(&k); memcpy(&a5, &b, 4); }
+    if (!lxs_glProgramUniform4fEXT) { a32gl_missing("glProgramUniform4fEXT"); return; }
+    lxs_glProgramUniform4fEXT(a0, a1, a2, a3, a4, a5);
+}
+void lxs_glProgramUniform4iEXT(unsigned, int, int, int, int, int) __attribute__((weak));
+static void g_glProgramUniform4iEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    int a3 = (int)a32cur_w(&k);
+    int a4 = (int)a32cur_w(&k);
+    int a5 = (int)a32cur_w(&k);
+    if (!lxs_glProgramUniform4iEXT) { a32gl_missing("glProgramUniform4iEXT"); return; }
+    lxs_glProgramUniform4iEXT(a0, a1, a2, a3, a4, a5);
+}
+void lxs_glProgramUniform4uiEXT(unsigned, int, unsigned, unsigned, unsigned, unsigned) __attribute__((weak));
+static void g_glProgramUniform4uiEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    unsigned a2 = a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    unsigned a4 = a32cur_w(&k);
+    unsigned a5 = a32cur_w(&k);
+    if (!lxs_glProgramUniform4uiEXT) { a32gl_missing("glProgramUniform4uiEXT"); return; }
+    lxs_glProgramUniform4uiEXT(a0, a1, a2, a3, a4, a5);
+}
+void lxs_glProgramUniform4fvEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform4fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform4fvEXT) { a32gl_missing("glProgramUniform4fvEXT"); return; }
+    lxs_glProgramUniform4fvEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform4ivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform4ivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform4ivEXT) { a32gl_missing("glProgramUniform4ivEXT"); return; }
+    lxs_glProgramUniform4ivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniform4uivEXT(unsigned, int, int, void *) __attribute__((weak));
+static void g_glProgramUniform4uivEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    if (!lxs_glProgramUniform4uivEXT) { a32gl_missing("glProgramUniform4uivEXT"); return; }
+    lxs_glProgramUniform4uivEXT(a0, a1, a2, a3);
+}
+void lxs_glProgramUniformMatrix2fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix2fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix2fvEXT) { a32gl_missing("glProgramUniformMatrix2fvEXT"); return; }
+    lxs_glProgramUniformMatrix2fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix3fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix3fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix3fvEXT) { a32gl_missing("glProgramUniformMatrix3fvEXT"); return; }
+    lxs_glProgramUniformMatrix3fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix4fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix4fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix4fvEXT) { a32gl_missing("glProgramUniformMatrix4fvEXT"); return; }
+    lxs_glProgramUniformMatrix4fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix2x3fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix2x3fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix2x3fvEXT) { a32gl_missing("glProgramUniformMatrix2x3fvEXT"); return; }
+    lxs_glProgramUniformMatrix2x3fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix3x2fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix3x2fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix3x2fvEXT) { a32gl_missing("glProgramUniformMatrix3x2fvEXT"); return; }
+    lxs_glProgramUniformMatrix3x2fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix2x4fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix2x4fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix2x4fvEXT) { a32gl_missing("glProgramUniformMatrix2x4fvEXT"); return; }
+    lxs_glProgramUniformMatrix2x4fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix4x2fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix4x2fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix4x2fvEXT) { a32gl_missing("glProgramUniformMatrix4x2fvEXT"); return; }
+    lxs_glProgramUniformMatrix4x2fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix3x4fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix3x4fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix3x4fvEXT) { a32gl_missing("glProgramUniformMatrix3x4fvEXT"); return; }
+    lxs_glProgramUniformMatrix3x4fvEXT(a0, a1, a2, a3, a4);
+}
+void lxs_glProgramUniformMatrix4x3fvEXT(unsigned, int, int, unsigned, void *) __attribute__((weak));
+static void g_glProgramUniformMatrix4x3fvEXT(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    unsigned a3 = a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    if (!lxs_glProgramUniformMatrix4x3fvEXT) { a32gl_missing("glProgramUniformMatrix4x3fvEXT"); return; }
+    lxs_glProgramUniformMatrix4x3fvEXT(a0, a1, a2, a3, a4);
+}
 void a32_gl_bind(void) {
     static const struct { const char *n; a32_handler h; } t[] = {
         {"glActiveTexture", g_glActiveTexture},
@@ -2501,6 +2971,54 @@ void a32_gl_bind(void) {
         {"glTexSubImage3D", g_glTexSubImage3D},
         {"glCompressedTexSubImage3D", g_glCompressedTexSubImage3D},
         {"glBlitFramebuffer", g_glBlitFramebuffer},
+        {"glLabelObjectEXT", g_glLabelObjectEXT},
+        {"glGetObjectLabelEXT", g_glGetObjectLabelEXT},
+        {"glInsertEventMarkerEXT", g_glInsertEventMarkerEXT},
+        {"glPushGroupMarkerEXT", g_glPushGroupMarkerEXT},
+        {"glPopGroupMarkerEXT", g_glPopGroupMarkerEXT},
+        {"glActiveShaderProgramEXT", g_glActiveShaderProgramEXT},
+        {"glBindProgramPipelineEXT", g_glBindProgramPipelineEXT},
+        {"glDeleteProgramPipelinesEXT", g_glDeleteProgramPipelinesEXT},
+        {"glGenProgramPipelinesEXT", g_glGenProgramPipelinesEXT},
+        {"glGetProgramPipelineInfoLogEXT", g_glGetProgramPipelineInfoLogEXT},
+        {"glGetProgramPipelineivEXT", g_glGetProgramPipelineivEXT},
+        {"glIsProgramPipelineEXT", g_glIsProgramPipelineEXT},
+        {"glProgramParameteriEXT", g_glProgramParameteriEXT},
+        {"glUseProgramStagesEXT", g_glUseProgramStagesEXT},
+        {"glValidateProgramPipelineEXT", g_glValidateProgramPipelineEXT},
+        {"glProgramUniform1fEXT", g_glProgramUniform1fEXT},
+        {"glProgramUniform1iEXT", g_glProgramUniform1iEXT},
+        {"glProgramUniform1uiEXT", g_glProgramUniform1uiEXT},
+        {"glProgramUniform1fvEXT", g_glProgramUniform1fvEXT},
+        {"glProgramUniform1ivEXT", g_glProgramUniform1ivEXT},
+        {"glProgramUniform1uivEXT", g_glProgramUniform1uivEXT},
+        {"glProgramUniform2fEXT", g_glProgramUniform2fEXT},
+        {"glProgramUniform2iEXT", g_glProgramUniform2iEXT},
+        {"glProgramUniform2uiEXT", g_glProgramUniform2uiEXT},
+        {"glProgramUniform2fvEXT", g_glProgramUniform2fvEXT},
+        {"glProgramUniform2ivEXT", g_glProgramUniform2ivEXT},
+        {"glProgramUniform2uivEXT", g_glProgramUniform2uivEXT},
+        {"glProgramUniform3fEXT", g_glProgramUniform3fEXT},
+        {"glProgramUniform3iEXT", g_glProgramUniform3iEXT},
+        {"glProgramUniform3uiEXT", g_glProgramUniform3uiEXT},
+        {"glProgramUniform3fvEXT", g_glProgramUniform3fvEXT},
+        {"glProgramUniform3ivEXT", g_glProgramUniform3ivEXT},
+        {"glProgramUniform3uivEXT", g_glProgramUniform3uivEXT},
+        {"glProgramUniform4fEXT", g_glProgramUniform4fEXT},
+        {"glProgramUniform4iEXT", g_glProgramUniform4iEXT},
+        {"glProgramUniform4uiEXT", g_glProgramUniform4uiEXT},
+        {"glProgramUniform4fvEXT", g_glProgramUniform4fvEXT},
+        {"glProgramUniform4ivEXT", g_glProgramUniform4ivEXT},
+        {"glProgramUniform4uivEXT", g_glProgramUniform4uivEXT},
+        {"glProgramUniformMatrix2fvEXT", g_glProgramUniformMatrix2fvEXT},
+        {"glProgramUniformMatrix3fvEXT", g_glProgramUniformMatrix3fvEXT},
+        {"glProgramUniformMatrix4fvEXT", g_glProgramUniformMatrix4fvEXT},
+        {"glProgramUniformMatrix2x3fvEXT", g_glProgramUniformMatrix2x3fvEXT},
+        {"glProgramUniformMatrix3x2fvEXT", g_glProgramUniformMatrix3x2fvEXT},
+        {"glProgramUniformMatrix2x4fvEXT", g_glProgramUniformMatrix2x4fvEXT},
+        {"glProgramUniformMatrix4x2fvEXT", g_glProgramUniformMatrix4x2fvEXT},
+        {"glProgramUniformMatrix3x4fvEXT", g_glProgramUniformMatrix3x4fvEXT},
+        {"glProgramUniformMatrix4x3fvEXT", g_glProgramUniformMatrix4x3fvEXT},
     };
     for (size_t i = 0; i < sizeof t / sizeof *t; i++) a32_bind(t[i].n, t[i].h);
 }
