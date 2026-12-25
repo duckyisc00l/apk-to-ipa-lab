@@ -585,7 +585,16 @@ static void h_munmap(struct a32ctx *c) {
     RET(0);
 }
 static void h_mprotect(struct a32ctx *c) { RET(0); }
-static void h_madvise(struct a32ctx *c) { RET(0); }
+// Linux's MADV_DONTNEED (4) on private memory: the pages read as zeros from then on, which allocators count on (a
+// block given back this way isn't cleared again when it's handed out). The rest is only advice
+static void h_madvise(struct a32ctx *c) {
+    uint32_t g = ARG(0), n = ARG(1);
+    if ((int)ARG(2) == 4 && n && g >= 0x10000u && (uint64_t)g + n <= 0xFFFFF000ull) {
+        uint32_t lo = g & ~4095u, sz = ((g + n + 4095) & ~4095u) - lo;
+        if (lo >= 0x40000000u) fresh_pages(c, lo, sz);            // the heap and maps, never a library's own pages
+    }
+    RET(0);
+}
 static void h_msync(struct a32ctx *c) { RET(0); }
 static void h_mlock(struct a32ctx *c) { RET(0); }
 static void h_mremap(struct a32ctx *c) {
