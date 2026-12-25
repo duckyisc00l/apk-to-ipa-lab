@@ -50,3 +50,11 @@ void cmpz(const int *a, int *o) {
 void cmpzf(const float *a, int *o) {
     for (int i = 0; i < 4; i++) { o[i] = (a[i] == 0 ? -1 : 0); o[4 + i] = (a[i] >= 0 ? -1 : 0); o[8 + i] = (a[i] < 0 ? -1 : 0); }
 }
+// the flags read and written as a register (MRS / MSR APSR)
+#ifdef __arm__
+unsigned flagsreg(unsigned a, unsigned b) { unsigned r; __asm__(".syntax unified\n cmp %1, %2\n mrs %0, apsr" : "=r"(r) : "r"(a), "r"(b) : "cc"); return r & 0xf0000000u; }
+unsigned flagsset(unsigned f) { unsigned r; __asm__(".syntax unified\n msr apsr_nzcvq, %1\n mov %0, #0\n it eq\n orreq %0, %0, #1\n it cs\n orrcs %0, %0, #2\n it mi\n orrmi %0, %0, #4\n it vs\n orrvs %0, %0, #8" : "=&r"(r) : "r"(f) : "cc"); return r; }
+#else
+unsigned flagsreg(unsigned a, unsigned b) { unsigned n = (int)(a - b) < 0, z = a == b, c = a >= b, v = (((a ^ b) & (a ^ (a - b))) >> 31) & 1; return n << 31 | z << 30 | c << 29 | v << 28; }
+unsigned flagsset(unsigned f) { return ((f >> 30) & 1) | (((f >> 29) & 1) << 1) | (((f >> 31) & 1) << 2) | (((f >> 28) & 1) << 3); }
+#endif

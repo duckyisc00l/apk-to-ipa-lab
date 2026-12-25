@@ -32,3 +32,27 @@ void h16(const float *p, unsigned short *o, float *back) { __asm__ volatile(".fp
 #else
 void h16(const float *p, unsigned short *o, float *back) { float16x4_t h = vcvt_f16_f32(vld1q_f32(p)); vst1_u16(o, vreinterpret_u16_f16(h)); vst1q_f32(back, vcvt_f32_f16(h)); }
 #endif
+// halving subtract, saturating shift by an immediate, signed-to-unsigned narrowing, doubling high multiply
+void sat(int *o) {
+    short *s = (short *)o; int16x8_t a = vld1q_s16(s), b = vld1q_s16(s + 8);
+    vst1q_s16(s + 16, vhsubq_s16(a, b)); vst1_s16(s + 24, vhsub_s16(vget_low_s16(a), vget_low_s16(b)));
+    vst1q_u16((unsigned short *)s + 28, vqshlq_n_u16(vreinterpretq_u16_s16(a), 6));
+    vst1_u8((unsigned char *)o + 72, vqshrun_n_s16(a, 2));
+    vst1q_s16(s + 40, vqdmulhq_s16(a, b)); vst1q_s32(o + 24, vqdmulhq_s32(vld1q_s32(o), vld1q_s32(o + 4)));
+}
+// USAT and SSAT, and the guest's flags across them
+#ifdef __arm__
+int usat8(int x) { return __builtin_arm_usat(x, 8); } int ssat12(int x) { return __builtin_arm_ssat(x, 12); }
+int usat0(int x) { return __builtin_arm_usat(x, 0); } int usat31(int x) { return __builtin_arm_usat(x, 31); }
+int ssat1(int x) { return __builtin_arm_ssat(x, 1); } int ssat32(int x) { return __builtin_arm_ssat(x, 32); }
+int usatsh(int x) { int r; __asm__(".syntax unified\n usat %0, #10, %1, asr #3" : "=r"(r) : "r"(x)); return r; }
+int ssatsh(int x) { int r; __asm__(".syntax unified\n ssat %0, #16, %1, lsl #4" : "=r"(r) : "r"(x)); return r; }
+int satflags(int x, int y) { int r; __asm__(".syntax unified\n cmp %1, %2\n usat %0, #8, %1\n it lt\n addlt %0, %0, #1000" : "=&r"(r) : "r"(x), "r"(y) : "cc"); return r; }
+#else
+static int cl(long long x, long long lo, long long hi) { return (int)(x < lo ? lo : x > hi ? hi : x); }
+int usat8(int x) { return cl(x, 0, 255); } int ssat12(int x) { return cl(x, -2048, 2047); }
+int usat0(int x) { return 0 * x; } int usat31(int x) { return cl(x, 0, 0x7fffffff); }
+int ssat1(int x) { return cl(x, -1, 0); } int ssat32(int x) { return x; }
+int usatsh(int x) { return cl(x >> 3, 0, 1023); } int ssatsh(int x) { return cl((long long)(int)((unsigned)x << 4), -32768, 32767); }
+int satflags(int x, int y) { return cl(x, 0, 255) + (x < y ? 1000 : 0); }
+#endif

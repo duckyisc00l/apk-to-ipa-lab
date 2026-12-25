@@ -549,10 +549,13 @@ class Neon:
             op = {A.ARM_INS_VCEQ: "cmeq", A.ARM_INS_VTST: "cmtst",
                   A.ARM_INS_VCGT: "cmgt" if sg else "cmhi", A.ARM_INS_VCGE: "cmge" if sg else "cmhs"}[m]
             return bin_(op)
-        if m in (A.ARM_INS_VQADD, A.ARM_INS_VQSUB, A.ARM_INS_VHADD, A.ARM_INS_VRHADD, A.ARM_INS_VABD,
+        if m in (A.ARM_INS_VQDMULH, A.ARM_INS_VQRDMULH) and len(names) == 3 and ops[-1].type == A.ARM_OP_REG and \
+                ops[-1].vector_index == -1:
+            return bin_("sqdmulh" if m == A.ARM_INS_VQDMULH else "sqrdmulh")
+        if m in (A.ARM_INS_VQADD, A.ARM_INS_VQSUB, A.ARM_INS_VHADD, A.ARM_INS_VHSUB, A.ARM_INS_VRHADD, A.ARM_INS_VABD,
                  A.ARM_INS_VPADD, A.ARM_INS_VPMAX, A.ARM_INS_VPMIN):
             u = "u" if dt.startswith("u") else "s"
-            op = {A.ARM_INS_VQADD: u + "qadd", A.ARM_INS_VQSUB: u + "qsub", A.ARM_INS_VHADD: u + "hadd",
+            op = {A.ARM_INS_VQADD: u + "qadd", A.ARM_INS_VQSUB: u + "qsub", A.ARM_INS_VHADD: u + "hadd", A.ARM_INS_VHSUB: u + "hsub",
                   A.ARM_INS_VRHADD: u + "rhadd", A.ARM_INS_VABD: u + "abd", A.ARM_INS_VPADD: "addp",
                   A.ARM_INS_VPMAX: u + "maxp", A.ARM_INS_VPMIN: u + "minp"}[m]
             return bin_(op)
@@ -594,7 +597,8 @@ class Neon:
             op = {A.ARM_INS_VMOVN: "xtn", A.ARM_INS_VQMOVN: "sqxtn" if sg else "uqxtn", A.ARM_INS_VQMOVUN: "sqxtun"}[m]
             return l1 + ["%s v16.%s, %s" % (op, ARR[("d", src_es // 2)], a)] + self.wvec(names[0], 16)
         if m in (A.ARM_INS_VSHL, A.ARM_INS_VSHR, A.ARM_INS_VSRA, A.ARM_INS_VRSHR, A.ARM_INS_VSHRN, A.ARM_INS_VQSHRN,
-                 A.ARM_INS_VQRSHRN, A.ARM_INS_VRSHRN, A.ARM_INS_VSHLL) and ops[-1].type == A.ARM_OP_IMM:
+                 A.ARM_INS_VQRSHRN, A.ARM_INS_VRSHRN, A.ARM_INS_VSHLL, A.ARM_INS_VQSHL, A.ARM_INS_VQSHLU,
+                 A.ARM_INS_VQSHRUN, A.ARM_INS_VQRSHRUN) and ops[-1].type == A.ARM_OP_IMM:
             sh = ops[-1].imm
             if es == 64 and not q and m in (A.ARM_INS_VSHL, A.ARM_INS_VSHR, A.ARM_INS_VSRA, A.ARM_INS_VRSHR):
                 # one 64-bit lane: arm64 has no .1d vector form, so the scalar one (d registers)
@@ -603,9 +607,16 @@ class Neon:
             l1, a = self.rvec(names[1] if len(names) > 1 else names[0], 17, es)
             if m == A.ARM_INS_VSHL:
                 return l1 + ["shl v16.%s, %s, #%d" % (arr, a, sh)] + self.wvec(names[0], 16)
+            if m in (A.ARM_INS_VQSHL, A.ARM_INS_VQSHLU):   # saturating left shift by an immediate
+                op = "sqshlu" if m == A.ARM_INS_VQSHLU else ("sqshl" if sg else "uqshl")
+                out = l1 + ["%s v16.%s, %s, #%d" % (op, arr, a, sh)] + self.wvec(names[0], 16)
+                return [re.sub(r"\bv(\d+)\.1d\b", r"d\1", x) for x in out] if es == 64 and not q else out
             if m in (A.ARM_INS_VSHR, A.ARM_INS_VRSHR):
                 op = ("s" if sg else "u") + ("rshr" if m == A.ARM_INS_VRSHR else "shr")
                 return l1 + ["%s v16.%s, %s, #%d" % (op, arr, a, sh)] + self.wvec(names[0], 16)
+            if m in (A.ARM_INS_VQSHRUN, A.ARM_INS_VQRSHRUN):   # signed source, unsigned narrowed result
+                op = "sqshrun" if m == A.ARM_INS_VQSHRUN else "sqrshrun"
+                return l1 + ["%s v16.%s, %s, #%d" % (op, ARR[("d", es // 2)], a, sh)] + self.wvec(names[0], 16)
             if m == A.ARM_INS_VSRA:
                 l0, d = self.rvec(names[0], 19, es)
                 return l0 + l1 + ["mov v16.16b, %s" % (d.split(".")[0] + ".16b"),

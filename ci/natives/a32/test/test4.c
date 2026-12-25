@@ -8,6 +8,7 @@
 #define R3(f) int ref_##f(int, int, int);
 R2(smulbb_) R2(smultb_) R2(smulbt_) R2(smultt_) R3(smlabb_) R3(smlatt_) R2(smulwb_) R3(smlawt_) R2(smmul_) R2(smmulr_)
 R3(smmla_) R3(smmls_) R2(pkhbt_) R2(pkhtb_) int ref_uxtb16_(int); R2(uxtab16_) R2(lsrs2_) R2(asrs2_)
+unsigned ref_flagsreg(unsigned, unsigned), ref_flagsset(unsigned);
 void ref_cmpz(const int *, int *); void ref_cmpzf(const float *, int *);
 static uint8_t *W; static struct a32ctx C; static int fails, runs;
 #define G(p) ((uint32_t)((uint8_t *)(p) - W))
@@ -31,6 +32,8 @@ int main(void) {
         check("uxtb16_", a, 0, call("uxtb16_", a, 0, 0), (uint32_t)ref_uxtb16_(a));
         check("lsrs2_", a, j * 7, call("lsrs2_", a, j * 7, 0), (uint32_t)ref_lsrs2_(a, j * 7));
         check("asrs2_", a, j * 7, call("asrs2_", a, j * 7, 0), (uint32_t)ref_asrs2_(a, j * 7));
+        check("flagsreg", a, b, call("flagsreg", a, b, 0), ref_flagsreg(a, b));
+        check("flagsset", a, 0, call("flagsset", a, 0, 0), ref_flagsset(a));
     }
     int *gi = (int *)(W + 0x80000000u), *go = (int *)(W + 0x80001000u), ro[16];
     int iv[][4] = {{0, 1, -1, 5}, {-7, 0, 0, 3}, {2147483647, -2147483647 - 1, 0, 9}};

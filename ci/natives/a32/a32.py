@@ -1075,6 +1075,35 @@ class Translator(Neon):
                 ops = [ops[0], ops[0], ops[1]]
             a, b = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
             return finish(["%s {D}, %s, %s" % ("sdiv" if m == A.ARM_INS_SDIV else "udiv", a, b)], d)
+        # the flags as a register (MRS/MSR with APSR or CPSR): the guest's N, Z, C, V are the host's, in the same bits
+        if m == A.ARM_INS_MRS and ops and ops[0].type == A.ARM_OP_REG and "psr" in i.op_str.lower():
+            return finish(["mrs x15, nzcv", "mov {D}, w15"], dst())
+        if m == A.ARM_INS_MSR and "psr" in i.op_str.lower() and ops and ops[-1].type == A.ARM_OP_REG:
+            fld = i.op_str.split(",")[0].strip().lower()
+            if "nzcv" not in fld and not fld.endswith("_f") and "_fs" not in fld and "_fc" not in fld and fld not in ("apsr", "cpsr"):
+                return []                                     # GE bits or the control field only: nothing to keep here
+            return ["and w15, %s, #0xf0000000" % REG[i.reg_name(ops[-1].reg)], "msr nzcv, x15"]
+        # saturation to a bit count (USAT, SSAT): compares on scratch registers, the guest's flags kept around them
+        if m in (A.ARM_INS_USAT, A.ARM_INS_SSAT):
+            d = dst()
+            n, src = ops[1].imm, ops[2]
+            r = REG[i.reg_name(src.reg)]
+            k = src.shift.value if src.shift.type in (A.ARM_SFT_LSL, A.ARM_SFT_ASR) else 0
+            L = [("lsl w15, %s, #%d" if src.shift.type == A.ARM_SFT_LSL else "asr w15, %s, #%d") % (r, k) if k else "mov w15, %s" % r,
+                 "mrs x22, nzcv"]
+            if m == A.ARM_INS_USAT:
+                L += ["cmp w15, #0", "csel w15, wzr, w15, lt"]
+                hi = (1 << n) - 1
+                L += ["mov w21, #%d" % hi, "cmp w15, w21", "csel {D}, w21, w15, gt"] if n < 31 else \
+                     (["mov {D}, w15"] if n == 31 else ["mov {D}, w15"])
+            else:
+                if n >= 32:
+                    L += ["mov {D}, w15"]
+                else:
+                    hi, lo = (1 << (n - 1)) - 1, -(1 << (n - 1))
+                    L += ["mov w21, #%d" % hi, "cmp w15, w21", "csel w15, w21, w15, gt",
+                          "mov w21, #%d" % lo, "cmp w15, w21", "csel {D}, w21, w15, lt"]
+            return finish(L + ["msr nzcv, x22"], d)
         # bit fields and byte work
         one = {A.ARM_INS_CLZ: "clz", A.ARM_INS_REV: "rev", A.ARM_INS_REV16: "rev16", A.ARM_INS_RBIT: "rbit"}
         if m in one:

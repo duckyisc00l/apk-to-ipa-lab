@@ -10,6 +10,7 @@ void ref_pairs(unsigned char *); void ref_immops(u32 *); u32 ref_tstreg(u32, u32
 u32 ref_tstasr(u32, u32, u32, u32); u32 ref_ldpost(u32 *, u32);
 void ref_sh64i(unsigned long long *); void ref_h16(const float *, unsigned short *, float *);
 void ref_dupld(const unsigned *, unsigned *); void ref_widen(const unsigned short *, unsigned *);
+void ref_sat(int *); int ref_usat8(int), ref_ssat12(int), ref_usat0(int), ref_usat31(int), ref_ssat1(int), ref_ssat32(int), ref_usatsh(int), ref_ssatsh(int), ref_satflags(int, int);
 static uint8_t *W; static struct a32ctx C; static int fails, runs, arm_mode = -1;
 #define G(p) ((uint32_t)((uint8_t *)(p) - W))
 static uint32_t call(const char *f, uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
@@ -43,6 +44,13 @@ int main(void) {
         { float *hf = (float *)buf; for (int i = 0; i < 4; i++) hf[i] = (float)((int)(rnd() % 20000) - 10000) / 7.0f; if (round == 3) hf[0] = 70000.0f; if (round == 4) hf[1] = 1e-6f;
           memcpy(g, buf, 256); call("h16", G(g), G(g + 64), G(g + 96), 0); ref_h16((float *)buf, (unsigned short *)(buf + 64), (float *)(buf + 96)); cmpmem("h16", g + 64, buf + 64, 48); }
         memcpy(g, buf, 256); call("immops", G(g), 0, 0, 0); ref_immops((u32 *)buf); cmpmem("immops", g, buf, 56);
+        { short *s = (short *)buf; if (round == 2) { s[0] = -32768; s[8] = -32768; s[1] = 32767; s[9] = -32768; }
+          memcpy(g, buf, 256); call("sat", G(g), 0, 0, 0); ref_sat((int *)buf); cmpmem("sat", g, buf, 112); }
+        { static const char *fs[] = {"usat8", "ssat12", "usat0", "usat31", "ssat1", "ssat32", "usatsh", "ssatsh"};
+          static int (*rf[])(int) = {ref_usat8, ref_ssat12, ref_usat0, ref_usat31, ref_ssat1, ref_ssat32, ref_usatsh, ref_ssatsh};
+          int xs[] = {(int)rnd(), (int)(rnd() % 600) - 300, (int)(rnd() % 9000) - 4500, 0, -1, 255, 256, (int)0x80000000u, 0x7fffffff};
+          for (int f = 0; f < 8; f++) for (int k = 0; k < 9; k++) { u32 x = call(fs[f], (u32)xs[k], 0, 0, 0); u32 y = (u32)rf[f](xs[k]); char w[48]; snprintf(w, sizeof w, "%s(%d)", fs[f], xs[k]); cmpmem(w, &x, &y, 4); }
+          for (int k = 0; k < 9; k++) { u32 x = call("satflags", (u32)xs[k], (u32)xs[(k + 3) % 9], 0, 0); u32 y = (u32)ref_satflags(xs[k], xs[(k + 3) % 9]); cmpmem("satflags", &x, &y, 4); } }
         if (arm_mode < 0) arm_mode = call("tstreg", 0, 0, 0, 0) != 0xFFFFFFFFu;
         if (arm_mode) {
             u32 a = rnd(), b = rnd(), cs[] = {0, 1, 5, 31, 32, 33, 40, 255, 256, 0x1234, 0x120 + (rnd() & 63)};
