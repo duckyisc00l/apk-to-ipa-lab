@@ -793,7 +793,11 @@ static void h_getenv(struct a32ctx *c) {                         // copies, kept
     pthread_mutex_lock(&envs.mu); gm_put_locked(&envs, h | 1, strdup(v)); gm_put_locked(&envs, h & ~1u, (void *)(uintptr_t)g); pthread_mutex_unlock(&envs.mu);
     RET(g);
 }
-static void h_sysconf(struct a32ctx *c) { RET((int32_t)HSYSCONF((int)ARG(0))); }
+// the guest's page is 4 KB, as on an armv7 phone, because its maps are made in 4 KB steps here: the host's 16 KB
+// (iPhone, Mac) made Unity reserve size + alignment - 16 KB, find its 4 KB-aligned block short, and unmap a tail of
+// "minus 12 KB", the whole rest of memory (Flappy Bird in the Simulator, Dec 25)
+static void h_sysconf(struct a32ctx *c) { int n = (int)ARG(0); RET(n == 0x27 || n == 0x28 ? 4096 : (int32_t)HSYSCONF(n)); }
+static void h_getpagesize(struct a32ctx *c) { RET(4096); }
 static void h_strerror(struct a32ctx *c) {
     static _Thread_local uint32_t g;
     if (!g) g = a32_malloc(c, 128);
@@ -916,7 +920,7 @@ static void say_exit(const char *what, int code) {
 }
 static void h_exit(struct a32ctx *c) { say_exit("exit", (int)ARG(0)); fflush(NULL); exit((int)ARG(0)); }
 static void h_uexit(struct a32ctx *c) { say_exit("_exit", (int)ARG(0)); _exit((int)ARG(0)); }
-static void h_getauxval(struct a32ctx *c) { RET(ARG(0) == 16 ? 0x7FFFFF : 0); }   // AT_HWCAP: VFP, NEON, ...
+static void h_getauxval(struct a32ctx *c) { RET(ARG(0) == 16 ? 0x7FFFFF : ARG(0) == 6 ? 4096 : 0); }   // AT_HWCAP: VFP, NEON, ...; AT_PAGESZ
 static void h_realpath(struct a32ctx *c) {
     char buf[4096]; const char *p = GP(ARG(0));
 #ifdef A32_WITH_LX
@@ -1146,7 +1150,7 @@ void a32_sys_hand_bind(void) {
         {"getrlimit", h_getrlimit}, {"getrusage", h_getrusage}, {"__system_property_get", h_property_get},
         {"__system_property_find", h_property_find}, {"prctl", h_prctl}, {"syscall", h_syscall},
         {"__cxa_atexit", h_cxa_atexit}, {"__cxa_finalize", h_cxa_finalize}, {"exit", h_exit}, {"_exit", h_uexit},
-        {"getauxval", h_getauxval}, {"realpath", h_realpath}, {"basename", h_basename}, {"strtok_r", h_strtok_r},
+        {"getauxval", h_getauxval}, {"getpagesize", h_getpagesize}, {"realpath", h_realpath}, {"basename", h_basename}, {"strtok_r", h_strtok_r},
         {"div", h_div}, {"lldiv", h_lldiv}, {"qsort", h_qsort},
         {"dlopen", h_dlopen}, {"android_dlopen_ext", h_dlopen}, {"dlsym", h_dlsym}, {"dlvsym", h_dlsym}, {"dlclose", h_dlclose},
         {"dlerror", h_dlerror}, {"dladdr", h_dladdr}, {"__gnu_Unwind_Find_exidx", h_find_exidx},
