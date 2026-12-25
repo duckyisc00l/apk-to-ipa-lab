@@ -103,10 +103,22 @@ static uint32_t interp_one(struct st *s, uint32_t pc, uint32_t i);
 
 static unsigned long long interp_count; static int trace = -1;
 static void report(void) { fprintf(stderr, "a32 interp: %llu instructions of run-time code interpreted\n", interp_count); }
+struct a32_libinfo_t { const char *name, *soname; uint32_t lo, hi, exidx, exidx_n, exp_first, exp_end; };
+int a32_lib_of(uint32_t addr); const struct a32_libinfo_t *a32_lib(uint32_t i);
+static void where(char *b, size_t n, uint32_t a) {
+    int l = a32_lib_of(a & ~1u);
+    if (l >= 0) snprintf(b, n, "%s+%#x", a32_lib((uint32_t)l)->name, (a & ~1u) - a32_lib((uint32_t)l)->lo); else snprintf(b, n, "%#x", a);
+}
 uint32_t a32_interp(struct a32ctx *c, uint32_t pc) {
     struct st S, *s = &S;
     if (trace < 0) { trace = getenv("A32_INTERP_TRACE") != NULL; if (trace) atexit(report); }
     s->c = c; memcpy(s->r, c->r, 15 * 4); s->f = (uint32_t)c->nzcv; s->v = c->vregs;
+    if (a32_lib_of(pc & ~1u) >= 0) {   // inside a library: code the recompiler did not find, or a bad pointer
+        char a[96], l[96]; where(a, sizeof a, pc); where(l, sizeof l, c->r[14]);
+        fprintf(stderr, "a32: a jump to %s, where nothing was recompiled (return address %s; r0-r3 %#x %#x %#x %#x)\n",
+                a, l, c->r[0], c->r[1], c->r[2], c->r[3]);
+        abort();
+    }
     if (pc & 1) die(s, pc, 0, "Thumb code made at run time is not interpreted yet");
     for (unsigned long n = 0;; n++) {
         if (n && ((pc & ~1u) >= THUNK_BASE || a32_has_code(pc))) break;

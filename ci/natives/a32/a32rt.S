@@ -69,6 +69,7 @@ a32_dispatch:
     movk w17, #(THUNK_BASE >> 16), lsl #16
     cmp w16, w17
     b.hs a32_special_flags
+    mov w26, w16                  // the address as given (bit 0: Thumb), for the interpreter
     and w16, w16, #0xFFFFFFFE
     // cache: 64K entries of (guest << 32 | host offset), index = (addr >> 1) & 0xFFFF
     adrp x17, PAGE(a32_cache)
@@ -141,7 +142,7 @@ a32_not_found:
     st1 {v4.16b, v5.16b, v6.16b, v7.16b}, [x17], #64
     st1 {v8.16b, v9.16b, v10.16b, v11.16b}, [x17], #64
     st1 {v12.16b, v13.16b, v14.16b, v15.16b}, [x17]
-    mov w1, w16
+    mov w1, w26
     mov x0, x27
     bl SYM(a32_interp)
     mov w16, w0
