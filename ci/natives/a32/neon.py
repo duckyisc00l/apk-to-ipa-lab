@@ -5,6 +5,7 @@ s<k> = lane k&3 of v<k>>2. Host scratch: v16-v31. A host scalar write clears the
 every write to a guest s or d register goes through a scratch register and a lane insert; reads of lane 0 use the
 host register directly.
 """
+import struct
 from capstone import arm as A
 
 
@@ -257,9 +258,13 @@ class Neon:
         # immediate
         if len(ops) == 2 and ops[1].type in (A.ARM_OP_FP, A.ARM_OP_IMM) and kind(names[0]):
             k, n = kind(names[0])
-            if ops[1].type == A.ARM_OP_FP and k in "sd" and (not dts or dts[0].startswith("f")):
+            if ops[1].type == A.ARM_OP_FP and (k == "s" or (k == "d" and (not dts or dts[0] == "f64"))):
                 return ["fmov %s16, #%r" % (k, ops[1].fp)] + self.ws(names[0], 16)
-            return self.vmov_imm(i, names[0], ops[1].imm if ops[1].type == A.ARM_OP_IMM else None, dts)
+            imm = ops[1].imm if ops[1].type == A.ARM_OP_IMM else None
+            if ops[1].type == A.ARM_OP_FP:   # vmov.f32 q8, #1.0: the float's bits in every lane
+                imm = struct.unpack("<I", struct.pack("<f", ops[1].fp))[0]
+                dts = ["i32"]
+            return self.vmov_imm(i, names[0], imm, dts)
         # core <-> fp
         if len(fpr) == 1 and len(core) == 1:
             k, n = kind(fpr[0])
@@ -452,6 +457,44 @@ class Neon:
             l1, a = self.rvec(names[1], 17, es)
             return l1 + ["%s v16.%s, %s, %s" % ("f" + op if fl else op, arr, a, "#0.0" if fl else "#0")] + \
                 self.wvec(names[0], 16)
+        if m in (A.ARM_INS_VORR, A.ARM_INS_VBIC) and ops[-1].type == A.ARM_OP_IMM:
+            L = self.vmov_imm(i, "q15", ops[-1].imm, dts)[:-1]   # immediate into v16 only
+            l0, d = self.rvec(names[0], 19, es)
+            op = "orr" if m == A.ARM_INS_VORR else "bic"
+            b8 = "16b" if q else "8b"
+            return L + l0 + ["%s v16.%s, %s, v16.%s" % (op, b8, d.split(".")[0] + "." + b8, b8)] + self.wvec(names[0], 16)
+        if m in (A.ARM_INS_VSHL, A.ARM_INS_VRSHL, A.ARM_INS_VQSHL, A.ARM_INS_VQRSHL) and len(names) == 3 and \
+                ops[-1].type == A.ARM_OP_REG:     # shift each lane by the signed low byte of the other's lane
+            u = "u" if dt.startswith("u") else "s"
+            op = {A.ARM_INS_VSHL: u + "shl", A.ARM_INS_VRSHL: u + "rshl", A.ARM_INS_VQSHL: u + "qshl",
+                  A.ARM_INS_VQRSHL: u + "qrshl"}[m]
+            if es == 64 and not q:      # one 64-bit lane: the scalar form (no .1d vector form on arm64)
+                l1, a = self.rvec(names[1], 17, 64)
+                l2, b = self.rvec(names[2], 18, 64)
+                return l1 + l2 + ["%s d16, d%s, d%s" % (op, a.split(".")[0][1:], b.split(".")[0][1:])] + \
+                    self.wvec(names[0], 16)
+            return bin_(op)
+        if m in (A.ARM_INS_VADDHN, A.ARM_INS_VSUBHN, A.ARM_INS_VRADDHN, A.ARM_INS_VRSUBHN):   # q + q -> high halves
+            l1, a = self.rvec(names[1], 17, es)
+            l2, b = self.rvec(names[2], 18, es)
+            op = {A.ARM_INS_VADDHN: "addhn", A.ARM_INS_VSUBHN: "subhn", A.ARM_INS_VRADDHN: "raddhn",
+                  A.ARM_INS_VRSUBHN: "rsubhn"}[m]
+            return l1 + l2 + ["%s v16.%s, %s, %s" % (op, ARR[("d", es // 2)], a, b)] + self.wvec(names[0], 16)
+        if m in (A.ARM_INS_VSRI, A.ARM_INS_VSLI) and ops[-1].type == A.ARM_OP_IMM:   # shift and insert
+            l1, a = self.rvec(names[1], 17, es)
+            l0, d = self.rvec(names[0], 19, es)
+            return l0 + l1 + ["mov v16.16b, %s" % (d.split(".")[0] + ".16b"),
+                              "%s v16.%s, %s, #%d" % ("sri" if m == A.ARM_INS_VSRI else "sli", arr, a, ops[-1].imm)] + \
+                self.wvec(names[0], 16)
+        if m in (A.ARM_INS_VPADDL, A.ARM_INS_VPADAL) and len(names) == 2:   # pairwise add, widening
+            u = "u" if dt.startswith("u") else "s"
+            l1, a = self.rvec(names[1], 17, es)
+            L = l1
+            if m == A.ARM_INS_VPADAL:
+                l0, d = self.rvec(names[0], 19, es * 2)
+                L = l0 + l1 + ["mov v16.16b, %s" % (d.split(".")[0] + ".16b")]
+            return L + ["%s v16.%s, %s" % (u + ("addlp" if m == A.ARM_INS_VPADDL else "adalp"),
+                                           ARR[(width, es * 2)], a)] + self.wvec(names[0], 16)
         intop = {A.ARM_INS_VADD: "add", A.ARM_INS_VSUB: "sub", A.ARM_INS_VMUL: "mul", A.ARM_INS_VAND: "and",
                  A.ARM_INS_VORR: "orr", A.ARM_INS_VEOR: "eor", A.ARM_INS_VBIC: "bic", A.ARM_INS_VORN: "orn"}
         fop = {A.ARM_INS_VADD: "fadd", A.ARM_INS_VSUB: "fsub", A.ARM_INS_VMUL: "fmul", A.ARM_INS_VMAX: "fmax",
@@ -510,12 +553,6 @@ class Neon:
             return l1 + ["%s v16.%s, %s" % (op, arr, a)] + self.wvec(names[0], 16)
         if m == A.ARM_INS_VMVN and ops[1].type == A.ARM_OP_IMM:
             return self.vmov_imm(i, names[0], ops[1].imm, dts)
-        if m in (A.ARM_INS_VORR, A.ARM_INS_VBIC) and ops[-1].type == A.ARM_OP_IMM:
-            L = self.vmov_imm(i, "q15", ops[-1].imm, dts)[:-1]   # immediate into v16 only
-            l0, d = self.rvec(names[0], 19, es)
-            op = "orr" if m == A.ARM_INS_VORR else "bic"
-            b8 = "16b" if q else "8b"
-            return L + l0 + ["%s v16.%s, %s, v16.%s" % (op, b8, d.split(".")[0] + "." + b8, b8)] + self.wvec(names[0], 16)
         if m == A.ARM_INS_VDUP:
             if names[1] in self.REG:
                 return ["dup v16.%s, %s" % (arr, self.REG[names[1]])] + self.wvec(names[0], 16)

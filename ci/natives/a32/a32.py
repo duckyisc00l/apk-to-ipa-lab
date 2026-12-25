@@ -302,14 +302,10 @@ class Translator(Neon):
         return name
 
     def code_consts(self, lib, i, thumb):
-        """addresses of code the instruction computes (adr, add rX, pc; ldr of a literal that points into code)"""
-        out = []
-        pc = (i.address + 4) & ~3 if thumb else i.address + 8
-        if i.id == A.ARM_INS_ADR and len(i.operands) == 2 and i.operands[1].type == A.ARM_OP_IMM:
-            v = pc + i.operands[1].imm
-            if lib.elf.is_code(v & ~1):
-                out.append((v & ~1, bool(v & 1) if not thumb else True))
-        return out
+        """addresses of code the instruction computes. None for now: an adr into the code section nearly always
+        points at constants kept there (vector tables read by vld1), and reading those as code made junk. Code
+        reached only through an adr is found at run time as a miss in the dispatch table, which names it"""
+        return []
 
     def target(self, i):
         for o in i.operands:
@@ -474,7 +470,20 @@ class Translator(Neon):
             return lines + ["ubfx w24, %s, #%d, #1" % (r, (sv - 1) & 31)], "w24"
         if st == A.ARM_SFT_RRX:
             return lines + ["and w24, %s, #1" % r], "w24"
-        raise Unsupported("flag-setting shift by register in a logical instruction")
+        if st in (A.ARM_SFT_LSL_REG, A.ARM_SFT_LSR_REG, A.ARM_SFT_ASR_REG):
+            # shift by a register: C is the last bit shifted out, or kept when the amount (low byte) is 0. The
+            # amount is clamped to 40 and the shift done in 64 bits, so 32 and over come out right
+            amt = REG[i.reg_name(sv)]
+            L = lines + ["mrs x20, nzcv", "and w21, %s, #0xff" % amt, "mov w25, #40", "cmp w21, #40",
+                         "csel w21, w21, w25, lo"]
+            if st == A.ARM_SFT_LSL_REG:
+                L += ["mov w25, %s" % r, "lsl x25, x25, x21", "ubfx x25, x25, #32, #1"]
+            elif st == A.ARM_SFT_LSR_REG:
+                L += ["mov w25, %s" % r, "lsl x25, x25, #1", "lsr x25, x25, x21", "and x25, x25, #1"]
+            else:
+                L += ["sxtw x25, %s" % r, "lsl x25, x25, #1", "asr x25, x25, x21", "and x25, x25, #1"]
+            return L + ["cmp w21, #0", "ubfx w24, w20, #29, #1", "csel w24, w24, w25, eq", "msr nzcv, x20"], "w24"
+        raise Unsupported("flag-setting rotate by register in a logical instruction")
 
     def addr(self, lib, i, mem, post_imm=None):
         """(lines, address register, writeback lines) for a memory operand"""
@@ -490,7 +499,8 @@ class Translator(Neon):
         base = REG[i.reg_name(mem.base)]
         if post_imm is not None:   # post-indexed: access at base, then base += offset
             if isinstance(post_imm, str):
-                wb = ["%s %s, %s, %s" % ("add", base, base, post_imm)]
+                wb = ["%s %s, %s, %s" % ("sub" if post_imm.startswith("-") else "add", base, base,
+                                         post_imm.lstrip("-"))]
             else:
                 wb = ["add %s, %s, #%d" % (base, base, post_imm) if post_imm >= 0 else
                       "sub %s, %s, #%d" % (base, base, -post_imm)]
@@ -593,8 +603,6 @@ class Translator(Neon):
                     if pl:
                         raise Unsupported("post-index shifted register")
                     post = ("-" if po.subtracted else "") + pt
-                    if po.subtracted:
-                        raise Unsupported("post-index subtracted register")
             elif getattr(i, "post_index", False):
                 post = 0
             al, ar, wb = self.addr(lib, i, memop.mem, post)
@@ -724,6 +732,8 @@ class Translator(Neon):
         # moves (ARM-mode lsl/lsr/asr/ror rd, rm, #n come as two operands with the shift on rm: a shifted mov)
         if m in (A.ARM_INS_LSL, A.ARM_INS_LSR, A.ARM_INS_ASR, A.ARM_INS_ROR, A.ARM_INS_RRX) and len(ops) == 2 and \
                 ops[1].type == A.ARM_OP_REG and ops[1].shift.type != A.ARM_SFT_INVALID:
+            m = A.ARM_INS_MOV
+        if m == A.ARM_INS_MOVS:     # Thumb movs rd, rm (encoded as lsls rd, rm, #0): capstone's own id
             m = A.ARM_INS_MOV
         if m in (A.ARM_INS_MOV, A.ARM_INS_MVN) and len(ops) == 2:
             d = dst()
