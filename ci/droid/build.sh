@@ -290,9 +290,9 @@ PY2
     [ "$(uname)" = Linux ] && sudo -n sysctl -qw vm.max_map_count=4194304 2>/dev/null || true
     if A32_JAR="$W/app.jar" A32_ASSEMBLE_ONLY=1 "$ROOT/ci/natives/a32/robovm.sh" "$W/a32" "$W/dec/lib/armeabi-v7a/"*.so > "$W/a32-prep.log" 2>&1; then
       say "a32: 32-bit libraries recompiled and assembled on Linux ($(du -sh "$W/a32" | cut -f1) for both iPhone and Simulator)"
-      grep -E '^a32(java)?:' "$W/a32/a32.txt" 2>/dev/null | cut -c1-300 | while read -r l; do say "$l"; done
+      { grep -E '^a32(java)?:|^not translated' "$W/a32/a32.txt" 2>/dev/null || true; } | cut -c1-300 | while read -r l; do say "$l"; done
     else say "a32: recompiling the 32-bit libraries failed: $(tail -2 "$W/a32-prep.log" | tr '\n' ' ' | cut -c1-300)"
-      grep -m4 -E 'error' "$W/a32-prep.log" | cut -c1-300 | sed 's/^/a32-error: /' | while read -r l; do say "$l"; done
+      { grep -m4 -iE 'error' "$W/a32-prep.log" || true; } | cut -c1-300 | sed 's/^/a32-error: /' | while read -r l; do say "$l"; done
       rm -rf "$W/a32"; fi
     lap a32-native-code
   fi

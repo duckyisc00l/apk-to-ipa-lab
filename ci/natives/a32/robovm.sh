@@ -17,6 +17,8 @@ mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 NAMES=""; for so in "$@"; do n="$(basename "$so" .so)"; NAMES="$NAMES ${n#lib}"; done
 PRE=0; [ -f "$OUT/arm64/o/a32.o" ] && [ -f "$OUT/arm64-simulator/o/a32.o" ] && [ -z "${A32_ASSEMBLE_ONLY:-}" ] && PRE=1
 if [ "$PRE" = 0 ]; then
+  # the recompiler reads ARM code with capstone (the version a32-scan.yml checks)
+  python3 -I -c "import capstone" 2>/dev/null || python3 -m pip install --quiet capstone==5.0.7 || python3 -m pip install --quiet --user capstone==5.0.7
   rm -rf "$OUT/tr"; mkdir -p "$OUT/tr"
   python3 -I "$HERE/a32.py" "$OUT/tr/a32.S" "$@" | tee "$OUT/a32.txt"
   cp "$OUT/tr/a32.report.txt" "$OUT/a32.report.txt" 2>/dev/null || true   # kept: which instructions were left out, and where
