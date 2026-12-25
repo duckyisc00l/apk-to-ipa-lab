@@ -89,6 +89,10 @@ class Translator(Neon):
 
     def __init__(self, libs):
         self.libs = libs
+        for k, lib in enumerate(libs):
+            lib.lidx = k
+        self.dead_flags = False    # set per instruction by run(): nothing reads the flags it would set
+        self.comments = bool(os.environ.get("A32_COMMENTS"))
         self.report = []
         self.imports = []          # symbol names, index = thunk number
         self.import_ix = {}
@@ -195,6 +199,51 @@ class Translator(Neon):
             for j in blk[1:]:
                 self.it_pending[(lib, j.address)] = j
         return i
+
+    def dcached(self, lib, mk, va):
+        """decode for run(): looking ahead decodes instructions early, and an IT block's instructions can only be
+        decoded once (with the IT), so every decode goes through this cache"""
+        i = self._dc.get(va)
+        if i is None:
+            i = self.decode(lib, va, mk[va - lib.lo] == 1)
+            self._dc[va] = i
+        return i
+
+    FLAG_READERS = None
+
+    def flags_dead_after(self, lib, mk, i, look=10):
+        """True when no instruction can read the flags i sets: on the straight path after it, something sets all
+        of N, Z, C and V first (cmp, adds...), or the function returns or calls out (flags are not kept across
+        calls). Anything unclear (a branch, a conditional instruction, an IT block, adc/sbc) counts as a read"""
+        if Translator.FLAG_READERS is None:
+            Translator.FLAG_READERS = {A.ARM_INS_ADC, A.ARM_INS_SBC, A.ARM_INS_RSC, A.ARM_INS_RRX, A.ARM_INS_IT,
+                                       A.ARM_INS_MRS}
+        writers = (A.ARM_INS_CMP, A.ARM_INS_CMN)
+        arith = (A.ARM_INS_ADD, A.ARM_INS_SUB, A.ARM_INS_RSB, A.ARM_INS_ADC, A.ARM_INS_SBC, A.ARM_INS_RSC)
+        va = i.address + i.size
+        for _ in range(look):
+            if not (lib.lo <= va < lib.hi) or mk[va - lib.lo] not in (1, 2):
+                return False
+            j = self.dcached(lib, mk, va)
+            if j is None or j.cc != A.ARM_CC_AL or j.id in Translator.FLAG_READERS:
+                return False
+            if j.id in writers or (j.id in arith and j.update_flags):
+                return True
+            if j.id in (A.ARM_INS_BL, A.ARM_INS_BLX):
+                return True
+            if j.id == A.ARM_INS_BX and j.operands[0].type == A.ARM_OP_REG and j.operands[0].reg == A.ARM_REG_LR:
+                return True
+            if j.id == A.ARM_INS_POP and any(o.reg == A.ARM_REG_PC for o in j.operands):
+                return True
+            if j.id in (A.ARM_INS_B, A.ARM_INS_CBZ, A.ARM_INS_CBNZ, A.ARM_INS_TBB, A.ARM_INS_TBH, A.ARM_INS_BX) or \
+                    self.is_indirect_jump(j):
+                return False
+            if j.id == A.ARM_INS_VMRS or j.mnemonic.startswith("vmrs"):
+                return False
+            if any(o.type == A.ARM_OP_REG and o.reg == A.ARM_REG_PC for o in j.operands):
+                return False
+            va = j.address + j.size
+        return False
 
     def is_thumb(self, lib, va):
         return self.marks[lib][va - lib.lo] == 1
@@ -364,11 +413,11 @@ class Translator(Neon):
 
     # ---------- translation of one instruction ----------
     def lbl(self, lib, va):
-        return "La32_%s_%x" % (lib.tag, va)
+        return "L%d_%x" % (lib.lidx, va)
 
     def fresh(self):
         self.n_lbl += 1
-        return "La32_t%d" % self.n_lbl
+        return "Lt%d" % self.n_lbl
 
     def pcval(self, lib, i):
         thumb = self.is_thumb(lib, i.address)
@@ -716,7 +765,8 @@ class Translator(Neon):
 
     def alu(self, lib, i):
         m, ops = i.id, i.operands
-        S = i.update_flags
+        S = i.update_flags and not (self.dead_flags and m not in (A.ARM_INS_CMP, A.ARM_INS_CMN, A.ARM_INS_TST,
+                                                                  A.ARM_INS_TEQ))
         L = []
         name = i.mnemonic.split(".")[0]
 
@@ -1018,13 +1068,19 @@ class Translator(Neon):
         for lib in self.libs:
             mk = self.marks.get(lib) or bytearray()
             import re
+            self._dc = {}
             for mo in re.finditer(b"[\x01\x02]", mk):
                 off = mo.start()
                 va = lib.lo + off
                 thumb = mk[off] == 1
-                i = self.decode(lib, va, thumb)
+                i = self.dcached(lib, mk, va)
+                self._dc.pop(va, None)
                 lb = self.lbl(lib, va)
-                w("%s:   // %s %s\n" % (lb, i.mnemonic, i.op_str))
+                if self.comments:
+                    w("%s:   // %s %s\n" % (lb, i.mnemonic, i.op_str))
+                else:
+                    w(lb + ":\n")
+                self.dead_flags = i.update_flags and self.flags_dead_after(lib, mk, i)
                 tf.write(".word %d, %s - SYM(a32_code_base)\n" % (lib.g(va), lb))
                 n_table += 1
                 try:

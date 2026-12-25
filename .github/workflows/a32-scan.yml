@@ -50,7 +50,7 @@ jobs:
           cd /tmp/o
           [ -f out.S ] || exit 0
           wc -lc out.S | tee assemble.txt
-          ( timeout 2400 clang --target=aarch64-linux-gnu -c out.S -o out.o 2>&1 | head -50 ) >> assemble.txt; echo "exit $?" >> assemble.txt
+          ( timeout 2400 clang --target=arm64-apple-ios14 -c out.S -o out.o 2>&1 | head -50 ) >> assemble.txt; echo "exit $?" >> assemble.txt
           ls -la out.o >> assemble.txt 2>&1 || true
           cat assemble.txt
       - name: Save the assembly check
