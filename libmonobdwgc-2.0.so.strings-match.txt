@@ -1,0 +1,184 @@
+    --llvm, --nollvm       Controls whenever the runtime uses LLVM to compile code.
+    --llvmonly             Use LLVM compiled code only
+    llvm
+    llvm-outfile=
+    llvm-path=
+    llvmllc=
+    llvmonly
+    llvmopts=
+ interp
+!interp_init_done
+!mono_llvm_only
+%s_%s_llvm
+%s_llvm
+%s_llvm_got
+--aot=llvm requires a runtime compiled with llvm support.
+--aot=llvmonly requires a runtime compiled with llvm support.
+--full-aot-interp
+--interp
+--interp=
+--interpreter
+--llvm
+--llvmonly
+--llvmonly-interp
+--nollvm
+/Volumes/Android/buildbot/src/android/ndk-release-r19/external/libcxx/../../external/libunwind_llvm/src/Registers.hpp
+/Volumes/Android/buildbot/src/android/ndk-release-r19/external/libcxx/../../external/libunwind_llvm/src/Unwind-EHABI.cpp
+/Volumes/Android/buildbot/src/android/ndk-release-r19/external/libcxx/../../external/libunwind_llvm/src/UnwindCursor.hpp
+AOT method not found in llvmonly mode: %s
+Android (5058415 based on r339409) clang version 8.0.2 (https://android.googlesource.com/toolchain/clang 40173bab62ec746213857d083c0e8b0abb568790) (https://android.googlesource.com/toolchain/llvm 7a6618d69e7e8111e1d49dc9e7813767c5ca756a) (based on LLVM 8.0.2svn)
+Available options: 'handle-sigint', 'keep-delegates', 'reverse-pinvoke-exceptions', 'collect-pagefault-stats', 'break-on-unverified', 'no-gdb-backtrace', 'suspend-on-native-crash', 'suspend-on-sigsegv', 'suspend-on-exception', 'suspend-on-unhandled', 'dont-free-domains', 'dyn-runtime-invoke', 'gdb', 'explicit-null-checks', 'gen-seq-points', 'no-compact-seq-points', 'single-imm-size', 'init-stacks', 'casts', 'soft-breakpoints', 'check-pinvoke-callconv', 'use-fallback-tls', 'debug-domain-unload', 'partial-sharing', 'align-small-structs', 'native-debugger-break', 'thread-dump-dir=DIR', 'no-verbose-gdb', 'llvm_disable_inlining', 'llvm-disable-self-init', 'llvm-disable-implicit-null-checks', 'weak-memory-model'.
+Compiling with LLVM and the asm-only option requires the llvm-outfile= option.
+Current frame is not managed nor interpreter.
+Methods using the interpreter
+Mono Warning: --llvm not enabled in this runtime.
+SKIPPING SAFEPOINTS for interp-in wrappers.
+TODO: interp_transform_call %s:%s
+The 'direct-extern-calls' option requires the 'llvm' and 'static' options.
+__interp_lmf_%s
+acfg->aot_opts.llvm && acfg->aot_opts.direct_extern_calls
+acfg->aot_opts.llvm_only && acfg->aot_opts.asm_only && acfg->aot_opts.llvm_outfile
+cfg->llvm_only
+del->interp_method
+i < G_N_ELEMENTS (interp_opflags_names)
+interp
+interp stack
+interp-only=
+interp-stubs.c
+interp/interp-internals.h
+interp/interp.c
+interp/mintops.c
+interp/transform.c
+interp_create_method_pointer
+interp_create_method_pointer_llvmonly
+interp_exec_method
+interp_in
+interp_in_generic
+interp_in_static
+interp_init_delegate
+interp_intrins_64ordinal_ignore_case_ascii
+interp_intrins_ascii_chars_to_uppercase
+interp_intrins_marvin_block
+interp_intrins_ordinal_ignore_case_ascii
+interp_intrins_u32_to_decstr
+interp_intrins_widen_ascii_to_utf16
+interp_lmf
+interp_runtime_invoke
+interp_throw
+interp_to_native_trampoline
+interp_transform_call
+interpreter
+llvm-disable-implicit-null-checks
+llvm-disable-inlining
+llvm-outfile=
+llvm-path=
+llvm_acfg
+llvm_func
+llvm_func_wrapper_%d
+llvm_got_info_offsets
+llvm_outarg_vt
+llvm_resume_unwind_trampoline
+llvm_support
+llvm_throw_corlib_exception_abs_trampoline
+llvm_throw_corlib_exception_trampoline
+llvmllc=
+llvmonly
+llvmonly-runtime.c
+llvmopts=
+losing tailcall in %s due to llvm_only
+mini_emit_llvmonly_calli
+mini_emit_llvmonly_virtual_call
+mini_get_interp_in_wrapper
+mini_get_interp_lmf_wrapper
+mini_install_interp_callbacks
+mini_llvm_init
+mini_llvm_init_method
+mini_llvmonly_add_method_wrappers
+mini_llvmonly_create_ftndesc
+mini_llvmonly_get_delegate_arg
+mini_llvmonly_get_imt_trampoline
+mini_llvmonly_get_interp_entry
+mini_llvmonly_get_vtable_trampoline
+mini_llvmonly_init_delegate
+mini_llvmonly_init_delegate_virtual
+mini_llvmonly_init_vtable_slot
+mini_llvmonly_load_method
+mini_llvmonly_load_method_delegate
+mini_llvmonly_load_method_ftndesc
+mini_llvmonly_pop_lmf
+mini_llvmonly_resolve_generic_virtual_call
+mini_llvmonly_resolve_generic_virtual_iface_call
+mini_llvmonly_resolve_iface_call_gsharedvt
+mini_llvmonly_resolve_vcall_gsharedvt
+mini_llvmonly_throw_aot_failed_exception
+mini_llvmonly_throw_nullref_exception
+mini_patch_llvm_jit_callees
+missed tailcall context_used_llvmonly %s -> %s
+missed tailcall llvmonly gsharedvt %s -> %s
+mono_aot_can_enter_interp
+mono_aot_init_llvm_method
+mono_aot_mark_unused_llvm_plt_entry
+mono_aot_mode
+mono_arch_get_interp_to_native_trampoline
+mono_arch_get_native_to_interp_trampoline
+mono_ee_api_version
+mono_ee_api_version () == MONO_EE_API_VERSION
+mono_ee_features
+mono_ee_interp_init
+mono_interp_callbacks_pointer
+mono_interp_dis_mintop_len
+mono_interp_entry_from_trampoline
+mono_interp_error_cleanup
+mono_interp_get_imethod
+mono_interp_jit_call_supported
+mono_interp_jit_classes
+mono_interp_only_classes
+mono_interp_op_dregs
+mono_interp_op_sregs
+mono_interp_opargtype
+mono_interp_oplen
+mono_interp_opname
+mono_interp_opname_characters
+mono_interp_opname_offsets
+mono_interp_opt
+mono_interp_opts_string
+mono_interp_print_code
+mono_interp_print_td_code
+mono_interp_stats
+mono_interp_stub_init
+mono_interp_to_native_trampoline
+mono_interp_traceopt
+mono_interp_transform_init
+mono_interp_transform_method
+mono_jit_set_aot_mode
+mono_llvm_clear_exception
+mono_llvm_cpp_catch_exception
+mono_llvm_cpp_throw_exception
+mono_llvm_emit_aot_data
+mono_llvm_emit_aot_data_aligned
+mono_llvm_emit_aot_file_info
+mono_llvm_load_exception
+mono_llvm_match_exception
+mono_llvm_only
+mono_llvm_raise_exception
+mono_llvm_reraise_exception
+mono_llvm_resume_exception
+mono_llvm_rethrow_exception
+mono_llvm_throw_corlib_exception
+mono_llvm_throw_exception
+mono_marshal_get_llvm_func_wrapper
+mono_set_use_llvm
+mono_test_interp_cprop
+mono_test_interp_generate_code
+mono_test_interp_method_compute_offsets
+mono_unwind_decode_llvm_mono_fde
+mono_use_interpreter
+mono_use_llvm
+native_to_interp_trampoline
+not compiled with --aot=interp
+not compiled with --aot=llvm
+not compiled with --aot=llvmonly
+target == (gpointer)mono_interp_to_native_trampoline || target == (gpointer)mono_interp_entry_from_trampoline
+try-llvm
+unbox_tramp_idx < amodule->info.llvm_unbox_tramp_num
+ves_icall_mono_delegate_ctor_interp
