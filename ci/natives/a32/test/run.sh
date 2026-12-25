@@ -3,12 +3,12 @@
 # a32.py, link it with the runtime and a native 64-bit build of the same C code, and run it (under qemu on x86).
 set -e
 cd "$(dirname "$0")"; mkdir -p out
-CC32="clang -target armv7a-linux-androideabi21 -mthumb -O2 -fPIC -ffreestanding -nostdlib -shared -fuse-ld=lld ${A32_CFLAGS:--mfloat-abi=soft}"
+CC32="clang -fno-math-errno -target armv7a-linux-androideabi21 -mthumb -O2 -fPIC -ffreestanding -nostdlib -shared -fuse-ld=lld ${A32_CFLAGS:--mfloat-abi=softfp -mfpu=neon}"
 X64=aarch64-linux-gnu-gcc; RUN=""; [ "$(uname -m)" = aarch64 ] || RUN=qemu-aarch64-static
 for t in ${*:-1}; do
   $CC32 -Wl,-soname,libt$t.so t$t.c -o out/libt$t.so
   python3 -I ../a32.py out/t$t.S out/libt$t.so
-  $X64 -O2 -c t$t.c -o out/ref$t.o && aarch64-linux-gnu-objcopy --prefix-symbols=ref_ out/ref$t.o
-  $X64 -O1 -static -o out/test$t test$t.c ../a32rt.c ../a32rt.S out/t$t.S out/ref$t.o
+  $X64 -O2 -fno-math-errno -ffp-contract=off -c t$t.c -o out/ref$t.o && aarch64-linux-gnu-objcopy --prefix-symbols=ref_ out/ref$t.o
+  $X64 -O1 -static -o out/test$t test$t.c -lm ../a32rt.c ../a32rt.S out/t$t.S out/ref$t.o
   $RUN out/test$t
 done

@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from elf32 import Elf32, PF_X, PF_W, R_ARM, RNAME, STT_FUNC, STT_GNU_IFUNC  # noqa: E402
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_ARM  # noqa: E402
 from capstone import arm as A  # noqa: E402
+from neon import Neon, Unsupported  # noqa: E402
 
 THUNK_BASE = 0xFFFE0000      # imports: THUNK_BASE + 16 * index
 EXIT_MARK = 0xFFFFFFF0       # the return address a32_call gives the guest: returning there leaves the guest
@@ -42,10 +43,6 @@ NATIVE_THUNKS = ["__aeabi_idiv", "__aeabi_uidiv", "__aeabi_idivmod", "__aeabi_ui
                  "__aeabi_memset4", "__aeabi_memset8", "__aeabi_memclr", "__aeabi_memclr4", "__aeabi_memclr8",
                  "__aeabi_memmove", "__aeabi_memmove4", "__aeabi_memmove8", "__aeabi_llsl", "__aeabi_llsr",
                  "__aeabi_lasr"]
-
-
-class Unsupported(Exception):
-    pass
 
 
 def imm_to(reg, v):
@@ -77,7 +74,9 @@ class Lib:
         return self.base + va
 
 
-class Translator:
+class Translator(Neon):
+    REG = REG
+
     def __init__(self, libs):
         self.libs = libs
         self.report = []
@@ -565,6 +564,9 @@ class Translator:
                  A.ARM_INS_LDMIB, A.ARM_INS_STMIB, A.ARM_INS_LDMDA, A.ARM_INS_STMDA):
             return self.cond(cc, self.multi(lib, i))
 
+        # ---- floating point and vectors ----
+        if i.mnemonic.startswith("v"):
+            return self.cond(cc, self.fp(lib, i))
         # ---- data processing ----
         return self.cond(cc, self.alu(lib, i))
 
@@ -854,7 +856,7 @@ class Translator:
                 table.append((lib.g(va), lb))
                 try:
                     lines = self.tr(lib, i)
-                except Unsupported as ex:
+                except (Unsupported, KeyError, IndexError, TypeError, AttributeError, ValueError) as ex:
                     bad += 1
                     self.report.append("%s: %#x %s %s: %s" % (lib.name, va, i.mnemonic, i.op_str, ex))
                     lines = imm_to("w16", lib.g(va)) + ["b a32_untranslated"]

@@ -17,5 +17,6 @@ nearly all built with Unity's Mono. iPhones run 64-bit code only and let an app 
 Unity's Mono library carries Mono's interpreter (`mono_ee_interp_init`, `mono_jit_set_aot_mode`), so a Mono game can
 run its scripts without making code at run time.
 
-State (Dec 25): integer Thumb-2 and ARM code, memory, IT blocks, calls, switch tables, 64-bit maths: test 1 passes
-327 of 327. Next: VFP and NEON, imports through a C bridge (libc, JNI, GL), threads, then a real Unity Mono game.
+State (Dec 25): integer Thumb-2 and ARM code, memory, IT blocks, calls, switch tables, 64-bit maths, VFP floating
+point and NEON vectors: test 1 agrees 327 of 327 and test 2 375 of 375. Next: run it over a real Unity Mono game in CI
+to list what it lacks, imports through a C bridge (libc, JNI, GL), threads.
