@@ -320,6 +320,28 @@ static const struct { const char *name; a32_handler h; } libc[] = {
     {"time", h_time}, {"clock_gettime", h_clock_gettime}, {"gettimeofday", h_gettimeofday},
 };
 
+// ARM run-time ABI: 64-bit integer <-> floating point (softfp: doubles in r0:r1, floats in r0)
+static uint64_t A64(struct a32ctx *c) { return c->r[0] | (uint64_t)c->r[1] << 32; }
+static double AD(struct a32ctx *c) { uint64_t b = A64(c); double d; memcpy(&d, &b, 8); return d; }
+static float AF(struct a32ctx *c) { float f; memcpy(&f, &c->r[0], 4); return f; }
+static void RD(struct a32ctx *c, double d) { uint64_t b; memcpy(&b, &d, 8); c->r[0] = (uint32_t)b; c->r[1] = (uint32_t)(b >> 32); }
+static void RF(struct a32ctx *c, float f) { memcpy(&c->r[0], &f, 4); }
+static void h_l2d(struct a32ctx *c) { RD(c, (double)(int64_t)A64(c)); }
+static void h_ul2d(struct a32ctx *c) { RD(c, (double)A64(c)); }
+static void h_l2f(struct a32ctx *c) { RF(c, (float)(int64_t)A64(c)); }
+static void h_ul2f(struct a32ctx *c) { RF(c, (float)A64(c)); }
+static int64_t sat_d2l(double d) { return d != d ? 0 : d >= 9.2233720368547758e18 ? INT64_MAX : d <= -9.2233720368547758e18 ? INT64_MIN : (int64_t)d; }
+static uint64_t sat_d2ul(double d) { return d != d || d <= 0 ? 0 : d >= 1.8446744073709552e19 ? UINT64_MAX : (uint64_t)d; }
+static void h_d2lz(struct a32ctx *c) { RET64(sat_d2l(AD(c))); }
+static void h_d2ulz(struct a32ctx *c) { RET64(sat_d2ul(AD(c))); }
+static void h_f2lz(struct a32ctx *c) { RET64(sat_d2l(AF(c))); }
+static void h_f2ulz(struct a32ctx *c) { RET64(sat_d2ul(AF(c))); }
+static const struct { const char *name; a32_handler h; } rtabi[] = {
+    {"__aeabi_l2d", h_l2d}, {"__aeabi_ul2d", h_ul2d}, {"__aeabi_l2f", h_l2f}, {"__aeabi_ul2f", h_ul2f},
+    {"__aeabi_d2lz", h_d2lz}, {"__aeabi_d2ulz", h_d2ulz}, {"__aeabi_f2lz", h_f2lz}, {"__aeabi_f2ulz", h_f2ulz},
+};
+
 void a32_libc_bind(void) {
+    for (size_t i = 0; i < sizeof rtabi / sizeof *rtabi; i++) a32_bind(rtabi[i].name, rtabi[i].h);
     for (size_t i = 0; i < sizeof libc / sizeof *libc; i++) a32_bind(libc[i].name, libc[i].h);
 }
