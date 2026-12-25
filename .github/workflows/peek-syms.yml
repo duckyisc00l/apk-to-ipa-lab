@@ -1,0 +1,49 @@
+name: peek-syms
+# Lists what one native library inside a public APK exports and which of its strings match a pattern (llvm-nm and
+# strings only read the file; nothing from the APK runs). Saves the lists to the branch peek-syms-NAME. Used to check,
+# for example, whether a game engine's library carries a feature (Unity's Mono and its interpreter, Dec 25).
+on:
+  workflow_dispatch:
+    inputs:
+      name: { required: true, description: "short name, used for the branch" }
+      src: { required: true, description: "https link, or fdroid:/gh:/itch: source as in natives-batch" }
+      lib: { required: true, description: "regex of the library path inside the APK, e.g. lib/armeabi-v7a/libmono.*\\.so" }
+      grep: { default: "interp", description: "regex for the exported names and strings to keep" }
+permissions:
+  contents: write
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the APK
+        env: { S: "${{ inputs.src }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/in
+          case "$S" in
+            http*) U="$S" ;;
+            *) U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$S") ;;
+          esac
+          case "$U" in https://*) curl -sSfL --retry 3 -o /tmp/in/app.apk "$U" ;; *) echo "not https: $U"; exit 1 ;; esac
+      - name: List
+        env: { L: "${{ inputs.lib }}", G: "${{ inputs.grep }}" }
+        run: |
+          mkdir -p /tmp/o /tmp/x && cd /tmp/x
+          unzip -Z1 /tmp/in/app.apk | tee /tmp/o/files.txt | grep -E '\.so$' > /tmp/o/libs.txt || true
+          for f in $(grep -E "^($L)$" /tmp/o/libs.txt); do
+            unzip -qo /tmp/in/app.apk "$f"; b=$(basename "$f")
+            { echo "## $f ($(stat -c %s "$f") bytes)"; file "$f"; } >> /tmp/o/summary.md
+            (llvm-nm -D --defined-only "$f" 2>/dev/null || nm -D --defined-only "$f") > "/tmp/o/$b.exports.txt" || true
+            echo "exports: $(wc -l < "/tmp/o/$b.exports.txt"), matching: $(grep -cE "$G" "/tmp/o/$b.exports.txt")" >> /tmp/o/summary.md
+            grep -E "$G" "/tmp/o/$b.exports.txt" | head -200 > "/tmp/o/$b.exports-match.txt" || true
+            strings -n 6 "$f" | grep -E "$G" | sort -u | head -300 > "/tmp/o/$b.strings-match.txt" || true
+            echo "strings matching: $(wc -l < "/tmp/o/$b.strings-match.txt")" >> /tmp/o/summary.md
+          done
+          cat /tmp/o/summary.md
+      - name: Save
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ inputs.name }}" }
+        run: |
+          cd /tmp/o && git init -q && git checkout -q -b "peek-syms-$N" && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "peek-syms $N"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "peek-syms-$N"
