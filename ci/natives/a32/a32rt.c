@@ -155,6 +155,13 @@ int a32_lib_by_name(const char *path) {                    // by file name or so
     const char *b = strrchr(path, '/'); b = b ? b + 1 : path;
     for (uint32_t i = 0; i < a32_libs_n; i++)
         if (!strcmp(b, a32_libinfo[i].name) || !strcmp(b, a32_libinfo[i].soname)) return (int)i;
+    // a bare name, as Java's loadLibrary takes it: Unity's Mono loader asks for "monobdwgc-2.0" (Flappy Bird, Dec 25)
+    char t[300];
+    for (int form = 0; form < 2; form++) {
+        snprintf(t, sizeof t, form ? "%s.so" : "lib%s.so", b);
+        for (uint32_t i = 0; i < a32_libs_n; i++)
+            if (!strcmp(t, a32_libinfo[i].name) || !strcmp(t, a32_libinfo[i].soname)) return (int)i;
+    }
     return -1;
 }
 int a32_lib_of(uint32_t addr) {

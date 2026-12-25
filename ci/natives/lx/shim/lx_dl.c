@@ -62,6 +62,14 @@ static void *dlopen_(const char *name) {
     const char *c = strrchr(__lx_libs.lib[i]->name, '/'); c = c ? c + 1 : __lx_libs.lib[i]->name;
     if (!strcmp(b, c)) return __lx_libs.lib[i];
   }
+  // a bare name, as Java's loadLibrary takes it (Unity's Mono loader asks for "monobdwgc-2.0")
+  for (int form = 0; form < 2 && !strchr(b, '/'); form++) {
+    char t[300]; snprintf(t, sizeof t, form ? "%s.so" : "lib%s.so", b);
+    for (long i = 0; i < __lx_libs.n; i++) {
+      const char *c = strrchr(__lx_libs.lib[i]->name, '/'); c = c ? c + 1 : __lx_libs.lib[i]->name;
+      if (!strcmp(t, c)) return __lx_libs.lib[i];
+    }
+  }
   static const char *sys[] = { "libc.so", "libm.so", "libdl.so", "liblog.so", "libandroid.so", "libGLESv2.so", "libGLESv3.so",
                                "libEGL.so", "libOpenSLES.so", "libaaudio.so", "libvulkan.so", "libz.so", "libjnigraphics.so", "libstdc++.so",
                                "libnativewindow.so", "libmediandk.so", "libcamera2ndk.so", "libsync.so", "libGLESv1_CM.so" };
