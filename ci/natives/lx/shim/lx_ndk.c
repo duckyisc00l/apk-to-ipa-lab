@@ -157,6 +157,9 @@ __attribute__((constructor)) static void android_env(void) { setenv("ANDROID_ROO
 // folder; a path under /proc or /sys reads the copy there when there is one ----------
 static char lxfs[PATH_MAX];
 static pthread_once_t lxfs_once = PTHREAD_ONCE_INIT;
+// defined by ci/natives/a32/a32lx.c, linked in only for a 32-bit-only app: Unity's CPU check (and FMOD after it) wants
+// the 32-bit feature names (neon) there, which the a32 runtime's own path swap gives on Linux but not through this file
+extern const int a32_linked __attribute__((weak));
 static void put(const char *rel, const char *text) {
   char f[PATH_MAX]; snprintf(f, sizeof f, "%s%s", lxfs, rel);
   for (char *q = f + strlen(lxfs) + 1; (q = strchr(q, '/')); q++) { *q = 0; mkdir(f, 0755); *q = '/'; }
@@ -184,6 +187,12 @@ static void lxfs_init(void) {
     snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/topology/core_id", i); snprintf(v, sizeof v, "%d\n", i); put(d, v);
     snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/topology/physical_package_id", i); put(d, "0\n");
     snprintf(d, sizeof d, "/sys/devices/system/cpu/cpu%d/cpu_capacity", i); put(d, "1024\n");
+    if (&a32_linked) {   // a 32-bit app (ci/natives/a32 linked in): an arm64 kernel shows a 32-bit process ARMv7's names
+      snprintf(line, sizeof line, "processor\t: %d\nBogoMIPS\t: 38.40\nFeatures\t: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 "
+               "idiva idivt lpae evtstrm aes pmull sha1 sha2 crc32\nCPU implementer\t: 0x41\nCPU architecture: 7\nCPU variant\t: 0x0\n"
+               "CPU part\t: 0xd05\nCPU revision\t: 0\n\n", i);
+      strlcat(b, line, sizeof b); continue;
+    }
     snprintf(line, sizeof line, "processor\t: %d\nBogoMIPS\t: 48.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp "
              "asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb dcpodp flagm2 frint\n"
              "CPU implementer\t: 0x61\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0x022\nCPU revision\t: 0\n\n", i);

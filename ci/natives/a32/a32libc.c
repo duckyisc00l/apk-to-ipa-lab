@@ -299,9 +299,20 @@ static void h_android_log_write(struct a32ctx *c) {
 
 // ---------- time ----------
 static void h_time(struct a32ctx *c) { uint32_t t = (uint32_t)time(NULL); if (ARG(0)) *(uint32_t *)P(ARG(0)) = t; RET(t); }
+static clockid_t linux_clock(uint32_t c) {   // Linux's clock numbers: Apple's differ (its CLOCK_MONOTONIC is 6)
+    switch (c) {
+        case 0: case 5: case 8: case 11: return CLOCK_REALTIME;           // realtime, its coarse and alarm forms, TAI
+        case 2: return CLOCK_PROCESS_CPUTIME_ID;
+        case 3: return CLOCK_THREAD_CPUTIME_ID;
+        case 4: return CLOCK_MONOTONIC_RAW;
+        default: return CLOCK_MONOTONIC;                                  // monotonic, coarse, boottime, alarm
+    }
+}
 static void h_clock_gettime(struct a32ctx *c) {   // struct timespec on 32-bit ARM: two 32-bit fields
-    struct timespec ts; int r = clock_gettime((clockid_t)ARG(0), &ts);
-    uint32_t *o = (uint32_t *)P(ARG(1)); o[0] = (uint32_t)ts.tv_sec; o[1] = (uint32_t)ts.tv_nsec; RET(r);
+    // Mono stopped on CLOCK_MONOTONIC (1) in the Simulator: on Apple 1 is no clock at all (Flappy Bird, Dec 25)
+    struct timespec ts; int r = clock_gettime(linux_clock(ARG(0)), &ts);
+    if (r) { *(int32_t *)A32_G(c, c->tp + 2048) = 22; RET(0xFFFFFFFFu); return; }   // errno: A32_ERRNO_AT (a32sys.h)
+    uint32_t *o = (uint32_t *)P(ARG(1)); o[0] = (uint32_t)ts.tv_sec; o[1] = (uint32_t)ts.tv_nsec; RET(0);
 }
 static void h_gettimeofday(struct a32ctx *c) {
     struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts);

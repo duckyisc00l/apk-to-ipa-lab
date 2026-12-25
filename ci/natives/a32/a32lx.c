@@ -19,6 +19,7 @@ void a32j_preset(uint32_t k, uint32_t pc, const char *sig);
 extern uint32_t a32_javanat_n;                       // a32java.S (always made, perhaps with no rows)
 extern struct { const char *name, *sig; } a32_javanat[];
 
+const int a32_linked = 1;   // tells the 64-bit shim (lx_ndk.c) this is a 32-bit app: its /proc/cpuinfo shows ARMv7
 void a32_set_heap_limit(uint32_t hi);
 static uint8_t *reserve(void) {
     // the whole 32-bit space; an iPhone without extended addressing may refuse it, so smaller windows are tried
