@@ -25,6 +25,8 @@ static const struct { const char *name; void *fn; } natives[] = {
 };
 
 extern a32_handler a32_chandler_table[];
+void a32_sys_set_sF(uint32_t g) __attribute__((weak));
+uint32_t a32_malloc(struct a32ctx *c, uint32_t n);
 struct a32_dataimp { const char *name; uint64_t guest, size; };
 extern struct a32_dataimp a32_dataimports[];
 extern uint32_t a32_dataimports_n;
@@ -52,7 +54,27 @@ int a32_init(uint8_t *window) {
     // data the guest imports (variables of the C library): fixed values
     for (uint32_t i = 0; i < a32_dataimports_n; i++) {
         uint8_t *p = window + a32_dataimports[i].guest;
-        if (!strcmp(a32_dataimports[i].name, "__stack_chk_guard")) { uint32_t g = 0x5ADC0FEEu; memcpy(p, &g, 4); }
+        const char *nm = a32_dataimports[i].name; uint32_t ga = (uint32_t)a32_dataimports[i].guest;
+        if (!strcmp(nm, "__stack_chk_guard")) { uint32_t g = 0x5ADC0FEEu; memcpy(p, &g, 4); }
+        else if (!strcmp(nm, "__sF") && a32_sys_set_sF) a32_sys_set_sF(ga);              // stdin, stdout, stderr: 3 FILEs of 84 bytes
+        else if (!strcmp(nm, "environ")) {                              // char **environ: a small guest copy
+            struct a32ctx t = {0}; t.window = window;
+            static const char *keep[] = {"PATH=/system/bin", "ANDROID_DATA=/data", "ANDROID_ROOT=/system", "TMPDIR=/data/local/tmp"};
+            uint32_t arr = a32_malloc(&t, 4 * 5);
+            for (int k = 0; k < 4; k++) { uint32_t sg = a32_malloc(&t, (uint32_t)strlen(keep[k]) + 1); strcpy((char *)window + sg, keep[k]); ((uint32_t *)(window + arr))[k] = sg; }
+            ((uint32_t *)(window + arr))[4] = 0;
+            memcpy(p, &arr, 4);
+        } else if (!strcmp(nm, "sys_signame") || !strcmp(nm, "sys_siglist")) {   // 65 names, numbered as Linux's
+            static const char *n[] = {0, "HUP", "INT", "QUIT", "ILL", "TRAP", "ABRT", "BUS", "FPE", "KILL", "USR1", "SEGV", "USR2", "PIPE",
+                                      "ALRM", "TERM", "STKFLT", "CHLD", "CONT", "STOP", "TSTP", "TTIN", "TTOU", "URG", "XCPU", "XFSZ",
+                                      "VTALRM", "PROF", "WINCH", "IO", "PWR", "SYS"};
+            struct a32ctx t = {0}; t.window = window;
+            uint32_t cnt = (uint32_t)(a32_dataimports[i].size / 4); if (cnt > 65) cnt = 65;
+            for (uint32_t k = 0; k < cnt; k++) {
+                const char *s = k < sizeof n / sizeof *n && n[k] ? n[k] : "";
+                uint32_t sg = a32_malloc(&t, (uint32_t)strlen(s) + 1); strcpy((char *)window + sg, s); memcpy(p + 4 * k, &sg, 4);
+            }
+        }
     }
     return missing;
 }

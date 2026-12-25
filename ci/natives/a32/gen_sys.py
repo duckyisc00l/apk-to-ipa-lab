@@ -4,7 +4,9 @@ import os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 CT = {"i": "int32_t", "u": "uint32_t", "l": "long", "z": "size_t", "o": "int64_t", "q": "int64_t", "d": "double",
       "f": "float", "p": "void *", "m": "unsigned", "v": "void", "P": "void *", "A": "void *"}
-out = ["// made by gen_sys.py from a32sys.txt: do not edit", "#include <errno.h>", "#include <math.h>",
+out = ["// made by gen_sys.py from a32sys.txt: do not edit", "#define _GNU_SOURCE", "#include <errno.h>",
+       "#include <arpa/inet.h>", "#include <fnmatch.h>", "#include <net/if.h>",
+       "#ifdef __linux__", "#include <sys/epoll.h>", "#endif", "#include <math.h>",
        "#include <stdint.h>", "#include <stdio.h>", "#include <stdlib.h>", "#include <string.h>", "#include <ctype.h>", "#include <wctype.h>",
        "#include <wchar.h>", "#include <fcntl.h>", "#include <unistd.h>", "#include <poll.h>", "#include <sched.h>",
        "#include <signal.h>", "#include <sys/file.h>", "#include <sys/ioctl.h>", "#include <sys/resource.h>",

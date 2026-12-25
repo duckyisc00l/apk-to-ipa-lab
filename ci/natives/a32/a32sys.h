@@ -23,6 +23,16 @@ static inline void a32_errno_out(struct a32ctx *c) { *(int32_t *)A32_G(c, c->tp 
 #else
 static inline void a32_errno_out(struct a32ctx *c) { *(int32_t *)A32_G(c, c->tp + A32_ERRNO_AT) = errno; }
 #endif
+// after a call straight to the host's own function: its errno, as Android's number
+#ifdef A32_WITH_LX
+int lx_errno_from_darwin(int e);
+static inline void a32_errno_host(struct a32ctx *c) { *(int32_t *)A32_G(c, c->tp + A32_ERRNO_AT) = lx_errno_from_darwin(errno); }
+const char *lx_path(const char *p, char *buf, size_t n);  // an Android path (/data/..., /sdcard/...) as the app's own on iOS
+#define A32_PATH(c, g, buf) lx_path((const char *)A32_G(c, g), buf, sizeof buf)
+#else
+static inline void a32_errno_host(struct a32ctx *c) { *(int32_t *)A32_G(c, c->tp + A32_ERRNO_AT) = errno; }
+#define A32_PATH(c, g, buf) ((void)(buf), (const char *)A32_G(c, g))
+#endif
 static inline uint32_t a32_guest_ptr(struct a32ctx *c, void *p) {   // a host pointer the guest may hold (or 0)
     uint8_t *q = p;
     return (q >= c->window && q < c->window + 0x100000000ull) ? (uint32_t)(q - c->window) : 0;

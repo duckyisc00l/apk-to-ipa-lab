@@ -1,0 +1,70 @@
+// a32 test set 10 (guest side): the rest of the C library: sscanf, vasprintf, zlib round trip, crc32,
+// UTF-8 conversion, memmem/memrchr, modf/sincos, readv/writev through a pipe, getaddrinfo on a number, statvfs.
+typedef unsigned u32; typedef __builtin_va_list va_list;
+int sscanf(const char *, const char *, ...); int vasprintf(char **, const char *, va_list); void free(void *);
+int strcmp(const char *, const char *); unsigned strlen(const char *); void *memset(void *, int, unsigned);
+void *memmem(const void *, unsigned, const void *, unsigned); void *memrchr(const void *, int, unsigned);
+double modf(double, double *); void sincos(double, double *, double *);
+unsigned long crc32(unsigned long, const unsigned char *, unsigned);
+typedef struct { const unsigned char *next_in; u32 avail_in; u32 total_in; unsigned char *next_out; u32 avail_out; u32 total_out;
+                 const char *msg; void *state; void *za, *zf, *op; int data_type; u32 adler, reserved; } z_stream;
+int deflateInit2_(z_stream *, int, int, int, int, int, const char *, int); int deflate(z_stream *, int); int deflateEnd(z_stream *);
+int inflateInit2_(z_stream *, int, const char *, int); int inflate(z_stream *, int); int inflateEnd(z_stream *);
+unsigned mbrtowc(int *, const char *, unsigned, void *); unsigned wcrtomb(char *, int, void *);
+struct iovec { void *base; u32 len; }; int pipe(int *); int writev(int, const struct iovec *, int); int readv(int, const struct iovec *, int);
+int close(int);
+struct addrinfo { int flags, family, socktype, protocol; u32 addrlen; char *canon; unsigned char *addr; struct addrinfo *next; };
+int getaddrinfo(const char *, const char *, const struct addrinfo *, struct addrinfo **); void freeaddrinfo(struct addrinfo *);
+int statvfs(const char *, void *);
+
+int scans(void) {                                   // 10 numbers and strings read from one line
+    int a, n; unsigned x; long long ll; float f; double d; char w[16], s[16]; short h;
+    int got = sscanf("42 0x1f -9000000000 2.5 -1e3 hello [ab]c 7 12", "%d %x %lld %f %lf %15s [%[a-z]]%*c %hd%n", &a, &x, &ll, &f, &d, w, s, &h, &n);
+    return got * 1000000 + (a == 42) * 100000 + (x == 31) * 10000 + (ll == -9000000000LL) * 1000 + (f == 2.5f) * 100
+         + (d == -1000.0) * 10 + (!strcmp(w, "hello") && !strcmp(s, "ab") && h == 7 && n == 42);
+}
+static int va(char **o, const char *f, ...) { va_list v; __builtin_va_start(v, f); int r = vasprintf(o, f, v); __builtin_va_end(v); return r; }
+int prints(void) { char *o; int n = va(&o, "%s-%d-%lld", "x", 5, 123456789012LL); int ok = n == 16 && !strcmp(o, "x-5-123456789012"); free(o); return ok; }
+static unsigned char src[4000], packed[4000], back[4000];
+int zips(void) {
+    for (int i = 0; i < 4000; i++) src[i] = (unsigned char)("abcabcabdd"[i % 10] + i / 400);
+    z_stream z; memset(&z, 0, sizeof z);
+    if (deflateInit2_(&z, 6, 8, 15, 8, 0, "1.2.13", sizeof z)) return -1;
+    z.next_in = src; z.avail_in = 4000; z.next_out = packed; z.avail_out = 4000;
+    if (deflate(&z, 4) != 1) return -2;
+    u32 plen = z.total_out; deflateEnd(&z);
+    memset(&z, 0, sizeof z);
+    if (inflateInit2_(&z, 15, "1.2.13", sizeof z)) return -3;
+    z.next_in = packed; z.avail_in = plen; z.next_out = back; z.avail_out = 4000;
+    if (inflate(&z, 4) != 1) return -4;
+    u32 n = z.total_out; inflateEnd(&z);
+    for (int i = 0; i < 4000; i++) if (back[i] != src[i]) return -5;
+    return (n == 4000) + (plen < 400) * 10 + (crc32(0, (const unsigned char *)"hello", 5) == 0x3610a686) * 100;
+}
+int utf8(void) {
+    int wc; unsigned k = mbrtowc(&wc, "\xe2\x82\xac!", 4, 0);
+    char b[4]; unsigned m = wcrtomb(b, 0x1F600, 0);
+    return (k == 3 && wc == 0x20AC) + (m == 4 && (unsigned char)b[0] == 0xF0 && (unsigned char)b[3] == 0x80) * 10;
+}
+int strs(void) {
+    const char *h = "find the needle in the haystack";
+    const char *p = memmem(h, strlen(h), "needle", 6), *q = memrchr(h, 'e', strlen(h));
+    double ip, s, c; double fr = modf(3.75, &ip); sincos(0.0, &s, &c);
+    return (p == h + 9) + (q == h + 21) * 10 + (fr == 0.75 && ip == 3.0) * 100 + (s == 0.0 && c == 1.0) * 1000;
+}
+int vecs(void) {
+    int fd[2]; if (pipe(fd)) return -1;
+    char a[] = "hello ", b[] = "world", r1[4], r2[8];
+    struct iovec w[2] = {{a, 6}, {b, 5}}, r[2] = {{r1, 4}, {r2, 7}};
+    int n = writev(fd[1], w, 2); int m = readv(fd[0], r, 2);
+    close(fd[0]); close(fd[1]);
+    return n * 100 + m + (r1[0] == 'h' && r2[0] == 'o' && r2[6] == 'd') * 10000;
+}
+int names(void) {
+    struct addrinfo hints, *res; memset(&hints, 0, sizeof hints); hints.flags = 4; hints.family = 2; hints.socktype = 1;   // numeric host
+    if (getaddrinfo("127.0.0.1", "80", &hints, &res)) return -1;
+    int ok = res->family == 2 && res->addrlen == 16 && res->addr[0] == 2 && res->addr[2] == 0 && res->addr[3] == 80 && res->addr[4] == 127;
+    freeaddrinfo(res);
+    unsigned char v[96]; int r = statvfs("/", v);
+    return ok + (r == 0 && (v[0] | v[1] << 8) != 0) * 10;
+}

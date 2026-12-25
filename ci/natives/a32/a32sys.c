@@ -1,5 +1,12 @@
 // made by gen_sys.py from a32sys.txt: do not edit
+#define _GNU_SOURCE
 #include <errno.h>
+#include <arpa/inet.h>
+#include <fnmatch.h>
+#include <net/if.h>
+#ifdef __linux__
+#include <sys/epoll.h>
+#endif
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -1320,6 +1327,459 @@ static void s_socketpair(struct a32ctx *c) {
     c->r[0] = (uint32_t)H_socketpair(a0, a1, a2, a3);
     a32_errno_out(c);
 }
+#ifdef A32_WITH_LX
+int lxs_bind(int fd, const void *a, uint32_t n);
+#define H_bind lxs_bind
+#else
+#define H_bind bind
+#endif
+static void s_bind(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    uint32_t a2 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_bind(a0, a1, a2);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_connect(int fd, const void *a, uint32_t n);
+#define H_connect lxs_connect
+#else
+#define H_connect connect
+#endif
+static void s_connect(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    uint32_t a2 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_connect(a0, a1, a2);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_accept(int fd, void *a, uint32_t *n);
+#define H_accept lxs_accept
+#else
+#define H_accept accept
+#endif
+static void s_accept(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    c->r[0] = (uint32_t)H_accept(a0, a1, a2);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_getsockname(int fd, void *a, uint32_t *n);
+#define H_getsockname lxs_getsockname
+#else
+#define H_getsockname getsockname
+#endif
+static void s_getsockname(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    c->r[0] = (uint32_t)H_getsockname(a0, a1, a2);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_getpeername(int fd, void *a, uint32_t *n);
+#define H_getpeername lxs_getpeername
+#else
+#define H_getpeername getpeername
+#endif
+static void s_getpeername(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    c->r[0] = (uint32_t)H_getpeername(a0, a1, a2);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_getsockopt(int fd, int lv, int nm, void *v, uint32_t *n);
+#define H_getsockopt lxs_getsockopt
+#else
+#define H_getsockopt getsockopt
+#endif
+static void s_getsockopt(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    int32_t a1 = (int32_t)a32cur_w(&k);
+    int32_t a2 = (int32_t)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    c->r[0] = (uint32_t)H_getsockopt(a0, a1, a2, a3, a4);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_setsockopt(int fd, int lv, int nm, const void *v, uint32_t n);
+#define H_setsockopt lxs_setsockopt
+#else
+#define H_setsockopt setsockopt
+#endif
+static void s_setsockopt(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    int32_t a1 = (int32_t)a32cur_w(&k);
+    int32_t a2 = (int32_t)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    uint32_t a4 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_setsockopt(a0, a1, a2, a3, a4);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+ssize_t lxs_recvfrom(int fd, void *b, size_t n, int f, void *a, uint32_t *an);
+#define H_recvfrom lxs_recvfrom
+#else
+#define H_recvfrom recvfrom
+#endif
+static void s_recvfrom(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    size_t a2 = (size_t)a32cur_w(&k);
+    int32_t a3 = (int32_t)a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    uint32_t g5 = a32cur_w(&k); void *a5 = g5 ? A32_G(c, g5) : NULL;
+    c->r[0] = (uint32_t)H_recvfrom(a0, a1, a2, a3, a4, a5);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+ssize_t lxs_sendto(int fd, const void *b, size_t n, int f, const void *a, uint32_t an);
+#define H_sendto lxs_sendto
+#else
+#define H_sendto sendto
+#endif
+static void s_sendto(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    size_t a2 = (size_t)a32cur_w(&k);
+    int32_t a3 = (int32_t)a32cur_w(&k);
+    uint32_t g4 = a32cur_w(&k); void *a4 = g4 ? A32_G(c, g4) : NULL;
+    uint32_t a5 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_sendto(a0, a1, a2, a3, a4, a5);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_inet_pton(int af, const char *s, void *d);
+#define H_inet_pton lxs_inet_pton
+#else
+#define H_inet_pton inet_pton
+#endif
+static void s_inet_pton(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    c->r[0] = (uint32_t)H_inet_pton(a0, a1, a2);
+    a32_errno_out(c);
+}
+#define H_inet_addr inet_addr
+static void s_inet_addr(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    c->r[0] = (uint32_t)H_inet_addr(a0);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_pipe2(int *p, int fl);
+#define H_pipe2 lxs_pipe2
+#else
+#define H_pipe2 pipe2
+#endif
+static void s_pipe2(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    int32_t a1 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_pipe2(a0, a1);
+    a32_errno_out(c);
+}
+#define H_mknod mknod
+static void s_mknod(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    unsigned a1 = (unsigned)a32cur_w(&k);
+    int64_t a2 = (int64_t)a32cur_q(&k);
+    c->r[0] = (uint32_t)H_mknod(a0, a1, a2);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_epoll_create(int size);
+#define H_epoll_create lxs_epoll_create
+#else
+#define H_epoll_create epoll_create
+#endif
+static void s_epoll_create(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_epoll_create(a0);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_epoll_ctl(int epfd, int op, int fd, void *ev);
+#define H_epoll_ctl lxs_epoll_ctl
+#else
+#define H_epoll_ctl epoll_ctl
+#endif
+static void s_epoll_ctl(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    int32_t a1 = (int32_t)a32cur_w(&k);
+    int32_t a2 = (int32_t)a32cur_w(&k);
+    uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    c->r[0] = (uint32_t)H_epoll_ctl(a0, a1, a2, a3);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_epoll_wait(int epfd, void *out, int max, int ms);
+#define H_epoll_wait lxs_epoll_wait
+#else
+#define H_epoll_wait epoll_wait
+#endif
+static void s_epoll_wait(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    int32_t a2 = (int32_t)a32cur_w(&k);
+    int32_t a3 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_epoll_wait(a0, a1, a2, a3);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+int lxs_fnmatch(const char *p, const char *s, int f);
+#define H_fnmatch lxs_fnmatch
+#else
+#define H_fnmatch fnmatch
+#endif
+static void s_fnmatch(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    int32_t a2 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_fnmatch(a0, a1, a2);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+long lxs_pathconf(const char *p, int n);
+#define H_pathconf lxs_pathconf
+#else
+#define H_pathconf pathconf
+#endif
+static void s_pathconf(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    int32_t a1 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)(int64_t)H_pathconf(a0, a1);
+    a32_errno_out(c);
+}
+#ifdef A32_WITH_LX
+long lxs_fpathconf(int fd, int n);
+#define H_fpathconf lxs_fpathconf
+#else
+#define H_fpathconf fpathconf
+#endif
+static void s_fpathconf(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    int32_t a1 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)(int64_t)H_fpathconf(a0, a1);
+    a32_errno_out(c);
+}
+#define H_if_nametoindex if_nametoindex
+static void s_if_nametoindex(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    c->r[0] = (uint32_t)H_if_nametoindex(a0);
+    a32_errno_out(c);
+}
+#define H_lrand48 lrand48
+static void s_lrand48(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    c->r[0] = (uint32_t)(int64_t)H_lrand48();
+    a32_errno_out(c);
+}
+#define H_srand48 srand48
+static void s_srand48(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    long a0 = (long)(int32_t)a32cur_w(&k);
+    H_srand48(a0);
+    a32_errno_out(c);
+}
+#define H_isblank isblank
+static void s_isblank(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_isblank(a0);
+    a32_errno_out(c);
+}
+#define H_toupper toupper
+static void s_toupper(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_toupper(a0);
+    a32_errno_out(c);
+}
+#define H_towlower towlower
+static void s_towlower(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_towlower(a0);
+    a32_errno_out(c);
+}
+#define H_towupper towupper
+static void s_towupper(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_towupper(a0);
+    a32_errno_out(c);
+}
+#define H_iswalpha iswalpha
+static void s_iswalpha(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswalpha(a0);
+    a32_errno_out(c);
+}
+#define H_iswcntrl iswcntrl
+static void s_iswcntrl(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswcntrl(a0);
+    a32_errno_out(c);
+}
+#define H_iswdigit iswdigit
+static void s_iswdigit(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswdigit(a0);
+    a32_errno_out(c);
+}
+#define H_iswprint iswprint
+static void s_iswprint(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswprint(a0);
+    a32_errno_out(c);
+}
+#define H_iswpunct iswpunct
+static void s_iswpunct(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswpunct(a0);
+    a32_errno_out(c);
+}
+#define H_iswspace iswspace
+static void s_iswspace(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswspace(a0);
+    a32_errno_out(c);
+}
+#define H_iswupper iswupper
+static void s_iswupper(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswupper(a0);
+    a32_errno_out(c);
+}
+#define H_iswxdigit iswxdigit
+static void s_iswxdigit(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_iswxdigit(a0);
+    a32_errno_out(c);
+}
+#define H_wctob wctob
+static void s_wctob(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t a0 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_wctob(a0);
+    a32_errno_out(c);
+}
+#define H_btowc btowc
+static void s_btowc(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_btowc(a0);
+    a32_errno_out(c);
+}
+#define H_putchar putchar
+static void s_putchar(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_putchar(a0);
+    a32_errno_out(c);
+}
+#define H_rand rand
+static void s_rand(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    c->r[0] = (uint32_t)H_rand();
+    a32_errno_out(c);
+}
+#define H_fchown fchown
+static void s_fchown(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int32_t a0 = (int32_t)a32cur_w(&k);
+    uint32_t a1 = (uint32_t)a32cur_w(&k);
+    uint32_t a2 = (uint32_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_fchown(a0, a1, a2);
+    a32_errno_out(c);
+}
+#define H_strcoll strcoll
+static void s_strcoll(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    c->r[0] = (uint32_t)H_strcoll(a0, a1);
+    a32_errno_out(c);
+}
+#define H_strxfrm strxfrm
+static void s_strxfrm(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    size_t a2 = (size_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)(int64_t)H_strxfrm(a0, a1, a2);
+    a32_errno_out(c);
+}
+#define H_wcscoll wcscoll
+static void s_wcscoll(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    c->r[0] = (uint32_t)H_wcscoll(a0, a1);
+    a32_errno_out(c);
+}
+#define H_wcsxfrm wcsxfrm
+static void s_wcsxfrm(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    size_t a2 = (size_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)(int64_t)H_wcsxfrm(a0, a1, a2);
+    a32_errno_out(c);
+}
+#define H_wmemcmp wmemcmp
+static void s_wmemcmp(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
+    size_t a2 = (size_t)a32cur_w(&k);
+    c->r[0] = (uint32_t)H_wmemcmp(a0, a1, a2);
+    a32_errno_out(c);
+}
+#define H_wmemchr wmemchr
+static void s_wmemchr(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
+    uint32_t a1 = (uint32_t)a32cur_w(&k);
+    size_t a2 = (size_t)a32cur_w(&k);
+    c->r[0] = H_wmemchr(a0, a1, a2) ? g0 : 0;
+    a32_errno_out(c);
+}
 void a32_sys_gen_bind(void) {
     static const struct { const char *n; a32_handler h; } t[] = {
         {"acos", s_acos},
@@ -1466,6 +1926,51 @@ void a32_sys_gen_bind(void) {
         {"send", s_send},
         {"recv", s_recv},
         {"socketpair", s_socketpair},
+        {"bind", s_bind},
+        {"connect", s_connect},
+        {"accept", s_accept},
+        {"getsockname", s_getsockname},
+        {"getpeername", s_getpeername},
+        {"getsockopt", s_getsockopt},
+        {"setsockopt", s_setsockopt},
+        {"recvfrom", s_recvfrom},
+        {"sendto", s_sendto},
+        {"inet_pton", s_inet_pton},
+        {"inet_addr", s_inet_addr},
+        {"pipe2", s_pipe2},
+        {"mknod", s_mknod},
+        {"epoll_create", s_epoll_create},
+        {"epoll_ctl", s_epoll_ctl},
+        {"epoll_wait", s_epoll_wait},
+        {"fnmatch", s_fnmatch},
+        {"pathconf", s_pathconf},
+        {"fpathconf", s_fpathconf},
+        {"if_nametoindex", s_if_nametoindex},
+        {"lrand48", s_lrand48},
+        {"srand48", s_srand48},
+        {"isblank", s_isblank},
+        {"toupper", s_toupper},
+        {"towlower", s_towlower},
+        {"towupper", s_towupper},
+        {"iswalpha", s_iswalpha},
+        {"iswcntrl", s_iswcntrl},
+        {"iswdigit", s_iswdigit},
+        {"iswprint", s_iswprint},
+        {"iswpunct", s_iswpunct},
+        {"iswspace", s_iswspace},
+        {"iswupper", s_iswupper},
+        {"iswxdigit", s_iswxdigit},
+        {"wctob", s_wctob},
+        {"btowc", s_btowc},
+        {"putchar", s_putchar},
+        {"rand", s_rand},
+        {"fchown", s_fchown},
+        {"strcoll", s_strcoll},
+        {"strxfrm", s_strxfrm},
+        {"wcscoll", s_wcscoll},
+        {"wcsxfrm", s_wcsxfrm},
+        {"wmemcmp", s_wmemcmp},
+        {"wmemchr", s_wmemchr},
     };
     for (size_t i = 0; i < sizeof t / sizeof *t; i++) a32_bind(t[i].n, t[i].h);
 }

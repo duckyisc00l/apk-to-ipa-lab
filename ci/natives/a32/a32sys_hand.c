@@ -414,6 +414,7 @@ static FILE *FP(struct a32ctx *c, uint32_t g) {
     (void)c;
     return f;
 }
+FILE *a32_file(struct a32ctx *c, uint32_t g) { return FP(c, g); }
 static uint32_t new_handle(struct a32ctx *c, FILE *f) {
     if (!f) return 0;
     uint32_t g = a32_malloc(c, 16); memset(G(g), 0, 16);
