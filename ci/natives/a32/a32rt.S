@@ -59,6 +59,10 @@ a32_exit:
     ldp x29, x30, [sp], #160
     ret
 
+// from here to a32_rt_live_hi the guest's registers are in host w0-w14 (the host_sig rule in a32sys_hand.c), but
+// for the windows a32_cwN_lo..hi after a call into C, where the context holds them
+.globl SYM(a32_rt_live_lo)
+SYM(a32_rt_live_lo):
 // w16 = guest address to continue at. Keeps the flags (a conditional return still needs none, but a guest may
 // branch through a pointer between a compare and its use).
 .globl SYM(a32_dispatch)
@@ -145,6 +149,8 @@ a32_not_found:
     mov w1, w26
     mov x0, x27
     bl SYM(a32_interp)
+.globl SYM(a32_cw2_lo)
+SYM(a32_cw2_lo):
     mov w16, w0
     add x17, x27, #208
     ld1 {v0.16b, v1.16b, v2.16b, v3.16b}, [x17], #64
@@ -161,6 +167,8 @@ a32_not_found:
     ldp w10, w11, [x27, #104]
     ldp w12, w13, [x27, #112]
     ldr w14, [x27, #120]
+.globl SYM(a32_cw2_hi)
+SYM(a32_cw2_hi):
     b a32_dispatch
 
 .globl a32_svc_entry
@@ -181,6 +189,8 @@ a32_svc_entry:
     mov w1, w16
     mov x0, x27
     bl SYM(a32_svc)
+.globl SYM(a32_cw3_lo)
+SYM(a32_cw3_lo):
     mov w16, w0
     ldr x15, [x27, #128]
     msr nzcv, x15
@@ -192,6 +202,8 @@ a32_svc_entry:
     ldp w10, w11, [x27, #104]
     ldp w12, w13, [x27, #112]
     ldr w14, [x27, #120]
+.globl SYM(a32_cw3_hi)
+SYM(a32_cw3_hi):
     b a32_dispatch
 
 .globl a32_probe_entry
@@ -217,6 +229,8 @@ a32_probe_entry:
     mov w1, w17
     mov x0, x27
     bl SYM(a32_probe)
+.globl SYM(a32_cw4_lo)
+SYM(a32_cw4_lo):
     add x15, x27, #208
     ld1 {v0.2d, v1.2d, v2.2d, v3.2d}, [x15], #64
     ld1 {v4.2d, v5.2d, v6.2d, v7.2d}, [x15], #64
@@ -232,6 +246,8 @@ a32_probe_entry:
     ldp w10, w11, [x27, #104]
     ldp w12, w13, [x27, #112]
     ldr w14, [x27, #120]
+.globl SYM(a32_cw4_hi)
+SYM(a32_cw4_hi):
     ldr x15, [x27, #40]
     ldr x30, [x27, #32]
     ret
@@ -284,6 +300,8 @@ a32_try_c:            // a C handler for this import: save the guest's registers
     stp q6, q7, [x27, #176]
     mov x0, x27
     blr x17
+.globl SYM(a32_cw1_lo)
+SYM(a32_cw1_lo):
     ldp q4, q5, [x27, #144]
     ldp q6, q7, [x27, #176]
     ldr x15, [x27, #128]
@@ -296,6 +314,8 @@ a32_try_c:            // a C handler for this import: save the guest's registers
     ldp w10, w11, [x27, #104]
     ldp w12, w13, [x27, #112]
     ldr w14, [x27, #120]
+.globl SYM(a32_cw1_hi)
+SYM(a32_cw1_hi):
     mov w16, w14
     b a32_dispatch
 a32_no_thunk:
@@ -483,6 +503,9 @@ SYM(a32_rt_aeabi_memclr):
 a32_rt_aeabi_memclr:  // (dst, n)
     mov w2, #0
     b a32_rt_aeabi_memset
+
+.globl SYM(a32_rt_live_hi)
+SYM(a32_rt_live_hi):
 
 .data
 .p2align 3

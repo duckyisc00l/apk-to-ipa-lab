@@ -637,7 +637,8 @@ static void run_guest_handler(struct a32ctx *c, uint32_t id, int s, const uint32
     sig_blocked[id] |= (uint64_t)mask | ((fl & 0x40000000u) ? 0 : 1ull << (s - 1));   // unless SA_NODEFER
     const uint32_t *R = gr ? gr : c->r;
     uint32_t keep_sp = c->sp, sp0 = gr ? gr[13] : (c->r[13] && c->r[13] < c->sp ? c->r[13] : c->sp);
-    uint32_t f = (sp0 - 64 - 128 - 1024) & ~15u;                  // siginfo (128 bytes), then the ucontext
+    uint32_t f = (sp0 - 512 - 128 - 1024) & ~15u;                 // siginfo (128 bytes), then the ucontext, well below
+                                                                  // what a translated push may store before moving sp
     uint8_t *si = A32_G(c, f), *uc = si + 128;
     memset(si, 0, 128 + 1024);
     ((int32_t *)si)[0] = s; ((int32_t *)si)[2] = -6; ((int32_t *)si)[3] = (int32_t)getpid();   // SI_TKILL
@@ -662,6 +663,18 @@ static void deliver_pending(struct a32ctx *c, uint32_t id, const uint32_t *gr, u
         run_guest_handler(c, id, s, gr, gpc);
     }
 }
+// a32rt.S's code where the guest's registers are in host w0-w14 (from the dispatcher to its end), less the windows after
+// a call into C where only the context holds them: a GC signal that landed in the dispatcher took the context's sp,
+// left there by the last call into C and often far above the guest's frames now, and the handler's frame went over
+// them (Flappy Bird's Simulator runs: a bus error writing through a pointer read back as 0 from libunity's stack)
+extern char a32_rt_live_lo[], a32_rt_live_hi[], a32_cw1_lo[], a32_cw1_hi[], a32_cw2_lo[], a32_cw2_hi[], a32_cw3_lo[], a32_cw3_hi[],
+            a32_cw4_lo[], a32_cw4_hi[];
+static int rt_live(uintptr_t p) {
+    if (p < (uintptr_t)a32_rt_live_lo || p >= (uintptr_t)a32_rt_live_hi) return 0;
+    if ((p >= (uintptr_t)a32_cw1_lo && p < (uintptr_t)a32_cw1_hi) || (p >= (uintptr_t)a32_cw2_lo && p < (uintptr_t)a32_cw2_hi) ||
+        (p >= (uintptr_t)a32_cw3_lo && p < (uintptr_t)a32_cw3_hi) || (p >= (uintptr_t)a32_cw4_lo && p < (uintptr_t)a32_cw4_hi)) return 0;
+    return 1;
+}
 static void host_sig(int hs, siginfo_t *si, void *ucv) {
     (void)hs; (void)si;
     uint32_t id = my_tid; struct a32ctx *c = a32_thread_ctx_if_any();
@@ -679,9 +692,17 @@ static void host_sig(int hs, siginfo_t *si, void *ucv) {
         for (int k = 0; k < 15; k++) gr[k] = (uint32_t)regs[k];
         deliver_pending(c, id, gr, a32_guest_of_host(pc));
     } else if (where == 1) {                                      // in host code called from guest code
-        uint32_t gpc;                                              // the interpreter (run-time code): its own registers
-        if (a32_interp_state(gr, &gpc)) deliver_pending(c, id, gr, gpc);
-        else deliver_pending(c, id, NULL, c->r[14]);
+        uint32_t gpc;
+        if (rt_live((uintptr_t)pc)) {                              // the dispatcher or a run-time helper (a32rt.S): the
+            for (int k = 0; k < 15; k++) gr[k] = (uint32_t)regs[k];   // guest's registers are the host's, and the
+            deliver_pending(c, id, gr, gr[14]);                    // context's copy can be from long ago
+        } else if (a32_interp_state(gr, &gpc)) deliver_pending(c, id, gr, gpc);   // the interpreter: its own registers
+        else {                                                     // C code: the context's copy, as the call left it;
+            memcpy(gr, c->r, sizeof gr);                           // its sp is also kept no higher than the host's w13
+            uint32_t w13 = (uint32_t)regs[13];                     // where that lies in this thread's guest stack
+            if (c->stack_size && w13 >= c->stack_lo && w13 - c->stack_lo < c->stack_size && w13 < gr[13]) gr[13] = w13;
+            deliver_pending(c, id, gr, c->r[14]);
+        }
     }
     errno = e;
 }

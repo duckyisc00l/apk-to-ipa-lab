@@ -121,6 +121,28 @@ int sigs(void) {
     pthread_kill(t, 31); pthread_join(t, &r2);
     return (got30 >= 1) * 10000 + sp_ok * 1000 + si_ok * 100 + (got31 == 1) * 10 + (r2 == (void *)1);
 }
+// signals that land in the dispatcher (every return and pointer call goes through it): the handler's frame must go
+// below the guest's frames now, not below the sp the last call into C left in the context
+static volatile int dstop, dready, dgot;
+static void ond(int s, void *info, void *uc) { (void)s; (void)info; (void)uc; volatile char big[1024]; for (int k = 0; k < 1024; k++) big[k] = 0x66; dgot++; }
+static int __attribute__((noinline)) leaf(int x) { return x * 3 + 1; }
+static int (*volatile leafp)(int) = leaf;
+static int __attribute__((noinline)) deep(void) {   // a 2 KB frame of canaries, kept while it calls through a pointer
+    volatile unsigned can[512]; for (int k = 0; k < 512; k++) can[k] = 0xC0DE0000u + k;
+    int acc = 0; while (!dstop) for (int k = 0; k < 1000; k++) acc += leafp(k);
+    int bad = 0; for (int k = 0; k < 512; k++) bad += can[k] != 0xC0DE0000u + k;
+    return bad + (acc & 0);
+}
+static void *dthread(void *a) { (void)a; sched_yield(); dready = 1; return (void *)(long)deep(); }   // C called from up here
+int dispatch_sigs(void) {
+    struct sigact a = { ond, 0, 4, 0 }; sigaction(29, &a, 0);
+    pthread_t t; void *r = 0;
+    pthread_create(&t, 0, dthread, 0); while (!dready) sched_yield();
+    for (int k = 0; k < 400; k++) { pthread_kill(t, 29); for (volatile int j = 0; j < 20000; j++) ; }
+    dstop = 1; pthread_join(t, &r);
+    return (dgot > 0) * 1000 + (int)(long)r;   // 1000: signals ran, and no canary changed
+}
 #else
 int sigs(void) { return 11111; }
+int dispatch_sigs(void) { return 1000; }
 #endif
