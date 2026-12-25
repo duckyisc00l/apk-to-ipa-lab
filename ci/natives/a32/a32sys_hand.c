@@ -640,10 +640,51 @@ static void h_property_get(struct a32ctx *c) {
 }
 static void h_property_find(struct a32ctx *c) { RET(0); }
 static void h_prctl(struct a32ctx *c) { RET(0); }
-static void h_syscall(struct a32ctx *c) {                         // the few Unity and Mono make directly
+// futex (ARM's 240) on guest words. The timeout is the guest's 32-bit timespec; for the requeue and wake-op forms the
+// fourth argument is a count, not a pointer. Unity's job threads wait on it: answering 0 at once (as before Dec 25) left
+// three of Flappy Bird's threads spinning and its main thread never drew
+#ifdef A32_WITH_LX
+long lxs_syscall(long n, long a, long b, long c, long d, long e, long f);
+#else
+#include <sys/syscall.h>
+#endif
+static void a32_futex(struct a32ctx *c) {
+    uint32_t ua = ARG(1), op = ARG(2), val = ARG(3), t = ARG(4), ua2 = ARG(5), val3 = ARG(6);
+    int cmd = (int)(op & 127);
+    struct timespec ts, *tp = NULL;
+    long four = (long)t;
+    if ((cmd == 0 || cmd == 9) && t) {
+        int32_t *g = G(t); ts.tv_sec = g[0]; ts.tv_nsec = g[1]; tp = &ts; four = (long)(intptr_t)tp;
+    } else if (cmd == 0 || cmd == 9) four = 0;
+    long r;
+#ifdef A32_WITH_LX
+    r = lxs_syscall(98, (long)(intptr_t)G(ua), (long)op, (long)(int32_t)val, four, ua2 ? (long)(intptr_t)G(ua2) : 0, (long)(int32_t)val3);
+#else
+    r = syscall(SYS_futex, G(ua), (int)op, (int)val, (void *)four, ua2 ? G(ua2) : NULL, (int)val3);
+#endif
+    if (r < 0) a32_errno_out(c);
+    RET((uint32_t)r);
+}
+static void h_syscall(struct a32ctx *c) {                         // the few Unity and Mono make directly (ARM numbers)
     switch (ARG(0)) {
         case 224: RET(self_id() + 1000); return;                   // gettid
-        case 240: RET(0); return;                                  // futex: callers fall back
+        case 240: a32_futex(c); return;                            // futex
+        case 158: sched_yield(); RET(0); return;                   // sched_yield
+        case 20: RET((uint32_t)getpid()); return;                  // getpid
+        case 241: RET(0); return;                                  // sched_setaffinity: the host picks cores
+        case 242: {                                                // sched_getaffinity: the first four cores
+            uint32_t n = ARG(2) < 128 ? ARG(2) : 128;
+            if (ARG(3) && n) { memset(G(ARG(3)), 0, n); *(uint8_t *)G(ARG(3)) = 0x0F; }
+            RET(n); return;
+        }
+        case 384: {                                                // getrandom
+            uint8_t *p = G(ARG(1)); uint32_t n = ARG(2);
+            for (uint32_t k = 0; k < n; k++) p[k] = (uint8_t)(rand() >> 7);
+#if defined(__APPLE__)
+            arc4random_buf(p, n);
+#endif
+            RET(n); return;
+        }
         default: seterr(c, 38); RET(-1);
     }
 }

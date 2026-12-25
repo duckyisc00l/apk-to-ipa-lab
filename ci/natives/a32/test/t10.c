@@ -68,3 +68,16 @@ int names(void) {
     unsigned char v[96]; int r = statvfs("/", v);
     return ok + (r == 0 && (v[0] | v[1] << 8) != 0) * 10;
 }
+// futex through syscall(240): a wrong value gives EAGAIN, a short wait times out, a wake with nobody waiting wakes 0
+#ifdef __arm__
+long syscall(long, ...); int *__errno(void);
+int futexes(void) {
+    static int w = 5; struct { int s, ns; } t = { 0, 20000000 };
+    long a = syscall(240, &w, 0x80, 4, 0); int ea = *__errno();
+    long b = syscall(240, &w, 0x80, 5, &t); int eb = *__errno();
+    long c = syscall(240, &w, 0x81, 1);
+    return (a == -1 && ea == 11) * 100 + (b == -1 && eb == 110) * 10 + (c == 0);
+}
+#else
+int futexes(void) { return 111; }   // the reference: what bionic on a phone gives
+#endif

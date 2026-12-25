@@ -19,6 +19,7 @@ int main(void) {
     check("memmem, memrchr, modf, sincos", CALL0("strs"), 1111);
     check("readv and writev", CALL0("vecs"), 11111);
     check("getaddrinfo, statvfs", CALL0("names"), 11);
+    check("futex wait and wake", CALL0("futexes"), 111);
     printf("a32 test10: %d of %d checks agree\n", runs - fails, runs);
     return fails != 0;
 }
