@@ -200,6 +200,7 @@ static void lxfs_init(void) {
   }
   strlcat(b, "Hardware\t: Apple\n", sizeof b);
   put("/proc/cpuinfo", b);
+  fprintf(stderr, "lx: /proc/cpuinfo written for a %s app\n", &a32_linked ? "32-bit" : "64-bit");
   snprintf(b, sizeof b, "MemTotal:       %llu kB\nMemFree:        %llu kB\nMemAvailable:   %llu kB\nBuffers:        0 kB\n"
            "Cached:         0 kB\nSwapTotal:      0 kB\nSwapFree:       0 kB\n", mem >> 10, mem >> 12, mem >> 11);
   put("/proc/meminfo", b);
