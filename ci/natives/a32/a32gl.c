@@ -1115,10 +1115,14 @@ static void g_glGetUniformIndices(struct a32ctx *c) {
     struct a32cur k = a32cur_regs(c); (void)k;
     unsigned a0 = a32cur_w(&k);
     int a1 = (int)a32cur_w(&k);
-    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    uint32_t g2 = a32cur_w(&k); const void *t2[64], **h2 = NULL; int n2 = (int)a1;
+    if (g2 && n2 > 0) { h2 = n2 <= 64 ? t2 : malloc((size_t)n2 * sizeof *h2);
+        for (int e = 0; h2 && e < n2; e++) { uint32_t x = ((uint32_t *)A32_G(c, g2))[e]; h2[e] = x ? A32_G(c, x) : NULL; } }
+    void *a2 = (void *)h2;
     uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
     if (!lxs_glGetUniformIndices) { a32gl_missing("glGetUniformIndices"); return; }
     lxs_glGetUniformIndices(a0, a1, a2, a3);
+    if (h2 && h2 != t2) free(h2);
 }
 int lxs_glGetUniformLocation(unsigned, void *) __attribute__((weak));
 static void g_glGetUniformLocation(struct a32ctx *c) {
@@ -1505,10 +1509,14 @@ static void g_glShaderSource(struct a32ctx *c) {
     struct a32cur k = a32cur_regs(c); (void)k;
     unsigned a0 = a32cur_w(&k);
     int a1 = (int)a32cur_w(&k);
-    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    uint32_t g2 = a32cur_w(&k); const void *t2[64], **h2 = NULL; int n2 = (int)a1;
+    if (g2 && n2 > 0) { h2 = n2 <= 64 ? t2 : malloc((size_t)n2 * sizeof *h2);
+        for (int e = 0; h2 && e < n2; e++) { uint32_t x = ((uint32_t *)A32_G(c, g2))[e]; h2[e] = x ? A32_G(c, x) : NULL; } }
+    void *a2 = (void *)h2;
     uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
     if (!lxs_glShaderSource) { a32gl_missing("glShaderSource"); return; }
     lxs_glShaderSource(a0, a1, a2, a3);
+    if (h2 && h2 != t2) free(h2);
 }
 void lxs_glStencilFunc(unsigned, int, unsigned) __attribute__((weak));
 static void g_glStencilFunc(struct a32ctx *c) {
@@ -1673,10 +1681,14 @@ static void g_glTransformFeedbackVaryings(struct a32ctx *c) {
     struct a32cur k = a32cur_regs(c); (void)k;
     unsigned a0 = a32cur_w(&k);
     int a1 = (int)a32cur_w(&k);
-    uint32_t g2 = a32cur_w(&k); void *a2 = g2 ? A32_G(c, g2) : NULL;
+    uint32_t g2 = a32cur_w(&k); const void *t2[64], **h2 = NULL; int n2 = (int)a1;
+    if (g2 && n2 > 0) { h2 = n2 <= 64 ? t2 : malloc((size_t)n2 * sizeof *h2);
+        for (int e = 0; h2 && e < n2; e++) { uint32_t x = ((uint32_t *)A32_G(c, g2))[e]; h2[e] = x ? A32_G(c, x) : NULL; } }
+    void *a2 = (void *)h2;
     unsigned a3 = a32cur_w(&k);
     if (!lxs_glTransformFeedbackVaryings) { a32gl_missing("glTransformFeedbackVaryings"); return; }
     lxs_glTransformFeedbackVaryings(a0, a1, a2, a3);
+    if (h2 && h2 != t2) free(h2);
 }
 void lxs_glUniform1f(int, float) __attribute__((weak));
 static void g_glUniform1f(struct a32ctx *c) {

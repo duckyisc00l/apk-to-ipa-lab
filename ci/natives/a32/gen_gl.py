@@ -5,7 +5,7 @@ which reaches iOS's OpenGL ES. Sync objects become handles; strings and mapped b
 import os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 CT = {"W": "uint64_t", "u": "unsigned", "i": "int", "f": "float", "l": "long", "q": "int64_t", "p": "void *", "H": "void *",
-      "v": "void", "S": "const unsigned char *", "M": "void *"}
+      "v": "void", "S": "const unsigned char *", "M": "void *", "A": "void *"}
 out = ["// made by gen_gl.py from a32gl.txt: do not edit", "#include <stdint.h>", "#include <stdio.h>", "#include <stdlib.h>",
        "#include <string.h>", '#include "a32sys.h"', '#include "a32gl.h"',
        "void lxs_glGetIntegerv(unsigned, void *) __attribute__((weak));   // which buffers are bound (pointer or offset)", ""]
@@ -19,7 +19,7 @@ for ln in open(os.path.join(here, "a32gl.txt")):
     if name == "glGetIntegerv":
         proto = ""
     L = [proto, "static void g_%s(struct a32ctx *c) {" % name, "    struct a32cur k = a32cur_regs(c); (void)k;"]
-    vals = []
+    vals, frees = [], []
     for j, a in enumerate(args):
         v = "a%d" % j
         if a == "u":
@@ -38,6 +38,12 @@ for ln in open(os.path.join(here, "a32gl.txt")):
             L.append("    uint32_t g%d = a32cur_w(&k); void *%s = g%d ? A32_G(c, g%d) : NULL;" % (j, v, j, j))
         elif a == "H":
             L.append("    void *%s = a32gl_sync_host(a32cur_w(&k));" % v)
+        elif a == "A":   # an array of guest pointers (glShaderSource's strings), as many as the argument before says
+            L.append("    uint32_t g%d = a32cur_w(&k); const void *t%d[64], **h%d = NULL; int n%d = (int)a%d;" % (j, j, j, j, j - 1))
+            L.append("    if (g%d && n%d > 0) { h%d = n%d <= 64 ? t%d : malloc((size_t)n%d * sizeof *h%d);" % (j, j, j, j, j, j, j))
+            L.append("        for (int e = 0; h%d && e < n%d; e++) { uint32_t x = ((uint32_t *)A32_G(c, g%d))[e]; h%d[e] = x ? A32_G(c, x) : NULL; } }" % (j, j, j, j))
+            L.append("    void *%s = (void *)h%d;" % (v, j))
+            frees.append("    if (h%d && h%d != t%d) free(h%d);" % (j, j, j, j))
         vals.append(v)
     L.append("    if (!lxs_%s) { a32gl_missing(\"%s\"); return; }" % (name, name))
     call = "lxs_%s(%s)" % (name, ", ".join(vals))
@@ -49,7 +55,12 @@ for ln in open(os.path.join(here, "a32gl.txt")):
         idx = {"glDrawElements": 3, "glDrawElementsInstanced": 3, "glDrawRangeElements": 5}[name]
         L.insert(-1, "    { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8895, &bound); if (bound) a%d = (void *)(uintptr_t)g%d; }"
                  % (idx, idx))
-    if r == "v":
+    if frees:   # a result is kept while the copies are let go
+        L.append("    %s%s;" % ("" if r == "v" else "uint32_t res = (uint32_t)(uintptr_t)", call))
+        L += frees
+        if r != "v":
+            L.append("    c->r[0] = res;")
+    elif r == "v":
         L.append("    %s;" % call)
     elif r in "ui":
         L.append("    c->r[0] = (uint32_t)%s;" % call)

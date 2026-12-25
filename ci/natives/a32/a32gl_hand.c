@@ -81,10 +81,18 @@ static void h_glGetBufferPointerv(struct a32ctx *c) {
     pthread_mutex_lock(&mmu); struct gmapping *m = find_map(c->r[0]); uint32_t g = m ? m->g : 0; pthread_mutex_unlock(&mmu);
     *(uint32_t *)A32_G(c, c->r[2]) = g;
 }
+void lxs_glGetVertexAttribPointerv(unsigned, unsigned, void **) __attribute__((weak));
+static void h_glGetVertexAttribPointerv(struct a32ctx *c) {   // the host writes 8 bytes: the guest's slot holds 4
+    void *p = NULL; if (lxs_glGetVertexAttribPointerv) lxs_glGetVertexAttribPointerv(c->r[0], c->r[1], &p);
+    uint8_t *h = (uint8_t *)p, *w = (uint8_t *)A32_G(c, 0);
+    uint32_t g = h >= w && h < w + 0x100000000ull ? (uint32_t)(h - w) : (uint32_t)(uintptr_t)p;   // an offset in a buffer
+    if (c->r[2]) *(uint32_t *)A32_G(c, c->r[2]) = g;
+}
 void a32_gl_hand_bind(void) {
     a32_gl_bind();
     a32_bind("glDeleteSync", h_glDeleteSync);
     a32_bind("glUnmapBuffer", h_glUnmapBuffer);
     a32_bind("glFlushMappedBufferRange", h_glFlushMappedBufferRange);
     a32_bind("glGetBufferPointerv", h_glGetBufferPointerv);
+    a32_bind("glGetVertexAttribPointerv", h_glGetVertexAttribPointerv);
 }
