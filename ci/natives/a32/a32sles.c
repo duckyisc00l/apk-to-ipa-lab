@@ -22,6 +22,14 @@
 #define G(a) ((void *)A32_G(c, a))
 #define RET(v) (c->r[0] = (uint32_t)(v))
 enum { OK = 0, PRECOND = 1, PARAM = 2, MEM = 3, RES = 4, UNSUP = 12 };
+// what a game asked OpenSL ES for and didn't get, once each (sound that fails to start says why)
+static void slog(const char *what, int v) {
+    static struct { const char *w; int v; } seen[64]; static int n; static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+    pthread_mutex_lock(&m);
+    for (int k = 0; k < n; k++) if (seen[k].w == what && seen[k].v == v) { pthread_mutex_unlock(&m); return; }
+    if (n < 64) { seen[n].w = what; seen[n].v = v; n++; fprintf(stderr, "a32 sles: %s (%d)\n", what, v); }
+    pthread_mutex_unlock(&m);
+}
 
 // ---------- interface ids: one distinct 16-byte guest block per name; the guest compares the pointers ----------
 static const char *iid_names[] = {"NULL", "OBJECT", "ENGINE", "ENGINECAPABILITIES", "OUTPUTMIX", "PLAY", "BUFFERQUEUE",
@@ -219,7 +227,8 @@ static void apply_volume_any(struct obj *o) { (void)o; }
 static void ob_Realize(struct a32ctx *c) {
     struct obj *o = OBJ(c, ARG(0)); if (!o) { RET(PARAM); return; }
     if (o->state == 2) { RET(PRECOND); return; }
-    if (o->kind == 3) { int r = start_player(o); if (r) { RET(r); return; } }
+    if (o->kind == 3) { int r = start_player(o); if (r) { slog("Realize: the player didn't start", r); RET(r); return; }
+                        slog("audio player started, sample rate in mHz", (int)o->rate_mhz); }
     o->state = 2; RET(OK);
 }
 static void ob_GetState(struct a32ctx *c) { struct obj *o = OBJ(c, ARG(0)); *(uint32_t *)G(ARG(1)) = o ? (uint32_t)o->state : 1; RET(OK); }
@@ -239,7 +248,7 @@ static void ob_GetInterface(struct a32ctx *c) {
     else if (o->kind == 3 && id == I_CONFIG) i = itf_of(o, W_CFG);
     else if (id == I_OBJECT) i = itf_of(o, W_OBJ);
     else if (id >= 0 && supported(id) && id != I_ENGINE) i = itf_of(o, W_STUB);
-    if (!i) { RET(UNSUP); return; }
+    if (!i) { slog("GetInterface: interface not offered", id); RET(UNSUP); return; }
     *(uint32_t *)G(out) = i; RET(OK);
 }
 static void ob_Destroy(struct a32ctx *c) {
@@ -284,7 +293,8 @@ static void cf_Get(struct a32ctx *c) { if (ARG(2) && ARG(3) && *(uint32_t *)G(AR
 // ---------- SLEngineItf ----------
 static int check_required(struct a32ctx *c, uint32_t n, uint32_t ids, uint32_t req) {
     for (uint32_t i = 0; i < n && ids; i++)
-        if (req && *(uint32_t *)G(req + 4 * i) && !supported(which(c, *(uint32_t *)G(ids + 4 * i)))) return UNSUP;
+        if (req && *(uint32_t *)G(req + 4 * i) && !supported(which(c, *(uint32_t *)G(ids + 4 * i)))) {
+            slog("a required interface isn't offered", which(c, *(uint32_t *)G(ids + 4 * i))); return UNSUP; }
     return OK;
 }
 static void en_CreateAudioPlayer(struct a32ctx *c) {   // (self, SLObjectItf *out, SLDataSource *src, SLDataSink *snk, n, ids, req)
@@ -292,8 +302,8 @@ static void en_CreateAudioPlayer(struct a32ctx *c) {   // (self, SLObjectItf *ou
     if (!out || !src) { RET(PARAM); return; }
     uint32_t *s = G(src); if (!s[0] || !s[1]) { RET(PARAM); return; }
     uint32_t *l = G(s[0]), *p = G(s[1]);
-    if (l[0] != 0x800007BDu && l[0] != 6) { RET(UNSUP); return; }   // buffer queues only: no file or URI players
-    if (p[0] != 2 && p[0] != 4) { RET(UNSUP); return; }             // PCM, PCM_EX
+    if (l[0] != 0x800007BDu && l[0] != 6) { slog("CreateAudioPlayer: source isn't a buffer queue", (int)l[0]); RET(UNSUP); return; }
+    if (p[0] != 2 && p[0] != 4) { slog("CreateAudioPlayer: format isn't PCM", (int)p[0]); RET(UNSUP); return; }
     int r = check_required(c, n, ids, req); if (r) { RET(r); return; }
     struct obj *o = new_obj(c, 3);
     o->channels = p[1] ? p[1] : 1; o->rate_mhz = p[2]; o->bits = p[3]; o->container = p[4]; o->isfloat = p[0] == 4 && p[7] == 3;
@@ -304,6 +314,8 @@ static void en_CreateOutputMix(struct a32ctx *c) {     // (self, SLObjectItf *ou
     struct obj *o = new_obj(c, 2); *(uint32_t *)G(ARG(1)) = itf_of(o, W_OBJ); RET(OK);
 }
 static void unsup(struct a32ctx *c) { RET(UNSUP); }
+#define EU(k) static void eu##k(struct a32ctx *c) { slog("engine method not offered (0 LED, 1 vibra, 3 recorder, 4 MIDI, 5 listener, 6 3D group...)", k); RET(UNSUP); }
+EU(0) EU(1) EU(3) EU(4) EU(5) EU(6) EU(8) EU(9) EU(11) EU(13)
 static void en_QueryNum(struct a32ctx *c) { if (ARG(2)) *(uint32_t *)G(ARG(2)) = 0; RET(OK); }
 static void en_QueryNumExt(struct a32ctx *c) { if (ARG(1)) *(uint32_t *)G(ARG(1)) = 0; RET(OK); }
 static void en_IsExt(struct a32ctx *c) { if (ARG(2)) *(uint32_t *)G(ARG(2)) = 0; RET(OK); }
@@ -319,8 +331,8 @@ static void make_tables(struct a32ctx *c) {
     pthread_mutex_lock(&mu); int done = vt[W_OBJ] != 0; pthread_mutex_unlock(&mu);
     if (done) return;
     static const a32_handler obj_h[] = {ob_Realize, ok, ob_GetState, ob_GetInterface, ok, ok, ob_Destroy, ok, ob_GetPriority, ok};
-    static const a32_handler eng_h[] = {unsup, unsup, en_CreateAudioPlayer, unsup, unsup, unsup, unsup, en_CreateOutputMix, unsup, unsup,
-                                        en_QueryNum, unsup, en_QueryNumExt, unsup, en_IsExt};
+    static const a32_handler eng_h[] = {eu0, eu1, en_CreateAudioPlayer, eu3, eu4, eu5, eu6, en_CreateOutputMix, eu8, eu9,
+                                        en_QueryNum, eu11, en_QueryNumExt, eu13, en_IsExt};
     static const a32_handler play_h[] = {pl_SetPlayState, pl_GetPlayState, pl_GetDuration, pl_GetPosition, ok, ok, ok, ok, ok, ok, ok, ok};
     static const a32_handler bq_h[] = {bq_Enqueue, bq_Clear, bq_GetState, bq_RegisterCallback};
     static const a32_handler vol_h[] = {vo_Set, vo_Get, vo_Max, vo_SetMute, vo_GetMute, ok, ok, ok, ok};
