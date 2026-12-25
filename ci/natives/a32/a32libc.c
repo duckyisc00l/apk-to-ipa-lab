@@ -252,6 +252,11 @@ static int gformat(struct a32ctx *c, char *out, size_t cap, const char *f, struc
     if (cap) out[n < cap ? n : cap - 1] = 0;
     return (int)n;
 }
+// for other files: format with the guest's arguments from argument first_arg on, or from a va_list (first_arg < 0)
+uint32_t a32_vformat(struct a32ctx *c, char *out, size_t n, uint32_t fmt, int first_arg, uint32_t va) {
+    struct gargs g = {c, first_arg < 0 ? 0 : first_arg, first_arg < 0 ? va : 0};
+    return (uint32_t)gformat(c, out, n, P(fmt), &g);
+}
 static void h_snprintf(struct a32ctx *c) {
     struct gargs g = {c, 3, 0};
     RET(gformat(c, ARG(0) ? P(ARG(0)) : NULL, ARG(1), P(ARG(2)), &g));
@@ -341,7 +346,10 @@ static const struct { const char *name; a32_handler h; } rtabi[] = {
     {"__aeabi_d2lz", h_d2lz}, {"__aeabi_d2ulz", h_d2ulz}, {"__aeabi_f2lz", h_f2lz}, {"__aeabi_f2ulz", h_f2ulz},
 };
 
+void a32_sys_gen_bind(void); void a32_sys_hand_bind(void);
 void a32_libc_bind(void) {
+    a32_sys_gen_bind();                 // generated system functions first, then the hand-written ones over them
+    a32_sys_hand_bind();
     for (size_t i = 0; i < sizeof rtabi / sizeof *rtabi; i++) a32_bind(rtabi[i].name, rtabi[i].h);
     for (size_t i = 0; i < sizeof libc / sizeof *libc; i++) a32_bind(libc[i].name, libc[i].h);
 }

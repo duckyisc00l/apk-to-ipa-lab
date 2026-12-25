@@ -1,4 +1,6 @@
 // a32 runtime interface (see a32rt.S for how guest code uses the context)
+#ifndef A32RT_H
+#define A32RT_H
 #include <stdint.h>
 #include <stddef.h>
 struct a32ctx {
@@ -28,3 +30,4 @@ struct a32ctx *a32_thread_ctx(void);              // this host thread's guest co
 // guest heap (inside the window)
 uint32_t a32_malloc(struct a32ctx *c, uint32_t n);
 void a32_free(struct a32ctx *c, uint32_t p);
+#endif

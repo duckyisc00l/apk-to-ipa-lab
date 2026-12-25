@@ -94,6 +94,7 @@ class Translator(Neon):
         for k, lib in enumerate(libs):
             lib.lidx = k
         self.missing = set()       # (lib, va) branched to directly but not translated: stubs to the dispatcher
+        self._pcrel = {}           # explore(): register -> value from a pc-relative load / movw+movt, for code_consts
         self.dead_flags = False    # set per instruction by run(): nothing reads the flags it would set
         self.comments = bool(os.environ.get("A32_COMMENTS"))
         self.report = []
@@ -256,6 +257,7 @@ class Translator(Neon):
         mk = self.marks.setdefault(lib, bytearray(lib.hi - lib.lo))
         while work:
             va, thumb = work.pop()
+            self._pcrel = {}
             while True:
                 if not lib.lo <= va < lib.hi or mk[va - lib.lo] or not lib.elf.is_code(va):
                     break
@@ -334,11 +336,15 @@ class Translator(Neon):
             slot, ok = None, False
             for j in ins:
                 ops = j.operands
-                if j.id == A.ARM_INS_ADD and len(ops) == 3 and ops[2].type == A.ARM_OP_IMM:
+                if j.id == A.ARM_INS_ADD and len(ops) in (3, 4) and ops[2].type == A.ARM_OP_IMM:
+                    imm = ops[2].imm & 0xFFFFFFFF
+                    if len(ops) == 4 and ops[3].type == A.ARM_OP_IMM:   # "#imm8, #rot": imm8 rotated right by rot
+                        r = ops[3].imm & 31
+                        imm = ((imm >> r) | (imm << (32 - r))) & 0xFFFFFFFF if r else imm
                     if ops[1].reg == A.ARM_REG_PC:
-                        slot = j.address + 8 + ops[2].imm
+                        slot = j.address + 8 + imm
                     elif ops[1].reg == A.ARM_REG_IP and slot is not None:
-                        slot += ops[2].imm
+                        slot += imm
                 elif j.id == A.ARM_INS_LDR and ops[0].reg == A.ARM_REG_PC and slot is not None:
                     slot += ops[1].mem.disp
                     ok = True
@@ -354,10 +360,62 @@ class Translator(Neon):
         return name
 
     def code_consts(self, lib, i, thumb):
-        """addresses of code the instruction computes. None for now: an adr into the code section nearly always
-        points at constants kept there (vector tables read by vld1), and reading those as code made junk. Code
-        reached only through an adr is found at run time as a miss in the dispatch table, which names it"""
-        return []
+        """addresses of code the instruction computes: a function's address made pc-relative, as position-independent
+        code does it (ldr rX, [pc, #n] or movw/movt rX, then add rX, pc): callbacks and thread start routines that are
+        never called directly. Only a Thumb address (odd) is taken as code, or an ARM one that starts like a function;
+        an adr is not (it points at constants kept in the code)."""
+        st = self._pcrel
+        m, ops = i.id, i.operands
+        out = []
+        if m == A.ARM_INS_LDR and len(ops) == 2 and ops[1].type == A.ARM_OP_MEM and ops[1].mem.base == A.ARM_REG_PC \
+                and ops[1].mem.index == 0 and ops[0].reg != A.ARM_REG_PC:
+            pc = (i.address + 4) & ~3 if thumb else i.address + 8
+            try:
+                st[ops[0].reg] = lib.elf.u32(pc + ops[1].mem.disp)
+            except ValueError:
+                st.pop(ops[0].reg, None)
+            return out
+        if m in (A.ARM_INS_MOVW, A.ARM_INS_MOV) and len(ops) == 2 and ops[1].type == A.ARM_OP_IMM and \
+                ops[0].reg != A.ARM_REG_PC:   # capstone names Thumb's movw "mov"
+            st[ops[0].reg] = ops[1].imm & (0xFFFF if m == A.ARM_INS_MOVW else 0xFFFFFFFF)
+            return out
+        if m == A.ARM_INS_MOVT and len(ops) == 2 and ops[0].reg in st:
+            st[ops[0].reg] = (st[ops[0].reg] & 0xFFFF) | ((ops[1].imm & 0xFFFF) << 16)
+            return out
+        if m == A.ARM_INS_ADD and ops and ops[0].type == A.ARM_OP_REG:
+            regs = [o.reg for o in ops if o.type == A.ARM_OP_REG]
+            d = regs[0]
+            srcs = regs[1:] if len(regs) > 2 else regs
+            if A.ARM_REG_PC in srcs and len(regs) in (2, 3):
+                other = [r for r in srcs if r != A.ARM_REG_PC]
+                base = other[0] if other else d
+                if base in st and all(o.shift.type == A.ARM_SFT_INVALID for o in ops if o.type == A.ARM_OP_REG):
+                    v = (st.pop(base) + i.address + (4 if thumb else 8)) & 0xFFFFFFFF
+                    if v & 1 and lib.elf.is_code(v & ~1):
+                        out.append((v & ~1, True))
+                    elif not v & 3 and lib.elf.is_code(v) and self.looks_like_arm_function(lib, v):
+                        out.append((v, False))
+                    return out
+        # anything else that writes a register forgets what it held
+        if ops and ops[0].type == A.ARM_OP_REG and m not in (A.ARM_INS_CMP, A.ARM_INS_CMN, A.ARM_INS_TST, A.ARM_INS_TEQ,
+                                                             A.ARM_INS_STR, A.ARM_INS_STRB, A.ARM_INS_STRH, A.ARM_INS_STRD,
+                                                             A.ARM_INS_PUSH):
+            st.pop(ops[0].reg, None)
+        return out
+
+    def looks_like_arm_function(self, lib, va):
+        if lib.elf.plt and lib.elf.plt[0] <= va < lib.elf.plt[1]:
+            return True                                     # a PLT entry (a thunk on the way to an import)
+        try:
+            j = next(self.cs_a.disasm(lib.elf.bytes_at(va, 4), va, 1), None)
+        except ValueError:
+            return False
+        if j is None:
+            return False
+        # a function's first instruction always runs: unconditional (constants read as ARM code mostly look
+        # conditional, since their top four bits are seldom 1110)
+        return j.cc == A.ARM_CC_AL and j.id not in (A.ARM_INS_SVC, A.ARM_INS_CDP, A.ARM_INS_LDC, A.ARM_INS_STC,
+                                                     A.ARM_INS_MCR, A.ARM_INS_MRC, A.ARM_INS_UDF)
 
     def target(self, i):
         for o in i.operands:

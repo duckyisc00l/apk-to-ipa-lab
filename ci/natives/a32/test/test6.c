@@ -23,8 +23,7 @@ static int32_t CallIntMethodA(void *e, struct obj *o, void *m, jv *a) {   // twi
     if (o != &thisobj || m != (void *)0x1234560) return -1;
     return 2 * a[0].i + (int)(a[1].j >> 33) + (int)(a[2].d * 4) + (int)(a[3].f * 4);
 }
-static int32_t CallStaticIntMethodA(void *e, void *c, void *m, jv *a) {
-
+static int32_t CallStaticIntMethodA(void *e, void *c, void *m, jv *a) { return c == &testcls && m == (void *)0x7654320 ? a[0].i * a[1].i : -1; }
 static void *NewStringUTF(void *e, const char *s) { return newstr(s); }
 static const char *GetStringUTFChars(void *e, struct obj *s, uint8_t *c) { return s->str; }
 static void ReleaseStringUTFChars(void *e, struct obj *s, const char *p) {}
