@@ -39,16 +39,22 @@ jobs:
           grep -v "^\s" /tmp/o/time.txt | tail -30; grep -E "Elapsed|Maximum resident" /tmp/o/time.txt
           cp /tmp/o/out.report.txt /tmp/o/report.txt 2>/dev/null || true
           head -5 /tmp/o/report.txt
-      - name: Assemble
-        run: |
-          cd /tmp/o
-          if [ -f out.S ]; then
-            ( aarch64-linux-gnu-gcc -c out.S -o out.o 2>&1 | head -50 > assemble.txt; ls -la out.o >> assemble.txt 2>&1 ) || true
-            cat assemble.txt; wc -l out.S >> assemble.txt; rm -f out.S out.o
-          fi
-      - name: Save
+      - name: Save the report
         env: { GH_TOKEN: "${{ github.token }}", N: "${{ inputs.name }}" }
         run: |
-          cd /tmp/o && git init -q && git checkout -q -b "a32-scan-$N" && git add -A
+          cd /tmp/o && printf 'out.S\nout.o\n*.bin\n' > .gitignore && git init -q && git checkout -q -b "a32-scan-$N" && git add -A
           git -c user.name=ci -c user.email=ci@local commit -qm "a32 scan $N"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "a32-scan-$N"
+      - name: Assemble (a check that the output is valid assembly; up to 40 minutes)
+        run: |
+          cd /tmp/o
+          [ -f out.S ] || exit 0
+          wc -lc out.S | tee assemble.txt
+          ( timeout 2400 clang --target=aarch64-linux-gnu -c out.S -o out.o 2>&1 | head -50 ) >> assemble.txt; echo "exit $?" >> assemble.txt
+          ls -la out.o >> assemble.txt 2>&1 || true
+          cat assemble.txt
+      - name: Save the assembly check
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ inputs.name }}" }
+        run: |
+          cd /tmp/o && git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "a32 scan $N: assembled" || true
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "a32-scan-$N"
