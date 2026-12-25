@@ -166,7 +166,13 @@ static void h_strtof(struct a32ctx *c) {
     uint32_t u; memcpy(&u, &v, 4); RET(u);
 }
 static void h_atoi(struct a32ctx *c) { RET(atoi(P(ARG(0)))); }
-static void h_abort(struct a32ctx *c) { (void)c; fprintf(stderr, "a32: guest called abort\n"); abort(); }
+int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n);
+static void h_abort(struct a32ctx *c) {   // with where the guest was: its return addresses on the guest stack
+    char w[1024]; unsigned long long none[32] = {0}; (void)c;
+    if (a32_describe_thread(NULL, none, w, sizeof w)) fprintf(stderr, "a32: guest called abort (%s)\n", w);
+    else fprintf(stderr, "a32: guest called abort\n");
+    abort();
+}
 static void h_stack_chk_fail(struct a32ctx *c) { (void)c; fprintf(stderr, "a32: guest stack check failed\n"); abort(); }
 
 // ---------- printf family: the format is read on the host, the arguments from the guest's argument list ----------
