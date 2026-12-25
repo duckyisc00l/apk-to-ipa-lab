@@ -791,7 +791,8 @@ static void mono_interp_first(struct a32ctx *c) {
     if (done || !mono_parse || getenv("A32_MONO_JIT")) return;
     done = 1;
     uint32_t str = a32_malloc(c, 16), argv = a32_malloc(c, 8);
-    strcpy(G(str), "--interp");   // mono_jit_parse_options knows --interp; --interpreter is mono_main's alone ((uint32_t *)G(argv))[0] = str; ((uint32_t *)G(argv))[1] = 0;
+    // mono_jit_parse_options knows --interp; --interpreter is mono_main's alone
+    strcpy(G(str), "--interp"); ((uint32_t *)G(argv))[0] = str; ((uint32_t *)G(argv))[1] = 0;
     uint32_t w[2] = {1, argv};
     a32_callx(c, mono_parse, w, 2);
     fprintf(stderr, "a32: Mono runs the game's C# in its interpreter (its JIT's code could not be recompiled ahead of time)\n");

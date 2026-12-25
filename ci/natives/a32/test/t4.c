@@ -58,3 +58,8 @@ unsigned flagsset(unsigned f) { unsigned r; __asm__(".syntax unified\n msr apsr_
 unsigned flagsreg(unsigned a, unsigned b) { unsigned n = (int)(a - b) < 0, z = a == b, c = a >= b, v = (((a ^ b) & (a ^ (a - b))) >> 31) & 1; return n << 31 | z << 30 | c << 29 | v << 28; }
 unsigned flagsset(unsigned f) { return ((f >> 30) & 1) | (((f >> 29) & 1) << 1) | (((f >> 31) & 1) << 2) | (((f >> 28) & 1) << 3); }
 #endif
+// an exact string match written as a loop (clang makes an IT block with a conditional ldrb.w and cmp: test 8's Mono stub)
+static const char *const optv[4] = {"--interp", "--interpreter", "--inter", "x"};
+static int seen_;
+static void __attribute__((noinline)) opt_(int argc, const char *const *argv) { const char *a = argv[0], *w = "--interp"; int k = 0; while (a[k] && a[k] == w[k]) k++; if (argc == 1 && k == 8 && !a[8]) seen_ = 1; }
+int optmatch(int which, int argc) { seen_ = 0; opt_(argc, &optv[which & 3]); return seen_; }
