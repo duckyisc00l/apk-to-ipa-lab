@@ -621,7 +621,9 @@ static void h_longjmp(struct a32ctx *c) {
 #define A32_HOSTSIG (SIGRTMIN + 4)
 #endif
 #include <signal.h>
-#include <ucontext.h>
+#if !defined(__APPLE__)
+#include <ucontext.h>   // Apple's <ucontext.h> wants _XOPEN_SOURCE; <signal.h> already gives a handler's ucontext_t there
+#endif
 static uint32_t sig_handlers[65][4];      // bionic's 32-bit struct sigaction: handler, mask, flags, restorer
 static uint64_t sig_pending[4096], sig_blocked[4096]; static int sig_waiting[4096];
 int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n);
