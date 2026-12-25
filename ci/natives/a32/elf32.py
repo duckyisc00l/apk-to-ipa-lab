@@ -69,6 +69,25 @@ class Elf32:
         self.soname = self.cstr(strtab + self.dyn[DT["SONAME"]]) if DT["SONAME"] in self.dyn else None
         self.syms = self._syms()
         self.rels = self._rels()
+        # code ranges from the section headers, when present: executable segments often hold .rodata too, and
+        # data there read as instructions is junk
+        self.code = []
+        self.plt = None
+        try:
+            if shoff and shnum and shentsize >= 40 and shoff + shnum * shentsize <= len(data):
+                hdrs = [struct.unpack_from("<10I", data, shoff + i * shentsize) for i in range(shnum)]
+                stro = hdrs[shstrndx][4] if shstrndx < shnum else None
+                for h in hdrs:
+                    name = b""
+                    if stro is not None:
+                        e = data.find(b"\0", stro + h[0])
+                        name = data[stro + h[0]:e]
+                    if h[1] == 1 and h[2] & 4 and h[3] and h[5]:          # PROGBITS, SHF_EXECINSTR
+                        self.code.append((h[3], h[3] + h[5]))
+                        if name == b".plt":
+                            self.plt = (h[3], h[3] + h[5])
+        except struct.error:
+            self.code = []
 
     # --- memory as the library sees it (by virtual address) ---
     def seg_of(self, va):
@@ -99,6 +118,12 @@ class Elf32:
     def is_exec(self, va):
         s = self.seg_of(va)
         return bool(s and s.flags & PF_X)
+
+    def is_code(self, va):
+        """may code be at va: inside an executable section (or segment, with no section headers)"""
+        if self.code:
+            return any(lo <= va < hi for lo, hi in self.code)
+        return self.is_exec(va)
 
     def _nsyms(self):
         if DT["HASH"] in self.dyn:

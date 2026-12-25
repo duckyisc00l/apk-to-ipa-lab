@@ -75,6 +75,15 @@ class Lib:
         return self.base + va
 
 
+NORETURN = {"abort", "exit", "_exit", "_Exit", "__stack_chk_fail", "__cxa_throw", "__cxa_rethrow",
+            "__cxa_bad_cast", "__cxa_bad_typeid", "__cxa_pure_virtual", "__cxa_deleted_virtual",
+            "_ZSt9terminatev", "__assert2", "__assert", "longjmp", "siglongjmp", "_longjmp", "pthread_exit",
+            "__fortify_fatal", "__cxa_call_unexpected", "_Unwind_Resume", "__gxx_personality_v0_noreturn",
+            "_ZSt17__throw_bad_allocv", "_ZSt20__throw_length_errorPKc", "_ZSt20__throw_out_of_rangePKc",
+            "_ZNSt6__ndk120__throw_length_errorEPKc", "_ZNSt6__ndk120__throw_out_of_rangeEPKc",
+            "_ZSt19__throw_logic_errorPKc", "__libc_fatal", "quick_exit"}
+
+
 class Translator(Neon):
     REG = REG
 
@@ -159,10 +168,10 @@ class Translator(Neon):
         for off, typ, si in e.rels:
             if typ in (R_ARM["RELATIVE"], R_ARM["ABS32"]):
                 v = struct.unpack_from("<I", img, off - lib.lo)[0] - lib.base
-                if e.is_exec(v & ~1):
+                if e.is_code(v & ~1):
                     out.append((v & ~1, bool(v & 1)))
         for v in e.init_array():
-            if v and e.is_exec(v & ~1):
+            if v and e.is_code(v & ~1):
                 out.append((v & ~1, bool(v & 1)))
         return out
 
@@ -196,18 +205,24 @@ class Translator(Neon):
         while work:
             va, thumb = work.pop()
             while True:
-                if not lib.lo <= va < lib.hi or mk[va - lib.lo] or not lib.elf.is_exec(va):
+                if not lib.lo <= va < lib.hi or mk[va - lib.lo] or not lib.elf.is_code(va):
                     break
                 i = self.decode(lib, va, thumb)
                 if i is None:
                     self.report.append("%s: can't decode at %#x (%s)" % (lib.name, va, "thumb" if thumb else "arm"))
                     break
+                if any(mk[b - lib.lo] == 3 for b in range(va, min(va + i.size, lib.hi))):
+                    break                       # runs into a literal pool (data) the code reads
                 mk[va - lib.lo] = 1 if thumb else 2
                 self.n_insns += 1
                 nxt, ends = va + i.size, False
                 m = i.id
+                self.mark_literal(lib, mk, i, thumb)
                 if m in (A.ARM_INS_B, A.ARM_INS_CBZ, A.ARM_INS_CBNZ, A.ARM_INS_BL, A.ARM_INS_BLX):
                     t = self.target(i)
+                    if m in (A.ARM_INS_BL, A.ARM_INS_BLX) and t is not None and i.cc == A.ARM_CC_AL and \
+                            self.plt_name(lib, t & ~1) in NORETURN:
+                        ends = True             # nothing after a call to abort/__stack_chk_fail/__cxa_throw...
                     if t is not None:
                         tthumb = thumb if m != A.ARM_INS_BLX else not thumb
                         if m == A.ARM_INS_BLX and i.operands[0].type == A.ARM_OP_REG:
@@ -220,6 +235,9 @@ class Translator(Neon):
                     for t in self.table_targets(lib, i):
                         work.append((t, True))
                     ends = True
+                elif m == A.ARM_INS_BX and i.operands[0].reg == A.ARM_REG_PC:
+                    work.append(((va + (4 if thumb else 8)) & ~3, False))      # bx pc: on into ARM code
+                    ends = i.cc == A.ARM_CC_AL
                 elif self.is_indirect_jump(i) and i.cc == A.ARM_CC_AL:
                     ends = True
                 for t in self.code_consts(lib, i, thumb):
@@ -232,13 +250,64 @@ class Translator(Neon):
     def in_it(self, lib, va):
         return False   # IT blocks: the last instruction of an IT block may be a conditional return; cc says so
 
+    def mark_literal(self, lib, mk, i, thumb):
+        """mark the words a pc-relative load reads (ldr/ldrd/vldr rX, [pc, #n]) as data (3), so a run of code
+        that falls off its end (a call that never returns) stops there instead of decoding the pool"""
+        if i.id not in (A.ARM_INS_LDR, A.ARM_INS_LDRD, A.ARM_INS_VLDR, A.ARM_INS_LDRH, A.ARM_INS_LDRB,
+                        A.ARM_INS_LDRSH, A.ARM_INS_LDRSB):
+            return
+        for o in i.operands:
+            if o.type == A.ARM_OP_MEM and o.mem.base == A.ARM_REG_PC and o.mem.index == 0:
+                pc = (i.address + 4) & ~3 if thumb else i.address + 8
+                a = pc + o.mem.disp
+                n = 8 if i.id in (A.ARM_INS_LDRD,) or (i.id == A.ARM_INS_VLDR and
+                                                        A.ARM_REG_D0 <= i.operands[0].reg <= A.ARM_REG_D31) else 4
+                for b in range(a, a + n):
+                    if lib.lo <= b < lib.hi and mk[b - lib.lo] == 0:
+                        mk[b - lib.lo] = 3
+
+    def plt_name(self, lib, t):
+        """the imported function a PLT entry at t jumps to (add ip, pc, #a; add ip, ip, #b; ldr pc, [ip, #c]!)"""
+        cache = self.__dict__.setdefault("_plt_cache", {})
+        k = (lib, t)
+        if k in cache:
+            return cache[k]
+        name = None
+        e = lib.elf
+        if e.plt and e.plt[0] <= t < e.plt[1]:
+            try:
+                ins = list(self.cs_a.disasm(e.bytes_at(t, 16), t, 4))
+            except ValueError:
+                ins = []
+            slot, ok = None, False
+            for j in ins:
+                ops = j.operands
+                if j.id == A.ARM_INS_ADD and len(ops) == 3 and ops[2].type == A.ARM_OP_IMM:
+                    if ops[1].reg == A.ARM_REG_PC:
+                        slot = j.address + 8 + ops[2].imm
+                    elif ops[1].reg == A.ARM_REG_IP and slot is not None:
+                        slot += ops[2].imm
+                elif j.id == A.ARM_INS_LDR and ops[0].reg == A.ARM_REG_PC and slot is not None:
+                    slot += ops[1].mem.disp
+                    ok = True
+                    break
+            if ok:
+                if not hasattr(e, "_slot_names"):
+                    e._slot_names = {}
+                    for off, typ, si in e.rels:
+                        if typ == R_ARM["JUMP_SLOT"] and si:
+                            e._slot_names[off] = e.syms[si].name
+                name = e._slot_names.get(slot & 0xFFFFFFFF)
+        cache[k] = name
+        return name
+
     def code_consts(self, lib, i, thumb):
         """addresses of code the instruction computes (adr, add rX, pc; ldr of a literal that points into code)"""
         out = []
         pc = (i.address + 4) & ~3 if thumb else i.address + 8
         if i.id == A.ARM_INS_ADR and len(i.operands) == 2 and i.operands[1].type == A.ARM_OP_IMM:
             v = pc + i.operands[1].imm
-            if lib.elf.is_exec(v & ~1):
+            if lib.elf.is_code(v & ~1):
                 out.append((v & ~1, bool(v & 1) if not thumb else True))
         return out
 
@@ -413,8 +482,10 @@ class Translator(Neon):
         if mem.base == A.ARM_REG_PC:
             thumb = self.is_thumb(lib, i.address)
             pc = (i.address + 4) & ~3 if thumb else i.address + 8
-            if mem.index:
-                raise Unsupported("pc-relative register offset")
+            if mem.index:     # ldr rX, [pc, rY]: a table next to the code
+                idx = REG[i.reg_name(mem.index)]
+                op = "sub" if i.operands[-1].subtracted else "add"
+                return imm_to("w16", lib.g(pc)) + ["%s w16, w16, %s" % (op, idx)], "w16", []
             return imm_to("w16", lib.g(pc + mem.disp)), "w16", []
         base = REG[i.reg_name(mem.base)]
         if post_imm is not None:   # post-indexed: access at base, then base += offset
@@ -428,9 +499,11 @@ class Translator(Neon):
             idx = REG[i.reg_name(mem.index)]
             st, sv = mem.lshift if hasattr(mem, "lshift") else 0, 0
             sh = ""
-            if i.operands[-1].shift.type == A.ARM_SFT_LSL and i.operands[-1].shift.value:
-                sh = ", lsl #%d" % i.operands[-1].shift.value
-            elif i.operands[-1].shift.type not in (A.ARM_SFT_INVALID, A.ARM_SFT_LSL):
+            sft = i.operands[-1].shift
+            if sft.type in (A.ARM_SFT_LSL, A.ARM_SFT_LSR, A.ARM_SFT_ASR) and sft.value:
+                sh = ", %s #%d" % ({A.ARM_SFT_LSL: "lsl", A.ARM_SFT_LSR: "lsr", A.ARM_SFT_ASR: "asr"}[sft.type],
+                                   sft.value)
+            elif sft.type not in (A.ARM_SFT_INVALID, A.ARM_SFT_LSL):
                 raise Unsupported("memory index shift %d" % i.operands[-1].shift.type)
             op = "sub" if i.operands[-1].subtracted else "add"
             L.append("%s w16, %s, %s%s" % (op, base, idx, sh))
@@ -472,6 +545,8 @@ class Translator(Neon):
         if m in (A.ARM_INS_BL, A.ARM_INS_BLX) and ops[0].type == A.ARM_OP_IMM:
             t = self.target(i)
             return self.cond(cc, imm_to("w14", nxt | (1 if thumb else 0)) + ["b %s" % self.lbl(lib, t & ~1)])
+        if m == A.ARM_INS_BX and ops[0].reg == A.ARM_REG_PC:
+            return self.cond(cc, ["b %s" % self.lbl(lib, (i.address + (4 if thumb else 8)) & ~3)])
         if m in (A.ARM_INS_BX, A.ARM_INS_BLX):
             r = REG.get(i.reg_name(ops[0].reg))
             if r is None:
@@ -609,8 +684,8 @@ class Translator(Neon):
         names = []
         for r in regs:
             if r == A.ARM_REG_PC:
-                if not load:
-                    raise Unsupported("store of pc")
+                if not load:   # a store of pc stores the guest's pc (this instruction + 8, or + 4 in Thumb)
+                    L[:0] = imm_to("w16", lib.g(i.address + (4 if self.is_thumb(lib, i.address) else 8)))
                 names.append("w16")
             else:
                 names.append(REG[i.reg_name(r)])
@@ -646,7 +721,10 @@ class Translator(Neon):
                 return [x.replace("{D}", "w16") for x in res_lines] + ["b a32_dispatch"]
             return [x.replace("{D}", d) for x in res_lines]
 
-        # moves
+        # moves (ARM-mode lsl/lsr/asr/ror rd, rm, #n come as two operands with the shift on rm: a shifted mov)
+        if m in (A.ARM_INS_LSL, A.ARM_INS_LSR, A.ARM_INS_ASR, A.ARM_INS_ROR, A.ARM_INS_RRX) and len(ops) == 2 and \
+                ops[1].type == A.ARM_OP_REG and ops[1].shift.type != A.ARM_SFT_INVALID:
+            m = A.ARM_INS_MOV
         if m in (A.ARM_INS_MOV, A.ARM_INS_MVN) and len(ops) == 2:
             d = dst()
             l2, src = self.operand2(lib, i, ops[1])
@@ -667,6 +745,8 @@ class Translator(Neon):
             pc = (i.address + 4) & ~3 if thumb else i.address + 8
             return finish(imm_to("{D}", lib.g(pc + ops[1].imm)), dst())
         # shifts written as instructions (lsl r0, r1, #2 / lsls r0, r1, r2)
+        if m in (A.ARM_INS_LSL, A.ARM_INS_LSR, A.ARM_INS_ASR, A.ARM_INS_ROR) and len(ops) == 2:
+            ops = [ops[0], ops[0], ops[1]]      # lsls r3, r0 (Thumb): r3 = r3 shifted by r0
         if m in (A.ARM_INS_LSL, A.ARM_INS_LSR, A.ARM_INS_ASR, A.ARM_INS_ROR, A.ARM_INS_RRX):
             d = dst()
             src_o = ops[1] if len(ops) >= 2 else ops[0]
@@ -759,6 +839,66 @@ class Translator(Neon):
                 c = REG[i.reg_name(ops[3].reg)]
                 body = ["%s {D}, %s, %s, %s" % ("madd" if m == A.ARM_INS_MLA else "msub", a, b, c)]
             return finish(body, d) + (self.nz_flags(d) if S else [])
+        # halfword and most-significant-word multiplies (DSP): the Q flag they may set is not kept
+        hm = {A.ARM_INS_SMULBB: "bb", A.ARM_INS_SMULBT: "bt", A.ARM_INS_SMULTB: "tb", A.ARM_INS_SMULTT: "tt",
+              A.ARM_INS_SMLABB: "bb", A.ARM_INS_SMLABT: "bt", A.ARM_INS_SMLATB: "tb", A.ARM_INS_SMLATT: "tt"}
+        if m in hm:
+            d = dst()
+            a, b = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
+            xa, xb = hm[m]
+            body = ["%s w15, %s" % ("sxth" if xa == "b" else "asr", a) + ("" if xa == "b" else ", #16"),
+                    "%s w17, %s" % ("sxth" if xb == "b" else "asr", b) + ("" if xb == "b" else ", #16")]
+            if len(ops) == 4:
+                body.append("madd {D}, w15, w17, %s" % REG[i.reg_name(ops[3].reg)])
+            else:
+                body.append("mul {D}, w15, w17")
+            return finish(body, d)
+        wm = {A.ARM_INS_SMULWB: "b", A.ARM_INS_SMULWT: "t", A.ARM_INS_SMLAWB: "b", A.ARM_INS_SMLAWT: "t"}
+        if m in wm:
+            d = dst()
+            a, b = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
+            body = ["sxth w17, %s" % b if wm[m] == "b" else "asr w17, %s, #16" % b,
+                    "smull x15, %s, w17" % a, "asr x15, x15, #16"]
+            if len(ops) == 4:
+                body.append("add w15, w15, %s" % REG[i.reg_name(ops[3].reg)])
+            return finish(body + ["mov {D}, w15"], d)
+        smm = {A.ARM_INS_SMMUL: A.ARM_INS_SMMUL, A.ARM_INS_SMMULR: A.ARM_INS_SMMUL, A.ARM_INS_SMMLA: A.ARM_INS_SMMLA,
+               A.ARM_INS_SMMLAR: A.ARM_INS_SMMLA, A.ARM_INS_SMMLS: A.ARM_INS_SMMLS, A.ARM_INS_SMMLSR: A.ARM_INS_SMMLS}
+        if m in smm:
+            rnd = m in (A.ARM_INS_SMMULR, A.ARM_INS_SMMLAR, A.ARM_INS_SMMLSR)
+            m = smm[m]
+            d = dst()
+            a, b = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
+            body = ["smull x15, %s, %s" % (a, b)]
+            if m != A.ARM_INS_SMMUL:     # ra in the top word, plus (smmla) or minus (smmls) the product
+                body += ["mov w17, %s" % REG[i.reg_name(ops[3].reg)], "lsl x17, x17, #32",
+                         "%s x15, x17, x15" % ("add" if m == A.ARM_INS_SMMLA else "sub")]
+            if rnd:
+                body += ["mov x17, #0x80000000", "add x15, x15, x17"]
+            return finish(body + ["lsr x15, x15, #32", "mov {D}, w15"], d)
+        if m in (A.ARM_INS_PKHBT, A.ARM_INS_PKHTB):
+            d = dst()
+            a, b = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
+            sh = ops[2].shift.value if ops[2].shift.type != A.ARM_SFT_INVALID else 0
+            if m == A.ARM_INS_PKHBT:   # bottom of a, top of (b lsl sh)
+                return finish(["lsl w17, %s, #%d" % (b, sh), "bfxil w17, %s, #0, #16" % a, "mov {D}, w17"], d)
+            sh = sh or 32                # top of a, bottom of (b asr sh)
+            return finish(["asr w17, %s, #%d" % (b, min(sh, 31)), "and w15, %s, #0xffff0000" % a,
+                           "bfxil w15, w17, #0, #16", "mov {D}, w15"], d)
+        if m in (A.ARM_INS_UXTB16, A.ARM_INS_UXTAB16):
+            d = dst()
+            src_o = ops[-1]
+            r = REG[i.reg_name(src_o.reg)]
+            rot = src_o.shift.value if src_o.shift.type == A.ARM_SFT_ROR else 0
+            body = (["ror w17, %s, #%d" % (r, rot)] if rot else ["mov w17, %s" % r]) + \
+                ["and w17, w17, #0x00ff00ff"]
+            if m == A.ARM_INS_UXTAB16:   # add the halves separately
+                n = REG[i.reg_name(ops[1].reg)]
+                body += ["add w15, %s, w17" % n, "and w15, w15, #0xffff",
+                         "and w16, %s, #0xffff0000" % n, "and w24, w17, #0xffff0000", "add w16, w16, w24",
+                         "orr w15, w15, w16"]
+                return finish(body + ["mov {D}, w15"], d)
+            return finish(body + ["mov {D}, w17"], d)
         if m in (A.ARM_INS_UMULL, A.ARM_INS_SMULL, A.ARM_INS_UMLAL, A.ARM_INS_SMLAL):
             lo, hi = self.wr(i, ops[0]), self.wr(i, ops[1])
             a, b = REG[i.reg_name(ops[2].reg)], REG[i.reg_name(ops[3].reg)]
@@ -886,7 +1026,7 @@ class Translator(Neon):
                 for x in lines:
                     w(x + "\n" if x.endswith(":") else "    " + x + "\n")
                 nx = va + i.size
-                if not (lib.lo <= nx < lib.hi and mk[nx - lib.lo]):
+                if not (lib.lo <= nx < lib.hi and mk[nx - lib.lo] in (1, 2)):
                     for x in imm_to("w16", lib.g(nx)):
                         w("    " + x + "\n")
                     w("    b a32_dispatch\n")

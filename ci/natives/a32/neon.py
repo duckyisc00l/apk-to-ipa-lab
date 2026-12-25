@@ -90,7 +90,7 @@ class Neon:
         if m in (A.ARM_INS_VLDMIA, A.ARM_INS_VSTMIA, A.ARM_INS_VLDMDB, A.ARM_INS_VSTMDB, A.ARM_INS_VPUSH,
                  A.ARM_INS_VPOP):
             return self.vldm(lib, i)
-        if m in (A.ARM_INS_VMOV, A.ARM_INS_FCONSTD, A.ARM_INS_FCONSTS):
+        if m in (A.ARM_INS_VMOV, A.ARM_INS_FCONSTD, A.ARM_INS_FCONSTS, A.ARM_INS_FMDHR, A.ARM_INS_FMDLR):
             return self.vmov(lib, i)
         if m == A.ARM_INS_FMSTAT:   # vmrs APSR_nzcv, fpscr
             return ["ldr w17, [x27, #24]", "msr nzcv, x17"]
@@ -445,6 +445,13 @@ class Neon:
         if ops and ops[-1].type == A.ARM_OP_REG and ops[-1].vector_index >= 0:
             scalar_idx = ops[-1].vector_index
 
+        if m in (A.ARM_INS_VCEQ, A.ARM_INS_VCGE, A.ARM_INS_VCGT, A.ARM_INS_VCLE, A.ARM_INS_VCLT) and \
+                ops[-1].type in (A.ARM_OP_IMM, A.ARM_OP_FP) and len(names) == 2:     # compare with zero
+            op = {A.ARM_INS_VCEQ: "cmeq", A.ARM_INS_VCGE: "cmge", A.ARM_INS_VCGT: "cmgt", A.ARM_INS_VCLE: "cmle",
+                  A.ARM_INS_VCLT: "cmlt"}[m]
+            l1, a = self.rvec(names[1], 17, es)
+            return l1 + ["%s v16.%s, %s, %s" % ("f" + op if fl else op, arr, a, "#0.0" if fl else "#0")] + \
+                self.wvec(names[0], 16)
         intop = {A.ARM_INS_VADD: "add", A.ARM_INS_VSUB: "sub", A.ARM_INS_VMUL: "mul", A.ARM_INS_VAND: "and",
                  A.ARM_INS_VORR: "orr", A.ARM_INS_VEOR: "eor", A.ARM_INS_VBIC: "bic", A.ARM_INS_VORN: "orn"}
         fop = {A.ARM_INS_VADD: "fadd", A.ARM_INS_VSUB: "fsub", A.ARM_INS_VMUL: "fmul", A.ARM_INS_VMAX: "fmax",

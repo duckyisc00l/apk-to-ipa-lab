@@ -1,0 +1,52 @@
+// a32 test set 4: ARM DSP instructions (halfword and top-word multiplies, pack, uxtb16), Thumb register shifts,
+// vector compares with zero. The 32-bit build uses the instructions; the 64-bit reference spells out what they do.
+typedef unsigned u32; typedef long long i64;
+#ifdef __arm__
+#define ASM3(ins, a, b) ({ int r_; __asm__(ins " %0, %1, %2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
+#define ASM4(ins, a, b, c) ({ int r_; __asm__(ins " %0, %1, %2, %3" : "=r"(r_) : "r"(a), "r"(b), "r"(c)); r_; })
+int smulbb_(int a, int b) { return ASM3("smulbb", a, b); }
+int smultb_(int a, int b) { return ASM3("smultb", a, b); }
+int smulbt_(int a, int b) { return ASM3("smulbt", a, b); }
+int smultt_(int a, int b) { return ASM3("smultt", a, b); }
+int smlabb_(int a, int b, int c) { return ASM4("smlabb", a, b, c); }
+int smlatt_(int a, int b, int c) { return ASM4("smlatt", a, b, c); }
+int smulwb_(int a, int b) { return ASM3("smulwb", a, b); }
+int smlawt_(int a, int b, int c) { return ASM4("smlawt", a, b, c); }
+int smmul_(int a, int b) { return ASM3("smmul", a, b); }
+int smmulr_(int a, int b) { return ASM3("smmulr", a, b); }
+int smmla_(int a, int b, int c) { return ASM4("smmla", a, b, c); }
+int smmls_(int a, int b, int c) { return ASM4("smmls", a, b, c); }
+int pkhbt_(int a, int b) { int r; __asm__("pkhbt %0, %1, %2, lsl #8" : "=r"(r) : "r"(a), "r"(b)); return r; }
+int pkhtb_(int a, int b) { int r; __asm__("pkhtb %0, %1, %2, asr #12" : "=r"(r) : "r"(a), "r"(b)); return r; }
+int uxtb16_(int a) { int r; __asm__("uxtb16 %0, %1, ror #8" : "=r"(r) : "r"(a)); return r; }
+int uxtab16_(int a, int b) { return ASM3("uxtab16", a, b); }
+int lsrs2_(int a, int b) { int r = a; __asm__(".syntax unified\n lsrs %0, %1" : "+l"(r) : "l"(b) : "cc"); return r; }
+int asrs2_(int a, int b) { int r = a; __asm__(".syntax unified\n asrs %0, %1" : "+l"(r) : "l"(b) : "cc"); return r; }
+#else
+static int bh(int x) { return (short)x; } static int th(int x) { return x >> 16; }
+int smulbb_(int a, int b) { return bh(a) * bh(b); }
+int smultb_(int a, int b) { return th(a) * bh(b); }
+int smulbt_(int a, int b) { return bh(a) * th(b); }
+int smultt_(int a, int b) { return th(a) * th(b); }
+int smlabb_(int a, int b, int c) { return (int)((u32)(bh(a) * bh(b)) + (u32)c); }
+int smlatt_(int a, int b, int c) { return (int)((u32)(th(a) * th(b)) + (u32)c); }
+int smulwb_(int a, int b) { return (int)(((i64)a * bh(b)) >> 16); }
+int smlawt_(int a, int b, int c) { return (int)((u32)(((i64)a * th(b)) >> 16) + (u32)c); }
+int smmul_(int a, int b) { return (int)(((i64)a * b) >> 32); }
+int smmulr_(int a, int b) { return (int)(((i64)a * b + 0x80000000ll) >> 32); }
+int smmla_(int a, int b, int c) { return (int)((((i64)c << 32) + (i64)a * b) >> 32); }
+int smmls_(int a, int b, int c) { return (int)((((i64)c << 32) - (i64)a * b) >> 32); }
+int pkhbt_(int a, int b) { return (int)(((u32)a & 0xffff) | (((u32)b << 8) & 0xffff0000u)); }
+int pkhtb_(int a, int b) { return (int)(((u32)a & 0xffff0000u) | ((u32)(b >> 12) & 0xffff)); }
+int uxtb16_(int a) { u32 x = ((u32)a >> 8) | ((u32)a << 24); return (int)(x & 0x00ff00ffu); }
+int uxtab16_(int a, int b) { u32 x = (u32)b & 0x00ff00ffu; return (int)((((u32)a + x) & 0xffff) | ((((u32)a & 0xffff0000u) + (x & 0xffff0000u)))); }
+int lsrs2_(int a, int b) { b &= 255; return b >= 32 ? 0 : (int)((u32)a >> b); }
+int asrs2_(int a, int b) { b &= 255; return b >= 32 ? (a < 0 ? -1 : 0) : a >> b; }
+#endif
+// vector compares with zero (clang emits vceq/vcge/vcgt/vcle/vclt #0)
+void cmpz(const int *a, int *o) {
+    for (int i = 0; i < 4; i++) { o[i] = (a[i] == 0 ? -1 : 0); o[4 + i] = (a[i] > 0 ? -1 : 0); o[8 + i] = (a[i] <= 0 ? -1 : 0); o[12 + i] = (a[i] < 0 ? -1 : 0); }
+}
+void cmpzf(const float *a, int *o) {
+    for (int i = 0; i < 4; i++) { o[i] = (a[i] == 0 ? -1 : 0); o[4 + i] = (a[i] >= 0 ? -1 : 0); o[8 + i] = (a[i] < 0 ? -1 : 0); }
+}
