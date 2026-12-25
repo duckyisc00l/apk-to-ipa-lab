@@ -529,10 +529,16 @@ static void h_strftime(struct a32ctx *c) { struct tm t; tm_in(c, ARG(3), &t); RE
 static struct gmap maps = GMAP_INIT;                              // guest address -> size | 1 if the block is ours
 // fresh zero pages for a guest range: big ranges are mapped anew on the host (no memory is touched, and what the range
 // held is given back), small ones cleared. Unity's heap reserves half a gigabyte at a time and only uses part of it
+// Only whole host pages are mapped anew, and the ends cleared: an iPhone's and a Mac's pages are 16 KB, so a guest
+// range in 4 KB pages mapped as it stood took up to 12 KB past its end with it (Unity trims an aligned reservation
+// with munmap; the memory after the trimmed piece, a thread's guest stack, came back zeroed: Flappy Bird's bus error
+// in the Simulator, Dec 25)
 static void fresh_pages(struct a32ctx *c, uint32_t g, uint32_t sz) {
-    if (sz >= 65536) {
-        void *p = mmap(G(g), sz, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
-        if (p != MAP_FAILED) return;
+    static uintptr_t hp; if (!hp) hp = (uintptr_t)sysconf(_SC_PAGESIZE);
+    uintptr_t lo = (uintptr_t)G(g), hi = lo + sz, a = (lo + hp - 1) & ~(hp - 1), b = hi & ~(hp - 1);
+    if (sz >= 65536 && b > a && b - a >= 65536) {
+        void *p = mmap((void *)a, b - a, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+        if (p != MAP_FAILED) { memset((void *)lo, 0, a - lo); memset((void *)b, 0, hi - b); return; }
     }
     memset(G(g), 0, sz);
 }
