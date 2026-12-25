@@ -938,15 +938,15 @@ static void h_dlopen(struct a32ctx *c) {
     RET(0);
 }
 uint32_t a32_sles_data(struct a32ctx *c, const char *name) __attribute__((weak));
-// Mono (Unity's older scripting) is started in its interpreter: its JIT writes ARM code as the game runs, which the
-// recompiler never saw and a32interp.c would have to run instruction by instruction. Unity looks Mono's functions up
-// with dlsym, so mono_jit_init(_version) is handed back wrapped. Unity's Mono takes no interpreter option through
-// mono_jit_parse_options (both --interp and --interpreter are mono_main's alone, Dec 25), so the wrapper sets Mono's
-// exported mono_use_interpreter, which mini_init reads to start the interpreter. A32_MONO_JIT=1 leaves Mono as it is.
+// Mono (Unity's older scripting) runs as on a phone, with its JIT: the ARM code it writes as the game runs goes through
+// a32interp.c. Its interpreter can be had with A32_MONO_INTERP=1 (the wrapper then sets Mono's exported
+// mono_use_interpreter, which mini_init reads; Unity's Mono takes no --interp option), but Unity never uses that mode
+// on phones and it stops in interp_runtime_invoke on a method with no class, while the JIT plays (Flappy Bird, Dec 25:
+// 1,080 frames in the Linux trial). Unity looks Mono's functions up with dlsym, so mono_jit_init(_version) is wrapped.
 static uint32_t mono_parse, mono_init, mono_initv;
 static void mono_interp_first(struct a32ctx *c) {
     static int done;
-    if (done || getenv("A32_MONO_JIT")) return;
+    if (done || !getenv("A32_MONO_INTERP")) return;
     done = 1;
     uint32_t flag = a32_lib_sym(-1, "mono_use_interpreter");
     if (!flag) { fprintf(stderr, "a32: this Mono has no interpreter switch; its JIT's code will be interpreted\n"); return; }

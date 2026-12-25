@@ -1,3 +1,4 @@
+#include <stdlib.h>
 // a32 test 8: loading between libraries
 #include <stdio.h>
 #include <stdint.h>
@@ -15,7 +16,8 @@ int main(void) {
     check("dladdr", CALL0("addr_info"), 11);
     check("dl_iterate_phdr", CALL0("phdrs"), 22);
     check("constructors, in order", CALL0("inits"), 3);
-    check("Mono started in its interpreter", CALL0("mono_start"), 111);
+    setenv("A32_MONO_INTERP", "1", 1);   // the interpreter switch is off unless asked for (Mono's JIT is the default)
+    check("Mono started in its interpreter when asked", CALL0("mono_start"), 111);
     printf("a32 test8: %d of %d checks agree\n", runs - fails, runs);
     return fails != 0;
 }
