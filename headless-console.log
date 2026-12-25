@@ -1,0 +1,479 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+a32 bench: 32-bit libraries ready (67 shim functions from the bench, 297 from Mesa, 0 missing)
+lx: 0 translated libraries started
+a32: 6 32-bit libraries, every import has host code
+a32: JNI_OnLoad libmain.so -> 0x10006
+I/Mono: JNI_OnLoad called
+a32: JNI_OnLoad libmonobdwgc-2.0.so -> 0x10006
+a32: JNI_OnLoad libunity.so -> 0x10006
+a32: libMonoPosixHelper.so at guest 0x1000000
+a32: lib_burst_generated.so at guest 0x1100000
+a32: libmain.so at guest 0x1200000
+a32: libmono-native.so at guest 0x1300000
+a32: libmonobdwgc-2.0.so at guest 0x1500000
+a32: libunity.so at guest 0x1c00000
+bench: 6 32-bit libraries, recompiled; 3 had a JNI_OnLoad
+droid: start com.DefaultCompany.FlappyBird density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+a32 jni: native first called: load(Ljava/lang/String;)Z
+a32: open of /proc/cpuinfo -> /tmp/a32-cpuinfo-4171
+a32: open of /proc/cpuinfo -> /tmp/a32-cpuinfo-4171
+I/Mono: JNI_OnLoad called
+a32 jni: native first called: initJni(Landroid/content/Context;)V
+a32 jni: native first called: initCamera2Jni()V
+a32 jni: native first called: initHFPStatusJni()V
+a32 jni: native first called: nativeRestartActivityIndicator()V
+a32 jni: native first called: nativeUpdateOrientationLockState(I)V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+a32 jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1170x2289
+a32 jni: native first called: nativeSendSurfaceChangedEvent()V
+a32 jni: native first called: nativeFocusChanged(Z)V
+a32 jni: native first called: nativeResume()V
+a32 jni: native first called: nativeRender()Z
+a32: open of /proc/cpuinfo -> /tmp/a32-cpuinfo-4171
+a32: fopen(/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq) failed
+a32: fopen(/sys/devices/system/cpu/cpu1/cpufreq/cpuinfo_max_freq) failed
+a32: fopen(/sys/devices/system/cpu/cpu2/cpufreq/cpuinfo_max_freq) failed
+a32: fopen(/sys/devices/system/cpu/cpu3/cpufreq/cpuinfo_max_freq) failed
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/5937ce7a343e7f31db4418b722a0704b) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/data.unity3d) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/data.unity3d) failed
+a32 jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARMv7 VFPv3 NEON, Cores = 4, Memory = 15941mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.DefaultCompany.FlappyBird version 1.0
+
+I/Unity: Built from '2021.3/staging' branch, Version '2021.3.6f1 (7da38d85baf6)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+
+a32: access(/bin/gdb) failed
+a32: access(/snap/bin/gdb) failed
+a32: access(/home/runner/.local/bin/gdb) failed
+a32: access(/opt/pipx_bin/gdb) failed
+a32: access(/home/runner/.cargo/bin/gdb) failed
+a32: access(/home/runner/.config/composer/vendor/bin/gdb) failed
+a32: access(/home/runner/.dotnet/tools/gdb) failed
+a32: access(/usr/local/sbin/gdb) failed
+a32: access(/usr/local/bin/gdb) failed
+a32: access(/usr/sbin/gdb) failed
+a32: access(/usr/bin/gdb) failed
+a32: access(/sbin/gdb) failed
+a32: access(/bin/gdb) failed
+a32: access(/usr/games/gdb) failed
+a32: access(/usr/local/games/gdb) failed
+a32: access(/snap/bin/gdb) failed
+a32: access(/bin/lldb) failed
+a32: access(/snap/bin/lldb) failed
+a32: access(/home/runner/.local/bin/lldb) failed
+a32: access(/opt/pipx_bin/lldb) failed
+a32: access(/home/runner/.cargo/bin/lldb) failed
+a32: access(/home/runner/.config/composer/vendor/bin/lldb) failed
+a32: access(/home/runner/.dotnet/tools/lldb) failed
+a32: access(/usr/local/sbin/lldb) failed
+a32: access(/usr/local/bin/lldb) failed
+a32: access(/usr/sbin/lldb) failed
+a32: access(/usr/bin/lldb) failed
+a32: access(/sbin/lldb) failed
+a32: access(/bin/lldb) failed
+a32: access(/usr/games/lldb) failed
+a32: access(/usr/local/games/lldb) failed
+a32: access(/snap/bin/lldb) failed
+a32: readlink(/home) failed
+a32: readlink(/home/runner) failed
+a32: readlink(/home/runner/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/mscorlib.dll) failed
+a32: readlink(/home) failed
+a32: readlink(/home/runner) failed
+a32: readlink(/home/runner/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/mscorlib.dll) failed
+a32: readlink(/home) failed
+a32: readlink(/home/runner) failed
+a32: readlink(/home/runner/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/mscorlib.dll) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/mscorlib.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/mscorlib.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/mscorlib.dll.mdb) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/RuntimeInitializeOnLoads.json) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/ScriptingAssemblies.json) failed
+a32: stat(assets/bin/Data/data.unity3d) failed
+a32: stat(assets/bin/Data/data.unity3d) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/globalgamemanagers.resG) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/globalgamemanagers.res) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/globalgamemanagers.resS) failed
+a32: stat(assets/bin/Data/data.unity3d) failed
+I/Unity: Company Name: DefaultCompany
+I/Unity: Product Name: Flappy Bird
+a32: dlsym(vkGetInstanceProcAddr): not found
+a32: dlsym(vkGetInstanceProcAddr): not found
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+a32: dlsym(ATrace_beginSection): not found
+I/Trace: Unable to load NDK tracing APIs
+a32: dlsym(glFramebufferTexture3D): not found
+a32: dlsym(glGetTexLevelParameterfv): not found
+a32: dlsym(glGetTexLevelParameteriv): not found
+a32: dlsym(glTexImage2DMultisample): not found
+a32: dlsym(glFramebufferTexture): not found
+a32: dlsym(glProgramUniform1fv): not found
+a32: dlsym(glProgramUniform1iv): not found
+a32: dlsym(glProgramUniform2fv): not found
+a32: dlsym(glProgramUniform2iv): not found
+a32: dlsym(glProgramUniform3fv): not found
+a32: dlsym(glProgramUniform3iv): not found
+a32: dlsym(glProgramUniform4fv): not found
+a32: dlsym(glProgramUniform4iv): not found
+a32: dlsym(glProgramUniformMatrix2fv): not found
+a32: dlsym(glProgramUniformMatrix3fv): not found
+a32: dlsym(glProgramUniformMatrix4fv): not found
+a32: dlsym(glProgramUniformMatrix2x3fv): not found
+a32: dlsym(glProgramUniformMatrix3x2fv): not found
+a32: dlsym(glProgramUniformMatrix2x4fv): not found
+a32: dlsym(glProgramUniformMatrix4x2fv): not found
+a32: dlsym(glProgramUniformMatrix3x4fv): not found
+a32: dlsym(glProgramUniformMatrix4x3fv): not found
+a32: dlsym(glProgramUniform1uiv): not found
+a32: dlsym(glProgramUniform2uiv): not found
+a32: dlsym(glProgramUniform3uiv): not found
+a32: dlsym(glProgramUniform4uiv): not found
+a32: dlsym(glBindImageTexture): not found
+a32: dlsym(glDispatchCompute): not found
+a32: dlsym(glDispatchComputeIndirect): not found
+a32: dlsym(glGetProgramInterfaceiv): not found
+a32: dlsym(glGetProgramResourceName): not found
+a32: dlsym(glGetProgramResourceiv): not found
+a32: dlsym(glGetProgramResourceIndex): not found
+a32: dlsym(glDrawArraysIndirect): not found
+a32: dlsym(glDrawElementsIndirect): not found
+a32: dlsym(glMemoryBarrier): not found
+a32: dlsym(glPatchParameteri): not found
+a32: dlsym(glCopyImageSubData): not found
+a32: dlsym(glTexStorage3DMultisample): not found
+a32: dlsym(glDrawElementsBaseVertex): not found
+a32: dlsym(glDrawElementsInstancedBaseVertex): not found
+a32: dlsym(glBlendFuncSeparatei): not found
+a32: dlsym(glBlendEquationi): not found
+a32: dlsym(glBlendEquationSeparatei): not found
+a32: dlsym(glColorMaski): not found
+a32: dlsym(glBlendBarrier): not found
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/ce7b3b0724fa2fcdd88b32da1d1e9f12) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/UnityShaderCache/) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/UnityShaderCache/) failed
+a32: fopen(/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq) failed
+a32: fopen(/sys/devices/system/cpu/cpu1/cpufreq/cpuinfo_max_freq) failed
+a32: fopen(/sys/devices/system/cpu/cpu2/cpufreq/cpuinfo_max_freq) failed
+a32: fopen(/sys/devices/system/cpu/cpu3/cpufreq/cpuinfo_max_freq) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/unity default resources.resG) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/unity default resources.res) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/unity default resources.resS) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/unity default resources) failed
+a32 jni: native first called: fmodGetInfo(I)I
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+a32 jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DSPGraphModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DirectorModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GIModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GameCenterModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GridModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.HotReloadModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.IMGUIModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ImageConversionModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputLegacyModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.JSONSerializeModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.LocalizationModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ParticleSystemModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PerformanceReportingModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PhysicsModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.Physics2DModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ProfilerModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ScreenCaptureModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SharedInternalsModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SpriteMaskModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SpriteShapeModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.StreamingModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SubstanceModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SubsystemsModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TLSModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TerrainModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TerrainPhysicsModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TextCoreFontEngineModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TextCoreTextEngineModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TextRenderingModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TilemapModule.dll) failed
+a32: stat(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UIModule.dll) failed
+audio: pcm peak 0.0 after 3 writes
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.dll.so.la) failed
+a32: readlink(/home) failed
+a32: readlink(/home/runner) failed
+a32: readlink(/home/runner/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.dll.so.la) failed
+a32: readlink(/home) failed
+a32: readlink(/home/runner) failed
+a32: readlink(/home/runner/work) failed
+a32: readlink(/home/runner/work/apk-to-ipa-lab) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DSPGraphModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DSPGraphModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DSPGraphModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DSPGraphModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DirectorModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DirectorModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DirectorModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.DirectorModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GIModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GIModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GIModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GIModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GameCenterModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GameCenterModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GameCenterModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GameCenterModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GridModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GridModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GridModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.GridModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.HotReloadModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.HotReloadModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.HotReloadModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.HotReloadModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.IMGUIModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.IMGUIModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.IMGUIModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.IMGUIModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ImageConversionModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ImageConversionModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ImageConversionModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ImageConversionModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputLegacyModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputLegacyModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputLegacyModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.InputLegacyModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.JSONSerializeModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.JSONSerializeModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.JSONSerializeModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.JSONSerializeModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.LocalizationModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.LocalizationModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.LocalizationModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.LocalizationModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ParticleSystemModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ParticleSystemModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ParticleSystemModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ParticleSystemModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PerformanceReportingModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PerformanceReportingModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PerformanceReportingModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PerformanceReportingModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PhysicsModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PhysicsModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PhysicsModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.PhysicsModule.dll.mdb) failed
+a32: access(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.Physics2DModule.dll.so) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.Physics2DModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.Physics2DModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.Physics2DModule.dll.mdb) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ProfilerModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ProfilerModule.pdb) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ProfilerModule.dll.mdb) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll.so.la) failed
+a32: open(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.pdb) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.ScreenCaptureModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SharedInternalsModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SpriteMaskModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SpriteShapeModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.StreamingModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SubstanceModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.SubsystemsModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TLSModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TerrainModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TerrainPhysicsModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TextCoreFontEngineModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TextCoreTextEngineModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TextRenderingModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.TilemapModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UIModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UIElementsModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UIElementsNativeModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UNETModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UmbraModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UnityAnalyticsModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UnityConnectModule.dll.so.la) failed
+a32: fopen(/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk/assets/bin/Data/Managed/UnityEngine.UnityCurlModule.dll.so.la) failed
+I/MONO: Getting locale
+I/Mono: Locale en
+a32 ndk: sensor queue callbacks from 32-bit code are not run; Unity polls instead
+audio: pcm peak 0.0 after 30 writes
+bench: first frame, 1170x2289
+a32: dlsym(UnitySetGraphicsDevice): not found
+a32: dlsym(UnityRenderEvent): not found
+a32: dlsym(UnityGetAudioEffectDefinitions): not found
+a32: dlsym(UnityPluginLoad): not found
+a32: dlsym(UnityPluginUnload): not found
+a32: dlsym(UnityRenderingExtEvent): not found
+a32: dlsym(UnityRenderingExtQuery): not found
+a32: dlsym(UnityShaderCompilerExtEvent): not found
+a32: dlsym(UnitySetEventQueue): not found
+a32 jni: native first called: nativeSetInputArea(IIII)V
+a32 jni: native first called: nativeSetKeyboardIsVisible(Z)V
+audio: pcm peak 0.0 after 300 writes
+a32 jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+native frames: 1104 in SurfaceView 1170x2289, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 30000` -> ok
+- `shot 0-start` -> saved 0-start.png
+- `tapxy 27% 79%` -> ok
+- `wait 2000` -> ok
+- `shot 1-started` -> saved 1-started.png
+- `tapxy 50% 50%` -> ok
+- `wait 400` -> ok
+- `tapxy 50% 50%` -> ok
+- `wait 400` -> ok
+- `tapxy 50% 50%` -> ok
+- `wait 400` -> ok
+- `tapxy 50% 50%` -> ok
+- `wait 400` -> ok
+- `shot 2-flapping` -> saved 2-flapping.png
+- `tapxy 50% 50%` -> ok
+- `wait 400` -> ok
+- `tapxy 50% 50%` -> ok
+- `wait 400` -> ok
+- `tapxy 50% 50%` -> ok
+- `wait 400` -> ok
+- `shot 3-flapping-more` -> saved 3-flapping-more.png
+- `wait 6000` -> ok
+- `shot 4-later` -> saved 4-later.png
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 1104 in SurfaceView 1170x2289, 64 or more colours on screen
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 6 views measured
+- one-view relayout: 0.02 ms, 6 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.DefaultCompany.FlappyBird density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+audio: pcm peak 0.0 after 3 writes
+audio: pcm peak 0.0 after 30 writes
+audio: pcm peak 0.0 after 300 writes
+```
+
