@@ -346,10 +346,11 @@ static const struct { const char *name; a32_handler h; } rtabi[] = {
     {"__aeabi_d2lz", h_d2lz}, {"__aeabi_d2ulz", h_d2ulz}, {"__aeabi_f2lz", h_f2lz}, {"__aeabi_f2ulz", h_f2ulz},
 };
 
-void a32_sys_gen_bind(void); void a32_sys_hand_bind(void);
+void a32_sys_gen_bind(void); void a32_sys_hand_bind(void); void a32_gl_hand_bind(void);
 void a32_libc_bind(void) {
     a32_sys_gen_bind();                 // generated system functions first, then the hand-written ones over them
     a32_sys_hand_bind();
+    a32_gl_hand_bind();
     for (size_t i = 0; i < sizeof rtabi / sizeof *rtabi; i++) a32_bind(rtabi[i].name, rtabi[i].h);
     for (size_t i = 0; i < sizeof libc / sizeof *libc; i++) a32_bind(libc[i].name, libc[i].h);
 }

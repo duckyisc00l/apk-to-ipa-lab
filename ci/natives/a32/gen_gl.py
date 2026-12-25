@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""a32: make a32gl.c (OpenGL ES calls from 32-bit code) from a32gl.txt. Each handler reads the guest's arguments
+(softfp: floats in core registers, 64-bit values in register pairs) and calls the 64-bit path's lxs_gl* function,
+which reaches iOS's OpenGL ES. Sync objects become handles; strings and mapped buffers are copied into the guest."""
+import os, re, sys
+here = os.path.dirname(os.path.abspath(__file__))
+CT = {"u": "unsigned", "i": "int", "f": "float", "l": "long", "q": "int64_t", "p": "void *", "H": "void *",
+      "v": "void", "S": "const unsigned char *", "M": "void *"}
+out = ["// made by gen_gl.py from a32gl.txt: do not edit", "#include <stdint.h>", "#include <stdio.h>", "#include <stdlib.h>",
+       "#include <string.h>", '#include "a32sys.h"', '#include "a32gl.h"',
+       "void lxs_glGetIntegerv(unsigned, void *) __attribute__((weak));   // which buffers are bound (pointer or offset)", ""]
+names = []
+for ln in open(os.path.join(here, "a32gl.txt")):
+    ln = ln.split("#")[0].strip()
+    if not ln:
+        continue
+    r, name, args = re.match(r"(\w)\s+(\w+)\((\w*)\)$", ln).groups()
+    proto = "%s lxs_%s(%s) __attribute__((weak));" % (CT[r], name, ", ".join(CT[a] for a in args) or "void")
+    if name == "glGetIntegerv":
+        proto = ""
+    L = [proto, "static void g_%s(struct a32ctx *c) {" % name, "    struct a32cur k = a32cur_regs(c); (void)k;"]
+    vals = []
+    for j, a in enumerate(args):
+        v = "a%d" % j
+        if a == "u":
+            L.append("    unsigned %s = a32cur_w(&k);" % v)
+        elif a == "i":
+            L.append("    int %s = (int)a32cur_w(&k);" % v)
+        elif a == "f":
+            L.append("    float %s; { uint32_t b = a32cur_w(&k); memcpy(&%s, &b, 4); }" % (v, v))
+        elif a == "l":
+            L.append("    long %s = (long)(int32_t)a32cur_w(&k);" % v)
+        elif a == "q":
+            L.append("    int64_t %s = (int64_t)a32cur_q(&k);" % v)
+        elif a == "p":
+            L.append("    uint32_t g%d = a32cur_w(&k); void *%s = g%d ? A32_G(c, g%d) : NULL;" % (j, v, j, j))
+        elif a == "H":
+            L.append("    void *%s = a32gl_sync_host(a32cur_w(&k));" % v)
+        vals.append(v)
+    L.append("    if (!lxs_%s) { a32gl_missing(\"%s\"); return; }" % (name, name))
+    call = "lxs_%s(%s)" % (name, ", ".join(vals))
+    if name == "glVertexAttribPointer" or name == "glVertexAttribIPointer":
+        # a client-side array (no buffer bound) is a guest pointer; with a buffer bound it is an offset: pass it as is
+        L.insert(-1, "    { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8894, &bound); if (bound) %s = (void *)(uintptr_t)g%d; }"
+                 % (vals[-1], len(args) - 1))
+    if name in ("glDrawElements", "glDrawElementsInstanced", "glDrawRangeElements"):
+        idx = {"glDrawElements": 3, "glDrawElementsInstanced": 3, "glDrawRangeElements": 5}[name]
+        L.insert(-1, "    { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8895, &bound); if (bound) a%d = (void *)(uintptr_t)g%d; }"
+                 % (idx, idx))
+    if r == "v":
+        L.append("    %s;" % call)
+    elif r in "ui":
+        L.append("    c->r[0] = (uint32_t)%s;" % call)
+    elif r == "H":
+        L.append("    c->r[0] = a32gl_sync_guest(%s);" % call)
+    elif r == "S":
+        L.append("    c->r[0] = a32gl_string(c, %s);" % call)
+    elif r == "M":
+        L.append("    c->r[0] = a32gl_map(c, a0, a1, a2, a3, %s);" % call)
+    L.append("}")
+    out += L
+    names.append(name)
+out.append("void a32_gl_bind(void) {")
+out.append("    static const struct { const char *n; a32_handler h; } t[] = {")
+out += ["        {\"%s\", g_%s}," % (n, n) for n in names]
+out.append("    };")
+out.append("    for (size_t i = 0; i < sizeof t / sizeof *t; i++) a32_bind(t[i].n, t[i].h);")
+out.append("}")
+open(os.path.join(here, "a32gl.c"), "w").write("\n".join(out) + "\n")
+print("a32gl.c: %d functions" % len(names))
