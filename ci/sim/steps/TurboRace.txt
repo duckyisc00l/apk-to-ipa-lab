@@ -2,7 +2,8 @@
 # Dec 24 Linux trial: title with RACE NOW about 42% across, 75% down (the button spans about 70-80%). Press it, then tap the right side (touch UI).
 landscape
 area app
-wait 20
+# a slow Mac took 2 minutes to show the first frame (Dec 25)
+wait 60
 shot 0-start
 # Dec 25 Simulator: RACE NOW spans about 34-50% across and 74-83% down, so its middle
 tap 42% 79%
