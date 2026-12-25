@@ -54,12 +54,15 @@ uint32_t a32_malloc(struct a32ctx *c, uint32_t n) {
         if (p) { ((uint32_t *)A32_G(c, p - 8))[0] = sz; ((uint32_t *)A32_G(c, p - 8))[1] = 0xA32A32u; }
     }
     pthread_mutex_unlock(&heap_mu);
+    if (!p) { static int said; if (said++ < 8) fprintf(stderr, "a32: the guest heap couldn't give %u bytes (%u MB of %u used)\n",
+                                                     n, (heap_top - HEAP_LO) >> 20, (heap_hi - HEAP_LO) >> 20); }
     return p;
 }
 static uint32_t blocksize(struct a32ctx *c, uint32_t p) { return ((uint32_t *)A32_G(c, p - 8))[0]; }
 void a32_free(struct a32ctx *c, uint32_t p) {
     if (!p) return;
     uint32_t *h = (uint32_t *)A32_G(c, p - 8);
+    if (h[1] == 0xA32A31u) return;                                // an aligned block from memalign: kept (see h_memalign)
     if (h[1] != 0xA32A32u) { fprintf(stderr, "a32: free of a block the guest heap didn't give (%#x)\n", p); return; }
     uint32_t sz = h[0];
     pthread_mutex_lock(&heap_mu);
@@ -92,6 +95,7 @@ static void h_memalign(struct a32ctx *c) {   // memalign(align, n): over-allocat
     if (al <= 8) { RET(a32_malloc(c, n)); return; }
     uint32_t p = a32_malloc(c, n + al + 16);
     if (!p) { RET(0); return; }
+    if (!(p & (al - 1))) { RET(p); return; }                      // already aligned: the block as it is
     uint32_t q = (p + 8 + al - 1) & ~(al - 1);
     // a fake header before q that frees nothing (the real block stays allocated: small leak, aligned memory is rare)
     ((uint32_t *)A32_G(c, q - 8))[0] = blocksize(c, p) - (q - p); ((uint32_t *)A32_G(c, q - 8))[1] = 0xA32A31u;
