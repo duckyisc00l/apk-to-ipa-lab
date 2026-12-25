@@ -482,6 +482,16 @@ done
 # engines that log through Apple's system log (Godot, Unity, SDL) don't show in the console file: save that log too
 timeout 120 xcrun simctl spawn "$UDID" log show --start "$(date -r "$before" '+%Y-%m-%d %H:%M:%S')" --style compact \
   --predicate "process == '$EXE'" 2>/dev/null | grep -viE '^Timestamp|restoration' | head -20000 > "$OUT/sim-applog.log"   # from the start: the first errors matter most
+# an app gone in seconds that wrote nothing at all (Flappy Bird's 32-bit build, Dec 25): the system's own words on why
+# it ended (launchd, RunningBoard, the kernel's code-signing checks) name the process only by its bundle id or pid
+if [ -n "$GONE" ] && [ ! -s "$OUT/sim-console.log" ] && [ ! -s "$OUT/sim-applog.log" ]; then
+  echo "## system log about the app (it wrote nothing itself)" >> "$OUT/sim.md"
+  timeout 120 xcrun simctl spawn "$UDID" log show --start "$(date -r "$before" '+%Y-%m-%d %H:%M:%S')" --style compact \
+    --predicate "eventMessage CONTAINS[c] '$BID' OR eventMessage CONTAINS[c] '$EXE'" 2>/dev/null | grep -viE '^Timestamp' \
+    | tee "$OUT/sim-system.log" | grep -iE "exit|termin|kill|crash|signal|denied|fail|dyld|jetsam|memory|code sign|launch" | head -40 >> "$OUT/sim.md"
+  timeout 60 log show --last 5m --style compact --predicate "eventMessage CONTAINS[c] '$EXE'" 2>/dev/null | grep -viE '^Timestamp' \
+    | grep -iE "exit|termin|kill|crash|signal|denied|fail|dyld|code sign|cs_|amfi" | head -30 >> "$OUT/sim.md"
+fi
 # the first distinct errors say more than the last ones, which often just repeat; the same error with
 # another object name, number or address counts once, with how many times it came
 echo "## first distinct errors (app output, then system log)" >> "$OUT/sim.md"
