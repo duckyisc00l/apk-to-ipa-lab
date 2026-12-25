@@ -641,6 +641,7 @@ static void h_longjmp(struct a32ctx *c) {
 #define A32_HOSTSIG (SIGRTMIN + 4)
 #endif
 #include <signal.h>
+#include <dlfcn.h>
 #if !defined(__APPLE__)
 #include <ucontext.h>   // Apple's <ucontext.h> wants _XOPEN_SOURCE; <signal.h> already gives a handler's ucontext_t there
 #endif
@@ -709,7 +710,15 @@ static void host_sig(int hs, siginfo_t *si, void *ucv) {
 #endif
         int w = c ? a32_describe_thread(pc0, rg0, d, sizeof d) : 0;
         if (w == 1 && rt_live((uintptr_t)pc0)) snprintf(d + strlen(d), sizeof d - strlen(d), " (in the dispatcher: next %#x)", (uint32_t)rg0[16]);
-        fprintf(stderr, "a32 thread %u: %s\n", id, w ? d : "not in 32-bit code");
+        char hn[200] = ""; Dl_info di; memset(&di, 0, sizeof di);   // the host function it is in, when not guest code
+        if (w == 1 && dladdr(pc0, &di) && di.dli_sname)
+            snprintf(hn, sizeof hn, " [host %s+%#lx, host lr %p]", di.dli_sname, (unsigned long)((uintptr_t)pc0 - (uintptr_t)di.dli_saddr),
+#if defined(__APPLE__)
+                     (void *)u0->uc_mcontext->__ss.__lr);
+#else
+                     (void *)u0->uc_mcontext.regs[30]);
+#endif
+        fprintf(stderr, "a32 thread %u: %s%s\n", id, w ? d : "not in 32-bit code", hn);
     }
     if (!id || !c || __atomic_load_n(&sig_waiting[id], __ATOMIC_ACQUIRE)) return;   // sigsuspend delivers for itself
     int e = errno;
