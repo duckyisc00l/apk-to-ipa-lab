@@ -8,6 +8,7 @@ typedef unsigned u32;
 void ref_fconst(float *); void ref_shlreg(int *, const int *); void ref_narrow(short *); void ref_insert(u32 *);
 void ref_pairs(unsigned char *); void ref_immops(u32 *); u32 ref_tstreg(u32, u32, u32, u32); u32 ref_tstlsr(u32, u32, u32, u32);
 u32 ref_tstasr(u32, u32, u32, u32); u32 ref_ldpost(u32 *, u32);
+void ref_dupld(const unsigned *, unsigned *); void ref_widen(const unsigned short *, unsigned *);
 static uint8_t *W; static struct a32ctx C; static int fails, runs, arm_mode = -1;
 #define G(p) ((uint32_t)((uint8_t *)(p) - W))
 static uint32_t call(const char *f, uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
@@ -35,6 +36,8 @@ int main(void) {
         memcpy(g, buf, 256); call("narrow", G(g), 0, 0, 0); ref_narrow((short *)buf); cmpmem("narrow", g, buf, 56);
         memcpy(g, buf, 256); call("insert", G(g), 0, 0, 0); ref_insert((u32 *)buf); cmpmem("insert", g, buf, 72);
         memcpy(g, buf, 256); call("pairs", G(g), 0, 0, 0); ref_pairs(buf); cmpmem("pairs", g, buf, 56);
+        memcpy(g, buf, 256); call("dupld", G(g), G(g + 128), 0, 0); ref_dupld((u32 *)buf, (u32 *)(buf + 128)); cmpmem("dupld", g + 128, buf + 128, 24);
+        memcpy(g, buf, 256); call("widen", G(g), G(g + 128), 0, 0); ref_widen((unsigned short *)buf, (u32 *)(buf + 128)); cmpmem("widen", g + 128, buf + 128, 48);
         memcpy(g, buf, 256); call("immops", G(g), 0, 0, 0); ref_immops((u32 *)buf); cmpmem("immops", g, buf, 56);
         if (arm_mode < 0) arm_mode = call("tstreg", 0, 0, 0, 0) != 0xFFFFFFFFu;
         if (arm_mode) {

@@ -165,10 +165,15 @@ class Neon:
             if alllanes:
                 arr = ARR[("d", es)]
                 op = "ld%dr" % nway
-                tmps = ["v%d.%s" % (16 + j, arr) for j in range(len(regs))]
-                L.append("%s {%s}, [x17]" % (op, ", ".join(tmps)))
-                for j, r in enumerate(regs):
-                    L += self.wvec(r, 16 + j)
+                if nway == 1 and len(regs) > 1:   # vld1 {d16[], d17[]}: one element, copied to every register
+                    L.append("ld1r {v16.%s}, [x17]" % arr)
+                    for r in regs:
+                        L += self.wvec(r, 16)
+                else:
+                    tmps = ["v%d.%s" % (16 + j, arr) for j in range(len(regs))]
+                    L.append("%s {%s}, [x17]" % (op, ", ".join(tmps)))
+                    for j, r in enumerate(regs):
+                        L += self.wvec(r, 16 + j)
                 moved = (es // 8) * nway
             else:
                 ln = lanes[0]
@@ -589,8 +594,9 @@ class Neon:
                 l0, d = self.rvec(names[0], 19, es)
                 return l0 + l1 + ["mov v16.16b, %s" % (d.split(".")[0] + ".16b"),
                                   "%s v16.%s, %s, #%d" % ("ssra" if sg else "usra", arr, a, sh)] + self.wvec(names[0], 16)
-            if m == A.ARM_INS_VSHLL:
-                return l1 + ["%s v16.%s, %s, #%d" % ("sshll" if sg else "ushll", ARR[("q", es * 2)], a, sh)] + \
+            if m == A.ARM_INS_VSHLL:     # by the full lane width it is shll (sign does not matter then)
+                op = "shll" if sh == es else ("sshll" if sg else "ushll")
+                return l1 + ["%s v16.%s, %s, #%d" % (op, ARR[("q", es * 2)], a, sh)] + \
                     self.wvec(names[0], 16)
             op = {A.ARM_INS_VSHRN: "shrn", A.ARM_INS_VRSHRN: "rshrn", A.ARM_INS_VQSHRN: "sqshrn" if sg else "uqshrn",
                   A.ARM_INS_VQRSHRN: "sqrshrn" if sg else "uqrshrn"}[m]
