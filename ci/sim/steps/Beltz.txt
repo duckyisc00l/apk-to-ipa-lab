@@ -7,7 +7,11 @@ shot 0-start
 tap 50% 59%
 wait 6
 shot 1-how-to
-tap 50% 96%
+# Dec 25 run 35: one tap on "Let's play" didn't move on (the tap went in): wait for the screen to settle, press twice
+wait 4
+tap 50% 95%
+wait 4
+tap 50% 95%
 wait 5
 shot 2-level
 tap 30% 37%
