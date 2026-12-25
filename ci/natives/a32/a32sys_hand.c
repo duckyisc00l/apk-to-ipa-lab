@@ -523,24 +523,36 @@ static void h_strftime(struct a32ctx *c) { struct tm t; tm_in(c, ARG(3), &t); RE
 // ---------------- memory maps: inside the guest window ----------------
 // Anonymous maps come from the guest heap (page aligned, zeroed); file maps are read into such a block (private
 // copies; shared writes are not written back). Fixed addresses are honoured inside the window.
-static struct gmap maps = GMAP_INIT;                              // guest address -> size (as a pointer-sized number)
+static struct gmap maps = GMAP_INIT;                              // guest address -> size | 1 if the block is ours
+// fresh zero pages for a guest range: big ranges are mapped anew on the host (no memory is touched, and what the range
+// held is given back), small ones cleared. Unity's heap reserves half a gigabyte at a time and only uses part of it
+static void fresh_pages(struct a32ctx *c, uint32_t g, uint32_t sz) {
+    if (sz >= 65536) {
+        void *p = mmap(G(g), sz, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+        if (p != MAP_FAILED) return;
+    }
+    memset(G(g), 0, sz);
+}
 static void h_mmap(struct a32ctx *c) {
     uint32_t addr = ARG(0), len = ARG(1); int prot = (int)ARG(2), flags = (int)ARG(3), fd = (int)ARG(4); int64_t off = (int32_t)ARG(5);
     (void)prot;
     if (!len) { seterr(c, 22); RET(0xFFFFFFFFu); return; }
-    uint32_t sz = (len + 4095) & ~4095u, g;
+    uint32_t sz = (len + 4095) & ~4095u, g, ours = 0;
     if ((flags & 0x10) && addr) g = addr;                         // MAP_FIXED
     else {
-        g = a32_malloc(c, sz + 4096);
-        if (!g) { seterr(c, 12); RET(0xFFFFFFFFu); return; }
-        g = (g + 4095) & ~4095u;
+        g = a32_malloc(c, sz);                                    // blocks over 2 KB come page-aligned
+        if (!g) {
+            static int said; if (said++ < 8) fprintf(stderr, "a32: mmap of %u KB failed: the guest heap is full\n", sz >> 10);
+            seterr(c, 12); RET(0xFFFFFFFFu); return;
+        }
+        ours = 1;
     }
-    memset(G(g), 0, sz);
+    fresh_pages(c, g, sz);
     if (!(flags & 0x20) && fd >= 0) {                             // a file map: read the bytes in
         uint32_t got = 0;
         while (got < len) { ssize_t r = pread(fd, (char *)G(g) + got, len - got, off + got); if (r <= 0) break; got += (uint32_t)r; }
     }
-    pthread_mutex_lock(&maps.mu); gm_put_locked(&maps, g, (void *)(uintptr_t)sz); pthread_mutex_unlock(&maps.mu);
+    pthread_mutex_lock(&maps.mu); gm_put_locked(&maps, g, (void *)(uintptr_t)(sz | ours)); pthread_mutex_unlock(&maps.mu);
     RET(g);
 }
 static void h_mmap2(struct a32ctx *c) {                           // offset in 4096-byte pages
@@ -553,7 +565,16 @@ static void h_mmap2(struct a32ctx *c) {                           // offset in 4
     h_mmap(c);
     *(uint32_t *)G(sp + 4) = (uint32_t)pg;
 }
-static void h_munmap(struct a32ctx *c) { gm_take(&maps, ARG(0)); RET(0); }   // the block stays (heap blocks are not split)
+// a whole map we gave is handed back to the heap, its memory to the host; part of one (or a fixed map) only loses its
+// contents' memory
+static void h_munmap(struct a32ctx *c) {
+    uint32_t g = ARG(0), sz = (ARG(1) + 4095) & ~4095u;
+    uintptr_t v = (uintptr_t)gm_take(&maps, g);
+    if (v && (v & ~(uintptr_t)1) == sz && (v & 1)) { fresh_pages(c, g, sz); a32_free(c, g); RET(0); return; }
+    if (v) { pthread_mutex_lock(&maps.mu); gm_put_locked(&maps, g, (void *)v); pthread_mutex_unlock(&maps.mu); }
+    if (g >= 0x40000000u && sz >= 65536) fresh_pages(c, g, sz);   // inside the heap only, never over a library
+    RET(0);
+}
 static void h_mprotect(struct a32ctx *c) { RET(0); }
 static void h_madvise(struct a32ctx *c) { RET(0); }
 static void h_msync(struct a32ctx *c) { RET(0); }
