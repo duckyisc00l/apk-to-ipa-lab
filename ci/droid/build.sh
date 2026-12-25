@@ -425,8 +425,15 @@ typelimit() {   # big methods are typed with Soot's older type assigner when it 
      && java -cp "$ASM:$W/typing" TypeLimit "$RL/robovm-dist-compiler.jar" "$W/typing/soot/jimple/toolkits/typing/LabTypeGuard.class" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; then :
   else say "type limit: not added (MobiVM's compiler left as it is)"; fi
 }
+linefix() {   # MobiVM's Linux library gives line tables its Java side misreads: rubbish line numbers, and crashes (LineFix.java)
+  [ "$(uname)" = Linux ] || return 0
+  asm; mkdir -p "$W/lines"
+  if jc -cp "$ASM" -d "$W/lines" "$HERE/AbcLimit.java" "$HERE/LineFix.java" && jc -source 8 -target 8 -cp "$RL/robovm-dist-compiler.jar" -d "$W/lines" "$HERE/lines/LabLineInfos.java" \
+     && java -cp "$ASM:$W/lines" LineFix "$RL/robovm-dist-compiler.jar" "$W/lines/org/robovm/llvm/LabLineInfos.class" 2>&1 | grep -v "^Picked up" | tee -a "$MD"; then :
+  else say "line fix: not added (MobiVM's compiler left as it is)"; fi
+}
 ios() {
-  robovm; abclimit; typelimit
+  robovm; abclimit; typelimit; linefix
   B="$W/ios"; rm -rf "$B"; mkdir -p "$B/classes" "$B/res"
   jc -source 8 -target 8 -bootclasspath "$RL/robovm-rt.jar" -cp "$RL/robovm-objc.jar:$RL/robovm-cocoatouch.jar" -d "$B/classes" \
      $(find "$HERE/runtime/src" "$HERE/runtime/ios" -name '*.java') $(ads_src)
@@ -696,8 +703,8 @@ X
       # gets this cache back) compiles those classes again and keeps the rest
       find "$RVMCACHE" -type f -mmin -4 -delete 2>/dev/null ) &
     local w=$!; wait "$p"; local r=$?; kill "$w" "$pg" 2>/dev/null; wait "$w" "$pg" 2>/dev/null
-    # once in a while MobiVM's own native library brings its Java down (LLVMJNI.LongArray_get, Unity Horse Poker's IPA, Dec 24):
-    # nothing to do with the app, so go on from the classes compiled so far (without the last minute's, which may be cut short)
+    # MobiVM's own native library can bring its Java down (the one known cause is mended by LineFix.java, Dec 24): nothing to
+    # do with the app, so go on from the classes compiled so far (without the last minute's, which may be cut short)
     if { [ $r = 134 ] || [ $r = 139 ]; } && [ "${RVM_AGAIN:-0}" -lt 2 ]; then
       say "MobiVM $which build: its compiler crashed by itself (exit $r), going on from what is compiled"
       find "$RVMCACHE" -type f -mmin -1 -delete 2>/dev/null

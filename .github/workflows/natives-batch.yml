@@ -140,6 +140,7 @@ jobs:
           sudo apt-get update -qq || true; sudo apt-get install -y -qq --no-install-recommends clang-18 lld-18 llvm-18 > /dev/null
           NOMAC_LLVM=/usr/lib/llvm-18/bin ci/nomac/setup.sh "$HOME/.nomac" && echo "$HOME/.nomac/bin" >> "$GITHUB_PATH"
           echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      # (l2: classes compiled before Dec 25 carry rubbish line numbers, ci/droid/LineFix.java)
       - name: Restore MobiVM's compiled classes (this app's last build, else the newest of any app)
         id: aot
         uses: actions/cache/restore@v4
@@ -147,10 +148,10 @@ jobs:
           path: |
             ~/.robovm/cache
             /tmp/rvm
-          key: rvm-lx-${{ matrix.app.name }}-${{ github.run_id }}
+          key: rvm-l2-${{ matrix.app.name }}-${{ github.run_id }}
           restore-keys: |
-            rvm-lx-${{ matrix.app.name }}-
-            rvm-lx-
+            rvm-l2-${{ matrix.app.name }}-
+            rvm-l2-
       - name: Simulator app (the IPA build carries on in the background)
         env: { NOIPA: "${{ inputs.ipa == 'false' && '1' || '' }}", HEALTH: "${{ inputs.health != 'false' && '1' || '' }}" }
         run: |
@@ -180,7 +181,7 @@ jobs:
         if: ${{ !cancelled() && steps.aot.outcome == 'success' }}
         run: |
           # only the newest copy per app stays (0.1 to 0.3 GB each, and a repository has 10 GB for all its caches)
-          gh cache list -R "${{ github.repository }}" --key "rvm-lx-$NAME-" --limit 20 --json id --jq '.[].id' | while read -r id; do gh cache delete "$id" -R "${{ github.repository }}" > /dev/null 2>&1 || true; done
+          gh cache list -R "${{ github.repository }}" --key "rvm-l2-$NAME-" --limit 20 --json id --jq '.[].id' | while read -r id; do gh cache delete "$id" -R "${{ github.repository }}" > /dev/null 2>&1 || true; done
           du -sh ~/.robovm/cache
       - uses: actions/cache/save@v4
         if: ${{ !cancelled() && steps.aot.outcome == 'success' }}
@@ -188,7 +189,7 @@ jobs:
           path: |
             ~/.robovm/cache
             /tmp/rvm
-          key: rvm-lx-${{ matrix.app.name }}-${{ github.run_id }}
+          key: rvm-l2-${{ matrix.app.name }}-${{ github.run_id }}
 
   checks:
     needs: plan
