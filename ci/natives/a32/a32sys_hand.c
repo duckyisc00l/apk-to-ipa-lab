@@ -348,7 +348,7 @@ static void st_from_host(const struct stat *h, struct st64 *s) {
 #else
 #define STAT_DONE st_from_host(&hs, &s)
 #endif
-static void h_stat(struct a32ctx *c) { STAT_BUF; int r = HSTAT(GP(ARG(0)), STAT_PTR); a32_errno_out(c); if (!r) { STAT_DONE; st_out(c, &s, ARG(1)); } RET(r); }
+static void h_stat(struct a32ctx *c) { STAT_BUF; int r = HSTAT(GP(ARG(0)), STAT_PTR); a32_errno_out(c); A32_TRACE_PATH("stat", GP(ARG(0)), r < 0); if (!r) { STAT_DONE; st_out(c, &s, ARG(1)); } RET(r); }
 static void h_lstat(struct a32ctx *c) { STAT_BUF; int r = HLSTAT(GP(ARG(0)), STAT_PTR); a32_errno_out(c); if (!r) { STAT_DONE; st_out(c, &s, ARG(1)); } RET(r); }
 static void h_fstat(struct a32ctx *c) { STAT_BUF; int r = HFSTAT((int)ARG(0), STAT_PTR); a32_errno_out(c); if (!r) { STAT_DONE; st_out(c, &s, ARG(1)); } RET(r); }
 static void h_fstatat(struct a32ctx *c) {
@@ -421,7 +421,7 @@ static uint32_t new_handle(struct a32ctx *c, FILE *f) {
     pthread_mutex_lock(&files.mu); gm_put_locked(&files, g, f); pthread_mutex_unlock(&files.mu);
     return g;
 }
-static void h_fopen(struct a32ctx *c) { FILE *f = HFOPEN(GP(ARG(0)), GP(ARG(1))); a32_errno_out(c); RET(new_handle(c, f)); }
+static void h_fopen(struct a32ctx *c) { FILE *f = HFOPEN(GP(ARG(0)), GP(ARG(1))); a32_errno_out(c); A32_TRACE_PATH("fopen", GP(ARG(0)), !f); RET(new_handle(c, f)); }
 static void h_fdopen(struct a32ctx *c) { FILE *f = fdopen((int)ARG(0), GP(ARG(1))); a32_errno_out(c); RET(new_handle(c, f)); }
 static void h_tmpfile(struct a32ctx *c) { FILE *f = tmpfile(); a32_errno_out(c); RET(new_handle(c, f)); }
 static void h_freopen(struct a32ctx *c) {
@@ -777,6 +777,7 @@ static void h_dlopen(struct a32ctx *c) {
     const char *b = strrchr(p, '/'); b = b ? b + 1 : p;
     for (int k = 0; syslibs[k]; k++) if (!strncmp(b, syslibs[k], strlen(syslibs[k]))) { RET(DL_SYS); return; }
     snprintf(dl_err, sizeof dl_err, "dlopen failed: library \"%s\" not found", p); dl_err_set = 1;
+    fprintf(stderr, "a32: dlopen(%s): not among the 32-bit libraries\n", p);
     RET(0);
 }
 uint32_t a32_sles_data(struct a32ctx *c, const char *name) __attribute__((weak));
@@ -813,7 +814,11 @@ static void h_dlsym(struct a32ctx *c) {
     if (a && !strncmp(n, "mono_jit_init", 13)) a = mono_wrap(n, a);
     if (!a && a32_sles_data) a = a32_sles_data(c, n);           // OpenSL ES's SL_IID_* variables
     if (!a) a = a32_host_sym(n);
-    if (!a) { snprintf(dl_err, sizeof dl_err, "undefined symbol: %s", n); dl_err_set = 1; }
+    if (!a) {
+        static int said;
+        snprintf(dl_err, sizeof dl_err, "undefined symbol: %s", n); dl_err_set = 1;
+        if (said++ < 200) fprintf(stderr, "a32: dlsym(%s): not found\n", n);
+    }
     RET(a);
 }
 static void h_dlclose(struct a32ctx *c) { RET(0); }

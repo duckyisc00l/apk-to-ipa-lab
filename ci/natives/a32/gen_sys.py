@@ -2,6 +2,7 @@
 """a32: make a32sys.c (handlers that call the host's C library) from a32sys.txt"""
 import os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
+PATH_FNS = {"open": 0, "access": 0, "openat": 1, "faccessat": 1, "readlink": 0, "mkdir": 0}
 CT = {"i": "int32_t", "u": "uint32_t", "l": "long", "z": "size_t", "o": "int64_t", "q": "int64_t", "d": "double",
       "f": "float", "p": "void *", "m": "unsigned", "v": "void", "P": "void *", "A": "void *"}
 out = ["// made by gen_sys.py from a32sys.txt: do not edit", "#define _GNU_SOURCE", "#include <errno.h>",
@@ -78,6 +79,9 @@ for ln in open(os.path.join(here, "a32sys.txt")):
         out.append("#define H_%s %s" % (name, host))
     if r == "v":
         L.append("    %s;" % call)
+    elif r in "iu" and name in PATH_FNS:   # a failed open/access of a path is reported on the Linux bench
+        L.append("    c->r[0] = (uint32_t)%s;" % call)
+        L.append("    A32_TRACE_PATH(\"%s\", (const char *)a%d, (int32_t)c->r[0] < 0);" % (name, PATH_FNS[name]))
     elif r in "iu":
         L.append("    c->r[0] = (uint32_t)%s;" % call)
     elif r in "lzo":

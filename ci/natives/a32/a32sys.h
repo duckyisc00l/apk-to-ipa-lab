@@ -38,3 +38,11 @@ static inline uint32_t a32_guest_ptr(struct a32ctx *c, void *p) {   // a host po
     return (q >= c->window && q < c->window + 0x100000000ull) ? (uint32_t)(q - c->window) : 0;
 }
 void a32_sys_gen_bind(void);
+// the Linux bench reports paths the guest failed to open (a game that stops on a missing file says which); iPhone builds don't
+#ifndef A32_WITH_LX
+#include <stdio.h>
+#define A32_TRACE_PATH(fn, path, failed) do { static int n_; if ((failed) && (path) && n_++ < 60) \
+    fprintf(stderr, "a32: %s(%s) failed\n", fn, (const char *)(path)); } while (0)
+#else
+#define A32_TRACE_PATH(fn, path, failed) do { } while (0)
+#endif

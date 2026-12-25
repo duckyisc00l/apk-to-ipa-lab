@@ -641,6 +641,7 @@ static void s_access(struct a32ctx *c) {
     uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
     int32_t a1 = (int32_t)a32cur_w(&k);
     c->r[0] = (uint32_t)H_access(a0, a1);
+    A32_TRACE_PATH("access", (const char *)a0, (int32_t)c->r[0] < 0);
     a32_errno_out(c);
 }
 #ifdef A32_WITH_LX
@@ -692,6 +693,7 @@ static void s_mkdir(struct a32ctx *c) {
     uint32_t g0 = a32cur_w(&k); void *a0 = g0 ? A32_G(c, g0) : NULL;
     unsigned a1 = (unsigned)a32cur_w(&k);
     c->r[0] = (uint32_t)H_mkdir(a0, a1);
+    A32_TRACE_PATH("mkdir", (const char *)a0, (int32_t)c->r[0] < 0);
     a32_errno_out(c);
 }
 #ifdef A32_WITH_LX
@@ -776,6 +778,7 @@ static void s_readlink(struct a32ctx *c) {
     uint32_t g1 = a32cur_w(&k); void *a1 = g1 ? A32_G(c, g1) : NULL;
     size_t a2 = (size_t)a32cur_w(&k);
     c->r[0] = (uint32_t)H_readlink(a0, a1, a2);
+    A32_TRACE_PATH("readlink", (const char *)a0, (int32_t)c->r[0] < 0);
     a32_errno_out(c);
 }
 #ifdef A32_WITH_LX
@@ -925,6 +928,7 @@ static void s_open(struct a32ctx *c) {
     int32_t a1 = (int32_t)a32cur_w(&k);
     uint32_t a2 = (uint32_t)a32cur_w(&k);
     c->r[0] = (uint32_t)H_open(a0, a1, a2);
+    A32_TRACE_PATH("open", (const char *)a0, (int32_t)c->r[0] < 0);
     a32_errno_out(c);
 }
 #ifdef A32_WITH_LX
