@@ -167,6 +167,35 @@ static void l_poll(struct a32ctx *c, int once) {                    // the data 
     if (ARG(3)) *(uint32_t *)G(ARG(3)) = (uint32_t)(uintptr_t)data;
     RET(r);
 }
+// AChoreographer (Android's frame clock): Swappy, in Unity, times frames with it; without it a 32-bit Unity's frame
+// pacing had a refresh period of 0 and two threads spun forever (Flappy Bird, Dec 25). The frame callback runs the
+// guest's function on the thread that polls its looper; the 32-bit API's frame time is a 32-bit long
+void *lxs_AChoreographer_getInstance(void) W;
+void lxs_AChoreographer_postFrameCallbackDelayed(void *, void (*)(long, void *), void *, long) W;
+void lxs_AChoreographer_postFrameCallbackDelayed64(void *, void (*)(int64_t, void *), void *, uint32_t) W;
+struct gframe { uint32_t fn, data; int wide; };
+static void ch_fire(int64_t ns, struct gframe *g) {
+    struct a32ctx *c = a32_thread_ctx(); uint32_t w[3]; int n;
+    if (g->wide) { w[0] = (uint32_t)ns; w[1] = (uint32_t)((uint64_t)ns >> 32); w[2] = g->data; n = 3; }
+    else { w[0] = (uint32_t)ns; w[1] = g->data; n = 2; }
+    uint32_t fn = g->fn; free(g);
+    a32_callx(c, fn, w, n);
+}
+static void ch_fire32(long ns, void *p) { ch_fire((int64_t)ns, p); }
+static void ch_fire64(int64_t ns, void *p) { ch_fire(ns, p); }
+static void ch_post(struct a32ctx *c, int wide, uint32_t ms) {
+    struct gframe *g = calloc(1, sizeof *g); if (!g) return;
+    g->fn = ARG(1); g->data = ARG(2); g->wide = wide;
+    if (lxs_AChoreographer_postFrameCallbackDelayed64) lxs_AChoreographer_postFrameCallbackDelayed64(O(0), ch_fire64, g, ms);
+    else if (lxs_AChoreographer_postFrameCallbackDelayed) lxs_AChoreographer_postFrameCallbackDelayed(O(0), ch_fire32, g, (long)ms);
+    else free(g);
+}
+static void ch_getInstance(struct a32ctx *c) { NEED(AChoreographer_getInstance); RET(a32_handle(lxs_AChoreographer_getInstance())); }
+static void ch_postFrame(struct a32ctx *c) { ch_post(c, 0, 0); }
+static void ch_postFrameDelayed(struct a32ctx *c) { ch_post(c, 0, ARG(3)); }
+static void ch_postFrame64(struct a32ctx *c) { ch_post(c, 1, 0); }
+static void ch_postFrameDelayed64(struct a32ctx *c) { ch_post(c, 1, ARG(3)); }
+static void ch_refreshCb(struct a32ctx *c) { (void)c; }           // the refresh rate never changes here
 static void l_pollAll(struct a32ctx *c) { l_poll(c, 0); }
 static void l_pollOnce(struct a32ctx *c) { l_poll(c, 1); }
 
@@ -230,6 +259,10 @@ void a32_ndk_bind(void) {
         {"ANativeWindow_fromSurface", w_fromSurface}, {"ANativeWindow_acquire", w_acquire}, {"ANativeWindow_release", w_release},
         {"ANativeWindow_getWidth", w_getWidth}, {"ANativeWindow_getHeight", w_getHeight}, {"ANativeWindow_getFormat", w_getFormat},
         {"ANativeWindow_setBuffersGeometry", w_setBuffersGeometry}, {"ANativeWindow_setFrameRate", w_setFrameRate},
+        {"AChoreographer_getInstance", ch_getInstance}, {"AChoreographer_postFrameCallback", ch_postFrame},
+        {"AChoreographer_postFrameCallbackDelayed", ch_postFrameDelayed}, {"AChoreographer_postFrameCallback64", ch_postFrame64},
+        {"AChoreographer_postFrameCallbackDelayed64", ch_postFrameDelayed64},
+        {"AChoreographer_registerRefreshRateCallback", ch_refreshCb}, {"AChoreographer_unregisterRefreshRateCallback", ch_refreshCb},
         {"ALooper_prepare", l_prepare}, {"ALooper_forThread", l_forThread}, {"ALooper_acquire", l_acquire},
         {"ALooper_release", l_release}, {"ALooper_wake", l_wake}, {"ALooper_pollAll", l_pollAll}, {"ALooper_pollOnce", l_pollOnce},
         {"ASensorManager_getInstance", s_getInstance}, {"ASensorManager_getInstanceForPackage", s_getInstanceForPackage},
