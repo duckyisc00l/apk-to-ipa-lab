@@ -238,8 +238,7 @@ class Translator(Neon):
                 va = fa
                 for _ in range(3):
                     j = self.decode(lib, va, thumb)
-                    if j is None or j.id in (A.ARM_INS_UDF, A.ARM_INS_BKPT, A.ARM_INS_SVC) or \
-                            (not thumb and j.cc == A.ARM_CC_NV):
+                    if j is None or j.id in (A.ARM_INS_UDF, A.ARM_INS_BKPT, A.ARM_INS_SVC):
                         ok = False
                         break
                     va += j.size
@@ -537,6 +536,16 @@ class Translator(Neon):
                 except ValueError:
                     out = []
                 mark(base, n)
+        # a linker's long-branch veneer: ldr ip, [pc]; add pc, ip, pc; .word target - (here + 8)
+        elif m == A.ARM_INS_ADD and len(ops) == 3 and ops[2].type == A.ARM_OP_REG and ops[2].reg == A.ARM_REG_PC and \
+                ops[1].type == A.ARM_OP_REG and back and back[0].id == A.ARM_INS_LDR and \
+                back[0].operands[0].reg == ops[1].reg and back[0].operands[1].type == A.ARM_OP_MEM and \
+                back[0].operands[1].mem.base == A.ARM_REG_PC and back[0].operands[1].mem.index == 0:
+            try:
+                lit = lib.elf.u32(back[0].address + 8 + back[0].operands[1].mem.disp)
+                out = [(lit + va + 8) & 0xFFFFFFFF]
+            except ValueError:
+                out = []
         # add pc, rB, rO with rO = [rB + rI << 2] and rB = pc + k
         elif m == A.ARM_INS_ADD and len(ops) == 3 and all(o.type == A.ARM_OP_REG and o.shift.type == A.ARM_SFT_INVALID
                                                            for o in ops[1:]):
@@ -562,13 +571,26 @@ class Translator(Neon):
                 if ld is None or base is None:
                     continue
                 n = count(idx, back.index(ld) + 1)
-                if not n or n > 1024:
+                if n and n > 1024:
                     continue
                 try:
-                    out = [(base + word(base + 4 * k)) & 0xFFFFFFFF for k in range(n)]
+                    if n:
+                        out = [(base + word(base + 4 * k)) & 0xFFFFFFFF for k in range(n)]
+                    else:   # the bound is checked somewhere else: read until the table runs into the first case
+                        out, first, k = [], None, 0
+                        while k < 1024 and (first is None or base + 4 * k < first):
+                            t = (base + word(base + 4 * k)) & 0xFFFFFFFF
+                            if not (lib.lo <= t < lib.hi) or t & 3 or t <= base:
+                                break
+                            out.append(t)
+                            first = t if first is None else min(first, t)
+                            k += 1
+                        if out:
+                            self.report.append("%s: switch at %#x: no bounds check found, read %d entries" %
+                                               (lib.name, va, len(out)))
                 except ValueError:
                     out = []
-                mark(base, n)
+                mark(base, len(out))
                 break
         good = [t for t in out if lib.lo <= (t & ~1) < lib.hi and lib.elf.is_code(t & ~1) and (t & 1 or not t & 3)]
         if out and len(good) != len(out):
