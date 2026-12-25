@@ -525,14 +525,14 @@ static void w_open(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[0]) &&
 static void w_open2(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[0]) && (g = cpuinfo_guest(c))) c->r[0] = g; o_open2(c); }
 static void w_fopen(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[0]) && (g = cpuinfo_guest(c))) c->r[0] = g; o_fopen(c); }
 static void w_openat(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[1]) && (g = cpuinfo_guest(c))) c->r[1] = g; o_openat(c); }
-static void bind_cpuinfo(void) {
+void a32_bind_cpuinfo(void) {   // last of all binds (a32libc.c): it wraps whatever open/fopen ended up bound
+
     if ((o_open = a32_bound("open"))) a32_bind("open", w_open);
     if ((o_open2 = a32_bound("__open_2"))) a32_bind("__open_2", w_open2);
     if ((o_fopen = a32_bound("fopen"))) a32_bind("fopen", w_fopen);
     if ((o_openat = a32_bound("openat"))) a32_bind("openat", w_openat);
 }
 void a32_sys_more_bind(void) {
-    bind_cpuinfo();
     a32_bind("raise", h_raise);
     a32_sys_more2_bind();
     static const struct { const char *n; a32_handler h; } t[] = {

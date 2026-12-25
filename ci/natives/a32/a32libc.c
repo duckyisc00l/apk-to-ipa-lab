@@ -378,4 +378,6 @@ void a32_libc_bind(void) {
     a32_sles_bind();
     for (size_t i = 0; i < sizeof rtabi / sizeof *rtabi; i++) a32_bind(rtabi[i].name, rtabi[i].h);
     for (size_t i = 0; i < sizeof libc / sizeof *libc; i++) a32_bind(libc[i].name, libc[i].h);
+    extern void a32_bind_cpuinfo(void);
+    a32_bind_cpuinfo();   // over the final open, __open_2, fopen and openat (__open_2 above had replaced its wrapper)
 }
