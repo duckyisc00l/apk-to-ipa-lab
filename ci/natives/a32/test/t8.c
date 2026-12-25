@@ -25,3 +25,8 @@ int addr_info(void) {
 }
 static int count_cb(struct phi *i, unsigned sz, void *d) { (*(int *)d) += 1 + (i->phnum > 2) * 10; return 0; }
 int phdrs(void) { int n = 0; dl_iterate_phdr(count_cb, &n); return n; }   // 22: two libraries with their headers
+// constructors (.init_array), run by a32_run_inits as the Android linker would
+static int a_inits;
+__attribute__((constructor)) static void a_init1(void) { a_inits += 2; }
+__attribute__((constructor(101))) static void a_init0(void) { a_inits *= 5; a_inits += 1; }
+int inits(void) { return a_inits; }

@@ -451,6 +451,12 @@ void *a32j_native_stub(uint32_t pc, const char *sig) {   // a host function the 
     pthread_mutex_unlock(&natmu);
     return s;
 }
+// the Java_* functions a32java.py wrote: host function k is stub k, so slot k is theirs from the start
+void a32j_preset(uint32_t k, uint32_t pc, const char *sig) {
+    pthread_mutex_lock(&natmu);
+    if (k < NSTUB) { nats[k].pc = pc; nats[k].sig = strdup(sig); if (nnat <= k) nnat = k + 1; }
+    pthread_mutex_unlock(&natmu);
+}
 int32_t a32j_register(struct a32ctx *c, void *cls, uint32_t methods, int32_t n) {
     struct { const char *name, *sig; void *fn; } *hm = calloc((size_t)(n > 0 ? n : 1), sizeof *hm);
     for (int32_t i = 0; i < n; i++) {

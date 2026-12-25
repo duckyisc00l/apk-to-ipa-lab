@@ -133,6 +133,8 @@ LXS(int, dl_iterate_phdr, int (*cb)(struct lx_phdr_info *, size_t, void *), void
 // with the app's real JavaVM behind the wrapper, and says how many there were.
 void *lxj_wrap_vm(void *real);
 void lx_fault_install(void);
+// stands in when the app has no 32-bit libraries; ci/natives/a32's a32lx.c has the real one (a strong definition wins)
+__attribute__((weak)) int32_t a32_lx_start(void *vm, void *env) { (void)vm; (void)env; return 0; }
 int32_t Java_lab_natives_Lx_start0(void *env, void *cls) {
   (void)cls; void *vm = 0;
   lx_fault_install();   // after MobiVM's own handlers, which it passes faults on to
@@ -155,6 +157,8 @@ int32_t Java_lab_natives_Lx_start0(void *env, void *cls) {
     }
   }
   fprintf(stderr, "lx: %ld translated libraries started\n", __lx_libs.n);
+  // the app's 32-bit libraries (armeabi-v7a), recompiled by ci/natives/a32, when the app has them (a32lx.c)
+  n += a32_lx_start(vm, env);
   // where each library's code sits, so an address in a thread sample or crash report reads as library + offset
   for (long i = 0; i < __lx_libs.n; i++)
     fprintf(stderr, "lx: %s code at %p, data at %p\n", __lx_libs.lib[i]->name, (void *)__lx_libs.lib[i]->text, (void *)__lx_libs.lib[i]->data);

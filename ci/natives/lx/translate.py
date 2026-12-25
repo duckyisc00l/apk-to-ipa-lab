@@ -359,7 +359,7 @@ def main():
     ap.add_argument("--shim-names", required=True, help="names the shim implements (one per line)")
     ap.add_argument("--passthrough", help="names safe to bind straight to iOS libc (one per line)")
     ap.add_argument("--jar", help="the app's classes (native method signatures for Java_* exports)")
-    ap.add_argument("libs", nargs="+")
+    ap.add_argument("libs", nargs="*")   # none: only the 32-bit libraries (ci/natives/a32) use the shim
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     shim = {l.strip() for l in open(a.shim_names) if l.strip() and not l.startswith("#")}
@@ -382,8 +382,8 @@ def main():
             skipped.append((p, str(e).split(": ", 1)[-1]))
     for p, why in skipped:
         print(f"lx: left out {os.path.basename(p)} ({why})", file=sys.stderr)
-    if not keep:
-        sys.exit("lx: no arm64 shared libraries to translate")
+    if not keep and a.libs:
+        sys.exit("lx: no arm64 shared libraries to translate")   # none given at all: just the shim's tables (32-bit apps)
     libs = [Lib(i, p) for i, p in enumerate(keep)]
     # constructors run dependencies first (Android's linker order): sort by DT_NEEDED, keep the given order otherwise
     by_name, order, seen = {L.name: L for L in libs}, [], set()

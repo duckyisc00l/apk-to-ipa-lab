@@ -26,7 +26,8 @@ void a32_bind(const char *name, a32_handler h);   // before a32_init
 uint32_t a32_thunk(a32_handler h);                // a guest address that runs h when the guest calls it
 uint64_t a32_callx(struct a32ctx *c, uint32_t pc, const uint32_t *w, int n);   // n argument words, AAPCS layout
 void a32_set_window(uint8_t *w);
-struct a32ctx *a32_thread_ctx(void);              // this host thread's guest context (made on first use)
+struct a32ctx *a32_thread_ctx(void);
+void a32_run_inits(struct a32ctx *c);               // the libraries' constructors, dependencies first              // this host thread's guest context (made on first use)
 // guest heap (inside the window)
 uint32_t a32_malloc(struct a32ctx *c, uint32_t n);
 void a32_free(struct a32ctx *c, uint32_t p);

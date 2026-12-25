@@ -145,14 +145,14 @@ if pck: print("  game data files: " + ", ".join(pck))
 PYAS
   # apps with native code often read their own APK as a zip (SDL, game engines: assets by path inside it), so keep a
   # copy as droid/base.apk, without its libraries and Java (both are already in the app another way)
-  if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1; then
+  if ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1 || ls "$W/dec/lib/armeabi-v7a/"*.so > /dev/null 2>&1; then
     python3 - "$APK" "$W/bundle/base.apk" <<'PYAPK' && say "own APK kept for native code: $(du -h "$W/bundle/base.apk" | cut -f1)"
 import sys, zipfile
 src, dst = sys.argv[1:3]
 import os
 with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, "w") as b:
     for i in a.infolist():
-        if i.filename.startswith("lib/arm64-v8a/") and i.filename.endswith(".so"):
+        if i.filename.startswith(("lib/arm64-v8a/", "lib/armeabi-v7a/")) and i.filename.endswith(".so"):
             # the library's first 4 KB (its ELF header): engines check the file is there before they load it (Unity 6:
             # "Failed to load Il2CPP"); the code itself is translated into the app. Also beside base.apk, where the
             # app's nativeLibraryDir points
@@ -283,6 +283,18 @@ PY2
       grep -E '^lib[^ ]*\.so:|^  note:' "$W/lx/translate.txt" 2>/dev/null | cut -c1-300 | sed 's/^/lx-lib: /' | while read -r l; do say "$l"; done
       rm -rf "$W/lx"; fi
     lap lx-native-code
+  fi
+  # 7b. only 32-bit ARM libraries (lib/armeabi-v7a, older and hobby Unity games): recompiled to 64-bit ahead of time by
+  # ci/natives/a32 and assembled here too (Jordan's go-ahead, Dec 22); the 64-bit path's shim serves them on iPhone
+  if [ -z "${PREP_BENCH:-}" ] && ! ls "$W/dec/lib/arm64-v8a/"*.so > /dev/null 2>&1 && ls "$W/dec/lib/armeabi-v7a/"*.so > /dev/null 2>&1 && command -v clang > /dev/null; then
+    [ "$(uname)" = Linux ] && sudo -n sysctl -qw vm.max_map_count=4194304 2>/dev/null || true
+    if A32_JAR="$W/app.jar" A32_ASSEMBLE_ONLY=1 "$ROOT/ci/natives/a32/robovm.sh" "$W/a32" "$W/dec/lib/armeabi-v7a/"*.so > "$W/a32-prep.log" 2>&1; then
+      say "a32: 32-bit libraries recompiled and assembled on Linux ($(du -sh "$W/a32" | cut -f1) for both iPhone and Simulator)"
+      grep -E '^a32(java)?:' "$W/a32/a32.txt" 2>/dev/null | cut -c1-300 | while read -r l; do say "$l"; done
+    else say "a32: recompiling the 32-bit libraries failed: $(tail -2 "$W/a32-prep.log" | tr '\n' ' ' | cut -c1-300)"
+      grep -m4 -E 'error' "$W/a32-prep.log" | cut -c1-300 | sed 's/^/a32-error: /' | while read -r l; do say "$l"; done
+      rm -rf "$W/a32"; fi
+    lap a32-native-code
   fi
 }
 
@@ -586,6 +598,12 @@ P
       LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")"; if [ -f "$W/lx/frameworks.xml" ]; then LXFW=$(tr -d '\n' < "$W/lx/frameworks.xml"); echo "Vulkan 1.2 on MoltenVK" > "$B/res/droid/lab-vulkan.txt"; cp "$W/lx/MoltenVK-LICENSE.txt" "$B/res/droid/" 2>/dev/null || true; fi; sed 's/^/    /' "$W/lx/translate.txt" >> "$MD"   # zlib, libc++: names translated code binds straight to iOS
       if [ "$SIMARCH" = arm64-simulator ]; then SIMLX=1; else say "native libraries: in the iPhone build only (this Mac's Simulator is Intel)"; fi
     else say "native libraries: translation failed, the app is built without them"; fi
+  elif ls "$W/dec/lib/armeabi-v7a/"*.so > /dev/null 2>&1; then
+    # 32-bit only: the shim on its own (no 64-bit libraries) plus the recompiled 32-bit libraries
+    if "$ROOT/ci/natives/lx/robovm.sh" "$W/lx" 2>&1 | tail -2 | tee -a "$MD" && A32_JAR="$W/app.jar" "$ROOT/ci/natives/a32/robovm.sh" "$W/a32" "$W/dec/lib/armeabi-v7a/"*.so 2>&1 | tail -3 | tee -a "$MD"; then
+      LXLIBS="<lib>z</lib><lib>c++</lib>$(tr -d '\n' < "$W/lx/libs.xml")$(tr -d '\n' < "$W/a32/libs.xml")"; sed 's/^/    /' "$W/a32/a32.txt" >> "$MD" 2>/dev/null || true
+      if [ "$SIMARCH" = arm64-simulator ]; then SIMLX=1; else say "native libraries: in the iPhone build only (this Mac's Simulator is Intel)"; fi
+    else say "32-bit native libraries: recompiling failed, the app is built without them"; fi
   fi
   if ads_on; then
     if bash "$ROOT/ci/ads/ios.sh" "$W/gma" > "$OUT/ads-ios.log" 2>&1 && [ -f "$W/gma/libs.xml" ]; then
@@ -707,7 +725,7 @@ X
     python3 -I -c "import plistlib,sys; plistlib.dump({'com.apple.security.application-groups': ['group.' + sys.argv[2]]}, open(sys.argv[1], 'wb'))" Entitlements.plist "$BID"
     sed -i.bak "s|<iosInfoPList>Info.plist.xml</iosInfoPList>|<iosInfoPList>Info.plist.xml</iosInfoPList><iosEntitlementsPList>Entitlements.plist</iosEntitlementsPList>|" robovm-sim.xml
   fi
-  [ -n "$LXLIBS" ] && ln -sfn arm64-simulator "$W/lx/current"
+  [ -n "$LXLIBS" ] && ln -sfn arm64-simulator "$W/lx/current"; [ -n "$LXLIBS" ] && [ -d "$W/a32/arm64" ] && ln -sfn arm64-simulator "$W/a32/current"
   [ -n "$ADSLIBS" ] && ln -sfn simulator "$W/gma/current"
   # the ads kit's Swift parts link against the Swift libraries of Xcode's toolchain and the SDK (clang reads LIBRARY_PATH)
   ADSLP_SIM=""; ADSLP_IPA=""; [ -n "$ADSLIBS" ] && { ADSLP_SIM=$(cat "$W/gma/simulator/swiftpath"); ADSLP_IPA=$(cat "$W/gma/arm64/swiftpath"); }
@@ -742,7 +760,7 @@ X
   fi
   touch "$OUT/sim-build.done"   # a job that hands the Simulator app on doesn't have to wait for the IPA
   t0=$(date +%s)
-  [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"
+  [ -n "$LXLIBS" ] && ln -sfn arm64 "$W/lx/current"; [ -n "$LXLIBS" ] && [ -d "$W/a32/arm64" ] && ln -sfn arm64 "$W/a32/current"
   [ -n "$ADSLIBS" ] && ln -sfn arm64 "$W/gma/current"
   [ -n "$ADSLP_IPA" ] && export LIBRARY_PATH="$ADSLP_IPA${LP0:+:$LP0}"
   python3 -I "$HERE/keepclasses.py" before "$RVMCACHE" arm64 classes "$AJAR" | tee -a "$MD" || true

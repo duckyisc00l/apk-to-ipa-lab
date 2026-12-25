@@ -21,14 +21,15 @@
 #define HEAP_LO 0x40000000u
 #define HEAP_HI 0xC0000000u
 static pthread_mutex_t heap_mu = PTHREAD_MUTEX_INITIALIZER;
-static uint32_t heap_top = HEAP_LO;
+static uint32_t heap_top = HEAP_LO, heap_hi = HEAP_HI;
+void a32_set_heap_limit(uint32_t hi) { if (hi > HEAP_LO && hi < heap_hi) heap_hi = hi; }   // a window smaller than 4 GB
 static uint32_t freelist[8];          // classes: 16 32 64 128 256 512 1024 2048 (payload+header rounded)
 struct big { uint32_t at, size; };
 static struct big *bigfree; static size_t nbig, capbig;
 static int cls(uint32_t n) { int k = 0; uint32_t s = 16; while (s < n) { s <<= 1; k++; } return k; }
 static uint32_t bump(uint32_t n, uint32_t align) {
     uint32_t a = (heap_top + 8 + align - 1) & ~(align - 1);
-    if ((uint64_t)a + n > HEAP_HI) return 0;
+    if ((uint64_t)a + n > heap_hi) return 0;
     heap_top = a + n;
     return a;
 }

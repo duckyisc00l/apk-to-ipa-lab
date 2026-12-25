@@ -22,6 +22,7 @@ Usage: python3 -I a32.py OUT.s lib1.so [lib2.so ...]   (first library at guest a
 """
 import argparse, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+DT_INIT_TAG = 12
 DATA_NAMES = {"__stack_chk_guard", "__sF", "environ", "sys_signame", "sys_siglist", "optarg", "optind", "opterr", "optopt"}
 from elf32 import Elf32, PF_X, PF_W, R_ARM, RNAME, STT_FUNC, STT_GNU_IFUNC, STT_OBJECT  # noqa: E402
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_ARM  # noqa: E402
@@ -1237,6 +1238,32 @@ class Translator(Neon):
             w(".quad Lstr_dat%d, %d, %d\n" % (k, g, sz))
         for k, nm in enumerate(self.dataimp):
             w("Lstr_dat%d: .asciz \"%s\"\n" % (k, nm))
+        # constructors: each library's DT_INIT and .init_array, the libraries it needs first (as the Android linker)
+        order, seen = [], set()
+        byname = {}
+        for lib in self.libs:
+            byname[lib.name] = lib
+            if lib.elf.soname:
+                byname[lib.elf.soname] = lib
+        def visit(lib):
+            if lib.name in seen:
+                return
+            seen.add(lib.name)
+            for nd in lib.elf.needed:
+                if nd in byname:
+                    visit(byname[nd])
+            order.append(lib)
+        for lib in self.libs:
+            visit(lib)
+        inits = []
+        for lib in order:
+            di = lib.elf.dyn.get(DT_INIT_TAG)
+            for v in ([di] if di else []) + lib.elf.init_array():
+                if v not in (0, 0xFFFFFFFF) and lib.elf.is_code(v & ~1):
+                    inits.append(lib.g(v))
+        w(".p2align 3\n.globl SYM(a32_inits_n)\nSYM(a32_inits_n): .word %d\n" % len(inits))
+        w(".globl SYM(a32_inits)\nSYM(a32_inits):\n" + "".join(".word %d\n" % v for v in inits))
+        w(".word 0\n")
         # guest images, as raw files beside the assembly
         w(".data\n.p2align 4\n.globl SYM(a32_libs_n)\nSYM(a32_libs_n): .word %d\n" % len(self.libs))
         w(".p2align 3\n.globl SYM(a32_libs)\nSYM(a32_libs):\n")

@@ -83,6 +83,12 @@ int a32_init(uint8_t *window) {
     return missing;
 }
 
+// the libraries' constructors (DT_INIT, .init_array), dependencies first: what the Android linker runs at dlopen
+extern uint32_t a32_inits_n, a32_inits[];
+void a32_run_inits(struct a32ctx *c) {
+    for (uint32_t i = 0; i < a32_inits_n; i++) a32_callx(c, a32_inits[i], NULL, 0);
+}
+
 uint32_t a32_sym(const char *name) {
     for (uint32_t i = 0; i < a32_exports_n; i++) if (!strcmp(a32_exports[i].name, name)) return (uint32_t)a32_exports[i].addr;
     return 0;

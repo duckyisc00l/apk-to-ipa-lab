@@ -33,7 +33,7 @@ static void seterr(struct a32ctx *c, int e) { *(int32_t *)A32_G(c, c->tp + A32_E
 const char *lx_path(const char *p, char *buf, size_t n);
 int lxs_stat(const char *p, void *o); int lxs_lstat(const char *p, void *o); int lxs_fstat(int fd, void *o);
 int lxs_fstatat(int d, const char *p, void *o, int f);
-void *lxs_opendir(const char *p); void *lxs_readdir(void *d); int lxs_closedir(void *d);
+void *lxs_opendir(const char *p); void *lxs_readdir(void *d);   // the shim hands back a real DIR: closedir is the host's
 void *lxs_fopen(const char *p, const char *m);
 long lxs_sysconf(int n);
 int lxs_clock_gettime(int clk, struct timespec *t);
@@ -45,7 +45,7 @@ char *lxs_strerror(int e);
 #define HFSTATAT(d, p, o, f) lxs_fstatat(d, p, o, f)
 #define HOPENDIR(p) lxs_opendir(p)
 #define HREADDIR(d) lxs_readdir(d)
-#define HCLOSEDIR(d) lxs_closedir(d)
+#define HCLOSEDIR(d) closedir((DIR *)(d))
 #define HFOPEN(p, m) ((FILE *)lxs_fopen(p, m))
 #define HSYSCONF(n) lxs_sysconf(n)
 #define HCLOCK(k, t) lxs_clock_gettime(k, t)

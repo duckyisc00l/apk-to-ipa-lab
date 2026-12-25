@@ -12,11 +12,12 @@ a32jn_base:
 .set k, 0
 .rept 2048
     mov x9, #k
-    b a32jn_common
+    b SYM(a32jn_common)
 .set k, k + 1
 .endr
 
-a32jn_common:
+.globl SYM(a32jn_common)   // also the entry of a32java.py's Java_* functions
+SYM(a32jn_common):
     stp x29, x30, [sp, #-144]!
     mov x29, sp
     stp x0, x1, [sp, #16]
