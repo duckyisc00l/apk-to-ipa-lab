@@ -336,6 +336,16 @@ headless() {
       # System.loadLibrary called through reflection (Unity's C#) looks here: an empty library by each name, since the real ones run already
       rm -rf "$W/bench/jl"; mkdir -p "$W/bench/jl"; echo > "$W/bench/none.c"; gcc -shared -o "$W/bench/none.so" "$W/bench/none.c" && for l in "$W/dec/lib/arm64-v8a/"*.so; do cp "$W/bench/none.so" "$W/bench/jl/$(basename "$l")"; done
     else say "the app's native code isn't run here: the bench didn't compile"; tail -20 "$OUT/bench-build.log" | tee -a "$MD"; fi
+  elif [ "$(uname)-$(uname -m)" = Linux-aarch64 ] && ls "$W/dec/lib/armeabi-v7a/"*.so > /dev/null 2>&1; then
+    # 32-bit ARM libraries only: recompiled as for the iPhone (ci/natives/a32) into one Linux library beside the bench's
+    if "$ROOT/ci/natives/bench/build.sh" "$W/bench" > "$OUT/bench-build.log" 2>&1 && \
+       A32_JAR="$W/app.jar" "$ROOT/ci/natives/a32/bench.sh" "$W/a32b" "$W/bench" "$W/dec/lib/armeabi-v7a/"*.so > "$OUT/a32-bench.log" 2>&1; then
+      mkdir -p "$W/bb"; ln -sfn "$W/bundle" "$W/bb/droid"; cp "$HERE/runtime/fonts/"*.ttf "$W/bb/"; rm -f "$W/bundle/lab-vulkan.txt"; export BENCH_VULKAN=0
+      export BENCH_BUNDLE="$W/bb"; NBP="$W/bench/libbenchtls.so"
+      NB="-Dlab.bench.so=$W/bench/libbench.so -Dlab.bench.a32=$W/a32b/liba32bench.so -Dlab.bench.libs=$W/dec/lib/armeabi-v7a -Djava.system.class.loader=lab.droid.headless.BenchLoader -Djava.library.path=$W/bench/jl"
+      rm -rf "$W/bench/jl"; mkdir -p "$W/bench/jl"; echo > "$W/bench/none.c"; gcc -shared -o "$W/bench/none.so" "$W/bench/none.c" && for l in "$W/dec/lib/armeabi-v7a/"*.so; do cp "$W/bench/none.so" "$W/bench/jl/$(basename "$l")"; done
+      say "$(tail -1 "$OUT/a32-bench.log")"; { grep -E '^a32(java)?:' "$OUT/a32-bench.log" || true; } | cut -c1-300 | while read -r l; do say "$l"; done
+    else say "the app's 32-bit native code isn't run here: $(tail -3 "$OUT/a32-bench.log" "$OUT/bench-build.log" 2>/dev/null | tr '\n' ' ' | cut -c1-400)"; fi
   fi
   ( sleep 200; p=$(pgrep -f "lab.droid.headless.Main $W/bundle" | head -1); [ -n "$p" ] && timeout 30 jcmd "$p" Thread.print > "$OUT/threads-at-200s.txt" 2>&1; [ -n "$p" ] && timeout 20 jcmd "$p" GC.heap_info >> "$OUT/threads-at-200s.txt" 2>&1 ) &
   WATCH=$!

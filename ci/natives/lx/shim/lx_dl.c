@@ -134,7 +134,11 @@ LXS(int, dl_iterate_phdr, int (*cb)(struct lx_phdr_info *, size_t, void *), void
 void *lxj_wrap_vm(void *real);
 void lx_fault_install(void);
 // stands in when the app has no 32-bit libraries; ci/natives/a32's a32lx.c has the real one (a strong definition wins)
-__attribute__((weak)) int32_t a32_lx_start(void *vm, void *env) { (void)vm; (void)env; return 0; }
+// On the Linux bench the 32-bit libraries come in their own library (liba32bench.so, loaded after this one), which
+// hands its start function over through lx_set_a32_start.
+static int32_t (*a32_start_hook)(void *, void *);
+void lx_set_a32_start(int32_t (*f)(void *, void *)) { a32_start_hook = f; }
+__attribute__((weak)) int32_t a32_lx_start(void *vm, void *env) { return a32_start_hook ? a32_start_hook(vm, env) : 0; }
 int32_t Java_lab_natives_Lx_start0(void *env, void *cls) {
   (void)cls; void *vm = 0;
   lx_fault_install();   // after MobiVM's own handlers, which it passes faults on to

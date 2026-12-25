@@ -41,6 +41,16 @@ public final class NativeBench {
         for (File f : fs) if (f.getName().endsWith(".so")) names.add(f.getAbsolutePath());
         if (names.isEmpty()) return;
         Collections.sort(names); be = b;
+        String a32 = System.getProperty("lab.bench.a32");
+        if (a32 != null) {   // 32-bit ARM libraries, recompiled into one library (ci/natives/a32/bench.sh); Lx.start starts them
+            System.load(so); System.load(a32); on = true;
+            Set<String> have = new HashSet<String>();
+            for (String n : names) { String s = new File(n).getName(); have.add(s.substring(3, s.length() - 3)); }
+            lab.natives.Natives.linked = have;
+            int n = lab.natives.Lx.start();
+            System.out.println("bench: " + names.size() + " 32-bit libraries, recompiled; " + n + " had a JNI_OnLoad");
+            return;
+        }
         System.load(so);
         load0(names.toArray(new String[0])); on = true;
         Set<String> have = new HashSet<String>();

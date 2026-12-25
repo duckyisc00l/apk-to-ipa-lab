@@ -40,7 +40,7 @@ jobs:
     name: bench ${{ matrix.app.name }}
     needs: plan
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 30
+    timeout-minutes: 50   # a 32-bit game is recompiled here first (ci/natives/a32/bench.sh)
     strategy:
       fail-fast: false
       matrix: { app: "${{ fromJSON(needs.plan.outputs.apps) }}" }
