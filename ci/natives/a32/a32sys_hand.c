@@ -696,7 +696,7 @@ static int rt_live(uintptr_t p) {
         (p >= (uintptr_t)a32_cw3_lo && p < (uintptr_t)a32_cw3_hi) || (p >= (uintptr_t)a32_cw4_lo && p < (uintptr_t)a32_cw4_hi)) return 0;
     return 1;
 }
-static volatile int dump_req[4096];
+static volatile int dump_req[4096], dump_req_kind[4096];
 static void host_sig(int hs, siginfo_t *si, void *ucv) {
     (void)hs; (void)si;
     uint32_t id = my_tid; struct a32ctx *c = a32_thread_ctx_if_any();
@@ -718,7 +718,9 @@ static void host_sig(int hs, siginfo_t *si, void *ucv) {
 #else
                      (void *)u0->uc_mcontext.regs[30]);
 #endif
-        fprintf(stderr, "a32 thread %u: %s%s\n", id, w ? d : "not in 32-bit code", hn);
+        int waiting = w == 1 && di.dli_sname && (strstr(di.dli_sname, "wait") || strstr(di.dli_sname, "kevent") || strstr(di.dli_sname, "nanosleep"));
+        if (dump_req_kind[id] == 1 || !waiting)                   // the repeats: only threads that are busy, as they move
+            fprintf(stderr, "a32 thread %u%s: %s%s\n", id, dump_req_kind[id] == 1 ? "" : " (again)", w ? d : "not in 32-bit code", hn);
     }
     if (!id || !c || __atomic_load_n(&sig_waiting[id], __ATOMIC_ACQUIRE)) return;   // sigsuspend delivers for itself
     int e = errno;
@@ -760,7 +762,10 @@ void a32_dump_threads(void) {
     pthread_once(&sig_once, sig_install);
     uint32_t n = nthr;
     for (uint32_t id = 1; id < n && id < 4096; id++)
-        if (thr[id].used && thr[id].h) { dump_req[id] = 1; pthread_kill(thr[id].h, A32_HOSTSIG); usleep(20000); }
+        if (thr[id].used && thr[id].h) { dump_req_kind[id] = 1; dump_req[id] = 1; pthread_kill(thr[id].h, A32_HOSTSIG); usleep(20000); }
+    for (int round = 0; round < 12; round++)                      // then the busy ones again, to catch them in 32-bit code
+        for (uint32_t id = 1; id < n && id < 4096; id++)
+            if (thr[id].used && thr[id].h) { dump_req_kind[id] = 2; dump_req[id] = 1; pthread_kill(thr[id].h, A32_HOSTSIG); usleep(3000); }
 }
 static void *dump_watch(void *a) { (void)a; sleep(25); a32_dump_threads(); sleep(25); a32_dump_threads(); return NULL; }
 void a32_dump_threads_later(void) { if (!getenv("LAB_THREADS") && !getenv("A32_DUMP_THREADS")) return; pthread_t t; if (!pthread_create(&t, NULL, dump_watch, NULL)) pthread_detach(t); }
