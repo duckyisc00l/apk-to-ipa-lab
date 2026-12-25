@@ -1,0 +1,200 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 6 of the app's libraries in memory
+bench: 6 native libraries; 4 native methods bound by name, 2 without a Java side here
+D/GameActivity: GameActivity_register
+lx: JNI_OnLoad libgame.so -> 0x10006
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 0.50 GB in all
+I/lx: ALooper: main thread loop runs on the iOS main queue
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 6 translated libraries started
+lx: libc++_shared.so code at 0xff0a3cf24000, data at 0xff0a3d05d000
+lx: libgame.so code at 0xff0a6c70a000, data at 0xff0a6c731000
+lx: libil2cpp.so code at 0xff09e3530000, data at 0xff09e3d35000
+lx: libmain.so code at 0xff0a70710000, data at 0xff0a70718000
+lx: libswappywrapper.so code at 0xff0a3d170000, data at 0xff0a3d1a6000
+lx: libunity.so code at 0xff09e2980000, data at 0xff09e33ef000
+bench: 4 libraries had a JNI_OnLoad
+droid: start com.vagabond.cardhigherlower density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/gti.InputConnection: InputConnection created
+D/gti.InputConnection: setEditorInfo
+D/ViewUtils: Could not find method computeFitSystemWindows. Oh well.
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;I)V
+V/Unity: Context Type: GameActivity
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+I/lx-jni: native first called: nativeUnityPlayerForGameActivityInitialized(I)V
+I/GameActivity: Looking for library libgame.so
+I/GameActivity: Found library libgame.so. Loading...
+I/lx-jni: native first called: initializeNativeCode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/res/AssetManager;[BLandroid/content/res/Configuration;)J
+D/GameActivity: SDK version: 34
+I/Unity: UnityApplication::CreateInstance
+I/Unity: GameActivity Package Version '4.4.2'
+I/lx-jni: native first called: setInputConnectionNative(JLcom/google/androidgamesdk/gametextinput/InputConnection;)V
+I/Unity: Starting Game Loop
+droid-missing: android.view.View.setOnCapturedPointerListener()
+I/lx-jni: native first called: onStartNative(J)V
+I/Unity: Handle cmd APP_CMD_START(11)
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+I/lx-jni: native first called: onResumeNative(J)V
+I/Unity: Handle cmd APP_CMD_RESUME(12)
+droid: SurfaceView 0x0 attached, 2 callbacks: surface not yet
+V/GameActivity: onImeInsetsChanged from Text Listener
+I/lx-jni: native first called: onSoftwareKeyboardVisibilityChangedNative(JZ)V
+I/lx-jni: native first called: onWindowInsetsChangedNative(J)V
+I/Unity: Handle cmd APP_CMD_SOFTWARE_KB_VIS_CHANGED(6)
+I/Unity:     Keyboard Visible = True
+I/Unity: Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+droid: SurfaceView 1170x2289 attached, 2 callbacks: surface created
+I/lx-jni: native first called: onContentRectChangedNative(JIIII)V
+I/Unity: Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+droid: SurfaceView 1170x2289 attached, 2 callbacks: surface created
+I/lx-jni: native first called: onSurfaceCreatedNative(JLandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1170x2289
+I/Unity: Handle cmd APP_CMD_INIT_WINDOW(1)
+I/lx-jni: native first called: onSurfaceChangedNative(JLandroid/view/Surface;III)V
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 0.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 1.00 GB in all
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 1.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 1.50 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 1.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 2.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 2.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 2.50 GB in all
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 4, Memory = 15941mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo 'com.vagabond.cardhigherlower', Version '1.0', Min API Level '23', Target API Level '36'
+
+I/Unity: Built from '6000.0/staging' branch, Version '6000.0.77f1 (88f89d0d8b31)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+I/Unity: Device Model 'Apple iPhone', OS 'Android OS 14 (API 34)'
+
+I/lx-jni: native first called: onWindowFocusChangedNative(JZ)V
+I/Unity: Company Name: Vagabond
+I/Unity: Product Name: Unity HORSE
+V/GameActivity: onImeInsetsChanged from Text Listener
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 2.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 3.00 GB in all
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+lx: eglGetProcAddress glDebugMessageControl: not on iPhone
+lx: eglGetProcAddress glDebugMessageCallback: not on iPhone
+lx: eglGetProcAddress glDebugMessageInsert: not on iPhone
+lx: eglGetProcAddress glObjectLabel: not on iPhone
+lx: eglGetProcAddress glGetObjectLabel: not on iPhone
+lx: eglGetProcAddress glPushDebugGroup: not on iPhone
+lx: eglGetProcAddress glPopDebugGroup: not on iPhone
+lx: eglGetProcAddress glTexBuffer: not on iPhone
+lx: eglGetProcAddress glTexImage2DMultisample: not on iPhone
+lx: eglGetProcAddress glTexStorage2DMultisample: not on iPhone
+lx: dlopen /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/liblibswappywrapper.so: not a translated library
+W/Unity: Plugins: Couldn't open /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/liblibswappywrapper.so, error: library not translated into this app
+
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 3.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x920c9c; 3.50 GB in all
+I/Unity:     HasWindow = 1, HasFocus = 0
+I/Unity: Handle cmd APP_CMD_WINDOW_RESIZED(3)
+I/Unity: Handle cmd APP_CMD_GAINED_FOCUS(7)
+I/Unity: Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+I/lx-jni: native first called: nativeUnityPlayerSetRunning(Z)V
+bench: first frame, 1170x2289
+D/GameActivity: ************** mainWorkCallback *********
+D/gti.InputConnection: setSoftKeyboardActive, active: false
+W/Unity: Timeout while waiting for keyboard to become hidden.
+I/IL2CPP: Locale en
+bench: sound: the app plays (24000 Hz, 2 channels)
+I/lx-jni: native first called: onTouchEventNative(JLandroid/view/MotionEvent;IIIIIJJIIIIIIFF)Z
+native frames: 1313 in GameActivitySurfaceView 1170x2289, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 20000` -> ok
+- `shot 0-start` -> saved 0-start.png
+- `tapxy 50% 91%` -> ok
+- `wait 6000` -> ok
+- `shot 1-called` -> saved 1-called.png
+- `tapxy 50% 91%` -> ok
+- `wait 6000` -> ok
+- `shot 2-called-again` -> saved 2-called-again.png
+- `wait 6000` -> ok
+- `shot 3-later` -> saved 3-later.png
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 1313 in GameActivitySurfaceView 1170x2289, 64 or more colours on screen
+
+## Missing Android features hit
+- android.view.View.setOnCapturedPointerListener()
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 8 views measured
+- one-view relayout: 0.12 ms, 8 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.vagabond.cardhigherlower density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/gti.InputConnection: InputConnection created
+D/gti.InputConnection: setEditorInfo
+D/ViewUtils: Could not find method computeFitSystemWindows. Oh well.
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/GameActivity: Looking for library libgame.so
+I/GameActivity: Found library libgame.so. Loading...
+droid-missing: android.view.View.setOnCapturedPointerListener()
+droid: SurfaceView 0x0 attached, 2 callbacks: surface not yet
+V/GameActivity: onImeInsetsChanged from Text Listener
+droid: SurfaceView 1170x2289 attached, 2 callbacks: surface created
+droid: SurfaceView 1170x2289 attached, 2 callbacks: surface created
+V/GameActivity: onImeInsetsChanged from Text Listener
+D/gti.InputConnection: setSoftKeyboardActive, active: false
+```
+
