@@ -928,6 +928,10 @@ class Translator(Neon):
             return ["isb"]
         if m in (A.ARM_INS_UDF, A.ARM_INS_TRAP, A.ARM_INS_BKPT):
             return self.cond(cc, imm_to("w16", lib.g(i.address)) + ["b a32_trap"])
+        # a raw system call (svc #0, number in r7): a32_svc (a32sys_hand.c) does it, then the dispatcher goes on after it.
+        # Mono's __clear_cache flushes the code it made this way
+        if m == A.ARM_INS_SVC:
+            return self.cond(cc, imm_to("w16", lib.g(i.address + i.size) | (1 if thumb else 0)) + ["b a32_svc_entry"])
 
         # ---- loads and stores ----
         if m in (A.ARM_INS_LDR, A.ARM_INS_LDRB, A.ARM_INS_LDRH, A.ARM_INS_LDRSB, A.ARM_INS_LDRSH,

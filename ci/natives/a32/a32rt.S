@@ -163,6 +163,37 @@ a32_not_found:
     ldr w14, [x27, #120]
     b a32_dispatch
 
+.globl a32_svc_entry
+a32_svc_entry:
+    // a raw system call: w16 = the guest address after the svc. The guest's registers go to the context as for
+    // a32_not_found, a32_svc (a32sys_hand.c) does the call by r7 and gives back where to go on
+    stp w0, w1, [x27, #64]
+    stp w2, w3, [x27, #72]
+    stp w4, w5, [x27, #80]
+    stp w6, w7, [x27, #88]
+    stp w8, w9, [x27, #96]
+    stp w10, w11, [x27, #104]
+    stp w12, w13, [x27, #112]
+    str w14, [x27, #120]
+    str w13, [x27, #8]
+    mrs x15, nzcv
+    str x15, [x27, #128]
+    mov w1, w16
+    mov x0, x27
+    bl SYM(a32_svc)
+    mov w16, w0
+    ldr x15, [x27, #128]
+    msr nzcv, x15
+    ldp w0, w1, [x27, #64]
+    ldp w2, w3, [x27, #72]
+    ldp w4, w5, [x27, #80]
+    ldp w6, w7, [x27, #88]
+    ldp w8, w9, [x27, #96]
+    ldp w10, w11, [x27, #104]
+    ldp w12, w13, [x27, #112]
+    ldr w14, [x27, #120]
+    b a32_dispatch
+
 .globl a32_untranslated
 a32_untranslated:
     mov w1, w16

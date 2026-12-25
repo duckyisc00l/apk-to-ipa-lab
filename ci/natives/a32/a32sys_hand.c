@@ -665,6 +665,28 @@ static void a32_futex(struct a32ctx *c) {
     if (r < 0) a32_errno_out(c);
     RET((uint32_t)r);
 }
+static void h_syscall(struct a32ctx *c);
+// svc #0 in recompiled code (a32rt.S's a32_svc_entry): the number is in r7, the arguments in r0-r6, the result goes to
+// r0 as a negative errno, as the kernel gives it. Returns the guest address to go on from
+uint32_t a32_svc(struct a32ctx *c, uint32_t next) {
+    uint32_t n = c->r[7];
+    if (n == 0xF0002) { c->r[0] = 0; return next; }              // cacheflush: the interpreter reads guest memory as it is
+    if (n == 0xF0005) { c->tp = c->r[0]; c->r[0] = 0; return next; }   // set_tls
+    // anything else goes through syscall(): shift the arguments up one and put the number first
+    uint32_t keep[7]; memcpy(keep, c->r, sizeof keep);
+    uint32_t sp = c->r[13];
+    c->r[13] -= 16;                                               // syscall()'s arguments past r3 go on the stack
+    uint32_t *st = A32_G(c, c->r[13]);
+    c->r[0] = n; c->r[1] = keep[0]; c->r[2] = keep[1]; c->r[3] = keep[2];
+    st[0] = keep[3]; st[1] = keep[4]; st[2] = keep[5]; st[3] = keep[6];
+    h_syscall(c);
+    int32_t r = (int32_t)c->r[0];
+    c->r[13] = sp;
+    if (r == -1) r = -*(int32_t *)A32_G(c, c->tp + A32_ERRNO_AT);
+    memcpy(c->r + 1, keep + 1, sizeof keep - 4);
+    c->r[0] = (uint32_t)r;
+    return next;
+}
 static void h_syscall(struct a32ctx *c) {                         // the few Unity and Mono make directly (ARM numbers)
     switch (ARG(0)) {
         case 224: RET(self_id() + 1000); return;                   // gettid

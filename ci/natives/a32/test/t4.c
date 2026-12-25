@@ -63,3 +63,11 @@ static const char *const optv[4] = {"--interp", "--interpreter", "--inter", "x"}
 static int seen_;
 static void __attribute__((noinline)) opt_(int argc, const char *const *argv) { const char *a = argv[0], *w = "--interp"; int k = 0; while (a[k] && a[k] == w[k]) k++; if (argc == 1 && k == 8 && !a[8]) seen_ = 1; }
 int optmatch(int which, int argc) { seen_ = 0; opt_(argc, &optv[which & 3]); return seen_; }
+// raw system calls (svc #0, number in r7), as Mono's __clear_cache makes them: cacheflush, sched_yield, an unknown one
+#ifdef __arm__
+static int svc_(int n, int a) { register int r0 __asm__("r0") = a; register int rn __asm__("r4") = n;
+    __asm__ volatile("push {r7}\n mov r7, %1\n svc #0\n pop {r7}" : "+r"(r0) : "r"(rn) : "memory"); return r0; }
+int svcs(int k) { return svc_(0xF0002, 0x1000) * 100 + svc_(158, 0) * 10 + (svc_(9999, k) == -38); }
+#else
+int svcs(int k) { (void)k; return 1; }
+#endif
