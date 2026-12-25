@@ -710,7 +710,7 @@ static void host_sig(int hs, siginfo_t *si, void *ucv) {
 #endif
         int w = c ? a32_describe_thread(pc0, rg0, d, sizeof d) : 0;
         if (w == 1 && rt_live((uintptr_t)pc0)) snprintf(d + strlen(d), sizeof d - strlen(d), " (in the dispatcher: next %#x)", (uint32_t)rg0[16]);
-        char hn[200] = ""; Dl_info di; memset(&di, 0, sizeof di);   // the host function it is in, when not guest code
+        char hn[900] = ""; Dl_info di; memset(&di, 0, sizeof di);   // the host function it is in, when not guest code
         if (w == 1 && dladdr(pc0, &di) && di.dli_sname)
             snprintf(hn, sizeof hn, " [host %s+%#lx, host lr %p]", di.dli_sname, (unsigned long)((uintptr_t)pc0 - (uintptr_t)di.dli_saddr),
 #if defined(__APPLE__)
@@ -718,6 +718,25 @@ static void host_sig(int hs, siginfo_t *si, void *ucv) {
 #else
                      (void *)u0->uc_mcontext.regs[30]);
 #endif
+        if (w == 1 && !di.dli_sname && dladdr(pc0, &di) && di.dli_fname) { const char *b = strrchr(di.dli_fname, '/');
+            snprintf(hn, sizeof hn, " [host %s+%#lx]", b ? b + 1 : di.dli_fname, (unsigned long)((uintptr_t)pc0 - (uintptr_t)di.dli_fbase)); }
+        if (w == 1 && dump_req_kind[id] == 2) {                    // a busy thread in host code: the host calls under it
+#if defined(__APPLE__)
+            uintptr_t fp = (uintptr_t)u0->uc_mcontext->__ss.__fp;
+#else
+            uintptr_t fp = (uintptr_t)u0->uc_mcontext.regs[29];
+#endif
+            size_t k = strlen(hn);
+            for (int f = 0; f < 10 && fp && !(fp & 7) && k + 80 < sizeof hn; f++) {
+                uintptr_t next = ((uintptr_t *)fp)[0], ret = ((uintptr_t *)fp)[1] & 0x0000000fffffffffULL;
+                Dl_info fi; memset(&fi, 0, sizeof fi);
+                if (ret && dladdr((void *)ret, &fi)) {
+                    const char *b = fi.dli_fname ? strrchr(fi.dli_fname, '/') : NULL;
+                    k += (size_t)snprintf(hn + k, sizeof hn - k, " < %s:%s", b ? b + 1 : "?", fi.dli_sname ? fi.dli_sname : "?");
+                }
+                if (next <= fp) break; fp = next;
+            }
+        }
         int waiting = w == 1 && di.dli_sname && (strstr(di.dli_sname, "wait") || strstr(di.dli_sname, "kevent") || strstr(di.dli_sname, "nanosleep"));
         if (dump_req_kind[id] == 1 || !waiting)                   // the repeats: only threads that are busy, as they move
             fprintf(stderr, "a32 thread %u%s: %s%s\n", id, dump_req_kind[id] == 1 ? "" : " (again)", w ? d : "not in 32-bit code", hn);
