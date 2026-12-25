@@ -310,7 +310,14 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           # when the screen was already measured wide (AXe 2 reads a landscape app's tree in landscape points, Capybara
           # Dec 22: "874x402"), taps go in those points as they are; turning them again put them off the screen
           if [ "$SW" -lt "$SH" ]; then LSW=$SW; SW=$SH; SH=$LSW; ROT=1; echo "landscape: ${SW}x${SH} points on the sideways game (turned to upright points for taps)" >> "$OUT/sim.md"
-          else ROT=0; echo "landscape: the screen was measured sideways already (${SW}x${SH} points), taps go as they are" >> "$OUT/sim.md"; fi;;
+          else ROT=0; echo "landscape: the screen was measured sideways already (${SW}x${SH} points), taps go as they are" >> "$OUT/sim.md"; fi
+          # which points AXe itself takes differs between Macs (Turbo Race, Dec 25: sideways on an iPhone 17, upright on an
+          # iPhone SE, and a refusal either way): a point far off every screen sends nothing and names AXe's own size
+          pr=$(timeout 40 axe tap -x 3000 -y 3000 --udid "$UDID" 2>&1 < /dev/null | sed -nE 's/.*outside the ([0-9]+)x([0-9]+) screen.*/\1 \2/p' | head -1)
+          if [ -n "$pr" ]; then read -r PW PH <<< "$pr"
+            if [ "$PW" -lt "$PH" ]; then ROT=1; else ROT=0; fi
+            echo "landscape: AXe takes ${PW}x${PH} points here, so taps go $([ $ROT = 1 ] && echo turned upright || echo as they are)" >> "$OUT/sim.md"
+          fi;;
         area)   # "area app": X and Y from here on are inside the app's own area (see CF above)
           AREA=1; CF; echo "area app: ${CW}x${CH} points at ${CX},${CY}" >> "$OUT/sim.md";;
         serve)   # serve a folder of ci/sim (test fixtures, e.g. a podcast feed) on 127.0.0.1:PORT; the Simulator shares the Mac's network
