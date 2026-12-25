@@ -81,3 +81,14 @@ __asm__(".text\n .thumb\n .syntax unified\n .p2align 2\n .globl adrneon\n .type 
 #else
 unsigned adrneon(unsigned k) { static const unsigned v[4] = {0x11111111, 0x22222222, 0x33333333, 0x44444444}; return v[k & 3]; }
 #endif
+// a switch whose table an adr puts in a register: "adr.w r2, T; tbb [r2, r0]" (libunity+0x38029a, Dec 25); the
+// targets still count from the tbb, the table sits after the cases
+#if defined(__arm__) && defined(__thumb__)
+unsigned swadr(unsigned k);
+__asm__(".text\n .thumb\n .syntax unified\n .p2align 2\n .globl swadr\n .type swadr,%function\n .thumb_func\nswadr:\n"
+        " and r0, r0, #7\n cmp r0, #3\n bhi 9f\n adr.w r2, 8f\n tbb [r2, r0]\n0:\n1: movs r0, #11\n bx lr\n"
+        "2: movs r0, #22\n bx lr\n3: movs r0, #33\n bx lr\n4: movs r0, #44\n bx lr\n9: movs r0, #0\n bx lr\n"
+        " .p2align 2\n8: .byte (1b-0b)/2, (3b-0b)/2, (2b-0b)/2, (4b-0b)/2\n .p2align 1\n");
+#else
+unsigned swadr(unsigned k) { static const unsigned v[8] = {11, 33, 22, 44, 0, 0, 0, 0}; return v[k & 7]; }
+#endif

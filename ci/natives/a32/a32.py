@@ -640,9 +640,13 @@ class Translator(Neon):
     def table_targets(self, lib, i):
         """targets of a tbb/tbh switch: the entry count comes from the bounds check just before it (cmp rI, #N)"""
         mem = i.operands[0].mem
+        tbl = i.address + 4
         if mem.base != A.ARM_REG_PC:
-            self.report.append("%s: switch table at %#x not based on pc" % (lib.name, i.address))
-            return []
+            tbl = self.adr_before(lib, i, mem.base)
+            if tbl is None:
+                self.report.append("%s: switch table at %#x not based on pc or an adr" % (lib.name, i.address))
+                return []
+            self.switch_tbl[(lib, i.address)] = tbl
         n = None
         for back in range(2, 24, 2):
             j = None
@@ -655,25 +659,51 @@ class Translator(Neon):
                     j.operands[0].reg == mem.index and j.operands[1].type == A.ARM_OP_IMM:
                 n = j.operands[1].imm + 1
                 break
-        base = i.address + 4
+        base = i.address + 4     # targets are counted from the tbb/tbh itself, wherever the table is
         size = 1 if i.id == A.ARM_INS_TBB else 2
         if n is None:
             n = 0   # read until the table runs into the first target
             first = None
             while n < 1024:
-                e = lib.elf.bytes_at(base + n * size, size)
+                e = lib.elf.bytes_at(tbl + n * size, size)
                 t = base + 2 * (e[0] if size == 1 else struct.unpack("<H", e)[0])
                 first = t if first is None else min(first, t)
                 n += 1
-                if base + n * size >= first:
+                if tbl + n * size >= first > tbl or (first <= tbl and n >= 256):
                     break
             self.report.append("%s: switch at %#x: no bounds check found, read %d entries" % (lib.name, i.address, n))
         self.switch_n[(lib, i.address)] = n
+        mk = self.marks.get(lib)
+        if tbl != i.address + 4 and mk is not None:     # a table elsewhere: keep its bytes out of the code
+            for b in range(tbl, min(tbl + n * size, lib.hi)):
+                if mk[b - lib.lo] == 0:
+                    mk[b - lib.lo] = 3
         out = []
         for k in range(n):
-            e = lib.elf.bytes_at(base + k * size, size)
+            e = lib.elf.bytes_at(tbl + k * size, size)
             out.append(base + 2 * (e[0] if size == 1 else struct.unpack("<H", e)[0]))
         return out
+
+    def adr_before(self, lib, i, reg):
+        """the address an adr (or add rX, pc, #imm) just before i put in reg: "adr.w r0, T; tbb [r0, r1]" """
+        for back in range(2, 20, 2):
+            try:
+                j = next(self.cs_t.disasm(lib.elf.bytes_at(i.address - back, 4), i.address - back, 1), None)
+            except ValueError:
+                j = None
+            if not j or j.address + j.size > i.address:
+                continue
+            jo = j.operands
+            if not jo or jo[0].type != A.ARM_OP_REG or jo[0].reg != reg:
+                continue
+            pc = (j.address + 4) & ~3
+            if j.id == A.ARM_INS_ADR and len(jo) == 2 and jo[1].type == A.ARM_OP_IMM:
+                return pc + jo[1].imm
+            if j.id in (A.ARM_INS_ADD, A.ARM_INS_ADDW, A.ARM_INS_SUB, A.ARM_INS_SUBW) and len(jo) == 3 and \
+                    jo[1].type == A.ARM_OP_REG and jo[1].reg == A.ARM_REG_PC and jo[2].type == A.ARM_OP_IMM:
+                return pc + (jo[2].imm if j.id in (A.ARM_INS_ADD, A.ARM_INS_ADDW) else -jo[2].imm)
+            return None     # something else wrote it
+        return None
 
     # ---------- translation of one instruction ----------
     def lbl(self, lib, va):
@@ -913,10 +943,11 @@ class Translator(Neon):
             base = lib.g(i.address + 4)
             n = self.switch_n.get((lib, i.address), 0)
             L = imm_to("w17", base)
+            tb = "w17" if mem.base == A.ARM_REG_PC else REG[i.reg_name(mem.base)]   # tbb [r0, r1]: the table at r0
             if m == A.ARM_INS_TBB:
-                L += ["add w16, w17, %s" % idx, "ldrb w16, [x28, w16, uxtw]"]
+                L += ["add w16, %s, %s" % (tb, idx), "ldrb w16, [x28, w16, uxtw]"]
             else:
-                L += ["add w16, w17, %s, lsl #1" % idx, "ldrh w16, [x28, w16, uxtw]"]
+                L += ["add w16, %s, %s, lsl #1" % (tb, idx), "ldrh w16, [x28, w16, uxtw]"]
             L += ["add w16, w17, w16, lsl #1", "b a32_dispatch"]
             return self.cond(cc, L)
         if m == A.ARM_INS_IT:
@@ -1385,6 +1416,7 @@ class Translator(Neon):
         """writes the assembly to out_path as it goes (a big engine has millions of instructions), the guest images
         to out_path's folder as .bin files; gives the number of instructions not translated"""
         self.switch_n = {}
+        self.switch_tbl = {}   # tbb/tbh whose table is not right after them: its address
         imgs = {}
         for lib in self.libs:
             imgs[lib] = self.image(lib)
