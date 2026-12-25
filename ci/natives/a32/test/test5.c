@@ -10,7 +10,7 @@ void ref_pairs(unsigned char *); void ref_immops(u32 *); u32 ref_tstreg(u32, u32
 u32 ref_tstasr(u32, u32, u32, u32); u32 ref_ldpost(u32 *, u32);
 void ref_sh64i(unsigned long long *); void ref_h16(const float *, unsigned short *, float *);
 void ref_dupld(const unsigned *, unsigned *); void ref_widen(const unsigned short *, unsigned *);
-void ref_sat(int *); u32 ref_rotimm(u32), ref_sw3(u32), ref_ldself(u32 *, u32); int ref_usat8(int), ref_ssat12(int), ref_usat0(int), ref_usat31(int), ref_ssat1(int), ref_ssat32(int), ref_usatsh(int), ref_ssatsh(int), ref_satflags(int, int);
+void ref_sat(int *); u32 ref_rotimm(u32), ref_sw3(u32), ref_ldself(u32 *, u32), ref_postmix(u32 *); int ref_usat8(int), ref_ssat12(int), ref_usat0(int), ref_usat31(int), ref_ssat1(int), ref_ssat32(int), ref_usatsh(int), ref_ssatsh(int), ref_satflags(int, int);
 static uint8_t *W; static struct a32ctx C; static int fails, runs, arm_mode = -1;
 #define G(p) ((uint32_t)((uint8_t *)(p) - W))
 static uint32_t call(const char *f, uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
@@ -64,6 +64,7 @@ int main(void) {
             u32 *p = (u32 *)(g + 128); memcpy(g, buf, 256); u32 k = (rnd() % 32) * 4;
             u32 x = call("ldpost", G(p), k, 0, 0), y = ref_ldpost((u32 *)(buf + 128), k); cmpmem("ldpost", &x, &y, 4);
             x = call("ldself", G(p), k, 0, 0); y = ref_ldself((u32 *)(buf + 128), k); cmpmem("ldr r0, [rB], r0", &x, &y, 4);
+            { u32 *q = (u32 *)(g + 160); memcpy(g, buf, 256); x = call("postmix", G(q), 0, 0, 0); y = ref_postmix((u32 *)(buf + 160)); cmpmem("ARM post-indexed ldrh/ldrsb/strh/ldrd", &x, &y, 4); cmpmem("strh written", g + 150, buf + 150, 40); }
             u32 ra = rnd(), rx = call("rotimm", ra, 0, 0, 0), ry = ref_rotimm(ra); cmpmem("rotated constant", &rx, &ry, 4);
             u32 sx = call("sw3", ra, 0, 0, 0), sy = ref_sw3(ra); cmpmem("ARM switch", &sx, &sy, 4);
         }

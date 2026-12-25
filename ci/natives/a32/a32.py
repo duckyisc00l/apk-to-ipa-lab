@@ -111,6 +111,7 @@ class Translator(Neon):
 
     def __init__(self, libs):
         self.libs = libs
+        self.switch_n, self.switch_tbl = {}, {}
         for k, lib in enumerate(libs):
             lib.lidx = k
         self.missing = set()       # (lib, va) branched to directly but not translated: stubs to the dispatcher
@@ -971,10 +972,12 @@ class Translator(Neon):
                  A.ARM_INS_LDRBT, A.ARM_INS_STRBT, A.ARM_INS_LDRHT, A.ARM_INS_STRHT):
             post = None
             memop = ops[1]
-            if getattr(i, "post_index", False) and len(ops) > 2:
+            # capstone says post_index False for ARM-mode ldrh/strh/ldrsb/ldrsh "[r2], #2" but gives the offset as a
+            # third operand with writeback set: that is post-indexing too (Unity's mesh index loop never ended, Dec 25)
+            if (getattr(i, "post_index", False) or i.writeback) and len(ops) > 2:
                 po = ops[2]
                 if po.type == A.ARM_OP_IMM:
-                    post = po.imm
+                    post = -abs(po.imm) if po.subtracted else po.imm    # ARM mode: "#-4" is 4 with subtracted set
                 else:
                     pl, pt = self.shifted(lib, i, po, "w25")
                     if pl:
@@ -1002,10 +1005,10 @@ class Translator(Neon):
             return self.cond(cc, body)
         if m in (A.ARM_INS_LDRD, A.ARM_INS_STRD):
             post = None
-            if getattr(i, "post_index", False) and len(ops) > 3:
+            if (getattr(i, "post_index", False) or i.writeback) and len(ops) > 3:   # capstone: as for ldrh above
                 if ops[3].type != A.ARM_OP_IMM:
                     raise Unsupported("ldrd/strd post-index register")
-                post = ops[3].imm
+                post = -abs(ops[3].imm) if ops[3].subtracted else ops[3].imm
             al, ar, wb = self.addr(lib, i, ops[2].mem, post)
             r1, r2 = self.wr(i, ops[0]), self.wr(i, ops[1])
             op = "ldp" if m == A.ARM_INS_LDRD else "stp"
