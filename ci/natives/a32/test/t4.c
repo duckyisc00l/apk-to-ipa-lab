@@ -71,3 +71,13 @@ int svcs(int k) { return svc_(0xF0002, 0x1000) * 100 + svc_(158, 0) * 10 + (svc_
 #else
 int svcs(int k) { (void)k; return 1; }
 #endif
+// adr.w at a half-word that isn't word-aligned (the base is the pc rounded down to 4), then NEON loads and a store
+// of what it points at, as Unity's texture-format table constructor does it (libunity+0x73150, Dec 25)
+#if defined(__arm__) && defined(__thumb__)
+unsigned adrneon(unsigned k);
+__asm__(".text\n .thumb\n .syntax unified\n .p2align 2\n .globl adrneon\n .type adrneon,%function\n .thumb_func\nadrneon:\n"
+        " nop\n adr.w r1, 1f\n vld1.64 {d16, d17}, [r1]\n sub sp, #16\n mov r2, sp\n vst1.32 {d16, d17}, [r2]\n"
+        " and r0, r0, #3\n ldr r0, [r2, r0, lsl #2]\n add sp, #16\n bx lr\n .p2align 3\n1: .word 0x11111111, 0x22222222, 0x33333333, 0x44444444\n");
+#else
+unsigned adrneon(unsigned k) { static const unsigned v[4] = {0x11111111, 0x22222222, 0x33333333, 0x44444444}; return v[k & 3]; }
+#endif

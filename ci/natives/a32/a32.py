@@ -1148,6 +1148,12 @@ class Translator(Neon):
                 ops = [ops[0], ops[0], ops[1]]
             d = self.wr(i, ops[0])
             l1, a = self.rd(lib, i, ops[1], "w15")
+            # Thumb's addw/subw rd, pc, #imm (adr.w, as capstone gives it) start from the pc rounded down to 4, unlike
+            # add rd, pc (register), which takes it as it is. Unity's format-table constructor read its constants 2
+            # bytes off without this (Flappy Bird's division by zero, Dec 25)
+            if ops[1].type == A.ARM_OP_REG and ops[1].reg == A.ARM_REG_PC and ops[2].type == A.ARM_OP_IMM and \
+                    m in (A.ARM_INS_ADD, A.ARM_INS_SUB) and self.is_thumb(lib, i.address):
+                l1, a = imm_to("w15", lib.g((i.address + 4) & ~3)), "w15"
             l2, b = self.operand2(lib, i, ops[2], "w17")
             logical = op in ("and", "orr", "eor", "bic", "orn")
             if op in ("rsb", "rsc"):

@@ -8,7 +8,7 @@
 #define R3(f) int ref_##f(int, int, int);
 R2(smulbb_) R2(smultb_) R2(smulbt_) R2(smultt_) R3(smlabb_) R3(smlatt_) R2(smulwb_) R3(smlawt_) R2(smmul_) R2(smmulr_)
 R3(smmla_) R3(smmls_) R2(pkhbt_) R2(pkhtb_) int ref_uxtb16_(int); R2(uxtab16_) R2(lsrs2_) R2(asrs2_)
-unsigned ref_flagsreg(unsigned, unsigned), ref_flagsset(unsigned); int ref_optmatch(int, int), ref_svcs(int);
+unsigned ref_flagsreg(unsigned, unsigned), ref_flagsset(unsigned); int ref_optmatch(int, int), ref_svcs(int); unsigned ref_adrneon(unsigned);
 void ref_cmpz(const int *, int *); void ref_cmpzf(const float *, int *);
 static uint8_t *W; static struct a32ctx C; static int fails, runs;
 #define G(p) ((uint32_t)((uint8_t *)(p) - W))
@@ -36,6 +36,7 @@ int main(void) {
         check("flagsset", a, 0, call("flagsset", a, 0, 0), ref_flagsset(a));
         check("optmatch", j & 3, a & 1, call("optmatch", j & 3, a & 1, 0), (uint32_t)ref_optmatch(j & 3, a & 1));
         check("svc", j, 0, call("svcs", j, 0, 0), (uint32_t)ref_svcs(j));
+        check("adr.w and vld1/vst1", j, 0, call("adrneon", j, 0, 0), (uint32_t)ref_adrneon(j));
     }
     int *gi = (int *)(W + 0x80000000u), *go = (int *)(W + 0x80001000u), ro[16];
     int iv[][4] = {{0, 1, -1, 5}, {-7, 0, 0, 3}, {2147483647, -2147483647 - 1, 0, 9}};
