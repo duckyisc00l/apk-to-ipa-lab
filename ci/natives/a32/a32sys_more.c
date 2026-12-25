@@ -11,6 +11,7 @@
 #include <netdb.h>
 #include <pthread.h>
 #include <stdint.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -484,7 +485,20 @@ static void h_utime(struct a32ctx *c) { struct timeval t[2]; if (ARG(1)) { int32
 static void h_ttyname_r(struct a32ctx *c) { RET(25); }              // ENOTTY
 
 void a32_sys_more2_bind(void);
+// raise() of a fault signal says where in the 32-bit code it came from before the signal goes (Flappy Bird raised SIGFPE,
+// libgcc's division-by-zero hook, from deep inside Unity, Dec 25)
+int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n);
+static void h_raise(struct a32ctx *c) {
+    int sig = (int)ARG(0);
+    if (sig == 4 || sig == 6 || sig == 7 || sig == 8 || sig == 11) {
+        char b[1024]; unsigned long long none[16] = {0};
+        if (a32_describe_thread(NULL, none, b, sizeof b)) fprintf(stderr, "a32: raise(%d) %s\n", sig, b);
+        fflush(stderr);
+    }
+    RET((uint32_t)raise(sig));
+}
 void a32_sys_more_bind(void) {
+    a32_bind("raise", h_raise);
     a32_sys_more2_bind();
     static const struct { const char *n; a32_handler h; } t[] = {
         {"__FD_SET_chk", h_FD_SET_chk}, {"__FD_ISSET_chk", h_FD_ISSET_chk}, {"__assert2", h_assert2},
