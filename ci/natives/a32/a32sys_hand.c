@@ -695,9 +695,22 @@ static int rt_live(uintptr_t p) {
         (p >= (uintptr_t)a32_cw3_lo && p < (uintptr_t)a32_cw3_hi) || (p >= (uintptr_t)a32_cw4_lo && p < (uintptr_t)a32_cw4_hi)) return 0;
     return 1;
 }
+static volatile int dump_req[4096];
 static void host_sig(int hs, siginfo_t *si, void *ucv) {
     (void)hs; (void)si;
     uint32_t id = my_tid; struct a32ctx *c = a32_thread_ctx_if_any();
+    if (id && id < 4096 && dump_req[id]) {                        // a32_dump_threads: where this thread is now
+        dump_req[id] = 0;
+        ucontext_t *u0 = ucv; char d[1100];
+#if defined(__APPLE__)
+        const void *pc0 = (const void *)u0->uc_mcontext->__ss.__pc; const unsigned long long *rg0 = (const unsigned long long *)u0->uc_mcontext->__ss.__x;
+#else
+        const void *pc0 = (const void *)u0->uc_mcontext.pc; const unsigned long long *rg0 = (const unsigned long long *)u0->uc_mcontext.regs;
+#endif
+        int w = c ? a32_describe_thread(pc0, rg0, d, sizeof d) : 0;
+        if (w == 1 && rt_live((uintptr_t)pc0)) snprintf(d + strlen(d), sizeof d - strlen(d), " (in the dispatcher: next %#x)", (uint32_t)rg0[16]);
+        fprintf(stderr, "a32 thread %u: %s\n", id, w ? d : "not in 32-bit code");
+    }
     if (!id || !c || __atomic_load_n(&sig_waiting[id], __ATOMIC_ACQUIRE)) return;   // sigsuspend delivers for itself
     int e = errno;
     ucontext_t *u = ucv;
@@ -732,6 +745,16 @@ static void sig_install(void) {
     sa.sa_sigaction = host_sig; sa.sa_flags = SA_SIGINFO | SA_RESTART; sigemptyset(&sa.sa_mask);
     sigaction(A32_HOSTSIG, &sa, NULL);
 }
+// every 32-bit thread says where it is (a game that stops changing its picture: which thread spins or waits, where).
+// The lab's Simulator runs turn it on (LAB_THREADS), 25 and 50 seconds after the 32-bit libraries start
+void a32_dump_threads(void) {
+    pthread_once(&sig_once, sig_install);
+    uint32_t n = nthr;
+    for (uint32_t id = 1; id < n && id < 4096; id++)
+        if (thr[id].used && thr[id].h) { dump_req[id] = 1; pthread_kill(thr[id].h, A32_HOSTSIG); usleep(20000); }
+}
+static void *dump_watch(void *a) { (void)a; sleep(25); a32_dump_threads(); sleep(25); a32_dump_threads(); return NULL; }
+void a32_dump_threads_later(void) { if (!getenv("LAB_THREADS") && !getenv("A32_DUMP_THREADS")) return; pthread_t t; if (!pthread_create(&t, NULL, dump_watch, NULL)) pthread_detach(t); }
 static int send_sig(uint32_t id, uint32_t s) {                    // 0 or an errno
     if (id == 0 || id >= 4096 || !thr[id].used) return 3;         // ESRCH
     if (s == 0) return 0;

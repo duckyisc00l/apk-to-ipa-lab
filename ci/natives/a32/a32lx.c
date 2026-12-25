@@ -40,6 +40,7 @@ int32_t a32_lx_start(void *vm, void *env) {
     // reading what an earlier null write left there (Flappy Bird jumped to 0x248 that way, Dec 25)
     mprotect(w, 0x10000, PROT_NONE);
     int miss = a32_init(w);
+    { extern void a32_dump_threads_later(void); a32_dump_threads_later(); }
     fprintf(stderr, "a32: %d 32-bit libraries%s\n", a32_nlibs(), miss ? "" : ", every import has host code");
     if (miss) fprintf(stderr, "a32: %d imports without host code (each says its name if called)\n", miss);
     struct a32ctx *c = a32_thread_ctx();
