@@ -25,6 +25,7 @@ static _Thread_local void **henv;                   // this thread's host JNIEnv
 static void *HFN(int i) { return (*(void ***)henv)[i]; }
 static uint32_t genv, gvm;                          // guest JNIEnv*, JavaVM* (guest addresses)
 
+static uint32_t shadow_of(struct a32ctx *c, uint8_t *host, uint32_t cap);   // below: copies of Java's direct buffers
 static void die(const char *what) { fprintf(stderr, "a32 jni: %s\n", what); abort(); }
 
 // ---------------- handles ----------------
@@ -356,10 +357,12 @@ static void j_special(struct a32ctx *c, int idx) {
             c->r[0] = (uint32_t)a32j_register(c, H(a1), a2, (int32_t)a3); return;
         }
         case 219: *(uint32_t *)A32_G(c, a1) = gvm; c->r[0] = 0; return;   // GetJavaVM
-        case 230: {                                   // GetDirectBufferAddress: only buffers inside the guest window
+        case 230: {                                   // GetDirectBufferAddress
             uint8_t *p = (uint8_t *)H2(230, (uint64_t)(uintptr_t)H(a1), 0, 0, 0);
-            if (p >= c->window && p < c->window + 0x100000000ull) c->r[0] = (uint32_t)(p - c->window);
-            else { if (p) fprintf(stderr, "a32 jni: direct buffer outside the guest window\n"); c->r[0] = 0; }
+            if (p >= c->window && p < c->window + 0x100000000ull) { c->r[0] = (uint32_t)(p - c->window); return; }
+            if (!p) { c->r[0] = 0; return; }
+            int64_t cap = (int64_t)H2(231, (uint64_t)(uintptr_t)H(a1), 0, 0, 0);
+            c->r[0] = shadow_of(c, p, cap > 0 && cap < (1 << 26) ? (uint32_t)cap : 0);
             return;
         }
     }
@@ -435,6 +438,29 @@ static void vm_getenv(struct a32ctx *c) {             // GetEnv(vm, void **penv,
     }
     if (c->r[1]) *(uint32_t *)A32_G(c, c->r[1]) = genv;
     c->r[0] = 0;
+}
+
+// ---------------- direct buffers Java made (outside the guest window): guest copies ----------------
+// FMOD's Java audio output hands its native side a ByteBuffer from allocateDirect each time it wants sound; the guest
+// gets a copy in its own memory, filled from Java's when asked for, and written back to Java's each time a call from
+// Java into 32-bit code returns (Flappy Bird's sound, Dec 25)
+static struct { uint8_t *host; uint32_t guest, cap; } shadows[64]; static int nshadow; static pthread_mutex_t shmu = PTHREAD_MUTEX_INITIALIZER;
+static uint32_t shadow_of(struct a32ctx *c, uint8_t *host, uint32_t cap) {
+    if (!cap) { fprintf(stderr, "a32 jni: direct buffer outside the guest window, size unknown\n"); return 0; }
+    uint32_t g = 0;
+    pthread_mutex_lock(&shmu);
+    for (int k = 0; k < nshadow; k++) if (shadows[k].host == host && shadows[k].cap >= cap) { g = shadows[k].guest; break; }
+    if (!g && nshadow < 64 && (g = a32_malloc(c, cap))) { shadows[nshadow].host = host; shadows[nshadow].guest = g; shadows[nshadow].cap = cap; nshadow++; }
+    pthread_mutex_unlock(&shmu);
+    if (!g) { fprintf(stderr, "a32 jni: no room for a copy of a direct buffer\n"); return 0; }
+    memcpy(A32_G(c, g), host, cap);
+    return g;
+}
+static void shadows_back(struct a32ctx *c) {
+    if (!__atomic_load_n(&nshadow, __ATOMIC_RELAXED)) return;
+    pthread_mutex_lock(&shmu);
+    for (int k = 0; k < nshadow; k++) memcpy(shadows[k].host, A32_G(c, shadows[k].guest), shadows[k].cap);
+    pthread_mutex_unlock(&shmu);
 }
 
 // ---------------- natives the guest provides: host stubs ----------------
@@ -515,6 +541,7 @@ uint64_t a32jn_enter(uint64_t k, const uint64_t *x, const double *d, const uint8
     }
     // the guest stack's 64-bit slots are 8-aligned from the first stack word (w[4]), which a32_callx places 8-aligned
     uint64_t r = a32_callx(c, nt->pc, w, n);
+    shadows_back(c);
     const char *rt = strchr(nt->sig, ')'); char t = rt ? rt[1] : 'V';
     uint64_t out = 0;
     switch (t) {
