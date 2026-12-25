@@ -154,8 +154,42 @@ a32_special_flags:
     adrp x17, PAGE(SYM(a32_thunk_table))
     add x17, x17, PAGEOFF(SYM(a32_thunk_table))
     ldr x17, [x17, x16, lsl #3]
-    cbz x17, a32_no_thunk
+    cbz x17, a32_try_c
     br x17
+a32_try_c:            // a C handler for this import: save the guest's registers, call handler(ctx), restore
+    adrp x17, PAGE(SYM(a32_chandler_table))
+    add x17, x17, PAGEOFF(SYM(a32_chandler_table))
+    ldr x17, [x17, x16, lsl #3]
+    cbz x17, a32_no_thunk
+    stp w0, w1, [x27, #64]
+    stp w2, w3, [x27, #72]
+    stp w4, w5, [x27, #80]
+    stp w6, w7, [x27, #88]
+    stp w8, w9, [x27, #96]
+    stp w10, w11, [x27, #104]
+    stp w12, w13, [x27, #112]
+    str w14, [x27, #120]
+    str w13, [x27, #8]            // guest sp, for a callback into the guest from the handler
+    mrs x15, nzcv
+    str x15, [x27, #128]
+    stp q4, q5, [x27, #144]       // guest d8-d15 (callee-saved there) live in v4-v7, which C may change
+    stp q6, q7, [x27, #176]
+    mov x0, x27
+    blr x17
+    ldp q4, q5, [x27, #144]
+    ldp q6, q7, [x27, #176]
+    ldr x15, [x27, #128]
+    msr nzcv, x15
+    ldp w0, w1, [x27, #64]
+    ldp w2, w3, [x27, #72]
+    ldp w4, w5, [x27, #80]
+    ldp w6, w7, [x27, #88]
+    ldp w8, w9, [x27, #96]
+    ldp w10, w11, [x27, #104]
+    ldp w12, w13, [x27, #112]
+    ldr w14, [x27, #120]
+    mov w16, w14
+    b a32_dispatch
 a32_no_thunk:
     mov w1, w16
     mov x0, x27
@@ -322,6 +356,9 @@ a32_rt_aeabi_memclr:  // (dst, n)
 .p2align 3
 .globl SYM(a32_thunk_table)
 SYM(a32_thunk_table):
+    .space 8 * 4096
+.globl SYM(a32_chandler_table)
+SYM(a32_chandler_table):
     .space 8 * 4096
 .bss
 .p2align 4

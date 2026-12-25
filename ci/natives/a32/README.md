@@ -10,7 +10,10 @@ nearly all built with Unity's Mono. iPhones run 64-bit code only and let an app 
   Guest memory is a 4 GB window (x28 + 32-bit address); guest registers live in host registers; branches through
   pointers go through a dispatcher. The report beside the output lists anything it couldn't translate.
 * `a32rt.S`, `a32rt.c`, `a32rt.h`: entering and leaving guest code (`a32_call`), the dispatcher, ARM run-time ABI
-  helpers (division, memcpy...), binding imports.
+  helpers (division...), binding imports; an import with a C handler goes through a bridge that saves the guest's
+  registers, calls `handler(ctx)` and restores them.
+* `a32libc.c`: C library handlers: a heap inside the window (so guest pointers stay 32-bit), strings, the printf family
+  (arguments read from the guest's registers, stack or va_list), Android logging, time.
 * `test/run.sh [N]`: builds `test/tN.c` for 32-bit ARM, recompiles it, links it with a native 64-bit build of the
   same file and checks that both agree (`qemu-aarch64-static` on x86 machines).
 
@@ -18,5 +21,5 @@ Unity's Mono library carries Mono's interpreter (`mono_ee_interp_init`, `mono_ji
 run its scripts without making code at run time.
 
 State (Dec 25): integer Thumb-2 and ARM code, memory, IT blocks, calls, switch tables, 64-bit maths, VFP floating
-point and NEON vectors: test 1 agrees 327 of 327 and test 2 375 of 375. Next: run it over a real Unity Mono game in CI
-to list what it lacks, imports through a C bridge (libc, JNI, GL), threads.
+point and NEON vectors, C library calls: tests 1-3 agree 327/327, 375/375, 33/33. Next: what a real Unity Mono game
+lacks (a32-scan workflow), then JNI, GL, threads.

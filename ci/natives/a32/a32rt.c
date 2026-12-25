@@ -19,21 +19,37 @@ static const struct { const char *name; void *fn; } natives[] = {
     {"__aeabi_idiv", a32_rt_idiv}, {"__aeabi_uidiv", a32_rt_uidiv}, {"__aeabi_idivmod", a32_rt_idivmod},
     {"__aeabi_uidivmod", a32_rt_uidivmod}, {"__aeabi_ldivmod", a32_rt_ldivmod}, {"__aeabi_uldivmod", a32_rt_uldivmod},
     {"__aeabi_llsl", a32_rt_llsl}, {"__aeabi_llsr", a32_rt_llsr}, {"__aeabi_lasr", a32_rt_lasr},
-    {"__aeabi_memcpy", a32_rt_memmove}, {"__aeabi_memcpy4", a32_rt_memmove}, {"__aeabi_memcpy8", a32_rt_memmove},
-    {"__aeabi_memmove", a32_rt_memmove}, {"__aeabi_memmove4", a32_rt_memmove}, {"__aeabi_memmove8", a32_rt_memmove},
-    {"memcpy", a32_rt_memmove}, {"memmove", a32_rt_memmove},
     {"__aeabi_memset", a32_rt_aeabi_memset}, {"__aeabi_memset4", a32_rt_aeabi_memset}, {"__aeabi_memset8", a32_rt_aeabi_memset},
     {"__aeabi_memclr", a32_rt_aeabi_memclr}, {"__aeabi_memclr4", a32_rt_aeabi_memclr}, {"__aeabi_memclr8", a32_rt_aeabi_memclr},
 };
 
+extern a32_handler a32_chandler_table[];
+struct a32_dataimp { const char *name; uint64_t guest, size; };
+extern struct a32_dataimp a32_dataimports[];
+extern uint32_t a32_dataimports_n;
+static struct { const char *name; a32_handler h; } *bound; static size_t nbound, capbound;
+void a32_bind(const char *name, a32_handler h) {
+    if (nbound == capbound) { capbound = capbound ? capbound * 2 : 512; bound = realloc(bound, capbound * sizeof *bound); }
+    bound[nbound].name = name; bound[nbound].h = h; nbound++;
+}
+void a32_libc_bind(void);
+
 int a32_init(uint8_t *window) {
     for (uint32_t i = 0; i < a32_libs_n; i++) memcpy(window + a32_libs[i].guest, a32_libs[i].data, a32_libs[i].size);
+    if (!nbound) a32_libc_bind();
     int missing = 0;
     for (uint32_t i = 0; i < a32_imports_n; i++) {
-        a32_thunk_table[i] = 0;
+        a32_thunk_table[i] = 0; a32_chandler_table[i] = 0;
         for (size_t k = 0; k < sizeof natives / sizeof *natives; k++)
             if (!strcmp(a32_imports[i], natives[k].name)) a32_thunk_table[i] = natives[k].fn;
-        if (!a32_thunk_table[i]) missing++;
+        for (size_t k = nbound; k-- > 0;)
+            if (!a32_thunk_table[i] && !strcmp(a32_imports[i], bound[k].name)) { a32_chandler_table[i] = bound[k].h; break; }
+        if (!a32_thunk_table[i] && !a32_chandler_table[i]) missing++;
+    }
+    // data the guest imports (variables of the C library): fixed values
+    for (uint32_t i = 0; i < a32_dataimports_n; i++) {
+        uint8_t *p = window + a32_dataimports[i].guest;
+        if (!strcmp(a32_dataimports[i].name, "__stack_chk_guard")) { uint32_t g = 0x5ADC0FEEu; memcpy(p, &g, 4); }
     }
     return missing;
 }

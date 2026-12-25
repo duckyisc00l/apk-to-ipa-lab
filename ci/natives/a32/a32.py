@@ -22,7 +22,7 @@ Usage: python3 -I a32.py OUT.s lib1.so [lib2.so ...]   (first library at guest a
 """
 import argparse, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from elf32 import Elf32, PF_X, PF_W, R_ARM, RNAME, STT_FUNC, STT_GNU_IFUNC  # noqa: E402
+from elf32 import Elf32, PF_X, PF_W, R_ARM, RNAME, STT_FUNC, STT_GNU_IFUNC, STT_OBJECT  # noqa: E402
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_ARM  # noqa: E402
 from capstone import arm as A  # noqa: E402
 from neon import Neon, Unsupported  # noqa: E402
@@ -30,6 +30,7 @@ from neon import Neon, Unsupported  # noqa: E402
 THUNK_BASE = 0xFFFE0000      # imports: THUNK_BASE + 16 * index
 EXIT_MARK = 0xFFFFFFF0       # the return address a32_call gives the guest: returning there leaves the guest
 LIB_BASE = 0x01000000
+DATA_IMPORTS = 0x00800000     # imported variables live here (below the first library)
 REG = {**{"r%d" % i: "w%d" % i for i in range(13)}, "sb": "w9", "sl": "w10", "fp": "w11", "ip": "w12",
        "r13": "w13", "sp": "w13", "r14": "w14", "lr": "w14"}
 CC = {A.ARM_CC_EQ: "eq", A.ARM_CC_NE: "ne", A.ARM_CC_HS: "hs", A.ARM_CC_LO: "lo", A.ARM_CC_MI: "mi",
@@ -85,6 +86,8 @@ class Translator(Neon):
         self.marks = {}            # lib -> bytearray over [lo, hi): 1 = Thumb instruction starts here, 2 = ARM
         self.it_pending = {}       # (lib, va) -> instruction decoded together with its IT instruction
         self.n_insns = 0
+        self.dataimp = {}          # imported variables: name -> (guest address, size), in DATA_IMPORTS
+        self.data_top = DATA_IMPORTS
         self.out = []
         self.cs_t = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
         self.cs_a = Cs(CS_ARCH_ARM, CS_MODE_ARM)
@@ -114,6 +117,12 @@ class Translator(Neon):
         f = self.lookup(s.name)
         if f:
             return f[0].g(f[1].value)
+        if s.type == STT_OBJECT:   # a variable of the C library (__stack_chk_guard, __sF, environ): guest memory
+            if s.name not in self.dataimp:
+                size = max(s.size, 4)
+                self.dataimp[s.name] = (self.data_top, size)
+                self.data_top = (self.data_top + size + 15) & ~15
+            return self.dataimp[s.name][0]
         return self.thunk(s.name)
 
     # ---------- guest images (relocations applied) ----------
@@ -907,6 +916,12 @@ class Translator(Neon):
             w(".quad Lstr_exp%d, %d\n" % (k, v))
         for k, (nm, v) in enumerate(exps):
             w("Lstr_exp%d: .asciz \"%s\"\n" % (k, nm))
+        w(".p2align 3\n.globl SYM(a32_dataimports_n)\nSYM(a32_dataimports_n): .word %d\n" % len(self.dataimp))
+        w(".p2align 3\n.globl SYM(a32_dataimports)\nSYM(a32_dataimports):\n")
+        for k, (nm, (g, sz)) in enumerate(self.dataimp.items()):
+            w(".quad Lstr_dat%d, %d, %d\n" % (k, g, sz))
+        for k, nm in enumerate(self.dataimp):
+            w("Lstr_dat%d: .asciz \"%s\"\n" % (k, nm))
         # guest images, as raw files beside the assembly
         w(".data\n.p2align 4\n.globl SYM(a32_libs_n)\nSYM(a32_libs_n): .word %d\n" % len(self.libs))
         w(".p2align 3\n.globl SYM(a32_libs)\nSYM(a32_libs):\n")

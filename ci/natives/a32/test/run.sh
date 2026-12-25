@@ -8,7 +8,7 @@ X64=aarch64-linux-gnu-gcc; RUN=""; [ "$(uname -m)" = aarch64 ] || RUN=qemu-aarch
 for t in ${*:-1}; do
   $CC32 -Wl,-soname,libt$t.so t$t.c -o out/libt$t.so
   python3 -I ../a32.py out/t$t.S out/libt$t.so
-  $X64 -O2 -fno-math-errno -ffp-contract=off -c t$t.c -o out/ref$t.o && aarch64-linux-gnu-objcopy --prefix-symbols=ref_ out/ref$t.o
-  $X64 -O1 -static -o out/test$t test$t.c -lm ../a32rt.c ../a32rt.S out/t$t.S out/ref$t.o
+  $X64 -O2 -fno-math-errno -ffp-contract=off -c t$t.c -o out/ref$t.o && aarch64-linux-gnu-nm --defined-only -g out/ref$t.o | awk '{print $3" ref_"$3}' > out/ref$t.syms && aarch64-linux-gnu-objcopy --redefine-syms=out/ref$t.syms out/ref$t.o
+  $X64 -O1 -static -o out/test$t test$t.c ../a32rt.c ../a32libc.c ../a32rt.S out/t$t.S out/ref$t.o -lm
   $RUN out/test$t
 done
