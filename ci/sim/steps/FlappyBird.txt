@@ -1,0 +1,17 @@
+# Flappy Bird remake (Unity, Mono scripting, 32-bit ARM only: the first app on ci/natives/a32, Dec 25). Layout not
+# seen yet: tap the middle to start, then keep flapping, with screenshots between.
+area app
+wait 30
+shot 0-start
+tap 50% 50%
+wait 2
+shot 1-tapped
+tap 50% 50%
+wait 1
+tap 50% 50%
+wait 1
+tap 50% 50%
+wait 1
+shot 2-flapping
+wait 6
+shot 3-later
