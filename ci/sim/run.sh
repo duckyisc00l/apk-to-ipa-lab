@@ -462,7 +462,11 @@ if [ "${ENDED:-}" = running ] || { [ -z "${ENDED:-}" ] && ALIVE; }; then
 else
   echo "RESULT: NOT running after ${WAIT}s (crashed or quit)" | tee -a "$OUT/sim.md"; ok=1
 fi
-# crash reports written since launch
+# crash reports written since launch. ReportCrash can take a minute over a very big app (Flappy Bird's 32-bit build:
+# it was still reading the 120 MB executable when this looked, Dec 25), so an app that is gone waits up to 90 s for one
+if [ -n "$GONE" ]; then
+  for k in $(seq 1 18); do find ~/Library/Logs/DiagnosticReports -name "*.ips" -newermt "@$before" 2>/dev/null | grep -qi "$EXE" && break; sleep 5; done
+fi
 for f in $(find ~/Library/Logs/DiagnosticReports -name "*.ips" -newermt "@$before" 2>/dev/null | grep -i "$EXE"); do
   cp "$f" "$OUT/"; echo "## crash report $(basename "$f")" >> "$OUT/sim.md"
   python3 - "$f" >> "$OUT/sim.md" <<'P'
@@ -474,8 +478,12 @@ try:
     imgs=d.get('usedImages',[])
     for fr in (th[0]['frames'][:15] if th else []):
         im=imgs[fr['imageIndex']]['name'] if fr.get('imageIndex') is not None and fr['imageIndex']<len(imgs) else '?'
-        print('  ',im,fr.get('symbol','?'))
+        print('  ',im,fr.get('symbol','?'),'+%#x' % fr.get('imageOffset',0))
     if d.get('asi'): print('asi:',d['asi'])
+    if th and th[0].get('threadState'):   # the faulting thread's registers: x0-x28, fp, lr, sp, pc, far
+        ts=th[0]['threadState']; xs=ts.get('x',[])
+        print('   regs:',' '.join('x%d=%#x' % (k, r.get('value',0)) for k, r in enumerate(xs[:29])))
+        print('   ', ' '.join('%s=%#x' % (n, ts[n].get('value',0)) for n in ('fp','lr','sp','pc','far') if n in ts))
 except Exception as x: print('could not read report:',x)
 P
 done
