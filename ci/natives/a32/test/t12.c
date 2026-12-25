@@ -31,8 +31,11 @@ __asm__(".pushsection .text.jit, \"ax\"\n .p2align 2\n .arm\n .syntax unified\n 
         "1: ldr r1, [r0]\n cmp r1, #0\n beq 1b\n"
         " mov r0, #0\n mov r5, #0\n3: ldr r1, [sp, r5]\n cmp r1, r4\n addne r0, r0, #1\n add r5, r5, #4\n cmp r5, #1024\n blt 3b\n"
         " add sp, sp, #1024\n pop {r4-r6, pc}\n"
+        // j_inc(p, n): n atomic increments of *p with ldrex/strex, then a dmb
+        "j_inc:\n push {r4, lr}\n1: ldrex r2, [r0]\n add r2, r2, #1\n strex r3, r2, [r0]\n cmp r3, #0\n bne 1b\n"
+        " subs r1, r1, #1\n bne 1b\n dmb ish\n pop {r4, pc}\n"
         ".globl jit_end\njit_end:\n .popsection\n");
-extern char jit_start[], jit_end[], j_arith[], j_mem[], j_call[], j_fp[], j_spin[];
+extern char jit_start[], jit_end[], j_arith[], j_mem[], j_call[], j_fp[], j_spin[], j_inc[];
 static char *buf;
 static char *at(char *f) {
     if (!buf) { buf = mmap(0, 4096, 7, 0x22, -1, 0); memcpy(buf, jit_start, (u32)(jit_end - jit_start)); }
@@ -60,6 +63,14 @@ static void on_sig(int s, void *info, void *uc) {
     spun_sp = sp; spin_flag = 1;
 }
 static void *spin_thread(void *a) { (void)a; spin_ready = 1; return (void *)(long)((int (*)(volatile int *))at(j_spin))(&spin_flag); }
+static volatile int counter;
+static void *inc_thread(void *a) { ((void (*)(volatile int *, int))at(j_inc))(&counter, (int)(long)a); return 0; }
+int run_inc_mt(void) {   // four threads' interpreted ldrex/strex increments: none lost
+    at(j_inc); counter = 0; pthread_t t[4];
+    for (int k = 0; k < 4; k++) pthread_create(&t[k], 0, inc_thread, (void *)50000L);
+    for (int k = 0; k < 4; k++) pthread_join(t[k], 0);
+    return counter;
+}
 int run_spin_sig(void) {
     at(j_spin);
     struct sigact a = { on_sig, 0, 4, 0 }; sigaction(30, &a, 0);
@@ -72,5 +83,5 @@ int run_spin_sig(void) {
     return (int)(long)r * 100 + pc_in_copy * 10 + sp_low;   // 11: no canary changed, pc in the copy, handler below
 }
 #else
-int run_arith(int a, int b) { return 0; } int run_mem(int *p) { return 0; } int run_call(int x) { return 0; } int run_fp(double *p) { return 0; } int run_spin_sig(void) { return 11; }
+int run_arith(int a, int b) { return 0; } int run_mem(int *p) { return 0; } int run_call(int x) { return 0; } int run_fp(double *p) { return 0; } int run_spin_sig(void) { return 11; } int run_inc_mt(void) { return 200000; }
 #endif

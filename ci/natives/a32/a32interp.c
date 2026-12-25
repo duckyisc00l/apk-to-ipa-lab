@@ -30,7 +30,8 @@ int a32_has_code(uint32_t pc) {
     return 0;
 }
 
-struct st { struct a32ctx *c; uint32_t r[16], f; uint8_t *v; };
+struct st { struct a32ctx *c; uint32_t r[16], f; uint8_t *v;
+             uint32_t ex_addr; int ex_size; uint64_t ex_val; };   // the exclusive monitor: LDREX's address, size, value
 #define MEM(a) (s->c->window + (uint32_t)(a))
 static uint32_t ld32(struct st *s, uint32_t a) { uint32_t v; memcpy(&v, MEM(a), 4); return v; }
 static uint16_t ld16(struct st *s, uint32_t a) { uint16_t v; memcpy(&v, MEM(a), 2); return v; }
@@ -123,7 +124,7 @@ uint32_t a32_interp(struct a32ctx *c, uint32_t pc) {
     struct st S, *s = &S;
     struct st *outer = interp_cur;
     if (trace < 0) { trace = getenv("A32_INTERP_TRACE") != NULL; if (trace) atexit(report); }
-    s->c = c; memcpy(s->r, c->r, 15 * 4); s->f = (uint32_t)c->nzcv; s->v = c->vregs;
+    s->c = c; memcpy(s->r, c->r, 15 * 4); s->f = (uint32_t)c->nzcv; s->v = c->vregs; s->ex_size = 0;
     {   // where the guest came from, for the reports below
         char a[96], l[96]; where(a, sizeof a, pc); where(l, sizeof l, c->r[14]);
         int inlib = a32_lib_of(pc & ~1u) >= 0;
@@ -169,7 +170,12 @@ static uint32_t interp_one(struct st *s, uint32_t pc, uint32_t i) {
             int32_t off = ((int32_t)(i << 8) >> 6) | ((i >> 23) & 2);
             r[14] = pc + 4; return (pc + 8 + (uint32_t)off) | 1;
         }
-        if ((i & 0xFFF00000) == 0xF5700000 || (i & 0xFD70F000) == 0xF550F000 || (i & 0xFF70F000) == 0xF650F000) return next;   // DMB/DSB/ISB/CLREX, PLD/PLI
+        if ((i & 0xFFF00000) == 0xF5700000) {             // DMB/DSB/ISB/CLREX: other cores see the order (a real Mac runs
+            if ((i & 0xF0) == 0x10) s->ex_size = 0;       // the threads at once, as a phone does)
+            else __atomic_thread_fence(__ATOMIC_SEQ_CST);
+            return next;
+        }
+        if ((i & 0xFD70F000) == 0xF550F000 || (i & 0xFF70F000) == 0xF650F000) return next;   // PLD/PLI
         die(s, pc, i, "an unconditional instruction (NEON?) not interpreted");
     }
     if (cc != 14 && !cond(cc, s->f)) return next;
@@ -199,15 +205,29 @@ static uint32_t interp_one(struct st *s, uint32_t pc, uint32_t i) {
             }
             if ((i & 0x0F8000F0) == 0x01800090 && ((i >> 8) & 15) == 15) {   // LDREX/STREX (word, double, byte, half)
                 uint32_t rn = (i >> 16) & 15, rd = (i >> 12) & 15, rt = i & 15, k = (i >> 21) & 3, L = (i >> 20) & 1;
-                uint32_t a = r[rn];
-                if (L) { if (k == 0) r[rd] = ld32(s, a); else if (k == 1) { r[rd] = ld32(s, a); r[rd + 1] = ld32(s, a + 4); }
-                         else if (k == 2) r[rd] = *MEM(a); else r[rd] = ld16(s, a); }
-                else {
-                    if (k == 0) st32(s, a, r[rt]);
-                    else if (k == 1) { st32(s, a, r[rt]); st32(s, a + 4, r[rt + 1]); }
-                    else if (k == 2) *MEM(a) = (uint8_t)r[rt];
-                    else st16(s, a, (uint16_t)r[rt]);
-                    r[rd] = 0;                            // the store always succeeds
+                // a plain load and a store that always succeeded lost other threads' updates between them (Mono's
+                // Interlocked and lock code, run here, on a Mac's cores at once, Dec 25): LDREX keeps what it read,
+                // and STREX is a compare-and-swap against it, so it fails if another thread stored there meanwhile
+                uint32_t a = r[rn]; int size = k == 0 ? 4 : k == 1 ? 8 : k == 2 ? 1 : 2;
+                void *p = MEM(a);
+                if (L) {
+                    uint64_t v;
+                    if (size == 4) v = __atomic_load_n((uint32_t *)p, __ATOMIC_SEQ_CST);
+                    else if (size == 8) v = __atomic_load_n((uint64_t *)p, __ATOMIC_SEQ_CST);
+                    else if (size == 1) v = __atomic_load_n((uint8_t *)p, __ATOMIC_SEQ_CST);
+                    else v = __atomic_load_n((uint16_t *)p, __ATOMIC_SEQ_CST);
+                    if (size == 8) { r[rd] = (uint32_t)v; r[rd + 1] = (uint32_t)(v >> 32); } else r[rd] = (uint32_t)v;
+                    s->ex_addr = a; s->ex_size = size; s->ex_val = v;
+                } else {
+                    int ok = 0;
+                    if (s->ex_size == size && s->ex_addr == a) {
+                        if (size == 4) { uint32_t e = (uint32_t)s->ex_val; ok = __atomic_compare_exchange_n((uint32_t *)p, &e, r[rt], 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); }
+                        else if (size == 8) { uint64_t e = s->ex_val, n = r[rt] | (uint64_t)r[rt + 1] << 32; ok = __atomic_compare_exchange_n((uint64_t *)p, &e, n, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); }
+                        else if (size == 1) { uint8_t e = (uint8_t)s->ex_val; ok = __atomic_compare_exchange_n((uint8_t *)p, &e, (uint8_t)r[rt], 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); }
+                        else { uint16_t e = (uint16_t)s->ex_val; ok = __atomic_compare_exchange_n((uint16_t *)p, &e, (uint16_t)r[rt], 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); }
+                    }
+                    s->ex_size = 0;
+                    r[rd] = ok ? 0 : 1;
                 }
                 return next;
             }
