@@ -170,7 +170,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
     # screen X and Y for a step's X,Y. After "landscape" the step gives them on the sideways game, but simctl and AXe
     # still work in the phone's upright points, with the game's top along the phone's right edge (Pixel Wheels and
     # SuperTuxKart, Dec 15): upright x = width - game y, upright y = game x
-    ROT=0; AREA=0
+    ROT=0; AREA=0; LANDSCAPE=
     # after "area app", X and Y are inside the app's own part of the screen, which the runtime logs as
     # "droid: content frame X,Y WxH" (an iPhone 17 keeps a sideways game 62 points clear of its camera cut-out and
     # 21 above the home bar, so whole-screen percentages tuned on an iPhone SE land beside the buttons; Dec 16)
@@ -241,6 +241,12 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
             if [ "$OW" -gt "$OH" ] && [ $ROT = 1 ]; then NR=0; elif [ "$OW" -lt "$OH" ] && [ $ROT = 0 ] && [ "$SW" -gt "$SH" ]; then NR=1; fi
             if [ $NR != $ROT ]; then ROT=$NR; SF=$((SF-1)); echo "  (the screen is now ${OW}x${OH} points: taps from here on go that way)" >> "$OUT/sim.md"
               RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"; fi
+          # a sideways game whose taps are all refused (Turbo Race, Dec 25: AXe took sideways points without saying
+          # "outside"): turn the point the other way once, and keep that way if it goes through
+          elif [ -n "$LANDSCAPE" ] && tail -1 "$OUT/input.log" | grep -q "refused"; then
+            ROT=$((1 - ROT)); SF=$((SF-1)); echo "  (refused: trying the point turned the other way)" >> "$OUT/sim.md"
+            RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"
+            tail -1 "$OUT/sim.md" | grep -q FAILED && ROT=$((1 - ROT))
           fi;;
         swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(X "$a" "$b")" --start-y "$(Y "$a" "$b")" \
                  --end-x "$(X "$c" "$d")" --end-y "$(Y "$c" "$d")" --duration 0.2 --udid "$UDID";;
@@ -300,7 +306,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         type) RUN "type \"$arg\"" axe type "$arg" --udid "$UDID";;
         key) RUN "key $arg" axe key "$(KEY "$a")" --udid "$UDID";;
         wait) sleep "$a";;
-        landscape)   # the game turns sideways after the screen was measured (SuperTuxKart, Dec 15): X and Y are then
+        landscape)   LANDSCAPE=1   # the game turns sideways after the screen was measured (SuperTuxKart, Dec 15): X and Y are then
           # landscape percentages of the wide screen
           # when the screen was already measured wide (AXe 2 reads a landscape app's tree in landscape points, Capybara
           # Dec 22: "874x402"), taps go in those points as they are; turning them again put them off the screen
