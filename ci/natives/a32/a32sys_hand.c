@@ -715,6 +715,89 @@ static void h_qsort(struct a32ctx *c) {
     a32_free(c, tmp);
 }
 
+// ---------------- dlopen / dlsym between the recompiled libraries, and system libraries' symbols ----------------
+struct a32_libinfo_t { const char *name, *soname; uint32_t lo, hi, exidx, exidx_n, exp_first, exp_end; };
+uint32_t a32_nlibs(void); const struct a32_libinfo_t *a32_lib(uint32_t i); int a32_lib_by_name(const char *path);
+int a32_lib_of(uint32_t addr); uint32_t a32_lib_sym(int lib, const char *name); uint32_t a32_host_sym(const char *name);
+const char *a32_export_name(uint32_t k, uint32_t *addr);
+#define DL_LIB 0x1000u                                            // handles: 0x1000 + library, system, everything
+#define DL_SYS 0x2000u
+#define DL_ALL 0x3000u
+static const char *const syslibs[] = {"libc.so", "libm.so", "libdl.so", "liblog.so", "libGLESv1_CM.so", "libGLESv2.so",
+    "libGLESv3.so", "libEGL.so", "libandroid.so", "libOpenSLES.so", "libz.so", "libjnigraphics.so", "libstdc++.so",
+    "libvulkan.so", "libmediandk.so", "libaaudio.so", "libc++_shared.so", NULL};
+static _Thread_local char dl_err[160]; static _Thread_local int dl_err_set;
+static void h_dlopen(struct a32ctx *c) {
+    const char *p = GP(ARG(0));
+    if (!p) { RET(DL_ALL); return; }
+    int i = a32_lib_by_name(p);
+    if (i >= 0) { RET(DL_LIB + (uint32_t)i); return; }
+    const char *b = strrchr(p, '/'); b = b ? b + 1 : p;
+    for (int k = 0; syslibs[k]; k++) if (!strncmp(b, syslibs[k], strlen(syslibs[k]))) { RET(DL_SYS); return; }
+    snprintf(dl_err, sizeof dl_err, "dlopen failed: library \"%s\" not found", p); dl_err_set = 1;
+    RET(0);
+}
+static void h_dlsym(struct a32ctx *c) {
+    uint32_t h = ARG(0); const char *n = GP(ARG(1));
+    uint32_t a = 0;
+    if (!n) { RET(0); return; }
+    if (h >= DL_LIB && h < DL_LIB + a32_nlibs()) a = a32_lib_sym((int)(h - DL_LIB), n);
+    if (!a && h != DL_SYS) a = a32_lib_sym(-1, n);                // RTLD_DEFAULT / RTLD_NEXT and the global handle too
+    if (!a) a = a32_host_sym(n);
+    if (!a) { snprintf(dl_err, sizeof dl_err, "undefined symbol: %s", n); dl_err_set = 1; }
+    RET(a);
+}
+static void h_dlclose(struct a32ctx *c) { RET(0); }
+static void h_dlerror(struct a32ctx *c) {
+    static _Thread_local uint32_t g;
+    if (!dl_err_set) { RET(0); return; }
+    if (!g) g = a32_malloc(c, 160);
+    strcpy(G(g), dl_err); dl_err_set = 0;
+    RET(g);
+}
+static uint32_t lib_name_g(struct a32ctx *c, int i) {           // library names, copied once into the guest
+    static uint32_t names[64];
+    if (i < 0 || i >= 64) return 0;
+    if (!names[i]) { const char *n = a32_lib((uint32_t)i)->name; names[i] = a32_malloc(c, (uint32_t)strlen(n) + 1); strcpy(G(names[i]), n); }
+    return names[i];
+}
+static void h_dladdr(struct a32ctx *c) {                         // Dl_info: fname, fbase, sname, saddr
+    uint32_t a = ARG(0), *o = G(ARG(1));
+    int i = a32_lib_of(a);
+    if (i < 0) { RET(0); return; }
+    const struct a32_libinfo_t *L = a32_lib((uint32_t)i);
+    o[0] = lib_name_g(c, i); o[1] = L->lo; o[2] = 0; o[3] = 0;
+    uint32_t best = 0, ba; const char *bn = NULL;
+    for (uint32_t k = L->exp_first; k < L->exp_end; k++) { uint32_t ea; const char *en = a32_export_name(k, &ea); ea &= ~1u; if (ea <= a && ea >= best) { best = ea; bn = en; ba = ea; } }
+    if (bn) { static struct gmap sn = GMAP_INIT; uint32_t h = best; uint32_t g = (uint32_t)(uintptr_t)gm_get(&sn, h);
+              if (!g) { g = a32_malloc(c, (uint32_t)strlen(bn) + 1); strcpy(G(g), bn); pthread_mutex_lock(&sn.mu); gm_put_locked(&sn, h, (void *)(uintptr_t)g); pthread_mutex_unlock(&sn.mu); }
+              o[2] = g; o[3] = ba; }
+    RET(1);
+}
+static void h_find_exidx(struct a32ctx *c) {                     // __gnu_Unwind_Find_exidx(pc, int *count)
+    int i = a32_lib_of(ARG(0));
+    if (i < 0) { *(int32_t *)G(ARG(1)) = 0; RET(0); return; }
+    const struct a32_libinfo_t *L = a32_lib((uint32_t)i);
+    *(int32_t *)G(ARG(1)) = (int32_t)L->exidx_n;
+    RET(L->exidx);
+}
+static void h_dl_iterate_phdr(struct a32ctx *c) {               // dl_phdr_info: addr, name, phdr, phnum (+ counters)
+    uint32_t cb = ARG(0), data = ARG(1), info = a32_malloc(c, 32);
+    int32_t r = 0;
+    for (uint32_t i = 0; i < a32_nlibs() && !r; i++) {
+        const struct a32_libinfo_t *L = a32_lib(i);
+        uint32_t *o = G(info); memset(o, 0, 32);
+        uint8_t *eh = G(L->lo);
+        uint32_t phoff; uint16_t phnum; memcpy(&phoff, eh + 28, 4); memcpy(&phnum, eh + 44, 2);
+        uint32_t base = L->lo;                                       // the image starts at the library's lowest address
+        o[0] = base; o[1] = lib_name_g(c, (int)i); o[2] = base + phoff; ((uint16_t *)o)[6] = phnum;
+        uint32_t w[3] = {info, 16, data};
+        r = (int32_t)a32_callx(c, cb, w, 3);
+    }
+    a32_free(c, info);
+    RET(r);
+}
+
 void a32_sys_hand_bind(void) {
     static const struct { const char *n; a32_handler h; } t[] = {
         {"__errno", h_errno},
@@ -767,6 +850,9 @@ void a32_sys_hand_bind(void) {
         {"__cxa_atexit", h_cxa_atexit}, {"__cxa_finalize", h_cxa_finalize}, {"exit", h_exit}, {"_exit", h_uexit},
         {"getauxval", h_getauxval}, {"realpath", h_realpath}, {"basename", h_basename}, {"strtok_r", h_strtok_r},
         {"div", h_div}, {"lldiv", h_lldiv}, {"qsort", h_qsort},
+        {"dlopen", h_dlopen}, {"android_dlopen_ext", h_dlopen}, {"dlsym", h_dlsym}, {"dlvsym", h_dlsym}, {"dlclose", h_dlclose},
+        {"dlerror", h_dlerror}, {"dladdr", h_dladdr}, {"__gnu_Unwind_Find_exidx", h_find_exidx},
+        {"dl_iterate_phdr", h_dl_iterate_phdr},
     };
     for (size_t i = 0; i < sizeof t / sizeof *t; i++) a32_bind(t[i].n, t[i].h);
 }

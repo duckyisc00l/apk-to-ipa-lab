@@ -1,5 +1,6 @@
 // a32 runtime, C side: set up the guest window (copy each recompiled library's image to its guest address), bind
 // imports to host code, look guest symbols up by name, and report faults in the recompiled code.
+#include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -110,4 +111,41 @@ struct a32ctx *a32_thread_ctx(void) {
     c->tp = tls;
     tctx = c;
     return c;
+}
+
+// ---------------- the recompiled libraries, for dlopen/dlsym/dladdr and the C++ unwinder ----------------
+struct a32_libinfo_t { const char *name, *soname; uint32_t lo, hi, exidx, exidx_n, exp_first, exp_end; };
+extern struct a32_libinfo_t a32_libinfo[];
+uint32_t a32_nlibs(void) { return a32_libs_n; }
+const struct a32_libinfo_t *a32_lib(uint32_t i) { return i < a32_libs_n ? &a32_libinfo[i] : NULL; }
+int a32_lib_by_name(const char *path) {                    // by file name or soname, ignoring any directory
+    const char *b = strrchr(path, '/'); b = b ? b + 1 : path;
+    for (uint32_t i = 0; i < a32_libs_n; i++)
+        if (!strcmp(b, a32_libinfo[i].name) || !strcmp(b, a32_libinfo[i].soname)) return (int)i;
+    return -1;
+}
+int a32_lib_of(uint32_t addr) {
+    for (uint32_t i = 0; i < a32_libs_n; i++) if (addr >= a32_libinfo[i].lo && addr < a32_libinfo[i].hi) return (int)i;
+    return -1;
+}
+uint32_t a32_lib_sym(int lib, const char *name) {          // lib < 0: every library
+    for (uint32_t i = 0; i < a32_libs_n; i++) {
+        if (lib >= 0 && (uint32_t)lib != i) continue;
+        for (uint32_t k = a32_libinfo[i].exp_first; k < a32_libinfo[i].exp_end; k++)
+            if (!strcmp(a32_exports[k].name, name)) return (uint32_t)a32_exports[k].addr;
+    }
+    return 0;
+}
+const char *a32_export_name(uint32_t k, uint32_t *addr) { if (k >= a32_exports_n) return NULL; *addr = (uint32_t)a32_exports[k].addr; return a32_exports[k].name; }
+// a host function the guest can call by name (as a system library's symbol): a thunk to its bound handler
+uint32_t a32_host_sym(const char *name) {
+    static struct { const char *n; uint32_t g; } *cache; static size_t nc; static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
+    pthread_mutex_lock(&mu);
+    for (size_t i = 0; i < nc; i++) if (!strcmp(cache[i].n, name)) { uint32_t g = cache[i].g; pthread_mutex_unlock(&mu); return g; }
+    a32_handler h = NULL;
+    for (size_t k = nbound; k-- > 0;) if (!strcmp(name, bound[k].name)) { h = bound[k].h; break; }
+    uint32_t g = h ? a32_thunk(h) : 0;
+    if (g) { cache = realloc(cache, (nc + 1) * sizeof *cache); cache[nc].n = strdup(name); cache[nc].g = g; nc++; }
+    pthread_mutex_unlock(&mu);
+    return g;
 }

@@ -1205,11 +1205,23 @@ class Translator(Neon):
             w(".quad Lstr_imp%d\n" % k)
         for k, nm in enumerate(self.imports):
             w("Lstr_imp%d: .asciz \"%s\"\n" % (k, nm))
-        exps = []
+        exps, ranges = [], []
         for lib in self.libs:
+            first = len(exps)
             for sy in lib.elf.syms:
                 if sy.defined and sy.name and sy.bind in (1, 2):
                     exps.append((sy.name, lib.g(sy.value)))
+            ranges.append((first, len(exps)))
+        # per library: file name, soname, guest span, its .ARM.exidx (for the C++ unwinder), its exports' range
+        w(".p2align 3\n.globl SYM(a32_libinfo)\nSYM(a32_libinfo):\n")
+        for k, lib in enumerate(self.libs):
+            ex = lib.elf.exidx
+            w(".quad Lstr_lname%d, Lstr_lsoname%d\n.word %d, %d, %d, %d, %d, %d\n" % (
+                k, k, lib.g(lib.lo), lib.g(lib.hi), lib.g(ex[0]) if ex else 0, (ex[1] // 8) if ex else 0,
+                ranges[k][0], ranges[k][1]))
+        for k, lib in enumerate(self.libs):
+            w("Lstr_lname%d: .asciz \"%s\"\nLstr_lsoname%d: .asciz \"%s\"\n" % (
+                k, lib.name, k, lib.elf.soname or lib.name))
         w(".p2align 3\n.globl SYM(a32_exports_n)\nSYM(a32_exports_n): .word %d\n" % len(exps))
         w(".p2align 3\n.globl SYM(a32_exports)\nSYM(a32_exports):\n")
         for k, (nm, v) in enumerate(exps):
