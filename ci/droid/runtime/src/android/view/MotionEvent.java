@@ -114,7 +114,7 @@ public final class MotionEvent extends InputEvent {
     public final void setLocation(float x, float y) { mOffX = x - mX[0]; mOffY = y - mY[0]; }
     public final void transform(android.graphics.Matrix m) { float[] p = { getX(), getY() }; m.mapPoints(p); setLocation(p[0], p[1]); }
     public final void setSource(int s) { mSource = s; }
-    public final int getDeviceId() { return 0; }
+    public final int getDeviceId() { return mSource == InputDevice.SOURCE_TOUCHSCREEN ? InputDevice.TOUCH : 0; }
     public final int getSource() { return mSource; }
     public static String actionToString(int a) { switch (a & ACTION_MASK) { case ACTION_DOWN: return "ACTION_DOWN"; case ACTION_UP: return "ACTION_UP"; case ACTION_MOVE: return "ACTION_MOVE"; case ACTION_CANCEL: return "ACTION_CANCEL"; case ACTION_POINTER_DOWN: return "ACTION_POINTER_DOWN"; case ACTION_POINTER_UP: return "ACTION_POINTER_UP"; } return String.valueOf(a); }
     public String toString() { return "MotionEvent { action=" + actionToString(mAction) + ", x=" + getX() + ", y=" + getY() + ", pointers=" + mCount + " }"; }
