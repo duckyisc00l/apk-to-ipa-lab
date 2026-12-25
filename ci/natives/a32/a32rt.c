@@ -207,6 +207,9 @@ void a32_probe(struct a32ctx *c, uint32_t at) {
     pthread_mutex_unlock(&mu);
     if (n > 12) return;
     const uint32_t *r = c->r;
-    fprintf(stderr, "a32 probe %#x #%d: r0=%x r1=%x r2=%x r3=%x r4=%x r5=%x r6=%x r7=%x r8=%x sp=%x lr=%x\n", at & ~1u, n,
-            r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[13], r[14]);
+    char m[160] = "";   // and the first words r0 points at, when it points into the guest's data (a struct's fields)
+    if (r[0] >= 0x10000u && r[0] <= 0xFFFFFFE0u) { const uint32_t *w = A32_G(c, r[0]);
+        snprintf(m, sizeof m, " [r0]=%x %x %x %x %x %x %x %x", w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]); }
+    fprintf(stderr, "a32 probe %#x #%d: r0=%x r1=%x r2=%x r3=%x r4=%x r5=%x r6=%x r7=%x r8=%x r11=%x sp=%x lr=%x%s\n", at & ~1u, n,
+            r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[11], r[13], r[14], m);
 }

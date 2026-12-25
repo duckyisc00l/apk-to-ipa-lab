@@ -42,8 +42,8 @@ jobs:
           import json, os, re
           out = []
           for line in re.split(r"[;\n]", os.environ["APPS"]):
-              f = line.split()
-              if len(f) >= 2 and re.fullmatch(r"[A-Za-z0-9_-]+", f[0]): out.append({"name": f[0], "apk": f[1]})
+              line, _, env = line.partition("|"); f = line.split()
+              if len(f) >= 2 and re.fullmatch(r"[A-Za-z0-9_-]+", f[0]): out.append({"name": f[0], "apk": f[1], "env": env.strip()})
           print("apps=" + json.dumps(out)); print("names=" + " ".join(a["name"] for a in out))
           PY
           cat "$GITHUB_OUTPUT"
@@ -63,9 +63,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix: { app: "${{ fromJSON(needs.plan.outputs.apps) }}" }
-    env: { NAME: "${{ matrix.app.name }}", APK_IN: "${{ matrix.app.apk }}" }
+    env: { NAME: "${{ matrix.app.name }}", APK_IN: "${{ matrix.app.apk }}", SET: "${{ matrix.app.env }}" }
     steps:
       - uses: actions/checkout@v4
+      - name: The app's settings for its 32-bit code (A32_* only, as natives-bench takes them after "|")
+        run: |
+          IFS=, read -ra kv <<< "$SET"; for e in "${kv[@]}"; do e="${e# }"; case "$e" in A32_*=*) echo "setting $e"; echo "$e" >> "$GITHUB_ENV" ;; esac; done
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "17" }
       - name: Get the APK
