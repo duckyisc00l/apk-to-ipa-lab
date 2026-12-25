@@ -738,12 +738,14 @@ static void h_dlopen(struct a32ctx *c) {
     snprintf(dl_err, sizeof dl_err, "dlopen failed: library \"%s\" not found", p); dl_err_set = 1;
     RET(0);
 }
+uint32_t a32_sles_data(struct a32ctx *c, const char *name) __attribute__((weak));
 static void h_dlsym(struct a32ctx *c) {
     uint32_t h = ARG(0); const char *n = GP(ARG(1));
     uint32_t a = 0;
     if (!n) { RET(0); return; }
     if (h >= DL_LIB && h < DL_LIB + a32_nlibs()) a = a32_lib_sym((int)(h - DL_LIB), n);
     if (!a && h != DL_SYS) a = a32_lib_sym(-1, n);                // RTLD_DEFAULT / RTLD_NEXT and the global handle too
+    if (!a && a32_sles_data) a = a32_sles_data(c, n);           // OpenSL ES's SL_IID_* variables
     if (!a) a = a32_host_sym(n);
     if (!a) { snprintf(dl_err, sizeof dl_err, "undefined symbol: %s", n); dl_err_set = 1; }
     RET(a);

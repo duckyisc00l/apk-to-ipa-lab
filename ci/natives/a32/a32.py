@@ -22,6 +22,7 @@ Usage: python3 -I a32.py OUT.s lib1.so [lib2.so ...]   (first library at guest a
 """
 import argparse, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+DATA_NAMES = {"__stack_chk_guard", "__sF", "environ", "sys_signame", "sys_siglist", "optarg", "optind", "opterr", "optopt"}
 from elf32 import Elf32, PF_X, PF_W, R_ARM, RNAME, STT_FUNC, STT_GNU_IFUNC, STT_OBJECT  # noqa: E402
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_ARM  # noqa: E402
 from capstone import arm as A  # noqa: E402
@@ -134,7 +135,9 @@ class Translator(Neon):
         f = self.lookup(s.name)
         if f:
             return f[0].g(f[1].value)
-        if s.type == STT_OBJECT:   # a variable of the C library (__stack_chk_guard, __sF, environ): guest memory
+        # a variable of the C library (__stack_chk_guard, __sF, environ) or of OpenSL ES (SL_IID_*): guest memory.
+        # Some linkers leave an imported variable untyped, so the known names count too.
+        if s.type == STT_OBJECT or s.name.startswith("SL_IID_") or s.name in DATA_NAMES:
             if s.name not in self.dataimp:
                 size = max(s.size, 4)
                 self.dataimp[s.name] = (self.data_top, size)

@@ -26,6 +26,7 @@ static const struct { const char *name; void *fn; } natives[] = {
 
 extern a32_handler a32_chandler_table[];
 void a32_sys_set_sF(uint32_t g) __attribute__((weak));
+uint32_t a32_sles_iid(struct a32ctx *c, const char *name) __attribute__((weak));
 uint32_t a32_malloc(struct a32ctx *c, uint32_t n);
 struct a32_dataimp { const char *name; uint64_t guest, size; };
 extern struct a32_dataimp a32_dataimports[];
@@ -56,6 +57,7 @@ int a32_init(uint8_t *window) {
         uint8_t *p = window + a32_dataimports[i].guest;
         const char *nm = a32_dataimports[i].name; uint32_t ga = (uint32_t)a32_dataimports[i].guest;
         if (!strcmp(nm, "__stack_chk_guard")) { uint32_t g = 0x5ADC0FEEu; memcpy(p, &g, 4); }
+        else if (!strcmp(nm, "optind") || !strcmp(nm, "opterr")) { uint32_t one = 1; memcpy(p, &one, 4); }
         else if (!strcmp(nm, "__sF") && a32_sys_set_sF) a32_sys_set_sF(ga);              // stdin, stdout, stderr: 3 FILEs of 84 bytes
         else if (!strcmp(nm, "environ")) {                              // char **environ: a small guest copy
             struct a32ctx t = {0}; t.window = window;
@@ -64,6 +66,8 @@ int a32_init(uint8_t *window) {
             for (int k = 0; k < 4; k++) { uint32_t sg = a32_malloc(&t, (uint32_t)strlen(keep[k]) + 1); strcpy((char *)window + sg, keep[k]); ((uint32_t *)(window + arr))[k] = sg; }
             ((uint32_t *)(window + arr))[4] = 0;
             memcpy(p, &arr, 4);
+        } else if (!strncmp(nm, "SL_IID_", 7) && a32_sles_iid) {     // OpenSL ES ids imported directly
+            struct a32ctx t = {0}; t.window = window; uint32_t v = a32_sles_iid(&t, nm); memcpy(p, &v, 4);
         } else if (!strcmp(nm, "sys_signame") || !strcmp(nm, "sys_siglist")) {   // 65 names, numbered as Linux's
             static const char *n[] = {0, "HUP", "INT", "QUIT", "ILL", "TRAP", "ABRT", "BUS", "FPE", "KILL", "USR1", "SEGV", "USR2", "PIPE",
                                       "ALRM", "TERM", "STKFLT", "CHLD", "CONT", "STOP", "TSTP", "TTIN", "TTOU", "URG", "XCPU", "XFSZ",
