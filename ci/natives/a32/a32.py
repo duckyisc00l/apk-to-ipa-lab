@@ -1434,7 +1434,9 @@ class Translator(Neon):
         w = f.write
         w("\n".join(["// a32: recompiled from 32-bit ARM by ci/natives/a32/a32.py. Do not edit.",
                      "#ifdef __APPLE__", "#define SYM(x) _##x", "#define RODATA .section __TEXT,__const",
-                     "#else", "#define SYM(x) x", "#define RODATA .section .rodata", "#endif",
+                     "#define RODATA_PTR .section __DATA,__const",
+                     "#else", "#define SYM(x) x", "#define RODATA .section .rodata",
+                     "#define RODATA_PTR .section .data.rel.ro,\"aw\"", "#endif",
                      ".text", ".p2align 2", ".globl SYM(a32_code_base)", "SYM(a32_code_base):"]) + "\n")
         bad = 0
         n_table = 0
@@ -1487,6 +1489,9 @@ class Translator(Neon):
         os.unlink(tf_path)
         w(".globl SYM(a32_table_n)\nSYM(a32_table_n): .word %d\n" % n_table)
         w(".globl SYM(a32_imports_n)\nSYM(a32_imports_n): .word %d\n" % len(self.imports))
+        # the tables of names hold pointers, which the loader fills in when the app starts: on Apple they must not be
+        # in __TEXT, which is mapped read-only (Flappy Bird's Simulator app died of SIGBUS before main, Dec 25)
+        w("RODATA_PTR\n")
         w(".p2align 3\n.globl SYM(a32_imports)\nSYM(a32_imports):\n")
         for k in range(len(self.imports)):
             w(".quad Lstr_imp%d\n" % k)
