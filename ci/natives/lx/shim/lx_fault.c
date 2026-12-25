@@ -70,6 +70,10 @@ void lx_backtrace(const char *why) {
 static struct sigaction prev[32];
 static const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP, SIGABRT };
 
+// a 32-bit app's code (ci/natives/a32) runs outside the translated libraries above, so its faults went on to MobiVM
+// unnamed and the app was just gone (Flappy Bird's SIGBUS in the Simulator, Dec 25): the a32 runtime names the place
+extern int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n) __attribute__((weak));
+extern uint8_t *a32_window_base(void) __attribute__((weak));
 static void fault(int sig, siginfo_t *si, void *ucv) {
   if (sig == SIGABRT) say("lx: abort() was called\n");
 #if defined(__arm64__) || defined(__aarch64__)
@@ -80,6 +84,19 @@ static void fault(int sig, siginfo_t *si, void *ucv) {
 #else
   uintptr_t pc = (uintptr_t)uc->uc_mcontext->__ss.__pc, lr = (uintptr_t)uc->uc_mcontext->__ss.__lr, fp = (uintptr_t)uc->uc_mcontext->__ss.__fp;
 #endif
+  if (sig != SIGABRT && a32_describe_thread) {
+    static int told32;
+    char d[1100]; int w = told32 < 4 ? a32_describe_thread((const void *)pc, (const unsigned long long *)uc->uc_mcontext->__ss.__x, d, sizeof d) : 0;
+    if (w) {
+      told32++;
+      uintptr_t fa = (uintptr_t)(si ? si->si_addr : 0), wb = a32_window_base ? (uintptr_t)a32_window_base() : 0;
+      char b[1300];
+      if (wb && fa >= wb && fa - wb < (1ull << 32))
+        snprintf(b, sizeof b, "lx: signal %d in a 32-bit app, guest address %#lx; %s\n", sig, (unsigned long)(fa - wb), d);
+      else snprintf(b, sizeof b, "lx: signal %d in a 32-bit app, host address %p; %s\n", sig, (void *)fa, d);
+      say(b); where("host pc", pc); where("host lr", lr);
+    }
+  }
   if (lib_at(pc)) {
     char b[160]; snprintf(b, sizeof b, "lx: signal %d in translated code, address %p\n", sig, si ? si->si_addr : NULL); say(b);
     where("at", pc); where("called from", lr);
