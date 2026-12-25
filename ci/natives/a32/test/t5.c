@@ -26,3 +26,9 @@ u32 ldpost(u32 *p, u32 k) { u32 a = p[0], b = *(u32 *)((char *)p - k); return a 
 #endif
 void dupld(const unsigned *p, unsigned *o) { uint32x2x2_t r; r.val[0] = vld1_dup_u32(p); __asm__("" : "+w"(r.val[0])); uint32x4_t q = vld1q_dup_u32(p + 1); vst1q_u32(o, q); vst1_u32(o + 4, r.val[0]); }
 void widen(const unsigned short *p, unsigned *o) { uint16x4_t a = vld1_u16(p); vst1q_u32(o, vshll_n_u16(a, 16)); int32x2_t b = vld1_s32((const int *)p); vst1q_s64((long long *)(o + 4), vshll_n_s32(b, 32)); vst1q_u32(o + 8, vshll_n_u16(a, 3)); }
+void sh64i(unsigned long long *o) { uint64x1_t a = vld1_u64(o), b = vld1_u64(o + 1); int64x1_t c = vld1_s64((long long *)o + 2); vst1_u64(o + 4, vshl_n_u64(a, 32)); vst1_s64((long long *)o + 5, vshr_n_s64(c, 7)); vst1_u64(o + 6, vsra_n_u64(a, b, 13)); vst1_u64(o + 7, vrshr_n_u64(b, 5)); }
+#ifdef __arm__
+void h16(const float *p, unsigned short *o, float *back) { __asm__ volatile(".fpu neon-fp16\n vld1.32 {d16, d17}, [%0]\n vcvt.f16.f32 d18, q8\n vst1.16 {d18}, [%1]\n vcvt.f32.f16 q10, d18\n vst1.32 {d20, d21}, [%2]" : : "r"(p), "r"(o), "r"(back) : "d16", "d17", "d18", "d20", "d21", "memory"); }
+#else
+void h16(const float *p, unsigned short *o, float *back) { float16x4_t h = vcvt_f16_f32(vld1q_f32(p)); vst1_u16(o, vreinterpret_u16_f16(h)); vst1q_f32(back, vcvt_f32_f16(h)); }
+#endif

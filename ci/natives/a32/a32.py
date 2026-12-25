@@ -91,6 +91,7 @@ class Translator(Neon):
         self.libs = libs
         for k, lib in enumerate(libs):
             lib.lidx = k
+        self.missing = set()       # (lib, va) branched to directly but not translated: stubs to the dispatcher
         self.dead_flags = False    # set per instruction by run(): nothing reads the flags it would set
         self.comments = bool(os.environ.get("A32_COMMENTS"))
         self.report = []
@@ -415,6 +416,16 @@ class Translator(Neon):
     def lbl(self, lib, va):
         return "L%d_%x" % (lib.lidx, va)
 
+    def blbl(self, lib, t):
+        """label for a direct branch target: the translated instruction, or (when nothing was translated there:
+        data read as code jumping off into data) a stub that hands the address to the dispatcher, which reports it"""
+        t &= 0xFFFFFFFF
+        mk = self.marks.get(lib)
+        if mk is not None and lib.lo <= t < lib.hi and mk[t - lib.lo] in (1, 2):
+            return self.lbl(lib, t)
+        self.missing.add((lib, t))
+        return "Lm%d_%x" % (lib.lidx, t)
+
     def fresh(self):
         self.n_lbl += 1
         return "Lt%d" % self.n_lbl
@@ -596,16 +607,16 @@ class Translator(Neon):
         if m == A.ARM_INS_B:
             t = self.target(i)
             if cc:
-                return ["b.%s %s" % (cc, self.lbl(lib, t))]
-            return ["b %s" % self.lbl(lib, t)]
+                return ["b.%s %s" % (cc, self.blbl(lib, t))]
+            return ["b %s" % self.blbl(lib, t)]
         if m in (A.ARM_INS_CBZ, A.ARM_INS_CBNZ):
             r = REG[i.reg_name(ops[0].reg)]
-            return ["%s %s, %s" % ("cbz" if m == A.ARM_INS_CBZ else "cbnz", r, self.lbl(lib, self.target(i)))]
+            return ["%s %s, %s" % ("cbz" if m == A.ARM_INS_CBZ else "cbnz", r, self.blbl(lib, self.target(i)))]
         if m in (A.ARM_INS_BL, A.ARM_INS_BLX) and ops[0].type == A.ARM_OP_IMM:
             t = self.target(i)
-            return self.cond(cc, imm_to("w14", nxt | (1 if thumb else 0)) + ["b %s" % self.lbl(lib, t & ~1)])
+            return self.cond(cc, imm_to("w14", nxt | (1 if thumb else 0)) + ["b %s" % self.blbl(lib, t & ~1)])
         if m == A.ARM_INS_BX and ops[0].reg == A.ARM_REG_PC:
-            return self.cond(cc, ["b %s" % self.lbl(lib, (i.address + (4 if thumb else 8)) & ~3)])
+            return self.cond(cc, ["b %s" % self.blbl(lib, (i.address + (4 if thumb else 8)) & ~3)])
         if m in (A.ARM_INS_BX, A.ARM_INS_BLX):
             r = REG.get(i.reg_name(ops[0].reg))
             if r is None:
@@ -1097,6 +1108,11 @@ class Translator(Neon):
                         w("    " + x + "\n")
                     w("    b a32_dispatch\n")
             self.it_pending.clear()
+        for lib, t in sorted(self.missing, key=lambda x: (x[0].lidx, x[1])):
+            w("Lm%d_%x:\n" % (lib.lidx, t))
+            for x in imm_to("w16", lib.g(t) & 0xFFFFFFFF):
+                w("    " + x + "\n")
+            w("    b a32_dispatch\n")
         tf.close()
         # dispatch table: guest addresses ascending (libraries are placed in ascending order, addresses ascending)
         w("RODATA\n.p2align 3\n.globl SYM(a32_table)\nSYM(a32_table):\n")

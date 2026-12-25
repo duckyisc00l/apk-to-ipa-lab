@@ -5,6 +5,7 @@ s<k> = lane k&3 of v<k>>2. Host scratch: v16-v31. A host scalar write clears the
 every write to a guest s or d register goes through a scratch register and a lane insert; reads of lane 0 use the
 host register directly.
 """
+import re
 import struct
 from capstone import arm as A
 
@@ -409,6 +410,17 @@ class Neon:
         return rl + ["fmov w15, %s" % src.replace("d", "s") if src.startswith("s") else "fmov w15, s%s" % src[1:],
                      "%s %s16, w15%s" % (op, k, fb)] + self.ws(names[0], 16)
 
+    def neon_shift_imm(self, i, names, ops, m, sh, sg, es, q, arr):
+        l1, a = self.rvec(names[1] if len(names) > 1 else names[0], 17, es)
+        if m == A.ARM_INS_VSHL:
+            return l1 + ["shl v16.%s, %s, #%d" % (arr, a, sh)] + self.wvec(names[0], 16)
+        if m in (A.ARM_INS_VSHR, A.ARM_INS_VRSHR):
+            op = ("s" if sg else "u") + ("rshr" if m == A.ARM_INS_VRSHR else "shr")
+            return l1 + ["%s v16.%s, %s, #%d" % (op, arr, a, sh)] + self.wvec(names[0], 16)
+        l0, d = self.rvec(names[0], 19, es)
+        return l0 + l1 + ["mov v16.16b, %s" % (d.split(".")[0] + ".16b"),
+                          "%s v16.%s, %s, #%d" % ("ssra" if sg else "usra", arr, a, sh)] + self.wvec(names[0], 16)
+
     # ---- NEON vectors ----
     def neon(self, i):
         m, ops = i.id, i.operands
@@ -584,6 +596,10 @@ class Neon:
         if m in (A.ARM_INS_VSHL, A.ARM_INS_VSHR, A.ARM_INS_VSRA, A.ARM_INS_VRSHR, A.ARM_INS_VSHRN, A.ARM_INS_VQSHRN,
                  A.ARM_INS_VQRSHRN, A.ARM_INS_VRSHRN, A.ARM_INS_VSHLL) and ops[-1].type == A.ARM_OP_IMM:
             sh = ops[-1].imm
+            if es == 64 and not q and m in (A.ARM_INS_VSHL, A.ARM_INS_VSHR, A.ARM_INS_VSRA, A.ARM_INS_VRSHR):
+                # one 64-bit lane: arm64 has no .1d vector form, so the scalar one (d registers)
+                out = self.neon_shift_imm(i, names, ops, m, sh, sg, es, q, arr)
+                return [re.sub(r"\bv(\d+)\.1d\b", r"d\1", x) for x in out]
             l1, a = self.rvec(names[1] if len(names) > 1 else names[0], 17, es)
             if m == A.ARM_INS_VSHL:
                 return l1 + ["shl v16.%s, %s, #%d" % (arr, a, sh)] + self.wvec(names[0], 16)
@@ -629,6 +645,12 @@ class Neon:
                 l0, d = self.rvec(names[0], 19, es * 2)
                 pre = l0 + ["mov v16.16b, %s" % (d.split(".")[0] + ".16b")]
             return pre + l1 + l2 + ["%s v16.%s, %s, %s" % (op, wide, a, b)] + self.wvec(names[0], 16)
+        if m == A.ARM_INS_VCVT and sorted(dts[:2]) == ["f16", "f32"]:   # half precision: narrow or widen
+            if dts[0] == "f16":
+                l1, a = self.rvec(names[1], 17, 32)
+                return l1 + ["fcvtn v16.4h, %s" % a] + self.wvec(names[0], 16)
+            l1, a = self.rvec(names[1], 17, 16)
+            return l1 + ["fcvtl v16.4s, %s" % a] + self.wvec(names[0], 16)
         if m == A.ARM_INS_VCVT:   # vector float <-> int (toward zero), optional fixed-point bits
             to, fr = dts[0], dts[1]
             fbits = [o.imm for o in ops if o.type == A.ARM_OP_IMM]

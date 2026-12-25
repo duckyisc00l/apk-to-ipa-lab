@@ -8,6 +8,7 @@ typedef unsigned u32;
 void ref_fconst(float *); void ref_shlreg(int *, const int *); void ref_narrow(short *); void ref_insert(u32 *);
 void ref_pairs(unsigned char *); void ref_immops(u32 *); u32 ref_tstreg(u32, u32, u32, u32); u32 ref_tstlsr(u32, u32, u32, u32);
 u32 ref_tstasr(u32, u32, u32, u32); u32 ref_ldpost(u32 *, u32);
+void ref_sh64i(unsigned long long *); void ref_h16(const float *, unsigned short *, float *);
 void ref_dupld(const unsigned *, unsigned *); void ref_widen(const unsigned short *, unsigned *);
 static uint8_t *W; static struct a32ctx C; static int fails, runs, arm_mode = -1;
 #define G(p) ((uint32_t)((uint8_t *)(p) - W))
@@ -38,6 +39,9 @@ int main(void) {
         memcpy(g, buf, 256); call("pairs", G(g), 0, 0, 0); ref_pairs(buf); cmpmem("pairs", g, buf, 56);
         memcpy(g, buf, 256); call("dupld", G(g), G(g + 128), 0, 0); ref_dupld((u32 *)buf, (u32 *)(buf + 128)); cmpmem("dupld", g + 128, buf + 128, 24);
         memcpy(g, buf, 256); call("widen", G(g), G(g + 128), 0, 0); ref_widen((unsigned short *)buf, (u32 *)(buf + 128)); cmpmem("widen", g + 128, buf + 128, 48);
+        memcpy(g, buf, 256); call("sh64i", G(g), 0, 0, 0); ref_sh64i((unsigned long long *)buf); cmpmem("sh64i", g, buf, 64);
+        { float *hf = (float *)buf; for (int i = 0; i < 4; i++) hf[i] = (float)((int)(rnd() % 20000) - 10000) / 7.0f; if (round == 3) hf[0] = 70000.0f; if (round == 4) hf[1] = 1e-6f;
+          memcpy(g, buf, 256); call("h16", G(g), G(g + 64), G(g + 96), 0); ref_h16((float *)buf, (unsigned short *)(buf + 64), (float *)(buf + 96)); cmpmem("h16", g + 64, buf + 64, 48); }
         memcpy(g, buf, 256); call("immops", G(g), 0, 0, 0); ref_immops((u32 *)buf); cmpmem("immops", g, buf, 56);
         if (arm_mode < 0) arm_mode = call("tstreg", 0, 0, 0, 0) != 0xFFFFFFFFu;
         if (arm_mode) {
