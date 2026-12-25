@@ -76,7 +76,25 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
     public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher() { return mBackDispatcher; }
     /** Back from the system (left-edge swipe): Android 13+ callbacks first, else onBackPressed */
     public final void lab$back() { Dialog d = Dialog.lab$top(this); if (d != null) { d.lab$back(); return; } if (mWindow != null && mWindow.lab$collapseActionView(mMenu)) return; if (!mBackDispatcher.lab$dispatch()) onBackPressed(); }
+    // threads alive before onCreate: the focus below waits for those onCreate starts to get going (see lab$settling)
+    private java.util.Set<Thread> mThreadsBefore;
+    private static java.util.Set<Thread> lab$threads() {
+        Thread[] a = new Thread[Thread.activeCount() + 16]; int n = Thread.enumerate(a);
+        java.util.Set<Thread> s = new java.util.HashSet<Thread>(); for (int i = 0; i < n; i++) s.add(a[i]); return s;
+    }
+    /** a thread started in onCreate that is still running: it may not have made its handler yet (Unity's game thread
+     *  in a 32-bit game, which starts slower and lost the focus message with its looper not yet prepared, Dec 25) */
+    private boolean lab$settling() {
+        if (mThreadsBefore == null) return false;
+        for (Thread t : lab$threads()) {
+            if (mThreadsBefore.contains(t) || !t.isAlive() || t == Thread.currentThread()) continue;
+            Thread.State st = t.getState();
+            if (st == Thread.State.NEW || st == Thread.State.RUNNABLE) return true;
+        }
+        return false;
+    }
     public final void performCreate() {
+        try { mThreadsBefore = lab$threads(); } catch (Throwable t) { mThreadsBefore = null; }
         Bundle saved = sRecreateState.remove(mIntent);
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, saved);
         onCreate(saved);
@@ -115,9 +133,9 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
             // and once threads the activity started have their loopers running (up to 2 s): Unity's game thread is
             // started in onCreate and loses focus and resume sent before its handler exists (iPhone SE Simulator, Dec 22)
             long waited = System.currentTimeMillis() - t0;
-            if (waited < 2000 && (waited < 150 || android.os.Looper.lab$preparing.get() > 0)) { lab.droid.Frames.post(this); return; }
-            mFocused = true;
-            if (lifeLog()) lab.droid.Droid.log("droid: window focus -> " + getClass().getName());
+            if (waited < 2000 && (waited < 150 || android.os.Looper.lab$preparing.get() > 0 || lab$settling())) { lab.droid.Frames.post(this); return; }
+            mFocused = true; mThreadsBefore = null;
+            if (lifeLog()) lab.droid.Droid.log("droid: window focus -> " + getClass().getName() + (waited > 200 ? " (held " + waited + " ms for its threads)" : ""));
             lab.droid.Droid.guard("onWindowFocusChanged", new Runnable() { public void run() { onWindowFocusChanged(true); } });
         }});
     }
