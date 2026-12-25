@@ -246,3 +246,8 @@ v glWaitSync(Huq)
 S glGetString(u)
 v glGetIntegerv(up)
 v glBindFramebuffer(uu)
+# GLES 3.0 calls Unity 2021's 32-bit renderer looks up (Flappy Bird jumped to an empty slot without them, Dec 25)
+#   W: an unsigned past the eighth argument, which the shim's wrapper (lx_egl.c) takes in a 64-bit slot
+v glTexSubImage3D(uiiiiiiiWWp)
+v glCompressedTexSubImage3D(uiiiiiiiWWp)
+v glBlitFramebuffer(iiiiiiiiWW)

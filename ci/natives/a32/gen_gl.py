@@ -4,7 +4,7 @@
 which reaches iOS's OpenGL ES. Sync objects become handles; strings and mapped buffers are copied into the guest."""
 import os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
-CT = {"u": "unsigned", "i": "int", "f": "float", "l": "long", "q": "int64_t", "p": "void *", "H": "void *",
+CT = {"W": "uint64_t", "u": "unsigned", "i": "int", "f": "float", "l": "long", "q": "int64_t", "p": "void *", "H": "void *",
       "v": "void", "S": "const unsigned char *", "M": "void *"}
 out = ["// made by gen_gl.py from a32gl.txt: do not edit", "#include <stdint.h>", "#include <stdio.h>", "#include <stdlib.h>",
        "#include <string.h>", '#include "a32sys.h"', '#include "a32gl.h"',
@@ -24,6 +24,8 @@ for ln in open(os.path.join(here, "a32gl.txt")):
         v = "a%d" % j
         if a == "u":
             L.append("    unsigned %s = a32cur_w(&k);" % v)
+        elif a == "W":   # an unsigned past the eighth argument: the shim's wrapper takes it in a 64-bit slot (lx_egl.c)
+            L.append("    uint64_t %s = a32cur_w(&k);" % v)
         elif a == "i":
             L.append("    int %s = (int)a32cur_w(&k);" % v)
         elif a == "f":

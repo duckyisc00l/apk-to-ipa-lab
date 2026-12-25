@@ -2203,6 +2203,56 @@ static void g_glBindFramebuffer(struct a32ctx *c) {
     if (!lxs_glBindFramebuffer) { a32gl_missing("glBindFramebuffer"); return; }
     lxs_glBindFramebuffer(a0, a1);
 }
+void lxs_glTexSubImage3D(unsigned, int, int, int, int, int, int, int, uint64_t, uint64_t, void *) __attribute__((weak));
+static void g_glTexSubImage3D(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    int a3 = (int)a32cur_w(&k);
+    int a4 = (int)a32cur_w(&k);
+    int a5 = (int)a32cur_w(&k);
+    int a6 = (int)a32cur_w(&k);
+    int a7 = (int)a32cur_w(&k);
+    uint64_t a8 = a32cur_w(&k);
+    uint64_t a9 = a32cur_w(&k);
+    uint32_t g10 = a32cur_w(&k); void *a10 = g10 ? A32_G(c, g10) : NULL;
+    if (!lxs_glTexSubImage3D) { a32gl_missing("glTexSubImage3D"); return; }
+    lxs_glTexSubImage3D(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+}
+void lxs_glCompressedTexSubImage3D(unsigned, int, int, int, int, int, int, int, uint64_t, uint64_t, void *) __attribute__((weak));
+static void g_glCompressedTexSubImage3D(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    unsigned a0 = a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    int a3 = (int)a32cur_w(&k);
+    int a4 = (int)a32cur_w(&k);
+    int a5 = (int)a32cur_w(&k);
+    int a6 = (int)a32cur_w(&k);
+    int a7 = (int)a32cur_w(&k);
+    uint64_t a8 = a32cur_w(&k);
+    uint64_t a9 = a32cur_w(&k);
+    uint32_t g10 = a32cur_w(&k); void *a10 = g10 ? A32_G(c, g10) : NULL;
+    if (!lxs_glCompressedTexSubImage3D) { a32gl_missing("glCompressedTexSubImage3D"); return; }
+    lxs_glCompressedTexSubImage3D(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+}
+void lxs_glBlitFramebuffer(int, int, int, int, int, int, int, int, uint64_t, uint64_t) __attribute__((weak));
+static void g_glBlitFramebuffer(struct a32ctx *c) {
+    struct a32cur k = a32cur_regs(c); (void)k;
+    int a0 = (int)a32cur_w(&k);
+    int a1 = (int)a32cur_w(&k);
+    int a2 = (int)a32cur_w(&k);
+    int a3 = (int)a32cur_w(&k);
+    int a4 = (int)a32cur_w(&k);
+    int a5 = (int)a32cur_w(&k);
+    int a6 = (int)a32cur_w(&k);
+    int a7 = (int)a32cur_w(&k);
+    uint64_t a8 = a32cur_w(&k);
+    uint64_t a9 = a32cur_w(&k);
+    if (!lxs_glBlitFramebuffer) { a32gl_missing("glBlitFramebuffer"); return; }
+    lxs_glBlitFramebuffer(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+}
 void a32_gl_bind(void) {
     static const struct { const char *n; a32_handler h; } t[] = {
         {"glActiveTexture", g_glActiveTexture},
@@ -2448,6 +2498,9 @@ void a32_gl_bind(void) {
         {"glGetString", g_glGetString},
         {"glGetIntegerv", g_glGetIntegerv},
         {"glBindFramebuffer", g_glBindFramebuffer},
+        {"glTexSubImage3D", g_glTexSubImage3D},
+        {"glCompressedTexSubImage3D", g_glCompressedTexSubImage3D},
+        {"glBlitFramebuffer", g_glBlitFramebuffer},
     };
     for (size_t i = 0; i < sizeof t / sizeof *t; i++) a32_bind(t[i].n, t[i].h);
 }
