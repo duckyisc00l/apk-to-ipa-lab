@@ -1,0 +1,819 @@
+2026-12-25 00:30:50.767 DuneDrift[4731:19270] perf: probe on
+2026-12-25 00:30:50.803 DuneDrift[4731:19325] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-25 00:30:50.803 DuneDrift[4731:19325] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-25 00:30:50.807 DuneDrift[4731:19325] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@12c577e0)
+2026-12-25 00:30:50.882 DuneDrift[4731:19270] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-25 00:30:50.904 DuneDrift[4731:19325] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@12c573c0)
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+I/lx: ALooper: main thread loop runs on the iOS main queue
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 6 translated libraries started
+lx: lib_burst_generated.so code at 0x105cec000, data at 0x10bf28000
+lx: libc++_shared.so code at 0x105d6c000, data at 0x10bf38000
+lx: libil2cpp.so code at 0x105ea4000, data at 0x10bf50000
+lx: libmain.so code at 0x109984000, data at 0x10c600000
+lx: libswappywrapper.so code at 0x10998c000, data at 0x10c608000
+lx: libunity.so code at 0x1099c4000, data at 0x10c614000
+2026-12-25 00:30:51.034 DuneDrift[4731:19325] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-25 00:30:51.035 DuneDrift[4731:19325] netcheck: KeyStore BKS ok (0 entries)
+2026-12-25 00:30:51.142 DuneDrift[4731:19270] droid: data in this app's own folder
+2026-12-25 00:30:51.162 DuneDrift[4731:19270] droid: start com.dunedrift.game density 3.0 screen 2250x1146
+2026-12-25 00:30:51.165 DuneDrift[4731:19270] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-25 00:30:51.170 DuneDrift[4731:19270] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-25 00:30:51.171 DuneDrift[4731:19270] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-25 00:30:51.302 DuneDrift[4731:19270] health: phone check on (take a screenshot to see the report)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;ILjava/lang/String;)V
+V/Unity: Context Type: ActivityOrService
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-25 00:30:51.316 DuneDrift[4731:19270] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-25 00:30:51.317 DuneDrift[4731:19270] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-25 00:30:51.318 DuneDrift[4731:19270] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-25 00:30:51.351 DuneDrift[4731:19344] perf: warmed the main font in 127 ms (background, from main())
+2026-12-25 00:30:51.358 DuneDrift[4731:19270] perf: first frame 5483 ms after launch, 592 ms after main()
+2026-12-25 00:30:51.359 DuneDrift[4731:19270] perf: stall 69 ms = app code (taps, posts) 15 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 51 ms (8 views), other 2 ms
+2026-12-25 00:30:51.360 DuneDrift[4731:19270] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-25 00:30:51.430 DuneDrift[4731:19270] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeGetMainWindowIndex()I
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 2250x1146
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+2026-12-25 00:30:51.498 DuneDrift[4731:19270] droid: window focus -> android.app.Activity$1
+I/lx-jni: native first called: nativeGetNoWindowMode()Z
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeOnApplyWindowInsets(Landroid/view/WindowInsets;)V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+2026-12-25 00:30:51.547 DuneDrift[4731:19325] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/ff383a540b2e476ada9c1b792a0d944d: No such file or directory
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/lx-jni: native first called: nativeViewPaddingChanged(IIIII)V
+I/Unity: ApplicationInfo 'com.dunedrift.game', Version '0.9.0', Min API Level '26', Target API Level '36'
+
+I/Unity: Built from '6000.3/staging' branch, Version '6000.3.8f1 (1c7db571dde0)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+I/Unity: Device Model 'Apple iPhone', OS 'Android OS 14 (API 34)'
+
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/libil2cpp.usym.so: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/libil2cpp.usym.so: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/arm64/il2cpp.usym: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/arm64: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/A144E36C-64D2-40DC-9FDF-82E424A787F1/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+I/Unity: Company Name: DefaultCompany
+I/Unity: Product Name: Dune Drift
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+I/lx: EGL: window surface 2250x1146, framebuffer complete (0x8cd5)
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glDebugMessageControl isn't on this device
+W/lx: GL function glDebugMessageCallback isn't on this device
+W/lx: GL function glDebugMessageInsert isn't on this device
+W/lx: GL function glObjectLabel isn't on this device
+W/lx: GL function glGetObjectLabel isn't on this device
+W/lx: GL function glPushDebugGroup isn't on this device
+W/lx: GL function glPopDebugGroup isn't on this device
+W/lx: GL function glTexBuffer isn't on this device
+W/lx: GL function glTexImage2DMultisample isn't on this device
+W/lx: GL function glTexStorage2DMultisample isn't on this device
+I/SwappyWrapper: SwappyWrapperInit() succeeded. Build: Tue Nov  3 23:42:08 2026
+W/lx: GL function eglGetSyncAttribKHR isn't on this device
+W/lx: GL function eglGetNextFrameIdANDROID isn't on this device
+W/lx: GL function eglGetFrameTimestampsANDROID isn't on this device
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.resS: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.resS: Not a directory
+I/lx-jni: native first called: Java_com_google_androidgamesdk_SwappyDisplayManager_nSetSupportedRefreshPeriods
+I/lx-jni: native first called: Java_com_google_androidgamesdk_SwappyDisplayManager_nOnRefreshPeriodChanged
+2026-12-25 00:30:52.293 DuneDrift[4731:19270] perf: 7 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 69.5 ms, runtime work 328 us avg, 1538 us max | so far 1 s drawing, 3 stalls, 1 over 50 ms, longest 69.5 ms, work max 1538 us
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resS: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resS: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.split9: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/E914688F-2BD9-4BE8-AEBE-7F229C0AE848/DuneDrift.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.split9: Not a directory
+I/IL2CPP: Locale en-US
+2026-12-25 00:30:53.843 DuneDrift[4731:19363] W/Unity: Orientation Listener cannot detect orientation.
+I/lx: EGL: window surface 2250x1146, framebuffer complete (0x8cd5)
+2026-12-25 00:30:54.259 DuneDrift[4731:19270] perf: text input warmed in 52 ms
+2026-12-25 00:30:54.263 DuneDrift[4731:19270] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+I/lx: EGL: frame 1 shown (2250x1146), middle pixel 137,137,136,255
+2026-12-25 00:30:55.267 DuneDrift[4731:19270] frames: display link silent, using timers at 60 Hz
+2026-12-25 00:30:55.267 DuneDrift[4731:19270] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-25 00:30:55.301 DuneDrift[4731:19270] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 248 us avg, 248 us max | so far 2 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 1538 us
+2026-12-25 00:30:55.435 DuneDrift[4731:19344] perf: warmed fallback fonts in 1077 ms (background), each ms: 274 103 106 8 5 17 4 46 32 13 54 2 2 1 1 0 0 0
+2026-12-25 00:30:57.303 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 70 us avg, 219 us max | so far 3 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 1538 us
+2026-12-25 00:30:58.304 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 63 us avg, 174 us max | so far 4 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 1538 us
+2026-12-25 00:30:59.305 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 111 us avg, 2093 us max | so far 5 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:00.307 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 76 us avg, 280 us max | so far 6 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:01.310 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 71 us avg, 211 us max | so far 7 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:02.311 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 74 us avg, 588 us max | so far 8 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:03.312 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 61 us avg, 180 us max | so far 9 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:04.317 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 66 us avg, 120 us max | so far 10 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:05.319 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 66 us avg, 169 us max | so far 11 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:06.323 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 67 us avg, 219 us max | so far 12 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:07.327 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 67 us avg, 289 us max | so far 13 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:08.329 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 71 us avg, 191 us max | so far 14 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+I/lx: EGL: frame 30 shown (2250x1146), middle pixel 230,165,146,255
+2026-12-25 00:31:09.333 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 67 us avg, 150 us max | so far 15 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:10.337 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 80 us avg, 224 us max | so far 16 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:11.199 DuneDrift[4731:19356] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15136)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:11.200 DuneDrift[4731:19356] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-25 00:31:11.201 DuneDrift[4731:19356] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:11.201 DuneDrift[4731:19356] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:11.202 DuneDrift[4731:19356] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:11.202 DuneDrift[4731:19356] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:11.203 DuneDrift[4731:19356] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.U_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.W_.run(Unknown Source)
+2026-12-25 00:31:11.203 DuneDrift[4731:19356] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:1400)
+2026-12-25 00:31:11.341 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 73 us avg, 176 us max | so far 17 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:12.342 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 75 us avg, 166 us max | so far 18 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:13.344 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 76 us avg, 600 us max | so far 19 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:14.345 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 79 us avg, 373 us max | so far 20 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:15.347 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 70 us avg, 134 us max | so far 21 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:16.349 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 71 us avg, 289 us max | so far 22 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:17.350 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 67 us avg, 136 us max | so far 23 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:18.352 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 71 us avg, 395 us max | so far 24 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:19.353 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 64 us avg, 198 us max | so far 25 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:20.357 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 71 us avg, 230 us max | so far 26 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:21.192 DuneDrift[4731:19270] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-25 00:31:21.358 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 69 us avg, 176 us max | so far 27 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:22.362 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 74 us avg, 219 us max | so far 28 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:23.363 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.2 ms, runtime work 67 us avg, 182 us max | so far 29 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:24.369 DuneDrift[4731:19270] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 89 us avg, 877 us max | so far 30 s drawing, 4 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:25.373 DuneDrift[4731:19270] perf: 56 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.9 ms, runtime work 82 us avg, 252 us max | so far 31 s drawing, 5 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:26.373 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.4 ms, runtime work 99 us avg, 1446 us max | so far 32 s drawing, 5 stalls, 2 over 50 ms, longest 69.5 ms, work max 2093 us
+2026-12-25 00:31:27.373 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 172 us avg, 4990 us max | so far 33 s drawing, 5 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:28.377 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.9 ms, runtime work 131 us avg, 1428 us max | so far 34 s drawing, 5 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:29.378 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.3 ms, runtime work 77 us avg, 179 us max | so far 35 s drawing, 6 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:30.382 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.5 ms, runtime work 72 us avg, 221 us max | so far 36 s drawing, 7 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:31.385 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.9 ms, runtime work 123 us avg, 2038 us max | so far 37 s drawing, 7 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:32.389 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 74 us avg, 147 us max | so far 38 s drawing, 7 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:33.390 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 69 us avg, 208 us max | so far 39 s drawing, 7 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:34.393 DuneDrift[4731:19270] perf: 54 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.7 ms, runtime work 113 us avg, 1758 us max | so far 40 s drawing, 8 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:35.393 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.1 ms, runtime work 81 us avg, 397 us max | so far 41 s drawing, 8 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:36.393 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 86 us avg, 349 us max | so far 42 s drawing, 8 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:37.396 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 77 us avg, 282 us max | so far 43 s drawing, 8 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:38.397 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.6 ms, runtime work 75 us avg, 192 us max | so far 44 s drawing, 8 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:39.397 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.3 ms, runtime work 73 us avg, 179 us max | so far 45 s drawing, 8 stalls, 2 over 50 ms, longest 69.5 ms, work max 4990 us
+2026-12-25 00:31:40.399 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 30.5 ms, runtime work 652 us avg, 27166 us max | so far 46 s drawing, 9 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:41.238 DuneDrift[4731:19356] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15136)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:41.238 DuneDrift[4731:19356] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-25 00:31:41.239 DuneDrift[4731:19356] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:41.239 DuneDrift[4731:19356] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:41.239 DuneDrift[4731:19356] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:41.240 DuneDrift[4731:19356] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 00:31:41.240 DuneDrift[4731:19356] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.U_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.W_.run(Unknown Source)
+2026-12-25 00:31:41.240 DuneDrift[4731:19356] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:1400)
+2026-12-25 00:31:41.400 DuneDrift[4731:19270] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.4 ms, runtime work 100 us avg, 1383 us max | so far 47 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:42.403 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.1 ms, runtime work 87 us avg, 471 us max | so far 48 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:43.406 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.8 ms, runtime work 153 us avg, 3956 us max | so far 49 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:44.407 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 106 us avg, 865 us max | so far 50 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:45.409 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 79 us avg, 467 us max | so far 51 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:46.413 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.5 ms, runtime work 91 us avg, 273 us max | so far 52 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:47.414 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 70 us avg, 140 us max | so far 53 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:48.418 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.6 ms, runtime work 90 us avg, 462 us max | so far 54 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:49.423 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 79 us avg, 264 us max | so far 55 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:50.427 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 67 us avg, 156 us max | so far 56 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:51.430 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 73 us avg, 180 us max | so far 57 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:52.432 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 78 us avg, 560 us max | so far 58 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:53.439 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 85 us avg, 313 us max | so far 59 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:54.439 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 91 us avg, 385 us max | so far 60 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:55.440 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 72 us avg, 164 us max | so far 61 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:56.444 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 69 us avg, 189 us max | so far 62 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:57.447 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 72 us avg, 182 us max | so far 63 s drawing, 10 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:58.451 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.3 ms, runtime work 130 us avg, 2290 us max | so far 64 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:31:59.454 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 148 us avg, 2699 us max | so far 65 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:00.455 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 70 us avg, 148 us max | so far 66 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:01.456 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 73 us avg, 175 us max | so far 67 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:02.458 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 69 us avg, 269 us max | so far 68 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:03.461 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 60 us avg, 123 us max | so far 69 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:04.464 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 71 us avg, 182 us max | so far 70 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:05.466 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 65 us avg, 153 us max | so far 71 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:06.469 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 66 us avg, 235 us max | so far 72 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:07.474 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 67 us avg, 188 us max | so far 73 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:08.475 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 63 us avg, 140 us max | so far 74 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:09.478 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 60 us avg, 130 us max | so far 75 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:10.481 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 73 us avg, 292 us max | so far 76 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:11.485 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 61 us avg, 126 us max | so far 77 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:12.488 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 63 us avg, 143 us max | so far 78 s drawing, 11 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:13.489 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 30.4 ms, runtime work 61 us avg, 153 us max | so far 79 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:14.493 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 56 us avg, 128 us max | so far 80 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:15.498 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 62 us avg, 118 us max | so far 81 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:16.503 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 64 us avg, 140 us max | so far 82 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:17.507 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 62 us avg, 134 us max | so far 83 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:18.507 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 58 us avg, 97 us max | so far 84 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:19.508 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 70 us avg, 148 us max | so far 85 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:20.512 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 58 us avg, 130 us max | so far 86 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:21.514 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 60 us avg, 137 us max | so far 87 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:22.516 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 62 us avg, 135 us max | so far 88 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:23.516 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 66 us avg, 153 us max | so far 89 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:24.517 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 61 us avg, 139 us max | so far 90 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:25.519 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 93 us avg, 1144 us max | so far 91 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:26.521 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 72 us avg, 329 us max | so far 92 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:27.524 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 63 us avg, 144 us max | so far 93 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:28.529 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 62 us avg, 113 us max | so far 94 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:29.529 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 67 us avg, 144 us max | so far 95 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:30.531 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 62 us avg, 122 us max | so far 96 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:31.535 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 66 us avg, 156 us max | so far 97 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:32.536 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 72 us avg, 238 us max | so far 98 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:33.542 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 70 us avg, 161 us max | so far 99 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:34.543 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 134 us avg, 3309 us max | so far 100 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:35.543 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 69 us avg, 280 us max | so far 101 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:36.548 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 65 us avg, 149 us max | so far 102 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:37.550 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 68 us avg, 222 us max | so far 103 s drawing, 13 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:38.552 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.1 ms, runtime work 88 us avg, 662 us max | so far 104 s drawing, 14 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:39.555 DuneDrift[4731:19270] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.0 ms, runtime work 96 us avg, 490 us max | so far 105 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:40.555 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 100 us avg, 1103 us max | so far 106 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:41.557 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.8 ms, runtime work 81 us avg, 241 us max | so far 107 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:42.558 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 85 us avg, 142 us max | so far 108 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:43.560 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.0 ms, runtime work 80 us avg, 185 us max | so far 109 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:44.564 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 79 us avg, 286 us max | so far 110 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:45.564 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 82 us avg, 387 us max | so far 111 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:46.564 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.1 ms, runtime work 105 us avg, 545 us max | so far 112 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:47.565 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 81 us avg, 334 us max | so far 113 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:48.566 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 107 us avg, 734 us max | so far 114 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:49.568 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 82 us avg, 249 us max | so far 115 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:50.569 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 106 us avg, 663 us max | so far 116 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:51.573 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 98 us avg, 532 us max | so far 117 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:52.574 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.8 ms, runtime work 78 us avg, 571 us max | so far 118 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:53.576 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 72 us avg, 231 us max | so far 119 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:54.578 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 71 us avg, 156 us max | so far 120 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:55.581 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 72 us avg, 135 us max | so far 121 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:56.581 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 71 us avg, 226 us max | so far 122 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:57.585 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 80 us avg, 553 us max | so far 123 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:58.590 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 70 us avg, 178 us max | so far 124 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:32:59.590 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 68 us avg, 141 us max | so far 125 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:00.592 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 82 us avg, 273 us max | so far 126 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:01.595 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 97 us avg, 252 us max | so far 127 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:02.596 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 90 us avg, 795 us max | so far 128 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:03.598 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 78 us avg, 285 us max | so far 129 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:04.600 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 66 us avg, 185 us max | so far 130 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:05.603 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 71 us avg, 159 us max | so far 131 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:06.603 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.3 ms, runtime work 85 us avg, 285 us max | so far 132 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:07.604 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 76 us avg, 174 us max | so far 133 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:08.606 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 80 us avg, 306 us max | so far 134 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:09.609 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 75 us avg, 367 us max | so far 135 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:10.612 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 67 us avg, 134 us max | so far 136 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:11.615 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 89 us avg, 469 us max | so far 137 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:12.616 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.3 ms, runtime work 77 us avg, 367 us max | so far 138 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:13.621 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 175 us avg, 5571 us max | so far 139 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:14.625 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 80 us avg, 417 us max | so far 140 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:15.629 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 87 us avg, 848 us max | so far 141 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:16.633 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 91 us avg, 333 us max | so far 142 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:17.636 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 84 us avg, 312 us max | so far 143 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:18.639 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 71 us avg, 168 us max | so far 144 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:19.642 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 77 us avg, 165 us max | so far 145 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:20.644 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 102 us avg, 1526 us max | so far 146 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:21.645 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 85 us avg, 627 us max | so far 147 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:22.645 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 69 us avg, 205 us max | so far 148 s drawing, 15 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:23.648 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 16.9 ms, runtime work 85 us avg, 185 us max | so far 149 s drawing, 16 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:24.651 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 74 us avg, 188 us max | so far 150 s drawing, 16 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:25.655 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 72 us avg, 245 us max | so far 151 s drawing, 16 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:26.656 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 78 us avg, 286 us max | so far 152 s drawing, 16 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:27.661 DuneDrift[4731:19270] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 26.0 ms, runtime work 70 us avg, 179 us max | so far 153 s drawing, 17 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:28.663 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 78 us avg, 371 us max | so far 154 s drawing, 17 stalls, 2 over 50 ms, longest 69.5 ms, work max 27166 us
+2026-12-25 00:33:33.217 DuneDrift[4731:19355] perf: main thread busy 781 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-25 00:33:37.695 DuneDrift[4731:19355] perf: main thread busy 3826 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+lx: a condition wait has lasted 10 s; thread 0x16c4bf000 calls:
+lx:   at 0x10452273c (not translated code: lxs_pthread_cond_wait+0x1f4 in DuneDrift)
+lx:   at libunity.so+0x766fd8
+lx:   at 0x1049d1050 (not translated code: Java_com_unity3d_player_UnityPlayerForActivityOrService_nativeRender__+0x68 in DuneDrift)
+lx:   at 0x1049d1070 (not translated code: Java_com_unity3d_player_UnityPlayerForActivityOrService_nativeRender+0xc in DuneDrift)
+lx:   at 0x1049d0fbc (not translated code: [J]com.unity3d.player.UnityPlayerForActivityOrService.nativeRender()Z+0x40 in DuneDrift)
+lx:   at 0x1049c345c (not translated code: [J]com.unity3d.player.U_.handleMessage(Landroid/os/Message;)Z+0x290 in DuneDrift)
+lx:   at 0x1046d1644 (not translated code: [J]android.os.Handler.dispatchMessage(Landroid/os/Message;)V+0x54 in DuneDrift)
+lx:   at 0x1046d1dd0 (not translated code: [J]android.os.Handler$Task.run()V+0x140 in DuneDrift)
+lx:   at 0x1046d37a4 (not translated code: [J]android.os.Looper.loop()V+0x18c in DuneDrift)
+lx:   at 0x1046d3220 (not translated code: [j]android.os.Looper.loop()V[clinit]+0x38 in DuneDrift)
+lx:   at 0x1049d64cc (not translated code: [J]com.unity3d.player.W_.run()V+0xb0 in DuneDrift)
+lx:   at 0x1059c6588 (not translated code: _call0+0x54 in DuneDrift)
+lx:   at 0x1059ce9d8 (not translated code: callVoidMethod+0x68 in DuneDrift)
+lx:   at 0x1059ce580 (not translated code: rvmCallVoidInstanceMethodA+0x13c in DuneDrift)
+lx:   at 0x1059caec4 (not translated code: startThreadEntryPoint+0x144 in DuneDrift)
+lx:   at 0x1059efae4 (not translated code: GC_inner_start_routine+0x6c in DuneDrift)
+lx:   at 0x1059decb4 (not translated code: GC_call_with_stack_base+0x30 in DuneDrift)
+lx:   at 0x1059dcb74 (not translated code: GC_start_routine+0x20 in DuneDrift)
+lx:   at 0x11096263c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x11095da34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libunity.so+0x766fd8
+lx:   stack libunity.so+0x74bbb8
+lx:   stack libunity.so+0x601964
+lx:   stack libunity.so+0x5f52f0
+lx:   stack libunity.so+0xfd14f4
+lx:   stack libunity.so+0x7674d8
+lx:   stack libunity.so+0x779968
+lx:   stack libunity.so+0x77a914
+lx: a condition wait has lasted 10 s; thread 0x16d48f000 calls:
+lx:   at 0x10452273c (not translated code: lxs_pthread_cond_wait+0x1f4 in DuneDrift)
+lx:   at libc++_shared.so+0xdf3bc
+lx:   at libswappywrapper.so+0x24ce4
+lx:   at libswappywrapper.so+0x28820
+lx:   at libswappywrapper.so+0x1915c
+lx:   at 0x11096263c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x11095da34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xdf3bc
+lx:   stack libswappywrapper.so+0x24ce4
+lx:   stack libswappywrapper.so+0x28820
+lx:   stack libswappywrapper.so+0x1915c
+2026-12-25 00:33:43.911 DuneDrift[4731:19355] perf: main thread busy 8305 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-25 00:33:45.781 DuneDrift[4731:19355] perf: main thread busy 14523 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-25 00:33:46.940 DuneDrift[4731:19355] perf: main thread busy 16391 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-25 00:33:48.390 DuneDrift[4731:19355] perf: main thread busy 17550 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-25 00:33:50.028 DuneDrift[4731:19270] perf: stall 20534 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 20534 ms
+2026-12-25 00:33:50.029 DuneDrift[4731:19270] perf: 49 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 20534.6 ms, runtime work 74 us avg, 184 us max | so far 155 s drawing, 18 stalls, 3 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:50.243 DuneDrift[4731:19270] perf: stall 216 ms = app code (taps, posts) 2 ms (inflating 0 ms, 0 layouts), frame pass 1 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 212 ms
+2026-12-25 00:33:51.031 DuneDrift[4731:19270] perf: 48 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 216.6 ms, runtime work 101 us avg, 1079 us max | so far 156 s drawing, 19 stalls, 4 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:52.035 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.2 ms, runtime work 75 us avg, 238 us max | so far 157 s drawing, 20 stalls, 4 over 50 ms, longest 20534.6 ms, work max 27166 us
+objc[4731]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1553c4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x160ba4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 00:33:53.036 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.4 ms, runtime work 69 us avg, 178 us max | so far 158 s drawing, 20 stalls, 4 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:53.200 DuneDrift[4731:19270] perf: stall 124 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 124 ms
+2026-12-25 00:33:54.038 DuneDrift[4731:19270] perf: 53 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 124.5 ms, runtime work 79 us avg, 314 us max | so far 159 s drawing, 22 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:55.039 DuneDrift[4731:19270] perf: 57 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 27.8 ms, runtime work 68 us avg, 128 us max | so far 160 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:56.042 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 92 us avg, 1324 us max | so far 161 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:57.043 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.4 ms, runtime work 76 us avg, 481 us max | so far 162 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:58.047 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 70 us avg, 177 us max | so far 163 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:33:59.050 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 79 us avg, 367 us max | so far 164 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:00.050 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 93 us avg, 393 us max | so far 165 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:01.051 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 78 us avg, 221 us max | so far 166 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:02.055 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 71 us avg, 238 us max | so far 167 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:03.061 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 83 us avg, 468 us max | so far 168 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:04.063 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 70 us avg, 216 us max | so far 169 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:05.064 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 75 us avg, 213 us max | so far 170 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:06.068 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 82 us avg, 332 us max | so far 171 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:07.070 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 83 us avg, 233 us max | so far 172 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:08.070 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 80 us avg, 345 us max | so far 173 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:09.074 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 85 us avg, 768 us max | so far 174 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:10.074 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 87 us avg, 293 us max | so far 175 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:11.075 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 83 us avg, 313 us max | so far 176 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:12.079 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 79 us avg, 314 us max | so far 177 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:13.081 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 74 us avg, 255 us max | so far 178 s drawing, 25 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:14.084 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 27.8 ms, runtime work 89 us avg, 231 us max | so far 179 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:15.087 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 84 us avg, 345 us max | so far 180 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:16.091 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 61 us avg, 133 us max | so far 181 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:17.093 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 93 us avg, 352 us max | so far 182 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:18.093 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 84 us avg, 459 us max | so far 183 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:19.098 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 80 us avg, 271 us max | so far 184 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:20.099 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.8 ms, runtime work 80 us avg, 251 us max | so far 185 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:21.101 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 76 us avg, 221 us max | so far 186 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:22.101 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 81 us avg, 229 us max | so far 187 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:23.103 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 84 us avg, 532 us max | so far 188 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:24.105 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 86 us avg, 247 us max | so far 189 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:25.106 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 77 us avg, 230 us max | so far 190 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:26.109 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 71 us avg, 330 us max | so far 191 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:27.109 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 81 us avg, 313 us max | so far 192 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:28.112 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 62 us avg, 138 us max | so far 193 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:29.112 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 78 us avg, 274 us max | so far 194 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:30.116 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 89 us avg, 656 us max | so far 195 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:31.119 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 72 us avg, 155 us max | so far 196 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:32.120 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 82 us avg, 259 us max | so far 197 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:33.123 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.8 ms, runtime work 83 us avg, 282 us max | so far 198 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:34.126 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 70 us avg, 172 us max | so far 199 s drawing, 26 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:35.126 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.8 ms, runtime work 78 us avg, 251 us max | so far 200 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:36.129 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 67 us avg, 133 us max | so far 201 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:37.131 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 80 us avg, 336 us max | so far 202 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+I/lx: EGL: frame 300 shown (2250x1146), middle pixel 87,71,112,255
+2026-12-25 00:34:38.133 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 81 us avg, 294 us max | so far 203 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:39.133 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 77 us avg, 132 us max | so far 204 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:40.135 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 77 us avg, 177 us max | so far 205 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:41.137 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 72 us avg, 191 us max | so far 206 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:42.140 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 76 us avg, 162 us max | so far 207 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:43.147 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 78 us avg, 150 us max | so far 208 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:44.147 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 90 us avg, 268 us max | so far 209 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:45.149 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 76 us avg, 208 us max | so far 210 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:46.153 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 68 us avg, 142 us max | so far 211 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:47.154 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 77 us avg, 310 us max | so far 212 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:48.154 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 77 us avg, 516 us max | so far 213 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:49.158 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 85 us avg, 188 us max | so far 214 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:50.162 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 83 us avg, 371 us max | so far 215 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:51.163 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 89 us avg, 345 us max | so far 216 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:52.167 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 69 us avg, 202 us max | so far 217 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:53.172 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 78 us avg, 247 us max | so far 218 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:54.175 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 81 us avg, 460 us max | so far 219 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:55.176 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 74 us avg, 491 us max | so far 220 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:56.178 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 72 us avg, 284 us max | so far 221 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:57.182 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 70 us avg, 155 us max | so far 222 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:58.183 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 81 us avg, 301 us max | so far 223 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:34:59.186 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 74 us avg, 228 us max | so far 224 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:00.191 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 78 us avg, 249 us max | so far 225 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:01.195 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 79 us avg, 190 us max | so far 226 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:02.200 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 81 us avg, 293 us max | so far 227 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:03.201 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 79 us avg, 232 us max | so far 228 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:04.205 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 110 us avg, 804 us max | so far 229 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:05.207 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 78 us avg, 219 us max | so far 230 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:06.208 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 81 us avg, 249 us max | so far 231 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:07.213 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 107 us avg, 477 us max | so far 232 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:08.216 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 75 us avg, 161 us max | so far 233 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:09.221 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 78 us avg, 284 us max | so far 234 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:10.225 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 72 us avg, 227 us max | so far 235 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:11.229 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 65 us avg, 236 us max | so far 236 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:12.229 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 79 us avg, 913 us max | so far 237 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:13.233 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 70 us avg, 145 us max | so far 238 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:14.234 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 74 us avg, 333 us max | so far 239 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:15.235 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 92 us avg, 533 us max | so far 240 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:16.237 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 89 us avg, 579 us max | so far 241 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:17.239 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 94 us avg, 812 us max | so far 242 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:18.243 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 94 us avg, 288 us max | so far 243 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:19.245 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 88 us avg, 344 us max | so far 244 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:20.245 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 102 us avg, 293 us max | so far 245 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:21.251 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 88 us avg, 265 us max | so far 246 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:22.252 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 87 us avg, 275 us max | so far 247 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:23.253 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 94 us avg, 720 us max | so far 248 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:24.257 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 71 us avg, 177 us max | so far 249 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:25.260 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 70 us avg, 178 us max | so far 250 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:26.264 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 87 us avg, 401 us max | so far 251 s drawing, 27 stalls, 5 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:26.891 DuneDrift[4731:19270] perf: touch on com.unity3d.player.a.g, which turned it down
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;I)Z
+2026-12-25 00:35:26.918 DuneDrift[4731:19270] perf: touch on com.unity3d.player.a.p, which took it
+2026-12-25 00:35:26.937 DuneDrift[4731:19270] perf: stall 219 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 3 ms (1 views), other 216 ms
+2026-12-25 00:35:26.953 DuneDrift[4731:19270] perf: tap to frame 12.3 ms (#ffffffff)
+2026-12-25 00:35:27.268 DuneDrift[4731:19270] perf: 46 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 219.9 ms, runtime work 69 us avg, 201 us max | so far 252 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:28.272 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 88 us avg, 599 us max | so far 253 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:29.277 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 70 us avg, 264 us max | so far 254 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:30.281 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 78 us avg, 251 us max | so far 255 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:31.286 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 81 us avg, 168 us max | so far 256 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:32.289 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 73 us avg, 296 us max | so far 257 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:33.292 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 70 us avg, 145 us max | so far 258 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:34.294 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 69 us avg, 236 us max | so far 259 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:35.297 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 77 us avg, 363 us max | so far 260 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:36.297 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 77 us avg, 401 us max | so far 261 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:37.297 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 68 us avg, 239 us max | so far 262 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:38.300 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 75 us avg, 242 us max | so far 263 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:39.301 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 79 us avg, 135 us max | so far 264 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:40.302 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 75 us avg, 371 us max | so far 265 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:41.303 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 80 us avg, 153 us max | so far 266 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:42.308 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 76 us avg, 310 us max | so far 267 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:43.310 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 84 us avg, 202 us max | so far 268 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:44.312 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 83 us avg, 217 us max | so far 269 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:45.314 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 92 us avg, 389 us max | so far 270 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:46.316 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 87 us avg, 205 us max | so far 271 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:47.318 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 96 us avg, 485 us max | so far 272 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:48.323 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 75 us avg, 164 us max | so far 273 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:49.324 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 85 us avg, 180 us max | so far 274 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:50.326 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 73 us avg, 182 us max | so far 275 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:51.328 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 71 us avg, 288 us max | so far 276 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:52.332 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 79 us avg, 379 us max | so far 277 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:53.335 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 77 us avg, 191 us max | so far 278 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:54.337 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 70 us avg, 259 us max | so far 279 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:55.340 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 77 us avg, 553 us max | so far 280 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:56.348 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 79 us avg, 223 us max | so far 281 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:57.351 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 84 us avg, 215 us max | so far 282 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:58.353 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 83 us avg, 226 us max | so far 283 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:35:59.356 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 106 us avg, 570 us max | so far 284 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:00.359 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 81 us avg, 177 us max | so far 285 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:01.359 DuneDrift[4731:19270] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 88 us avg, 229 us max | so far 286 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:02.363 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.4 ms, runtime work 82 us avg, 192 us max | so far 287 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:03.366 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 88 us avg, 226 us max | so far 288 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:04.368 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 94 us avg, 252 us max | so far 289 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:05.371 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 78 us avg, 142 us max | so far 290 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:06.371 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 105 us avg, 1408 us max | so far 291 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:07.372 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 86 us avg, 251 us max | so far 292 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:08.376 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 82 us avg, 196 us max | so far 293 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:09.380 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 68 us avg, 148 us max | so far 294 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:10.382 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 69 us avg, 129 us max | so far 295 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:11.384 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 70 us avg, 127 us max | so far 296 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:12.384 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 61 us avg, 135 us max | so far 297 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:13.388 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 69 us avg, 128 us max | so far 298 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:14.390 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 73 us avg, 392 us max | so far 299 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:15.391 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 68 us avg, 187 us max | so far 300 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:16.396 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 66 us avg, 171 us max | so far 301 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:17.401 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 80 us avg, 238 us max | so far 302 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:18.404 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 86 us avg, 240 us max | so far 303 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:19.406 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 75 us avg, 130 us max | so far 304 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:20.408 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 75 us avg, 198 us max | so far 305 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:21.408 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 74 us avg, 189 us max | so far 306 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:22.409 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 77 us avg, 188 us max | so far 307 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:23.413 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 74 us avg, 397 us max | so far 308 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:24.417 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 65 us avg, 169 us max | so far 309 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:25.420 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 70 us avg, 184 us max | so far 310 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:26.421 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 92 us avg, 1097 us max | so far 311 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:27.423 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 85 us avg, 446 us max | so far 312 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:28.426 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 73 us avg, 137 us max | so far 313 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:29.429 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 78 us avg, 203 us max | so far 314 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:30.433 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 77 us avg, 289 us max | so far 315 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:31.434 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 77 us avg, 264 us max | so far 316 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:32.434 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 92 us avg, 319 us max | so far 317 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:33.434 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 96 us avg, 410 us max | so far 318 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:34.436 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 90 us avg, 673 us max | so far 319 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:35.439 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 81 us avg, 188 us max | so far 320 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:36.440 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 81 us avg, 360 us max | so far 321 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:37.441 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 75 us avg, 178 us max | so far 322 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:38.444 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 63 us avg, 150 us max | so far 323 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:39.447 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 72 us avg, 208 us max | so far 324 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:40.448 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 69 us avg, 226 us max | so far 325 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:41.452 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 74 us avg, 329 us max | so far 326 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:42.455 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 80 us avg, 353 us max | so far 327 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:43.461 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 82 us avg, 243 us max | so far 328 s drawing, 28 stalls, 6 over 50 ms, longest 20534.6 ms, work max 27166 us
+2026-12-25 00:36:44.460 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 35.7 ms, runtime work 607 us avg, 30967 us max | so far 329 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:45.462 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 76 us avg, 215 us max | so far 330 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:46.465 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 69 us avg, 207 us max | so far 331 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:47.472 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 91 us avg, 296 us max | so far 332 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:48.472 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 96 us avg, 396 us max | so far 333 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:49.477 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 76 us avg, 183 us max | so far 334 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:50.479 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 83 us avg, 244 us max | so far 335 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:51.482 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 128 us avg, 1838 us max | so far 336 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:52.486 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 80 us avg, 210 us max | so far 337 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:53.487 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 78 us avg, 285 us max | so far 338 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:54.491 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 79 us avg, 343 us max | so far 339 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:55.495 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.8 ms, runtime work 78 us avg, 260 us max | so far 340 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:56.497 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 72 us avg, 192 us max | so far 341 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:57.499 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 82 us avg, 226 us max | so far 342 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:58.502 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 78 us avg, 183 us max | so far 343 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:36:59.507 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 83 us avg, 308 us max | so far 344 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:00.509 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 78 us avg, 144 us max | so far 345 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:01.511 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 80 us avg, 550 us max | so far 346 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:02.513 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 74 us avg, 146 us max | so far 347 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:03.514 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 96 us avg, 376 us max | so far 348 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:04.516 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 80 us avg, 564 us max | so far 349 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:05.519 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 83 us avg, 490 us max | so far 350 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:06.522 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 88 us avg, 398 us max | so far 351 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:07.523 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 70 us avg, 231 us max | so far 352 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:08.525 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 71 us avg, 171 us max | so far 353 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:09.526 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 71 us avg, 144 us max | so far 354 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:10.528 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.3 ms, runtime work 248 us avg, 9249 us max | so far 355 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:11.529 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 78 us avg, 397 us max | so far 356 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:12.530 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 75 us avg, 215 us max | so far 357 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:13.532 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 75 us avg, 160 us max | so far 358 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:14.533 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 71 us avg, 136 us max | so far 359 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:15.535 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 69 us avg, 170 us max | so far 360 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:16.539 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 81 us avg, 393 us max | so far 361 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:17.541 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 96 us avg, 551 us max | so far 362 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:18.542 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 87 us avg, 498 us max | so far 363 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:19.542 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 72 us avg, 162 us max | so far 364 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:20.546 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 65 us avg, 147 us max | so far 365 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:21.550 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 89 us avg, 799 us max | so far 366 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:22.554 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 70 us avg, 159 us max | so far 367 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:23.554 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 68 us avg, 248 us max | so far 368 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:24.558 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 65 us avg, 127 us max | so far 369 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:25.558 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 66 us avg, 149 us max | so far 370 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:26.560 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 70 us avg, 235 us max | so far 371 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:27.565 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 67 us avg, 189 us max | so far 372 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:28.565 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 70 us avg, 177 us max | so far 373 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:29.568 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 70 us avg, 242 us max | so far 374 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:30.572 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 69 us avg, 176 us max | so far 375 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:31.573 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 78 us avg, 146 us max | so far 376 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:32.573 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 66 us avg, 129 us max | so far 377 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:33.579 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 76 us avg, 152 us max | so far 378 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:34.580 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 79 us avg, 540 us max | so far 379 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:35.581 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 73 us avg, 196 us max | so far 380 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:36.583 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 63 us avg, 162 us max | so far 381 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:37.586 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 71 us avg, 222 us max | so far 382 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:38.588 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 64 us avg, 181 us max | so far 383 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:39.590 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 82 us avg, 370 us max | so far 384 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:40.591 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 67 us avg, 145 us max | so far 385 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:41.592 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 69 us avg, 188 us max | so far 386 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:42.594 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 61 us avg, 162 us max | so far 387 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:43.596 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 63 us avg, 159 us max | so far 388 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:44.599 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 70 us avg, 127 us max | so far 389 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:45.599 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 73 us avg, 159 us max | so far 390 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:46.601 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 84 us avg, 202 us max | so far 391 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:47.604 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 76 us avg, 247 us max | so far 392 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:48.604 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 69 us avg, 159 us max | so far 393 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:49.605 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 80 us avg, 200 us max | so far 394 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:50.605 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.1 ms, runtime work 95 us avg, 607 us max | so far 395 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:51.610 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 86 us avg, 262 us max | so far 396 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:52.614 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 82 us avg, 285 us max | so far 397 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:53.617 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 71 us avg, 179 us max | so far 398 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:54.620 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 80 us avg, 208 us max | so far 399 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:55.624 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 79 us avg, 188 us max | so far 400 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:56.626 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 75 us avg, 220 us max | so far 401 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:57.626 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 92 us avg, 329 us max | so far 402 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:58.629 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 68 us avg, 150 us max | so far 403 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:37:59.635 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 82 us avg, 303 us max | so far 404 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:00.636 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 75 us avg, 172 us max | so far 405 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:01.638 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 70 us avg, 155 us max | so far 406 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:02.639 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 66 us avg, 185 us max | so far 407 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:03.639 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 66 us avg, 134 us max | so far 408 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:04.642 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 80 us avg, 205 us max | so far 409 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:05.646 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 73 us avg, 240 us max | so far 410 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:06.649 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 64 us avg, 188 us max | so far 411 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:07.650 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 63 us avg, 210 us max | so far 412 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:08.652 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 74 us avg, 162 us max | so far 413 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:09.655 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 69 us avg, 177 us max | so far 414 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:10.656 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 80 us avg, 211 us max | so far 415 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:11.660 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 67 us avg, 196 us max | so far 416 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:12.663 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 85 us avg, 491 us max | so far 417 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:13.668 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 79 us avg, 375 us max | so far 418 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:14.673 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 68 us avg, 156 us max | so far 419 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:15.676 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 122 us avg, 2043 us max | so far 420 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:16.680 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 76 us avg, 170 us max | so far 421 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:17.683 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 76 us avg, 179 us max | so far 422 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:18.684 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 70 us avg, 257 us max | so far 423 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:19.684 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 84 us avg, 571 us max | so far 424 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:20.689 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 68 us avg, 122 us max | so far 425 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:21.691 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 83 us avg, 459 us max | so far 426 s drawing, 29 stalls, 6 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:21.974 DuneDrift[4731:19270] perf: stall 281 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 281 ms
+2026-12-25 00:38:22.692 DuneDrift[4731:19270] perf: 43 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 281.5 ms, runtime work 79 us avg, 325 us max | so far 427 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:23.693 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 76 us avg, 167 us max | so far 428 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:24.697 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 80 us avg, 167 us max | so far 429 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:25.700 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 95 us avg, 271 us max | so far 430 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:26.704 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 88 us avg, 210 us max | so far 431 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:27.707 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 76 us avg, 141 us max | so far 432 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:28.708 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 84 us avg, 501 us max | so far 433 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:29.711 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 104 us avg, 439 us max | so far 434 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:30.712 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 100 us avg, 614 us max | so far 435 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:31.711 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 93 us avg, 658 us max | so far 436 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:32.712 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 78 us avg, 159 us max | so far 437 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:33.713 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 88 us avg, 345 us max | so far 438 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:34.715 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 109 us avg, 532 us max | so far 439 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:35.718 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 109 us avg, 1148 us max | so far 440 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:36.719 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 95 us avg, 414 us max | so far 441 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:37.722 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 77 us avg, 238 us max | so far 442 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:38.727 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 83 us avg, 374 us max | so far 443 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:39.732 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 80 us avg, 164 us max | so far 444 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:40.732 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 68 us avg, 219 us max | so far 445 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:41.734 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 69 us avg, 287 us max | so far 446 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:42.738 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 70 us avg, 259 us max | so far 447 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:43.739 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 90 us avg, 677 us max | so far 448 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:44.739 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 80 us avg, 351 us max | so far 449 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:45.743 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 78 us avg, 324 us max | so far 450 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:46.748 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 77 us avg, 150 us max | so far 451 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:47.752 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 76 us avg, 136 us max | so far 452 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:48.756 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 74 us avg, 210 us max | so far 453 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:49.758 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 75 us avg, 234 us max | so far 454 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:50.761 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 71 us avg, 175 us max | so far 455 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:51.762 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 73 us avg, 206 us max | so far 456 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:52.765 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 69 us avg, 309 us max | so far 457 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:53.767 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 67 us avg, 164 us max | so far 458 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:54.768 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 69 us avg, 131 us max | so far 459 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:55.770 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 76 us avg, 168 us max | so far 460 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:56.772 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 81 us avg, 195 us max | so far 461 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:57.802 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 80 us avg, 350 us max | so far 462 s drawing, 30 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:58.780 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 31.1 ms, runtime work 86 us avg, 219 us max | so far 463 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:38:59.785 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 97 us avg, 467 us max | so far 464 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:00.789 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 85 us avg, 384 us max | so far 465 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:01.791 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 77 us avg, 292 us max | so far 466 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:02.791 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 69 us avg, 220 us max | so far 467 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:03.795 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 91 us avg, 301 us max | so far 468 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:04.798 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 67 us avg, 196 us max | so far 469 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:05.801 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 64 us avg, 129 us max | so far 470 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:06.802 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 77 us avg, 232 us max | so far 471 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:07.802 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 78 us avg, 196 us max | so far 472 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:08.803 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 80 us avg, 331 us max | so far 473 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:09.806 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 76 us avg, 190 us max | so far 474 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:10.806 DuneDrift[4731:19270] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 86 us avg, 562 us max | so far 475 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:11.810 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 86 us avg, 285 us max | so far 476 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:12.813 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 71 us avg, 393 us max | so far 477 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:13.816 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 73 us avg, 409 us max | so far 478 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:14.815 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 62 us avg, 146 us max | so far 479 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:15.818 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 69 us avg, 146 us max | so far 480 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:16.821 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 69 us avg, 131 us max | so far 481 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:17.825 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 69 us avg, 237 us max | so far 482 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:18.828 DuneDrift[4731:19270] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 65 us avg, 164 us max | so far 483 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:19.829 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 61 us avg, 140 us max | so far 484 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
+2026-12-25 00:39:20.831 DuneDrift[4731:19270] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 70 us avg, 147 us max | so far 485 s drawing, 31 stalls, 7 over 50 ms, longest 20534.6 ms, work max 30967 us
