@@ -63,6 +63,19 @@ def imm_to(reg, v):
     return ["movz %s, #%d" % (reg, lo), "movk %s, #%d, lsl #16" % (reg, hi)]
 
 
+class _Imm:
+    """an immediate operand, made from capstone's "#imm8, #rot" pair"""
+    def __init__(self, v):
+        self.type, self.imm = A.ARM_OP_IMM, v
+        self.shift = type("S", (), {"type": 0, "value": 0})()
+        self.subtracted = False
+
+
+ROT_IMM_OPS = {A.ARM_INS_ADD, A.ARM_INS_SUB, A.ARM_INS_ADC, A.ARM_INS_SBC, A.ARM_INS_RSB, A.ARM_INS_RSC, A.ARM_INS_AND,
+               A.ARM_INS_ORR, A.ARM_INS_EOR, A.ARM_INS_BIC, A.ARM_INS_MOV, A.ARM_INS_MVN, A.ARM_INS_CMP, A.ARM_INS_CMN,
+               A.ARM_INS_TST, A.ARM_INS_TEQ}
+
+
 class Lib:
     def __init__(self, path, base):
         self.path, self.name = path, os.path.basename(path)
@@ -858,6 +871,11 @@ class Translator(Neon):
 
     def alu(self, lib, i):
         m, ops = i.id, i.operands
+        # ARM's "#imm8, #rot" (a constant rotated right, as capstone gives it when the rotation can't be folded:
+        # "add ip, pc, #16, #12" in Unity's PLT): one constant
+        if len(ops) >= 2 and ops[-1].type == A.ARM_OP_IMM and ops[-2].type == A.ARM_OP_IMM and m in ROT_IMM_OPS:
+            v, r = ops[-2].imm & 0xFFFFFFFF, ops[-1].imm & 31
+            ops = list(ops[:-2]) + [_Imm(((v >> r) | (v << (32 - r))) & 0xFFFFFFFF if r else v)]
         S = i.update_flags and not (self.dead_flags and m not in (A.ARM_INS_CMP, A.ARM_INS_CMN, A.ARM_INS_TST,
                                                                   A.ARM_INS_TEQ))
         L = []
