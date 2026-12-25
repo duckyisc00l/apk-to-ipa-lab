@@ -39,6 +39,8 @@ cat > "$OUT/o/a32bench.c" <<'EOF'
 #include <stdio.h>
 int32_t a32_lx_start(void *vm, void *env);
 void lx_set_a32_start(int32_t (*f)(void *, void *));
+#include <stddef.h>
+int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n);
 extern void *a32b_ptrs[]; extern const int a32b_count; extern const char *const a32b_names[];
 __attribute__((constructor)) static void a32b_init(void) {
     Dl_info d; void *bench = NULL, *gl = dlopen("libGLESv2.so.2", RTLD_NOW | RTLD_GLOBAL), *egl = dlopen("libEGL.so.1", RTLD_NOW | RTLD_GLOBAL);
@@ -51,6 +53,9 @@ __attribute__((constructor)) static void a32b_init(void) {
         a32b_ptrs[i] = p;
     }
     lx_set_a32_start(a32_lx_start);
+    void (*set_desc)(int (*)(const void *, const unsigned long long *, char *, size_t)) =
+        bench ? (void (*)(int (*)(const void *, const unsigned long long *, char *, size_t)))dlsym(bench, "bench_set_a32_describe") : NULL;
+    if (set_desc) set_desc(a32_describe_thread);
     fprintf(stderr, "a32 bench: 32-bit libraries ready (%d shim functions from the bench, %d from Mesa, %d missing)\n", own, mesa, none);
 }
 EOF

@@ -132,6 +132,7 @@ uint64_t a32_callx(struct a32ctx *c, uint32_t pc, const uint32_t *w, int n) {
 static uint8_t *the_window;
 static _Thread_local struct a32ctx *tctx;
 void a32_set_window(uint8_t *w) { the_window = w; }
+struct a32ctx *a32_thread_ctx_if_any(void) { return tctx; }   // for reports: no new context
 struct a32ctx *a32_thread_ctx(void) {
     if (tctx) return tctx;
     struct a32ctx *c = calloc(1, sizeof *c);

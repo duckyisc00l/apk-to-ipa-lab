@@ -409,3 +409,47 @@ static uint32_t vfp(struct st *s, uint32_t pc, uint32_t i) {
     die(s, pc, i, "VFP operation not interpreted");
     return next;
 }
+
+// ---- where a 32-bit thread is, for the stall and crash reports (the Linux bench asks; see a32bench.c) ----
+extern char a32_code_base[];
+struct a32ctx *a32_thread_ctx_if_any(void);
+static int is_call_before(struct a32ctx *c, uint32_t ret) {   // the guest instruction before ret is a call
+    if (ret & 1) {
+        uint32_t a = ret & ~1u;
+        if (a < 0x01000004u) return 0;
+        uint16_t h1 = *(uint16_t *)A32_G(c, a - 4), h2 = *(uint16_t *)A32_G(c, a - 2);
+        if ((h1 & 0xF800) == 0xF000 && (h2 & 0xC000) == 0xC000) return 1;       // bl / blx
+        return (h2 & 0xFF87) == 0x4780;                                           // blx rM
+    }
+    if (ret < 0x01000004u || (ret & 3)) return 0;
+    uint32_t i = *(uint32_t *)A32_G(c, ret - 4);
+    return (i & 0x0F000000) == 0x0B000000 || (i & 0x0FFFFFF0) == 0x012FFF30 || (i & 0xFE000000) == 0xFA000000;
+}
+// host pc in the recompiled code -> the guest instruction it belongs to (0 if it isn't recompiled code)
+static uint32_t guest_of_host(const void *pc) {
+    uintptr_t off = (uintptr_t)pc - (uintptr_t)a32_code_base;
+    if ((uintptr_t)pc < (uintptr_t)a32_code_base || !a32_table_n || off > a32_table[2 * (a32_table_n - 1) + 1] + 65536u) return 0;
+    uint32_t lo = 0, hi = a32_table_n;
+    while (hi - lo > 1) { uint32_t mid = (lo + hi) / 2; if (a32_table[2 * mid + 1] <= off) lo = mid; else hi = mid; }
+    return a32_table[2 * lo];
+}
+// writes "thread is in 32-bit code at lib+off (return address ...), called from ..." into out; 0 if this thread never ran guest code
+int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n) {
+    struct a32ctx *c = a32_thread_ctx_if_any();
+    if (!c || !n) return 0;
+    uint32_t g = guest_of_host(pc), lr, sp;
+    char a[96], l[96]; size_t k;
+    if (g) { lr = (uint32_t)regs[14]; sp = (uint32_t)regs[13]; where(a, sizeof a, g); }
+    else { lr = c->r[14]; sp = c->r[13]; snprintf(a, sizeof a, "host code called from 32-bit code"); }
+    where(l, sizeof l, lr);
+    k = (size_t)snprintf(out, n, "32-bit: at %s, lr %s", a, l);
+    int found = 0;
+    for (uint32_t p = sp & ~3u, end = p + 16384; p < end && k + 1 < n && found < 12 && p >= 0x01000000u; p += 4) {
+        uint32_t v = *(uint32_t *)A32_G(c, p);
+        if (a32_lib_of(v & ~1u) < 0 || !is_call_before(c, v)) continue;
+        where(l, sizeof l, v);
+        k += (size_t)snprintf(out + k, n - k, "%s%s", found ? ", " : "; called from ", l);
+        found++;
+    }
+    return 1;
+}

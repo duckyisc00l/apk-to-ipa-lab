@@ -94,8 +94,14 @@ void *bench_caller(void *fp) {   // the nearest call in an app library up the st
 // every thread that is inside the app's libraries, and where: each is interrupted in turn and writes its own list
 static volatile int dumped; static int dump_sig;
 static int in_app(void *sp) { for (void **p = (void **)((uintptr_t)sp & ~7UL), **s0 = p; p < s0 + 4096 && ((p != s0 && ((uintptr_t)p & 4095)) || readable(p)); p++) { uint32_t *v = *p; if (bench_ours(v) && !((uintptr_t)v & 3) && readable((void *)(((uintptr_t)v - 4) & ~7UL)) && ((v[-1] & 0xfc000000) == 0x94000000 || (v[-1] & 0xfffffc1f) == 0xd63f0000)) return 1; } return 0; }
+// the 32-bit translator (liba32bench.so) says where a thread in 32-bit code is
+static int (*a32_describe)(const void *, const unsigned long long *, char *, size_t);
+void bench_set_a32_describe(int (*f)(const void *, const unsigned long long *, char *, size_t)) { a32_describe = f; }
 static void on_dump(int s, siginfo_t *i, void *c) { (void)s; (void)i; ucontext_t *u = c; int e = errno; void *sp = (void *)u->uc_mcontext.sp, *pc = (void *)u->uc_mcontext.pc;
-  if (bench_ours(pc) || in_app(sp)) { char n[17] = "", b[400]; prctl(PR_GET_NAME, n, 0, 0, 0); fprintf(stderr, "lx: thread %d \"%s\" is at %s\n", gettid(), n, bench_where(pc, b, sizeof b)); bench_backtrace(sp, NULL, ""); }
+  char g32[1024];
+  if (a32_describe && a32_describe(pc, (const unsigned long long *)u->uc_mcontext.regs, g32, sizeof g32)) {
+    char n[17] = "", b[400]; prctl(PR_GET_NAME, n, 0, 0, 0); fprintf(stderr, "lx: thread %d \"%s\" %s (host %s)\n", gettid(), n, g32, bench_where(pc, b, sizeof b)); }
+  else if (bench_ours(pc) || in_app(sp)) { char n[17] = "", b[400]; prctl(PR_GET_NAME, n, 0, 0, 0); fprintf(stderr, "lx: thread %d \"%s\" is at %s\n", gettid(), n, bench_where(pc, b, sizeof b)); bench_backtrace(sp, NULL, ""); }
   errno = e; dumped = 1; }
 void bench_threads(const char *why) {
   static pthread_mutex_t one = PTHREAD_MUTEX_INITIALIZER; if (pthread_mutex_trylock(&one)) return;
