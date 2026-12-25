@@ -205,6 +205,54 @@ class Translator(Neon):
                 out.append((v & ~1, bool(v & 1)))
         return out
 
+    def explore_exidx(self, lib):
+        """functions the walk didn't reach (called only through pointers made at run time, like Unity's callbacks)
+        but listed in .ARM.exidx, which names every function the unwinder knows. The table has no Thumb bit, so a
+        function takes the mode of the code just before it, if its first instructions decode in that mode"""
+        ex = lib.elf.exidx
+        if not ex:
+            return
+        mk = self.marks.setdefault(lib, bytearray(lib.hi - lib.lo))
+        starts, n_new = [], 0
+        for k in range(ex[1] // 8):
+            a = ex[0] + 8 * k
+            try:
+                w0 = lib.elf.u32(a)
+            except ValueError:
+                break
+            off = w0 & 0x7FFFFFFF
+            if off & 0x40000000:
+                off -= 0x80000000
+            fa = (a + off) & 0xFFFFFFFF
+            if not (lib.lo <= fa < lib.hi) or not lib.elf.is_code(fa) or mk[fa - lib.lo]:
+                continue
+            mode = 0
+            for b in range(fa - 1, max(lib.lo, fa - 0x10000) - 1, -1):
+                if mk[b - lib.lo] in (1, 2):
+                    mode = mk[b - lib.lo]
+                    break
+            for thumb in ((True, False) if mode != 2 else (False, True)):
+                if not thumb and fa & 3:
+                    continue
+                ok = True
+                va = fa
+                for _ in range(3):
+                    j = self.decode(lib, va, thumb)
+                    if j is None or j.id in (A.ARM_INS_UDF, A.ARM_INS_BKPT, A.ARM_INS_SVC) or \
+                            (not thumb and j.cc == A.ARM_CC_NV):
+                        ok = False
+                        break
+                    va += j.size
+                self.it_pending.clear()
+                if ok and (thumb or self.looks_like_arm_function(lib, fa)):
+                    starts.append((fa, thumb))
+                    break
+        before = self.n_insns
+        if starts:
+            self.explore(lib, starts)
+        self.report.append("%s: %d functions found only through .ARM.exidx (%d instructions)" %
+                           (lib.name, len(starts), self.n_insns - before))
+
     def decode(self, lib, va, thumb):
         """the instruction at va. Instructions inside an IT block come from decoding the block in one go (decoded
         one by one, capstone forgets the block: no condition, and 16-bit forms look flag-setting)"""
@@ -1309,6 +1357,7 @@ class Translator(Neon):
             imgs[lib] = self.image(lib)
         for lib in self.libs:
             self.explore(lib, self.entries(lib, imgs[lib]))
+            self.explore_exidx(lib)
         outdir = os.path.dirname(os.path.abspath(out_path))
         stem = os.path.splitext(os.path.basename(out_path))[0]
         f = open(out_path, "w", buffering=1 << 20)
