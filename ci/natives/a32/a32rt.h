@@ -12,6 +12,7 @@ struct a32ctx {
     uint32_t r[15], pad3;            // +64  guest r0-r14 while a C handler runs (r[0], r[1] = result)
     uint64_t nzcv, pad4;             // +128
     uint8_t q4_7[64];                // +144
+    uint8_t vregs[256];              // +208 guest d0-d31 (host v0-v15) while the interpreter runs (a32interp.c)
 };
 uint64_t a32_call(struct a32ctx *c, uint32_t pc, uint32_t r0, uint32_t r1, uint32_t r2, uint32_t r3);
 int a32_init(uint8_t *window);

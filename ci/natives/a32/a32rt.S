@@ -122,11 +122,45 @@ a32_miss:   // binary search in a32_table (pairs of u32: guest, host offset), th
     br x17
 
 a32_not_found:
-    // w16 = guest address with no code: tell the host (a32_fault(ctx, address)) and stop
+    // w16 = guest address with no recompiled code: code made at run time (a JIT's). The guest's registers go to the
+    // context, a32_interp (a32interp.c) runs the code until it reaches recompiled code, an import or the exit, and the
+    // dispatcher goes on from the address it gives back.
+    stp w0, w1, [x27, #64]
+    stp w2, w3, [x27, #72]
+    stp w4, w5, [x27, #80]
+    stp w6, w7, [x27, #88]
+    stp w8, w9, [x27, #96]
+    stp w10, w11, [x27, #104]
+    stp w12, w13, [x27, #112]
+    str w14, [x27, #120]
+    str w13, [x27, #8]
+    mrs x15, nzcv
+    str x15, [x27, #128]
+    add x17, x27, #208
+    st1 {v0.16b, v1.16b, v2.16b, v3.16b}, [x17], #64
+    st1 {v4.16b, v5.16b, v6.16b, v7.16b}, [x17], #64
+    st1 {v8.16b, v9.16b, v10.16b, v11.16b}, [x17], #64
+    st1 {v12.16b, v13.16b, v14.16b, v15.16b}, [x17]
     mov w1, w16
     mov x0, x27
-    bl SYM(a32_fault_missing)
-    brk #1
+    bl SYM(a32_interp)
+    mov w16, w0
+    add x17, x27, #208
+    ld1 {v0.16b, v1.16b, v2.16b, v3.16b}, [x17], #64
+    ld1 {v4.16b, v5.16b, v6.16b, v7.16b}, [x17], #64
+    ld1 {v8.16b, v9.16b, v10.16b, v11.16b}, [x17], #64
+    ld1 {v12.16b, v13.16b, v14.16b, v15.16b}, [x17]
+    ldr x15, [x27, #128]
+    msr nzcv, x15
+    ldp w0, w1, [x27, #64]
+    ldp w2, w3, [x27, #72]
+    ldp w4, w5, [x27, #80]
+    ldp w6, w7, [x27, #88]
+    ldp w8, w9, [x27, #96]
+    ldp w10, w11, [x27, #104]
+    ldp w12, w13, [x27, #112]
+    ldr w14, [x27, #120]
+    b a32_dispatch
 
 .globl a32_untranslated
 a32_untranslated:
