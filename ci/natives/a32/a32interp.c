@@ -426,7 +426,9 @@ static int is_call_before(struct a32ctx *c, uint32_t ret) {   // the guest instr
     return (i & 0x0F000000) == 0x0B000000 || (i & 0x0FFFFFF0) == 0x012FFF30 || (i & 0xFE000000) == 0xFA000000;
 }
 // host pc in the recompiled code -> the guest instruction it belongs to (0 if it isn't recompiled code)
-static uint32_t guest_of_host(const void *pc) {
+uint32_t a32_guest_of_host(const void *pc);
+static uint32_t guest_of_host(const void *pc) { return a32_guest_of_host(pc); }
+uint32_t a32_guest_of_host(const void *pc) {
     uintptr_t off = (uintptr_t)pc - (uintptr_t)a32_code_base;
     if ((uintptr_t)pc < (uintptr_t)a32_code_base || !a32_table_n || off > a32_table[2 * (a32_table_n - 1) + 1] + 65536u) return 0;
     uint32_t lo = 0, hi = a32_table_n;

@@ -21,6 +21,7 @@ int main(void) {
     check("getaddrinfo, statvfs", CALL0("names"), 11);
     check("futex wait and wake", CALL0("futexes"), 111);
     check("/proc/cpuinfo as ARMv7", CALL0("cpuinfo"), 11);
+    check("signals between threads", CALL0("sigs"), 11111);
     printf("a32 test10: %d of %d checks agree\n", runs - fails, runs);
     return fails != 0;
 }

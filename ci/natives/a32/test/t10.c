@@ -89,3 +89,38 @@ int cpuinfo(void) { static char b[4096]; int fd = open("/proc/cpuinfo", 0); if (
 #else
 int cpuinfo(void) { return 11; }
 #endif
+// signals between threads, as Mono's garbage collector stops threads: pthread_kill reaches a thread spinning in its
+// own code (the handler sees SA_SIGINFO's signal number and the ucontext's sp), and one waiting in sigsuspend
+#ifdef __arm__
+typedef unsigned long pthread_t;
+int pthread_create(pthread_t *, const void *, void *(*)(void *), void *); int pthread_join(pthread_t, void **);
+int pthread_kill(pthread_t, int); pthread_t pthread_self(void); int sched_yield(void);
+struct sigact { void (*h)(int, void *, void *); unsigned long mask; int flags; void (*restorer)(void); };
+int sigaction(int, const struct sigact *, struct sigact *); int sigsuspend(const unsigned long *);
+int pthread_sigmask(int, const unsigned long *, unsigned long *);
+static volatile int stop_spin, got30, got31, ready, sp_ok, si_ok;
+static void on30(int s, void *info, void *uc) {
+    unsigned sp = ((unsigned *)uc)[5 + 16]; volatile int here;
+    sp_ok = sp > (unsigned)&here; si_ok = ((int *)info)[0] == s; got30++; stop_spin = 1; }
+static void on31(int s, void *info, void *uc) { (void)info; (void)uc; got31 += s == 31; }
+static void *spinner(void *a) { (void)a; ready = 1; unsigned long n = 0; while (!stop_spin) n++; return (void *)n; }
+static void *waiter(void *a) {
+    (void)a; unsigned long all = 0xFFFFFFFFul & ~(1ul << 30), keep;   // 31 (bit 30) let through while waiting
+    unsigned long b31 = 1ul << 30; pthread_sigmask(0, &b31, &keep);    // blocked until the wait
+    ready = 2; int r = sigsuspend(&all); return (void *)(long)(r == -1 && *__errno() == 4);
+}
+int sigs(void) {
+    struct sigact a = { on30, 0, 4, 0 }, b = { on31, 0, 4, 0 };
+    sigaction(30, &a, 0); sigaction(31, &b, 0);
+    pthread_t t; void *r1 = 0, *r2 = 0;
+    pthread_create(&t, 0, spinner, 0); while (ready != 1) sched_yield();
+    for (int k = 0; k < 200 && !got30; k++) { if (k % 50 == 0) pthread_kill(t, 30); sched_yield(); }
+    pthread_join(t, &r1);
+    pthread_create(&t, 0, waiter, 0); while (ready != 2) sched_yield();
+    for (volatile int k = 0; k < 100000; k++) ;
+    pthread_kill(t, 31); pthread_join(t, &r2);
+    return (got30 >= 1) * 10000 + sp_ok * 1000 + si_ok * 100 + (got31 == 1) * 10 + (r2 == (void *)1);
+}
+#else
+int sigs(void) { return 11111; }
+#endif

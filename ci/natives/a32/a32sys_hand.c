@@ -266,11 +266,12 @@ static void h_pthread_detach(struct a32ctx *c) { uint32_t id = ARG(0); if (id < 
 static void h_pthread_self(struct a32ctx *c) { RET(self_id()); }
 static void h_pthread_equal(struct a32ctx *c) { RET(ARG(0) == ARG(1)); }
 static void h_pthread_exit(struct a32ctx *c) { uint32_t id = self_id(); thr[id].ret = ARG(0); run_key_dtors(c); pthread_exit(NULL); }
-static void h_pthread_kill(struct a32ctx *c) { RET(ARG(1) == 0 ? 0 : 0); }                // no signals are delivered
+static int send_sig(uint32_t id, uint32_t s);
+static void h_pthread_kill(struct a32ctx *c) { RET((uint32_t)send_sig(ARG(0), ARG(1))); }
 static void h_pthread_setname_np(struct a32ctx *c) { RET(0); }
 static void h_pthread_getschedparam(struct a32ctx *c) { if (ARG(1)) *(uint32_t *)G(ARG(1)) = 0; if (ARG(2)) *(uint32_t *)G(ARG(2)) = 0; RET(0); }
 static void h_pthread_setschedparam(struct a32ctx *c) { RET(0); }
-static void h_pthread_sigmask(struct a32ctx *c) { if (ARG(2)) *(uint32_t *)G(ARG(2)) = 0; RET(0); }
+static void h_pthread_sigmask(struct a32ctx *c);
 static void h_pthread_attr_init(struct a32ctx *c) { uint32_t *a = G(ARG(0)); memset(a, 0, 24); a[2] = 1u << 20; a[3] = 4096; RET(0); }
 static void h_pthread_attr_destroy(struct a32ctx *c) { RET(0); }
 static void h_pthread_attr_setdetachstate(struct a32ctx *c) { uint32_t *a = G(ARG(0)); a[0] = (a[0] & ~1u) | (ARG(1) & 1); RET(0); }
@@ -606,8 +607,90 @@ static void h_longjmp(struct a32ctx *c) {
     RET(v ? v : 1);                                               // returns from the setjmp call again
 }
 
-// ---------------- signals: handlers are kept (and given back) but never run ----------------
-static uint32_t sig_handlers[65][4];
+// ---------------- signals between 32-bit threads ----------------
+// pthread_kill/tkill from 32-bit code marks the signal pending on the target guest thread and sends that host thread
+// one host signal; its host handler runs the guest's handler there, on the guest's own stack below where it was
+// stopped, with a guest siginfo and ucontext that hold the registers it interrupted. Mono's garbage collector stops
+// every thread this way (it waits for each to answer, then scans their stacks): without it Flappy Bird's Unity froze
+// after 26 frames (Dec 25). sigsuspend and the signal masks are kept per thread for the same reason.
+#if defined(__APPLE__)
+#define A32_HOSTSIG SIGEMT
+#else
+#define A32_HOSTSIG (SIGRTMIN + 4)
+#endif
+#include <signal.h>
+#include <ucontext.h>
+static uint32_t sig_handlers[65][4];      // bionic's 32-bit struct sigaction: handler, mask, flags, restorer
+static uint64_t sig_pending[4096], sig_blocked[4096]; static int sig_waiting[4096];
+int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n);
+uint32_t a32_guest_of_host(const void *pc); struct a32ctx *a32_thread_ctx_if_any(void);
+static void run_guest_handler(struct a32ctx *c, uint32_t id, int s, const uint32_t *gr, uint32_t gpc) {
+    uint32_t h = sig_handlers[s][0], mask = sig_handlers[s][1], fl = sig_handlers[s][2];
+    if (h <= 1) return;                                           // SIG_DFL, SIG_IGN: nothing runs
+    if (fl & 0x80000000u) sig_handlers[s][0] = 0;                 // SA_RESETHAND
+    uint64_t keepb = sig_blocked[id];
+    sig_blocked[id] |= (uint64_t)mask | ((fl & 0x40000000u) ? 0 : 1ull << (s - 1));   // unless SA_NODEFER
+    const uint32_t *R = gr ? gr : c->r;
+    uint32_t keep_sp = c->sp, sp0 = gr ? gr[13] : (c->r[13] && c->r[13] < c->sp ? c->r[13] : c->sp);
+    uint32_t f = (sp0 - 64 - 128 - 1024) & ~15u;                  // siginfo (128 bytes), then the ucontext
+    uint8_t *si = A32_G(c, f), *uc = si + 128;
+    memset(si, 0, 128 + 1024);
+    ((int32_t *)si)[0] = s; ((int32_t *)si)[2] = -6; ((int32_t *)si)[3] = (int32_t)getpid();   // SI_TKILL
+    uint32_t *mc = (uint32_t *)(uc + 20);   // sigcontext: trap_no, error_code, oldmask, r0-r10, fp, ip, sp, lr, pc, cpsr
+    for (int k = 0; k < 13; k++) mc[3 + k] = R[k];
+    mc[2] = (uint32_t)keepb; mc[16] = sp0; mc[17] = R[14]; mc[18] = gpc & ~1u; mc[19] = 0x10 | ((gpc & 1) ? 0x20 : 0);
+    *(uint32_t *)(uc + 104) = (uint32_t)keepb;                    // uc_sigmask
+    int32_t gerr = *(int32_t *)A32_G(c, c->tp + A32_ERRNO_AT);
+    c->sp = f;
+    uint32_t w[3] = { (uint32_t)s, f, f + 128 };
+    a32_callx(c, h, w, (fl & 4) ? 3 : 1);                         // SA_SIGINFO: (sig, info, ucontext)
+    c->sp = keep_sp;
+    *(int32_t *)A32_G(c, c->tp + A32_ERRNO_AT) = gerr;
+    sig_blocked[id] = keepb;
+}
+static void deliver_pending(struct a32ctx *c, uint32_t id, const uint32_t *gr, uint32_t gpc) {
+    for (;;) {
+        uint64_t p = __atomic_load_n(&sig_pending[id], __ATOMIC_ACQUIRE) & ~sig_blocked[id];
+        if (!p) return;
+        int s = __builtin_ctzll(p) + 1;
+        __atomic_and_fetch(&sig_pending[id], ~(1ull << (s - 1)), __ATOMIC_ACQ_REL);
+        run_guest_handler(c, id, s, gr, gpc);
+    }
+}
+static void host_sig(int hs, siginfo_t *si, void *ucv) {
+    (void)hs; (void)si;
+    uint32_t id = my_tid; struct a32ctx *c = a32_thread_ctx_if_any();
+    if (!id || !c || __atomic_load_n(&sig_waiting[id], __ATOMIC_ACQUIRE)) return;   // sigsuspend delivers for itself
+    int e = errno;
+    ucontext_t *u = ucv;
+#if defined(__APPLE__)
+    const void *pc = (const void *)u->uc_mcontext->__ss.__pc; const unsigned long long *regs = (const unsigned long long *)u->uc_mcontext->__ss.__x;
+#else
+    const void *pc = (const void *)u->uc_mcontext.pc; const unsigned long long *regs = (const unsigned long long *)u->uc_mcontext.regs;
+#endif
+    char tmp[64]; uint32_t gr[15];
+    int where = a32_describe_thread(pc, regs, tmp, sizeof tmp);
+    if (where == 2) {                                             // in recompiled code: guest r0-r14 are host w0-w14
+        for (int k = 0; k < 15; k++) gr[k] = (uint32_t)regs[k];
+        deliver_pending(c, id, gr, a32_guest_of_host(pc));
+    } else if (where == 1) deliver_pending(c, id, NULL, c->r[14]);   // in host code called from guest code
+    errno = e;
+}
+static pthread_once_t sig_once = PTHREAD_ONCE_INIT;
+static void sig_install(void) {
+    struct sigaction sa; memset(&sa, 0, sizeof sa);
+    sa.sa_sigaction = host_sig; sa.sa_flags = SA_SIGINFO | SA_RESTART; sigemptyset(&sa.sa_mask);
+    sigaction(A32_HOSTSIG, &sa, NULL);
+}
+static int send_sig(uint32_t id, uint32_t s) {                    // 0 or an errno
+    if (id == 0 || id >= 4096 || !thr[id].used) return 3;         // ESRCH
+    if (s == 0) return 0;
+    if (s > 64) return 22;
+    pthread_once(&sig_once, sig_install);
+    if (sig_handlers[s][0] <= 1) return 0;                        // no guest handler: nothing to run
+    __atomic_or_fetch(&sig_pending[id], 1ull << (s - 1), __ATOMIC_ACQ_REL);
+    return pthread_kill(thr[id].h, A32_HOSTSIG);
+}
 static void h_sigaction(struct a32ctx *c) {
     uint32_t s = ARG(0), act = ARG(1), old = ARG(2);
     if (s >= 65) { seterr(c, 22); RET(-1); return; }
@@ -617,9 +700,36 @@ static void h_sigaction(struct a32ctx *c) {
 }
 static void h_signal(struct a32ctx *c) { uint32_t s = ARG(0); if (s >= 65) { RET(0xFFFFFFFFu); return; } uint32_t o = sig_handlers[s][0]; sig_handlers[s][0] = ARG(1); RET(o); }
 static void h_sigemptyset(struct a32ctx *c) { *(uint32_t *)G(ARG(0)) = 0; RET(0); }
-static void h_sigprocmask(struct a32ctx *c) { if (ARG(2)) *(uint32_t *)G(ARG(2)) = 0; RET(0); }
+static int mask_op(struct a32ctx *c, uint32_t how, uint32_t set, uint32_t old) {   // the guest's sigset_t is 32 bits
+    uint32_t id = self_id(); uint64_t b = sig_blocked[id];
+    if (old) *(uint32_t *)G(old) = (uint32_t)b;
+    if (set) {
+        uint64_t m = *(uint32_t *)G(set);
+        if (how == 0) b |= m; else if (how == 1) b &= ~m; else if (how == 2) b = (b & ~0xFFFFFFFFull) | m; else return 22;
+        sig_blocked[id] = b;
+        deliver_pending(c, id, NULL, c->r[14]);                   // anything just unblocked runs now
+    }
+    return 0;
+}
+static void h_sigprocmask(struct a32ctx *c) { int e = mask_op(c, ARG(0), ARG(1), ARG(2)); if (e) { seterr(c, e); RET(-1); } else RET(0); }
+static void h_pthread_sigmask(struct a32ctx *c) { RET((uint32_t)mask_op(c, ARG(0), ARG(1), ARG(2))); }
 static void h_sigaltstack(struct a32ctx *c) { if (ARG(1)) memset(G(ARG(1)), 0, 12); RET(0); }
-static void h_sigsuspend(struct a32ctx *c) { seterr(c, 4); RET(-1); }
+static void h_sigsuspend(struct a32ctx *c) {                       // waits for a signal the mask lets through, runs it
+    uint32_t id = self_id(); uint64_t keep = sig_blocked[id];
+    pthread_once(&sig_once, sig_install);
+    sigset_t hb, old; sigemptyset(&hb); sigaddset(&hb, A32_HOSTSIG);
+    pthread_sigmask(SIG_BLOCK, &hb, &old);                        // no wake-up lost between the check and the wait
+    sig_blocked[id] = (keep & ~0xFFFFFFFFull) | (ARG(0) ? *(uint32_t *)G(ARG(0)) : 0);
+    __atomic_store_n(&sig_waiting[id], 1, __ATOMIC_RELEASE);
+    sigset_t w = old; sigdelset(&w, A32_HOSTSIG);
+    while (!(__atomic_load_n(&sig_pending[id], __ATOMIC_ACQUIRE) & ~sig_blocked[id])) sigsuspend(&w);
+    __atomic_store_n(&sig_waiting[id], 0, __ATOMIC_RELEASE);
+    pthread_sigmask(SIG_SETMASK, &old, NULL);
+    deliver_pending(c, id, NULL, c->r[14]);
+    sig_blocked[id] = keep;
+    deliver_pending(c, id, NULL, c->r[14]);
+    seterr(c, 4); RET(-1);                                        // EINTR, as always
+}
 
 // ---------------- environment, system information ----------------
 static void h_getenv(struct a32ctx *c) {                         // copies, kept per name
@@ -711,6 +821,8 @@ uint32_t a32_svc(struct a32ctx *c, uint32_t next) {
 static void h_syscall(struct a32ctx *c) {                         // the few Unity and Mono make directly (ARM numbers)
     switch (ARG(0)) {
         case 224: RET(self_id() + 1000); return;                   // gettid
+        case 238: { int e = send_sig(ARG(1) - 1000, ARG(2)); if (e) { seterr(c, e); RET(-1); } else RET(0); return; }   // tkill
+        case 268: { int e = send_sig(ARG(2) - 1000, ARG(3)); if (e) { seterr(c, e); RET(-1); } else RET(0); return; }   // tgkill
         case 240: a32_futex(c); return;                            // futex
         case 158: sched_yield(); RET(0); return;                   // sched_yield
         case 20: RET((uint32_t)getpid()); return;                  // getpid
