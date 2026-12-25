@@ -74,8 +74,9 @@ static uint32_t shift(uint32_t v, int type, int amt, int cin, int *cout) {   // 
     }
 }
 static uint32_t rrx(uint32_t v, int cin, int *cout) { *cout = v & 1; return (v >> 1) | ((uint32_t)cin << 31); }
+static uint32_t die_entry, die_lr;
 static void die(struct st *s, uint32_t pc, uint32_t i, const char *why) {
-    fprintf(stderr, "a32 interp: %s at guest %#x (instruction %08x)\n", why, pc, i); abort();
+    fprintf(stderr, "a32 interp: %s at guest %#x (instruction %08x; entered at %#x, return address %#x, lr now %#x)\n", why, pc, i, die_entry, die_lr, s->r[14]); abort();
 }
 // the operand of a data-processing or load/store register form
 static uint32_t opnd_reg(struct st *s, uint32_t i, int *cout) {
@@ -113,11 +114,16 @@ uint32_t a32_interp(struct a32ctx *c, uint32_t pc) {
     struct st S, *s = &S;
     if (trace < 0) { trace = getenv("A32_INTERP_TRACE") != NULL; if (trace) atexit(report); }
     s->c = c; memcpy(s->r, c->r, 15 * 4); s->f = (uint32_t)c->nzcv; s->v = c->vregs;
-    if (a32_lib_of(pc & ~1u) >= 0) {   // inside a library: code the recompiler did not find, or a bad pointer
+    uint32_t entry = pc;
+    {   // where the guest came from, for the reports below
         char a[96], l[96]; where(a, sizeof a, pc); where(l, sizeof l, c->r[14]);
-        fprintf(stderr, "a32: a jump to %s, where nothing was recompiled (return address %s; r0-r3 %#x %#x %#x %#x)\n",
-                a, l, c->r[0], c->r[1], c->r[2], c->r[3]);
-        abort();
+        if (a32_lib_of(pc & ~1u) >= 0 || pc < 0x01000000u) {   // inside a library (code not found ahead, or a bad pointer), or below them all
+            fprintf(stderr, "a32: a jump to %s, where nothing was recompiled (return address %s; r0-r3 %#x %#x %#x %#x, sp %#x)\n",
+                    a, l, c->r[0], c->r[1], c->r[2], c->r[3], c->r[13]);
+            abort();
+        }
+        die_entry = pc; die_lr = c->r[14];
+        if (trace) fprintf(stderr, "a32 interp: entering run-time code at %s (return address %s)\n", a, l);
     }
     if (pc & 1) die(s, pc, 0, "Thumb code made at run time is not interpreted yet");
     for (unsigned long n = 0;; n++) {
