@@ -20,4 +20,19 @@ int buffers(void) {
 int syncs(void) { void *s = glFenceSync(0x9117, 0); if (!s) return -1; GLenum r = glClientWaitSync(s, 1, 1000000000ull); glDeleteSync(s); return (int)r; }
 static float verts[6] = {0, 1, 2, 3, 4, 5};
 int attribs(void) { glBindBuffer(0x8892, 0); glVertexAttribPointer(0, 2, 0x1406, 0, 8, verts); glBindBuffer(0x8892, 3); glVertexAttribPointer(1, 2, 0x1406, 0, 8, (const void *)24); return 1; }
+void *eglGetDisplay(void *); unsigned eglInitialize(void *, int *, int *); unsigned eglChooseConfig(void *, const int *, void **, int, int *);
+void *eglCreateContext(void *, void *, void *, const int *); unsigned eglMakeCurrent(void *, void *, void *, void *);
+void *eglGetCurrentContext(void); void *eglGetProcAddress(const char *);
+int egl(void) {
+    void *d = eglGetDisplay(0); int maj = 0, min = 0; if (!d || !eglInitialize(d, &maj, &min)) return -1;
+    const int attrs[] = {0x3024, 8, 0x3038}; void *cfg[4]; int n = 0;
+    if (!eglChooseConfig(d, attrs, cfg, 4, &n) || n != 2 || !cfg[0] || cfg[0] == cfg[1]) return -2;
+    void *x = eglCreateContext(d, cfg[1], 0, 0); if (!x) return -3;
+    eglMakeCurrent(d, 0, 0, x);
+    if (eglGetCurrentContext() != x) return -4;
+    void (*cc)(float, float, float, float) = (void (*)(float, float, float, float))eglGetProcAddress("glClearColor");
+    if (!cc) return -5;
+    cc(0.5f, 0.5f, 0.5f, 0.5f);
+    return maj * 10 + min;                                 // 14
+}
 #endif

@@ -19,6 +19,13 @@ void lxs_glDeleteSync(void *s) { synced += s == (void *)0x5ee50000ull ? 10 : 0; 
 void lxs_glBindBuffer(unsigned t, unsigned b) { if (t == 0x8892) bound = (int)b; }
 void lxs_glGetIntegerv(unsigned p, void *o) { *(int *)o = p == 0x8894 ? bound : 0; }
 void lxs_glVertexAttribPointer(unsigned i, int n, unsigned t, unsigned nz, int st, void *p) { if (i == 0) ptr0 = p; else ptr1 = p; }
+static int disp, cfgs[2], ctxv, *current;
+void *lxs_eglGetDisplay(void *n) { return &disp; }
+unsigned lxs_eglInitialize(void *d, int *a, int *b) { if (d != &disp) return 0; *a = 1; *b = 4; return 1; }
+unsigned lxs_eglChooseConfig(void *d, const int *at, void **out, int n, int *num) { if (at[0] != 0x3024 || at[1] != 8) return 0; if (out && n >= 2) { out[0] = &cfgs[0]; out[1] = &cfgs[1]; } *num = 2; return 1; }
+void *lxs_eglCreateContext(void *d, void *cfg, void *sh, const int *a) { return cfg == &cfgs[1] ? &ctxv : NULL; }
+unsigned lxs_eglMakeCurrent(void *d, void *a, void *b, void *x) { current = x; return 1; }
+void *lxs_eglGetCurrentContext(void) { return current; }
 int main(void) {
     uint8_t *W = mmap(0, 1ull << 32, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
     a32_init(W); struct a32ctx *c = a32_thread_ctx();
@@ -36,6 +43,9 @@ int main(void) {
     check("client array is a host pointer into the window", ptr0 && (uint8_t *)ptr0 >= W && (uint8_t *)ptr0 < W + (1ull << 32), 1);
     check("buffer offset passed as is", (long long)(uintptr_t)ptr1, 24);
     (void)vg;
+    cc[0] = 0;
+    check("EGL: display, configs, context, current, GL by name", CALL0("egl"), 14);
+    check("GL function found through eglGetProcAddress", (long long)(cc[0] * 10), 5);
     printf("a32 test9: %d of %d checks agree\n", runs - fails, runs);
     return fails != 0;
 }

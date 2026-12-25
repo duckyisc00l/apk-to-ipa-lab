@@ -550,3 +550,6 @@ int32_t a32_jni_onload(uint32_t onload_pc) {
 }
 uint32_t a32_jni_env(void) { return genv; }
 uint32_t a32_jni_vm(void) { return gvm; }
+// for the NDK bridge: this thread's host JNIEnv, and a guest reference's host object
+void *a32j_host_env(void) { return henv; }
+void *a32j_host_ref(uint32_t h) { return H(h); }
