@@ -111,7 +111,10 @@ void bench_threads(const char *why) {
   if (d) closedir(d); fflush(stderr); pthread_mutex_unlock(&one); }
 static struct sigaction old_[65];
 static int touches_us(ucontext_t *u) {
-  char g32[8]; if (a32_describe && a32_describe((void *)u->uc_mcontext.pc, (const unsigned long long *)u->uc_mcontext.regs, g32, sizeof g32) == 2) return 1;   // recompiled 32-bit code
+  char g32[8]; int in32 = a32_describe ? a32_describe((void *)u->uc_mcontext.pc, (const unsigned long long *)u->uc_mcontext.regs, g32, sizeof g32) : 0;
+  if (in32 == 2) return 1;   // recompiled 32-bit code
+  if (in32 == 1) {           // the C library, called from 32-bit code (a memcpy from a guest null pointer, say)
+    Dl_info di; if (dladdr((void *)u->uc_mcontext.pc, &di) && di.dli_fname && (strstr(di.dli_fname, "libc.so") || strstr(di.dli_fname, "libm.so"))) return 1; }
   Dl_info d; if (!bench_ours((void *)u->uc_mcontext.pc) && !dladdr((void *)u->uc_mcontext.pc, &d)) return 0;   // code the JVM made: it uses faults for its own null checks
   if (bench_ours((void *)u->uc_mcontext.pc) || bench_ours((void *)u->uc_mcontext.regs[30])) return 1;
   void **f = (void **)u->uc_mcontext.regs[29]; for (int i = 0; i < 6 && readable(f) && readable(f + 1); i++) { if (bench_ours(f[1])) return 1; void **up = f[0]; if (up <= f) break; f = up; }
