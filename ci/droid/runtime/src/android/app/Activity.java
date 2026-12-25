@@ -93,11 +93,32 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         }
         return false;
     }
+    /** a thread started in onCreate that hasn't yet run any of its own code (no stack yet, or only a frame or two) */
+    private boolean lab$starting() {
+        if (mThreadsBefore == null) return false;
+        for (Thread t : lab$threads()) {
+            if (mThreadsBefore.contains(t) || !t.isAlive() || t == Thread.currentThread()) continue;
+            Thread.State st = t.getState();
+            if (st == Thread.State.NEW) return true;
+            if (st == Thread.State.RUNNABLE && t.getStackTrace().length <= 2) return true;
+        }
+        return false;
+    }
     public final void performCreate() {
         try { mThreadsBefore = lab$threads(); } catch (Throwable t) { mThreadsBefore = null; }
         Bundle saved = sRecreateState.remove(mIntent);
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, saved);
         onCreate(saved);
+        // a thread onCreate started that has only just begun (or is making its looper) gets up to 1 s to finish that
+        // before any surface, resume or focus message goes to it: Unity's game thread drops what is sent before its
+        // handler exists, and a 32-bit game's starts slowly (Flappy Bird lost its surface message, Dec 25). A thread
+        // that is already busy in its own code isn't waited for
+        try {
+            long t0 = System.currentTimeMillis();
+            while (System.currentTimeMillis() - t0 < 1000 && (android.os.Looper.lab$preparing.get() > 0 || lab$starting())) Thread.sleep(2);
+            long w = System.currentTimeMillis() - t0;
+            if (w > 20 && lifeLog()) lab.droid.Droid.log("droid: waited " + w + " ms after onCreate for its new threads to start");
+        } catch (Throwable t) { }
         mCreated = true;
         lab$dispatchCreated();
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPostCreated(this, saved);
