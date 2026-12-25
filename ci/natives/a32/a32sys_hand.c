@@ -801,6 +801,7 @@ static void a32_futex(struct a32ctx *c) {
     RET((uint32_t)r);
 }
 static void h_syscall(struct a32ctx *c);
+static void say_exit(const char *what, int code);
 // svc #0 in recompiled code (a32rt.S's a32_svc_entry): the number is in r7, the arguments in r0-r6, the result goes to
 // r0 as a negative errno, as the kernel gives it. Returns the guest address to go on from
 uint32_t a32_svc(struct a32ctx *c, uint32_t next) {
@@ -836,6 +837,9 @@ static void h_syscall(struct a32ctx *c) {                         // the few Uni
             if (ARG(3) && n) { memset(G(ARG(3)), 0, n); *(uint8_t *)G(ARG(3)) = 0x0F; }
             RET(n); return;
         }
+        case 1: case 248: say_exit(ARG(0) == 1 ? "exit syscall" : "exit_group syscall", (int)ARG(1)); fflush(NULL); _exit((int)ARG(1));
+        case 37: if ((int32_t)ARG(1) == (int32_t)getpid() || ARG(1) == 0) say_exit("kill self, signal", (int)ARG(2));   // kill
+                 { int e = kill((pid_t)(int32_t)ARG(1), (int)ARG(2)) ? errno : 0; if (e) { seterr(c, e); RET(-1); } else RET(0); } return;
         case 384: {                                                // getrandom
             uint8_t *p = G(ARG(1)); uint32_t n = ARG(2);
             for (uint32_t k = 0; k < n; k++) p[k] = (uint8_t)(rand() >> 7);
@@ -849,8 +853,16 @@ static void h_syscall(struct a32ctx *c) {                         // the few Uni
 }
 static void h_cxa_atexit(struct a32ctx *c) { RET(0); }            // the process never unloads guest libraries
 static void h_cxa_finalize(struct a32ctx *c) { }
-static void h_exit(struct a32ctx *c) { fflush(NULL); exit((int)ARG(0)); }
-static void h_uexit(struct a32ctx *c) { _exit((int)ARG(0)); }
+// a 32-bit game that quits on purpose leaves no crash report: say who called it and from where (Flappy Bird's quiet
+// end in the Simulator, Dec 25)
+static void say_exit(const char *what, int code) {
+    char b[1024]; unsigned long long none[16] = {0};
+    if (a32_describe_thread(NULL, none, b, sizeof b)) fprintf(stderr, "a32: %s(%d) %s\n", what, code, b);
+    else fprintf(stderr, "a32: %s(%d)\n", what, code);
+    fflush(stderr);
+}
+static void h_exit(struct a32ctx *c) { say_exit("exit", (int)ARG(0)); fflush(NULL); exit((int)ARG(0)); }
+static void h_uexit(struct a32ctx *c) { say_exit("_exit", (int)ARG(0)); _exit((int)ARG(0)); }
 static void h_getauxval(struct a32ctx *c) { RET(ARG(0) == 16 ? 0x7FFFFF : 0); }   // AT_HWCAP: VFP, NEON, ...
 static void h_realpath(struct a32ctx *c) {
     char buf[4096]; const char *p = GP(ARG(0));

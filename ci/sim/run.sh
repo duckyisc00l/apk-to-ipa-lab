@@ -490,6 +490,12 @@ done
 # engines that log through Apple's system log (Godot, Unity, SDL) don't show in the console file: save that log too
 timeout 120 xcrun simctl spawn "$UDID" log show --start "$(date -r "$before" '+%Y-%m-%d %H:%M:%S')" --style compact \
   --predicate "process == '$EXE'" 2>/dev/null | grep -viE '^Timestamp|restoration' | head -20000 > "$OUT/sim-applog.log"   # from the start: the first errors matter most
+# an app that is gone: how it ended, in RunningBoard's words (a signal, or an exit code), whatever it wrote itself
+if [ -n "$GONE" ]; then
+  timeout 120 xcrun simctl spawn "$UDID" log show --start "$(date -r "$before" '+%Y-%m-%d %H:%M:%S')" --style compact \
+    --predicate "eventMessage CONTAINS 'Process exited' OR eventMessage CONTAINS 'termination reported'" 2>/dev/null \
+    | grep -i "$BID" | sed 's/^/how it ended: /' | cut -c1-400 | tail -3 >> "$OUT/sim.md"
+fi
 # an app gone in seconds that wrote nothing at all (Flappy Bird's 32-bit build, Dec 25): the system's own words on why
 # it ended (launchd, RunningBoard, the kernel's code-signing checks) name the process only by its bundle id or pid
 if [ -n "$GONE" ] && [ ! -s "$OUT/sim-console.log" ] && [ ! -s "$OUT/sim-applog.log" ]; then

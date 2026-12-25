@@ -1025,10 +1025,17 @@ int lxs_kill(int pid, int s);
 #else
 #define H_kill kill
 #endif
+int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n);
 static void s_kill(struct a32ctx *c) {
     struct a32cur k = a32cur_regs(c); (void)k;
     int32_t a0 = (int32_t)a32cur_w(&k);
     int32_t a1 = (int32_t)a32cur_w(&k);
+    if (a0 == 0 || a0 == (int32_t)getpid()) {                     // a game killing itself leaves no crash report
+        char b[1024]; unsigned long long none[16] = {0};
+        if (a32_describe_thread(NULL, none, b, sizeof b)) fprintf(stderr, "a32: kill(self, %d) %s\n", a1, b);
+        else fprintf(stderr, "a32: kill(self, %d)\n", a1);
+        fflush(stderr);
+    }
     c->r[0] = (uint32_t)H_kill(a0, a1);
     a32_errno_out(c);
 }
