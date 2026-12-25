@@ -1,0 +1,781 @@
+2026-12-25 00:22:43.575 Df UEUSPSAMatchT[6105:5be5] [com.apple.xpc:connection] [0x11b40b330] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-25 00:22:44.063 Df UEUSPSAMatchT[6105:5be5] perf: probe on
+2026-12-25 00:22:44.120 Df UEUSPSAMatchT[6105:5be5] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-25 00:22:44.129 A  UEUSPSAMatchT[6105:5c0a] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-25 00:22:44.129 Df UEUSPSAMatchT[6105:5be5] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-25 00:22:44.131 Df UEUSPSAMatchT[6105:5bfd] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-25 00:22:44.131 Df UEUSPSAMatchT[6105:5be5] [com.apple.xpc:connection] [0x11ba0c000] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-25 00:22:44.131 Df UEUSPSAMatchT[6105:5bfd] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-25 00:22:44.131 Df UEUSPSAMatchT[6105:5bfd] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x11b4139d0>
+2026-12-25 00:22:44.132 Df UEUSPSAMatchT[6105:5bfd] [com.apple.runningboard:connection] Initializing connection
+2026-12-25 00:22:44.135 Df UEUSPSAMatchT[6105:5bfd] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-25 00:22:44.150 Df UEUSPSAMatchT[6105:5c0d] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-25 00:22:44.150 Df UEUSPSAMatchT[6105:5c0d] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-25 00:22:44.151 Df UEUSPSAMatchT[6105:5c0d] [com.apple.xpc:connection] [0x11ba0c140] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-25 00:22:44.153 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-25 00:22:44.153 A  UEUSPSAMatchT[6105:5c0a] (RunningBoardServices) didChangeInheritances
+2026-12-25 00:22:44.154 Df UEUSPSAMatchT[6105:5be5] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-25 00:22:44.154 Df UEUSPSAMatchT[6105:5c0d] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-25 00:22:44.155 Df UEUSPSAMatchT[6105:5be5] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-25 00:22:44.155 Df UEUSPSAMatchT[6105:5c0d] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.ueuspsamatcht((null))>
+2026-12-25 00:22:44.156 Df UEUSPSAMatchT[6105:5be5] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-25 00:22:44.157 Df UEUSPSAMatchT[6105:5bfd] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x11b4139d0>
+2026-12-25 00:22:44.157 Df UEUSPSAMatchT[6105:5bfd] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x11b8d4f00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 396 (elapsed = 0).
+2026-12-25 00:22:44.158 Df UEUSPSAMatchT[6105:5be5] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x11b9b0a20; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-25 00:22:44.158 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-25 00:22:44.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-25 00:22:44.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-25 00:22:44.160 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-25 00:22:44.160 Df UEUSPSAMatchT[6105:5be5] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x11b90c960 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-25 00:22:44.167 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-25 00:22:44.169 Df UEUSPSAMatchT[6105:5be5] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x11b90c960 com.apple.frontboard.systemappservices> sent handshake
+2026-12-25 00:22:44.171 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-25 00:22:44.180 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-25 00:22:44.181 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-25 00:22:44.181 Df UEUSPSAMatchT[6105:5be5] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x11b9b1880>
+2026-12-25 00:22:44.181 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-25 00:22:44.182 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-25 00:22:44.183 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-25 00:22:44.183 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-25 00:22:44.183 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-25 00:22:44.184 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-25 00:22:44.185 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-25 00:22:44.185 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-25 00:22:44.185 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-25 00:22:44.186 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-25 00:22:44.187 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-25 00:22:44.187 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-25 00:22:44.189 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-25 00:22:44.189 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-25 00:22:44.190 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x11ba0c3c0> for initial
+2026-12-25 00:22:44.190 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-25 00:22:44.190 Df UEUSPSAMatchT[6105:5bfd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-25 00:22:44.190 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x11ba0c3c0> for CADisplay KVO
+2026-12-25 00:22:44.191 Df UEUSPSAMatchT[6105:5c09] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-25 00:22:44.192 Df UEUSPSAMatchT[6105:5c09] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-25 00:22:44.192 Df UEUSPSAMatchT[6105:5be5] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-25 00:22:44.193 Df UEUSPSAMatchT[6105:5be5] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-25 00:22:44.206 Df UEUSPSAMatchT[6105:5c09] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-25 00:22:44.208 Df UEUSPSAMatchT[6105:5c09] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-25 00:22:44.208 Df UEUSPSAMatchT[6105:5c09] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-25 00:22:44.227 Df UEUSPSAMatchT[6105:5be5] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-25 00:22:44.228 Df UEUSPSAMatchT[6105:5be5] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-25 00:22:44.228 Df UEUSPSAMatchT[6105:5be5] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-25 00:22:44.228 Df UEUSPSAMatchT[6105:5be5] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-25 00:22:44.230 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-25 00:22:44.232 Df UEUSPSAMatchT[6105:5be5] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-25 00:22:44.233 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-25 00:22:44.233 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x11b4139d0>
+2026-12-25 00:22:44.233 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x11b4139d0>
+2026-12-25 00:22:44.233 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x11bb08880>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 396 (elapsed = 0).
+2026-12-25 00:22:44.234 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-25 00:22:44.234 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.234 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.235 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.236 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x11bb0cbd0>; with scene: <UIWindowScene: 0x11b414d90>
+2026-12-25 00:22:44.236 Df UEUSPSAMatchT[6105:5be5] [com.apple.BacklightServices:scenes] 0x11bacc000 setDelegate:<0x11bacdbc0 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:22:44.237 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.237 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDeferring] [0x11bb0cd90] Initialized with scene: <UIWindowScene: 0x11b414d90>; behavior: <_UIEventDeferringBehavior_iOS: 0x11b9b2fc0>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-25 00:22:44.238 Df UEUSPSAMatchT[6105:5be5] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-25 00:22:44.238 Df UEUSPSAMatchT[6105:5be5] [com.apple.xpc:connection] [0x11ba0cc80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-25 00:22:44.241 Df UEUSPSAMatchT[6105:5be5] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x11b886ca0; process scope; status: target> was:none
+2026-12-25 00:22:44.241 Df UEUSPSAMatchT[6105:5c09] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-25 00:22:44.242 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-25 00:22:44.242 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x11b414d90; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:22:44.242 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDeferring] [0x11bb0cd90] Scene target of event deferring environments did update: scene: 0x11b414d90; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-25 00:22:44.242 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x11b414d90; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:22:44.242 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x11bacddd0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-25 00:22:44.242 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-25 00:22:44.243 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x11b414d90; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x11b414d90: Window scene became target of keyboard environment
+2026-12-25 00:22:44.243 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.244 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.248 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.250 F  UEUSPSAMatchT[6105:5be5] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-25 00:22:44.250 A  UEUSPSAMatchT[6105:5be5] (libsystem_trace.dylib) Activity for state dumps
+2026-12-25 00:22:44.251 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:44.251 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.ueuspsamatcht-default  persistentID: 94DD116B-35F1-49F7-A064-A9D6A05412CC
+2026-12-25 00:22:44.251 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-25 00:22:44.251 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-25 00:22:44.251 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-25 00:22:44.252 Df UEUSPSAMatchT[6105:5be5] [com.apple.xpc:connection] [0x11ba0d540] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-25 00:22:44.252 Df UEUSPSAMatchT[6105:5be5] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-25 00:22:44.433 Df UEUSPSAMatchT[6105:5c0d] [com.apple.xpc:connection] [0x11ba0de00] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-25 00:22:44.749 Df UEUSPSAMatchT[6105:5c0d] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-25 00:22:44.750 Df UEUSPSAMatchT[6105:5c0d] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x11bb08880>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 396 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-25 00:22:44.750 Df UEUSPSAMatchT[6105:5c0d] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x11b4139d0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x11bb08880>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 396 (elapsed = 1))
+2026-12-25 00:22:45.013 Df UEUSPSAMatchT[6105:5c08] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-25 00:22:45.014 Df UEUSPSAMatchT[6105:5c08] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-25 00:22:45.025 Df UEUSPSAMatchT[6105:5c08] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1cccaae0)
+2026-12-25 00:22:45.026 Df UEUSPSAMatchT[6105:5c08] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1cce6300)
+2026-12-25 00:22:45.121 Df UEUSPSAMatchT[6105:5c08] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-25 00:22:45.125 Df UEUSPSAMatchT[6105:5c08] netcheck: KeyStore BKS ok (0 entries)
+2026-12-25 00:22:45.190 Df UEUSPSAMatchT[6105:5c0a] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-25 00:22:45.191 Df UEUSPSAMatchT[6105:5c0a] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x11b8d4f00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 396 (elapsed = 1), _expireHandler: (null)
+2026-12-25 00:22:45.191 Df UEUSPSAMatchT[6105:5c0a] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x11b4139d0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x11b8d4f00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 396 (elapsed = 1))
+2026-12-25 00:22:45.191 Df UEUSPSAMatchT[6105:5c0a] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x11b4139d0> for task identifier: 1
+2026-12-25 00:22:45.326 Df UEUSPSAMatchT[6105:5c08] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-25 00:22:45.414 A  UEUSPSAMatchT[6105:5c0d] (RunningBoardServices) didChangeInheritances
+2026-12-25 00:22:46.088 Df UEUSPSAMatchT[6105:5be5] droid: data in this app's own folder
+2026-12-25 00:22:46.159 Df UEUSPSAMatchT[6105:5be5] droid: start com.vagabondtours.shooter3d density 3.0 screen 2250x1146
+2026-12-25 00:22:46.192 Df UEUSPSAMatchT[6105:5be5] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-25 00:22:46.206 Df UEUSPSAMatchT[6105:5be5] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-25 00:22:46.217 Df UEUSPSAMatchT[6105:5be5] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-25 00:22:46.218 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Orientation] <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC) Scene updated orientation preferences: none -> ( Ll Lr )
+2026-12-25 00:22:46.229 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-25 00:22:46.229 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x11b414d90: Window became key in scene: UIWindow: 0x11ba64000; contextId: 0xC5F93106: reason: UIWindowScene: 0x11b414d90: Window requested to become key in scene: 0x11ba64000
+2026-12-25 00:22:46.229 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x11b414d90; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x11ba64000; reason: UIWindowScene: 0x11b414d90: Window requested to become key in scene: 0x11ba64000
+2026-12-25 00:22:46.229 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x11ba64000; contextId: 0xC5F93106; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:22:46.229 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDeferring] [0x11bb0cd90] Begin local event deferring requested for token: 0x11b8862e0; environments: 1; reason: UIWindowScene: 0x11b414d90: Begin event deferring in keyboardFocus for window: 0x11ba64000
+2026-12-25 00:22:46.230 Df UEUSPSAMatchT[6105:5c0a] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-25 00:22:46.233 Df UEUSPSAMatchT[6105:5c0a] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x11b886ca0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ueuspsamatcht-default; status: ancestor> was:target
+2026-12-25 00:22:46.233 Df UEUSPSAMatchT[6105:5be5] [com.apple.UserNotifications:Connections] [com.duckyisc00l.ueuspsamatcht] Creating a user notification center
+2026-12-25 00:22:46.235 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-25 00:22:46.235 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-25 00:22:46.235 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-25 00:22:46.236 Df UEUSPSAMatchT[6105:5be5] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-25 00:22:46.238 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:46.239 Df UEUSPSAMatchT[6105:5c0a] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-25 00:22:46.245 Df UEUSPSAMatchT[6105:5c0a] [com.apple.xpc:session] [0x11ba71540] Session created.
+2026-12-25 00:22:46.246 Df UEUSPSAMatchT[6105:5c0a] [com.apple.xpc:session] [0x11ba71540] Session created from connection [0x140e68dc0]
+2026-12-25 00:22:46.246 Df UEUSPSAMatchT[6105:5c0a] [com.apple.xpc:connection] [0x140e68dc0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-25 00:22:46.246 Df UEUSPSAMatchT[6105:5c0a] [com.apple.xpc:session] [0x11ba71540] Session activated
+2026-12-25 00:22:46.301 Df UEUSPSAMatchT[6105:5be5] [com.apple.xpc:connection] [0x140e688c0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-25 00:22:46.318 Df UEUSPSAMatchT[6105:5be5] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [19A0D339-C933-4322-B0FA-F77513B658F0] (reporting strategy default)>
+2026-12-25 00:22:46.318 Df UEUSPSAMatchT[6105:5be5] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [FFF39E01-195C-4C2B-9A8C-F003E08A12FE] (reporting strategy default)>
+2026-12-25 00:22:46.318 Df UEUSPSAMatchT[6105:5be5] [com.apple.network:activity] Set activity <nw_activity 50:1 [19A0D339-C933-4322-B0FA-F77513B658F0] (reporting strategy default)> as the global parent
+2026-12-25 00:22:46.318 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-25 00:22:46.318 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-25 00:22:46.318 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-25 00:22:46.319 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.ueuspsamatcht-default  persistentID: 94DD116B-35F1-49F7-A064-A9D6A05412CC
+2026-12-25 00:22:46.320 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:46.322 Df UEUSPSAMatchT[6105:5be5] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-25 00:22:46.333 Df UEUSPSAMatchT[6105:5be5] health: phone check on (take a screenshot to see the report)
+2026-12-25 00:22:46.333 Df UEUSPSAMatchT[6105:5be5] V/UE: [NetworkChangedManager] Network Available: 100
+2026-12-25 00:22:46.333 Df UEUSPSAMatchT[6105:5be5] V/UE: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+2026-12-25 00:22:46.334 Sd UEUSPSAMatchT[6105:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-25 00:22:46.345 Df UEUSPSAMatchT[6105:5c0c] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-25 00:22:46.345 E  UEUSPSAMatchT[6105:5c0c] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 00:22:46.350 A  UEUSPSAMatchT[6105:5c0a] (RunningBoardServices) didChangeInheritances
+2026-12-25 00:22:46.352 Df UEUSPSAMatchT[6105:5be5] V/UE: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+2026-12-25 00:22:46.356 Df UEUSPSAMatchT[6105:5be5] V/UE: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+2026-12-25 00:22:46.381 Df UEUSPSAMatchT[6105:5c49] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+2026-12-25 00:22:46.642 Df UEUSPSAMatchT[6105:5be5] frames: display link silent, using timers at 60 Hz
+2026-12-25 00:22:46.642 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDeferring] [0x11bb0cd90] Scene target of event deferring environments did update: scene: 0x11b414d90; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-25 00:22:46.642 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x11b414d90; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:22:46.643 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.ueuspsamatcht-default  persistentID: 94DD116B-35F1-49F7-A064-A9D6A05412CC
+2026-12-25 00:22:46.643 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:46.643 Df UEUSPSAMatchT[6105:5be5] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-25 00:22:46.650 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:46.651 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11b414d90> (94DD116B-35F1-49F7-A064-A9D6A05412CC)
+2026-12-25 00:22:46.651 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.ueuspsamatcht-default  persistentID: 94DD116B-35F1-49F7-A064-A9D6A05412CC
+2026-12-25 00:22:46.652 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-25 00:22:46.653 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-25 00:22:46.653 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-25 00:22:46.655 Df UEUSPSAMatchT[6105:5be5] perf: stall 332 ms = app code (taps, posts) 308 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 52 ms (1 views), other 0 ms
+2026-12-25 00:22:46.659 Df UEUSPSAMatchT[6105:5be5] droid: full screen on
+2026-12-25 00:22:46.672 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@1c51b000
+2026-12-25 00:22:46.673 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Found ProjectName = Shooter3D
+2026-12-25 00:22:46.673 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Found AppType =
+2026-12-25 00:22:46.673 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] UI hiding set to true
+2026-12-25 00:22:46.674 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] BuildConfiguration set to Development
+2026-12-25 00:22:46.674 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] UseExternalFilesDir set to true
+2026-12-25 00:22:46.674 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] SupportsVulkan set to true
+2026-12-25 00:22:46.821 E  UEUSPSAMatchT[6105:5c59] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x140f452c0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-25 00:22:46.824 A  UEUSPSAMatchT[6105:5c59] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-25 00:22:46.832 A  UEUSPSAMatchT[6105:5c0a] (LocationSupport) CL: Sending cached messages to daemon
+2026-12-25 00:22:46.832 Df UEUSPSAMatchT[6105:5c0a] [com.apple.LocationSupport:Connection] {"msg":"Sending cached messages to daemon", "event":activity}
+2026-12-25 00:22:46.832 Df UEUSPSAMatchT[6105:5c0a] [com.apple.xpc:connection] [0x140e69f40] activating connection: mach=true listener=false peer=false name=com.apple.locationd.registration
+2026-12-25 00:22:46.853 Df UEUSPSAMatchT[6105:5be5] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-25 00:22:46.862 Df UEUSPSAMatchT[6105:5be5] D/PermissionHelper: checkPermission: android.permission.CHANGE_WIFI_MULTICAST_STATE has granted
+2026-12-25 00:22:46.863 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@1c51b000
+2026-12-25 00:22:46.864 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Target SDK is 34.  This may cause issues if permissions are denied by the user.
+2026-12-25 00:22:46.865 Df UEUSPSAMatchT[6105:5be5] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-25 00:22:46.865 Df UEUSPSAMatchT[6105:5be5] D/PermissionHelper: checkPermission: android.permission.WRITE_EXTERNAL_STORAGE has granted
+2026-12-25 00:22:47.057 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] Using APK commandline
+2026-12-25 00:22:47.059 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] Parsing commandline: -project="../../../Shooter3D/Shooter3D.uproject"
+2026-12-25 00:22:47.068 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Vulkan version: 1.2.0
+2026-12-25 00:22:47.068 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Vulkan level: 1
+2026-12-25 00:22:47.068 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Found DepthBufferPreference = 0
+2026-12-25 00:22:47.068 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Found PropagateAlpha = 0
+2026-12-25 00:22:47.069 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Found bPackageDataInsideApk = 1
+2026-12-25 00:22:47.069 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Found bHasOBBFiles = 1
+2026-12-25 00:22:47.069 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Found bVerifyOBBOnStartUp = false
+2026-12-25 00:22:47.069 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] RoundedEdgeSafeZone set to None
+2026-12-25 00:22:47.069 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] PublicLogFiles set to false
+2026-12-25 00:22:47.069 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] AllowIMU set to false
+2026-12-25 00:22:47.074 Df UEUSPSAMatchT[6105:5c4c] droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+2026-12-25 00:22:47.080 Df UEUSPSAMatchT[6105:5c4c] W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+2026-12-25 00:22:47.093 Df UEUSPSAMatchT[6105:5c5d] D/UE: [GameActivity] --- memstats: 
+memstat: Used memory:  (updated): 100000
+memstat: VmSize:	 4194304 kB
+memstat: VmHWM:	  262144 kB
+memstat: VmRSS:	  262144 kB
+memstat: VmData:	 1048576 kB
+memstat: VmSwap:	       0 kB
+2026-12-25 00:22:47.099 Df UEUSPSAMatchT[6105:5c49] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-25 00:22:47.100 Df UEUSPSAMatchT[6105:5c49] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-25 00:22:47.102 Df UEUSPSAMatchT[6105:5c49] [com.apple.network:path] nw_path_libinfo_path_check [8297BDD1-89DC-4B36-8FE6-96D52271F694 Hostname#41e28cef:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-25 00:22:47.365 Df UEUSPSAMatchT[6105:5c41] perf: main thread busy 710 ms, at: Object.wait < Object.wait:69 < GameActivity.onCreateBody < GameActivity.onCreate < Activity.performCreate:89 < Droid$11.run:221 < Droid.guard < Droid.create:210 < Droid$10.run:204 < IosBackend.guard:137 < IosBackend$3.run:37 < RunnableAsObjCBlockMarshaler.invoked:6 < UIApplication.main < UIApplication.main:437 < Main.main
+2026-12-25 00:22:47.828 Df UEUSPSAMatchT[6105:5c49] V/UE: [NetworkChangedManager] Unable to connect to: https://example.com/
+2026-12-25 00:22:47.829 Df UEUSPSAMatchT[6105:5c49] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+2026-12-25 00:22:47.830 Df UEUSPSAMatchT[6105:5c49] [com.apple.network:path] nw_path_libinfo_path_check [92F6B3D2-17E0-46D1-A6DB-808C907F1BBD Hostname#56f178ee:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-25 00:22:47.872 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-25 00:22:47.872 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] $$$ configrules: run config rules
+2026-12-25 00:22:47.873 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-25 00:22:47.873 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] configrulesversion: no data
+2026-12-25 00:22:47.873 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] configrulesversion: no data
+2026-12-25 00:22:47.873 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] configrulesversion: no data
+2026-12-25 00:22:47.874 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] $$$ configrules: start parsing
+2026-12-25 00:22:47.877 Df UEUSPSAMatchT[6105:5c51] D/UE: [GameActivity] $$$ configrules: run completed
+2026-12-25 00:22:47.878 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] $$$ configrules: apply config rules
+2026-12-25 00:22:47.878 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] ro.hardware: apple
+2026-12-25 00:22:47.878 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Hardware: Apple
+2026-12-25 00:22:47.878 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Memory: -1 MB
+2026-12-25 00:22:47.878 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] UseAffinity: false
+2026-12-25 00:22:47.878 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] BigCoreMask: 0xffff
+2026-12-25 00:22:47.879 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] LittleCoreMask: 0x0
+2026-12-25 00:22:47.879 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] $$$ configrules: finish config rules
+2026-12-25 00:22:47.879 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] APK path: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/923D1A1B-8865-4A77-B4D6-3F24A6ED5A14/UEUSPSAMatchT.app/droid/base.apk
+2026-12-25 00:22:47.879 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] OBB in APK: true
+2026-12-25 00:22:47.879 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Android version is 14
+2026-12-25 00:22:47.880 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Android manufacturer is Apple
+2026-12-25 00:22:47.880 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Android model is iPhone
+2026-12-25 00:22:47.880 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Android build number is android-lite
+2026-12-25 00:22:47.880 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] OS language is set to en_US
+2026-12-25 00:22:47.880 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Product name is [not set]
+2026-12-25 00:22:47.880 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Debugger attached is false
+2026-12-25 00:22:47.894 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] === Setting initial thermal status to 0
+2026-12-25 00:22:47.894 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] ==============> GameActive.onCreate complete!
+2026-12-25 00:22:47.895 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] Creating console command broadcast listener
+2026-12-25 00:22:47.895 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] ==================================> Inside onStart function in GameActivity
+2026-12-25 00:22:47.895 Df UEUSPSAMatchT[6105:5be5] V/UE: [GameApp] App in foreground
+2026-12-25 00:22:47.895 Df UEUSPSAMatchT[6105:5be5] droid: resume com.epicgames.unreal.GameActivity
+2026-12-25 00:22:47.896 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-25 00:22:47.896 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_KeepScreenOn(false) - Enabled screen saver
+2026-12-25 00:22:47.896 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_DisableScreenCapture(false) - Enabled screen captures
+2026-12-25 00:22:47.896 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-25 00:22:47.896 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] ==============> Resuming main init
+2026-12-25 00:22:47.904 Df UEUSPSAMatchT[6105:5c49] [com.apple.network:path] nw_path_libinfo_path_check [3D4DD215-63C7-42DF-9F26-841116A74AB3 Hostname#8b213173:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-25 00:22:47.908 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] ==============> GameActive.onResume complete!
+2026-12-25 00:22:47.910 Df UEUSPSAMatchT[6105:5be5] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-25 00:22:47.911 Df UEUSPSAMatchT[6105:5be5] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-25 00:22:47.911 Df UEUSPSAMatchT[6105:5be5] perf: flat views 8, turned real: children 1, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-25 00:22:47.913 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-25 00:22:47.913 Df UEUSPSAMatchT[6105:5be5] perf: first frame 62586 ms after launch, 3857 ms after main()
+2026-12-25 00:22:47.913 Df UEUSPSAMatchT[6105:5be5] perf: stall 1258 ms = app code (taps, posts) 1253 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4 ms
+2026-12-25 00:22:47.914 Df UEUSPSAMatchT[6105:5be5] perf: 2 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 1258.2 ms, runtime work 695 us avg, 695 us max | so far 1 s drawing, 2 stalls, 2 over 50 ms, longest 1258.2 ms, work max 695 us
+2026-12-25 00:22:47.914 Df UEUSPSAMatchT[6105:5be5] droid-crash: onItemSelected: java.lang.IncompatibleClassChangeError: Class com.epicgames.unreal.GameActivity$3 does not implement the requested interface android.widget.Adapter
+	at android.widget.AbsSpinner$3.run(AbsSpinner.java:712)
+	at lab.droid.Droid.guard(Droid.java)
+	at android.widget.AbsSpinner.lab$report(AbsSpinner.java:4405)
+	at android.widget.AbsSpinner$2.run(AbsSpinner.java:47)
+	at lab.droid.Droid.guard(Droid.java)
+	at android.view.View$26.run(View.java:1030)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:137)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:37)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:6)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:0)
+2026-12-25 00:22:47.915 Df UEUSPSAMatchT[6105:5be5] D/UE: [GameActivity] === Thermal status changed to 0
+2026-12-25 00:22:47.924 Df UEUSPSAMatchT[6105:5c22] perf: warmed the main font in 737 ms (background, from main())
+2026-12-25 00:22:47.934 Df UEUSPSAMatchT[6105:5be5] perf: first text measure on the main thread 0 ms
+2026-12-25 00:22:47.973 Df UEUSPSAMatchT[6105:5c4c] droid-gms: Play services API 1 (com.google.android.gms.games.internal.connect.service.START): not available on iPhone, the app's call fails cleanly
+2026-12-25 00:22:48.000 Df UEUSPSAMatchT[6105:5be5] perf: stall 87 ms = app code (taps, posts) 1 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 75 ms (9 views), other 10 ms
+2026-12-25 00:22:48.028 Df UEUSPSAMatchT[6105:5be5] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-25 00:22:48.072 Df UEUSPSAMatchT[6105:5be5] droid: window focus -> android.app.Activity$1
+2026-12-25 00:22:48.072 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-25 00:22:48.077 Df UEUSPSAMatchT[6105:5c49] V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+2026-12-25 00:22:48.077 Df UEUSPSAMatchT[6105:5c49] V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+2026-12-25 00:22:48.084 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-25 00:22:48.084 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-25 00:22:48.086 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-25 00:22:48.087 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
+2026-12-25 00:22:48.129 Df UEUSPSAMatchT[6105:5be5] [com.apple.network:activity] <nw_activity 50:1 [19A0D339-C933-4322-B0FA-F77513B658F0] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 9703ms
+2026-12-25 00:22:48.130 Df UEUSPSAMatchT[6105:5be5] [com.apple.network:activity] <nw_activity 50:2 [FFF39E01-195C-4C2B-9A8C-F003E08A12FE] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 9703ms
+2026-12-25 00:22:48.130 Df UEUSPSAMatchT[6105:5be5] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [19A0D339-C933-4322-B0FA-F77513B658F0] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-25 00:22:48.130 Df UEUSPSAMatchT[6105:5be5] [com.apple.network:activity] Unset the global parent activity
+2026-12-25 00:22:48.130 Df UEUSPSAMatchT[6105:5be5] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-25 00:22:48.130 E  UEUSPSAMatchT[6105:5c0c] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-25 00:22:48.373 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] [JAVA] - SetDesiredViewSize width=1408 and height=720
+2026-12-25 00:22:48.863 Df UEUSPSAMatchT[6105:5c56] [com.apple.xpc:connection] [0x140e68780] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-25 00:22:48.897 Df UEUSPSAMatchT[6105:5c56] [com.apple.xpc:connection] [0x140e68a00] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-25 00:22:48.898 Df UEUSPSAMatchT[6105:5c56] [com.apple.xpc:connection] [0x140e683c0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-25 00:22:48.916 Df UEUSPSAMatchT[6105:5be5] perf: 7 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 87.4 ms, runtime work 6564 us avg, 43501 us max | so far 2 s drawing, 5 stalls, 3 over 50 ms, longest 1258.2 ms, work max 43501 us
+2026-12-25 00:22:49.315 Df UEUSPSAMatchT[6105:5be5] perf: text input warmed in 78 ms
+2026-12-25 00:22:49.315 Df UEUSPSAMatchT[6105:5be5] perf: stall 84 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 84 ms
+2026-12-25 00:22:49.771 Df UEUSPSAMatchT[6105:5cad] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+2026-12-25 00:22:49.870 Df UEUSPSAMatchT[6105:5cad] V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+2026-12-25 00:22:49.871 Df UEUSPSAMatchT[6105:5cad] V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+2026-12-25 00:22:49.926 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameControllerManager] scanDevices stage 1, listDeviceId size: 0
+2026-12-25 00:22:49.926 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameControllerManager] scanDevices stage 2, listDeviceId size: 0
+2026-12-25 00:22:50.040 Df UEUSPSAMatchT[6105:5c7a] perf: warmed 37 view classes in 61 ms (background)
+2026-12-25 00:22:50.474 E  UEUSPSAMatchT[6105:5c56] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-25 00:22:50.474 Df UEUSPSAMatchT[6105:5c56] (libCoreFSCache.dylib) Invalidating cache
+2026-12-25 00:22:50.474 Df UEUSPSAMatchT[6105:5c56] [com.apple.xpc:connection] [0x140e69900] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-25 00:22:50.543 Df UEUSPSAMatchT[6105:5c56] [com.apple.xpc:connection] [0x140e6b480] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-25 00:22:50.543 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:22:53.474 Df UEUSPSAMatchT[6105:5d3f] D/ProfileInstaller: Installing profile for com.vagabondtours.shooter3d
+2026-12-25 00:22:53.711 Df UEUSPSAMatchT[6105:5c22] perf: warmed fallback fonts in 2735 ms (background), each ms: 1154 178 11 29 515 19 0 122 20 96 1 2 5 2 1 2 111 0
+2026-12-25 00:22:54.666 E  UEUSPSAMatchT[6105:5c56] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:50:1788: warning: unused function 'decompressDXTnBlock' [-Wunused-function]
+static bool isBC1Format(VkFormat format) { return format == VK_FORMAT_BC1_RGB_UNORM_BLOCK || format == VK_FORMAT_BC1_RGB_SRGB_BLOCK || format == VK_FORMAT_BC1_RGBA_UNORM_BLOCK || format == VK_FORMAT_BC1_RGBA_SRGB_BLOCK; } static bool isBC2Format(VkFormat format) { return format == VK_FORMAT_BC2_UNORM_BLOCK || format == VK_FORMAT_BC2_SRGB_BLOCK; } static bool isBC3Format(VkFormat format) { return format == VK_FORMAT_BC3_UNORM_BLOCK || format == VK_FORMAT_BC3_SRGB_BLOCK; } static bool isSRGBFormat(VkFormat format) { return format == VK_FORMAT_BC1_RGB_SRGB_BLOCK || format == VK_FORMAT_BC1_RGBA_SRGB_BLOCK || format == VK_FORMAT_BC2_SRGB_BLOCK || format == VK_FORMAT_BC3_SRGB_BLOCK; } static void buildDXTnColourTable(uint16_t colour0, uint16_t colour1, thread float3* pColourTable, VkFormat format) { pColourTable[0] = unpack_unorm565_to_float(colour0); pColourTable[1] = unpack_unorm565_to<…>
+2026-12-25 00:22:55.546 Df UEUSPSAMatchT[6105:5d99] [com.apple.xpc:connection] [0x140e6b700] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-25 00:22:55.689 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] ==============> GetDeviceOrientation new orientation : 3
+2026-12-25 00:22:55.710 E  UEUSPSAMatchT[6105:5c09] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-25 00:22:55.730 Df UEUSPSAMatchT[6105:5c09] (libCoreFSCache.dylib) Invalidating cache
+2026-12-25 00:22:55.731 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:22:57.032 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:22:57.328 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:22:58.467 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+2026-12-25 00:22:58.477 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] [JAVA] audiomanager.optimalSampleRate = 48000
+2026-12-25 00:22:58.478 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+2026-12-25 00:22:58.518 Df UEUSPSAMatchT[6105:5c09] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-25 00:22:58.523 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.ueuspsamatcht: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-25 00:22:58.533 Df UEUSPSAMatchT[6105:5c56] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-25 00:22:58.544 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x140c8f390, from  2 ch,  48000 Hz, Int16, interleaved to  2 ch,  48000 Hz, Float32, deinterleaved
+2026-12-25 00:22:58.549 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:488   AudioQueueObject: aq@0x14324f200: New output; format  2 ch,  48000 Hz, Int16, interleaved (passthrough? no)
+2026-12-25 00:22:58.731 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:22:58.737 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:22:58.804 Df UEUSPSAMatchT[6105:5c09] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-25 00:22:58.812 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:22:58.814 E  UEUSPSAMatchT[6105:5c09] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x14329c220> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 00:22:58.991 Df UEUSPSAMatchT[6105:5c09] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-25 00:22:59.040 Df UEUSPSAMatchT[6105:5c09] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 110
+2026-12-25 00:22:59.052 Df UEUSPSAMatchT[6105:5c09] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:735   AQMEDevice (0x1430522d8) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-25 00:22:59.146 Df UEUSPSAMatchT[6105:5c09] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-25 00:22:59.147 Df UEUSPSAMatchT[6105:5c09] [com.apple.xpc:connection] [0x140e6b980] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-25 00:22:59.147 A  UEUSPSAMatchT[6105:5c09] (PlugInKit) continuous-discovery
+2026-12-25 00:22:59.147 Df UEUSPSAMatchT[6105:5c09] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b887ae0> created discovery driver
+2026-12-25 00:22:59.147 Df UEUSPSAMatchT[6105:5c09] [com.apple.PlugInKit:discovery] [d 966B2281-9F86-4521-8E2C-31074C40A92F] <PKHost:0x14332cec0> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-25 00:22:59.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.PlugInKit:discovery] [d 966B2281-9F86-4521-8E2C-31074C40A92F] <PKHost:0x14332cec0> Completed discovery. Final # of matches: 0
+2026-12-25 00:22:59.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b887ae0> delivering update to host (0 plugins)
+2026-12-25 00:22:59.159 A  UEUSPSAMatchT[6105:5bfd] (ExtensionFoundation) discovering extensions
+2026-12-25 00:22:59.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-25 00:22:59.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b887ae0> installing watchers for continuous discovery
+2026-12-25 00:22:59.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-25 00:22:59.159 Df UEUSPSAMatchT[6105:5bfd] [com.apple.xpc:connection] [0x140e6bc00] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-25 00:22:59.160 Df UEUSPSAMatchT[6105:5bfd] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-25 00:22:59.161 Df UEUSPSAMatchT[6105:5bfd] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-25 00:22:59.161 Df UEUSPSAMatchT[6105:5bfd] [com.apple.xpc:connection] [0x140e6bac0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-25 00:22:59.162 A  UEUSPSAMatchT[6105:5c09] (PlugInKit) continuous-discovery
+2026-12-25 00:22:59.162 Df UEUSPSAMatchT[6105:5c09] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b884d20> created discovery driver
+2026-12-25 00:22:59.162 Df UEUSPSAMatchT[6105:5c09] [com.apple.PlugInKit:discovery] [d 415B9C35-0011-46B8-B260-BDA2FED93FD3] <PKHost:0x14332cec0> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-25 00:22:59.163 Df UEUSPSAMatchT[6105:5c0a] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-25 00:22:59.165 Df UEUSPSAMatchT[6105:5bfd] [com.apple.PlugInKit:discovery] [d 415B9C35-0011-46B8-B260-BDA2FED93FD3] <PKHost:0x14332cec0> Completed discovery. Final # of matches: 0
+2026-12-25 00:22:59.165 Df UEUSPSAMatchT[6105:5e1e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b884d20> delivering update to host (0 plugins)
+2026-12-25 00:22:59.165 A  UEUSPSAMatchT[6105:5e1e] (ExtensionFoundation) discovering extensions
+2026-12-25 00:22:59.165 Df UEUSPSAMatchT[6105:5e1e] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-25 00:22:59.165 Df UEUSPSAMatchT[6105:5e1e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b884d20> installing watchers for continuous discovery
+2026-12-25 00:22:59.166 A  UEUSPSAMatchT[6105:5c09] (PlugInKit) continuous-discovery
+2026-12-25 00:22:59.166 Df UEUSPSAMatchT[6105:5c09] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b885aa0> created discovery driver
+2026-12-25 00:22:59.166 Df UEUSPSAMatchT[6105:5c09] [com.apple.PlugInKit:discovery] [d E7DB3430-0B03-4084-9A02-435548EDDE8A] <PKHost:0x14332cec0> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-25 00:22:59.170 Df UEUSPSAMatchT[6105:5c0a] [com.apple.PlugInKit:discovery] [d E7DB3430-0B03-4084-9A02-435548EDDE8A] <PKHost:0x14332cec0> Completed discovery. Final # of matches: 4
+2026-12-25 00:22:59.171 Df UEUSPSAMatchT[6105:5c0a] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b885aa0> delivering update to host (4 plugins)
+2026-12-25 00:22:59.171 A  UEUSPSAMatchT[6105:5c0a] (ExtensionFoundation) discovering extensions
+2026-12-25 00:22:59.174 Df UEUSPSAMatchT[6105:5c0a] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x157c1b560> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x157c1b640> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x157c1b720> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x157c1b800> {id = com.apple.texttospeech.SiriAUSP}
+)}
+2026-12-25 00:22:59.174 Df UEUSPSAMatchT[6105:5c0a] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11b885aa0> installing watchers for continuous discovery
+2026-12-25 00:22:59.184 Df UEUSPSAMatchT[6105:5c09] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-25 00:22:59.184 Df UEUSPSAMatchT[6105:5c09] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-25 00:22:59.185 Df UEUSPSAMatchT[6105:5c09] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x140c8f360, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-25 00:22:59.192 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x14324f200; ; [6105]; play> is NOT Now Playing eligible
+2026-12-25 00:22:59.193 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3224  CheckSpatialization: aq@0x14324f200 automatic spatialization check: spatialize=0
+2026-12-25 00:22:59.193 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3252  CheckSpatialization: aq@0x14324f200 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 1
+2026-12-25 00:22:59.193 Df UEUSPSAMatchT[6105:5e1e] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1461  Could not load preset file, invalid model/product name!
+2026-12-25 00:22:59.193 Df UEUSPSAMatchT[6105:5e1e] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3273  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-25 00:22:59.194 Df UEUSPSAMatchT[6105:5e1e] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x1432f24c0>; running count now 1
+2026-12-25 00:22:59.194 Df UEUSPSAMatchT[6105:5e1e] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2857  FetchAndLogFrameSize starting IO deviceID=110, frame size is 512
+2026-12-25 00:22:59.344 Df UEUSPSAMatchT[6105:5e1e] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2826  aqmeio@0x11b946418, device 110 (iOSSimulatorAudioDevice-6105-0), AudioDeviceStart (err 0)
+2026-12-25 00:22:59.363 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10030 SetLoudnessFromLM: -> aq@0x14324f200:
+2026-12-25 00:22:59.365 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10148 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-25 00:22:59.366 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10151 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-25 00:22:59.366 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10154 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-25 00:22:59.366 E  UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-25 00:22:59.366 E  UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-25 00:22:59.366 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2026-12-25 00:22:59.366 E  UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-25 00:22:59.367 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10157 SetLoudnessFromLM: is hardware supported? no
+2026-12-25 00:22:59.367 E  UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-25 00:22:59.367 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10167 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2026-12-25 00:22:59.369 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x11fb5c030, from  2 ch,  48000 Hz, Int16, interleaved to  2 ch,  48000 Hz, Float32, deinterleaved
+2026-12-25 00:22:59.370 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x14324f200; ; [6105]; play> is NOT Now Playing eligible
+2026-12-25 00:22:59.371 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5764  ApplyParameters: aq@0x14324f200 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2026-12-25 00:22:59.371 Df UEUSPSAMatchT[6105:5c56] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x14324f200; ; [6105]; play>; running count now 2
+2026-12-25 00:22:59.386 Df UEUSPSAMatchT[6105:5e01] [com.apple.coreaudio:default] AQSTL aq(0x14324f200) start time resolved to: 3592 ioTS st: 3592 ht: 412.010879
+2026-12-25 00:22:59.953 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:22:59.969 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:22:59.974 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.078 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.146 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.180 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.203 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.220 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.255 Df UEUSPSAMatchT[6105:5be5] perf: flat views 8, turned real: children 1, touches 1, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-25 00:23:00.257 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] Registering volume receiver
+2026-12-25 00:23:00.260 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] startVolumeReceiver: 10
+2026-12-25 00:23:00.263 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] Registering battery receiver
+2026-12-25 00:23:00.265 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] Registering headset receiver
+2026-12-25 00:23:00.265 Df UEUSPSAMatchT[6105:5c56] D/UE: [GameActivity] startHeadsetReceiver: 0
+2026-12-25 00:23:00.270 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.285 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.299 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.486 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.529 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.689 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.946 Df UEUSPSAMatchT[6105:5be5] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 719 us avg, 719 us max | so far 3 s drawing, 6 stalls, 4 over 50 ms, longest 1258.2 ms, work max 43501 us
+2026-12-25 00:23:00.974 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:00.980 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:01.820 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:01.825 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.357 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.357 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.394 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.730 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.731 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.752 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.811 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.853 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.859 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:02.865 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.015 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.016 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.123 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.126 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.127 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.239 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.241 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.471 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.482 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.483 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.485 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.498 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.767 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.767 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.789 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.879 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:03.879 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.018 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.024 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.421 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.423 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.725 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.726 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.735 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.746 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.747 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.748 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.758 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.928 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.932 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:04.938 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:06.352 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:06.358 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:06.392 Df UEUSPSAMatchT[6105:5c45] droid-thread: Thread-25 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:165)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.epicgames.unreal.GameControllerThread.run(Unknown Source)
+2026-12-25 00:23:06.393 Df UEUSPSAMatchT[6105:5c45] droid-thread: RHIThread RUNNABLE
+2026-12-25 00:23:06.393 Df UEUSPSAMatchT[6105:5c45] droid-thread: MemoryUsageThread TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:192)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-25 00:23:06.393 Df UEUSPSAMatchT[6105:5c45] droid-thread: Foreground Worker (Standby #0) RUNNABLE
+2026-12-25 00:23:06.415 Df UEUSPSAMatchT[6105:5c45] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:06.415 Df UEUSPSAMatchT[6105:5c45] droid-thread: RenderThread RUNNABLE
+2026-12-25 00:23:06.416 Df UEUSPSAMatchT[6105:5c45] droid-thread: IoDispatcher RUNNABLE
+2026-12-25 00:23:06.416 Df UEUSPSAMatchT[6105:5c45] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:213)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:06.417 Df UEUSPSAMatchT[6105:5c45] droid-thread: GameThread RUNNABLE
+2026-12-25 00:23:06.417 Df UEUSPSAMatchT[6105:5c45] droid-thread: Background Worker #0 RUNNABLE
+2026-12-25 00:23:06.417 Df UEUSPSAMatchT[6105:5c45] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:06.417 Df UEUSPSAMatchT[6105:5c45] droid-thread: GoogleApiHandler WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:165)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-25 00:23:06.418 Df UEUSPSAMatchT[6105:5c45] droid-thread: AudioMixerRenderThread(1) RUNNABLE
+2026-12-25 00:23:06.418 Df UEUSPSAMatchT[6105:5c45] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:06.418 Df UEUSPSAMatchT[6105:5c45] droid-thread: EventWorker RUNNABLE
+2026-12-25 00:23:06.418 Df UEUSPSAMatchT[6105:5c45] droid-thread: Background Worker (Standby #0) RUNNABLE
+2026-12-25 00:23:06.418 Df UEUSPSAMatchT[6105:5c45] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:2275)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:61808)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:06.418 Df UEUSPSAMatchT[6105:5c45] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:06.419 Df UEUSPSAMatchT[6105:5c45] droid-thread: PSOPrecompilePool #0 RUNNABLE
+2026-12-25 00:23:06.419 Df UEUSPSAMatchT[6105:5c45] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:0)
+2026-12-25 00:23:06.419 Df UEUSPSAMatchT[6105:5c45] droid-thread: Foreground Worker #0 RUNNABLE
+2026-12-25 00:23:06.829 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:06.833 A  UEUSPSAMatchT[6105:5c10] (Metal) Metal Compiling Shader
+2026-12-25 00:23:06.854 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:06.983 E  UEUSPSAMatchT[6105:5e03] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 00:23:07.003 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:07.099 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:07.147 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:07.812 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:07.855 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:07.863 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:07.947 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:07.982 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:08.583 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:08.588 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:08.604 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:08.611 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:08.697 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:09.130 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:09.134 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:09.521 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:09.526 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:09.995 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:10.013 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:10.309 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:10.312 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:10.713 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:10.714 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:10.927 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:11.050 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:11.052 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:11.053 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:11.495 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:11.496 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:11.919 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:11.923 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:12.506 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:12.508 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:13.372 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:13.374 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:13.542 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:13.556 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:13.585 A  UEUSPSAMatchT[6105:5c09] (Metal) Metal Compiling Shader
+2026-12-25 00:23:15.508 A  UEUSPSAMatchT[6105:5c0a] (Metal) Metal Compiling Shader
+2026-12-25 00:23:15.540 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:15.857 A  UEUSPSAMatchT[6105:5e52] (Metal) Metal Compiling Shader
+2026-12-25 00:23:15.886 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:15.890 A  UEUSPSAMatchT[6105:5bfd] (Metal) Metal Compiling Shader
+2026-12-25 00:23:16.225 Df UEUSPSAMatchT[6105:5be5] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-25 00:23:20.935 Df UEUSPSAMatchT[6105:5be5] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-25 00:23:36.433 Df UEUSPSAMatchT[6105:5c45] droid-thread: Thread-25 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:165)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.epicgames.unreal.GameControllerThread.run(Unknown Source)
+2026-12-25 00:23:36.433 Df UEUSPSAMatchT[6105:5c45] droid-thread: RHIThread RUNNABLE
+2026-12-25 00:23:36.433 Df UEUSPSAMatchT[6105:5c45] droid-thread: MemoryUsageThread TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:192)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-25 00:23:36.433 Df UEUSPSAMatchT[6105:5c45] droid-thread: Foreground Worker (Standby #0) RUNNABLE
+2026-12-25 00:23:36.434 Df UEUSPSAMatchT[6105:5c45] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:36.434 Df UEUSPSAMatchT[6105:5c45] droid-thread: RenderThread RUNNABLE
+2026-12-25 00:23:36.434 Df UEUSPSAMatchT[6105:5c45] droid-thread: IoDispatcher RUNNABLE
+2026-12-25 00:23:36.434 Df UEUSPSAMatchT[6105:5c45] droid-thread: PSOPrecompilePool #2 RUNNABLE
+2026-12-25 00:23:36.434 Df UEUSPSAMatchT[6105:5c45] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:213)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:36.435 Df UEUSPSAMatchT[6105:5c45] droid-thread: GameThread RUNNABLE
+2026-12-25 00:23:36.435 Df UEUSPSAMatchT[6105:5c45] droid-thread: Background Worker #0 RUNNABLE
+2026-12-25 00:23:36.435 Df UEUSPSAMatchT[6105:5c45] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:36.435 Df UEUSPSAMatchT[6105:5c45] droid-thread: GoogleApiHandler WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:165)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-25 00:23:36.435 Df UEUSPSAMatchT[6105:5c45] droid-thread: AudioMixerRenderThread(1) RUNNABLE
+2026-12-25 00:23:36.435 Df UEUSPSAMatchT[6105:5c45] droid-thread: BackgroundThreadPool #1 RUNNABLE
+2026-12-25 00:23:36.435 Df UEUSPSAMatchT[6105:5c45] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:36.436 Df UEUSPSAMatchT[6105:5c45] droid-thread: EventWorker RUNNABLE
+2026-12-25 00:23:36.436 Df UEUSPSAMatchT[6105:5c45] droid-thread: Background Worker (Standby #0) RUNNABLE
+2026-12-25 00:23:36.436 Df UEUSPSAMatchT[6105:5c45] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:2275)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:61808)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:36.436 Df UEUSPSAMatchT[6105:5c45] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-25 00:23:36.436 Df UEUSPSAMatchT[6105:5c45] droid-thread: PSOPrecompilePool #0 RUNNABLE
+2026-12-25 00:23:36.436 Df UEUSPSAMatchT[6105:5c45] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:0)
+2026-12-25 00:23:36.437 Df UEUSPSAMatchT[6105:5c45] droid-thread: Foreground Worker #0 RUNNABLE
+2026-12-25 00:23:36.437 Df UEUSPSAMatchT[6105:5c45] droid-thread: PSOPrecompilePool #1 RUNNABLE
+2026-12-25 00:23:36.437 Df UEUSPSAMatchT[6105:5c45] droid-thread: BackgroundThreadPool #0 RUNNABLE
+2026-12-25 00:24:02.309 E  UEUSPSAMatchT[6105:5e03] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 00:25:18.204 Df UEUSPSAMatchT[6105:5be5] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-25 00:25:18.273 E  UEUSPSAMatchT[6105:5e03] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 00:26:33.942 A  UEUSPSAMatchT[6105:5c0a] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-25 00:26:34.029 Df UEUSPSAMatchT[6105:5be5] perf: stall 360 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 360 ms
+2026-12-25 00:26:34.246 Df UEUSPSAMatchT[6105:5be5] perf: stall 220 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 220 ms
+2026-12-25 00:26:36.350 Df UEUSPSAMatchT[6105:5be5] perf: stall 121 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 121 ms
+2026-12-25 00:26:38.041 Df UEUSPSAMatchT[6105:5be5] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x157f96200; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-25 00:27:24.017 E  UEUSPSAMatchT[6105:5e03] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 00:27:47.532 E  UEUSPSAMatchT[6105:5e03] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 00:29:30.288 E  UEUSPSAMatchT[6105:5e03] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 00:31:33.685 E  UEUSPSAMatchT[6105:5e03] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-25 00:31:48.505 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:31:48.508 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-25 00:31:48.509 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-25 00:31:48.509 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ba64000>; contextId: 0xC5F93106
+2026-12-25 00:31:48.563 Df UEUSPSAMatchT[6105:5be5] perf: touch on android.widget.TextView, which has no touch handler
+2026-12-25 00:31:48.619 Df UEUSPSAMatchT[6105:5be5] perf: stall 173 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 20 ms (1 views), other 152 ms
+2026-12-25 00:31:48.622 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-25 00:31:48.622 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-25 00:31:48.623 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ba64000>; contextId: 0xC5F93106
+2026-12-25 00:31:48.639 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-25 00:31:48.641 Df UEUSPSAMatchT[6105:5be5] perf: tap to frame 16.4 ms (The app hit an error (onItemSelected):
+
+java.lang.IncompatibleClassChangeError: Class com.epicgames.unreal.GameActivity$3 does not implement the requested interface android.widget.Adapter
+	at android.widget.AbsSpinner$3.run(AbsSpinner.java:712)
+	at lab.droid.Droid.guard(Droid.java)
+	at android.widget.AbsSpinner.lab$report(AbsSpinner.java:4405)
+	at android.widget.AbsSpinner$2.run(AbsSpinner.java:47)
+	at lab.droid.Droid.guard(Droid.java)
+	at android.view.View$26.run(View.java:1030)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:137)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:37)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:6)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:0)
+
+
+Tap to dismiss.)
+2026-12-25 00:31:49.239 Df UEUSPSAMatchT[6105:5be5] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 173.5 ms, runtime work 4244 us avg, 4244 us max | so far 4 s drawing, 29 stalls, 10 over 50 ms, longest 1258.2 ms, work max 43501 us
+2026-12-25 00:32:13.617 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:32:13.619 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-25 00:32:13.619 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-25 00:32:13.619 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ba64000>; contextId: 0xC5F93106
+2026-12-25 00:32:13.626 Df UEUSPSAMatchT[6105:5be5] perf: touch on android.widget.FrameLayout, which took it
+2026-12-25 00:32:13.627 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-25 00:32:13.627 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-25 00:32:13.627 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ba64000>; contextId: 0xC5F93106
+2026-12-25 00:32:13.630 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-25 00:32:13.929 Df UEUSPSAMatchT[6105:5be5] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-25 00:32:29.190 Df UEUSPSAMatchT[6105:5be5] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.ueuspsamatcht-default
+2026-12-25 00:32:29.191 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-25 00:32:29.191 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-25 00:32:29.191 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ba64000>; contextId: 0xC5F93106
+2026-12-25 00:32:29.192 Df UEUSPSAMatchT[6105:5be5] perf: touch on android.widget.FrameLayout, which took it
+2026-12-25 00:32:29.274 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-25 00:32:34.215 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x157e56700; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-25 00:32:34.216 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-25 00:32:34.216 Df UEUSPSAMatchT[6105:5be5] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ba64000>; contextId: 0xC5F93106
+2026-12-25 00:32:34.517 Df UEUSPSAMatchT[6105:5be5] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-25 00:32:39.713 Df UEUSPSAMatchT[6105:5e1e] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
