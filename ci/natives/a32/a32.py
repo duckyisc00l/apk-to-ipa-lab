@@ -1,0 +1,926 @@
+"""a32: recompile 32-bit ARM Android libraries (armeabi-v7a .so: ARM and Thumb-2 code) into 64-bit ARM code, ahead
+of time, so 32-bit-only apps and games (most hobby Unity games built with Mono, Dec 25 count: 53 of 99) can run on an
+iPhone, which runs 64-bit code only and lets no app make code while it runs.
+
+How the guest (the 32-bit library) lives inside the host (the 64-bit app):
+  * Memory: one 4 GB window; a guest address is an offset into it. The host keeps the window's start in x28, and every
+    guest load or store is [x28, wN, uxtw]. Each library is placed at a fixed guest address chosen here, so its
+    relocations are applied once, now, and its whole image (code too: literal pools are read as data) is copied into
+    the window when the app starts.
+  * Registers: guest r0-r12 live in w0-w12, sp in w13, lr in w14; the flags are the host's own NZCV (ARM and AArch64
+    agree on N, Z, C and V for add, subtract and compare). x15-x17 and x19-x26 are scratch, x27 points to the thread's
+    context, x28 is the window. Guest VFP/NEON registers: q0-q15 = v0-v15 (d2n and d2n+1 are the two halves of vN).
+  * Code: every guest instruction found by following the code from its entry points (exported functions, init
+    arrays, code pointers in relocations, call and branch targets) becomes a few host instructions with a label.
+    Direct branches stay direct. A branch to an address only known while running (return, call through a pointer,
+    switch table) goes through a32_dispatch, which maps a guest address to its label (table built here, cached).
+  * Calls out (imports such as __aeabi_uidivmod or libc functions) are guest addresses in a reserved range at the
+    top of the window; the dispatcher sends them to host code.
+Output: one AArch64 assembly file (Linux ELF or Mach-O, same text), plus a report of what could not be translated.
+
+Usage: python3 -I a32.py OUT.s lib1.so [lib2.so ...]   (first library at guest address 0x01000000)
+"""
+import argparse, os, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from elf32 import Elf32, PF_X, PF_W, R_ARM, RNAME, STT_FUNC, STT_GNU_IFUNC  # noqa: E402
+from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_ARM  # noqa: E402
+from capstone import arm as A  # noqa: E402
+
+THUNK_BASE = 0xFFFE0000      # imports: THUNK_BASE + 16 * index
+EXIT_MARK = 0xFFFFFFF0       # the return address a32_call gives the guest: returning there leaves the guest
+LIB_BASE = 0x01000000
+REG = {**{"r%d" % i: "w%d" % i for i in range(13)}, "sb": "w9", "sl": "w10", "fp": "w11", "ip": "w12",
+       "r13": "w13", "sp": "w13", "r14": "w14", "lr": "w14"}
+CC = {A.ARM_CC_EQ: "eq", A.ARM_CC_NE: "ne", A.ARM_CC_HS: "hs", A.ARM_CC_LO: "lo", A.ARM_CC_MI: "mi",
+      A.ARM_CC_PL: "pl", A.ARM_CC_VS: "vs", A.ARM_CC_VC: "vc", A.ARM_CC_HI: "hi", A.ARM_CC_LS: "ls",
+      A.ARM_CC_GE: "ge", A.ARM_CC_LT: "lt", A.ARM_CC_GT: "gt", A.ARM_CC_LE: "le"}
+INV = {"eq": "ne", "ne": "eq", "hs": "lo", "lo": "hs", "mi": "pl", "pl": "mi", "vs": "vc", "vc": "vs",
+       "hi": "ls", "ls": "hi", "ge": "lt", "lt": "ge", "gt": "le", "le": "gt"}
+# imports the runtime answers itself, on the guest's own registers (ARM run-time ABI helpers)
+NATIVE_THUNKS = ["__aeabi_idiv", "__aeabi_uidiv", "__aeabi_idivmod", "__aeabi_uidivmod", "__aeabi_ldivmod",
+                 "__aeabi_uldivmod", "__aeabi_memcpy", "__aeabi_memcpy4", "__aeabi_memcpy8", "__aeabi_memset",
+                 "__aeabi_memset4", "__aeabi_memset8", "__aeabi_memclr", "__aeabi_memclr4", "__aeabi_memclr8",
+                 "__aeabi_memmove", "__aeabi_memmove4", "__aeabi_memmove8", "__aeabi_llsl", "__aeabi_llsr",
+                 "__aeabi_lasr"]
+
+
+class Unsupported(Exception):
+    pass
+
+
+def imm_to(reg, v):
+    """lines that put the 32-bit constant v into reg (a w register)"""
+    v &= 0xFFFFFFFF
+    lo, hi = v & 0xFFFF, v >> 16
+    if hi == 0:
+        return ["movz %s, #%d" % (reg, lo)]
+    if lo == 0:
+        return ["movz %s, #%d, lsl #16" % (reg, hi)]
+    if v == 0xFFFFFFFF:
+        return ["movn %s, #0" % reg]
+    if hi == 0xFFFF:
+        return ["movn %s, #%d" % (reg, (~v) & 0xFFFF)]
+    return ["movz %s, #%d" % (reg, lo), "movk %s, #%d, lsl #16" % (reg, hi)]
+
+
+class Lib:
+    def __init__(self, path, base):
+        self.path, self.name = path, os.path.basename(path)
+        self.elf = Elf32(open(path, "rb").read())
+        self.base = base
+        lo = min(s.vaddr for s in self.elf.segs)
+        hi = max(s.vaddr + s.memsz for s in self.elf.segs)
+        self.lo, self.hi = lo, hi
+        self.tag = "".join(c if c.isalnum() else "_" for c in self.name)
+
+    def g(self, va):
+        return self.base + va
+
+
+class Translator:
+    def __init__(self, libs):
+        self.libs = libs
+        self.report = []
+        self.imports = []          # symbol names, index = thunk number
+        self.import_ix = {}
+        self.insns = {}            # (lib, va) -> capstone insn
+        self.mode = {}             # (lib, va) -> "t" or "a"
+        self.out = []
+        self.cs_t = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+        self.cs_a = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        for c in (self.cs_t, self.cs_a):
+            c.detail = True
+        self.labels = set()
+        self.n_lbl = 0
+
+    # ---------- symbols and imports ----------
+    def lookup(self, name):
+        for lib in self.libs:
+            for s in lib.elf.syms:
+                if s.name == name and s.defined and s.bind in (1, 2):
+                    return lib, s
+        return None
+
+    def thunk(self, name):
+        if name not in self.import_ix:
+            self.import_ix[name] = len(self.imports)
+            self.imports.append(name)
+        return THUNK_BASE + 16 * self.import_ix[name]
+
+    def sym_addr(self, lib, idx):
+        s = lib.elf.syms[idx]
+        if s.defined:
+            return lib.g(s.value)
+        f = self.lookup(s.name)
+        if f:
+            return f[0].g(f[1].value)
+        return self.thunk(s.name)
+
+    # ---------- guest images (relocations applied) ----------
+    def image(self, lib):
+        e = lib.elf
+        img = bytearray(lib.hi - lib.lo)
+        for s in e.segs:
+            img[s.vaddr - lib.lo: s.vaddr - lib.lo + s.filesz] = e.data[s.off: s.off + s.filesz]
+        for off, typ, si in e.rels:
+            o = off - lib.lo
+            cur = struct.unpack_from("<I", img, o)[0]
+            if typ == R_ARM["RELATIVE"]:
+                v = cur + lib.base
+            elif typ in (R_ARM["GLOB_DAT"], R_ARM["JUMP_SLOT"]):
+                v = self.sym_addr(lib, si)
+            elif typ == R_ARM["ABS32"]:
+                v = self.sym_addr(lib, si) + cur
+            elif typ == R_ARM["NONE"]:
+                continue
+            else:
+                self.report.append("%s: relocation %s at %#x not handled" % (lib.name, RNAME.get(typ, typ), off))
+                continue
+            struct.pack_into("<I", img, o, v & 0xFFFFFFFF)
+        return img
+
+    # ---------- finding the code ----------
+    def entries(self, lib, img):
+        """(va, thumb?) of every place code may start, from what the library itself says"""
+        e, out = lib.elf, []
+        for s in e.syms:
+            if s.defined and s.type in (STT_FUNC, STT_GNU_IFUNC) and s.value:
+                out.append((s.value & ~1, bool(s.value & 1)))
+        # code pointers in the data: relocated words that point into executable segments
+        for off, typ, si in e.rels:
+            if typ in (R_ARM["RELATIVE"], R_ARM["ABS32"]):
+                v = struct.unpack_from("<I", img, off - lib.lo)[0] - lib.base
+                if e.is_exec(v & ~1):
+                    out.append((v & ~1, bool(v & 1)))
+        for v in e.init_array():
+            if v and e.is_exec(v & ~1):
+                out.append((v & ~1, bool(v & 1)))
+        return out
+
+    def decode(self, lib, va, thumb):
+        key = (lib, va)
+        if key in self.insns:
+            return self.insns[key]
+        try:
+            b = lib.elf.bytes_at(va, 4)
+        except ValueError:
+            return None
+        cs = self.cs_t if thumb else self.cs_a
+        i = next(cs.disasm(b, va, 1), None)
+        if i is None:
+            return None
+        self.insns[key] = i
+        self.mode[key] = "t" if thumb else "a"
+        if thumb and i.id == A.ARM_INS_IT:
+            # decoded one by one, capstone forgets the IT block: decode the block in one go, so each of the next
+            # 1-4 instructions gets its condition (and 16-bit forms inside it set no flags)
+            n = len(i.mnemonic.split()[0]) - 1
+            blk = list(cs.disasm(lib.elf.bytes_at(va, 2 + 4 * n), va, n + 1))
+            for j in blk[1:]:
+                self.insns[(lib, j.address)] = j
+                self.mode[(lib, j.address)] = "t"
+        return i
+
+    def explore(self, lib, starts):
+        work = list(starts)
+        seen = set()
+        while work:
+            va, thumb = work.pop()
+            while True:
+                if (va, thumb) in seen or not lib.elf.is_exec(va):
+                    break
+                seen.add((va, thumb))
+                i = self.decode(lib, va, thumb)
+                if i is None:
+                    self.report.append("%s: can't decode at %#x (%s)" % (lib.name, va, "thumb" if thumb else "arm"))
+                    break
+                nxt, ends = va + i.size, False
+                m = i.id
+                if m in (A.ARM_INS_B, A.ARM_INS_CBZ, A.ARM_INS_CBNZ, A.ARM_INS_BL, A.ARM_INS_BLX):
+                    t = self.target(i)
+                    if t is not None:
+                        tthumb = thumb if m != A.ARM_INS_BLX else not thumb
+                        if m == A.ARM_INS_BLX and i.operands[0].type == A.ARM_OP_REG:
+                            tthumb = None
+                        if tthumb is not None:
+                            work.append((t & ~1, tthumb))
+                    if m == A.ARM_INS_B and i.cc == A.ARM_CC_AL:
+                        ends = True
+                elif m in (A.ARM_INS_TBB, A.ARM_INS_TBH):
+                    for t in self.table_targets(lib, i):
+                        work.append((t, True))
+                    ends = True
+                elif self.is_indirect_jump(i) and i.cc == A.ARM_CC_AL and not self.in_it(lib, va):
+                    ends = True
+                elif m in (A.ARM_INS_IT,):
+                    pass
+                for t in self.code_consts(lib, i, thumb):
+                    work.append(t)
+                if ends:
+                    break
+                va = nxt
+
+    def in_it(self, lib, va):
+        return False   # IT blocks: the last instruction of an IT block may be a conditional return; cc says so
+
+    def code_consts(self, lib, i, thumb):
+        """addresses of code the instruction computes (adr, add rX, pc; ldr of a literal that points into code)"""
+        out = []
+        pc = (i.address + 4) & ~3 if thumb else i.address + 8
+        if i.id == A.ARM_INS_ADR and len(i.operands) == 2 and i.operands[1].type == A.ARM_OP_IMM:
+            v = pc + i.operands[1].imm
+            if lib.elf.is_exec(v & ~1):
+                out.append((v & ~1, bool(v & 1) if not thumb else True))
+        return out
+
+    def target(self, i):
+        for o in i.operands:
+            if o.type == A.ARM_OP_IMM:
+                return o.imm & 0xFFFFFFFF
+        return None
+
+    def is_indirect_jump(self, i):
+        m = i.id
+        if m in (A.ARM_INS_BX, A.ARM_INS_BXJ):
+            return True
+        if m in (A.ARM_INS_POP, A.ARM_INS_LDM, A.ARM_INS_LDMDB, A.ARM_INS_LDMIB, A.ARM_INS_LDMDA):
+            return any(o.type == A.ARM_OP_REG and o.reg == A.ARM_REG_PC for o in i.operands)
+        if m in (A.ARM_INS_LDR, A.ARM_INS_MOV, A.ARM_INS_ADD, A.ARM_INS_SUB) and i.operands and \
+                i.operands[0].type == A.ARM_OP_REG and i.operands[0].reg == A.ARM_REG_PC:
+            return True
+        return False
+
+    def table_targets(self, lib, i):
+        """targets of a tbb/tbh switch: the entry count comes from the bounds check just before it (cmp rI, #N)"""
+        mem = i.operands[0].mem
+        if mem.base != A.ARM_REG_PC:
+            self.report.append("%s: switch table at %#x not based on pc" % (lib.name, i.address))
+            return []
+        n = None
+        for back in range(2, 24, 2):
+            j = self.insns.get((lib, i.address - back))
+            if j is None:
+                try:
+                    j = next(self.cs_t.disasm(lib.elf.bytes_at(i.address - back, 4), i.address - back, 1), None)
+                except ValueError:
+                    j = None
+            if j and j.id == A.ARM_INS_CMP and len(j.operands) == 2 and j.operands[0].type == A.ARM_OP_REG and \
+                    j.operands[0].reg == mem.index and j.operands[1].type == A.ARM_OP_IMM:
+                n = j.operands[1].imm + 1
+                break
+        base = i.address + 4
+        size = 1 if i.id == A.ARM_INS_TBB else 2
+        if n is None:
+            n = 0   # read until the table runs into the first target
+            first = None
+            while n < 1024:
+                e = lib.elf.bytes_at(base + n * size, size)
+                t = base + 2 * (e[0] if size == 1 else struct.unpack("<H", e)[0])
+                first = t if first is None else min(first, t)
+                n += 1
+                if base + n * size >= first:
+                    break
+            self.report.append("%s: switch at %#x: no bounds check found, read %d entries" % (lib.name, i.address, n))
+        self.switch_n[(lib, i.address)] = n
+        out = []
+        for k in range(n):
+            e = lib.elf.bytes_at(base + k * size, size)
+            out.append(base + 2 * (e[0] if size == 1 else struct.unpack("<H", e)[0]))
+        return out
+
+    # ---------- translation of one instruction ----------
+    def lbl(self, lib, va):
+        return "La32_%s_%x" % (lib.tag, va)
+
+    def fresh(self):
+        self.n_lbl += 1
+        return "La32_t%d" % self.n_lbl
+
+    def pcval(self, lib, i):
+        thumb = self.mode[(lib, i.address)] == "t"
+        return lib.g(i.address + (4 if thumb else 8))
+
+    def rd(self, lib, i, o, scratch="w17"):
+        """(lines, host register) giving the value of a guest register operand (pc reads give a constant)"""
+        if o.reg == A.ARM_REG_PC:
+            return imm_to(scratch, self.pcval(lib, i)), scratch
+        n = i.reg_name(o.reg)
+        if n not in REG:
+            raise Unsupported("register " + n)
+        return [], REG[n]
+
+    def wr(self, i, o):
+        n = i.reg_name(o.reg)
+        if o.reg == A.ARM_REG_PC:
+            return "pc"
+        if n not in REG:
+            raise Unsupported("register " + n)
+        return REG[n]
+
+    def shifted(self, lib, i, o, scratch):
+        """(lines, operand text) for an operand register with its shift: 'w3' or 'w3, lsl #2' or a computed scratch"""
+        lines, r = self.rd(lib, i, o, scratch)
+        st, sv = o.shift.type, o.shift.value
+        if st == A.ARM_SFT_INVALID or (st == A.ARM_SFT_LSL and sv == 0):
+            return lines, r
+        if st in (A.ARM_SFT_LSL, A.ARM_SFT_LSR, A.ARM_SFT_ASR):
+            nm = {A.ARM_SFT_LSL: "lsl", A.ARM_SFT_LSR: "lsr", A.ARM_SFT_ASR: "asr"}[st]
+            if sv == 32:   # ARM lsr #32 = 0, asr #32 = all sign bits
+                if st == A.ARM_SFT_LSR:
+                    return lines, "wzr"
+                return lines + ["asr %s, %s, #31" % (scratch, r)], scratch
+            return lines, "%s, %s #%d" % (r, nm, sv)
+        if st == A.ARM_SFT_ROR:
+            return lines + ["ror %s, %s, #%d" % (scratch, r, sv)], scratch
+        if st == A.ARM_SFT_RRX:   # (C << 31) | (r >> 1): C from the flags
+            return lines + ["cset w15, hs", "extr %s, w15, %s, #1" % (scratch, r)], scratch
+        if st in (A.ARM_SFT_LSL_REG, A.ARM_SFT_LSR_REG, A.ARM_SFT_ASR_REG, A.ARM_SFT_ROR_REG):
+            amt = REG[i.reg_name(sv)]
+            return lines + self.regshift(st, r, amt, scratch), scratch
+        raise Unsupported("shift %d" % st)
+
+    def regshift(self, st, r, amt, dst):
+        """shift r by register amt with ARM's rules (bottom byte; 32 or more empties it), without touching flags"""
+        if st in (A.ARM_SFT_ROR_REG, A.ARM_SFT_ROR):
+            return ["ror %s, %s, %s" % (dst, r, amt)]
+        L = ["and w15, %s, #0xff" % amt]
+        if st in (A.ARM_SFT_LSL_REG, A.ARM_SFT_LSR_REG):
+            L += ["lsr w16, w15, #6", "neg w16, w16", "asr w16, w16, #31",       # all ones when amount >= 64
+                  "mov %s, %s" % ("w26", r)]
+            op = "lsl" if st == A.ARM_SFT_LSL_REG else "lsr"
+            L += ["%s x26, x26, x15" % op, "bic %s, w26, w16" % dst]
+            return L
+        # asr: amounts of 64 or more become 63 (all sign bits)
+        L += ["lsr w16, w15, #6", "neg w16, w16", "asr w16, w16, #31", "and w16, w16, #63", "orr w15, w15, w16",
+              "and w15, w15, #63", "sxtw x26, %s" % r, "asr x26, x26, x15", "mov %s, w26" % dst]
+        return L
+
+    def operand2(self, lib, i, o, scratch="w17"):
+        """(lines, text) for a flexible second operand: register (shifted) or immediate"""
+        if o.type == A.ARM_OP_REG:
+            return self.shifted(lib, i, o, scratch)
+        if o.type == A.ARM_OP_IMM:
+            return imm_to(scratch, o.imm), scratch
+        raise Unsupported("operand type %d" % o.type)
+
+    def nz_flags(self, res, carry=None):
+        """set N and Z from res, C from carry ('keep', 'set', 'clear', or a w register holding 0/1), V kept"""
+        L = ["mrs x22, nzcv", "cmp %s, #0" % res, "mrs x23, nzcv", "and x23, x23, #0xc0000000"]
+        if carry in (None, "keep"):
+            L += ["and x22, x22, #0x30000000"]
+        elif carry == "set":
+            L += ["and x22, x22, #0x10000000", "orr x22, x22, #0x20000000"]
+        elif carry == "clear":
+            L += ["and x22, x22, #0x10000000"]
+        else:
+            L += ["and x22, x22, #0x10000000", "bfi x22, %s, #29, #1" % carry.replace("w", "x")]
+        return L + ["orr x22, x22, x23", "msr nzcv, x22"]
+
+    def shifter_carry(self, lib, i, o):
+        """(lines, carry) for a logical S instruction: where C comes from (the shifter, or kept)"""
+        if o.type == A.ARM_OP_IMM:
+            v = o.imm & 0xFFFFFFFF
+            b = v & 0xFF
+            rotated = v > 0xFF and v not in (b * 0x00010001, b * 0x01000100 >> 0, b * 0x01010101) \
+                and not (v == ((v >> 8) & 0xFF) * 0x01000100) and not (v == (v & 0xFF) * 0x00010001)
+            if rotated:
+                return [], "set" if v >> 31 else "clear"
+            return [], "keep"
+        st, sv = o.shift.type, o.shift.value
+        if st == A.ARM_SFT_INVALID or (st == A.ARM_SFT_LSL and sv == 0):
+            return [], "keep"
+        lines, r = self.rd(lib, i, o, "w17")
+        if st == A.ARM_SFT_LSL:
+            return lines + ["ubfx w24, %s, #%d, #1" % (r, 32 - sv)], "w24"
+        if st in (A.ARM_SFT_LSR, A.ARM_SFT_ASR, A.ARM_SFT_ROR):
+            return lines + ["ubfx w24, %s, #%d, #1" % (r, (sv - 1) & 31)], "w24"
+        if st == A.ARM_SFT_RRX:
+            return lines + ["and w24, %s, #1" % r], "w24"
+        raise Unsupported("flag-setting shift by register in a logical instruction")
+
+    def addr(self, lib, i, mem, post_imm=None):
+        """(lines, address register, writeback lines) for a memory operand"""
+        L = []
+        if mem.base == A.ARM_REG_PC:
+            thumb = self.mode[(lib, i.address)] == "t"
+            pc = (i.address + 4) & ~3 if thumb else i.address + 8
+            if mem.index:
+                raise Unsupported("pc-relative register offset")
+            return imm_to("w16", lib.g(pc + mem.disp)), "w16", []
+        base = REG[i.reg_name(mem.base)]
+        if post_imm is not None:   # post-indexed: access at base, then base += offset
+            if isinstance(post_imm, str):
+                wb = ["%s %s, %s, %s" % ("add", base, base, post_imm)]
+            else:
+                wb = ["add %s, %s, #%d" % (base, base, post_imm) if post_imm >= 0 else
+                      "sub %s, %s, #%d" % (base, base, -post_imm)]
+            return [], base, wb
+        if mem.index:
+            idx = REG[i.reg_name(mem.index)]
+            st, sv = mem.lshift if hasattr(mem, "lshift") else 0, 0
+            sh = ""
+            if i.operands[-1].shift.type == A.ARM_SFT_LSL and i.operands[-1].shift.value:
+                sh = ", lsl #%d" % i.operands[-1].shift.value
+            elif i.operands[-1].shift.type not in (A.ARM_SFT_INVALID, A.ARM_SFT_LSL):
+                raise Unsupported("memory index shift %d" % i.operands[-1].shift.type)
+            op = "sub" if i.operands[-1].subtracted else "add"
+            L.append("%s w16, %s, %s%s" % (op, base, idx, sh))
+            r = "w16"
+        elif mem.disp:
+            d = mem.disp
+            if i.operands[-1].subtracted:
+                d = -abs(d)
+            if -4095 <= d <= 4095:
+                L.append("add w16, %s, #%d" % (base, d) if d >= 0 else "sub w16, %s, #%d" % (base, -d))
+            else:
+                L += imm_to("w16", d) + ["add w16, %s, w16" % base]
+            r = "w16"
+        else:
+            r = base
+        wb = ["mov %s, w16" % base] if i.writeback and r == "w16" else []
+        return L, r, wb
+
+    def tr(self, lib, i):
+        """host lines for one guest instruction (without its label), or raises Unsupported"""
+        m, ops = i.id, i.operands
+        cc = CC.get(i.cc)
+        nxt = lib.g(i.address + i.size)
+        thumb = self.mode[(lib, i.address)] == "t"
+        L = []
+
+        def dispatch(src):
+            return (["mov w16, %s" % src] if src != "w16" else []) + ["b a32_dispatch"]
+
+        # ---- branches ----
+        if m == A.ARM_INS_B:
+            t = self.target(i)
+            if cc:
+                return ["b.%s %s" % (cc, self.lbl(lib, t))]
+            return ["b %s" % self.lbl(lib, t)]
+        if m in (A.ARM_INS_CBZ, A.ARM_INS_CBNZ):
+            r = REG[i.reg_name(ops[0].reg)]
+            return ["%s %s, %s" % ("cbz" if m == A.ARM_INS_CBZ else "cbnz", r, self.lbl(lib, self.target(i)))]
+        if m in (A.ARM_INS_BL, A.ARM_INS_BLX) and ops[0].type == A.ARM_OP_IMM:
+            t = self.target(i)
+            return self.cond(cc, imm_to("w14", nxt | (1 if thumb else 0)) + ["b %s" % self.lbl(lib, t & ~1)])
+        if m in (A.ARM_INS_BX, A.ARM_INS_BLX):
+            r = REG.get(i.reg_name(ops[0].reg))
+            if r is None:
+                raise Unsupported("bx " + i.reg_name(ops[0].reg))
+            body = ["mov w16, %s" % r]
+            if m == A.ARM_INS_BLX:
+                body += imm_to("w14", nxt | (1 if thumb else 0))
+            return self.cond(cc, body + ["b a32_dispatch"])
+        if m in (A.ARM_INS_TBB, A.ARM_INS_TBH):
+            mem = ops[0].mem
+            idx = REG[i.reg_name(mem.index)]
+            base = lib.g(i.address + 4)
+            n = self.switch_n.get((lib, i.address), 0)
+            L = imm_to("w17", base)
+            if m == A.ARM_INS_TBB:
+                L += ["add w16, w17, %s" % idx, "ldrb w16, [x28, w16, uxtw]"]
+            else:
+                L += ["add w16, w17, %s, lsl #1" % idx, "ldrh w16, [x28, w16, uxtw]"]
+            L += ["add w16, w17, w16, lsl #1", "b a32_dispatch"]
+            return self.cond(cc, L)
+        if m == A.ARM_INS_IT:
+            return []
+        if m in (A.ARM_INS_NOP, A.ARM_INS_YIELD, A.ARM_INS_PLD, A.ARM_INS_PLDW, A.ARM_INS_PLI, A.ARM_INS_HINT):
+            return []
+        if m in (A.ARM_INS_DMB, A.ARM_INS_DSB):
+            return ["dmb ish"]
+        if m == A.ARM_INS_ISB:
+            return ["isb"]
+        if m in (A.ARM_INS_UDF, A.ARM_INS_TRAP, A.ARM_INS_BKPT):
+            return self.cond(cc, imm_to("w16", lib.g(i.address)) + ["b a32_trap"])
+
+        # ---- loads and stores ----
+        if m in (A.ARM_INS_LDR, A.ARM_INS_LDRB, A.ARM_INS_LDRH, A.ARM_INS_LDRSB, A.ARM_INS_LDRSH,
+                 A.ARM_INS_STR, A.ARM_INS_STRB, A.ARM_INS_STRH, A.ARM_INS_LDRT, A.ARM_INS_STRT,
+                 A.ARM_INS_LDRBT, A.ARM_INS_STRBT, A.ARM_INS_LDRHT, A.ARM_INS_STRHT):
+            post = None
+            memop = ops[1]
+            if getattr(i, "post_index", False) and len(ops) > 2:
+                po = ops[2]
+                if po.type == A.ARM_OP_IMM:
+                    post = po.imm
+                else:
+                    pl, pt = self.shifted(lib, i, po, "w25")
+                    if pl:
+                        raise Unsupported("post-index shifted register")
+                    post = ("-" if po.subtracted else "") + pt
+                    if po.subtracted:
+                        raise Unsupported("post-index subtracted register")
+            elif getattr(i, "post_index", False):
+                post = 0
+            al, ar, wb = self.addr(lib, i, memop.mem, post)
+            host = {A.ARM_INS_LDR: "ldr", A.ARM_INS_LDRB: "ldrb", A.ARM_INS_LDRH: "ldrh", A.ARM_INS_LDRSB: "ldrsb",
+                    A.ARM_INS_LDRSH: "ldrsh", A.ARM_INS_STR: "str", A.ARM_INS_STRB: "strb", A.ARM_INS_STRH: "strh",
+                    A.ARM_INS_LDRT: "ldr", A.ARM_INS_STRT: "str", A.ARM_INS_LDRBT: "ldrb", A.ARM_INS_STRBT: "strb",
+                    A.ARM_INS_LDRHT: "ldrh", A.ARM_INS_STRHT: "strh"}[m]
+            if host.startswith("ldr"):
+                if ops[0].reg == A.ARM_REG_PC:
+                    body = al + ["ldr w16, [x28, %s, uxtw]" % ar] + [x.replace("w16", "w15") for x in wb]
+                    if wb and ar == "w16":
+                        body = al + ["mov w15, w16", "ldr w16, [x28, w15, uxtw]"] + \
+                            ["mov %s, w15" % x.split()[1].rstrip(",") for x in wb]
+                    return self.cond(cc, body + ["b a32_dispatch"])
+                rt = self.wr(i, ops[0])
+                body = al + ["%s %s, [x28, %s, uxtw]" % (host, rt, ar)] + wb
+            else:
+                sl, rt = self.rd(lib, i, ops[0], "w15")
+                body = al + sl + ["%s %s, [x28, %s, uxtw]" % (host, rt, ar)] + wb
+            return self.cond(cc, body)
+        if m in (A.ARM_INS_LDRD, A.ARM_INS_STRD):
+            post = None
+            if getattr(i, "post_index", False) and len(ops) > 3:
+                if ops[3].type != A.ARM_OP_IMM:
+                    raise Unsupported("ldrd/strd post-index register")
+                post = ops[3].imm
+            al, ar, wb = self.addr(lib, i, ops[2].mem, post)
+            r1, r2 = self.wr(i, ops[0]), self.wr(i, ops[1])
+            op = "ldp" if m == A.ARM_INS_LDRD else "stp"
+            return self.cond(cc, al + ["add x17, x28, %s, uxtw" % ar, "%s %s, %s, [x17]" % (op, r1, r2)] + wb)
+        if m in (A.ARM_INS_LDREX, A.ARM_INS_LDREXB, A.ARM_INS_LDREXH, A.ARM_INS_STREX, A.ARM_INS_STREXB,
+                 A.ARM_INS_STREXH, A.ARM_INS_LDREXD, A.ARM_INS_STREXD):
+            memop = ops[-1].mem
+            base = REG[i.reg_name(memop.base)]
+            L = ["add x17, x28, %s, uxtw" % base] if not memop.disp else \
+                ["add w16, %s, #%d" % (base, memop.disp), "add x17, x28, w16, uxtw"]
+            sfx = {A.ARM_INS_LDREXB: "b", A.ARM_INS_STREXB: "b", A.ARM_INS_LDREXH: "h", A.ARM_INS_STREXH: "h"}.get(m, "")
+            if m in (A.ARM_INS_LDREX, A.ARM_INS_LDREXB, A.ARM_INS_LDREXH):
+                L.append("ldxr%s %s, [x17]" % (sfx, self.wr(i, ops[0])))
+            elif m == A.ARM_INS_LDREXD:
+                L.append("ldxp %s, %s, [x17]" % (self.wr(i, ops[0]), self.wr(i, ops[1])))
+            elif m == A.ARM_INS_STREXD:
+                L.append("stxp w15, %s, %s, [x17]" % (self.wr(i, ops[1]), self.wr(i, ops[2])))
+                L.append("mov %s, w15" % self.wr(i, ops[0]))
+            else:
+                L.append("stxr%s w15, %s, [x17]" % (sfx, self.wr(i, ops[1])))
+                L.append("mov %s, w15" % self.wr(i, ops[0]))
+            return self.cond(cc, L)
+        if m == A.ARM_INS_CLREX:
+            return ["clrex"]
+        if m in (A.ARM_INS_PUSH, A.ARM_INS_POP, A.ARM_INS_LDM, A.ARM_INS_STM, A.ARM_INS_LDMDB, A.ARM_INS_STMDB,
+                 A.ARM_INS_LDMIB, A.ARM_INS_STMIB, A.ARM_INS_LDMDA, A.ARM_INS_STMDA):
+            return self.cond(cc, self.multi(lib, i))
+
+        # ---- data processing ----
+        return self.cond(cc, self.alu(lib, i))
+
+    def cond(self, cc, body):
+        if not cc or not body:
+            return body
+        skip = self.fresh()
+        return ["b.%s %s" % (INV[cc], skip)] + body + [skip + ":"]
+
+    def multi(self, lib, i):
+        m, ops = i.id, i.operands
+        if m in (A.ARM_INS_PUSH, A.ARM_INS_POP):
+            base, regs, wb = "w13", [o.reg for o in ops], True
+            kind = "db" if m == A.ARM_INS_PUSH else "ia"
+            load = m == A.ARM_INS_POP
+        else:
+            base = REG[i.reg_name(ops[0].reg)]
+            regs, wb = [o.reg for o in ops[1:]], i.writeback
+            kind = {A.ARM_INS_LDM: "ia", A.ARM_INS_STM: "ia", A.ARM_INS_LDMDB: "db", A.ARM_INS_STMDB: "db",
+                    A.ARM_INS_LDMIB: "ib", A.ARM_INS_STMIB: "ib", A.ARM_INS_LDMDA: "da", A.ARM_INS_STMDA: "da"}[m]
+            load = m in (A.ARM_INS_LDM, A.ARM_INS_LDMDB, A.ARM_INS_LDMIB, A.ARM_INS_LDMDA)
+        n = len(regs)
+        start = {"ia": 0, "ib": 4, "db": -4 * n, "da": -4 * n + 4}[kind]
+        L = []
+        if start >= 0:
+            L.append("add w15, %s, #%d" % (base, start))
+        else:
+            L.append("sub w15, %s, #%d" % (base, -start))
+        L.append("add x17, x28, w15, uxtw")
+        names = []
+        for r in regs:
+            if r == A.ARM_REG_PC:
+                if not load:
+                    raise Unsupported("store of pc")
+                names.append("w16")
+            else:
+                names.append(REG[i.reg_name(r)])
+        k = 0
+        while k < n:
+            if k + 1 < n and names[k] != names[k + 1]:
+                L.append("%s %s, %s, [x17, #%d]" % ("ldp" if load else "stp", names[k], names[k + 1], 4 * k))
+                k += 2
+            else:
+                L.append("%s %s, [x17, #%d]" % ("ldr" if load else "str", names[k], 4 * k))
+                k += 1
+        if wb and not (load and base in names):
+            if kind in ("ia", "ib"):
+                L.append("add %s, %s, #%d" % (base, base, 4 * n))
+            else:
+                L.append("sub %s, %s, #%d" % (base, base, 4 * n))
+        if "w16" in names:
+            L.append("b a32_dispatch")
+        return L
+
+    def alu(self, lib, i):
+        m, ops = i.id, i.operands
+        S = i.update_flags
+        L = []
+        name = i.mnemonic.split(".")[0]
+
+        def dst():
+            return self.wr(i, ops[0])
+
+        def finish(res_lines, d):
+            """d may be 'pc': the result is a branch target"""
+            if d == "pc":
+                return [x.replace("{D}", "w16") for x in res_lines] + ["b a32_dispatch"]
+            return [x.replace("{D}", d) for x in res_lines]
+
+        # moves
+        if m in (A.ARM_INS_MOV, A.ARM_INS_MVN) and len(ops) == 2:
+            d = dst()
+            l2, src = self.operand2(lib, i, ops[1])
+            op = "mov" if m == A.ARM_INS_MOV else "mvn"
+            body = l2 + (["%s {D}, %s" % (op, src)] if op == "mvn" or src != "{D}" else [])
+            if op == "mov" and "," in src:   # shifted register: mov rd, rm, lsl #n is an lsl
+                body = l2 + ["orr {D}, wzr, %s" % src]
+            if S:
+                cl, carry = self.shifter_carry(lib, i, ops[1])
+                return cl + finish(body, d) + self.nz_flags(d if d != "pc" else "w16", carry)
+            return finish(body, d)
+        if m == A.ARM_INS_MOVW:
+            return finish(imm_to("{D}", ops[1].imm & 0xFFFF), dst())
+        if m == A.ARM_INS_MOVT:
+            return finish(["movk {D}, #%d, lsl #16" % (ops[1].imm & 0xFFFF)], dst())
+        if m == A.ARM_INS_ADR:
+            thumb = self.mode[(lib, i.address)] == "t"
+            pc = (i.address + 4) & ~3 if thumb else i.address + 8
+            return finish(imm_to("{D}", lib.g(pc + ops[1].imm)), dst())
+        # shifts written as instructions (lsl r0, r1, #2 / lsls r0, r1, r2)
+        if m in (A.ARM_INS_LSL, A.ARM_INS_LSR, A.ARM_INS_ASR, A.ARM_INS_ROR, A.ARM_INS_RRX):
+            d = dst()
+            src_o = ops[1] if len(ops) >= 2 else ops[0]
+            sl, src = self.rd(lib, i, src_o, "w17")
+            if m == A.ARM_INS_RRX:
+                body = sl + ["cset w15, hs", "extr {D}, w15, %s, #1" % src]
+                carry_l, carry = ["and w24, %s, #1" % src], "w24"
+            elif len(ops) == 3 and ops[2].type == A.ARM_OP_IMM:
+                sv = ops[2].imm
+                nm = {A.ARM_INS_LSL: "lsl", A.ARM_INS_LSR: "lsr", A.ARM_INS_ASR: "asr", A.ARM_INS_ROR: "ror"}[m]
+                if sv == 0 and m == A.ARM_INS_LSL:
+                    body, carry_l, carry = sl + ["mov {D}, %s" % src], [], "keep"
+                elif sv == 32:
+                    body = sl + (["mov {D}, wzr"] if m in (A.ARM_INS_LSR, A.ARM_INS_LSL) else ["asr {D}, %s, #31" % src])
+                    carry_l, carry = ["ubfx w24, %s, #31, #1" % src], "w24"
+                else:
+                    body = sl + ["%s {D}, %s, #%d" % (nm, src, sv)]
+                    bit = 32 - sv if m == A.ARM_INS_LSL else sv - 1
+                    carry_l, carry = ["ubfx w24, %s, #%d, #1" % (src, bit)], "w24"
+            else:
+                amt = REG[i.reg_name(ops[2].reg)]
+                st = {A.ARM_INS_LSL: A.ARM_SFT_LSL_REG, A.ARM_INS_LSR: A.ARM_SFT_LSR_REG,
+                      A.ARM_INS_ASR: A.ARM_SFT_ASR_REG, A.ARM_INS_ROR: A.ARM_SFT_ROR_REG}[m]
+                body = sl + ["mov w25, %s" % src, "mov w21, %s" % amt] + self.regshift(st, "w25", "w21", "{D}")
+                if S:
+                    return self.regshift_flags(m, sl, src, amt, d)
+                carry_l, carry = [], "keep"
+            if S:
+                return carry_l + finish(body, d) + self.nz_flags(d if d != "pc" else "w16", carry)
+            return finish(body, d)
+        # three-operand arithmetic and logic (two-operand forms: rd is also the first source)
+        ar = {A.ARM_INS_ADD: "add", A.ARM_INS_SUB: "sub", A.ARM_INS_ADC: "adc", A.ARM_INS_SBC: "sbc",
+              A.ARM_INS_RSB: "rsb", A.ARM_INS_RSC: "rsc", A.ARM_INS_AND: "and", A.ARM_INS_ORR: "orr",
+              A.ARM_INS_EOR: "eor", A.ARM_INS_BIC: "bic", A.ARM_INS_ORN: "orn"}
+        if m in ar:
+            op = ar[m]
+            if len(ops) == 2:
+                ops = [ops[0], ops[0], ops[1]]
+            d = self.wr(i, ops[0])
+            l1, a = self.rd(lib, i, ops[1], "w15")
+            l2, b = self.operand2(lib, i, ops[2], "w17")
+            logical = op in ("and", "orr", "eor", "bic", "orn")
+            if op in ("rsb", "rsc"):
+                if "," in b:   # shifted register: put it in a scratch first
+                    l2 += ["orr w17, wzr, %s" % b]
+                    b = "w17"
+                hop = "sub" if op == "rsb" else "sbc"
+                body = l1 + l2 + ["%s%s {D}, %s, %s" % (hop, "s" if S else "", b, a)]
+                return finish(body, d)
+            if op in ("adc", "sbc") and "," in b:
+                l2 += ["orr w17, wzr, %s" % b]
+                b = "w17"
+            if op in ("add", "sub") and b.startswith("w17") and len(ops[2:]) and ops[2].type == A.ARM_OP_IMM:
+                v = ops[2].imm & 0xFFFFFFFF
+                if v < 4096:
+                    l2, b = [], "#%d" % v
+                elif (-v) & 0xFFFFFFFF < 4096:
+                    op = "sub" if op == "add" else "add"
+                    l2, b = [], "#%d" % ((-v) & 0xFFFFFFFF)
+            if logical and S:
+                cl, carry = self.shifter_carry(lib, i, ops[2])
+                hop = op
+                body = l1 + l2 + ["%s {D}, %s, %s" % (hop, a, b)]
+                return cl + finish(body, d) + self.nz_flags(d if d != "pc" else "w16", carry)
+            if logical and "ror" in b and op not in ("and", "orr", "eor", "bic", "orn"):
+                pass
+            body = l1 + l2 + ["%s%s {D}, %s, %s" % (op, "s" if S else "", a, b)]
+            return finish(body, d)
+        if m in (A.ARM_INS_CMP, A.ARM_INS_CMN, A.ARM_INS_TST, A.ARM_INS_TEQ):
+            l1, a = self.rd(lib, i, ops[0], "w15")
+            l2, b = self.operand2(lib, i, ops[1], "w17")
+            if m in (A.ARM_INS_CMP, A.ARM_INS_CMN):
+                if ops[1].type == A.ARM_OP_IMM:
+                    v = ops[1].imm & 0xFFFFFFFF
+                    if v < 4096:
+                        l2, b = [], "#%d" % v
+                return l1 + l2 + ["%s %s, %s" % ("cmp" if m == A.ARM_INS_CMP else "cmn", a, b)]
+            cl, carry = self.shifter_carry(lib, i, ops[1])
+            op = "and" if m == A.ARM_INS_TST else "eor"
+            return cl + l1 + l2 + ["%s w25, %s, %s" % (op, a, b)] + self.nz_flags("w25", carry)
+        # multiplies
+        if m in (A.ARM_INS_MUL, A.ARM_INS_MLA, A.ARM_INS_MLS):
+            d = dst()
+            if len(ops) == 2:
+                ops = [ops[0], ops[0], ops[1]]
+            a, b = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
+            if m == A.ARM_INS_MUL:
+                body = ["mul {D}, %s, %s" % (a, b)]
+            else:
+                c = REG[i.reg_name(ops[3].reg)]
+                body = ["%s {D}, %s, %s, %s" % ("madd" if m == A.ARM_INS_MLA else "msub", a, b, c)]
+            return finish(body, d) + (self.nz_flags(d) if S else [])
+        if m in (A.ARM_INS_UMULL, A.ARM_INS_SMULL, A.ARM_INS_UMLAL, A.ARM_INS_SMLAL):
+            lo, hi = self.wr(i, ops[0]), self.wr(i, ops[1])
+            a, b = REG[i.reg_name(ops[2].reg)], REG[i.reg_name(ops[3].reg)]
+            sg = "s" if m in (A.ARM_INS_SMULL, A.ARM_INS_SMLAL) else "u"
+            L = ["%smull x15, %s, %s" % (sg, a, b)]
+            if m in (A.ARM_INS_UMLAL, A.ARM_INS_SMLAL):
+                L += ["mov w17, %s" % lo, "bfi x17, %s, #32, #32" % hi.replace("w", "x"), "add x15, x15, x17"]
+            L += ["mov %s, w15" % lo, "lsr x15, x15, #32", "mov %s, w15" % hi]
+            if S:
+                L += ["cmp x15, #0"]   # rare; N and Z of the 64-bit result
+                raise Unsupported("flag-setting long multiply")
+            return L
+        if m == A.ARM_INS_UMAAL:
+            lo, hi = self.wr(i, ops[0]), self.wr(i, ops[1])
+            a, b = REG[i.reg_name(ops[2].reg)], REG[i.reg_name(ops[3].reg)]
+            return ["umull x15, %s, %s" % (a, b), "add x15, x15, %s, uxtw" % lo, "add x15, x15, %s, uxtw" % hi,
+                    "mov %s, w15" % lo, "lsr x15, x15, #32", "mov %s, w15" % hi]
+        if m in (A.ARM_INS_SDIV, A.ARM_INS_UDIV):
+            d = dst()
+            if len(ops) == 2:
+                ops = [ops[0], ops[0], ops[1]]
+            a, b = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
+            return finish(["%s {D}, %s, %s" % ("sdiv" if m == A.ARM_INS_SDIV else "udiv", a, b)], d)
+        # bit fields and byte work
+        one = {A.ARM_INS_CLZ: "clz", A.ARM_INS_REV: "rev", A.ARM_INS_REV16: "rev16", A.ARM_INS_RBIT: "rbit"}
+        if m in one:
+            return finish(["%s {D}, %s" % (one[m], REG[i.reg_name(ops[1].reg)])], dst())
+        if m == A.ARM_INS_REVSH:
+            return finish(["rev16 w15, %s" % REG[i.reg_name(ops[1].reg)], "sxth {D}, w15"], dst())
+        ext = {A.ARM_INS_UXTB: "uxtb", A.ARM_INS_UXTH: "uxth", A.ARM_INS_SXTB: "sxtb", A.ARM_INS_SXTH: "sxth"}
+        if m in ext:
+            r = REG[i.reg_name(ops[1].reg)]
+            rot = ops[1].shift.value if ops[1].shift.type == A.ARM_SFT_ROR else 0
+            pre = ["ror w15, %s, #%d" % (r, rot)] if rot else []
+            return finish(pre + ["%s {D}, %s" % (ext[m], "w15" if rot else r)], dst())
+        exta = {A.ARM_INS_UXTAB: "uxtb", A.ARM_INS_UXTAH: "uxth", A.ARM_INS_SXTAB: "sxtb", A.ARM_INS_SXTAH: "sxth"}
+        if m in exta:
+            a, r = REG[i.reg_name(ops[1].reg)], REG[i.reg_name(ops[2].reg)]
+            rot = ops[2].shift.value if ops[2].shift.type == A.ARM_SFT_ROR else 0
+            pre = ["ror w15, %s, #%d" % (r, rot)] if rot else []
+            return finish(pre + ["add {D}, %s, %s, %s" % (a, "w15" if rot else r, exta[m])], dst())
+        if m in (A.ARM_INS_UBFX, A.ARM_INS_SBFX):
+            r = REG[i.reg_name(ops[1].reg)]
+            return finish(["%s {D}, %s, #%d, #%d" % ("ubfx" if m == A.ARM_INS_UBFX else "sbfx", r, ops[2].imm,
+                                                    ops[3].imm)], dst())
+        if m == A.ARM_INS_BFI:
+            r = REG[i.reg_name(ops[1].reg)]
+            return finish(["bfi {D}, %s, #%d, #%d" % (r, ops[2].imm, ops[3].imm)], dst())
+        if m == A.ARM_INS_BFC:
+            return finish(["bfi {D}, wzr, #%d, #%d" % (ops[1].imm, ops[2].imm)], dst())
+        if m == A.ARM_INS_MRC:
+            # mrc p15, 0, rX, c13, c0, 3: the thread pointer (Android's TLS block)
+            if i.op_str.replace(" ", "").startswith("p15,#0,") and "c13,c0,#3" in i.op_str.replace(" ", ""):
+                rt = REG[i.reg_name(ops[2].reg)]
+                return ["ldr %s, [x27, #16]" % rt]
+            raise Unsupported("mrc " + i.op_str)
+        raise Unsupported(i.mnemonic + " " + i.op_str)
+
+    def regshift_flags(self, m, sl, src, amt, d):
+        """lsls/lsrs/asrs/rors by a register, with the carry ARM gives (unchanged when the amount is 0)"""
+        L = sl + ["mov w25, %s" % src, "and w21, %s, #0xff" % amt, "mrs x22, nzcv"]
+        st = {A.ARM_INS_LSL: A.ARM_SFT_LSL_REG, A.ARM_INS_LSR: A.ARM_SFT_LSR_REG, A.ARM_INS_ASR: A.ARM_SFT_ASR_REG,
+              A.ARM_INS_ROR: A.ARM_SFT_ROR_REG}[m]
+        res = "w20"
+        L += self.regshift(st, "w25", "w21", res)
+        # carry into w24
+        if m == A.ARM_INS_LSL:
+            L += ["cmp w21, #63", "mov w15, #63", "csel w15, w21, w15, ls", "mov w26, w25", "lsl x26, x26, x15",
+                  "ubfx x24, x26, #32, #1"]
+        elif m == A.ARM_INS_LSR:
+            L += ["cmp w21, #63", "mov w15, #63", "csel w15, w21, w15, ls", "mov w26, w25", "lsl x26, x26, #1",
+                  "lsr x26, x26, x15", "and w24, w26, #1"]
+        elif m == A.ARM_INS_ASR:
+            L += ["cmp w21, #63", "mov w15, #63", "csel w15, w21, w15, ls", "sxtw x26, w25", "lsl x26, x26, #1",
+                  "asr x26, x26, x15", "and w24, w26, #1"]
+        else:
+            L += ["lsr w24, %s, #31" % res]
+        L += ["ubfx x15, x22, #29, #1", "cmp w21, #0", "csel w24, w15, w24, eq"]   # amount 0: carry unchanged
+        L += ["cmp %s, #0" % res, "mrs x23, nzcv", "and x23, x23, #0xc0000000", "and x22, x22, #0x10000000",
+              "bfi x22, x24, #29, #1", "orr x22, x22, x23", "msr nzcv, x22"]
+        if d == "pc":
+            return L + ["mov w16, %s" % res, "b a32_dispatch"]
+        return L + ["mov %s, %s" % (d, res)]
+
+    # ---------- whole output ----------
+    def run(self):
+        self.switch_n = {}
+        imgs = {}
+        for lib in self.libs:
+            imgs[lib] = self.image(lib)
+        for lib in self.libs:
+            self.explore(lib, self.entries(lib, imgs[lib]))
+        o = self.out
+        o += ["// a32: recompiled from 32-bit ARM by ci/natives/a32/a32.py. Do not edit.",
+              "#ifdef __APPLE__", "#define SYM(x) _##x", "#else", "#define SYM(x) x", "#endif",
+              ".text", ".p2align 2", ".globl SYM(a32_code_base)", "SYM(a32_code_base):"]
+        table = []
+        bad = 0
+        for lib in self.libs:
+            keys = sorted(va for (l, va) in self.insns if l is lib)
+            for va in keys:
+                i = self.insns[(lib, va)]
+                lb = self.lbl(lib, va)
+                o.append("%s:   // %s %s" % (lb, i.mnemonic, i.op_str))
+                table.append((lib.g(va), lb))
+                try:
+                    lines = self.tr(lib, i)
+                except Unsupported as ex:
+                    bad += 1
+                    self.report.append("%s: %#x %s %s: %s" % (lib.name, va, i.mnemonic, i.op_str, ex))
+                    lines = imm_to("w16", lib.g(va)) + ["b a32_untranslated"]
+                o += ["    " + x if not x.endswith(":") else x for x in lines]
+                # fall through to the next instruction only if it was translated; else stop here
+                nx = va + i.size
+                if (lib, nx) not in self.insns:
+                    o += imm_to("    w16", lib.g(nx)) if False else ["    " + x for x in imm_to("w16", lib.g(nx))]
+                    o.append("    b a32_dispatch")
+        table.sort()
+        o += [".section .rodata" if True else "", ".p2align 3", ".globl SYM(a32_table)", "SYM(a32_table):"]
+        o += [".word %d, %s - SYM(a32_code_base)" % (g, lb) for g, lb in table]
+        o += [".globl SYM(a32_table_n)", "SYM(a32_table_n): .word %d" % len(table)]
+        # imports: names, for the runtime to bind
+        o += [".globl SYM(a32_imports_n)", "SYM(a32_imports_n): .word %d" % len(self.imports),
+              ".globl SYM(a32_imports)", ".p2align 3", "SYM(a32_imports):"]
+        o += [".quad Lstr_imp%d" % k for k in range(len(self.imports))]
+        for k, n in enumerate(self.imports):
+            o.append("Lstr_imp%d: .asciz \"%s\"" % (k, n))
+        # images
+        o += [".data", ".p2align 4", ".globl SYM(a32_libs_n)", "SYM(a32_libs_n): .word %d" % len(self.libs),
+              ".p2align 3", ".globl SYM(a32_libs)", "SYM(a32_libs):"]
+        for lib in self.libs:
+            o.append(".quad La32_img_%s, %d, %d" % (lib.tag, lib.g(lib.lo), len(imgs[lib])))
+        for lib in self.libs:
+            o += [".p2align 4", "La32_img_%s:" % lib.tag]
+            b = imgs[lib]
+            for k in range(0, len(b), 64):
+                o.append(".byte " + ",".join(str(x) for x in b[k:k + 64]))
+        # exported symbols (name -> guest address), for hosts that call in by name
+        exps = []
+        for lib in self.libs:
+            for s in lib.elf.syms:
+                if s.defined and s.name and s.bind in (1, 2):
+                    exps.append((s.name, lib.g(s.value)))
+        o += [".section .rodata", ".p2align 3", ".globl SYM(a32_exports_n)", "SYM(a32_exports_n): .word %d" % len(exps),
+              ".p2align 3", ".globl SYM(a32_exports)", "SYM(a32_exports):"]
+        for k, (n, v) in enumerate(exps):
+            o.append(".quad Lstr_exp%d, %d" % (k, v))
+        for k, (n, v) in enumerate(exps):
+            o.append("Lstr_exp%d: .asciz \"%s\"" % (k, n))
+        return bad
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out")
+    ap.add_argument("libs", nargs="+")
+    a = ap.parse_args()
+    libs, base = [], LIB_BASE
+    for p in a.libs:
+        lib = Lib(p, base - Lib(p, 0).lo if False else base)
+        libs.append(lib)
+        base = (base + lib.hi + 0xFFFFF) & ~0xFFFFF
+    t = Translator(libs)
+    bad = t.run()
+    open(a.out, "w").write("\n".join(t.out) + "\n")
+    n = len(t.insns)
+    with open(os.path.splitext(a.out)[0] + ".report.txt", "w") as f:
+        f.write("a32: %d instructions found, %d not translated, %d imports\n" % (n, bad, len(t.imports)))
+        f.write("imports: %s\n" % " ".join(t.imports))
+        for r in t.report:
+            f.write(r + "\n")
+    print("a32: %d instructions, %d not translated, %d imports (report: %s)" %
+          (n, bad, len(t.imports), os.path.splitext(a.out)[0] + ".report.txt"))
+
+
+if __name__ == "__main__":
+    main()
