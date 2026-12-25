@@ -1,0 +1,14 @@
+# Unreal USPSA match (UE 5.7, Vulkan only, landscape, 3D). Dec 24 on the bench: the stage with START in the middle, 57%
+# down; after it the clock runs at the top, a tap fires (points), and two on-screen sticks (left 13% 73%, right 87% 73%)
+# light up under two fingers at once.
+landscape
+area app
+wait 45
+shot 0-start
+tap 50% 57%
+wait 5
+shot 1-started
+tap 60% 40%
+wait 3
+shot 2-fired
+two 13% 73% 87% 73% 9 3-two-sticks

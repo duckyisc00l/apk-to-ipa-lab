@@ -2,7 +2,7 @@
 # Run an iPhone app in Apple's iPhone Simulator on a GitHub Mac (there are no real iPhones on GitHub).
 # Usage: ci/sim/run.sh <path to .app built for the simulator> <out dir> [seconds to wait, default 25] [input steps]
 # The optional steps file has one step per line (AXe does the input; X and Y in points, or as a % of the screen):
-#   area app (X and Y inside the app's own area from then on) | tap X Y | hold X Y [SECONDS] | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
+#   area app (X and Y inside the app's own area from then on) | tap X Y | hold X Y [SECONDS] | two X1 Y1 X2 Y2 [SECONDS] [NAME] (two fingers at once, and a picture while they are down) | swipe X1 Y1 X2 Y2 | tapon LABEL (accessibility label) | trytap LABEL (same, but no failure if absent) | type TEXT | softtype TEXT (on-screen keys) | key NAME (return, escape,
 #   backspace, tab, space, up/down/left/right, a letter, or a HID number) | wait SECONDS | shot NAME |
 #   ui NAME (save the accessibility tree, list its texts) | sample NAME [SECONDS] (where the app's threads spend their time) | uiat X Y (the element at one point) | relaunch (quit and restart the app) | serve DIR [PORT] (a folder of ci/sim over HTTP on 127.0.0.1) | expect TEXT (the text must be on screen: PASS/FAIL) | moving [SECONDS] [LEAST %] (the picture must change: PASS/FAIL) |
 #   keyboard add (the app's keyboard extension, added in Settings) | kbtap X% Y% (a key of that keyboard) | open URL | typed TEXT (a fixtures/keyboard page's text box holds it: PASS/FAIL) |
@@ -225,7 +225,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
       line="${line%$'\r'}"; cmd="${line%% *}"; arg="${line#"$cmd"}"; arg="${arg# }"
       read -r a b c d <<< "$arg"
       # gone part way, and no later step starts it again: the rest is left out
-      case "$cmd" in tap|swipe|hold|tapon|trytap|type|softtype|key|wait|moving|expect|uiat|ui|sample)
+      case "$cmd" in tap|swipe|hold|two|tapon|trytap|type|softtype|key|wait|moving|expect|uiat|ui|sample)
         if [ -z "$GONE" ] && ! ALIVE; then GONE=steps; echo "the app is gone (before: $line)" >> "$OUT/sim.md"
           xcrun simctl io "$UDID" screenshot "$OUT/sim-gone.png" > /dev/null 2>&1; fi
         if [ "$GONE" = steps ] && ! grep -qE '^relaunch' "$STEPS"; then echo "the steps from \"$line\" on are skipped" >> "$OUT/sim.md"; SF=$((SF+1)); break; fi;; esac
@@ -242,6 +242,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(X "$a" "$b")" --start-y "$(Y "$a" "$b")" \
                  --end-x "$(X "$c" "$d")" --end-y "$(Y "$c" "$d")" --duration 0.2 --udid "$UDID";;
         hold) RUN "hold $a $b ${c:-0.3}s" axe touch -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --down --up --delay "${c:-0.3}" --udid "$UDID";;   # touch down, wait, up (for buttons that miss quick taps)
+        two)   # "two X1 Y1 X2 Y2 [SECONDS] [NAME]": two fingers held down at once (two on-screen sticks), with a picture taken meanwhile
+          read -r y2 hs nm <<< "$d"; hs="${hs:-8}"   # AXe holds for at most 10 s; starting takes it a few, and so does the picture
+          ( sleep 2; timeout 60 xcrun simctl io "$UDID" screenshot "$OUT/sim-${nm:-two}.png" > /dev/null 2>&1 ) & SP=$!
+          RUN "two $a $b and $c $y2 ${hs}s" axe gesture two-finger-hold -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --x2 "$(X "$c" "$y2")" --y2 "$(Y "$c" "$y2")" --hold "$hs" --udid "$UDID"
+          wait $SP;;
         tapon)   # by accessibility label; if AXe refuses (none, or several), tap the first match's centre
           if timeout 40 axe tap --label "$arg" --udid "$UDID" >> "$OUT/input.log" 2>&1 < /dev/null; then
             echo "tapon \"$arg\"" >> "$OUT/sim.md"; SN=$((SN+1))
