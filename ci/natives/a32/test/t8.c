@@ -30,3 +30,8 @@ static int a_inits;
 __attribute__((constructor)) static void a_init1(void) { a_inits += 2; }
 __attribute__((constructor(101))) static void a_init0(void) { a_inits *= 5; a_inits += 1; }
 int inits(void) { return a_inits; }
+int mono_start(void) {
+    void *h = dlopen("libt8b.so", 0); if (!h) return -1;
+    int (*init)(const char *, const char *) = (int (*)(const char *, const char *))dlsym(h, "mono_jit_init_version");
+    return init ? init("Unity Root Domain", "v4.0.30319") : -2;
+}

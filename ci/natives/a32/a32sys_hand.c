@@ -739,12 +739,37 @@ static void h_dlopen(struct a32ctx *c) {
     RET(0);
 }
 uint32_t a32_sles_data(struct a32ctx *c, const char *name) __attribute__((weak));
+// Mono (Unity's older scripting) is started in its interpreter: its JIT writes ARM code as the game runs, which the
+// recompiler never saw and a32interp.c would have to run instruction by instruction. Unity looks Mono's functions up
+// with dlsym, so mono_jit_init(_version) is handed back wrapped: the wrapper passes "--interpreter" to Mono's own
+// option parser first (A32_MONO_JIT=1 leaves Mono as it is).
+static uint32_t mono_parse, mono_init, mono_initv;
+static void mono_interp_first(struct a32ctx *c) {
+    static int done;
+    if (done || !mono_parse || getenv("A32_MONO_JIT")) return;
+    done = 1;
+    uint32_t str = a32_malloc(c, 16), argv = a32_malloc(c, 8);
+    strcpy(G(str), "--interpreter"); ((uint32_t *)G(argv))[0] = str; ((uint32_t *)G(argv))[1] = 0;
+    uint32_t w[2] = {1, argv};
+    a32_callx(c, mono_parse, w, 2);
+    fprintf(stderr, "a32: Mono runs the game's C# in its interpreter (its JIT's code could not be recompiled ahead of time)\n");
+}
+static void h_mono_init(struct a32ctx *c) { uint32_t w[1] = {ARG(0)}; mono_interp_first(c); RET((uint32_t)a32_callx(c, mono_init, w, 1)); }
+static void h_mono_initv(struct a32ctx *c) { uint32_t w[2] = {ARG(0), ARG(1)}; mono_interp_first(c); RET((uint32_t)a32_callx(c, mono_initv, w, 2)); }
+static uint32_t mono_wrap(const char *n, uint32_t a) {
+    static uint32_t ti, tiv;
+    if (!a) return a;
+    if (!strcmp(n, "mono_jit_init")) { mono_init = a; if (!mono_parse) mono_parse = a32_lib_sym(-1, "mono_jit_parse_options"); if (!ti) ti = a32_thunk(h_mono_init); return ti; }
+    if (!strcmp(n, "mono_jit_init_version")) { mono_initv = a; if (!mono_parse) mono_parse = a32_lib_sym(-1, "mono_jit_parse_options"); if (!tiv) tiv = a32_thunk(h_mono_initv); return tiv; }
+    return a;
+}
 static void h_dlsym(struct a32ctx *c) {
     uint32_t h = ARG(0); const char *n = GP(ARG(1));
     uint32_t a = 0;
     if (!n) { RET(0); return; }
     if (h >= DL_LIB && h < DL_LIB + a32_nlibs()) a = a32_lib_sym((int)(h - DL_LIB), n);
     if (!a && h != DL_SYS) a = a32_lib_sym(-1, n);                // RTLD_DEFAULT / RTLD_NEXT and the global handle too
+    if (a && !strncmp(n, "mono_jit_init", 13)) a = mono_wrap(n, a);
     if (!a && a32_sles_data) a = a32_sles_data(c, n);           // OpenSL ES's SL_IID_* variables
     if (!a) a = a32_host_sym(n);
     if (!a) { snprintf(dl_err, sizeof dl_err, "undefined symbol: %s", n); dl_err_set = 1; }
