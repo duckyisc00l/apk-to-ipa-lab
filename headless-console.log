@@ -1,0 +1,188 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 8 of the app's libraries in memory
+bench: 6 Android functions they import aren't there: AThermal_acquireManager AThermal_registerThermalStatusListener AThermal_unregisterThermalStatusListener AThermal_releaseManager AThermal_getCurrentThermalStatus AThermal_getThermalHeadroom
+bench: 8 native libraries; 0 native methods bound by name, 0 without a Java side here
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 0.50 GB in all
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 8 translated libraries started
+lx: libAdaptivePerformanceAndroid.so code at 0xffb737814000, data at 0xffb737816000
+lx: libAdaptivePerformanceHint.so code at 0xffb737804000, data at 0xffb737807000
+lx: libAdaptivePerformanceThermalHeadroom.so code at 0xffb734000000, data at 0xffb734002000
+lx: libAndroidCpuUsage.so code at 0xffb72fef0000, data at 0xffb72ff00000
+lx: lib_burst_generated.so code at 0xffb7146f0000, data at 0xffb71470a000
+lx: libil2cpp.so code at 0xffb6a5530000, data at 0xffb6a7ad9000
+lx: libmain.so code at 0xffb72fee0000, data at 0xffb72fee2000
+lx: libunity.so code at 0xffb6aee70000, data at 0xffb6afeae000
+bench: 3 libraries had a JNI_OnLoad
+droid: start com.feliarroyo.charades density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+W/GameSDKManager: gamesdk system service is not available
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: full screen on
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1170x2289
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 0.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 1.00 GB in all
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 1.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 1.50 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 1.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 2.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 2.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 2.50 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 2.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 3.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 3.25 GB in all
+lx-jni: Java exception seen by native code: java.nio.file.NoSuchFileException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/Android/obb/com.feliarroyo.charades/main.1.com.feliarroyo.charades.obb
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 4, Memory = 15941mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.feliarroyo.charades version 2026.12.02
+
+I/Unity: Built from '2021.3/respin/2021.3.45f2-0da89fac8e' branch, Version '2021.3.45f2 (88f88f591b2e)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+I/Unity: Company Name: Felipe Arroyo
+I/Unity: Product Name: Charadas
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 3.50 GB in all
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+lx: eglGetProcAddress glDebugMessageControl: not on iPhone
+lx: eglGetProcAddress glDebugMessageCallback: not on iPhone
+lx: eglGetProcAddress glDebugMessageInsert: not on iPhone
+lx: eglGetProcAddress glObjectLabel: not on iPhone
+lx: eglGetProcAddress glGetObjectLabel: not on iPhone
+lx: eglGetProcAddress glPushDebugGroup: not on iPhone
+lx: eglGetProcAddress glPopDebugGroup: not on iPhone
+lx: eglGetProcAddress glTexBuffer: not on iPhone
+lx: eglGetProcAddress glTexImage2DMultisample: not on iPhone
+lx: eglGetProcAddress glTexStorage2DMultisample: not on iPhone
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic
+lx: eglGetProcAddress eglGetNextFrameIdANDROID: not on iPhone
+lx: eglGetProcAddress eglGetFrameTimestampsANDROID: not on iPhone
+I/lx-jni: native first called: fmodGetInfo(I)I
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+audio: pcm peak 0.0 after 3 writes
+I/IL2CPP: Locale en
+lx: call to missing Android function AThermal_acquireManager
+lx: call to missing Android function AThermal_registerThermalStatusListener
+lx: call to missing Android function AThermal_acquireManager
+D/Unity: Adaptive Performance unable to load function APerformanceHint_getManager
+D/Unity: Adaptive Performance unable to load function APerformanceHint_createSession
+D/Unity: Adaptive Performance unable to load function APerformanceHint_reportActualWorkDuration
+D/Unity: Adaptive Performance unable to load function APerformanceHint_updateTargetWorkDuration
+D/Unity: Adaptive Performance unable to load function APerformanceHint_closeSession
+D/Unity: Adaptive Performance unable to load function APerformanceHint_getPreferredUpdateRateNanos
+lx: call to missing Android function AThermal_getThermalHeadroom
+lx: call to missing Android function AThermal_getCurrentThermalStatus
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 3.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 4.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x89dfec; 4.25 GB in all
+bench: first frame, 1170x2289
+audio: pcm peak 0.0 after 30 writes
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+I/Unity: Locale set to: es
+
+audio: pcm peak 0.4 after 300 writes
+lx: a condition wait has lasted 10 s (thread 3820 "GC Finalizer")
+lx:   from libil2cpp.so+0x7e4f0c
+lx:   from libil2cpp.so+0x7e4d8c
+lx:   from libil2cpp.so+0x80dbfc
+lx:   from libil2cpp.so+0x80db94
+lx:   from libil2cpp.so+0x7d80b8
+lx:   from libil2cpp.so+0x80214c
+lx:   from libil2cpp.so+0x84193c
+lx:   from libil2cpp.so+0x84191c
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+native frames: 1091 in SurfaceView 1170x2289, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 15000` -> ok
+- `shot 01-later` -> saved 01-later.png
+- `tapxy 50% 50%` -> ok
+- `wait 5000` -> ok
+- `shot 02-after-tap` -> saved 02-after-tap.png
+- `wait 10000` -> ok
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 1091 in SurfaceView 1170x2289, 64 or more colours on screen
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 6 views measured
+- one-view relayout: 0.01 ms, 6 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.feliarroyo.charades density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+W/GameSDKManager: gamesdk system service is not available
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: full screen on
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+audio: pcm peak 0.0 after 3 writes
+audio: pcm peak 0.0 after 30 writes
+audio: pcm peak 0.4 after 300 writes
+```
+
