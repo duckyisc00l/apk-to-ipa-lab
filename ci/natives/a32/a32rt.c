@@ -193,3 +193,18 @@ uint32_t a32_host_sym(const char *name) {
     pthread_mutex_unlock(&mu);
     return g;
 }
+
+// bench only (A32_PROBES at recompile time, a32.py): the guest's registers at a chosen place, the first 12 times each
+void a32_probe(struct a32ctx *c, uint32_t at) {
+    static struct { uint32_t at; int n; } seen[64]; static int ns; static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
+    int k, n = 0;
+    pthread_mutex_lock(&mu);
+    for (k = 0; k < ns && seen[k].at != at; k++) ;
+    if (k == ns && ns < 64) { seen[ns].at = at; ns++; }
+    if (k < 64) n = ++seen[k].n;
+    pthread_mutex_unlock(&mu);
+    if (n > 12) return;
+    const uint32_t *r = c->r;
+    fprintf(stderr, "a32 probe %#x #%d: r0=%x r1=%x r2=%x r3=%x r4=%x r5=%x r6=%x r7=%x r8=%x sp=%x lr=%x\n", at & ~1u, n,
+            r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[13], r[14]);
+}

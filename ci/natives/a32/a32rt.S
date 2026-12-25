@@ -194,6 +194,48 @@ a32_svc_entry:
     ldr w14, [x27, #120]
     b a32_dispatch
 
+.globl a32_probe_entry
+a32_probe_entry:
+    // bench only (A32_PROBES): w17 = the guest address; everything the guest can see is kept, then back to x30
+    str x30, [x27, #32]
+    str x15, [x27, #40]
+    stp w0, w1, [x27, #64]
+    stp w2, w3, [x27, #72]
+    stp w4, w5, [x27, #80]
+    stp w6, w7, [x27, #88]
+    stp w8, w9, [x27, #96]
+    stp w10, w11, [x27, #104]
+    stp w12, w13, [x27, #112]
+    str w14, [x27, #120]
+    mrs x15, nzcv
+    str x15, [x27, #128]
+    add x15, x27, #208
+    st1 {v0.2d, v1.2d, v2.2d, v3.2d}, [x15], #64
+    st1 {v4.2d, v5.2d, v6.2d, v7.2d}, [x15], #64
+    st1 {v8.2d, v9.2d, v10.2d, v11.2d}, [x15], #64
+    st1 {v12.2d, v13.2d, v14.2d, v15.2d}, [x15]
+    mov w1, w17
+    mov x0, x27
+    bl SYM(a32_probe)
+    add x15, x27, #208
+    ld1 {v0.2d, v1.2d, v2.2d, v3.2d}, [x15], #64
+    ld1 {v4.2d, v5.2d, v6.2d, v7.2d}, [x15], #64
+    ld1 {v8.2d, v9.2d, v10.2d, v11.2d}, [x15], #64
+    ld1 {v12.2d, v13.2d, v14.2d, v15.2d}, [x15]
+    ldr x15, [x27, #128]
+    msr nzcv, x15
+    ldp w0, w1, [x27, #64]
+    ldp w2, w3, [x27, #72]
+    ldp w4, w5, [x27, #80]
+    ldp w6, w7, [x27, #88]
+    ldp w8, w9, [x27, #96]
+    ldp w10, w11, [x27, #104]
+    ldp w12, w13, [x27, #112]
+    ldr w14, [x27, #120]
+    ldr x15, [x27, #40]
+    ldr x30, [x27, #32]
+    ret
+
 .globl a32_untranslated
 a32_untranslated:
     mov w1, w16

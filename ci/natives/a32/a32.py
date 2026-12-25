@@ -1420,6 +1420,9 @@ class Translator(Neon):
                 self.dead_flags = i.update_flags and self.flags_dead_after(lib, mk, i)
                 tf.write(".word %d, %s - SYM(a32_code_base)\n" % (lib.g(va), lb))
                 n_table += 1
+                if (lib.name, va - lib.lo) in PROBES:   # bench only: log the guest's registers each time it gets here
+                    for x in imm_to("w17", lib.g(va) | (1 if thumb else 0)) + ["bl a32_probe_entry"]:
+                        w("    " + x + "\n")
                 try:
                     lines = self.tr(lib, i)
                 except (Unsupported, KeyError, IndexError, TypeError, AttributeError, ValueError) as ex:
@@ -1520,6 +1523,14 @@ class Translator(Neon):
             w(".p2align 4\nLa32_img_%s:\n.incbin \"%s\"\n" % (lib.tag, os.path.join(outdir, bn)))
         f.close()
         return bad
+
+
+# A32_PROBES="libunity.so:7ec530 libunity.so:7f4664": the Linux bench logs the guest's registers at those places
+# (offsets in the library as its own disassembly shows them; a32_probe in a32rt.c)
+PROBES = set()
+for _p in os.environ.get("A32_PROBES", "").split():
+    _n, _, _o = _p.rpartition(":")
+    PROBES.add((_n, int(_o, 16)))
 
 
 def main():
