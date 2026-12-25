@@ -211,6 +211,8 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         # "Display discovery timed out" (Turbo Race, Dec 25): AXe never found the screen, so nothing was sent
         if tail -1 "$OUT/input.log" | grep -qE "could not establish simulator input|Display discovery timed out"; then AXRESET; continue; fi
         if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
+        # outside the screen: the caller turns the point the other way (AXe swapped upright and sideways points)
+        tail -1 "$OUT/input.log" | grep -q "outside the" && break
         tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break; sleep 2   # nothing went through: safe to repeat
       done
       echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); }

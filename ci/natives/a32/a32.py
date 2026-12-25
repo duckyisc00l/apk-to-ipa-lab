@@ -75,6 +75,8 @@ class Lib:
         return self.base + va
 
 
+FAR_GUEST = 0x10000   # guest distance past which a conditional branch may not reach (host code is ~4x the guest's)
+
 NORETURN = {"abort", "exit", "_exit", "_Exit", "__stack_chk_fail", "__cxa_throw", "__cxa_rethrow",
             "__cxa_bad_cast", "__cxa_bad_typeid", "__cxa_pure_virtual", "__cxa_deleted_virtual",
             "_ZSt9terminatev", "__assert2", "__assert", "longjmp", "siglongjmp", "_longjmp", "pthread_exit",
@@ -416,6 +418,15 @@ class Translator(Neon):
     def lbl(self, lib, va):
         return "L%d_%x" % (lib.lidx, va)
 
+    def is_far(self, lib, i, t):
+        """may a conditional branch from i to t be out of reach (1 MB of host code)? Far in the guest, or a stub
+        (stubs sit at the end of the output)"""
+        t &= 0xFFFFFFFF
+        mk = self.marks.get(lib)
+        if mk is None or not (lib.lo <= t < lib.hi) or mk[t - lib.lo] not in (1, 2):
+            return True
+        return abs(t - i.address) > FAR_GUEST
+
     def blbl(self, lib, t):
         """label for a direct branch target: the translated instruction, or (when nothing was translated there:
         data read as code jumping off into data) a stub that hands the address to the dispatcher, which reports it"""
@@ -606,12 +617,21 @@ class Translator(Neon):
         # ---- branches ----
         if m == A.ARM_INS_B:
             t = self.target(i)
+            far = self.is_far(lib, i, t)
+            if cc and far:   # b.cond reaches only 1 MB of host code: skip over a plain b instead
+                sk = self.fresh()
+                return ["b.%s %s" % (INV[cc], sk), "b %s" % self.blbl(lib, t), sk + ":"]
             if cc:
                 return ["b.%s %s" % (cc, self.blbl(lib, t))]
             return ["b %s" % self.blbl(lib, t)]
         if m in (A.ARM_INS_CBZ, A.ARM_INS_CBNZ):
             r = REG[i.reg_name(ops[0].reg)]
-            return ["%s %s, %s" % ("cbz" if m == A.ARM_INS_CBZ else "cbnz", r, self.blbl(lib, self.target(i)))]
+            t = self.target(i)
+            if self.is_far(lib, i, t):
+                sk = self.fresh()
+                return ["%s %s, %s" % ("cbnz" if m == A.ARM_INS_CBZ else "cbz", r, sk), "b %s" % self.blbl(lib, t),
+                        sk + ":"]
+            return ["%s %s, %s" % ("cbz" if m == A.ARM_INS_CBZ else "cbnz", r, self.blbl(lib, t))]
         if m in (A.ARM_INS_BL, A.ARM_INS_BLX) and ops[0].type == A.ARM_OP_IMM:
             t = self.target(i)
             return self.cond(cc, imm_to("w14", nxt | (1 if thumb else 0)) + ["b %s" % self.blbl(lib, t & ~1)])
