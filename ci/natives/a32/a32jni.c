@@ -440,7 +440,7 @@ static void vm_getenv(struct a32ctx *c) {             // GetEnv(vm, void **penv,
 // ---------------- natives the guest provides: host stubs ----------------
 #define NSTUB 2048
 extern void *a32jn_stubs[NSTUB];
-struct nat { uint32_t pc; char *sig; };
+struct nat { uint32_t pc; char *sig; const char *name; int seen; };
 static struct nat nats[NSTUB]; static uint32_t nnat; static pthread_mutex_t natmu = PTHREAD_MUTEX_INITIALIZER;
 void *a32j_native_stub(uint32_t pc, const char *sig) {   // a host function the Java runtime can call
     pthread_mutex_lock(&natmu);
@@ -452,9 +452,10 @@ void *a32j_native_stub(uint32_t pc, const char *sig) {   // a host function the 
     return s;
 }
 // the Java_* functions a32java.py wrote: host function k is stub k, so slot k is theirs from the start
+const char *a32j_preset_name;   // the export's name, set by the caller for the log
 void a32j_preset(uint32_t k, uint32_t pc, const char *sig) {
     pthread_mutex_lock(&natmu);
-    if (k < NSTUB) { nats[k].pc = pc; nats[k].sig = strdup(sig); if (nnat <= k) nnat = k + 1; }
+    if (k < NSTUB) { nats[k].pc = pc; nats[k].sig = strdup(sig); nats[k].name = a32j_preset_name; if (nnat <= k) nnat = k + 1; }
     pthread_mutex_unlock(&natmu);
 }
 int32_t a32j_register(struct a32ctx *c, void *cls, uint32_t methods, int32_t n) {
@@ -463,6 +464,9 @@ int32_t a32j_register(struct a32ctx *c, void *cls, uint32_t methods, int32_t n) 
         uint32_t *e = A32_G(c, methods + 12u * (uint32_t)i);
         hm[i].name = A32_G(c, e[0]); hm[i].sig = A32_G(c, e[1]);
         hm[i].fn = a32j_native_stub(e[2], hm[i].sig);
+        pthread_mutex_lock(&natmu);
+        for (uint32_t k = 0; k < nnat; k++) if (a32jn_stubs[k] == hm[i].fn && !nats[k].name) nats[k].name = strdup(hm[i].name);
+        pthread_mutex_unlock(&natmu);
     }
     int32_t r = (int32_t)H2(215, (uint64_t)(uintptr_t)cls, (uint64_t)(uintptr_t)hm, (uint64_t)n, 0);
     free(hm);
@@ -471,6 +475,8 @@ int32_t a32j_register(struct a32ctx *c, void *cls, uint32_t methods, int32_t n) 
 // called by stub k with the host's argument registers and its stack arguments
 uint64_t a32jn_enter(uint64_t k, const uint64_t *x, const double *d, const uint8_t *stk) {
     struct nat *nt = &nats[k];
+    if (!__atomic_exchange_n(&nt->seen, 1, __ATOMIC_RELAXED))   // which Java calls reach 32-bit code, once each
+        fprintf(stderr, "a32 jni: native first called: %s%s\n", nt->name ? nt->name : "(a Java_ export)", nt->sig ? nt->sig : "");
     void **saved_env = henv;
     henv = (void **)x[0];
     struct a32ctx *c = a32_thread_ctx();

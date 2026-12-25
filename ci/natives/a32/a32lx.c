@@ -43,7 +43,7 @@ int32_t a32_lx_start(void *vm, void *env) {
     a32_run_inits(c);
     for (uint32_t k = 0; k < a32_javanat_n; k++) {
         uint32_t pc = a32_lib_sym(-1, a32_javanat[k].name);
-        if (pc) a32j_preset(k, pc, a32_javanat[k].sig);
+        if (pc) { extern const char *a32j_preset_name; a32j_preset_name = a32_javanat[k].name; a32j_preset(k, pc, a32_javanat[k].sig); }
     }
     int32_t n = 0;
     for (int i = 0; i < (int)a32_nlibs(); i++) {
