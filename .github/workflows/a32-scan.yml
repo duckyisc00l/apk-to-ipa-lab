@@ -35,8 +35,8 @@ jobs:
           ls -la lib/armeabi-v7a | tee /tmp/o/libs.txt
           LIBS=$(ls lib/armeabi-v7a/*.so | grep -E "${L:-.}" || true)
           cd "$GITHUB_WORKSPACE"
-          /usr/bin/time -v python3 -I ci/natives/a32/a32.py /tmp/o/out.S $(for f in $LIBS; do echo /tmp/x/$f; done) 2> /tmp/o/time.txt || true
-          tail -20 /tmp/o/time.txt
+          /usr/bin/time -v python3 ci/natives/a32/a32.py /tmp/o/out.S $(for f in $LIBS; do echo /tmp/x/$f; done) 2> /tmp/o/time.txt || true
+          grep -v "^\s" /tmp/o/time.txt | tail -30; grep -E "Elapsed|Maximum resident" /tmp/o/time.txt
           cp /tmp/o/out.report.txt /tmp/o/report.txt 2>/dev/null || true
           head -5 /tmp/o/report.txt
       - name: Assemble
