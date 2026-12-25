@@ -422,6 +422,11 @@ LXS(void *, eglGetNativeClientBufferANDROID, const void *b) { (void)b; return NU
 static int fence_token;
 LXS(void *, eglCreateSyncKHR, void *d, unsigned type, const int *a) { (void)d; (void)type; (void)a; return OK((void *)&fence_token); }
 LXS(unsigned, eglDestroySyncKHR, void *d, void *s) { (void)d; (void)s; return OK(1); }
+LXS(unsigned, eglGetSyncAttribKHR, void *d, void *s, int attr, int *v) {   // Swappy (frame pacing) needs it
+  (void)d; (void)s;
+  if (v) *v = attr == 0x30F1 ? 0x30F2 : attr == 0x30F7 ? 0x30F9 : attr == 0x30F8 ? 0x30F0 : 0;   // signalled fence, prior commands
+  return OK(1);
+}
 LXS(int, eglClientWaitSyncKHR, void *d, void *s, int flags, uint64_t t) { (void)d; (void)s; (void)flags; (void)t; return OK(0x30F6); }   // CONDITION_SATISFIED
 LXS(int, eglDupNativeFenceFDANDROID, void *d, void *s) { (void)d; (void)s; return ERR(0x300C, -1); }
 // for lx_vulkan.c: the window's CAEAGLLayer, where a Vulkan surface puts its CAMetalLayer

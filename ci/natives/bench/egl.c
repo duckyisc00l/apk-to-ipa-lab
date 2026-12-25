@@ -121,6 +121,19 @@ F(unsigned, eglSwapBuffers, P d, P e) { struct surf *s = surf_of(e); if (!s) { R
 F(unsigned, eglSwapBuffersWithDamageKHR, P d, P e, const int *r, int n) { (void)r; (void)n; return lxs_eglSwapBuffers(d, e); }
 F(unsigned, eglSwapBuffersWithDamageEXT, P d, P e, const int *r, int n) { (void)r; (void)n; return lxs_eglSwapBuffers(d, e); }
 F(unsigned, eglPresentationTimeANDROID, P d, P e, int64_t t) { (void)d; (void)e; (void)t; return 1; }
+// fences answered as already signalled and images refused, as the iPhone's shim does (lx_egl.c): Swappy needs these
+static int fence_token;
+F(P, eglCreateSyncKHR, P d, unsigned type, const int *a) { (void)d; (void)type; (void)a; R(void, glFinish, void); if (r_) r_(); return &fence_token; }
+F(unsigned, eglDestroySyncKHR, P d, P s) { (void)d; (void)s; return 1; }
+F(int, eglClientWaitSyncKHR, P d, P s, int f, uint64_t t) { (void)d; (void)s; (void)f; (void)t; return 0x30F6; }
+F(unsigned, eglGetSyncAttribKHR, P d, P s, int attr, int *v) { (void)d; (void)s; if (v) *v = attr == 0x30F1 ? 0x30F2 : attr == 0x30F7 ? 0x30F9 : attr == 0x30F8 ? 0x30F0 : 0; return 1; }
+F(unsigned, eglSetDamageRegionKHR, P d, P e, const int *r, int n) { (void)d; (void)e; (void)r; (void)n; return 1; }
+F(unsigned, eglWaitClient, void) { R(void, glFlush, void); if (r_) r_(); return 1; }
+F(unsigned, eglWaitGL, void) { R(void, glFlush, void); if (r_) r_(); return 1; }
+F(unsigned, eglWaitNative, int e) { (void)e; return 1; }
+F(P, eglCreateImageKHR, P d, P c, unsigned t, P b, const int *a) { (void)d; (void)c; (void)t; (void)b; (void)a; return NULL; }
+F(unsigned, eglDestroyImageKHR, P d, P i) { (void)d; (void)i; return 1; }
+F(int, eglDupNativeFenceFDANDROID, P d, P s) { (void)d; (void)s; return -1; }
 F(unsigned, eglSurfaceAttrib, P d, P e, int a, int v) { (void)d; (void)e; (void)a; (void)v; return 1; }
 F(const char *, eglQueryString, P d, int n) { R(const char *, eglQueryString, P, int); if (n == 0x3055) return "EGL_KHR_create_context EGL_KHR_surfaceless_context EGL_KHR_fence_sync EGL_KHR_image_base EGL_KHR_gl_texture_2D_image EGL_ANDROID_presentation_time EGL_KHR_swap_buffers_with_damage "; return r_ ? r_(d, n) : ""; }
 // only the extensions an iPhone names (from its Simulator, iOS 18 and 26) and Mesa has too: engines call an extension's

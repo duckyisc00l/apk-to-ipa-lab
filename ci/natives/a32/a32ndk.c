@@ -108,6 +108,28 @@ static void e_QuerySurface(struct a32ctx *c) { NEED(eglQuerySurface); RET(lxs_eg
 static void e_SurfaceAttrib(struct a32ctx *c) { NEED(eglSurfaceAttrib); RET(lxs_eglSurfaceAttrib(O(0), O(1), (int)ARG(2), (int)ARG(3))); }
 static void e_SwapInterval(struct a32ctx *c) { NEED(eglSwapInterval); RET(lxs_eglSwapInterval(O(0), (int)ARG(1))); }
 static void e_SwapBuffers(struct a32ctx *c) { NEED(eglSwapBuffers); RET(lxs_eglSwapBuffers(O(0), O(1))); }
+// the EGL extensions Android's frame pacing (Swappy, in Unity) needs before it will draw: without them its EGL
+// helper is never made and the first swap reads through a null pointer (Flappy Bird, Dec 25)
+unsigned lxs_eglPresentationTimeANDROID(void *, void *, int64_t) W; void *lxs_eglCreateSyncKHR(void *, unsigned, const int *) W;
+unsigned lxs_eglDestroySyncKHR(void *, void *) W; int lxs_eglClientWaitSyncKHR(void *, void *, int, uint64_t) W;
+unsigned lxs_eglGetSyncAttribKHR(void *, void *, int, int *) W; unsigned lxs_eglSwapBuffersWithDamageKHR(void *, void *, const int *, int) W;
+unsigned lxs_eglSetDamageRegionKHR(void *, void *, const int *, int) W; unsigned lxs_eglWaitClient(void) W; unsigned lxs_eglWaitGL(void) W;
+unsigned lxs_eglWaitNative(int) W; void *lxs_eglCreateImageKHR(void *, void *, unsigned, void *, const int *) W;
+unsigned lxs_eglDestroyImageKHR(void *, void *) W; int lxs_eglDupNativeFenceFDANDROID(void *, void *) W;
+static void e_PresentationTime(struct a32ctx *c) { NEED(eglPresentationTimeANDROID); RET(lxs_eglPresentationTimeANDROID(O(0), O(1), (int64_t)((uint64_t)ARG(2) | (uint64_t)ARG(3) << 32))); }
+static void e_CreateSync(struct a32ctx *c) { NEED(eglCreateSyncKHR); RET(a32_handle(lxs_eglCreateSyncKHR(O(0), ARG(1), GP(ARG(2))))); }
+static void e_DestroySync(struct a32ctx *c) { NEED(eglDestroySyncKHR); RET(lxs_eglDestroySyncKHR(O(0), O(1))); }
+static void e_ClientWaitSync(struct a32ctx *c) {   // the 64-bit timeout goes on the stack: r3 is skipped for alignment
+    NEED(eglClientWaitSyncKHR); RET((uint32_t)lxs_eglClientWaitSyncKHR(O(0), O(1), (int)ARG(2), (uint64_t)ARG(4) | (uint64_t)ARG(5) << 32)); }
+static void e_GetSyncAttrib(struct a32ctx *c) { NEED(eglGetSyncAttribKHR); RET(lxs_eglGetSyncAttribKHR(O(0), O(1), (int)ARG(2), GP(ARG(3)))); }
+static void e_SwapDamage(struct a32ctx *c) { NEED(eglSwapBuffersWithDamageKHR); RET(lxs_eglSwapBuffersWithDamageKHR(O(0), O(1), GP(ARG(2)), (int)ARG(3))); }
+static void e_SetDamage(struct a32ctx *c) { NEED(eglSetDamageRegionKHR); RET(lxs_eglSetDamageRegionKHR(O(0), O(1), GP(ARG(2)), (int)ARG(3))); }
+static void e_WaitClient(struct a32ctx *c) { NEED(eglWaitClient); RET(lxs_eglWaitClient()); }
+static void e_WaitGL(struct a32ctx *c) { NEED(eglWaitGL); RET(lxs_eglWaitGL()); }
+static void e_WaitNative(struct a32ctx *c) { NEED(eglWaitNative); RET(lxs_eglWaitNative((int)ARG(0))); }
+static void e_CreateImage(struct a32ctx *c) { NEED(eglCreateImageKHR); RET(a32_handle(lxs_eglCreateImageKHR(O(0), O(1), ARG(2), NULL, GP(ARG(4))))); }
+static void e_DestroyImage(struct a32ctx *c) { NEED(eglDestroyImageKHR); RET(lxs_eglDestroyImageKHR(O(0), O(1))); }
+static void e_DupFence(struct a32ctx *c) { NEED(eglDupNativeFenceFDANDROID); RET((uint32_t)lxs_eglDupNativeFenceFDANDROID(O(0), O(1))); }
 uint32_t a32_host_sym(const char *name);
 static void e_GetProcAddress(struct a32ctx *c) { RET(ARG(0) ? a32_host_sym(G(ARG(0))) : 0); }   // GL functions by name
 
@@ -200,6 +222,11 @@ void a32_ndk_bind(void) {
         {"eglGetCurrentSurface", e_GetCurrentSurface}, {"eglQuerySurface", e_QuerySurface},
         {"eglSurfaceAttrib", e_SurfaceAttrib}, {"eglSwapInterval", e_SwapInterval}, {"eglSwapBuffers", e_SwapBuffers},
         {"eglGetProcAddress", e_GetProcAddress},
+        {"eglPresentationTimeANDROID", e_PresentationTime}, {"eglCreateSyncKHR", e_CreateSync}, {"eglDestroySyncKHR", e_DestroySync},
+        {"eglClientWaitSyncKHR", e_ClientWaitSync}, {"eglGetSyncAttribKHR", e_GetSyncAttrib},
+        {"eglSwapBuffersWithDamageKHR", e_SwapDamage}, {"eglSetDamageRegionKHR", e_SetDamage}, {"eglWaitClient", e_WaitClient},
+        {"eglWaitGL", e_WaitGL}, {"eglWaitNative", e_WaitNative}, {"eglCreateImageKHR", e_CreateImage},
+        {"eglDestroyImageKHR", e_DestroyImage}, {"eglDupNativeFenceFDANDROID", e_DupFence},
         {"ANativeWindow_fromSurface", w_fromSurface}, {"ANativeWindow_acquire", w_acquire}, {"ANativeWindow_release", w_release},
         {"ANativeWindow_getWidth", w_getWidth}, {"ANativeWindow_getHeight", w_getHeight}, {"ANativeWindow_getFormat", w_getFormat},
         {"ANativeWindow_setBuffersGeometry", w_setBuffersGeometry}, {"ANativeWindow_setFrameRate", w_setFrameRate},
