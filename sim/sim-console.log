@@ -1,0 +1,540 @@
+2026-12-25 02:39:30.711 ColorBlockJam[5907:22605] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-25 02:39:30.751 ColorBlockJam[5907:22791] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1042d8a0)
+2026-12-25 02:39:30.752 ColorBlockJam[5907:22791] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1042d480)
+2026-12-25 02:39:30.954 ColorBlockJam[5907:22791] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-25 02:39:30.957 ColorBlockJam[5907:22791] netcheck: KeyStore BKS ok (0 entries)
+2026-12-25 02:39:31.010 ColorBlockJam[5907:22605] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 4 translated libraries started
+lx: lib_burst_generated.so code at 0x101a70000, data at 0x1091a0000
+lx: libil2cpp.so code at 0x101c0c000, data at 0x1091ac000
+lx: libmain.so code at 0x106ed8000, data at 0x109a94000
+lx: libunity.so code at 0x106ee0000, data at 0x109a9c000
+2026-12-25 02:39:31.326 ColorBlockJam[5907:22791] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-25 02:39:31.508 ColorBlockJam[5907:22605] droid: data in this app's own folder
+2026-12-25 02:39:31.525 ColorBlockJam[5907:22605] droid: start com.furkantokkan.colorblockjamcase2026 density 2.0 screen 750x1294
+2026-12-25 02:39:31.528 ColorBlockJam[5907:22605] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-25 02:39:31.531 ColorBlockJam[5907:22605] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-25 02:39:31.534 ColorBlockJam[5907:22605] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-25 02:39:31.701 ColorBlockJam[5907:22605] health: phone check on (take a screenshot to see the report)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-25 02:39:31.709 ColorBlockJam[5907:22605] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-25 02:39:31.709 ColorBlockJam[5907:22605] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-25 02:39:31.710 ColorBlockJam[5907:22605] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+2026-12-25 02:39:31.742 ColorBlockJam[5907:22605] perf: first frame 6343 ms after launch, 1033 ms after main()
+2026-12-25 02:39:31.742 ColorBlockJam[5907:22605] perf: stall 50 ms = app code (taps, posts) 8 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 73 ms (8 views), other 0 ms
+2026-12-25 02:39:31.742 ColorBlockJam[5907:22605] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-25 02:39:31.767 ColorBlockJam[5907:22815] perf: warmed the main font in 251 ms (background, from main())
+2026-12-25 02:39:31.812 ColorBlockJam[5907:22605] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 750x1294
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+2026-12-25 02:39:31.880 ColorBlockJam[5907:22605] droid: window focus -> android.app.Activity$1
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeGetNoWindowMode()Z
+I/lx-jni: native first called: nativeRender()Z
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/b556be463b070dc799b0785e8ff5c126: No such file or directory
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.furkantokkan.colorblockjamcase2026 version 1.0.0
+
+I/Unity: Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f2 (7670c08855a9)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/31CB5511-7F8B-4B46-B1A6-1441242970D3/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+I/Unity: Company Name: Furkan Tokkan
+I/Unity: Product Name: ColorBlockJamCase2026
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+2026-12-25 02:39:32.693 ColorBlockJam[5907:22605] perf: 7 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 50.4 ms, runtime work 308 us avg, 941 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 50.4 ms, work max 941 us
+I/lx: EGL: window surface 750x1294, framebuffer complete (0x8cd5)
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glDebugMessageControl isn't on this device
+W/lx: GL function glDebugMessageCallback isn't on this device
+W/lx: GL function glDebugMessageInsert isn't on this device
+W/lx: GL function glObjectLabel isn't on this device
+W/lx: GL function glGetObjectLabel isn't on this device
+W/lx: GL function glPushDebugGroup isn't on this device
+W/lx: GL function glPopDebugGroup isn't on this device
+W/lx: GL function glTexBuffer isn't on this device
+W/lx: GL function glTexImage2DMultisample isn't on this device
+W/lx: GL function glTexStorage2DMultisample isn't on this device
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_pvrtc_sRGB GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_texture_lod GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic GL_APPLE_clip_distance GL_APPLE_color_buffer_packed_float GL_APPLE_copy_texture_levels GL_APPLE_rgb_422 GL_APPLE_texture_format_BGRA8888 GL_IMG_read_format GL_IMG_texture_compression_pvrtc
+W/Unity: RenderSurface requested MSAA samples count (2) is unsupported. Fallback to use (1) samples count.
+
+W/Unity: RenderSurface requested MSAA samples count (2) is unsupported. Fallback to use (1) samples count.
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/unity default resources.resS: Not a directory
+I/lx-jni: native first called: fmodGetInfo(I)I
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/base.apk/assets/bin/Data/Resources/unity_builtin_extra.resG: Not a directory
+I/IL2CPP: Locale en-US
+2026-12-25 02:39:33.497 ColorBlockJam[5907:23177] perf: audio session ready in 338 ms (off the main thread)
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+lx-jni: Java exception seen by native code: java.lang.UnsatisfiedLinkError: dlopen(/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/liblib_burst_0_0.so, 0x0005): tried: '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/liblib_burst_0_0.so' (no such file), '/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/617CF824-E354-4944-AFAA-E200EEF5EB88/ColorBlockJam.app/droid/liblib_burst_0_0.so' (no such file)
+2026-12-25 02:39:34.342 ColorBlockJam[5907:22867] W/Unity: Orientation Listener cannot detect orientation.
+I/lx: EGL: window surface 750x1294, framebuffer complete (0x8cd5)
+2026-12-25 02:39:34.646 ColorBlockJam[5907:22605] perf: text input warmed in 90 ms
+2026-12-25 02:39:34.649 ColorBlockJam[5907:22605] perf: stall 94 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 94 ms
+2026-12-25 02:39:35.373 ColorBlockJam[5907:22605] frames: display link silent, using timers at 60 Hz
+2026-12-25 02:39:35.374 ColorBlockJam[5907:22605] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-25 02:39:35.623 ColorBlockJam[5907:22815] perf: warmed fallback fonts in 851 ms (background), each ms: 247 117 12 8 10 23 0 5 7 6 4 3 1 0 4 0 0 0
+2026-12-25 02:39:35.700 ColorBlockJam[5907:22605] perf: 20 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 79 us avg, 189 us max | so far 2 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 941 us
+W/Unity: Additional Lights Cookie Format (GrayscaleHigh) is not supported by the platform. Falling back to 32-bit format (RGBA8 UNorm)
+
+2026-12-25 02:39:36.705 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 67 us avg, 176 us max | so far 3 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 941 us
+2026-12-25 02:39:37.710 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 71 us avg, 242 us max | so far 4 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 941 us
+I/lx: EGL: frame 1 shown (750x1294), middle pixel 255,255,255,255
+2026-12-25 02:39:38.711 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.4 ms, runtime work 98 us avg, 2104 us max | so far 5 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 2104 us
+2026-12-25 02:39:39.716 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.0 ms, runtime work 58 us avg, 160 us max | so far 6 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 2104 us
+2026-12-25 02:39:40.719 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 69 us avg, 255 us max | so far 7 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 2104 us
+2026-12-25 02:39:41.723 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 70 us avg, 248 us max | so far 8 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 2104 us
+2026-12-25 02:39:42.726 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 69 us avg, 324 us max | so far 9 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 2104 us
+2026-12-25 02:39:43.739 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 56 us avg, 181 us max | so far 10 s drawing, 5 stalls, 2 over 50 ms, longest 50.4 ms, work max 2104 us
+2026-12-25 02:39:44.734 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.8 ms, runtime work 153 us avg, 4908 us max | so far 11 s drawing, 6 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:45.738 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 62 us avg, 144 us max | so far 12 s drawing, 6 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:46.741 ColorBlockJam[5907:22605] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 27.9 ms, runtime work 60 us avg, 158 us max | so far 13 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:47.746 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 53 us avg, 292 us max | so far 14 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:48.749 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 56 us avg, 147 us max | so far 15 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:49.753 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 59 us avg, 164 us max | so far 16 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:50.758 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 68 us avg, 132 us max | so far 17 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:51.549 ColorBlockJam[5907:22854] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:39:51.549 ColorBlockJam[5907:22854] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:65649)
+2026-12-25 02:39:51.550 ColorBlockJam[5907:22854] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15144)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:65620)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:39:51.555 ColorBlockJam[5907:22854] droid-thread: Thread-18 RUNNABLE
+2026-12-25 02:39:51.555 ColorBlockJam[5907:22854] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:39:51.556 ColorBlockJam[5907:22854] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:303)
+    at android.media.AudioTrack.out(AudioTrack.java:113)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:39:51.562 ColorBlockJam[5907:22854] droid-thread: Thread-15 RUNNABLE
+2026-12-25 02:39:51.563 ColorBlockJam[5907:22854] droid-thread: Thread-14 RUNNABLE
+2026-12-25 02:39:51.564 ColorBlockJam[5907:22854] droid-thread: Thread-17 RUNNABLE
+2026-12-25 02:39:51.565 ColorBlockJam[5907:22854] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:39:51.566 ColorBlockJam[5907:22854] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:1253)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:39:51.566 ColorBlockJam[5907:22854] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer._$$Nest$mnativeRender(Unknown Source)
+    at com.unity3d.player.T0_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java)
+    at com.unity3d.player.U0_.run(Unknown Source)
+2026-12-25 02:39:51.567 ColorBlockJam[5907:22854] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-25 02:39:51.761 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 71 us avg, 187 us max | so far 18 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:52.764 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 60 us avg, 169 us max | so far 19 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:53.766 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 61 us avg, 202 us max | so far 20 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+I/lx: EGL: frame 30 shown (750x1294), middle pixel 94,146,254,255
+2026-12-25 02:39:54.770 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 54 us avg, 112 us max | so far 21 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:55.772 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 56 us avg, 115 us max | so far 22 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:56.773 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 53 us avg, 98 us max | so far 23 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:57.775 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 63 us avg, 219 us max | so far 24 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:58.780 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 63 us avg, 277 us max | so far 25 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:39:59.784 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 77 us avg, 287 us max | so far 26 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:00.786 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 71 us avg, 284 us max | so far 27 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:01.575 ColorBlockJam[5907:22605] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-25 02:40:01.787 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 62 us avg, 153 us max | so far 28 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:02.792 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 125 us avg, 2669 us max | so far 29 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:03.796 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 71 us avg, 356 us max | so far 30 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:04.800 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 61 us avg, 118 us max | so far 31 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:05.802 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 59 us avg, 163 us max | so far 32 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:06.805 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 65 us avg, 149 us max | so far 33 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:07.806 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 75 us avg, 393 us max | so far 34 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:08.810 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 60 us avg, 166 us max | so far 35 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:09.812 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 61 us avg, 136 us max | so far 36 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:10.814 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 73 us avg, 158 us max | so far 37 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:11.817 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 68 us avg, 152 us max | so far 38 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:12.821 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 68 us avg, 193 us max | so far 39 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:13.822 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 90 us avg, 409 us max | so far 40 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:14.826 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 75 us avg, 331 us max | so far 41 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:15.831 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 63 us avg, 147 us max | so far 42 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:16.835 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 73 us avg, 144 us max | so far 43 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:17.837 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 57 us avg, 128 us max | so far 44 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:18.839 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 58 us avg, 139 us max | so far 45 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:19.844 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 65 us avg, 284 us max | so far 46 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:20.849 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 59 us avg, 161 us max | so far 47 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:21.589 ColorBlockJam[5907:22854] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:40:21.590 ColorBlockJam[5907:22854] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:65649)
+2026-12-25 02:40:21.591 ColorBlockJam[5907:22854] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15144)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:65620)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:40:21.591 ColorBlockJam[5907:22854] droid-thread: Thread-18 RUNNABLE
+2026-12-25 02:40:21.592 ColorBlockJam[5907:22854] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:40:21.593 ColorBlockJam[5907:22854] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:303)
+    at android.media.AudioTrack.out(AudioTrack.java:113)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:40:21.608 ColorBlockJam[5907:22854] droid-thread: Thread-14 RUNNABLE
+2026-12-25 02:40:21.610 ColorBlockJam[5907:22854] droid-thread: Thread-17 RUNNABLE
+2026-12-25 02:40:21.632 ColorBlockJam[5907:22854] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:40:21.633 ColorBlockJam[5907:22854] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:1253)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 02:40:21.633 ColorBlockJam[5907:22854] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer._$$Nest$mnativeRender(Unknown Source)
+    at com.unity3d.player.T0_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java)
+    at com.unity3d.player.U0_.run(Unknown Source)
+2026-12-25 02:40:21.634 ColorBlockJam[5907:22854] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-25 02:40:21.852 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 62 us avg, 164 us max | so far 48 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:22.857 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 70 us avg, 529 us max | so far 49 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:23.861 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 73 us avg, 268 us max | so far 50 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:24.862 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.5 ms, runtime work 124 us avg, 3465 us max | so far 51 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:25.865 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 64 us avg, 311 us max | so far 52 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:26.870 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 59 us avg, 140 us max | so far 53 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+I/lx: EGL: frame 300 shown (750x1294), middle pixel 94,146,254,255
+2026-12-25 02:40:27.875 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 82 us avg, 326 us max | so far 54 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:28.880 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 83 us avg, 289 us max | so far 55 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:29.885 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 80 us avg, 202 us max | so far 56 s drawing, 7 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:30.889 ColorBlockJam[5907:22605] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 29.3 ms, runtime work 80 us avg, 252 us max | so far 57 s drawing, 8 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:31.889 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 71 us avg, 159 us max | so far 58 s drawing, 9 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:32.894 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 56 us avg, 144 us max | so far 59 s drawing, 9 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:33.897 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 51 us avg, 159 us max | so far 60 s drawing, 9 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:34.901 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 50 us avg, 86 us max | so far 61 s drawing, 9 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:35.903 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 50 us avg, 107 us max | so far 62 s drawing, 9 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:36.905 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 50 us avg, 119 us max | so far 63 s drawing, 9 stalls, 2 over 50 ms, longest 50.4 ms, work max 4908 us
+2026-12-25 02:40:37.999 ColorBlockJam[5907:22605] perf: stall 372 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 372 ms
+2026-12-25 02:40:37.999 ColorBlockJam[5907:22605] perf: 43 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 372.8 ms, runtime work 48 us avg, 101 us max | so far 64 s drawing, 10 stalls, 3 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:38.130 ColorBlockJam[5907:22605] perf: stall 130 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 130 ms
+2026-12-25 02:40:38.794 ColorBlockJam[5907:22605] perf: stall 86 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 86 ms
+2026-12-25 02:40:39.028 ColorBlockJam[5907:22605] perf: stall 152 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 152 ms
+2026-12-25 02:40:39.029 ColorBlockJam[5907:22605] perf: 38 frames, main thread stalls 7 over 16.7 ms, 3 over 50 ms, longest 152.5 ms, runtime work 53 us avg, 116 us max | so far 65 s drawing, 17 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:40.031 ColorBlockJam[5907:22605] perf: 56 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 29.2 ms, runtime work 54 us avg, 111 us max | so far 66 s drawing, 23 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:41.035 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.5 ms, runtime work 56 us avg, 131 us max | so far 67 s drawing, 24 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:42.040 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 53 us avg, 117 us max | so far 68 s drawing, 24 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:43.042 ColorBlockJam[5907:22605] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 44.0 ms, runtime work 62 us avg, 212 us max | so far 69 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:44.047 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 82 us avg, 1237 us max | so far 70 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:45.050 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 63 us avg, 405 us max | so far 71 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:46.053 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 73 us avg, 372 us max | so far 72 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:47.058 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 62 us avg, 148 us max | so far 73 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:48.061 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 67 us avg, 259 us max | so far 74 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:49.065 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 65 us avg, 121 us max | so far 75 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:50.066 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.4 ms, runtime work 105 us avg, 1611 us max | so far 76 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:51.071 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 69 us avg, 247 us max | so far 77 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:52.072 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 71 us avg, 268 us max | so far 78 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:53.075 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 74 us avg, 710 us max | so far 79 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:54.080 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 66 us avg, 165 us max | so far 80 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:55.082 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 78 us avg, 416 us max | so far 81 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:56.086 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 81 us avg, 204 us max | so far 82 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:57.086 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 79 us avg, 246 us max | so far 83 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:58.090 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 82 us avg, 350 us max | so far 84 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:40:59.092 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 86 us avg, 449 us max | so far 85 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:00.095 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 95 us avg, 713 us max | so far 86 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:01.096 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.3 ms, runtime work 85 us avg, 279 us max | so far 87 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:02.101 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 72 us avg, 166 us max | so far 88 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:03.105 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 86 us avg, 353 us max | so far 89 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:04.106 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 78 us avg, 390 us max | so far 90 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:05.107 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 68 us avg, 178 us max | so far 91 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:06.108 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 103 us avg, 739 us max | so far 92 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:07.110 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 73 us avg, 204 us max | so far 93 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:08.116 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 87 us avg, 639 us max | so far 94 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:09.118 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 73 us avg, 165 us max | so far 95 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:10.119 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 77 us avg, 206 us max | so far 96 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:11.121 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 72 us avg, 313 us max | so far 97 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:12.126 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 70 us avg, 209 us max | so far 98 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:13.128 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 63 us avg, 134 us max | so far 99 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:14.130 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 64 us avg, 170 us max | so far 100 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:15.135 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 150 us avg, 4226 us max | so far 101 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:16.137 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 79 us avg, 215 us max | so far 102 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:17.140 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 63 us avg, 139 us max | so far 103 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:18.140 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 64 us avg, 222 us max | so far 104 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:19.142 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 69 us avg, 162 us max | so far 105 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:20.146 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 63 us avg, 262 us max | so far 106 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:21.151 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 60 us avg, 147 us max | so far 107 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:22.156 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 54 us avg, 118 us max | so far 108 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:23.161 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.2 ms, runtime work 83 us avg, 461 us max | so far 109 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:24.163 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 59 us avg, 152 us max | so far 110 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:25.167 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 62 us avg, 210 us max | so far 111 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:26.171 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 62 us avg, 203 us max | so far 112 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:27.175 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 69 us avg, 292 us max | so far 113 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:28.176 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 64 us avg, 317 us max | so far 114 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:29.178 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 64 us avg, 190 us max | so far 115 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:30.182 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 67 us avg, 170 us max | so far 116 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:31.187 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 60 us avg, 299 us max | so far 117 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:32.188 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 60 us avg, 162 us max | so far 118 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:33.189 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 75 us avg, 552 us max | so far 119 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:34.194 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.1 ms, runtime work 62 us avg, 138 us max | so far 120 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:35.197 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 60 us avg, 228 us max | so far 121 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:36.202 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 54 us avg, 112 us max | so far 122 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:37.206 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 57 us avg, 117 us max | so far 123 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:38.208 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 61 us avg, 184 us max | so far 124 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:39.210 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 72 us avg, 205 us max | so far 125 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:40.213 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 75 us avg, 522 us max | so far 126 s drawing, 25 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:41.214 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.6 ms, runtime work 66 us avg, 128 us max | so far 127 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:42.216 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 81 us avg, 291 us max | so far 128 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:43.221 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 66 us avg, 166 us max | so far 129 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:44.224 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 80 us avg, 335 us max | so far 130 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:45.232 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 86 us avg, 257 us max | so far 131 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:46.234 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 75 us avg, 175 us max | so far 132 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:47.235 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 71 us avg, 776 us max | so far 133 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:48.236 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 72 us avg, 223 us max | so far 134 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:49.238 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 79 us avg, 354 us max | so far 135 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:50.240 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 87 us avg, 373 us max | so far 136 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:51.241 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 76 us avg, 204 us max | so far 137 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:52.246 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 90 us avg, 506 us max | so far 138 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:53.247 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 80 us avg, 208 us max | so far 139 s drawing, 26 stalls, 6 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:54.327 ColorBlockJam[5907:22605] perf: touch on com.unity3d.player.f, which turned it down
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;I)Z
+2026-12-25 02:41:54.336 ColorBlockJam[5907:22605] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-25 02:41:54.343 ColorBlockJam[5907:22605] perf: stall 146 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 2 ms (1 views), other 143 ms
+2026-12-25 02:41:54.343 ColorBlockJam[5907:22605] perf: 56 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 146.6 ms, runtime work 77 us avg, 195 us max | so far 140 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:54.363 ColorBlockJam[5907:22605] perf: tap to frame 17.5 ms (#ffffffff)
+2026-12-25 02:41:55.345 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 87 us avg, 347 us max | so far 141 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:56.351 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 90 us avg, 438 us max | so far 142 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:57.355 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 77 us avg, 245 us max | so far 143 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:58.359 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 81 us avg, 462 us max | so far 144 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:41:59.362 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 72 us avg, 226 us max | so far 145 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:00.367 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 78 us avg, 290 us max | so far 146 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:01.370 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 72 us avg, 208 us max | so far 147 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:02.371 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 71 us avg, 155 us max | so far 148 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:03.374 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 74 us avg, 175 us max | so far 149 s drawing, 27 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:04.376 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.2 ms, runtime work 85 us avg, 276 us max | so far 150 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:05.379 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 84 us avg, 203 us max | so far 151 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:06.384 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 65 us avg, 185 us max | so far 152 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:07.387 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 68 us avg, 140 us max | so far 153 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:08.392 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 73 us avg, 220 us max | so far 154 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:09.395 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 84 us avg, 816 us max | so far 155 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:10.396 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.4 ms, runtime work 90 us avg, 402 us max | so far 156 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:11.398 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 91 us avg, 373 us max | so far 157 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:12.401 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.5 ms, runtime work 63 us avg, 125 us max | so far 158 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:13.403 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 72 us avg, 467 us max | so far 159 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:14.405 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 72 us avg, 197 us max | so far 160 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:15.409 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 86 us avg, 1726 us max | so far 161 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:16.413 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 71 us avg, 295 us max | so far 162 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:17.417 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 69 us avg, 228 us max | so far 163 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:18.419 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 73 us avg, 373 us max | so far 164 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:19.423 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 67 us avg, 376 us max | so far 165 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:20.427 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.8 ms, runtime work 65 us avg, 133 us max | so far 166 s drawing, 28 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:21.127 ColorBlockJam[5907:22605] perf: touch on com.unity3d.player.f, which turned it down
+2026-12-25 02:42:21.130 ColorBlockJam[5907:22605] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-25 02:42:21.153 ColorBlockJam[5907:22605] perf: tap to frame 17.6 ms (#ffffffff)
+2026-12-25 02:42:21.429 ColorBlockJam[5907:22605] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 46.4 ms, runtime work 71 us avg, 193 us max | so far 167 s drawing, 29 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:22.431 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 23.2 ms, runtime work 75 us avg, 160 us max | so far 168 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:23.436 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 67 us avg, 169 us max | so far 169 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:24.439 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 68 us avg, 139 us max | so far 170 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:25.442 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 56 us avg, 142 us max | so far 171 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:26.447 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 54 us avg, 152 us max | so far 172 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:27.449 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 53 us avg, 144 us max | so far 173 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:28.452 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 59 us avg, 133 us max | so far 174 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:29.454 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.0 ms, runtime work 128 us avg, 4164 us max | so far 175 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:30.457 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 81 us avg, 308 us max | so far 176 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:31.460 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 65 us avg, 200 us max | so far 177 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:32.465 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 60 us avg, 127 us max | so far 178 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:33.467 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 72 us avg, 248 us max | so far 179 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:34.470 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 55 us avg, 109 us max | so far 180 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:35.474 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 64 us avg, 200 us max | so far 181 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:36.476 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 62 us avg, 130 us max | so far 182 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:37.482 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 59 us avg, 132 us max | so far 183 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:38.485 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 60 us avg, 137 us max | so far 184 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:39.487 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 67 us avg, 281 us max | so far 185 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:40.491 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 54 us avg, 105 us max | so far 186 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:41.491 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 71 us avg, 184 us max | so far 187 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:42.497 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 68 us avg, 158 us max | so far 188 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:43.498 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.7 ms, runtime work 71 us avg, 177 us max | so far 189 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:44.502 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 67 us avg, 325 us max | so far 190 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:45.508 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 90 us avg, 737 us max | so far 191 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:46.510 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 80 us avg, 200 us max | so far 192 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:47.512 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 76 us avg, 285 us max | so far 193 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:48.517 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 84 us avg, 512 us max | so far 194 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:49.521 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 72 us avg, 240 us max | so far 195 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:50.523 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 72 us avg, 175 us max | so far 196 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:51.526 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 66 us avg, 211 us max | so far 197 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:52.528 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 61 us avg, 129 us max | so far 198 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:53.533 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 69 us avg, 334 us max | so far 199 s drawing, 30 stalls, 7 over 50 ms, longest 372.8 ms, work max 4908 us
+2026-12-25 02:42:54.536 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.6 ms, runtime work 214 us avg, 9123 us max | so far 200 s drawing, 31 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:42:55.538 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 74 us avg, 609 us max | so far 201 s drawing, 31 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:42:56.539 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 99 us avg, 578 us max | so far 202 s drawing, 31 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:42:57.543 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 65 us avg, 193 us max | so far 203 s drawing, 31 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:42:58.544 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 56 us avg, 109 us max | so far 204 s drawing, 31 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:42:59.547 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 58 us avg, 104 us max | so far 205 s drawing, 31 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:00.196 ColorBlockJam[5907:22605] perf: touch on com.unity3d.player.f, which turned it down
+2026-12-25 02:43:00.197 ColorBlockJam[5907:22605] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-25 02:43:00.218 ColorBlockJam[5907:22605] perf: tap to frame 18.4 ms (#ffffffff)
+2026-12-25 02:43:00.553 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 23.5 ms, runtime work 69 us avg, 158 us max | so far 206 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:01.556 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 68 us avg, 162 us max | so far 207 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:02.557 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 70 us avg, 210 us max | so far 208 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:03.562 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 69 us avg, 244 us max | so far 209 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:04.563 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 67 us avg, 176 us max | so far 210 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:05.567 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 55 us avg, 96 us max | so far 211 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:06.571 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 65 us avg, 121 us max | so far 212 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:07.575 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 63 us avg, 154 us max | so far 213 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:08.578 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 72 us avg, 294 us max | so far 214 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:09.580 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 70 us avg, 244 us max | so far 215 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:10.581 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 58 us avg, 118 us max | so far 216 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:11.584 ColorBlockJam[5907:22605] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 57 us avg, 111 us max | so far 217 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:12.586 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 64 us avg, 167 us max | so far 218 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:13.589 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 70 us avg, 250 us max | so far 219 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:14.591 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 63 us avg, 111 us max | so far 220 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:15.593 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 55 us avg, 133 us max | so far 221 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:16.599 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 72 us avg, 191 us max | so far 222 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:17.604 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 92 us avg, 626 us max | so far 223 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:18.609 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 72 us avg, 291 us max | so far 224 s drawing, 32 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:19.610 ColorBlockJam[5907:22605] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 16.7 ms, runtime work 82 us avg, 377 us max | so far 225 s drawing, 33 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:20.612 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 82 us avg, 734 us max | so far 226 s drawing, 33 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
+2026-12-25 02:43:21.617 ColorBlockJam[5907:22605] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 67 us avg, 170 us max | so far 227 s drawing, 33 stalls, 7 over 50 ms, longest 372.8 ms, work max 9123 us
