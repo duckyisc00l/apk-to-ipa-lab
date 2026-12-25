@@ -1,0 +1,54 @@
+name: a32-scan
+# Runs the 32-bit ARM recompiler (ci/natives/a32) over the armeabi-v7a libraries of a public APK and saves its report
+# (what it found, what it couldn't translate, which imports it needs) to the branch a32-scan-NAME, with a check that
+# the output assembles. Nothing from the APK runs.
+on:
+  workflow_dispatch:
+    inputs:
+      name: { required: true, description: "short name, used for the branch" }
+      src: { required: true, description: "https link, or fdroid:/gh:/itch: source as in natives-batch" }
+      libs: { default: "", description: "regex of library names to take (blank: all of lib/armeabi-v7a)" }
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the APK and the tools
+        env: { S: "${{ inputs.src }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/in
+          case "$S" in
+            http*) U="$S" ;;
+            *) U=$(python3 -c 'import sys; sys.path.insert(0, "ci/droid/wide"); import resolve; print(resolve.resolve(sys.argv[1]))' "$S") ;;
+          esac
+          case "$U" in https://*) curl -sSfL --retry 3 -o /tmp/in/app.apk "$U" ;; *) echo "not https: $U"; exit 1 ;; esac
+          pip install -q capstone==5.0.7
+          sudo apt-get install -y -q gcc-aarch64-linux-gnu > /dev/null
+      - name: Recompile
+        env: { L: "${{ inputs.libs }}" }
+        run: |
+          mkdir -p /tmp/o /tmp/x && cd /tmp/x
+          unzip -qo /tmp/in/app.apk 'lib/armeabi-v7a/*' || { echo "no 32-bit ARM libraries" > /tmp/o/report.txt; exit 0; }
+          ls -la lib/armeabi-v7a | tee /tmp/o/libs.txt
+          LIBS=$(ls lib/armeabi-v7a/*.so | grep -E "${L:-.}" || true)
+          cd "$GITHUB_WORKSPACE"
+          /usr/bin/time -v python3 -I ci/natives/a32/a32.py /tmp/o/out.S $(for f in $LIBS; do echo /tmp/x/$f; done) 2> /tmp/o/time.txt || true
+          tail -20 /tmp/o/time.txt
+          cp /tmp/o/out.report.txt /tmp/o/report.txt 2>/dev/null || true
+          head -5 /tmp/o/report.txt
+      - name: Assemble
+        run: |
+          cd /tmp/o
+          if [ -f out.S ]; then
+            ( aarch64-linux-gnu-gcc -c out.S -o out.o 2>&1 | head -50 > assemble.txt; ls -la out.o >> assemble.txt 2>&1 ) || true
+            cat assemble.txt; wc -l out.S >> assemble.txt; rm -f out.S out.o
+          fi
+      - name: Save
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ inputs.name }}" }
+        run: |
+          cd /tmp/o && git init -q && git checkout -q -b "a32-scan-$N" && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "a32 scan $N"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" "a32-scan-$N"

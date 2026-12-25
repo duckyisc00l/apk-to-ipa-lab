@@ -918,6 +918,14 @@ def main():
     with open(os.path.splitext(a.out)[0] + ".report.txt", "w") as f:
         f.write("a32: %d instructions found, %d not translated, %d imports\n" % (n, bad, len(t.imports)))
         f.write("imports: %s\n" % " ".join(t.imports))
+        import collections
+        hist = collections.Counter()
+        for r in t.report:
+            parts = r.split(": ", 2)
+            if len(parts) == 3 and parts[1].startswith("0x"):
+                hist[parts[1].split()[1].split(".")[0]] += 1
+        if hist:
+            f.write("not translated, by instruction: %s\n" % ", ".join("%s %d" % kv for kv in hist.most_common()))
         for r in t.report:
             f.write(r + "\n")
     print("a32: %d instructions, %d not translated, %d imports (report: %s)" %
