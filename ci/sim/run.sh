@@ -213,7 +213,11 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
         if tail -1 "$OUT/input.log" | grep -q "Input stopped"; then UNQ; echo "$what (input stopped part way: may have gone through)" >> "$OUT/sim.md"; SN=$((SN+1)); return; fi
         # outside the screen: the caller turns the point the other way (AXe swapped upright and sideways points)
         tail -1 "$OUT/input.log" | grep -q "outside the" && break
-        tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break; sleep 2   # nothing went through: safe to repeat
+        tail -1 "$OUT/input.log" | grep -qE "refused|No input was sent" || break
+        # a sideways game: after 3 refusals hand back to the caller, which turns the point the other way, before AXe
+        # gives up with "Input stopped" (Turbo Race, Dec 25: 9 refusals, then stopped, and the turned point went through)
+        [ -n "$LANDSCAPE" ] && [ "$t" -ge 3 ] && [ -z "${TURNED:-}" ] && break
+        sleep 2   # nothing went through: safe to repeat
       done
       echo "$what FAILED: $(tail -1 "$OUT/input.log")" >> "$OUT/sim.md"; SF=$((SF+1)); }
     KEY() { case "$(echo "$1" | tr A-Z a-z)" in
@@ -245,7 +249,7 @@ if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
           # "outside"): turn the point the other way once, and keep that way if it goes through
           elif [ -n "$LANDSCAPE" ] && tail -1 "$OUT/input.log" | grep -q "refused"; then
             ROT=$((1 - ROT)); SF=$((SF-1)); echo "  (refused: trying the point turned the other way)" >> "$OUT/sim.md"
-            RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"
+            TURNED=1 RUN "tap $a $b" axe tap -x "$(X "$a" "$b")" -y "$(Y "$a" "$b")" --udid "$UDID"
             tail -1 "$OUT/sim.md" | grep -q FAILED && ROT=$((1 - ROT))
           fi;;
         swipe) RUN "swipe $a,$b -> $c,$d" axe swipe --start-x "$(X "$a" "$b")" --start-y "$(Y "$a" "$b")" \
