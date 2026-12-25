@@ -63,6 +63,11 @@ def imm_to(reg, v):
     return ["movz %s, #%d" % (reg, lo), "movk %s, #%d, lsl #16" % (reg, hi)]
 
 
+def _lsl2(o):
+    """a memory operand's index is shifted left by 2 (capstone gives it as the operand's shift, or as lshift)"""
+    return o.mem.lshift == 2 or (o.shift.type == A.ARM_SFT_LSL and o.shift.value == 2)
+
+
 class _Imm:
     """an immediate operand, made from capstone's "#imm8, #rot" pair"""
     def __init__(self, v):
@@ -309,8 +314,11 @@ class Translator(Neon):
                 elif m == A.ARM_INS_BX and i.operands[0].reg == A.ARM_REG_PC:
                     work.append(((va + (4 if thumb else 8)) & ~3, False))      # bx pc: on into ARM code
                     ends = i.cc == A.ARM_CC_AL
-                elif self.is_indirect_jump(i) and i.cc == A.ARM_CC_AL:
-                    ends = True
+                elif self.is_indirect_jump(i):
+                    if not thumb:
+                        for t in self.arm_switch_targets(lib, mk, i):
+                            work.append((t & ~1, bool(t & 1)))
+                    ends = i.cc == A.ARM_CC_AL
                 for t in self.code_consts(lib, i, thumb):
                     work.append(t)
                 if ends:
@@ -419,6 +427,114 @@ class Translator(Neon):
                                                              A.ARM_INS_PUSH):
             st.pop(ops[0].reg, None)
         return out
+
+    def arm_switch_targets(self, lib, mk, i):
+        """targets of an ARM-mode switch, from the instructions just before the jump. Three shapes:
+          addls pc, pc, rI, lsl #2           a run of branches right after (gcc)
+          ldr pc, [pc, rI, lsl #2]           a table of addresses right after
+          add rB, pc, #k ... ldr rO, [rB, rI, lsl #2] ... add pc, rB, rO
+                                             a table of offsets from rB (clang; Unity's xxhash tail)
+        The entry count comes from "cmp rI, #c" (c + 1 entries) or "and rI, rX, #2^n-1" (2^n entries) before it.
+        The table's words are marked as data. Returns guest addresses (bit 0 set for Thumb)"""
+        ops, va = i.operands, i.address
+        back = []
+        for k in range(1, 20):
+            a = va - 4 * k
+            if not lib.lo <= a < lib.hi or mk[a - lib.lo] != 2:
+                break
+            j = self.decode(lib, a, False)
+            if j is None:
+                break
+            back.append(j)
+
+        def count(reg, start=0):
+            for j in back[start:]:
+                jo = j.operands
+                if j.id == A.ARM_INS_CMP and len(jo) == 2 and jo[0].type == A.ARM_OP_REG and jo[0].reg == reg and \
+                        jo[1].type == A.ARM_OP_IMM:
+                    return (jo[1].imm & 0xFFFFFFFF) + 1
+                if j.id == A.ARM_INS_AND and len(jo) == 3 and jo[0].type == A.ARM_OP_REG and jo[0].reg == reg and \
+                        jo[2].type == A.ARM_OP_IMM:
+                    v = jo[2].imm & 0xFFFFFFFF
+                    return v + 1 if v and not (v & (v + 1)) and v < 4096 else None
+                if jo and jo[0].type == A.ARM_OP_REG and jo[0].reg == reg and j.id not in (A.ARM_INS_STR, A.ARM_INS_CMP,
+                                                                                             A.ARM_INS_TST):
+                    return None             # set some other way: unknown bound
+            return None
+
+        def word(a):
+            return struct.unpack("<I", lib.elf.bytes_at(a, 4))[0]
+
+        def mark(a, n):
+            for b in range(a, a + 4 * n):
+                if lib.lo <= b < lib.hi and not mk[b - lib.lo]:
+                    mk[b - lib.lo] = 3
+
+        out = []
+        m = i.id
+        # addls pc, pc, rI, lsl #2
+        if m == A.ARM_INS_ADD and len(ops) == 3 and ops[1].type == A.ARM_OP_REG and ops[1].reg == A.ARM_REG_PC and \
+                ops[2].type == A.ARM_OP_REG and ops[2].shift.type == A.ARM_SFT_LSL and ops[2].shift.value == 2:
+            n = count(ops[2].reg)
+            if n and n <= 1024:
+                out = [va + 8 + 4 * k for k in range(n)]
+        # ldr pc, [pc, rI, lsl #2]
+        elif m == A.ARM_INS_LDR and len(ops) == 2 and ops[1].type == A.ARM_OP_MEM and ops[1].mem.base == A.ARM_REG_PC \
+                and ops[1].mem.index != 0 and _lsl2(ops[1]) and not ops[1].subtracted:
+            n = count(ops[1].mem.index)
+            if n and n <= 1024:
+                base = va + 8
+                try:
+                    out = [word(base + 4 * k) for k in range(n)]
+                except ValueError:
+                    out = []
+                mark(base, n)
+        # add pc, rB, rO with rO = [rB + rI << 2] and rB = pc + k
+        elif m == A.ARM_INS_ADD and len(ops) == 3 and all(o.type == A.ARM_OP_REG and o.shift.type == A.ARM_SFT_INVALID
+                                                           for o in ops[1:]):
+            for rb, ro in ((ops[1].reg, ops[2].reg), (ops[2].reg, ops[1].reg)):
+                ld = idx = base = None
+                for j in back:
+                    jo = j.operands
+                    if ld is None and j.id == A.ARM_INS_LDR and len(jo) == 2 and jo[0].reg == ro and \
+                            jo[1].type == A.ARM_OP_MEM and jo[1].mem.base == rb and jo[1].mem.index != 0 and \
+                            _lsl2(jo[1]) and not jo[1].subtracted and j.cc == A.ARM_CC_AL:
+                        ld, idx = j, jo[1].mem.index
+                        continue
+                    if jo and jo[0].type == A.ARM_OP_REG and jo[0].reg == rb:
+                        if j.id == A.ARM_INS_ADD and len(jo) == 3 and jo[1].type == A.ARM_OP_REG and \
+                                jo[1].reg == A.ARM_REG_PC and jo[2].type == A.ARM_OP_IMM:
+                            base = (j.address + 8 + (jo[2].imm & 0xFFFFFFFF)) & 0xFFFFFFFF
+                        elif j.id == A.ARM_INS_ADR:
+                            base = jo[1].imm & 0xFFFFFFFF
+                        break
+                    if ld is None and jo and jo[0].type == A.ARM_OP_REG and jo[0].reg == ro and \
+                            j.id not in (A.ARM_INS_STR, A.ARM_INS_CMP, A.ARM_INS_TST):
+                        break
+                if ld is None or base is None:
+                    continue
+                n = count(idx, back.index(ld) + 1)
+                if not n or n > 1024:
+                    continue
+                try:
+                    out = [(base + word(base + 4 * k)) & 0xFFFFFFFF for k in range(n)]
+                except ValueError:
+                    out = []
+                mark(base, n)
+                break
+        good = [t for t in out if lib.lo <= (t & ~1) < lib.hi and lib.elf.is_code(t & ~1) and (t & 1 or not t & 3)]
+        if out and len(good) != len(out):
+            self.report.append("%s: switch at %#x: %d of %d targets look wrong, none followed" %
+                               (lib.name, va, len(out) - len(good), len(out)))
+            return []
+        in_plt = lib.elf.plt and lib.elf.plt[0] <= va < lib.elf.plt[1]
+        if not out and not in_plt and (m == A.ARM_INS_ADD or (m == A.ARM_INS_LDR and len(ops) == 2 and
+                                                              ops[1].type == A.ARM_OP_MEM and
+                                                              ops[1].mem.base != A.ARM_REG_SP)):
+            self.report.append("%s: jump through a register at %#x (%s %s): targets not known" %
+                               (lib.name, va, i.mnemonic, i.op_str))
+        self.n_switch = getattr(self, "n_switch", 0) + (1 if out else 0)
+        return good
 
     def looks_like_arm_function(self, lib, va):
         if lib.elf.plt and lib.elf.plt[0] <= va < lib.elf.plt[1]:

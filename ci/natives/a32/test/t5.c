@@ -15,17 +15,30 @@ u32 tstlsr(u32 a, u32 b, u32 c, u32 cin) { u32 r; __asm__("cmp %4, #1\n tst %1, 
 u32 tstasr(u32 a, u32 b, u32 c, u32 cin) { u32 r; __asm__("cmp %4, #1\n tst %1, %2, asr %3\n mov %0, #0\n orrcs %0, %0, #1\n orreq %0, %0, #2" : "=&r"(r) : "r"(a), "r"(b), "r"(c), "r"(cin) : "cc"); return r; }
 u32 ldpost(u32 *p, u32 k) { u32 a, b; __asm__("ldr %0, [%2], -%3\n ldr %1, [%2]" : "=&r"(a), "=&r"(b), "+r"(p) : "r"(k)); return a * 3 + b; }
 // a constant written as "#imm8, #rot" (Unity's PLT entries: add ip, pc, #16, #12)
+// ARM-mode switches: a table of offsets from an adr base (clang), a run of branches (gcc)
+u32 swoff(u32 a);
+__asm__(".text\n .arm\n .globl swoff\n .type swoff,%function\nswoff:\n push {r4, r5, r11, lr}\n and r4, r0, #3\n"
+        " add r5, pc, #4\n ldr r4, [r5, r4, lsl #2]\n add pc, r5, r4\n"
+        " .word 16, 24, 32, 40\n mov r0, #7\n b 1f\n mov r0, #8\n b 1f\n mov r0, #9\n b 1f\n mov r0, #10\n"
+        "1: pop {r4, r5, r11, pc}\n");
+u32 swbr(u32 a);
+__asm__(".text\n .arm\n .globl swbr\n .type swbr,%function\nswbr:\n cmp r0, #2\n addls pc, pc, r0, lsl #2\n"
+        " b 3f\n b 0f\n b 1f\n b 2f\n0: mov r0, #100\n bx lr\n1: mov r0, #200\n bx lr\n2: mov r0, #300\n bx lr\n"
+        "3: mov r0, #0\n bx lr\n");
+u32 sw3(u32 a) { return swoff(a) * 1000000 + swbr(a & 3) * 100; }
 u32 rotimm(u32 a) { u32 r; __asm__("add %0, %1, #16, #12\n eor %0, %0, #0xff, #8\n sub %0, %0, #3, #2" : "=&r"(r) : "r"(a)); return r; }
 #elif defined(__arm__)
 u32 tstreg(u32 a, u32 b, u32 c, u32 cin) { return 0xFFFFFFFF; } u32 tstlsr(u32 a, u32 b, u32 c, u32 cin) { return 0xFFFFFFFF; }
 u32 tstasr(u32 a, u32 b, u32 c, u32 cin) { return 0xFFFFFFFF; } u32 ldpost(u32 *p, u32 k) { return 0xFFFFFFFF; }
-u32 rotimm(u32 a) { return 0xFFFFFFFF; }
+u32 rotimm(u32 a) { return 0xFFFFFFFF; } u32 sw3(u32 a) { return 0xFFFFFFFF; }
 #else
 static u32 fl(u32 a, unsigned long long v, int carry) { return ((a & (u32)v) == 0 ? 2 : 0) | carry; }
 u32 tstreg(u32 a, u32 b, u32 c, u32 cin) { int n = c & 255; int cy = cin >= 1; unsigned long long v = n >= 33 ? 0 : (unsigned long long)b << n; if (n) cy = n > 32 ? 0 : (int)((v >> 32) & 1); return fl(a, v, cy); }
 u32 tstlsr(u32 a, u32 b, u32 c, u32 cin) { int n = c & 255; int cy = cin >= 1; u32 v = n >= 32 ? 0 : b >> n; if (n) cy = n > 32 ? 0 : (int)((b >> (n - 1)) & 1); return fl(a, v, cy); }
 u32 tstasr(u32 a, u32 b, u32 c, u32 cin) { int n = c & 255; int cy = cin >= 1; int sb = (int)b; u32 v = n >= 32 ? (u32)(sb >> 31) : (u32)(sb >> n); if (n) cy = n >= 32 ? (int)(b >> 31) : (int)((b >> (n - 1)) & 1); return fl(a, v, cy); }
 u32 ldpost(u32 *p, u32 k) { u32 a = p[0], b = *(u32 *)((char *)p - k); return a * 3 + b; }
+u32 sw3(u32 a) { static const u32 o[4] = {7, 8, 9, 10}, b[4] = {100, 200, 300, 0};
+                  return o[a & 3] * 1000000 + b[a & 3] * 100; }
 u32 rotimm(u32 a) { return ((a + 0x01000000u) ^ 0xff000000u) - 0xc0000000u; }
 #endif
 void dupld(const unsigned *p, unsigned *o) { uint32x2x2_t r; r.val[0] = vld1_dup_u32(p); __asm__("" : "+w"(r.val[0])); uint32x4_t q = vld1q_dup_u32(p + 1); vst1q_u32(o, q); vst1_u32(o + 4, r.val[0]); }
