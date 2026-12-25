@@ -145,6 +145,7 @@ struct a32ctx *a32_thread_ctx(void) {
     uint32_t tls = a32_malloc(c, 4096);
     memset(A32_G(c, tls), 0, 4096);
     c->sp = (stack + (1u << 20) - 16) & ~15u;
+    c->stack_lo = stack; c->stack_size = 1u << 20;
     c->tp = tls;
     tctx = c;
     return c;

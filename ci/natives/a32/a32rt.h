@@ -13,6 +13,7 @@ struct a32ctx {
     uint64_t nzcv, pad4;             // +128
     uint8_t q4_7[64];                // +144
     uint8_t vregs[256];              // +208 guest d0-d31 (host v0-v15) while the interpreter runs (a32interp.c)
+    uint32_t stack_lo, stack_size;   // +464 this thread's guest stack (pthread_getattr_np: what a garbage collector scans)
 };
 uint64_t a32_call(struct a32ctx *c, uint32_t pc, uint32_t r0, uint32_t r1, uint32_t r2, uint32_t r3);
 int a32_init(uint8_t *window);

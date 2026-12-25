@@ -281,8 +281,10 @@ static void h_pthread_attr_getstacksize(struct a32ctx *c) { *(uint32_t *)G(ARG(1
 static void h_pthread_attr_getstack(struct a32ctx *c) { uint32_t *a = G(ARG(0)); *(uint32_t *)G(ARG(1)) = a[1]; *(uint32_t *)G(ARG(2)) = a[2]; RET(0); }
 static void h_pthread_getattr_np(struct a32ctx *c) {          // this thread's guest stack
     uint32_t *a = G(ARG(1)); memset(a, 0, 24);
-    uint32_t top = (c->sp + 0xFFFFF) & ~0xFFFFFu;                 // stacks are 1 MB, 1 MB aligned in practice? report a span
-    a[1] = top - (1u << 20); a[2] = 1u << 20; a[3] = 4096;
+    // the real block: a guessed span missed the outermost frames, whose objects a collector then freed (Flappy Bird)
+    if (c->stack_size) { a[1] = c->stack_lo; a[2] = c->stack_size; }
+    else { uint32_t top = (c->sp + 0xFFFFF) & ~0xFFFFFu; a[1] = top - (1u << 20); a[2] = 1u << 20; }
+    a[3] = 4096;
     RET(0);
 }
 static void h_pthread_key_create(struct a32ctx *c) {
