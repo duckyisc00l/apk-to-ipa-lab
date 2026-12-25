@@ -783,18 +783,17 @@ static void h_dlopen(struct a32ctx *c) {
 uint32_t a32_sles_data(struct a32ctx *c, const char *name) __attribute__((weak));
 // Mono (Unity's older scripting) is started in its interpreter: its JIT writes ARM code as the game runs, which the
 // recompiler never saw and a32interp.c would have to run instruction by instruction. Unity looks Mono's functions up
-// with dlsym, so mono_jit_init(_version) is handed back wrapped: the wrapper passes "--interp" to Mono's own
-// option parser first (A32_MONO_JIT=1 leaves Mono as it is).
+// with dlsym, so mono_jit_init(_version) is handed back wrapped. Unity's Mono takes no interpreter option through
+// mono_jit_parse_options (both --interp and --interpreter are mono_main's alone, Dec 25), so the wrapper sets Mono's
+// exported mono_use_interpreter, which mini_init reads to start the interpreter. A32_MONO_JIT=1 leaves Mono as it is.
 static uint32_t mono_parse, mono_init, mono_initv;
 static void mono_interp_first(struct a32ctx *c) {
     static int done;
-    if (done || !mono_parse || getenv("A32_MONO_JIT")) return;
+    if (done || getenv("A32_MONO_JIT")) return;
     done = 1;
-    uint32_t str = a32_malloc(c, 16), argv = a32_malloc(c, 8);
-    // mono_jit_parse_options knows --interp; --interpreter is mono_main's alone
-    strcpy(G(str), "--interp"); ((uint32_t *)G(argv))[0] = str; ((uint32_t *)G(argv))[1] = 0;
-    uint32_t w[2] = {1, argv};
-    a32_callx(c, mono_parse, w, 2);
+    uint32_t flag = a32_lib_sym(-1, "mono_use_interpreter");
+    if (!flag) { fprintf(stderr, "a32: this Mono has no interpreter switch; its JIT's code will be interpreted\n"); return; }
+    *(int32_t *)G(flag) = 1;
     fprintf(stderr, "a32: Mono runs the game's C# in its interpreter (its JIT's code could not be recompiled ahead of time)\n");
 }
 static void h_mono_init(struct a32ctx *c) { uint32_t w[1] = {ARG(0)}; mono_interp_first(c); RET((uint32_t)a32_callx(c, mono_init, w, 1)); }
