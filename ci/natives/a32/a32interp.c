@@ -41,8 +41,8 @@ static double getd(struct st *s, int n) { double d; memcpy(&d, s->v + 8 * n, 8);
 static void setd(struct st *s, int n, double d) { memcpy(s->v + 8 * n, &d, 8); }
 static float getf(struct st *s, int n) { float f; memcpy(&f, s->v + 4 * n, 4); return f; }
 static void setf(struct st *s, int n, float f) { memcpy(s->v + 4 * n, &f, 4); }
-static uint32_t gets(struct st *s, int n) { uint32_t w; memcpy(&w, s->v + 4 * n, 4); return w; }
-static void sets(struct st *s, int n, uint32_t w) { memcpy(s->v + 4 * n, &w, 4); }
+static uint32_t sgetw(struct st *s, int n) { uint32_t w; memcpy(&w, s->v + 4 * n, 4); return w; }
+static void ssetw(struct st *s, int n, uint32_t w) { memcpy(s->v + 4 * n, &w, 4); }
 
 #define FN 0x80000000u
 #define FZ 0x40000000u
@@ -291,21 +291,21 @@ static uint32_t vfp(struct st *s, uint32_t pc, uint32_t i) {
     int d = dbl ? (int)(D << 4 | Vd) : (int)(Vd << 1 | D), n = dbl ? (int)(N << 4 | Vn) : (int)(Vn << 1 | N), m = dbl ? (int)(M << 4 | Vm) : (int)(Vm << 1 | M);
     if ((i & 0x0E000000) == 0x0C000000) {                  // loads, stores and two-register moves
         if ((i & 0x0FE00FD0) == 0x0C400B10) { int dm = (int)(M << 4 | Vm); uint32_t rt = (i >> 12) & 15, rt2 = (i >> 16) & 15;   // VMOV r, r <-> d
-            if (i & 0x100000) { r[rt] = gets(s, 2 * dm); r[rt2] = gets(s, 2 * dm + 1); } else { sets(s, 2 * dm, r[rt]); sets(s, 2 * dm + 1, r[rt2]); } return next; }
+            if (i & 0x100000) { r[rt] = sgetw(s, 2 * dm); r[rt2] = sgetw(s, 2 * dm + 1); } else { ssetw(s, 2 * dm, r[rt]); ssetw(s, 2 * dm + 1, r[rt2]); } return next; }
         if ((i & 0x0FE00FD0) == 0x0C400A10) { int sm = (int)(Vm << 1 | M); uint32_t rt = (i >> 12) & 15, rt2 = (i >> 16) & 15;   // VMOV r, r <-> s, s
-            if (i & 0x100000) { r[rt] = gets(s, sm); r[rt2] = gets(s, sm + 1); } else { sets(s, sm, r[rt]); sets(s, sm + 1, r[rt2]); } return next; }
+            if (i & 0x100000) { r[rt] = sgetw(s, sm); r[rt2] = sgetw(s, sm + 1); } else { ssetw(s, sm, r[rt]); ssetw(s, sm + 1, r[rt2]); } return next; }
         uint32_t P = (i >> 24) & 1, U = (i >> 23) & 1, W = (i >> 21) & 1, L = (i >> 20) & 1, rn = (i >> 16) & 15, imm = (i & 0xFF) * 4;
         uint32_t base = rn == 15 ? (r[15] & ~3u) : r[rn];
         if (P && !W) {                                     // VLDR / VSTR
             uint32_t a = U ? base + imm : base - imm;
-            if (dbl) { if (L) { sets(s, 2 * d, ld32(s, a)); sets(s, 2 * d + 1, ld32(s, a + 4)); } else { st32(s, a, gets(s, 2 * d)); st32(s, a + 4, gets(s, 2 * d + 1)); } }
-            else { if (L) sets(s, d, ld32(s, a)); else st32(s, a, gets(s, d)); }
+            if (dbl) { if (L) { ssetw(s, 2 * d, ld32(s, a)); ssetw(s, 2 * d + 1, ld32(s, a + 4)); } else { st32(s, a, sgetw(s, 2 * d)); st32(s, a + 4, sgetw(s, 2 * d + 1)); } }
+            else { if (L) ssetw(s, d, ld32(s, a)); else st32(s, a, sgetw(s, d)); }
             return next;
         }
         uint32_t words = i & 0xFF, a = U ? base : base - imm;   // VLDM / VSTM (IA, DB with writeback)
         int first = dbl ? 2 * d : d;
         if (dbl && (i & 1)) words--;                       // FLDMX/FSTMX: an odd count, the last word is format data
-        for (uint32_t k = 0; k < words; k++) { if (L) sets(s, first + (int)k, ld32(s, a + 4 * k)); else st32(s, a + 4 * k, gets(s, first + (int)k)); }
+        for (uint32_t k = 0; k < words; k++) { if (L) ssetw(s, first + (int)k, ld32(s, a + 4 * k)); else st32(s, a + 4 * k, sgetw(s, first + (int)k)); }
         if (W) r[rn] = U ? base + imm : base - imm;
         return next;
     }
@@ -314,9 +314,9 @@ static uint32_t vfp(struct st *s, uint32_t pc, uint32_t i) {
             if (rt == 15) s->f = (s->f & 0x0FFFFFFFu) | (s->c->fpscr_flags & 0xF0000000u); else r[rt] = s->c->fpscr_flags | s->c->fpscr_ctrl; return next; }
         if ((i & 0x0FFF0FFF) == 0x0EE10A10) { s->c->fpscr_ctrl = r[(i >> 12) & 15] & 0x0FFFFFFFu; return next; }   // VMSR
         if ((i & 0x0FE00F7F) == 0x0E000A10) { int sn = (int)(Vn << 1 | N); uint32_t rt = (i >> 12) & 15;   // VMOV s <-> r
-            if (i & 0x100000) r[rt] = gets(s, sn); else sets(s, sn, r[rt]); return next; }
-        if ((i & 0x0F900F1F) == 0x0E000B10) { int dn = (int)(N << 4 | Vn); sets(s, 2 * dn + (int)((i >> 21) & 1), r[(i >> 12) & 15]); return next; }   // VMOV.32 d[x], r
-        if ((i & 0x0F900F1F) == 0x0E100B10) { int dn = (int)(N << 4 | Vn); r[(i >> 12) & 15] = gets(s, 2 * dn + (int)((i >> 21) & 1)); return next; }   // VMOV.32 r, d[x]
+            if (i & 0x100000) r[rt] = sgetw(s, sn); else ssetw(s, sn, r[rt]); return next; }
+        if ((i & 0x0F900F1F) == 0x0E000B10) { int dn = (int)(N << 4 | Vn); ssetw(s, 2 * dn + (int)((i >> 21) & 1), r[(i >> 12) & 15]); return next; }   // VMOV.32 d[x], r
+        if ((i & 0x0F900F1F) == 0x0E100B10) { int dn = (int)(N << 4 | Vn); r[(i >> 12) & 15] = sgetw(s, 2 * dn + (int)((i >> 21) & 1)); return next; }   // VMOV.32 r, d[x]
         die(s, pc, i, "VFP transfer not interpreted");
     }
     uint32_t opc1 = (i >> 20) & 0xB, opc2 = (i >> 16) & 15, o6 = (i >> 6) & 1;
@@ -351,13 +351,13 @@ static uint32_t vfp(struct st *s, uint32_t pc, uint32_t i) {
         uint32_t imm8 = ((i >> 12) & 0xF0) | (i & 15);
         if (dbl) { uint64_t b = ((uint64_t)(imm8 >> 7) << 63) | ((uint64_t)(((imm8 >> 6) & 1) ? 0x3FC : 0x400) << 52) | ((uint64_t)((imm8 >> 4) & 3) << 52) | ((uint64_t)(imm8 & 15) << 48);
                    double v; memcpy(&v, &b, 8); setd(s, d, v); }
-        else { uint32_t b = ((imm8 >> 7) << 31) | ((((imm8 >> 6) & 1) ? 0x7Cu : 0x80u) << 23) | (((imm8 >> 4) & 3) << 23) | ((imm8 & 15) << 19); sets(s, d, b); }
+        else { uint32_t b = ((imm8 >> 7) << 31) | ((((imm8 >> 6) & 1) ? 0x7Cu : 0x80u) << 23) | (((imm8 >> 4) & 3) << 23) | ((imm8 & 15) << 19); ssetw(s, d, b); }
         return next;
     }
     int o7 = (i >> 7) & 1;
     switch (opc2) {
-        case 0: if (o7) OUT(fabs(B_)); else { if (dbl) { sets(s, 2 * d, gets(s, 2 * m)); sets(s, 2 * d + 1, gets(s, 2 * m + 1)); } else sets(s, d, gets(s, m)); } return next;
-        case 1: if (o7) OUT(sqrt(B_)); else { if (dbl) { sets(s, 2 * d, gets(s, 2 * m)); sets(s, 2 * d + 1, gets(s, 2 * m + 1) ^ 0x80000000u); } else sets(s, d, gets(s, m) ^ 0x80000000u); } return next;
+        case 0: if (o7) OUT(fabs(B_)); else { if (dbl) { ssetw(s, 2 * d, sgetw(s, 2 * m)); ssetw(s, 2 * d + 1, sgetw(s, 2 * m + 1)); } else ssetw(s, d, sgetw(s, m)); } return next;
+        case 1: if (o7) OUT(sqrt(B_)); else { if (dbl) { ssetw(s, 2 * d, sgetw(s, 2 * m)); ssetw(s, 2 * d + 1, sgetw(s, 2 * m + 1) ^ 0x80000000u); } else ssetw(s, d, sgetw(s, m) ^ 0x80000000u); } return next;
         case 4: fcmp(s, D_, B_); return next;
         case 5: fcmp(s, D_, 0.0); return next;
         case 7:                                            // VCVT between double and single
@@ -365,7 +365,7 @@ static uint32_t vfp(struct st *s, uint32_t pc, uint32_t i) {
             else { int dd = (int)(D << 4 | Vd); setd(s, dd, (double)getf(s, m)); }
             return next;
         case 8: {                                          // VCVT integer (in a single register) to float
-            int sm = (int)(Vm << 1 | M); uint32_t w = gets(s, sm);
+            int sm = (int)(Vm << 1 | M); uint32_t w = sgetw(s, sm);
             double v = o7 ? (double)(int32_t)w : (double)w;
             OUT(v); return next;
         }
@@ -375,7 +375,7 @@ static uint32_t vfp(struct st *s, uint32_t pc, uint32_t i) {
             uint32_t w;
             if (opc2 == 13) { w = isnan(v) ? 0 : v >= 2147483647.0 ? 0x7FFFFFFFu : v <= -2147483648.0 ? 0x80000000u : (uint32_t)(int32_t)v; }
             else { w = isnan(v) || v <= 0 ? 0 : v >= 4294967295.0 ? 0xFFFFFFFFu : (uint32_t)v; }
-            sets(s, sd, w); return next;
+            ssetw(s, sd, w); return next;
         }
     }
     die(s, pc, i, "VFP operation not interpreted");

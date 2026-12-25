@@ -235,21 +235,27 @@ a32_no_thunk:
     mov w16, w14
     b a32_dispatch
 .endm
+.globl SYM(a32_rt_idiv)
 .globl a32_rt_idiv
+SYM(a32_rt_idiv):
 a32_rt_idiv:          // r0 = r0 / r1 (signed)
     cbz w1, 1f
     sdiv w0, w0, w1
     RET
 1:  mov w0, #0
     RET
+.globl SYM(a32_rt_uidiv)
 .globl a32_rt_uidiv
+SYM(a32_rt_uidiv):
 a32_rt_uidiv:
     cbz w1, 1f
     udiv w0, w0, w1
     RET
 1:  mov w0, #0
     RET
+.globl SYM(a32_rt_idivmod)
 .globl a32_rt_idivmod
+SYM(a32_rt_idivmod):
 a32_rt_idivmod:       // r0 = q, r1 = r
     cbz w1, 1f
     sdiv w15, w0, w1
@@ -259,7 +265,9 @@ a32_rt_idivmod:       // r0 = q, r1 = r
 1:  mov w1, w0
     mov w0, #0
     RET
+.globl SYM(a32_rt_uidivmod)
 .globl a32_rt_uidivmod
+SYM(a32_rt_uidivmod):
 a32_rt_uidivmod:
     cbz w1, 1f
     udiv w15, w0, w1
@@ -269,7 +277,9 @@ a32_rt_uidivmod:
 1:  mov w1, w0
     mov w0, #0
     RET
+.globl SYM(a32_rt_ldivmod)
 .globl a32_rt_ldivmod
+SYM(a32_rt_ldivmod):
 a32_rt_ldivmod:       // {r0,r1} / {r2,r3}: q in r0:r1, rem in r2:r3 (signed)
     mov w15, w0
     bfi x15, x1, #32, #32
@@ -288,7 +298,9 @@ a32_rt_ldivmod:       // {r0,r1} / {r2,r3}: q in r0:r1, rem in r2:r3 (signed)
     lsr x20, x20, #32
     mov w3, w20
     RET
+.globl SYM(a32_rt_uldivmod)
 .globl a32_rt_uldivmod
+SYM(a32_rt_uldivmod):
 a32_rt_uldivmod:
     mov w15, w0
     bfi x15, x1, #32, #32
@@ -307,7 +319,9 @@ a32_rt_uldivmod:
     lsr x20, x20, #32
     mov w3, w20
     RET
+.globl SYM(a32_rt_llsl)
 .globl a32_rt_llsl
+SYM(a32_rt_llsl):
 a32_rt_llsl:          // {r0,r1} << r2
     mov w15, w0
     bfi x15, x1, #32, #32
@@ -321,7 +335,9 @@ a32_rt_llsl:          // {r0,r1} << r2
     lsr x15, x15, #32
     mov w1, w15
     RET
+.globl SYM(a32_rt_llsr)
 .globl a32_rt_llsr
+SYM(a32_rt_llsr):
 a32_rt_llsr:
     mov w15, w0
     bfi x15, x1, #32, #32
@@ -335,7 +351,9 @@ a32_rt_llsr:
     lsr x15, x15, #32
     mov w1, w15
     RET
+.globl SYM(a32_rt_lasr)
 .globl a32_rt_lasr
+SYM(a32_rt_lasr):
 a32_rt_lasr:
     mov w15, w0
     bfi x15, x1, #32, #32
@@ -349,7 +367,9 @@ a32_rt_lasr:
     mov w1, w15
     RET
 // memcpy/memmove/memset family (r0 dst, r1 src or value, r2 n; __aeabi_memset is (dst, n, value))
+.globl SYM(a32_rt_memmove)
 .globl a32_rt_memmove
+SYM(a32_rt_memmove):
 a32_rt_memmove:       // copies r2 bytes from r1 to r0, overlap-safe (byte loop; good enough for now)
     cbz w2, 3f
     cmp w0, w1
@@ -371,7 +391,9 @@ a32_rt_memmove:       // copies r2 bytes from r1 to r0, overlap-safe (byte loop;
     strb w19, [x28, w17, uxtw]
     cbnz w15, 4b
 3:  RET
+.globl SYM(a32_rt_aeabi_memset)
 .globl a32_rt_aeabi_memset
+SYM(a32_rt_aeabi_memset):
 a32_rt_aeabi_memset:  // (dst, n, value)
     cbz w1, 2f
     mov w15, #0
@@ -381,7 +403,9 @@ a32_rt_aeabi_memset:  // (dst, n, value)
     cmp w15, w1
     b.lo 1b
 2:  RET
+.globl SYM(a32_rt_aeabi_memclr)
 .globl a32_rt_aeabi_memclr
+SYM(a32_rt_aeabi_memclr):
 a32_rt_aeabi_memclr:  // (dst, n)
     mov w2, #0
     b a32_rt_aeabi_memset
