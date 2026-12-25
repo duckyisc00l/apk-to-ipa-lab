@@ -1,0 +1,400 @@
+2026-12-25 21:34:22.690 Sandwired[3449:16651] perf: probe on
+2026-12-25 21:34:22.865 Sandwired[3449:16651] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+I/lx: ALooper: main thread loop runs on the iOS main queue
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 5 translated libraries started
+lx: libc++_shared.so code at 0x1028c8000, data at 0x1064e4000
+lx: libil2cpp.so code at 0x102a00000, data at 0x1064fc000
+lx: libmain.so code at 0x1047fc000, data at 0x10695c000
+lx: libswappywrapper.so code at 0x104804000, data at 0x106964000
+lx: libunity.so code at 0x104838000, data at 0x106970000
+2026-12-25 21:34:23.063 Sandwired[3449:16651] droid: data in this app's own folder
+2026-12-25 21:34:23.088 Sandwired[3449:16769] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-25 21:34:23.088 Sandwired[3449:16769] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-25 21:34:23.091 Sandwired[3449:16651] droid: start com.patyczak232323.jangs density 3.0 screen 1206x2334
+2026-12-25 21:34:23.097 Sandwired[3449:16651] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-25 21:34:23.104 Sandwired[3449:16651] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-25 21:34:23.105 Sandwired[3449:16651] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-25 21:34:23.166 Sandwired[3449:16769] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@cf9b3f0)
+2026-12-25 21:34:23.172 Sandwired[3449:16769] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@c592540)
+2026-12-25 21:34:23.352 Sandwired[3449:16651] health: phone check on (take a screenshot to see the report)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;I)V
+V/Unity: Context Type: ActivityOrService
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-25 21:34:23.370 Sandwired[3449:16651] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-25 21:34:23.371 Sandwired[3449:16651] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-25 21:34:23.372 Sandwired[3449:16651] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-25 21:34:23.486 Sandwired[3449:16651] perf: first frame 13276 ms after launch, 795 ms after main()
+2026-12-25 21:34:23.486 Sandwired[3449:16651] perf: stall 170 ms = app code (taps, posts) 19 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 50 ms (8 views), other 101 ms
+2026-12-25 21:34:23.486 Sandwired[3449:16651] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-25 21:34:23.486 Sandwired[3449:16651] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-25 21:34:23.548 Sandwired[3449:16651] droid: content frame 62,0 750x382 of 874x402 points
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+2026-12-25 21:34:23.604 Sandwired[3449:16651] perf: stall 64 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 64 ms
+2026-12-25 21:34:23.622 Sandwired[3449:16651] droid: window focus -> android.app.Activity$1 (held 251 ms for its threads)
+I/lx: ANativeWindow from a Surface: 2250x1146
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeGetNoWindowMode()Z
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeOnApplyWindowInsets(Landroid/view/WindowInsets;)V
+I/lx-jni: native first called: nativeConfigurationChanged(Landroid/content/res/Configuration;)V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+lx: /proc/cpuinfo written for a 64-bit app
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/0af8dc2147fc8e17abd4872065914ce6: No such file or directory
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo 'com.patyczak232323.jangs', Version '1.1.0', Min API Level '23', Target API Level '35'
+
+I/Unity: Built from '6000.0/release' branch, Version '6000.0.46f1 (fb93bc360d3a)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+I/Unity: Device Model 'Apple iPhone', OS 'Android OS 14 (API 34)'
+
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+2026-12-25 21:34:23.833 Sandwired[3449:16781] perf: warmed the main font in 948 ms (background, from main())
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+2026-12-25 21:34:23.850 Sandwired[3449:16769] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-25 21:34:23.853 Sandwired[3449:16769] netcheck: KeyStore BKS ok (0 entries)
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/libil2cpp.usym.so: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/libil2cpp.usym.so: No such file or directory
+2026-12-25 21:34:24.135 Sandwired[3449:16769] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/arm64/il2cpp.usym: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/arm64: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+2026-12-25 21:34:24.315 Sandwired[3449:16651] perf: 4 frames, main thread stalls 4 over 16.7 ms, 2 over 50 ms, longest 170.9 ms, runtime work 12314 us avg, 36667 us max | so far 1 s drawing, 4 stalls, 2 over 50 ms, longest 170.9 ms, work max 36667 us
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+I/Unity: Company Name: Sandwired
+I/Unity: Product Name: Sandwired
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+I/lx: EGL: window surface 2250x1146, framebuffer complete (0x8cd5)
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glDebugMessageControl isn't on this device
+W/lx: GL function glDebugMessageCallback isn't on this device
+W/lx: GL function glDebugMessageInsert isn't on this device
+W/lx: GL function glObjectLabel isn't on this device
+W/lx: GL function glGetObjectLabel isn't on this device
+W/lx: GL function glPushDebugGroup isn't on this device
+W/lx: GL function glPopDebugGroup isn't on this device
+W/lx: GL function glTexBuffer isn't on this device
+W/lx: GL function glTexImage2DMultisample isn't on this device
+W/lx: GL function glTexStorage2DMultisample isn't on this device
+I/SwappyWrapper: SwappyWrapperInit() succeeded. Build: Thu Dec 24 16:34:40 2026
+W/lx: GL function eglGetNextFrameIdANDROID isn't on this device
+W/lx: GL function eglGetFrameTimestampsANDROID isn't on this device
+2026-12-25 21:34:26.260 Sandwired[3449:16651] perf: text input warmed in 141 ms
+2026-12-25 21:34:26.263 Sandwired[3449:16651] perf: stall 144 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 144 ms
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/F0F27EEC-A0D0-42A0-84AD-1C1F51CD27A9/Sandwired.app/droid/base.apk/assets/bin/Data/Resources/unity default resources.resS: Not a directory
+2026-12-25 21:34:28.594 Sandwired[3449:16781] perf: warmed fallback fonts in 1700 ms (background), each ms: 461 367 45 15 11 40 0 53 19 70 44 8 8 8 4 6 13 11
+2026-12-25 21:34:28.903 Sandwired[3449:16651] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 57 ms
+I/lx: EGL: window surface 2250x1146, framebuffer complete (0x8cd5)
+I/IL2CPP: Locale en-US
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/38A21C6C-92A3-40F0-9776-98D826D68A13/Documents/droid-data/external/1ab2a001bb5dea729a95b77e972eb39a: No such file or directory
+2026-12-25 21:34:34.821 Sandwired[3449:16651] frames: display link silent, using timers at 60 Hz
+2026-12-25 21:34:34.822 Sandwired[3449:16651] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+W/Unity: Sandwired update: Cannot resolve destination host
+
+2026-12-25 21:34:35.349 Sandwired[3449:16651] perf: 32 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 65 us avg, 373 us max | so far 2 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+lx: a condition wait has lasted 10 s; thread 0x170667000 calls:
+lx:   at 0x10111af80 (not translated code: lxs_pthread_cond_wait+0x1f4 in Sandwired)
+lx:   at libc++_shared.so+0xdf3bc
+lx:   at libswappywrapper.so+0x24744
+lx:   at libswappywrapper.so+0x284c4
+lx:   at libswappywrapper.so+0x18da8
+lx:   at 0x10ad5e680 (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10ad59a88 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xdf3bc
+lx:   stack libswappywrapper.so+0x24744
+lx:   stack libswappywrapper.so+0x284c4
+lx:   stack libswappywrapper.so+0x18da8
+2026-12-25 21:34:36.350 Sandwired[3449:16651] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 93 us avg, 642 us max | so far 3 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:37.352 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 52 us avg, 90 us max | so far 4 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:38.354 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 55 us avg, 110 us max | so far 5 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:39.356 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 50 us avg, 94 us max | so far 6 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:40.361 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 53 us avg, 127 us max | so far 7 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:41.364 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 52 us avg, 120 us max | so far 8 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:42.368 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 52 us avg, 124 us max | so far 9 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:43.167 Sandwired[3449:16786] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:34:43.167 Sandwired[3449:16786] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:34:43.167 Sandwired[3449:16786] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-25 21:34:43.168 Sandwired[3449:16786] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:34:43.168 Sandwired[3449:16786] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:34:43.168 Sandwired[3449:16786] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.C0_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.E0_.run(Unknown Source)
+2026-12-25 21:34:43.168 Sandwired[3449:16786] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:34:43.168 Sandwired[3449:16786] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-25 21:34:43.369 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 51 us avg, 115 us max | so far 10 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:44.369 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 54 us avg, 123 us max | so far 11 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:45.370 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 48 us avg, 83 us max | so far 12 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:46.372 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 49 us avg, 123 us max | so far 13 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:47.377 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 52 us avg, 106 us max | so far 14 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+I/lx: EGL: frame 1 shown (2250x1146), middle pixel 50,56,71,255
+2026-12-25 21:34:48.382 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 55 us avg, 129 us max | so far 15 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:49.385 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 57 us avg, 115 us max | so far 16 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:50.388 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 74 us avg, 939 us max | so far 17 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:51.393 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 59 us avg, 148 us max | so far 18 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:52.395 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 54 us avg, 125 us max | so far 19 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:53.123 Sandwired[3449:16651] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-25 21:34:53.397 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 56 us avg, 113 us max | so far 20 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:54.398 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 47 us avg, 78 us max | so far 21 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:55.403 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 53 us avg, 112 us max | so far 22 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:56.403 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 54 us avg, 109 us max | so far 23 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:57.405 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 55 us avg, 178 us max | so far 24 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:58.408 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 56 us avg, 133 us max | so far 25 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:34:59.411 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 55 us avg, 112 us max | so far 26 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:00.413 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 61 us avg, 484 us max | so far 27 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:01.413 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 53 us avg, 103 us max | so far 28 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:02.416 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 55 us avg, 131 us max | so far 29 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:03.417 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 50 us avg, 108 us max | so far 30 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:04.419 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 50 us avg, 95 us max | so far 31 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:05.421 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 53 us avg, 130 us max | so far 32 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:06.426 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 53 us avg, 104 us max | so far 33 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:07.431 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 53 us avg, 93 us max | so far 34 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:08.434 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 50 us avg, 92 us max | so far 35 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:09.438 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 51 us avg, 111 us max | so far 36 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:10.441 Sandwired[3449:16651] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 95 us avg, 2302 us max | so far 37 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:11.446 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 50 us avg, 121 us max | so far 38 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:12.450 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 50 us avg, 93 us max | so far 39 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:13.171 Sandwired[3449:16786] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:35:13.171 Sandwired[3449:16786] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:35:13.171 Sandwired[3449:16786] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-25 21:35:13.171 Sandwired[3449:16786] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:35:13.172 Sandwired[3449:16786] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:35:13.172 Sandwired[3449:16786] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.C0_.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.E0_.run(Unknown Source)
+2026-12-25 21:35:13.172 Sandwired[3449:16786] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-25 21:35:13.172 Sandwired[3449:16786] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-25 21:35:13.451 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 47 us avg, 95 us max | so far 40 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:14.454 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 49 us avg, 102 us max | so far 41 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:15.455 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 53 us avg, 93 us max | so far 42 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:16.459 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 50 us avg, 106 us max | so far 43 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:17.461 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 51 us avg, 105 us max | so far 44 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:18.465 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 49 us avg, 95 us max | so far 45 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:19.468 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 49 us avg, 95 us max | so far 46 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:20.473 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 57 us avg, 233 us max | so far 47 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:21.477 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 65 us avg, 664 us max | so far 48 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:22.480 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 52 us avg, 100 us max | so far 49 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:23.484 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 50 us avg, 123 us max | so far 50 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:24.488 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.1 ms, runtime work 51 us avg, 124 us max | so far 51 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:25.491 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 75 us avg, 1224 us max | so far 52 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:26.491 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 53 us avg, 101 us max | so far 53 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:27.496 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 51 us avg, 92 us max | so far 54 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:28.499 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 55 us avg, 118 us max | so far 55 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:29.502 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 52 us avg, 125 us max | so far 56 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:30.503 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 50 us avg, 85 us max | so far 57 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+I/lx: EGL: frame 30 shown (2250x1146), middle pixel 50,56,71,255
+2026-12-25 21:35:31.506 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 52 us avg, 141 us max | so far 58 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:32.509 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 54 us avg, 132 us max | so far 59 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:33.510 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 54 us avg, 108 us max | so far 60 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:34.512 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 49 us avg, 99 us max | so far 61 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:35.512 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 54 us avg, 108 us max | so far 62 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:36.513 Sandwired[3449:16651] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 59 us avg, 143 us max | so far 63 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:37.516 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 59 us avg, 143 us max | so far 64 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:38.516 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 56 us avg, 103 us max | so far 65 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:39.518 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 88 us avg, 2012 us max | so far 66 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:40.520 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 49 us avg, 99 us max | so far 67 s drawing, 7 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:41.521 Sandwired[3449:16651] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.9 ms, runtime work 48 us avg, 95 us max | so far 68 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:42.521 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 57 us avg, 198 us max | so far 69 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:43.525 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 63 us avg, 193 us max | so far 70 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:44.525 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 57 us avg, 143 us max | so far 71 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:45.526 Sandwired[3449:16651] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 54 us avg, 119 us max | so far 72 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:46.531 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 55 us avg, 124 us max | so far 73 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:47.531 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 55 us avg, 268 us max | so far 74 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:48.535 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 54 us avg, 98 us max | so far 75 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:49.536 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 51 us avg, 90 us max | so far 76 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:50.538 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 51 us avg, 98 us max | so far 77 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:51.541 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 85 us avg, 2163 us max | so far 78 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:52.544 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 52 us avg, 133 us max | so far 79 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:53.548 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 51 us avg, 98 us max | so far 80 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:54.551 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 53 us avg, 123 us max | so far 81 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:55.554 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 57 us avg, 111 us max | so far 82 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:56.555 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 52 us avg, 107 us max | so far 83 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:57.557 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 54 us avg, 100 us max | so far 84 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:58.558 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 51 us avg, 84 us max | so far 85 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:35:59.559 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 57 us avg, 109 us max | so far 86 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:00.561 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 61 us avg, 151 us max | so far 87 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:01.566 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 57 us avg, 209 us max | so far 88 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:02.568 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 55 us avg, 107 us max | so far 89 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:03.569 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 69 us avg, 271 us max | so far 90 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:04.571 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 60 us avg, 129 us max | so far 91 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:05.574 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 51 us avg, 96 us max | so far 92 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:06.576 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 62 us avg, 277 us max | so far 93 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:07.576 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 55 us avg, 155 us max | so far 94 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:08.579 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 60 us avg, 224 us max | so far 95 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:09.581 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 51 us avg, 139 us max | so far 96 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:10.582 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 56 us avg, 109 us max | so far 97 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:11.585 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 54 us avg, 130 us max | so far 98 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:12.589 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 52 us avg, 95 us max | so far 99 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:13.591 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 54 us avg, 164 us max | so far 100 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:14.593 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 57 us avg, 201 us max | so far 101 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:15.593 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 54 us avg, 105 us max | so far 102 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:16.596 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 55 us avg, 105 us max | so far 103 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:17.596 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 53 us avg, 122 us max | so far 104 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:18.625 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 54 us avg, 132 us max | so far 105 s drawing, 8 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:19.600 Sandwired[3449:16651] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 31.0 ms, runtime work 64 us avg, 475 us max | so far 106 s drawing, 9 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:20.603 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 51 us avg, 119 us max | so far 107 s drawing, 9 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:21.608 Sandwired[3449:16651] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 55 us avg, 156 us max | so far 108 s drawing, 9 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:22.612 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 54 us avg, 129 us max | so far 109 s drawing, 9 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:23.616 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 54 us avg, 117 us max | so far 110 s drawing, 9 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
+2026-12-25 21:36:24.620 Sandwired[3449:16651] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 81 us avg, 1949 us max | so far 111 s drawing, 9 stalls, 4 over 50 ms, longest 170.9 ms, work max 36667 us
