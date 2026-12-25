@@ -535,6 +535,7 @@ static struct gmap maps = GMAP_INIT;                              // guest addre
 // in the Simulator, Dec 25)
 static void fresh_pages(struct a32ctx *c, uint32_t g, uint32_t sz) {
     static uintptr_t hp; if (!hp) hp = (uintptr_t)sysconf(_SC_PAGESIZE);
+    if ((uint64_t)g + sz > 0x100000000ull) sz = (uint32_t)(0x100000000ull - g);   // never past the guest window
     uintptr_t lo = (uintptr_t)G(g), hi = lo + sz, a = (lo + hp - 1) & ~(hp - 1), b = hi & ~(hp - 1);
     if (sz >= 65536 && b > a && b - a >= 65536) {
         void *p = mmap((void *)a, b - a, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
@@ -578,6 +579,10 @@ static void h_mmap2(struct a32ctx *c) {                           // offset in 4
 // contents' memory
 static void h_munmap(struct a32ctx *c) {
     uint32_t g = ARG(0), sz = (ARG(1) + 4095) & ~4095u;
+    if (!ARG(1) || (uint64_t)g + ((uint64_t)ARG(1) + 4095) > 0x100000000ull) {   // past the 32-bit space: Linux refuses it
+        static int said; if (said++ < 4) fprintf(stderr, "a32: munmap(%#x, %#x) refused: past the end of 32-bit memory\n", g, ARG(1));
+        seterr(c, 22); RET(0xFFFFFFFFu); return;
+    }
     uintptr_t v = (uintptr_t)gm_take(&maps, g);
     if (v && (v & ~(uintptr_t)1) == sz && (v & 1)) { fresh_pages(c, g, sz); a32_free(c, g); RET(0); return; }
     if (v) { pthread_mutex_lock(&maps.mu); gm_put_locked(&maps, g, (void *)v); pthread_mutex_unlock(&maps.mu); }

@@ -93,7 +93,7 @@ static void fault(int sig, siginfo_t *si, void *ucv) {
       char b[1300];
       if (wb && fa >= wb && fa - wb < (1ull << 32))
         snprintf(b, sizeof b, "lx: signal %d in a 32-bit app, guest address %#lx; %s\n", sig, (unsigned long)(fa - wb), d);
-      else snprintf(b, sizeof b, "lx: signal %d in a 32-bit app, host address %p; %s\n", sig, (void *)fa, d);
+      else snprintf(b, sizeof b, "lx: signal %d in a 32-bit app, host address %p (guest window at %p); %s\n", sig, (void *)fa, (void *)wb, d);
       say(b); where("host pc", pc); where("host lr", lr);
     }
   }
