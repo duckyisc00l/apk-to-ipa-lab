@@ -765,6 +765,13 @@ static void h_getrusage(struct a32ctx *c) { memset(G(ARG(1)), 0, 72); RET(0); }
 static void h_property_get(struct a32ctx *c) {
     char *v = G(ARG(1)); v[0] = 0;
 #ifdef A32_WITH_LX
+    {   // the shim answers for a 64-bit app; a 32-bit one reads the 32-bit ABI, as Linux's own path below gives it
+        // (Unity in the Simulator called its CPU "ARM64 FP ASIMD AES", where Linux showed "ARMv7 VFPv3 NEON", Dec 25)
+        const char *k = GP(ARG(0)), *a = NULL;
+        if (!strcmp(k, "ro.product.cpu.abi")) a = "armeabi-v7a";
+        else if (!strcmp(k, "ro.product.cpu.abilist") || !strcmp(k, "ro.product.cpu.abilist32")) a = "armeabi-v7a,armeabi";
+        if (a) { strcpy(v, a); RET((uint32_t)strlen(a)); return; }
+    }
     RET(lxs___system_property_get(GP(ARG(0)), v));
 #else
     const char *k = GP(ARG(0));
