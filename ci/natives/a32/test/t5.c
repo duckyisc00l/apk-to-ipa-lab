@@ -26,17 +26,22 @@ __asm__(".text\n .arm\n .globl swbr\n .type swbr,%function\nswbr:\n cmp r0, #2\n
         " b 3f\n b 0f\n b 1f\n b 2f\n0: mov r0, #100\n bx lr\n1: mov r0, #200\n bx lr\n2: mov r0, #300\n bx lr\n"
         "3: mov r0, #0\n bx lr\n");
 u32 sw3(u32 a) { return swoff(a) * 1000000 + swbr(a & 3) * 100; }
+// post-indexed load whose offset register is also its destination: the base moves by the offset's old value
+u32 ldself(u32 *p, u32 k);
+__asm__(".text\n .arm\n .globl ldself\n .type ldself,%function\nldself:\n mov r2, r0\n mov r0, r1\n ldr r0, [r2], r0\n"
+        " ldr r1, [r2]\n add r0, r0, r0, lsl #1\n add r0, r0, r1\n bx lr\n");
 u32 rotimm(u32 a) { u32 r; __asm__("add %0, %1, #16, #12\n eor %0, %0, #0xff, #8\n sub %0, %0, #3, #2" : "=&r"(r) : "r"(a)); return r; }
 #elif defined(__arm__)
 u32 tstreg(u32 a, u32 b, u32 c, u32 cin) { return 0xFFFFFFFF; } u32 tstlsr(u32 a, u32 b, u32 c, u32 cin) { return 0xFFFFFFFF; }
 u32 tstasr(u32 a, u32 b, u32 c, u32 cin) { return 0xFFFFFFFF; } u32 ldpost(u32 *p, u32 k) { return 0xFFFFFFFF; }
-u32 rotimm(u32 a) { return 0xFFFFFFFF; } u32 sw3(u32 a) { return 0xFFFFFFFF; }
+u32 rotimm(u32 a) { return 0xFFFFFFFF; } u32 sw3(u32 a) { return 0xFFFFFFFF; } u32 ldself(u32 *p, u32 k) { return 0xFFFFFFFF; }
 #else
 static u32 fl(u32 a, unsigned long long v, int carry) { return ((a & (u32)v) == 0 ? 2 : 0) | carry; }
 u32 tstreg(u32 a, u32 b, u32 c, u32 cin) { int n = c & 255; int cy = cin >= 1; unsigned long long v = n >= 33 ? 0 : (unsigned long long)b << n; if (n) cy = n > 32 ? 0 : (int)((v >> 32) & 1); return fl(a, v, cy); }
 u32 tstlsr(u32 a, u32 b, u32 c, u32 cin) { int n = c & 255; int cy = cin >= 1; u32 v = n >= 32 ? 0 : b >> n; if (n) cy = n > 32 ? 0 : (int)((b >> (n - 1)) & 1); return fl(a, v, cy); }
 u32 tstasr(u32 a, u32 b, u32 c, u32 cin) { int n = c & 255; int cy = cin >= 1; int sb = (int)b; u32 v = n >= 32 ? (u32)(sb >> 31) : (u32)(sb >> n); if (n) cy = n >= 32 ? (int)(b >> 31) : (int)((b >> (n - 1)) & 1); return fl(a, v, cy); }
 u32 ldpost(u32 *p, u32 k) { u32 a = p[0], b = *(u32 *)((char *)p - k); return a * 3 + b; }
+u32 ldself(u32 *p, u32 k) { u32 a = p[0], b = *(u32 *)((char *)p + k); return a * 3 + b; }
 u32 sw3(u32 a) { static const u32 o[4] = {7, 8, 9, 10}, b[4] = {100, 200, 300, 0};
                   return o[a & 3] * 1000000 + b[a & 3] * 100; }
 u32 rotimm(u32 a) { return ((a + 0x01000000u) ^ 0xff000000u) - 0xc0000000u; }

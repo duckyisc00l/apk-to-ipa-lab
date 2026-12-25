@@ -831,11 +831,12 @@ class Translator(Neon):
         base = REG[i.reg_name(mem.base)]
         if post_imm is not None:   # post-indexed: access at base, then base += offset
             if isinstance(post_imm, str):
-                wb = ["%s %s, %s, %s" % ("sub" if post_imm.startswith("-") else "add", base, base,
-                                         post_imm.lstrip("-"))]
-            else:
-                wb = ["add %s, %s, #%d" % (base, base, post_imm) if post_imm >= 0 else
-                      "sub %s, %s, #%d" % (base, base, -post_imm)]
+                # the new base is worked out before the access: "ldr r0, [r5], r0" moves r5 by r0's old value
+                # (Unity's GfxDeviceGLES default states, Dec 25)
+                return ["%s w24, %s, %s" % ("sub" if post_imm.startswith("-") else "add", base,
+                                            post_imm.lstrip("-"))], base, ["mov %s, w24" % base]
+            wb = ["add %s, %s, #%d" % (base, base, post_imm) if post_imm >= 0 else
+                  "sub %s, %s, #%d" % (base, base, -post_imm)]
             return [], base, wb
         if mem.index:
             idx = REG[i.reg_name(mem.index)]
