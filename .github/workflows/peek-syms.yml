@@ -7,7 +7,7 @@ on:
     inputs:
       name: { required: true, description: "short name, used for the branch" }
       src: { required: true, description: "https link, or fdroid:/gh:/itch: source as in natives-batch" }
-      lib: { required: true, description: "regex of the library path inside the APK, e.g. lib/armeabi-v7a/libmono.*\\.so" }
+      lib: { required: true, description: "regex of the library (or any file) path inside the APK, e.g. lib/armeabi-v7a/libmono.*\\.so" }
       grep: { default: "interp", description: "regex for the exported names and strings to keep" }
 permissions:
   contents: write
@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p /tmp/o /tmp/x && cd /tmp/x
           unzip -Z1 /tmp/in/app.apk | tee /tmp/o/files.txt | grep -E '\.so$' > /tmp/o/libs.txt || true
-          for f in $(grep -E "^($L)$" /tmp/o/libs.txt); do
+          for f in $(grep -E "^($L)$" /tmp/o/files.txt); do
             unzip -qo /tmp/in/app.apk "$f"; b=$(basename "$f")
             { echo "## $f ($(stat -c %s "$f") bytes)"; file "$f"; } >> /tmp/o/summary.md
             (llvm-nm -D --defined-only "$f" 2>/dev/null || nm -D --defined-only "$f") > "/tmp/o/$b.exports.txt" || true
