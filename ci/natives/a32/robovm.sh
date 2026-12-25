@@ -38,9 +38,11 @@ for arch in arm64 arm64-simulator; do
   [ -n "${A32_ASSEMBLE_ONLY:-}" ] && continue
   T+=(-isysroot "$(xcrun --sdk "$SDK" --show-sdk-path)")
   (cd "$D/o" && clang "${T[@]}" -O2 -w -DA32_WITH_LX -I"$HERE" -c \
-      "$HERE"/a32rt.c "$HERE"/a32libc.c "$HERE"/a32rt.S "$HERE"/a32jni.c "$HERE"/a32jnistubs.S "$HERE"/a32sys.c \
+      "$HERE"/a32rt.c "$HERE"/a32libc.c "$HERE"/a32jni.c "$HERE"/a32sys.c \
       "$HERE"/a32sys_hand.c "$HERE"/a32sys_more.c "$HERE"/a32gl.c "$HERE"/a32gl_hand.c "$HERE"/a32ndk.c "$HERE"/a32sles.c "$HERE"/a32interp.c \
       "$HERE"/a32lx.c)
+  # the assembly files apart, under their own names: a32rt.S would otherwise overwrite a32rt.c's a32rt.o
+  clang "${T[@]}" -c "$HERE/a32rt.S" -o "$D/o/a32rt_s.o"; clang "${T[@]}" -c "$HERE/a32jnistubs.S" -o "$D/o/a32jnistubs_s.o"
   libtool -static -o "$D/liba32app.a" "$D"/o/*.o 2>/dev/null
   for n in $NAMES; do
     echo "char a32_linked_$(echo "$n" | tr -c 'A-Za-z0-9_' '_');" > "$D/stub/$n.c"
