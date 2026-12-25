@@ -19,6 +19,7 @@ int a32_init(uint8_t *window);
 uint32_t a32_sym(const char *name);
 // C handlers for imports: void h(struct a32ctx *c), arguments with A32_ARG, result in c->r[0] (and c->r[1])
 typedef void (*a32_handler)(struct a32ctx *);
+a32_handler a32_bound(const char *name);
 #define A32_G(c, a) ((void *)((c)->window + (uint32_t)(a)))          /* guest address -> host pointer */
 static inline uint32_t a32_arg(struct a32ctx *c, int i) {
     return i < 4 ? c->r[i] : *(uint32_t *)A32_G(c, c->r[13] + 4u * (uint32_t)(i - 4));

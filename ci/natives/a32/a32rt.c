@@ -36,6 +36,10 @@ void a32_bind(const char *name, a32_handler h) {
     if (nbound == capbound) { capbound = capbound ? capbound * 2 : 512; bound = realloc(bound, capbound * sizeof *bound); }
     bound[nbound].name = name; bound[nbound].h = h; nbound++;
 }
+a32_handler a32_bound(const char *name) {   // the handler bound last for name (a wrapper can call the one before it)
+    for (size_t i = nbound; i-- > 0;) if (!strcmp(bound[i].name, name)) return bound[i].h;
+    return NULL;
+}
 void a32_libc_bind(void);
 
 void a32_set_window(uint8_t *w);

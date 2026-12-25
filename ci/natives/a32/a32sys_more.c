@@ -497,7 +497,42 @@ static void h_raise(struct a32ctx *c) {
     }
     RET((uint32_t)raise(sig));
 }
+// what a 32-bit process reads about its CPU. An arm64 kernel shows a 32-bit process the 32-bit feature names (vfp, neon,
+// ...); the host (or the 64-bit shim) shows arm64's (fp, asimd), and Unity's CPU check, which FMOD relies on, then found
+// no NEON and FMOD stopped (Flappy Bird, Dec 25). Opens of /proc/cpuinfo go to a file written once with ARMv7's view
+static char fake_cpuinfo[512];
+static void write_cpuinfo(void) {
+    const char *tmp = getenv("TMPDIR"); char p[480];
+    snprintf(p, sizeof p, "%s/a32-cpuinfo-%d", tmp && *tmp ? tmp : "/tmp", (int)getpid());
+    FILE *f = fopen(p, "w"); if (!f) return;
+    long n = sysconf(_SC_NPROCESSORS_ONLN); if (n < 1) n = 1; if (n > 8) n = 8;
+    for (long k = 0; k < n; k++)
+        fprintf(f, "processor\t: %ld\nBogoMIPS\t: 38.40\nFeatures\t: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt "
+                   "lpae evtstrm aes pmull sha1 sha2 crc32\nCPU implementer\t: 0x41\nCPU architecture: 7\nCPU variant\t: 0x0\n"
+                   "CPU part\t: 0xd05\nCPU revision\t: 0\n\n", k);
+    fprintf(f, "Hardware\t: Apple\nRevision\t: 0000\nSerial\t\t: 0000000000000000\n");
+    fclose(f); snprintf(fake_cpuinfo, sizeof fake_cpuinfo, "%s", p);
+}
+static uint32_t cpuinfo_guest(struct a32ctx *c) {   // the file's path, copied once into the guest
+    static uint32_t g; static pthread_once_t once = PTHREAD_ONCE_INIT;
+    pthread_once(&once, write_cpuinfo);
+    if (!g && fake_cpuinfo[0]) { uint32_t n = (uint32_t)strlen(fake_cpuinfo) + 1, t = a32_malloc(c, n); if (t) { memcpy(A32_G(c, t), fake_cpuinfo, n); g = t; } }
+    return g;
+}
+static a32_handler o_open, o_open2, o_fopen, o_openat;
+static int is_cpuinfo(struct a32ctx *c, uint32_t p) { return p && !strcmp((const char *)A32_G(c, p), "/proc/cpuinfo"); }
+static void w_open(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[0]) && (g = cpuinfo_guest(c))) c->r[0] = g; o_open(c); }
+static void w_open2(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[0]) && (g = cpuinfo_guest(c))) c->r[0] = g; o_open2(c); }
+static void w_fopen(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[0]) && (g = cpuinfo_guest(c))) c->r[0] = g; o_fopen(c); }
+static void w_openat(struct a32ctx *c) { uint32_t g; if (is_cpuinfo(c, c->r[1]) && (g = cpuinfo_guest(c))) c->r[1] = g; o_openat(c); }
+static void bind_cpuinfo(void) {
+    if ((o_open = a32_bound("open"))) a32_bind("open", w_open);
+    if ((o_open2 = a32_bound("__open_2"))) a32_bind("__open_2", w_open2);
+    if ((o_fopen = a32_bound("fopen"))) a32_bind("fopen", w_fopen);
+    if ((o_openat = a32_bound("openat"))) a32_bind("openat", w_openat);
+}
 void a32_sys_more_bind(void) {
+    bind_cpuinfo();
     a32_bind("raise", h_raise);
     a32_sys_more2_bind();
     static const struct { const char *n; a32_handler h; } t[] = {

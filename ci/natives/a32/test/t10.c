@@ -81,3 +81,11 @@ int futexes(void) {
 #else
 int futexes(void) { return 111; }   // the reference: what bionic on a phone gives
 #endif
+// /proc/cpuinfo reads as a 32-bit ARM's: Unity's CPU check (and FMOD after it) looks for "neon" there
+#ifdef __arm__
+int open(const char *, int, ...); int read(int, void *, unsigned); char *strstr(const char *, const char *);
+int cpuinfo(void) { static char b[4096]; int fd = open("/proc/cpuinfo", 0); if (fd < 0) return -1; int n = read(fd, b, sizeof b - 1); close(fd);
+    if (n <= 0) return -2; b[n] = 0; return (strstr(b, " neon") != 0) * 10 + (strstr(b, "CPU architecture: 7") != 0); }
+#else
+int cpuinfo(void) { return 11; }
+#endif
