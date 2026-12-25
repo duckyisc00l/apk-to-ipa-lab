@@ -8,7 +8,8 @@ CT = {"W": "uint64_t", "u": "unsigned", "i": "int", "f": "float", "l": "long", "
       "v": "void", "S": "const unsigned char *", "M": "void *", "A": "void *"}
 out = ["// made by gen_gl.py from a32gl.txt: do not edit", "#include <stdint.h>", "#include <stdio.h>", "#include <stdlib.h>",
        "#include <string.h>", '#include "a32sys.h"', '#include "a32gl.h"',
-       "void lxs_glGetIntegerv(unsigned, void *) __attribute__((weak));   // which buffers are bound (pointer or offset)", ""]
+       "void lxs_glGetIntegerv(unsigned, void *) __attribute__((weak));   // which buffers are bound (pointer or offset)",
+       "extern unsigned long a32gl_draws; extern uint64_t a32gl_verts;   // a32ndk.c's frame report", ""]
 names = []
 for ln in open(os.path.join(here, "a32gl.txt")):
     ln = ln.split("#")[0].strip()
@@ -51,6 +52,10 @@ for ln in open(os.path.join(here, "a32gl.txt")):
         # a client-side array (no buffer bound) is a guest pointer; with a buffer bound it is an offset: pass it as is
         L.insert(-1, "    { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8894, &bound); if (bound) %s = (void *)(uintptr_t)g%d; }"
                  % (vals[-1], len(args) - 1))
+    if name.startswith("glDraw") and name != "glDrawBuffers":   # counted for the frame report (a32ndk.c, LAB_THREADS)
+        cnt = {"glDrawArrays": "a2", "glDrawArraysInstanced": "a2", "glDrawElements": "a1", "glDrawElementsInstanced": "a1",
+               "glDrawRangeElements": "a3"}.get(name)
+        L.insert(-1, "    a32gl_draws++;%s" % ((" a32gl_verts += (uint64_t)(%s > 0 ? %s : 0);" % (cnt, cnt)) if cnt else ""))
     if name in ("glDrawElements", "glDrawElementsInstanced", "glDrawRangeElements"):
         idx = {"glDrawElements": 3, "glDrawElementsInstanced": 3, "glDrawRangeElements": 5}[name]
         L.insert(-1, "    { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8895, &bound); if (bound) a%d = (void *)(uintptr_t)g%d; }"

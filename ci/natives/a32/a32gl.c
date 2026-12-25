@@ -6,6 +6,7 @@
 #include "a32sys.h"
 #include "a32gl.h"
 void lxs_glGetIntegerv(unsigned, void *) __attribute__((weak));   // which buffers are bound (pointer or offset)
+extern unsigned long a32gl_draws; extern uint64_t a32gl_verts;   // a32ndk.c's frame report
 
 void lxs_glActiveTexture(unsigned) __attribute__((weak));
 static void g_glActiveTexture(struct a32ctx *c) {
@@ -531,6 +532,7 @@ static void g_glDrawArrays(struct a32ctx *c) {
     unsigned a0 = a32cur_w(&k);
     int a1 = (int)a32cur_w(&k);
     int a2 = (int)a32cur_w(&k);
+    a32gl_draws++; a32gl_verts += (uint64_t)(a2 > 0 ? a2 : 0);
     if (!lxs_glDrawArrays) { a32gl_missing("glDrawArrays"); return; }
     lxs_glDrawArrays(a0, a1, a2);
 }
@@ -541,6 +543,7 @@ static void g_glDrawArraysInstanced(struct a32ctx *c) {
     int a1 = (int)a32cur_w(&k);
     int a2 = (int)a32cur_w(&k);
     int a3 = (int)a32cur_w(&k);
+    a32gl_draws++; a32gl_verts += (uint64_t)(a2 > 0 ? a2 : 0);
     if (!lxs_glDrawArraysInstanced) { a32gl_missing("glDrawArraysInstanced"); return; }
     lxs_glDrawArraysInstanced(a0, a1, a2, a3);
 }
@@ -559,6 +562,7 @@ static void g_glDrawElements(struct a32ctx *c) {
     int a1 = (int)a32cur_w(&k);
     unsigned a2 = a32cur_w(&k);
     uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
+    a32gl_draws++; a32gl_verts += (uint64_t)(a1 > 0 ? a1 : 0);
     { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8895, &bound); if (bound) a3 = (void *)(uintptr_t)g3; }
     if (!lxs_glDrawElements) { a32gl_missing("glDrawElements"); return; }
     lxs_glDrawElements(a0, a1, a2, a3);
@@ -571,6 +575,7 @@ static void g_glDrawElementsInstanced(struct a32ctx *c) {
     unsigned a2 = a32cur_w(&k);
     uint32_t g3 = a32cur_w(&k); void *a3 = g3 ? A32_G(c, g3) : NULL;
     int a4 = (int)a32cur_w(&k);
+    a32gl_draws++; a32gl_verts += (uint64_t)(a1 > 0 ? a1 : 0);
     { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8895, &bound); if (bound) a3 = (void *)(uintptr_t)g3; }
     if (!lxs_glDrawElementsInstanced) { a32gl_missing("glDrawElementsInstanced"); return; }
     lxs_glDrawElementsInstanced(a0, a1, a2, a3, a4);
@@ -584,6 +589,7 @@ static void g_glDrawRangeElements(struct a32ctx *c) {
     int a3 = (int)a32cur_w(&k);
     unsigned a4 = a32cur_w(&k);
     uint32_t g5 = a32cur_w(&k); void *a5 = g5 ? A32_G(c, g5) : NULL;
+    a32gl_draws++; a32gl_verts += (uint64_t)(a3 > 0 ? a3 : 0);
     { int bound = 0; if (lxs_glGetIntegerv) lxs_glGetIntegerv(0x8895, &bound); if (bound) a5 = (void *)(uintptr_t)g5; }
     if (!lxs_glDrawRangeElements) { a32gl_missing("glDrawRangeElements"); return; }
     lxs_glDrawRangeElements(a0, a1, a2, a3, a4, a5);

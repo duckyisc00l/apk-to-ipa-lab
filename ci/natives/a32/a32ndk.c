@@ -5,6 +5,7 @@
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <time.h>
 #include <stdlib.h>
 #include <string.h>
 #include "a32sys.h"
@@ -107,7 +108,25 @@ static void e_GetCurrentSurface(struct a32ctx *c) { NEED(eglGetCurrentSurface); 
 static void e_QuerySurface(struct a32ctx *c) { NEED(eglQuerySurface); RET(lxs_eglQuerySurface(O(0), O(1), (int)ARG(2), GP(ARG(3)))); }
 static void e_SurfaceAttrib(struct a32ctx *c) { NEED(eglSurfaceAttrib); RET(lxs_eglSurfaceAttrib(O(0), O(1), (int)ARG(2), (int)ARG(3))); }
 static void e_SwapInterval(struct a32ctx *c) { NEED(eglSwapInterval); RET(lxs_eglSwapInterval(O(0), (int)ARG(1))); }
-static void e_SwapBuffers(struct a32ctx *c) { NEED(eglSwapBuffers); RET(lxs_eglSwapBuffers(O(0), O(1))); }
+// the lab's Simulator runs (LAB_THREADS): every 5 seconds, frames shown, draw calls, vertices and the longest frame
+// (Flappy Bird's picture stopped moving in the Simulator, whose OpenGL ES draws in software)
+unsigned long a32gl_draws; uint64_t a32gl_verts;
+static void frame_report(void) {
+    static int on = -1; static struct timespec t0, last; static unsigned long frames, d0; static uint64_t v0; static double longest;
+    if (on < 0) on = getenv("LAB_THREADS") || getenv("A32_FRAME_REPORT");
+    if (!on) return;
+    struct timespec now; clock_gettime(CLOCK_MONOTONIC, &now);
+    if (!t0.tv_sec) { t0 = last = now; d0 = a32gl_draws; v0 = a32gl_verts; return; }
+    double ms = (now.tv_sec - last.tv_sec) * 1e3 + (now.tv_nsec - last.tv_nsec) / 1e6; if (ms > longest) longest = ms;
+    last = now; frames++;
+    double span = (now.tv_sec - t0.tv_sec) + (now.tv_nsec - t0.tv_nsec) / 1e9;
+    if (span >= 5.0) {
+        fprintf(stderr, "a32 frames: %lu in %.1f s, %lu draw calls, %llu vertices, longest frame %.0f ms\n", frames, span,
+                a32gl_draws - d0, (unsigned long long)(a32gl_verts - v0), longest);
+        t0 = now; frames = 0; d0 = a32gl_draws; v0 = a32gl_verts; longest = 0;
+    }
+}
+static void e_SwapBuffers(struct a32ctx *c) { NEED(eglSwapBuffers); RET(lxs_eglSwapBuffers(O(0), O(1))); frame_report(); }
 // the EGL extensions Android's frame pacing (Swappy, in Unity) needs before it will draw: without them its EGL
 // helper is never made and the first swap reads through a null pointer (Flappy Bird, Dec 25)
 unsigned lxs_eglPresentationTimeANDROID(void *, void *, int64_t) W; void *lxs_eglCreateSyncKHR(void *, unsigned, const int *) W;
