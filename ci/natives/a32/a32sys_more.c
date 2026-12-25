@@ -528,9 +528,9 @@ static void h_log_buf_write(struct a32ctx *c) {       // (buffer id, priority, t
 static void h_property_set(struct a32ctx *c) { RET(-1); }   // apps can't set system properties
 static void h_asctime(struct a32ctx *c) {             // struct tm (bionic 32-bit: 9 ints first) -> the guest's static buffer
     static const char *wd[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"}, *mo[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-    static uint32_t g; if (!g) g = a32_malloc(c, 32);
+    static uint32_t g; if (!g) g = a32_malloc(c, 80);
     int32_t *t = G(ARG(0));
-    snprintf(G(g), 32, "%.3s %.3s%3d %.2d:%.2d:%.2d %d\n", wd[(unsigned)t[6] % 7], mo[(unsigned)t[4] % 12], t[3], t[2], t[1], t[0], 1900 + t[5]);
+    snprintf(G(g), 80, "%.3s %.3s%3d %.2d:%.2d:%.2d %d\n", wd[(unsigned)t[6] % 7], mo[(unsigned)t[4] % 12], t[3], t[2], t[1], t[0], 1900 + t[5]);
     RET(g);
 }
 static void h_atof(struct a32ctx *c) { retd(c, atof(G(ARG(0)))); }

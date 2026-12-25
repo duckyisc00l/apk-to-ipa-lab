@@ -114,13 +114,23 @@ uint32_t a32_interp(struct a32ctx *c, uint32_t pc) {
     struct st S, *s = &S;
     if (trace < 0) { trace = getenv("A32_INTERP_TRACE") != NULL; if (trace) atexit(report); }
     s->c = c; memcpy(s->r, c->r, 15 * 4); s->f = (uint32_t)c->nzcv; s->v = c->vregs;
-    uint32_t entry = pc;
     {   // where the guest came from, for the reports below
         char a[96], l[96]; where(a, sizeof a, pc); where(l, sizeof l, c->r[14]);
-        if (a32_lib_of(pc & ~1u) >= 0 || pc < 0x01000000u) {   // inside a library (code not found ahead, or a bad pointer), or below them all
+        int inlib = a32_lib_of(pc & ~1u) >= 0;
+        if ((inlib && (pc & 1)) || pc < 0x01000000u) {   // Thumb code the recompiler missed, or a bad pointer
             fprintf(stderr, "a32: a jump to %s, where nothing was recompiled (return address %s; r0-r3 %#x %#x %#x %#x, sp %#x)\n",
                     a, l, c->r[0], c->r[1], c->r[2], c->r[3], c->r[13]);
             abort();
+        }
+        if (inlib) {   // ARM code in a library that the recompiler didn't reach: interpreted from the library's own bytes
+            static uint32_t seen[64]; static int nseen;
+            int k, known = 0;
+            for (k = 0; k < nseen && k < 64; k++) known |= seen[k] == pc;
+            if (!known && nseen < 64) {
+                seen[nseen++] = pc;
+                fprintf(stderr, "a32: interpreting %s, which the recompiler missed (return address %s)%s\n", a, l,
+                        nseen == 64 ? "; no more of these reported" : "");
+            }
         }
         die_entry = pc; die_lr = c->r[14];
         if (trace) fprintf(stderr, "a32 interp: entering run-time code at %s (return address %s)\n", a, l);
