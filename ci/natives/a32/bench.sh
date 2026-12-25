@@ -57,7 +57,10 @@ EOF
 $CC $C -c "$OUT/o/a32bench.c" -o "$OUT/o/a32bench.o"
 $CC -c "$OUT/o/fwd.S" -o "$OUT/o/fwd.o"
 $CC -c "$OUT/o/a32java.S" -o "$OUT/o/a32java.o"
-$CC -c "$OUT/o/a32.S" -o "$OUT/o/a32.o"   # .incbin finds the libraries' images beside it
+# clang's assembler takes a couple of minutes on a big engine; GNU as took over 45 (Flappy Bird, Dec 25)
+ASM="${A32_AS:-$(command -v clang || command -v clang-18 || echo "$CC")}"
+echo "a32 bench: assembling with $ASM" >> "$OUT/a32.txt"
+"$ASM" -c "$OUT/o/a32.S" -o "$OUT/o/a32.o"   # .incbin finds the libraries' images beside it
 $CC -shared -Wl,-Bsymbolic -Wl,-z,defs -o "$OUT/liba32bench.so" "$OUT"/o/*.o -L"$BENCH" -Wl,--no-as-needed -lbench -Wl,--as-needed -Wl,-rpath,"$BENCH" ${A32_LDFLAGS:-} -lz -lm -lpthread -ldl
 rm -f "$OUT"/o/a32.S "$OUT"/o/*.bin
 echo "a32 bench: $(du -h "$OUT/liba32bench.so" | cut -f1) for$(for so in "$@"; do n=$(basename "$so" .so); printf ' %s' "${n#lib}"; done)"
