@@ -74,6 +74,9 @@ F(void, _exit, int c) { fprintf(stderr, "lx: _exit(%d) was called\n", c); gone("
 
 // ---------- faults: the JVM uses SIGSEGV itself, so only a fault in (or called from) the app's own code is reported ----------
 const char *bench_where(const void *a, char *o, size_t n); int bench_ours(const void *a);
+// the 32-bit translator (liba32bench.so) says where a thread in 32-bit code is
+static int (*a32_describe)(const void *, const unsigned long long *, char *, size_t);
+void bench_set_a32_describe(int (*f)(const void *, const unsigned long long *, char *, size_t)) { a32_describe = f; }
 // asked of the kernel, so a guard page (mapped, but not to be read) says no too
 static int readable(const void *p) { uint64_t v; struct iovec l = { &v, 8 }, r = { (void *)p, 8 }; return !((uintptr_t)p & 7) && (uintptr_t)p > 4096 && process_vm_readv(getpid(), &l, 1, &r, 1, 0) == 8; }
 // who called whom. Many Android libraries are built without frame pointers, so instead of following them the stack is read
@@ -94,9 +97,6 @@ void *bench_caller(void *fp) {   // the nearest call in an app library up the st
 // every thread that is inside the app's libraries, and where: each is interrupted in turn and writes its own list
 static volatile int dumped; static int dump_sig;
 static int in_app(void *sp) { for (void **p = (void **)((uintptr_t)sp & ~7UL), **s0 = p; p < s0 + 4096 && ((p != s0 && ((uintptr_t)p & 4095)) || readable(p)); p++) { uint32_t *v = *p; if (bench_ours(v) && !((uintptr_t)v & 3) && readable((void *)(((uintptr_t)v - 4) & ~7UL)) && ((v[-1] & 0xfc000000) == 0x94000000 || (v[-1] & 0xfffffc1f) == 0xd63f0000)) return 1; } return 0; }
-// the 32-bit translator (liba32bench.so) says where a thread in 32-bit code is
-static int (*a32_describe)(const void *, const unsigned long long *, char *, size_t);
-void bench_set_a32_describe(int (*f)(const void *, const unsigned long long *, char *, size_t)) { a32_describe = f; }
 static void on_dump(int s, siginfo_t *i, void *c) { (void)s; (void)i; ucontext_t *u = c; int e = errno; void *sp = (void *)u->uc_mcontext.sp, *pc = (void *)u->uc_mcontext.pc;
   char g32[1024];
   if (a32_describe && a32_describe(pc, (const unsigned long long *)u->uc_mcontext.regs, g32, sizeof g32)) {
@@ -111,6 +111,7 @@ void bench_threads(const char *why) {
   if (d) closedir(d); fflush(stderr); pthread_mutex_unlock(&one); }
 static struct sigaction old_[65];
 static int touches_us(ucontext_t *u) {
+  char g32[8]; if (a32_describe && a32_describe((void *)u->uc_mcontext.pc, (const unsigned long long *)u->uc_mcontext.regs, g32, sizeof g32) == 2) return 1;   // recompiled 32-bit code
   Dl_info d; if (!bench_ours((void *)u->uc_mcontext.pc) && !dladdr((void *)u->uc_mcontext.pc, &d)) return 0;   // code the JVM made: it uses faults for its own null checks
   if (bench_ours((void *)u->uc_mcontext.pc) || bench_ours((void *)u->uc_mcontext.regs[30])) return 1;
   void **f = (void **)u->uc_mcontext.regs[29]; for (int i = 0; i < 6 && readable(f) && readable(f + 1); i++) { if (bench_ours(f[1])) return 1; void **up = f[0]; if (up <= f) break; f = up; }
@@ -121,6 +122,8 @@ static void on_fault(int s, siginfo_t *i, void *c) {
   if (touches_us(u) && app_[s].h && (void *)app_[s].h != (void *)SIG_IGN) { static __thread int in; if (!in) { in = 1; unsigned long long pc = u->uc_mcontext.pc; app_[s].h(s, i, c); in = 0; if (u->uc_mcontext.pc != pc) return; } }   // a handler that moved on (Mono's null checks) goes on
   if (touches_us(u) || !(old_[s].sa_flags & SA_SIGINFO)) {
     char b[400], m[600]; snprintf(m, sizeof m, "signal %d at %s, address %p", s, bench_where((void *)u->uc_mcontext.pc, b, sizeof b), i->si_addr); fprintf(stderr, "lx: %s, thread %d\n", m, gettid());
+    { char g32[1024]; if (a32_describe && a32_describe((void *)u->uc_mcontext.pc, (const unsigned long long *)u->uc_mcontext.regs, g32, sizeof g32))
+        fprintf(stderr, "lx: %s\n", g32); }
     for (int r = 0; r < 31; r += 4) { for (int k = r; k < r + 4 && k < 31; k++) fprintf(stderr, " x%d=%llx", k, (unsigned long long)u->uc_mcontext.regs[k]); fprintf(stderr, "\n"); }
     fprintf(stderr, "lx:   called from %s\n", bench_where((void *)(u->uc_mcontext.regs[30] - 4), b, sizeof b));
     bench_backtrace((void *)u->uc_mcontext.sp, NULL, "signal"); bench_stop(139, m); }

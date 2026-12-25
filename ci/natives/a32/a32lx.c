@@ -35,6 +35,9 @@ int32_t a32_lx_start(void *vm, void *env) {
     done = 1;
     uint8_t *w = reserve();
     if (!w) { fprintf(stderr, "a32: could not reserve the guest's memory; the 32-bit libraries stay off\n"); return 0; }
+    // the guest's first 64 KB stay unmapped, as on a phone: a null pointer then faults where it is used, instead of
+    // reading what an earlier null write left there (Flappy Bird jumped to 0x248 that way, Dec 25)
+    mprotect(w, 0x10000, PROT_NONE);
     int miss = a32_init(w);
     fprintf(stderr, "a32: %d 32-bit libraries%s\n", a32_nlibs(), miss ? "" : ", every import has host code");
     if (miss) fprintf(stderr, "a32: %d imports without host code (each says its name if called)\n", miss);

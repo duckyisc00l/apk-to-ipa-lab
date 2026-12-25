@@ -433,7 +433,8 @@ static uint32_t guest_of_host(const void *pc) {
     while (hi - lo > 1) { uint32_t mid = (lo + hi) / 2; if (a32_table[2 * mid + 1] <= off) lo = mid; else hi = mid; }
     return a32_table[2 * lo];
 }
-// writes "thread is in 32-bit code at lib+off (return address ...), called from ..." into out; 0 if this thread never ran guest code
+// writes "thread is in 32-bit code at lib+off (return address ...), called from ..." into out; 0 if this thread never ran
+// guest code, 2 if pc is in recompiled code itself, 1 if the thread is in host code called from it
 int a32_describe_thread(const void *pc, const unsigned long long *regs, char *out, size_t n) {
     struct a32ctx *c = a32_thread_ctx_if_any();
     if (!c || !n) return 0;
@@ -451,5 +452,7 @@ int a32_describe_thread(const void *pc, const unsigned long long *regs, char *ou
         k += (size_t)snprintf(out + k, n - k, "%s%s", found ? ", " : "; called from ", l);
         found++;
     }
-    return 1;
+    if (g) k += (size_t)snprintf(out + k, n > k ? n - k : 0, "; r0-r3 %#x %#x %#x %#x",
+                                 (uint32_t)regs[0], (uint32_t)regs[1], (uint32_t)regs[2], (uint32_t)regs[3]);
+    return g ? 2 : 1;
 }
