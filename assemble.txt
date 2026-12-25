@@ -1,0 +1,53 @@
+ 24011270 910962187 out.S
+out.S:406463:14: error: invalid operand for instruction
+    stp w14, pc, [x17]
+             ^
+out.S:2405619:9: error: invalid operand for instruction
+    shl v16.1d, v9.1d, #32
+        ^
+out.S:3573359:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:3573510:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:3910569:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:3910706:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:4127094:10: error: invalid operand for instruction
+    ld1r {v16.2s, v17.2s}, [x17]
+         ^
+out.S:4127336:10: error: invalid operand for instruction
+    ld1r {v16.2s, v17.2s}, [x17]
+         ^
+out.S:4183266:22: error: requested extract overflows register
+    sbfx w0, w2, #3, #30
+                     ^
+out.S:4308971:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:4514232:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:4626207:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:4626620:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:4626624:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:4664893:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:4730794:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+            ^
+out.S:5204710:13: error: unpredictable LDP instruction, Rt2==Rt
+    ldp w0, w0, [x17]
+exit 0
+ls: cannot access 'out.o': No such file or directory
