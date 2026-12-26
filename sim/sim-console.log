@@ -1,0 +1,820 @@
+2026-12-26 01:28:09.137 FlappyBird[3578:17387] perf: probe on
+2026-12-26 01:28:09.377 FlappyBird[3578:17387] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 0 translated libraries started
+2026-12-26 01:28:09.577 FlappyBird[3578:17700] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-26 01:28:09.624 FlappyBird[3578:17700] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-26 01:28:09.679 FlappyBird[3578:17700] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@137dc510)
+2026-12-26 01:28:09.680 FlappyBird[3578:17700] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@137dc0f0)
+a32: 6 32-bit libraries, every import has host code
+2026-12-26 01:28:09.829 FlappyBird[3578:17700] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-26 01:28:09.831 FlappyBird[3578:17700] netcheck: KeyStore BKS ok (0 entries)
+a32: JNI_OnLoad libmain.so -> 0x10006
+I/Mono: JNI_OnLoad called
+a32: JNI_OnLoad libmonobdwgc-2.0.so -> 0x10006
+a32: JNI_OnLoad libunity.so -> 0x10006
+a32: libMonoPosixHelper.so at guest 0x1000000
+a32: lib_burst_generated.so at guest 0x1100000
+a32: libmain.so at guest 0x1200000
+a32: libmono-native.so at guest 0x1300000
+a32: libmonobdwgc-2.0.so at guest 0x1500000
+a32: libunity.so at guest 0x1c00000
+2026-12-26 01:28:10.005 FlappyBird[3578:17700] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-26 01:28:10.214 FlappyBird[3578:17387] droid: data in this app's own folder
+2026-12-26 01:28:10.262 FlappyBird[3578:17387] droid: start com.DefaultCompany.FlappyBird density 3.0 screen 1206x2334
+2026-12-26 01:28:10.269 FlappyBird[3578:17387] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-26 01:28:10.287 FlappyBird[3578:17387] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-26 01:28:10.288 FlappyBird[3578:17387] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-26 01:28:10.785 FlappyBird[3578:17387] health: phone check on (take a screenshot to see the report)
+a32 jni: native first called: load(Ljava/lang/String;)Z
+a32: open of /proc/cpuinfo -> /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1089876E-F442-4F9D-98BC-0985ACDAC266/tmp/a32-cpuinfo-3578
+a32: open of /proc/cpuinfo -> /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1089876E-F442-4F9D-98BC-0985ACDAC266/tmp/a32-cpuinfo-3578
+lx: /proc/cpuinfo written for a 32-bit app
+I/Mono: JNI_OnLoad called
+a32 jni: native first called: initJni(Landroid/content/Context;)V
+a32 jni: native first called: initCamera2Jni()V
+a32 jni: native first called: initHFPStatusJni()V
+2026-12-26 01:28:10.856 FlappyBird[3578:17387] droid: resume com.unity3d.player.UnityPlayerActivity
+a32 jni: native first called: nativeRestartActivityIndicator()V
+a32 jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-26 01:28:10.859 FlappyBird[3578:17387] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-26 01:28:10.861 FlappyBird[3578:17387] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-26 01:28:10.877 FlappyBird[3578:17716] perf: warmed the main font in 302 ms (background, from main())
+2026-12-26 01:28:11.055 FlappyBird[3578:17387] perf: first frame 12659 ms after launch, 1919 ms after main()
+2026-12-26 01:28:11.056 FlappyBird[3578:17387] perf: stall 360 ms = app code (taps, posts) 76 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 69 ms (7 views), other 214 ms
+2026-12-26 01:28:11.056 FlappyBird[3578:17387] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-26 01:28:11.057 FlappyBird[3578:17387] droid: window focus -> android.app.Activity$1
+2026-12-26 01:28:11.057 FlappyBird[3578:17387] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+a32 jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+2026-12-26 01:28:11.105 FlappyBird[3578:17387] droid-gl: Simulator draws this game's picture at 1.0x, not 3.0x (its OpenGL ES draws on the Mac's processor)
+I/lx: ANativeWindow from a Surface: 1206x2334
+a32 jni: native first called: nativeFocusChanged(Z)V
+a32 jni: native first called: nativeSendSurfaceChangedEvent()V
+a32 jni: native first called: nativeResume()V
+a32 jni: native first called: nativeRender()Z
+a32: open of /proc/cpuinfo -> /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1089876E-F442-4F9D-98BC-0985ACDAC266/tmp/a32-cpuinfo-3578
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+2026-12-26 01:28:11.175 FlappyBird[3578:17387] frames: display link silent, using timers at 60 Hz
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1089876E-F442-4F9D-98BC-0985ACDAC266/Documents/droid-data/external/5b52298b399ff244781abe6d59ce5511: No such file or directory
+a32 jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARMv7 VFPv3 NEON, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.DefaultCompany.FlappyBird version 1.0
+
+I/Unity: Built from '2021.3/staging' branch, Version '2021.3.6f1 (7da38d85baf6)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/bin/gdb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/bin/gdb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/gdb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/sbin/gdb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/local/bin/gdb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/bin/lldb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/bin/lldb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/lldb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/sbin/lldb: No such file or directory
+lx: access /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/local/bin/lldb: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/mscorlib.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/mscorlib.dll.so.la: Not a directory
+2026-12-26 01:28:11.696 FlappyBird[3578:17387] perf: 7 frames, main thread stalls 4 over 16.7 ms, 1 over 50 ms, longest 360.4 ms, runtime work 230 us avg, 1261 us max | so far 1 s drawing, 4 stalls, 1 over 50 ms, longest 360.4 ms, work max 1261 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/mscorlib.dll.mdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/mscorlib.dll.config: Not a directory
+lx: open assets/bin/Data/Managed/etc/mono/assemblies/mscorlib/mscorlib.config: No such file or directory
+lx: open assets/bin/Data/Managed/etc/mono/config: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1089876E-F442-4F9D-98BC-0985ACDAC266/.mono/config: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/Unity: Company Name: DefaultCompany
+I/Unity: Product Name: Flappy Bird
+a32: dlsym(vkGetInstanceProcAddr): not found
+a32: dlsym(vkGetInstanceProcAddr): not found
+a32: dlsym(ATrace_beginSection): not found
+I/Trace: Unable to load NDK tracing APIs
+I/lx: EGL: window surface 402x778, framebuffer complete (0x8cd5)
+a32: dlsym(glFramebufferTexture3D): not found
+a32: dlsym(glGetTexLevelParameterfv): not found
+a32: dlsym(glGetTexLevelParameteriv): not found
+a32: dlsym(glTexImage2DMultisample): not found
+a32: dlsym(glFramebufferTexture): not found
+a32: dlsym(glProgramUniform1fv): not found
+a32: dlsym(glProgramUniform1iv): not found
+a32: dlsym(glProgramUniform2fv): not found
+a32: dlsym(glProgramUniform2iv): not found
+a32: dlsym(glProgramUniform3fv): not found
+a32: dlsym(glProgramUniform3iv): not found
+a32: dlsym(glProgramUniform4fv): not found
+a32: dlsym(glProgramUniform4iv): not found
+a32: dlsym(glProgramUniformMatrix2fv): not found
+a32: dlsym(glProgramUniformMatrix3fv): not found
+a32: dlsym(glProgramUniformMatrix4fv): not found
+a32: dlsym(glProgramUniformMatrix2x3fv): not found
+a32: dlsym(glProgramUniformMatrix3x2fv): not found
+a32: dlsym(glProgramUniformMatrix2x4fv): not found
+a32: dlsym(glProgramUniformMatrix4x2fv): not found
+a32: dlsym(glProgramUniformMatrix3x4fv): not found
+a32: dlsym(glProgramUniformMatrix4x3fv): not found
+a32: dlsym(glProgramUniform1uiv): not found
+a32: dlsym(glProgramUniform2uiv): not found
+a32: dlsym(glProgramUniform3uiv): not found
+a32: dlsym(glProgramUniform4uiv): not found
+a32: dlsym(glBindImageTexture): not found
+a32: dlsym(glDispatchCompute): not found
+a32: dlsym(glDispatchComputeIndirect): not found
+a32: dlsym(glGetProgramInterfaceiv): not found
+a32: dlsym(glGetProgramResourceName): not found
+a32: dlsym(glGetProgramResourceiv): not found
+a32: dlsym(glGetProgramResourceIndex): not found
+a32: dlsym(glDrawArraysIndirect): not found
+a32: dlsym(glDrawElementsIndirect): not found
+a32: dlsym(glMemoryBarrier): not found
+a32: dlsym(glPatchParameteri): not found
+a32: dlsym(glCopyImageSubData): not found
+a32: dlsym(glTexStorage3DMultisample): not found
+a32: dlsym(glDrawElementsBaseVertex): not found
+a32: dlsym(glDrawElementsInstancedBaseVertex): not found
+a32: dlsym(glBlendFuncSeparatei): not found
+a32: dlsym(glBlendEquationi): not found
+a32: dlsym(glBlendEquationSeparatei): not found
+a32: dlsym(glColorMaski): not found
+a32: dlsym(glBlendBarrier): not found
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_pvrtc_sRGB GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_texture_lod GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic GL_APPLE_clip_distance GL_APPLE_color_buffer_packed_float GL_APPLE_copy_texture_levels GL_APPLE_rgb_422 GL_APPLE_texture_format_BGRA8888 GL_IMG_read_format GL_IMG_texture_compression_pvrtc
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/unity default resources.resS: Not a directory
+a32 jni: native first called: fmodGetInfo(I)I
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AIModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ARModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AccessibilityModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AndroidJNIModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AnimationModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AssetBundleModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.AudioModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ClothModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CoreModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.dll.so: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.dll.so.la: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.pdb: Not a directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.CrashReportingModule.dll.mdb: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.DSPGraphModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.DirectorModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.GIModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.GameCenterModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.GridModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.HotReloadModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.IMGUIModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.ImageConversionModule.dll.so: Not a directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/AEC26BBE-F74F-4062-9A03-5C11EF115AF2/FlappyBird.app/droid/base.apk/assets/bin/Data/Managed/UnityEngine.InputModule.dll.so: Not a directory
+2026-12-26 01:28:13.518 FlappyBird[3578:17387] perf: text input warmed in 200 ms
+2026-12-26 01:28:13.519 FlappyBird[3578:17387] perf: stall 206 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 206 ms
+2026-12-26 01:28:13.839 FlappyBird[3578:17856] perf: audio session ready in 560 ms (off the main thread)
+a32 jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+I/MONO: Getting locale
+I/Mono: Locale en-US
+2026-12-26 01:28:15.027 FlappyBird[3578:17716] perf: warmed fallback fonts in 1139 ms (background), each ms: 370 137 29 15 30 74 1 13 1 23 11 5 4 1 0 2 1 0
+a32 ndk: sensor queue callbacks from 32-bit code are not run; Unity polls instead
+2026-12-26 01:28:15.223 FlappyBird[3578:17387] perf: flat views 4, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-26 01:28:15.705 FlappyBird[3578:17387] perf: 2 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.3 ms, runtime work 113 us avg, 169 us max | so far 2 s drawing, 8 stalls, 2 over 50 ms, longest 360.4 ms, work max 1261 us
+I/lx: EGL: frame 1 shown (402x778), middle pixel 0,0,0,255
+2026-12-26 01:28:16.708 FlappyBird[3578:17387] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 116 us avg, 116 us max | so far 3 s drawing, 8 stalls, 2 over 50 ms, longest 360.4 ms, work max 1261 us
+a32: dlsym(UnitySetGraphicsDevice): not found
+a32: dlsym(UnityRenderEvent): not found
+a32: dlsym(UnityGetAudioEffectDefinitions): not found
+a32: dlsym(UnityPluginLoad): not found
+a32: dlsym(UnityPluginUnload): not found
+a32: dlsym(UnityRenderingExtEvent): not found
+a32: dlsym(UnityRenderingExtQuery): not found
+a32: dlsym(UnityShaderCompilerExtEvent): not found
+a32: dlsym(UnitySetEventQueue): not found
+a32 jni: native first called: nativeSetInputArea(IIII)V
+a32 jni: native first called: nativeSetKeyboardIsVisible(Z)V
+2026-12-26 01:28:20.716 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.1 ms, runtime work 286 us avg, 10165 us max | so far 4 s drawing, 8 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:21.721 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 101 us avg, 546 us max | so far 5 s drawing, 8 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+a32 frames: 14 in 5.9 s, 41 draw calls, 324 vertices, longest frame 2309 ms
+2026-12-26 01:28:22.722 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 102 us avg, 275 us max | so far 6 s drawing, 8 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:23.723 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 112 us avg, 937 us max | so far 7 s drawing, 8 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:24.725 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 89 us avg, 228 us max | so far 8 s drawing, 8 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:25.738 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 93 us avg, 260 us max | so far 9 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+I/lx: EGL: frame 30 shown (402x778), middle pixel 100,224,117,255
+2026-12-26 01:28:26.739 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 82 us avg, 161 us max | so far 10 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+a32 frames: 17 in 5.2 s, 85 draw calls, 2499 vertices, longest frame 541 ms
+2026-12-26 01:28:27.739 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 84 us avg, 250 us max | so far 11 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:28.741 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 144 us avg, 3795 us max | so far 12 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:29.746 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.9 ms, runtime work 103 us avg, 472 us max | so far 13 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:30.293 FlappyBird[3578:17733] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:28:30.294 FlappyBird[3578:17733] droid-thread: Thread-15 RUNNABLE
+2026-12-26 01:28:30.294 FlappyBird[3578:17733] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:28:30.294 FlappyBird[3578:17733] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:28:30.295 FlappyBird[3578:17733] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-26 01:28:30.295 FlappyBird[3578:17733] droid-thread: Thread-14 RUNNABLE
+2026-12-26 01:28:30.296 FlappyBird[3578:17733] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-26 01:28:30.296 FlappyBird[3578:17733] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:303)
+    at android.media.AudioTrack.out(AudioTrack.java:65649)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:28:30.296 FlappyBird[3578:17733] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-26 01:28:30.296 FlappyBird[3578:17733] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:28:30.296 FlappyBird[3578:17733] droid-thread: Thread-17 RUNNABLE
+2026-12-26 01:28:30.297 FlappyBird[3578:17733] droid-thread: Thread-18 RUNNABLE
+2026-12-26 01:28:30.297 FlappyBird[3578:17733] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:16843008)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:28:30.750 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 86 us avg, 380 us max | so far 14 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:31.753 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 129 us avg, 640 us max | so far 15 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+a32 frames: 17 in 5.1 s, 85 draw calls, 2499 vertices, longest frame 462 ms
+2026-12-26 01:28:32.756 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 105 us avg, 987 us max | so far 16 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:33.756 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 79 us avg, 153 us max | so far 17 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:34.758 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 87 us avg, 187 us max | so far 18 s drawing, 9 stalls, 2 over 50 ms, longest 360.4 ms, work max 10165 us
+a32 thread 1: 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4]
+a32 thread 2: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x3d2db8, libunity.so+0x3d2d22, libunity.so+0x27ea70, libunity.so+0x602112, libunity.so+0x27fc88, libmonobdwgc-2.0.so+0x3cb508, libmonobdwgc-2.0.so+0x4bd2b8, libmonobdwgc-2.0.so+0x4bd2b8, libmonobdwgc-2.0.so+0x4bdb1c, libmonobdwgc-2.0.so+0x3c3398, libunity.so+0x27fcac [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 3: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x27cde4, libunity.so+0x281d94, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 4: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x27cde4, libunity.so+0x281d94, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 5: 32-bit: at host code called from 32-bit code, lr libmonobdwgc-2.0.so+0x47697c; called from libmonobdwgc-2.0.so+0x4bd210, libmonobdwgc-2.0.so+0x474f50, libmonobdwgc-2.0.so+0x477590, libmonobdwgc-2.0.so+0x408db0, libmonobdwgc-2.0.so+0x408a0c, libmonobdwgc-2.0.so+0x501ae4, libmonobdwgc-2.0.so+0x4fb8d0, libmonobdwgc-2.0.so+0x5014e4 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 6: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 7: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x26b57c, libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 8: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 9: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 10: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 11: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 12: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 13: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 14: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 15: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 16: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 17: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 18: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 19: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 20: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 21: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 22: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 23: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 24: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x2f25fc, libunity.so+0x272084, libunity.so+0x1c5016, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 25: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x1e29bc, libunity.so+0x1e26e6, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 26: 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x1193075f4]
+a32 thread 27: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe8b5d8; called from libunity.so+0xafa65a, libunity.so+0xaffe68 [host __semwait_signal+0x8, host lr 0x1c821bbe4]
+a32 thread 28: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe8b5d8; called from libunity.so+0xafa65a, libunity.so+0xaffe68 [host __semwait_signal+0x8, host lr 0x1c821bbe4]
+a32 thread 29: 32-bit: at host code called from 32-bit code, lr libunity.so+0xafadcc; called from libunity.so+0xaffe68 [host kevent+0x8, host lr 0x102d53e58]
+a32 thread 30: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe7d472; called from libunity.so+0xb0037c, libunity.so+0xaffe68 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 31: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe5d41e; called from libunity.so+0xe5b5a4, libunity.so+0xe5d510 [host __semwait_signal+0x8, host lr 0x1c821bbe4]
+a32 thread 32: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x287cbe, libunity.so+0x287c46, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 33: 32-bit: at host code called from 32-bit code, lr 0 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 34: 32-bit: at host code called from 32-bit code, lr 0 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+2026-12-26 01:28:35.795 FlappyBird[3578:17387] perf: stall 73 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 73 ms
+2026-12-26 01:28:35.795 FlappyBird[3578:17387] perf: 57 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 73.2 ms, runtime work 94 us avg, 275 us max | so far 19 s drawing, 10 stalls, 3 over 50 ms, longest 360.4 ms, work max 10165 us
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x119307544] < GLRendererFloat:gldRenderFillTriangles < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host floorf+0, host lr 0x1193074b8] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x1193075ac] < GLRendererFloat:gldRenderFillTriangles < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 2 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06abc; called from libunity.so+0x3d1b30, libunity.so+0x21ab7a, libunity.so+0x3cda3a, libunity.so+0x6fce38, libunity.so+0x3d1a34, libunity.so+0x21b054, libunity.so+0x7091a0, libunity.so+0x6fc768, libunity.so+0x6fb5ec, libunity.so+0x6fc484, libunity.so+0x6fc384, libunity.so+0x74540c [host __psynch_mutexdrop+0x8, host lr 0x111593c10] < libsystem_pthread.dylib:_pthread_mutex_firstfit_unlock_slow < FlappyBird:lxs_syscall < FlappyBird:h_syscall < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:a32jn_enter < FlappyBird:a32jn_common < FlappyBird:Java_com_unity3d_player_UnityPlayer_nativeRender__ < FlappyBird:Java_com_unity3d_player_UnityPlayer_nativeRender < FlappyBird:[J]com.unity3d.player.UnityPlayer.nativeRender()Z
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x1193075f4] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x119307614] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x11930759c] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+2026-12-26 01:28:36.797 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 90 us avg, 240 us max | so far 20 s drawing, 10 stalls, 3 over 50 ms, longest 360.4 ms, work max 10165 us
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x11930759c] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host floorf+0, host lr 0x1193073bc] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x119307624] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 frames: 17 in 5.1 s, 85 draw calls, 2499 vertices, longest frame 391 ms
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x119307624] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host __CF_IS_OBJC+0, host lr 0x1c014cd24] < CoreFoundation:__CFRunLoopDoObservers < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit] < FlappyBird:[J]lab.droid.ios.Main.main([Ljava/lang/String;)V < FlappyBird:_call0
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host floorf+0, host lr 0x119307464] < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+2026-12-26 01:28:37.802 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.1 ms, runtime work 112 us avg, 248 us max | so far 21 s drawing, 10 stalls, 3 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:38.804 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 125 us avg, 869 us max | so far 22 s drawing, 10 stalls, 3 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:39.807 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 86 us avg, 170 us max | so far 23 s drawing, 10 stalls, 3 over 50 ms, longest 360.4 ms, work max 10165 us
+2026-12-26 01:28:40.306 FlappyBird[3578:17387] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-26 01:28:40.812 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.7 ms, runtime work 394 us avg, 18011 us max | so far 24 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:41.815 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 113 us avg, 1596 us max | so far 25 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 16 in 5.1 s, 80 draw calls, 2352 vertices, longest frame 502 ms
+2026-12-26 01:28:42.816 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 105 us avg, 685 us max | so far 26 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:43.818 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 115 us avg, 304 us max | so far 27 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:44.818 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.5 ms, runtime work 89 us avg, 243 us max | so far 28 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:45.821 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 95 us avg, 262 us max | so far 29 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:46.824 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 124 us avg, 401 us max | so far 30 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 16 in 5.0 s, 80 draw calls, 2352 vertices, longest frame 381 ms
+2026-12-26 01:28:47.827 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 115 us avg, 358 us max | so far 31 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:48.831 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 100 us avg, 242 us max | so far 32 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:49.834 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 117 us avg, 417 us max | so far 33 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:50.838 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 93 us avg, 270 us max | so far 34 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:51.842 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 92 us avg, 362 us max | so far 35 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 18 in 5.2 s, 90 draw calls, 2646 vertices, longest frame 325 ms
+2026-12-26 01:28:52.847 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 83 us avg, 178 us max | so far 36 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:53.851 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.2 ms, runtime work 94 us avg, 233 us max | so far 37 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:54.851 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 99 us avg, 274 us max | so far 38 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:55.853 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 116 us avg, 300 us max | so far 39 s drawing, 11 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:56.857 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.3 ms, runtime work 367 us avg, 15622 us max | so far 40 s drawing, 12 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 14 in 5.1 s, 70 draw calls, 2058 vertices, longest frame 662 ms
+2026-12-26 01:28:57.861 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.5 ms, runtime work 103 us avg, 288 us max | so far 41 s drawing, 12 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:58.862 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 89 us avg, 164 us max | so far 42 s drawing, 12 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:28:59.863 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 102 us avg, 351 us max | so far 43 s drawing, 12 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:00.310 FlappyBird[3578:17733] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:29:00.310 FlappyBird[3578:17733] droid-thread: Thread-15 RUNNABLE
+2026-12-26 01:29:00.310 FlappyBird[3578:17733] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:29:00.311 FlappyBird[3578:17733] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:29:00.312 FlappyBird[3578:17733] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-26 01:29:00.312 FlappyBird[3578:17733] droid-thread: Thread-14 RUNNABLE
+2026-12-26 01:29:00.312 FlappyBird[3578:17733] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-26 01:29:00.312 FlappyBird[3578:17733] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:303)
+    at android.media.AudioTrack.out(AudioTrack.java:65649)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:29:00.313 FlappyBird[3578:17733] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-26 01:29:00.313 FlappyBird[3578:17733] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:29:00.313 FlappyBird[3578:17733] droid-thread: Thread-17 RUNNABLE
+2026-12-26 01:29:00.313 FlappyBird[3578:17733] droid-thread: Thread-18 RUNNABLE
+2026-12-26 01:29:00.314 FlappyBird[3578:17733] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:16843008)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-26 01:29:00.864 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 127 us avg, 720 us max | so far 44 s drawing, 12 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:01.868 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 104 us avg, 821 us max | so far 45 s drawing, 12 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 thread 1: 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4]
+a32 thread 2: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x3d2db8, libunity.so+0x3d2d22, libunity.so+0x27ea70, libunity.so+0x602112, libunity.so+0x27fc88, libmonobdwgc-2.0.so+0x3cb508, libmonobdwgc-2.0.so+0x4bd2b8, libmonobdwgc-2.0.so+0x4bd2b8, libmonobdwgc-2.0.so+0x4bdb1c, libmonobdwgc-2.0.so+0x3c3398, libunity.so+0x27fcac [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 3: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x27cde4, libunity.so+0x281d94, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 4: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x27cde4, libunity.so+0x281d94, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 5: 32-bit: at host code called from 32-bit code, lr libmonobdwgc-2.0.so+0x47697c; called from libmonobdwgc-2.0.so+0x4bd210, libmonobdwgc-2.0.so+0x474f50, libmonobdwgc-2.0.so+0x477590, libmonobdwgc-2.0.so+0x408db0, libmonobdwgc-2.0.so+0x408a0c, libmonobdwgc-2.0.so+0x501ae4, libmonobdwgc-2.0.so+0x4fb8d0, libmonobdwgc-2.0.so+0x5014e4 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 6: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x26b57c, libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 7: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e, libunity.so+0x44000e [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 8: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 9: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+2026-12-26 01:29:02.870 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 86 us avg, 272 us max | so far 46 s drawing, 12 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 thread 10: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 11: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 12: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 13: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 14: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 15: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 frames: 12 in 5.4 s, 60 draw calls, 1764 vertices, longest frame 648 ms
+a32 thread 16: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 17: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 18: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 19: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 20: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 21: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 22: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 23: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x22ea12, libunity.so+0x26b712, libunity.so+0x26af4e, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 24: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x2f25fc, libunity.so+0x272084, libunity.so+0x1c5016, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 25: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x1e29bc, libunity.so+0x1e26e6, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 26: 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host floorf+0, host lr 0x119307454]
+a32 thread 27: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe8b5d8; called from libunity.so+0xafa65a, libunity.so+0xaffe68 [host __semwait_signal+0x8, host lr 0x1c821bbe4]
+a32 thread 28: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe8b5d8; called from libunity.so+0xafa65a, libunity.so+0xaffe68 [host __semwait_signal+0x8, host lr 0x1c821bbe4]
+a32 thread 29: 32-bit: at host code called from 32-bit code, lr libunity.so+0xafadcc; called from libunity.so+0xaffe68 [host kevent+0x8, host lr 0x102d53e58]
+a32 thread 30: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe7d472; called from libunity.so+0xb0037c, libunity.so+0xaffe68 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 31: 32-bit: at host code called from 32-bit code, lr libunity.so+0xe5d41e; called from libunity.so+0xe5b5a4, libunity.so+0xe5d510 [host __semwait_signal+0x8, host lr 0x1c821bbe4]
+a32 thread 32: 32-bit: at host code called from 32-bit code, lr libunity.so+0xb06a96; called from libunity.so+0x1ca5ba, libunity.so+0x287cbe, libunity.so+0x287c46, libunity.so+0x2f1b48 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 33: 32-bit: at host code called from 32-bit code, lr 0 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 34: 32-bit: at host code called from 32-bit code, lr 0 [host __psynch_cvwait+0x8, host lr 0x111596b44]
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+2026-12-26 01:29:03.871 FlappyBird[3578:17387] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 28.8 ms, runtime work 106 us avg, 302 us max | so far 47 s drawing, 13 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x119307554] < GLRendererFloat:gldRenderFillTriangles < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host ceilf+0, host lr 0x119307554] < GLRendererFloat:gldRenderFillTriangles < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x7f55ec; called from libunity.so+0x7fad74, libunity.so+0x75b288, libunity.so+0x7fbbd4, libunity.so+0x98c190, libunity.so+0x986ed8, libunity.so+0xe9465c, libunity.so+0xe94522, libunity.so+0xb080d4, libunity.so+0x9ef81e, libunity.so+0x9ef946, libunity.so+0x9ef860, libunity.so+0x1c7a4a [host floorf+0, host lr 0x119307474] < GLRendererFloat:gldRenderFillTriangles < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+2026-12-26 01:29:04.874 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.6 ms, runtime work 104 us avg, 301 us max | so far 48 s drawing, 13 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x81a1d0; called from libunity.so+0x81a8ec, libunity.so+0x392bcc, libunity.so+0x393008, libunity.so+0x7f55ec, libunity.so+0x1c710a, libunity.so+0x1c7266, libunity.so+0x3daf08, libunity.so+0x7aff5c, libunity.so+0x1c701c, libunity.so+0x3daed4, libunity.so+0x7f73e8, libunity.so+0x98c0d6 < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start < libsystem_pthread.dylib:thread_start
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x81a1d0; called from libunity.so+0x81a8ec, libunity.so+0x392bcc, libunity.so+0x393008, libunity.so+0x7f55ec, libunity.so+0x1c710a, libunity.so+0x1c7266, libunity.so+0x3daf08, libunity.so+0x7aff5c, libunity.so+0x1c701c, libunity.so+0x3daed4, libunity.so+0x7f73e8, libunity.so+0x98c0d6 < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start < libsystem_pthread.dylib:thread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host objc_msgSend$yearForWeekOfYear+0x2210, host lr 0x1c01e54b0] < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit] < FlappyBird:[J]lab.droid.ios.Main.main([Ljava/lang/String;)V < FlappyBird:_call0 < FlappyBird:callVoidMethod
+a32 thread 26 (again): 32-bit: at host code called from 32-bit code, lr libunity.so+0x81a1d0; called from libunity.so+0x81a8ec, libunity.so+0x392bcc, libunity.so+0x393008, libunity.so+0x7f55ec, libunity.so+0x1c710a, libunity.so+0x1c7266, libunity.so+0x3daf08, libunity.so+0x7aff5c, libunity.so+0x1c701c, libunity.so+0x3daed4, libunity.so+0x7f73e8, libunity.so+0x98c0d6 < GLRendererFloat:gldRenderFillPolygonPtr < GLEngine:gleDrawArraysOrElements_ExecCore < GLEngine:glDrawElements_IMM_ES2Exec < FlappyBird:g_glDrawElements < FlappyBird:a32_cw1_lo < FlappyBird:a32_callx < FlappyBird:thread_main < libsystem_pthread.dylib:_pthread_start < libsystem_pthread.dylib:thread_start
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+a32 thread 1 (again): 32-bit: at host code called from 32-bit code, lr 0 [host mach_msg2_trap+0x8, host lr 0x1113520e4] < libsystem_kernel.dylib:mach_msg_overwrite < libsystem_kernel.dylib:mach_msg < CoreFoundation:__CFRunLoopServiceMachPort < CoreFoundation:__CFRunLoopRun < CoreFoundation:_CFRunLoopRunSpecificWithOptions < GraphicsServices:GSEventRunModal < UIKitCore:UIApplicationMain < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main(ILorg/robovm/rt/bro/ptr/BytePtr$BytePtrPtr;Ljava/lang/String;Ljava/lang/String;)I < FlappyBird:[J]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V < FlappyBird:[j]org.robovm.apple.uikit.UIApplication.main([Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V[clinit]
+2026-12-26 01:29:05.878 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 22.9 ms, runtime work 117 us avg, 304 us max | so far 49 s drawing, 14 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:06.883 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 108 us avg, 382 us max | so far 50 s drawing, 14 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:07.886 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 103 us avg, 351 us max | so far 51 s drawing, 14 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 6 in 5.5 s, 30 draw calls, 882 vertices, longest frame 2043 ms
+2026-12-26 01:29:08.887 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 93 us avg, 212 us max | so far 52 s drawing, 14 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:09.889 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 109 us avg, 267 us max | so far 53 s drawing, 14 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:10.891 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 104 us avg, 531 us max | so far 54 s drawing, 14 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:11.892 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 22.8 ms, runtime work 92 us avg, 203 us max | so far 55 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:12.893 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 104 us avg, 247 us max | so far 56 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 12 in 5.3 s, 60 draw calls, 1764 vertices, longest frame 551 ms
+2026-12-26 01:29:13.894 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 146 us avg, 1215 us max | so far 57 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:14.898 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 115 us avg, 464 us max | so far 58 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:15.898 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 95 us avg, 184 us max | so far 59 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:16.901 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 111 us avg, 358 us max | so far 60 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:17.903 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 88 us avg, 183 us max | so far 61 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:18.906 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 91 us avg, 178 us max | so far 62 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 8 in 5.2 s, 40 draw calls, 1176 vertices, longest frame 951 ms
+2026-12-26 01:29:19.906 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 91 us avg, 198 us max | so far 63 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:20.909 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 88 us avg, 161 us max | so far 64 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:21.911 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 97 us avg, 271 us max | so far 65 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:22.913 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 88 us avg, 239 us max | so far 66 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:23.915 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 90 us avg, 175 us max | so far 67 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 12 in 5.1 s, 60 draw calls, 1764 vertices, longest frame 561 ms
+2026-12-26 01:29:24.917 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 86 us avg, 195 us max | so far 68 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:25.918 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 96 us avg, 186 us max | so far 69 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:26.921 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.8 ms, runtime work 126 us avg, 776 us max | so far 70 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:27.927 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 99 us avg, 238 us max | so far 71 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:28.931 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 128 us avg, 1131 us max | so far 72 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 17 in 5.3 s, 85 draw calls, 2499 vertices, longest frame 372 ms
+2026-12-26 01:29:29.934 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 112 us avg, 483 us max | so far 73 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:30.938 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 109 us avg, 338 us max | so far 74 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:31.941 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 115 us avg, 788 us max | so far 75 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:32.944 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 135 us avg, 1060 us max | so far 76 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:33.944 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 103 us avg, 277 us max | so far 77 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 15 in 5.0 s, 75 draw calls, 2205 vertices, longest frame 468 ms
+2026-12-26 01:29:34.945 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 112 us avg, 285 us max | so far 78 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:35.948 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.8 ms, runtime work 114 us avg, 304 us max | so far 79 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:36.952 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 104 us avg, 262 us max | so far 80 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:37.954 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 97 us avg, 306 us max | so far 81 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:38.955 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 97 us avg, 189 us max | so far 82 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 15 in 5.1 s, 75 draw calls, 2205 vertices, longest frame 605 ms
+2026-12-26 01:29:39.955 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 105 us avg, 455 us max | so far 83 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:40.960 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 108 us avg, 373 us max | so far 84 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:41.964 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 116 us avg, 965 us max | so far 85 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:42.968 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 132 us avg, 888 us max | so far 86 s drawing, 15 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:43.969 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.8 ms, runtime work 156 us avg, 2991 us max | so far 87 s drawing, 16 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 14 in 5.2 s, 70 draw calls, 2058 vertices, longest frame 606 ms
+2026-12-26 01:29:44.974 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 86 us avg, 169 us max | so far 88 s drawing, 16 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:45.975 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 116 us avg, 772 us max | so far 89 s drawing, 16 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:46.978 FlappyBird[3578:17387] perf: 56 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 16.8 ms, runtime work 114 us avg, 892 us max | so far 90 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:47.983 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 98 us avg, 206 us max | so far 91 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:48.988 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 101 us avg, 291 us max | so far 92 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 13 in 5.1 s, 65 draw calls, 1911 vertices, longest frame 621 ms
+2026-12-26 01:29:49.992 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 107 us avg, 686 us max | so far 93 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:50.993 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 102 us avg, 425 us max | so far 94 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:51.995 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 95 us avg, 396 us max | so far 95 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:52.999 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 85 us avg, 247 us max | so far 96 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:54.000 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 112 us avg, 254 us max | so far 97 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:55.002 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 87 us avg, 147 us max | so far 98 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 15 in 5.3 s, 75 draw calls, 2205 vertices, longest frame 465 ms
+2026-12-26 01:29:56.005 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 101 us avg, 348 us max | so far 99 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:57.009 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 125 us avg, 760 us max | so far 100 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:58.012 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 96 us avg, 188 us max | so far 101 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:29:59.014 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 112 us avg, 542 us max | so far 102 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:00.018 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 159 us avg, 3414 us max | so far 103 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 14 in 5.4 s, 70 draw calls, 2058 vertices, longest frame 516 ms
+2026-12-26 01:30:01.022 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 129 us avg, 1626 us max | so far 104 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:02.024 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 134 us avg, 1282 us max | so far 105 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:03.027 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 136 us avg, 601 us max | so far 106 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:04.031 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 108 us avg, 399 us max | so far 107 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:05.033 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 97 us avg, 461 us max | so far 108 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 12 in 5.0 s, 60 draw calls, 1764 vertices, longest frame 700 ms
+2026-12-26 01:30:06.033 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 114 us avg, 589 us max | so far 109 s drawing, 17 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:07.037 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.2 ms, runtime work 176 us avg, 3019 us max | so far 110 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+I/lx: EGL: frame 300 shown (402x778), middle pixel 100,224,117,255
+2026-12-26 01:30:08.042 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 119 us avg, 622 us max | so far 111 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:09.043 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 132 us avg, 734 us max | so far 112 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:10.049 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 96 us avg, 239 us max | so far 113 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 13 in 5.1 s, 65 draw calls, 1911 vertices, longest frame 522 ms
+2026-12-26 01:30:11.053 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 120 us avg, 1412 us max | so far 114 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:12.056 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 91 us avg, 194 us max | so far 115 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:13.058 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 106 us avg, 637 us max | so far 116 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:14.063 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.2 ms, runtime work 100 us avg, 585 us max | so far 117 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:15.067 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.8 ms, runtime work 146 us avg, 2562 us max | so far 118 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 15 in 5.2 s, 75 draw calls, 2205 vertices, longest frame 422 ms
+2026-12-26 01:30:16.072 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 104 us avg, 257 us max | so far 119 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:17.076 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 106 us avg, 314 us max | so far 120 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:18.080 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 97 us avg, 227 us max | so far 121 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:19.084 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.2 ms, runtime work 113 us avg, 1032 us max | so far 122 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:20.089 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 113 us avg, 797 us max | so far 123 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+2026-12-26 01:30:21.093 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 116 us avg, 242 us max | so far 124 s drawing, 18 stalls, 3 over 50 ms, longest 360.4 ms, work max 18011 us
+a32 frames: 14 in 5.6 s, 70 draw calls, 2058 vertices, longest frame 599 ms
+2026-12-26 01:30:22.157 FlappyBird[3578:17387] perf: stall 592 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 591 ms
+2026-12-26 01:30:22.157 FlappyBird[3578:17387] perf: 28 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 592.1 ms, runtime work 131 us avg, 338 us max | so far 125 s drawing, 19 stalls, 4 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:22.706 FlappyBird[3578:17387] perf: stall 69 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 68 ms
+2026-12-26 01:30:22.853 FlappyBird[3578:17387] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-26 01:30:23.189 FlappyBird[3578:17387] perf: 50 frames, main thread stalls 6 over 16.7 ms, 2 over 50 ms, longest 69.0 ms, runtime work 134 us avg, 1726 us max | so far 126 s drawing, 25 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:24.192 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 26.9 ms, runtime work 108 us avg, 457 us max | so far 127 s drawing, 26 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+objc[3578]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x12bce8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.dHrtdl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x12bd3c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-26 01:30:25.194 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 99 us avg, 256 us max | so far 128 s drawing, 26 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:26.197 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.6 ms, runtime work 109 us avg, 285 us max | so far 129 s drawing, 26 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:27.198 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.4 ms, runtime work 92 us avg, 159 us max | so far 130 s drawing, 27 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 4 in 6.0 s, 20 draw calls, 588 vertices, longest frame 1971 ms
+2026-12-26 01:30:28.200 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.2 ms, runtime work 124 us avg, 1315 us max | so far 131 s drawing, 27 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:29.201 FlappyBird[3578:17387] perf: 56 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 42.5 ms, runtime work 92 us avg, 356 us max | so far 132 s drawing, 28 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:30.205 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 99 us avg, 316 us max | so far 133 s drawing, 28 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:31.209 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 21.7 ms, runtime work 378 us avg, 14103 us max | so far 134 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:32.213 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 97 us avg, 213 us max | so far 135 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 8 in 5.4 s, 40 draw calls, 1176 vertices, longest frame 1019 ms
+2026-12-26 01:30:33.218 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.2 ms, runtime work 101 us avg, 332 us max | so far 136 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:34.223 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 89 us avg, 217 us max | so far 137 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:35.223 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 131 us avg, 406 us max | so far 138 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:36.225 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.6 ms, runtime work 123 us avg, 705 us max | so far 139 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:37.227 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 106 us avg, 370 us max | so far 140 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 13 in 5.0 s, 65 draw calls, 1911 vertices, longest frame 480 ms
+2026-12-26 01:30:38.230 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 121 us avg, 524 us max | so far 141 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:39.233 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 103 us avg, 277 us max | so far 142 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:40.236 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 100 us avg, 233 us max | so far 143 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:41.237 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 103 us avg, 286 us max | so far 144 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:42.238 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 94 us avg, 212 us max | so far 145 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 16 in 5.2 s, 80 draw calls, 2352 vertices, longest frame 384 ms
+2026-12-26 01:30:43.238 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 164 us avg, 2453 us max | so far 146 s drawing, 30 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:44.242 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 16.8 ms, runtime work 126 us avg, 662 us max | so far 147 s drawing, 31 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:45.248 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 132 us avg, 774 us max | so far 148 s drawing, 31 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:46.248 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 149 us avg, 1110 us max | so far 149 s drawing, 31 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:47.248 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.6 ms, runtime work 161 us avg, 1810 us max | so far 150 s drawing, 32 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 14 in 5.1 s, 70 draw calls, 2058 vertices, longest frame 437 ms
+2026-12-26 01:30:48.255 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 117 us avg, 246 us max | so far 151 s drawing, 32 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:49.256 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.7 ms, runtime work 105 us avg, 348 us max | so far 152 s drawing, 32 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:50.261 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 103 us avg, 540 us max | so far 153 s drawing, 32 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:51.261 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.3 ms, runtime work 102 us avg, 439 us max | so far 154 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:52.266 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 115 us avg, 343 us max | so far 155 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 17 in 5.3 s, 85 draw calls, 2499 vertices, longest frame 348 ms
+2026-12-26 01:30:53.268 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 111 us avg, 245 us max | so far 156 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:54.268 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 99 us avg, 242 us max | so far 157 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:55.269 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 119 us avg, 502 us max | so far 158 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:56.270 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 110 us avg, 727 us max | so far 159 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:57.270 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 94 us avg, 577 us max | so far 160 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 16 in 5.0 s, 80 draw calls, 2352 vertices, longest frame 424 ms
+2026-12-26 01:30:58.270 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 105 us avg, 337 us max | so far 161 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:30:59.273 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 93 us avg, 209 us max | so far 162 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:00.273 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 121 us avg, 874 us max | so far 163 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:01.277 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.2 ms, runtime work 132 us avg, 1328 us max | so far 164 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:02.279 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 138 us avg, 1256 us max | so far 165 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:03.280 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 110 us avg, 519 us max | so far 166 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 13 in 5.5 s, 65 draw calls, 1911 vertices, longest frame 549 ms
+2026-12-26 01:31:04.280 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 125 us avg, 1049 us max | so far 167 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:05.281 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 112 us avg, 315 us max | so far 168 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:06.282 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 124 us avg, 728 us max | so far 169 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:07.283 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 99 us avg, 225 us max | so far 170 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:08.284 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 123 us avg, 413 us max | so far 171 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 13 in 5.2 s, 65 draw calls, 1911 vertices, longest frame 492 ms
+2026-12-26 01:31:09.284 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 115 us avg, 408 us max | so far 172 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:10.284 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 98 us avg, 193 us max | so far 173 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:11.287 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 88 us avg, 157 us max | so far 174 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:12.290 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.6 ms, runtime work 148 us avg, 1791 us max | so far 175 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:13.298 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 113 us avg, 836 us max | so far 176 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 16 in 5.2 s, 80 draw calls, 2352 vertices, longest frame 395 ms
+2026-12-26 01:31:14.299 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 123 us avg, 417 us max | so far 177 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:15.303 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 128 us avg, 392 us max | so far 178 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:16.304 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 137 us avg, 362 us max | so far 179 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:17.307 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.9 ms, runtime work 126 us avg, 425 us max | so far 180 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:18.311 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.0 ms, runtime work 169 us avg, 3571 us max | so far 181 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 14 in 5.0 s, 70 draw calls, 2058 vertices, longest frame 521 ms
+2026-12-26 01:31:19.312 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.9 ms, runtime work 108 us avg, 440 us max | so far 182 s drawing, 33 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:20.314 FlappyBird[3578:17387] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 44.1 ms, runtime work 107 us avg, 251 us max | so far 183 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:21.317 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.6 ms, runtime work 119 us avg, 1338 us max | so far 184 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:22.319 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 110 us avg, 316 us max | so far 185 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:23.323 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 136 us avg, 1498 us max | so far 186 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:24.325 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 150 us avg, 1822 us max | so far 187 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 7 in 5.6 s, 35 draw calls, 1029 vertices, longest frame 1689 ms
+2026-12-26 01:31:25.327 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 135 us avg, 1210 us max | so far 188 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:26.327 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 113 us avg, 267 us max | so far 189 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:27.328 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 126 us avg, 1322 us max | so far 190 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:28.329 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 122 us avg, 513 us max | so far 191 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:29.332 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 88 us avg, 170 us max | so far 192 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 10 in 5.3 s, 50 draw calls, 1470 vertices, longest frame 864 ms
+2026-12-26 01:31:30.332 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 94 us avg, 182 us max | so far 193 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:31.333 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 83 us avg, 177 us max | so far 194 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:32.336 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 187 us avg, 2568 us max | so far 195 s drawing, 34 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:33.349 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.4 ms, runtime work 95 us avg, 508 us max | so far 196 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:34.348 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 93 us avg, 257 us max | so far 197 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:35.351 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 116 us avg, 598 us max | so far 198 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 8 in 5.6 s, 40 draw calls, 1176 vertices, longest frame 1355 ms
+2026-12-26 01:31:36.354 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 92 us avg, 286 us max | so far 199 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:37.358 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 104 us avg, 541 us max | so far 200 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:38.359 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 91 us avg, 200 us max | so far 201 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:39.362 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 93 us avg, 234 us max | so far 202 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:40.366 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 129 us avg, 565 us max | so far 203 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 5 in 5.1 s, 25 draw calls, 735 vertices, longest frame 1576 ms
+2026-12-26 01:31:41.368 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 105 us avg, 237 us max | so far 204 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:42.373 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 152 us avg, 2400 us max | so far 205 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:43.377 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 110 us avg, 238 us max | so far 206 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:44.383 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 138 us avg, 943 us max | so far 207 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:45.383 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 121 us avg, 449 us max | so far 208 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 5 in 5.3 s, 25 draw calls, 735 vertices, longest frame 2497 ms
+2026-12-26 01:31:46.384 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 110 us avg, 516 us max | so far 209 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:47.388 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 106 us avg, 302 us max | so far 210 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:48.393 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 107 us avg, 544 us max | so far 211 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:49.393 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 141 us avg, 2298 us max | so far 212 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:50.397 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 113 us avg, 241 us max | so far 213 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:51.398 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 105 us avg, 228 us max | so far 214 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 6 in 5.4 s, 30 draw calls, 882 vertices, longest frame 1372 ms
+2026-12-26 01:31:52.399 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 117 us avg, 396 us max | so far 215 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:53.401 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 162 us avg, 2004 us max | so far 216 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:54.404 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 99 us avg, 499 us max | so far 217 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:55.409 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 112 us avg, 640 us max | so far 218 s drawing, 35 stalls, 6 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:55.970 FlappyBird[3578:17387] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 60 ms
+2026-12-26 01:31:56.412 FlappyBird[3578:17387] perf: 54 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 60.6 ms, runtime work 96 us avg, 193 us max | so far 219 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 10 in 5.4 s, 50 draw calls, 1470 vertices, longest frame 827 ms
+2026-12-26 01:31:57.416 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.2 ms, runtime work 117 us avg, 1347 us max | so far 220 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:58.421 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 110 us avg, 372 us max | so far 221 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:31:59.422 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 93 us avg, 326 us max | so far 222 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:00.423 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 111 us avg, 427 us max | so far 223 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:01.428 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 109 us avg, 273 us max | so far 224 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 12 in 5.2 s, 60 draw calls, 1764 vertices, longest frame 583 ms
+2026-12-26 01:32:02.431 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 110 us avg, 256 us max | so far 225 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:03.433 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 101 us avg, 245 us max | so far 226 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:04.436 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 103 us avg, 263 us max | so far 227 s drawing, 37 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:05.437 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.2 ms, runtime work 126 us avg, 1446 us max | so far 228 s drawing, 38 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:06.439 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 93 us avg, 246 us max | so far 229 s drawing, 38 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 17 in 5.1 s, 85 draw calls, 2499 vertices, longest frame 344 ms
+2026-12-26 01:32:07.444 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 89 us avg, 209 us max | so far 230 s drawing, 38 stalls, 7 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+2026-12-26 01:32:08.012 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:08.020 FlappyBird[3578:17387] perf: stall 73 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 72 ms
+2026-12-26 01:32:08.025 FlappyBird[3578:17387] perf: tap to frame 6.7 ms (#ffffffff)
+2026-12-26 01:32:08.446 FlappyBird[3578:17387] perf: 55 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 73.2 ms, runtime work 94 us avg, 204 us max | so far 231 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:09.450 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 110 us avg, 311 us max | so far 232 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:10.455 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 122 us avg, 682 us max | so far 233 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:11.458 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 103 us avg, 323 us max | so far 234 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 14 in 5.3 s, 68 draw calls, 1320 vertices, longest frame 757 ms
+2026-12-26 01:32:12.459 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 114 us avg, 411 us max | so far 235 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:13.463 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 102 us avg, 331 us max | so far 236 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:14.469 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 114 us avg, 358 us max | so far 237 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:15.469 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 121 us avg, 364 us max | so far 238 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:16.473 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.8 ms, runtime work 101 us avg, 196 us max | so far 239 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:17.478 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 123 us avg, 303 us max | so far 240 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 15 in 5.2 s, 75 draw calls, 1125 vertices, longest frame 396 ms
+2026-12-26 01:32:18.479 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 150 us avg, 1090 us max | so far 241 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:19.480 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.6 ms, runtime work 154 us avg, 2821 us max | so far 242 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:20.487 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 137 us avg, 1036 us max | so far 243 s drawing, 39 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:21.203 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:21.213 FlappyBird[3578:17387] perf: tap to frame 7.4 ms (#ffffffff)
+2026-12-26 01:32:21.488 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.1 ms, runtime work 120 us avg, 345 us max | so far 244 s drawing, 40 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:22.492 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 130 us avg, 645 us max | so far 245 s drawing, 40 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+a32 frames: 14 in 5.1 s, 70 draw calls, 1050 vertices, longest frame 417 ms
+2026-12-26 01:32:23.413 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:23.437 FlappyBird[3578:17387] perf: tap to frame 15.9 ms (#ffffffff)
+2026-12-26 01:32:23.493 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 115 us avg, 715 us max | so far 246 s drawing, 40 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:24.494 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 107 us avg, 239 us max | so far 247 s drawing, 40 stalls, 8 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:24.865 FlappyBird[3578:17387] perf: stall 120 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 120 ms
+2026-12-26 01:32:25.105 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:25.122 FlappyBird[3578:17387] perf: tap to frame 3.6 ms (#ffffffff)
+2026-12-26 01:32:25.495 FlappyBird[3578:17387] perf: 53 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 120.3 ms, runtime work 97 us avg, 292 us max | so far 248 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:26.488 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:26.499 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 85 us avg, 242 us max | so far 249 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:26.510 FlappyBird[3578:17387] perf: tap to frame 9.6 ms (#ffffffff)
+2026-12-26 01:32:27.503 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 87 us avg, 184 us max | so far 250 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:28.506 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 94 us avg, 226 us max | so far 251 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:29.508 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 114 us avg, 515 us max | so far 252 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:30.512 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 108 us avg, 347 us max | so far 253 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:31.514 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 110 us avg, 309 us max | so far 254 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:31.928 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:31.931 FlappyBird[3578:17387] perf: tap to frame 1.7 ms (#ffffffff)
+2026-12-26 01:32:32.519 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.2 ms, runtime work 117 us avg, 354 us max | so far 255 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:33.521 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 103 us avg, 421 us max | so far 256 s drawing, 41 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:33.857 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:33.878 FlappyBird[3578:17387] perf: tap to frame 19.4 ms (#ffffffff)
+2026-12-26 01:32:34.523 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.3 ms, runtime work 102 us avg, 266 us max | so far 257 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:35.525 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.3 ms, runtime work 113 us avg, 446 us max | so far 258 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:35.992 FlappyBird[3578:17387] perf: touch on com.unity3d.player.UnityPlayer, which took it
+2026-12-26 01:32:36.017 FlappyBird[3578:17387] perf: tap to frame 12.0 ms (#ffffffff)
+2026-12-26 01:32:36.525 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.7 ms, runtime work 135 us avg, 509 us max | so far 259 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:37.529 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 104 us avg, 344 us max | so far 260 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:38.533 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 92 us avg, 247 us max | so far 261 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:39.535 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 160 us avg, 2276 us max | so far 262 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:40.537 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 111 us avg, 244 us max | so far 263 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:41.539 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 98 us avg, 231 us max | so far 264 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:42.543 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 110 us avg, 487 us max | so far 265 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:43.545 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 100 us avg, 435 us max | so far 266 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:44.550 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 103 us avg, 225 us max | so far 267 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:45.553 FlappyBird[3578:17387] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 95 us avg, 194 us max | so far 268 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:46.556 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 94 us avg, 197 us max | so far 269 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:47.560 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 103 us avg, 322 us max | so far 270 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:48.566 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 104 us avg, 405 us max | so far 271 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:49.567 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.9 ms, runtime work 156 us avg, 3576 us max | so far 272 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:50.568 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 113 us avg, 215 us max | so far 273 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:51.570 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 129 us avg, 1614 us max | so far 274 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:52.572 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 104 us avg, 333 us max | so far 275 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:53.576 FlappyBird[3578:17387] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 105 us avg, 245 us max | so far 276 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
+2026-12-26 01:32:54.579 FlappyBird[3578:17387] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 105 us avg, 822 us max | so far 277 s drawing, 42 stalls, 9 over 50 ms, longest 592.1 ms, work max 18011 us
