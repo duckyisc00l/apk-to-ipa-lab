@@ -54,9 +54,22 @@ enum { FB = 0x8D40, RB = 0x8D41, COLOR0 = 0x8CE0, DEPTH_ATT = 0x8D00, STENCIL_AT
 // ---------- ANativeWindow: a CAEAGLLayer (GPU drawing) that can also show CPU-drawn buffers ----------
 struct lx_window { int magic, refs; id_ layer; int w, h, fmt; void *cpu; int cpu_w, cpu_h; struct lx_window *next; };
 static struct lx_window *windows; static pthread_mutex_t win_mu = PTHREAD_MUTEX_INITIALIZER;
-static void layer_size(id_ layer, int *w, int *h) {
+// the window's size in screen pixels (what Android's window size is, and what touches are measured in). The layer
+// may draw at less (the Simulator's software OpenGL ES, IosExtras.simGlScale): drawable_size is what it draws at
+static double screen_scale(void) {
+  static double s; if (s > 0) return s;
+  id_ scr = MSG(id_, id_, SEL)((id_)objc_getClass("UIScreen"), SEL_("mainScreen"));
+  double v = scr ? MSG(double, id_, SEL)(scr, SEL_("scale")) : 0; if (v <= 0) return 1;
+  return s = v;
+}
+static void drawable_size(id_ layer, int *w, int *h) {
   CGRect b = MSG(CGRect, id_, SEL)(layer, SEL_("bounds")); double s = MSG(double, id_, SEL)(layer, SEL_("contentsScale"));
   if (s <= 0) s = 1;
+  *w = (int)(b.size.width * s + 0.5); *h = (int)(b.size.height * s + 0.5);
+}
+static void layer_size(id_ layer, int *w, int *h) {
+  CGRect b = MSG(CGRect, id_, SEL)(layer, SEL_("bounds")); double s = MSG(double, id_, SEL)(layer, SEL_("contentsScale"));
+  double full = screen_scale(); if (s <= 0 || s < full) s = full;
   *w = (int)(b.size.width * s + 0.5); *h = (int)(b.size.height * s + 0.5);
 }
 struct lx_window *lx_window_for_layer(void *layer) {   // also for the runtime (SurfaceView, NativeActivity)
@@ -368,7 +381,7 @@ LXS(unsigned, eglSwapBuffers, void *d, struct surf *s) {
   }
   glBindRenderbuffer_get()(RB, s->color);
   MSG(char, id_, SEL, unsigned long)(cur_ctx->eagl, SEL_("presentRenderbuffer:"), RB);
-  int lw, lh; layer_size(s->win->layer, &lw, &lh);   // the view changed size: new buffers, as Android's would be
+  int lw, lh; drawable_size(s->win->layer, &lw, &lh);   // the view changed size: new buffers, as Android's would be
   if ((lw != s->w || lh != s->h) && lw > 0 && lh > 0 && s->eagl == cur_ctx->eagl) { storage(s); if (default_fbo == s->fbo) glBindFramebuffer_get()(FB, s->fbo); }
   return OK(1);
 }

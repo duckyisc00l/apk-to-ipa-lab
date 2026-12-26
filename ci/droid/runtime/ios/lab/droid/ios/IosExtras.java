@@ -515,6 +515,17 @@ public final class IosExtras implements Extras {
         if (samples > 0) Droid.missing("GL multisampling (drawn without it)");
         return new IosGlSurface(this, v, (CAEAGLLayer) v.getLayer(), 0, 0, depth, stencil);
     }
+    /** In the Simulator, OpenGL ES is Apple's software renderer on the Mac's processor: Flappy Bird filled 1206x2334
+     *  five times a frame and got 3 frames a second (Dec 26). A game's own layer is drawn there at 1x (LabSimGlScale in
+     *  Info.plist, or LAB_SIM_GL_SCALE, sets another; 0 keeps the screen's). The window keeps its full size, so touches
+     *  line up, as on Android when a game draws into smaller buffers. Real iPhones draw on the GPU and are unchanged. */
+    static double simGlScale() {
+        if (System.getenv("SIMULATOR_DEVICE_NAME") == null && System.getenv("SIMULATOR_UDID") == null) return 0;
+        String v = System.getenv("LAB_SIM_GL_SCALE");
+        if (v == null) { try { org.robovm.apple.foundation.NSObject o = org.robovm.apple.foundation.NSBundle.getMainBundle().getInfoDictionary().get(new org.robovm.apple.foundation.NSString("LabSimGlScale")); if (o != null) v = o.toString(); } catch (Throwable t) { } }
+        if (v == null) return 1;
+        try { return Double.parseDouble(v.trim()); } catch (NumberFormatException e) { return 1; }
+    }
     /** one layer per view for translated native code, kept for the view's life (its ANativeWindow holds the layer) */
     private final Map<View, GlView> nativeLayers = Collections.synchronizedMap(new WeakHashMap<View, GlView>());
     public long nativeLayer(final View owner) {
@@ -523,7 +534,13 @@ public final class IosExtras implements Extras {
             final GlView[] made = new GlView[1];
             final CountDownLatch done = new CountDownLatch(1);
             Runnable make = new Runnable() { public void run() {
-                try { if (owner.nv() != null) made[0] = overlay(owner); } catch (Throwable t) { Droid.log("droid-gl: no layer for native code: " + t); }
+                try {
+                    if (owner.nv() != null) {
+                        made[0] = overlay(owner);
+                        double d = simGlScale();   // the Simulator only: see simGlScale
+                        if (d > 0 && d < be.density) { made[0].setContentScaleFactor(d); Droid.log("droid-gl: Simulator draws this game's picture at " + d + "x, not " + be.density + "x (its OpenGL ES draws on the Mac's processor)"); }
+                    }
+                } catch (Throwable t) { Droid.log("droid-gl: no layer for native code: " + t); }
                 finally { done.countDown(); }
             }};
             if (be.isMainThread()) make.run(); else be.post(make, 0);
