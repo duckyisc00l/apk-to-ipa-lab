@@ -87,6 +87,10 @@ static void make_metal(void *p) {
   struct mk *m = p; Class cls = objc_getClass("CAMetalLayer"); if (!cls) return;
   id_ l = MSG(id_, Class, SEL)(cls, SEL_("layer"));
   CGRect b = MSG(CGRect, id_, SEL)(m->host, SEL_("bounds")); double s = MSG(double, id_, SEL)(m->host, SEL_("contentsScale")); if (s <= 0) s = 1;
+  // the host GL layer may draw at 1x in the Simulator (its OpenGL ES is software); Metal there runs on the Mac's GPU,
+  // so Vulkan keeps the screen's full scale
+  id_ scr = MSG(id_, id_, SEL)((id_)objc_getClass("UIScreen"), SEL_("mainScreen"));
+  double full = scr ? MSG(double, id_, SEL)(scr, SEL_("scale")) : 0; if (full > s) s = full;
   MSG(void, id_, SEL, CGRect)(l, SEL_("setFrame:"), b);
   MSG(void, id_, SEL, double)(l, SEL_("setContentsScale:"), s);
   MSG(void, id_, SEL, CGSize)(l, SEL_("setDrawableSize:"), CGSizeMake(b.size.width * s, b.size.height * s));
