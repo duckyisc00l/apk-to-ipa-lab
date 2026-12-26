@@ -69,7 +69,10 @@ public class SurfaceView extends View {
                 mCreateOnFrame = true; final long t0 = System.currentTimeMillis();
                 lab.droid.Frames.post(new Runnable() { public void run() {
                     long waited = System.currentTimeMillis() - t0;   // 100 ms floor: a thread started in onCreate may not have reached Looper.prepare yet
-                    if (waited < 2000 && (waited < 100 || android.os.Looper.lab$preparing.get() > 0)) { lab.droid.Frames.post(this); return; }
+                    // and while threads its activity started in onCreate are still running (Unity's game thread in a
+                    // 32-bit game: 2 of 4 Flappy Bird runs in the Simulator never drew, Dec 26), as the focus waits
+                    if (waited < 2000 && (waited < 150 || android.os.Looper.lab$preparing.get() > 0 || android.app.Activity.lab$threadsSettling())) { lab.droid.Frames.post(this); return; }
+                    if (waited > 250) Droid.log("droid: SurfaceView surface held " + waited + " ms for the app's threads");
                     mCreateOnFrame = false; mFrameSeen = true; lab$update(); } });
             }
             if (!mFrameSeen) return;

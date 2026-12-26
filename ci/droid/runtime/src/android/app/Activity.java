@@ -93,8 +93,12 @@ public class Activity extends ContextThemeWrapper implements LayoutInflater.Fact
         }
         return false;
     }
+    /** the activity being created, for SurfaceView: its surface waits for the same threads as the focus does */
+    private static volatile Activity sCreating;
+    public static boolean lab$threadsSettling() { Activity a = sCreating; try { return a != null && !a.mFocused && a.lab$settling(); } catch (Throwable t) { return false; } }
     public final void performCreate() {
         try { mThreadsBefore = lab$threads(); } catch (Throwable t) { mThreadsBefore = null; }
+        sCreating = this;
         Bundle saved = sRecreateState.remove(mIntent);
         for (Application.ActivityLifecycleCallbacks c : allCallbacks()) c.onActivityPreCreated(this, saved);
         onCreate(saved);
