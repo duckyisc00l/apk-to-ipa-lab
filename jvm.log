@@ -1,0 +1,33 @@
+[0.001s] Using G1
+[0.212s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 19M->10M(252M) 3.693ms
+[0.212s] Safepoint "G1CollectForAllocation", Time since last: 195460686 ns, Reaching safepoint: 3659 ns, Cleanup: 28551 ns, At safepoint: 3739667 ns, Total: 3771877 ns
+[0.367s] Safepoint "ICBufferFull", Time since last: 155086912 ns, Reaching safepoint: 2956 ns, Cleanup: 55237 ns, At safepoint: 1260 ns, Total: 59453 ns
+[0.372s] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 21M->12M(252M) 3.527ms
+[0.372s] Safepoint "G1CollectForAllocation", Time since last: 1335632 ns, Reaching safepoint: 1732 ns, Cleanup: 3548 ns, At safepoint: 3551416 ns, Total: 3556696 ns
+[1.021s] Safepoint "ICBufferFull", Time since last: 648902145 ns, Reaching safepoint: 3376 ns, Cleanup: 72835 ns, At safepoint: 1192 ns, Total: 77403 ns
+[2.021s] Safepoint "Cleanup", Time since last: 1000091454 ns, Reaching safepoint: 6700 ns, Cleanup: 30258 ns, At safepoint: 2743 ns, Total: 39701 ns
+[5.022s] Safepoint "Cleanup", Time since last: 3000217643 ns, Reaching safepoint: 6168 ns, Cleanup: 29190 ns, At safepoint: 1972 ns, Total: 37330 ns
+[10.023s] Safepoint "Cleanup", Time since last: 5001186067 ns, Reaching safepoint: 5839 ns, Cleanup: 23127 ns, At safepoint: 1704 ns, Total: 30670 ns
+[35.025s] Safepoint "Cleanup", Time since last: 25001630339 ns, Reaching safepoint: 6108 ns, Cleanup: 15711 ns, At safepoint: 1859 ns, Total: 23678 ns
+[46.996s] GC(2) Pause Young (Concurrent Start) (G1 Humongous Allocation) 134M->81M(252M) 11.445ms
+[46.996s] Safepoint "G1TryInitiateConcMark", Time since last: 11960199707 ns, Reaching safepoint: 5516 ns, Cleanup: 5091 ns, At safepoint: 11492417 ns, Total: 11503024 ns
+[46.997s] GC(3) Concurrent Undo Cycle
+[46.999s] GC(3) Concurrent Undo Cycle 1.998ms
+[47.996s] Safepoint "Cleanup", Time since last: 1000071631 ns, Reaching safepoint: 6148 ns, Cleanup: 13431 ns, At safepoint: 1516 ns, Total: 21095 ns
+[55.194s] GC(4) Pause Young (Concurrent Start) (G1 Humongous Allocation) 115M->104M(252M) 3.023ms
+[55.194s] Safepoint "G1TryInitiateConcMark", Time since last: 7194404441 ns, Reaching safepoint: 5464 ns, Cleanup: 4584 ns, At safepoint: 3070371 ns, Total: 3080419 ns
+[55.194s] GC(5) Concurrent Undo Cycle
+[55.194s] GC(5) Concurrent Undo Cycle 0.181ms
+[55.198s] GC(6) Pause Young (Concurrent Start) (G1 Humongous Allocation) 116M->115M(252M) 1.562ms
+[55.198s] Safepoint "G1TryInitiateConcMark", Time since last: 1084421 ns, Reaching safepoint: 1462977 ns, Cleanup: 2264 ns, At safepoint: 1599335 ns, Total: 3064576 ns
+[55.198s] GC(7) Concurrent Mark Cycle
+[55.211s] GC(7) Pause Remark 138M->69M(240M) 1.034ms
+[55.211s] Safepoint "G1PauseRemark", Time since last: 7751394 ns, Reaching safepoint: 4066750 ns, Cleanup: 3104 ns, At safepoint: 1071182 ns, Total: 5141036 ns
+[55.214s] GC(7) Pause Cleanup 69M->69M(240M) 0.059ms
+[55.214s] Safepoint "G1PauseCleanup", Time since last: 3112160 ns, Reaching safepoint: 70860 ns, Cleanup: 1280 ns, At safepoint: 76959 ns, Total: 149099 ns
+[55.215s] GC(7) Concurrent Mark Cycle 16.976ms
+[57.094s] Safepoint "Cleanup", Time since last: 1879709658 ns, Reaching safepoint: 3152 ns, Cleanup: 4980 ns, At safepoint: 1607 ns, Total: 9739 ns
+[57.100s] GC(8) Pause Young (Concurrent Start) (G1 Humongous Allocation) 103M->57M(240M) 4.797ms
+[57.100s] GC(9) Concurrent Undo Cycle
+[57.100s] GC(9) Concurrent Undo Cycle 0.138ms
+[57.100s] Safepoint "G1TryInitiateConcMark", Time since last: 942427 ns, Reaching safepoint: 1832 ns, Cleanup: 1516 ns, At safepoint: 4974803 ns, Total: 4978151 ns
