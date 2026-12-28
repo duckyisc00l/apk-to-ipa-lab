@@ -1,0 +1,247 @@
+2026-12-28 18:28:10.027 OpenHole[41159:113426] perf: probe on
+2026-12-28 18:28:10.169 OpenHole[41159:113531] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 18:28:10.169 OpenHole[41159:113531] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 18:28:10.218 OpenHole[41159:113531] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@14c6a450)
+2026-12-28 18:28:10.219 OpenHole[41159:113531] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@14c6a030)
+2026-12-28 18:28:10.359 OpenHole[41159:113426] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 2 translated libraries started
+lx: libc++_shared.so code at 0x106af4000, data at 0x10cc88000
+lx: libgodot_android.so code at 0x106c3c000, data at 0x10cca0000
+2026-12-28 18:28:10.535 OpenHole[41159:113426] droid: data in this app's own folder
+2026-12-28 18:28:10.554 OpenHole[41159:113426] droid: start org.openhole.game density 3.0 screen 1206x2334
+2026-12-28 18:28:10.568 OpenHole[41159:113426] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 18:28:10.573 OpenHole[41159:113426] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 18:28:10.575 OpenHole[41159:113426] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 18:28:10.780 OpenHole[41159:113426] health: phone check on (take a screenshot to see the report)
+2026-12-28 18:28:10.793 OpenHole[41159:113426] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-28 18:28:10.794 OpenHole[41159:113426] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-28 18:28:10.794 OpenHole[41159:113426] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=org.openhole.game/com.godot.game.GodotApp } with parameters []
+2026-12-28 18:28:10.800 OpenHole[41159:113426] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-28 18:28:10.811 OpenHole[41159:113426] V/Godot: Initializing Godot plugin registry
+2026-12-28 18:28:10.812 OpenHole[41159:113426] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-28 18:28:10.813 OpenHole[41159:113426] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_initialize
+lx: dlsym libiconv_open: not found
+lx: dlsym libiconv: not found
+lx: dlsym libiconv_close: not found
+lx: dlsym iconv_open: not found
+lx: dlsym iconv: not found
+lx: dlsym iconv_close: not found
+lx: dlsym bsd_iconv_open: not found
+lx: dlsym bsd_iconv: not found
+lx: dlsym bsd_iconv_close: not found
+lx: dlsym rpl_iconv_open: not found
+lx: dlsym rpl_iconv: not found
+lx: dlsym rpl_iconv_close: not found
+lx: dlopen libiconv.2.so: not a translated library
+lx: dlopen libiconv.so: not a translated library
+lx: dlsym locale_charset: not found
+lx: dlopen libcharset.1.so: not a translated library
+lx: dlopen libcharset.so: not a translated library
+2026-12-28 18:28:10.821 OpenHole[41159:113426] V/Godot: Godot native layer initialization completed: true
+2026-12-28 18:28:10.822 OpenHole[41159:113426] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_setup
+2026-12-28 18:28:10.876 OpenHole[41159:113531] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 18:28:10.876 OpenHole[41159:113531] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 18:28:10.958 OpenHole[41159:113426] V/Godot: Godot native layer setup completed
+2026-12-28 18:28:10.958 OpenHole[41159:113426] V/Godot: OnInitRenderView: GodotFragment{142337e0} (f4757611-71b4-4ec5-98de-b0e56f09b623 id=0x7f07002c)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getGlobal
+2026-12-28 18:28:10.959 OpenHole[41159:113426] D/Godot: Render view should be transparent: false
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getRendererInfo
+2026-12-28 18:28:10.959 OpenHole[41159:113426] D/Godot: renderingDevice: opengl3 (Commandline)
+			renderer: gl_compatibility (Default)
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterSingleton
+2026-12-28 18:28:10.962 OpenHole[41159:113426] V/Godot: OnStart: GodotFragment{142337e0} (f4757611-71b4-4ec5-98de-b0e56f09b623 id=0x7f07002c)
+2026-12-28 18:28:10.962 OpenHole[41159:113426] droid: resume com.godot.game.GodotApp
+2026-12-28 18:28:10.962 OpenHole[41159:113426] V/Godot: OnResume: GodotFragment{142337e0} (f4757611-71b4-4ec5-98de-b0e56f09b623 id=0x7f07002c)
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterMethod
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_focusin
+2026-12-28 18:28:10.963 OpenHole[41159:113426] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-28 18:28:10.965 OpenHole[41159:113426] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-28 18:28:10.966 OpenHole[41159:113426] frames: display link silent, using timers at 60 Hz
+2026-12-28 18:28:10.977 OpenHole[41159:113562] perf: warmed the main font in 143 ms (background, from main())
+2026-12-28 18:28:11.046 OpenHole[41159:113426] perf: first frame 4101 ms after launch, 1020 ms after main()
+2026-12-28 18:28:11.046 OpenHole[41159:113426] perf: stall 269 ms = app code (taps, posts) 185 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 100 ms (13 views), other 0 ms
+2026-12-28 18:28:11.046 OpenHole[41159:113426] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 18:28:11.109 OpenHole[41159:113531] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 18:28:11.163 OpenHole[41159:113426] perf: stall 96 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 96 ms
+2026-12-28 18:28:11.163 OpenHole[41159:113426] droid: window focus -> android.app.Activity$1 (held 201 ms for its threads)
+2026-12-28 18:28:11.164 OpenHole[41159:113426] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-28 18:28:11.165 OpenHole[41159:113628] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+I/lx: EGL: drawing to a window the app's Java side set up
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_newcontext
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_resize
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onRendererResumed
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_step
+I/godot: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5368c91b75ff19d583b7b032eb036430ae1fb3b5df2aefe26f2172b22e45f2c3/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5368c91b75ff19d583b7b032eb036430ae1fb3b5df2aefe26f2172b22e45f2c3/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-28 18:28:11.780 OpenHole[41159:113426] perf: 13 frames, main thread stalls 7 over 16.7 ms, 2 over 50 ms, longest 269.3 ms, runtime work 44 us avg, 256 us max | so far 1 s drawing, 7 stalls, 2 over 50 ms, longest 269.3 ms, work max 256 us
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5368c91b75ff19d583b7b032eb036430ae1fb3b5df2aefe26f2172b22e45f2c3/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/PostShaderGLES3/f57603353f0170bf5c93e3121d8a3179514d92795f4eb41c830aee2ea195036d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/PostShaderGLES3/f57603353f0170bf5c93e3121d8a3179514d92795f4eb41c830aee2ea195036d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/PostShaderGLES3/f57603353f0170bf5c93e3121d8a3179514d92795f4eb41c830aee2ea195036d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+objc[41159]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x119b00310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x119bd0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-28 18:28:12.319 OpenHole[41159:113607] perf: warmed 9 view classes in 1 ms (background)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/godot: OpenGL API OpenGL ES 3.0 APPLE-23.1.1 - Compatibility - Using Device: Apple Inc. - Apple Software Renderer
+
+I/godot: 
+
+2026-12-28 18:28:13.681 OpenHole[41159:113426] perf: text input warmed in 80 ms
+2026-12-28 18:28:13.683 OpenHole[41159:113426] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-28 18:28:13.780 OpenHole[41159:113628] perf: GL frames shown 1, first one (1206x2334)
+2026-12-28 18:28:14.542 OpenHole[41159:113628] V/Godot: OnGodotSetupCompleted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/save.cfg: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/save.cfg: No such file or directory
+2026-12-28 18:28:14.950 OpenHole[41159:113562] perf: warmed fallback fonts in 969 ms (background), each ms: 223 112 39 20 25 27 0 41 11 24 4 5 0 5 16 2 1 1
+2026-12-28 18:28:15.821 OpenHole[41159:113628] V/Godot: OnGodotMainLoopStarted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/save.cfg.tmp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SkeletonShaderGLES3/5d78d1838d5b113bf08b105e071a16117a4217b149e6e1bf2a6c5eb40c644cb0/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SkeletonShaderGLES3/5d78d1838d5b113bf08b105e071a16117a4217b149e6e1bf2a6c5eb40c644cb0/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SkeletonShaderGLES3/5d78d1838d5b113bf08b105e071a16117a4217b149e6e1bf2a6c5eb40c644cb0/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-28 18:28:16.157 OpenHole[41159:114138] D/ProfileInstaller: Installing profile for org.openhole.game
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/156db07a5bded736ffc51e3409e57585308cf056.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/156db07a5bded736ffc51e3409e57585308cf056.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/156db07a5bded736ffc51e3409e57585308cf056.cache: No such file or directory
+lx: a condition wait has lasted 10 s; thread 0x16c11b000 calls:
+lx:   at 0x104a6bca0 (not translated code: lxs_pthread_cond_wait+0x1f4 in OpenHole)
+lx:   at libc++_shared.so+0xe95ac
+lx:   at libgodot_android.so+0x3f48fd8
+lx:   at libgodot_android.so+0x3dd33a8
+lx:   at libgodot_android.so+0x3dd3a28
+lx:   at 0x112b0e63c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x112b09a34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xe95ac
+lx:   stack libgodot_android.so+0x3f48fd8
+lx:   stack libgodot_android.so+0x3dd33a8
+lx:   stack libgodot_android.so+0x3f48f24
+lx:   stack libgodot_android.so+0x3dd3a28
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/29d944bd82e0a44bfde4d72062b02ee375caf911.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/29d944bd82e0a44bfde4d72062b02ee375caf911.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/29d944bd82e0a44bfde4d72062b02ee375caf911.cache: No such file or directory
+2026-12-28 18:28:30.598 OpenHole[41159:113592] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.599 OpenHole[41159:113592] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1782680056)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.599 OpenHole[41159:113592] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.599 OpenHole[41159:113592] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:28:30.599 OpenHole[41159:113592] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:28:30.600 OpenHole[41159:113592] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.600 OpenHole[41159:113592] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:40.590 OpenHole[41159:113426] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-28 18:29:00.613 OpenHole[41159:113592] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.615 OpenHole[41159:113592] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1782680056)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.615 OpenHole[41159:113592] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.615 OpenHole[41159:113592] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:29:00.615 OpenHole[41159:113592] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:29:00.616 OpenHole[41159:113592] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.616 OpenHole[41159:113592] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_shouldDispatchInputToRenderThread
+2026-12-28 18:36:53.836 OpenHole[41159:113426] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-28 18:36:53.839 OpenHole[41159:113426] perf: stall 83 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 82 ms
+2026-12-28 18:36:54.146 OpenHole[41159:113426] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/316c9ede7a8ea270932a1f1d2d407f8855f5033e.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/316c9ede7a8ea270932a1f1d2d407f8855f5033e.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/316c9ede7a8ea270932a1f1d2d407f8855f5033e.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/8dd6008c9b96dfab8d780bdc4e20d7690d3cda08.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/8dd6008c9b96dfab8d780bdc4e20d7690d3cda08.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/8dd6008c9b96dfab8d780bdc4e20d7690d3cda08.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/c9896bece58ff5f6a12e9882a6068abe0aae4636.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/c9896bece58ff5f6a12e9882a6068abe0aae4636.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/c9896bece58ff5f6a12e9882a6068abe0aae4636.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/aafc0c2923126042a0686ca15c5c8333692f5b64.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/aafc0c2923126042a0686ca15c5c8333692f5b64.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/aafc0c2923126042a0686ca15c5c8333692f5b64.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/40E90FCB-1545-4951-BB7A-24327AF94F78/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_dispatchTouchEvent

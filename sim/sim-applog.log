@@ -1,0 +1,403 @@
+2026-12-28 18:28:09.926 Df OpenHole[41159:1bb12] [com.apple.xpc:connection] [0x11333f9a0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-28 18:28:10.027 Df OpenHole[41159:1bb12] perf: probe on
+2026-12-28 18:28:10.063 A  OpenHole[41159:1bb81] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-28 18:28:10.068 Df OpenHole[41159:1bb12] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-28 18:28:10.069 Df OpenHole[41159:1bb81] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-28 18:28:10.071 Df OpenHole[41159:1bb81] [com.apple.xpc:connection] [0x1133362b0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-28 18:28:10.083 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-28 18:28:10.084 Df OpenHole[41159:1bb12] [com.apple.runningboard:connection] Initializing connection
+2026-12-28 18:28:10.084 Df OpenHole[41159:1bb12] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-28 18:28:10.084 Df OpenHole[41159:1bb12] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-28 18:28:10.084 Df OpenHole[41159:1bb82] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-28 18:28:10.085 Df OpenHole[41159:1bb82] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-28 18:28:10.085 Df OpenHole[41159:1bb82] [com.apple.xpc:connection] [0x113a00280] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-28 18:28:10.085 Df OpenHole[41159:1bb12] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-28 18:28:10.086 A  OpenHole[41159:1bb84] (RunningBoardServices) didChangeInheritances
+2026-12-28 18:28:10.086 Df OpenHole[41159:1bb12] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-28 18:28:10.087 Df OpenHole[41159:1bb82] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-28 18:28:10.087 Df OpenHole[41159:1bb82] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.openhole((null))>
+2026-12-28 18:28:10.087 Df OpenHole[41159:1bb12] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x1139d4620; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-28 18:28:10.087 Df OpenHole[41159:1bb12] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x113918b40 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-28 18:28:10.087 Df OpenHole[41159:1bb12] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x113918b40 com.apple.frontboard.systemappservices> sent handshake
+2026-12-28 18:28:10.087 Df OpenHole[41159:1bb12] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x1139d4d40>
+2026-12-28 18:28:10.092 Df OpenHole[41159:1bb68] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-28 18:28:10.092 Df OpenHole[41159:1bb68] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-28 18:28:10.092 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-28 18:28:10.093 Df OpenHole[41159:1bb68] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x113a4c140>
+2026-12-28 18:28:10.093 Df OpenHole[41159:1bb68] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x113a4c140>
+2026-12-28 18:28:10.094 Df OpenHole[41159:1bb68] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1138e21c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1313 (elapsed = 0).
+2026-12-28 18:28:10.107 Df OpenHole[41159:1bb12] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x113a00500> for initial
+2026-12-28 18:28:10.107 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-28 18:28:10.107 Df OpenHole[41159:1bb12] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x113a00500> for CADisplay KVO
+2026-12-28 18:28:10.108 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-28 18:28:10.108 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-28 18:28:10.109 Df OpenHole[41159:1bb12] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-28 18:28:10.109 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-28 18:28:10.109 Df OpenHole[41159:1bb12] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-28 18:28:10.112 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-28 18:28:10.114 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-28 18:28:10.115 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-28 18:28:10.116 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-28 18:28:10.118 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-28 18:28:10.118 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-28 18:28:10.118 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-28 18:28:10.119 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-28 18:28:10.119 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-28 18:28:10.119 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-28 18:28:10.121 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-28 18:28:10.123 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-28 18:28:10.124 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-28 18:28:10.124 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-28 18:28:10.127 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-28 18:28:10.128 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-28 18:28:10.129 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-28 18:28:10.131 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-28 18:28:10.132 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-28 18:28:10.133 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-28 18:28:10.134 Df OpenHole[41159:1bb68] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-28 18:28:10.136 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-28 18:28:10.137 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-28 18:28:10.137 Df OpenHole[41159:1bb84] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-28 18:28:10.168 Df OpenHole[41159:1bb7b] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 18:28:10.169 Df OpenHole[41159:1bb7b] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 18:28:10.212 A  OpenHole[41159:1bb68] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-28 18:28:10.218 Df OpenHole[41159:1bb7b] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@14c6a450)
+2026-12-28 18:28:10.219 Df OpenHole[41159:1bb7b] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@14c6a030)
+2026-12-28 18:28:10.250 Df OpenHole[41159:1bb12] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-28 18:28:10.250 Df OpenHole[41159:1bb12] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-28 18:28:10.250 Df OpenHole[41159:1bb12] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-28 18:28:10.250 Df OpenHole[41159:1bb12] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-28 18:28:10.251 Df OpenHole[41159:1bb12] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-28 18:28:10.255 Df OpenHole[41159:1bb12] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-28 18:28:10.258 Df OpenHole[41159:1bb12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-28 18:28:10.322 Df OpenHole[41159:1bb12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x113a4c140>
+2026-12-28 18:28:10.322 Df OpenHole[41159:1bb12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x113a4c140>
+2026-12-28 18:28:10.322 Df OpenHole[41159:1bb12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x117874b80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1313 (elapsed = 0).
+2026-12-28 18:28:10.322 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-28 18:28:10.323 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.323 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.324 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.324 Df OpenHole[41159:1bb12] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x11789b800>; with scene: <UIWindowScene: 0x1178afe00>
+2026-12-28 18:28:10.324 Df OpenHole[41159:1bb12] [com.apple.BacklightServices:scenes] 0x113a834e0 setDelegate:<0x113a83720 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.openhole-default
+2026-12-28 18:28:10.325 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.325 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDeferring] [0x117985ce0] Initialized with scene: <UIWindowScene: 0x1178afe00>; behavior: <_UIEventDeferringBehavior_iOS: 0x11789d6e0>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-28 18:28:10.325 Df OpenHole[41159:1bb12] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-28 18:28:10.325 Df OpenHole[41159:1bb12] [com.apple.xpc:connection] [0x113a00dc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb82] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x113a78300; process scope; status: target> was:none
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x1178afe00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.openhole-default
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDeferring] [0x117985ce0] Scene target of event deferring environments did update: scene: 0x1178afe00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1178afe00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.openhole-default
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x113a83d80: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-28 18:28:10.339 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1178afe00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x1178afe00: Window scene became target of keyboard environment
+2026-12-28 18:28:10.340 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.340 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.342 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.343 F  OpenHole[41159:1bb12] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-28 18:28:10.343 A  OpenHole[41159:1bb12] (libsystem_trace.dylib) Activity for state dumps
+2026-12-28 18:28:10.348 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.352 Df OpenHole[41159:1bb12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.openhole-default  persistentID: 08CCDB04-5DA0-4889-A21F-06918275F7DE
+2026-12-28 18:28:10.352 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-28 18:28:10.353 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-28 18:28:10.354 Df OpenHole[41159:1bb12] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-28 18:28:10.358 Df OpenHole[41159:1bb12] [com.apple.xpc:connection] [0x113a01540] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-28 18:28:10.359 Df OpenHole[41159:1bb12] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-28 18:28:10.418 Df OpenHole[41159:1bb82] [com.apple.xpc:connection] [0x113a01f40] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-28 18:28:10.535 Df OpenHole[41159:1bb12] droid: data in this app's own folder
+2026-12-28 18:28:10.554 Df OpenHole[41159:1bb12] droid: start org.openhole.game density 3.0 screen 1206x2334
+2026-12-28 18:28:10.568 Df OpenHole[41159:1bb12] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 18:28:10.573 Df OpenHole[41159:1bb12] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 18:28:10.575 Df OpenHole[41159:1bb12] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 18:28:10.576 Df OpenHole[41159:1bb12] [com.apple.UIKit:Orientation] <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE) Scene updated orientation preferences: none -> ( Pu )
+2026-12-28 18:28:10.594 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-28 18:28:10.594 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x1178afe00: Window became key in scene: UIWindow: 0x113a50400; contextId: 0xFD54A924: reason: UIWindowScene: 0x1178afe00: Window requested to become key in scene: 0x113a50400
+2026-12-28 18:28:10.594 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1178afe00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x113a50400; reason: UIWindowScene: 0x1178afe00: Window requested to become key in scene: 0x113a50400
+2026-12-28 18:28:10.594 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x113a50400; contextId: 0xFD54A924; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.openhole-default
+2026-12-28 18:28:10.594 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDeferring] [0x117985ce0] Begin local event deferring requested for token: 0x113a79080; environments: 1; reason: UIWindowScene: 0x1178afe00: Begin event deferring in keyboardFocus for window: 0x113a50400
+2026-12-28 18:28:10.595 Df OpenHole[41159:1bb68] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-28 18:28:10.598 Df OpenHole[41159:1bb81] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x113a78300; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.openhole-default; status: ancestor> was:target
+2026-12-28 18:28:10.599 Df OpenHole[41159:1bb12] [com.apple.UserNotifications:Connections] [com.duckyisc00l.openhole] Creating a user notification center
+2026-12-28 18:28:10.600 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-28 18:28:10.602 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-28 18:28:10.602 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-28 18:28:10.603 Df OpenHole[41159:1bb12] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-28 18:28:10.606 Df OpenHole[41159:1bb81] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-28 18:28:10.607 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.608 Df OpenHole[41159:1bb81] [com.apple.xpc:session] [0x113a4ed50] Session created.
+2026-12-28 18:28:10.608 Df OpenHole[41159:1bb81] [com.apple.xpc:session] [0x113a4ed50] Session created from connection [0x117a45900]
+2026-12-28 18:28:10.608 Df OpenHole[41159:1bb81] [com.apple.xpc:connection] [0x117a45900] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-28 18:28:10.608 Df OpenHole[41159:1bb81] [com.apple.xpc:session] [0x113a4ed50] Session activated
+2026-12-28 18:28:10.653 A  OpenHole[41159:1bb81] (RunningBoardServices) didChangeInheritances
+2026-12-28 18:28:10.654 Df OpenHole[41159:1bb12] [com.apple.xpc:connection] [0x117a44140] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-28 18:28:10.659 A  OpenHole[41159:1bb81] (RunningBoardServices) didChangeInheritances
+2026-12-28 18:28:10.684 Df OpenHole[41159:1bb12] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [9EB29040-A640-4B2B-BD0A-CBF1338AE8A3] (reporting strategy default)>
+2026-12-28 18:28:10.684 Df OpenHole[41159:1bb12] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [6465BB98-96F6-463E-8E20-C1B2A154CC44] (reporting strategy default)>
+2026-12-28 18:28:10.685 Df OpenHole[41159:1bb12] [com.apple.network:activity] Set activity <nw_activity 50:1 [9EB29040-A640-4B2B-BD0A-CBF1338AE8A3] (reporting strategy default)> as the global parent
+2026-12-28 18:28:10.685 Df OpenHole[41159:1bb12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-28 18:28:10.685 Df OpenHole[41159:1bb12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x1138e21c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1313 (elapsed = 1), _expireHandler: (null)
+2026-12-28 18:28:10.685 Df OpenHole[41159:1bb12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x113a4c140> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x1138e21c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1313 (elapsed = 1))
+2026-12-28 18:28:10.685 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-28 18:28:10.686 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-28 18:28:10.686 Df OpenHole[41159:1bb12] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-28 18:28:10.687 Df OpenHole[41159:1bb12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.openhole-default  persistentID: 08CCDB04-5DA0-4889-A21F-06918275F7DE
+2026-12-28 18:28:10.688 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.768 A  OpenHole[41159:1bb68] (RunningBoardServices) didChangeInheritances
+2026-12-28 18:28:10.776 Sd OpenHole[41159:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-28 18:28:10.780 Df OpenHole[41159:1bb12] health: phone check on (take a screenshot to see the report)
+2026-12-28 18:28:10.793 Df OpenHole[41159:1bb12] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-28 18:28:10.794 Df OpenHole[41159:1bb12] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-28 18:28:10.794 Df OpenHole[41159:1bb12] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=org.openhole.game/com.godot.game.GodotApp } with parameters []
+2026-12-28 18:28:10.800 Df OpenHole[41159:1bb12] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-28 18:28:10.811 Df OpenHole[41159:1bb12] V/Godot: Initializing Godot plugin registry
+2026-12-28 18:28:10.812 Df OpenHole[41159:1bb12] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-28 18:28:10.813 Df OpenHole[41159:1bb12] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-28 18:28:10.821 Df OpenHole[41159:1bb12] V/Godot: Godot native layer initialization completed: true
+2026-12-28 18:28:10.822 Df OpenHole[41159:1bb12] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-28 18:28:10.839 Df OpenHole[41159:1bb84] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-28 18:28:10.840 Df OpenHole[41159:1bb84] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x117874b80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1313 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-28 18:28:10.840 Df OpenHole[41159:1bb84] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x113a4c140> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x117874b80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1313 (elapsed = 1))
+2026-12-28 18:28:10.840 Df OpenHole[41159:1bb84] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x113a4c140> for task identifier: 2
+2026-12-28 18:28:10.876 Df OpenHole[41159:1bb7b] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 18:28:10.876 Df OpenHole[41159:1bb7b] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 18:28:10.958 Df OpenHole[41159:1bb12] V/Godot: Godot native layer setup completed
+2026-12-28 18:28:10.958 Df OpenHole[41159:1bb12] V/Godot: OnInitRenderView: GodotFragment{142337e0} (f4757611-71b4-4ec5-98de-b0e56f09b623 id=0x7f07002c)
+2026-12-28 18:28:10.959 Df OpenHole[41159:1bb12] D/Godot: Render view should be transparent: false
+2026-12-28 18:28:10.959 Df OpenHole[41159:1bb12] D/Godot: renderingDevice: opengl3 (Commandline)
+			renderer: gl_compatibility (Default)
+2026-12-28 18:28:10.962 Df OpenHole[41159:1bb12] V/Godot: OnStart: GodotFragment{142337e0} (f4757611-71b4-4ec5-98de-b0e56f09b623 id=0x7f07002c)
+2026-12-28 18:28:10.962 Df OpenHole[41159:1bb12] droid: resume com.godot.game.GodotApp
+2026-12-28 18:28:10.962 Df OpenHole[41159:1bb12] V/Godot: OnResume: GodotFragment{142337e0} (f4757611-71b4-4ec5-98de-b0e56f09b623 id=0x7f07002c)
+2026-12-28 18:28:10.963 Df OpenHole[41159:1bb12] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-28 18:28:10.965 Df OpenHole[41159:1bb12] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-28 18:28:10.966 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDeferring] [0x117985ce0] Scene target of event deferring environments did update: scene: 0x1178afe00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-28 18:28:10.966 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1178afe00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.openhole-default
+2026-12-28 18:28:10.966 Df OpenHole[41159:1bb12] frames: display link silent, using timers at 60 Hz
+2026-12-28 18:28:10.966 Df OpenHole[41159:1bb12] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-28 18:28:10.967 Df OpenHole[41159:1bb12] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-28 18:28:10.969 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.970 Df OpenHole[41159:1bb12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1178afe00> (08CCDB04-5DA0-4889-A21F-06918275F7DE)
+2026-12-28 18:28:10.970 Df OpenHole[41159:1bb12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.openhole-default  persistentID: 08CCDB04-5DA0-4889-A21F-06918275F7DE
+2026-12-28 18:28:10.970 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-28 18:28:10.970 Df OpenHole[41159:1bb12] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-28 18:28:10.970 Df OpenHole[41159:1bb12] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-28 18:28:10.977 Df OpenHole[41159:1bb9a] perf: warmed the main font in 143 ms (background, from main())
+2026-12-28 18:28:11.046 Df OpenHole[41159:1bb12] perf: first frame 4101 ms after launch, 1020 ms after main()
+2026-12-28 18:28:11.046 Df OpenHole[41159:1bb12] perf: stall 269 ms = app code (taps, posts) 185 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 100 ms (13 views), other 0 ms
+2026-12-28 18:28:11.046 Df OpenHole[41159:1bb12] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 18:28:11.049 Df OpenHole[41159:1bb12] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-28 18:28:11.066 Df OpenHole[41159:1bb12] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-28 18:28:11.109 Df OpenHole[41159:1bb7b] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 18:28:11.137 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-28 18:28:11.144 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-28 18:28:11.149 Df OpenHole[41159:1bb12] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-28 18:28:11.163 Df OpenHole[41159:1bb12] perf: stall 96 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 96 ms
+2026-12-28 18:28:11.163 Df OpenHole[41159:1bb12] droid: window focus -> android.app.Activity$1 (held 201 ms for its threads)
+2026-12-28 18:28:11.164 Df OpenHole[41159:1bb12] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-28 18:28:11.165 Df OpenHole[41159:1bbdc] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+2026-12-28 18:28:11.227 A  OpenHole[41159:1bb81] (RunningBoardServices) didChangeInheritances
+2026-12-28 18:28:11.261 Df OpenHole[41159:1bb12] [com.apple.network:activity] <nw_activity 50:1 [9EB29040-A640-4B2B-BD0A-CBF1338AE8A3] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3180ms
+2026-12-28 18:28:11.261 Df OpenHole[41159:1bb12] [com.apple.network:activity] <nw_activity 50:2 [6465BB98-96F6-463E-8E20-C1B2A154CC44] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3179ms
+2026-12-28 18:28:11.261 Df OpenHole[41159:1bb12] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [9EB29040-A640-4B2B-BD0A-CBF1338AE8A3] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-28 18:28:11.261 Df OpenHole[41159:1bb12] [com.apple.network:activity] Unset the global parent activity
+2026-12-28 18:28:11.261 Df OpenHole[41159:1bb12] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-28 18:28:11.780 Df OpenHole[41159:1bb12] perf: 13 frames, main thread stalls 7 over 16.7 ms, 2 over 50 ms, longest 269.3 ms, runtime work 44 us avg, 256 us max | so far 1 s drawing, 7 stalls, 2 over 50 ms, longest 269.3 ms, work max 256 us
+2026-12-28 18:28:12.318 Df OpenHole[41159:1bbc7] perf: warmed 9 view classes in 1 ms (background)
+2026-12-28 18:28:12.333 Df OpenHole[41159:1bb68] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-28 18:28:12.338 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.openhole: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-28 18:28:12.347 Df OpenHole[41159:1bbdc] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-28 18:28:12.350 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x11e9e04b0, from  2 ch,  44100 Hz, Int16, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-28 18:28:12.361 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:488   AudioQueueObject: aq@0x11d7aa800: New output; format  2 ch,  44100 Hz, Int16, interleaved (passthrough? no)
+2026-12-28 18:28:12.477 Df OpenHole[41159:1bb68] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-28 18:28:12.497 E  OpenHole[41159:1bb68] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x11e9989c0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-28 18:28:12.685 Df OpenHole[41159:1bb68] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-28 18:28:12.729 Df OpenHole[41159:1bb68] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 110
+2026-12-28 18:28:12.736 Df OpenHole[41159:1bb68] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:735   AQMEDevice (0x11d472bd8) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-28 18:28:12.874 Df OpenHole[41159:1bb12] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x11399c900; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-28 18:28:13.109 Df OpenHole[41159:1bb68] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-28 18:28:13.109 Df OpenHole[41159:1bb68] [com.apple.xpc:connection] [0x117a457c0] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-28 18:28:13.110 A  OpenHole[41159:1bb68] (PlugInKit) continuous-discovery
+2026-12-28 18:28:13.110 Df OpenHole[41159:1bb68] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x1138846c0> created discovery driver
+2026-12-28 18:28:13.110 Df OpenHole[41159:1bb68] [com.apple.PlugInKit:discovery] [d 75AC6873-B63A-409B-B65F-D172C85AC60D] <PKHost:0x117877cc0> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-28 18:28:13.112 Df OpenHole[41159:1bb89] [com.apple.PlugInKit:discovery] [d 75AC6873-B63A-409B-B65F-D172C85AC60D] <PKHost:0x117877cc0> Completed discovery. Final # of matches: 0
+2026-12-28 18:28:13.112 Df OpenHole[41159:1bb89] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x1138846c0> delivering update to host (0 plugins)
+2026-12-28 18:28:13.113 A  OpenHole[41159:1bb89] (ExtensionFoundation) discovering extensions
+2026-12-28 18:28:13.113 Df OpenHole[41159:1bb89] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-28 18:28:13.113 Df OpenHole[41159:1bb89] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x1138846c0> installing watchers for continuous discovery
+2026-12-28 18:28:13.113 Df OpenHole[41159:1bb89] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-28 18:28:13.113 Df OpenHole[41159:1bb89] [com.apple.xpc:connection] [0x117a44b40] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-28 18:28:13.113 A  OpenHole[41159:1bb68] (PlugInKit) continuous-discovery
+2026-12-28 18:28:13.113 Df OpenHole[41159:1bb68] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x113886fa0> created discovery driver
+2026-12-28 18:28:13.113 Df OpenHole[41159:1bb68] [com.apple.PlugInKit:discovery] [d 3D3D12D6-6E29-4724-ADC9-07FD3055B33A] <PKHost:0x117877cc0> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-28 18:28:13.113 Df OpenHole[41159:1bb89] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-28 18:28:13.114 Df OpenHole[41159:1bb89] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-28 18:28:13.114 Df OpenHole[41159:1bb89] [com.apple.xpc:connection] [0x117a44640] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-28 18:28:13.115 Df OpenHole[41159:1bb81] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-28 18:28:13.116 Df OpenHole[41159:1bb81] [com.apple.PlugInKit:discovery] [d 3D3D12D6-6E29-4724-ADC9-07FD3055B33A] <PKHost:0x117877cc0> Completed discovery. Final # of matches: 0
+2026-12-28 18:28:13.116 Df OpenHole[41159:1bb81] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x113886fa0> delivering update to host (0 plugins)
+2026-12-28 18:28:13.116 A  OpenHole[41159:1bb81] (ExtensionFoundation) discovering extensions
+2026-12-28 18:28:13.116 Df OpenHole[41159:1bb81] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-28 18:28:13.116 Df OpenHole[41159:1bb81] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x113886fa0> installing watchers for continuous discovery
+2026-12-28 18:28:13.116 A  OpenHole[41159:1bb68] (PlugInKit) continuous-discovery
+2026-12-28 18:28:13.116 Df OpenHole[41159:1bb68] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x113886760> created discovery driver
+2026-12-28 18:28:13.116 Df OpenHole[41159:1bb68] [com.apple.PlugInKit:discovery] [d 8B08594D-4834-484B-BF15-B4BB1582463A] <PKHost:0x117877cc0> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-28 18:28:13.120 Df OpenHole[41159:1bb89] [com.apple.PlugInKit:discovery] [d 8B08594D-4834-484B-BF15-B4BB1582463A] <PKHost:0x117877cc0> Completed discovery. Final # of matches: 4
+2026-12-28 18:28:13.121 Df OpenHole[41159:1bb81] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x113886760> delivering update to host (4 plugins)
+2026-12-28 18:28:13.121 A  OpenHole[41159:1bb81] (ExtensionFoundation) discovering extensions
+2026-12-28 18:28:13.123 Df OpenHole[41159:1bb81] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x11ea680e0> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x11ea681c0> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x11ea682a0> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x11ea68380> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP}
+)}
+2026-12-28 18:28:13.123 Df OpenHole[41159:1bb81] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x113886760> installing watchers for continuous discovery
+2026-12-28 18:28:13.132 Df OpenHole[41159:1bb68] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-28 18:28:13.132 Df OpenHole[41159:1bb68] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-28 18:28:13.133 Df OpenHole[41159:1bb68] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x11e9d3e40, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-28 18:28:13.148 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x11d7aa800; ; [41159]; play> is NOT Now Playing eligible
+2026-12-28 18:28:13.148 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3224  CheckSpatialization: aq@0x11d7aa800 automatic spatialization check: spatialize=0
+2026-12-28 18:28:13.148 Df OpenHole[41159:1bb89] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1461  Could not load preset file, invalid model/product name!
+2026-12-28 18:28:13.148 Df OpenHole[41159:1bb89] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3273  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-28 18:28:13.148 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3252  CheckSpatialization: aq@0x11d7aa800 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 1
+2026-12-28 18:28:13.157 Df OpenHole[41159:1bb89] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x11e902bc0>; running count now 1
+2026-12-28 18:28:13.157 Df OpenHole[41159:1bb89] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2857  FetchAndLogFrameSize starting IO deviceID=110, frame size is 512
+2026-12-28 18:28:13.211 Df OpenHole[41159:1bb89] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2826  aqmeio@0x1139a5e18, device 110 (iOSSimulatorAudioDevice-41159-0), AudioDeviceStart (err 0)
+2026-12-28 18:28:13.224 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10030 SetLoudnessFromLM: -> aq@0x11d7aa800:
+2026-12-28 18:28:13.241 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10148 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-28 18:28:13.297 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10151 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-28 18:28:13.301 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10154 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-28 18:28:13.302 E  OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-28 18:28:13.334 E  OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-28 18:28:13.335 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2026-12-28 18:28:13.346 E  OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-28 18:28:13.369 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10157 SetLoudnessFromLM: is hardware supported? no
+2026-12-28 18:28:13.369 E  OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-28 18:28:13.369 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10167 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2026-12-28 18:28:13.373 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x11e9a60a0, from  2 ch,  44100 Hz, Int16, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-28 18:28:13.374 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x11d7aa800; ; [41159]; play> is NOT Now Playing eligible
+2026-12-28 18:28:13.379 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5764  ApplyParameters: aq@0x11d7aa800 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2026-12-28 18:28:13.379 Df OpenHole[41159:1bbdc] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x11d7aa800; ; [41159]; play>; running count now 2
+2026-12-28 18:28:13.391 Df OpenHole[41159:1bc36] [com.apple.coreaudio:default] AQSTL aq(0x11d7aa800) start time resolved to: 10919 ioTS st: 10919 ht: 1317.035118
+2026-12-28 18:28:13.681 Df OpenHole[41159:1bb12] perf: text input warmed in 80 ms
+2026-12-28 18:28:13.683 Df OpenHole[41159:1bb12] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-28 18:28:13.779 Df OpenHole[41159:1bbdc] perf: GL frames shown 1, first one (1206x2334)
+2026-12-28 18:28:14.542 Df OpenHole[41159:1bbdc] V/Godot: OnGodotSetupCompleted
+2026-12-28 18:28:14.950 Df OpenHole[41159:1bb9a] perf: warmed fallback fonts in 969 ms (background), each ms: 223 112 39 20 25 27 0 41 11 24 4 5 0 5 16 2 1 1
+2026-12-28 18:28:15.821 Df OpenHole[41159:1bbdc] V/Godot: OnGodotMainLoopStarted
+2026-12-28 18:28:16.157 Df OpenHole[41159:1bdda] D/ProfileInstaller: Installing profile for org.openhole.game
+2026-12-28 18:28:21.853 Df OpenHole[41159:1bb85] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-28 18:28:30.598 Df OpenHole[41159:1bbb8] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.599 Df OpenHole[41159:1bbb8] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1782680056)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.599 Df OpenHole[41159:1bbb8] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.599 Df OpenHole[41159:1bbb8] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:28:30.599 Df OpenHole[41159:1bbb8] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:28:30.600 Df OpenHole[41159:1bbb8] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:30.600 Df OpenHole[41159:1bbb8] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:28:40.590 Df OpenHole[41159:1bb12] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-28 18:29:00.613 Df OpenHole[41159:1bbb8] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.614 Df OpenHole[41159:1bbb8] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1782680056)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.615 Df OpenHole[41159:1bbb8] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.615 Df OpenHole[41159:1bbb8] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:29:00.615 Df OpenHole[41159:1bbb8] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:29:00.616 Df OpenHole[41159:1bbb8] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:29:00.616 Df OpenHole[41159:1bbb8] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:36:00.164 E  OpenHole[41159:1bc37] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-28 18:36:53.800 Df OpenHole[41159:1bb12] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.openhole-default
+2026-12-28 18:36:53.802 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x11399cb00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-28 18:36:53.802 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-28 18:36:53.802 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x113a50400>; contextId: 0xFD54A924
+2026-12-28 18:36:53.836 Df OpenHole[41159:1bb12] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-28 18:36:53.839 Df OpenHole[41159:1bb12] perf: stall 83 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 82 ms
+2026-12-28 18:36:53.839 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x11399cb00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-28 18:36:53.840 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-28 18:36:53.840 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x113a50400>; contextId: 0xFD54A924
+2026-12-28 18:36:53.843 Df OpenHole[41159:1bb12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x11399cb00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-28 18:36:53.882 E  OpenHole[41159:1bc37] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-28 18:36:54.146 Df OpenHole[41159:1bb12] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-28 18:37:20.381 A  OpenHole[41159:1bb84] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-28 18:37:20.390 A  OpenHole[41159:1bb84] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-28 18:39:22.012 E  OpenHole[41159:1bc37] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
