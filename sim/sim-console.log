@@ -1,0 +1,249 @@
+2026-12-28 18:11:59.889 DiceRoller[3654:17612] perf: probe on
+2026-12-28 18:12:00.043 DiceRoller[3654:17612] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 2 translated libraries started
+lx: libc++_shared.so code at 0x104448000, data at 0x109f5c000
+lx: libgodot_android.so code at 0x104540000, data at 0x109f70000
+2026-12-28 18:12:00.203 DiceRoller[3654:17696] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 18:12:00.203 DiceRoller[3654:17696] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 18:12:00.208 DiceRoller[3654:17696] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1226bd80)
+2026-12-28 18:12:00.209 DiceRoller[3654:17696] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1226b960)
+2026-12-28 18:12:00.288 DiceRoller[3654:17612] droid: data in this app's own folder
+2026-12-28 18:12:00.310 DiceRoller[3654:17612] droid: start net.canvoki.godot_dice_roller density 3.0 screen 1206x2334
+2026-12-28 18:12:00.344 DiceRoller[3654:17612] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 18:12:00.354 DiceRoller[3654:17612] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 18:12:00.357 DiceRoller[3654:17612] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 18:12:00.537 DiceRoller[3654:17612] health: phone check on (take a screenshot to see the report)
+2026-12-28 18:12:00.552 DiceRoller[3654:17612] D/GodotActivity: Starting intent Intent { act=android.intent.action.MAIN cmp=net.canvoki.godot_dice_roller/com.godot.game.GodotApp } with parameters null
+2026-12-28 18:12:00.569 DiceRoller[3654:17612] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-28 18:12:00.584 DiceRoller[3654:17612] V/Godot: OnCreate: GodotFragment{15440a00} (c74345ba-5187-4940-b2b8-be69c6029414 id=0x7f070033)
+2026-12-28 18:12:00.584 DiceRoller[3654:17612] V/Godot: Initializing Godot plugin registry
+2026-12-28 18:12:00.585 DiceRoller[3654:17612] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-28 18:12:00.596 DiceRoller[3654:17612] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-28 18:12:00.599 DiceRoller[3654:17612] V/Godot: OnInitNativeLayer: GodotFragment{15440a00} (c74345ba-5187-4940-b2b8-be69c6029414 id=0x7f070033)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_initialize
+2026-12-28 18:12:00.611 DiceRoller[3654:17612] V/Godot: Godot native layer initialization completed: true
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_setup
+2026-12-28 18:12:00.634 DiceRoller[3654:17696] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 18:12:00.636 DiceRoller[3654:17696] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 18:12:00.851 DiceRoller[3654:17612] V/Godot: Godot native layer setup completed
+2026-12-28 18:12:00.852 DiceRoller[3654:17612] V/Godot: OnInitRenderView: GodotFragment{15440a00} (c74345ba-5187-4940-b2b8-be69c6029414 id=0x7f070033)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getRendererInfo
+2026-12-28 18:12:00.853 DiceRoller[3654:17612] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-28 18:12:00.853 DiceRoller[3654:17612] D/Godot: usesVulkan(): false
+			renderingDevice: opengl3 (CommandLine)
+			renderer: gl_compatibility (CommandLine)
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterSingleton
+2026-12-28 18:12:00.860 DiceRoller[3654:17612] V/Godot: OnStart: GodotFragment{15440a00} (c74345ba-5187-4940-b2b8-be69c6029414 id=0x7f070033)
+2026-12-28 18:12:00.861 DiceRoller[3654:17612] droid: resume com.godot.game.GodotApp
+2026-12-28 18:12:00.861 DiceRoller[3654:17612] V/Godot: OnResume: GodotFragment{15440a00} (c74345ba-5187-4940-b2b8-be69c6029414 id=0x7f070033)
+2026-12-28 18:12:00.861 DiceRoller[3654:17612] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-28 18:12:00.862 DiceRoller[3654:17612] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-28 18:12:00.862 DiceRoller[3654:17612] frames: display link silent, using timers at 60 Hz
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterMethod
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getGlobal
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_focusin
+2026-12-28 18:12:00.880 DiceRoller[3654:17707] perf: warmed the main font in 120 ms (background, from main())
+2026-12-28 18:12:00.886 DiceRoller[3654:17612] perf: first frame 3759 ms after launch, 998 ms after main()
+2026-12-28 18:12:00.886 DiceRoller[3654:17612] perf: stall 358 ms = app code (taps, posts) 324 ms (inflating 4 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 78 ms (13 views), other 0 ms
+2026-12-28 18:12:00.886 DiceRoller[3654:17612] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 18:12:00.897 DiceRoller[3654:17612] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-28 18:12:00.898 DiceRoller[3654:17612] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-28 18:12:00.938 DiceRoller[3654:17696] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 18:12:01.396 DiceRoller[3654:17612] droid: window focus -> android.app.Activity$1 (held 535 ms for its threads)
+2026-12-28 18:12:01.396 DiceRoller[3654:17612] droid: SurfaceView surface held 534 ms for the app's threads
+2026-12-28 18:12:01.396 DiceRoller[3654:17612] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-28 18:12:01.397 DiceRoller[3654:17731] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+2026-12-28 18:12:01.542 DiceRoller[3654:17612] perf: 39 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 358.6 ms, runtime work 68 us avg, 468 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 358.6 ms, work max 468 us
+I/lx: EGL: drawing to a window the app's Java side set up
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_newcontext
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_resize
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onRendererResumed
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_step
+I/godot: Godot Engine v4.4.1.stable.custom_build.49a5bc7b6 (2025-03-25 23:11:16 UTC) - https://godotengine.org
+
+2026-12-28 18:12:01.716 DiceRoller[3654:17612] droid: content frame 0,62 402x778 of 402x874 points
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/CopyShaderGLES3/df8014b245979d038e98132127aeba10caca8dd2db18e1fb0560f0fb9bc2895f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/CopyShaderGLES3/df8014b245979d038e98132127aeba10caca8dd2db18e1fb0560f0fb9bc2895f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/CopyShaderGLES3/df8014b245979d038e98132127aeba10caca8dd2db18e1fb0560f0fb9bc2895f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/PostShaderGLES3/b078b1a321d01159b4179812ea88cc1add3fd67e1112762aabe9072b5236a56f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/PostShaderGLES3/b078b1a321d01159b4179812ea88cc1add3fd67e1112762aabe9072b5236a56f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/PostShaderGLES3/b078b1a321d01159b4179812ea88cc1add3fd67e1112762aabe9072b5236a56f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/godot: OpenGL API OpenGL ES 3.0 APPLE-23.1.1 - Compatibility - Using Device: Apple Inc. - Apple Software Renderer
+
+2026-12-28 18:12:02.546 DiceRoller[3654:17612] perf: 2 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 22.6 ms, runtime work 9 us avg, 10 us max | so far 2 s drawing, 3 stalls, 1 over 50 ms, longest 358.6 ms, work max 468 us
+I/godot: 
+
+2026-12-28 18:12:03.062 DiceRoller[3654:17731] perf: GL frames shown 1, first one (2250x1146)
+2026-12-28 18:12:03.398 DiceRoller[3654:17731] perf: GL frames shown 1, first one (1206x2334)
+2026-12-28 18:12:03.515 DiceRoller[3654:17612] perf: text input warmed in 129 ms
+2026-12-28 18:12:03.515 DiceRoller[3654:17612] perf: stall 134 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 134 ms
+E/godot: WARNING: DiceShape: registering 'Poker'
+
+E/godot:    at: push_warning (core/variant/variant_utility.cpp:1118)
+
+2026-12-28 18:12:03.938 DiceRoller[3654:17731] V/Godot: OnGodotSetupCompleted
+E/godot: ERROR: Couldn't open directory at path "user://dicesets_v1/".
+
+E/godot:    at: get_files_at (core/io/dir_access.cpp:571)
+
+2026-12-28 18:12:04.012 DiceRoller[3654:17731] V/Godot: OnGodotMainLoopStarted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/5c395cc8b5849eba11a86493ccb0e09484ce5f3a488deaa20f75a2bf99b7e8a9/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/5c395cc8b5849eba11a86493ccb0e09484ce5f3a488deaa20f75a2bf99b7e8a9/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/5c395cc8b5849eba11a86493ccb0e09484ce5f3a488deaa20f75a2bf99b7e8a9/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-28 18:12:04.813 DiceRoller[3654:17707] perf: warmed fallback fonts in 920 ms (background), each ms: 159 120 11 8 6 35 0 4 9 17 64 3 57 2 0 0 0 0
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/29d944bd82e0a44bfde4d72062b02ee375caf911.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/29d944bd82e0a44bfde4d72062b02ee375caf911.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/29d944bd82e0a44bfde4d72062b02ee375caf911.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/8dd6008c9b96dfab8d780bdc4e20d7690d3cda08.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/8dd6008c9b96dfab8d780bdc4e20d7690d3cda08.cache: No such file or directory
+2026-12-28 18:12:06.466 DiceRoller[3654:17910] D/ProfileInstaller: Installing profile for net.canvoki.godot_dice_roller
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/8dd6008c9b96dfab8d780bdc4e20d7690d3cda08.cache: No such file or directory
+lx: a condition wait has lasted 10 s; thread 0x16e777000 calls:
+lx:   at 0x102383900 (not translated code: lxs_pthread_cond_wait+0x1f4 in DiceRoller)
+lx:   at libc++_shared.so+0x77a30
+lx:   at libgodot_android.so+0x39cb0dc
+lx:   at libgodot_android.so+0x3847f44
+lx:   at libgodot_android.so+0x38482c8
+lx:   at 0x10fe1a63c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10fe15a34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0x77a30
+lx:   stack libgodot_android.so+0x39cb0dc
+lx:   stack libgodot_android.so+0x3847f44
+lx:   stack libgodot_android.so+0x39cb048
+lx:   stack libgodot_android.so+0x38482c8
+2026-12-28 18:12:30.372 DiceRoller[3654:17612] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-28 18:12:54.514 DiceRoller[3654:17716] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:12:54.514 DiceRoller[3654:17716] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:86938008)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:12:54.515 DiceRoller[3654:17716] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:12:54.515 DiceRoller[3654:17716] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:53)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:12:54.515 DiceRoller[3654:17716] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:32)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:213)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:12:54.515 DiceRoller[3654:17716] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:12:54.515 DiceRoller[3654:17716] droid-thread: lab-view-warm RUNNABLE
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:32)
+    at android.view.LayoutInflater$2.run(LayoutInflater.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:12:54.515 DiceRoller[3654:17716] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:13:26.872 DiceRoller[3654:17716] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:13:26.873 DiceRoller[3654:17716] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:86938008)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:13:26.875 DiceRoller[3654:17716] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:13:26.875 DiceRoller[3654:17716] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:53)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:13:26.877 DiceRoller[3654:17716] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:32)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:213)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:13:26.877 DiceRoller[3654:17716] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:13:26.878 DiceRoller[3654:17716] droid-thread: lab-view-warm RUNNABLE
+    at android.view.LayoutInflater.lab$tags(LayoutInflater.java:0)
+    at android.view.LayoutInflater.access$000(LayoutInflater.java:53)
+    at android.view.LayoutInflater$2.run(LayoutInflater.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-28 18:13:26.878 DiceRoller[3654:17716] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:13:27.429 DiceRoller[3654:17722] perf: warmed 9 view classes in 32969 ms (background)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/5a7b41bdc1dcd15bd9eadcebdfca663f51de0b1f.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/5a7b41bdc1dcd15bd9eadcebdfca663f51de0b1f.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/AC0C1569-BC5A-4BB7-A8A1-505BB2FF978D/Documents/droid-data/files/shader_cache/SceneShaderGLES3/4c1c2e3098b4085d3d6a8203edbb70d9419a27c034f0caf3fcdf53a6af42350c/5a7b41bdc1dcd15bd9eadcebdfca663f51de0b1f.cache: No such file or directory
+2026-12-28 18:13:47.795 DiceRoller[3654:17612] perf: stall 229 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 229 ms
+2026-12-28 18:13:47.958 DiceRoller[3654:17612] perf: stall 166 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 166 ms
+objc[3654]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x126f9c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x125780398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-28 18:13:49.245 DiceRoller[3654:17612] perf: stall 112 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 112 ms
+2026-12-28 18:13:49.332 DiceRoller[3654:17612] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-28 18:15:02.971 DiceRoller[3654:17612] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 60 ms
+2026-12-28 18:15:03.158 DiceRoller[3654:17612] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-28 18:15:42.289 DiceRoller[3654:17713] perf: main thread busy 799 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:15:45.529 DiceRoller[3654:17713] perf: main thread busy 4352 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:15:50.066 DiceRoller[3654:17713] perf: main thread busy 7591 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:15:50.171 DiceRoller[3654:17713] perf: main thread busy 12131 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:15:50.886 DiceRoller[3654:17713] perf: main thread busy 12845 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:15:51.603 DiceRoller[3654:17713] perf: main thread busy 13562 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:15:52.543 DiceRoller[3654:17731] perf: GL frames shown 10, 0.0 fps since the first (1206x2334)
+2026-12-28 18:15:55.857 DiceRoller[3654:17612] perf: stall 17816 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 17816 ms
+2026-12-28 18:16:10.901 DiceRoller[3654:17713] perf: main thread busy 733 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:16:12.389 DiceRoller[3654:17713] perf: main thread busy 14651 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:16:13.705 DiceRoller[3654:17713] perf: main thread busy 16144 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:16:14.236 DiceRoller[3654:17713] perf: main thread busy 17451 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:16:15.020 DiceRoller[3654:17713] perf: main thread busy 18190 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:16:15.435 DiceRoller[3654:17713] perf: main thread busy 18970 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:113
+2026-12-28 18:16:16.442 DiceRoller[3654:17612] perf: stall 20087 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 20087 ms
+2026-12-28 18:16:42.978 DiceRoller[3654:17612] perf: stall 80 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 80 ms
+2026-12-28 18:17:30.467 DiceRoller[3654:17612] perf: stall 235 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 235 ms
+2026-12-28 18:17:30.578 DiceRoller[3654:17612] perf: stall 113 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 113 ms
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_shouldDispatchInputToRenderThread
+2026-12-28 18:17:48.376 DiceRoller[3654:17612] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-28 18:17:48.388 DiceRoller[3654:17612] perf: stall 186 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 6 ms (1 views), other 179 ms
+2026-12-28 18:17:48.696 DiceRoller[3654:17612] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_dispatchTouchEvent
+2026-12-28 18:18:17.020 DiceRoller[3654:17612] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-28 18:18:17.326 DiceRoller[3654:17612] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
