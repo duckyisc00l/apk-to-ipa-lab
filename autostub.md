@@ -1,0 +1,60 @@
+AUTOSTUB: 7 classes generated from android.jar (71 members, 9 overrides left to the runtime superclass), 48 members added to runtime classes
+
+## Generated classes
+- android.accessibilityservice.AccessibilityServiceInfo
+- android.app.Presentation
+- android.app.SharedElementCallback
+- android.app.SharedElementCallback$OnSharedElementsReadyListener
+- android.content.Intent$ShortcutIconResource
+- android.graphics.drawable.DrawableContainer$DrawableContainerState
+- android.view.DragAndDropPermissions
+
+## Added members
+- android.app.Activity.requestDragAndDropPermissions(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;
+- android.app.Activity.setEnterSharedElementCallback(Landroid/app/SharedElementCallback;)V
+- android.app.Activity.setExitSharedElementCallback(Landroid/app/SharedElementCallback;)V
+- android.app.ActivityManager.getLauncherLargeIconSize()I
+- android.app.AppOpsManager.noteProxyOp(Ljava/lang/String;Ljava/lang/String;)I
+- android.content.ClipData.newIntent(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;
+- android.content.Intent.makeMainSelectorActivity(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+- android.os.Environment.getStorageState(Ljava/io/File;)Ljava/lang/String;
+- android.os.ParcelFileDescriptor.fromDatagramSocket(Ljava/net/DatagramSocket;)Landroid/os/ParcelFileDescriptor;
+- android.view.Gravity.apply(IIILandroid/graphics/Rect;IILandroid/graphics/Rect;I)V
+- android.view.Gravity.applyDisplay(ILandroid/graphics/Rect;Landroid/graphics/Rect;I)V
+- android.view.Gravity.applyDisplay(ILandroid/graphics/Rect;Landroid/graphics/Rect;)V
+- android.view.MenuItem.getAlphabeticModifiers()I
+- android.view.MenuItem.getIconTintList()Landroid/content/res/ColorStateList;
+- android.view.MenuItem.getIconTintMode()Landroid/graphics/PorterDuff$Mode;
+- android.view.MenuItem.getNumericModifiers()I
+- android.view.MenuItem.setAlphabeticShortcut(CI)Landroid/view/MenuItem;
+- android.view.MenuItem.setNumericShortcut(CI)Landroid/view/MenuItem;
+- android.view.MenuItem.setShortcut(CCII)Landroid/view/MenuItem;
+- android.view.View.onFinishTemporaryDetach()V
+- android.view.View.onStartTemporaryDetach()V
+- android.view.View.postInvalidate(IIII)V
+- android.view.View.startDrag(Landroid/content/ClipData;Landroid/view/View$DragShadowBuilder;Ljava/lang/Object;I)Z
+- android.view.View.postInvalidateOnAnimation(IIII)V
+- android.view.View.requestFitSystemWindows()V
+- android.view.View.cancelDragAndDrop()V
+- android.view.View.dispatchFinishTemporaryDetach()V
+- android.view.View.dispatchStartTemporaryDetach()V
+- android.view.View.updateDragShadow(Landroid/view/View$DragShadowBuilder;)V
+- android.view.View.addKeyboardNavigationClusters(Ljava/util/Collection;I)V
+- android.view.View.getNextClusterForwardId()I
+- android.view.View.isImportantForAutofill()Z
+- android.view.View.keyboardNavigationClusterSearch(Landroid/view/View;I)Landroid/view/View;
+- android.view.View.restoreDefaultFocus()Z
+- android.view.View.setNextClusterForwardId(I)V
+- android.view.View.setLayerPaint(Landroid/graphics/Paint;)V
+- android.view.View.onGenericMotionEvent(Landroid/view/MotionEvent;)Z
+- android.view.View.requestUnbufferedDispatch(Landroid/view/MotionEvent;)V
+- android.view.ViewGroup.getLayoutMode()I
+- android.view.ViewParent.requestSendAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z
+- android.view.ViewPropertyAnimator.rotationXBy(F)Landroid/view/ViewPropertyAnimator;
+- android.view.ViewPropertyAnimator.rotationYBy(F)Landroid/view/ViewPropertyAnimator;
+- android.view.accessibility.AccessibilityManager.getInstalledAccessibilityServiceList()Ljava/util/List;
+- android.view.accessibility.AccessibilityWindowInfo.obtain(Landroid/view/accessibility/AccessibilityWindowInfo;)Landroid/view/accessibility/AccessibilityWindowInfo;
+- android.view.accessibility.AccessibilityWindowInfo.getAnchor()Landroid/view/accessibility/AccessibilityNodeInfo;
+- android.view.inputmethod.EditorInfo.contentMimeTypes:[Ljava/lang/String;
+- android.webkit.WebView.findAddress(Ljava/lang/String;)Ljava/lang/String;
+- android.widget.ImageView.getImageTintMode()Landroid/graphics/PorterDuff$Mode;

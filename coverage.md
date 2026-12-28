@@ -1,0 +1,72 @@
+COVERAGE: 99.3% of the app's 11412 uses of the Android framework are provided by the runtime
+
+## Missing Android classes (uses)
+- android.app.Presentation (13)
+- android.accessibilityservice.AccessibilityServiceInfo (4)
+- android.graphics.drawable.DrawableContainer$DrawableContainerState (2)
+- android.app.SharedElementCallback (1)
+- android.app.SharedElementCallback$OnSharedElementsReadyListener (1)
+- android.content.Intent$ShortcutIconResource (1)
+- android.view.DragAndDropPermissions (1)
+
+## Missing methods and fields in classes the runtime has (uses)
+- android.widget.ImageView.getImageTintMode()Landroid/graphics/PorterDuff$Mode; (3)
+- android.app.Activity.setEnterSharedElementCallback(Landroid/app/SharedElementCallback;)V (2)
+- android.app.Activity.setExitSharedElementCallback(Landroid/app/SharedElementCallback;)V (2)
+- android.content.ClipData.newIntent(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData; (2)
+- android.os.ParcelFileDescriptor.fromDatagramSocket(Ljava/net/DatagramSocket;)Landroid/os/ParcelFileDescriptor; (2)
+- android.view.ViewParent.requestSendAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z (2)
+- android.view.inputmethod.EditorInfo.contentMimeTypes:[Ljava/lang/String; (2)
+- android.app.Activity.requestDragAndDropPermissions(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions; (1)
+- android.app.ActivityManager.getLauncherLargeIconSize()I (1)
+- android.app.AppOpsManager.noteProxyOp(Ljava/lang/String;Ljava/lang/String;)I (1)
+- android.content.Intent.makeMainSelectorActivity(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent; (1)
+- android.os.Environment.getStorageState(Ljava/io/File;)Ljava/lang/String; (1)
+- android.view.Gravity.apply(IIILandroid/graphics/Rect;IILandroid/graphics/Rect;I)V (1)
+- android.view.Gravity.applyDisplay(ILandroid/graphics/Rect;Landroid/graphics/Rect;)V (1)
+- android.view.Gravity.applyDisplay(ILandroid/graphics/Rect;Landroid/graphics/Rect;I)V (1)
+- android.view.MenuItem.getAlphabeticModifiers()I (1)
+- android.view.MenuItem.getIconTintList()Landroid/content/res/ColorStateList; (1)
+- android.view.MenuItem.getIconTintMode()Landroid/graphics/PorterDuff$Mode; (1)
+- android.view.MenuItem.getNumericModifiers()I (1)
+- android.view.MenuItem.setAlphabeticShortcut(CI)Landroid/view/MenuItem; (1)
+- android.view.MenuItem.setNumericShortcut(CI)Landroid/view/MenuItem; (1)
+- android.view.MenuItem.setShortcut(CCII)Landroid/view/MenuItem; (1)
+- android.view.SurfaceView.onGenericMotionEvent(Landroid/view/MotionEvent;)Z (1)
+- android.view.SurfaceView.requestUnbufferedDispatch(Landroid/view/MotionEvent;)V (1)
+- android.view.View.addKeyboardNavigationClusters(Ljava/util/Collection;I)V (1)
+- android.view.View.cancelDragAndDrop()V (1)
+- android.view.View.dispatchFinishTemporaryDetach()V (1)
+- android.view.View.dispatchStartTemporaryDetach()V (1)
+- android.view.View.getNextClusterForwardId()I (1)
+- android.view.View.isImportantForAutofill()Z (1)
+- android.view.View.keyboardNavigationClusterSearch(Landroid/view/View;I)Landroid/view/View; (1)
+- android.view.View.onFinishTemporaryDetach()V (1)
+- android.view.View.onStartTemporaryDetach()V (1)
+- android.view.View.postInvalidate(IIII)V (1)
+- android.view.View.postInvalidateOnAnimation(IIII)V (1)
+- android.view.View.requestFitSystemWindows()V (1)
+- android.view.View.restoreDefaultFocus()Z (1)
+- android.view.View.setLayerPaint(Landroid/graphics/Paint;)V (1)
+- android.view.View.setNextClusterForwardId(I)V (1)
+- android.view.View.startDrag(Landroid/content/ClipData;Landroid/view/View$DragShadowBuilder;Ljava/lang/Object;I)Z (1)
+- android.view.View.updateDragShadow(Landroid/view/View$DragShadowBuilder;)V (1)
+- android.view.ViewGroup.getLayoutMode()I (1)
+- android.view.ViewPropertyAnimator.rotationXBy(F)Landroid/view/ViewPropertyAnimator; (1)
+- android.view.ViewPropertyAnimator.rotationYBy(F)Landroid/view/ViewPropertyAnimator; (1)
+- android.view.accessibility.AccessibilityManager.getInstalledAccessibilityServiceList()Ljava/util/List; (1)
+- android.view.accessibility.AccessibilityWindowInfo.getAnchor()Landroid/view/accessibility/AccessibilityNodeInfo; (1)
+- android.view.accessibility.AccessibilityWindowInfo.obtain(Landroid/view/accessibility/AccessibilityWindowInfo;)Landroid/view/accessibility/AccessibilityWindowInfo; (1)
+- android.webkit.WebView.findAddress(Ljava/lang/String;)Ljava/lang/String; (1)
+
+## Missing uses by package
+- android.view: 35
+- android.app: 22
+- android.accessibilityservice: 4
+- android.content: 4
+- android.os: 3
+- android.view.accessibility: 3
+- android.widget: 3
+- android.graphics.drawable: 2
+- android.view.inputmethod: 2
+- android.webkit: 1
