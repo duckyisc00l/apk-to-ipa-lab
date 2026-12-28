@@ -1,0 +1,305 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 13 of the app's libraries in memory
+bench: 13 native libraries; 2 native methods bound by name, 0 without a Java side here
+lx: the app loads its libraries through SoLoader: each JNI_OnLoad (8) runs when the app loads that library
+lx: 13 translated libraries started
+lx: libc++_shared.so code at 0xff3db1c54000, data at 0xff3db1d8d000
+lx: libfbjni.so code at 0xff3ddc744000, data at 0xff3ddc771000
+lx: libjsi.so code at 0xff3db1e02000, data at 0xff3db1e60000
+lx: libreactnative.so code at 0xff3db0c40000, data at 0xff3db11b1000
+lx: libreact_codegen_safeareacontext.so code at 0xff3db1ea0000, data at 0xff3db1ecc000
+lx: libreact_codegen_rnscreens.so code at 0xff3db1a85000, data at 0xff3db1b0c000
+lx: libappmodules.so code at 0xff3db1ee0000, data at 0xff3db1f87000
+lx: libhermes.so code at 0xff3db17e0000, data at 0xff3db19e3000
+lx: libhermestooling.so code at 0xff3ddc714000, data at 0xff3ddc737000
+lx: libimagepipeline.so code at 0xff3df7ec0000, data at 0xff3df7ec5000
+lx: libnative-filters.so code at 0xff3df7eb0000, data at 0xff3df7eb9000
+lx: libnative-imagetranscoder.so code at 0xff3db1b25000, data at 0xff3db1bb2000
+lx: librnscreens.so code at 0xff3ddc6f4000, data at 0xff3ddc70d000
+bench: 8 libraries had a JNI_OnLoad
+droid: start com.awakeonlanmobile density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+W/SoLoader: Initializing SoLoader: 0
+W/SoLoader: Recording new base apk path: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk
+Previously recorded 0 base apk paths.
+I/SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+I/SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+I/SoLoader: Preparing SO source: DirectApkSoSource[root = [/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk!/lib/arm64-v8a]]
+I/SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle flags = 0]]
+I/SoLoader: init finish: 4 SO sources prepared
+W/SoLoader: SoLoader initialized: 8
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 12 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0xff3db0ef8bbc
+
+D/jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0xff3db0fc79e0
+
+D/jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0xff3db0fd75a8
+
+D/jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0xff3db1000360
+
+D/jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0xff3db1092350
+
+D/jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0xff3db10ac7bc
+
+D/jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0xff3db10b30f0
+
+D/jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0xff3db10c9040
+
+D/jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0xff3db115aebc
+
+D/jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0xff3db11624f8
+
+D/jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0xff3db1169abc
+
+D/jni_lib_merge: About to register 11 actual methods.
+
+lx: JNI_OnLoad libreactnative.so -> 0x10006
+I/lx-jni: native first called: libreact_featureflagsjni_so()I
+I/lx-jni: native first called: override(Ljava/lang/Object;)V
+I/lx-jni: native first called: libreact_newarchdefaults_so()I
+I/lx-jni: native first called: libturbomodulejsijni_so()I
+lx: JNI_OnLoad libappmodules.so -> 0x10006
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+I/lx-jni: native first called: enableBridgelessArchitecture()Z
+I/lx-jni: native first called: librninstance_so()I
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 4 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libhermes_executor_so.  onload_func: 0xff3ddc72b108
+
+D/jni_lib_merge: Preparing to register libhermesinstancejni_so.  onload_func: 0xff3ddc73212c
+
+D/jni_lib_merge: Preparing to register libjsijniprofiler_so.  onload_func: 0xff3ddc732848
+
+D/jni_lib_merge: About to register 3 actual methods.
+
+lx: JNI_OnLoad libhermestooling.so -> 0x10006
+I/lx-jni: native first called: libhermesinstancejni_so()I
+I/lx-jni: native first called: initHybrid(Z)Lcom/facebook/jni/HybridData;
+lx: JNI_OnLoad libfbjni.so -> 0x10006
+I/lx-jni: native first called: libfabricjni_so()I
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: register(Lcom/facebook/react/fabric/ComponentFactory;)V
+I/lx-jni: native first called: enableFabricRenderer()Z
+I/lx-jni: native first called: initHybrid(ILjava/lang/String;)V
+I/lx-jni: native first called: setProps(Lcom/facebook/react/bridge/NativeMap;)V
+I/lx-jni: native first called: enableFontScaleChangesUpdatingLayout()Z
+I/lx-jni: native first called: setLayoutConstraintsNative(FFFFFFZZFF)V
+I/lx-jni: native first called: _getSurfaceId()I
+W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Schedule
+W/unknown:BridgelessReact: ReactHost{0}.attachSurface(surfaceId = 0)
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask()
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Start
+W/unknown:BridgelessReact: ReactHost{0}.getJSBundleLoader()
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactContext(): Creating BridgelessReactContext
+I/lx-jni: native first called: useFabricInterop()Z
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating ReactInstance
+I/lx-jni: native first called: libreact_devsupportjni_so()I
+I/lx-jni: native first called: getFuseboxEnabled()Z
+I/lx-jni: native first called: createJSTimerExecutor()Lcom/facebook/react/runtime/JSTimerExecutor;
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/modules/core/JavaTimerManager;Lcom/facebook/react/runtime/JSTimerExecutor;Lcom/facebook/react/interfaces/exceptionmana
+I/lx: mmap: 3.02 GB of addresses reserved in one piece (protection 0, flags 0x4022, near 0x3238800000) by libhermes.so+0x1e773c; 3.02 GB in all
+I/lx-jni: native first called: run()V
+I/lx-jni: native first called: getJavaScriptContext()J
+I/lx-jni: native first called: initHybrid(Ljava/util/List;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: useTurboModuleInterop()Z
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/lx-jni: native first called: cxxNativeAnimatedEnabled()Z
+W/unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+W/unknown:BridgelessReact: ReactContext.onHostResume()
+I/lx-jni: native first called: deleteNative(J)V
+I/lx-jni: native first called: getUnbufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getJSCallInvokerHolder()Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;
+I/lx-jni: native first called: getNativeMethodCallInvokerHolder()Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;Lcom/facebook/react/internal/turbomodule/core/TurboModuleManagerDelegate;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: installJSIBindings(Z)V
+I/lx-jni: native first called: libuimanagerjni_so()I
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Ljava/lang/Object;)V
+I/lx-jni: native first called: useNativeViewConfigsInBridgelessMode()Z
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$DefaultEventTypesProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsForViewManagerProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsProvider;
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: getBufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getRuntimeScheduler()Lcom/facebook/react/bridge/RuntimeScheduler;
+I/lx-jni: native first called: installFabricUIManager(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/bridge/RuntimeScheduler;Lcom/facebook/react/fabric/FabricUIManager;Lcom/facebook/react/fabric/events/EventBeatManager;Lcom/facebook/react/fabric/ComponentFactory;)V
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1228 16:44:03.635126 2965627296 DefaultComponentsRegistry.cpp:41] Codegen component descriptors were not configured from JNI_OnLoad
+I/lx-jni: native first called: useOptimizedEventBatchingOnAndroid()Z
+I/lx-jni: native first called: drainPreallocateViewsQueue()V
+I/lx-jni: native first called: setPixelDensity(F)V
+I/lx-jni: native first called: enableFabricLogs()Z
+I/lx-jni: native first called: tick()V
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Loading JS Bundle
+I/lx-jni: native first called: loadJSBundleFromAssets(Landroid/content/res/AssetManager;Ljava/lang/String;)V
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Calling DevSupportManagerBase.onNewReactContextCreated(reactContext)
+W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Execute
+I/lx-jni: native first called: _isRunning()Z
+I/lx-jni: native first called: _getModuleName()Ljava/lang/String;
+I/lx-jni: native first called: startSurfaceWithSurfaceHandler(ILcom/facebook/react/fabric/SurfaceHandlerBinding;Z)V
+W/unknown:BridgelessReact: ReactContext.onHostResume()
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Executing ReactInstanceEventListeners
+I/lx-jni: native first called: enableViewRecyclingForView()Z
+I/lx-jni: native first called: enableViewRecycling()Z
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.U
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.SearchBarManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenFooterManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.p
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContainerViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ModalScreenViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderSubviewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderConfigViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContentWrapperManager
+I/lx-jni: native first called: libreactnativejni_common_so()I
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: putInt(Ljava/lang/String;I)V
+I/lx-jni: native first called: putNativeMap(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: putString(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: putBoolean(Ljava/lang/String;Z)V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: pushString(Ljava/lang/String;)V
+I/lx-jni: native first called: putNativeArray(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeArray;)V
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.ReactSafeAreaViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.c
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.a
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+I/lx-jni: native first called: enableViewRecyclingForText()Z
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.i
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.d
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactVirtualTextViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.r
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactRawTextManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.f
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.H
+I/lx-jni: native first called: putDouble(Ljava/lang/String;D)V
+I/lx-jni: native first called: mergeNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: importKeys()[Ljava/lang/String;
+I/lx-jni: native first called: importValues()[Ljava/lang/Object;
+I/lx-jni: native first called: importTypes()[Ljava/lang/Object;
+I/lx-jni: native first called: nativeLogMarker(Ljava/lang/String;J)V
+I/ReactNativeJS: Running "AwakeOnLANMobile"
+I/lx-jni: native first called: putNull(Ljava/lang/String;)V
+lx: JNI_OnLoad librnscreens.so -> 0x10006
+I/lx-jni: native first called: nativeInstall(J)V
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: nativeAddMutationsListener(Lcom/facebook/react/fabric/FabricUIManager;)V
+I/lx-jni: native first called: enableNewBackgroundAndBorderDrawables()Z
+droid-missing: android.view.View.setRenderEffect()
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: getStateMapBufferDataImpl()Lcom/facebook/react/common/mapbuffer/ReadableMapBuffer;
+droid-missing: android.widget.TextView.getJustificationMode()
+W/unknown:ReactNative: Failed to get mScroller field for ScrollView! This app will exhibit the bounce-back scrolling bug :(
+I/lx-jni: native first called: importArray()[Ljava/lang/Object;
+I/lx-jni: native first called: incorporateMaxLinesDuringAndroidLayout()Z
+I/lx-jni: native first called: updateStateImpl(Lcom/facebook/react/bridge/NativeMap;)V
+I/lx-jni: native first called: pushBoolean(Z)V
+I/lx-jni: native first called: nativeInvoke(Lcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: importTypeArray()[Ljava/lang/Object;
+I/lx-jni: native first called: pushNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: dispatchUniqueEvent(Ljava/lang/String;Lcom/facebook/react/bridge/NativeMap;)V
+I/lx-jni: native first called: reportMount(I)V
+D/ProfileInstaller: Installing profile for com.awakeonlanmobile
+lx: a condition wait has lasted 10 s (thread 3949 "hades")
+lx:   from libc++_shared.so+0xdf3b8 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xe04c0 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 3949 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xdf3b8 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xe04c0 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 3949 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xdf3b8 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xe04c0 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 3949 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xdf3b8 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xe04c0 (_ZNSt6__ndk15mutex4lockEv+0xc)
+native frames: none (no window was asked for)
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 12000` -> ok
+- `shot 0-start` -> saved 0-start.png
+- `wait 2000` -> ok
+- `wait 2000` -> ok
+- `shot 1-after-scroll` -> saved 1-after-scroll.png
+- `tapxy 50% 50%` -> ok
+- `wait 4000` -> ok
+- `shot 2-after-tap` -> saved 2-after-tap.png
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+- android.view.View.setRenderEffect()
+- android.widget.TextView.getJustificationMode()
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 7 views measured
+- one-view relayout: 0.11 ms, 7 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.awakeonlanmobile density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+W/SoLoader: Initializing SoLoader: 0
+W/SoLoader: Recording new base apk path: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk
+Previously recorded 0 base apk paths.
+I/SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+I/SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+I/SoLoader: Preparing SO source: DirectApkSoSource[root = [/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk!/lib/arm64-v8a]]
+I/SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle flags = 0]]
+I/SoLoader: init finish: 4 SO sources prepared
+W/SoLoader: SoLoader initialized: 8
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Schedule
+W/unknown:BridgelessReact: ReactHost{0}.attachSurface(surfaceId = 0)
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask()
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Start
+W/unknown:BridgelessReact: ReactHost{0}.getJSBundleLoader()
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactContext(): Creating BridgelessReactContext
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating ReactInstance
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+W/unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+W/unknown:BridgelessReact: ReactContext.onHostResume()
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Loading JS Bundle
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Calling DevSupportManagerBase.onNewReactContextCreated(reactContext)
+W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Execute
+W/unknown:BridgelessReact: ReactContext.onHostResume()
+W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Executing ReactInstanceEventListeners
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.U
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.SearchBarManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenFooterManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.p
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContainerVi
