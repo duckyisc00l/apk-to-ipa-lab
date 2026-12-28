@@ -1,0 +1,170 @@
+2026-12-28 15:29:45.115 fWorkTime[7018:28967] perf: probe on
+2026-12-28 15:29:45.317 fWorkTime[7018:28967] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-28 15:29:45.640 fWorkTime[7018:28967] droid: data in this app's own folder
+2026-12-28 15:29:46.195 fWorkTime[7018:28967] droid: start com.androidfromfrankfurt.workingtimealert density 3.0 screen 1206x2334
+2026-12-28 15:29:46.202 fWorkTime[7018:29043] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 15:29:46.202 fWorkTime[7018:29043] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 15:29:46.227 fWorkTime[7018:28967] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 15:29:46.263 fWorkTime[7018:28967] droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Couldn't load flutter from loader java.lang.PathClassLoader[/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/ED3C790E-23E6-42AF-A6C4-504074C7F6E5/fWorkTime.app/lib/classes0.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/ED3C790E-23E6-42AF-A6C4-504074C7F6E5/fWorkTime.app/lib/app.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/ED3C790E-23E6-42AF-A6C4-504074C7F6E5/fWorkTime.app/lib/robovm-objc.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/ED3C790E-23E6-42AF-A6C4-504074C7F6E5/fWorkTime.app/lib/robovm-cocoatouch.jar]: findLibrary returned null
+	at java.lang.Runtime.loadLibrary(Runtime.java:396)
+	at java.lang.System.loadLibrary(System.java:708)
+	at lab.natives.Natives.loadLibrary(Natives.java:37)
+	at io.flutter.view.FlutterMain.startInitialization(Unknown Source)
+	at io.flutter.view.FlutterMain.startInitialization(Unknown Source)
+	at io.flutter.app.FlutterApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:137)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.boot(Droid.java)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.ios.Controller.layout(Controller.java:142)
+	at lab.droid.ios.Controller.viewSafeAreaInsetsDidChange(Controller.java:37)
+	at lab.droid.ios.Controller.$cb$viewSafeAreaInsetsDidChange(Controller.java)
+	at org.robovm.objc.$M.void_objc_msgSend(Native Method)
+	at org.robovm.objc.$M.void_objc_msgSend_instance($M.java:235)
+	at org.robovm.apple.uikit.UIWindow.makeKeyAndVisible(UIWindow.java)
+	at lab.droid.ios.Main.didFinishLaunching(Main.java:18)
+	at lab.droid.ios.Main.$cb$application$didFinishLaunchingWithOptions$(Main.java)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 15:29:46.273 fWorkTime[7018:28967] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-28 15:29:46.273 fWorkTime[7018:28967] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 15:29:46.342 fWorkTime[7018:28967] perf: first text measure on the main thread 0 ms
+2026-12-28 15:29:46.385 fWorkTime[7018:29085] I/ResourceExtractor: Resource version mismatch res_timestamp-4-1798471786384
+2026-12-28 15:29:46.393 fWorkTime[7018:29085] I/ResourceExtractor: Extracted baseline resource assets/vm_snapshot_instr
+2026-12-28 15:29:46.421 fWorkTime[7018:29043] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@7bc8e10)
+2026-12-28 15:29:46.424 fWorkTime[7018:29085] I/ResourceExtractor: Extracted baseline resource assets/isolate_snapshot_instr
+2026-12-28 15:29:46.425 fWorkTime[7018:29043] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@7671450)
+2026-12-28 15:29:46.681 fWorkTime[7018:28967] perf: slow draw 339 ms in android.widget.TextView#ffffffff 0x0
+2026-12-28 15:29:46.679 fWorkTime[7018:29085] I/ResourceExtractor: Extracted baseline resource assets/isolate_snapshot_data
+2026-12-28 15:29:46.767 fWorkTime[7018:28967] health: phone check on (take a screenshot to see the report)
+2026-12-28 15:29:46.955 fWorkTime[7018:29085] I/ResourceExtractor: Extracted baseline resource assets/vm_snapshot_data
+2026-12-28 15:29:47.108 fWorkTime[7018:28967] droid-crash: start com.androidfromfrankfurt.workingtimealert.MainActivity: java.lang.UnsatisfiedLinkError: io.flutter.view.FlutterMain.nativeInit(Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	at io.flutter.view.FlutterMain.nativeInit(Native Method)
+	at io.flutter.view.FlutterMain.ensureInitializationComplete(Unknown Source)
+	at io.flutter.app.FlutterActivityDelegate.onCreate(Unknown Source)
+	at io.flutter.app.FlutterActivity.onCreate(Unknown Source)
+	at com.androidfromfrankfurt.workingtimealert.MainActivity.onCreate(Unknown Source)
+	at android.app.Activity.performCreate(Activity.java:102)
+	at lab.droid.Droid$11.run(Droid.java:221)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.create(Droid.java:210)
+	at lab.droid.Droid$10.run(Droid.java:204)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:137)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:37)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:11)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 15:29:47.120 fWorkTime[7018:28967] frames: display link silent, using timers at 60 Hz
+2026-12-28 15:29:47.252 fWorkTime[7018:28967] droid: resume com.androidfromfrankfurt.workingtimealert.MainActivity
+2026-12-28 15:29:47.255 fWorkTime[7018:28967] perf: first frame 9755 ms after launch, 2140 ms after main()
+2026-12-28 15:29:47.256 fWorkTime[7018:28967] perf: stall 525 ms = app code (taps, posts) 351 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 10 ms), drawing 366 ms (7 views), other 0 ms
+2026-12-28 15:29:47.404 fWorkTime[7018:28967] droid: window focus -> android.app.Activity$1
+2026-12-28 15:29:47.456 fWorkTime[7018:29056] perf: warmed the main font in 759 ms (background, from main())
+2026-12-28 15:29:47.731 fWorkTime[7018:28967] perf: 10 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 525.5 ms, runtime work 89 us avg, 530 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 525.5 ms, work max 530 us
+2026-12-28 15:29:48.239 fWorkTime[7018:29043] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 15:29:48.241 fWorkTime[7018:29043] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 15:29:48.630 fWorkTime[7018:29043] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 15:29:49.400 fWorkTime[7018:28967] perf: text input warmed in 107 ms
+2026-12-28 15:29:49.404 fWorkTime[7018:28967] perf: stall 115 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 115 ms
+2026-12-28 15:29:51.890 fWorkTime[7018:29056] perf: warmed fallback fonts in 1423 ms (background), each ms: 216 467 29 21 7 33 1 15 1 15 10 46 3 12 57 0 0 0
+2026-12-28 15:30:06.389 fWorkTime[7018:29086] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:2)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:06.390 fWorkTime[7018:29086] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:84975174)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:06.391 fWorkTime[7018:29086] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:2092)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:06.392 fWorkTime[7018:29086] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:06.392 fWorkTime[7018:29086] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:06.392 fWorkTime[7018:29086] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:243)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:255)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:213)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:06.392 fWorkTime[7018:29086] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 15:30:16.273 fWorkTime[7018:28967] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-28 15:30:36.421 fWorkTime[7018:29086] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:2)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:36.422 fWorkTime[7018:29086] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:84975174)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:36.424 fWorkTime[7018:29086] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:2092)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:36.430 fWorkTime[7018:29086] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:36.437 fWorkTime[7018:29086] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:36.438 fWorkTime[7018:29086] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:30:36.438 fWorkTime[7018:29086] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
