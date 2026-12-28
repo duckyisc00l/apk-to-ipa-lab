@@ -1,0 +1,216 @@
+2026-12-28 17:34:08.068 Bulwark[26178:76966] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 17:34:08.130 Bulwark[26178:77352] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@10c525a0)
+2026-12-28 17:34:08.131 Bulwark[26178:77352] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@10c52180)
+2026-12-28 17:34:08.527 Bulwark[26178:77352] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 17:34:08.537 Bulwark[26178:77352] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 17:34:08.736 Bulwark[26178:77352] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 17:34:09.126 Bulwark[26178:76966] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 2 translated libraries started
+lx: libc++_shared.so code at 0x103060000, data at 0x108d34000
+lx: libgodot_android.so code at 0x1031a8000, data at 0x108d4c000
+2026-12-28 17:34:09.369 Bulwark[26178:76966] droid: data in this app's own folder
+2026-12-28 17:34:09.389 Bulwark[26178:76966] droid: start org.bulwark.game density 3.0 screen 2250x1146
+2026-12-28 17:34:09.400 Bulwark[26178:76966] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 17:34:09.404 Bulwark[26178:76966] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 17:34:09.405 Bulwark[26178:76966] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-28 17:34:09.580 Bulwark[26178:76966] health: phone check on (take a screenshot to see the report)
+2026-12-28 17:34:09.594 Bulwark[26178:76966] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+2026-12-28 17:34:09.594 Bulwark[26178:76966] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=org.bulwark.game/com.godot.game.GodotApp } with parameters []
+2026-12-28 17:34:09.609 Bulwark[26178:76966] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-28 17:34:09.627 Bulwark[26178:76966] V/Godot: Initializing Godot plugin registry
+2026-12-28 17:34:09.629 Bulwark[26178:76966] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-28 17:34:09.629 Bulwark[26178:76966] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_initialize
+lx: dlsym libiconv_open: not found
+lx: dlsym libiconv: not found
+lx: dlsym libiconv_close: not found
+lx: dlsym iconv_open: not found
+lx: dlsym iconv: not found
+lx: dlsym iconv_close: not found
+lx: dlsym bsd_iconv_open: not found
+lx: dlsym bsd_iconv: not found
+lx: dlsym bsd_iconv_close: not found
+lx: dlsym rpl_iconv_open: not found
+lx: dlsym rpl_iconv: not found
+lx: dlsym rpl_iconv_close: not found
+lx: dlopen libiconv.2.so: not a translated library
+lx: dlopen libiconv.so: not a translated library
+lx: dlsym locale_charset: not found
+lx: dlopen libcharset.1.so: not a translated library
+lx: dlopen libcharset.so: not a translated library
+2026-12-28 17:34:09.636 Bulwark[26178:76966] V/Godot: Godot native layer initialization completed: true
+2026-12-28 17:34:09.636 Bulwark[26178:76966] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_setup
+2026-12-28 17:34:09.774 Bulwark[26178:76966] V/Godot: Godot native layer setup completed
+2026-12-28 17:34:09.774 Bulwark[26178:76966] V/Godot: OnInitRenderView: GodotFragment{10263a80} (91af1b06-5510-4a2b-96a2-27943dad8739 id=0x7f07002c)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getGlobal
+2026-12-28 17:34:09.774 Bulwark[26178:76966] D/Godot: Render view should be transparent: false
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getRendererInfo
+2026-12-28 17:34:09.776 Bulwark[26178:76966] D/Godot: renderingDevice: opengl3 (ProjectSettings)
+			renderer: gl_compatibility (ProjectSettings)
+2026-12-28 17:34:09.781 Bulwark[26178:76966] V/Godot: OnStart: GodotFragment{10263a80} (91af1b06-5510-4a2b-96a2-27943dad8739 id=0x7f07002c)
+2026-12-28 17:34:09.781 Bulwark[26178:76966] droid: resume com.godot.game.GodotApp
+2026-12-28 17:34:09.781 Bulwark[26178:76966] V/Godot: OnResume: GodotFragment{10263a80} (91af1b06-5510-4a2b-96a2-27943dad8739 id=0x7f07002c)
+2026-12-28 17:34:09.781 Bulwark[26178:76966] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-28 17:34:09.782 Bulwark[26178:76966] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterSingleton
+2026-12-28 17:34:09.786 Bulwark[26178:77386] perf: warmed the main font in 149 ms (background, from main())
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterMethod
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_focusin
+2026-12-28 17:34:09.790 Bulwark[26178:76966] frames: display link silent, using timers at 60 Hz
+2026-12-28 17:34:09.823 Bulwark[26178:76966] perf: first frame 7473 ms after launch, 1756 ms after main()
+2026-12-28 17:34:09.823 Bulwark[26178:76966] perf: stall 273 ms = app code (taps, posts) 202 ms (inflating 5 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 65 ms (13 views), other 5 ms
+2026-12-28 17:34:09.823 Bulwark[26178:76966] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 17:34:10.001 Bulwark[26178:76966] perf: stall 178 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 178 ms
+2026-12-28 17:34:10.023 Bulwark[26178:76966] droid: window focus -> android.app.Activity$1 (held 242 ms for its threads)
+2026-12-28 17:34:10.024 Bulwark[26178:76966] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-28 17:34:10.060 Bulwark[26178:76966] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-28 17:34:10.079 Bulwark[26178:77400] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+2026-12-28 17:34:10.185 Bulwark[26178:76966] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+I/lx: EGL: drawing to a window the app's Java side set up
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_newcontext
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_resize
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onRendererResumed
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_step
+I/godot: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+objc[26178]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.loVXx0/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x114b38310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.loVXx0/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x114d48398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-28 17:34:10.554 Bulwark[26178:76966] perf: 7 frames, main thread stalls 5 over 16.7 ms, 4 over 50 ms, longest 273.4 ms, runtime work 92 us avg, 451 us max | so far 1 s drawing, 5 stalls, 4 over 50 ms, longest 273.4 ms, work max 451 us
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/CopyShaderGLES3/a022f1bea08e7ac8657cc56dce67ef30b9b01232f717544604a32d16363b84d7/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/CopyShaderGLES3/a022f1bea08e7ac8657cc56dce67ef30b9b01232f717544604a32d16363b84d7/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/CopyShaderGLES3/a022f1bea08e7ac8657cc56dce67ef30b9b01232f717544604a32d16363b84d7/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/PostShaderGLES3/0ce4efeffe2fb56954a8c0acb68657f09136794ac9e55888f735d868f218d96c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/PostShaderGLES3/0ce4efeffe2fb56954a8c0acb68657f09136794ac9e55888f735d868f218d96c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/PostShaderGLES3/0ce4efeffe2fb56954a8c0acb68657f09136794ac9e55888f735d868f218d96c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/FeedShaderGLES3/a03da50d7880d963192d92efdbc27c053283f3c071f7c8baff335d0b8554638b/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/FeedShaderGLES3/a03da50d7880d963192d92efdbc27c053283f3c071f7c8baff335d0b8554638b/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/FeedShaderGLES3/a03da50d7880d963192d92efdbc27c053283f3c071f7c8baff335d0b8554638b/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/SceneShaderGLES3/ca86a57c3d7832efc2a26a9d63e3580ee554889a7d2ffb90acdf655783ccca0a/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/SceneShaderGLES3/ca86a57c3d7832efc2a26a9d63e3580ee554889a7d2ffb90acdf655783ccca0a/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/SceneShaderGLES3/ca86a57c3d7832efc2a26a9d63e3580ee554889a7d2ffb90acdf655783ccca0a/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/godot: OpenGL API OpenGL ES 3.0 APPLE-24.0.2 - Compatibility - Using Device: Apple Inc. - Apple Software Renderer
+
+2026-12-28 17:34:11.451 Bulwark[26178:76966] perf: stall 325 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 325 ms
+2026-12-28 17:34:11.505 Bulwark[26178:77394] perf: warmed 9 view classes in 303 ms (background)
+2026-12-28 17:34:11.679 Bulwark[26178:76966] perf: stall 70 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 70 ms
+I/godot: 
+
+2026-12-28 17:34:12.158 Bulwark[26178:77400] perf: GL frames shown 1, first one (2250x1146)
+2026-12-28 17:34:12.781 Bulwark[26178:76966] perf: text input warmed in 355 ms
+2026-12-28 17:34:12.816 Bulwark[26178:76966] perf: stall 393 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 393 ms
+2026-12-28 17:34:13.095 Bulwark[26178:77400] V/Godot: OnGodotSetupCompleted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/bulwark_save.json: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/bulwark_save.json.bak: No such file or directory
+2026-12-28 17:34:13.193 Bulwark[26178:77400] V/Godot: OnGodotMainLoopStarted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/49b5b49d34ba06de29cdaccf88dde13f062f09e56a122d9a2d5bc469cb950502/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/49b5b49d34ba06de29cdaccf88dde13f062f09e56a122d9a2d5bc469cb950502/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/161437F0-D0E9-4561-AC54-1CEC7D37C68B/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/49b5b49d34ba06de29cdaccf88dde13f062f09e56a122d9a2d5bc469cb950502/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-28 17:34:13.633 Bulwark[26178:77386] perf: warmed fallback fonts in 841 ms (background), each ms: 139 110 16 9 7 14 0 6 10 17 9 13 6 1 0 0 2 0
+2026-12-28 17:34:15.149 Bulwark[26178:77561] D/ProfileInstaller: Installing profile for org.bulwark.game
+lx: a condition wait has lasted 10 s; thread 0x16f9e7000 calls:
+lx:   at 0x100ffbca0 (not translated code: lxs_pthread_cond_wait+0x1f4 in Bulwark)
+lx:   at libc++_shared.so+0xe95ac
+lx:   at libgodot_android.so+0x3b01244
+lx:   at libgodot_android.so+0x3998b5c
+lx:   at libgodot_android.so+0x39991cc
+lx:   at 0x10e97e680 (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10e979a88 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xe95ac
+lx:   stack libgodot_android.so+0x3b01244
+lx:   stack libgodot_android.so+0x3998b5c
+lx:   stack libgodot_android.so+0x3b01184
+lx:   stack libgodot_android.so+0x39991cc
+2026-12-28 17:34:21.845 Bulwark[26178:77400] perf: GL frames shown 10, 0.9 fps since the first (2250x1146)
+2026-12-28 17:34:29.412 Bulwark[26178:77389] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:29.412 Bulwark[26178:77389] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 17:34:29.413 Bulwark[26178:77389] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:29.413 Bulwark[26178:77389] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:29.413 Bulwark[26178:77389] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 17:34:29.413 Bulwark[26178:77389] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:197)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:29.414 Bulwark[26178:77389] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15192)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:39.421 Bulwark[26178:76966] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-28 17:34:59.418 Bulwark[26178:77389] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:59.418 Bulwark[26178:77389] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 17:34:59.418 Bulwark[26178:77389] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:59.419 Bulwark[26178:77389] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:59.419 Bulwark[26178:77389] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 17:34:59.419 Bulwark[26178:77389] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:197)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:34:59.419 Bulwark[26178:77389] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15192)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 17:35:07.425 Bulwark[26178:77400] perf: GL frames shown 100, 1.8 fps since the first (2250x1146)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_shouldDispatchInputToRenderThread
+2026-12-28 17:36:00.421 Bulwark[26178:76966] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-28 17:36:00.422 Bulwark[26178:76966] perf: stall 83 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 83 ms
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_dispatchTouchEvent
+2026-12-28 17:36:00.755 Bulwark[26178:76966] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-28 17:36:09.823 Bulwark[26178:76966] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-28 17:36:10.249 Bulwark[26178:76966] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
