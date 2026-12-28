@@ -1,0 +1,811 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 4 of the app's libraries in memory
+bench: 30 Android functions they import aren't there: glBindVertexBuffer glVertexAttribFormat glVertexAttribBinding glVertexAttribIFormat glVertexBindingDivisor glDrawArraysIndirect glDrawElementsIndirect glDispatchComputeIndirect glGetProgramResourceIndex glTexStorage2DMultisample vkDestroyPipelineCache vkDestroyDevice vkDestroyInstance vkGetPipelineCacheData vkCreateDescriptorSetLayout vkCreatePipelineLayout vkCreateRenderPass vkCreateShaderModule vkCreatePipelineCache vkCreateGraphicsPipelines vkDestroyDescriptorSetLayout vkDestroyShaderModule vkDestroyRenderPass vkDestroyPipelineLayout vkDestroyPipeline vkEnumeratePhysicalDevices vkGetPhysicalDeviceQueueFamilyProperties vkGetPhysicalDeviceFeatures vkCreateDevice vkGetDeviceProcAddr
+bench: 4 native libraries; 3 native methods bound by name, 10 without a Java side here
+lx: /proc/cpuinfo written for a 64-bit app
+W/lx: mmap: 48.0 GB of addresses in one piece, 48.0 GB in all: more than iPhones before the 12 give an app
+I/lx: mmap: 48.00 GB of addresses reserved in one piece (protection 3, flags 0x4022, near (nil)) by libUnreal.so+0x2946380; 48.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 3, flags 0x4022, near (nil)) by libUnreal.so+0x2946380; 48.50 GB in all
+lx-jni: Java exception seen by native code: java.lang.ClassNotFoundException: com.epicgames.unreal.GooglePlayGamesWrapper
+lx-jni: Java exception seen by native code: java.lang.ClassNotFoundException: com.epicgames.unreal.GooglePlayStoreHelper
+lx-jni: method AndroidThunkJava_IsOpenXRImmersiveHMDApplication ()Z: not found
+lx-jni: method AndroidThunkJava_IsOculusMobileApplication ()Z: not found
+lx-jni: method AndroidThunkJava_ShowAdBanner (Ljava/lang/String;Z)V: not found
+lx-jni: method AndroidThunkJava_HideAdBanner ()V: not found
+lx-jni: method AndroidThunkJava_CloseAdBanner ()V: not found
+lx-jni: method AndroidThunkJava_LoadInterstitialAd (Ljava/lang/String;)V: not found
+lx-jni: method AndroidThunkJava_IsInterstitialAdAvailable ()Z: not found
+lx-jni: method AndroidThunkJava_IsInterstitialAdRequested ()Z: not found
+lx-jni: method AndroidThunkJava_ShowInterstitialAd ()V: not found
+lx-jni: method AndroidThunkJava_GetAdvertisingId ()Ljava/lang/String;: not found
+lx-jni: method AndroidThunkJava_IapBeginPurchase ([Ljava/lang/String;Ljava/lang/String;)Z: not found
+lx: JNI_OnLoad libUnreal.so -> 0x10006
+lx: JNI_OnLoad libpsoservice.so -> 0x10006
+lx: 4 translated libraries started
+lx: libUnreal.so code at 0xfffe54a00000, data at 0xfffe5ef57000
+lx: libpsoservice.so code at 0xfffe9e4d9000, data at 0xfffe9e51e000
+lx: libswappy.so code at 0xfffe9e3c4000, data at 0xfffe9e444000
+lx: libvkquality.so code at 0xfffe9e354000, data at 0xfffe9e3b6000
+bench: 2 libraries had a JNI_OnLoad
+droid: start com.jirattemple.walk density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+V/UE: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+V/UE: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+V/UE: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+V/UE: [NetworkChangedManager] Network Blocked Status changed, Blocked: false
+V/UE: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@68e5eea7
+W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+D/UE: [GameActivity] Found ProjectName = JiratTemple
+D/UE: [GameActivity] Found AppType = 
+D/UE: [GameActivity] UI hiding set to true
+D/UE: [GameActivity] BuildConfiguration set to Shipping
+D/UE: [GameActivity] UseExternalFilesDir set to true
+D/UE: [GameActivity] SupportsVulkan set to true
+headless: GL context ES 2
+V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+headless: GL surface released after 0 frames
+D/UE: [GameActivity] Using APK commandline
+D/UE: [GameActivity] Parsing commandline: -project="../../../JiratTemple/JiratTemple.uproject"
+E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+D/PermissionHelper: checkPermission: android.permission.CHANGE_WIFI_MULTICAST_STATE has granted
+D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@68e5eea7
+D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+D/UE: [GameActivity] Target SDK is 36.  This may cause issues if permissions are denied by the user.
+I/lx-jni: native first called: nativeSetAffinityInfo(ZII)V
+I/lx-jni: native first called: nativeSetConfigRulesVariables([Ljava/lang/String;[B)V
+I/lx-jni: native first called: nativeSetGlobalActivity(ZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+droid-missing: android.net.LocalServerSocket.<init>
+droid-missing: android.net.LocalServerSocket.accept()
+I/lx-jni: native first called: nativeSetWindowInfo(ZII)V
+I/lx-jni: native first called: nativeSetAndroidStartupState(Z)V
+droid-missing: android.net.LocalServerSocket.close()
+I/lx-jni: native first called: nativeSetAndroidVersionInformation(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: nativeSetObbInfo(Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V
+I/lx-jni: native first called: nativeOnThermalStatusChangedListener(I)V
+I/lx-jni: native first called: nativeResumeMainInit()V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid-missing: android.view.WindowInsets.getRoundedCorner()
+I/lx-jni: native first called: nativeSetSafezoneInfo(ZFFFF)V
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+droid-gms: Play services API 1 (com.google.android.gms.games.internal.connect.service.START): not available on iPhone, the app's call fails cleanly
+droid: SurfaceView surface held 2000 ms for the app's threads
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: the app is told the GPU is "Adreno (TM) 740"
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+I/lx: Vulkan: on MoltenVK (Metal)
+lx: dlsym(libvulkan.so, vkDestroyInstance) -> found
+lx: dlsym(libvulkan.so, vkEnumeratePhysicalDevices) -> found
+lx: dlsym(libvulkan.so, vkGetPhysicalDeviceProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateDeviceExtensionProperties) -> found
+I/lx: Vulkan: vkCreateInstance (0 extensions) -> 0
+D/ProfileInstaller: Installing profile for com.jirattemple.walk
+I/lx-jni: native first called: nativeOnInputDeviceStateEvent(III)V
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkCreateInstance) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetDeviceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceExtensionProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceLayerProperties) -> found
+lx: dlsym(libvulkan.so, vkEnumerateInstanceVersion) -> found
+lx: dlsym(libvulkan.so, vkGetPhysicalDeviceDisplayPropertiesKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetPhysicalDeviceDisplayPlanePropertiesKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetDisplayPlaneSupportedDisplaysKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetDisplayModePropertiesKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkCreateDisplayModeKHR) -> NOT FOUND
+lx: dlsym(libvulkan.so, vkGetDisplayPlaneCapabilitiesKHR) -> NOT FOUND
+I/lx: Vulkan: vkCreateInstance (3 extensions) -> 0
+bench: Vulkan device: 0, 29 extensions
+I/lx: Vulkan: Metal surface for the window (0)
+bench: Vulkan swapchain 1408x720, format 44: 0
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkCreateCommandPool) -> found
+lx: dlsym(libvulkan.so, vkDestroyCommandPool) -> found
+lx: dlsym(libvulkan.so, vkCreateFence) -> found
+lx: dlsym(libvulkan.so, vkDestroyFence) -> found
+lx: dlsym(libvulkan.so, vkWaitForFences) -> found
+lx: dlsym(libvulkan.so, vkGetFenceStatus) -> found
+lx: dlsym(libvulkan.so, vkResetFences) -> found
+lx: dlsym(libvulkan.so, vkCreateSemaphore) -> found
+lx: dlsym(libvulkan.so, vkDestroySemaphore) -> found
+lx: dlsym(libvulkan.so, vkCreateEvent) -> found
+lx: dlsym(libvulkan.so, vkDestroyEvent) -> found
+lx: dlsym(libvulkan.so, vkCmdSetEvent) -> found
+lx: dlsym(libvulkan.so, vkAllocateCommandBuffers) -> found
+lx: dlsym(libvulkan.so, vkFreeCommandBuffers) -> found
+lx: dlsym(libvulkan.so, vkBeginCommandBuffer) -> found
+lx: dlsym(libvulkan.so, vkEndCommandBuffer) -> found
+lx: dlsym(libvulkan.so, vkQueueSubmit) -> found
+lx: dlsym AChoreographer_postVsyncCallback: not found
+lx: dlsym AChoreographerFrameCallbackData_getPreferredFrameTimelineIndex: not found
+lx: dlsym AChoreographerFrameCallbackData_getFrameTimelineExpectedPresentationTimeNanos: not found
+lx: dlsym AChoreographerFrameCallbackData_getFrameTimelineDeadlineNanos: not found
+lx: dlsym(libvulkan.so, vkGetDeviceProcAddr) -> found
+I/lx-jni: native first called: nativeOnOrientationChanged(I)V
+bench: first frame, 1408x720
+I/lx-jni: native first called: nSetSupportedRefreshPeriods(J[J[I)V
+I/lx-jni: native first called: nOnRefreshPeriodChanged(JJJJ)V
+I/lx-jni: native first called: volumeChanged(I)V
+I/lx-jni: native first called: stateChanged(I)V
+I/lx-jni: native first called: nativeHandleSensorEvents([F[F[F[F)V
+lx: a condition wait has lasted 10 s (thread 4184 "Foregro-dby #0)")
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296c114
+lx:   from libUnreal.so+0x2951b84
+lx:   from libUnreal.so+0x295251c
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: a condition wait has lasted 10 s (thread 4220 "RHIThread")
+lx:   from libswappy.so+0x40cfc
+lx:   from libswappy.so+0x5f454
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+droid-watch: step 'wait 60000' running 46 s, heap 58 of 2048 MB; main thread TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:160)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:130)
+	at lab.droid.headless.Main.main(Main.java:74)
+I/lx: input: the app's native code read its first touch (343, 878)
+lx: no new frame since the last screenshot (12 so far); the threads inside the app's libraries:
+lx: thread 4176 "java" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2f69054
+lx:   from libUnreal.so+0x2f247e4
+lx:   from libUnreal.so+0x67cee4c
+lx:   from libUnreal.so+0x67cee40
+lx:   from libUnreal.so+0x67ccf00 (Java_com_epicgames_unreal_GameActivity_nativeOnSafetyNetAttestationFailed+0x2130)
+lx:   from libUnreal.so+0x67cff8c
+lx:   from libUnreal.so+0x67cff60
+lx:   from libUnreal.so+0x67df080 (ANativeActivity_onCreate+0xc1c)
+lx:   from libUnreal.so+0x67defb4 (ANativeActivity_onCreate+0xb50)
+lx: thread 4177 "EventWorker" is at epoll_pwait in libc.so.6
+lx:   from libUnreal.so+0x29f062c
+lx:   from libUnreal.so+0x29f08ac
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29ef848
+lx:   from libUnreal.so+0x67da4b4
+lx:   from libUnreal.so+0x67d00a8
+lx:   from libUnreal.so+0x67cff8c
+lx: thread 4183 "Foregro-rker #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296b9d0
+lx:   from libUnreal.so+0x29521e8
+lx:   from libUnreal.so+0x2952534
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4184 "Foregro-dby #0)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296c114
+lx:   from libUnreal.so+0x2951b84
+lx:   from libUnreal.so+0x295251c
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4185 "Backgro-rker #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296b9d0
+lx:   from libUnreal.so+0x29521e8
+lx:   from libUnreal.so+0x2952534
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4186 "Backgro-rker #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296b9d0
+lx:   from libUnreal.so+0x29521e8
+lx:   from libUnreal.so+0x2952534
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4187 "Backgro-dby #0)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296c114
+lx:   from libUnreal.so+0x2951b84
+lx:   from libUnreal.so+0x295251c
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4188 "Backgro-dby #1)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296c114
+lx:   from libUnreal.so+0x2951b84
+lx:   from libUnreal.so+0x295251c
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4189 "Backgro-Pool #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4190 "Backgro-Pool #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4191 "HttpManager" is at poll in libc.so.6
+lx:   from libUnreal.so+0xa46e6dc
+lx:   from libUnreal.so+0xa462cd0
+lx:   from libUnreal.so+0xa46351c
+lx:   from libUnreal.so+0x3e052a0
+lx:   from libUnreal.so+0x3e18a2c
+lx:   from libUnreal.so+0x3e188ec
+lx:   from libUnreal.so+0x3e06b50
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4192 "OnlineA-ance(1)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x298e330
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x9368c38
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4194 "IOThreadPool #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4195 "IOThreadPool #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4196 "IOThreadPool #2" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4197 "IOThreadPool #3" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4199 "IoService" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2e93fd8
+lx:   from libUnreal.so+0x2e9cb40
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4200 "IoDispatcher" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2a7ff40
+lx:   from libUnreal.so+0xa54f724
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4213 "RHIThread" is at ? in libc.so.6
+lx:   from libUnreal.so+0x9f50fe0
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x298e810
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libswappy.so+0x3fdb4
+lx:   from libUnreal.so+0x9fba68c
+lx:   from libUnreal.so+0x9f0ea8c
+lx:   from libUnreal.so+0x9fa6804
+lx:   from libswappy.so+0x27acc (SwappyVk_queuePresent+0xa0)
+lx:   from libUnreal.so+0x9faa824
+lx:   from libUnreal.so+0x9ef61cc
+lx:   from libUnreal.so+0x9fb8d64
+lx:   from libUnreal.so+0x298e330
+lx:   from libUnreal.so+0x297dd34
+lx:   from libUnreal.so+0x298e330
+lx:   from libUnreal.so+0x9ef5d30
+lx:   from libUnreal.so+0x9ef5c8c
+lx:   from libUnreal.so+0x3052a94
+lx:   from libUnreal.so+0x3051a78
+lx:   from libUnreal.so+0x305b34c
+lx:   from libUnreal.so+0x2961db8
+lx:   from libUnreal.so+0x297c3ac
+lx:   from libUnreal.so+0x297bc58
+lx:   from libUnreal.so+0x29f4d6c
+lx:   from libUnreal.so+0x2fbf33c
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4214 "RenderThread 0" is at ? in libc.so.6
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29623a4
+lx:   from libUnreal.so+0x297c44c
+lx:   from libUnreal.so+0x297bc58
+lx:   from libUnreal.so+0x2fa1770
+lx:   from libUnreal.so+0x2fa174c
+lx:   from libUnreal.so+0x2fbccd8
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx:   from libUnreal.so+0x78e4be0
+lx:   from libUnreal.so+0x78e60a8
+lx:   from libUnreal.so+0x78e69c8
+lx:   from libUnreal.so+0x78e7058
+lx: thread 4215 "RTHeartBeat 0" is at clock_nanosleep in libc.so.6
+lx:   from libUnreal.so+0x2fbe7e8
+lx:   from libUnreal.so+0x29be27c
+lx:   from libUnreal.so+0x2fbe3e4
+lx:   from libUnreal.so+0x2fbe3b8
+lx:   from libUnreal.so+0x2fbe7e8
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4218 "SwappyChoreogra" is at epoll_pwait in libc.so.6
+lx:   from libswappy.so+0x40c48
+lx:   from libswappy.so+0x3692c (Java_com_google_androidgamesdk_SwappyDisplayManager_nOnRefreshPeriodChanged+0x3f7c)
+lx:   from libswappy.so+0x5f454
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4220 "RHIThread" is at ? in libc.so.6
+lx:   from libswappy.so+0x40cfc
+lx:   from libswappy.so+0x5f454
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4221 "Filter0" is at ? in libc.so.6
+lx:   from libswappy.so+0x40cfc
+lx:   from libswappy.so+0x5f428
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4222 "Filter1" is at ? in libc.so.6
+lx:   from libswappy.so+0x40cfc
+lx:   from libswappy.so+0x5f428
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4224 "PSOPrec-Pool #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2b59d80
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4225 "PSOPrec-Pool #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2b59d80
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4226 "PSOPrec-Pool #2" is at ? in libc.so.6
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2b59d80
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4227 "FMediaTicker" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x3df8008
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4228 "FAsyncLoading" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2c6f618
+lx:   from libUnreal.so+0x2e492b0
+lx:   from libUnreal.so+0x2e49ca0
+lx:   from libUnreal.so+0xa54f724
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4229 "bench speaker" is at clock_nanosleep in libc.so.6
+lx:   from libUnreal.so+0x3e74b44
+lx: thread 4230 "AudioMi-nder(1)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x2b86bbc
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x3e74f04
+lx:   from libUnreal.so+0x3e74f94
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: no new frame since the last screenshot (14 so far); the threads inside the app's libraries:
+lx: thread 4176 "java" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2f69054
+lx:   from libUnreal.so+0x2f247e4
+lx:   from libUnreal.so+0x67cee4c
+lx:   from libUnreal.so+0x67cee40
+lx:   from libUnreal.so+0x67ccf00 (Java_com_epicgames_unreal_GameActivity_nativeOnSafetyNetAttestationFailed+0x2130)
+lx:   from libUnreal.so+0x67cff8c
+lx:   from libUnreal.so+0x67cff60
+lx:   from libUnreal.so+0x67df080 (ANativeActivity_onCreate+0xc1c)
+lx:   from libUnreal.so+0x67defb4 (ANativeActivity_onCreate+0xb50)
+lx: thread 4177 "EventWorker" is at epoll_pwait in libc.so.6
+lx:   from libUnreal.so+0x29f0648
+lx:   from libUnreal.so+0x29f08ac
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29ef870
+lx:   from libUnreal.so+0x29ef848
+lx:   from libUnreal.so+0x67da4b4
+lx:   from libUnreal.so+0x67d00a8
+lx:   from libUnreal.so+0x67cff8c
+lx: thread 4183 "Foregro-rker #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296b9d0
+lx:   from libUnreal.so+0x29521e8
+lx:   from libUnreal.so+0x2952534
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4184 "Foregro-dby #0)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296c114
+lx:   from libUnreal.so+0x2951b84
+lx:   from libUnreal.so+0x295251c
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4185 "Backgro-rker #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296b9d0
+lx:   from libUnreal.so+0x29521e8
+lx:   from libUnreal.so+0x2952534
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4186 "Backgro-rker #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x67dc330
+lx:   from libUnreal.so+0x296b9d0
+lx:   from libUnreal.so+0x29521e8
+lx:   from libUnreal.so+0x2952534
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4187 "Backgro-dby #0)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296c114
+lx:   from libUnreal.so+0x2951b84
+lx:   from libUnreal.so+0x295251c
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4188 "Backgro-dby #1)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296c114
+lx:   from libUnreal.so+0x2951b84
+lx:   from libUnreal.so+0x295251c
+lx:   from libUnreal.so+0x2a13994
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4189 "Backgro-Pool #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4190 "Backgro-Pool #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4191 "HttpManager" is at poll in libc.so.6
+lx:   from libUnreal.so+0xa46e6dc
+lx:   from libUnreal.so+0xa462cd0
+lx:   from libUnreal.so+0xa46351c
+lx:   from libUnreal.so+0x3e052a0
+lx:   from libUnreal.so+0x3e18a2c
+lx:   from libUnreal.so+0x3e188ec
+lx:   from libUnreal.so+0x3e06b50
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4192 "OnlineA-ance(1)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x298e330
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x9368c38
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4194 "IOThreadPool #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4195 "IOThreadPool #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4196 "IOThreadPool #2" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4197 "IOThreadPool #3" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4199 "IoService" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2e93fd8
+lx:   from libUnreal.so+0x2e9cb40
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4200 "IoDispatcher" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2a7ff40
+lx:   from libUnreal.so+0xa54f724
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4213 "RHIThread" is at ? in libc.so.6
+lx:   from libUnreal.so+0x9f50fe0
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x298e810
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libswappy.so+0x3fdb4
+lx:   from libUnreal.so+0x9fba68c
+lx:   from libUnreal.so+0x9f0ea8c
+lx:   from libUnreal.so+0x9fa6804
+lx:   from libswappy.so+0x27acc (SwappyVk_queuePresent+0xa0)
+lx:   from libUnreal.so+0x9faa824
+lx:   from libUnreal.so+0x9ef61cc
+lx:   from libUnreal.so+0x9fb8d64
+lx:   from libUnreal.so+0x298e330
+lx:   from libUnreal.so+0x297dd34
+lx:   from libUnreal.so+0x298e330
+lx:   from libUnreal.so+0x9ef5d30
+lx:   from libUnreal.so+0x9ef5c8c
+lx:   from libUnreal.so+0x3052a94
+lx:   from libUnreal.so+0x3051a78
+lx:   from libUnreal.so+0x305b34c
+lx:   from libUnreal.so+0x2961db8
+lx:   from libUnreal.so+0x297c3ac
+lx:   from libUnreal.so+0x297bc58
+lx:   from libUnreal.so+0x29f4d6c
+lx:   from libUnreal.so+0x2fbf33c
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4214 "RenderThread 0" is at ? in libc.so.6
+lx:   from libUnreal.so+0xa54f5d8
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29623a4
+lx:   from libUnreal.so+0x297c44c
+lx:   from libUnreal.so+0x297bc58
+lx:   from libUnreal.so+0x2fa1770
+lx:   from libUnreal.so+0x2fa174c
+lx:   from libUnreal.so+0x2fbccd8
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx:   from libUnreal.so+0x78e4be0
+lx:   from libUnreal.so+0x78e60a8
+lx:   from libUnreal.so+0x78e69c8
+lx:   from libUnreal.so+0x78e7058
+lx: thread 4215 "RTHeartBeat 0" is at clock_nanosleep in libc.so.6
+lx:   from libUnreal.so+0x2fbe7e8
+lx:   from libUnreal.so+0x29be27c
+lx:   from libUnreal.so+0x2fbe3e4
+lx:   from libUnreal.so+0x2fbe3b8
+lx:   from libUnreal.so+0x2fbe7e8
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4218 "SwappyChoreogra" is at epoll_pwait in libc.so.6
+lx:   from libswappy.so+0x40c48
+lx:   from libswappy.so+0x3692c (Java_com_google_androidgamesdk_SwappyDisplayManager_nOnRefreshPeriodChanged+0x3f7c)
+lx:   from libswappy.so+0x5f454
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4220 "RHIThread" is at ? in libc.so.6
+lx:   from libswappy.so+0x40cfc
+lx:   from libswappy.so+0x5f454
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4221 "Filter0" is at ? in libc.so.6
+lx:   from libswappy.so+0x40cfc
+lx:   from libswappy.so+0x5f428
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4222 "Filter1" is at ? in libc.so.6
+lx:   from libswappy.so+0x40cfc
+lx:   from libswappy.so+0x5f428
+lx:   from libswappy.so+0x3268c (Swappy_setThreadFunctions+0x2f8)
+lx: thread 4224 "PSOPrec-Pool #0" is at ? in libc.so.6
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2b59d80
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4225 "PSOPrec-Pool #1" is at ? in libc.so.6
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2b59d80
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4226 "PSOPrec-Pool #2" is at ? in libc.so.6
+lx:   from libUnreal.so+0x296233c
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2b59d80
+lx:   from libUnreal.so+0x29feaa0
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4227 "FMediaTicker" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be744
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x3df8008
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4228 "FAsyncLoading" is at ? in libc.so.6
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x2c6f618
+lx:   from libUnreal.so+0x2e492b0
+lx:   from libUnreal.so+0x2e49ca0
+lx:   from libUnreal.so+0xa54f724
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+lx: thread 4229 "bench speaker" is at clock_nanosleep in libc.so.6
+lx:   from libUnreal.so+0x3e74b44
+lx: thread 4230 "AudioMi-nder(1)" is at ? in libc.so.6
+lx:   from libUnreal.so+0x2b86bbc
+lx:   from libUnreal.so+0x29be680
+lx:   from libUnreal.so+0x29be5bc
+lx:   from libUnreal.so+0x3e74f04
+lx:   from libUnreal.so+0x3e74f94
+lx:   from libUnreal.so+0x29f8ebc
+lx:   from libUnreal.so+0x2963940
+lx:   from libUnreal.so+0x29638f0
+native frames: 15 in SurfaceView 1408x720, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 60000` -> ok
+- `shot 0-start` -> saved 0-start.png
+- `tapxy 15% 75%` -> ok
+- `wait 2000` -> ok
+- `shot 1-walked` -> saved 1-walked.png
+- `tapxy 85% 60%` -> ok
+- `wait 2000` -> ok
+- `shot 2-looked` -> saved 2-looked.png
+- `two 15% 75% 85% 60% 3000` -> ok
+- `shot 3-walk-and-look` -> saved 3-walk-and-look.png
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 15 in SurfaceView 1408x720, 64 or more colours on screen
+
+## Missing Android features hit
+- android.net.LocalServerSocket.<init>
+- android.net.LocalServerSocket.accept()
+- android.net.LocalServerSocket.close()
+- android.view.WindowInsets.getRoundedCorner()
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 7 views measured
+- one-view relayout: 0.02 ms, 6 views measured
+
+## Notes (system actions)
+- GL context ES 2
+- GL surface released after 0 frames
+
+## Log (last 200 lines)
+```
+droid: start com.jirattemple.walk density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+V/UE: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+V/UE: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+V/UE: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+V/UE: [NetworkChangedManager] Network Blocked Status changed, Blocked: false
+V/UE: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@68e5eea7
+W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+D/UE: [GameActivity] Found ProjectName = JiratTemple
+D/UE: [GameActivity] Found AppType = 
+D/UE: [GameActivity] UI hiding set to true
+D/UE: [GameActivity] BuildConfiguration set to Shipping
+D/UE: [GameActivity] UseExternalFilesDir set to true
+D/UE: [GameActivity] SupportsVulkan set to true
+headless: GL context ES 2
+V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+headless: GL surface released after 0 frames
+D/UE: [GameActivity] Using APK commandline
+D/UE: [GameActivity] Parsing commandline: -project="../../../JiratTemple/JiratTemple.uproject"
+E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+D/PermissionHelper: checkPermission: android.permission.CHANGE_WIFI_MULTICAST_STATE has granted
+D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@68e5eea7
+D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+D/UE: [GameActivity] Target SDK is 36.  This may cause issues if permissions are denied by the user.
+droid-missing: android.net.LocalServerSocket.<init>
+droid-missing: android.net.LocalServerSocket.accept()
+droid-missing: android.net.LocalServerSocket.close()
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid-missing: android.view.WindowInsets.getRoundedCorner()
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+droid-gms: Play services API 1 (com.google.android.gms.games.internal.connect.service.START): not available on iPhone, the app's call fails cleanly
+droid: SurfaceView surface held 2000 ms for the app's threads
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+D/ProfileInstaller: Installing profile for com.jirattemple.walk
+```
+
