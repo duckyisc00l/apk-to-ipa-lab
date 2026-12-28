@@ -1,0 +1,38 @@
+[0.002s] Using G1
+[0.261s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 19M->10M(252M) 3.982ms
+[0.261s] Safepoint "G1CollectForAllocation", Time since last: 240292921 ns, Reaching safepoint: 4720 ns, Cleanup: 34361 ns, At safepoint: 4055047 ns, Total: 4094128 ns
+[0.494s] Safepoint "ICBufferFull", Time since last: 233072166 ns, Reaching safepoint: 4297 ns, Cleanup: 69146 ns, At safepoint: 2592 ns, Total: 76035 ns
+[0.503s] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 21M->12M(252M) 2.874ms
+[0.503s] Safepoint "G1CollectForAllocation", Time since last: 6415428 ns, Reaching safepoint: 3544 ns, Cleanup: 9352 ns, At safepoint: 2923947 ns, Total: 2936843 ns
+[1.369s] Safepoint "ICBufferFull", Time since last: 865627663 ns, Reaching safepoint: 3968 ns, Cleanup: 70923 ns, At safepoint: 3032 ns, Total: 77923 ns
+[2.369s] Safepoint "Cleanup", Time since last: 1000107985 ns, Reaching safepoint: 6528 ns, Cleanup: 24377 ns, At safepoint: 3385 ns, Total: 34290 ns
+[3.369s] Safepoint "Cleanup", Time since last: 1000102801 ns, Reaching safepoint: 6456 ns, Cleanup: 25993 ns, At safepoint: 3320 ns, Total: 35769 ns
+[7.371s] Safepoint "Cleanup", Time since last: 4001252027 ns, Reaching safepoint: 6360 ns, Cleanup: 15761 ns, At safepoint: 2184 ns, Total: 24305 ns
+[10.371s] Safepoint "Cleanup", Time since last: 3000248569 ns, Reaching safepoint: 6304 ns, Cleanup: 23641 ns, At safepoint: 3057 ns, Total: 33002 ns
+[52.380s] Safepoint "Cleanup", Time since last: 42008863175 ns, Reaching safepoint: 5496 ns, Cleanup: 14657 ns, At safepoint: 2464 ns, Total: 22617 ns
+[65.905s] GC(2) Pause Young (Concurrent Start) (G1 Humongous Allocation) 134M->81M(252M) 12.485ms
+[65.905s] Safepoint "G1TryInitiateConcMark", Time since last: 13512617137 ns, Reaching safepoint: 31497 ns, Cleanup: 5673 ns, At safepoint: 12532538 ns, Total: 12569708 ns
+[65.908s] GC(3) Concurrent Undo Cycle
+[65.912s] GC(3) Concurrent Undo Cycle 3.994ms
+[66.906s] Safepoint "Cleanup", Time since last: 1000534783 ns, Reaching safepoint: 6249 ns, Cleanup: 14384 ns, At safepoint: 2480 ns, Total: 23113 ns
+[74.152s] GC(4) Pause Young (Concurrent Start) (G1 Humongous Allocation) 115M->104M(252M) 5.887ms
+[74.152s] Safepoint "G1TryInitiateConcMark", Time since last: 7240374342 ns, Reaching safepoint: 5225 ns, Cleanup: 4744 ns, At safepoint: 5943377 ns, Total: 5953346 ns
+[74.152s] GC(5) Concurrent Undo Cycle
+[74.156s] GC(5) Concurrent Undo Cycle 4.003ms
+[74.169s] GC(6) Pause Young (Concurrent Start) (G1 Humongous Allocation) 127M->103M(252M) 5.236ms
+[74.169s] Safepoint "G1TryInitiateConcMark", Time since last: 11545382 ns, Reaching safepoint: 3008 ns, Cleanup: 2912 ns, At safepoint: 5270472 ns, Total: 5276392 ns
+[74.169s] GC(7) Concurrent Undo Cycle
+[74.169s] GC(7) Concurrent Undo Cycle 0.107ms
+[74.347s] GC(8) Pause Young (Concurrent Start) (G1 Humongous Allocation) 115M->104M(252M) 4.009ms
+[74.347s] GC(9) Concurrent Undo Cycle
+[74.347s] GC(9) Concurrent Undo Cycle 0.125ms
+[74.347s] Safepoint "G1TryInitiateConcMark", Time since last: 174054863 ns, Reaching safepoint: 5136 ns, Cleanup: 4928 ns, At safepoint: 4195119 ns, Total: 4205183 ns
+[74.353s] GC(10) Pause Young (Concurrent Start) (G1 Humongous Allocation) 115M->114M(252M) 4.550ms
+[74.353s] GC(11) Concurrent Mark Cycle
+[74.354s] Safepoint "G1TryInitiateConcMark", Time since last: 1118155 ns, Reaching safepoint: 2272 ns, Cleanup: 1920 ns, At safepoint: 5753450 ns, Total: 5757642 ns
+[74.380s] GC(11) Pause Remark 137M->68M(237M) 6.082ms
+[74.380s] Safepoint "G1PauseRemark", Time since last: 19718723 ns, Reaching safepoint: 72275 ns, Cleanup: 2264 ns, At safepoint: 6108904 ns, Total: 6183443 ns
+[74.391s] GC(11) Pause Cleanup 68M->68M(237M) 0.052ms
+[74.391s] Safepoint "G1PauseCleanup", Time since last: 7263555 ns, Reaching safepoint: 3461211 ns, Cleanup: 2385 ns, At safepoint: 73946 ns, Total: 3537542 ns
+[74.394s] GC(11) Concurrent Mark Cycle 41.748ms
+[76.054s] Safepoint "Cleanup", Time since last: 1662990713 ns, Reaching safepoint: 2512 ns, Cleanup: 6552 ns, At safepoint: 1792 ns, Total: 10856 ns
