@@ -1,0 +1,162 @@
+2026-12-28 15:31:58.598 fLobsters[11012:39777] perf: probe on
+2026-12-28 15:31:58.794 fLobsters[11012:40428] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 15:31:58.795 fLobsters[11012:40428] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 15:31:58.816 fLobsters[11012:39777] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-28 15:31:59.036 fLobsters[11012:40428] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@9f03540)
+2026-12-28 15:31:59.037 fLobsters[11012:40428] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@9f03120)
+2026-12-28 15:31:59.114 fLobsters[11012:40428] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 15:31:59.115 fLobsters[11012:40428] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 15:31:59.150 fLobsters[11012:39777] droid: data in this app's own folder
+2026-12-28 15:31:59.181 fLobsters[11012:39777] droid: start com.nikhiljha.lobstersapp density 3.0 screen 1206x2334
+2026-12-28 15:31:59.187 fLobsters[11012:39777] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 15:31:59.199 fLobsters[11012:39777] droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Couldn't load flutter from loader java.lang.PathClassLoader[/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/3DCB9442-9826-4790-BBB5-07063ACECFDF/fLobsters.app/lib/classes0.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/3DCB9442-9826-4790-BBB5-07063ACECFDF/fLobsters.app/lib/app.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/3DCB9442-9826-4790-BBB5-07063ACECFDF/fLobsters.app/lib/robovm-objc.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/3DCB9442-9826-4790-BBB5-07063ACECFDF/fLobsters.app/lib/robovm-cocoatouch.jar]: findLibrary returned null
+	at java.lang.Runtime.loadLibrary(Runtime.java:396)
+	at java.lang.System.loadLibrary(System.java:708)
+	at lab.natives.Natives.loadLibrary(Natives.java:37)
+	at io.flutter.view.FlutterMain.startInitialization(Unknown Source)
+	at io.flutter.view.FlutterMain.startInitialization(Unknown Source)
+	at io.flutter.app.FlutterApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:137)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.boot(Droid.java:137)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.ios.Controller.layout(Controller.java:142)
+	at lab.droid.ios.Controller.viewSafeAreaInsetsDidChange(Controller.java:37)
+	at lab.droid.ios.Controller.$cb$viewSafeAreaInsetsDidChange(Controller.java)
+	at org.robovm.objc.$M.void_objc_msgSend(Native Method)
+	at org.robovm.objc.$M.void_objc_msgSend_instance($M.java:235)
+	at org.robovm.apple.uikit.UIWindow.makeKeyAndVisible(UIWindow.java)
+	at lab.droid.ios.Main.didFinishLaunching(Main.java)
+	at lab.droid.ios.Main.$cb$application$didFinishLaunchingWithOptions$(Main.java)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java)
+2026-12-28 15:31:59.204 fLobsters[11012:39777] droid-check: Locale methods: toLanguageTag | of 20 | toLanguageTag() = en-US
+2026-12-28 15:31:59.204 fLobsters[11012:39777] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 15:31:59.250 fLobsters[11012:39777] perf: first text measure on the main thread 0 ms
+2026-12-28 15:31:59.269 fLobsters[11012:40428] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 15:31:59.609 fLobsters[11012:39777] perf: slow draw 359 ms in android.widget.TextView#ffffffff 0x0
+2026-12-28 15:31:59.720 fLobsters[11012:39777] health: phone check on (take a screenshot to see the report)
+2026-12-28 15:31:59.738 fLobsters[11012:39777] droid-crash: start com.example.lobstersapp.MainActivity: java.lang.UnsatisfiedLinkError: io.flutter.view.FlutterMain.nativeInit(Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	at io.flutter.view.FlutterMain.nativeInit(Native Method)
+	at io.flutter.view.FlutterMain.ensureInitializationComplete(Unknown Source)
+	at io.flutter.app.FlutterActivityDelegate.onCreate(Unknown Source)
+	at io.flutter.app.FlutterActivity.onCreate(Unknown Source)
+	at com.example.lobstersapp.MainActivity.onCreate(Unknown Source)
+	at android.app.Activity.performCreate(Activity.java:102)
+	at lab.droid.Droid$11.run(Droid.java:221)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.create(Droid.java:210)
+	at lab.droid.Droid$10.run(Droid.java:204)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:137)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:37)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:11)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java)
+2026-12-28 15:31:59.752 fLobsters[11012:39777] frames: display link silent, using timers at 60 Hz
+2026-12-28 15:31:59.768 fLobsters[11012:40468] perf: warmed the main font in 249 ms (background, from main())
+2026-12-28 15:32:00.067 fLobsters[11012:39777] droid: resume com.example.lobstersapp.MainActivity
+2026-12-28 15:32:00.070 fLobsters[11012:39777] perf: first frame 8797 ms after launch, 1472 ms after main()
+2026-12-28 15:32:00.070 fLobsters[11012:39777] perf: stall 400 ms = app code (taps, posts) 32 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 13 ms), drawing 380 ms (7 views), other 0 ms
+2026-12-28 15:32:00.228 fLobsters[11012:39777] droid: window focus -> android.app.Activity$1
+2026-12-28 15:32:00.671 fLobsters[11012:39777] perf: 11 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 400.4 ms, runtime work 191 us avg, 1622 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 400.4 ms, work max 1622 us
+2026-12-28 15:32:02.260 fLobsters[11012:39777] perf: text input warmed in 43 ms
+2026-12-28 15:32:03.487 fLobsters[11012:40468] perf: warmed fallback fonts in 716 ms (background), each ms: 116 118 16 8 5 17 0 1 1 18 4 2 7 7 1 0 0 0
+2026-12-28 15:32:19.216 fLobsters[11012:40546] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:2092)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:19.216 fLobsters[11012:40546] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:2)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:19.216 fLobsters[11012:40546] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:213)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:19.217 fLobsters[11012:40546] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java)
+2026-12-28 15:32:19.217 fLobsters[11012:40546] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:84975174)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:19.217 fLobsters[11012:40546] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:19.218 fLobsters[11012:40546] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:29.218 fLobsters[11012:39777] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-28 15:32:49.241 fLobsters[11012:40546] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:2092)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:49.241 fLobsters[11012:40546] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:2)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:49.242 fLobsters[11012:40546] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:213)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:49.243 fLobsters[11012:40546] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java)
+2026-12-28 15:32:49.243 fLobsters[11012:40546] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:84975174)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:49.243 fLobsters[11012:40546] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:21732)
+2026-12-28 15:32:49.243 fLobsters[11012:40546] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java:21732)
