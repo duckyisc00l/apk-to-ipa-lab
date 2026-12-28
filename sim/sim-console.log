@@ -1,0 +1,654 @@
+2026-12-28 19:21:46.703 rLibreStatus[27316:81376] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 19:21:46.789 rLibreStatus[27316:81489] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@10c602d0)
+2026-12-28 19:21:46.790 rLibreStatus[27316:81489] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@10c6aea0)
+2026-12-28 19:21:46.999 rLibreStatus[27316:81489] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 19:21:47.059 rLibreStatus[27316:81489] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 19:21:47.254 rLibreStatus[27316:81376] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-28 19:21:47.261 rLibreStatus[27316:81489] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+lx: the app loads its libraries through SoLoader: each JNI_OnLoad (7) runs when the app loads that library
+lx: 11 translated libraries started
+lx: libc++_shared.so code at 0x106f38000, data at 0x108fa8000
+lx: libfbjni.so code at 0x107070000, data at 0x108fc0000
+lx: libjsi.so code at 0x10709c000, data at 0x108fc8000
+lx: libreactnative.so code at 0x107100000, data at 0x108fe0000
+lx: libreact_codegen_safeareacontext.so code at 0x1076e4000, data at 0x10902c000
+lx: libappmodules.so code at 0x10770c000, data at 0x109034000
+lx: libhermesvm.so code at 0x10774c000, data at 0x10903c000
+lx: libhermestooling.so code at 0x107970000, data at 0x109050000
+lx: libimagepipeline.so code at 0x107994000, data at 0x109058000
+lx: libnative-filters.so code at 0x107998000, data at 0x109060000
+lx: libnative-imagetranscoder.so code at 0x1079a0000, data at 0x109068000
+2026-12-28 19:21:47.429 rLibreStatus[27316:81376] droid: data in this app's own folder
+2026-12-28 19:21:47.453 rLibreStatus[27316:81376] droid: start com.vaishnavmandlik.librestatus density 3.0 screen 1206x2334
+2026-12-28 19:21:47.467 rLibreStatus[27316:81376] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 19:21:47.471 rLibreStatus[27316:81376] W/SoLoader: Initializing SoLoader: 0
+2026-12-28 19:21:47.471 rLibreStatus[27316:81376] W/SoLoader: Recording new base apk path: /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/26A7126B-EDC5-42D0-A653-97A7040A67BC/rLibreStatus.app/droid/base.apk
+Previously recorded 0 base apk paths.
+2026-12-28 19:21:47.472 rLibreStatus[27316:81376] I/SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+2026-12-28 19:21:47.472 rLibreStatus[27316:81376] I/SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+2026-12-28 19:21:47.472 rLibreStatus[27316:81376] I/SoLoader: Preparing SO source: DirectApkSoSource[root = [/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/26A7126B-EDC5-42D0-A653-97A7040A67BC/rLibreStatus.app/droid/base.apk!/lib/arm64-v8a]]
+2026-12-28 19:21:47.475 rLibreStatus[27316:81376] I/SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/26A7126B-EDC5-42D0-A653-97A7040A67BC/rLibreStatus.app/droid flags = 0]]
+2026-12-28 19:21:47.475 rLibreStatus[27316:81376] I/SoLoader: init finish: 4 SO sources prepared
+2026-12-28 19:21:47.476 rLibreStatus[27316:81376] W/SoLoader: SoLoader initialized: 8
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 12 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x1073cc364
+
+D/jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x1074a55dc
+
+D/jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x1074ba118
+
+D/jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x1074ea13c
+
+D/jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x107580060
+
+D/jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x107596920
+
+D/jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x10759d250
+
+D/jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x1075b9f34
+
+D/jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x107652c20
+
+D/jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x10765a118
+
+D/jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x1076616dc
+
+D/jni_lib_merge: About to register 11 actual methods.
+
+lx: JNI_OnLoad libreactnative.so -> 0x10006
+I/lx-jni: native first called: libreact_featureflagsjni_so()I
+I/lx-jni: native first called: override(Ljava/lang/Object;)V
+I/lx-jni: native first called: libreact_newarchdefaults_so()I
+I/lx-jni: native first called: libturbomodulejsijni_so()I
+lx: JNI_OnLoad libappmodules.so -> 0x10006
+2026-12-28 19:21:47.486 rLibreStatus[27316:81376] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 19:21:47.488 rLibreStatus[27316:81376] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 19:21:47.641 rLibreStatus[27316:81376] health: phone check on (take a screenshot to see the report)
+2026-12-28 19:21:47.643 rLibreStatus[27316:81376] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+I/lx-jni: native first called: enableBridgelessArchitecture()Z
+I/lx-jni: native first called: librninstance_so()I
+I/lx-jni: native (Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/modules/core/JavaTimerManager;Lcom/facebook/react/runtime/JSTimerExecutor;Lcom/faceboo: 3 stack arguments moved into 8-byte slots
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 4 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libhermes_executor_so.  onload_func: 0x107987560
+
+D/jni_lib_merge: Preparing to register libhermesinstancejni_so.  onload_func: 0x10798eb5c
+
+D/jni_lib_merge: Preparing to register libjsijniprofiler_so.  onload_func: 0x10798f348
+
+D/jni_lib_merge: About to register 3 actual methods.
+
+lx: JNI_OnLoad libhermestooling.so -> 0x10006
+I/lx-jni: native first called: libhermesinstancejni_so()I
+I/lx-jni: native first called: initHybrid(Z)Lcom/facebook/jni/HybridData;
+lx: JNI_OnLoad libfbjni.so -> 0x10006
+I/lx-jni: native first called: libfabricjni_so()I
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: register(Lcom/facebook/react/fabric/ComponentFactory;)V
+I/lx-jni: native first called: enableFabricRenderer()Z
+I/lx-jni: native first called: initHybrid(ILjava/lang/String;)V
+I/lx-jni: native first called: setProps(Lcom/facebook/react/bridge/NativeMap;)V
+I/lx-jni: native first called: enableFontScaleChangesUpdatingLayout()Z
+I/lx-jni: native first called: setLayoutConstraintsNative(FFFFFFZZFF)V
+I/lx-jni: native first called: _getSurfaceId()I
+2026-12-28 19:21:47.663 rLibreStatus[27316:81376] W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Schedule
+2026-12-28 19:21:47.663 rLibreStatus[27316:81376] W/unknown:BridgelessReact: ReactHost{0}.attachSurface(surfaceId = 0)
+2026-12-28 19:21:47.686 rLibreStatus[27316:81376] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-28 19:21:47.689 rLibreStatus[27316:81376] droid: resume com.vaishnavmandlik.librestatus.MainActivity
+2026-12-28 19:21:47.689 rLibreStatus[27316:81376] W/unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+2026-12-28 19:21:47.692 rLibreStatus[27316:81376] perf: flat views 3, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 19:21:47.709 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask()
+2026-12-28 19:21:47.715 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Start
+2026-12-28 19:21:47.767 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.getJSBundleLoader()
+2026-12-28 19:21:47.771 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactContext(): Creating BridgelessReactContext
+I/lx-jni: native first called: useFabricInterop()Z
+2026-12-28 19:21:47.772 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating ReactInstance
+I/lx-jni: native first called: libreact_devsupportjni_so()I
+I/lx-jni: native first called: getFuseboxEnabled()Z
+2026-12-28 19:21:47.771 rLibreStatus[27316:81502] perf: warmed the main font in 202 ms (background, from main())
+I/lx-jni: native first called: createJSTimerExecutor()Lcom/facebook/react/runtime/JSTimerExecutor;
+I/lx-jni: native first called: getIsProfilingBuild()Z
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/modules/core/JavaTimerManager;Lcom/facebook/react/runtime/JSTimerExecutor;Lcom/facebook/react/interfaces/exceptionmana
+I/lx-jni: native first called: run()V
+I/lx-jni: native first called: getJavaScriptContext()J
+I/lx-jni: native first called: initHybrid(Ljava/util/List;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: useTurboModuleInterop()Z
+I/lx-jni: native first called: cxxNativeAnimatedEnabled()Z
+I/lx-jni: native first called: getUnbufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getJSCallInvokerHolder()Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;
+I/lx-jni: native first called: getNativeMethodCallInvokerHolder()Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;Lcom/facebook/react/internal/turbomodule/core/TurboModuleManagerDelegate;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: installJSIBindings(Z)V
+I/lx-jni: native first called: libuimanagerjni_so()I
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Ljava/lang/Object;)V
+I/lx-jni: native first called: useNativeViewConfigsInBridgelessMode()Z
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$DefaultEventTypesProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsForViewManagerProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsProvider;
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: getBufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getRuntimeScheduler()Lcom/facebook/react/bridge/RuntimeScheduler;
+I/lx-jni: native first called: installFabricUIManager(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/bridge/RuntimeScheduler;Lcom/facebook/react/fabric/FabricUIManager;Lcom/facebook/react/fabric/events/EventBeatManager;Lcom/facebook/react/fabric/ComponentFactory;)V
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1228 19:21:47.841187 1807790080 DefaultComponentsRegistry.cpp:42] Codegen component descriptors were not configured from JNI_OnLoad
+I/lx-jni: native first called: setPixelDensity(F)V
+I/lx-jni: native first called: enableFabricLogs()Z
+2026-12-28 19:21:47.976 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Loading JS Bundle
+I/lx-jni: native first called: loadJSBundleFromAssets(Landroid/content/res/AssetManager;Ljava/lang/String;)V
+2026-12-28 19:21:47.977 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Calling DevSupportManagerBase.onNewReactContextCreated(reactContext)
+2026-12-28 19:21:47.978 rLibreStatus[27316:81518] W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Execute
+I/lx-jni: native first called: _isRunning()Z
+I/lx-jni: native first called: _getModuleName()Ljava/lang/String;
+I/lx-jni: native first called: startSurfaceWithSurfaceHandler(ILcom/facebook/react/fabric/SurfaceHandlerBinding;Z)V
+I/lx-jni: native first called: libreactnativejni_common_so()I
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: putInt(Ljava/lang/String;I)V
+I/lx-jni: native first called: putDouble(Ljava/lang/String;D)V
+I/lx-jni: native first called: putNativeMap(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: mergeNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: importKeys()[Ljava/lang/String;
+I/lx-jni: native first called: importValues()[Ljava/lang/Object;
+I/lx-jni: native first called: importTypes()[Ljava/lang/Object;
+I/lx-jni: native first called: putBoolean(Ljava/lang/String;Z)V
+I/lx-jni: native first called: putString(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: deleteNative(J)V
+I/lx-jni: native first called: nativeLogMarker(Ljava/lang/String;J)V
+I/ReactNativeJS: Running "librestatus"
+I/lx-jni: native first called: enableViewRecyclingForView()Z
+I/lx-jni: native first called: enableViewRecycling()Z
+2026-12-28 19:21:48.043 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.BV.LinearGradient.LinearGradientManager
+2026-12-28 19:21:48.077 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.V_
+2026-12-28 19:21:48.085 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.brentvatne.exoplayer.ReactExoplayerViewManager
+2026-12-28 19:21:48.085 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+2026-12-28 19:21:48.086 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.p
+2026-12-28 19:21:48.086 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: pushString(Ljava/lang/String;)V
+I/lx-jni: native first called: putNativeArray(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeArray;)V
+2026-12-28 19:21:48.088 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+2026-12-28 19:21:48.089 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+2026-12-28 19:21:48.090 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.F_
+I/lx-jni: native first called: enableViewRecyclingForScrollView()Z
+2026-12-28 19:21:48.100 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+2026-12-28 19:21:48.101 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+2026-12-28 19:21:48.101 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.a
+2026-12-28 19:21:48.102 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+2026-12-28 19:21:48.108 rLibreStatus[27316:81376] perf: first frame 5622 ms after launch, 1406 ms after main()
+2026-12-28 19:21:48.108 rLibreStatus[27316:81376] perf: startup (ms after main): app delegate 207, didFinishLaunching 554, native libraries 578, droid start 751, Application made 752, providers 762, Application.onCreate 783, window 802, MainActivity resumed 987, MainActivity.onCreate 987, first frame 1406
+2026-12-28 19:21:48.108 rLibreStatus[27316:81376] perf: stall 486 ms = app code (taps, posts) 50 ms (inflating 3 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 109 ms (8 views), other 325 ms
+2026-12-28 19:21:48.109 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.d
+2026-12-28 19:21:48.110 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+2026-12-28 19:21:48.119 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactVirtualTextViewManager
+2026-12-28 19:21:48.120 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.t
+I/lx-jni: native first called: enablePreparedTextLayout()Z
+I/lx-jni: native first called: enableViewRecyclingForText()Z
+2026-12-28 19:21:48.121 rLibreStatus[27316:81376] frames: display link silent, using timers at 60 Hz
+2026-12-28 19:21:48.121 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+2026-12-28 19:21:48.121 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.k
+2026-12-28 19:21:48.123 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+2026-12-28 19:21:48.127 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.ReactSafeAreaViewManager
+2026-12-28 19:21:48.130 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactRawTextManager
+2026-12-28 19:21:48.130 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.f
+2026-12-28 19:21:48.130 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+2026-12-28 19:21:48.131 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+2026-12-28 19:21:48.135 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.b
+2026-12-28 19:21:48.136 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+2026-12-28 19:21:48.138 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+2026-12-28 19:21:48.140 rLibreStatus[27316:81376] W/unknown:BridgelessReact: ReactContext.onHostResume()
+I/lx-jni: native first called: useOptimizedEventBatchingOnAndroid()Z
+2026-12-28 19:21:48.140 rLibreStatus[27316:81376] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Executing ReactInstanceEventListeners
+2026-12-28 19:21:48.141 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+2026-12-28 19:21:48.142 rLibreStatus[27316:81525] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+2026-12-28 19:21:48.148 rLibreStatus[27316:81525] V/AsyncStorageExpoMigration: No scoped database found
+2026-12-28 19:21:48.170 rLibreStatus[27316:81376] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+I/lx-jni: native first called: drainPreallocateViewsQueue()V
+2026-12-28 19:21:48.176 rLibreStatus[27316:81376] droid-missing: android.view.View.setRenderEffect()
+I/lx-jni: native first called: tick()V
+I/lx-jni: native first called: dispatchUniqueEvent(Ljava/lang/String;Lcom/facebook/react/bridge/NativeMap;)V
+objc[27316]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UhTutv/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x114e2c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UhTutv/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x114ea8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+I/lx-jni: native first called: reportMount(I)V
+I/lx-jni: native first called: putNull(Ljava/lang/String;)V
+I/lx-jni: native first called: enableNewBackgroundAndBorderDrawables()Z
+I/lx-jni: native first called: useNativeTransformHelperAndroid()Z
+I/lx-jni: native first called: nativeProcessTransform(Lcom/facebook/react/bridge/NativeArray;[DFFLcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: enableAndroidTextMeasurementOptimizations()Z
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: importArray()[Ljava/lang/Object;
+I/lx-jni: native first called: pushNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: callFunctionOnModule(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: nativeInvoke(Lcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: updateStateImpl(Lcom/facebook/react/bridge/NativeMap;)V
+I/lx-jni: native first called: getStateMapBufferDataImpl()Lcom/facebook/react/common/mapbuffer/ReadableMapBuffer;
+2026-12-28 19:21:48.247 rLibreStatus[27316:81376] droid-missing: android.widget.TextView.getJustificationMode()
+I/lx-jni: native first called: pushNull()V
+I/lx-jni: native first called: pushNativeArray(Lcom/facebook/react/bridge/ReadableNativeArray;)V
+2026-12-28 19:21:48.266 rLibreStatus[27316:81536] perf: media query file 0 rows in 24 ms
+2026-12-28 19:21:48.270 rLibreStatus[27316:81537] perf: media query file 0 rows in 0 ms
+2026-12-28 19:21:48.275 rLibreStatus[27316:81539] perf: media query file 0 rows in 1 ms
+2026-12-28 19:21:48.276 rLibreStatus[27316:81376] perf: first text measure on the main thread 28 ms
+2026-12-28 19:21:48.278 rLibreStatus[27316:81540] perf: media query file 0 rows in 1 ms
+2026-12-28 19:21:48.297 rLibreStatus[27316:81376] perf: stall 56 ms = app code (taps, posts) 41 ms (inflating 0 ms, 0 layouts), frame pass 41 ms (measure+layout 0 ms), drawing 5 ms (25 views), other 0 ms
+2026-12-28 19:21:48.497 rLibreStatus[27316:81376] perf: stall 87 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 87 ms
+2026-12-28 19:21:48.626 rLibreStatus[27316:81376] perf: 22 frames, main thread stalls 5 over 16.7 ms, 4 over 50 ms, longest 486.1 ms, runtime work 2931 us avg, 41694 us max | so far 1 s drawing, 5 stalls, 4 over 50 ms, longest 486.1 ms, work max 41694 us
+I/ReactNativeJS: '📂 Gallery files found:', 0
+I/ReactNativeJS: '💾 Saving IDs to storage:', 0
+I/ReactNativeJS: '📂 Gallery files found:', 0
+I/ReactNativeJS: '💾 Saving IDs to storage:', 0
+2026-12-28 19:21:48.701 rLibreStatus[27316:81376] perf: flat views 13, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 3, used directly 0
+I/lx-jni: native first called: importTypeArray()[Ljava/lang/Object;
+I/ReactNativeJS: '🔄 Synced saved IDs:', 0
+I/ReactNativeJS: '🔄 Synced saved IDs:', 0
+2026-12-28 19:21:49.070 rLibreStatus[27316:81376] perf: stall 291 ms = app code (taps, posts) 6 ms (inflating 0 ms, 0 layouts), frame pass 6 ms (measure+layout 0 ms), drawing 2 ms (36 views), other 275 ms
+2026-12-28 19:21:49.194 rLibreStatus[27316:81376] perf: stall 124 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 123 ms
+2026-12-28 19:21:49.343 rLibreStatus[27316:81376] droid: window focus -> android.app.Activity$1 (held 1654 ms for its threads)
+I/lx-jni: native first called: pushBoolean(Z)V
+2026-12-28 19:21:49.628 rLibreStatus[27316:81376] perf: 32 frames, main thread stalls 6 over 16.7 ms, 2 over 50 ms, longest 291.3 ms, runtime work 1077 us avg, 22428 us max | so far 2 s drawing, 11 stalls, 6 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:49.703 rLibreStatus[27316:81376] perf: flat views 38, turned real: children 3, touches 0, fade or turn 0, moving 0, overlap 23, used directly 0
+2026-12-28 19:21:49.989 rLibreStatus[27316:81376] ax: check ok, 9 views hold painted text, 20 elements
+2026-12-28 19:21:50.631 rLibreStatus[27316:81376] perf: 55 frames, main thread stalls 5 over 16.7 ms, 0 over 50 ms, longest 42.8 ms, runtime work 111 us avg, 384 us max | so far 3 s drawing, 16 stalls, 6 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:50.869 rLibreStatus[27316:81519] perf: warmed 41 view classes in 8 ms (background)
+2026-12-28 19:21:51.512 rLibreStatus[27316:81502] perf: warmed fallback fonts in 734 ms (background), each ms: 86 81 29 9 8 44 0 53 3 11 0 0 5 1 2 0 0 0
+2026-12-28 19:21:51.631 rLibreStatus[27316:81376] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.5 ms, runtime work 111 us avg, 549 us max | so far 4 s drawing, 17 stalls, 6 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:52.655 rLibreStatus[27316:81376] perf: text input warmed in 133 ms
+2026-12-28 19:21:52.657 rLibreStatus[27316:81376] perf: stall 137 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 137 ms
+2026-12-28 19:21:52.657 rLibreStatus[27316:81376] perf: 53 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 137.7 ms, runtime work 111 us avg, 475 us max | so far 5 s drawing, 18 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:52.939 rLibreStatus[27316:82017] D/ProfileInstaller: Installing profile for com.vaishnavmandlik.librestatus
+2026-12-28 19:21:53.659 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.0 ms, runtime work 83 us avg, 146 us max | so far 6 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:54.663 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 85 us avg, 242 us max | so far 7 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:55.664 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 78 us avg, 157 us max | so far 8 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:56.667 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.1 ms, runtime work 80 us avg, 173 us max | so far 9 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:57.672 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 69 us avg, 119 us max | so far 10 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+lx: a condition wait has lasted 10 s; thread 0x16cde7000 calls:
+lx:   at 0x104d39dc8 (not translated code: lxs_pthread_cond_wait+0x1f4 in rLibreStatus)
+lx:   at libc++_shared.so+0xdf3bc
+lx:   at libhermesvm.so+0x1626ac
+lx:   at 0x10ea76680 (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10ea71a88 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xdf3bc
+lx:   stack libhermesvm.so+0x1626ac
+2026-12-28 19:21:58.674 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 87 us avg, 646 us max | so far 11 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:21:59.676 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.6 ms, runtime work 84 us avg, 546 us max | so far 12 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:00.679 rLibreStatus[27316:81376] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 87 us avg, 311 us max | so far 13 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:01.684 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 80 us avg, 249 us max | so far 14 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:01.704 rLibreStatus[27316:81376] perf: startup at 15 s (ms after main): app delegate 207, didFinishLaunching 554, native libraries 578, droid start 751, Application made 752, providers 762, Application.onCreate 783, window 802, MainActivity resumed 987, MainActivity.onCreate 987, text input warmed 5953
+2026-12-28 19:22:02.688 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 101 us avg, 926 us max | so far 15 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:03.691 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 87 us avg, 284 us max | so far 16 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:04.693 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 79 us avg, 151 us max | so far 17 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:05.697 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 85 us avg, 176 us max | so far 18 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:06.701 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 80 us avg, 145 us max | so far 19 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:07.503 rLibreStatus[27316:81514] droid-thread: HybridData DestructorThread WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at com.facebook.jni.DestructorThread$1.run(Unknown Source)
+2026-12-28 19:22:07.504 rLibreStatus[27316:81514] droid-thread: pool-2-thread-4 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.504 rLibreStatus[27316:81514] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.504 rLibreStatus[27316:81514] droid-thread: mqt_v_js WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.b.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.505 rLibreStatus[27316:81514] droid-thread: pool-2-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.511 rLibreStatus[27316:81514] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.511 rLibreStatus[27316:81514] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.512 rLibreStatus[27316:81514] droid-thread: pool-2-thread-6 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: pool-2-thread-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: pool-2-thread-3 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: mqt_v_native WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.b.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: pool-1-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.513 rLibreStatus[27316:81514] droid-thread: pool-2-thread-5 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:07.702 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 76 us avg, 136 us max | so far 20 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:08.703 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 76 us avg, 172 us max | so far 21 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:09.706 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 71 us avg, 131 us max | so far 22 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:10.710 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 68 us avg, 152 us max | so far 23 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:11.711 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 90 us avg, 558 us max | so far 24 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:12.716 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 73 us avg, 134 us max | so far 25 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:13.722 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 88 us avg, 1177 us max | so far 26 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:14.725 rLibreStatus[27316:81376] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 80 us avg, 135 us max | so far 27 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:15.726 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 81 us avg, 156 us max | so far 28 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:16.728 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 96 us avg, 617 us max | so far 29 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:17.730 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 67 us avg, 109 us max | so far 30 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:18.734 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 70 us avg, 118 us max | so far 31 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:19.738 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 69 us avg, 115 us max | so far 32 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:20.740 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 78 us avg, 466 us max | so far 33 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:21.744 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 71 us avg, 146 us max | so far 34 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:22.749 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 69 us avg, 107 us max | so far 35 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:23.752 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 76 us avg, 237 us max | so far 36 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:24.754 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 69 us avg, 149 us max | so far 37 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:25.758 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 72 us avg, 140 us max | so far 38 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:26.760 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 72 us avg, 124 us max | so far 39 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:27.765 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 86 us avg, 991 us max | so far 40 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:28.769 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 71 us avg, 139 us max | so far 41 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:29.774 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 77 us avg, 145 us max | so far 42 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:30.777 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 73 us avg, 143 us max | so far 43 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:31.778 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 67 us avg, 116 us max | so far 44 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:32.780 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 63 us avg, 122 us max | so far 45 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:33.784 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 86 us avg, 1284 us max | so far 46 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:34.784 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.1 ms, runtime work 67 us avg, 128 us max | so far 47 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:35.788 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 62 us avg, 112 us max | so far 48 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:36.791 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 81 us avg, 307 us max | so far 49 s drawing, 19 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:37.393 rLibreStatus[27316:81376] ax: first ask from accessibility, 4 elements
+2026-12-28 19:22:37.532 rLibreStatus[27316:81514] droid-thread: HybridData DestructorThread WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at com.facebook.jni.DestructorThread$1.run(Unknown Source)
+2026-12-28 19:22:37.532 rLibreStatus[27316:81514] droid-thread: pool-2-thread-4 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.532 rLibreStatus[27316:81514] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: mqt_v_js WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.b.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: pool-2-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: pool-2-thread-6 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: pool-2-thread-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.533 rLibreStatus[27316:81514] droid-thread: pool-2-thread-3 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.534 rLibreStatus[27316:81514] droid-thread: mqt_v_native WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.b.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.534 rLibreStatus[27316:81514] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.534 rLibreStatus[27316:81514] droid-thread: pool-1-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.534 rLibreStatus[27316:81514] droid-thread: pool-2-thread-5 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:22:37.793 rLibreStatus[27316:81376] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.1 ms, runtime work 74 us avg, 147 us max | so far 50 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:38.795 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 76 us avg, 132 us max | so far 51 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:39.798 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 80 us avg, 289 us max | so far 52 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:40.802 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 73 us avg, 171 us max | so far 53 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:41.804 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 65 us avg, 99 us max | so far 54 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:42.808 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 65 us avg, 115 us max | so far 55 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:43.810 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 68 us avg, 126 us max | so far 56 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:44.811 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 67 us avg, 120 us max | so far 57 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:45.811 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 74 us avg, 188 us max | so far 58 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:46.814 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 78 us avg, 177 us max | so far 59 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:47.815 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 73 us avg, 107 us max | so far 60 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:48.817 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.8 ms, runtime work 90 us avg, 325 us max | so far 61 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:49.818 rLibreStatus[27316:81376] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 95 us avg, 285 us max | so far 62 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:50.822 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 77 us avg, 127 us max | so far 63 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:51.826 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 69 us avg, 94 us max | so far 64 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:52.829 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 75 us avg, 166 us max | so far 65 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:53.830 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 85 us avg, 195 us max | so far 66 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:54.832 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 95 us avg, 346 us max | so far 67 s drawing, 20 stalls, 7 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:55.718 rLibreStatus[27316:81376] perf: touch on com.facebook.react.views.view.i, which took it
+2026-12-28 19:22:55.729 rLibreStatus[27316:81376] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 4 ms (1 views), other 57 ms
+2026-12-28 19:22:55.850 rLibreStatus[27316:81376] perf: stall 120 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 120 ms
+2026-12-28 19:22:55.850 rLibreStatus[27316:81376] perf: 50 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 120.8 ms, runtime work 80 us avg, 228 us max | so far 68 s drawing, 22 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:56.850 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 86 us avg, 293 us max | so far 69 s drawing, 22 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:56.920 rLibreStatus[27316:81376] perf: tap to frame 28.5 ms (Allow Permission)
+2026-12-28 19:22:57.853 rLibreStatus[27316:81376] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 26.9 ms, runtime work 74 us avg, 178 us max | so far 70 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:58.855 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 67 us avg, 94 us max | so far 71 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:22:59.486 rLibreStatus[27316:81376] perf: touch on com.facebook.react.views.view.i, which took it
+2026-12-28 19:22:59.856 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 85 us avg, 273 us max | so far 72 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:00.243 rLibreStatus[27316:81376] perf: tap to frame 11.8 ms (Allow Permission)
+2026-12-28 19:23:00.861 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 93 us avg, 245 us max | so far 73 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:01.863 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 78 us avg, 157 us max | so far 74 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:02.867 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 70 us avg, 159 us max | so far 75 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:03.540 rLibreStatus[27316:81376] perf: touch on com.facebook.react.views.view.i, which took it
+2026-12-28 19:23:03.664 rLibreStatus[27316:81376] perf: tap to frame 12.3 ms (Internal)
+2026-12-28 19:23:03.868 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 79 us avg, 373 us max | so far 76 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:04.868 rLibreStatus[27316:81376] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.1 ms, runtime work 67 us avg, 147 us max | so far 77 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:05.874 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 69 us avg, 162 us max | so far 78 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:06.876 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 67 us avg, 129 us max | so far 79 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:07.882 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 72 us avg, 112 us max | so far 80 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:08.885 rLibreStatus[27316:81376] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 76 us avg, 144 us max | so far 81 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
+2026-12-28 19:23:09.888 rLibreStatus[27316:81376] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 73 us avg, 138 us max | so far 82 s drawing, 23 stalls, 9 over 50 ms, longest 486.1 ms, work max 41694 us
