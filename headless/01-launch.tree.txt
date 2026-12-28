@@ -1,0 +1,23 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,806 1002x677] bg=#ffffffff
+      view LinearLayout [0,0 1002x677]
+        view FrameLayout [0,0 1002x677]
+          view LinearLayout [0,0 1002x677]
+            label TextView [0,60 1002x107] "Something went wrong"
+            scroll ScrollView [0,167 1002x318]
+              label TextView [0,0 1002x318] "Check that Google Play is enabled on your device and that you're using an up-to-date version before opening the app. If the problem persists try reinstalling the app."
+            view LinearLayout [0,485 1002x168]
+              button Button [753,24 225x144] "CLOSE"
+
+# drawn (screen position and size)
+text 'Something went wrong' [156,862 625x60]
+text 'Check that Google Play is enab' [156,970 790x48]
+text 'your device and that you're us' [156,1026 759x48]
+text 'up-to-date version before open' [156,1082 793x48]
+text 'app. If the problem persists t' [156,1138 651x48]
+text 'reinstalling the app.' [156,1195 419x48]
+text 'CLOSE' [885,1359 129x42]
