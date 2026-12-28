@@ -1,0 +1,297 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 3 of the app's libraries in memory
+bench: 3 native libraries; 0 native methods bound by name, 0 without a Java side here
+lx-jni: method conicTo (FFFFF)V: not found
+lx-jni: Java exception seen by native code: java.lang.NoSuchMethodError: conicTo
+lx: JNI_OnLoad libflutter.so -> 0x10004
+lx: 3 translated libraries started
+lx: libapp.so code at 0xffcdacd20000, data at 0xffcdad5f0000
+lx: libflutter.so code at 0xffcd734f0000, data at 0xffcd73f68000
+lx: libsqlite3.so code at 0xffcdadc7b000, data at 0xffcdadded000
+bench: 1 libraries had a JNI_OnLoad
+droid: start dev.librenotes.app density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/lx-jni: native first called: nativeUpdateRefreshRate(F)V
+I/lx-jni: native first called: nativePrefetchDefaultFontManager()V
+I/lx-jni: native first called: nativeInit(Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JI)V
+lx: dlsym AHardwareBuffer_getId: not found
+lx: dlsym AHardwareBuffer_getId: not found
+lx: dlsym ASurfaceControl_createFromWindow: not found
+lx: dlsym ASurfaceControl_createFromWindow: not found
+lx: dlsym ASurfaceControl_release: not found
+lx: dlsym ASurfaceControl_release: not found
+lx: dlsym ASurfaceTransaction_apply: not found
+lx: dlsym ASurfaceTransaction_apply: not found
+lx: dlsym ASurfaceTransaction_create: not found
+lx: dlsym ASurfaceTransaction_create: not found
+lx: dlsym ASurfaceTransaction_delete: not found
+lx: dlsym ASurfaceTransaction_delete: not found
+lx: dlsym ASurfaceTransaction_reparent: not found
+lx: dlsym ASurfaceTransaction_reparent: not found
+lx: dlsym ASurfaceTransaction_setBuffer: not found
+lx: dlsym ASurfaceTransaction_setBuffer: not found
+lx: dlsym ASurfaceTransaction_setColor: not found
+lx: dlsym ASurfaceTransaction_setColor: not found
+lx: dlsym ASurfaceTransaction_setOnComplete: not found
+lx: dlsym ASurfaceTransaction_setOnComplete: not found
+lx: dlsym ASurfaceTransactionStats_getPreviousReleaseFenceFd: not found
+lx: dlsym ASurfaceTransactionStats_getPreviousReleaseFenceFd: not found
+lx: dlsym ASurfaceTransaction_fromJava: not found
+lx: dlsym ASurfaceTransaction_fromJava: not found
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+I/lx: ALooper: main thread loop runs on the iOS main queue
+I/lx-jni: native first called: nativeAttach(Lio/flutter/embedding/engine/FlutterJNI;)J
+lx: /proc/cpuinfo written for a 64-bit app
+W/lx: mmap: 8.0 GB of addresses in one piece, 8.0 GB in all: more than iPhones before the 12 give an app
+I/lx: mmap: 8.00 GB of addresses reserved in one piece (protection 0, flags 0x4022, near (nil)) by libflutter.so+0x965e44; 8.00 GB in all
+lx: eglGetProcAddress glDebugMessageControlKHR: not on iPhone
+lx: eglGetProcAddress glDebugMessageControl: not on iPhone
+lx: eglGetProcAddress glDiscardFramebufferEXT: not on iPhone
+lx: eglGetProcAddress glDiscardFramebuffer: not on iPhone
+lx: eglGetProcAddress glFramebufferTexture2DMultisampleEXT: not on iPhone
+lx: eglGetProcAddress glFramebufferTexture2DMultisample: not on iPhone
+lx: eglGetProcAddress glPushDebugGroupKHR: not on iPhone
+lx: eglGetProcAddress glPushDebugGroup: not on iPhone
+lx: eglGetProcAddress glPopDebugGroupKHR: not on iPhone
+lx: eglGetProcAddress glPopDebugGroup: not on iPhone
+lx: eglGetProcAddress glObjectLabelKHR: not on iPhone
+lx: eglGetProcAddress glObjectLabel: not on iPhone
+lx: eglGetProcAddress glRenderbufferStorageMultisampleEXT: not on iPhone
+lx: eglGetProcAddress glGenQueriesEXT: not on iPhone
+lx: eglGetProcAddress glDeleteQueriesEXT: not on iPhone
+lx: eglGetProcAddress glGetQueryObjectui64vEXT: not on iPhone
+lx: eglGetProcAddress glGetQueryObjectui64v: not on iPhone
+lx: eglGetProcAddress glBeginQueryEXT: not on iPhone
+lx: eglGetProcAddress glEndQueryEXT: not on iPhone
+lx: eglGetProcAddress glGetQueryObjectuivEXT: not on iPhone
+I/flutter: [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(94)] Using the Impeller rendering backend (OpenGLES).
+
+I/lx-jni: native first called: nativeDispatchPlatformMessage(JLjava/lang/String;Ljava/nio/ByteBuffer;II)V
+I/lx-jni: native first called: nativeUpdateDisplayMetrics(J)V
+I/lx-jni: native first called: nativeRunBundleAndSnapshotFromLibrary(JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/res/AssetManager;Ljava/util/List;J)V
+droid-missing: system service textservices
+W/AccessibilityBridge: can't invoke AccessibilityNodeInfo#getSourceNodeId with reflection
+W/AccessibilityBridge: can't invoke AccessibiiltyRecord#getSourceNodeId with reflection
+W/AccessibilityBridge: can't access childNodeIdsField with reflection
+I/lx-jni: native first called: nativeSetSemanticsEnabled(JZ)V
+I/lx-jni: native first called: nativeSetAccessibilityFeatures(JI)V
+I/lx-jni: native first called: nativeGetIsSoftwareRenderingEnabled()Z
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+I/lx-jni: native first called: nativeSetViewportMetrics(JFIIIIIIIIIIIIIII[I[I[I)V
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeInvokePlatformMessageResponseCallback(JILjava/nio/ByteBuffer;I)V
+I/lx-jni: native first called: nativeCleanupMessageData(J)V
+I/lx-jni: native first called: nativeInvokePlatformMessageEmptyResponseCallback(JI)V
+E/SecureStorageAndroid: StorageCipher initialization failed
+java.security.NoSuchProviderException: No such provider: AndroidKeyStoreBCWorkaround
+	at java.base/javax.crypto.Cipher.getInstance(Cipher.java:647)
+	at E.a.l(Unknown Source)
+	at B.h.<init>(Unknown Source)
+	at G.m.a(Unknown Source)
+	at U.a.f(Unknown Source)
+	at U.a.c(Unknown Source)
+	at U.f.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at android.os.HandlerThread.run(HandlerThread.java:14)
+
+E/SecureStorageAndroid: StorageCipher initialization failed
+java.security.NoSuchProviderException: No such provider: AndroidKeyStoreBCWorkaround
+	at java.base/javax.crypto.Cipher.getInstance(Cipher.java:647)
+	at E.a.l(Unknown Source)
+	at B.h.<init>(Unknown Source)
+	at G.m.a(Unknown Source)
+	at U.a.f(Unknown Source)
+	at U.a.c(Unknown Source)
+	at U.a.i(Unknown Source)
+	at U.f.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at android.os.HandlerThread.run(HandlerThread.java:14)
+
+droid: SurfaceView surface held 1979 ms for the app's threads
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeSurfaceCreated(JLandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1170x2289
+I/lx-jni: native first called: nativeSurfaceChanged(JII)V
+droid: SurfaceView surface held 381 ms for the app's threads
+bench: first frame, 1170x2289
+D/ProfileInstaller: Installing profile for dev.librenotes.app
+lx: a condition wait has lasted 10 s (thread 3976 "io.worker.1")
+lx:   from libflutter.so+0x4bc378
+lx:   from libflutter.so+0x4cb08c
+lx:   from libflutter.so+0x4ccca4
+lx:   from libflutter.so+0x4ccbb4
+lx: no new frame since the last screenshot (1 so far); the threads inside the app's libraries:
+lx: thread 3974 "1.raster" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x4d2f78
+lx:   from libflutter.so+0x499be4
+lx:   from libflutter.so+0x499d2c
+lx:   from libflutter.so+0x4d3088
+lx:   from libflutter.so+0x4d1234
+lx:   from libflutter.so+0x4d106c
+lx: thread 3975 "1.io" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x4d2f78
+lx:   from libflutter.so+0x499be4
+lx:   from libflutter.so+0xa671f0 (__start___lcxx_override+0x4)
+lx:   from libflutter.so+0x499d2c
+lx:   from libflutter.so+0x4ced14
+lx:   from libflutter.so+0x4d3088
+lx:   from libflutter.so+0x4d1234
+lx:   from libflutter.so+0x4d106c
+lx: thread 3976 "io.worker.1" is at ? in libc.so.6
+lx:   from libflutter.so+0x4bc378
+lx:   from libflutter.so+0x4cb08c
+lx:   from libflutter.so+0x4ccca4
+lx:   from libflutter.so+0x4ccbb4
+lx: thread 3977 "io.worker.2" is at ? in libc.so.6
+lx:   from libflutter.so+0x4bc378
+lx:   from libflutter.so+0x4cb08c
+lx:   from libflutter.so+0x4ccca4
+lx:   from libflutter.so+0x4ccbb4
+lx: thread 3978 "dart:io EventHa" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x85e3e4
+lx:   from libflutter.so+0x85e2c4
+lx:   from libflutter.so+0x88e624
+lx:   from libflutter.so+0x85e2c4
+droid-missing: android.view.View.requestUnbufferedDispatch()
+I/lx-jni: native first called: nativeDispatchPointerDataPacket(JLjava/nio/ByteBuffer;I)V
+lx: no new frame since the last screenshot (1 so far); the threads inside the app's libraries:
+lx: thread 3974 "1.raster" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x4d2f78
+lx:   from libflutter.so+0x499be4
+lx:   from libflutter.so+0x499d2c
+lx:   from libflutter.so+0x4d3088
+lx:   from libflutter.so+0x4d1234
+lx:   from libflutter.so+0x4d106c
+lx: thread 3975 "1.io" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x4d2f78
+lx:   from libflutter.so+0x499be4
+lx:   from libflutter.so+0xa671f0 (__start___lcxx_override+0x4)
+lx:   from libflutter.so+0x499d2c
+lx:   from libflutter.so+0x4ced14
+lx:   from libflutter.so+0x4d3088
+lx:   from libflutter.so+0x4d1234
+lx:   from libflutter.so+0x4d106c
+lx: thread 3976 "io.worker.1" is at ? in libc.so.6
+lx:   from libflutter.so+0x4bc378
+lx:   from libflutter.so+0x4cb08c
+lx:   from libflutter.so+0x4ccca4
+lx:   from libflutter.so+0x4ccbb4
+lx: thread 3977 "io.worker.2" is at ? in libc.so.6
+lx:   from libflutter.so+0x4bc378
+lx:   from libflutter.so+0x4cb08c
+lx:   from libflutter.so+0x4ccca4
+lx:   from libflutter.so+0x4ccbb4
+lx: thread 3978 "dart:io EventHa" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x85e3e4
+lx:   from libflutter.so+0x85e2c4
+lx:   from libflutter.so+0x88e624
+lx:   from libflutter.so+0x85e2c4
+lx: no new frame since the last screenshot (1 so far); the threads inside the app's libraries:
+lx: thread 3974 "1.raster" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x4d2f78
+lx:   from libflutter.so+0x499be4
+lx:   from libflutter.so+0x499d2c
+lx:   from libflutter.so+0x4d3088
+lx:   from libflutter.so+0x4d1234
+lx:   from libflutter.so+0x4d106c
+lx: thread 3975 "1.io" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x4d2f78
+lx:   from libflutter.so+0x499be4
+lx:   from libflutter.so+0xa671f0 (__start___lcxx_override+0x4)
+lx:   from libflutter.so+0x499d2c
+lx:   from libflutter.so+0x4ced14
+lx:   from libflutter.so+0x4d3088
+lx:   from libflutter.so+0x4d1234
+lx:   from libflutter.so+0x4d106c
+lx: thread 3976 "io.worker.1" is at ? in libc.so.6
+lx:   from libflutter.so+0x4bc378
+lx:   from libflutter.so+0x4cb08c
+lx:   from libflutter.so+0x4ccca4
+lx:   from libflutter.so+0x4ccbb4
+lx: thread 3977 "io.worker.2" is at ? in libc.so.6
+lx:   from libflutter.so+0x4bc378
+lx:   from libflutter.so+0x4cb08c
+lx:   from libflutter.so+0x4ccca4
+lx:   from libflutter.so+0x4ccbb4
+lx: thread 3978 "dart:io EventHa" is at epoll_pwait in libc.so.6
+lx:   from libflutter.so+0x85e3e4
+lx:   from libflutter.so+0x85e2c4
+lx:   from libflutter.so+0x88e624
+lx:   from libflutter.so+0x85e2c4
+native frames: 1 in k 1170x2289, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 15000` -> ok
+- `shot 01-later` -> saved 01-later.png
+- `tapxy 50% 50%` -> ok
+- `wait 5000` -> ok
+- `shot 02-after-tap` -> saved 02-after-tap.png
+- `wait 10000` -> ok
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 1 in k 1170x2289, 64 or more colours on screen
+
+## Missing Android features hit
+- system service textservices
+- android.view.View.requestUnbufferedDispatch()
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 6 views measured
+- one-view relayout: 0.02 ms, 6 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start dev.librenotes.app density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid-missing: system service textservices
+W/AccessibilityBridge: can't invoke AccessibilityNodeInfo#getSourceNodeId with reflection
+W/AccessibilityBridge: can't invoke AccessibiiltyRecord#getSourceNodeId with reflection
+W/AccessibilityBridge: can't access childNodeIdsField with reflection
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+E/SecureStorageAndroid: StorageCipher initialization failed
+java.security.NoSuchProviderException: No such provider: AndroidKeyStoreBCWorkaround
+	at java.base/javax.crypto.Cipher.getInstance(Cipher.java:647)
+	at E.a.l(Unknown Source)
+	at B.h.<init>(Unknown Source)
+	at G.m.a(Unknown Source)
+	at U.a.f(Unknown Source)
+	at U.a.c(Unknown Source)
+	at U.f.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at android.os.HandlerThread.run(HandlerThread.java:14)
+
+E/SecureStorageAndroid: StorageCipher initialization failed
+java.security.NoSuchProviderException: No such provider: AndroidKeyStoreBCWorkaround
+	at java.base/javax.crypto.Cipher.getInstance(Cipher.java:647)
+	at E.a.l(Unknown Source)
+	at B.h.<init>(Unknown Source)
+	at G.m.a(Unknown Source)
+	at U.a.f(Unknown Source)
+	at U.a.c(Unknown Source)
+	at U.a.i(Unknown Source)
+	at U.f.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at android.os.HandlerThread.run(HandlerThread.java:14)
+
+droid: SurfaceView surface held 1979 ms for the app's threads
+droid: SurfaceView 1170x2289 attached, 1 callbacks: surface created
+droid: SurfaceView surface held 381 ms for the app's threads
+D/ProfileInstaller: Installing profile for dev.librenotes.app
+droid-missing: android.view.View.requestUnbufferedDispatch()
+```
+
