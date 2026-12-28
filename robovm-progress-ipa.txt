@@ -1,0 +1,16 @@
+== 07:19 main thread
+"main" #1 prio=5 os_prio=31 cpu=399597.62ms elapsed=601.36s tid=0x00007f91fd008a00 nid=0x1003 runnable  [0x000070000b37e000]
+   java.lang.Thread.State: RUNNABLE
+	at java.io.UnixFileSystem.canonicalize0(java.base@17.0.21.1/Native Method)
+	at java.io.UnixFileSystem.canonicalize(java.base@17.0.21.1/UnixFileSystem.java:175)
+	at java.io.File.getCanonicalPath(java.base@17.0.21.1/File.java:626)
+	at java.io.File.getCanonicalFile(java.base@17.0.21.1/File.java:651)
+	at org.robovm.compiler.config.Config.getCacheDir(Config.java:724)
+	at org.robovm.compiler.config.Config.getOFile(Config.java:697)
+	at org.robovm.compiler.ClassCompiler.mustCompile(ClassCompiler.java:246)
+	at org.robovm.compiler.AppCompiler.compile(AppCompiler.java:340)
+	at org.robovm.compiler.AppCompiler.compile(AppCompiler.java:427)
+	at org.robovm.compiler.AppCompiler.compile(AppCompiler.java:506)
+	at org.robovm.compiler.AppCompiler.build(AppCompiler.java:957)
+	at org.robovm.compiler.AppCompiler.main(AppCompiler.java:905)
+07:19 16604 classes compiled; java heap after the last collection: 2935M->885M(3392M)

@@ -1,0 +1,16 @@
+== 07:04 main thread
+"main" #1 prio=5 os_prio=31 cpu=386399.66ms elapsed=601.01s tid=0x00007fcd5600d400 nid=0x1503 runnable  [0x00007000036b0000]
+   java.lang.Thread.State: RUNNABLE
+	at java.util.TreeMap.getEntryUsingComparator(java.base@17.0.21.1/TreeMap.java:374)
+	at java.util.TreeMap.getEntry(java.base@17.0.21.1/TreeMap.java:344)
+	at java.util.TreeMap.remove(java.base@17.0.21.1/TreeMap.java:881)
+	at java.util.TreeSet.remove(java.base@17.0.21.1/TreeSet.java:276)
+	at soot.toolkits.scalar.BackwardFlowAnalysis.doAnalysis(BackwardFlowAnalysis.java:117)
+	at soot.toolkits.scalar.SimpleLiveLocalsAnalysis.<init>(SimpleLiveLocals.java:185)
+	at soot.toolkits.scalar.SimpleLiveLocals.<init>(SimpleLiveLocals.java:70)
+	at soot.jimple.toolkits.base.Aggregator.internalAggregate(Aggregator.java:115)
+	at soot.jimple.toolkits.base.Aggregator.internalTransform(Aggregator.java:95)
+	at soot.BodyTransformer.transform(BodyTransformer.java:51)
+	at soot.Transform.apply(Transform.java:97)
+	at soot.JimpleBodyPack.applyPhaseOptions(JimpleBodyPack.java:61)
+07:04 17485 classes compiled; java heap after the last collection: 2399M->1525M(5960M)
