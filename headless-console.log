@@ -1,0 +1,187 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 16 of the app's libraries in memory
+bench: 16 native libraries; 0 native methods bound by name, 0 without a Java side here
+lx: /proc/cpuinfo written for a 64-bit app
+lx: JNI_OnLoad libfb.so -> 0x10006
+lx: JNI_OnLoad libyoga.so -> 0x10006
+lx: JNI_OnLoad libreactnativejni.so -> 0x10006
+lx: JNI_OnLoad libhermes.so -> 0x10006
+lx: JNI_OnLoad libhermes-executor-release.so -> 0x10006
+lx: JNI_OnLoad libimagepipeline.so -> 0x10006
+lx: JNI_OnLoad libjsijniprofiler.so -> 0x10006
+lx: JNI_OnLoad libnative-filters.so -> 0x10006
+lx: JNI_OnLoad libnative-imagetranscoder.so -> 0x10006
+lx: JNI_OnLoad libreactnativeblob.so -> 0x10006
+lx: 16 translated libraries started
+lx: libc++_shared.so code at 0xff437d1a1000, data at 0xff437d296000
+lx: libfb.so code at 0xff437d360000, data at 0xff437d399000
+lx: libglog.so code at 0xff437d061000, data at 0xff437d094000
+lx: libfolly_json.so code at 0xff437d300000, data at 0xff437d358000
+lx: libfolly_futures.so code at 0xff437d0b1000, data at 0xff437d111000
+lx: libglog_init.so code at 0xff43a7ef0000, data at 0xff43a7f07000
+lx: libyoga.so code at 0xff437ce79000, data at 0xff437ceba000
+lx: libjsinspector.so code at 0xff437d2e0000, data at 0xff437d2fa000
+lx: libreactnativejni.so code at 0xff437cab5000, data at 0xff437cb97000
+lx: libhermes.so code at 0xff437cc7e000, data at 0xff437ce35000
+lx: libhermes-executor-release.so code at 0xff437d001000, data at 0xff437d05c000
+lx: libimagepipeline.so code at 0xff43a7ed0000, data at 0xff43a7ee1000
+lx: libjsijniprofiler.so code at 0xff43a7eb0000, data at 0xff43a7ec8000
+lx: libnative-filters.so code at 0xff437d2c0000, data at 0xff437d2d4000
+lx: libnative-imagetranscoder.so code at 0xff437cefc000, data at 0xff437cf7e000
+lx: libreactnativeblob.so code at 0xff437cfbc000, data at 0xff437cfdf000
+bench: 10 libraries had a JNI_OnLoad
+droid: start com.controlloid density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/SoLoader: init start
+D/SoLoader: adding system library source: /vendor/lib
+D/SoLoader: adding system library source: /system/lib
+D/SoLoader: adding application source: com.facebook.soloader.DirectorySoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle flags = 0]
+D/SoLoader: adding backup source from : com.facebook.soloader.ApkSoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main flags = 1]
+D/SoLoader: Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /system/lib flags = 2]
+D/SoLoader: Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /vendor/lib flags = 2]
+D/SoLoader: Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle flags = 0]
+D/SoLoader: Preparing SO source: com.facebook.soloader.ApkSoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main flags = 1]
+V/fb-UnpackingSoSource: locked dso store /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main
+V/fb-UnpackingSoSource: deps mismatch on deps store: regenerating
+V/fb-UnpackingSoSource: so store dirty: regenerating
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libc++_shared.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libfb.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libfolly_futures.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libfolly_json.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libglog.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libglog_init.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libhermes-executor-release.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libhermes.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libimagepipeline.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libjsijniprofiler.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libjsinspector.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libnative-filters.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libnative-imagetranscoder.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libreactnativeblob.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libreactnativejni.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libyoga.so: deferring to libdir
+V/fb-UnpackingSoSource: regenerating DSO store com.facebook.soloader.ApkSoSource
+V/fb-UnpackingSoSource: Finished regenerating DSO store com.facebook.soloader.ApkSoSource
+V/fb-UnpackingSoSource: starting syncer worker
+V/fb-UnpackingSoSource: releasing dso store lock for /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main (from syncer thread)
+V/fb-UnpackingSoSource: not releasing dso store lock for /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main (syncer thread started)
+D/SoLoader: init finish: 4 SO sources prepared
+D/SoLoader: init exiting
+D/SoLoader: About to load: libjscexecutor.so
+D/SoLoader: libjscexecutor.so not found on /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main
+D/SoLoader: libjscexecutor.so not found on /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle
+D/SoLoader: libjscexecutor.so not found on /vendor/lib
+D/SoLoader: libjscexecutor.so not found on /system/lib
+E/SoLoader: couldn't find DSO to load: libjscexecutor.so
+D/ReactNative: ReactInstanceManager.ctor()
+D/SoLoader: init exiting
+D/ReactNative: ReactInstanceManager.createReactContextInBackground()
+D/ReactNative: ReactInstanceManager.recreateReactContextInBackgroundInner()
+D/ReactNative: ReactInstanceManager.recreateReactContextInBackgroundFromBundleLoader()
+D/ReactNative: ReactInstanceManager.recreateReactContextInBackground()
+D/ReactNative: ReactInstanceManager.runCreateReactContextOnNewThread()
+I/lx-jni: native first called: initHybridDefaultConfig()Lcom/facebook/jni/HybridData;
+D/SoLoader: About to load: libfb.so
+D/SoLoader: libfb.so not found on /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main
+D/SoLoader: libfb.so found on /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle
+D/SoLoader: Not resolving dependencies for libfb.so
+D/SoLoader: Loaded: libfb.so
+D/ReactNative: ReactInstanceManager.createReactContext()
+D/ViewUtils: Could not find method computeFitSystemWindows. Oh well.
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/ReactNative: Initializing React Xplat Bridge.
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+D/ReactNative: Initializing React Xplat Bridge before initializeBridge
+I/lx-jni: native first called: initializeBridge(Lcom/facebook/react/bridge/ReactCallback;Lcom/facebook/react/bridge/JavaScriptExecutor;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Ljava/util/Collection;Ljava/util/Collection;)V
+I/lx-jni: native first called: run()V
+I/lx: mmap: 0.52 GB of addresses reserved in one piece (protection 3, flags 0x22, near (nil)) by libhermes.so+0x102998; 0.52 GB in all
+lx: signal 11 at libhermes.so+0x43b80, address 0x7f42e7414030, thread 3997
+ x0=ff430c00d500 x1=fffffffffc000000 x2=ff430c000000 x3=41
+ x4=ff430c0079e0 x5=20 x6=fffffffffffffff0 x7=0
+ x8=ffffff42e7414000 x9=ff42e7000a30 x10=ff42e7000a30 x11=1
+ x12=0 x13=0 x14=ff430c009d40 x15=0
+ x16=1 x17=ff43b0956420 x18=ff436c88f3c8 x19=ff430c00d440
+ x20=ff42e70002a0 x21=7f42e7414000 x22=0 x23=ff437cdf3ebc
+ x24=ff430c00d4a9 x25=2 x26=ff437cdf6320 x27=ff42e70008f0
+ x28=ff42e7000208 x29=ff437c2b98a0 x30=ff437ccc1ad8
+lx:   called from libhermes.so+0x43ad4
+lx:   from libhermes.so+0x2589c (_ZN8facebook6hermes17makeHermesRuntimeERKN6hermes2vm13RuntimeConfigE+0x10fc)
+lx:   from libhermes.so+0x247c8 (_ZN8facebook6hermes17makeHermesRuntimeERKN6hermes2vm13RuntimeConfigE+0x28)
+lx:   from libhermes-executor-release.so+0x1e214 (_ZN8facebook5react21HermesExecutorFactory16createJSExecutorENSt6__ndk110shared_ptrINS0_16ExecutorDelegateEEENS3_INS0_18MessageQueueThreadEEE+0x48)
+lx:   from libc++_shared.so+0x94d2c (_Znwm+0x20)
+lx:   from libreactnativejni.so+0xa48fc (_ZN8facebook5react16NativeToJsBridgeC2EPNS0_17JSExecutorFactoryENSt6__ndk110shared_ptrINS0_14ModuleRegistryEEENS5_INS0_18MessageQueueThreadEEENS5_INS0_16InstanceCallbackEEE+0xec)
+lx:   from libreactnativejni.so+0x9bc60 (_ZNSt6__ndk120__shared_ptr_pointerIPN8facebook5react16InstanceCallbackENS_14default_deleteIS3_EENS_9allocatorIS3_EEE21__on_zero_shared_weakEv+0x2e4)
+lx:   from libreactnativejni.so+0x6d5d0 (_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz+0x138)
+lx:   from libreactnativejni.so+0x6b520 (_ZN8facebook5react19JMessageQueueThreadD0Ev+0x2ac)
+lx:   from libreactnativejni.so+0x5b124 (_ZN8facebook3jni11HybridClassINS_5react15JNativeRunnableENS2_8RunnableEE8JavaPart5cthisEv+0xf4)
+lx:   from libreactnativejni.so+0x5afc8 (_ZN8facebook3jni6detail13MethodWrapperIMNS_5react15JNativeRunnableEFvvEXadL_ZNS4_3runEvEES4_vJEE8dispatchENS0_9alias_refIPNS1_8JTypeForINS0_11HybridClassIS4_NS3_8RunnableEE8JavaPartESB_vE11_javaobjectEEE+0x20)
+lx:   from libreactnativejni.so+0x5af44 (_ZN8facebook3jni6detail15FunctionWrapperIPFvNS0_9alias_refIPNS1_8JTypeForINS0_11HybridClassINS_5react15JNativeRunnableENS6_8RunnableEE8JavaPartES8_vE11_javaobjectEEEEXadL_ZNS1_13MethodWrapperIMS7_FvvEXadL_ZNS7_3runEvEES7_vJEE8dispatchESE_EESD_vJEE4callEP7_JNIEnvP8_jobject+0x34)
+droid-crash: native code stopped: signal 11 at libhermes.so+0x43b80, address 0x7f42e7414030
+W/unknown:ReactNative: Unable to dispatch touch to JS as the catalyst instance has not been attached
+W/unknown:ReactNative: Unable to dispatch touch to JS as the catalyst instance has not been attached
+STOPPED: signal 11 at libhermes.so+0x43b80, address 0x7f42e7414030
+SUMMARY: FAIL (app errors logged)
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 15000` -> ok
+- `shot 01-later` -> saved 01-later.png
+- `tapxy 50% 50%` -> ok
+- `wait 5000` -> ok
+- `shot 02-after-tap` -> saved 02-after-tap.png
+- `wait 10000` -> ok
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+STOPPED: signal 11 at libhermes.so+0x43b80, address 0x7f42e7414030
+
+## Missing Android features hit
+
+## App errors (first line of each)
+- droid-crash: native code stopped: signal 11 at libhermes.so+0x43b80, address 0x7f42e7414030
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 13 views measured
+- one-view relayout: 0.03 ms, 7 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.controlloid density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/SoLoader: init start
+D/SoLoader: adding system library source: /vendor/lib
+D/SoLoader: adding system library source: /system/lib
+D/SoLoader: adding application source: com.facebook.soloader.DirectorySoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle flags = 0]
+D/SoLoader: adding backup source from : com.facebook.soloader.ApkSoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main flags = 1]
+D/SoLoader: Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /system/lib flags = 2]
+D/SoLoader: Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /vendor/lib flags = 2]
+D/SoLoader: Preparing SO source: com.facebook.soloader.DirectorySoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle flags = 0]
+D/SoLoader: Preparing SO source: com.facebook.soloader.ApkSoSource[root = /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main flags = 1]
+V/fb-UnpackingSoSource: locked dso store /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/lib-main
+V/fb-UnpackingSoSource: deps mismatch on deps store: regenerating
+V/fb-UnpackingSoSource: so store dirty: regenerating
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libc++_shared.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libfb.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libfolly_futures.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libfolly_json.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libglog.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libglog_init.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libhermes-executor-release.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libhermes.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libimagepipeline.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libjsijniprofiler.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libjsinspector.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libnative-filters.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libnative-imagetranscoder.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libreactnativeblob.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libreactnativejni.so: deferring to libdir
+D/ApkSoSource: not allowing consideration of lib/arm64-v8a/libyoga.so: deferring to libdir
+V/fb-UnpackingSoSource: regenerating DSO store com.facebook.soloader.ApkSoSource
+V/fb-UnpackingSoSource: Finished regenerating DSO store com.facebook.soloader.ApkSoSource
+V/fb-UnpackingSoSource: starting syncer worker
+V/fb-Unpack
