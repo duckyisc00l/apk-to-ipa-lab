@@ -1,0 +1,218 @@
+2026-12-28 16:48:17.648 rHorus[95917:241050] perf: probe on
+2026-12-28 16:48:17.836 rHorus[95917:241050] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: the app loads its libraries through SoLoader: each JNI_OnLoad (7) runs when the app loads that library
+lx: 11 translated libraries started
+lx: libc++_shared.so code at 0x10622c000, data at 0x1083dc000
+lx: libfbjni.so code at 0x106364000, data at 0x1083f4000
+lx: libjsi.so code at 0x106390000, data at 0x1083fc000
+lx: libreactnative.so code at 0x1063f8000, data at 0x108414000
+lx: libappmodules.so code at 0x106aa8000, data at 0x108464000
+lx: libhermesvm.so code at 0x106ac0000, data at 0x10846c000
+lx: libhermestooling.so code at 0x106d3c000, data at 0x108480000
+lx: libhorus_pty.so code at 0x106d60000, data at 0x108488000
+lx: libimagepipeline.so code at 0x106f9c000, data at 0x1084a8000
+lx: libnative-filters.so code at 0x106fa0000, data at 0x1084b0000
+lx: libnative-imagetranscoder.so code at 0x106fe0000, data at 0x1084bc000
+2026-12-28 16:48:17.919 rHorus[95917:241350] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 16:48:17.920 rHorus[95917:241350] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 16:48:17.925 rHorus[95917:241350] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@f27eba0)
+2026-12-28 16:48:17.926 rHorus[95917:241350] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@f27e780)
+2026-12-28 16:48:17.974 rHorus[95917:241050] droid: data in this app's own folder
+2026-12-28 16:48:18.004 rHorus[95917:241050] droid: start com.scariflabs.horus density 3.0 screen 1206x2334
+2026-12-28 16:48:18.027 rHorus[95917:241350] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 16:48:18.028 rHorus[95917:241350] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 16:48:18.032 rHorus[95917:241050] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 16:48:18.045 rHorus[95917:241050] W/SoLoader: Initializing SoLoader: 0
+2026-12-28 16:48:18.046 rHorus[95917:241050] W/SoLoader: Recording new base apk path: /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/5BFA4382-3F12-44BE-BB2F-46E32CE2E71A/rHorus.app/droid/base.apk
+Previously recorded 0 base apk paths.
+2026-12-28 16:48:18.047 rHorus[95917:241050] I/SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+2026-12-28 16:48:18.048 rHorus[95917:241050] I/SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+2026-12-28 16:48:18.048 rHorus[95917:241050] I/SoLoader: Preparing SO source: DirectApkSoSource[root = [/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/5BFA4382-3F12-44BE-BB2F-46E32CE2E71A/rHorus.app/droid/base.apk!/lib/arm64-v8a]]
+2026-12-28 16:48:18.050 rHorus[95917:241050] I/SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/5BFA4382-3F12-44BE-BB2F-46E32CE2E71A/rHorus.app/droid flags = 0]]
+2026-12-28 16:48:18.051 rHorus[95917:241050] I/SoLoader: init finish: 4 SO sources prepared
+2026-12-28 16:48:18.051 rHorus[95917:241050] W/SoLoader: SoLoader initialized: 8
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 13 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x106723b5c
+
+D/jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x1067fb3d0
+
+D/jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x10681464c
+
+D/jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x1068561d8
+
+D/jni_lib_merge: Preparing to register libreact_tracingjni_so.  onload_func: 0x10693d4cc
+
+D/jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x106942760
+
+D/jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x10694e7f4
+
+D/jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x106951838
+
+D/jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x106976f50
+
+D/jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x106a0cf48
+
+D/jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x106a1393c
+
+D/jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x106a1b3b8
+
+D/jni_lib_merge: About to register 12 actual methods.
+
+lx: JNI_OnLoad libreactnative.so -> 0x10006
+I/lx-jni: native first called: libreact_featureflagsjni_so()I
+I/lx-jni: native first called: override(Ljava/lang/Object;)V
+I/lx-jni: native first called: libreact_newarchdefaults_so()I
+I/lx-jni: native first called: libturbomodulejsijni_so()I
+lx: JNI_OnLoad libappmodules.so -> 0x10006
+2026-12-28 16:48:18.066 rHorus[95917:241050] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 16:48:18.067 rHorus[95917:241050] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 16:48:18.210 rHorus[95917:241050] health: phone check on (take a screenshot to see the report)
+2026-12-28 16:48:18.215 rHorus[95917:241050] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+I/lx-jni: native first called: enableBridgelessArchitecture()Z
+I/lx-jni: native first called: librninstance_so()I
+I/lx-jni: native (Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/modules/core/JavaTimerManager;Lcom/facebook/react/runtime/JSTimerExecutor;Lcom/faceboo: 3 stack arguments moved into 8-byte slots
+lx: JNI_OnLoad libfbjni.so -> 0x10006
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 4 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libhermes_executor_so.  onload_func: 0x106d53eec
+
+D/jni_lib_merge: Preparing to register libhermesinstancejni_so.  onload_func: 0x106d5b69c
+
+D/jni_lib_merge: Preparing to register libjsijniprofiler_so.  onload_func: 0x106d5bf44
+
+D/jni_lib_merge: About to register 3 actual methods.
+
+lx: JNI_OnLoad libhermestooling.so -> 0x10006
+I/lx-jni: native first called: libhermesinstancejni_so()I
+I/lx-jni: native first called: initHybrid(Z)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: libfabricjni_so()I
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: register(Lcom/facebook/react/fabric/ComponentFactory;)V
+I/lx-jni: native first called: initHybrid(ILjava/lang/String;)V
+I/lx-jni: native first called: setProps(Lcom/facebook/react/bridge/NativeMap;)V
+I/lx-jni: native first called: enableFontScaleChangesUpdatingLayout()Z
+I/lx-jni: native first called: setLayoutConstraintsNative(FFFFFFZZFF)V
+I/lx-jni: native first called: enableKeyEvents()Z
+I/lx-jni: native first called: _getSurfaceId()I
+2026-12-28 16:48:18.246 rHorus[95917:241050] W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Schedule
+2026-12-28 16:48:18.247 rHorus[95917:241050] W/unknown:BridgelessReact: ReactHost{0}.attachSurface(surfaceId = 0)
+2026-12-28 16:48:18.249 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask()
+2026-12-28 16:48:18.249 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Start
+2026-12-28 16:48:18.250 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.getJSBundleLoader()
+2026-12-28 16:48:18.251 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating BridgelessReactContext
+2026-12-28 16:48:18.251 rHorus[95917:241050] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/lx-jni: native first called: useFabricInterop()Z
+2026-12-28 16:48:18.253 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating ReactInstance
+I/lx-jni: native first called: libreact_devsupportjni_so()I
+I/lx-jni: native first called: getFuseboxEnabled()Z
+2026-12-28 16:48:18.254 rHorus[95917:241050] droid: resume com.scariflabs.horus.MainActivity
+2026-12-28 16:48:18.254 rHorus[95917:241050] W/unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+2026-12-28 16:48:18.254 rHorus[95917:241050] W/unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: getIsProfilingBuild()Z
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/modules/core/JavaTimerManager;Lcom/facebook/react/runtime/JSTimerExecutor;Lcom/facebook/react/interfaces/exceptionmana
+2026-12-28 16:48:18.301 rHorus[95917:241050] perf: first frame 5605 ms after launch, 654 ms after main()
+2026-12-28 16:48:18.302 rHorus[95917:241050] perf: stall 128 ms = app code (taps, posts) 50 ms (inflating 1 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 40 ms (8 views), other 37 ms
+2026-12-28 16:48:18.302 rHorus[95917:241050] perf: flat views 3, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 16:48:18.329 rHorus[95917:241365] perf: warmed the main font in 88 ms (background, from main())
+2026-12-28 16:48:18.337 rHorus[95917:241050] frames: display link silent, using timers at 60 Hz
+I/lx-jni: native first called: run()V
+I/lx-jni: native first called: getJavaScriptContext()J
+I/lx-jni: native first called: initHybrid(Ljava/util/List;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: useTurboModuleInterop()Z
+I/lx-jni: native first called: cxxNativeAnimatedEnabled()Z
+I/lx-jni: native first called: getUnbufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getJSCallInvokerHolder()Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;
+I/lx-jni: native first called: getNativeMethodCallInvokerHolder()Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;Lcom/facebook/react/internal/turbomodule/core/TurboModuleManagerDelegate;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: dispatchJSBindingInstall(Lcom/facebook/react/bridge/RuntimeExecutor;)V
+I/lx-jni: native first called: libuimanagerjni_so()I
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Ljava/lang/Object;)V
+I/lx-jni: native first called: useNativeViewConfigsInBridgelessMode()Z
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$DefaultEventTypesProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsForViewManagerProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsProvider;
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: getBufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getRuntimeScheduler()Lcom/facebook/react/bridge/RuntimeScheduler;
+I/lx-jni: native first called: installFabricUIManager(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/bridge/RuntimeScheduler;Lcom/facebook/react/fabric/FabricUIManager;Lcom/facebook/react/fabric/events/EventBeatManager;Lcom/facebook/react/fabric/ComponentFactory;)V
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1228 16:48:18.364660 1819095040 DefaultComponentsRegistry.cpp:48] Codegen component descriptors were not configured from JNI_OnLoad
+I/lx-jni: native first called: enableFabricCommitBranching()Z
+I/lx-jni: native first called: disableViewPreallocationAndroid()Z
+I/lx-jni: native first called: drainPreallocateViewsQueue()V
+I/lx-jni: native first called: useSharedAnimatedBackend()Z
+I/lx-jni: native first called: setPixelDensity(F)V
+I/lx-jni: native first called: enableFabricLogs()Z
+2026-12-28 16:48:18.379 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Loading JS Bundle
+I/lx-jni: native first called: loadJSBundleFromAssets(Landroid/content/res/AssetManager;Ljava/lang/String;)V
+2026-12-28 16:48:18.379 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): DevSupportManager.onNewReactContextCreated()
+2026-12-28 16:48:18.380 rHorus[95917:241050] W/unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+2026-12-28 16:48:18.380 rHorus[95917:241050] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Executing ReactInstanceEventListeners
+2026-12-28 16:48:18.380 rHorus[95917:241383] W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Execute
+I/lx-jni: native first called: _isRunning()Z
+I/lx-jni: native first called: _getModuleName()Ljava/lang/String;
+W1228 16:48:18.380460 1820241920 ReactInstance.cpp:287] ReactInstance: evaluateJavaScript() with JS bundle
+I/lx-jni: native first called: startSurfaceWithSurfaceHandler(ILcom/facebook/react/fabric/SurfaceHandlerBinding;Z)V
+2026-12-28 16:48:18.382 rHorus[95917:241350] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+I/lx-jni: native first called: tick()V
+I/lx-jni: native first called: deleteNative(J)V
+I/lx-jni: native first called: libreactnativeblob_so()I
+I/lx-jni: native first called: getBindingsInstaller()Lcom/facebook/react/turbomodule/core/interfaces/BindingsInstallerHolder;
+I/lx-jni: native first called: libreactnativejni_common_so()I
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: nativeLogMarker(Ljava/lang/String;J)V
+I/ReactNativeJS: Running "Horus"
+2026-12-28 16:48:18.428 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.scariflabs.horus.terminal.TerminalInputViewManager
+2026-12-28 16:48:18.429 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class t50
+2026-12-28 16:48:18.430 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.scariflabs.horus.terminal.TerminalCanvasViewManager
+I/lx-jni: native first called: putInt(Ljava/lang/String;I)V
+I/lx-jni: native first called: putNativeMap(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: putString(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: putBoolean(Ljava/lang/String;Z)V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: pushString(Ljava/lang/String;)V
+I/lx-jni: native first called: putNativeArray(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeArray;)V
+2026-12-28 16:48:18.433 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+2026-12-28 16:48:18.434 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.virtual.view.ReactVirtualViewManager
+2026-12-28 16:48:18.436 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+I/lx-jni: native first called: enableViewRecyclingForScrollView()Z
+2026-12-28 16:48:18.437 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+2026-12-28 16:48:18.439 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+I/lx-jni: native first called: useNestedScrollViewAndroid()Z
+2026-12-28 16:48:18.440 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+I/lx-jni: native first called: enablePreparedTextLayout()Z
+I/lx-jni: native first called: enableViewRecyclingForText()Z
+I/lx-jni: native first called: enableViewRecycling()Z
+2026-12-28 16:48:18.441 rHorus[95917:241385] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+lx: signal 10 outside translated code, address 0x50e834410, with translated code below it on the stack
+lx:   at 0x105e071a0 (not translated code: rvmBoxInt+0x40 in rHorus)
+lx:   called from 0x105e0acac (not translated code: getAnnotationValue+0x238 in rHorus)
+lx:   from 0x105e0acac (not translated code: getAnnotationValue+0x238 in rHorus)
+lx:   from 0x105e09a58 (not translated code: getRuntimeVisibleAnnotationsIterator+0x94 in rHorus)
+lx:   from 0x105e09430 (not translated code: iterateAttributes+0x64 in rHorus)
+lx:   from 0x105e09b40 (not translated code: rvmAttributeGetMethodRuntimeVisibleAnnotations+0x44 in rHorus)
+lx:   from 0x104bfcd48 (not translated code: [J]java.lang.reflect.Method.getDeclaredAnnotations(J)[Ljava/lang/annotation/Annotation;+0x5c in rHorus)
+lx:   from 0x104bfcca4 (not translated code: [J]java.lang.reflect.Method.getDeclaredAnnotations(Z)[Ljava/lang/annotation/Annotation;+0x48 in rHorus)
+lx:   from 0x104bf30e0 (not translated code: [J]java.lang.reflect.AccessibleObject.getAnnotation(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;+0x34 in rHorus)
+lx:   from 0x104ac1dc0 (not translated code: [J]eb1.d(Ljava/lang/Class;)Ljava/util/Map;+0x148 in rHorus)
+lx:   from 0x104ac0cc0 (not translated code: [j]eb1.d(Ljava/lang/Class;)Ljava/util/Map;[clinit]+0x40 in rHorus)
+lx:   from 0x105ceaca8 (not translated code: [J]sa1.<init>(Ljava/lang/Class;)V+0x34 in rHorus)
+lx:   from 0x105d0b3d0 (not translated code: [J]ta1.c(Ljava/lang/Class;)Lsa1;+0x94 in rHorus)
+lx:   from 0x105d0af90 (not translated code: [j]ta1.c(Ljava/lang/Class;)Lsa1;[clinit]+0x40 in rHorus)
+lx:   from 0x104a01258 (not translated code: [J]com.facebook.react.uimanager.ViewManager.getNativeProps()Ljava/util/Map;+0x68 in rHorus)
+lx:   from 0x104780154 (not translated code: [J]bv.q(Lcom/facebook/react/uimanager/ViewManager;Ljava/util/Map;Ljava/util/Map;)Ljava/util/LinkedHashMap;+0x210 in rHorus)
+lx:   from 0x10477d3f8 (not translated code: [j]bv.q(Lcom/facebook/react/uimanager/ViewManager;Ljava/util/Map;Ljava/util/Map;)Ljava/util/LinkedHashMap;[clinit]+0x54 in rHorus)
+lx:   from 0x104dc9524 (not translated code: [J]jn0.getConstantsForViewManager(Ljava/lang/String;)Lcom/facebook/react/bridge/NativeMap;+0x2b4 in rHorus)
+lx:   from 0x105e03f78 (not translated code: _call0+0x54 in rHorus)
+lx:   from 0x105e0c838 (not translated code: callObjectMethod+0x6c in rHorus)
+lx:   from 0x105e0c798 (not translated code: rvmCallObjectInstanceMethodA+0x13c in rHorus)
+lx:   from 0x1043eb508 (not translated code: lxj_call_object_v+0xe4 in rHorus)
+lx:   from libfbjni.so+0x178bc
+lx:   from libreactnative.so+0x61cff8
+lx:   from libreactnative.so+0x2e0538
+lx:   from libhermesvm.so+0xd38d4
