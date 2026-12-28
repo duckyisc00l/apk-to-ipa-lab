@@ -1,0 +1,170 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 2 of the app's libraries in memory
+bench: 32 Android functions they import aren't there: ACameraMetadata_getConstEntry ACameraMetadata_free ACameraManager_getCameraCharacteristics ACameraManager_openCamera AImageReader_new AImageReader_setImageListener AImageReader_getWindow ACaptureSessionOutput_create ACaptureSessionOutputContainer_create ACaptureSessionOutputContainer_add ACameraDevice_createCaptureSession ACameraDevice_createCaptureRequest ACameraOutputTarget_create ACaptureRequest_addTarget ACameraCaptureSession_setRepeatingRequest AImageReader_acquireNextImage AImage_getPlaneRowStride AImage_getPlaneData AImage_delete AImage_getPlanePixelStride ACameraCaptureSession_stopRepeating ACameraCaptureSession_close ACameraDevice_close AImageReader_delete ACaptureRequest_free ACameraOutputTarget_free ACaptureSessionOutputContainer_free ACaptureSessionOutput_free ACameraManager_getCameraIdList ACameraManager_deleteCameraIdList ACameraManager_delete ACameraManager_create
+bench: 2 native libraries; 70 native methods bound by name, 1 without a Java side here
+lx: 2 translated libraries started
+lx: libc++_shared.so code at 0xfeff630b0000, data at 0xfeff631f8000
+lx: libgodot_android.so code at 0xfeff3eb30000, data at 0xfeff43226000
+bench: 0 libraries had a JNI_OnLoad
+droid: start com.bounceecho.game density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=com.bounceecho.game/com.godot.game.GodotApp } with parameters []
+V/GodotActivity: Creating new Godot fragment instance.
+V/Godot: Initializing Godot plugin registry
+I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+I/lx-jni: native first called: initialize(Lorg/godotengine/godot/nativeapi/GodotNativeBridge;Landroid/content/res/AssetManager;Lorg/godotengine/godot/GodotIO;Lorg/godotengine/godot/utils/GodotNetUtils;Lorg/godotengine/godot/io/directory/DirectoryAccessHandler;Lorg/godotengine/godot/io/file/FileAccessHandler;Z)Z
+lx: dlsym libiconv_open: not found
+lx: dlsym libiconv: not found
+lx: dlsym libiconv_close: not found
+lx: dlsym locale_charset: not found
+lx: dlopen libcharset.1.so: not a translated library
+lx: dlopen libcharset.so: not a translated library
+V/Godot: Godot native layer initialization completed: true
+V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen]
+I/lx-jni: native first called: setup([Ljava/lang/String;Lorg/godotengine/godot/tts/GodotTTS;)Z
+V/Godot: Godot native layer setup completed
+V/Godot: OnInitRenderView: GodotFragment{52b1beb6} (2133c13c-7b98-4cef-a212-976f61a45da9 id=0x7f07002c)
+I/lx-jni: native first called: getGlobal(Ljava/lang/String;)Ljava/lang/String;
+D/Godot: Render view should be transparent: false
+I/lx-jni: native first called: getRendererInfo(Z)[Ljava/lang/String;
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: on MoltenVK (Metal)
+I/lx: Vulkan: vkCreateInstance (4 extensions) -> 0
+D/Godot: renderingDevice: vulkan (ProjectSettings)
+			renderer: mobile (ProjectSettings)
+I/lx-jni: native first called: nativeRegisterSingleton(Ljava/lang/String;Ljava/lang/Object;)Z
+I/lx-jni: native first called: nativeRegisterMethod(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+V/Godot: OnStart: GodotFragment{52b1beb6} (2133c13c-7b98-4cef-a212-976f61a45da9 id=0x7f07002c)
+V/Godot: OnResume: GodotFragment{52b1beb6} (2133c13c-7b98-4cef-a212-976f61a45da9 id=0x7f07002c)
+V/VkRenderer: Renderer resumed
+I/lx-jni: native first called: onRendererResumed()V
+I/lx-jni: native first called: focusin()V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/VkSurfaceView: On surface created
+V/VkSurfaceView: On surface changed [1]: 2289 x 1170
+V/VkRenderer: Initializing renderer...
+I/lx-jni: native first called: newcontext(Landroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 2289x1170
+I/lx-jni: native first called: resize(Landroid/view/Surface;II)V
+I/lx-jni: native first called: step()Z
+I/godot: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+I/lx: Vulkan: Metal surface for the window (0)
+bench: Vulkan device: 0, 16 extensions
+I/godot: Vulkan 1.4.318 - Forward Mobile - Using Device #0: Apple - Apple A17 GPU
+
+I/godot: 
+
+bench: Vulkan swapchain 2289x1170, format 44: 0
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkCreateCommandPool) -> found
+lx: dlsym(libvulkan.so, vkDestroyCommandPool) -> found
+lx: dlsym(libvulkan.so, vkCreateFence) -> found
+lx: dlsym(libvulkan.so, vkDestroyFence) -> found
+lx: dlsym(libvulkan.so, vkWaitForFences) -> found
+lx: dlsym(libvulkan.so, vkGetFenceStatus) -> found
+lx: dlsym(libvulkan.so, vkResetFences) -> found
+lx: dlsym(libvulkan.so, vkCreateSemaphore) -> found
+lx: dlsym(libvulkan.so, vkDestroySemaphore) -> found
+lx: dlsym(libvulkan.so, vkCreateEvent) -> found
+lx: dlsym(libvulkan.so, vkDestroyEvent) -> found
+lx: dlsym(libvulkan.so, vkCmdSetEvent) -> found
+lx: dlsym(libvulkan.so, vkAllocateCommandBuffers) -> found
+lx: dlsym(libvulkan.so, vkFreeCommandBuffers) -> found
+lx: dlsym(libvulkan.so, vkBeginCommandBuffer) -> found
+lx: dlsym(libvulkan.so, vkEndCommandBuffer) -> found
+lx: dlsym(libvulkan.so, vkQueueSubmit) -> found
+lx: dlsym AChoreographer_postVsyncCallback: not found
+lx: dlsym AChoreographerFrameCallbackData_getPreferredFrameTimelineIndex: not found
+lx: dlsym AChoreographerFrameCallbackData_getFrameTimelineExpectedPresentationTimeNanos: not found
+lx: dlsym AChoreographerFrameCallbackData_getFrameTimelineDeadlineNanos: not found
+lx: /proc/cpuinfo written for a 64-bit app
+lx: dlsym(libvulkan.so, vkGetDeviceProcAddr) -> found
+I/lx-jni: native first called: nSetSupportedRefreshPeriods(J[J[I)V
+I/lx-jni: native first called: nOnRefreshPeriodChanged(JJJJ)V
+bench: first frame, 2289x1170
+V/Godot: OnGodotSetupCompleted
+bench: sound: the app plays (44100 Hz, 2 channels)
+V/Godot: OnGodotMainLoopStarted
+D/ProfileInstaller: Installing profile for com.bounceecho.game
+lx: a condition wait has lasted 10 s (thread 4281 "java")
+lx:   from libc++_shared.so+0xe95a8 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from libc++_shared.so+0xeac68 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libgodot_android.so+0x3f48fd4
+lx:   from libgodot_android.so+0x3dd33a4
+lx:   from libgodot_android.so+0x3f48f20
+lx:   from libgodot_android.so+0x3dd3a24
+I/lx-jni: native first called: shouldDispatchInputToRenderThread()Z
+I/lx-jni: native first called: dispatchTouchEvent(III[FZ)V
+native frames: 259 in GodotVulkanRenderView 2289x1170, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 30000` -> ok
+- `shot 0-menu` -> saved 0-menu.png
+- `tapxy 50% 71%` -> ok
+- `wait 6000` -> ok
+- `shot 1-after-play` -> saved 1-after-play.png
+- `tapxy 27% 58%` -> ok
+- `wait 6000` -> ok
+- `shot 2-level-1` -> saved 2-level-1.png
+- `swipe 85% 80% 85% 80% 1500` -> ok
+- `wait 1000` -> ok
+- `swipe 15% 80% 15% 80% 1000` -> ok
+- `wait 2000` -> ok
+- `shot 3-moved` -> saved 3-moved.png
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: 259 in GodotVulkanRenderView 2289x1170, 64 or more colours on screen
+
+## Missing Android features hit
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 8 views measured
+- one-view relayout: 0.04 ms, 7 views measured
+
+## Notes (system actions)
+- vibrate 12
+- vibrate 35
+
+## Log (last 200 lines)
+```
+droid: start com.bounceecho.game density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=com.bounceecho.game/com.godot.game.GodotApp } with parameters []
+V/GodotActivity: Creating new Godot fragment instance.
+V/Godot: Initializing Godot plugin registry
+I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+V/Godot: Godot native layer initialization completed: true
+V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen]
+V/Godot: Godot native layer setup completed
+V/Godot: OnInitRenderView: GodotFragment{52b1beb6} (2133c13c-7b98-4cef-a212-976f61a45da9 id=0x7f07002c)
+D/Godot: Render view should be transparent: false
+D/Godot: renderingDevice: vulkan (ProjectSettings)
+			renderer: mobile (ProjectSettings)
+V/Godot: OnStart: GodotFragment{52b1beb6} (2133c13c-7b98-4cef-a212-976f61a45da9 id=0x7f07002c)
+V/Godot: OnResume: GodotFragment{52b1beb6} (2133c13c-7b98-4cef-a212-976f61a45da9 id=0x7f07002c)
+V/VkRenderer: Renderer resumed
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/VkSurfaceView: On surface created
+V/VkSurfaceView: On surface changed [1]: 2289 x 1170
+V/VkRenderer: Initializing renderer...
+V/Godot: OnGodotSetupCompleted
+V/Godot: OnGodotMainLoopStarted
+D/ProfileInstaller: Installing profile for com.bounceecho.game
+```
+
