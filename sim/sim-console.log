@@ -1,0 +1,595 @@
+2026-12-28 19:19:41.868 rDemodulate[19555:61120] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 19:19:41.958 rDemodulate[19555:62038] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@e8635a0)
+2026-12-28 19:19:41.959 rDemodulate[19555:62038] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@e863180)
+2026-12-28 19:19:42.031 rDemodulate[19555:62038] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 19:19:42.031 rDemodulate[19555:62038] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 19:19:42.329 rDemodulate[19555:62038] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 19:19:42.582 rDemodulate[19555:61120] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: the app loads its libraries through SoLoader: each JNI_OnLoad (6) runs when the app loads that library
+lx: 9 translated libraries started
+lx: libc++_shared.so code at 0x104b34000, data at 0x106c34000
+lx: libfbjni.so code at 0x104c6c000, data at 0x106c4c000
+lx: libjsi.so code at 0x104c98000, data at 0x106c54000
+lx: libhermes.so code at 0x104d00000, data at 0x106c6c000
+lx: libreactnative.so code at 0x104f48000, data at 0x106c7c000
+lx: libhermestooling.so code at 0x1055a0000, data at 0x106cc4000
+lx: libimagepipeline.so code at 0x1055c8000, data at 0x106ccc000
+lx: libnative-filters.so code at 0x1055cc000, data at 0x106cd4000
+lx: libnative-imagetranscoder.so code at 0x1055d4000, data at 0x106cdc000
+2026-12-28 19:19:42.736 rDemodulate[19555:61120] droid: data in this app's own folder
+2026-12-28 19:19:42.765 rDemodulate[19555:61120] droid: start dev.mateusznowak.demodulate density 3.0 screen 1206x2334
+2026-12-28 19:19:42.790 rDemodulate[19555:61120] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 19:19:42.797 rDemodulate[19555:61120] W/SoLoader: Initializing SoLoader: 0
+2026-12-28 19:19:42.797 rDemodulate[19555:61120] W/SoLoader: Recording new base apk path: /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/A0AC2C68-D2AF-45EE-B244-578174F06AC8/rDemodulate.app/droid/base.apk
+Previously recorded 0 base apk paths.
+2026-12-28 19:19:42.797 rDemodulate[19555:61120] I/SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+2026-12-28 19:19:42.797 rDemodulate[19555:61120] I/SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+2026-12-28 19:19:42.797 rDemodulate[19555:61120] I/SoLoader: Preparing SO source: DirectApkSoSource[root = [/Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/A0AC2C68-D2AF-45EE-B244-578174F06AC8/rDemodulate.app/droid/base.apk!/lib/arm64-v8a]]
+2026-12-28 19:19:42.799 rDemodulate[19555:61120] I/SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/A0AC2C68-D2AF-45EE-B244-578174F06AC8/rDemodulate.app/droid flags = 0]]
+2026-12-28 19:19:42.799 rDemodulate[19555:61120] I/SoLoader: init finish: 4 SO sources prepared
+2026-12-28 19:19:42.800 rDemodulate[19555:61120] W/SoLoader: SoLoader initialized: 8
+2026-12-28 19:19:42.801 rDemodulate[19555:61120] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 19:19:42.802 rDemodulate[19555:61120] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 19:19:42.973 rDemodulate[19555:61120] health: phone check on (take a screenshot to see the report)
+2026-12-28 19:19:42.981 rDemodulate[19555:61120] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 11 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x1052c94c4
+
+D/jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x10539b110
+
+D/jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x1053a33ac
+
+D/jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x1053c73c8
+
+D/jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x10544e21c
+
+D/jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x10546c204
+
+D/jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x105485990
+
+D/jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x10550087c
+
+D/jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x105507d94
+
+D/jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x10550d1e8
+
+D/jni_lib_merge: About to register 10 actual methods.
+
+lx: JNI_OnLoad libreactnative.so -> 0x10006
+I/lx-jni: native first called: libreact_featureflagsjni_so()I
+I/lx-jni: native first called: enableBridgelessArchitecture()Z
+I/lx-jni: native first called: enableFabricRenderer()Z
+2026-12-28 19:19:43.003 rDemodulate[19555:61120] W/SoLoader: SoLoader already initialized
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 4 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libhermes_executor_so.  onload_func: 0x1055b711c
+
+D/jni_lib_merge: Preparing to register libhermesinstancejni_so.  onload_func: 0x1055bea58
+
+D/jni_lib_merge: Preparing to register libjsijniprofiler_so.  onload_func: 0x1055bf114
+
+D/jni_lib_merge: About to register 3 actual methods.
+
+lx: JNI_OnLoad libhermestooling.so -> 0x10006
+I/lx-jni: native first called: libhermes_executor_so()I
+2026-12-28 19:19:43.009 rDemodulate[19555:61120] W/SoLoader: SoLoader already initialized
+I/lx-jni: native first called: enableEagerRootViewAttachment()Z
+2026-12-28 19:19:43.025 rDemodulate[19555:61120] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-28 19:19:43.028 rDemodulate[19555:61120] droid: resume dev.mateusznowak.demodulate.MainActivity
+I/lx-jni: native first called: initHybridDefaultConfig(ZLjava/lang/String;)Lcom/facebook/jni/HybridData;
+lx: JNI_OnLoad libfbjni.so -> 0x10006
+2026-12-28 19:19:43.035 rDemodulate[19555:61120] perf: flat views 3, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+I/lx-jni: native first called: useTurboModules()Z
+I/lx-jni: native first called: libreact_devsupportjni_so()I
+I/lx-jni: native first called: getFuseboxEnabled()Z
+I/lx-jni: native first called: libreactnativejni_so()I
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: initializeBridge(Lcom/facebook/react/bridge/CatalystInstanceImpl$InstanceCallback;Lcom/facebook/react/bridge/JavaScriptExecutor;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Ljava/util/Collection;Ljava/util/Collection;Lcom/facebook/react/br
+I/lx-jni: native first called: run()V
+2026-12-28 19:19:43.081 rDemodulate[19555:62141] perf: warmed the main font in 110 ms (background, from main())
+I/lx-jni: native first called: getJavaScriptContext()J
+I/lx-jni: native first called: getRuntimeScheduler()Lcom/facebook/react/bridge/RuntimeScheduler;
+I/lx-jni: native first called: nativeLogMarker(Ljava/lang/String;J)V
+I/lx-jni: native first called: jniLoadScriptFromAssets(Landroid/content/res/AssetManager;Ljava/lang/String;Z)V
+I/lx-jni: native first called: enableViewRecyclingForView()Z
+I/lx-jni: native first called: enableViewRecycling()Z
+I/lx-jni: native first called: enableViewRecyclingForText()Z
+2026-12-28 19:19:43.108 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+2026-12-28 19:19:43.110 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.Q_
+2026-12-28 19:19:43.111 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+2026-12-28 19:19:43.120 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+I/lx-jni: native first called: initHybrid()V
+2026-12-28 19:19:43.138 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+2026-12-28 19:19:43.157 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.b
+2026-12-28 19:19:43.158 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+2026-12-28 19:19:43.159 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+2026-12-28 19:19:43.160 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.d
+2026-12-28 19:19:43.160 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.ReactSafeAreaViewManager
+2026-12-28 19:19:43.160 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.c
+2026-12-28 19:19:43.160 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+2026-12-28 19:19:43.161 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+2026-12-28 19:19:43.161 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.a
+2026-12-28 19:19:43.161 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+2026-12-28 19:19:43.162 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+2026-12-28 19:19:43.162 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactRawTextManager
+2026-12-28 19:19:43.162 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.e
+2026-12-28 19:19:43.162 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+2026-12-28 19:19:43.163 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.D_
+2026-12-28 19:19:43.164 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+2026-12-28 19:19:43.164 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.f
+2026-12-28 19:19:43.164 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+2026-12-28 19:19:43.164 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactVirtualTextViewManager
+2026-12-28 19:19:43.165 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.l
+2026-12-28 19:19:43.165 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+I/lx-jni: native first called: deleteNative(J)V
+2026-12-28 19:19:43.184 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativeavoidsoftinput.AvoidSoftInputViewManager
+2026-12-28 19:19:43.184 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+2026-12-28 19:19:43.187 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+2026-12-28 19:19:43.187 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.p
+2026-12-28 19:19:43.188 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FeOffsetManager
+2026-12-28 19:19:43.189 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.VirtualViewManager$c
+2026-12-28 19:19:43.189 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$PatternManager
+2026-12-28 19:19:43.190 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FilterManager
+2026-12-28 19:19:43.191 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$TextPathViewManager
+2026-12-28 19:19:43.191 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.SvgViewManager
+2026-12-28 19:19:43.192 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$DefsViewManager
+2026-12-28 19:19:43.192 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$CircleViewManager
+2026-12-28 19:19:43.193 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FeGaussianBlurManager
+2026-12-28 19:19:43.193 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FeCompositeManager
+2026-12-28 19:19:43.193 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$RadialGradientManager
+2026-12-28 19:19:43.194 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$PathViewManager
+2026-12-28 19:19:43.194 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FeFloodManager
+2026-12-28 19:19:43.194 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$TSpanViewManager
+2026-12-28 19:19:43.195 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$ForeignObjectManager
+2026-12-28 19:19:43.195 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$MaskManager
+2026-12-28 19:19:43.197 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$GroupViewManager
+2026-12-28 19:19:43.198 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FeColorMatrixManager
+2026-12-28 19:19:43.198 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$ClipPathViewManager
+2026-12-28 19:19:43.198 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FeMergeManager
+2026-12-28 19:19:43.199 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$FeBlendManager
+2026-12-28 19:19:43.199 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$LineViewManager
+2026-12-28 19:19:43.199 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$TextViewManager
+2026-12-28 19:19:43.200 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$UseViewManager
+2026-12-28 19:19:43.200 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$EllipseViewManager
+2026-12-28 19:19:43.201 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$LinearGradientManager
+2026-12-28 19:19:43.201 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$RectViewManager
+2026-12-28 19:19:43.202 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$MarkerManager
+2026-12-28 19:19:43.203 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$SymbolManager
+2026-12-28 19:19:43.204 rDemodulate[19555:62234] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.horcrux.svg.RenderableViewManager$ImageViewManager
+I/lx-jni: native first called: putString(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: putNativeMap(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: putBoolean(Ljava/lang/String;Z)V
+I/lx-jni: native first called: libyoga_so()I
+I/lx-jni: native first called: jni_YGConfigNewJNI()J
+I/lx-jni: native first called: jni_YGConfigSetPointScaleFactorJNI(JF)V
+I/lx-jni: native first called: jni_YGConfigSetErrataJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeNewWithConfigJNI(J)J
+I/lx-jni: native first called: putDouble(Ljava/lang/String;D)V
+I/lx-jni: native first called: putInt(Ljava/lang/String;I)V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: pushString(Ljava/lang/String;)V
+I/lx-jni: native first called: pushNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: jniCallJSFunction(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: mergeNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: importKeys()[Ljava/lang/String;
+I/lx-jni: native first called: importValues()[Ljava/lang/Object;
+I/lx-jni: native first called: importTypes()[Ljava/lang/Object;
+I/lx-jni: native first called: putNull(Ljava/lang/String;)V
+I/ReactNativeJS: Running "Demodulate"
+2026-12-28 19:19:43.335 rDemodulate[19555:62233] V/AsyncStorageExpoMigration: No scoped database found
+2026-12-28 19:19:43.369 rDemodulate[19555:61120] perf: first frame 7277 ms after launch, 1503 ms after main()
+2026-12-28 19:19:43.369 rDemodulate[19555:61120] perf: startup (ms after main): app delegate 262, didFinishLaunching 720, native libraries 745, droid start 899, Application made 904, providers 918, Application.onCreate 934, window 948, MainActivity resumed 1162, MainActivity.onCreate 1162, first frame 1503
+2026-12-28 19:19:43.369 rDemodulate[19555:61120] perf: stall 427 ms = app code (taps, posts) 56 ms (inflating 2 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 73 ms (8 views), other 297 ms
+2026-12-28 19:19:43.405 rDemodulate[19555:61120] frames: display link silent, using timers at 60 Hz
+I/lx-jni: native first called: jni_YGNodeCalculateLayoutJNI(JFF[J[Lcom/facebook/yoga/YogaNodeJNIBase;)V
+I/lx-jni: native first called: importArray()[Ljava/lang/Object;
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeInsertChildJNI(JJI)V
+2026-12-28 19:19:43.459 rDemodulate[19555:62234] I/LocalStorage: load store
+I/lx-jni: native first called: jni_YGNodeIsDirtyJNI(J)Z
+I/lx-jni: native first called: pushNull()V
+I/lx-jni: native first called: pushNativeArray(Lcom/facebook/react/bridge/ReadableNativeArray;)V
+I/lx-jni: native first called: jniCallJSCallback(ILcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: jni_YGNodeStyleSetWidthJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetBorderJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetHeightJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeSetHasMeasureFuncJNI(JZ)V
+I/lx-jni: native first called: jni_YGNodeSetHasBaselineFuncJNI(JZ)V
+I/lx-jni: native first called: jni_YGNodeStyleSetMarginJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeMarkDirtyJNI(J)V
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexGrowJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetPaddingJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetJustifyContentJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetAlignItemsJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexShrinkJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetPositionJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetPositionTypeJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetOverflowJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetAlignSelfJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetMinWidthJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexDirectionJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetGapJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetHeightPercentJNI(JF)V
+I/lx-jni: native first called: libreactnativeblob_so()I
+I/lx-jni: native first called: jni_YGNodeStyleSetWidthPercentJNI(JF)V
+2026-12-28 19:19:43.584 rDemodulate[19555:61120] perf: stall 215 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 214 ms
+2026-12-28 19:19:43.593 rDemodulate[19555:61120] droid-missing: android.view.View.setRenderEffect()
+I/lx-jni: native first called: enableNewBackgroundAndBorderDrawables()Z
+2026-12-28 19:19:43.608 rDemodulate[19555:61120] droid-missing: android.widget.TextView.getJustificationMode()
+2026-12-28 19:19:43.609 rDemodulate[19555:61120] perf: first text measure on the main thread 0 ms
+I/lx-jni: native first called: lazyAnimationCallbacks()Z
+2026-12-28 19:19:43.673 rDemodulate[19555:61120] droid-missing: android.graphics.Paint.getFillPath()
+objc[19555]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UhTutv/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1133a0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UhTutv/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1137c8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-28 19:19:43.703 rDemodulate[19555:61120] perf: stall 119 ms = app code (taps, posts) 19 ms (inflating 0 ms, 0 layouts), frame pass 19 ms (measure+layout 0 ms), drawing 10 ms (83 views), other 69 ms
+I/lx-jni: native first called: nativeInstall(Ljava/lang/Object;J)V
+I/lx-jni: native first called: pushDouble(D)V
+2026-12-28 19:19:43.793 rDemodulate[19555:61120] droid: window focus -> android.app.Activity$1 (held 765 ms for its threads)
+2026-12-28 19:19:43.943 rDemodulate[19555:61120] perf: 16 frames, main thread stalls 5 over 16.7 ms, 3 over 50 ms, longest 427.6 ms, runtime work 1404 us avg, 19222 us max | so far 1 s drawing, 5 stalls, 3 over 50 ms, longest 427.6 ms, work max 19222 us
+I/lx-jni: native first called: pushBoolean(Z)V
+2026-12-28 19:19:44.290 rDemodulate[19555:62234] I/RadioBrowser: get server list
+2026-12-28 19:19:44.328 rDemodulate[19555:61120] W/unknown:ReactNative: Failed to get mScroller field for ScrollView! This app will exhibit the bounce-back scrolling bug :(
+2026-12-28 19:19:44.331 rDemodulate[19555:62234] I/PlaybackService: initialize TrackPlayer
+2026-12-28 19:19:44.551 rDemodulate[19555:62230] perf: warmed 44 view classes in 7 ms (background)
+I/lx-jni: native first called: pushInt(I)V
+2026-12-28 19:19:44.652 rDemodulate[19555:62234] E/RadioBrowser: get server list fail reason=connection msg=AxiosError: Network Error
+2026-12-28 19:19:44.652 rDemodulate[19555:62234] I/LocalStorage: server list empty, retrying later
+I/lx-jni: native first called: importTypeArray()[Ljava/lang/Object;
+2026-12-28 19:19:44.672 rDemodulate[19555:61120] perf: flat views 17, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 19:19:44.672 rDemodulate[19555:61120] W/MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
+2026-12-28 19:19:44.677 rDemodulate[19555:61120] I/ExoPlayerImpl: Init e86ea00 [ExoPlayerLib/2.19.0] [iphone, iPhone, Apple, 34]
+2026-12-28 19:19:44.683 rDemodulate[19555:61120] W/ExoPlayerImpl: MediaMetricsService unavailable.
+2026-12-28 19:19:44.685 rDemodulate[19555:61120] perf: stall 337 ms = app code (taps, posts) 68 ms (inflating 0 ms, 0 layouts), frame pass 55 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 213 ms
+2026-12-28 19:19:44.868 rDemodulate[19555:61120] perf: stall 182 ms = app code (taps, posts) 2 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (12 views), other 178 ms
+2026-12-28 19:19:44.912 rDemodulate[19555:62234] I/PlaybackService: event PlaybackState state=none->none 
+2026-12-28 19:19:44.947 rDemodulate[19555:61120] perf: 24 frames, main thread stalls 6 over 16.7 ms, 2 over 50 ms, longest 337.8 ms, runtime work 2589 us avg, 55860 us max | so far 2 s drawing, 11 stalls, 5 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:45.304 rDemodulate[19555:61120] ax: check ok, 13 views hold painted text, 17 elements
+2026-12-28 19:19:45.953 rDemodulate[19555:61120] perf: 54 frames, main thread stalls 4 over 16.7 ms, 0 over 50 ms, longest 45.7 ms, runtime work 100 us avg, 185 us max | so far 3 s drawing, 15 stalls, 5 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:46.902 rDemodulate[19555:62141] perf: warmed fallback fonts in 817 ms (background), each ms: 151 92 61 11 5 49 0 11 7 10 1 1 3 0 0 7 5 0
+2026-12-28 19:19:46.956 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 96 us avg, 318 us max | so far 4 s drawing, 15 stalls, 5 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:47.986 rDemodulate[19555:61120] perf: text input warmed in 159 ms
+2026-12-28 19:19:47.990 rDemodulate[19555:61120] perf: stall 167 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 167 ms
+2026-12-28 19:19:47.991 rDemodulate[19555:61120] perf: 51 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 167.9 ms, runtime work 97 us avg, 227 us max | so far 5 s drawing, 16 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:48.809 rDemodulate[19555:62838] D/ProfileInstaller: Installing profile for dev.mateusznowak.demodulate
+2026-12-28 19:19:48.993 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.5 ms, runtime work 106 us avg, 366 us max | so far 6 s drawing, 17 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:49.998 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 116 us avg, 1371 us max | so far 7 s drawing, 17 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:51.002 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 96 us avg, 189 us max | so far 8 s drawing, 17 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:52.006 rDemodulate[19555:61120] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 88 us avg, 173 us max | so far 9 s drawing, 17 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:53.010 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.3 ms, runtime work 95 us avg, 238 us max | so far 10 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+lx: a condition wait has lasted 10 s; thread 0x16f20f000 calls:
+lx:   at 0x102885c88 (not translated code: lxs_pthread_cond_wait+0x1f4 in rDemodulate)
+lx:   at libc++_shared.so+0xdf3bc
+lx:   at libhermes.so+0x16f1c8
+lx:   at libhermes.so+0x16f134
+lx:   at 0x10c766680 (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10c761a88 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xdf3bc
+lx:   stack libhermes.so+0x16f1c8
+lx:   stack libc++_shared.so+0x9f180
+lx:   stack libhermes.so+0x16f134
+2026-12-28 19:19:54.014 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 89 us avg, 172 us max | so far 11 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:55.019 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 90 us avg, 171 us max | so far 12 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:56.020 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 102 us avg, 446 us max | so far 13 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:56.868 rDemodulate[19555:61120] perf: startup at 15 s (ms after main): app delegate 262, didFinishLaunching 720, native libraries 745, droid start 899, Application made 904, providers 918, Application.onCreate 934, window 948, MainActivity resumed 1162, MainActivity.onCreate 1162, text input warmed 6120
+2026-12-28 19:19:57.024 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 95 us avg, 358 us max | so far 14 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:58.029 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 80 us avg, 134 us max | so far 15 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:19:59.031 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 96 us avg, 264 us max | so far 16 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:00.034 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 95 us avg, 250 us max | so far 17 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:01.037 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 93 us avg, 203 us max | so far 18 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:02.037 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 90 us avg, 211 us max | so far 19 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:02.828 rDemodulate[19555:62208] droid-thread: mqt_js WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$1(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.c.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.829 rDemodulate[19555:62208] droid-thread: ExoPlayer:Playback WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-28 19:20:02.829 rDemodulate[19555:62208] droid-thread: HybridData DestructorThread WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at com.facebook.jni.DestructorThread$1.run(Unknown Source)
+2026-12-28 19:20:02.829 rDemodulate[19555:62208] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:9788)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:165)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.830 rDemodulate[19555:62208] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.830 rDemodulate[19555:62208] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.830 rDemodulate[19555:62208] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-28 19:20:02.831 rDemodulate[19555:62208] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.831 rDemodulate[19555:62208] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.831 rDemodulate[19555:62208] droid-thread: ExoPlayer:FrameReleaseChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-28 19:20:02.831 rDemodulate[19555:62208] droid-thread: z4.z Dispatcher TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.831 rDemodulate[19555:62208] droid-thread: Okio Watchdog TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2136)
+    at O4.f_$a.c(Unknown Source)
+    at O4.f_$b.run(Unknown Source)
+2026-12-28 19:20:02.832 rDemodulate[19555:62208] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:02.832 rDemodulate[19555:62208] droid-thread: mqt_native_modules WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$1(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.c.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:03.039 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 94 us avg, 205 us max | so far 20 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:04.042 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 91 us avg, 306 us max | so far 21 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:05.044 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 104 us avg, 703 us max | so far 22 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:06.045 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 93 us avg, 323 us max | so far 23 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:07.047 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 99 us avg, 248 us max | so far 24 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:08.047 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 103 us avg, 515 us max | so far 25 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:09.051 rDemodulate[19555:61120] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 94 us avg, 210 us max | so far 26 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:10.055 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 86 us avg, 147 us max | so far 27 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:11.060 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 111 us avg, 1609 us max | so far 28 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:12.063 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 94 us avg, 509 us max | so far 29 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:13.064 rDemodulate[19555:61120] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 88 us avg, 199 us max | so far 30 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:14.067 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 83 us avg, 160 us max | so far 31 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:15.072 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 84 us avg, 153 us max | so far 32 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:16.074 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 80 us avg, 165 us max | so far 33 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:17.075 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 85 us avg, 178 us max | so far 34 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:18.078 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 87 us avg, 212 us max | so far 35 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:19.083 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 82 us avg, 223 us max | so far 36 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:20.084 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 101 us avg, 800 us max | so far 37 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:21.089 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 100 us avg, 617 us max | so far 38 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:22.092 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 104 us avg, 1656 us max | so far 39 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:23.096 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 75 us avg, 150 us max | so far 40 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:24.099 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 81 us avg, 156 us max | so far 41 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:25.104 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 84 us avg, 337 us max | so far 42 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:26.105 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 79 us avg, 161 us max | so far 43 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:27.108 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 93 us avg, 306 us max | so far 44 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:28.113 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 90 us avg, 169 us max | so far 45 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:29.118 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 95 us avg, 208 us max | so far 46 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:30.122 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 91 us avg, 237 us max | so far 47 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:31.127 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 100 us avg, 401 us max | so far 48 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:32.130 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 85 us avg, 236 us max | so far 49 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:32.523 rDemodulate[19555:61120] ax: first ask from accessibility, 1 elements
+2026-12-28 19:20:32.854 rDemodulate[19555:62208] droid-thread: mqt_js WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$1(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.c.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.856 rDemodulate[19555:62208] droid-thread: ExoPlayer:Playback WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-28 19:20:32.856 rDemodulate[19555:62208] droid-thread: HybridData DestructorThread WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at com.facebook.jni.DestructorThread$1.run(Unknown Source)
+2026-12-28 19:20:32.856 rDemodulate[19555:62208] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:66545)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:9788)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:165)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.857 rDemodulate[19555:62208] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.857 rDemodulate[19555:62208] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.857 rDemodulate[19555:62208] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-28 19:20:32.857 rDemodulate[19555:62208] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.857 rDemodulate[19555:62208] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.857 rDemodulate[19555:62208] droid-thread: ExoPlayer:FrameReleaseChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-28 19:20:32.858 rDemodulate[19555:62208] droid-thread: z4.z Dispatcher TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:304)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:66571)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.858 rDemodulate[19555:62208] droid-thread: Okio Watchdog TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2136)
+    at O4.f_$a.c(Unknown Source)
+    at O4.f_$b.run(Unknown Source)
+2026-12-28 19:20:32.858 rDemodulate[19555:62208] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:32.864 rDemodulate[19555:62208] droid-thread: mqt_native_modules WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:21488)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$1(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at com.facebook.react.bridge.queue.c.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 19:20:33.133 rDemodulate[19555:61120] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.6 ms, runtime work 75 us avg, 184 us max | so far 50 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:34.134 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 75 us avg, 204 us max | so far 51 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:35.137 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 78 us avg, 212 us max | so far 52 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:36.139 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 75 us avg, 170 us max | so far 53 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:37.140 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 72 us avg, 185 us max | so far 54 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:38.143 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 66 us avg, 132 us max | so far 55 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:39.144 rDemodulate[19555:61120] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 76 us avg, 576 us max | so far 56 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:40.150 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 74 us avg, 178 us max | so far 57 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:41.154 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 80 us avg, 169 us max | so far 58 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:42.159 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 68 us avg, 154 us max | so far 59 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:43.161 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 70 us avg, 158 us max | so far 60 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:44.162 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 71 us avg, 122 us max | so far 61 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:45.163 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 69 us avg, 146 us max | so far 62 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:46.163 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 72 us avg, 194 us max | so far 63 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:47.166 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.1 ms, runtime work 71 us avg, 225 us max | so far 64 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:48.170 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.1 ms, runtime work 70 us avg, 127 us max | so far 65 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:49.174 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 69 us avg, 119 us max | so far 66 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:50.177 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.2 ms, runtime work 71 us avg, 323 us max | so far 67 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:51.183 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 76 us avg, 160 us max | so far 68 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:52.185 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 81 us avg, 212 us max | so far 69 s drawing, 18 stalls, 6 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:52.266 rDemodulate[19555:61120] perf: touch on com.facebook.react.views.view.g, which turned it down
+2026-12-28 19:20:52.267 rDemodulate[19555:61120] perf: touch on com.facebook.react.views.view.g, which took it
+2026-12-28 19:20:52.287 rDemodulate[19555:61120] perf: stall 96 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 96 ms
+2026-12-28 19:20:52.362 rDemodulate[19555:61120] perf: stall 64 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 64 ms
+2026-12-28 19:20:53.188 rDemodulate[19555:61120] perf: 50 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 96.8 ms, runtime work 87 us avg, 254 us max | so far 70 s drawing, 20 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:53.230 rDemodulate[19555:61120] perf: tap to frame 7.3 ms (Close modal)
+I/lx-jni: native first called: jni_YGNodeRemoveChildJNI(JJ)V
+I/lx-jni: native first called: jni_YGNodeResetJNI(J)V
+2026-12-28 19:20:54.193 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.2 ms, runtime work 206 us avg, 5678 us max | so far 71 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:55.194 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 74 us avg, 200 us max | so far 72 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:55.820 rDemodulate[19555:61120] perf: touch on com.facebook.react.views.view.g, which took it
+2026-12-28 19:20:56.197 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 70 us avg, 147 us max | so far 73 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:57.047 rDemodulate[19555:61120] perf: tap to frame 13.0 ms (Favorite stations will be shown here)
+2026-12-28 19:20:57.198 rDemodulate[19555:61120] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 75 us avg, 161 us max | so far 74 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:58.202 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 67 us avg, 143 us max | so far 75 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:20:59.203 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 67 us avg, 144 us max | so far 76 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:00.207 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 78 us avg, 258 us max | so far 77 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:00.335 rDemodulate[19555:61120] perf: touch on com.facebook.react.views.view.g, which took it
+2026-12-28 19:21:00.500 rDemodulate[19555:61120] perf: tap to frame 15.1 ms (Favorite stations will be shown here)
+2026-12-28 19:21:01.211 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 74 us avg, 112 us max | so far 78 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:02.214 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 70 us avg, 130 us max | so far 79 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:03.216 rDemodulate[19555:61120] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 70 us avg, 127 us max | so far 80 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:04.220 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 77 us avg, 279 us max | so far 81 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:05.223 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 89 us avg, 206 us max | so far 82 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:06.224 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 93 us avg, 358 us max | so far 83 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:07.229 rDemodulate[19555:61120] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.0 ms, runtime work 80 us avg, 184 us max | so far 84 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
+2026-12-28 19:21:08.232 rDemodulate[19555:61120] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 75 us avg, 287 us max | so far 85 s drawing, 21 stalls, 8 over 50 ms, longest 427.6 ms, work max 55860 us
