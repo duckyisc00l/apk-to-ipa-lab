@@ -1,0 +1,365 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 44 of the app's libraries in memory
+bench: 55 Android functions they import aren't there: kJSClassDefinitionEmpty JSGlobalContextCreateInGroup JSGlobalContextRetain JSGlobalContextRelease JSStringCreateWithUTF8CString JSEvaluateScript JSStringRelease JSValueGetType JSValueToBoolean JSValueToNumber JSValueToStringCopy JSValueToObject JSObjectMake JSContextGetGlobalObject JSValueProtect JSValueUnprotect JSStringRetain JSStringGetMaximumUTF8CStringSize JSStringGetUTF8CString JSStringIsEqual JSObjectGetPrivate JSValueMakeSymbol JSObjectGetPropertyForKey JSValueIsObjectOfClass JSClassCreate JSValueIsUndefined JSObjectSetPropertyForKey JSObjectGetProperty JSObjectHasProperty JSObjectSetProperty JSValueMakeUndefined JSValueMakeNull JSValueMakeBoolean JSValueMakeNumber JSValueMakeString JSValueIsArray JSValueGetTypedArrayType JSObjectGetArrayBufferBytesPtr JSObjectGetArrayBufferByteLength JSObjectIsFunction JSObjectCopyPropertyNames JSPropertyNameArrayGetCount JSPropertyNameArrayGetNameAtIndex JSPropertyNameArrayRelease JSObjectMakeArray JSObjectGetPropertyAtIndex JSObjectSetPropertyAtIndex JSObjectCallAsFunction JSObjectCallAsConstructor JSValueIsEqual JSValueIsInstanceOfConstructor JSObjectSetPrivate JSPropertyNameAccumulatorAddName JSObjectGetPrototype JSObjectSetPrototype
+bench: 44 native libraries; 1 native methods bound by name, 0 without a Java side here
+lx: the app loads its libraries through SoLoader: each JNI_OnLoad (22) runs when the app loads that library
+lx: 44 translated libraries started
+lx: libc++_shared.so code at 0xfffcccddb000, data at 0xfffcccf17000
+lx: libglog.so code at 0xfffccd030000, data at 0xfffccd052000
+lx: libfolly_runtime.so code at 0xfffcccd1b000, data at 0xfffcccdc2000
+lx: libreact_render_debug.so code at 0xfffcccf37000, data at 0xfffcccf38000
+lx: libfbjni.so code at 0xfffcf7eb2000, data at 0xfffcf7ede000
+lx: libreact_debug.so code at 0xfffccd000000, data at 0xfffccd001000
+lx: libreact_featureflags.so code at 0xfffcccf47000, data at 0xfffcccf54000
+lx: libjsi.so code at 0xfffcccf77000, data at 0xfffcccf8f000
+lx: libruntimeexecutor.so code at 0xfffccc62f000, data at 0xfffccc630000
+lx: libjsinspector.so code at 0xfffccca5c000, data at 0xfffcccaa9000
+lx: libreact_utils.so code at 0xfffccc69b000, data at 0xfffccc6a4000
+lx: libreact_render_graphics.so code at 0xfffccca4c000, data at 0xfffccca56000
+lx: libreact_render_mapbuffer.so code at 0xfffccc760000, data at 0xfffccc76c000
+lx: libreact_render_core.so code at 0xfffccc64f000, data at 0xfffccc67a000
+lx: libyoga.so code at 0xfffccc060000, data at 0xfffccc08d000
+lx: librrc_view.so code at 0xfffccc0a0000, data at 0xfffccc0fb000
+lx: librrc_legacyviewmanagerinterop.so code at 0xfffccc5d8000, data at 0xfffccc5ed000
+lx: libreact_render_componentregistry.so code at 0xfffccca0d000, data at 0xfffccca2b000
+lx: libreact_render_imagemanager.so code at 0xfffccc770000, data at 0xfffccc77b000
+lx: librrc_image.so code at 0xfffccc478000, data at 0xfffccc49e000
+lx: libreactperfloggerjni.so code at 0xfffccc63f000, data at 0xfffccc640000
+lx: libreactnativejni.so code at 0xfffccc2da000, data at 0xfffccc3b1000
+lx: libreact_nativemodule_core.so code at 0xfffccc780000, data at 0xfffccc7c6000
+lx: libturbomodulejsijni.so code at 0xfffccc424000, data at 0xfffccc446000
+lx: libreact_codegen_rncore.so code at 0xfffccc4a8000, data at 0xfffccc5b0000
+lx: libmapbufferjni.so code at 0xfffcccf57000, data at 0xfffcccf69000
+lx: libfabricjni.so code at 0xfffccc7d0000, data at 0xfffccc9de000
+lx: libhermes.so code at 0xfffcccb0b000, data at 0xfffcccd07000
+lx: libhermes_executor.so code at 0xfffcccfb7000, data at 0xfffcccfed000
+lx: libreact_featureflagsjni.so code at 0xfffcccacb000, data at 0xfffcccad9000
+lx: librninstance.so code at 0xfffccc24a000, data at 0xfffccc2c8000
+lx: libhermesinstancejni.so code at 0xfffccd010000, data at 0xfffccd026000
+lx: libimagepipeline.so code at 0xfffd00580000, data at 0xfffd00582000
+lx: libjscinstance.so code at 0xfffcccf97000, data at 0xfffcccfb2000
+lx: libjsijniprofiler.so code at 0xfffcfe800000, data at 0xfffcfe808000
+lx: libnative-filters.so code at 0xfffcf7f00000, data at 0xfffcf7f06000
+lx: libnative-imagetranscoder.so code at 0xfffccc6db000, data at 0xfffccc74b000
+lx: libreact_cxxreactpackage.so code at 0xfffcf7ef0000, data at 0xfffcf7ef1000
+lx: libreact_devsupportjni.so code at 0xfffcccaeb000, data at 0xfffcccb07000
+lx: libreact_newarchdefaults.so code at 0xfffccc6ab000, data at 0xfffccc6d6000
+lx: libreactnativeblob.so code at 0xfffccc68b000, data at 0xfffccc696000
+lx: libreanimated.so code at 0xfffccc100000, data at 0xfffccc1e3000
+lx: librnscreens.so code at 0xfffccc60f000, data at 0xfffccc61e000
+lx: libuimanagerjni.so code at 0xfffccc3f4000, data at 0xfffccc412000
+bench: 22 libraries had a JNI_OnLoad
+droid: start com.gmail.blandilyte.silverdict density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+V/SoLoader: Init System Loader delegate
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+lx: JNI_OnLoad libhermes_executor.so -> 0x10006
+I/lx-jni: native first called: initHybridDefaultConfig(ZLjava/lang/String;)Lcom/facebook/jni/HybridData;
+lx: JNI_OnLoad libfbjni.so -> 0x10006
+D/ViewUtils: Could not find method computeFitSystemWindows. Oh well.
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+lx: JNI_OnLoad libreactnativejni.so -> 0x10006
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: initializeBridge(Lcom/facebook/react/bridge/CatalystInstanceImpl$InstanceCallback;Lcom/facebook/react/bridge/JavaScriptExecutor;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Ljava/util/Collection;Ljava/util/Collection;)V
+I/lx-jni: native first called: run()V
+I/lx: mmap: 3.02 GB of addresses reserved in one piece (protection 0, flags 0x4022, near 0xe88bdc00000) by libhermes.so+0x1dcaf8; 3.02 GB in all
+I/lx-jni: native first called: nativeLogMarker(Ljava/lang/String;J)V
+I/lx-jni: native first called: getJavaScriptContext()J
+I/lx-jni: native first called: getRuntimeScheduler()Lcom/facebook/react/bridge/RuntimeScheduler;
+I/lx-jni: native first called: jniLoadScriptFromAssets(Landroid/content/res/AssetManager;Ljava/lang/String;Z)V
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.q
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager$b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.a
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactRawTextManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.h
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.l0
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.k
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactVirtualTextViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.s
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.slider.ReactSliderManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.slider.ReactSliderManager$b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.picker.ReactDialogPickerManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.picker.l
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.picker.ReactDropdownPickerManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.gesturehandler.react.RNGestureHandlerRootViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.gesturehandler.react.RNGestureHandlerButtonViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativepagerview.PagerViewViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativepagerview.LEGACY_PagerViewViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.p
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContainerViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ModalScreenViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderConfigViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderSubviewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.SearchBarManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.webview.RNCWebViewManager
+java.lang.NoSuchFieldException: accessFlags
+	at java.base/java.lang.Class.getDeclaredField(Class.java:2612)
+	at com.swmansion.reanimated.layoutReanimation.ReanimatedNativeHierarchyManager.<init>(Unknown Source)
+	at com.facebook.react.uimanager.r0.<init>(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedUIManagerFactory.create(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedPackage.createUIManager(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedPackage.getModule(Unknown Source)
+	at com.facebook.react.b$b.a(Unknown Source)
+	at com.facebook.react.b$b.get(Unknown Source)
+	at com.facebook.react.bridge.ModuleHolder.create(Unknown Source)
+	at com.facebook.react.bridge.ModuleHolder.getModule(Unknown Source)
+	at com.facebook.react.bridge.NativeModuleRegistry.getModule(Unknown Source)
+	at com.facebook.react.bridge.CatalystInstanceImpl.getNativeModule(Unknown Source)
+	at com.facebook.react.bridge.CatalystInstanceImpl.getNativeModule(Unknown Source)
+	at com.facebook.react.uimanager.d1.h(Unknown Source)
+	at com.facebook.react.uimanager.d1.g(Unknown Source)
+	at com.facebook.react.d0.n(Unknown Source)
+	at com.facebook.react.d0.h0(Unknown Source)
+	at com.facebook.react.d0.F(Unknown Source)
+	at com.facebook.react.d0.c(Unknown Source)
+	at com.facebook.react.z.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$4.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+java.lang.NoSuchFieldException: accessFlags
+	at java.base/java.lang.Class.getDeclaredField(Class.java:2612)
+	at com.swmansion.reanimated.layoutReanimation.ReanimatedNativeHierarchyManager.<init>(Unknown Source)
+	at com.facebook.react.uimanager.r0.<init>(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedUIManagerFactory.create(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedPackage.createUIManager(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedPackage.getModule(Unknown Source)
+	at com.facebook.react.b$b.a(Unknown Source)
+	at com.facebook.react.b$b.get(Unknown Source)
+	at com.facebook.react.bridge.ModuleHolder.create(Unknown Source)
+	at com.facebook.react.bridge.ModuleHolder.getModule(Unknown Source)
+	at com.facebook.react.bridge.NativeModuleRegistry.getModule(Unknown Source)
+	at com.facebook.react.bridge.CatalystInstanceImpl.getNativeModule(Unknown Source)
+	at com.facebook.react.bridge.CatalystInstanceImpl.getNativeModule(Unknown Source)
+	at com.facebook.react.uimanager.d1.h(Unknown Source)
+	at com.facebook.react.uimanager.d1.g(Unknown Source)
+	at com.facebook.react.d0.n(Unknown Source)
+	at com.facebook.react.d0.h0(Unknown Source)
+	at com.facebook.react.d0.F(Unknown Source)
+	at com.facebook.react.d0.c(Unknown Source)
+	at com.facebook.react.z.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$4.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+java.lang.NoSuchFieldException: accessFlags
+	at java.base/java.lang.Class.getDeclaredField(Class.java:2612)
+	at com.swmansion.reanimated.ReanimatedUIManagerFactory.create(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedPackage.createUIManager(Unknown Source)
+	at com.swmansion.reanimated.ReanimatedPackage.getModule(Unknown Source)
+	at com.facebook.react.b$b.a(Unknown Source)
+	at com.facebook.react.b$b.get(Unknown Source)
+	at com.facebook.react.bridge.ModuleHolder.create(Unknown Source)
+	at com.facebook.react.bridge.ModuleHolder.getModule(Unknown Source)
+	at com.facebook.react.bridge.NativeModuleRegistry.getModule(Unknown Source)
+	at com.facebook.react.bridge.CatalystInstanceImpl.getNativeModule(Unknown Source)
+	at com.facebook.react.bridge.CatalystInstanceImpl.getNativeModule(Unknown Source)
+	at com.facebook.react.uimanager.d1.h(Unknown Source)
+	at com.facebook.react.uimanager.d1.g(Unknown Source)
+	at com.facebook.react.d0.n(Unknown Source)
+	at com.facebook.react.d0.h0(Unknown Source)
+	at com.facebook.react.d0.F(Unknown Source)
+	at com.facebook.react.d0.c(Unknown Source)
+	at com.facebook.react.z.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$4.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+I/lx-jni: native first called: putInt(Ljava/lang/String;I)V
+I/lx-jni: native first called: putNativeMap(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: putString(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: putBoolean(Ljava/lang/String;Z)V
+lx: JNI_OnLoad libyoga.so -> 0x10006
+I/lx-jni: native first called: jni_YGConfigNewJNI()J
+I/lx-jni: native first called: jni_YGConfigSetPointScaleFactorJNI(JF)V
+I/lx-jni: native first called: jni_YGConfigSetErrataJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeNewWithConfigJNI(J)J
+I/lx-jni: native first called: putDouble(Ljava/lang/String;D)V
+I/lx-jni: native first called: pushString(Ljava/lang/String;)V
+I/lx-jni: native first called: pushNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: jniCallJSFunction(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: putNull(Ljava/lang/String;)V
+I/lx-jni: native first called: mergeNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: importKeys()[Ljava/lang/String;
+I/lx-jni: native first called: importValues()[Ljava/lang/Object;
+I/lx-jni: native first called: importTypes()[Ljava/lang/Object;
+lx: JNI_OnLoad libreanimated.so -> 0x10006
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: getJSCallInvokerHolder()Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;
+lx: JNI_OnLoad libturbomodulejsijni.so -> 0x10006
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: initHybrid(JLcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;Lcom/swmansion/reanimated/AndroidUIScheduler;Lcom/swmansion/reanimated/layoutReanimation/LayoutAnimations;Lcom/facebook/react/bridge/queue/MessageQueueThread;Ljava/lang/String;)Lcom/facebook/jni/HybridData;
+I/lx: mmap: 3.02 GB of addresses reserved in one piece (protection 0, flags 0x4022, near 0x320831400000) by libhermes.so+0x1dcaf8; 6.04 GB in all
+I/lx-jni: native first called: installJSIBindings()V
+I/lx-jni: native first called: triggerUI()V
+I/ReactNativeJS: Running "SilverDict
+I/lx-jni: native first called: nativeInstall(J)V
+I/lx-jni: native first called: importArray()[Ljava/lang/Object;
+I/lx-jni: native first called: importTypeArray()[Ljava/lang/Object;
+V/AsyncStorageExpoMigration: No scoped database found
+I/lx-jni: native first called: jni_YGNodeCalculateLayoutJNI(JFF[J[Lcom/facebook/yoga/YogaNodeJNIBase;)V
+I/lx-jni: native first called: jni_YGNodeIsDirtyJNI(J)Z
+I/lx-jni: native first called: jni_YGNodeSetHasMeasureFuncJNI(JZ)V
+I/lx-jni: native first called: jni_YGNodeSetHasBaselineFuncJNI(JZ)V
+I/lx-jni: native first called: jni_YGNodeMarkDirtyJNI(J)V
+I/lx-jni: native first called: jni_YGNodeStyleSetPositionJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetPositionTypeJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeInsertChildJNI(JJI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetWidthJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetHeightJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetJustifyContentJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetAlignItemsJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexGrowJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetOverflowJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetBorderJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetMarginJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetPaddingJNI(JIF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetMinWidthJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetMinHeightJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexJNI(JF)V
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexDirectionJNI(JI)V
+I/lx-jni: native first called: jni_YGNodeStyleSetFlexShrinkJNI(JF)V
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.f0
+I/lx-jni: native first called: jni_YGNodeStyleSetMaxWidthPercentJNI(JF)V
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+lx: JNI_OnLoad libreact_featureflagsjni.so -> 0x10006
+I/lx-jni: native first called: enableSpannableBuildingUnification()Z
+W/unknown:ReactNative: Failed to get mScroller field for ScrollView! This app will exhibit the bounce-back scrolling bug :(
+I/lx-jni: native first called: pushInt(I)V
+I/lx-jni: native first called: pushNativeArray(Lcom/facebook/react/bridge/ReadableNativeArray;)V
+I/lx-jni: native first called: isAnyHandlerWaitingForEvent(Ljava/lang/String;I)Z
+I/lx-jni: native first called: pushNull()V
+I/lx-jni: native first called: jniCallJSCallback(ILcom/facebook/react/bridge/NativeArray;)V
+lx: JNI_OnLoad libreactnativeblob.so -> 0x10006
+I/lx-jni: native first called: isLayoutAnimationEnabled()Z
+I/lx-jni: native first called: nativeInstall(Ljava/lang/Object;J)V
+I/lx-jni: native first called: deleteNative(J)V
+I/ReactNative: [GESTURE HANDLER] Initialize gesture handler for root view com.facebook.react.r0{792b749c id b}
+I/lx-jni: native first called: receiveEvent(Ljava/lang/String;ILcom/facebook/react/bridge/WritableMap;)V
+I/lx-jni: native first called: toString()Ljava/lang/String;
+droid: focus com.facebook.react.views.textinput.j{379614be id 13}
+droid-missing: android.widget.TextView.getShowSoftInputOnFocus()
+droid-missing: android.widget.TextView.getJustificationMode()
+I/lx-jni: native first called: pushDouble(D)V
+lx: a condition wait has lasted 10 s (thread 4460 "hades")
+lx:   from libc++_shared.so+0xd1d5c (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xd48b4 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libhermes.so+0x14bb60
+lx:   from libhermes.so+0x14bb34
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4460 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xd1d5c (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xd48b4 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libhermes.so+0x14bb60
+lx:   from libhermes.so+0x14bb34
+lx: thread 4461 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xd1d5c (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xd48b4 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libhermes.so+0x14bb60
+lx:   from libhermes.so+0x14bb34
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4460 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xd1d5c (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xd48b4 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libhermes.so+0x14bb60
+lx:   from libhermes.so+0x14bb34
+lx: thread 4461 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xd1d5c (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xd48b4 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libhermes.so+0x14bb60
+lx:   from libhermes.so+0x14bb34
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4460 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xd1d5c (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xd48b4 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libhermes.so+0x14bb60
+lx:   from libhermes.so+0x14bb34
+lx: thread 4461 "hades" is at ? in libc.so.6
+lx:   from libc++_shared.so+0xd1d5c (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x18)
+lx:   from libc++_shared.so+0xd48b4 (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from libhermes.so+0x14bb60
+lx:   from libhermes.so+0x14bb34
+native frames: none (no window was asked for)
+SUMMARY: PASS
+
+## Steps
+- `wait 8000` -> ok
+- `shot 00-early` -> saved 00-early.png
+- `wait 12000` -> ok
+- `shot 0-start` -> saved 0-start.png
+- `wait 2000` -> ok
+- `wait 2000` -> ok
+- `shot 1-after-scroll` -> saved 1-after-scroll.png
+- `tapxy 50% 50%` -> ok
+- `wait 4000` -> ok
+- `shot 2-after-tap` -> saved 2-after-tap.png
+- `shot 99-end` -> saved 99-end.png
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+- android.widget.TextView.getShowSoftInputOnFocus()
+- android.widget.TextView.getJustificationMode()
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.2 ms, 17 views measured
+- one-view relayout: 0.11 ms, 7 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.gmail.blandilyte.silverdict density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+V/SoLoader: Init System Loader delegate
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/ViewUtils: Could not find method computeFitSystemWindows. Oh well.
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.q
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager$b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.a
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.b
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactRawTextManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.h
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.l0
+W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+W/unknown:ViewManagerPropertyUpdater: Could not find generated s
