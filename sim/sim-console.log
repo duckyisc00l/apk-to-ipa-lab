@@ -1,0 +1,107 @@
+2026-12-28 17:35:14.373 rSilverDict[14091:48447] perf: probe on
+2026-12-28 17:35:14.838 rSilverDict[14091:49070] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 17:35:14.839 rSilverDict[14091:49070] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 17:35:14.851 rSilverDict[14091:49070] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@ec7e390)
+2026-12-28 17:35:14.852 rSilverDict[14091:49070] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@ec88f60)
+2026-12-28 17:35:14.915 rSilverDict[14091:48447] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: the app loads its libraries through SoLoader: each JNI_OnLoad (22) runs when the app loads that library
+lx: 44 translated libraries started
+lx: libc++_shared.so code at 0x10503c000, data at 0x1072ec000
+lx: libglog.so code at 0x105178000, data at 0x107300000
+lx: libfolly_runtime.so code at 0x10519c000, data at 0x107314000
+lx: libreact_render_debug.so code at 0x10524c000, data at 0x107328000
+lx: libfbjni.so code at 0x105250000, data at 0x10732c000
+lx: libreact_debug.so code at 0x105280000, data at 0x107330000
+lx: libreact_featureflags.so code at 0x105284000, data at 0x107334000
+lx: libjsi.so code at 0x105294000, data at 0x107338000
+lx: libruntimeexecutor.so code at 0x1052b0000, data at 0x10733c000
+lx: libjsinspector.so code at 0x1052b4000, data at 0x107340000
+lx: libreact_utils.so code at 0x105304000, data at 0x107344000
+lx: libreact_render_graphics.so code at 0x105310000, data at 0x107348000
+lx: libreact_render_mapbuffer.so code at 0x10531c000, data at 0x10734c000
+lx: libreact_render_core.so code at 0x105328000, data at 0x107350000
+lx: libyoga.so code at 0x105354000, data at 0x107354000
+lx: librrc_view.so code at 0x105384000, data at 0x107358000
+lx: librrc_legacyviewmanagerinterop.so code at 0x1053e4000, data at 0x107360000
+lx: libreact_render_componentregistry.so code at 0x1053fc000, data at 0x107364000
+lx: libreact_render_imagemanager.so code at 0x10541c000, data at 0x107368000
+lx: librrc_image.so code at 0x105428000, data at 0x10736c000
+lx: libreactperfloggerjni.so code at 0x105450000, data at 0x107370000
+lx: libreactnativejni.so code at 0x105454000, data at 0x107374000
+lx: libreact_nativemodule_core.so code at 0x105538000, data at 0x107380000
+lx: libturbomodulejsijni.so code at 0x105580000, data at 0x107388000
+lx: libreact_codegen_rncore.so code at 0x1055a4000, data at 0x10738c000
+lx: libmapbufferjni.so code at 0x1056b8000, data at 0x10739c000
+lx: libfabricjni.so code at 0x1056cc000, data at 0x1073a0000
+lx: libhermes.so code at 0x1058ec000, data at 0x1073b4000
+lx: libhermes_executor.so code at 0x105b0c000, data at 0x1073c4000
+lx: libreact_featureflagsjni.so code at 0x105b44000, data at 0x1073cc000
+lx: librninstance.so code at 0x105b54000, data at 0x1073d0000
+lx: libhermesinstancejni.so code at 0x105bd8000, data at 0x1073d8000
+lx: libimagepipeline.so code at 0x105bf0000, data at 0x1073dc000
+lx: libjscinstance.so code at 0x105bf4000, data at 0x1073e0000
+lx: libjsijniprofiler.so code at 0x105c10000, data at 0x1073e4000
+lx: libnative-filters.so code at 0x105c18000, data at 0x1073e8000
+lx: libnative-imagetranscoder.so code at 0x105c20000, data at 0x1073ec000
+lx: libreact_cxxreactpackage.so code at 0x105c94000, data at 0x1073f4000
+lx: libreact_devsupportjni.so code at 0x105c98000, data at 0x1073f8000
+lx: libreact_newarchdefaults.so code at 0x105cb8000, data at 0x1073fc000
+lx: libreactnativeblob.so code at 0x105ce4000, data at 0x107400000
+lx: libreanimated.so code at 0x105cf0000, data at 0x107404000
+lx: librnscreens.so code at 0x105df0000, data at 0x107410000
+lx: libuimanagerjni.so code at 0x105e00000, data at 0x107414000
+2026-12-28 17:35:15.058 rSilverDict[14091:49070] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 17:35:15.060 rSilverDict[14091:49070] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 17:35:15.133 rSilverDict[14091:48447] droid: data in this app's own folder
+2026-12-28 17:35:15.191 rSilverDict[14091:48447] droid: start com.gmail.blandilyte.silverdict density 3.0 screen 1206x2334
+2026-12-28 17:35:15.217 rSilverDict[14091:48447] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 17:35:15.224 rSilverDict[14091:48447] V/SoLoader: Init System Loader delegate
+2026-12-28 17:35:15.224 rSilverDict[14091:48447] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 17:35:15.225 rSilverDict[14091:48447] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-28 17:35:15.446 rSilverDict[14091:48447] health: phone check on (take a screenshot to see the report)
+2026-12-28 17:35:15.456 rSilverDict[14091:48447] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+lx: JNI_OnLoad libhermes_executor.so -> 0x10006
+I/lx-jni: native first called: initHybridDefaultConfig(ZLjava/lang/String;)Lcom/facebook/jni/HybridData;
+2026-12-28 17:35:15.514 rSilverDict[14091:48447] D/ViewUtils: Could not find method computeFitSystemWindows. Oh well.
+2026-12-28 17:35:15.515 rSilverDict[14091:48447] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+lx: JNI_OnLoad libfbjni.so -> 0x10006
+2026-12-28 17:35:15.519 rSilverDict[14091:48447] droid: resume com.gmail.blandilyte.silverdict.MainActivity
+2026-12-28 17:35:15.541 rSilverDict[14091:49098] perf: warmed the main font in 270 ms (background, from main())
+lx: JNI_OnLoad libreactnativejni.so -> 0x10006
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: initializeBridge(Lcom/facebook/react/bridge/CatalystInstanceImpl$InstanceCallback;Lcom/facebook/react/bridge/JavaScriptExecutor;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Ljava/util/Collection;Ljava/util/Collection;)V
+I/lx-jni: native first called: run()V
+2026-12-28 17:35:15.595 rSilverDict[14091:49070] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+I/lx-jni: native first called: getJavaScriptContext()J
+I/lx-jni: native first called: getRuntimeScheduler()Lcom/facebook/react/bridge/RuntimeScheduler;
+I/lx-jni: native first called: jniLoadScriptFromAssets(Landroid/content/res/AssetManager;Ljava/lang/String;Z)V
+I/lx-jni: native first called: nativeLogMarker(Ljava/lang/String;J)V
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+2026-12-28 17:35:15.649 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+2026-12-28 17:35:15.656 rSilverDict[14091:48447] perf: first frame 10444 ms after launch, 1284 ms after main()
+2026-12-28 17:35:15.656 rSilverDict[14091:48447] perf: stall 257 ms = app code (taps, posts) 74 ms (inflating 4 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 66 ms (8 views), other 116 ms
+2026-12-28 17:35:15.657 rSilverDict[14091:48447] perf: flat views 3, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: putInt(Ljava/lang/String;I)V
+I/lx-jni: native first called: putDouble(Ljava/lang/String;D)V
+I/lx-jni: native first called: putNativeMap(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: mergeNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+2026-12-28 17:35:15.672 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.q
+2026-12-28 17:35:15.675 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+2026-12-28 17:35:15.676 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+2026-12-28 17:35:15.676 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+2026-12-28 17:35:15.677 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.b
+2026-12-28 17:35:15.677 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+2026-12-28 17:35:15.689 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+2026-12-28 17:35:15.692 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager$b
+2026-12-28 17:35:15.692 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+2026-12-28 17:35:15.693 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+2026-12-28 17:35:15.693 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.a
+2026-12-28 17:35:15.693 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+2026-12-28 17:35:15.693 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+2026-12-28 17:35:15.694 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.b
+2026-12-28 17:35:15.694 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactRawTextManager
+2026-12-28 17:35:15.694 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.h
+2026-12-28 17:35:15.694 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+2026-12-28 17:35:15.695 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.l0
+2026-12-28 17:35:15.695 rSilverDict[14091:49126] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
