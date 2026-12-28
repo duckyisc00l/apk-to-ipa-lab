@@ -1,0 +1,32 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view RNGestureHandlerEnabledRootView [0,0 1170x2289]
+  label TextView [0,0 1170x2289] "The app hit an error (uncaught on create_react_context):\n\njava.lang.UnsatisfiedLinkError: couldn't find DSO to load: libreactnativejni.so caused by: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libreactnativejni.so: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libreactnativejni.so: wrong ELF class: ELFCLASS32 (Possible cause: can't load ARM .so on a AMD 64 platform)\n	at com.facebook.soloader.SoLoader.doLoadLibraryBySoName(Unknown Source)\n	at com.facebook.soloader.SoLoader.loadLibraryBySoName(Unknown Source)\n	at com.facebook.soloader.SoLoader.loadLibrary(Unknown Source)\n	at com.facebook.soloader.SoLoader.loadLibrary(Unknown Source)\n	at com.facebook.react.bridge.ReactBridge.staticInit(Unknown Source)\n	at com.facebook.react.bridge.NativeMap.<clinit>(Unknown Source)\n	at com.facebook.react.jscexecutor.JSCExecutorFactory.create(Unknown Source)\n	at com.facebook.react.ReactInstanceManager$5.run(Unknown Source)\n	at java.base/java.lang.Thread.run(Thread.java:840)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'The app hit an error (uncaught' [48,142 817x33]
+text '' [48,180 0x33]
+text 'java.lang.UnsatisfiedLinkError' [48,219 821x33]
+text 'libreactnativejni.so caused by' [48,258 437x33]
+text '/home/runner/work/apk-to-ipa-l' [48,296 1051x33]
+text 'actnativejni.so:' [48,335 218x33]
+text '/home/runner/work/apk-to-ipa-l' [48,374 1051x33]
+text 'actnativejni.so: wrong ELF cla' [48,412 1003x33]
+text 'load ARM .so on a AMD 64 platf' [48,451 540x33]
+text '	at com.facebook.soloader.SoLo' [48,490 1053x33]
+text 'Source)' [48,528 111x33]
+text '	at com.facebook.soloader.SoLo' [48,567 1007x33]
+text 'Source)' [48,606 111x33]
+text '	at com.facebook.soloader.SoLo' [48,644 964x33]
+text '	at com.facebook.soloader.SoLo' [48,683 964x33]
+text '	at com.facebook.react.bridge.' [48,722 1014x33]
+text '	at com.facebook.react.bridge.' [48,760 970x33]
+text '	at com.facebook.react.jscexec' [48,799 1052x33]
+text 'Source)' [48,838 111x33]
+text '	at com.facebook.react.ReactIn' [48,876 1034x33]
+text '	at java.base/java.lang.Thread' [48,915 748x33]
+text '' [48,954 0x33]
+text '' [48,992 0x33]
+text 'Tap to dismiss.' [48,1031 227x33]
