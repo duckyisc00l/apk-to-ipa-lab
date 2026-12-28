@@ -1,0 +1,255 @@
+2026-12-28 18:42:26.756 BounceEcho[74305:193563] perf: probe on
+2026-12-28 18:42:26.849 BounceEcho[74305:193612] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-28 18:42:26.849 BounceEcho[74305:193612] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-28 18:42:26.851 BounceEcho[74305:193612] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@10c6ca50)
+2026-12-28 18:42:26.851 BounceEcho[74305:193612] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@10c6c630)
+2026-12-28 18:42:26.919 BounceEcho[74305:193612] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-28 18:42:26.919 BounceEcho[74305:193612] netcheck: KeyStore BKS ok (0 entries)
+2026-12-28 18:42:26.986 BounceEcho[74305:193612] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-28 18:42:28.183 BounceEcho[74305:193563] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 2 translated libraries started
+lx: libc++_shared.so code at 0x1027e8000, data at 0x10897c000
+lx: libgodot_android.so code at 0x102930000, data at 0x108994000
+2026-12-28 18:42:28.537 BounceEcho[74305:193563] droid: data in this app's own folder
+2026-12-28 18:42:28.559 BounceEcho[74305:193563] droid: start com.bounceecho.game density 3.0 screen 2250x1146
+2026-12-28 18:42:28.577 BounceEcho[74305:193563] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-28 18:42:28.582 BounceEcho[74305:193563] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-28 18:42:28.584 BounceEcho[74305:193563] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-28 18:42:29.157 BounceEcho[74305:193563] health: phone check on (take a screenshot to see the report)
+2026-12-28 18:42:29.180 BounceEcho[74305:193563] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-28 18:42:29.181 BounceEcho[74305:193563] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-28 18:42:29.182 BounceEcho[74305:193563] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=com.bounceecho.game/com.godot.game.GodotApp } with parameters []
+2026-12-28 18:42:29.188 BounceEcho[74305:193563] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-28 18:42:29.205 BounceEcho[74305:193563] V/Godot: Initializing Godot plugin registry
+2026-12-28 18:42:29.207 BounceEcho[74305:193563] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-28 18:42:29.208 BounceEcho[74305:193563] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_initialize
+lx: dlsym libiconv_open: not found
+lx: dlsym libiconv: not found
+lx: dlsym libiconv_close: not found
+lx: dlsym iconv_open: not found
+lx: dlsym iconv: not found
+lx: dlsym iconv_close: not found
+lx: dlsym bsd_iconv_open: not found
+lx: dlsym bsd_iconv: not found
+lx: dlsym bsd_iconv_close: not found
+lx: dlsym rpl_iconv_open: not found
+lx: dlsym rpl_iconv: not found
+lx: dlsym rpl_iconv_close: not found
+lx: dlopen libiconv.2.so: not a translated library
+lx: dlopen libiconv.so: not a translated library
+lx: dlsym locale_charset: not found
+lx: dlopen libcharset.1.so: not a translated library
+lx: dlopen libcharset.so: not a translated library
+2026-12-28 18:42:29.215 BounceEcho[74305:193563] V/Godot: Godot native layer initialization completed: true
+2026-12-28 18:42:29.215 BounceEcho[74305:193563] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_setup
+2026-12-28 18:42:29.444 BounceEcho[74305:193563] V/Godot: Godot native layer setup completed
+2026-12-28 18:42:29.444 BounceEcho[74305:193563] V/Godot: OnInitRenderView: GodotFragment{10233930} (6b0ed02a-b0ed-4260-9d54-af622423f84c id=0x7f07002c)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getGlobal
+2026-12-28 18:42:29.447 BounceEcho[74305:193563] D/Godot: Render view should be transparent: false
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getRendererInfo
+2026-12-28 18:42:29.448 BounceEcho[74305:193563] D/Godot: renderingDevice: opengl3 (Commandline)
+			renderer: gl_compatibility (Default)
+2026-12-28 18:42:29.452 BounceEcho[74305:193563] V/Godot: OnStart: GodotFragment{10233930} (6b0ed02a-b0ed-4260-9d54-af622423f84c id=0x7f07002c)
+2026-12-28 18:42:29.453 BounceEcho[74305:193563] droid: resume com.godot.game.GodotApp
+2026-12-28 18:42:29.453 BounceEcho[74305:193563] V/Godot: OnResume: GodotFragment{10233930} (6b0ed02a-b0ed-4260-9d54-af622423f84c id=0x7f07002c)
+2026-12-28 18:42:29.455 BounceEcho[74305:193563] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterSingleton
+2026-12-28 18:42:29.458 BounceEcho[74305:193563] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-28 18:42:29.459 BounceEcho[74305:193563] frames: display link silent, using timers at 60 Hz
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterMethod
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_focusin
+2026-12-28 18:42:29.475 BounceEcho[74305:193645] perf: warmed the main font in 212 ms (background, from main())
+2026-12-28 18:42:29.535 BounceEcho[74305:193563] perf: first frame 6393 ms after launch, 2780 ms after main()
+2026-12-28 18:42:29.535 BounceEcho[74305:193563] perf: stall 386 ms = app code (taps, posts) 299 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 85 ms (13 views), other 1 ms
+2026-12-28 18:42:29.535 BounceEcho[74305:193563] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-28 18:42:29.686 BounceEcho[74305:193563] perf: stall 141 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 141 ms
+2026-12-28 18:42:29.687 BounceEcho[74305:193563] droid: window focus -> android.app.Activity$1 (held 233 ms for its threads)
+2026-12-28 18:42:29.687 BounceEcho[74305:193563] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-28 18:42:29.689 BounceEcho[74305:193769] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+I/lx: EGL: drawing to a window the app's Java side set up
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_newcontext
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_resize
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onRendererResumed
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_step
+I/godot: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5368c91b75ff19d583b7b032eb036430ae1fb3b5df2aefe26f2172b22e45f2c3/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5368c91b75ff19d583b7b032eb036430ae1fb3b5df2aefe26f2172b22e45f2c3/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-28 18:42:30.148 BounceEcho[74305:193563] perf: 10 frames, main thread stalls 5 over 16.7 ms, 2 over 50 ms, longest 386.8 ms, runtime work 116 us avg, 807 us max | so far 1 s drawing, 5 stalls, 2 over 50 ms, longest 386.8 ms, work max 807 us
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5368c91b75ff19d583b7b032eb036430ae1fb3b5df2aefe26f2172b22e45f2c3/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/PostShaderGLES3/f57603353f0170bf5c93e3121d8a3179514d92795f4eb41c830aee2ea195036d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/PostShaderGLES3/f57603353f0170bf5c93e3121d8a3179514d92795f4eb41c830aee2ea195036d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/PostShaderGLES3/f57603353f0170bf5c93e3121d8a3179514d92795f4eb41c830aee2ea195036d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/FeedShaderGLES3/4d6f88e14600bd50ab613390a90ba5bb1eb6a331d97369a79fa5d8b5f51f6e7c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+objc[74305]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1142a4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1171ec398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/SceneShaderGLES3/e0035651aed114f69bc48f3aeb8826b38659393011875fb62fc74c20cc59b91f/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/godot: OpenGL API OpenGL ES 3.0 APPLE-23.1.1 - Compatibility - Using Device: Apple Inc. - Apple Software Renderer
+
+2026-12-28 18:42:30.697 BounceEcho[74305:193563] perf: stall 275 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 275 ms
+2026-12-28 18:42:30.694 BounceEcho[74305:193681] perf: warmed 9 view classes in 1 ms (background)
+2026-12-28 18:42:30.828 BounceEcho[74305:193563] perf: stall 130 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 130 ms
+I/godot: 
+
+2026-12-28 18:42:31.737 BounceEcho[74305:193563] perf: text input warmed in 126 ms
+2026-12-28 18:42:31.740 BounceEcho[74305:193563] perf: stall 131 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 131 ms
+2026-12-28 18:42:31.896 BounceEcho[74305:193769] perf: GL frames shown 1, first one (2250x1146)
+E/godot: WARNING: 2D MSAA is not yet supported for GLES3.
+
+E/godot:    at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:3210)
+
+2026-12-28 18:42:32.729 BounceEcho[74305:193769] V/Godot: OnGodotSetupCompleted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/save.json: No such file or directory
+2026-12-28 18:42:32.834 BounceEcho[74305:193769] V/Godot: OnGodotMainLoopStarted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/ParticlesShaderGLES3/7cf4f0b9edfe63be285d5b10b683a79d9c54d9bfe0840f7232a1e70d82cd6b9d/e826784307cb0e66a93bc0af3c15f86570e43daf.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/ParticlesShaderGLES3/7cf4f0b9edfe63be285d5b10b683a79d9c54d9bfe0840f7232a1e70d82cd6b9d/e826784307cb0e66a93bc0af3c15f86570e43daf.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/ParticlesShaderGLES3/7cf4f0b9edfe63be285d5b10b683a79d9c54d9bfe0840f7232a1e70d82cd6b9d/e826784307cb0e66a93bc0af3c15f86570e43daf.cache: No such file or directory
+2026-12-28 18:42:33.300 BounceEcho[74305:193645] perf: warmed fallback fonts in 822 ms (background), each ms: 173 58 32 10 4 14 1 45 26 13 3 4 0 0 3 0 0 0
+2026-12-28 18:42:34.634 BounceEcho[74305:194511] D/ProfileInstaller: Installing profile for com.bounceecho.game
+lx: a condition wait has lasted 10 s; thread 0x1701eb000 calls:
+lx:   at 0x10076bca0 (not translated code: lxs_pthread_cond_wait+0x1f4 in BounceEcho)
+lx:   at libc++_shared.so+0xe95ac
+lx:   at libgodot_android.so+0x3f48fd8
+lx:   at libgodot_android.so+0x3dd33a8
+lx:   at libgodot_android.so+0x3dd3a28
+lx:   at 0x10e68a63c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10e685a34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xe95ac
+lx:   stack libgodot_android.so+0x3f48fd8
+lx:   stack libgodot_android.so+0x3dd33a8
+lx:   stack libgodot_android.so+0x3f48f24
+lx:   stack libgodot_android.so+0x3dd3a28
+2026-12-28 18:42:48.598 BounceEcho[74305:193669] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1707)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:42:48.599 BounceEcho[74305:193669] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:2)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:165)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:42:48.600 BounceEcho[74305:193669] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:42:48.600 BounceEcho[74305:193669] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:65665)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:42:48.600 BounceEcho[74305:193669] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:1792739312)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:42:48.601 BounceEcho[74305:193669] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:42:48.601 BounceEcho[74305:193669] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:14136)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:42:58.610 BounceEcho[74305:193563] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-28 18:43:18.605 BounceEcho[74305:193669] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1707)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:43:18.605 BounceEcho[74305:193669] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:2)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:165)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:43:18.606 BounceEcho[74305:193669] droid-thread: GLThread 11 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-28 18:43:18.606 BounceEcho[74305:193669] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:65665)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:43:18.606 BounceEcho[74305:193669] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:1792739312)
+    at java.lang.Thread.run(Thread.java)
+2026-12-28 18:43:18.606 BounceEcho[74305:193669] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:113)
+2026-12-28 18:43:18.606 BounceEcho[74305:193669] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java)
+    at lab.droid.Droid$1.run(Droid.java:14136)
+    at java.lang.Thread.run(Thread.java)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/ParticlesCopyShaderGLES3/f44041f6b9c0c0f629abab8e625645acb817e8eae4e134860d113df892036a0b/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/ParticlesCopyShaderGLES3/f44041f6b9c0c0f629abab8e625645acb817e8eae4e134860d113df892036a0b/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/ParticlesCopyShaderGLES3/f44041f6b9c0c0f629abab8e625645acb817e8eae4e134860d113df892036a0b/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/6d612011e62d3aa37c639087432b707916070c41.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/6d612011e62d3aa37c639087432b707916070c41.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/6d612011e62d3aa37c639087432b707916070c41.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/eeb8f594d8e23364039365d4a8181f8b9b2cdb73.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/eeb8f594d8e23364039365d4a8181f8b9b2cdb73.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/eeb8f594d8e23364039365d4a8181f8b9b2cdb73.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/4e65cf59bcc4e2289e905042fc52c5ee3fbe8f34.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/4e65cf59bcc4e2289e905042fc52c5ee3fbe8f34.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/4e65cf59bcc4e2289e905042fc52c5ee3fbe8f34.cache: No such file or directory
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:734)
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/GlowShaderGLES3/4f89ab6ce07f5be37657f15b358bab0088cc3cbcf897b2b1d6166c0023f01933/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/GlowShaderGLES3/4f89ab6ce07f5be37657f15b358bab0088cc3cbcf897b2b1d6166c0023f01933/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/GlowShaderGLES3/4f89ab6ce07f5be37657f15b358bab0088cc3cbcf897b2b1d6166c0023f01933/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/37f0d06fe94447db821f2d2c515b2737fca8b251.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/37f0d06fe94447db821f2d2c515b2737fca8b251.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/37f0d06fe94447db821f2d2c515b2737fca8b251.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/76ccc9b45fbe6037d6c94c148c531674a4e90767.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/76ccc9b45fbe6037d6c94c148c531674a4e90767.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CE4951FA-7ACB-4064-A5C2-08CC2737EA95/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/9fd373027ff88c4cc643c9ca4e7b84a922d8d6bb8e275bf0665e6af005208e9c/76ccc9b45fbe6037d6c94c148c531674a4e90767.cache: No such file or directory
+2026-12-28 18:51:33.562 BounceEcho[74305:193769] perf: GL frames shown 10, 0.0 fps since the first (2250x1146)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_shouldDispatchInputToRenderThread
+2026-12-28 18:52:27.658 BounceEcho[74305:193563] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-28 18:52:27.668 BounceEcho[74305:193563] perf: stall 221 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 220 ms
+2026-12-28 18:52:28.899 BounceEcho[74305:193563] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_dispatchTouchEvent
