@@ -1,0 +1,60 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff006db3
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas FixedCoordinatorLayout [0,0 1170x2289] bg=#fffff8e7
+              view AppBarLayout #appbar [0,0 1170x168]
+                view ToolbarEx #toolbar [0,0 1170x168] bg=#ff039be5
+                  view FixedConstraintLayout [216,34 954x100]
+                    label FixedTextView #title [0,0 954x50] "FairEmail"
+                    label FixedTextView #subtitle [0,50 954x50] "Welcome"
+                  image AppCompatImageButton [0,0 72x168] img=abc_ic_ab_back_material.png tint=#ffffffff
+                  canvas ActionMenuView [1170,0 0x168]
+              view FixedFrameLayout #content_frame [0,168 1170x2121]
+                scroll FixedScrollView [0,0 1170x2121]
+                  view FixedConstraintLayout [36,36 1098x1512]
+                    view FixedConstraintLayout #inEula [0,0 1092x1296]
+                      label FixedTextView #tvWelcome [0,0 1078x148] "FairEmail is an open source email app focused on privacy and security. For this reason some features might work differently from what you are used to."
+                      label FixedTextView #tvLimitations [0,184 1065x197] "For example, messages are reformatted by default to remove unsafe elements and to improve readability, and opening links needs to be confirmed for safety. Both can be disabled if desired."
+                      label FixedTextView #tvEulaTitle [0,453 528x50] "End-user license agreement"
+                      label FixedTextView #tvEula [0,539 1092x549] "THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+                      label FixedTextView #tvLicense [0,1160 388x50] "Open-source license"
+                      label FixedTextView #tvGplV3 [0,1246 733x50] "GNU General Public License - Version 3"
+                    button AppCompatButton #btnCancel [137,1368 347x144] "CANCEL" bg=#ffd6d7d7
+                      image [227,36 72x72] img=twotone_cancel_24.png tint=#8a000000
+                    button AppCompatButton #btnOk [622,1368 339x144] "I AGREE" bg=#ffd6d7d7
+                      image [219,36 72x72] img=twotone_check_24.png tint=#8a000000
+
+# drawn (screen position and size)
+text 'FairEmail' [216,31 177x42]
+text 'Welcome' [216,81 175x42]
+image [0,48 72x72]
+text 'FairEmail is an open source em' [36,201 1079x42]
+text 'and security. For this reason ' [36,250 1040x42]
+text 'differently from what you are ' [36,299 706x42]
+text 'For example, messages are refo' [36,385 996x42]
+text 'remove unsafe elements and to ' [36,434 1055x42]
+text 'opening links needs to be conf' [36,483 1062x42]
+text 'be disabled if desired.' [36,533 412x42]
+text 'End-user license agreement' [36,654 529x42]
+text 'THIS SOFTWARE IS PROVIDED BY T' [36,740 1037x36]
+text 'EXPRESS OR IMPLIED WARRANTIES,' [36,783 1082x36]
+text 'TO, THE IMPLIED WARRANTIES OF ' [36,825 961x36]
+text 'FITNESS FOR A PARTICULAR PURPO' [36,867 1026x36]
+text 'EVENT SHALL THE AUTHOR BE LIAB' [36,909 1082x36]
+text 'INCIDENTAL, SPECIAL, EXEMPLARY' [36,951 1099x36]
+text '(INCLUDING, BUT NOT LIMITED TO' [36,994 1095x36]
+text 'GOODS OR SERVICES; LOSS OF USE' [36,1036 950x36]
+text 'BUSINESS INTERRUPTION) HOWEVER' [36,1078 969x36]
+text 'THEORY OF LIABILITY, WHETHER I' [36,1120 1073x36]
+text 'OR TORT (INCLUDING NEGLIGENCE ' [36,1162 1031x36]
+text 'ANY WAY OUT OF THE USE OF THIS' [36,1205 1061x36]
+text 'OF THE POSSIBILITY OF SUCH DAM' [36,1247 647x36]
+text 'Open-source license' [36,1361 389x42]
+text 'GNU General Public License - V' [36,1447 731x42]
+text 'CANCEL' [221,1616 161x42]
+image [400,1608 72x72]
+text 'I AGREE' [706,1616 153x42]
+image [877,1608 72x72]
