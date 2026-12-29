@@ -1,0 +1,47 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff8fff8
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289] bg=#ffe5f6e4
+              view ConstraintLayout [0,0 1170x2289] bg=#fff8fff8
+                canvas CoordinatorLayout #activity_file_selection_coordinator_layout [0,0 1170x2097]
+                  view AppBarLayout #app_bar [0,0 1170x413]
+                    view CollapsingToolbarLayout #toolbar_layout [0,0 1170x413] bg=#ffe5f6e4
+                      view LinearLayout #file_selection_title_container [0,0 1170x413]
+                        label MaterialTextView #file_selection_title_part_1 [331,0 378x305] "KeePass"
+                        label MaterialTextView #file_selection_title_part_2 [715,0 123x305] "DX"
+                      view MaterialToolbar #toolbar [0,0 1170x192]
+                        image AppCompatImageButton [0,12 72x168] img=ic_info_white_24dp.png tint=#ff3c423a
+                        canvas ActionMenuView [930,12 240x168]
+                          label ActionMenuItemView #menu_app_settings [0,36 120x96]
+                            image [24,12 72x72] img=ic_settings_white_24dp.png tint=#ff424940
+                          label ActionMenuItemView #menu_about [120,36 120x96]
+                            image [24,12 72x72] img=ic_help_white_24dp.png tint=#ff424940
+                        view View [72,96 858x0]
+                  canvas RecyclerView #file_list [0,413 1170x1905]
+                view ConstraintLayout #file_selection_buttons_container [0,2097 1170x192] bg=#ffe5f6e4
+                  button MaterialButton #create_database_button [24,24 537x144] "CREATE NEW VAULT"
+                    image [48,45 54x54] img=ic_database_plus_white_24dp.png tint=#ff43a047
+                  button MaterialButton #open_database_button [585,24 561x144] "OPEN EXISTING VAULT"
+                    image [48,45 54x54] img=ic_folder_white_24dp.png tint=#ffffffff
+    canvas TapTargetView [0,0 1170x2289]
+
+# drawn (screen position and size)
+image [0,0 1170x2097]
+text 'KeePass' [331,185 377x96]
+text 'DX' [715,185 123x96]
+image [0,60 72x72]
+image [954,60 72x72]
+image [1074,60 72x72]
+text 'CREATE NEW' [198,2141 256x42]
+text 'VAULT' [260,2190 131x42]
+image [72,2166 54x54]
+text 'OPEN EXISTING' [753,2141 304x42]
+text 'VAULT' [839,2190 131x42]
+image [633,2166 54x54]
+text 'Create your database file' [120,1772 675x60]
+text 'Create your first password' [120,1868 640x54]
+text 'management file.' [120,1933 421x54]
+image [256,2157 72x72]
