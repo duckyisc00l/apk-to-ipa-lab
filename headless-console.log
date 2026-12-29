@@ -1,0 +1,207 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 10 of the app's libraries in memory
+bench: 10 native libraries; 84 native methods bound by name, 16 without a Java side here
+D/EBookDroid: initializing EBookDroid JNI library based on MuPDF and DjVuLibre
+lx: JNI_OnLoad libmupdf.so -> 0x10004
+lx: JNI_OnLoad libpdfiumandroid.so -> 0x10006
+lx: 10 translated libraries started
+lx: libarchive.so code at 0xff9dd8500000, data at 0xff9dd8532000
+lx: libdjvu.so code at 0xff9d6f94d000, data at 0xff9d6fa7d000
+lx: libhqx.so code at 0xff9d6b8ed000, data at 0xff9d6b945000
+lx: liblame.so code at 0xff9dc8038000, data at 0xff9dc8072000
+lx: libmobi.so code at 0xff9d6fb3e000, data at 0xff9d6fb7d000
+lx: libmupdf.so code at 0xff9d68ca0000, data at 0xff9d6a1a5000
+lx: libpdfannot.so code at 0xff9df80a0000, data at 0xff9df80a6000
+lx: libpdfium.so code at 0xff9d6af70000, data at 0xff9d6b3e9000
+lx: libpdfiumandroid.so code at 0xff9d6b86d000, data at 0xff9d6b8d6000
+lx: libtiff.so code at 0xff9d6b683000, data at 0xff9d6b76c000
+bench: 2 libraries had a JNI_OnLoad
+droid: start com.foobnix.pro.pdf.reader density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/lx-jni: native first called: getFzVersion()Ljava/lang/String;
+D/Librera: native [djvu, mobi, hqx] + MuPDF 1.28.5
+D/device_id: 3B0FFBC3E69A667BD064B80B696EF730
+D/DEVICE_ID: DEVICE_ID 3B0FFBC3E69A667BD064B80B696EF730
+D/IS_TEST_DEVICE: IS_TEST_DEVICE  false
+D/IS_LOG: IS_LOG false
+D/device_id: 3B0FFBC3E69A667BD064B80B696EF730
+D/Build: Build.TestDeviceID :3B0FFBC3E69A667BD064B80B696EF730
+D/Build: Build.MODEL :iPhone
+D/Build: Build.DEVICE:iphone
+I/greenDAO: Creating tables for schema version 11
+droid-missing: BitmapShader
+D/WM-SystemJobScheduler: Scheduling work ID bf9fe872-c3ac-4a14-83ed-298c0cc69b2d (com.foobnix.work.SearchAllBooksWorker), Job ID 0
+D/WM-GreedyScheduler: Starting work for bf9fe872-c3ac-4a14-83ed-298c0cc69b2d
+D/WM-Processor: ke1: processing WorkGenerationalId(workSpecId=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, generation=0)
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, generation=0)
+D/WM-WorkerWrapper: Starting work for com.foobnix.work.SearchAllBooksWorker
+D/WM-Processor: Work WorkGenerationalId(workSpecId=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, generation=0) is already enqueued for processing
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, class=com.foobnix.work.SearchAllBooksWorker, tags={ com.foobnix.work.SearchAllBooksWorker } ]
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver disabled
+D/WM-Processor: ke1 bf9fe872-c3ac-4a14-83ed-298c0cc69b2d executed; reschedule = false
+D/WM-SystemJobService: bf9fe872-c3ac-4a14-83ed-298c0cc69b2d executed on JobScheduler
+D/WM-GreedyScheduler: Cancelling work ID bf9fe872-c3ac-4a14-83ed-298c0cc69b2d
+droid: 3 widget provider(s) drawing their iPhone widgets
+droid: widget com_foobnix_pdf_info_widget_BookCoverWidget-small drawn 510x510 px, 1 place(s) to tap, in 125 ms
+droid: widget com_foobnix_pdf_info_widget_BookCoverWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 26 ms
+droid: widget com_foobnix_pdf_info_widget_BookCoverWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 57 ms
+D/ProfileInstaller: Installing profile for com.foobnix.pro.pdf.reader
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+== bench: exploring past the first screen ==
+I/lx-jni: native first called: open(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IFILjava/lang/String;I)J
+D/MuPDF: MuPdfDocument.nativeOpen(): storememory = 268435456
+warning: fz_set_user_css is deprecated; please use fz_style_document instead
+W/libmupdf: fz_set_user_css is deprecated; please use fz_style_document instead
+warning: fz_set_use_document_css is deprecated; please use fz_style_document instead
+W/libmupdf: fz_set_use_document_css is deprecated; please use fz_style_document instead
+D/EBookDroid: Open
+D/EBookDroid: Open succes /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub
+I/lx-jni: native first called: getPageCount(JIII)I
+D/MuPDF: fontSize set 51
+I/lx-jni: native first called: open(J)J
+I/lx-jni: native first called: getTitleArray(JJ)[B
+I/lx-jni: native first called: getLinkUri(JJ)Ljava/lang/String;
+I/lx-jni: native first called: getLink(JJ)Ljava/lang/String;
+I/lx-jni: native first called: getChild(J)J
+I/lx-jni: native first called: getNext(J)J
+I/lx-jni: native first called: free(J)V
+D/MuPDF: MuPdfOutline_free
+I/lx-jni: native first called: getLinkPage(JLjava/lang/String;)I
+I/lx-jni: native first called: findBookmarkPageInternal(JILjava/lang/String;Ljava/lang/String;I)I
+D/MuPDF: findBookmarkPage 4 -> 4 / -1 [the millennium fulcrum edition 3.0] []
+D/MuPDF: findBookmarkPage 4 -> 4 / -1 [contents] []
+W/RecyclerView: No adapter attached; skipping layout
+I/lx-jni: native first called: getPageInfo(JILorg/ebookdroid/core/codec/CodecPageInfo;)I
+I/lx-jni: native first called: open(JI)J
+D/MuPDF: MuPdfPage_open(0xff9d90007d90, 1): start
+D/MuPDF: MuPdfPage_open(0xff9d90007d90, 1): page=0xff9d6409b140
+D/MuPDF: MuPdfPage_open(0xff9d90007d90, 1): finish: 0xff9d6409b140
+I/lx-jni: native first called: getBounds(JJ[F)V
+I/lx-jni: native first called: renderPage(JJ[I[F[IIII)V
+W/RecyclerView: No adapter attached; skipping layout
+D/MuPDF: MuPdfPage_open(0xff9d90007d90, 2): start
+D/MuPDF: MuPdfPage_open(0xff9d90007d90, 2): page=0xff9d74000fd0
+D/MuPDF: MuPdfPage_open(0xff9d90007d90, 2): finish: 0xff9d74000fd0
+I/lx-jni: native first called: text116(JJ)Ljava/util/ArrayList;
+I/lx-jni: native first called: getFirstPageLink(JJ)J
+I/lx-jni: native first called: free(JJ)V
+D/MuPDF: MuPdfPage_free success
+I/lx-jni: native first called: getPageLinkType(JJ)I
+I/lx-jni: native first called: getPageLinkUrl(J)Ljava/lang/String;
+I/lx-jni: native first called: fillPageLinkSourceRect(J[F)Z
+I/lx-jni: native first called: getNextPageLink(J)J
+D/MuPDF: MuPdfPage_free success
+I/lx-jni: native first called: free(J)V
+D/MuPDF: MuPdfDocument.nativeOpen(): storememory = 268435456
+warning: fz_set_user_css is deprecated; please use fz_style_document instead
+W/libmupdf: fz_set_user_css is deprecated; please use fz_style_document instead
+warning: fz_set_use_document_css is deprecated; please use fz_style_document instead
+W/libmupdf: fz_set_use_document_css is deprecated; please use fz_style_document instead
+D/EBookDroid: Open
+D/EBookDroid: Open succes /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub
+D/MuPDF: fontSize set 51
+D/MuPDF: MuPdfOutline_free
+W/RecyclerView: No adapter attached; skipping layout
+W/RecyclerView: No adapter attached; skipping layout
+D/MuPDF: MuPdfPage_open(0xff9d9026c610, 1): start
+D/MuPDF: MuPdfPage_open(0xff9d9026c610, 1): page=0xff9d6409bba0
+D/MuPDF: MuPdfPage_open(0xff9d9026c610, 1): finish: 0xff9d6409bba0
+D/MuPDF: MuPdfPage_free success
+D/MuPDF: findBookmarkPage 4 -> 4 / -1 [the millennium fulcrum edition 3.0] []
+D/MuPDF: findBookmarkPage 4 -> 4 / -1 [contents] []
+D/MuPDF: MuPdfPage_open(0xff9d9026c610, 2): start
+D/MuPDF: MuPdfPage_open(0xff9d9026c610, 2): page=0xff9d741c6e20
+D/MuPDF: MuPdfPage_open(0xff9d9026c610, 2): finish: 0xff9d741c6e20
+D/MuPDF: MuPdfPage_free success
+native frames: none (no window was asked for)
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 8 taps, 6 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+- BitmapShader
+
+## Exploring (taps on the app's screens)
+- tap 'Application menu' -> the screen changed
+- tap 'Sort results Date, Descending' -> opened a menu or pop-up
+- tap 'View menu Grid' -> opened a menu or pop-up
+- tap 'Alice's Adventures in Wonderland' -> opened HorizontalViewActivity
+- tap 'Lewis Carroll' -> opened a menu or pop-up
+- tap 'EPUB' -> opened a dialog
+- tap '0%' -> opened HorizontalViewActivity
+- tap 'Add to Favorites' -> the screen changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.9 ms, 893 views measured
+- one-view relayout: 0.35 ms, 97 views measured
+
+## Speed on the bench (taps)
+- tap response: median 8.6 ms, worst 35.1 ms over 8 taps
+- frame rate after taps: 59.8 fps (2 of 720 frames dropped)
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start com.foobnix.pro.pdf.reader density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/Librera: native [djvu, mobi, hqx] + MuPDF 1.28.5
+D/device_id: 3B0FFBC3E69A667BD064B80B696EF730
+D/DEVICE_ID: DEVICE_ID 3B0FFBC3E69A667BD064B80B696EF730
+D/IS_TEST_DEVICE: IS_TEST_DEVICE  false
+D/IS_LOG: IS_LOG false
+D/device_id: 3B0FFBC3E69A667BD064B80B696EF730
+D/Build: Build.TestDeviceID :3B0FFBC3E69A667BD064B80B696EF730
+D/Build: Build.MODEL :iPhone
+D/Build: Build.DEVICE:iphone
+I/greenDAO: Creating tables for schema version 11
+droid-missing: BitmapShader
+D/WM-SystemJobScheduler: Scheduling work ID bf9fe872-c3ac-4a14-83ed-298c0cc69b2d (com.foobnix.work.SearchAllBooksWorker), Job ID 0
+D/WM-GreedyScheduler: Starting work for bf9fe872-c3ac-4a14-83ed-298c0cc69b2d
+D/WM-Processor: ke1: processing WorkGenerationalId(workSpecId=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, generation=0)
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, generation=0)
+D/WM-WorkerWrapper: Starting work for com.foobnix.work.SearchAllBooksWorker
+D/WM-Processor: Work WorkGenerationalId(workSpecId=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, generation=0) is already enqueued for processing
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=bf9fe872-c3ac-4a14-83ed-298c0cc69b2d, class=com.foobnix.work.SearchAllBooksWorker, tags={ com.foobnix.work.SearchAllBooksWorker } ]
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver disabled
+D/WM-Processor: ke1 bf9fe872-c3ac-4a14-83ed-298c0cc69b2d executed; reschedule = false
+D/WM-SystemJobService: bf9fe872-c3ac-4a14-83ed-298c0cc69b2d executed on JobScheduler
+D/WM-GreedyScheduler: Cancelling work ID bf9fe872-c3ac-4a14-83ed-298c0cc69b2d
+droid: 3 widget provider(s) drawing their iPhone widgets
+droid: widget com_foobnix_pdf_info_widget_BookCoverWidget-small drawn 510x510 px, 1 place(s) to tap, in 125 ms
+droid: widget com_foobnix_pdf_info_widget_BookCoverWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 26 ms
+droid: widget com_foobnix_pdf_info_widget_BookCoverWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 57 ms
+D/ProfileInstaller: Installing profile for com.foobnix.pro.pdf.reader
+W/RecyclerView: No adapter attached; skipping layout
+W/RecyclerView: No adapter attache
+Open start /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub 
+Open  end /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub 
+fz_always /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub 
+Open start /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub 
+Open  end /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub 
+fz_always /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/cache/Book/-199453800.epub 
