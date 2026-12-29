@@ -1,0 +1,230 @@
+2026-12-29 15:05:25.374 qParti[13119:41382] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 15:05:25.414 qParti[13119:41426] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@bc375a0)
+2026-12-29 15:05:25.414 qParti[13119:41426] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@bc37180)
+2026-12-29 15:05:25.572 qParti[13119:41426] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 15:05:25.573 qParti[13119:41426] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 15:05:25.685 qParti[13119:41426] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 15:05:25.824 qParti[13119:41382] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/lx-jni: native (JFIIIIIIIIIIIIIII[I[I[I)V: 13 stack arguments moved into 8-byte slots
+lx: JNI_OnLoad libflutter.so -> 0x10004
+lx: 2 translated libraries started
+lx: libapp.so code at 0x102478000, data at 0x104494000
+lx: libflutter.so code at 0x10290c000, data at 0x104498000
+2026-12-29 15:05:26.040 qParti[13119:41382] droid: data in this app's own folder
+2026-12-29 15:05:26.067 qParti[13119:41382] droid: locale en_US
+2026-12-29 15:05:26.067 qParti[13119:41382] droid: start io.gitlab.carsten_scholtes.parti density 2.0 screen 750x1294
+2026-12-29 15:05:26.072 qParti[13119:41382] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 15:05:26.077 qParti[13119:41382] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 15:05:26.080 qParti[13119:41382] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 15:05:26.318 qParti[13119:41382] health: phone check on (take a screenshot to see the report)
+I/lx-jni: native first called: nativeUpdateRefreshRate(F)V
+I/lx-jni: native first called: nativePrefetchDefaultFontManager()V
+I/lx-jni: native first called: nativeInit(Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/F5872A60-6C28-4FB4-86E8-50488255B9DF/Documents/droid-data/files/flutter_callback_cache.json: No such file or directory
+I/lx: ALooper: main thread loop runs on the iOS main queue
+I/lx-jni: native first called: nativeAttach(Lio/flutter/embedding/engine/FlutterJNI;)J
+lx: /proc/cpuinfo written for a 64-bit app
+lx: dlsym kDartVmSnapshotData: not found
+lx: dlsym kDartVmSnapshotInstructions: not found
+lx: dlsym kDartIsolateSnapshotData: not found
+lx: dlsym kDartIsolateSnapshotInstructions: not found
+E/DartVM: warning: value specified for --old_gen_heap_size 2147483647 is larger than the physically addressable range, using 0(unlimited) instead.`
+
+lx: open /proc/sys/vm/max_map_count: No such file or directory
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+2026-12-29 15:05:27.034 qParti[13119:41466] perf: main thread busy 722 ms, at: FlutterJNI.nativeAttach < FlutterJNI.performNativeAttach < FlutterJNI.attachToNative < a.f < a.<init> < d.b < d.a < g.I < g.q < f.onCreate < Activity.performCreate:102 < Droid$13.run:301 < Droid.guard < Droid.create:285 < Droid$12.run:279 < IosBackend.guard < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked < UIApplication.main < UIApplication.main:437 < Main.main:116
+2026-12-29 15:05:27.745 qParti[13119:41466] perf: main thread busy 1433 ms, at: FlutterJNI.nativeAttach < FlutterJNI.performNativeAttach < FlutterJNI.attachToNative < a.f < a.<init> < d.b < d.a < g.I < g.q < f.onCreate < Activity.performCreate:102 < Droid$13.run:301 < Droid.guard < Droid.create:285 < Droid$12.run:279 < IosBackend.guard < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked < UIApplication.main < UIApplication.main:437 < Main.main:116
+2026-12-29 15:05:28.455 qParti[13119:41466] perf: main thread busy 2143 ms, at: FlutterJNI.nativeAttach < FlutterJNI.performNativeAttach < FlutterJNI.attachToNative < a.f < a.<init> < d.b < d.a < g.I < g.q < f.onCreate < Activity.performCreate:102 < Droid$13.run:301 < Droid.guard < Droid.create:285 < Droid$12.run:279 < IosBackend.guard < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked < UIApplication.main < UIApplication.main:437 < Main.main:116
+2026-12-29 15:05:29.166 qParti[13119:41466] perf: main thread busy 2854 ms, at: FlutterJNI.nativeAttach < FlutterJNI.performNativeAttach < FlutterJNI.attachToNative < a.f < a.<init> < d.b < d.a < g.I < g.q < f.onCreate < Activity.performCreate:102 < Droid$13.run:301 < Droid.guard < Droid.create:285 < Droid$12.run:279 < IosBackend.guard < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked < UIApplication.main < UIApplication.main:437 < Main.main:116
+2026-12-29 15:05:29.878 qParti[13119:41466] perf: main thread busy 3565 ms, at: FlutterJNI.nativeAttach < FlutterJNI.performNativeAttach < FlutterJNI.attachToNative < a.f < a.<init> < d.b < d.a < g.I < g.q < f.onCreate < Activity.performCreate:102 < Droid$13.run:301 < Droid.guard < Droid.create:285 < Droid$12.run:279 < IosBackend.guard < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked < UIApplication.main < UIApplication.main:437 < Main.main:116
+2026-12-29 15:05:30.589 qParti[13119:41466] perf: main thread busy 4277 ms, at: FlutterJNI.nativeAttach < FlutterJNI.performNativeAttach < FlutterJNI.attachToNative < a.f < a.<init> < d.b < d.a < g.I < g.q < f.onCreate < Activity.performCreate:102 < Droid$13.run:301 < Droid.guard < Droid.create:285 < Droid$12.run:279 < IosBackend.guard < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked < UIApplication.main < UIApplication.main:437 < Main.main:116
+lx: a condition wait has lasted 10 s; thread 0x1700eb000 calls:
+lx:   at 0x100bb61c0 (not translated code: lxs_pthread_cond_wait+0x1f4 in qParti)
+lx:   at libflutter.so+0x453bc8
+lx:   stack libflutter.so+0x453bc8
+lx:   stack libflutter.so+0x4637dc
+I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+lx: faccessat flutter_engine: No such file or directory
+lx: faccessat a5c24f538d05aaf66f7972fb23959d8cafb9f95a: No such file or directory
+lx: faccessat skia: No such file or directory
+lx: faccessat e2621f417ff57ccab752a59bd8c938ade1bb9b4c: No such file or directory
+lx: faccessat sksl: No such file or directory
+I/lx-jni: native first called: nativeDispatchPlatformMessage(JLjava/lang/String;Ljava/nio/ByteBuffer;II)V
+I/lx-jni: native first called: nativeUpdateDisplayMetrics(J)V
+I/lx-jni: native first called: nativeRunBundleAndSnapshotFromLibrary(JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/res/AssetManager;Ljava/util/List;)V
+2026-12-29 15:05:40.202 qParti[13119:41382] droid-missing: system service textservices
+2026-12-29 15:05:40.207 qParti[13119:41382] W/AccessibilityBridge: can't invoke AccessibilityNodeInfo#getSourceNodeId with reflection
+2026-12-29 15:05:40.207 qParti[13119:41382] W/AccessibilityBridge: can't invoke AccessibiiltyRecord#getSourceNodeId with reflection
+2026-12-29 15:05:40.208 qParti[13119:41382] W/AccessibilityBridge: can't access childNodeIdsField with reflection
+I/lx-jni: native first called: nativeSetSemanticsEnabled(JZ)V
+I/lx-jni: native first called: nativeSetAccessibilityFeatures(JI)V
+I/lx-jni: native first called: nativeGetIsSoftwareRenderingEnabled()Z
+2026-12-29 15:05:40.269 qParti[13119:41382] droid: resume com.example.parti.MainActivity
+2026-12-29 15:05:40.282 qParti[13119:41382] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+I/lx-jni: native first called: nativeSetViewportMetrics(JFIIIIIIIIIIIIIII[I[I[I)V
+2026-12-29 15:05:40.286 qParti[13119:41382] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+2026-12-29 15:05:40.324 qParti[13119:41458] perf: warmed the main font in 146 ms (background, from main())
+2026-12-29 15:05:40.395 qParti[13119:41382] perf: first frame 18005 ms after launch, 15022 ms after main()
+2026-12-29 15:05:40.395 qParti[13119:41382] perf: startup (ms after main): app delegate 263, didFinishLaunching 452, native libraries 492, droid start 694, Application made 695, providers 695, Application.onCreate 703, window 714, MainActivity resumed 14896, MainActivity.onCreate 14896, first frame 15022
+2026-12-29 15:05:40.396 qParti[13119:41382] perf: startup at 15 s (ms after main): app delegate 263, didFinishLaunching 452, native libraries 492, droid start 694, Application made 695, providers 695, Application.onCreate 703, window 714, MainActivity resumed 14896, MainActivity.onCreate 14896
+2026-12-29 15:05:40.396 qParti[13119:41382] perf: stall 14083 ms = app code (taps, posts) 13967 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 92 ms (7 views), other 23 ms
+2026-12-29 15:05:40.396 qParti[13119:41382] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 14083.7 ms, runtime work 0 us avg, 0 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 14083.7 ms, work max 0 us
+2026-12-29 15:05:40.396 qParti[13119:41382] perf: flat views 1, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+I/lx-jni: native first called: nativeCleanupMessageData(J)V
+I/lx-jni: native first called: nativeInvokePlatformMessageResponseCallback(JILjava/nio/ByteBuffer;I)V
+I/lx-jni: native first called: nativeInvokePlatformMessageEmptyResponseCallback(JI)V
+2026-12-29 15:05:40.510 qParti[13119:41382] perf: stall 84 ms = app code (taps, posts) 71 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 12 ms
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/F5872A60-6C28-4FB4-86E8-50488255B9DF/Documents/droid-data/app_flutter/divisors.json: No such file or directory
+2026-12-29 15:05:40.582 qParti[13119:41382] frames: display link silent, using timers at 60 Hz
+2026-12-29 15:05:40.736 qParti[13119:41382] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-29 15:05:41.396 qParti[13119:41382] perf: 48 frames, main thread stalls 6 over 16.7 ms, 2 over 50 ms, longest 84.2 ms, runtime work 63 us avg, 152 us max | so far 2 s drawing, 7 stalls, 3 over 50 ms, longest 14083.7 ms, work max 152 us
+2026-12-29 15:05:42.276 qParti[13119:41382] droid: window focus -> android.app.Activity$1 (held 2007 ms for its threads)
+2026-12-29 15:05:42.277 qParti[13119:41382] droid: SurfaceView surface held 1991 ms for the app's threads
+2026-12-29 15:05:42.277 qParti[13119:41382] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeSurfaceCreated(JLandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 750x1294
+I/lx: EGL: window surface on Metal, 750x1294
+I/lx-jni: native first called: nativeSurfaceChanged(JII)V
+lx: open a34b99d0fea7226c46aef76bd20757e826c064d0: No such file or directory
+2026-12-29 15:05:42.397 qParti[13119:41382] perf: 55 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 44.1 ms, runtime work 822 us avg, 41834 us max | so far 3 s drawing, 10 stalls, 3 over 50 ms, longest 14083.7 ms, work max 41834 us
+2026-12-29 15:05:42.479 qParti[13119:41382] perf: text input warmed in 75 ms
+2026-12-29 15:05:42.482 qParti[13119:41382] perf: stall 79 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 79 ms
+lx: faccessat a34b99d0fea7226c46aef76bd20757e826c064d0.temp: No such file or directory
+lx: open 16db3dbc6e0931d5b29149581808cb6401ad41a9: No such file or directory
+lx: faccessat 16db3dbc6e0931d5b29149581808cb6401ad41a9.temp: No such file or directory
+lx: open 128b43e1bf15899d8cfeeb2dc5395afcd374f9f8: No such file or directory
+lx: faccessat 128b43e1bf15899d8cfeeb2dc5395afcd374f9f8.temp: No such file or directory
+lx: open cd0aebc6a5ab1f494cd5a032873289a051acbce1: No such file or directory
+lx: faccessat cd0aebc6a5ab1f494cd5a032873289a051acbce1.temp: No such file or directory
+lx: open 7b39a766bda0d5dc51d4f5bec77beb90a6675b8b: No such file or directory
+lx: faccessat 7b39a766bda0d5dc51d4f5bec77beb90a6675b8b.temp: No such file or directory
+I/lx: EGL: frame 1 shown on Metal (750x1294), middle pixel 239,245,234,255
+2026-12-29 15:05:43.400 qParti[13119:41382] perf: 2 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 79.1 ms, runtime work 12 us avg, 15 us max | so far 4 s drawing, 11 stalls, 4 over 50 ms, longest 14083.7 ms, work max 41834 us
+2026-12-29 15:05:44.043 qParti[13119:41458] perf: warmed fallback fonts in 716 ms (background), each ms: 107 84 28 8 13 17 0 6 7 30 1 2 4 0 0 1 2 0
+2026-12-29 15:05:46.082 qParti[13119:41467] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:05:46.083 qParti[13119:41467] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:05:46.083 qParti[13119:41467] droid-thread: flutter-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:66735)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:4992)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:05:46.083 qParti[13119:41467] droid-thread: Thread-14 RUNNABLE
+2026-12-29 15:05:46.083 qParti[13119:41467] droid-thread: 1.ui RUNNABLE
+2026-12-29 15:05:46.084 qParti[13119:41467] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:2)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:05:46.085 qParti[13119:41467] droid-thread: flutter-worker-0 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:66735)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:4992)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:05:46.085 qParti[13119:41467] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:05:46.085 qParti[13119:41467] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 15:05:46.085 qParti[13119:41467] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:06:07.924 qParti[13119:41382] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-29 15:06:16.135 qParti[13119:41467] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:06:16.135 qParti[13119:41467] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:06:16.137 qParti[13119:41467] droid-thread: flutter-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:66735)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:4992)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:06:16.140 qParti[13119:41467] droid-thread: Thread-14 RUNNABLE
+2026-12-29 15:06:16.141 qParti[13119:41467] droid-thread: 1.ui RUNNABLE
+2026-12-29 15:06:16.141 qParti[13119:41467] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:2)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:06:16.151 qParti[13119:41467] droid-thread: flutter-worker-0 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:66735)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:4992)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:06:16.151 qParti[13119:41467] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 15:06:16.152 qParti[13119:41467] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 15:06:16.152 qParti[13119:41467] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
