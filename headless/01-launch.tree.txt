@@ -1,0 +1,25 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              view FragmentContainerView #nav_host_fragment [0,0 1170x2289]
+                view FragmentContainerView #nav_host_fragment [0,0 1170x2289]
+                  view LinearLayout [0,0 1170x2289]
+                    view ViewPager2 #viewPager [0,0 1170x2109]
+                      canvas RecyclerViewImpl [0,0 1170x2109]
+                        view FrameLayout [0,0 1170x2109]
+                          view ConstraintLayout [0,0 1170x2109]
+                            image AppCompatImageView #animation_view [201,599 768x768] img=intro_anim_finished.png
+                            label MaterialTextView #welcomeTitle [96,1542 978x85] "Welcome to EVMap"
+                            label MaterialTextView #welcomeText1 [96,1675 978x50] "Find electric vehicle chargers around you"
+                            button MaterialButton #btnGetStarted [401,1893 368x144] "GET STARTED"
+                    canvas PageIndicatorView #pageIndicatorView [477,2181 216x36]
+
+# drawn (screen position and size)
+image [201,599 768x768]
+text 'Welcome to EVMap' [270,1537 630x72]
+text 'Find electric vehicle chargers' [201,1672 767x42]
+text 'GET STARTED' [449,1937 272x42]
