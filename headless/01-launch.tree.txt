@@ -1,0 +1,53 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff9f9ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #root_view [0,0 1170x2289]
+              view FragmentContainerView #main_container [0,0 1170x2097]
+                view FragmentContainerView #main_container [0,0 1170x2097]
+                  canvas CoordinatorLayout #main_fragment_destination [0,0 1170x2097]
+                    view MapView #map [0,0 1170x2097]
+                      surface v30 [0,0 1170x2097]
+                      image sc [36,36 144x144] img=maplibre_compass_icon.png
+                    view ConstraintLayout #container [0,0 1170x2097]
+                      button ExtendedFloatingActionButton #main_button [417,1881 336x144] "START"
+                        image [48,36 72x72] img=ic_button_record_24dp.png tint=#ffffffff
+              view BottomNavigationView #bottom_navigation_view [0,2097 1170x192]
+                view i9 [0,0 1170x192]
+                  view h9 #main_fragment_destination [0,0 390x192]
+                    view LinearLayout #navigation_bar_item_content_container [111,18 168x174]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96]
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image j5 #navigation_bar_item_icon_view [0,0 72x72] img=ic_near_me_compass_needle_black_24dp.png tint=#ff43474e
+                      view BaselineLayout #navigation_bar_item_labels_group [48,108 71x66]
+                        label MaterialTextView #navigation_bar_item_large_label_view [0,0 71x48] "Map"
+                  view h9 #tracklist_fragment_destination [390,0 390x192]
+                    view LinearLayout #navigation_bar_item_content_container [111,18 168x174]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image j5 #navigation_bar_item_icon_view [0,0 72x72] img=ic_notebook_black_24dp.png tint=#ff43474e
+                      view BaselineLayout #navigation_bar_item_labels_group [29,108 109x66]
+                        label MaterialTextView #navigation_bar_item_small_label_view [0,0 109x48] "Tracks"
+                  view h9 #settings_fragment_destination [780,0 390x192]
+                    view LinearLayout #navigation_bar_item_content_container [111,18 168x174]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image j5 #navigation_bar_item_icon_view [0,0 72x72] img=ic_settings_black_24dp.png tint=#ff43474e
+                      view BaselineLayout #navigation_bar_item_labels_group [17,108 134x66]
+                        label MaterialTextView #navigation_bar_item_small_label_view [0,0 134x48] "Settings"
+
+# drawn (screen position and size)
+image [36,36 144x144]
+text 'START' [573,1925 132x42]
+image [465,1917 72x72]
+image [159,2127 72x72]
+text 'Map' [159,2223 72x36]
+image [549,2127 72x72]
+text 'Tracks' [530,2223 111x36]
+image [939,2127 72x72]
+text 'Settings' [908,2223 133x36]
