@@ -1,0 +1,186 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 18 of the app's libraries in memory
+bench: 35 Android functions they import aren't there: __get_h_errno AMediaCodec_queueSecureInputBuffer __pthread_cleanup_push __pthread_cleanup_pop __libc_init AHardwareBuffer_sendHandleToUnixSocket AHardwareBuffer_recvHandleFromUnixSocket sync_merge AImage_deleteAsync AImage_delete AImageReader_newWithUsage AImageReader_getWindow AImageReader_setImageListener AImageReader_delete AImageReader_acquireNextImageAsync AImage_getHardwareBuffer AMediaDrm_closeSession AMediaDrm_release AMediaCrypto_isCryptoSchemeSupported AMediaDrm_createByUUID AMediaDrm_setPropertyString AMediaDrm_setOnEventListener AMediaCrypto_new AMediaDrm_getProvisionRequest AMediaDrm_getKeyRequest AMediaDrm_provideKeyResponse AMediaDrm_setPropertyByteArray AMediaCodecCryptoInfo_new AMediaCodecCryptoInfo_setPattern AMediaCrypto_delete AMediaCodecCryptoInfo_delete AMediaDrm_provideProvisionResponse AMediaDrm_openSession AMediaDrm_isCryptoSchemeSupported ANativeWindow_toSurface
+bench: 18 native libraries; 82 native methods bound by name, 4 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx: JNI_OnLoad libcrashtools.so -> 0x10006
+lx: JNI_OnLoad libjnidispatch.so -> 0x10004
+lx: 18 translated libraries started
+lx: libmozglue.so code at 0xff9e30528000, data at 0xff9e3064b000
+lx: libGLESv2_angle.so code at 0xff9e31840000, data at 0xff9e31ba9000
+lx: libEGL_angle.so code at 0xff9e8780f000, data at 0xff9e8781b000
+lx: libandroidx.graphics.path.so code at 0xff9e84019000, data at 0xff9e8401e000
+lx: libnss3.so code at 0xff9dfbd20000, data at 0xff9dfbfce000
+lx: libclearkey.so code at 0xff9e64920000, data at 0xff9e64934000
+lx: libcrashhelper.so code at 0xff9e31d30000, data at 0xff9e3207a000
+lx: libcrashtools.so code at 0xff9e30c30000, data at 0xff9e311c4000
+lx: libfreebl3.so code at 0xff9e31760000, data at 0xff9e31831000
+lx: libgkcodecs.so code at 0xff9e31250000, data at 0xff9e31714000
+lx: libjnidispatch.so code at 0xff9e31d00000, data at 0xff9e31d2b000
+lx: liblgpllibs.so code at 0xff9e31cc0000, data at 0xff9e31cea000
+lx: libmegazord.so code at 0xff9df9410000, data at 0xff9dfa955000
+lx: libmozavutil.so code at 0xff9e30aa0000, data at 0xff9e30b03000
+lx: libmozavcodec.so code at 0xff9e30790000, data at 0xff9e30982000
+lx: libplugin-container.so code at 0xff9e84009000, data at 0xff9e8400d000
+lx: libsoftokn3.so code at 0xff9e31c10000, data at 0xff9e31c61000
+lx: libxul.so code at 0xff9de6880000, data at 0xff9def708000
+bench: 3 libraries had a JNI_OnLoad
+droid: start org.mozilla.focus density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/glean/GleanCrashReporterService: No crashes to record, or file not found.
+droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar])
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.init_rust_components.Init_rust_componentsKt.initialize(Unknown Source)
+	at mozilla.appservices.RustComponentsInitializer.init(Unknown Source)
+	at org.mozilla.focus.FocusApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+
+droid-missing: android.system.Os.socketpair()
+droid-missing: android.system.Os.setsockoptInt()
+E/GeckoCrashHelper: Could not create the crash helper pipes: java.io.IOException: dup: unknown descriptor
+E/GeckoRuntime: Could not create the crash reporter IPC pipes
+I/lx-jni: native first called: putenv(Ljava/lang/String;)V
+lx: signal 11 at libmozglue.so+0x95c78 (putenv+0x104), address (nil), thread 3917
+ x0=ff9e30657ed8 x1=ff9e3056be80 x2=1 x3=0
+ x4=7 x5=fffffffffffffff8 x6=10 x7=6f732e6362696c00
+ x8=0 x9=47 x10=10 x11=1
+ x12=a x13=ff9e30597c3c x14=1 x15=0
+ x16=ff9e306529c0 x17=ff9e896a1b00 x18=f x19=ff9e303032e0
+ x20=ff9e305bdb74 x21=ff9e30658000 x22=ff9e305bdb74 x23=8f31be28
+ x24=ff9dfb9fd268 x25=ff9dfb9fd5c0 x26=ff9e4c532358 x27=0
+ x28=ff9e8082ec50 x29=ff9dfb9fd240 x30=ff9e305bdc64
+lx:   called from libmozglue.so+0x95c60 (putenv+0xec)
+lx:   from libmozglue.so+0x92070 (Java_org_mozilla_gecko_mozglue_GeckoLoader_putenv+0x30)
+E/ApplicationScope: Unhandled error: Could not initialize class com.sun.jna.Native
+java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.Structure.setAlignType(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at mozilla.telemetry.glean.internal.UniffiRustCallStatus.<init>(Unknown Source)
+	at mozilla.telemetry.glean.internal.LabeledCounter.<init>(Unknown Source)
+	at mozilla.telemetry.glean.private.LabeledCounter.<init>(Unknown Source)
+	at mozilla.telemetry.glean.private.LabeledMetricType.<init>(Unknown Source)
+	at org.mozilla.focus.GleanMetrics.PerfStartup.a(Unknown Source)
+	at xe.invoke(Unknown Source)
+	at fz7.getValue(Unknown Source)
+	at org.mozilla.focus.GleanMetrics.PerfStartup.getStartupType(Unknown Source)
+	at org.mozilla.focus.telemetry.startuptelemetry.StartupTypeTelemetry$recordStartupTelemetry$1.invokeSuspend(Unknown Source)
+	at w40.resumeWith(Unknown Source)
+	at j42.run(Unknown Source)
+	at ih4$a.run(Unknown Source)
+	at q28.run(Unknown Source)
+	at ei1$a.run(Unknown Source)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar]) [in thread "main"]
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.init_rust_components.Init_rust_componentsKt.initialize(Unknown Source)
+	at mozilla.appservices.RustComponentsInitializer.init(Unknown Source)
+	at org.mozilla.focus.FocusApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+
+droid-crash: native code stopped: signal 11 at libmozglue.so+0x95c78 (putenv+0x104), address (nil)
+== bench: exploring past the first screen ==
+STOPPED: signal 11 at libmozglue.so+0x95c78 (putenv+0x104), address (nil)
+SUMMARY: FAIL (app errors logged)
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 4 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+STOPPED: signal 11 at libmozglue.so+0x95c78 (putenv+0x104), address (nil)
+
+## Missing Android features hit
+- android.system.Os.socketpair()
+- android.system.Os.setsockoptInt()
+
+## App errors (first line of each)
+- droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.j
+- droid-crash: native code stopped: signal 11 at libmozglue.so+0x95c78 (putenv+0x104), address (nil)
+
+## Exploring (taps on the app's screens)
+- tap 'Welcome to Firefox Focus' -> the screen changed
+- tap 'Fast. Private. No distractions' -> nothing changed
+- tap 'Firefox cares about your priva' -> nothing changed
+- tap 'Continue' -> nothing changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 11 views measured
+- one-view relayout: 0.04 ms, 10 views measured
+
+## Speed on the bench (taps)
+- tap response: median 6.5 ms, worst 8.2 ms over 4 taps
+- frame rate after taps: 60.0 fps (0 of 360 frames dropped)
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start org.mozilla.focus density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/glean/GleanCrashReporterService: No crashes to record, or file not found.
+droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar])
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.init_rust_components.Init_rust_componentsKt.initialize(Unknown Source)
+	at mozilla.appservices.RustComponentsInitializer.init(Unknown Source)
+	at org.mozilla.focus.FocusApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+
+droid-missing: android.system.Os.socketpair()
+droid-missing: android.system.Os.setsockoptInt()
+E/GeckoCrashHelper: Could not create the crash helper pipes: java.io.IOException: dup: unknown descriptor
+E/GeckoRuntime: Could not create the crash reporter IPC pipes
+E/ApplicationScope: Unhandled error: Could not initialize class com.sun.jna.Native
+java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.Structure.setAlignType(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at com.sun.jna.Structure.<init>(Unknown Source)
+	at mozilla.telemetry.glean.internal.UniffiRustCallStatus.<init>(Unknown Source)
+	at mozilla.telemetry.glean.internal.LabeledCounter.<init>(Unknown Source)
+	at mozilla.telemetry.glean.private.LabeledCounter.<init>(Unknown Source)
+	at mozilla.telemetry.glean.private.LabeledMetricType.<init>(Unknown Source)
+	at org.mozilla.focus.GleanMetrics.PerfStartup.a(Unknown Source)
+	at xe.invoke(Unknown Source)
+	at fz7.getValue(Unknown Source)
+	at org.mozilla.focu
