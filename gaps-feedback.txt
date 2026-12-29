@@ -1,0 +1,85 @@
+APK2IPA missing-parts feedback v1
+app: Feat Check | package lab.featcheck | version 1.0 | sdk 23-35
+converter: 6c5feaae82 | 2026-12-29 22:28 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52627113590
+summary: 0 Android parts called but not translated; 98.3% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.graphics.Region.<init>
+  android.view.inspector.PropertyMapper.mapInt()
+  android.view.inspector.PropertyMapper.mapObject()
+  android.view.inspector.PropertyReader.readInt()
+  android.view.inspector.PropertyReader.readObject()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.graphics.RegionIterator.next()
+  android.location.GpsStatus.getSatellites()
+  android.view.inspector.PropertyMapper.mapBoolean()
+  android.view.inspector.PropertyReader.readBoolean()
+  android.view.inspector.PropertyReader.readIntEnum()
+  android.widget.ImageView.getImageTintMode()
+  android.content.ClipData.newIntent()
+  android.content.ClipData$Item.getHtmlText()
+  android.graphics.Color.convert()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.RegionIterator.<init>
+  android.location.GpsSatellite.getPrn()
+  android.os.ParcelFileDescriptor.fromDatagramSocket()
+  android.view.KeyEvent.getKeyData()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()
+  android.accessibilityservice.AccessibilityServiceInfo.loadDescription()
+  android.app.Activity.isLaunchedFromBubble()
+  android.app.Activity.onMultiWindowModeChanged()
+  android.app.Activity.setEnterSharedElementCallback()
+  android.app.Activity.setExitSharedElementCallback()
+  android.app.Activity.setLocusContext()
+  android.app.ActivityManager.getLauncherLargeIconSize()
+  android.app.AppComponentFactory.instantiateActivity()
+  android.app.AppComponentFactory.instantiateApplication()
+  android.app.AppComponentFactory.instantiateProvider()
+  android.app.AppComponentFactory.instantiateReceiver()
+  android.app.AppComponentFactory.instantiateService()
+  android.app.AppOpsManager.noteProxyOp()
+  android.app.ApplicationExitInfo.getReason()
+  android.app.ApplicationExitInfo.getTimestamp()
+  android.app.GrammaticalInflectionManager.getApplicationGrammaticalGender()
+  ... and 163 more
+missing-classes:
+  android.view.inspector.PropertyReader (106)
+  android.view.inspector.PropertyMapper (102)
+  android.view.inspector.InspectionCompanion$UninitializedPropertyMapException (16)
+  android.location.GnssStatus (15)
+  android.icu.text.DateFormat$HourCycle (10)
+  android.view.WindowInsetsAnimationController (10)
+  android.location.GpsSatellite (9)
+  android.view.FrameMetrics (9)
+  android.app.AppComponentFactory (7)
+  android.graphics.RegionIterator (5)
+  android.location.GpsStatus (4)
+  android.database.AbstractWindowedCursor (3)
+  android.location.GnssMeasurementsEvent$Callback (3)
+  android.telephony.mbms.ServiceInfo (3)
+  android.accessibilityservice.AccessibilityServiceInfo (2)
+  android.app.ApplicationExitInfo (2)
+  android.app.GrammaticalInflectionManager (2)
+  android.icu.text.DateTimePatternGenerator (2)
+  android.location.GnssStatus$Callback (2)
+  android.text.method.SingleLineTransformationMethod (2)
+  android.app.SharedElementCallback (1)
+  android.app.SharedElementCallback$OnSharedElementsReadyListener (1)
+  android.content.Intent$ShortcutIconResource (1)
+  android.hardware.HardwareBuffer (1)
+  android.os.NetworkOnMainThreadException (1)
+  android.telephony.SubscriptionManager (1)
+  android.text.method.Touch (1)
+  android.view.DragAndDropPermissions (1)
+  android.view.SoundEffectConstants (1)
+  android.view.textclassifier.TextClassificationManager (1)
+  ... and 1 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  class not in rt  java/lang/instrument/Instrumentation  x1
+kept-to-apple:
+  Quick settings tile
+end
