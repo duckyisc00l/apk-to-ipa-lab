@@ -1,0 +1,22 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffbfcfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FragmentContainerView #fragment_container [0,0 1170x2289]
+              view LinearLayout [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2049]
+                  view View [0,0 1170x432] bg=#ff4c626b
+                  image AppCompatImageView [0,0 1170x432] img=drawer_image.png
+                  label MaterialTextView #search_host_title [0,0 1170x432] "Searching…"
+                  label MaterialTextView #search_host_message [0,432 1170x242] "Searching for media centers on your local network…"
+                  progress ProgressBar #progress_bar [513,674 144x144]
+                view RelativeLayout #include_wizard_button_bar [0,2049 1170x240]
+                  button MaterialButton #previous [48,48 254x144] "CANCEL"
+
+# drawn (screen position and size)
+image [0,-112 1170x655]
+text 'Searching…' [96,284 217x42]
+text 'Searching for media centers on' [96,525 970x42]
+text 'CANCEL' [96,2141 158x42]

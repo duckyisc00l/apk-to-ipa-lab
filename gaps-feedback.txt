@@ -1,0 +1,90 @@
+APK2IPA missing-parts feedback v1
+app: Kore | package org.xbmc.kore | version v3.1.0 | sdk 24-34
+converter: 65847d33fe | 2026-12-29 20:04 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52602586913
+summary: 0 Android parts called but not translated; 99.8% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.app.Activity.requestDragAndDropPermissions()
+  android.content.res.Resources.parseBundleExtra()
+  android.graphics.Paint.isElegantTextHeight()
+  android.media.browse.MediaBrowser.getSessionToken()
+  android.view.KeyEvent.getKeyData()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.app.Activity.onMultiWindowModeChanged()
+  android.app.AppComponentFactory.instantiateActivity()
+  android.app.AppComponentFactory.instantiateApplication()
+  android.app.AppComponentFactory.instantiateProvider()
+  android.app.AppComponentFactory.instantiateReceiver()
+  android.app.AppComponentFactory.instantiateService()
+  android.app.AppOpsManager.noteProxyOp()
+  android.app.Notification$Builder.setLocusId()
+  android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()
+  android.content.pm.ComponentInfo.getIconResource()
+  android.content.res.Resources.addLoaders()
+  android.content.res.Resources.getMovie()
+  android.content.res.Resources.getValue()
+  android.content.res.Resources.getValueForDensity()
+  android.content.res.Resources.parseBundleExtras()
+  android.content.res.loader.ResourcesLoader.addProvider()
+  android.content.res.loader.ResourcesProvider.loadFromTable()
+  android.graphics.Bitmap.createBitmap()
+  android.graphics.drawable.AnimatedStateListDrawable.addTransition()
+  android.graphics.drawable.ColorStateListDrawable.getColorStateList()
+  android.graphics.drawable.Drawable.onLayoutDirectionChanged()
+  android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()
+  android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()
+  android.graphics.drawable.Icon.getResPackage()
+  android.graphics.drawable.Icon.getUri()
+  android.graphics.drawable.Icon.setTintMode()
+  android.media.VolumeProvider.<init>
+  android.media.VolumeProvider.<init>
+  android.media.VolumeProvider.setCurrentVolume()
+  android.media.browse.MediaBrowser.<init>
+  android.media.browse.MediaBrowser.connect()
+  android.media.browse.MediaBrowser.disconnect()
+  android.media.browse.MediaBrowser.getExtras()
+  ... and 49 more
+missing-classes:
+  android.media.browse.MediaBrowser (6)
+  android.media.VolumeProvider (3)
+  android.content.res.loader.ResourcesLoader (2)
+  android.graphics.drawable.AnimatedStateListDrawable (2)
+  android.app.SharedElementCallback$OnSharedElementsReadyListener (1)
+  android.content.res.loader.ResourcesProvider (1)
+  android.graphics.drawable.ColorStateListDrawable (1)
+  android.graphics.drawable.DrawableContainer$DrawableContainerState (1)
+  android.media.browse.MediaBrowser$ConnectionCallback (1)
+  android.view.RoundedCorner (1)
+  android.view.textclassifier.TextClassificationManager (1)
+  android.view.textclassifier.TextClassifier (1)
+java:
+  class not in rt  javax/jmdns/JmDNS  x4
+  class not in rt  javax/jmdns/NetworkTopologyDiscovery  x1
+  class not in rt  javax/jmdns/NetworkTopologyDiscovery$Factory  x2
+  class not in rt  javax/jmdns/ServiceEvent  x33
+  class not in rt  javax/jmdns/ServiceInfo  x56
+  class not in rt  javax/jmdns/ServiceInfo$Fields  x5
+  class not in rt  javax/jmdns/ServiceListener  x4
+  class not in rt  javax/jmdns/impl/DNSCache  x31
+  class not in rt  javax/jmdns/impl/DNSEntry  x169
+  class not in rt  javax/jmdns/impl/DNSIncoming  x27
+  class not in rt  javax/jmdns/impl/DNSIncoming$MessageInputStream  x44
+  class not in rt  javax/jmdns/impl/DNSListener  x2
+  class not in rt  javax/jmdns/impl/DNSMessage  x109
+  class not in rt  javax/jmdns/impl/DNSOutgoing  x33
+  class not in rt  javax/jmdns/impl/DNSOutgoing$MessageOutputStream  x58
+  class not in rt  javax/jmdns/impl/DNSQuestion  x26
+  class not in rt  javax/jmdns/impl/DNSQuestion$AllRecords  x1
+  class not in rt  javax/jmdns/impl/DNSQuestion$DNS4Address  x1
+  class not in rt  javax/jmdns/impl/DNSQuestion$DNS6Address  x2
+  class not in rt  javax/jmdns/impl/DNSQuestion$HostInformation  x1
+  class not in rt  javax/jmdns/impl/DNSQuestion$Pointer  x3
+  class not in rt  javax/jmdns/impl/DNSQuestion$Service  x1
+  class not in rt  javax/jmdns/impl/DNSQuestion$Text  x1
+  class not in rt  javax/jmdns/impl/DNSRecord  x53
+  class not in rt  javax/jmdns/impl/DNSRecord$Address  x22
+  ... and 112 more
+iphone-parts:
+  Share target
+end

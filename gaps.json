@@ -1,0 +1,827 @@
+{
+ "app": {
+  "package": "org.xbmc.kore",
+  "label": "Kore",
+  "version": "v3.1.0",
+  "version_code": "33",
+  "min_sdk": "24",
+  "target_sdk": "34",
+  "name": "FeatKore"
+ },
+ "when": "2026-12-29 20:04 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52602586913",
+ "commit": "65847d33fe",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.8,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.app.Activity.requestDragAndDropPermissions()",
+   "desc": "(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.onDropForTextView",
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.onDropForView"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtra()",
+   "desc": "(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtra",
+    "androidx.preference.PreferenceInflater.rInflate"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.isElegantTextHeight()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.text.PrecomputedTextCompat$Params.hashCode",
+    "androidx.core.text.PrecomputedTextCompat$Params.toString"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getSessionToken()",
+   "desc": "()Landroid/media/session/MediaSession$Token;",
+   "callers": [
+    "android.support.v4.media.MediaBrowserCompat$MediaBrowserImplApi21.getSessionToken",
+    "android.support.v4.media.MediaBrowserCompat$MediaBrowserImplApi21.onConnected"
+   ]
+  },
+  {
+   "member": "android.view.KeyEvent.getKeyData()",
+   "desc": "(Landroid/view/KeyCharacterMap$KeyData;)Z",
+   "callers": [
+    "androidx.appcompat.view.menu.MenuBuilder.findItemWithShortcutForKey",
+    "androidx.appcompat.view.menu.MenuBuilder.findItemsWithShortcutForKey"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextView.access$501",
+    "androidx.appcompat.widget.AppCompatEditText.access$001"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setTextClassifier()",
+   "desc": "(Landroid/view/textclassifier/TextClassifier;)V",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextView.access$901",
+    "androidx.appcompat.widget.AppCompatEditText.access$101"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onMultiWindowModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "androidx.activity.ComponentActivity.onMultiWindowModeChanged"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateActivity()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Activity;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateActivity"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateApplication()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/app/Application;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateApplication"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateProvider()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/content/ContentProvider;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateProvider"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateReceiver()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/content/BroadcastReceiver;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateReceiver"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateService()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Service;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateService"
+   ]
+  },
+  {
+   "member": "android.app.AppOpsManager.noteProxyOp()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+   "callers": [
+    "androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOp"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Builder.setLocusId()",
+   "desc": "(Landroid/content/LocusId;)Landroid/app/Notification$Builder;",
+   "callers": [
+    "androidx.core.app.NotificationCompatBuilder$$ExternalSyntheticApiModelOutline9.m"
+   ]
+  },
+  {
+   "member": "android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api23Impl.onSharedElementsReady"
+   ]
+  },
+  {
+   "member": "android.content.pm.ComponentInfo.getIconResource()",
+   "desc": "()I",
+   "callers": [
+    "androidx.appcompat.widget.SuggestionsAdapter.getActivityIcon"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.addLoaders()",
+   "desc": "([Landroid/content/res/loader/ResourcesLoader;)V",
+   "callers": [
+    "com.google.android.material.color.ResourcesLoaderUtils$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getMovie()",
+   "desc": "(I)Landroid/graphics/Movie;",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getMovie"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValue()",
+   "desc": "(Ljava/lang/String;Landroid/util/TypedValue;Z)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getValue"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValueForDensity()",
+   "desc": "(IILandroid/util/TypedValue;Z)V",
+   "callers": [
+    "androidx.appcompat.resources.Compatibility$Api15Impl.getValueForDensity"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtras()",
+   "desc": "(Landroid/content/res/XmlResourceParser;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtras"
+   ]
+  },
+  {
+   "member": "android.content.res.loader.ResourcesLoader.addProvider()",
+   "desc": "(Landroid/content/res/loader/ResourcesProvider;)V",
+   "callers": [
+    "com.google.android.material.color.ColorResourcesLoaderCreator$$ExternalSyntheticApiModelOutline4.m"
+   ]
+  },
+  {
+   "member": "android.content.res.loader.ResourcesProvider.loadFromTable()",
+   "desc": "(Landroid/os/ParcelFileDescriptor;Landroid/content/res/loader/AssetsProvider;)Landroid/content/res/loader/ResourcesProvider;",
+   "callers": [
+    "com.google.android.material.color.ColorResourcesLoaderCreator$$ExternalSyntheticApiModelOutline3.m"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.createBitmap()",
+   "desc": "(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;",
+   "callers": [
+    "androidx.transition.TransitionUtils$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.AnimatedStateListDrawable.addTransition()",
+   "desc": "(IILandroid/graphics/drawable/Drawable;Z)V",
+   "callers": [
+    "com.google.android.material.checkbox.MaterialCheckBox.setUpDefaultButtonDrawableAnimationIfNeeded"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.ColorStateListDrawable.getColorStateList()",
+   "desc": "()Landroid/content/res/ColorStateList;",
+   "callers": [
+    "com.google.android.material.appbar.AppBarLayout$DrawableHelperV29$$ExternalSyntheticApiModelOutline2.m"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.onLayoutDirectionChanged()",
+   "desc": "(I)Z",
+   "callers": [
+    "com.google.android.material.chip.ChipDrawable.onLayoutDirectionChanged"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()",
+   "desc": "(I)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "androidx.core.graphics.drawable.DrawableCompat$Api19Impl.getChild"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api30Impl.createWithAdaptiveBitmapContentUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getResPackage"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api23Impl.toIcon"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.<init>",
+   "desc": "(III)V",
+   "callers": [
+    "androidx.media.VolumeProviderCompat$2.<init>"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.<init>",
+   "desc": "(IIILjava/lang/String;)V",
+   "callers": [
+    "androidx.media.VolumeProviderCompat$1.<init>"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.setCurrentVolume()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.media.VolumeProviderCompat$Api21Impl.setCurrentVolume"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.<init>",
+   "desc": "(Landroid/content/Context;Landroid/content/ComponentName;Landroid/media/browse/MediaBrowser$ConnectionCallback;Landroid/os/Bundle;)V",
+   "callers": [
+    "android.support.v4.media.MediaBrowserCompat$MediaBrowserImplApi21.<init>"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.connect()",
+   "desc": "()V",
+   "callers": [
+    "android.support.v4.media.MediaBrowserCompat$MediaBrowserImplApi21.connect"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.disconnect()",
+   "desc": "()V",
+   "callers": [
+    "android.support.v4.media.MediaBrowserCompat$MediaBrowserImplApi21.disconnect"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getExtras()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "android.support.v4.media.MediaBrowserCompat$MediaBrowserImplApi21.onConnected"
+   ]
+  },
+  {
+   "member": "android.media.session.MediaSession.setPlaybackToRemote()",
+   "desc": "(Landroid/media/VolumeProvider;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21.setPlaybackToRemote"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyManager.registerTelephonyCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V",
+   "callers": [
+    "org.xbmc.kore.service.CallStateListener$$ExternalSyntheticApiModelOutline1.m"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyManager.unregisterTelephonyCallback()",
+   "desc": "(Landroid/telephony/TelephonyCallback;)V",
+   "callers": [
+    "org.xbmc.kore.service.CallStateListener$$ExternalSyntheticApiModelOutline2.m"
+   ]
+  },
+  {
+   "member": "android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress()",
+   "desc": "(Landroid/text/Spannable;)V",
+   "callers": [
+    "androidx.emoji2.text.EmojiProcessor.handleOnKeyDown"
+   ]
+  },
+  {
+   "member": "android.view.DisplayCutout.<init>",
+   "desc": "(Landroid/graphics/Rect;Ljava/util/List;)V",
+   "callers": [
+    "androidx.core.view.DisplayCutoutCompat$Api28Impl.createDisplayCutout"
+   ]
+  },
+  {
+   "member": "android.view.Gravity.applyDisplay()",
+   "desc": "(ILandroid/graphics/Rect;Landroid/graphics/Rect;I)V",
+   "callers": [
+    "androidx.core.view.GravityCompat$Api17Impl.applyDisplay"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getAlphabeticModifiers()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getAlphabeticModifiers"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getIconTintList()",
+   "desc": "()Landroid/content/res/ColorStateList;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getIconTintList"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getIconTintMode()",
+   "desc": "()Landroid/graphics/PorterDuff$Mode;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getIconTintMode"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getNumericModifiers()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getNumericModifiers"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setAlphabeticShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setAlphabeticShortcut"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setNumericShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setNumericShortcut"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setShortcut()",
+   "desc": "(CCII)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setShortcut"
+   ]
+  },
+  {
+   "member": "android.view.RoundedCorner.getRadius()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.material.bottomsheet.BottomSheetBehavior$$ExternalSyntheticApiModelOutline1.m"
+   ]
+  },
+  {
+   "member": "android.view.View.addKeyboardNavigationClusters()",
+   "desc": "(Ljava/util/Collection;I)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.addKeyboardNavigationClusters"
+   ]
+  },
+  {
+   "member": "android.view.View.cancelDragAndDrop()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.cancelDragAndDrop"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchFinishTemporaryDetach()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.dispatchFinishTemporaryDetach"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout$$ExternalSyntheticApiModelOutline4.m"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchStartTemporaryDetach()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.dispatchStartTemporaryDetach"
+   ]
+  },
+  {
+   "member": "android.view.View.getNextClusterForwardId()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.getNextClusterForwardId"
+   ]
+  },
+  {
+   "member": "android.view.View.isImportantForAutofill()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.isImportantForAutofill"
+   ]
+  },
+  {
+   "member": "android.view.View.keyboardNavigationClusterSearch()",
+   "desc": "(Landroid/view/View;I)Landroid/view/View;",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.keyboardNavigationClusterSearch"
+   ]
+  },
+  {
+   "member": "android.view.View.onDragEvent()",
+   "desc": "(Landroid/view/DragEvent;)Z",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.onDragEvent"
+   ]
+  },
+  {
+   "member": "android.view.View.onProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout$$ExternalSyntheticApiModelOutline2.m"
+   ]
+  },
+  {
+   "member": "android.view.View.onProvideAutofillVirtualStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout$$ExternalSyntheticApiModelOutline3.m"
+   ]
+  },
+  {
+   "member": "android.view.View.postInvalidateOnAnimation()",
+   "desc": "(IIII)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api16Impl.postInvalidateOnAnimation"
+   ]
+  },
+  {
+   "member": "android.view.View.requestFitSystemWindows()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api16Impl.requestFitSystemWindows"
+   ]
+  },
+  {
+   "member": "android.view.View.restoreDefaultFocus()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.restoreDefaultFocus"
+   ]
+  },
+  {
+   "member": "android.view.View.setAnimationMatrix()",
+   "desc": "(Landroid/graphics/Matrix;)V",
+   "callers": [
+    "androidx.transition.ViewUtilsApi21$$ExternalSyntheticApiModelOutline2.m"
+   ]
+  },
+  {
+   "member": "android.view.View.setLayerPaint()",
+   "desc": "(Landroid/graphics/Paint;)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api17Impl.setLayerPaint"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextClusterForwardId()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.setNextClusterForwardId"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextFocusLeftId()",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.material.datepicker.MaterialCalendarGridView.<init>"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextFocusRightId()",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.material.datepicker.MaterialCalendarGridView.<init>"
+   ]
+  },
+  {
+   "member": "android.view.View.updateDragShadow()",
+   "desc": "(Landroid/view/View$DragShadowBuilder;)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.updateDragShadow"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.dispatchProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.startActionModeForChild()",
+   "desc": "(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;",
+   "callers": [
+    "androidx.appcompat.widget.ActionBarContainer.startActionModeForChild"
+   ]
+  },
+  {
+   "member": "android.view.ViewParent.requestSendAccessibilityEvent()",
+   "desc": "(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z",
+   "callers": [
+    "androidx.customview.widget.ExploreByTouchHelper.sendEventForVirtualView"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onPointerCaptureChanged()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.appcompat.view.WindowCallbackWrapper$Api26Impl.onPointerCaptureChanged"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onProvideKeyboardShortcuts()",
+   "desc": "(Ljava/util/List;Landroid/view/Menu;I)V",
+   "callers": [
+    "androidx.appcompat.view.WindowCallbackWrapper$Api24Impl.onProvideKeyboardShortcuts"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsets.getRoundedCorner()",
+   "desc": "(I)Landroid/view/RoundedCorner;",
+   "callers": [
+    "com.google.android.material.bottomsheet.BottomSheetBehavior$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassificationManager.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextClassifierHelper$Api26Impl.getTextClassifier"
+   ]
+  },
+  {
+   "member": "android.widget.AbsListView.layoutChildren()",
+   "desc": "()V",
+   "callers": [
+    "androidx.appcompat.widget.DropDownListView.setPressedItem"
+   ]
+  },
+  {
+   "member": "android.widget.EditText.onTextContextMenuItem()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.onTextContextMenuItem"
+   ]
+  },
+  {
+   "member": "android.widget.ImageView.animateTransform()",
+   "desc": "(Landroid/graphics/Matrix;)V",
+   "callers": [
+    "androidx.transition.ImageViewUtils$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.widget.ImageView.getImageTintMode()",
+   "desc": "()Landroid/graphics/PorterDuff$Mode;",
+   "callers": [
+    "androidx.core.widget.ImageViewCompat$Api21Impl.getImageTintMode"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setEnterTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "androidx.appcompat.widget.MenuPopupWindow$Api23Impl.setEnterTransition"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setExitTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "androidx.appcompat.widget.MenuPopupWindow$Api23Impl.setExitTransition"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setImeHintLocales()",
+   "desc": "(Landroid/os/LocaleList;)V",
+   "callers": [
+    "com.google.android.material.timepicker.ChipTextInputComboView.updateHintLocales"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setPrivateImeOptions()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "androidx.appcompat.widget.SearchView.setSearchableInfo"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.media.browse.MediaBrowser (6)",
+  "android.media.VolumeProvider (3)",
+  "android.content.res.loader.ResourcesLoader (2)",
+  "android.graphics.drawable.AnimatedStateListDrawable (2)",
+  "android.app.SharedElementCallback$OnSharedElementsReadyListener (1)",
+  "android.content.res.loader.ResourcesProvider (1)",
+  "android.graphics.drawable.ColorStateListDrawable (1)",
+  "android.graphics.drawable.DrawableContainer$DrawableContainerState (1)",
+  "android.media.browse.MediaBrowser$ConnectionCallback (1)",
+  "android.view.RoundedCorner (1)",
+  "android.view.textclassifier.TextClassificationManager (1)",
+  "android.view.textclassifier.TextClassifier (1)"
+ ],
+ "java_gaps": [
+  "class not in rt  javax/jmdns/JmDNS  x4",
+  "class not in rt  javax/jmdns/NetworkTopologyDiscovery  x1",
+  "class not in rt  javax/jmdns/NetworkTopologyDiscovery$Factory  x2",
+  "class not in rt  javax/jmdns/ServiceEvent  x33",
+  "class not in rt  javax/jmdns/ServiceInfo  x56",
+  "class not in rt  javax/jmdns/ServiceInfo$Fields  x5",
+  "class not in rt  javax/jmdns/ServiceListener  x4",
+  "class not in rt  javax/jmdns/impl/DNSCache  x31",
+  "class not in rt  javax/jmdns/impl/DNSEntry  x169",
+  "class not in rt  javax/jmdns/impl/DNSIncoming  x27",
+  "class not in rt  javax/jmdns/impl/DNSIncoming$MessageInputStream  x44",
+  "class not in rt  javax/jmdns/impl/DNSListener  x2",
+  "class not in rt  javax/jmdns/impl/DNSMessage  x109",
+  "class not in rt  javax/jmdns/impl/DNSOutgoing  x33",
+  "class not in rt  javax/jmdns/impl/DNSOutgoing$MessageOutputStream  x58",
+  "class not in rt  javax/jmdns/impl/DNSQuestion  x26",
+  "class not in rt  javax/jmdns/impl/DNSQuestion$AllRecords  x1",
+  "class not in rt  javax/jmdns/impl/DNSQuestion$DNS4Address  x1",
+  "class not in rt  javax/jmdns/impl/DNSQuestion$DNS6Address  x2",
+  "class not in rt  javax/jmdns/impl/DNSQuestion$HostInformation  x1",
+  "class not in rt  javax/jmdns/impl/DNSQuestion$Pointer  x3",
+  "class not in rt  javax/jmdns/impl/DNSQuestion$Service  x1",
+  "class not in rt  javax/jmdns/impl/DNSQuestion$Text  x1",
+  "class not in rt  javax/jmdns/impl/DNSRecord  x53",
+  "class not in rt  javax/jmdns/impl/DNSRecord$Address  x22",
+  "class not in rt  javax/jmdns/impl/DNSRecord$HostInformation  x2",
+  "class not in rt  javax/jmdns/impl/DNSRecord$IPv4Address  x2",
+  "class not in rt  javax/jmdns/impl/DNSRecord$IPv6Address  x2",
+  "class not in rt  javax/jmdns/impl/DNSRecord$Pointer  x15",
+  "class not in rt  javax/jmdns/impl/DNSRecord$Service  x14",
+  "class not in rt  javax/jmdns/impl/DNSRecord$Text  x4",
+  "class not in rt  javax/jmdns/impl/DNSStatefulObject  x1",
+  "class not in rt  javax/jmdns/impl/DNSStatefulObject$DNSStatefulObjectSemaphore  x7",
+  "class not in rt  javax/jmdns/impl/DNSStatefulObject$DefaultImplementation  x55",
+  "class not in rt  javax/jmdns/impl/DNSTaskStarter  x12",
+  "class not in rt  javax/jmdns/impl/DNSTaskStarter$DNSTaskStarterImpl  x1",
+  "class not in rt  javax/jmdns/impl/DNSTaskStarter$DNSTaskStarterImpl$StarterTimer  x2",
+  "class not in rt  javax/jmdns/impl/DNSTaskStarter$Factory  x28",
+  "class not in rt  javax/jmdns/impl/HostInfo  x97",
+  "class not in rt  javax/jmdns/impl/HostInfo$HostInfoState  x1",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl  x291",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$1  x1",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$2  x1",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$3  x1",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$4  x1",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$5  x1",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$6  x1",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$Operation  x6",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceCollector  x4",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceTypeEntry  x12",
+  "class not in rt  javax/jmdns/impl/JmDNSImpl$ServiceTypeEntry$SubTypeEntry  x7",
+  "class not in rt  javax/jmdns/impl/ListenerStatus  x12",
+  "class not in rt  javax/jmdns/impl/ListenerStatus$ServiceListenerStatus  x9",
+  "class not in rt  javax/jmdns/impl/NameRegister  x5",
+  "class not in rt  javax/jmdns/impl/NameRegister$BaseRegister  x3",
+  "class not in rt  javax/jmdns/impl/NameRegister$Factory  x5",
+  "class not in rt  javax/jmdns/impl/NameRegister$NameType  x3",
+  "class not in rt  javax/jmdns/impl/NameRegister$UniqueNamePerInterface  x1",
+  "class not in rt  javax/jmdns/impl/NetworkTopologyDiscoveryImpl  x2",
+  "class not in rt  javax/jmdns/impl/ServiceEventImpl  x19",
+  "class not in rt  javax/jmdns/impl/ServiceInfoImpl  x197",
+  "class not in rt  javax/jmdns/impl/ServiceInfoImpl$ServiceInfoState  x4",
+  "class not in rt  javax/jmdns/impl/ServiceTypeDecoder  x15",
+  "class not in rt  javax/jmdns/impl/SocketListener  x2",
+  "class not in rt  javax/jmdns/impl/constants/DNSLabel  x9",
+  "class not in rt  javax/jmdns/impl/constants/DNSOptionCode  x9",
+  "class not in rt  javax/jmdns/impl/constants/DNSRecordClass  x17",
+  "class not in rt  javax/jmdns/impl/constants/DNSRecordType  x71",
+  "class not in rt  javax/jmdns/impl/constants/DNSResultCode  x15",
+  "class not in rt  javax/jmdns/impl/constants/DNSState  x35",
+  "class not in rt  javax/jmdns/impl/constants/DNSState$StateClass  x7",
+  "class not in rt  javax/jmdns/impl/tasks/DNSTask  x128",
+  "class not in rt  javax/jmdns/impl/tasks/RecordReaper  x3",
+  "class not in rt  javax/jmdns/impl/tasks/Responder  x8",
+  "class not in rt  javax/jmdns/impl/tasks/resolver/DNSResolverTask  x7",
+  "class not in rt  javax/jmdns/impl/tasks/resolver/ServiceInfoResolver  x1",
+  "class not in rt  javax/jmdns/impl/tasks/resolver/ServiceResolver  x1",
+  "class not in rt  javax/jmdns/impl/tasks/state/Announcer  x3",
+  "class not in rt  javax/jmdns/impl/tasks/state/Canceler  x3",
+  "class not in rt  javax/jmdns/impl/tasks/state/DNSStateTask  x57",
+  "class not in rt  javax/jmdns/impl/tasks/state/Prober  x3",
+  "class not in rt  javax/jmdns/impl/tasks/state/Renewer  x3",
+  "class not in rt  javax/jmdns/impl/util/ByteWrangler  x10",
+  "class not in rt  javax/jmdns/impl/util/NamedThreadFactory  x1"
+ ],
+ "java_used_at_run_time": [
+  "javax.jmdns.impl.JmDNSImpl\t11 app classes, e.g. javax.jmdns.JmDNS, javax.jmdns.impl.SocketListener, javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.impl.constants.DNSRecordType\t8 app classes, e.g. javax.jmdns.impl.tasks.resolver.ServiceResolver, javax.jmdns.impl.DNSQuestion$1, javax.jmdns.impl.DNSOutgoing$MessageOutputStream",
+  "javax.jmdns.impl.tasks.DNSTask\t7 app classes, e.g. javax.jmdns.impl.tasks.state.DNSStateTask, javax.jmdns.impl.tasks.RecordReaper, javax.jmdns.impl.tasks.resolver.DNSResolverTask",
+  "javax.jmdns.impl.DNSMessage\t7 app classes, e.g. javax.jmdns.impl.tasks.resolver.DNSResolverTask, javax.jmdns.impl.DNSOutgoing, javax.jmdns.impl.DNSIncoming",
+  "javax.jmdns.impl.DNSEntry\t7 app classes, e.g. javax.jmdns.impl.DNSQuestion, javax.jmdns.impl.DNSRecord, javax.jmdns.impl.tasks.resolver.ServiceResolver",
+  "javax.jmdns.impl.DNSQuestion\t7 app classes, e.g. javax.jmdns.impl.tasks.resolver.ServiceResolver, javax.jmdns.impl.DNSQuestion$Pointer, javax.jmdns.impl.DNSQuestion$AllRecords",
+  "javax.jmdns.impl.DNSRecord\t7 app classes, e.g. javax.jmdns.impl.HostInfo, javax.jmdns.impl.DNSRecord$Address, javax.jmdns.impl.tasks.state.Prober",
+  "javax.jmdns.impl.DNSStatefulObject\t6 app classes, e.g. javax.jmdns.JmDNS, javax.jmdns.impl.JmDNSImpl, javax.jmdns.impl.HostInfo",
+  "javax.jmdns.impl.constants.DNSConstants\t6 app classes, e.g. javax.jmdns.impl.JmDNSImpl, javax.jmdns.impl.tasks.state.DNSStateTask, javax.jmdns.impl.DNSIncoming",
+  "javax.jmdns.impl.constants.DNSRecordClass\t6 app classes, e.g. javax.jmdns.impl.tasks.resolver.ServiceResolver, javax.jmdns.impl.DNSOutgoing$MessageOutputStream, javax.jmdns.impl.DNSIncoming",
+  "javax.jmdns.impl.HostInfo\t5 app classes, e.g. javax.jmdns.impl.JmDNSImpl, javax.jmdns.impl.SocketListener, javax.jmdns.impl.tasks.state.Prober",
+  "javax.jmdns.impl.DNSOutgoing\t5 app classes, e.g. javax.jmdns.impl.tasks.resolver.DNSResolverTask, javax.jmdns.impl.tasks.DNSTask, javax.jmdns.impl.DNSOutgoing$MessageOutputStream",
+  "javax.jmdns.impl.DNSTaskStarter\t4 app classes, e.g. javax.jmdns.impl.JmDNSImpl, javax.jmdns.JmDNS, javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.impl.constants.DNSState\t3 app classes, e.g. javax.jmdns.impl.DNSStatefulObject$DefaultImplementation, javax.jmdns.impl.tasks.state.Prober, javax.jmdns.impl.constants.DNSState$1",
+  "javax.jmdns.impl.DNSIncoming\t3 app classes, e.g. javax.jmdns.impl.SocketListener, javax.jmdns.impl.JmDNSImpl, javax.jmdns.impl.tasks.Responder",
+  "javax.jmdns.JmDNS\t2 app classes, e.g. org.xbmc.kore.ui.sections.hosts.AddHostFragmentZeroconf, javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.DNSStatefulObject$DefaultImplementation\t2 app classes, e.g. javax.jmdns.impl.HostInfo, javax.jmdns.impl.HostInfo$HostInfoState",
+  "javax.jmdns.impl.tasks.state.DNSStateTask\t2 app classes, e.g. javax.jmdns.impl.tasks.state.Prober, javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.ServiceListener\t2 app classes, e.g. javax.jmdns.impl.JmDNSImpl, javax.jmdns.impl.JmDNSImpl$ServiceCollector",
+  "javax.jmdns.impl.ListenerStatus\t2 app classes, e.g. javax.jmdns.impl.ListenerStatus$ServiceListenerStatus, javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.tasks.resolver.DNSResolverTask\t2 app classes, e.g. javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl, javax.jmdns.impl.tasks.resolver.ServiceResolver",
+  "javax.jmdns.impl.DNSOutgoing$MessageOutputStream\t2 app classes, e.g. javax.jmdns.impl.DNSOutgoing, javax.jmdns.impl.DNSRecord$IPv4Address",
+  "javax.jmdns.impl.DNSListener\t2 app classes, e.g. javax.jmdns.impl.ServiceTypeDecoder, javax.jmdns.impl.ServiceInfoImpl",
+  "javax.jmdns.ServiceInfo\t2 app classes, e.g. javax.jmdns.impl.ServiceTypeDecoder, javax.jmdns.impl.ServiceInfoImpl",
+  "javax.jmdns.ServiceInfo$Fields\t2 app classes, e.g. javax.jmdns.impl.ServiceInfoImpl, javax.jmdns.impl.DNSEntry",
+  "javax.jmdns.impl.DNSIncoming$1\t2 app classes, e.g. javax.jmdns.impl.DNSIncoming$MessageInputStream, javax.jmdns.impl.DNSIncoming",
+  "javax.jmdns.impl.constants.DNSLabel\t2 app classes, e.g. javax.jmdns.impl.DNSIncoming$1, javax.jmdns.impl.DNSIncoming$MessageInputStream",
+  "javax.jmdns.impl.DNSRecord$Address\t2 app classes, e.g. javax.jmdns.impl.HostInfo, javax.jmdns.impl.DNSRecord$IPv4Address",
+  "javax.jmdns.impl.DNSRecord$IPv4Address\t2 app classes, e.g. javax.jmdns.impl.HostInfo, javax.jmdns.impl.DNSIncoming",
+  "javax.jmdns.impl.util.NamedThreadFactory\t1 app classes, e.g. javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.DNSCache\t1 app classes, e.g. javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.HostInfo$HostInfoState\t1 app classes, e.g. javax.jmdns.impl.HostInfo",
+  "javax.jmdns.impl.constants.DNSState$StateClass\t1 app classes, e.g. javax.jmdns.impl.constants.DNSState",
+  "javax.jmdns.impl.DNSStatefulObject$DNSStatefulObjectSemaphore\t1 app classes, e.g. javax.jmdns.impl.DNSStatefulObject$DefaultImplementation",
+  "javax.jmdns.impl.SocketListener\t1 app classes, e.g. javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.DNSTaskStarter$Factory\t1 app classes, e.g. javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl\t1 app classes, e.g. javax.jmdns.impl.DNSTaskStarter$Factory",
+  "javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl$StarterTimer\t1 app classes, e.g. javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.impl.tasks.state.Prober\t1 app classes, e.g. javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.impl.tasks.RecordReaper\t1 app classes, e.g. javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.impl.JmDNSImpl$ServiceCollector\t1 app classes, e.g. javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.ListenerStatus$ServiceListenerStatus\t1 app classes, e.g. javax.jmdns.impl.JmDNSImpl",
+  "javax.jmdns.impl.tasks.resolver.ServiceResolver\t1 app classes, e.g. javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.impl.DNSQuestion$1\t1 app classes, e.g. javax.jmdns.impl.DNSQuestion",
+  "javax.jmdns.impl.DNSQuestion$Pointer\t1 app classes, e.g. javax.jmdns.impl.DNSQuestion",
+  "javax.jmdns.impl.ServiceTypeDecoder\t1 app classes, e.g. javax.jmdns.impl.DNSEntry",
+  "javax.jmdns.impl.ServiceInfoImpl\t1 app classes, e.g. javax.jmdns.impl.ServiceTypeDecoder",
+  "javax.jmdns.impl.DNSIncoming$MessageInputStream\t1 app classes, e.g. javax.jmdns.impl.DNSIncoming",
+  "javax.jmdns.impl.constants.DNSOptionCode\t1 app classes, e.g. javax.jmdns.impl.DNSIncoming$1",
+  "javax.jmdns.impl.tasks.Responder\t1 app classes, e.g. javax.jmdns.impl.DNSTaskStarter$DNSTaskStarterImpl",
+  "javax.jmdns.impl.DNSQuestion$AllRecords\t1 app classes, e.g. javax.jmdns.impl.DNSQuestion",
+  "javax.jmdns.impl.HostInfo$1\t1 app classes, e.g. javax.jmdns.impl.HostInfo",
+  "javax.jmdns.impl.constants.DNSState$1\t1 app classes, e.g. javax.jmdns.impl.constants.DNSState"
+ ],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "Share target: an entry in the iPhone share sheet, which runs the app's sharing screen. Work it starts after the sheet closes (a long upload) may be stopped by iPhone. It carries its own copy of the app's program (about 45 MB more in the IPA)."
+ ],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 99.8% of Android uses covered",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Kore | package org.xbmc.kore | version v3.1.0 | sdk 24-34\nconverter: 65847d33fe | 2026-12-29 20:04 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52602586913\nsummary: 0 Android parts called but not translated; 99.8% of Android uses covered\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.app.Activity.requestDragAndDropPermissions()\n  android.content.res.Resources.parseBundleExtra()\n  android.graphics.Paint.isElegantTextHeight()\n  android.media.browse.MediaBrowser.getSessionToken()\n  android.view.KeyEvent.getKeyData()\n  android.widget.TextView.getTextClassifier()\n  android.widget.TextView.setTextClassifier()\n  android.app.Activity.onMultiWindowModeChanged()\n  android.app.AppComponentFactory.instantiateActivity()\n  android.app.AppComponentFactory.instantiateApplication()\n  android.app.AppComponentFactory.instantiateProvider()\n  android.app.AppComponentFactory.instantiateReceiver()\n  android.app.AppComponentFactory.instantiateService()\n  android.app.AppOpsManager.noteProxyOp()\n  android.app.Notification$Builder.setLocusId()\n  android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()\n  android.content.pm.ComponentInfo.getIconResource()\n  android.content.res.Resources.addLoaders()\n  android.content.res.Resources.getMovie()\n  android.content.res.Resources.getValue()\n  android.content.res.Resources.getValueForDensity()\n  android.content.res.Resources.parseBundleExtras()\n  android.content.res.loader.ResourcesLoader.addProvider()\n  android.content.res.loader.ResourcesProvider.loadFromTable()\n  android.graphics.Bitmap.createBitmap()\n  android.graphics.drawable.AnimatedStateListDrawable.addTransition()\n  android.graphics.drawable.ColorStateListDrawable.getColorStateList()\n  android.graphics.drawable.Drawable.onLayoutDirectionChanged()\n  android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()\n  android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()\n  android.graphics.drawable.Icon.getResPackage()\n  android.graphics.drawable.Icon.getUri()\n  android.graphics.drawable.Icon.setTintMode()\n  android.media.VolumeProvider.<init>\n  android.media.VolumeProvider.<init>\n  android.media.VolumeProvider.setCurrentVolume()\n  android.media.browse.MediaBrowser.<init>\n  android.media.browse.MediaBrowser.connect()\n  android.media.browse.MediaBrowser.disconnect()\n  android.media.browse.MediaBrowser.getExtras()\n  ... and 49 more\nmissing-classes:\n  android.media.browse.MediaBrowser (6)\n  android.media.VolumeProvider (3)\n  android.content.res.loader.ResourcesLoader (2)\n  android.graphics.drawable.AnimatedStateListDrawable (2)\n  android.app.SharedElementCallback$OnSharedElementsReadyListener (1)\n  android.content.res.loader.ResourcesProvider (1)\n  android.graphics.drawable.ColorStateListDrawable (1)\n  android.graphics.drawable.DrawableContainer$DrawableContainerState (1)\n  android.media.browse.MediaBrowser$ConnectionCallback (1)\n  android.view.RoundedCorner (1)\n  android.view.textclassifier.TextClassificationManager (1)\n  android.view.textclassifier.TextClassifier (1)\njava:\n  class not in rt  javax/jmdns/JmDNS  x4\n  class not in rt  javax/jmdns/NetworkTopologyDiscovery  x1\n  class not in rt  javax/jmdns/NetworkTopologyDiscovery$Factory  x2\n  class not in rt  javax/jmdns/ServiceEvent  x33\n  class not in rt  javax/jmdns/ServiceInfo  x56\n  class not in rt  javax/jmdns/ServiceInfo$Fields  x5\n  class not in rt  javax/jmdns/ServiceListener  x4\n  class not in rt  javax/jmdns/impl/DNSCache  x31\n  class not in rt  javax/jmdns/impl/DNSEntry  x169\n  class not in rt  javax/jmdns/impl/DNSIncoming  x27\n  class not in rt  javax/jmdns/impl/DNSIncoming$MessageInputStream  x44\n  class not in rt  javax/jmdns/impl/DNSListener  x2\n  class not in rt  javax/jmdns/impl/DNSMessage  x109\n  class not in rt  javax/jmdns/impl/DNSOutgoing  x33\n  class not in rt  javax/jmdns/impl/DNSOutgoing$MessageOutputStream  x58\n  class not in rt  javax/jmdns/impl/DNSQuestion  x26\n  class not in rt  javax/jmdns/impl/DNSQuestion$AllRecords  x1\n  class not in rt  javax/jmdns/impl/DNSQuestion$DNS4Address  x1\n  class not in rt  javax/jmdns/impl/DNSQuestion$DNS6Address  x2\n  class not in rt  javax/jmdns/impl/DNSQuestion$HostInformation  x1\n  class not in rt  javax/jmdns/impl/DNSQuestion$Pointer  x3\n  class not in rt  javax/jmdns/impl/DNSQuestion$Service  x1\n  class not in rt  javax/jmdns/impl/DNSQuestion$Text  x1\n  class not in rt  javax/jmdns/impl/DNSRecord  x53\n  class not in rt  javax/jmdns/impl/DNSRecord$Address  x22\n  ... and 112 more\niphone-parts:\n  Share target\nend"
+}
